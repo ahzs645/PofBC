@@ -18,8 +18,8 @@
   "counts": {
     "total": 238,
     "p1": 12,
-    "p2": 175,
-    "p3": 51
+    "p2": 174,
+    "p3": 52
   },
   "batches": [
     {
@@ -40,10 +40,10 @@
         "indigenous-justice-secretariat",
         "legal-services-branch",
         "multiculturalism-and-anti-racism-branch",
-        "passenger-transportation-board",
         "property-assessment-appeal-board",
         "safety-standards-appeal-board",
-        "skilled-trades-bc-appeal-board"
+        "skilled-trades-bc-appeal-board",
+        "surface-rights-board"
       ]
     },
     {
@@ -54,7 +54,6 @@
         "ministry-of-attorney-general-2017"
       ],
       "items": [
-        "surface-rights-board",
         "bc-prosecution-service",
         "civil-resolution-tribunal",
         "energy-resource-appeal-tribunal",
@@ -66,6 +65,7 @@
         "independent-investigations-office",
         "intimate-images-protection-service",
         "mental-health-review-board",
+        "passenger-transportation-board",
         "public-guardian-and-trustee"
       ]
     },
@@ -14574,10 +14574,8 @@
       "name": "Passenger Transportation Board",
       "shortName": "PTB",
       "kind": "board",
-      "priority": 2,
+      "priority": 3,
       "tracks": [
-        "A",
-        "B",
         "C"
       ],
       "parent_today": "ministry-of-attorney-general-2017",
@@ -14594,8 +14592,8 @@
       "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf",
       "description": "Independent tribunal that licenses and regulates taxis, ride-hail, limousines, shuttles and inter-city buses in British Columbia.",
       "held": {
-        "established": null,
-        "established_meaning": null,
+        "established": "2004-06-28",
+        "established_meaning": "Replaced the Motor Carrier Commission on this date; the Passenger Transportation Act, section 6, establishes a new board and section 61 dissolves the former commission",
         "first_observed": "2005",
         "names": [
           {
@@ -14656,6 +14654,17 @@
         "parents": [],
         "events": [
           {
+            "date": "2004-06-28",
+            "precision": "day",
+            "type": "established",
+            "title": "Passenger Transportation Board: Replaced the Motor Carrier Commission on this date; the Passenger Transportation Act, section 6, establishes a new board and section 61 dissolves the former commission",
+            "sources": [
+              "https://www.bcbudget.gov.bc.ca/2005_sept_update/sp/trans/RelatedInitiativesandPlanningProcesses6.htm"
+            ],
+            "locator": "Related Initiatives and Planning Processes, Deregulation and Regulatory Reform, note 2",
+            "status": "source_reported_past"
+          },
+          {
             "date": "2005",
             "precision": "year",
             "type": "name_first_observed",
@@ -14670,12 +14679,10 @@
       },
       "review_status": "documented_partial",
       "questions": [
-        "A. It is already seen in 2005. Look earlier: the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "01"
+      "batch": "02"
     },
     {
       "id": "property-assessment-appeal-board",
@@ -15051,7 +15058,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "02"
+      "batch": "01"
     },
     {
       "id": "bc-ferry-commission",

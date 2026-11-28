@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   IDENTITY_COVERAGE, buildIdentityCoverage, coverageSummary, evidenceForEntries,
-  filterIdentityCoverage, identitySubjectById, searchIdentitySubjects
+  filterIdentityCoverage, identitySubjectById, relationsOf, searchIdentitySubjects
 } from './identityCoverage.js'
 import { COLLECTING } from './collectingData.js'
 import { GALLERY_COLLECTIONS, entriesOfNode } from './collections.js'
@@ -105,4 +105,22 @@ test('the commissions category preserves sector membership, separates commission
   assert.ok(filterIdentityCoverage(members, { query: 'Housing Management Commission' }).some((s) => s.id === 'bc-housing'))
   assert.ok(!ids.has('police-complaint-commissioner'))
   assert.ok(!identitySubjectById('bc-police-commission').hasArtwork)
+})
+
+test('the carrier issuer and successor remain distinct identity subjects with functional links', () => {
+  const puc = identitySubjectById('public-utilities-commission')
+  const mcc = identitySubjectById('motor-carrier-commission')
+  assert.equal(puc.graphYear, 1972)
+  assert.equal(mcc.graphYear, 1973)
+  assert.equal(puc.hasArtwork, false)
+  assert.equal(mcc.hasArtwork, false)
+  assert.deepEqual(puc.relations.map(({ subject, type }) => [subject, type]).sort(), [
+    ['bc-energy-commission', 'transferred-operations-to'],
+    ['motor-carrier-commission', 'transferred-operations-to']
+  ].sort())
+  const incoming = relationsOf(mcc).incoming.filter((relation) => relation.subject === puc.id)
+  assert.equal(incoming.length, 1, 'the inverse is derived from the single recorded transfer')
+  assert.equal(incoming[0].type, 'transferred-operations-to')
+  assert.equal(mcc.relations.length, 0)
+  for (const relation of puc.relations) assert.ok(identitySubjectById(relation.subject))
 })

@@ -418,6 +418,8 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
   }
   const research = new Map(HISTORICAL_BODIES.map((body) => [body.id, body]))
   const currentById = new Map(CURRENT_BODIES.map((body) => [body.id, body]))
+  const subById = new Map(SUB_AGENCIES.map((entry) => [entry.id, entry]))
+  const lineageRecord = (id) => research.get(id)?.name ? research.get(id) : currentById.get(id) ?? subById.get(id) ?? { id, name: id }
   const stands = (established, ended) => {
     const from = startOf(established)
     const to = startOf(ended)
@@ -456,9 +458,9 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
   }
   const lineage = (id) => ({
     cameFrom: HISTORICAL_BODIES.filter((body) => body.became === id || (research.get(id)?.predecessors ?? []).includes(body.id)).map(({ id: from, name, established, ended, firstSeen }) => ({ id: from, name, established, ended, firstSeen: firstSeen?.[0] ?? null })),
-    became: research.get(id)?.became ? (({ id: to, name, established, ended }) => ({ id: to, name, established, ended }))(research.get(research.get(id).became) ?? { id: research.get(id).became, name: currentById.get(research.get(id).became)?.name ?? research.get(id).became }) : null,
+    became: research.get(id)?.became ? (({ id: to, name, established, ended }) => ({ id: to, name, established, ended }))(lineageRecord(research.get(id).became)) : null,
     // Where its services went, when it was not amalgamated into one body.
-    passedTo: (research.get(id)?.servicesPassedTo ?? []).map((to) => (({ id: at, name, established, ended }) => ({ id: at, name, established, ended }))(research.get(to)?.name ? research.get(to) : { id: to, name: currentById.get(to)?.name ?? to }))
+    passedTo: (research.get(id)?.servicesPassedTo ?? []).map((to) => (({ id: at, name, established, ended }) => ({ id: at, name, established, ended }))(lineageRecord(to)))
   })
   const placed = new Set()
   const place = (body, record, { uncertain = false } = {}) => {
@@ -631,7 +633,6 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
   const observedIn = (row) => row.coverage === 'observation_only' && row.observedOn && yearOf(row.observedOn) === year
   // The latest period standing on the day (see periodsOf).
   const periodOn = (rows) => periodsOf(rows).filter((row) => stands(row.from, row.until)).at(-1) ?? null
-  const subById = new Map(SUB_AGENCIES.map((entry) => [entry.id, entry]))
   const brief = (entry) => entry && ({ id: entry.id, name: entry.name, established: entry.established, ended: entry.ended ?? null })
   const SUB_AS_BODY = { tribunal: 'tribunal', board: 'agency', subsidiary: 'crown-corporation' }
   const claimOf = (label, dated, extra = {}) => dated
@@ -695,6 +696,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
 
     const successors = (entry.relations ?? []).filter((relation) => relation.type === 'replaced_by' || relation.type === 'merged_into')
     const cameFrom = [
+      ...HISTORICAL_BODIES.filter((other) => other.became === entry.id || (other.servicesPassedTo ?? []).includes(entry.id)),
       ...SUB_AGENCIES.filter((other) => (other.relations ?? []).some((relation) => relation.body === entry.id && (relation.type === 'replaced_by' || relation.type === 'merged_into'))),
       ...(entry.relations ?? []).filter((relation) => relation.type === 'formed_from').map((relation) => subById.get(relation.body))
     ].filter(Boolean).filter((other, index, list) => list.findIndex((item) => item.id === other.id) === index)

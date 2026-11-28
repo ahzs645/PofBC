@@ -174,22 +174,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 11. Passenger Transportation Board (PTB)
-
-- **id** `passenger-transportation-board` · board · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Attorney General. Official site: https://www.ptboard.bc.ca/
-- **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf
-- **What it does:** Independent tribunal that licenses and regulates taxis, ride-hail, limousines, shuttles and inter-city buses in British Columbia.
-- **Held:** no start date; first seen 2005; names on file: Passenger Transportation Board (seen 2005), Passenger Transportation Board (seen 2010), Passenger Transportation Board (seen 2015), Passenger Transportation Board (seen 2020), Passenger Transportation Board (seen 2025), Passenger Transportation Board (seen 2025)
-- **Events on file:** 2005 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "Passenger Transportation Board", "PTB"
-- **Questions:**
-  - A. It is already seen in 2005. Look earlier: the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: extend what is on file; fill the years between observations.
-
-### 12. Property Assessment Appeal Board (PAAB)
+### 11. Property Assessment Appeal Board (PAAB)
 
 - **id** `property-assessment-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www.assessmentappeal.bc.ca/
@@ -204,7 +189,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 13. Safety Standards Appeal Board (SSAB)
+### 12. Safety Standards Appeal Board (SSAB)
 
 - **id** `safety-standards-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/boards-commissions-tribunals/safety-standards-appeal-board
@@ -219,7 +204,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 14. Skilled Trades BC Appeal Board (STBCAB)
+### 13. Skilled Trades BC Appeal Board (STBCAB)
 
 - **id** `skilled-trades-bc-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www.stbcab.ca/
@@ -232,6 +217,21 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - A. It is already seen in 2006. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 4 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - C. Names and parents: extend what is on file; fill the years between observations.
+
+### 14. Surface Rights Board (SRB)
+
+- **id** `surface-rights-board` · board · **P2 — undated, but some history on file**
+- **Today:** under Ministry of Attorney General. Official site: http://www.surfacerightsboard.bc.ca/
+- **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/tribunal-sector
+- **What it does:** Resolves disputes between landowners and companies that need access to private land to explore for or produce Crown-owned subsurface resources such as oil, gas, coal, minerals and geothermal.
+- **Held:** no start date; first seen 2020; names on file: Surface Rights Board (seen 2020), Surface Rights Board (seen 2025)
+- **Events on file:** 2020 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Surface Rights Board", "SRB"
+- **Questions:**
+  - A. It is already seen in 2020. Look earlier: the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
 ## Hand back
@@ -493,31 +493,6 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       }
     },
     {
-      "id": "passenger-transportation-board",
-      "name": "Passenger Transportation Board",
-      "kind": "board",
-      "parent_today": "ministry-of-attorney-general-2017",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 01",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
       "id": "property-assessment-appeal-board",
       "name": "Property Assessment Appeal Board",
       "kind": "board",
@@ -570,6 +545,31 @@ Return **one JSON object for the batch, with one record per body**, in the shape
     {
       "id": "skilled-trades-bc-appeal-board",
       "name": "Skilled Trades BC Appeal Board",
+      "kind": "board",
+      "parent_today": "ministry-of-attorney-general-2017",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 01",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "surface-rights-board",
+      "name": "Surface Rights Board",
       "kind": "board",
       "parent_today": "ministry-of-attorney-general-2017",
       "established": null,

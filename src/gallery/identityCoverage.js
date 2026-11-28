@@ -100,7 +100,7 @@ const additionalCommissions = COMMISSION_HISTORIES.filter(({ id }) => !registere
   id: record.id, label: record.name, name: record.name, family: COMMISSION_FAMILY.id,
   kind: record.kind ?? 'agency', scope: 'core', priority: 3,
   graphNode: record.atlas === false ? null : record.id, graphYear: record.graphYear,
-  aliases: [], collectionIds: [], salaryEmployers: [], relations: [], sources: [],
+  aliases: [], collectionIds: [], salaryEmployers: [], relations: record.relations ?? [], sources: [],
   identityStatus: 'artwork-missing', note: record.history,
   nextAction: 'Locate a dated publication bearing this commission’s own artwork.'
 }))

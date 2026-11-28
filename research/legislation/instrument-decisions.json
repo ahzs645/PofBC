@@ -1,6 +1,6 @@
 {
   "schema": "instrument-decisions/1",
-  "reviewed_on": "2026-11-17",
+  "reviewed_on": "2026-11-28",
   "note": "Reviewed readings of citations the instrument catalogue's rules leave for review (research/audit/instruments-review.json). Each decision is read from the event's own title and locator, or the body's own record, as already held in the repository: no new research. `cite` must read as exactly one instrument; `relation` null keeps the instrument as a dated event citing it, without a stated relationship; an empty `instruments` list records that the citation names no instrument to catalogue. `body` overrides the event's subject where the relationship is with another body the event names.",
   "aliases": {
     "act-park-act": {
@@ -917,6 +917,22 @@
     }
   },
   "bodies": {
+    "motor-carrier-commission": {
+      "instruments": [
+        {
+          "cite": "Energy Act [SBC 1973] c. 29",
+          "relation": "established_by",
+          "provisions": ["ss. 174–175"],
+          "source": {
+            "title": "Energy Act, SBC 1973, c. 29, amendments to the Motor Carrier Act",
+            "url": "https://free.bcpublications.ca/civix/document/id/hstats/hstats/305612376"
+          },
+          "locator": "Sections 174–175, printed pp. 393–394; PDF pp. 43–44 (1-based)",
+          "note": "The amending Act replaces the Public Utilities Commission reference and establishes the Motor Carrier Commission. The body record's 1973 year comes from the Ministry's 1995–96 annual report, Appendix 10; no exact commencement day is claimed."
+        }
+      ],
+      "reason": "Sections 174–175 provide the institution's legal foundation, matching the body record and retained source URLs. The 1974 physical plate transition is a different event."
+    },
     "provincial-apprenticeship-board": {
       "instruments": [
         {
@@ -1171,6 +1187,10 @@
     }
   },
   "legalBasis": {
+    "sub-passenger-transportation-board": {
+      "instruments": [],
+      "reason": "This citation is an archived 2004 consolidation used to establish the historical transition. Its dated establishment relationship is recorded below, rather than labeling the historical source an undated current consolidation."
+    },
     "sub-bc-training-and-education-savings-program": {
       "instruments": [
         {
@@ -1201,6 +1221,32 @@
   },
   "relations_note": "Bodies related to an instrument by its own text, checked against it. B.C. Reg. 293/2001 (fetched 2026-11-13 from the source below): s. 2 amalgamates the health authorities in Schedule A column 2 and renames them as column 1; s. 4(1) continues the column 1 boards. All 44 column 2 names match a body whose record already ends on 12 December 2001 and becomes the column 1 authority; none is missing either way.",
   "relations": [
+    {
+      "body": "sub-passenger-transportation-board",
+      "cite": "Passenger Transportation Act [SBC 2004] c. 39",
+      "relation": "established_by",
+      "from": "2004-06-28",
+      "provisions": ["s. 6"],
+      "source": {
+        "title": "Passenger Transportation Act, SBC 2004, c. 39, consolidation to December 31, 2004",
+        "url": "https://www.bclaws.gov.bc.ca/civix/document/id/consol12/consol12/04039_01"
+      },
+      "locator": "Section 6; replacement date from the Ministry of Transportation's 2005 service plan update, Deregulation and Regulatory Reform, note 2",
+      "note": "Section 6 establishes a new board. The separately sourced body record dates replacement of the Motor Carrier Commission to June 28, 2004; it is not a rename or continuation of the whole former mandate."
+    },
+    {
+      "body": "motor-carrier-commission",
+      "cite": "Passenger Transportation Act [SBC 2004] c. 39",
+      "relation": "ended_by",
+      "from": "2004-06-28",
+      "provisions": ["s. 61"],
+      "source": {
+        "title": "Passenger Transportation Act, SBC 2004, c. 39, consolidation to December 31, 2004",
+        "url": "https://www.bclaws.gov.bc.ca/civix/document/id/consol12/consol12/04039_01"
+      },
+      "locator": "Section 61; replacement date from the Ministry of Transportation's 2005 service plan update, Deregulation and Regulatory Reform, note 2",
+      "note": "Section 61 dissolves and disestablishes the commission. The Ministry's service plan dates its replacement to June 28, 2004. Temporary survival of former licences under section 63 does not extend the commission's institutional life."
+    },
     {
       "body": "fraser-valley-health-region",
       "cite": "B.C. Reg. 293/2001",

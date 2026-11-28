@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  PlateView, createRng, download, exportName, exportPlate, formatPeriod, makePlate, plateforgeLink,
+  PlateView, SpecimenEvidence, createRng, download, exportName, exportPlate, formatPeriod, makePlate, plateforgeLink,
   researchDiesEnabled, samplePlate, setResearchDiesEnabled, statusBadge, useResearchDiesVersion
 } from 'plateforge'
 import { FamilyStrip } from './PlatesTimeline.jsx'
@@ -78,9 +78,9 @@ const Field = ({ field, value, onChange }) => {
  * @param {(format: object) => void} props.onOpen
  * @param {() => void} props.onClose
  */
-export const PlateViewer = ({ region, format, family, section, position, previous, next, onOpen, onClose }) => {
+export const PlateViewer = ({ region, format, family, section, position, previous, next, specimenId, onSpecimen, onOpen, onClose }) => {
   // Opens on the same sample its card shows, so the plate does not change on the way in.
-  const [parts, setParts] = useState(() => ({ ...samplePlate(region, format).parts }))
+  const [parts, setParts] = useState(() => ({ ...samplePlate(region, format).parts, ...format.specimens?.find(specimen => specimen.id === specimenId)?.parts }))
   const [status, setStatus] = useState(null)
   const stage = useRef(null)
   useResearchDiesVersion()
@@ -180,6 +180,11 @@ export const PlateViewer = ({ region, format, family, section, position, previou
             <a href={plateforgeLink(region, format)} target="_blank" rel="noreferrer">Open in PlateForge</a> for lettering,
             decals, batches and the rest of its timeline.
           </p>
+
+          <SpecimenEvidence format={format} onUse={specimen => {
+            setParts({...samplePlate(region, format).parts, ...specimen.parts})
+            onSpecimen?.(specimen)
+          }} />
 
           {section?.summary && (
             <div className="plate__era">
