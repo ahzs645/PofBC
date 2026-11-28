@@ -16,6 +16,11 @@ const libraryHistory = source('University of Victoria, history of the Public Lib
 const humanRights = source('Courthouse Libraries BC, history of human rights decisions', 'https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/human-rights-decisions-bc')
 const utilities = laws('Utilities Commission Act, 1980, including transitional provisions', '92consol16/92consol16/80060')
 const energyHistory = source('Province of B.C., history of industrial electricity policy', 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/electricity-alternative-energy/electricity/iepr/ministry_discussion_paper_iepr.pdf')
+const energyAct1973 = source('Energy Act, 1973, sections 174–175: Motor Carrier Commission established', 'https://free.bcpublications.ca/civix/document/id/hstats/hstats/305612376')
+const motorCarrierHistory = source('Ministry of Transportation and Highways, 1995–96 annual report, Appendix 10, printed p. 74', 'https://www2.gov.bc.ca/assets/gov/driving-and-transportation/reports-and-reference/reports-and-studies/planning-strategy-economy/transportation-reporting/annual-reports/1995-96_ar.pdf')
+const motorCarrierAct = laws('Motor Carrier Act, RSBC 1979, c. 286, sections 31 and 65: commission and transition', '91consol15/91consol15/79286')
+const passengerTransportAct = laws('Passenger Transportation Act, SBC 2004, c. 39, sections 6, 61 and 63', 'consol12/consol12/04039_01')
+const passengerTransportTransition = source('Ministry of Transportation, 2005 service plan update, deregulation note 2: replacement on June 28, 2004', 'https://www.bcbudget.gov.bc.ca/2005_sept_update/sp/trans/RelatedInitiativesandPlanningProcesses6.htm')
 const landHistory = source('Agricultural Land Commission, legislative chronology', 'https://www.alc.gov.bc.ca/assets/alc/assets/library/archived-publications/legislation-history/agricultural_land_commission_act_1973_to_2000.pdf')
 const capitalReport = source('Provincial Capital Commission, final annual report', 'https://www.bcbudget.gov.bc.ca/Annual_Reports/2013_2014/pdf/agency/pcc.pdf')
 
@@ -158,7 +163,20 @@ export const COMMISSION_HISTORIES = [
   },
   {
     id: 'public-utilities-commission', name: 'Public Utilities Commission', period: '1938–1973', graphYear: 1972, kind: 'independent-regulator',
-    history: 'Regulated utility rates and services under the Public Utilities Act.', outcome: 'Its energy functions passed to the BC Energy Commission in 1973, then to the BC Utilities Commission in 1980.', next: 'bc-energy-commission', sources: [energyHistory, utilities]
+    history: 'Regulated utility rates and services under the Public Utilities Act. From 1939 it also administered the Motor Carrier Act, regulating commercial road transport.',
+    outcome: 'Its work divided in 1973: energy regulation passed to the BC Energy Commission, while motor-carrier regulation passed to the separate Motor Carrier Commission. The BC Utilities Commission later took over the energy branch in 1980.',
+    relations: [
+      { subject: 'bc-energy-commission', type: 'transferred-operations-to', label: 'Energy regulation, 1973' },
+      { subject: 'motor-carrier-commission', type: 'transferred-operations-to', label: 'Motor-carrier regulation, 1973' }
+    ],
+    artifacts: [{ label: 'Motor-carrier plate specimen', to: { view: 'plates', plate: 'carrier-mc-1972', specimen: 'bc-carrier-1972-2-816' } }],
+    sources: [energyHistory, utilities, motorCarrierHistory, energyAct1973, motorCarrierAct]
+  },
+  {
+    id: 'motor-carrier-commission', name: 'Motor Carrier Commission', period: '1973–2004', graphYear: 1973, kind: 'independent-regulator',
+    history: 'Created in 1973 under amendments to the Motor Carrier Act to take over the Public Utilities Commission’s commercial road-transport regulation. Its mandate covered transport of people and goods; the Act preserved the former commission’s orders and transferred its filings.',
+    outcome: 'Passenger-transport licensing passed to the new Passenger Transportation Board on June 28, 2004. The 2004 Act established the board and dissolved the commission. Transitional licences could remain valid without continuing the former institution.',
+    sources: [energyAct1973, motorCarrierAct, motorCarrierHistory, passengerTransportAct, passengerTransportTransition]
   },
   // Added 27 November 2026 with the Public Accounts bodies (research/finance/public-accounts-23-1).
   {

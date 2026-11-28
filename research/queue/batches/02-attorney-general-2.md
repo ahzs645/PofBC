@@ -24,22 +24,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 
 ## The bodies (13)
 
-### 1. Surface Rights Board (SRB)
-
-- **id** `surface-rights-board` · board · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Attorney General. Official site: http://www.surfacerightsboard.bc.ca/
-- **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/tribunal-sector
-- **What it does:** Resolves disputes between landowners and companies that need access to private land to explore for or produce Crown-owned subsurface resources such as oil, gas, coal, minerals and geothermal.
-- **Held:** no start date; first seen 2020; names on file: Surface Rights Board (seen 2020), Surface Rights Board (seen 2025)
-- **Events on file:** 2020 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "Surface Rights Board", "SRB"
-- **Questions:**
-  - A. It is already seen in 2020. Look earlier: the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: extend what is on file; fill the years between observations.
-
-### 2. BC Prosecution Service (BCPS)
+### 1. BC Prosecution Service (BCPS)
 
 - **id** `bc-prosecution-service` · division · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/justice/criminal-justice/bc-prosecution-service
@@ -52,7 +37,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 3. Civil Resolution Tribunal (CRT)
+### 2. Civil Resolution Tribunal (CRT)
 
 - **id** `civil-resolution-tribunal` · tribunal · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://civilresolutionbc.ca/
@@ -65,7 +50,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 4. Energy Resource Appeal Tribunal (ERAT)
+### 3. Energy Resource Appeal Tribunal (ERAT)
 
 - **id** `energy-resource-appeal-tribunal` · tribunal · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bcerat.ca/
@@ -78,7 +63,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 5. Environmental Appeal Board (EAB)
+### 4. Environmental Appeal Board (EAB)
 
 - **id** `environmental-appeal-board` · board · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bceab.ca/
@@ -91,7 +76,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 6. Financial Services Tribunal (FST)
+### 5. Financial Services Tribunal (FST)
 
 - **id** `financial-services-tribunal` · tribunal · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bcfst.ca/
@@ -104,7 +89,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 7. Forest Appeals Commission (FAC)
+### 6. Forest Appeals Commission (FAC)
 
 - **id** `forest-appeals-commission` · tribunal · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bcfac.ca/
@@ -117,7 +102,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 8. Health Professions Review Board (HPRB)
+### 7. Health Professions Review Board (HPRB)
 
 - **id** `health-professions-review-board` · board · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bchprb.ca/
@@ -130,7 +115,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 9. Hospital Appeal Board (HAB)
+### 8. Hospital Appeal Board (HAB)
 
 - **id** `hospital-appeal-board` · board · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bchab.ca/
@@ -143,7 +128,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 10. Independent Investigations Office of BC (IIO)
+### 9. Independent Investigations Office of BC (IIO)
 
 - **id** `independent-investigations-office` · office · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://iiobc.ca/
@@ -156,7 +141,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 11. Intimate Images Protection Service
+### 10. Intimate Images Protection Service
 
 - **id** `intimate-images-protection-service` · program · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://takebackyourimages.gov.bc.ca/
@@ -169,7 +154,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 12. Mental Health Review Board (MHRB)
+### 11. Mental Health Review Board (MHRB)
 
 - **id** `mental-health-review-board` · board · **P3 — dated; history over time**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bcmhrb.ca/
@@ -179,6 +164,19 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Events on file:** 2005-04 established; 2020 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Mental Health Review Board", "MHRB"
+- **Questions:**
+  - C. Names and parents: extend what is on file; fill the years between observations.
+
+### 12. Passenger Transportation Board (PTB)
+
+- **id** `passenger-transportation-board` · board · **P3 — dated; history over time**
+- **Today:** under Ministry of Attorney General. Official site: https://www.ptboard.bc.ca/
+- **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf
+- **What it does:** Independent tribunal that licenses and regulates taxis, ride-hail, limousines, shuttles and inter-city buses in British Columbia.
+- **Held:** began 2004-06-28 (Replaced the Motor Carrier Commission on this date; the Passenger Transportation Act, section 6, establishes a new board and section 61 dissolves the former commission); first seen 2005; names on file: Passenger Transportation Board (seen 2005), Passenger Transportation Board (seen 2010), Passenger Transportation Board (seen 2015), Passenger Transportation Board (seen 2020), Passenger Transportation Board (seen 2025), Passenger Transportation Board (seen 2025)
+- **Events on file:** 2004-06-28 established; 2005 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Passenger Transportation Board", "PTB"
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -203,31 +201,6 @@ Return **one JSON object for the batch, with one record per body**, in the shape
 {
   "batch": "02",
   "records": [
-    {
-      "id": "surface-rights-board",
-      "name": "Surface Rights Board",
-      "kind": "board",
-      "parent_today": "ministry-of-attorney-general-2017",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 02",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
     {
       "id": "bc-prosecution-service",
       "name": "BC Prosecution Service",
@@ -481,6 +454,31 @@ Return **one JSON object for the batch, with one record per body**, in the shape
     {
       "id": "mental-health-review-board",
       "name": "Mental Health Review Board",
+      "kind": "board",
+      "parent_today": "ministry-of-attorney-general-2017",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 02",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "passenger-transportation-board",
+      "name": "Passenger Transportation Board",
       "kind": "board",
       "parent_today": "ministry-of-attorney-general-2017",
       "established": null,

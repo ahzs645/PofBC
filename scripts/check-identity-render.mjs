@@ -41,6 +41,11 @@ try {
   const renderSubject = (id) => renderToStaticMarkup(React.createElement(components.IdentitySubjectDetail, {
     subject: model.identitySubjectById(id), theme: 'light', ...callbacks
   }))
+  const puc = renderSubject('public-utilities-commission')
+  assert.match(puc, /href="\?view=plates&amp;plate=carrier-mc-1972&amp;specimen=bc-carrier-1972-2-816"/)
+  assert.match(puc, /subject=motor-carrier-commission/)
+  assert.match(puc, /subject=bc-energy-commission/)
+  assert.match(puc, /class="identity-empty"/, 'the linked plate must not fill the issuer’s logo-artwork gap')
   const vectorLead = renderSubject('camosun-college')
   assert.match(vectorLead, /Open official vector source/)
   assert.match(vectorLead, /href="https:\/\/camosun\.ca\/themes\/cam\/logo\.svg"/)

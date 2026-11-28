@@ -201,13 +201,46 @@
       "kind": "tribunal",
       "established": "1938",
       "ended": "1973",
-      "becameId": "bc-energy-commission",
+      "becameId": null,
+      "serviceSuccessorIds": [
+        "bc-energy-commission",
+        "motor-carrier-commission"
+      ],
       "predecessorIds": [],
       "responsible": [],
-      "description": "Quasi-judicial regulator of utility rates and service created by the Public Utilities Act of 1938 (an earlier 1919 commission had been short-lived); terminated in 1973, with its energy functions passing to the BC Energy Commission.",
+      "description": "The commission regulated utility rates and service and, from 1939, commercial road transport under the Motor Carrier Act. It was created by the Public Utilities Act of 1938; an earlier 1919 commission had been short-lived. Its functions divided in 1973: energy regulation passed to the BC Energy Commission and motor-carrier regulation to the Motor Carrier Commission.",
       "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-public-utilities-commission",
       "otherSources": [
-        "https://www.bcuc.com/AboutUs/WhoWeAre"
+        "https://www.bcuc.com/AboutUs/WhoWeAre",
+        "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/reports-and-reference/reports-and-studies/planning-strategy-economy/transportation-reporting/annual-reports/1995-96_ar.pdf",
+        "https://free.bcpublications.ca/civix/document/id/hstats/hstats/305612376",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/91consol15/91consol15/79286"
+      ]
+    },
+    {
+      "id": "motor-carrier-commission",
+      "name": "Motor Carrier Commission",
+      "shortName": "MCC",
+      "kind": "tribunal",
+      "established": "1973",
+      "establishedMeaning": "created under the 1973 amendments to the Motor Carrier Act; the annual report states the year, not an exact commencement day",
+      "establishedSource": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/reports-and-reference/reports-and-studies/planning-strategy-economy/transportation-reporting/annual-reports/1995-96_ar.pdf",
+      "establishedLocator": "Appendix 10, printed p. 74; PDF p. 79 (1-based)",
+      "ended": "2004-06-28",
+      "endedMeaning": "replaced by the Passenger Transportation Board and dissolved under section 61 of the Passenger Transportation Act",
+      "becameId": null,
+      "serviceSuccessorIds": [
+        "sub-passenger-transportation-board"
+      ],
+      "predecessorIds": [],
+      "responsible": [],
+      "description": "Created in 1973 to take over the Public Utilities Commission's Motor Carrier Act functions, regulating passenger and freight transport. The Energy Act, 1973, sections 174–175, established the new commission; the Motor Carrier Act's transition provisions preserved the former commission's orders and transferred filings. Passenger-transport licensing passed to the newly established Passenger Transportation Board on June 28, 2004, when the Motor Carrier Commission was dissolved. This is a transfer of functions, not a rename or a continuation of the whole earlier mandate.",
+      "source": "https://www.bcbudget.gov.bc.ca/2005_sept_update/sp/trans/RelatedInitiativesandPlanningProcesses6.htm",
+      "otherSources": [
+        "https://free.bcpublications.ca/civix/document/id/hstats/hstats/305612376",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/91consol15/91consol15/79286",
+        "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/reports-and-reference/reports-and-studies/planning-strategy-economy/transportation-reporting/annual-reports/1995-96_ar.pdf",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/consol12/consol12/04039_01"
       ]
     },
     {
@@ -503,9 +536,7 @@
       "established": "1973",
       "ended": "1980",
       "becameId": "bc-utilities-commission",
-      "predecessorIds": [
-        "public-utilities-commission"
-      ],
+      "predecessorIds": [],
       "responsible": [],
       "description": "Established under the Energy Act of 1973 to take over the energy functions of the Public Utilities Commission; replaced by the British Columbia Utilities Commission in 1980.",
       "source": "https://www.bcuc.com/AboutUs/WhoWeAre",

@@ -9634,7 +9634,16 @@
       "official_url": "https://www.ptboard.bc.ca/",
       "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf",
       "description": "Independent tribunal that licenses and regulates taxis, ride-hail, limousines, shuttles and inter-city buses in British Columbia.",
-      "established": null,
+      "established": {
+        "date": "2004-06-28",
+        "precision": "day",
+        "evidence": "service_plan",
+        "source": "https://www.bcbudget.gov.bc.ca/2005_sept_update/sp/trans/RelatedInitiativesandPlanningProcesses6.htm",
+        "source_id": "ptb-replacement-2004",
+        "locator": "Related Initiatives and Planning Processes, Deregulation and Regulatory Reform, note 2",
+        "checked": "2026-11-28",
+        "meaning": "Replaced the Motor Carrier Commission on this date; the Passenger Transportation Act, section 6, establishes a new board and section 61 dissolves the former commission"
+      },
       "ended": null,
       "first_observed": {
         "date": "2005",
@@ -9712,11 +9721,15 @@
       "relations": [],
       "research_events": [],
       "date_claims": [],
-      "legal_basis": null,
+      "legal_basis": {
+        "citation": "Passenger Transportation Act, SBC 2004, c. 39, sections 6 and 61",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/consol12/consol12/04039_01",
+        "locator": "Sections 6 (board established) and 61 (Motor Carrier Commission dissolved); consolidation current to December 31, 2004"
+      },
       "evidence_status": "documented_partial",
-      "note": "Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent.",
+      "note": "Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. The 2005/06–2007/08 Ministry of Transportation service plan update dates replacement of the Motor Carrier Commission to June 28, 2004. The 2004 Act establishes a new board and dissolves the commission; the relationship is a transfer of passenger-transport functions, not a rename. Earlier Motor Carrier Act licences could continue temporarily under section 63 without continuing the commission itself.",
       "review": {
-        "checked": "2026-10-01",
+        "checked": "2026-11-28",
         "sources_checked": [
           {
             "source": "https://www.bcbudget.gov.bc.ca/2005/est/37_Transportation.pdf",
@@ -9783,9 +9796,21 @@
             "observation_id": "OBS-0587",
             "listed": true,
             "outcome": "found_name"
+          },
+          {
+            "source": "https://www.bcbudget.gov.bc.ca/2005_sept_update/sp/trans/RelatedInitiativesandPlanningProcesses6.htm",
+            "source_id": "ptb-replacement-2004",
+            "scope": "Deregulation and Regulatory Reform, note 2",
+            "outcome": "Exact replacement date: June 28, 2004"
+          },
+          {
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/consol12/consol12/04039_01",
+            "source_id": "ptb-act-2004",
+            "scope": "Sections 6, 61 and 63",
+            "outcome": "New board established, former commission dissolved, and temporary licence transition distinguished"
           }
         ],
-        "scope": "Six Estimates checkpoints, selected name-bearing passages per ministry",
+        "scope": "Six Estimates checkpoints, selected name-bearing passages per ministry; founding and Motor Carrier Commission succession checked against the 2004 Act and 2005 service plan update",
         "by": "ChatGPT (six-checkpoint historical research, release 1.0)",
         "full_history_complete": false
       }

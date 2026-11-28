@@ -1,7 +1,7 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 1098,
+    "accepted": 1099,
     "corroborating_duplicate": 14,
     "unresolved_unmapped": 26
   },
@@ -25126,6 +25126,21 @@
         "meaning": "Named in the 2005 Estimates as \"Property Assessment Appeal Board\"; the earliest of six checkpoints read, not a founding date"
       },
       "output_id": "sub:property-assessment-appeal-board:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#passenger-transportation-board/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "2004-06-28",
+        "precision": "day",
+        "evidence": "service_plan",
+        "source": "https://www.bcbudget.gov.bc.ca/2005_sept_update/sp/trans/RelatedInitiativesandPlanningProcesses6.htm",
+        "source_id": "ptb-replacement-2004",
+        "locator": "Related Initiatives and Planning Processes, Deregulation and Regulatory Reform, note 2",
+        "checked": "2026-11-28",
+        "meaning": "Replaced the Motor Carrier Commission on this date; the Passenger Transportation Act, section 6, establishes a new board and section 61 dissolves the former commission"
+      },
+      "output_id": "sub:passenger-transportation-board:established"
     },
     {
       "origin": "history/sub-agencies-researched.json#passenger-transportation-board/first-observed",

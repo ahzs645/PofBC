@@ -19,12 +19,14 @@
 
 import { CURRENT_BODIES } from './currentData.js'
 import { EVENTS } from './events.js'
-import { HISTORICAL_BODIES } from './historyData.js'
+import { HISTORICAL_BODIES, SUB_AGENCIES } from './historyData.js'
 
 const DEPTH = 4
 const historical = new Map(HISTORICAL_BODIES.map((body) => [body.id, body]))
 const current = new Map(CURRENT_BODIES.map((body) => [body.id, body]))
-const recordOf = (id) => historical.get(id) ?? current.get(id) ?? null
+const subAgencies = new Map(SUB_AGENCIES.map((body) => [body.id, body]))
+// A function can pass from a historical body to a board held in the sub-agency register.
+const recordOf = (id) => historical.get(id) ?? current.get(id) ?? subAgencies.get(id) ?? null
 const areaMoves = EVENTS.filter((event) => event.type === 'territory_transferred' && event.date?.start)
 
 /** What the panel needs to show and reach a body. */

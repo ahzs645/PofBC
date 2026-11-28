@@ -477,6 +477,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
             <p>{commission.outcome}</p>
             {commission.later && <p>{commission.later}</p>}
             {relatedCommissionSubject && <SubjectLink id={relatedCommissionSubject.id} onOpen={onOpenSubject}>See {relatedCommissionSubject.name} →</SubjectLink>}
+            {commission.artifacts?.length > 0 && <p>{commission.artifacts.map((artifact) => <SiteLink key={artifact.to.specimen} to={artifact.to}>{artifact.label} →</SiteLink>)}</p>}
             <ul className="identity-sources">{commission.sources.map((source) => <li key={source.url}><External href={source.url}>{source.title}</External></li>)}</ul>
           </section>}
           <section aria-labelledby="identity-artwork">

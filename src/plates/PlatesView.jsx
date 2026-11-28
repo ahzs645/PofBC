@@ -13,7 +13,7 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BRITISH_COLUMBIA } from 'plateforge/bc'
-import { PlateView, regionFamilies, regionSections, samplePlate, setupPlates, statusBadge } from 'plateforge'
+import { PlateView, formatSearchText, formatsForFamily, regionFamilies, regionSections, regionSubtypes, samplePlate, setupPlates, statusBadge } from 'plateforge'
 import { writeHistory } from '../site/browserHistory.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
 import { searchFor } from '../site/navigation.jsx'
@@ -21,6 +21,7 @@ import { holdScroll } from '../site/holdScroll.js'
 import { PlateViewer } from './PlateViewer.jsx'
 import { YearTimeline } from './PlatesTimeline.jsx'
 import { inUse, lanesOf, spanOf, undash } from './timeline.js'
+import { readPlatePlace, plateUrl } from './platePlace.js'
 import './plates.css'
 import '../posters/shelfTools.css'
 import { Select } from '../site/ui/Select.jsx'
@@ -37,26 +38,13 @@ const MODES = [
 ]
 
 /** Every design of a family in its timeline's order, with the era it sits in, for stepping. */
-const orderOf = (familyId) => regionSections(REGION, { family: familyId })
+const orderOf = (familyId, subtype) => regionSections(REGION, { family: familyId, subtype })
   .flatMap((section) => section.cards.map((card) => ({ format: card.format, section })))
 
-const read = () => {
-  const params = new URLSearchParams(globalThis.location?.search ?? '')
-  const family = FAMILIES.some((f) => f.id === params.get('family')) ? params.get('family') : null
-  const plate = REGION.formats.some((f) => f.id === params.get('plate')) ? params.get('plate') : null
-  const year = Number(params.get('year'))
-  return { family, plate, year: Number.isInteger(year) && year >= SPAN[0] && year <= SPAN[1] ? year : null }
-}
-
-const urlFor = ({ family, plate, year }) => {
-  const url = new URL(globalThis.location.href)
-  url.searchParams.set('view', 'plates')
-  for (const [key, value] of Object.entries({ family, plate, year })) {
-    if (value) url.searchParams.set(key, value)
-    else url.searchParams.delete(key)
-  }
-  return url
-}
+const read = () => readPlatePlace(globalThis.location?.search ?? '', {
+  families: FAMILIES, formats: REGION.formats, span: SPAN, subtypesForFamily: family => regionSubtypes(REGION, family)
+})
+const urlFor = place => plateUrl(globalThis.location.href, place)
 
 const isPlainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
@@ -152,39 +140,44 @@ export const PlatesView = () => {
 
   const families = useMemo(() => FAMILIES
     .filter((family) => !place.family || family.id === place.family)
-    .map((family) => ({ family, sections: regionSections(REGION, { family: family.id, query: deferredQuery }) }))
+    .map((family) => ({ family, sections: regionSections(REGION, { family: family.id, query: deferredQuery, subtype: place.subtype, includeRelated: !!place.family }) }))
     .filter(({ sections }) => sections.some((section) => section.cards.length || section.gap)),
-  [place.family, deferredQuery])
+  [place.family, place.subtype, deferredQuery])
   const shown = families.reduce((n, { sections }) => n + sections.reduce((m, s) => m + s.cards.length, 0), 0)
 
   const open = place.plate ? REGION.formats.find((f) => f.id === place.plate) : null
-  const openFamily = open ? familyOf(open) : null
-  const order = useMemo(() => (openFamily ? orderOf(openFamily.id) : []), [openFamily])
+  const openFamilyId = open && place.family && formatsForFamily(REGION, place.family).includes(open) ? place.family : open ? familyOf(open)?.id : null
+  const openSubtype = open?.subtype === place.subtype ? place.subtype : null
+  const openFamily = useMemo(() => openFamilyId ? {...FAMILIES.find(f => f.id === openFamilyId), formats: formatsForFamily(REGION, openFamilyId, {subtype: openSubtype})} : null, [openFamilyId, openSubtype])
+  const order = useMemo(() => (openFamily ? orderOf(openFamily.id, openSubtype) : []), [openFamily, openSubtype])
 
   // The year timeline: a strip per family, or, with one family chosen, a lane per design.
   const chosen = FAMILIES.find((family) => family.id === place.family)
+  const subtypes = useMemo(() => regionSubtypes(REGION, place.family || undefined), [place.family])
+  const scopedFamilies = useMemo(() => FAMILIES.filter(family => !chosen || family === chosen)
+    .map(family => ({...family, formats: formatsForFamily(REGION, family.id, {subtype: place.subtype, includeRelated: !!chosen})}))
+    .filter(family => family.formats.length), [chosen, place.subtype])
   const rows = useMemo(() => (chosen
-    ? lanesOf(chosen.formats).map((formats, index) => ({ id: `lane-${index}`, label: '', formats }))
-    : FAMILIES.map((family) => ({ id: family.id, label: family.label, formats: family.formats }))), [chosen])
+    ? lanesOf(scopedFamilies[0]?.formats ?? []).map((formats, index) => ({ id: `lane-${index}`, label: '', formats }))
+    : scopedFamilies.map((family) => ({ id: family.id, label: family.label, formats: family.formats }))), [chosen, scopedFamilies])
   const using = useMemo(() => {
     if (mode !== 'year') return []
     const words = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean)
-    return FAMILIES
-      .filter((family) => !chosen || family === chosen)
+    return scopedFamilies
       .map((family) => ({
         family,
         formats: family.formats
           .filter((format) => inUse(format, place.year))
-          .filter((format) => words.every((word) => `${format.label} ${format.id} ${family.label}`.toLowerCase().includes(word)))
+          .filter((format) => words.every((word) => `${formatSearchText(format)} ${family.label}`.toLowerCase().includes(word)))
           .sort((a, b) => a.period[0] - b.period[0] || a.period[1] - b.period[1])
       }))
       .filter(({ formats }) => formats.length)
-  }, [mode, chosen, place.year, deferredQuery])
+  }, [mode, scopedFamilies, place.year, deferredQuery])
   const usingCount = using.reduce((n, { formats }) => n + formats.length, 0)
 
   // Back from a plate lands on its card.
   const close = useCallback(() => {
-    closeCard(place.plate, () => go({ ...place, plate: null }))
+    closeCard(place.plate, () => go({ ...place, plate: null, specimen: null }))
   }, [closeCard, go, place])
 
   useEffect(() => { if (!open) return; globalThis.scrollTo?.({ top: 0 }) }, [open])
@@ -193,7 +186,7 @@ export const PlatesView = () => {
     const at = order.findIndex((entry) => entry.format === open)
     return (
       <PlateViewer
-        key={open.id}
+        key={`${open.id}/${place.specimen ?? ''}`}
         region={REGION}
         format={open}
         family={openFamily}
@@ -201,7 +194,9 @@ export const PlatesView = () => {
         position={{ index: at, count: order.length }}
         previous={order[at - 1]?.format ?? null}
         next={order[at + 1]?.format ?? null}
-        onOpen={(format) => go({ ...place, plate: format.id })}
+        specimenId={place.specimen}
+        onSpecimen={(specimen) => go({ ...place, specimen: specimen.id })}
+        onOpen={(format) => go({ ...place, plate: format.id, specimen: null })}
         onClose={close}
       />
     )
@@ -221,15 +216,22 @@ export const PlatesView = () => {
         </div>
         <label className="shelf-tools__filter">
           <span>Family</span>
-          <Select keepPlace value={place.family ?? ''} onChange={(value) => go({ ...place, family: value || null, plate: null })}>
+          <Select keepPlace value={place.family ?? ''} onChange={(value) => go({ ...place, family: value || null, subtype: null, plate: null, specimen: null })}>
             <option value="">All</option>
             {FAMILIES.map((family) => <option key={family.id} value={family.id}>{family.label}</option>)}
           </Select>
         </label>
+        {subtypes.length > 0 && <label className="shelf-tools__filter">
+          <span>Subtype</span>
+          <Select keepPlace value={place.subtype ?? ''} onChange={value => go({...place, subtype: value || null, plate: null, specimen: null})}>
+            <option value="">All</option>
+            {subtypes.map(subtype => <option key={subtype.id} value={subtype.id}>{subtype.label}</option>)}
+          </Select>
+        </label>}
         <input type="search" className="shelf-tools__search" aria-label="Search the plates" value={query} placeholder="1953, flag, totem, Expo…" onChange={(event) => setQuery(event.target.value)} />
         <p className="shelf-tools__count" role="status">
-          {place.family || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates
-          {(place.family || query) && <> · <button type="button" className="shelf-tools__clear" onClick={() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, plate: null }) }}>Clear filters</button></>}
+          {mode === 'year' || place.family || place.subtype || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates
+          {(place.family || place.subtype || query) && <> · <button type="button" className="shelf-tools__clear" onClick={() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, subtype: null, plate: null, specimen: null }) }}>Clear filters</button></>}
         </p>
       </div>
 
@@ -245,7 +247,7 @@ export const PlatesView = () => {
               onPlay={play}
               // Following a family turns its strip into a lane per design, a taller timeline: it stays
               // where it is on screen (holdScroll.js).
-              onRow={chosen ? undefined : (id) => { holdScroll(timeline.current); go({ ...place, family: id }) }}
+              onRow={chosen ? undefined : (id) => { holdScroll(timeline.current); go({ ...place, family: id, subtype: null }) }}
               note={chosen
                 ? `${chosen.label}: each bar is one design, across the years it was issued or valid; those in use in ${place.year} are highlighted.`
                 : `Each bar is a design, across the years it was issued or valid; those in use in ${place.year} are highlighted. Choose a family to see its designs one by one.`}
@@ -273,8 +275,8 @@ export const PlatesView = () => {
                       key={format.id}
                       format={format}
                       meta={periodText(format.period)}
-                      href={searchFor({ view: 'plates', family: place.family, year: place.year, plate: format.id })}
-                      onOpen={() => { setPlaying(false); go({ ...place, plate: format.id }, format.id) }}
+                      href={searchFor({ view: 'plates', family: place.family, subtype: place.subtype, year: place.year, plate: format.id })}
+                      onOpen={() => { setPlaying(false); go({ ...place, plate: format.id, specimen: null }, format.id) }}
                       cardRef={(element) => { cards.current[format.id] = element }}
                     />
                   ))}
@@ -292,15 +294,15 @@ export const PlatesView = () => {
           <header className="plates__family-head">
             <h3 id={`plates-${family.id}`}>
               <a
-                href={searchFor({ view: 'plates', family: family.id })}
+                href={searchFor({ view: 'plates', family: family.id, subtype: place.subtype })}
                 // Narrows the plates to this family: the ones above it go, and its heading stays under
                 // the finger as far as the page allows (holdScroll.js).
-                onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); holdScroll(event.currentTarget); go({ ...place, family: family.id, plate: null }) } }}
+                onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); holdScroll(event.currentTarget); go({ ...place, family: family.id, plate: null, specimen: null }) } }}
               >
                 {family.label}
               </a>
             </h3>
-            <span className="plates__count">{family.formats.length}</span>
+            <span className="plates__count">{sections.reduce((count, section) => count + section.cards.length, 0)}</span>
             {family.summary && <p>{undash(family.summary)}</p>}
           </header>
           {sections.map((section) => (
@@ -324,8 +326,8 @@ export const PlatesView = () => {
                       key={format.id}
                       format={format}
                       meta={meta}
-                      href={searchFor({ view: 'plates', family: place.family, plate: format.id })}
-                      onOpen={() => go({ ...place, plate: format.id }, format.id)}
+                      href={searchFor({ view: 'plates', family: place.family, subtype: place.subtype, plate: format.id })}
+                      onOpen={() => go({ ...place, plate: format.id, specimen: null }, format.id)}
                       cardRef={(element) => { cards.current[format.id] = element }}
                     />
                   ))}
