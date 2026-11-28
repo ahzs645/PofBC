@@ -216,6 +216,10 @@ Other BCDC items that are not separate companies:
 3. **The four power corporations are modelled wrongly.** `sub-arrow-lakes-power-corporation`, `sub-brilliant-power-corporation`, `sub-brilliant-expansion-power-corporation` and `sub-waneta-expansion-power-corporation` appear as plain subsidiaries of `columbia-power`. They are **50/50 joint ventures** of Columbia Power and CBT, which holds its half through wholly-owned CBT subsidiaries (CPC 2024/25 FS note 4; CBT 2024/25 FS note 2).
 4. **`bc-ferry-corporation.becameId = "bc-ferry-services-inc"` points at a missing node.** No node has that id.
    *Checked 2026-11-14: not an error. `bc-ferry-services-inc` is a body in `research/history/bodies.json` (established 2003-04-02) and is in `historyData.js`.*
+   *Corrected 2026-11-28: the record was in `bodies.json`, but the build left it out (`OMIT` in
+   `scripts/build-government-history.mjs`), so it was not in `historyData.js` and BC Ferries vanished
+   from the diagram after 2 April 2003. It is now drawn outside government, with its control and
+   contracts in `links-2026-11-28.json`.*
 5. **Several companies are named only in the bodies.json gaps note** (`research/history/bodies.json` `gaps[9]`) and have no node: BC Rail Ltd., Vancouver Wharves, Western Canada Lottery Foundation, BC Housing Corporation and Dunhill Development Corporation.
 
 ## Ten most important missing companies

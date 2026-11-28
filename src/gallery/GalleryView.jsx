@@ -55,7 +55,9 @@ import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { movedGalleryPlace } from './movedGalleryPlaces.js'
 import { galleryPlaceUrl } from './galleryPlace.js'
 import { writeHistory } from '../site/browserHistory.js'
-import { AllLogos, CurrentOrganizations, GalleryModeSwitch, GalleryTimeline, TimelineScrubber } from './GalleryModes.jsx'
+import {
+  AllLogos, CurrentOrganizations, FormerOrganizations, GalleryModeSwitch, GallerySources, GalleryTimeline, LogoChanges, TimelineScrubber
+} from './GalleryModes.jsx'
 import { PRESENT_YEAR, isGalleryMode } from './galleryModes.js'
 import { MARK_ROLE_LABELS } from './markRoles.js'
 
@@ -1321,9 +1323,15 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             ? <AllLogos sections={sections} theme={theme} onOpenMark={openFound} />
             : mode === 'current'
               ? <CurrentOrganizations sections={sections} theme={theme} onChooseCollection={choose} />
-              : mode === 'timeline'
-                ? <GalleryTimeline sections={sections} year={year} theme={theme} onOpenMark={openFound} />
-                : (
+              : mode === 'former'
+                ? <FormerOrganizations sections={sections} theme={theme} onChooseCollection={choose} />
+                : mode === 'timeline'
+                  ? <GalleryTimeline sections={sections} year={year} theme={theme} onOpenMark={openFound} />
+                  : mode === 'changes'
+                    ? <LogoChanges sections={sections} theme={theme} onOpenMark={openFound} />
+                    : mode === 'sources'
+                      ? <GallerySources sections={sections} theme={theme} onOpenMark={openFound} />
+                      : (
             <>
               {!organizationType && <IdentityCoverageOverview onOpenRegister={openRegister} />}
               {sections.map((section) => (

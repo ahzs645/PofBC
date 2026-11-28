@@ -1,0 +1,86 @@
+{
+  "title": "Wilderness Survival",
+  "kind": "Handbook",
+  "binding": "paperback",
+  "when": "c. 1976",
+  "year": 1976,
+  "dateNote": "Edition not confirmed. A September 1976 newsletter reports the first printing of 50,000 distributed and a second ordered; that dates the handbook’s circulation, not this copy.",
+  "pageCount": 152,
+  "issuers": [
+    {
+      "name": "British Columbia Forest Service, Department of Forestry",
+      "relationship": "published-by",
+      "evidence": "Named as joint publisher in the September 1976 newsletter; the Forest Service emblem and “Government of British Columbia / Forest Service” are on the back cover",
+      "node": "department-of-forests-1975"
+    },
+    {
+      "name": "Outdoor Recreation Branch, Department of Recreation and Travel Industry",
+      "relationship": "published-by",
+      "evidence": "Named as joint publisher in the September 1976 newsletter; not printed on the covers held here",
+      "node": "department-of-recreation-and-travel-industry-1976"
+    }
+  ],
+  "distribution": "Free from any office of the British Columbia Forest Service or the Outdoor Recreation Branch. 50,000 copies in the first printing, with a second 50,000 ordered by September 1976.",
+  "blurb": "A 152-page pocket handbook for campers, hikers, skiers and hunters. Its pale card cover sets the title over a black field, with a small orange figure in the lower corner.",
+  "stock": "#E2D7BC",
+  "pages": "#EFE7D3",
+  "size": {
+    "width": 576,
+    "height": 1000,
+    "thickness": 46,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "Proportions from the reconstruction; the spine thickness was estimated from a photograph. Physical size not measured."
+  },
+  "surfaces": {
+    "front": {
+      "file": "front.svg",
+      "evidence": "reconstruction",
+      "note": "Redrawn from a photograph of the front cover. The orange figure was redrawn in a second revision."
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "orientation": "horizontal",
+      "note": "Drawn horizontally; it reads top to bottom on the book, as on the flattened cover."
+    },
+    "back": {
+      "file": "back.svg",
+      "evidence": "reconstruction",
+      "note": "Redrawn from a photograph of the back cover, with the Forest Service emblem and fire-report line."
+    }
+  },
+  "wrap": {
+    "file": "wrap.svg",
+    "evidence": "reconstruction",
+    "note": "Back, spine and front laid out flat, without bleed."
+  },
+  "notes": [
+    "All three covers are vector reconstructions with outlined lettering, not official masters. Colours and small details are approximate.",
+    "The title and spine lettering are closest to Palatino Bold among the typefaces tested, which is not confirmed. The back headline resembles ITC Avant Garde Gothic Bold.",
+    "The back cover’s “Dial ‘O’ ask for Zenith 5555” is kept as historical artwork. It is not a current emergency number.",
+    "The page edges and the inside of the covers are generated in the paper colour; they were not photographed."
+  ],
+  "sources": [
+    {
+      "label": "The Federation of British Columbia Naturalists newsletter, vol. 14 no. 3, September 1976, p. 4, “The Book Shelf”",
+      "href": "https://bcnature.org/wp-content/uploads/2021/01/Newsletter-Vol-14-Num-3-Sept-1976001.pdf"
+    }
+  ],
+  "related": [
+    {
+      "label": "Forest Service logos",
+      "to": {
+        "view": "internal",
+        "internal": "forests"
+      }
+    },
+    {
+      "label": "B.C. Campers’ Code poster",
+      "to": {
+        "view": "posters",
+        "poster": "bc-campers-code"
+      }
+    }
+  ]
+}

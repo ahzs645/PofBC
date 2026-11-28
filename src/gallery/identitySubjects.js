@@ -1484,7 +1484,7 @@ const CURATED_SUBJECTS = [
         "url": "https://www.ecomm911.ca/about-e-comm/updates/"
       }
     ],
-    "nextAction": "Collect source-native corporate artwork and dated historical variants.",
+    "nextAction": "The 2001/02, 2002/03 and 2008 annual-report designs are held as vectors. Still open: E-Comm's 1999 launch mark (the Library's run starts with 2001/02) and the e-communiqué newsletters from 2001.",
     "note": "Emergency communications governance is distinct from provincial Crown status and from individual police agencies.",
     "relations": []
   },
@@ -2936,6 +2936,31 @@ const CURATED_SUBJECTS = [
     ],
     "nextAction": "Inspect official artwork and dated reports; distinguish office identity, heraldry and shared provincial signatures.",
     "note": "The office is eligible for identity collection without being treated as a Crown corporation.",
+    "relations": []
+  },
+  {
+    "id": "auditor-general-for-local-government",
+    "label": "Auditor General for Local Government",
+    "name": "Auditor General for Local Government",
+    "kind": "independent-officer",
+    "family": "independent-offices",
+    "graphNode": null,
+    "aliases": [
+      "AGLG",
+      "Office of the Auditor General for Local Government"
+    ],
+    "collectionIds": [],
+    "salaryEmployers": [],
+    "priority": 2,
+    "scope": "core",
+    "sources": [
+      {
+        "title": "Legislative Library, Capital Regional District performance audit (December 2018)",
+        "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/223537"
+      }
+    ],
+    "nextAction": "Check the office's first reports (2013–2014) for an earlier signature, and add a government-graph node under the municipal-affairs ministry.",
+    "note": "Distinct from the provincial Auditor General: it audited local governments under its own act from 2012 until the act left the ministerial listing on 7 December 2022.",
     "relations": []
   },
   {

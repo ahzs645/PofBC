@@ -28,6 +28,9 @@ These come from the atlas research package (`package/MODEL_NOTES.md`) and are ch
 5. **Stated, not inferred.** Record that a body was part of, or answered to, a ministry only where a
    source says so for that period. Funding, board appointments or a report tabled by a minister are
    other relations (`funded_by`, `appointed_by`, `reports_tabled_by`) and are not drawn as lines.
+   Since 28 November 2026 these, with control, shareholdings, regulation and contracts between
+   bodies, go in `history/links-*.json` (below): drawn on lines of their own (WANTED.md G1), never
+   as accountability.
 6. **A period is not an observation.** If a source shows a name or parent on one date only, record
    it with `"coverage": "observation_only"` and `observed_on`; the atlas uses it for that year alone.
 7. **An end is exclusive.** `ended` is the day the successor began: the body stood until then, not
@@ -45,6 +48,7 @@ These come from the atlas research package (`package/MODEL_NOTES.md`) and are ch
 | `history/sub-divisions.json`, `sub-tribunals.json`, `sub-subsidiaries.json` | Today's sub-agencies as collected: `{id, name, shortName, parent, kind, established, description, url, source}` | `build:government-history` |
 | `history/sub-agencies-researched.json` | Reviewed sub-agency history (schema `sub-agencies-research/1`): dated claims, names and parents over time, succession, and bodies that are gone | `build:government-history`, `build:government-events` |
 | `history/sub-agencies-sources.json` | The catalogue of sources the review cites, by `source_id` | `build:government-events` |
+| `history/links-*.json` | Relationships between bodies that are not accountability (schema `body-links/1`): `{id, type, from, to, start, end, lastSeen \| observed, terms, note, evidence: [{kind, title, url, locator, quote, observedOn}]}` | `build:government-history` |
 | `atlas/events-*.json` | Typed, dated events: `{id, subject_id, event_type, title, date: {start, end, precision}, temporal_status, evidence: {source_url, locator}}` | `build:government-events` |
 | `atlas/responsibility-rail-wcb.json` | Typed relations for BC Rail and the WCB: `{subject_id, relation, office, holder, from, to, source_url, locator}` | `build:government-history` |
 | `atlas/lieutenant-governors.json` | The Legislative Library's list: commission, effective date and swearing-in kept apart | `build:government-atlas` |
@@ -216,3 +220,45 @@ and T.S. Holdings' subsidiaries and Peace Power Constructors to the sub-agency `
 rosters as printed. Minority investments are census rows, not bodies; their events wait in the
 review's `held-events.json`. A body's name row may carry `changedAfter` where a rename's day is unknown:
 `from` is then the latest day it had happened, and the panel says the window.
+
+## Relationships between bodies (28 November 2026)
+
+A body can be controlled, regulated or bound by contract without answering to anyone for it. BC
+Ferries since 2003 is the example: the B.C. Ferry Authority holds its one voting share, the Province
+holds its non-voting preferred shares (which become voting control if the Authority ever sells), the
+Province contracts for its routes, and the Ferries Commissioner regulates its fares. None of that is a
+ministry answering for it, so none of it belongs in `responsible` or `parents`.
+
+Each such relationship is a link in `history/links-<topic>.json`, with a `type` from
+`src/government/bodyLinks.js`:
+
+| Type | Drawn as | Example |
+|---|---|---|
+| `holds_voting_control` | Voting control | B.C. Ferry Authority → BC Ferries |
+| `holds_non_voting_shares` | Non-voting shares | the Province → BC Ferries |
+| `regulates` | Regulates | BCUC → BCTC; the Commissioner → BC Ferries |
+| `contracts_with`, `leases_property_to`, `buys_service_from` | Contract or service | the Province → BC Ferries; Powerex → BCTC |
+| `operates_assets_of` | Operates assets of | BCTC → BC Hydro |
+| `appoints_directors`, `nominates_directors` | Board appointed by | the Province → the Authority's board |
+| `funds_expenses` | Funded by | BC Ferries → the Authority |
+| `separate_from` | listed only | BCTC and BC Hydro, 2003–2010 |
+
+- **Parties** are atlas ids (a body, or a sub-agency's `sub-` id), `"province"` for the Crown in right
+  of British Columbia (drawn at the Lieutenant Governor, listed as "the Province"), or `{"name": …}` for
+  a party the atlas does not draw (the coastal appointment areas).
+- **Dates** follow the rules above. A period has `start` and an exclusive `end`; with no source for
+  the end, give `lastSeen` and it is drawn only that far. A link known only from sightings has
+  `observed` dates and stands in those years alone (the Province's preferred shares, seen in the
+  2024/25 and 2025/26 statements, are not drawn back to 2003 until their issue is traced).
+- **Evidence** is a list, each with `kind` (statute, regulation, agreement, financial_statement,
+  service_plan, report, web_page, proposal), `title`, `url`, `locator` and, where it helps, `quote`
+  and `observedOn`. A `proposal` (the January 2003 ferry deck) shows intent and where the enacted
+  arrangement differs; it can never carry a link on its own, and the build rejects one that tries.
+- The build reports any link it leaves out and why. A drawn link appears as a line only for the body
+  selected, and both ends must be on the diagram that year; the panel's **Control and relationships**
+  card lists every link a body is party to, with its terms and sources, including the ones that hold
+  in other years. `src/government/bodyLinks.test.js` checks the file and the ferry and BCTC cases.
+
+Bodies outside government that the Province holds a stake in or a lever on take `kind:
+"independent"` and are drawn in their own lane, **Outside government**, never under a ministry.
+

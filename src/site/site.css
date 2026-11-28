@@ -1912,20 +1912,20 @@ a.gallery__back, a.gallery__crumb { text-decoration: none; }
 
 /* A tile is borderless because an era's card frames it. On a shelf of its own (search results)
    nothing does, so it becomes a card itself, matching the collection cards beside it. */
-.gallery__shelf > .gallery__tiles { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.gallery__shelf > .gallery__tiles > .gallery__pick--tile {
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles > .gallery__pick--tile {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   align-content: start;
   padding: 16px;
   background: var(--surface);
 }
-.gallery__shelf > .gallery__tiles > .gallery__pick--tile:hover,
-.gallery__shelf > .gallery__tiles > .gallery__pick--tile:focus-visible { background: var(--hover); }
-.gallery__shelf > .gallery__tiles > .gallery__pick--tile .gallery__art { min-height: 150px; border-radius: var(--radius-sm); }
-.gallery__shelf > .gallery__tiles > .gallery__pick--tile .gallery__label { margin: 14px 0 0; padding: 0; font-size: 18px; font-weight: 600; }
-.gallery__shelf > .gallery__tiles > .gallery__pick--tile .gallery__note { padding: 0; }
-.gallery__shelf > .gallery__tiles > .gallery__pick--tile .gallery__chips { margin: 10px 0 0; }
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles > .gallery__pick--tile:hover,
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles > .gallery__pick--tile:focus-visible { background: var(--hover); }
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles > .gallery__pick--tile .gallery__art { min-height: 150px; border-radius: var(--radius-sm); }
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles > .gallery__pick--tile .gallery__label { margin: 14px 0 0; padding: 0; font-size: 18px; font-weight: 600; }
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles > .gallery__pick--tile .gallery__note { padding: 0; }
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles > .gallery__pick--tile .gallery__chips { margin: 10px 0 0; }
 
 /* A card gives the gist; the full account is on the mark's or collection's own page. */
 .gallery__pick--tile .gallery__note,
@@ -2703,6 +2703,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__mode-head .gallery__category-title { margin: 0; }
 .gallery__mode-intro { margin-top: 14px; }
 .gallery__sort { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
+.gallery__sort > span { white-space: nowrap; }
 .gallery__sort select {
   min-height: 34px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--surface); color: var(--ink); font: inherit; font-size: 13px;
@@ -2712,7 +2713,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__owner { display: block; font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--ink-muted); margin-bottom: 2px; }
 .gallery__status { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-faint); }
 .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-.gallery__shelf > .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .gallery__more { display: flex; justify-content: center; padding: 20px 0 8px; }
 .gallery__more-count { color: var(--ink-muted); font-weight: 400; }
 .gallery__unconfirmed { margin-top: 20px; }
@@ -2748,4 +2749,17 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 }
 .gallery__year-card[data-carried] .gallery__art { opacity: .55; }
 .gallery__year-card[data-carried] .gallery__note { font-style: italic; }
+/* The modes keep the first page's categories (or their own groups): each card stands under a heading. */
+.gallery__mode-shelf { margin-top: 14px; }
+.gallery__mode-shelf > .gallery__tiles,
+.gallery__mode-shelf > .gallery__collections { margin-top: 12px; }
+.gallery__mode-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+/* A logo change: the old mark, an arrow, the new one. */
+:is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--changes { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.gallery__change-art { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.gallery__tiles .gallery__change-card .gallery__change-art .gallery__art { min-height: 120px; }
+.gallery__change-arrow { display: grid; place-items: center; color: var(--ink-faint); }
+.gallery__tiles .gallery__change-card .gallery__change-art .gallery__art:first-child { opacity: .7; }
+.gallery__change-card[data-alongside] .gallery__note { font-style: italic; }
 

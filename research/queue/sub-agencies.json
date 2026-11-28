@@ -16,10 +16,10 @@
     "3": "P3 — dated; history over time"
   },
   "counts": {
-    "total": 238,
-    "p1": 12,
-    "p2": 174,
-    "p3": 52
+    "total": 240,
+    "p1": 13,
+    "p2": 173,
+    "p3": 54
   },
   "batches": [
     {
@@ -31,7 +31,6 @@
       ],
       "items": [
         "bc-sheriff-services",
-        "bc-ferry-commission",
         "bc-review-board",
         "building-code-appeal-board",
         "community-care-and-assisted-living-appeal-board",
@@ -43,7 +42,8 @@
         "property-assessment-appeal-board",
         "safety-standards-appeal-board",
         "skilled-trades-bc-appeal-board",
-        "surface-rights-board"
+        "surface-rights-board",
+        "bc-prosecution-service"
       ]
     },
     {
@@ -54,7 +54,7 @@
         "ministry-of-attorney-general-2017"
       ],
       "items": [
-        "bc-prosecution-service",
+        "bc-ferry-commission",
         "civil-resolution-tribunal",
         "energy-resource-appeal-tribunal",
         "environmental-appeal-board",
@@ -463,15 +463,14 @@
     },
     {
       "number": "22",
-      "title": "British Columbia Hydro and Power Authority and 5 more",
+      "title": "British Columbia Hydro and Power Authority and 4 more",
       "file": "batches/22-british-columbia-hydro-and-power-authority-and-more.md",
       "parents": [
         "bc-hydro",
         "bclc",
         "bc-pavilion-corporation",
         "liquor-distribution-branch",
-        "royal-bc-museum",
-        "bc-railway-company"
+        "royal-bc-museum"
       ],
       "items": [
         "bchpa-captive-insurance",
@@ -486,20 +485,24 @@
         "bc-cannabis-stores",
         "bcliquor",
         "bc-archives",
-        "imax-victoria",
-        "bcr-properties"
+        "imax-victoria"
       ]
     },
     {
       "number": "23",
-      "title": "InBC Investment Corp. and 2 more",
-      "file": "batches/23-inbc-investment-corp-and-more.md",
+      "title": "British Columbia Ferry Services Inc. and 4 more",
+      "file": "batches/23-british-columbia-ferry-services-inc-and-more.md",
       "parents": [
+        "bc-ferry-services-inc",
+        "bc-railway-company",
         "inbc",
         "bc-investment-management-corporation",
         "columbia-basin-trust"
       ],
       "items": [
+        "pacific-marine-leasing",
+        "pacific-marine-holdings",
+        "bcr-properties",
         "bc-renaissance-capital-fund",
         "quadreal-property-group",
         "columbia-basin-broadband-corporation"
@@ -1085,7 +1088,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "02"
+      "batch": "01"
     },
     {
       "id": "court-services-branch",
@@ -15064,10 +15067,8 @@
       "id": "bc-ferry-commission",
       "name": "British Columbia Ferry Commission",
       "kind": "agency",
-      "priority": 2,
+      "priority": 3,
       "tracks": [
-        "A",
-        "B",
         "C"
       ],
       "parent_today": "ministry-of-attorney-general-2017",
@@ -15084,8 +15085,8 @@
       "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf",
       "description": "Independent regulator under the Coastal Ferry Act that sets the price cap on fares for BC's coastal ferry operators and approves major capital expenditures.",
       "held": {
-        "established": null,
-        "established_meaning": null,
+        "established": "2003-04-01",
+        "established_meaning": "the office of the British Columbia Ferries Commissioner, which the Coastal Ferry Act required the Lieutenant Governor in Council to appoint, from the Act's coming into force; the first appointment is not yet traced",
         "first_observed": "2010",
         "names": [
           {
@@ -15128,6 +15129,17 @@
         "parents": [],
         "events": [
           {
+            "date": "2003-04-01",
+            "precision": "day",
+            "type": "established",
+            "title": "British Columbia Ferry Commission: the office of the British Columbia Ferries Commissioner, which the Coastal Ferry Act required the Lieutenant Governor in Council to appoint, from the Act's coming into force; the first appointment is not yet traced",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163"
+            ],
+            "locator": "Coastal Ferry Act, S.B.C. 2003, c. 14, s. 35(1) (PDF p. 23) and s. 89 (PDF p. 49)",
+            "status": "source_reported_past"
+          },
+          {
             "date": "2010",
             "precision": "year",
             "type": "name_first_observed",
@@ -15142,12 +15154,10 @@
       },
       "review_status": "documented_partial",
       "questions": [
-        "A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "01"
+      "batch": "02"
     },
     {
       "id": "independent-gambling-control-office",
@@ -18279,7 +18289,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "pattullo-bridge-replacement",
@@ -18856,6 +18866,82 @@
         ]
       },
       "review_status": "documented_partial",
+      "questions": [
+        "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
+      ],
+      "generic_questions": false,
+      "batch": "23"
+    },
+    {
+      "id": "pacific-marine-leasing",
+      "name": "Pacific Marine Leasing Inc.",
+      "kind": "subsidiary",
+      "priority": 1,
+      "tracks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "parent_today": "bc-ferry-services-inc",
+      "parent_today_name": "British Columbia Ferry Services Inc.",
+      "parent_likely_by_year": {
+        "2002": null,
+        "2005": null,
+        "2010": null,
+        "2015": null,
+        "2020": null,
+        "2025": null
+      },
+      "official_url": "https://www.bcferries.com/",
+      "source_today": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+      "description": "Wholly owned subsidiary of British Columbia Ferry Services Inc. that leases capital assets to the BC Ferries group (consolidated financial statements, years ended 31 March 2026 and 2025, note 1 (a) and (c), PDF pp. 10–11).",
+      "held": {
+        "established": null,
+        "established_meaning": null,
+        "first_observed": null,
+        "names": [],
+        "parents": [],
+        "events": []
+      },
+      "review_status": "not_researched",
+      "questions": [
+        "A. First sighting: is it listed in the Estimates or service plan at each checkpoint year (table above)? Record every checkpoint you look at, with its outcome, the pages read, and the name and ministry as printed.",
+        "B. Start: the Act, order in council, news release or annual report that created it, with the date at the precision the source gives. A first sighting is not a start.",
+        "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
+      ],
+      "generic_questions": true,
+      "batch": "23"
+    },
+    {
+      "id": "pacific-marine-holdings",
+      "name": "Pacific Marine Holdings Inc.",
+      "kind": "subsidiary",
+      "priority": 3,
+      "tracks": [
+        "C"
+      ],
+      "parent_today": "bc-ferry-services-inc",
+      "parent_today_name": "British Columbia Ferry Services Inc.",
+      "parent_likely_by_year": {
+        "2002": null,
+        "2005": null,
+        "2010": null,
+        "2015": null,
+        "2020": null,
+        "2025": null
+      },
+      "official_url": "https://www.bcferries.com/",
+      "source_today": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+      "description": "Wholly owned subsidiary of British Columbia Ferry Services Inc., incorporated in September 2025; it had no business activities, assets or operations in the year ended 31 March 2026 (consolidated financial statements, note 1 (a) and (c), PDF pp. 10–11).",
+      "held": {
+        "established": "2025-09",
+        "established_meaning": null,
+        "first_observed": null,
+        "names": [],
+        "parents": [],
+        "events": []
+      },
+      "review_status": "not_researched",
       "questions": [
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],

@@ -1,9 +1,9 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 2576,
+    "accepted": 2595,
     "unresolved_unmapped": 168,
-    "intentionally_excluded": 4,
+    "intentionally_excluded": 3,
     "conflicting": 1
   },
   "rows": [
@@ -22577,26 +22577,29 @@
     },
     {
       "origin": "bodies.json#bc-ferry-services-inc",
-      "disposition": "intentionally_excluded",
+      "disposition": "accepted",
       "input": {
         "id": "bc-ferry-services-inc",
         "name": "British Columbia Ferry Services Inc.",
         "shortName": "BC Ferries",
-        "kind": "agency",
+        "kind": "independent",
         "established": "2003-04-02",
+        "establishedMeaning": "converted from the British Columbia Ferry Corporation into a company under the Company Act and renamed, ceasing to be an agent of the government (Coastal Ferry Act, s. 19)",
+        "establishedSource": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+        "establishedLocator": "Consolidated financial statements, years ended 31 March 2026 and 2025, company overview (PDF p. 10): \"was incorporated under the Company Act (British Columbia) by way of conversion on April 2, 2003\"",
         "ended": null,
         "becameId": null,
         "predecessorIds": [
           "bc-ferry-corporation"
         ],
         "responsible": [],
-        "description": "Former Crown corporation converted in 2003 under the Coastal Ferry Act into an independently managed, publicly owned company whose single voting share is held by the provincial B.C. Ferry Authority (not a Crown corporation).",
-        "source": "https://en.wikipedia.org/wiki/BC_Ferries",
+        "description": "The coastal ferry operator since 2 April 2003: a company under the Business Corporations Act, not an agent of the government. The B.C. Ferry Authority holds its single voting share; the Province holds its non-voting preferred shares, contracts for its routes under the Coastal Ferry Services Contract, and appoints the Commissioner who regulates its fares and service levels.",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
         "otherSources": [
-          "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/bc-ferries-corporate-history"
+          "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/bc-ferries-corporate-history",
+          "https://en.wikipedia.org/wiki/BC_Ferries"
         ]
-      },
-      "reason": "Outside provincial diagram scope; original succession target retained"
+      }
     },
     {
       "origin": "bodies.json#capital-improvement-district-commission",
@@ -24539,6 +24542,30 @@
           "source": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-1997.pdf",
           "locator": "Financial and Economic Review, 1997"
         }
+      }
+    },
+    {
+      "origin": "bodies.json#bc-ferry-authority-2003",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-ferry-authority-2003",
+        "name": "B.C. Ferry Authority",
+        "shortName": "BC Ferry Authority",
+        "kind": "independent",
+        "established": "2003-04-01",
+        "establishedMeaning": "established by the Coastal Ferry Act on its coming into force (ss. 2(1) and 89)",
+        "establishedLocator": "S.B.C. 2003, c. 14, s. 2(1) (PDF p. 5): \"A corporation known as the B.C. Ferry Authority is established.\"; s. 89 (PDF p. 49): \"This Act comes into force on April 1, 2003.\"",
+        "establishedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+        "ended": null,
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "A corporation without share capital, established by the Coastal Ferry Act to hold, administer and sell the voting share of BC Ferries. As sole voting shareholder it elects BC Ferries' board and oversees its strategic direction in the public interest. Its nine directors come from the nominees of four coastal appointment areas and the union, and from the Province's appointees: two until 22 May 2019, four since. BC Ferries pays its expenses.",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+        "otherSources": [
+          "https://www.bcferryauthority.com/about-us/",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_01"
+        ]
       }
     },
     {
@@ -43705,6 +43732,36 @@
       "reason": "Collection retained; conflicts below are field-specific"
     },
     {
+      "origin": "sub-subsidiaries.json#pacific-marine-leasing",
+      "disposition": "accepted",
+      "input": {
+        "id": "pacific-marine-leasing",
+        "name": "Pacific Marine Leasing Inc.",
+        "parent": "bc-ferry-services-inc",
+        "kind": "subsidiary",
+        "established": null,
+        "description": "Wholly owned subsidiary of British Columbia Ferry Services Inc. that leases capital assets to the BC Ferries group (consolidated financial statements, years ended 31 March 2026 and 2025, note 1 (a) and (c), PDF pp. 10–11).",
+        "url": "https://www.bcferries.com/",
+        "source": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf"
+      },
+      "reason": "Collection retained; conflicts below are field-specific"
+    },
+    {
+      "origin": "sub-subsidiaries.json#pacific-marine-holdings",
+      "disposition": "accepted",
+      "input": {
+        "id": "pacific-marine-holdings",
+        "name": "Pacific Marine Holdings Inc.",
+        "parent": "bc-ferry-services-inc",
+        "kind": "subsidiary",
+        "established": "2025-09",
+        "description": "Wholly owned subsidiary of British Columbia Ferry Services Inc., incorporated in September 2025; it had no business activities, assets or operations in the year ended 31 March 2026 (consolidated financial statements, note 1 (a) and (c), PDF pp. 10–11).",
+        "url": "https://www.bcferries.com/",
+        "source": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf"
+      },
+      "reason": "Collection retained; conflicts below are field-specific"
+    },
+    {
       "origin": "sub-agencies-researched.json#bc-farm-industry-review-board",
       "disposition": "accepted",
       "input": {
@@ -54161,7 +54218,15 @@
         "official_url": "https://www.bcferrycommission.ca/",
         "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf",
         "description": "Independent regulator under the Coastal Ferry Act that sets the price cap on fares for BC's coastal ferry operators and approves major capital expenditures.",
-        "established": null,
+        "established": {
+          "date": "2003-04-01",
+          "precision": "day",
+          "evidence": "statute",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+          "locator": "Coastal Ferry Act, S.B.C. 2003, c. 14, s. 35(1) (PDF p. 23) and s. 89 (PDF p. 49)",
+          "checked": "2026-11-28",
+          "meaning": "the office of the British Columbia Ferries Commissioner, which the Coastal Ferry Act required the Lieutenant Governor in Council to appoint, from the Act's coming into force; the first appointment is not yet traced"
+        },
         "ended": null,
         "first_observed": {
           "date": "2010",
@@ -54219,7 +54284,11 @@
         "relations": [],
         "research_events": [],
         "date_claims": [],
-        "legal_basis": null,
+        "legal_basis": {
+          "citation": "Coastal Ferry Act, S.B.C. 2003, c. 14, Part 4 (British Columbia Ferries Commissioner)",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+          "locator": "s. 35(1): \"The Lieutenant Governor in Council must appoint a British Columbia Ferries Commissioner and may appoint not more than 2 deputy commissioners.\""
+        },
         "evidence_status": "documented_partial",
         "note": "Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent.",
         "review": {
@@ -70926,6 +70995,504 @@
           "R4RC-197"
         ],
         "description": "A hospital improvement district incorporated under the Water Act. "
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#bcfa-holds-bcfs-voting-share",
+      "disposition": "accepted",
+      "input": {
+        "id": "bcfa-holds-bcfs-voting-share",
+        "type": "holds_voting_control",
+        "from": "bc-ferry-authority-2003",
+        "to": "bc-ferry-services-inc",
+        "start": "2003-04-02",
+        "startMeaning": "the day British Columbia Ferry Corporation was converted into a company and renamed; the Authority bought the voting share of the corporation for the company it became",
+        "terms": "The single Class B voting common share, the only voting share issued. The Authority bought it with $1,000 the government provided as the Authority's capital; the Authority itself has no share capital. As sole voting shareholder it elects BC Ferries' board and oversees its strategic direction.",
+        "evidence": [
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "ss. 2(2), 2(4) and 3(1) (PDF p. 5)",
+            "quote": "the government is to provide to the Authority the sum of $1 000 as its capital, and the Authority is to pay that $1 000 to British Columbia Ferry Corporation to purchase one voting share of British Columbia Ferry Corporation."
+          },
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., consolidated financial statements, years ended 31 March 2026 and 2025",
+            "url": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+            "locator": "Note 19, Share capital (PDF p. 48); company overview (PDF p. 10)",
+            "quote": "Class B, common: 1. Its common share is held by the B.C. Ferry Authority (the “Authority”), a corporation without share capital",
+            "observedOn": "2026-03-31"
+          },
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, current consolidation",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_01",
+            "locator": "ss. 21.01(1) (enacted 16 May 2019) and 21.1(1)",
+            "quote": "The Authority, as sole voting shareholder of BCFS, is to oversee the strategic direction of BCFS in support of the public interest",
+            "observedOn": "2026-11-24"
+          },
+          {
+            "kind": "proposal",
+            "title": "BC Ferry Corporation, Charting a course to the future: British Columbia's coastal ferry system (January 2003)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Slide 7, Financial framework (PDF p. 8)",
+            "quote": "100 Class B Common Shares • Voting, fully participating • Held by Authority",
+            "note": "The proposal's 100 Class B shares became one Class B share in the Act."
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#province-preferred-shares-bcfs",
+      "disposition": "accepted",
+      "input": {
+        "id": "province-preferred-shares-bcfs",
+        "type": "holds_non_voting_shares",
+        "from": "province",
+        "to": "bc-ferry-services-inc",
+        "observed": [
+          "2025-03-31",
+          "2026-03-31"
+        ],
+        "terms": "75,477 Class C non-voting, 8% cumulative preferred shares of $1,000 par (about $75.5 million), convertible to Class A voting common shares upon the sale of the outstanding Class B share by its initial shareholder, the Authority. Their special rights restrict BC Ferries' ability to issue shares and declare dividends. Dividends paid were $6.04 million in each of the two years. The Province has no voting interest in BC Ferries or the Authority.",
+        "note": "When the shares were issued is not yet traced: the 2003 proposal planned 75,000; the statements show 75,477 at both year ends. Drawn only in the years a source shows them.",
+        "evidence": [
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., consolidated financial statements, years ended 31 March 2026 and 2025",
+            "url": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+            "locator": "Note 19, Share capital (PDF p. 48); note 26(b), B.C. Ferry Authority (PDF p. 52); statement of changes in equity (PDF p. 8)",
+            "quote": "Class C non-voting, 8% cumulative preferred shares, with a par value of $1,000 per share, convertible to Class A shares upon the sale of the outstanding Class B share by the initial shareholder. … The Province owns the Group’s 75,477 non-voting preferred shares, but has no voting interest in either the Group or the Authority.",
+            "observedOn": "2026-03-31"
+          },
+          {
+            "kind": "proposal",
+            "title": "BC Ferry Corporation, Charting a course to the future: British Columbia's coastal ferry system (January 2003)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Slide 7, Financial framework (PDF p. 8)",
+            "quote": "75,000 Preferred Shares, Non-voting, Fixed Dividend, Convertible to Class A shares … If any Share is sold",
+            "note": "The proposal's mechanism, by which the Province would take voting control if the Authority sold any share, is the one the statements describe."
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#province-coastal-ferry-services-contract",
+      "disposition": "accepted",
+      "input": {
+        "id": "province-coastal-ferry-services-contract",
+        "type": "contracts_with",
+        "from": "province",
+        "to": "bc-ferry-services-inc",
+        "start": "2003-04-01",
+        "startMeaning": "the day the Coastal Ferry Services Contract was made, with British Columbia Ferry Corporation before its conversion",
+        "terms": "The Coastal Ferry Services Contract: the Province, represented by the Minister of Transportation, authorizes the routes and pays ferry service fees, including for routes that are not commercially viable. Sixty years from 1 April 2003; the service levels and fees are renegotiated after a first five-year performance term and every four years after (the sixth term ends 31 March 2028).",
+        "evidence": [
+          {
+            "kind": "agreement",
+            "title": "Coastal Ferry Services Contract between British Columbia Ferry Corporation and the Province of British Columbia, 1 April 2003",
+            "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/passenger/coastal-ferries/coastal_ferry_services_contract.pdf",
+            "locator": "Parties and date (PDF p. 4); s. 3.01, Term (PDF p. 9)",
+            "quote": "THIS AGREEMENT is made as of the 1 day of April, 2003 … HER MAJESTY THE QUEEN IN RIGHT OF THE PROVINCE OF BRITISH COLUMBIA, as represented by the Minister of Transportation … the term of this Agreement will be sixty (60) years"
+          },
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "s. 27 (PDF p. 16)",
+            "quote": "The minister may, with the approval of the Lieutenant Governor in Council, enter into one or more contracts with one or more persons under which the minister agrees, on behalf of the government, to authorize the other contracting party to operate one or more ferries on one or more specified ferry routes."
+          },
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., consolidated financial statements, years ended 31 March 2026 and 2025",
+            "url": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+            "locator": "Note 27, Ferry service fees (PDF p. 53)",
+            "quote": "The agreement is for a period of sixty years, the details of which are renegotiated after a first term of five years and each four-year term thereafter.",
+            "observedOn": "2026-03-31"
+          },
+          {
+            "kind": "proposal",
+            "title": "BC Ferry Corporation, Charting a course to the future: British Columbia's coastal ferry system (January 2003)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Slide 8 (PDF p. 9)",
+            "quote": "A long term 60 year agreement, with service levels and fees negotiated every five years",
+            "note": "After the first term, renegotiation came every four years, not five."
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#bctfa-terminal-leases-bcfs",
+      "disposition": "accepted",
+      "input": {
+        "id": "bctfa-terminal-leases-bcfs",
+        "type": "leases_property_to",
+        "from": "bc-transportation-financing-authority",
+        "to": "bc-ferry-services-inc",
+        "observed": [
+          "2003-04-01"
+        ],
+        "terms": "Ferry terminal leases: terminal properties designated under the Act vest in the BC Transportation Financing Authority, which may lease them to a ferry operator. The contract of 1 April 2003 defines a Ferry Terminal Lease as one between the BC Transportation Financing Authority and BC Ferries.",
+        "note": "The lease's own date and term are not yet traced. BC Ferries' 2025/26 statements show right-of-use terminal lease assets and security over ferry terminal leases, without naming the lessor, so they are not counted as a sighting of this link.",
+        "evidence": [
+          {
+            "kind": "agreement",
+            "title": "Coastal Ferry Services Contract between British Columbia Ferry Corporation and the Province of British Columbia, 1 April 2003",
+            "url": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/passenger/coastal-ferries/coastal_ferry_services_contract.pdf",
+            "locator": "s. 1.01, definition of Ferry Terminal Lease (PDF p. 5)",
+            "quote": "“Ferry Terminal Lease” means a lease of any or all of the ferry terminal properties (as defined in the Act) entered into by the BC Transportation Financing Authority and BC Ferries pursuant to section 31 of the Act"
+          },
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "ss. 30(6)(a) and 31 (PDF pp. 17–19)",
+            "quote": "BC Transportation Financing Authority may enter into one or more leases, on any terms and conditions and for any purposes it considers appropriate, to lease any or all of the ferry terminal properties to any ferry operator."
+          },
+          {
+            "kind": "proposal",
+            "title": "BC Ferry Corporation, Charting a course to the future: British Columbia's coastal ferry system (January 2003)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Slide 8 (PDF p. 9)",
+            "quote": "Province of British Columbia retains ownership of ferry terminals",
+            "note": "The Act routes that ownership through the BC Transportation Financing Authority."
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#ferries-commissioner-regulates-bcfs",
+      "disposition": "accepted",
+      "input": {
+        "id": "ferries-commissioner-regulates-bcfs",
+        "type": "regulates",
+        "from": "sub-bc-ferry-commission",
+        "to": "bc-ferry-services-inc",
+        "start": "2003-04-01",
+        "startMeaning": "the Coastal Ferry Act's coming into force",
+        "terms": "The British Columbia Ferries Commissioner, appointed by the Lieutenant Governor in Council for a fixed term of six to eight years, must regulate each ferry operator's core services and tariffs: price caps on average fares, service levels under the Coastal Ferry Services Contract, and major capital expenditures. Reports yearly to the Lieutenant Governor in Council; the report is laid before the Legislature.",
+        "evidence": [
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "ss. 35(1) (PDF p. 23), 38(1) (PDF p. 25) and 89 (PDF p. 49)",
+            "quote": "The commissioner must regulate each ferry operator in relation to the core ferry services that are to be provided by that ferry operator and the tariffs that may be charged for those core ferry services … This Act comes into force on April 1, 2003."
+          },
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., consolidated financial statements, years ended 31 March 2026 and 2025",
+            "url": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+            "locator": "Company overview (PDF p. 10)",
+            "quote": "it is regulated by the British Columbia Ferries Commissioner (the “Commissioner”) to ensure that rates are fair and reasonable and to monitor service levels.",
+            "observedOn": "2026-03-31"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#province-appoints-bcfa-directors-2003",
+      "disposition": "accepted",
+      "input": {
+        "id": "province-appoints-bcfa-directors-2003",
+        "type": "appoints_directors",
+        "from": "province",
+        "to": "bc-ferry-authority-2003",
+        "start": "2003-04-01",
+        "end": "2019-05-22",
+        "terms": "2 of the Authority's 9 directors, appointed by the Lieutenant Governor in Council. Of the rest, 4 came from the nominees of the four coastal appointment areas, 1 from the union's nominees and 2 were chosen by the board from qualified individuals.",
+        "evidence": [
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "s. 5(3) (PDF p. 6)",
+            "quote": "the board of directors of the Authority is to consist of 9 individuals of whom (a) 4 are to be appointed from the nominees provided … by appointment areas, … (b) one is to be appointed from nominees provided … by the trade union …, (c) 2 are to be appointed by the Lieutenant Governor in Council from qualified individuals, and (d) 2 are to be appointed from qualified individuals."
+          },
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, point-in-time table",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_pit",
+            "locator": "Section 5 (3) (b) and (c), and (d)",
+            "quote": "Section 5 (3) (b) and (c) BEFORE amended by 2019-9-2(a) and (b), effective May 22, 2019 (BC Reg 110/2019). … Section 5 (3) (d) BEFORE repealed by 2019-9-2(c), effective May 22, 2019 (BC Reg 110/2019)."
+          },
+          {
+            "kind": "proposal",
+            "title": "BC Ferry Corporation, Charting a course to the future: British Columbia's coastal ferry system (January 2003)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Slide 9 (PDF p. 10)",
+            "quote": "A 9-member, independent, professional board: 2 appointees from the Province, 4 nominees from coastal communities, 1 nominee from the Union, 2 nominees selected at large"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#province-appoints-bcfa-directors-2019",
+      "disposition": "accepted",
+      "input": {
+        "id": "province-appoints-bcfa-directors-2019",
+        "type": "appoints_directors",
+        "from": "province",
+        "to": "bc-ferry-authority-2003",
+        "start": "2019-05-22",
+        "terms": "4 of the Authority's 9 directors, appointed by the Lieutenant Governor in Council from qualified Authority candidates. The board-chosen seats were repealed; 4 still come from the coastal appointment areas' nominees and 1 from the union's.",
+        "evidence": [
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, point-in-time table",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_pit",
+            "locator": "Section 5 (3) (b) and (c), and (d)",
+            "quote": "Section 5 (3) (d) BEFORE repealed by 2019-9-2(c), effective May 22, 2019 (BC Reg 110/2019)."
+          },
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, current consolidation",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_01",
+            "locator": "s. 5(3)",
+            "quote": "(c) 4 are to be appointed by the Lieutenant Governor in Council from qualified Authority candidates.",
+            "observedOn": "2026-11-24"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#coastal-areas-nominate-bcfa-directors",
+      "disposition": "accepted",
+      "input": {
+        "id": "coastal-areas-nominate-bcfa-directors",
+        "type": "nominates_directors",
+        "from": {
+          "name": "The four coastal appointment areas (regional districts) and the union representing BC Ferries' employees"
+        },
+        "to": "bc-ferry-authority-2003",
+        "start": "2003-04-01",
+        "terms": "Each of the four appointment areas, made up of coastal regional districts the Lieutenant Governor in Council designates, provides a list of 3 to 5 nominees for its seat; the union provides one list. The Authority's directors appoint one director from each list.",
+        "evidence": [
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "ss. 5(2), 5(3)(a)–(b) and 6 (PDF pp. 6–7)"
+          },
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, current consolidation",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_01",
+            "locator": "s. 5(3)(a)–(b)",
+            "observedOn": "2026-11-24"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#bcfs-pays-bcfa-expenses",
+      "disposition": "accepted",
+      "input": {
+        "id": "bcfs-pays-bcfa-expenses",
+        "type": "funds_expenses",
+        "from": "bc-ferry-services-inc",
+        "to": "bc-ferry-authority-2003",
+        "start": "2003-04-02",
+        "startMeaning": "the company's first day; the obligation fell on British Columbia Ferry Corporation before its conversion too",
+        "terms": "BC Ferries must pay the Authority's reasonable expenses, including its directors' remuneration: $1.0 million in 2025/26 and $1.1 million in 2024/25.",
+        "evidence": [
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "s. 20(1) (PDF p. 14)",
+            "quote": "Both before and after its conversion, if any, British Columbia Ferry Corporation is responsible for paying any expenses that are incurred by the Authority"
+          },
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., consolidated financial statements, years ended 31 March 2026 and 2025",
+            "url": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+            "locator": "Note 26(b), B.C. Ferry Authority (PDF p. 52)",
+            "quote": "During the year ended March 31, 2026, the Group paid $1.0 million (March 31, 2025: $1.1 million) of such expenses.",
+            "observedOn": "2026-03-31"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#bcfs-separate-from-government",
+      "disposition": "accepted",
+      "input": {
+        "id": "bcfs-separate-from-government",
+        "type": "separate_from",
+        "from": "bc-ferry-services-inc",
+        "to": "province",
+        "start": "2003-04-02",
+        "startMeaning": "the conversion, when the corporation ceased to be an agent of the government",
+        "terms": "On its conversion the corporation ceased to be an agent of the government, and the Minister of Finance ceased to be its fiscal agent; it is neither an agent of the government nor a common employer with the Authority or the government. The Province's levers are the ones listed here: its preferred shares, the contract, its appointments to the Authority and the Commissioner.",
+        "evidence": [
+          {
+            "kind": "statute",
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+            "locator": "ss. 19(3) (PDF p. 13) and 22(2) (PDF p. 14)",
+            "quote": "On British Columbia Ferry Corporation’s conversion into a company, the Ferry Corporation Act is repealed, and, without limitation, the corporation ceases to be an agent of the government and the Minister of Finance ceases to be the fiscal agent for the corporation."
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#bctc-operates-bc-hydro-transmission",
+      "disposition": "accepted",
+      "input": {
+        "id": "bctc-operates-bc-hydro-transmission",
+        "type": "operates_assets_of",
+        "from": "bc-transmission-corporation",
+        "to": "bc-hydro",
+        "start": "2003-08",
+        "startMeaning": "the month BCTC began operations, as its 2005 service plan gives it (no day)",
+        "end": "2010",
+        "endMeaning": "BCTC's reintegration with BC Hydro, at the year precision the atlas holds BCTC's end",
+        "terms": "BCTC operated, planned, maintained and expanded BC Hydro's transmission system under the Transmission Corporation Act and Key Agreements with BC Hydro designated by Order in Council in November 2003. BC Hydro continued to own and finance the transmission assets; BCTC owned the control centre assets. It ran until BCTC was reintegrated with BC Hydro in 2010.",
+        "evidence": [
+          {
+            "kind": "service_plan",
+            "title": "British Columbia Transmission Corporation, Service Plan 2005/06 to 2007/08 (February 2005)",
+            "url": "https://www.bcbudget.gov.bc.ca/2005/sp/crownagency/bctc.pdf",
+            "locator": "Message from the Board Chair (PDF p. 2); Organizational overview (PDF pp. 5–6)",
+            "quote": "BCTC began operations in August 2003 … BCTC's powers and functions are specified in the Transmission Corporation Act, which came into force in July 2003, and Key Agreements with BC Hydro designated by Order-in-Council in November 2003. … The transmission system assets continue to be owned and financed by BC Hydro. BCTC owns the control centre assets required for operating and controlling the transmission system.",
+            "observedOn": "2005-01-27"
+          },
+          {
+            "kind": "report",
+            "title": "Powerex, Powerex/British Columbia Transmission Corporation (“BCTC”) relationship (2004)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Who is BCTC? (PDF p. 2)",
+            "quote": "the British Columbia Transmission Corporation is a British Columbia Crown corporation that independently manages, maintains and operates BC Hydro’s high voltage transmission assets. … BC Hydro continues to own the core transmission assets.",
+            "observedOn": "2004"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#bctc-separate-from-bc-hydro",
+      "disposition": "accepted",
+      "input": {
+        "id": "bctc-separate-from-bc-hydro",
+        "type": "separate_from",
+        "from": "bc-transmission-corporation",
+        "to": "bc-hydro",
+        "observed": [
+          "2004",
+          "2005-01-27"
+        ],
+        "terms": "A separate Crown corporation, not a subsidiary of BC Hydro and with no management ties to it, reporting to the Minister of Energy and Mines with its own board appointed by the Province.",
+        "note": "In 2010 BCTC was reintegrated with BC Hydro; BC Hydro's Board Governance Manual of December 2025 lists British Columbia Transmission Corporation among BC Hydro's other subsidiaries, which describes the company after the merger, not the 2003–2010 corporation.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "Powerex, Powerex/British Columbia Transmission Corporation (“BCTC”) relationship (2004)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Who is BCTC? (PDF p. 2)",
+            "quote": "BCTC is not a subsidiary of BC Hydro. Rather, it is a separate Crown with no management ties to BC Hydro.",
+            "observedOn": "2004"
+          },
+          {
+            "kind": "service_plan",
+            "title": "British Columbia Transmission Corporation, Service Plan 2005/06 to 2007/08 (February 2005)",
+            "url": "https://www.bcbudget.gov.bc.ca/2005/sp/crownagency/bctc.pdf",
+            "locator": "Message from the Board Chair (PDF p. 2); Organizational overview (PDF p. 5)",
+            "quote": "Under the Transmission Corporation Act, BCTC is an independent, government-owned Crown Corporation, regulated by the BC Utilities Commission (BCUC) and reporting to the Minister of Energy and Mines. … governed by an eleven member Board of Directors appointed by the Provincial shareholder.",
+            "observedOn": "2005-01-27"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#bcuc-regulates-bctc",
+      "disposition": "accepted",
+      "input": {
+        "id": "bcuc-regulates-bctc",
+        "type": "regulates",
+        "from": "bc-utilities-commission",
+        "to": "bc-transmission-corporation",
+        "start": "2003-07",
+        "startMeaning": "the month the Transmission Corporation Act came into force, as BCTC's 2005 service plan gives it (no day)",
+        "end": "2010",
+        "endMeaning": "BCTC's reintegration with BC Hydro, at the year precision the atlas holds BCTC's end",
+        "terms": "The BC Utilities Commission approved BCTC's revenue requirement, rates, tariffs and capital expenditures, including its open access transmission tariff, after public processes.",
+        "evidence": [
+          {
+            "kind": "service_plan",
+            "title": "British Columbia Transmission Corporation, Service Plan 2005/06 to 2007/08 (February 2005)",
+            "url": "https://www.bcbudget.gov.bc.ca/2005/sp/crownagency/bctc.pdf",
+            "locator": "Message from the Board Chair (PDF p. 2); Organizational overview (PDF p. 5)",
+            "quote": "BCTC is regulated by the British Columbia Utilities Commission (“BCUC”) which approves the Corporation’s revenue requirement, rates, tariffs and capital expenditures following open, public processes.",
+            "observedOn": "2005-01-27"
+          },
+          {
+            "kind": "report",
+            "title": "Powerex, Powerex/British Columbia Transmission Corporation (“BCTC”) relationship (2004)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Who is BCTC? (PDF p. 2)",
+            "quote": "Regulated by the British Columbia Utilities Commission (“BCUC”), it will be BCTC’s responsibility to maintain and plan new investment in transmission infrastructure as well.",
+            "observedOn": "2004"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#powerex-transmission-customer-of-bctc",
+      "disposition": "accepted",
+      "input": {
+        "id": "powerex-transmission-customer-of-bctc",
+        "type": "buys_service_from",
+        "from": "sub-powerex",
+        "to": "bc-transmission-corporation",
+        "observed": [
+          "2004",
+          "2005-01-27"
+        ],
+        "terms": "Point-to-point wholesale transmission service under the open-access Wholesale Transmission Service tariff, on the same terms as every other user. Powerex provides no transmission service in BC; it buys from independent power producers and self-generators using BCTC's transmission.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "Powerex, Powerex/British Columbia Transmission Corporation (“BCTC”) relationship (2004)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Powerex and BCTC; Powerex and transmission in BC (PDF p. 2)",
+            "quote": "Powerex accesses wholesale electricity transmission throughout this region from a variety of transmission providers, including the BCTC. … Powerex has to compete with all other users of BC Hydro’s WTS tariff, and BCTC has to administer the WTS",
+            "observedOn": "2004"
+          },
+          {
+            "kind": "service_plan",
+            "title": "British Columbia Transmission Corporation, Service Plan 2005/06 to 2007/08 (February 2005)",
+            "url": "https://www.bcbudget.gov.bc.ca/2005/sp/crownagency/bctc.pdf",
+            "locator": "Organizational overview (PDF p. 6)",
+            "quote": "Point-to-point wholesale transmission services are provided to BC Hydro, Powerex and a number of marketers for enabling electricity trade in Western North America.",
+            "observedOn": "2005-01-27"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-2026-11-28.json#powerex-wts-customer-of-bc-hydro",
+      "disposition": "accepted",
+      "input": {
+        "id": "powerex-wts-customer-of-bc-hydro",
+        "type": "buys_service_from",
+        "from": "sub-powerex",
+        "to": "bc-hydro",
+        "start": "1997",
+        "startMeaning": "the year the source gives for BC Hydro's Wholesale Transmission Service tariff and Powerex's FERC power marketing authorization",
+        "lastSeen": "2004",
+        "terms": "Open-access transmission under BC Hydro's Wholesale Transmission Service tariff, competing with every other user, with BC Hydro's transmission functionally separated from its other functions under FERC Order 888 standards of conduct approved by the BCUC. From 2003 the tariff remained BC Hydro's but BCTC administered it (see Powerex's link to BCTC).",
+        "note": "The source, of 2004, says the arrangement has held since 1997; it is drawn from 1997 to 2004, the last year a source shows it, not on to today.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "Powerex, Powerex/British Columbia Transmission Corporation (“BCTC”) relationship (2004)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/",
+            "locator": "Powerex and BCTC (PDF p. 2)",
+            "quote": "Since 1997, pursuant to BC Hydro’s Wholesale Transmission Service (“WTS”) tariff and Powerex’s Power Marketing Authorisation (“PMA”) issued by the Federal Energy Regulatory Commission (“FERC”), Powerex and BC Hydro have abided by FERC Order 888 compliant standards of conduct, as approved by the BCUC. … Powerex, in accessing BC Hydro transmission, has had to abide by the rules of the “open access” Wholesale Transmission Service (“WTS”) tariff.",
+            "observedOn": "2004"
+          }
+        ]
       }
     }
   ]

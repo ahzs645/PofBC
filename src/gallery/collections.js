@@ -986,6 +986,11 @@ const withMarks = (eras, marks) => eras.map((each) => ({ ...each, entries: marks
 const withCollected = (marks, earlier) => Object.fromEntries([...new Set([...Object.keys(marks), ...Object.keys(earlier)])]
   .map((era) => [era, [...(marks[era] ?? []), ...(earlier[era] ?? []).flatMap(collectedEntriesOf)]]))
 
+/** Put an era's source-extracted files ahead of its reconstructions of the same design. */
+const sourceFirst = (eras, eraId, ids) => eras.map((era) => era.id !== eraId ? era : {
+  ...era, entries: [...era.entries.filter((entry) => ids.includes(entry.id)), ...era.entries.filter((entry) => !ids.includes(entry.id))]
+})
+
 /** Add published specimens outside the body inventory to their recorded collection eras. */
 const withSpecimens = (marks, program) => {
   const specimens = specimenEntriesOf(program)
@@ -1208,10 +1213,13 @@ export const GALLERY_COLLECTIONS = [
       'squared wordmark, and the wave, introduced on 2 April 2003 with the company that replaced the Crown ' +
       'corporation. Beside them are newspaper specimens as found: the Toll Authority ferry system’s emblem in ' +
       '1960, and the British Columbia Ferry Authority’s signature and dogwood flag in 1964.',
-    eras: withMarks(COLLECTION_ERAS['bc-ferries'], withCollected(BCF_ENTRIES, {
+    eras: sourceFirst(withMarks(COLLECTION_ERAS['bc-ferries'], withCollected(BCF_ENTRIES, {
       'bcf-toll-authority': ['bc-toll-highways-and-bridges-authority'],
-      'bcf-early-dogwood': ['bc-ferry-authority']
-    }))
+      'bcf-early-dogwood': ['bc-ferry-authority'],
+      // The Crown corporation's own vector of the geometric lockup, from its 2000/01 annual report,
+      // which leads the era ahead of the reconstructions drawn from small pictures.
+      'bcf-geometric-dogwood': ['bc-ferry-corporation']
+    })), 'bcf-geometric-dogwood', ['bcf-2001-dogwood-lockup-white'])
   },
   {
     id: 'worksafebc',
@@ -1242,11 +1250,14 @@ export const GALLERY_COLLECTIONS = [
     intro: 'BC Transit began as the Urban Transit Authority, whose lettering and double-arrow device are here from ' +
       'newspaper advertisements of 1979 and 1980. When it took the name BC Transit in 1982 the arrow went with it, ' +
       'red beside the new name in blue, as on the roof of the paper bus that was a June 1985 exhibition poster. ' +
-      'Then the provincial flag with the name, seen in two arrangements (the one above the name is here, from a ' +
-      'service plan’s cover), and by 2009 the blue-and-green loop, which it still uses. Its bus liveries changed ' +
+      'Then the provincial flag with the name, seen in two arrangements: beside the name in blue on the 2001–2004 ' +
+      'performance plan, and above it in white on the 2007 and 2008 service plans. By 2009 came the blue-and-green ' +
+      'loop, which it still uses. Its bus liveries changed ' +
       'in 2007 and 2024; neither is a new logo.',
     eras: withMarks(COLLECTION_ERAS['bc-transit'], withCollected(BCT_ENTRIES, {
-      'bct-urban-transit-authority': ['urban-transit-authority']
+      'bct-urban-transit-authority': ['urban-transit-authority'],
+      // The flag beside the name, from the 2001–2004 performance plan's cover.
+      'bct-flag': ['bc-transit']
     }))
   },
   {

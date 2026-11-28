@@ -24,18 +24,18 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 
 ## The bodies (13)
 
-### 1. BC Prosecution Service (BCPS)
+### 1. British Columbia Ferry Commission
 
-- **id** `bc-prosecution-service` · division · **P3 — dated; history over time**
-- **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/justice/criminal-justice/bc-prosecution-service
-- **Collected from:** https://www2.gov.bc.ca/gov/content/justice/criminal-justice/bc-prosecution-service/about
-- **What it does:** Conducts criminal prosecutions and appeals on behalf of the Crown under the Crown Counsel Act, acting independently of police and government.
-- **Held:** began 1974
-- **Events on file:** 1974 unit established; 1991 administrative placement; 1991-06 legislation enacted; 2016-10 name observed
-- **Review:** not yet researched
-- **Search for:** "BC Prosecution Service", "BCPS"
+- **id** `bc-ferry-commission` · agency · **P3 — dated; history over time**
+- **Today:** under Ministry of Attorney General. Official site: https://www.bcferrycommission.ca/
+- **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf
+- **What it does:** Independent regulator under the Coastal Ferry Act that sets the price cap on fares for BC's coastal ferry operators and approves major capital expenditures.
+- **Held:** began 2003-04-01 (the office of the British Columbia Ferries Commissioner, which the Coastal Ferry Act required the Lieutenant Governor in Council to appoint, from the Act's coming into force; the first appointment is not yet traced); first seen 2010; names on file: BC Ferry Commission (seen 2010), British Columbia Ferry Commission (seen 2015), British Columbia Ferry Commission (seen 2020), British Columbia Ferry Commission (seen 2025)
+- **Events on file:** 2003-04-01 established; 2010 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "British Columbia Ferry Commission", "BC Ferry Commission"
 - **Questions:**
-  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+  - C. Names and parents: extend what is on file; fill the years between observations.
 
 ### 2. Civil Resolution Tribunal (CRT)
 
@@ -202,9 +202,9 @@ Return **one JSON object for the batch, with one record per body**, in the shape
   "batch": "02",
   "records": [
     {
-      "id": "bc-prosecution-service",
-      "name": "BC Prosecution Service",
-      "kind": "division",
+      "id": "bc-ferry-commission",
+      "name": "British Columbia Ferry Commission",
+      "kind": "agency",
       "parent_today": "ministry-of-attorney-general-2017",
       "established": null,
       "first_observed": null,

@@ -1,9 +1,9 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 1099,
+    "accepted": 1101,
     "corroborating_duplicate": 14,
-    "unresolved_unmapped": 26
+    "unresolved_unmapped": 25
   },
   "rows": [
     {
@@ -4598,10 +4598,10 @@
     },
     {
       "origin": "atlas/events-crowns.json#atlas:bcfa2003-established",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
         "id": "atlas:bcfa2003-established",
-        "subject_id": null,
+        "subject_id": "bc-ferry-authority-2003",
         "subject_key": "bc-ferry-authority-2003",
         "event_type": "legal_establishment",
         "title": "B.C. Ferry Authority (2003) established to hold the voting share of the converted company",
@@ -4623,7 +4623,7 @@
         "reviewed_on": "2026-09-25",
         "integration_status": "needs_local_id_mapping_and_review"
       },
-      "reason": "Missing event id, subject or date"
+      "output_id": "atlas:bcfa2003-established"
     },
     {
       "origin": "atlas/events-crowns.json#atlas:bcfs-conversion-2003-04-02",
@@ -25186,6 +25186,20 @@
         "meaning": "Named in the 2015 Estimates as \"BC Provincial Nominee Program\"; the earliest of six checkpoints read, not a founding date"
       },
       "output_id": "sub:bc-provincial-nominee-program:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-ferry-commission/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "2003-04-01",
+        "precision": "day",
+        "evidence": "statute",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163",
+        "locator": "Coastal Ferry Act, S.B.C. 2003, c. 14, s. 35(1) (PDF p. 23) and s. 89 (PDF p. 49)",
+        "checked": "2026-11-28",
+        "meaning": "the office of the British Columbia Ferries Commissioner, which the Coastal Ferry Act required the Lieutenant Governor in Council to appoint, from the Act's coming into force; the first appointment is not yet traced"
+      },
+      "output_id": "sub:bc-ferry-commission:established"
     },
     {
       "origin": "history/sub-agencies-researched.json#bc-ferry-commission/first-observed",

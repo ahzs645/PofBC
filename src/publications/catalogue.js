@@ -1,0 +1,230 @@
+// The publications' vocabulary and the rules for reading a record. Pure: no Vite, no DOM, so the
+// records can be checked in Node (catalogue.test.js) exactly as the site reads them.
+//
+// Each publication is a folder of its own, `books/<id>/`, holding `book.json` and its artwork; the
+// folder's name is its id and its address. records.js finds the folders, so adding a book never
+// means editing a shared list. README.md says how to add one.
+//
+// Three properties are kept apart on purpose: what kind of publication it is (`kind`: handbook,
+// annual report…), how it is physically bound (`binding`), and its size. An annual report can be
+// any binding, and a handbook any shape. Only a title, a source and a size are required; everything
+// else can be filled in as it is found. Each surface says what its artwork is (`evidence`), so a
+// generated spine is never passed off as a photographed one.
+
+/** How a publication relates to the Province. A book can belong here without being published by it. */
+export const RELATIONSHIPS = {
+  'published-by': 'Published by',
+  'printed-by': 'Printed by',
+  'commissioned-by': 'Commissioned by',
+  'supported-by': 'Supported by',
+  about: 'About'
+}
+
+/**
+ * Bindings the 3D view builds (bookModel.js). Others can be recorded (`ring-binder`, `spiral`,
+ * `folded`, `unknown`); the 3D view shows them as a paperback block, and the page says so.
+ */
+export const BINDINGS = {
+  paperback: { label: 'Paperback', detail: 'Perfect-bound: a card cover glued round a square spine.', built: true },
+  hardcover: { label: 'Hardcover', detail: 'Case-bound: boards wider and taller than the pages, over a stiff spine.', built: true },
+  stapled: { label: 'Stapled booklet', detail: 'Saddle-stitched: folded sheets stapled through the fold.', built: true },
+  spiral: { label: 'Spiral bound', detail: 'Punched leaves on a wire or plastic coil.', built: false },
+  'ring-binder': { label: 'Ring binder', detail: 'Loose leaves on rings between boards.', built: false },
+  folded: { label: 'Folded sheet', detail: 'A map, brochure or leaflet folded into panels.', built: false },
+  unknown: { label: 'Binding not recorded', detail: 'The binding has not been seen.', built: false }
+}
+
+/** What the artwork on a surface is. */
+export const EVIDENCE = {
+  photograph: 'Photograph',
+  scan: 'Scan',
+  reconstruction: 'Vector reconstruction',
+  generated: 'Generated',
+  missing: 'Not recorded'
+}
+
+/** How a size was arrived at. `unit` says what its numbers are: millimetres, or proportions only. */
+export const MEASURE = {
+  measured: 'Measured',
+  estimated: 'Estimated',
+  proportional: 'Proportions only'
+}
+export const UNITS = ['mm', 'proportional']
+
+export const SURFACES = ['front', 'spine', 'back']
+export const SURFACE_LABELS = { front: 'Front cover', spine: 'Spine', back: 'Back cover' }
+export const RASTER = /\.(webp|png|jpe?g)$/i
+/** A raster surface's small copy, beside it in the book's folder (scripts/build_publication_thumbs.py). */
+export const thumbFileOf = (surface) => `${surface}.thumb.webp`
+
+const FIELDS = new Set([
+  'title', 'subtitle', 'edition', 'kind', 'binding', 'when', 'year', 'dateNote', 'pageCount', 'series',
+  'issuers', 'distribution', 'blurb', 'stock', 'pages', 'size', 'surfaces', 'wrap', 'notes', 'sources',
+  'related', 'unlisted'
+])
+
+/** The first four-figure year in a date as written ("c. 1976", "1985–86"), or null. */
+export const yearIn = (when) => {
+  const match = String(when ?? '').match(/\b(1[6-9]\d\d|20\d\d)\b/)
+  return match ? Number(match[1]) : null
+}
+
+/** A record as the views read it: the folder's id, with every list present even where empty. */
+export const normaliseRecord = (id, raw) => ({
+  ...raw,
+  id,
+  issuers: raw.issuers ?? [],
+  notes: raw.notes ?? [],
+  sources: raw.sources ?? [],
+  related: raw.related ?? [],
+  surfaces: raw.surfaces ?? {},
+  binding: raw.binding ?? 'unknown',
+  year: raw.year ?? yearIn(raw.when)
+})
+
+export const decadeOf = (record) => (record.year ? `${Math.floor(record.year / 10) * 10}s` : 'Undated')
+
+/** The default order: by year (undated last), then series and its number, then title. */
+export const compareRecords = (a, b) =>
+  (a.year ?? 9999) - (b.year ?? 9999) ||
+  (a.series?.id ?? '').localeCompare(b.series?.id ?? '') ||
+  (a.series?.number ?? 0) - (b.series?.number ?? 0) ||
+  a.title.localeCompare(b.title) ||
+  a.id.localeCompare(b.id)
+
+export const compareByTitle = (a, b) => a.title.localeCompare(b.title) || compareRecords(a, b)
+
+export const SORTS = {
+  date: { label: 'Date', compare: compareRecords },
+  title: { label: 'Title', compare: compareByTitle }
+}
+
+/** Everything a search matches against, lowercased. */
+export const searchTextOf = (record) => [
+  record.title, record.subtitle, record.edition, record.kind, record.when, record.series?.title,
+  BINDINGS[record.binding]?.label, ...record.issuers.map((issuer) => issuer.name)
+].filter(Boolean).join(' ').toLowerCase()
+
+/** Does a record match a search? Every word must appear somewhere in it. */
+export const matchesQuery = (record, query) => {
+  const words = String(query ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  if (!words.length) return true
+  const text = searchTextOf(record)
+  return words.every((word) => text.includes(word))
+}
+
+/**
+ * The ways the index can be narrowed. Each reads one or more values off a record; a facet is only
+ * offered once the collection holds two or more of its values.
+ */
+export const FACETS = [
+  { key: 'kind', label: 'Kind', valuesOf: (record) => [record.kind].filter(Boolean) },
+  { key: 'issuer', label: 'Issued by', valuesOf: (record) => record.issuers.map((issuer) => issuer.name) },
+  { key: 'decade', label: 'Decade', valuesOf: (record) => [decadeOf(record)] },
+  { key: 'binding', label: 'Binding', valuesOf: (record) => [BINDINGS[record.binding]?.label ?? record.binding] }
+]
+
+/** Does a record pass every chosen facet? `filters` is `{ [facet key]: value }`. */
+export const matchesFilters = (record, filters) => FACETS.every(({ key, valuesOf }) => !filters?.[key] || valuesOf(record).includes(filters[key]))
+
+/** Each facet's values across some records, in order, for facets with two or more. */
+export const facetOptions = (records) => FACETS
+  .map((facet) => ({ ...facet, values: [...new Set(records.flatMap(facet.valuesOf))].sort() }))
+  .filter((facet) => facet.values.length > 1)
+
+/** How the shelf can be divided. A record with no value for the grouping goes under `other`. */
+export const GROUPINGS = {
+  decade: { label: 'Decade', of: (record) => record.year ? [decadeOf(record), decadeOf(record)] : null, other: 'Undated' },
+  series: { label: 'Series', of: (record) => record.series ? [record.series.id, record.series.title] : null, other: 'Single publications' },
+  issuer: { label: 'Issuer', of: (record) => record.issuers[0] ? [record.issuers[0].name, record.issuers[0].name] : null, other: 'Issuer not recorded' },
+  none: { label: 'One shelf', of: () => ['all', 'All publications'], other: '' }
+}
+
+/** Records in groups, each `{ id, title, records }`, in the order the records came. */
+export const groupRecords = (records, grouping) => {
+  const rule = GROUPINGS[grouping] ?? GROUPINGS.none
+  const groups = new Map()
+  for (const record of records) {
+    const [id, title] = rule.of(record) ?? ['~other', rule.other]
+    if (!groups.has(id)) groups.set(id, { id, title, records: [] })
+    groups.get(id).records.push(record)
+  }
+  // The leftovers go last, whatever order the records came in.
+  return [...groups.values()].sort((a, b) => (a.id === '~other') - (b.id === '~other'))
+}
+
+/** The record's width, height and thickness as a ratio of its height, whatever its units. */
+export const proportionsOf = ({ size }) => ({
+  width: size.width / size.height,
+  height: 1,
+  thickness: size.thickness / size.height
+})
+
+/** The height in millimetres, when the size is in millimetres (measured or estimated). */
+export const heightInMm = ({ size }) => (size.unit === 'mm' ? size.height : null)
+
+/** The binding the 3D view builds for a record: its own, or a paperback block where it has none yet. */
+export const modelBindingOf = (record) => (BINDINGS[record.binding]?.built ? record.binding : 'paperback')
+
+/**
+ * Where each surface's artwork comes from, and what it is. A surface with no file of its own is
+ * cut from the flattened wrap when there is one; otherwise the views generate one (the spine, from
+ * the title) or leave it plain, and say so. Files are named relative to the book's folder.
+ */
+export const surfacesOf = (record) => Object.fromEntries(SURFACES.map((name) => {
+  const own = record.surfaces?.[name]
+  if (own?.file) return [name, { ...own, from: 'file' }]
+  if (record.wrap?.file) return [name, { file: record.wrap.file, crop: record.wrap.crop, evidence: record.wrap.evidence, from: 'wrap', note: `Cut from the flattened cover. ${record.wrap.note ?? ''}`.trim() }]
+  if (name === 'spine') return [name, { evidence: 'generated', from: 'title', note: 'Lettered from the record’s title so the book can be found on the shelf. Not the real spine.' }]
+  if (name === 'front') return [name, { evidence: 'missing', from: 'placeholder', note: 'No cover artwork recorded yet.' }]
+  return [name, { evidence: 'missing', from: 'plain', note: 'Not recorded; shown in the paper colour.' }]
+}))
+
+/**
+ * The parts of a flattened wrap, as fractions of its width (after any crop): back, then spine, then
+ * front, sized by the record's own proportions (no bleed).
+ */
+export const wrapRegions = (record) => {
+  const { width, thickness } = record.size
+  const whole = width * 2 + thickness
+  return {
+    back: { x: 0, w: width / whole },
+    spine: { x: width / whole, w: thickness / whole },
+    front: { x: (width + thickness) / whole, w: width / whole }
+  }
+}
+
+/** The other members of a record's series, with it, in order; none if it is in no series. */
+export const seriesMembers = (record, records) => (record.series
+  ? records.filter((other) => other.series?.id === record.series.id).sort(compareRecords)
+  : [])
+
+/** Problems with a record, in words. An empty list means it can be shown. */
+export const recordProblems = (record) => {
+  const problems = []
+  for (const key of Object.keys(record)) if (!FIELDS.has(key) && key !== 'id') problems.push(`unknown field ${key}`)
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(record.id ?? '')) problems.push('the folder name must be lowercase words joined by hyphens')
+  if (!record.title) problems.push('no title')
+  if (!record.sources?.length) problems.push('no source')
+  for (const source of record.sources ?? []) if (!source.label || !/^https?:\/\//.test(source.href ?? '')) problems.push('a source needs a label and a web address')
+  const { size } = record
+  if (!size || !(size.width > 0 && size.height > 0 && size.thickness > 0)) problems.push('size needs a width, height and thickness above zero')
+  if (size && !MEASURE[size.measure]) problems.push(`unknown measure ${size.measure}`)
+  if (size && !UNITS.includes(size.unit)) problems.push(`size unit must be one of ${UNITS.join(', ')}`)
+  if (size?.unit === 'proportional' && size.measure !== 'proportional') problems.push('a size in proportions only must have measure "proportional"')
+  if (record.binding && !BINDINGS[record.binding]) problems.push(`unknown binding ${record.binding}`)
+  if (record.year !== null && record.year !== undefined && !Number.isInteger(record.year)) problems.push('year must be a whole year')
+  if (record.series && !(record.series.id && record.series.title)) problems.push('a series needs an id and a title')
+  for (const issuer of record.issuers ?? []) {
+    if (!issuer.name) problems.push('an issuer needs a name')
+    if (!RELATIONSHIPS[issuer.relationship]) problems.push(`unknown relationship ${issuer.relationship}`)
+  }
+  for (const [name, surface] of Object.entries(record.surfaces ?? {})) {
+    if (!SURFACES.includes(name)) problems.push(`unknown surface ${name}`)
+    if (!EVIDENCE[surface.evidence]) problems.push(`${name}: unknown evidence ${surface.evidence}`)
+    if (surface.orientation && !['upright', 'horizontal'].includes(surface.orientation)) problems.push(`${name}: orientation is upright or horizontal`)
+    if (surface.crop && !['x', 'y', 'w', 'h'].every((key) => Number.isFinite(surface.crop[key]))) problems.push(`${name}: a crop needs x, y, w and h`)
+  }
+  for (const link of record.related ?? []) if (!link.label || !link.to?.view) problems.push('a related link needs a label and a view')
+  return problems
+}

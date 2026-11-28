@@ -22,6 +22,23 @@ PREFERRED = {
     'FO-ministry-of-forests': 'S58-O05',
     'S56-O41': 'MC26-O02',
     'S56-O38': 'SUPPLIED-SPCA',
+    'S56-O57': 'SUPPLIED-UBC-1999',
+    'fish-culturist': 'SUPPLIED-FISH-CULTURIST',
+}
+# Photographs supplied for a refinement and kept in Patcher, listed with the atlas's own occurrences.
+# `crop` is a pixel rectangle (the whole image when absent); `ref` is the Patcher revision linked.
+SUPPLIED_SOURCES = {
+    'S56-O38': {'occurrenceId': 'SUPPLIED-SPCA', 'sourceId': 'Supplied SPCA reference', 'ref': BASELINE_PATCHER,
+                'relative': 'library/supplied/bc-spca-roundel/source/reference.jpeg', 'medium': 'Supplied patch photograph',
+                'note': 'The 66 × 55 supplied photograph used for the existing SPCA refinement; retained in Patcher. Its original external publication is not recorded.'},
+    'S56-O57': {'occurrenceId': 'SUPPLIED-UBC-1999', 'sourceId': 'Supplied UBC Patrol photograph', 'ref': 'main',
+                'relative': 'library/supplied/ubc-patrol-shield/source/reference-1999.webp', 'medium': 'Cloth patch',
+                'crop': [203, 38, 1322, 1157],
+                'note': 'A 1588 × 1191 photograph of the patch, supplied on 28 November 2026 titled "University of British Columbia patch - 1999" (a seller’s listing name; the year dates this specimen, not the design). Cropped to the patch; the drawing is measured from it. The listing itself is not linked.'},
+    'fish-culturist': {'occurrenceId': 'SUPPLIED-FISH-CULTURIST', 'sourceId': 'Supplied Fish Culturist photograph', 'ref': 'main',
+                       'relative': 'library/supplied/bc-environment-fish-culturist/source/reference.jpg', 'medium': 'Cloth patch',
+                       'crop': [116, 18, 308, 188],
+                       'note': 'A 400 × 300 listing photograph of the patch on a ruler, supplied on 28 November 2026. Cropped to the patch; the listing is not recorded.'},
 }
 
 def sha(data):
@@ -135,14 +152,18 @@ def build(args):
             medium = obj.get('medium', '')
             kind = 'vector' if vector else 'scan' if any(word in medium.lower() for word in ['printed', 'digital', 'document']) or obj.get('page') else 'photo'
             row['sources'].append({'occurrenceId': occurrence, 'sourceId': obj['sourceId'], 'url': url, 'cropUrl': f'patch-review/crops/{dest.name}', 'width': x1-x0, 'height': y1-y0, 'displayPixels': list(crop.size), 'sourceKind': kind, 'medium': medium, 'page': obj.get('page'), 'bbox': bbox, 'sourceDimensions': dims, 'sourceFileSha256': digest, 'cropSha256': sha(dest.read_bytes()), 'note': obj.get('notes', '')})
-        if patch['id'] == 'S56-O38':
-            relative = 'library/supplied/bc-spca-roundel/source/reference.jpeg'
-            path = safe_child(patcher, relative)
-            crop = Image.open(path).convert('RGB')
-            dest = crop_dir / 'SUPPLIED-SPCA.webp'
+        supplied = SUPPLIED_SOURCES.get(patch['id'])
+        if supplied:
+            path = safe_child(patcher, supplied['relative'])
+            full = Image.open(path).convert('RGB')
+            bbox = supplied.get('crop', [0, 0, full.width, full.height])
+            crop = full.crop(bbox)
+            native = list(crop.size)
+            crop.thumbnail((1000, 1000), Image.Resampling.LANCZOS)
+            dest = crop_dir / f"{supplied['occurrenceId']}.webp"
             crop.save(dest, 'WEBP', quality=94, method=6)
             used.add(dest.name)
-            row['sources'].append({'occurrenceId': 'SUPPLIED-SPCA', 'sourceId': 'Supplied SPCA reference', 'url': f'https://github.com/ahzs645/patcher/blob/{BASELINE_PATCHER}/{relative}', 'cropUrl': 'patch-review/crops/SUPPLIED-SPCA.webp', 'width': crop.width, 'height': crop.height, 'displayPixels': list(crop.size), 'sourceKind': 'photo', 'medium': 'Supplied patch photograph', 'bbox': [0,0,crop.width,crop.height], 'sourceDimensions': list(crop.size), 'sourceFileSha256': sha(path.read_bytes()), 'cropSha256': sha(dest.read_bytes()), 'note': 'The 66 × 55 supplied photograph used for the existing SPCA refinement; retained in Patcher. Its original external publication is not recorded.'})
+            row['sources'].append({'occurrenceId': supplied['occurrenceId'], 'sourceId': supplied['sourceId'], 'url': f"https://github.com/ahzs645/patcher/blob/{supplied['ref']}/{supplied['relative']}", 'cropUrl': f'patch-review/crops/{dest.name}', 'width': native[0], 'height': native[1], 'displayPixels': list(crop.size), 'sourceKind': 'photo', 'medium': supplied['medium'], 'bbox': bbox, 'sourceDimensions': list(full.size), 'sourceFileSha256': sha(path.read_bytes()), 'cropSha256': sha(dest.read_bytes()), 'note': supplied['note']})
         preferred = PREFERRED.get(patch['id'])
         row['sources'].sort(key=lambda s: (s['occurrenceId'] == preferred, s['sourceKind'] == 'photo', s['width']*s['height']), reverse=True)
         entries.append(row)

@@ -24,6 +24,7 @@ const GovernmentView = lazyView('government', 'GovernmentView')
 const InternalLogosView = lazyView('internal', 'InternalLogosView')
 const PostersView = lazyView('posters', 'PostersView')
 const SignsView = lazyView('signs', 'SignsView')
+const PublicationsView = lazyView('publications', 'PublicationsView')
 const CardsView = lazyView('cards', 'CardsView')
 const CertificatesView = lazyView('certificates', 'CertificatesView')
 const StickersView = lazyView('stickers', 'StickersView')
@@ -181,7 +182,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GALLERY_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'sign', 'card', 'sticker', 'pin', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GALLERY_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'sticker', 'pin', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design']) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash)) url.hash = ''
   if (view !== 'generator') url.searchParams.set('view', view)
   writeHistory(url)
@@ -208,7 +209,7 @@ export const App = () => {
   }, [])
   // Detail views that own their metadata also name the selected page in the tab.
   useEffect(() => {
-    if (view === 'salaries' || view === 'initiatives' || view === 'school-districts' || view === 'parties') return
+    if (view === 'salaries' || view === 'initiatives' || view === 'school-districts' || view === 'parties' || view === 'publications') return
     const entry = [...VIEWS, ...HIDDEN_VIEWS].find(({ id }) => id === view)
     setDocumentMeta({
       title: view === 'generator' || !entry ? DEFAULT_TITLE : documentTitle(entry.label),
@@ -448,6 +449,12 @@ export const App = () => {
       {view === 'posters' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the posters…</p>}>
           <PostersView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'publications' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the publications…</p>}>
+          <PublicationsView key={visit} />
         </Suspense>
       )}
 

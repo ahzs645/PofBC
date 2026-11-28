@@ -914,6 +914,19 @@
         }
       ],
       "reason": "The assent heading and sections 2 and 16 identify the enactment and its commencement mechanism. The editorial note to section 16 in the official 1994 consolidation identifies the regulation and effective date (https://www.bclaws.gov.bc.ca/civix/document/id/94consol18/94consol18/89017)."
+    },
+    "atlas:bcfa2003-established": {
+      "instruments": [
+        {
+          "cite": "Coastal Ferry Act",
+          "relation": null,
+          "provisions": [
+            "s. 2(1)",
+            "s. 89"
+          ]
+        }
+      ],
+      "reason": "The event's own locator: S.B.C. 2003, c. 14, s. 2 with s. 89. The establishment itself is stated once, on the body (bodies#bc-ferry-authority-2003), so it is not counted twice."
     }
   },
   "bodies": {
@@ -1184,6 +1197,41 @@
     "vancouver-island-aboriginal-transition-authority": {
       "instruments": [],
       "reason": "Created under the Community Services Interim Authorities Act, from its own statements; the establishing order was not read."
+    },
+    "bc-ferry-authority-2003": {
+      "instruments": [
+        {
+          "cite": "Coastal Ferry Act",
+          "relation": "established_by",
+          "provisions": [
+            "s. 2(1)"
+          ],
+          "source": {
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163"
+          },
+          "locator": "s. 2(1) (PDF p. 5); in force 1 April 2003 by s. 89 (PDF p. 49)."
+        }
+      ],
+      "reason": "Section 2(1) establishes the B.C. Ferry Authority; the Act came into force on 1 April 2003."
+    },
+    "bc-ferry-services-inc": {
+      "instruments": [
+        {
+          "cite": "Coastal Ferry Act",
+          "relation": "reorganized_by",
+          "provisions": [
+            "s. 19"
+          ],
+          "source": {
+            "title": "Coastal Ferry Act, S.B.C. 2003, c. 14 (as enacted)",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163"
+          },
+          "locator": "s. 19(1) and (3) (PDF p. 13).",
+          "note": "Section 19 let British Columbia Ferry Corporation be converted into a company, on which it ceased to be an agent of the government; the conversion took effect on 2 April 2003."
+        }
+      ],
+      "reason": "The body's start is its conversion under s. 19, not an establishment: the same legal person continued as a company."
     }
   },
   "legalBasis": {

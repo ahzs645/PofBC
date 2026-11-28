@@ -125,6 +125,17 @@ test('the BC Forest Service timeline dates the wording it names', async () => {
     assert.deepEqual(history.notes, [], 'sharing the emblem must not add a specimen date')
   }
   assert.equal(historyOf({ id: 'unrelated-patch', label: 'map and tree' }).logo, null)
+  assert.deepEqual(historyOf({ id: 'unrelated-patch', label: 'map and tree' }).specimens, [])
+})
+
+test('the UBC Patrol shield is dated by its listing, as a specimen and not as an adoption', async () => {
+  const { historyOf } = await import('./patchHistory.js')
+  const { notes, specimens } = historyOf({ id: 'S56-O57', label: 'University / British Columbia / Patrol — upper shield' })
+  assert.deepEqual(notes, [])
+  assert.equal(specimens.length, 1)
+  assert.match(specimens[0].text, /University of British Columbia patch - 1999/)
+  assert.match(specimens[0].era, /^Listed as 1999$/)
+  assert.match(specimens[0].source.url, /^https:\/\/github\.com\/ahzs645\/patcher\//)
 })
 
 test('each available source crop belongs to its design and retains its own medium', { skip: !manifest }, () => {

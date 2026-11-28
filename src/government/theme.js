@@ -84,7 +84,8 @@ export const mix = (colour, base, t) => {
 }
 
 /** A node's colour: its branch's, or the sun's for the people. */
-export const colourOf = (node, theme) => (node.kind === 'people' ? theme.people : theme.branch[node.branch] ?? theme.inkMuted)
+// A body outside government is drawn in the muted ink, not its lane's branch colour: it is not part of the executive.
+export const colourOf = (node, theme) => (node.kind === 'people' ? theme.people : node.lane === 'outside' ? theme.inkMuted : theme.branch[node.branch] ?? theme.inkMuted)
 
 /** The fill for a node in each state — the selected one solid, its neighbours tinted, the rest quiet. */
 export const fillOf = (colour, theme, { selected, connected }) => {

@@ -251,6 +251,13 @@ export const GLYPHS = {
   pentagon: (size, props) => <polygon points={polygon(5, size * 0.9)} {...props} />,
   hexagon: (size, props) => <polygon points={polygon(6, size * 0.9)} {...props} />,
   triangle: (size, props) => <polygon points={polygon(3, size)} {...props} />,
+  // A body outside government: a ring round an open centre, since it is not one of the Crown's own.
+  ring: (size, props) => (
+    <g>
+      <circle r={size * 0.85} {...props} />
+      <circle r={size * 0.38} {...props} fill="none" />
+    </g>
+  ),
   // A sub-agency: a dot in its branch colour, without an outline, as the model draws its own.
   dot: (size, { stroke }) => <circle r={size} fill={stroke} fillOpacity={0.75} />
 }
@@ -268,6 +275,7 @@ export const KINDS = {
   'health-authority': { glyph: 'hexagon', label: 'Health authorities', one: 'Health authority' },
   court: { glyph: 'pentagon', label: 'Courts', one: 'Court' },
   sub: { glyph: 'dot', label: 'Sub-agencies', one: 'Sub-agency' },
+  independent: { glyph: 'ring', label: 'Outside government', one: 'Outside government' },
   'regional-hospital-district': { glyph: 'triangle', label: 'Regional hospital districts', one: 'Regional hospital district (local)' },
   'hospital-improvement-district': { glyph: 'triangle', label: 'Hospital improvement districts', one: 'Hospital improvement district (local)' }
 }
@@ -282,22 +290,34 @@ export const RELATIONS = {
   // Working with a ministry without answering to it, as the First Nations Health Authority does.
   partner: { label: 'Partner of', legend: 'Partner of', marker: null, dash: '1.5 3', curve: true },
   // Owning a subsidiary, which is not answering for it: not a line to the people.
-  owned: { label: 'Owns', legend: 'Owned by', marker: null, dash: '6 2 1 2', curve: false }
+  owned: { label: 'Owns', legend: 'Owned by', marker: null, dash: '6 2 1 2', curve: false },
+  // Relationships that are not accountability (bodyLinks.js), drawn only between bodies on the
+  // diagram in the year: none of them is a step on the path to the people.
+  controls: { label: 'Holds the voting control of', reverse: 'Voting control held by', legend: 'Voting control', marker: 'filled', dash: '6 2', curve: true },
+  stake: { label: 'Holds non-voting shares in', reverse: 'Non-voting shares held by', legend: 'Non-voting shares', marker: 'hollow', dash: '6 2', curve: true },
+  regulates: { label: 'Regulates', reverse: 'Regulated by', legend: 'Regulates', marker: 'bar', dash: '3 2', curve: true },
+  contract: { label: 'Contracts with', reverse: 'Under contract to', legend: 'Contract or service', marker: 'diamond', dash: '1 2', curve: true },
+  operates: { label: 'Operates the assets of', reverse: 'Its assets operated by', legend: 'Operates assets of', marker: 'chevrons', dash: '3 2', curve: true },
+  // Not the constitutional "appoints" line, which the path to the people follows.
+  board: { label: 'Appoints directors of', reverse: 'Directors appointed by', legend: 'Board appointed by', marker: 'filled', dash: '1 2', curve: true },
+  funds: { label: 'Pays the expenses of', reverse: 'Expenses paid by', legend: 'Funded by', marker: 'double', dash: '1 2', curve: true }
 }
 
 const MARKERS = {
   double: 'M0,-3 L3,0 L0,3 Z M3,-3 L6,0 L3,3 Z',
   filled: 'M0,-3 L6,0 L0,3 Z',
   hollow: 'M0,-3 L6,0 L0,3 Z',
-  chevrons: 'M0,-3 L2,0 L0,3 M3,-3 L5,0 L3,3'
+  chevrons: 'M0,-3 L2,0 L0,3 M3,-3 L5,0 L3,3',
+  bar: 'M3,-3.5 L3,3.5 M0,-3 L0,3',
+  diamond: 'M0,0 L3,-2.6 L6,0 L3,2.6 Z'
 }
 
 export const MarkerPath = ({ kind, colour, fill }) => kind && (
   <path
     d={MARKERS[kind]}
-    fill={kind === 'chevrons' ? 'none' : kind === 'hollow' ? fill : colour}
+    fill={kind === 'chevrons' || kind === 'bar' ? 'none' : kind === 'hollow' || kind === 'diamond' ? fill : colour}
     stroke={colour}
-    strokeWidth={kind === 'chevrons' ? 1.1 : 0.8}
+    strokeWidth={kind === 'chevrons' || kind === 'bar' ? 1.1 : 0.8}
     strokeLinejoin="round"
     transform="translate(-3,0)"
   />
@@ -342,7 +362,8 @@ export const edgeTitle = (edge, from, to) => {
     case 'part': return `${b} is part of ${a}`
     case 'partner': return `${b} is a partner of the ${a}`
     case 'owned': return `${b} is a subsidiary of ${a}: owned, which is not answering to it`
-    default: return `${a} and ${b}`
+    // A relationship between bodies carries its own sentence, from its type (bodyLinks.js).
+    default: return edge.title ? `${edge.title}: not a line of accountability` : `${a} and ${b}`
   }
 }
 const clockwise = (angle) => ((angle + Math.PI / 2) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)
@@ -488,6 +509,8 @@ export const GovernmentGraph = ({ government, selectedId, onSelect, hiddenKinds,
   }
   // The local bodies' lane, when they are shown.
   const localLane = frame.teeth.find((tooth) => tooth.group === 'local' && tooth.end - tooth.start > 0.12) ?? null
+  // Bodies outside government that the Province holds a stake in or a lever on (BC Ferries since 2003).
+  const outsideLane = frame.teeth.find((tooth) => tooth.group === 'outside') ?? null
   // The branch label sits just beyond the highest part of the rim it spans.
   const labelRadius = (sector, middle, span) => {
     let top = geometry.rim
@@ -643,6 +666,14 @@ export const GovernmentGraph = ({ government, selectedId, onSelect, hiddenKinds,
                 <path id="unattached-label" d={laneArc(unattachedLane, 'NO MINISTRY ESTABLISHED')} fill="none" />
                 <text className="gov-graph__ring-label gov-graph__ring-label--lane" fill={theme.inkMuted}>
                   <textPath href="#unattached-label" startOffset="50%" textAnchor="middle">NO MINISTRY ESTABLISHED</textPath>
+                </text>
+              </g>
+            )}
+            {outsideLane && (
+              <g>
+                <path id="outside-label" d={laneArc(outsideLane, 'OUTSIDE GOVERNMENT')} fill="none" />
+                <text className="gov-graph__ring-label gov-graph__ring-label--lane" fill={theme.inkMuted}>
+                  <textPath href="#outside-label" startOffset="50%" textAnchor="middle">OUTSIDE GOVERNMENT</textPath>
                 </text>
               </g>
             )}

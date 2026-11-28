@@ -170,19 +170,6 @@ export const RELATED_BODIES = [
     relationships: [relation('translink', 'TransLink', 'Separate regional transportation authority')]
   },
   {
-    id: 'bc-ferry-authority-2003', name: 'B.C. Ferry Authority', shortName: 'BC Ferry Authority',
-    aliases: ['B.C. Ferry Authority', 'BC Ferry Authority 2003'], kind: 'ferry-authority',
-    officialUrl: 'https://www.bcferryauthority.com/',
-    description: 'The authority created under the 2003 coastal ferry governance model holds BC Ferries’ voting share and oversees its strategic direction in the public interest. BC Ferry Services Inc. provides the ferry service; the BC Ferries Commissioner is the separate regulator.',
-    historyNote: 'This is the modern authority. The historical British Columbia Ferry Authority of 1964–1977 has its own atlas record and artwork.',
-    sources: [source('B.C. Ferry Authority — About us and governance model', 'https://www.bcferryauthority.com/about-us/')],
-    salaryEmployers: [],
-    relationships: [
-      relation('bc-ferry-corporation', 'BC Ferries', 'Holds the voting share of BC Ferry Services Inc., which succeeded the British Columbia Ferry Corporation in 2003', { year: 2002, mode: 'graph' }),
-      relation('bc-ferry-authority', 'British Columbia Ferry Authority, 1964–1977', 'Earlier authority with a similar name', { year: 1970, mode: 'graph' })
-    ]
-  },
-  {
     id: 'e-comm', name: 'E-Comm 9-1-1', shortName: 'E-Comm', aliases: ['E-Comm', 'EComm', 'E-Comm 911'],
     kind: 'emergency-communications', officialUrl: 'https://www.ecomm911.ca/',
     description: 'An emergency communications corporation serving local governments and public safety agencies. Its shareholders participate in its radio network and appoint its board. It operates on a cost-recovery basis.',

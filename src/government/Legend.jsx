@@ -20,6 +20,7 @@ export const ENTITY_ROWS = [
   { id: 'health', label: 'Health authorities', kinds: ['health-authority'], swatch: 'hexagon' },
   { id: 'courts', label: 'Courts & tribunals', kinds: ['court', 'tribunal'], swatch: 'pentagon' },
   { id: 'subs', label: 'Sub-agencies', kinds: ['sub'], swatch: 'subs' },
+  { id: 'independent', label: 'Outside government', kinds: ['independent'], swatch: 'ring' },
   { id: 'local', label: 'Local bodies', kinds: ['regional-hospital-district', 'hospital-improvement-district'], swatch: 'triangle' }
 ]
 
@@ -30,7 +31,15 @@ export const RELATION_ROWS = [
   { id: 'responsible', label: 'Answers for', swatch: 'responsible' },
   { id: 'part', label: 'Part of', swatch: 'part' },
   { id: 'partner', label: 'Partner of', swatch: 'partner' },
-  { id: 'owned', label: 'Owned by', swatch: 'owned' }
+  { id: 'owned', label: 'Owned by', swatch: 'owned' },
+  // Relationships between bodies that are not accountability (bodyLinks.js).
+  { id: 'controls', between: true, label: 'Voting control', swatch: 'controls' },
+  { id: 'stake', between: true, label: 'Non-voting shares', swatch: 'stake' },
+  { id: 'regulates', between: true, label: 'Regulates', swatch: 'regulates' },
+  { id: 'contract', between: true, label: 'Contract or service', swatch: 'contract' },
+  { id: 'operates', between: true, label: 'Operates assets of', swatch: 'operates' },
+  { id: 'board', between: true, label: 'Board appointed by', swatch: 'board' },
+  { id: 'funds', between: true, label: 'Funded by', swatch: 'funds' }
 ]
 
 /** The model's legend inks, per theme. */
@@ -55,6 +64,12 @@ const EntitySwatch = ({ shape, ink, fill, dashed = false }) => {
     hexagon: <polygon points="8.00,2.00 13.20,5.00 13.20,11.00 8.00,14.00 2.80,11.00 2.80,5.00" {...stroke} />,
     pentagon: <polygon points="8.00,2.50 13.71,6.65 11.53,13.35 4.47,13.35 2.29,6.65" {...stroke} />,
     triangle: <polygon points="8.00,2.20 14.00,13.20 2.00,13.20" {...stroke} />,
+    ring: (
+      <>
+        <circle cx="8" cy="8" r="5.5" {...stroke} />
+        <circle cx="8" cy="8" r="2.4" fill="none" stroke={ink} strokeWidth="1" />
+      </>
+    ),
     double: (
       <>
         <rect x="2.5" y="2.5" width="11" height="11" rx="2.5" {...stroke} />
@@ -84,7 +99,14 @@ const RelationSwatch = ({ shape, ink, fill }) => {
     responsible: <>{curve}<path d="M9.5,2.2 L12.3,5 L9.5,7.8 M13.5,2.2 L16.3,5 L13.5,7.8" fill="none" stroke={ink} strokeWidth="1.1" /></>,
     part: <line x1="1" y1="6" x2="25" y2="6" stroke={ink} strokeWidth="1.2" strokeDasharray="4 2" />,
     partner: <path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1.5 3" />,
-    owned: <line x1="1" y1="6" x2="25" y2="6" stroke={ink} strokeWidth="1.2" strokeDasharray="6 2 1 2" />
+    owned: <line x1="1" y1="6" x2="25" y2="6" stroke={ink} strokeWidth="1.2" strokeDasharray="6 2 1 2" />,
+    controls: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="6 2" /><path d="M10.5,1.8 L16,5 L10.5,8.2 Z" fill={ink} /></>,
+    stake: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="6 2" /><path d="M10.5,1.8 L16,5 L10.5,8.2 Z" fill={fill} stroke={ink} strokeWidth="1.1" /></>,
+    regulates: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="3 2" /><path d="M12,1.5 L12,8.5 M15,1.5 L15,8.5" fill="none" stroke={ink} strokeWidth="1.1" /></>,
+    contract: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M10,5 L13,2.4 L16,5 L13,7.6 Z" fill={fill} stroke={ink} strokeWidth="1.1" /></>,
+    operates: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="3 2" /><path d="M9.5,2.2 L12.3,5 L9.5,7.8 M13.5,2.2 L16.3,5 L13.5,7.8" fill="none" stroke={ink} strokeWidth="1.1" /></>,
+    board: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M10.5,1.8 L16,5 L10.5,8.2 Z" fill={ink} /></>,
+    funds: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M9,1.8 L12.2,5 L9,8.2 Z M13,1.8 L16.2,5 L13,8.2 Z" fill={ink} /></>
   }
   return <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">{shapes[shape]}</svg>
 }
@@ -156,11 +178,22 @@ export const Legend = ({ hiddenKinds, hiddenRelations, onToggleKinds, onToggleRe
             </Row>
           ))}
           <p className="gov-legend__heading">Relationships</p>
-          {RELATION_ROWS.map((row) => (
+          {RELATION_ROWS.filter((row) => !row.between).map((row) => (
             <Row key={row.id} label={row.label} shown={!hiddenRelations.has(row.id)} onToggle={hold(() => onToggleRelation(row.id))}>
               <RelationSwatch shape={row.swatch} ink={ink} fill={fill} />
             </Row>
           ))}
+          <p className="gov-legend__heading">Between bodies</p>
+          {RELATION_ROWS.filter((row) => row.between).map((row) => (
+            <Row key={row.id} label={row.label} shown={!hiddenRelations.has(row.id)} onToggle={hold(() => onToggleRelation(row.id))}>
+              <RelationSwatch shape={row.swatch} ink={ink} fill={fill} />
+            </Row>
+          ))}
+          <p className="gov-legend__hint">
+            Control, shares, regulation, contracts, board appointments and funding, drawn for the body
+            chosen. None is a line of accountability: a body answers to the people only along the lines
+            above.
+          </p>
           <p className="gov-legend__heading">Evidence</p>
           <Row label="Unconfirmed bodies" shown={Boolean(includeUndated)} onToggle={hold(onToggleUndated)}>
             <EntitySwatch shape="square" ink={ink} fill={fill} dashed />

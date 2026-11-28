@@ -1188,6 +1188,18 @@
 .gov-evidence__list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }
 .gov-evidence__list li { display: grid; gap: 2px; }
 
+/* Control and relationships (BodyLinksCard.jsx): each relationship, its terms, and its evidence. */
+.gov-links-card__list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
+.gov-links-card__item { display: grid; gap: 4px; font-size: 13px; }
+.gov-links-card__claim { margin: 0; font-size: 14px; }
+.gov-links-card__terms { margin: 0; color: var(--gov-ink); line-height: 1.45; }
+.gov-links-card__item .gov-show-more { justify-self: start; height: 28px; margin-top: 2px; }
+.gov-links-card__evidence { list-style: none; margin: 4px 0 0; padding: 0 0 0 10px; border-left: 2px solid var(--gov-outline); display: grid; gap: 6px; }
+.gov-links-card__evidence li { overflow-wrap: anywhere; }
+.gov-links-card__quote { display: block; margin-top: 2px; font-style: italic; color: var(--gov-ink-3); }
+/* A proposal shows intent, not the arrangement in force: set back from the sources that carry the link. */
+.gov-links-card__proposal { opacity: 0.75; }
+
 .gov-stages { margin-top: 16px; }
 .gov-stages ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .gov-stages li { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }

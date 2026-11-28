@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { collectionById } from './collections.js'
 import { gallerySections } from './gallerySearch.js'
 import {
-  PRESENT_YEAR, allLogosOf, currentMarkOf, datedMarksOf, documentedCounts, firstMarkYear, logosInYear, organizationStatus, yearsOf
+  GALLERY_MODES, PRESENT_YEAR, SOURCE_GROUPINGS, allLogosOf, currentMarkOf, datedMarksOf, documentedCounts, firstMarkYear,
+  isGalleryMode, lastMarkOf, logoChanges, logosInYear, organizationStatus, yearsOf
 } from './galleryModes.js'
 
 test('date texts read as the years they name, and no more', () => {
@@ -72,5 +73,36 @@ test('today’s card shows a mark dated to the present, or leaves the collection
   for (const collection of all) {
     const mark = currentMarkOf(collection)
     if (mark) assert.ok(datedMarksOf(collection).some(({ entry, open }) => entry === mark && open))
+  }
+})
+
+test('a logo change follows the mark in use before it, and leaves out marks that stand beside a logo', () => {
+  const hydro = collectionById('bc-hydro')
+  const changes = logoChanges([hydro])
+  const first = changes.find(({ year }) => year === 1990)
+  assert.ok(first, 'BC Hydro’s 1990 change')
+  assert.ok(first.before.from < 1990)
+  assert.ok(first.after.every(({ from }) => from === 1990))
+  const all = gallerySections('').flatMap(({ collections }) => collections)
+  for (const change of logoChanges(all)) {
+    assert.ok(change.before.from < change.year, `${change.collection.id} ${change.year} follows an earlier mark`)
+    assert.ok(change.after.every(({ entry }) => !entry.markRole), `${change.collection.id} ${change.year} is the organization’s own logo`)
+    assert.equal(change.alongside, change.before.to > change.year + 1)
+  }
+})
+
+test('a former organization shows the last logo dated to it', () => {
+  const department = collectionById('recreation-conservation')
+  const last = lastMarkOf(department)
+  assert.ok(last)
+  assert.ok(datedMarksOf(department).every(({ to }) => to <= last.to))
+})
+
+test('every mode has its own value, and the sources groupings label every record value they find', () => {
+  assert.equal(new Set(GALLERY_MODES.map(({ value }) => value)).size, GALLERY_MODES.length)
+  for (const mode of ['former', 'changes', 'sources']) assert.ok(isGalleryMode(mode))
+  const logos = allLogosOf(gallerySections('').flatMap(({ collections }) => collections))
+  for (const grouping of SOURCE_GROUPINGS) {
+    for (const { entry } of logos) assert.ok(grouping.labels[grouping.keyOf(entry)], `${entry.id} has a ${grouping.value} label`)
   }
 })

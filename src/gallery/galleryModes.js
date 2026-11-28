@@ -9,7 +9,7 @@
 //     the same organization is documented. The timeline says which of the two each card is.
 // A mark whose dates are unestablished is left off the timeline and counted, not placed.
 
-import { GALLERY_COLLECTIONS, entriesOf } from './collections.js'
+import { APPLICABILITY, FIDELITY, GALLERY_COLLECTIONS, PROVENANCE, entriesOf } from './collections.js'
 import { IDENTITY_COVERAGE } from './identityCoverage.js'
 import { nodesOf } from './collectedCollections.js'
 import { CURRENT_AS_OF, CURRENT_BODIES } from '../government/currentData.js'
@@ -163,11 +163,59 @@ export const allLogosOf = (collections) => {
     }))
 }
 
+// ── Former organizations ─────────────────────────────────────────────────────────────────────────
+
+/** The newest dated mark an organization had: the one ending latest, the later-begun on a tie. */
+export const lastMarkOf = (collection) => datedMarksOf(collection)
+  .reduce((last, mark) => (!last || mark.to > last.to || (mark.to === last.to && mark.from >= last.from) ? mark : last), undefined)
+
+// ── Logo changes ─────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Every time an organization's own logo changed, as its dates have it: the year a newly dated mark
+ * begins, and the mark in use before it. A commemorative, campaign, event, partner or decorative
+ * mark stands beside an organization's logo rather than replacing it, so it is left out. The year
+ * is the first one the new mark is dated to, which is an adoption only where its record says so.
+ * `alongside` is a new mark whose predecessor stays dated for more than a year after it begins.
+ */
+export const logoChanges = (collections) => {
+  const changes = []
+  for (const collection of collections) {
+    const marks = datedMarksOf(collection).filter(({ entry }) => !entry.markRole)
+    const starts = [...new Set(marks.map(({ from }) => from))]
+    for (const year of starts.slice(1)) {
+      const after = marks.filter(({ from }) => from === year)
+      const earlier = marks.filter(({ from }) => from < year)
+      const inUse = earlier.filter(({ to }) => to >= year - 1)
+      const before = (inUse.length ? inUse : earlier)
+        .reduce((last, mark) => (mark.from > last.from || (mark.from === last.from && mark.to > last.to) ? mark : last))
+      changes.push({
+        collection, year, before, after,
+        adopted: after.some(({ entry }) => entry.identity?.applicability?.kind === 'documented_adoption'),
+        alongside: before.to > year + 1
+      })
+    }
+  }
+  return changes
+}
+
+// ── What the gallery's artwork and dates rest on ────────────────────────────────────────────────
+
+/** The ways to group logos by their identity record, each with its groups in the record's order. */
+export const SOURCE_GROUPINGS = [
+  { value: 'provenance', label: 'Where the artwork came from', keyOf: (entry) => entry.identity?.provenance, labels: PROVENANCE },
+  { value: 'dates', label: 'What the date rests on', keyOf: (entry) => entry.identity?.applicability?.kind, labels: APPLICABILITY },
+  { value: 'fidelity', label: 'How closely it is checked', keyOf: (entry) => entry.identity?.fidelity, labels: FIDELITY }
+]
+
 export const GALLERY_MODES = [
   { value: '', label: 'Collections', title: 'Each organization’s collection, by type' },
-  { value: 'all', label: 'All logos', title: 'Every logo in the gallery at once' },
+  { value: 'all', label: 'All logos', title: 'Every logo in the gallery at once, by category or by date' },
   { value: 'current', label: 'Current organizations', title: 'Organizations that stand today, with their newest logo' },
-  { value: 'timeline', label: 'Timeline', title: 'Scrub through the years to see each organization’s logo at the time' }
+  { value: 'former', label: 'Former organizations', title: 'Organizations that no longer stand, with the last logo dated to them' },
+  { value: 'timeline', label: 'Timeline', title: 'Scrub through the years to see each organization’s logo at the time' },
+  { value: 'changes', label: 'Logo changes', title: 'Each time an organization’s logo changed, the old beside the new' },
+  { value: 'sources', label: 'Sources', title: 'Every logo by where its artwork came from, what its date rests on, or how closely it is checked' }
 ]
 
 export const isGalleryMode = (value) => GALLERY_MODES.some((mode) => mode.value === value)

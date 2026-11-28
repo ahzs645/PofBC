@@ -1688,19 +1688,20 @@ export const COLLECTION_ERAS = {
     {
       id: 'bct-flag',
       status: 'held',
-      years: 'by 2007–2008',
+      years: 'by 2001',
       label: 'The flag',
-      note: 'The provincial flag, waving, with the name: above it on the covers of the 2007 and 2008 service ' +
-        'plans, and beside it in white on red in a supplied picture that nothing dates. Which came first, ' +
-        'and whether both were in use at once, is not known. The one above the name is held, from a service ' +
-        'plan’s cover; the one beside it on red has not been obtained.',
+      note: 'The provincial flag, waving, with the name: beside it in blue on the cover of the 2001–2004 ' +
+        'performance plan, and above it in white on the covers of the 2007 and 2008 service plans. A supplied ' +
+        'picture that nothing dates shows it beside the name in white on red. Both arrangements are held as ' +
+        'the publications’ own vectors; whether they were in use at once is not known.',
       applicability: {
         kind: 'first_observation',
-        years: 'by 2007–2008',
-        note: 'On the service plans of 2007 and February 2008. BC Transit took its name in 1982, which does ' +
-          'not date the flag; the supplied picture was filed under “pre 2000”, which is not evidence either.'
+        years: 'by 2001',
+        note: 'On the Performance Plan 2001–2004 (Legislative Library), then the service plans of 2007 and ' +
+          'February 2008. BC Transit took its name in 1982, which does not date the flag; the supplied picture ' +
+          'was filed under “pre 2000”, which is not evidence either.'
       },
-      seenAt: ['https://www.bcbudget.gov.bc.ca/2007/sp/pdf/agency/bctransit.pdf'],
+      seenAt: ['https://digitalcollections.llbc.leg.bc.ca/handle/123456789/286254', 'https://www.bcbudget.gov.bc.ca/2007/sp/pdf/agency/bctransit.pdf'],
       sources: [BCT_SOURCES.S2, BCT_SOURCES.S3, BCT_SOURCES.S1]
     },
     {

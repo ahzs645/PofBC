@@ -15,10 +15,17 @@ import { episodesIn, fold, forerunnerIn, MINISTRY_EPISODES, predecessorsOf, slug
 import { ELECTIONS, LIEUTENANT_GOVERNORS, PENDING_ELECTION, PREMIERS } from './timelineData.js'
 import { CROWN_CATEGORY_SOURCES, crownCategoryOf } from './crownCategories.js'
 import { monarchOn } from './monarchs.js'
-import { HISTORICAL_BODIES, HISTORY_SOURCES, MINISTERS, OFFICE_HOLDERS, SUB_AGENCIES as LEGACY_SUB_AGENCIES, LOCAL_BODIES } from './historyData.js'
+import { BODY_LINKS, HISTORICAL_BODIES, HISTORY_SOURCES, MINISTERS, OFFICE_HOLDERS, SUB_AGENCIES as LEGACY_SUB_AGENCIES, LOCAL_BODIES } from './historyData.js'
+import { LINK_TYPES, PROVINCE, PROVINCE_NAME, PROVINCE_NODE, linkStands, linkYears } from './bodyLinks.js'
 import { JOINT_OWNERSHIP } from './jointOwnership.js'
 
 const SUB_AGENCIES = LEGACY_SUB_AGENCIES.map((entry) => JOINT_OWNERSHIP[entry.id] ? { ...entry, ...JOINT_OWNERSHIP[entry.id] } : entry)
+
+/** The name of an atlas body that is not drawn in the year shown, for a list of its relationships. */
+const atlasName = (id) => {
+  const record = HISTORICAL_BODIES.find((body) => body.id === id && body.name) ?? CURRENT_BODIES.find((body) => body.id === id) ?? LEGACY_SUB_AGENCIES.find((entry) => entry.id === id)
+  return record?.shortName ?? record?.name ?? id
+}
 
 /** The BC Archives diagram every ministry episode comes from. */
 const ARCHIVES_DIAGRAM = {
@@ -481,8 +488,9 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       ...(operating ? { shortName: operating.name, operatingName: operating } : {}),
       group,
       inferredGroup: !present && Boolean(group) && !stated,
-      // Known to have existed that year, with no ministry named for it in the sources.
-      unattached: !group && body.ring === 'outer' && !partnerOnly,
+      // Known to have existed that year, with no ministry named for it in the sources. A body in a
+      // lane of its own (outside government) is placed by what it is, not by a missing ministry.
+      unattached: !group && body.ring === 'outer' && !partnerOnly && !body.lane,
       uncertain,
       present,
       events: eventsFor(subjects),
@@ -546,7 +554,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     place({ ...body, established, head: head ?? null, description: body.description ?? record?.description ?? null }, record)
   }
 
-  const KIND = { 'crown-corporation': 'crown-corporation', agency: 'agency', tribunal: 'tribunal', 'health-authority': 'health-authority' }
+  const KIND = { 'crown-corporation': 'crown-corporation', agency: 'agency', tribunal: 'tribunal', 'health-authority': 'health-authority', independent: 'independent' }
   // What a body was called on the day: the period an order gave it, or its record's name.
   const nameOn = (record) => (record.names ?? []).find(([, from, to]) => (!from || startOf(from) <= day) && (!to || startOf(to) > day)) ?? null
   // Between the last day the old name is shown and the latest day of the rename, either name may be the
@@ -575,6 +583,9 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       kind: KIND[record.kind] ?? 'agency',
       branch: 'executive',
       ring: 'outer',
+      // Not an agent of the government, though the Province holds a stake in it or a lever on it (BC
+      // Ferries since 2003): drawn apart from the ministries, in a lane of its own.
+      ...(record.kind === 'independent' ? { lane: 'outside' } : {}),
       name: nameOn(record)?.[0] ?? record.name,
       ...(nameOn(record) && nameOn(record)[0] !== record.name ? { laterName: record.name, nameSince: nameOn(record) } : {}),
       ...(nameTransitionOn(record) ? { nameTransition: nameTransitionOn(record) } : {}),
@@ -814,6 +825,62 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     const ministry = standing.find((episode) => fold(episode.name) === fold(partner.ministry))
     if (ministry) link(ministry.id, partner.body, 'partner')
   }
+
+  // Relationships that are not accountability (bodyLinks.js): voting control, shares, regulation,
+  // contracts. Each body carries every link it is party to, standing in the year or not; a link that
+  // stands, between two bodies on the diagram, of a type that is drawn, is also a line.
+  const byNode = new Map(nodes.map((node) => [node.id, node]))
+  const nodeOfParty = (party) => (party === PROVINCE ? PROVINCE_NODE : typeof party === 'string' ? party : null)
+  const partyName = (party) => {
+    if (party === PROVINCE) return PROVINCE_NAME
+    if (typeof party !== 'string') return party.name
+    const node = byNode.get(party)
+    return node?.shortName ?? node?.name ?? atlasName(party)
+  }
+  const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1)
+  const lines = new Map()
+  for (const link of BODY_LINKS) {
+    const type = LINK_TYPES[link.type]
+    if (!type) continue
+    const standing = linkStands(link, year, day)
+    const ends = [link.from, link.to].map(nodeOfParty)
+    const shared = {
+      id: link.id,
+      type: link.type,
+      standing,
+      years: linkYears(link),
+      start: link.start ?? null,
+      startMeaning: link.startMeaning ?? null,
+      end: link.end ?? null,
+      endMeaning: link.endMeaning ?? null,
+      lastSeen: link.lastSeen ?? null,
+      observed: link.observed ?? [],
+      terms: link.terms,
+      note: link.note,
+      drawnAs: type.edge,
+      evidence: link.evidence.map((item) => ({ ...item, source: item.source === null ? null : { url: HISTORY_SOURCES[item.source], title: item.title } }))
+    }
+    ends.forEach((id, index) => {
+      const node = id && byNode.get(id)
+      if (!node) return
+      const other = index === 0 ? link.to : link.from
+      const otherId = nodeOfParty(other)
+      ;(node.links ??= []).push({
+        ...shared,
+        label: index === 0 ? type.forward : type.reverse,
+        // The Province's own links are read as the Province's, not the Lieutenant Governor's.
+        asProvince: (index === 0 ? link.from : link.to) === PROVINCE,
+        other: { id: otherId, name: partyName(other), drawn: Boolean(otherId && byNode.has(otherId)) }
+      })
+    })
+    if (!standing || !type.edge || !ends.every((id) => id && byNode.has(id))) continue
+    const key = `${ends[0]}|${ends[1]}|${type.edge}`
+    const title = `${sentence(partyName(link.from))} ${type.forward.toLowerCase()} ${partyName(link.to)}`
+    const line = lines.get(key)
+    if (line) line.title = `${line.title}; ${title.charAt(0).toLowerCase()}${title.slice(1)}`
+    else lines.set(key, { from: ends[0], to: ends[1], kind: type.edge, link: link.id, title })
+  }
+  for (const line of lines.values()) edges.push(line)
 
   // What kind of Crown corporation each is, from the year the Budget's list is for (crownCategories.js).
   for (const node of nodes) {

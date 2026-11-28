@@ -83,13 +83,29 @@ const FOREST_EMBLEM_PATCH_LOGOS = {
 }
 
 /**
- * A patch's context: the timeline notes its wording matches, and the related Departmental Logos
- * entry with its evidence line. An emblem link adds no specimen-date claim.
- * @returns {{ notes: {id: string, era: string, text: string}[], logo: {id: string, name: string, evidence: string} | null }}
+ * Specimens that carry a year: a listing or caption that dates one photographed patch. A year
+ * without a cited record of adoption or issue dates that specimen, never the design.
+ */
+const SPECIMENS = {
+  'S56-O57': [{
+    id: 'ubc-patrol-1999-listing',
+    era: 'Listed as 1999',
+    text: 'A photograph of this patch was supplied with the title “University of British Columbia patch - 1999”, a seller’s listing name. The drawing is measured from it.',
+    source: {
+      title: 'The photograph, in Patcher',
+      url: 'https://github.com/ahzs645/patcher/blob/main/library/supplied/ubc-patrol-shield/source/reference-1999.webp'
+    }
+  }]
+}
+
+/**
+ * A patch's context: the timeline notes its wording matches, the related Departmental Logos entry
+ * with its evidence line, and any dated specimens. An emblem link adds no specimen-date claim.
+ * @returns {{ notes: {id: string, era: string, text: string}[], logo: {id: string, name: string, evidence: string} | null, specimens: {id: string, era: string, text: string, source: {title: string, url: string}}[] }}
  */
 export function historyOf(patch) {
   const notes = NOTES.filter((note) => note.test(patch.label)).map(({ id, era, text }) => ({ id, era, text }))
   const logoId = FOREST_EMBLEM_PATCH_LOGOS[patch.id] ?? (patch.group ? FOREST_OVAL_LOGOS[patch.group] : undefined)
   const logo = logoId ? FOREST_LOGOS.find((entry) => entry.id === logoId) ?? null : null
-  return { notes, logo: logo && { id: logo.id, name: logo.name, evidence: logo.evidence } }
+  return { notes, logo: logo && { id: logo.id, name: logo.name, evidence: logo.evidence }, specimens: SPECIMENS[patch.id] ?? [] }
 }

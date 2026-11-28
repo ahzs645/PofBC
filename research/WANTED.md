@@ -232,6 +232,17 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   (original contract ss. 1.01, 3.01-3.04; amendments cl. 3.11). Open: other clause-level effective
   dates, BC Ferry Services' executed 2 April 2003 memorandum and share registers, and the first BC
   Ferries Commissioner's appointment and first report (the office apart from the person).
+  **28 November 2026:** BC Ferry Services Inc. and the B.C. Ferry Authority are now drawn (outside
+  government, from 2 and 1 April 2003), with the control structure as links
+  (`history/links-2026-11-28.json`): the Authority's one Class B voting share, the Province's 75,477
+  Class C preferred shares convertible to voting control on a sale, the contract, the Commissioner,
+  the BCTFA terminal leases, board appointments (2 of 9 until 22 May 2019, 4 since) and expenses. The
+  Commissioner's office is dated from the Act's force (1 April 2003). Still open: **when the
+  preferred shares were issued** (the 2003 deck planned 75,000; drawn only for 2025 and 2026 until
+  then; BC Ferries' 2003/04 annual report or statements); **the ferry terminal lease's own date and
+  term** (drawn for 2003 only, from the contract's definition); the Item URLs of the two Legislative
+  Library PDFs cited (the January 2003 BC Ferries deck and Powerex's 2004 note on BCTC), which the
+  repository search did not surface.
 - [ ] **E5 (P2) Pensions and land titles.** The Public Sector Pension Plans Act's 1999/2000
   commencement orders for its corporate provisions; LTSA's 2005 establishment and operating agreement.
 - [ ] **E6 (P2) The 2026 service-plan exemption list and the Public Accounts' reporting entities.**
@@ -342,10 +353,19 @@ designation days of 51 more councils and corrected the Capital Health Board's st
 
 - [ ] **G1 (P1, our side) New line types.** Started: a subsidiary is now drawn as ownership ("Owned
   by"), and ownership is not a step on the path to the people (Powertech no longer answers to the
-  people through BC Hydro). *Model support needed* for the rest: administered by, member of, board
-  appointed by (not the constitutional "appoints" line, which the path follows), funded by,
-  regulated by, inspects, oversees, each drawn and each kept off the accountability path unless a
-  source makes it one. The review's crowns, branches and hospital-district evidence gives examples.
+  people through BC Hydro). **28 November 2026:** the model now has relationships between bodies
+  (`history/links-*.json`, `src/government/bodyLinks.js`; see `README.md`), drawn on their own lines
+  and kept off the accountability path: voting control, non-voting shares, regulated by, contract or
+  service, operates assets of, board appointed by, funded by. First uses: the coastal ferry
+  structure and BCTC, BC Hydro, the BCUC and Powerex (2003–2010). Still needed: administered by,
+  member of, inspects, oversees, and filling these in for the other bodies the review's crowns,
+  branches and hospital-district evidence covers.
+- [ ] **G1a (P2) BCTC's agreements and periods.** BCTC's links rest on its 2005 service plan and
+  Powerex's 2004 note: operations from August 2003 and the Act's force in July 2003 are months, not
+  days. Open: the Transmission Corporation Act's assent and commencement days, the Key Agreements
+  with BC Hydro designated by Order in Council in November 2003 (the OIC number), BCTC's 2010 end
+  day under the Clean Energy Act, and later sightings of Powerex as a BCTC transmission customer
+  (drawn for 2004 and 2005 only).
 - [ ] **G2 (P1) Scrutiny and remedy routes, body by body.** *Supplied, not integrated:* the review's
   handoff has the earlier scrutiny, remedy, Ombudsperson, Auditor General and FOIPPA datasets
   (`datasets/root/`); keep their dated coverage, and do not backfill present law into the past. FOIPPA's local-public-body classes are in

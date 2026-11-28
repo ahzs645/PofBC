@@ -9,6 +9,7 @@ export const reports = {
     pageLabel: 'publisher PDF', sourcePage: 'https://webfiles.islandstrust.bc.ca/islands/local-trust-areas/01-Islands%202050/Public%20Engagement%20Phase%201%202019/2.Open-House-Storyboards_Islands-Trust-Area.pdf'
   },
   leading: report(311041, 'Annual Report 2004/05', 'Leading Edge British Columbia', '2004/05'),
+  ict: report(316442, 'ICT cluster in British Columbia brochure', 'Leading Edge British Columbia', '2006'),
   trust: report(284236, 'Annual Report 2005–2006', 'Islands Trust', '2005/06'),
   well: report(317668, 'Pumphandle Well Protection Plan', 'British Columbia, Environment Canada and the British Columbia Ground Water Association', '2005-12'),
   columbia: report(272585, 'Program Update, issue 14', 'Columbia Basin Fish & Wildlife Compensation Program', 'Spring 2006'),
@@ -33,9 +34,14 @@ const specimen = (id, label, publication, page, locator, fidelityNote, sha256, o
 export const documentSpecimens = {
   leading: [
     specimen('leading-edge-2005', 'Orange frame around the Leading Edge British Columbia wordmark', 'leading', 37,
-      'back cover, above the corporate office address', 'The original outlines carry the orange frame, white inset and two-colour lettering.', '9c6f00b83525dbbccc71c05a11151c053023270a4bc39fb01ea6ebf0507c4d16'),
+      'back cover, above the corporate office address', 'The original outlines carry the orange frame, white inset and two-colour lettering.', '9c6f00b83525dbbccc71c05a11151c053023270a4bc39fb01ea6ebf0507c4d16',
+      { versionLabel: 'Orange and blue · 2004/05 report' }),
     specimen('leading-edge-cover-2005', 'White Leading Edge wordmark with British Columbia below', 'leading', 2,
-      'lower right of the front cover', 'The front cover uses white lettering without the frame. All 26 outlines come from the report.', 'e20334b22cbd5b60e00503bfcbbef7c5898c7a679f4349f1ecb1e21ce5a904b3', { sourceGround: 'dark' })
+      'lower right of the front cover', 'The front cover uses white lettering without the frame. All 26 outlines come from the report.', 'e20334b22cbd5b60e00503bfcbbef7c5898c7a679f4349f1ecb1e21ce5a904b3', { sourceGround: 'dark',
+        alsoSeen: [{ source: reports.ict.sourcePage, date: '2006', label: 'ICT cluster in British Columbia brochure (2006), front cover, the same 26 outlines in white' }] }),
+    specimen('leading-edge-2006-black', 'Black frame around the Leading Edge British Columbia wordmark', 'ict', 22,
+      'back page (rotated 90°), the mark above the contact block, region [73, 433, 182, 491]', 'The one-colour version of the framed mark: 27 black paths for the frame and the lettering cut-outs, and the white inset, all native outlines.', '2c61fff079367e37ca551217419bb65ffdba6e9676d12be6bb659ac0ddd4ace3',
+      { variantOf: 'leading-edge-2005', versionLabel: 'Black · 2006 ICT brochure', bytes: 13312 })
   ],
   trust: [
     specimen('islands-trust-2019', 'Islands Trust tree and shoreline on the Islands 2050 boards', 'boards', 3,

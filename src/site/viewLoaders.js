@@ -17,6 +17,8 @@ export const VIEW_LOADERS = {
   // The posters carry their own drawings, photographs and stage.
   posters: () => import('../posters/PostersView.jsx'),
   signs: () => import('../signs/SignsView.jsx'),
+  // A publication's 3D view brings three.js, fetched only when a book is opened (BookStage.jsx).
+  publications: () => import('../publications/PublicationsView.jsx'),
   cards: () => import('../cards/CardsView.jsx'),
   certificates: () => import('../certificates/CertificatesView.jsx'),
   stickers: () => import('../stickers/StickersView.jsx'),

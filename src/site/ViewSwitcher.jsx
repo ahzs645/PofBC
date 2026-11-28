@@ -36,6 +36,7 @@ export const VIEWS = [
   { id: 'health-map', label: 'Health Maps', group: 'government', description: 'Historical health areas and their modern boundary comparisons' },
   { id: 'salaries', label: 'Salaries', group: 'pay', description: 'Public-sector pay by name, followed across the years' },
   { id: 'posters', label: 'Posters', group: 'objects', description: 'Posters by series, every part clickable for its history' },
+  { id: 'publications', label: 'Publications', group: 'objects', description: 'Books, handbooks and reports, turned over in 3D', badge: 'New' },
   { id: 'signs', label: 'Signs', group: 'objects', description: 'Signs by series, every part clickable for its history' },
   { id: 'cards', label: 'Cards', group: 'objects', description: 'Printed cards by series, every part clickable for its history' },
   { id: 'certificates', label: 'Certificates', group: 'objects', description: 'Historical certificates and a guilloché border generator' },

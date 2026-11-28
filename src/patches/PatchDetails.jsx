@@ -15,12 +15,12 @@ export const photosOf = (patch) => {
   return [...photos.values()]
 }
 
-/** What the BC Forest Service timeline says about the patch's wording, and a Forest Oval's own history. */
+/** What the BC Forest Service timeline says about the patch's wording, a Forest Oval's own history, and dated specimens. */
 export function PatchHistory({ patch }) {
-  const { notes, logo } = historyOf(patch)
+  const { notes, logo, specimens } = historyOf(patch)
   // The printed pieces tied to this patch, read back from the posters' connection registry.
   const printed = postersForPatch(patch.id)
-  if (!notes.length && !logo && !printed.length) return null
+  if (!notes.length && !logo && !printed.length && !specimens.length) return null
   return (
     <section className="patch__history" aria-label="History">
       <h3>History</h3>
@@ -36,6 +36,21 @@ export function PatchHistory({ patch }) {
           From the <a href={FOREST_SERVICE_TIMELINE.url} target="_blank" rel="noreferrer">BC Forest Service timeline</a>: the dates
           bound the wording, not the {patch.collection === 'badges' ? 'badge' : 'patch'} itself.
         </p>
+      )}
+      {specimens.length > 0 && (
+        <>
+          <ul>
+            {specimens.map((specimen) => (
+              <li key={specimen.id}>
+                <span className="patch__era">{specimen.era}</span> {specimen.text}{' '}
+                <a href={specimen.source.url} target="_blank" rel="noreferrer">{specimen.source.title}</a>
+              </li>
+            ))}
+          </ul>
+          <p className="patch__source">
+            A listing’s year dates that specimen, not the design: no record of when the {patch.collection === 'badges' ? 'badge' : 'patch'} was adopted or issued is cited.
+          </p>
+        </>
       )}
       {logo && (
         <p className="patch__source">

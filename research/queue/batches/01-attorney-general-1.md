@@ -39,22 +39,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 22 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 2. British Columbia Ferry Commission
-
-- **id** `bc-ferry-commission` · agency · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Attorney General. Official site: https://www.bcferrycommission.ca/
-- **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf
-- **What it does:** Independent regulator under the Coastal Ferry Act that sets the price cap on fares for BC's coastal ferry operators and approves major capital expenditures.
-- **Held:** no start date; first seen 2010; names on file: BC Ferry Commission (seen 2010), British Columbia Ferry Commission (seen 2015), British Columbia Ferry Commission (seen 2020), British Columbia Ferry Commission (seen 2025)
-- **Events on file:** 2010 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "British Columbia Ferry Commission", "BC Ferry Commission"
-- **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: extend what is on file; fill the years between observations.
-
-### 3. British Columbia Review Board (BCRB)
+### 2. British Columbia Review Board (BCRB)
 
 - **id** `bc-review-board` · tribunal · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bcrb.ca/
@@ -69,7 +54,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 4. Building Code Appeal Board
+### 3. Building Code Appeal Board
 
 - **id** `building-code-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/industry/construction-industry/building-codes-standards/building-code-appeal-board
@@ -84,7 +69,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 5. Community Care and Assisted Living Appeal Board (CCALAB)
+### 4. Community Care and Assisted Living Appeal Board (CCALAB)
 
 - **id** `community-care-and-assisted-living-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www.bcccalab.ca/
@@ -99,7 +84,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 6. Court Services Branch
+### 5. Court Services Branch
 
 - **id** `court-services-branch` · division · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/justice/courthouse-services
@@ -114,7 +99,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 7. Family Justice Services Division
+### 6. Family Justice Services Division
 
 - **id** `family-justice-services-division` · division · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/life-events/divorce/family-justice/who-can-help/family-justice-services-division
@@ -129,7 +114,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 8. Indigenous Justice Secretariat
+### 7. Indigenous Justice Secretariat
 
 - **id** `indigenous-justice-secretariat` · office · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General.
@@ -144,7 +129,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 9. Legal Services Branch
+### 8. Legal Services Branch
 
 - **id** `legal-services-branch` · division · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/justice/for-legal-professionals/articled-student-program/articles-with-legal-services-branch
@@ -159,7 +144,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 10. Multiculturalism and Anti-Racism Branch
+### 9. Multiculturalism and Anti-Racism Branch
 
 - **id** `multiculturalism-and-anti-racism-branch` · division · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/governments/multiculturalism-anti-racism
@@ -174,7 +159,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 11. Property Assessment Appeal Board (PAAB)
+### 10. Property Assessment Appeal Board (PAAB)
 
 - **id** `property-assessment-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www.assessmentappeal.bc.ca/
@@ -189,7 +174,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 12. Safety Standards Appeal Board (SSAB)
+### 11. Safety Standards Appeal Board (SSAB)
 
 - **id** `safety-standards-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/boards-commissions-tribunals/safety-standards-appeal-board
@@ -204,7 +189,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 13. Skilled Trades BC Appeal Board (STBCAB)
+### 12. Skilled Trades BC Appeal Board (STBCAB)
 
 - **id** `skilled-trades-bc-appeal-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: https://www.stbcab.ca/
@@ -219,7 +204,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 4 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 14. Surface Rights Board (SRB)
+### 13. Surface Rights Board (SRB)
 
 - **id** `surface-rights-board` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Attorney General. Official site: http://www.surfacerightsboard.bc.ca/
@@ -234,6 +219,19 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
+### 14. BC Prosecution Service (BCPS)
+
+- **id** `bc-prosecution-service` · division · **P3 — dated; history over time**
+- **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/justice/criminal-justice/bc-prosecution-service
+- **Collected from:** https://www2.gov.bc.ca/gov/content/justice/criminal-justice/bc-prosecution-service/about
+- **What it does:** Conducts criminal prosecutions and appeals on behalf of the Crown under the Crown Counsel Act, acting independently of police and government.
+- **Held:** began 1974
+- **Events on file:** 1974 unit established; 1991 administrative placement; 1991-06 legislation enacted; 2016-10 name observed
+- **Review:** not yet researched
+- **Search for:** "BC Prosecution Service", "BCPS"
+- **Questions:**
+  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+
 ## Hand back
 
 Return **one JSON object for the batch, with one record per body**, in the shape of this skeleton, with every field you could not establish left `null` or empty and the reason in `note`. The field-by-field format, with a worked example, is in `research/queue/README.md` §6. Return new sources with them as `{id, url, title, evidence}`.
@@ -246,31 +244,6 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       "id": "bc-sheriff-services",
       "name": "BC Sheriff Services",
       "kind": "office",
-      "parent_today": "ministry-of-attorney-general-2017",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 01",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
-      "id": "bc-ferry-commission",
-      "name": "British Columbia Ferry Commission",
-      "kind": "agency",
       "parent_today": "ministry-of-attorney-general-2017",
       "established": null,
       "first_observed": null,
@@ -571,6 +544,31 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       "id": "surface-rights-board",
       "name": "Surface Rights Board",
       "kind": "board",
+      "parent_today": "ministry-of-attorney-general-2017",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 01",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "bc-prosecution-service",
+      "name": "BC Prosecution Service",
+      "kind": "division",
       "parent_today": "ministry-of-attorney-general-2017",
       "established": null,
       "first_observed": null,

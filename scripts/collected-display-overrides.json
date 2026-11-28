@@ -566,5 +566,60 @@
   "vancouver-greenest-city-black": { "dark": "all" },
   "vancouver-public-library-2018": { "dark": "all" },
   "vancouver-police-department-2018": { "dark": "all" },
-  "vancouver-economic-commission-2018": { "dark": "all" }
+  "vancouver-economic-commission-2018": { "dark": "all" },
+  "e-comm-2002-wordmark-colour": {
+    "dark-palette": { "#231f20": "#ffffff" },
+    "note": "MuPDF draws the letters as separate paths, so the automatic redraw leaves the black wordmark black on the dark page. There it takes the white of the same report's reversed cover copy (e-comm-2002-wordmark-reversed); the red numerals are left as printed."
+  },
+  "e-comm-2002-wordmark-reversed": {
+    "light-palette": { "#ffffff": "#231f20" },
+    "note": "White as printed over the cover photograph. On the light page the white takes the black (#231f20) of the same report's positive copy (e-comm-2002-wordmark-colour)."
+  },
+  "e-comm-2002-name-reversed": {
+    "light-palette": { "#ffffff": "#231f20" },
+    "note": "White as printed on the inside cover's black band. On the light page the white takes the black (#231f20) of the same report's positive wordmark (e-comm-2002-wordmark-colour)."
+  },
+  "e-comm-2002-name-white-grey": {
+    "light": "all",
+    "note": "White and light grey as printed over the back page's red photograph; the automatic redraw reverses only some of the separately drawn letters, so every faint colour is redrawn on the light page."
+  },
+  "e-comm-2001-name-reversed": { "light": "all" },
+  "e-comm-2001-wordmark-reversed": { "light": "all" },
+  "bcpc-2004-05-signature-green": {
+    "dark-palette": { "#4e6c58": "#ffffff" },
+    "note": "Each letter is its own path, so the automatic redraw lightens only some. On the dark page the signature takes the white of the corporation's own reversed printing (2005/06 and 2006/07 covers, bcpc-2005-06-signature-white)."
+  },
+  "bcpc-2001-02-signature-grey": { "dark-palette": { "#3f3d44": "#ffffff" }, "note": "White as on the 2005/06 and 2006/07 covers." },
+  "bcpc-2002-03-signature-navy": { "dark-palette": { "#1b477b": "#ffffff" }, "note": "White as on the 2005/06 and 2006/07 covers." },
+  "bcpc-2003-04-signature-blue": { "dark-palette": { "#3c6488": "#ffffff" }, "note": "White as on the 2005/06 and 2006/07 covers." },
+  "bcpc-2004-05-short-green": { "dark-palette": { "#4e6c58": "#ffffff" }, "note": "White as on the 2005/06 and 2006/07 covers." },
+  "bcpc-2005-06-signature-white": {
+    "light-palette": { "#ffffff": "#4e6c58" },
+    "note": "White as printed on the plum cover band. On the light page it takes the green of the same signature on the 2004/05 title page (bcpc-2004-05-signature-green)."
+  },
+  "bctc-2008-aboriginal-relations-colour": {
+    "dark-palette": { "#455560": "#ffffff" },
+    "note": "The slate lettering is drawn letter by letter. On the dark page it takes the white of the booklet's own reversed cover copy (bctc-2008-aboriginal-relations-white); the greens are left as printed."
+  },
+  "bctc-2008-aboriginal-relations-white": { "light": "all", "note": "White as printed on the green cover; every faint colour is redrawn on the light page." },
+  "bcf-2001-dogwood-lockup-white": { "light": "all", "note": "White as printed on the khaki back cover, the flower knocked out of the flag; every faint colour is redrawn on the light page." },
+  "bct-2001-flag-horizontal": { "dark": "all", "note": "The blue name and flag are drawn shape by shape; every faint colour is redrawn on the dark page. The flag's white stripes are unprinted paper in the source." },
+  "leading-edge-2006-black": { "dark": "plate", "note": "A black frame around a white inset: reversing the frame would run it into the inset, so on the dark page it keeps its own colours on a light plate." },
+  "aglg-2018-signature": { "dark": "all", "note": "The navy name is drawn letter by letter; every faint colour is redrawn on the dark page." },
+  "vch-2003-lowercase-colour": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "vch-2003-tagline-colour": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "cpc-2000-corporation-colour": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "bcac-2000-01-three-line-red": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "bcac-2006-07-supported-white": { "light": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "bcac-2009-agency-colour": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "bcsc-2001-02-mark-colour": { "light": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "bcsc-2007-08-name-black": { "dark": "plate", "note": "The white zigzag sits inside the dark square, so reversing the square erases it; on the dark page the lockup keeps its own colours on a light plate." },
+  "bcsc-2012-13-horizontal-grey": { "dark": "plate", "note": "The white zigzag sits inside the dark square, so reversing the square erases it; on the dark page the lockup keeps its own colours on a light plate." },
+  "bcuc-1997-seal-black": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
+  "oipc-i-2013-horizontal": { "dark": "all", "note": "Navy and grey letters drawn one by one; every faint colour is redrawn on the dark page." },
+  "oipc-i-2015-stacked": { "dark": "all", "note": "Navy and grey letters drawn one by one; every faint colour is redrawn on the dark page." },
+  "e-comm-2008-name-reversed": {
+    "light-palette": { "#ffffff": "#231f20" },
+    "note": "White as printed on the back page's black panel. On the light page the white takes the black (#231f20) of the same lettering in the 2019 strategic plan's positive copy (source-expanded-e-comm-aspire-plan-2019-colour)."
+  }
 }

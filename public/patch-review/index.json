@@ -17,11 +17,11 @@
   },
   "coordinateConvention": "Native pixels [x0,y0,x1,y1]; approximate bounding rectangles, not traced contours. PDF rectangles use rendered page width 1080px.",
   "summary": {
-    "variants": 151,
-    "cards": 127,
+    "variants": 152,
+    "cards": 128,
     "organizations": 22,
-    "sourceCrops": 188,
-    "variantsWithCrops": 138,
+    "sourceCrops": 190,
+    "variantsWithCrops": 139,
     "unavailableOccurrences": 5,
     "partialRefinements": 22,
     "byStatus": {
@@ -29,12 +29,12 @@
       "reconstruct": 39,
       "retain": 14,
       "interpretation": 10,
-      "source-limited": 14
+      "source-limited": 15
     },
     "byPriority": {
-      "medium": 57,
+      "medium": 56,
       "high": 65,
-      "low": 29
+      "low": 31
     }
   },
   "patches": [
@@ -1797,7 +1797,7 @@
         "S49-O01"
       ],
       "baselineSvgSha256": "8b06615cc1524f80a6f1685d8cc58f29139a9fbc1b8791602490f7f4a1eaaf21",
-      "reviewedSvgSha256": "19a899f30ab3d051964f06d40b4ca2177118b684fe73a4b0f0210899d2826259",
+      "reviewedSvgSha256": "7b2a541b6084f3a336922a64eba9fa68156f76f03ebe122ccf38ee7beec27330",
       "candidateChanges": [
         "The Fire Control photograph supports a deeper title arc and a distinct gap between FIRE and CONTROL."
       ],
@@ -1806,14 +1806,22 @@
         "The source Fire Control rocker has rounded end transitions and a deeper curved band than the sharp-ended current construction.",
         "Caption weight and spacing need adjustment after the outline is corrected."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "19a899f30ab3d051964f06d40b4ca2177118b684fe73a4b0f0210899d2826259",
+          "to": "7b2a541b6084f3a336922a64eba9fa68156f76f03ebe122ccf38ee7beec27330",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-forest-service",
       "orgName": "BC Forest Service",
       "label": "Fire Control — detached rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "19a899f30ab3d051964f06d40b4ca2177118b684fe73a4b0f0210899d2826259",
-      "currentSvgSha256": "19a899f30ab3d051964f06d40b4ca2177118b684fe73a4b0f0210899d2826259",
+      "svgSha256": "7b2a541b6084f3a336922a64eba9fa68156f76f03ebe122ccf38ee7beec27330",
+      "currentSvgSha256": "7b2a541b6084f3a336922a64eba9fa68156f76f03ebe122ccf38ee7beec27330",
       "preview": "bc-forest-service/previews/S49-O01.webp",
       "limitations": "Clean geometry is interpreted from the supplied source; it is not an authenticated production master. Replacement outlined fonts approximate stitched/painted lettering; camera perspective, stitch texture and uncertain fine detail are not reproduced. Colors are selected from visual reference, without color calibration. The canonical shared rocker omits the photographed tilt and asymmetric camera skew. Native source crop dimensions remain unchanged. The Fire Control photograph supports a deeper title arc and a distinct gap between FIRE and CONTROL.",
       "sources": [
@@ -1871,7 +1879,7 @@
       "group": null,
       "medium": "Cloth patch",
       "svgSha256": "2f5ff5f1b8737b58c0034858b1e6e7edb8e4fbd5104764a943a0209690032108",
-      "currentSvgSha256": "57baa1d963009acea3604a3bbd0538d192d1234fc5b26501a5a14fdd210fcd05",
+      "currentSvgSha256": "d35c46bedcf4f812e409a871e3669473d490569bcb4d6ea4f3f11ad6824fca44",
       "preview": "bc-forest-service/previews/S49-O02.webp",
       "limitations": "Clean geometry is interpreted from the supplied source; it is not an authenticated production master. Replacement outlined fonts approximate stitched/painted lettering; camera perspective, stitch texture and uncertain fine detail are not reproduced. Colors are selected from visual reference, without color calibration. The shared symmetric ministry border and fixed provincial crest replace the photographed skewed outline. Native source crop dimensions remain unchanged. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
       "sources": [
@@ -2207,7 +2215,7 @@
         "S25-O02"
       ],
       "baselineSvgSha256": "b77130e0f22494139783f6204e9058e3fff8efa282d1a9265d8dbde98e692ad0",
-      "reviewedSvgSha256": "9062d419a7410ba5d2dffaf19ad6b1b3aa46b90a0b2a93d660764d8ec7db8fcf",
+      "reviewedSvgSha256": "79d1bd76157a29b6391564b999a1e138d5590135ef04cab4a01da5bb5c0217bf",
       "candidateChanges": [
         "The single-line Parks rocker uses rounded ends, a fuller band and a wider word space, visible most clearly in S25-O02."
       ],
@@ -2216,14 +2224,22 @@
         "The source rocker has rounded cloth ends; the vector forms sharp corners and a flatter band.",
         "PARKS BRANCH is taller and more tightly packed in the drawing than in the photographed strip."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "9062d419a7410ba5d2dffaf19ad6b1b3aa46b90a0b2a93d660764d8ec7db8fcf",
+          "to": "79d1bd76157a29b6391564b999a1e138d5590135ef04cab4a01da5bb5c0217bf",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "Parks Branch — detached rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "9062d419a7410ba5d2dffaf19ad6b1b3aa46b90a0b2a93d660764d8ec7db8fcf",
-      "currentSvgSha256": "9062d419a7410ba5d2dffaf19ad6b1b3aa46b90a0b2a93d660764d8ec7db8fcf",
+      "svgSha256": "79d1bd76157a29b6391564b999a1e138d5590135ef04cab4a01da5bb5c0217bf",
+      "currentSvgSha256": "79d1bd76157a29b6391564b999a1e138d5590135ef04cab4a01da5bb5c0217bf",
       "preview": "bc-parks/previews/S25-O02.webp",
       "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The single-line Parks rocker uses rounded ends, a fuller band and a wider word space, visible most clearly in S25-O02.",
       "sources": [
@@ -2309,7 +2325,7 @@
       "group": null,
       "medium": "Cloth patch",
       "svgSha256": "971e7c5332e09050dfaf68551a36441a4ecb2c9f6531258229e372dd89aed3d2",
-      "currentSvgSha256": "75ff68889f9a4e396f1f2b3aad0f65e560635f9d68d7b4fd3e89ddc528939994",
+      "currentSvgSha256": "f20beb548cbaa5da9782f20f0558d88ba0096c59d3f7871c2f1b87e655ff9e7b",
       "preview": "bc-parks/previews/S25-O03.webp",
       "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
       "sources": [
@@ -2386,7 +2402,7 @@
         "S25-O04"
       ],
       "baselineSvgSha256": "e3fcc8cc7f8906d0e3aae15614bcc357d01f72778233e6687b1a8e560c8f1aa8",
-      "reviewedSvgSha256": "11e1f54b43be0acc1eaa5d519a27782ce51a451b553646bbce3174ffac5f229d",
+      "reviewedSvgSha256": "f61e2a32e0a50d276c4945eca3521ab2d9dd85dc7a7d4b3858800d6a8b333c91",
       "candidateChanges": [
         "The two-line Parks rocker has a rounded edge, compact row spacing and a deeper lower caption arc, based on S25-O04."
       ],
@@ -2395,14 +2411,22 @@
         "The photographed two-line rocker has rounded ends and a more compact relation between PARKS and OUTDOOR RECREATION.",
         "The current outer cut is angular and the lower line approaches the ends differently."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "11e1f54b43be0acc1eaa5d519a27782ce51a451b553646bbce3174ffac5f229d",
+          "to": "f61e2a32e0a50d276c4945eca3521ab2d9dd85dc7a7d4b3858800d6a8b333c91",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "Parks / Outdoor Recreation — detached rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "11e1f54b43be0acc1eaa5d519a27782ce51a451b553646bbce3174ffac5f229d",
-      "currentSvgSha256": "11e1f54b43be0acc1eaa5d519a27782ce51a451b553646bbce3174ffac5f229d",
+      "svgSha256": "f61e2a32e0a50d276c4945eca3521ab2d9dd85dc7a7d4b3858800d6a8b333c91",
+      "currentSvgSha256": "f61e2a32e0a50d276c4945eca3521ab2d9dd85dc7a7d4b3858800d6a8b333c91",
       "preview": "bc-parks/previews/S25-O04.webp",
       "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The two-line Parks rocker has a rounded edge, compact row spacing and a deeper lower caption arc, based on S25-O04.",
       "sources": [
@@ -2488,7 +2512,7 @@
       "group": null,
       "medium": "Cloth patch",
       "svgSha256": "c151f9af00c8cc495215644d23353d8648f83cf5a7a00a2793b87d5dc0c136cc",
-      "currentSvgSha256": "5be9bafd0d6dde60fccc3ecc32a94514dd1cfdc4ffec06b24990c5876a1702ff",
+      "currentSvgSha256": "bbb64db536a21fdff3428fc0b0bb03e7dd4e6e3caf4993e976ebe0d48d1ca63a",
       "preview": "bc-parks/previews/S25-O05.webp",
       "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
       "sources": [
@@ -2574,7 +2598,7 @@
       "group": null,
       "medium": "Cloth patch",
       "svgSha256": "54d5af866a9eec9d683177dd1a0f834125b44d28fd60769729e3380bb6dff312",
-      "currentSvgSha256": "97a1338e61a7d7961de650d8100dcff09e4dcd2dd4073dd0792e48c5a48134de",
+      "currentSvgSha256": "4f9a857faaf8e57d05b43fefca00b3262944f2ab2400692f72df245a4bb56de4",
       "preview": "bc-parks/previews/S25-O06.webp",
       "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry. The framed crest is raised and enlarged to fit the space between the top caption and footer in the Parks and Forest Service photographs.",
       "sources": [
@@ -2796,16 +2820,24 @@
         "S29-O01"
       ],
       "baselineSvgSha256": "4f181869a5963c2b8b6aec576c43c701e1b8ad1ff7a3eb2377f787be56dc45b5",
-      "reviewedSvgSha256": "4f181869a5963c2b8b6aec576c43c701e1b8ad1ff7a3eb2377f787be56dc45b5",
+      "reviewedSvgSha256": "55f7f8e20cab212437294df6a63920b4e6acd64b3bdf3c6f8b153b1c7a864afa",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "4f181869a5963c2b8b6aec576c43c701e1b8ad1ff7a3eb2377f787be56dc45b5",
+          "to": "55f7f8e20cab212437294df6a63920b4e6acd64b3bdf3c6f8b153b1c7a864afa",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "BC / Parks Branch — beige semicircle",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "4f181869a5963c2b8b6aec576c43c701e1b8ad1ff7a3eb2377f787be56dc45b5",
-      "currentSvgSha256": "4f181869a5963c2b8b6aec576c43c701e1b8ad1ff7a3eb2377f787be56dc45b5",
+      "svgSha256": "55f7f8e20cab212437294df6a63920b4e6acd64b3bdf3c6f8b153b1c7a864afa",
+      "currentSvgSha256": "55f7f8e20cab212437294df6a63920b4e6acd64b3bdf3c6f8b153b1c7a864afa",
       "preview": "bc-parks/previews/S29-O01.webp",
       "limitations": "The geometry is constructed (bc-parks-semicircles/compose.mjs): a true semicircle, its field the exact inset by the border width, BRITISH COLUMBIA on a concentric arc and PARKS BRANCH on a straight baseline, both an even clearance inside the field. The letter outlines, colours and the span of each line are the atlas reconstruction's, from a photograph: the exact embroidered alphabet and thread colours remain unverified.",
       "sources": [
@@ -2910,16 +2942,24 @@
         "S29-O02"
       ],
       "baselineSvgSha256": "c6414cba69909a02cb3de011349077a83e74d4bc10489e7aa170f9b8ff76f913",
-      "reviewedSvgSha256": "c6414cba69909a02cb3de011349077a83e74d4bc10489e7aa170f9b8ff76f913",
+      "reviewedSvgSha256": "912a57ef3c797d0e6daaefa67dc1cb88e023535c53f01e06978f71c5cd8faa1a",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "c6414cba69909a02cb3de011349077a83e74d4bc10489e7aa170f9b8ff76f913",
+          "to": "912a57ef3c797d0e6daaefa67dc1cb88e023535c53f01e06978f71c5cd8faa1a",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "BC / Parks Branch — yellow semicircle",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "c6414cba69909a02cb3de011349077a83e74d4bc10489e7aa170f9b8ff76f913",
-      "currentSvgSha256": "c6414cba69909a02cb3de011349077a83e74d4bc10489e7aa170f9b8ff76f913",
+      "svgSha256": "912a57ef3c797d0e6daaefa67dc1cb88e023535c53f01e06978f71c5cd8faa1a",
+      "currentSvgSha256": "912a57ef3c797d0e6daaefa67dc1cb88e023535c53f01e06978f71c5cd8faa1a",
       "preview": "bc-parks/previews/S29-O02.webp",
       "limitations": "The geometry is constructed (bc-parks-semicircles/compose.mjs): a true semicircle, its field the exact inset by the border width, BRITISH COLUMBIA on a concentric arc and PARKS BRANCH on a straight baseline, both an even clearance inside the field. The letter outlines, colours and the span of each line are the atlas reconstruction's, from a photograph: the exact embroidered alphabet and thread colours remain unverified.",
       "sources": [
@@ -3082,16 +3122,24 @@
         "S29-O04"
       ],
       "baselineSvgSha256": "6e99c8b8921ac78ed3c5d683ad05d271d109f2f958f3be17b467752627b6077f",
-      "reviewedSvgSha256": "6e99c8b8921ac78ed3c5d683ad05d271d109f2f958f3be17b467752627b6077f",
+      "reviewedSvgSha256": "68e461f18cd1cbd283db22a3a8c4050d4838f5dc39c04350f6ec9116a7eaa41d",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "6e99c8b8921ac78ed3c5d683ad05d271d109f2f958f3be17b467752627b6077f",
+          "to": "68e461f18cd1cbd283db22a3a8c4050d4838f5dc39c04350f6ec9116a7eaa41d",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "BC / Parks Branch — dark semicircle",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "6e99c8b8921ac78ed3c5d683ad05d271d109f2f958f3be17b467752627b6077f",
-      "currentSvgSha256": "6e99c8b8921ac78ed3c5d683ad05d271d109f2f958f3be17b467752627b6077f",
+      "svgSha256": "68e461f18cd1cbd283db22a3a8c4050d4838f5dc39c04350f6ec9116a7eaa41d",
+      "currentSvgSha256": "68e461f18cd1cbd283db22a3a8c4050d4838f5dc39c04350f6ec9116a7eaa41d",
       "preview": "bc-parks/previews/S29-O04.webp",
       "limitations": "The geometry is constructed (bc-parks-semicircles/compose.mjs): a true semicircle, its field the exact inset by the border width, BRITISH COLUMBIA on a concentric arc and PARKS BRANCH on a straight baseline, both an even clearance inside the field. The letter outlines, colours and the span of each line are the atlas reconstruction's, from a photograph: the exact embroidered alphabet and thread colours remain unverified.",
       "sources": [
@@ -3262,16 +3310,24 @@
         "S30-O02"
       ],
       "baselineSvgSha256": "414544f955995b9a4f809b4a651e6739848b59cbbf6d99ddc19af343fd9c1194",
-      "reviewedSvgSha256": "414544f955995b9a4f809b4a651e6739848b59cbbf6d99ddc19af343fd9c1194",
+      "reviewedSvgSha256": "431166ab2c05fac9cbca8ca7f5b825c64edf9e293f7999b48b745f3124dbe07d",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "414544f955995b9a4f809b4a651e6739848b59cbbf6d99ddc19af343fd9c1194",
+          "to": "431166ab2c05fac9cbca8ca7f5b825c64edf9e293f7999b48b745f3124dbe07d",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "BC Parks flag — semicircle",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "414544f955995b9a4f809b4a651e6739848b59cbbf6d99ddc19af343fd9c1194",
-      "currentSvgSha256": "414544f955995b9a4f809b4a651e6739848b59cbbf6d99ddc19af343fd9c1194",
+      "svgSha256": "431166ab2c05fac9cbca8ca7f5b825c64edf9e293f7999b48b745f3124dbe07d",
+      "currentSvgSha256": "431166ab2c05fac9cbca8ca7f5b825c64edf9e293f7999b48b745f3124dbe07d",
       "preview": "bc-parks/previews/S30-O02.webp",
       "limitations": "The semicircle is constructed: a true half circle, its field the exact inset by the border width. Inside it is PofBC's BC Parks flag badge (its flag and outlined BC / Parks, as PofBC's generator exports it), in the atlas's thread colours, at the largest size that keeps an even clearance from the field's edge (bc-parks-semicircles/compose.mjs). Thread colours and the patch's exact proportions are interpreted.",
       "sources": [
@@ -3376,16 +3432,24 @@
         "S30-O03"
       ],
       "baselineSvgSha256": "06c71b03357f82e730a7c8f1c713022ea140f0ecfcae8a2374f3594be263e48a",
-      "reviewedSvgSha256": "06c71b03357f82e730a7c8f1c713022ea140f0ecfcae8a2374f3594be263e48a",
+      "reviewedSvgSha256": "234ee613b7649e8f001b9733ce37e5f9590981b9681e063f213f80c58edf20c5",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "06c71b03357f82e730a7c8f1c713022ea140f0ecfcae8a2374f3594be263e48a",
+          "to": "234ee613b7649e8f001b9733ce37e5f9590981b9681e063f213f80c58edf20c5",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "British Columbia / Ministry of Lands and Parks",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "06c71b03357f82e730a7c8f1c713022ea140f0ecfcae8a2374f3594be263e48a",
-      "currentSvgSha256": "06c71b03357f82e730a7c8f1c713022ea140f0ecfcae8a2374f3594be263e48a",
+      "svgSha256": "234ee613b7649e8f001b9733ce37e5f9590981b9681e063f213f80c58edf20c5",
+      "currentSvgSha256": "234ee613b7649e8f001b9733ce37e5f9590981b9681e063f213f80c58edf20c5",
       "preview": "bc-parks/previews/S30-O03.webp",
       "limitations": "Issue geometry is inferred from matching clear source designs, not authenticated manufacturing drawings. Exact thread colours, font identity and fine embroidered details remain approximate. Source aspect alignment is separate from the fixed master geometry.",
       "sources": [
@@ -3803,7 +3867,7 @@
         "S56-O54"
       ],
       "baselineSvgSha256": "e5a9a32a1aa8bf3fe1190739462b46c476f60655adcc2f86eb04e5bed6a57e5c",
-      "reviewedSvgSha256": "741b9b56ee1d5a6188ad032f225e35783695e05fa2969f3692338cb0f80433da",
+      "reviewedSvgSha256": "72b09d61093a56eb485ca33aef4394426ef57c5d63eb7cecc3af58f3f6014cda",
       "candidateChanges": [
         "The two-line Parks rocker has a rounded edge, compact row spacing and a deeper lower caption arc, based on S25-O04."
       ],
@@ -3812,14 +3876,22 @@
         "The tiny collector-board crop supports the text and rocker identity, but not a separate exact alphabet or edge contour.",
         "The current angular rocker can be refined against the larger related Parks specimens; this occurrence should remain separately identified."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "741b9b56ee1d5a6188ad032f225e35783695e05fa2969f3692338cb0f80433da",
+          "to": "72b09d61093a56eb485ca33aef4394426ef57c5d63eb7cecc3af58f3f6014cda",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "Parks / Outdoor Recreation — white rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "741b9b56ee1d5a6188ad032f225e35783695e05fa2969f3692338cb0f80433da",
-      "currentSvgSha256": "741b9b56ee1d5a6188ad032f225e35783695e05fa2969f3692338cb0f80433da",
+      "svgSha256": "72b09d61093a56eb485ca33aef4394426ef57c5d63eb7cecc3af58f3f6014cda",
+      "currentSvgSha256": "72b09d61093a56eb485ca33aef4394426ef57c5d63eb7cecc3af58f3f6014cda",
       "preview": "bc-parks/previews/S56-O54.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. The two-line Parks rocker has a rounded edge, compact row spacing and a deeper lower caption arc, based on S25-O04.",
       "sources": [
@@ -3868,7 +3940,7 @@
         "S56-O55"
       ],
       "baselineSvgSha256": "55e9dbce899c193b21a83932276f5f123b43d8953ce0f7807452c7cfc1b2d915",
-      "reviewedSvgSha256": "3c2cb41412dbe6a412a6111669b3067377645c8302cea0f4541d511a4ec1a977",
+      "reviewedSvgSha256": "c0da1c6cf5a84c867217df446234df39c64b265d9c8f61bbe90743608f14b767",
       "candidateChanges": [
         "The single-line Parks rocker uses rounded ends, a fuller band and a wider word space, visible most clearly in S25-O02."
       ],
@@ -3877,14 +3949,22 @@
         "The tiny collector-board crop supports the text and rocker identity, but not a separate exact alphabet or edge contour.",
         "The current angular rocker can be refined against the larger related Parks specimens; this occurrence should remain separately identified."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "3c2cb41412dbe6a412a6111669b3067377645c8302cea0f4541d511a4ec1a977",
+          "to": "c0da1c6cf5a84c867217df446234df39c64b265d9c8f61bbe90743608f14b767",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "Parks Branch — white rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "3c2cb41412dbe6a412a6111669b3067377645c8302cea0f4541d511a4ec1a977",
-      "currentSvgSha256": "3c2cb41412dbe6a412a6111669b3067377645c8302cea0f4541d511a4ec1a977",
+      "svgSha256": "c0da1c6cf5a84c867217df446234df39c64b265d9c8f61bbe90743608f14b767",
+      "currentSvgSha256": "c0da1c6cf5a84c867217df446234df39c64b265d9c8f61bbe90743608f14b767",
       "preview": "bc-parks/previews/S56-O55.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. The single-line Parks rocker uses rounded ends, a fuller band and a wider word space, visible most clearly in S25-O02.",
       "sources": [
@@ -3933,16 +4013,24 @@
         "S56-O56"
       ],
       "baselineSvgSha256": "a34e55ab4d18623f1a065fb691864811eb20fb46b0a5870ea44375a4dab03262",
-      "reviewedSvgSha256": "a34e55ab4d18623f1a065fb691864811eb20fb46b0a5870ea44375a4dab03262",
+      "reviewedSvgSha256": "3fb8b85d057653e54c191c14e58233c0f12655bc293fb62d8e768428d9ba2d82",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "a34e55ab4d18623f1a065fb691864811eb20fb46b0a5870ea44375a4dab03262",
+          "to": "3fb8b85d057653e54c191c14e58233c0f12655bc293fb62d8e768428d9ba2d82",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-parks",
       "orgName": "BC Parks",
       "label": "BC / Ministry of Lands, Parks and Housing — white shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "a34e55ab4d18623f1a065fb691864811eb20fb46b0a5870ea44375a4dab03262",
-      "currentSvgSha256": "a34e55ab4d18623f1a065fb691864811eb20fb46b0a5870ea44375a4dab03262",
+      "svgSha256": "3fb8b85d057653e54c191c14e58233c0f12655bc293fb62d8e768428d9ba2d82",
+      "currentSvgSha256": "3fb8b85d057653e54c191c14e58233c0f12655bc293fb62d8e768428d9ba2d82",
       "preview": "bc-parks/previews/S56-O56.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -4129,7 +4217,7 @@
       ],
       "candidateNote": "Partial correction prepared: heading divider restored and British Columbia row repositioned; original letter outlines, crest, outer cut and footer remain.",
       "baselineSvgSha256": "3cb9b71731b9adfbfbaa5d18660beadae8ebe44fb4e5311f0b9746a18ab907ad",
-      "reviewedSvgSha256": "d6593b9543e7a463bf60d0c2a32cc2e45e2bcc51652b275953bff6223b6c4e6e",
+      "reviewedSvgSha256": "7f4756f5bd421ae39cf8d62d4a333df01f7144526bc373aa4ac46ca33482481f",
       "candidateChanges": [
         "Restored the curved light divider below CONSERVATION OFFICER.",
         "Moved the existing BRITISH COLUMBIA glyphs to a wider, lower arc; individual letter outlines are preserved."
@@ -4140,14 +4228,22 @@
         "The lower ministry block is overly large/low relative to the photo, particularly the narrow-footer MC29 edition.",
         "The boxed coat of arms is a clean shared interpretation rather than an embroidery-specific master."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "d6593b9543e7a463bf60d0c2a32cc2e45e2bcc51652b275953bff6223b6c4e6e",
+          "to": "7f4756f5bd421ae39cf8d62d4a333df01f7144526bc373aa4ac46ca33482481f",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "conservation-officer-service",
       "orgName": "Conservation Officer Service",
       "label": "Conservation Officer / British Columbia / Ministry of Environment — integrated compact crest shield (1984 source edition)",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "d6593b9543e7a463bf60d0c2a32cc2e45e2bcc51652b275953bff6223b6c4e6e",
-      "currentSvgSha256": "d6593b9543e7a463bf60d0c2a32cc2e45e2bcc51652b275953bff6223b6c4e6e",
+      "svgSha256": "7f4756f5bd421ae39cf8d62d4a333df01f7144526bc373aa4ac46ca33482481f",
+      "currentSvgSha256": "7f4756f5bd421ae39cf8d62d4a333df01f7144526bc373aa4ac46ca33482481f",
       "preview": "conservation-officer-service/previews/MC27-O01.webp",
       "limitations": "The visible curved divider below CONSERVATION OFFICER is restored and BRITISH COLUMBIA follows an independently positioned wider, lower arc. Original glyph outlines are retained with uniform glyph scaling. Outer cut, provincial arms, upper and lower alphabets, palette and footer spacing remain interpreted and still need review. This partial correction does not authenticate historical issue artwork or manufacturing dimensions.",
       "sources": [
@@ -4202,7 +4298,7 @@
       ],
       "candidateNote": "Partial correction prepared: heading divider restored and British Columbia row repositioned; original letter outlines, crest, outer cut and footer remain.",
       "baselineSvgSha256": "5e66d7bc704a667970c3c08fe5dfdea6485f8edcb4c42eb93c7f452e67e73453",
-      "reviewedSvgSha256": "2669c66c81b11ef60b39b737543ee8650bfae7a7ceec512b5e340625fb21a35b",
+      "reviewedSvgSha256": "78b469fe0784f1e130e1a1fe8cd89a23eb5f58a41e5ce56e2b6055206f1fd42f",
       "candidateChanges": [
         "Restored the curved light divider below CONSERVATION OFFICER.",
         "Moved the existing BRITISH COLUMBIA glyphs to a wider, lower arc; individual letter outlines are preserved."
@@ -4213,14 +4309,22 @@
         "The lower ministry block is overly large/low relative to the photo, particularly the narrow-footer MC29 edition.",
         "The boxed coat of arms is a clean shared interpretation rather than an embroidery-specific master."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "2669c66c81b11ef60b39b737543ee8650bfae7a7ceec512b5e340625fb21a35b",
+          "to": "78b469fe0784f1e130e1a1fe8cd89a23eb5f58a41e5ce56e2b6055206f1fd42f",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "conservation-officer-service",
       "orgName": "Conservation Officer Service",
       "label": "Conservation Officer / British Columbia / Ministry of Environment and Parks — integrated compact crest shield (1986 source edition)",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "2669c66c81b11ef60b39b737543ee8650bfae7a7ceec512b5e340625fb21a35b",
-      "currentSvgSha256": "2669c66c81b11ef60b39b737543ee8650bfae7a7ceec512b5e340625fb21a35b",
+      "svgSha256": "78b469fe0784f1e130e1a1fe8cd89a23eb5f58a41e5ce56e2b6055206f1fd42f",
+      "currentSvgSha256": "78b469fe0784f1e130e1a1fe8cd89a23eb5f58a41e5ce56e2b6055206f1fd42f",
       "preview": "conservation-officer-service/previews/MC28-O01.webp",
       "limitations": "The visible curved divider below CONSERVATION OFFICER is restored and BRITISH COLUMBIA follows an independently positioned wider, lower arc. Original glyph outlines are retained with uniform glyph scaling. Outer cut, provincial arms, upper and lower alphabets, palette and footer spacing remain interpreted and still need review. This partial correction does not authenticate historical issue artwork or manufacturing dimensions.",
       "sources": [
@@ -4275,7 +4379,7 @@
       ],
       "candidateNote": "Partial correction prepared: heading divider restored and British Columbia row repositioned; original letter outlines, crest, outer cut and footer remain.",
       "baselineSvgSha256": "e5599c52275da9c901f68795d95a31b2bc33520d892790430cbd89cbd35b3d74",
-      "reviewedSvgSha256": "309f230ff4ed90318f8f4c27b5999ba596e7fb46d1b4533c7bc90ad7fb3dcaf8",
+      "reviewedSvgSha256": "32dd8af9aa4c4075180703652dc2890380dd80d781c1e6a5ff36224f4b47d194",
       "candidateChanges": [
         "Restored the curved light divider below CONSERVATION OFFICER.",
         "Moved the existing BRITISH COLUMBIA glyphs to a wider, lower arc; individual letter outlines are preserved."
@@ -4286,14 +4390,22 @@
         "The lower ministry block is overly large/low relative to the photo, particularly the narrow-footer MC29 edition.",
         "The boxed coat of arms is a clean shared interpretation rather than an embroidery-specific master."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "309f230ff4ed90318f8f4c27b5999ba596e7fb46d1b4533c7bc90ad7fb3dcaf8",
+          "to": "32dd8af9aa4c4075180703652dc2890380dd80d781c1e6a5ff36224f4b47d194",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "conservation-officer-service",
       "orgName": "Conservation Officer Service",
       "label": "Conservation Officer / British Columbia / Ministry of Environment — narrow footer edition (c.1991 source edition)",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "309f230ff4ed90318f8f4c27b5999ba596e7fb46d1b4533c7bc90ad7fb3dcaf8",
-      "currentSvgSha256": "309f230ff4ed90318f8f4c27b5999ba596e7fb46d1b4533c7bc90ad7fb3dcaf8",
+      "svgSha256": "32dd8af9aa4c4075180703652dc2890380dd80d781c1e6a5ff36224f4b47d194",
+      "currentSvgSha256": "32dd8af9aa4c4075180703652dc2890380dd80d781c1e6a5ff36224f4b47d194",
       "preview": "conservation-officer-service/previews/MC29-O01.webp",
       "limitations": "The visible curved divider below CONSERVATION OFFICER is restored and BRITISH COLUMBIA follows an independently positioned wider, lower arc. Original glyph outlines are retained with uniform glyph scaling. Outer cut, provincial arms, upper and lower alphabets, palette and footer spacing remain interpreted and still need review. This partial correction does not authenticate historical issue artwork or manufacturing dimensions.",
       "sources": [
@@ -4347,16 +4459,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "bb38e3a4550eac15b6c7f5d882977e9679d051e1a294f7cd2b3775ccde18e759",
-      "reviewedSvgSha256": "bb38e3a4550eac15b6c7f5d882977e9679d051e1a294f7cd2b3775ccde18e759",
+      "reviewedSvgSha256": "e4b5bf177ba8a5872e6753b799c6478a4c28f4f467e0307b5409a6c9c07e2a61",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "bb38e3a4550eac15b6c7f5d882977e9679d051e1a294f7cd2b3775ccde18e759",
+          "to": "e4b5bf177ba8a5872e6753b799c6478a4c28f4f467e0307b5409a6c9c07e2a61",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "conservation-officer-service",
       "orgName": "Conservation Officer Service",
       "label": "Conservation Officer / BC Environment — small 1992 source edition",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "bb38e3a4550eac15b6c7f5d882977e9679d051e1a294f7cd2b3775ccde18e759",
-      "currentSvgSha256": "bb38e3a4550eac15b6c7f5d882977e9679d051e1a294f7cd2b3775ccde18e759",
+      "svgSha256": "e4b5bf177ba8a5872e6753b799c6478a4c28f4f467e0307b5409a6c9c07e2a61",
+      "currentSvgSha256": "e4b5bf177ba8a5872e6753b799c6478a4c28f4f467e0307b5409a6c9c07e2a61",
       "preview": "conservation-officer-service/previews/MC30-O01.webp",
       "limitations": "The border, provincial mark and captions are the atlas's reconstruction; natural outlined replacement fonts approximate the embroidered alphabets. The flag beside BC is the waving flag of PofBC's BC Parks flag badge (Logos → BC Parks), in the patch's cream thread, fitted by compose.mjs in place of the atlas's symbolic flag. Exact stitch anatomy, dimensions and thread colours remain unverified.",
       "sources": [
@@ -4472,16 +4592,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "9f7a023f374a334df662449bc6a6ae96eb3318bd86615574f3bd4546ba2faac3",
-      "reviewedSvgSha256": "9f7a023f374a334df662449bc6a6ae96eb3318bd86615574f3bd4546ba2faac3",
+      "reviewedSvgSha256": "d0e8351518e2ce3776b30e52250e9f8e9c9c278c6d2eb35fbe0e0cd85fc52830",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "9f7a023f374a334df662449bc6a6ae96eb3318bd86615574f3bd4546ba2faac3",
+          "to": "d0e8351518e2ce3776b30e52250e9f8e9c9c278c6d2eb35fbe0e0cd85fc52830",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "conservation-officer-service",
       "orgName": "Conservation Officer Service",
       "label": "Conservation Officer / British Columbia / Ministry of Enviroment — spelling-error cap edition",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "9f7a023f374a334df662449bc6a6ae96eb3318bd86615574f3bd4546ba2faac3",
-      "currentSvgSha256": "9f7a023f374a334df662449bc6a6ae96eb3318bd86615574f3bd4546ba2faac3",
+      "svgSha256": "d0e8351518e2ce3776b30e52250e9f8e9c9c278c6d2eb35fbe0e0cd85fc52830",
+      "currentSvgSha256": "d0e8351518e2ce3776b30e52250e9f8e9c9c278c6d2eb35fbe0e0cd85fc52830",
       "preview": "conservation-officer-service/previews/MC31-O02.webp",
       "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. The visible footer reads ENVIROMENT, missing the first N in Environment; the photographed spelling is preserved.",
       "sources": [
@@ -4534,16 +4662,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "ed0874e63e97abc27c161f4618eed9cbfa5874a2c352ab3a4963832b7f5d7521",
-      "reviewedSvgSha256": "ed0874e63e97abc27c161f4618eed9cbfa5874a2c352ab3a4963832b7f5d7521",
+      "reviewedSvgSha256": "2662a1121f79a29ed625fa0d7610938f08969a9d1f8755fd46429f7858c25ae0",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "ed0874e63e97abc27c161f4618eed9cbfa5874a2c352ab3a4963832b7f5d7521",
+          "to": "2662a1121f79a29ed625fa0d7610938f08969a9d1f8755fd46429f7858c25ae0",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "conservation-officer-service",
       "orgName": "Conservation Officer Service",
       "label": "Conservation Officer / British Columbia / Ministry of Environment — navy cap edition",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "ed0874e63e97abc27c161f4618eed9cbfa5874a2c352ab3a4963832b7f5d7521",
-      "currentSvgSha256": "ed0874e63e97abc27c161f4618eed9cbfa5874a2c352ab3a4963832b7f5d7521",
+      "svgSha256": "2662a1121f79a29ed625fa0d7610938f08969a9d1f8755fd46429f7858c25ae0",
+      "currentSvgSha256": "2662a1121f79a29ed625fa0d7610938f08969a9d1f8755fd46429f7858c25ae0",
       "preview": "conservation-officer-service/previews/MC31-O03.webp",
       "limitations": "Fine embroidered lettering, exact thread colours and stitch structure are not retained. Outlined type is a source-similar substitute. Shared older boxed-provincial-mark construction; this remains separate from the later full modern achievement.",
       "sources": [
@@ -5661,16 +5797,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "2b74fd42acce299e5cfe466093d3c7a9f234cc2076eb6b6d51020be264d4c69d",
-      "reviewedSvgSha256": "2b74fd42acce299e5cfe466093d3c7a9f234cc2076eb6b6d51020be264d4c69d",
+      "reviewedSvgSha256": "96391eaddfca0891c782e9b6c75de2003e44fc4aa37da58920c8b218eb610436",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "2b74fd42acce299e5cfe466093d3c7a9f234cc2076eb6b6d51020be264d4c69d",
+          "to": "96391eaddfca0891c782e9b6c75de2003e44fc4aa37da58920c8b218eb610436",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Game / Commissioner — green felt",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "2b74fd42acce299e5cfe466093d3c7a9f234cc2076eb6b6d51020be264d4c69d",
-      "currentSvgSha256": "2b74fd42acce299e5cfe466093d3c7a9f234cc2076eb6b6d51020be264d4c69d",
+      "svgSha256": "96391eaddfca0891c782e9b6c75de2003e44fc4aa37da58920c8b218eb610436",
+      "currentSvgSha256": "96391eaddfca0891c782e9b6c75de2003e44fc4aa37da58920c8b218eb610436",
       "preview": "fish-and-wildlife-branch/previews/MC06-O01.webp",
       "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
       "sources": [
@@ -5724,16 +5868,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "4bc3dec138cd92a03eb606c1a24885ce37c2a93361c74c47f57f77ca154e09a5",
-      "reviewedSvgSha256": "4bc3dec138cd92a03eb606c1a24885ce37c2a93361c74c47f57f77ca154e09a5",
+      "reviewedSvgSha256": "f10649cc91c8f932418d9582b3cf315c1a8932014a57bf500ed4380cc3cef198",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "4bc3dec138cd92a03eb606c1a24885ce37c2a93361c74c47f57f77ca154e09a5",
+          "to": "f10649cc91c8f932418d9582b3cf315c1a8932014a57bf500ed4380cc3cef198",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Game / Inspector — green felt",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "4bc3dec138cd92a03eb606c1a24885ce37c2a93361c74c47f57f77ca154e09a5",
-      "currentSvgSha256": "4bc3dec138cd92a03eb606c1a24885ce37c2a93361c74c47f57f77ca154e09a5",
+      "svgSha256": "f10649cc91c8f932418d9582b3cf315c1a8932014a57bf500ed4380cc3cef198",
+      "currentSvgSha256": "f10649cc91c8f932418d9582b3cf315c1a8932014a57bf500ed4380cc3cef198",
       "preview": "fish-and-wildlife-branch/previews/MC07-O01.webp",
       "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
       "sources": [
@@ -5788,16 +5940,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "dbd12729b69fb4d1959e742667fab451a061674cbdf0c1ec5c303cb5b95d802a",
-      "reviewedSvgSha256": "dbd12729b69fb4d1959e742667fab451a061674cbdf0c1ec5c303cb5b95d802a",
+      "reviewedSvgSha256": "36b5b5e8cddf01cfac56e71f2be244da50351ebc57b14b4dfce414b74bba9164",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "dbd12729b69fb4d1959e742667fab451a061674cbdf0c1ec5c303cb5b95d802a",
+          "to": "36b5b5e8cddf01cfac56e71f2be244da50351ebc57b14b4dfce414b74bba9164",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Game Commission — detached felt flash",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "dbd12729b69fb4d1959e742667fab451a061674cbdf0c1ec5c303cb5b95d802a",
-      "currentSvgSha256": "dbd12729b69fb4d1959e742667fab451a061674cbdf0c1ec5c303cb5b95d802a",
+      "svgSha256": "36b5b5e8cddf01cfac56e71f2be244da50351ebc57b14b4dfce414b74bba9164",
+      "currentSvgSha256": "36b5b5e8cddf01cfac56e71f2be244da50351ebc57b14b4dfce414b74bba9164",
       "preview": "fish-and-wildlife-branch/previews/MC09-O01.webp",
       "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
       "sources": [
@@ -5880,16 +6040,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "f9e172f9a69e15201df9e81f6ad06781c04c00ce87b87ec83f714a75a8b79d0e",
-      "reviewedSvgSha256": "f9e172f9a69e15201df9e81f6ad06781c04c00ce87b87ec83f714a75a8b79d0e",
+      "reviewedSvgSha256": "a8156827ce922a3cfb8c3ac2104751f1f46369281f8960a0e8468896d1d295d3",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "f9e172f9a69e15201df9e81f6ad06781c04c00ce87b87ec83f714a75a8b79d0e",
+          "to": "a8156827ce922a3cfb8c3ac2104751f1f46369281f8960a0e8468896d1d295d3",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "Wildlife Protection / Division — notched felt flash",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "f9e172f9a69e15201df9e81f6ad06781c04c00ce87b87ec83f714a75a8b79d0e",
-      "currentSvgSha256": "f9e172f9a69e15201df9e81f6ad06781c04c00ce87b87ec83f714a75a8b79d0e",
+      "svgSha256": "a8156827ce922a3cfb8c3ac2104751f1f46369281f8960a0e8468896d1d295d3",
+      "currentSvgSha256": "a8156827ce922a3cfb8c3ac2104751f1f46369281f8960a0e8468896d1d295d3",
       "preview": "fish-and-wildlife-branch/previews/MC09-O02.webp",
       "limitations": "The outline is constructed (moosecop-division-flash/compose.mjs): the regular felt flash's curved rocker, as on the Game Commission and Fish & Game flashes, merged with a box under its centre, and the gold inset the same union of their insets. Lettering and colours are the atlas's interpretation; exact font identity, physical dimensions and thread colours are approximate.",
       "sources": [
@@ -5998,16 +6166,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "724e6415cee8bf08a797a88a3eacbf482fa6ee1ba69ed4d54d8e76aaa06b05f7",
-      "reviewedSvgSha256": "724e6415cee8bf08a797a88a3eacbf482fa6ee1ba69ed4d54d8e76aaa06b05f7",
+      "reviewedSvgSha256": "37f9ce051c03f97bd3a3a7ac94057edc772a4b105fb45bbadbbd8a0e0582ce2a",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "724e6415cee8bf08a797a88a3eacbf482fa6ee1ba69ed4d54d8e76aaa06b05f7",
+          "to": "37f9ce051c03f97bd3a3a7ac94057edc772a4b105fb45bbadbbd8a0e0582ce2a",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "B.C. Game Dept. — rectangular felt title",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "724e6415cee8bf08a797a88a3eacbf482fa6ee1ba69ed4d54d8e76aaa06b05f7",
-      "currentSvgSha256": "724e6415cee8bf08a797a88a3eacbf482fa6ee1ba69ed4d54d8e76aaa06b05f7",
+      "svgSha256": "37f9ce051c03f97bd3a3a7ac94057edc772a4b105fb45bbadbbd8a0e0582ce2a",
+      "currentSvgSha256": "37f9ce051c03f97bd3a3a7ac94057edc772a4b105fb45bbadbbd8a0e0582ce2a",
       "preview": "fish-and-wildlife-branch/previews/MC11-O01.webp",
       "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
       "sources": [
@@ -6060,16 +6236,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "37076433a8d2822e51cad1d34f9b2ece4adafc571ee5c8da2b3597386f0c664f",
-      "reviewedSvgSha256": "37076433a8d2822e51cad1d34f9b2ece4adafc571ee5c8da2b3597386f0c664f",
+      "reviewedSvgSha256": "f1717e8612b41af98d9be9a6988a5dd1b58e0347ee66626aa8edd342081e8d48",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "37076433a8d2822e51cad1d34f9b2ece4adafc571ee5c8da2b3597386f0c664f",
+          "to": "f1717e8612b41af98d9be9a6988a5dd1b58e0347ee66626aa8edd342081e8d48",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Game Branch — rectangular title",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "37076433a8d2822e51cad1d34f9b2ece4adafc571ee5c8da2b3597386f0c664f",
-      "currentSvgSha256": "37076433a8d2822e51cad1d34f9b2ece4adafc571ee5c8da2b3597386f0c664f",
+      "svgSha256": "f1717e8612b41af98d9be9a6988a5dd1b58e0347ee66626aa8edd342081e8d48",
+      "currentSvgSha256": "f1717e8612b41af98d9be9a6988a5dd1b58e0347ee66626aa8edd342081e8d48",
       "preview": "fish-and-wildlife-branch/previews/MC11-O02.webp",
       "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
       "sources": [
@@ -6276,16 +6460,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "2175e9dcb94b881b720b07a4c19dbcf3a55a44a1cd0666656ae8dea45f9ada05",
-      "reviewedSvgSha256": "2175e9dcb94b881b720b07a4c19dbcf3a55a44a1cd0666656ae8dea45f9ada05",
+      "reviewedSvgSha256": "101deff6f3493d3ae90e8621430a6785bd8187f0fb78d9349fd71714689c549c",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "2175e9dcb94b881b720b07a4c19dbcf3a55a44a1cd0666656ae8dea45f9ada05",
+          "to": "101deff6f3493d3ae90e8621430a6785bd8187f0fb78d9349fd71714689c549c",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Game Branch — gold-border cloth flash",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "2175e9dcb94b881b720b07a4c19dbcf3a55a44a1cd0666656ae8dea45f9ada05",
-      "currentSvgSha256": "2175e9dcb94b881b720b07a4c19dbcf3a55a44a1cd0666656ae8dea45f9ada05",
+      "svgSha256": "101deff6f3493d3ae90e8621430a6785bd8187f0fb78d9349fd71714689c549c",
+      "currentSvgSha256": "101deff6f3493d3ae90e8621430a6785bd8187f0fb78d9349fd71714689c549c",
       "preview": "fish-and-wildlife-branch/previews/MC14-O01.webp",
       "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
       "sources": [
@@ -6338,16 +6530,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "80d3615511b9a06f45c6bbb98dda84e8bcf4d56e5bc56d9fd97947dae50881bb",
-      "reviewedSvgSha256": "80d3615511b9a06f45c6bbb98dda84e8bcf4d56e5bc56d9fd97947dae50881bb",
+      "reviewedSvgSha256": "62831f383c2efe1ece96b5cf2f28b6089b2e714593f734aecbfffb325ab03fbb",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "80d3615511b9a06f45c6bbb98dda84e8bcf4d56e5bc56d9fd97947dae50881bb",
+          "to": "62831f383c2efe1ece96b5cf2f28b6089b2e714593f734aecbfffb325ab03fbb",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "Inspector — detached rectangular felt tab",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "80d3615511b9a06f45c6bbb98dda84e8bcf4d56e5bc56d9fd97947dae50881bb",
-      "currentSvgSha256": "80d3615511b9a06f45c6bbb98dda84e8bcf4d56e5bc56d9fd97947dae50881bb",
+      "svgSha256": "62831f383c2efe1ece96b5cf2f28b6089b2e714593f734aecbfffb325ab03fbb",
+      "currentSvgSha256": "62831f383c2efe1ece96b5cf2f28b6089b2e714593f734aecbfffb325ab03fbb",
       "preview": "fish-and-wildlife-branch/previews/MC15-O01.webp",
       "limitations": "Clean interpreted reconstruction from source; embroidery texture, exact font identity, physical dimensions and calibrated thread colours are approximate. Source fit is uniform centred; no contour traces or raster imagery.",
       "sources": [
@@ -6401,16 +6601,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "bd6918bc3b7a87bd0bdbb2fc7161b0a433a2efbb055103bdf9bcafa07c0e15c0",
-      "reviewedSvgSha256": "bd6918bc3b7a87bd0bdbb2fc7161b0a433a2efbb055103bdf9bcafa07c0e15c0",
+      "reviewedSvgSha256": "49fd0f6a32f227f9b9cdd40a2495cc6e9d2ddeaeb3896cf01f91bbd2c9699668",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "bd6918bc3b7a87bd0bdbb2fc7161b0a433a2efbb055103bdf9bcafa07c0e15c0",
+          "to": "49fd0f6a32f227f9b9cdd40a2495cc6e9d2ddeaeb3896cf01f91bbd2c9699668",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Game Branch — navy felt shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "bd6918bc3b7a87bd0bdbb2fc7161b0a433a2efbb055103bdf9bcafa07c0e15c0",
-      "currentSvgSha256": "bd6918bc3b7a87bd0bdbb2fc7161b0a433a2efbb055103bdf9bcafa07c0e15c0",
+      "svgSha256": "49fd0f6a32f227f9b9cdd40a2495cc6e9d2ddeaeb3896cf01f91bbd2c9699668",
+      "currentSvgSha256": "49fd0f6a32f227f9b9cdd40a2495cc6e9d2ddeaeb3896cf01f91bbd2c9699668",
       "preview": "fish-and-wildlife-branch/previews/MC16-O01.webp",
       "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
       "sources": [
@@ -6464,16 +6672,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "93be96ab695ac8148cf9f551c2694c092ee18bee27b88646ddbb570cc6b9abfc",
-      "reviewedSvgSha256": "93be96ab695ac8148cf9f551c2694c092ee18bee27b88646ddbb570cc6b9abfc",
+      "reviewedSvgSha256": "eb4123b4e5d7254788fce467ac2fd64263558424137fa3fe10870a78cddb7972",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "93be96ab695ac8148cf9f551c2694c092ee18bee27b88646ddbb570cc6b9abfc",
+          "to": "eb4123b4e5d7254788fce467ac2fd64263558424137fa3fe10870a78cddb7972",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Game Branch — green cloth shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "93be96ab695ac8148cf9f551c2694c092ee18bee27b88646ddbb570cc6b9abfc",
-      "currentSvgSha256": "93be96ab695ac8148cf9f551c2694c092ee18bee27b88646ddbb570cc6b9abfc",
+      "svgSha256": "eb4123b4e5d7254788fce467ac2fd64263558424137fa3fe10870a78cddb7972",
+      "currentSvgSha256": "eb4123b4e5d7254788fce467ac2fd64263558424137fa3fe10870a78cddb7972",
       "preview": "fish-and-wildlife-branch/previews/MC17-O01.webp",
       "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
       "sources": [
@@ -6527,16 +6743,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "82c011b03a41ca03998165a843e136aaf81961f3d55707afe849015ce3d259c8",
-      "reviewedSvgSha256": "82c011b03a41ca03998165a843e136aaf81961f3d55707afe849015ce3d259c8",
+      "reviewedSvgSha256": "6c1bc4e8a6b471a208e33f53bcea9bdd6509cc9be928731e36bf48ec93970c3f",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "82c011b03a41ca03998165a843e136aaf81961f3d55707afe849015ce3d259c8",
+          "to": "6c1bc4e8a6b471a208e33f53bcea9bdd6509cc9be928731e36bf48ec93970c3f",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Wildlife Branch — navy felt shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "82c011b03a41ca03998165a843e136aaf81961f3d55707afe849015ce3d259c8",
-      "currentSvgSha256": "82c011b03a41ca03998165a843e136aaf81961f3d55707afe849015ce3d259c8",
+      "svgSha256": "6c1bc4e8a6b471a208e33f53bcea9bdd6509cc9be928731e36bf48ec93970c3f",
+      "currentSvgSha256": "6c1bc4e8a6b471a208e33f53bcea9bdd6509cc9be928731e36bf48ec93970c3f",
       "preview": "fish-and-wildlife-branch/previews/MC18-O01.webp",
       "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
       "sources": [
@@ -6590,16 +6814,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "f2b0bd02ea65fafff2c3f988149208210a632aadc7058a2efd98ccf6ded9204e",
-      "reviewedSvgSha256": "f2b0bd02ea65fafff2c3f988149208210a632aadc7058a2efd98ccf6ded9204e",
+      "reviewedSvgSha256": "ad5cb7b0bda85ca294855ac49ec0a5f4026d62299589e20f041179cdf66b6f22",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "f2b0bd02ea65fafff2c3f988149208210a632aadc7058a2efd98ccf6ded9204e",
+          "to": "ad5cb7b0bda85ca294855ac49ec0a5f4026d62299589e20f041179cdf66b6f22",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Wildlife Branch — dark green cloth shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "f2b0bd02ea65fafff2c3f988149208210a632aadc7058a2efd98ccf6ded9204e",
-      "currentSvgSha256": "f2b0bd02ea65fafff2c3f988149208210a632aadc7058a2efd98ccf6ded9204e",
+      "svgSha256": "ad5cb7b0bda85ca294855ac49ec0a5f4026d62299589e20f041179cdf66b6f22",
+      "currentSvgSha256": "ad5cb7b0bda85ca294855ac49ec0a5f4026d62299589e20f041179cdf66b6f22",
       "preview": "fish-and-wildlife-branch/previews/MC19-O01.webp",
       "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
       "sources": [
@@ -6653,16 +6885,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "02ebbecbf1fed2485e403e5978bcd020a397634038be9b33f2173382cd0cb315",
-      "reviewedSvgSha256": "02ebbecbf1fed2485e403e5978bcd020a397634038be9b33f2173382cd0cb315",
+      "reviewedSvgSha256": "c0a9eb3e16c2ba3b00b4cff3e9913410ad00ff8735aac391f2934e24f1907418",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "02ebbecbf1fed2485e403e5978bcd020a397634038be9b33f2173382cd0cb315",
+          "to": "c0a9eb3e16c2ba3b00b4cff3e9913410ad00ff8735aac391f2934e24f1907418",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Wildlife Branch — pale blue cloth shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "02ebbecbf1fed2485e403e5978bcd020a397634038be9b33f2173382cd0cb315",
-      "currentSvgSha256": "02ebbecbf1fed2485e403e5978bcd020a397634038be9b33f2173382cd0cb315",
+      "svgSha256": "c0a9eb3e16c2ba3b00b4cff3e9913410ad00ff8735aac391f2934e24f1907418",
+      "currentSvgSha256": "c0a9eb3e16c2ba3b00b4cff3e9913410ad00ff8735aac391f2934e24f1907418",
       "preview": "fish-and-wildlife-branch/previews/MC20-O01.webp",
       "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
       "sources": [
@@ -6716,16 +6956,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "b1ac9b2098fe92fe333334aeaa2a2e935e044154ca135941243a774d9143745c",
-      "reviewedSvgSha256": "b1ac9b2098fe92fe333334aeaa2a2e935e044154ca135941243a774d9143745c",
+      "reviewedSvgSha256": "81843d13ddaefb6f65c5a048256846661af07ad91722519f5d477e3cb221e153",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "b1ac9b2098fe92fe333334aeaa2a2e935e044154ca135941243a774d9143745c",
+          "to": "81843d13ddaefb6f65c5a048256846661af07ad91722519f5d477e3cb221e153",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Wildlife Branch — green field and orange/gold merrow",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "b1ac9b2098fe92fe333334aeaa2a2e935e044154ca135941243a774d9143745c",
-      "currentSvgSha256": "b1ac9b2098fe92fe333334aeaa2a2e935e044154ca135941243a774d9143745c",
+      "svgSha256": "81843d13ddaefb6f65c5a048256846661af07ad91722519f5d477e3cb221e153",
+      "currentSvgSha256": "81843d13ddaefb6f65c5a048256846661af07ad91722519f5d477e3cb221e153",
       "preview": "fish-and-wildlife-branch/previews/MC22-O01.webp",
       "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
       "sources": [
@@ -6779,16 +7027,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "bbec0aa819db5c47283018ddc500db8493368d11756ed9cc0f0ba7d23622ff2b",
-      "reviewedSvgSha256": "bbec0aa819db5c47283018ddc500db8493368d11756ed9cc0f0ba7d23622ff2b",
+      "reviewedSvgSha256": "ed0b5cc0799c194f2d5807a8db2c4514b55b63918fb7972fa5bdf14b1da06044",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "bbec0aa819db5c47283018ddc500db8493368d11756ed9cc0f0ba7d23622ff2b",
+          "to": "ed0b5cc0799c194f2d5807a8db2c4514b55b63918fb7972fa5bdf14b1da06044",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Wildlife Branch — pale green cloth shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "bbec0aa819db5c47283018ddc500db8493368d11756ed9cc0f0ba7d23622ff2b",
-      "currentSvgSha256": "bbec0aa819db5c47283018ddc500db8493368d11756ed9cc0f0ba7d23622ff2b",
+      "svgSha256": "ed0b5cc0799c194f2d5807a8db2c4514b55b63918fb7972fa5bdf14b1da06044",
+      "currentSvgSha256": "ed0b5cc0799c194f2d5807a8db2c4514b55b63918fb7972fa5bdf14b1da06044",
       "preview": "fish-and-wildlife-branch/previews/MC23-O01.webp",
       "limitations": "Clean vector reconstruction from visible artifact references; no photograph tracing, source textures or embedded raster. Natural outlined replacement fonts approximate embroidered alphabets. Exact stitch anatomy, manufacturing dimensions and calibrated thread colors remain unverified. Whole-master source placement uses uniform scale; the photograph is not used to distort separate border or emblem components.",
       "sources": [
@@ -6969,16 +7225,24 @@
       ],
       "candidateNote": "not changed",
       "baselineSvgSha256": "a0e2ddf9d45b57ce9586e95e8d404d5aa037632856eab08f3ddef2d157202d24",
-      "reviewedSvgSha256": "a0e2ddf9d45b57ce9586e95e8d404d5aa037632856eab08f3ddef2d157202d24",
+      "reviewedSvgSha256": "c01fc64c9cbd9bd4f539896da97206e1b008927205581a1adecd438baa0ad127",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "a0e2ddf9d45b57ce9586e95e8d404d5aa037632856eab08f3ddef2d157202d24",
+          "to": "c01fc64c9cbd9bd4f539896da97206e1b008927205581a1adecd438baa0ad127",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "fish-and-wildlife-branch",
       "orgName": "Game Commission, Fish & Game and Fish & Wildlife Branch",
       "label": "British Columbia / Fish & Wildlife / Branch — green shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "a0e2ddf9d45b57ce9586e95e8d404d5aa037632856eab08f3ddef2d157202d24",
-      "currentSvgSha256": "a0e2ddf9d45b57ce9586e95e8d404d5aa037632856eab08f3ddef2d157202d24",
+      "svgSha256": "c01fc64c9cbd9bd4f539896da97206e1b008927205581a1adecd438baa0ad127",
+      "currentSvgSha256": "c01fc64c9cbd9bd4f539896da97206e1b008927205581a1adecd438baa0ad127",
       "preview": "fish-and-wildlife-branch/previews/S56-O42.webp",
       "limitations": "Clearer MC21 source supplies the same observed green/gold Fish & Wildlife Branch edition and literal shared trapezoid border. Typeface and thread calibration remain interpreted; no physical size or issue date inferred.",
       "sources": [
@@ -7042,6 +7306,71 @@
       "unavailableSources": []
     },
     {
+      "id": "fish-culturist",
+      "status": "source-limited",
+      "priority": "low",
+      "findings": [
+        "The 400 × 300 photograph shows the BC Environment compact shield (MC30-O01's layout) in green cloth with white thread and a white merrowed edge, headed Fish Culturist, with a sans-serif BC beside the flag.",
+        "The heading is set on MC30-O01's arc at the photograph's length (74.5 % of the patch's width) in TeX Gyre Heros Bold; the arms, flag and Environment are MC30-O01's, recoloured.",
+        "The layout is MC30-O01's, and is not quite this patch's: overlaid at the same height, the photographed heading sits lower, the footer higher and the arms' frame is larger, and the patch is about 12 % wider for its height (1.14 against 1.02)."
+      ],
+      "proposedFix": "Measure this patch's own layout (heading arc, arms frame, footer rows, outline proportions) from a larger, straight-on photograph; the heading's letterforms (possibly oblique) and the arms' stitched detail need one too.",
+      "evidenceLimitations": "One small listing photograph, taken at an angle on a ruler; colours uncalibrated. The listing is not recorded and no issue date is known.",
+      "inspectedOccurrences": [
+        "SUPPLIED-FISH-CULTURIST"
+      ],
+      "baselineSvgSha256": "04a5e5444eae122e7becc4e2d0969fd723d66d5c3d260a4a0e82a33e7751113f",
+      "reviewedSvgSha256": "04a5e5444eae122e7becc4e2d0969fd723d66d5c3d260a4a0e82a33e7751113f",
+      "candidateChanges": [],
+      "baselineFindings": [],
+      "reviewedAt": "2026-11-28",
+      "identificationProvenance": {
+        "basis": "User request of 2026-11-28 to check whether the library had this patch",
+        "recordedAt": "2026-11-28",
+        "identified": "a Fish Culturist / BC Environment patch not in the atlas, the same template as MC30-O01"
+      },
+      "orgId": "ministry-of-environment",
+      "orgName": "Ministry of Environment",
+      "label": "Fish Culturist / BC Environment — compact shield",
+      "variant": null,
+      "group": null,
+      "medium": "Cloth patch",
+      "svgSha256": "04a5e5444eae122e7becc4e2d0969fd723d66d5c3d260a4a0e82a33e7751113f",
+      "currentSvgSha256": "04a5e5444eae122e7becc4e2d0969fd723d66d5c3d260a4a0e82a33e7751113f",
+      "preview": "ministry-of-environment/previews/fish-culturist.webp",
+      "limitations": "Built from the Conservation Officer / BC Environment shield (MC30-O01): its outline, boxed arms, flag and Environment are kept, recoloured green and white, with the Fish Culturist heading and a sans-serif BC set from a 400 × 300 photograph. The heading's face (TeX Gyre Heros Bold), the colours and the footer's proportions are approximate, and the layout is MC30-O01's: the photograph shows a lower heading, a higher footer, a larger arms frame and a squatter outline, which a larger photograph could measure; no issue date is known.",
+      "sources": [
+        {
+          "occurrenceId": "SUPPLIED-FISH-CULTURIST",
+          "sourceId": "Supplied Fish Culturist photograph",
+          "url": "https://github.com/ahzs645/patcher/blob/main/library/supplied/bc-environment-fish-culturist/source/reference.jpg",
+          "cropUrl": "patch-review/crops/SUPPLIED-FISH-CULTURIST.webp",
+          "width": 192,
+          "height": 170,
+          "displayPixels": [
+            192,
+            170
+          ],
+          "sourceKind": "photo",
+          "medium": "Cloth patch",
+          "bbox": [
+            116,
+            18,
+            308,
+            188
+          ],
+          "sourceDimensions": [
+            400,
+            300
+          ],
+          "sourceFileSha256": "f3ff5da8152fdbc3ee427180f9fb6a2395c56e82a67b9b4bb66b01a08e4a76e6",
+          "cropSha256": "23dfce950c13e9c1f0d94d51b185f8eaae9cb3d504d55ce380a89219b7630b38",
+          "note": "A 400 × 300 listing photograph of the patch on a ruler, supplied on 28 November 2026. Cropped to the patch; the listing is not recorded."
+        }
+      ],
+      "unavailableSources": []
+    },
+    {
       "id": "S56-O41",
       "status": "refine",
       "priority": "medium",
@@ -7056,16 +7385,24 @@
         "MC26-O02"
       ],
       "baselineSvgSha256": "0926c9df9f86de9efe1ab4916b4e822a79fc407a1d5c6e4cacaded1e18524273",
-      "reviewedSvgSha256": "0926c9df9f86de9efe1ab4916b4e822a79fc407a1d5c6e4cacaded1e18524273",
+      "reviewedSvgSha256": "1be777fae0ac3be29ff3e0abead6aebd954d9bc0e2a397c3704a170a4417ad74",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "0926c9df9f86de9efe1ab4916b4e822a79fc407a1d5c6e4cacaded1e18524273",
+          "to": "1be777fae0ac3be29ff3e0abead6aebd954d9bc0e2a397c3704a170a4417ad74",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "ministry-of-environment",
       "orgName": "Ministry of Environment",
       "label": "BC / Ministry of Environment — white shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "0926c9df9f86de9efe1ab4916b4e822a79fc407a1d5c6e4cacaded1e18524273",
-      "currentSvgSha256": "0926c9df9f86de9efe1ab4916b4e822a79fc407a1d5c6e4cacaded1e18524273",
+      "svgSha256": "1be777fae0ac3be29ff3e0abead6aebd954d9bc0e2a397c3704a170a4417ad74",
+      "currentSvgSha256": "1be777fae0ac3be29ff3e0abead6aebd954d9bc0e2a397c3704a170a4417ad74",
       "preview": "ministry-of-environment/previews/S56-O41.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -7432,7 +7769,7 @@
         "S56-O06"
       ],
       "baselineSvgSha256": "368f391c01ff501edfe83c0f87450671e69964b62761ee1b74ef0c6bb7fa291f",
-      "reviewedSvgSha256": "952dbd0d3cefc0a5d49e9e0ebcc68cd175e92c6305b491f632f627dbbd8a3a50",
+      "reviewedSvgSha256": "128b4b48666bacf8c45a0f83fec8a4ba535e83dae76c7a8532eab6b54cd63d8c",
       "candidateChanges": [
         "The paired collector-board titles show compact lettering set into the dark field with clearance at each end. Fine stitch and edge details are unresolved."
       ],
@@ -7441,14 +7778,22 @@
         "The source title is denser and more condensed than the current evenly spaced sans lettering.",
         "The smooth construction captures the rocker, but source end angles and border thickness are only approximate."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "952dbd0d3cefc0a5d49e9e0ebcc68cd175e92c6305b491f632f627dbbd8a3a50",
+          "to": "128b4b48666bacf8c45a0f83fec8a4ba535e83dae76c7a8532eab6b54cd63d8c",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-sheriff-service",
       "orgName": "BC Sheriff Service",
       "label": "Deputy Sheriff — white rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "952dbd0d3cefc0a5d49e9e0ebcc68cd175e92c6305b491f632f627dbbd8a3a50",
-      "currentSvgSha256": "952dbd0d3cefc0a5d49e9e0ebcc68cd175e92c6305b491f632f627dbbd8a3a50",
+      "svgSha256": "128b4b48666bacf8c45a0f83fec8a4ba535e83dae76c7a8532eab6b54cd63d8c",
+      "currentSvgSha256": "128b4b48666bacf8c45a0f83fec8a4ba535e83dae76c7a8532eab6b54cd63d8c",
       "preview": "bc-sheriff-service/previews/S56-O06.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. The paired collector-board titles show compact lettering set into the dark field with clearance at each end. Fine stitch and edge details are unresolved.",
       "sources": [
@@ -7497,7 +7842,7 @@
         "S56-O08"
       ],
       "baselineSvgSha256": "985f9f3a8e54c28ad47c0320b6921de5a598e22000c0dbc4cf9a25554684b66d",
-      "reviewedSvgSha256": "4ce9dd3720999a3de1d3cf1efec9f238340ed41d0cba290880714f1f011be01c",
+      "reviewedSvgSha256": "5f0d8f2bffd0cc7a6b11218e947a66fd77907ac43d139433c9a189ab6abd023b",
       "candidateChanges": [
         "The paired collector-board titles show compact lettering set into the dark field with clearance at each end. Fine stitch and edge details are unresolved."
       ],
@@ -7506,14 +7851,22 @@
         "The source gold title is tall and condensed; current letters are broader and more open.",
         "The current flat gold border is a cleaner and thinner interpretation of the source stitched edging."
       ],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "4ce9dd3720999a3de1d3cf1efec9f238340ed41d0cba290880714f1f011be01c",
+          "to": "5f0d8f2bffd0cc7a6b11218e947a66fd77907ac43d139433c9a189ab6abd023b",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-sheriff-service",
       "orgName": "BC Sheriff Service",
       "label": "Deputy Sheriff — gold rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "4ce9dd3720999a3de1d3cf1efec9f238340ed41d0cba290880714f1f011be01c",
-      "currentSvgSha256": "4ce9dd3720999a3de1d3cf1efec9f238340ed41d0cba290880714f1f011be01c",
+      "svgSha256": "5f0d8f2bffd0cc7a6b11218e947a66fd77907ac43d139433c9a189ab6abd023b",
+      "currentSvgSha256": "5f0d8f2bffd0cc7a6b11218e947a66fd77907ac43d139433c9a189ab6abd023b",
       "preview": "bc-sheriff-service/previews/S56-O08.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. The paired collector-board titles show compact lettering set into the dark field with clearance at each end. Fine stitch and edge details are unresolved.",
       "sources": [
@@ -7620,17 +7973,25 @@
         "S56-O26"
       ],
       "baselineSvgSha256": "e1363764102ff47ae142dd8660cac335db56b9e8c66c9a6a80c7032e99b0932a",
-      "reviewedSvgSha256": "e1363764102ff47ae142dd8660cac335db56b9e8c66c9a6a80c7032e99b0932a",
+      "reviewedSvgSha256": "df3c9e9129147e14c02eb63874603e7dd50413e8a04e94271c24ef1174ef3876",
       "candidateChanges": [],
       "reviewedAt": "2026-11-24",
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "e1363764102ff47ae142dd8660cac335db56b9e8c66c9a6a80c7032e99b0932a",
+          "to": "df3c9e9129147e14c02eb63874603e7dd50413e8a04e94271c24ef1174ef3876",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-corrections",
       "orgName": "BC Corrections",
       "label": "Corrections — white rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "e1363764102ff47ae142dd8660cac335db56b9e8c66c9a6a80c7032e99b0932a",
-      "currentSvgSha256": "e1363764102ff47ae142dd8660cac335db56b9e8c66c9a6a80c7032e99b0932a",
+      "svgSha256": "df3c9e9129147e14c02eb63874603e7dd50413e8a04e94271c24ef1174ef3876",
+      "currentSvgSha256": "df3c9e9129147e14c02eb63874603e7dd50413e8a04e94271c24ef1174ef3876",
       "preview": "bc-corrections/previews/S56-O26.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -7679,16 +8040,24 @@
         "S56-O27"
       ],
       "baselineSvgSha256": "39351646b461cab4a72f01c87de03e134bfd07ae1d32f4d3b79dde7ba2375e2b",
-      "reviewedSvgSha256": "39351646b461cab4a72f01c87de03e134bfd07ae1d32f4d3b79dde7ba2375e2b",
+      "reviewedSvgSha256": "36746f7641fd86fa50d37d62c2320a12fc44209010fc39c4d2a5103c5bd8a727",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "39351646b461cab4a72f01c87de03e134bfd07ae1d32f4d3b79dde7ba2375e2b",
+          "to": "36746f7641fd86fa50d37d62c2320a12fc44209010fc39c4d2a5103c5bd8a727",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-corrections",
       "orgName": "BC Corrections",
       "label": "BC / Ministry of Attorney General — white corrections shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "39351646b461cab4a72f01c87de03e134bfd07ae1d32f4d3b79dde7ba2375e2b",
-      "currentSvgSha256": "39351646b461cab4a72f01c87de03e134bfd07ae1d32f4d3b79dde7ba2375e2b",
+      "svgSha256": "36746f7641fd86fa50d37d62c2320a12fc44209010fc39c4d2a5103c5bd8a727",
+      "currentSvgSha256": "36746f7641fd86fa50d37d62c2320a12fc44209010fc39c4d2a5103c5bd8a727",
       "preview": "bc-corrections/previews/S56-O27.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -7737,17 +8106,25 @@
         "S56-O29"
       ],
       "baselineSvgSha256": "10230e0d2c43cae74ba45f27dd300ad9f80e847abd33853edf9384d6c68fbb9a",
-      "reviewedSvgSha256": "10230e0d2c43cae74ba45f27dd300ad9f80e847abd33853edf9384d6c68fbb9a",
+      "reviewedSvgSha256": "f28c175fc96cd89ad5a6f50c6407197857b5a3161c239aaa536d1043faa2baf3",
       "candidateChanges": [],
       "reviewedAt": "2026-11-24",
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "10230e0d2c43cae74ba45f27dd300ad9f80e847abd33853edf9384d6c68fbb9a",
+          "to": "f28c175fc96cd89ad5a6f50c6407197857b5a3161c239aaa536d1043faa2baf3",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-corrections",
       "orgName": "BC Corrections",
       "label": "Corrections — gold rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "10230e0d2c43cae74ba45f27dd300ad9f80e847abd33853edf9384d6c68fbb9a",
-      "currentSvgSha256": "10230e0d2c43cae74ba45f27dd300ad9f80e847abd33853edf9384d6c68fbb9a",
+      "svgSha256": "f28c175fc96cd89ad5a6f50c6407197857b5a3161c239aaa536d1043faa2baf3",
+      "currentSvgSha256": "f28c175fc96cd89ad5a6f50c6407197857b5a3161c239aaa536d1043faa2baf3",
       "preview": "bc-corrections/previews/S56-O29.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -7796,16 +8173,24 @@
         "S56-O30"
       ],
       "baselineSvgSha256": "b55c8d848c1066d0ce66e49e52b67f75931322546c9a9d4b2d5410b0c4134c34",
-      "reviewedSvgSha256": "b55c8d848c1066d0ce66e49e52b67f75931322546c9a9d4b2d5410b0c4134c34",
+      "reviewedSvgSha256": "8bc2c147e5af1a4e308da53000e77b4ba4c1ea403193aa371164cf741797d184",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "b55c8d848c1066d0ce66e49e52b67f75931322546c9a9d4b2d5410b0c4134c34",
+          "to": "8bc2c147e5af1a4e308da53000e77b4ba4c1ea403193aa371164cf741797d184",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-corrections",
       "orgName": "BC Corrections",
       "label": "BC / Ministry of Attorney General — gold corrections shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "b55c8d848c1066d0ce66e49e52b67f75931322546c9a9d4b2d5410b0c4134c34",
-      "currentSvgSha256": "b55c8d848c1066d0ce66e49e52b67f75931322546c9a9d4b2d5410b0c4134c34",
+      "svgSha256": "8bc2c147e5af1a4e308da53000e77b4ba4c1ea403193aa371164cf741797d184",
+      "currentSvgSha256": "8bc2c147e5af1a4e308da53000e77b4ba4c1ea403193aa371164cf741797d184",
       "preview": "bc-corrections/previews/S56-O30.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -7970,17 +8355,25 @@
         "S56-O62"
       ],
       "baselineSvgSha256": "eeae32f55a4ecd6275bef66f285f0a86064fec8544770f8f22de7542adda76f7",
-      "reviewedSvgSha256": "eeae32f55a4ecd6275bef66f285f0a86064fec8544770f8f22de7542adda76f7",
+      "reviewedSvgSha256": "6e3ce937b0d3673ef222826ecb041ed63f5e048d8830e2bd32086dcc28557fcc",
       "candidateChanges": [],
       "reviewedAt": "2026-11-24",
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "eeae32f55a4ecd6275bef66f285f0a86064fec8544770f8f22de7542adda76f7",
+          "to": "6e3ce937b0d3673ef222826ecb041ed63f5e048d8830e2bd32086dcc28557fcc",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-corrections",
       "orgName": "BC Corrections",
       "label": "Corrections — separate green/gold rocker above Attorney General shield",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "eeae32f55a4ecd6275bef66f285f0a86064fec8544770f8f22de7542adda76f7",
-      "currentSvgSha256": "eeae32f55a4ecd6275bef66f285f0a86064fec8544770f8f22de7542adda76f7",
+      "svgSha256": "6e3ce937b0d3673ef222826ecb041ed63f5e048d8830e2bd32086dcc28557fcc",
+      "currentSvgSha256": "6e3ce937b0d3673ef222826ecb041ed63f5e048d8830e2bd32086dcc28557fcc",
       "preview": "bc-corrections/previews/S56-O62.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. Separate green/gold upper rocker, not an integrated shield caption; rectangular photo crops overlap the adjacent shield.",
       "sources": [
@@ -8038,7 +8431,7 @@
       "group": null,
       "medium": "Cloth patch",
       "svgSha256": "46e8da540f6c9848f4024a664ed121cfb375d6a2e0e0a1a0cc3278f4a9ccbd91",
-      "currentSvgSha256": "5572839461658e30572c9008fcbeeb986161c430dafd3fd7c29e6427ff1fbd7a",
+      "currentSvgSha256": "507c2b4f939a63f686bdd08e47cdfd780913e315c36a560a0690e5dbdb056a89",
       "preview": "bcgs/previews/S56-O33.webp",
       "limitations": "The geometry is the Parks Branch semicircles' (bc-parks-semicircles/compose.mjs): a true semicircle, its field the exact inset by the border width, the upper wording on a concentric arc and the lower on straight baselines, each an even clearance inside the field. The atlas drew this arch flatter and freehand; its letter outlines and colours are kept. ALOUETTE RIVER keeps the atlas's span; UNIT sits above B.C.G.S. at the atlas's line spacing. The exact embroidered alphabet and thread colours remain unverified, from a collector-board crop about 70 × 32 pixels.",
       "sources": [
@@ -8096,7 +8489,7 @@
       "group": null,
       "medium": "Cloth patch",
       "svgSha256": "69dfc2d3d8c9eb9b9ac03c03372f2b0d3b820a63efb80f124b3857d8c46498ef",
-      "currentSvgSha256": "4be62912231d4ba54d9a9f52a18830ee380b1cb0a720e18f0b92e9081b655c5b",
+      "currentSvgSha256": "e9a0674214fda9d404021114831117d2891b8fe1069366e874815b59324a642c",
       "preview": "bcgs/previews/S56-O34.webp",
       "limitations": "The geometry is the Parks Branch semicircles' (bc-parks-semicircles/compose.mjs): a true semicircle, its field the exact inset by the border width, the upper wording on a concentric arc and the lower on straight baselines, each an even clearance inside the field. The atlas drew this arch flatter and freehand; its letter outlines and colours are kept. The atlas bunched B.C.G.S. at the top of the arc; it is set 1.4 times larger over about ±42°, as the photograph shows it. The exact embroidered alphabet and thread colours remain unverified, from a collector-board crop about 70 × 32 pixels.",
       "sources": [
@@ -8145,16 +8538,24 @@
         "S56-O07"
       ],
       "baselineSvgSha256": "0675d7e4e3fdff34f6739233dcc476d87b3c24d3eb69f9116578beb9a802514b",
-      "reviewedSvgSha256": "0675d7e4e3fdff34f6739233dcc476d87b3c24d3eb69f9116578beb9a802514b",
+      "reviewedSvgSha256": "6a30c1a765a8058582dfbdc45336ecf36a44b212094eda6985ea9bdce25c21cf",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "0675d7e4e3fdff34f6739233dcc476d87b3c24d3eb69f9116578beb9a802514b",
+          "to": "6a30c1a765a8058582dfbdc45336ecf36a44b212094eda6985ea9bdce25c21cf",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "ministry-of-attorney-general",
       "orgName": "Ministry of Attorney General",
       "label": "BC / Ministry of Attorney General — white shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "0675d7e4e3fdff34f6739233dcc476d87b3c24d3eb69f9116578beb9a802514b",
-      "currentSvgSha256": "0675d7e4e3fdff34f6739233dcc476d87b3c24d3eb69f9116578beb9a802514b",
+      "svgSha256": "6a30c1a765a8058582dfbdc45336ecf36a44b212094eda6985ea9bdce25c21cf",
+      "currentSvgSha256": "6a30c1a765a8058582dfbdc45336ecf36a44b212094eda6985ea9bdce25c21cf",
       "preview": "ministry-of-attorney-general/previews/S56-O07.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -8203,16 +8604,24 @@
         "S56-O09"
       ],
       "baselineSvgSha256": "13741b3f240b0b1603ad08912395909220c7effa8eff116e6abbd76bf914dd39",
-      "reviewedSvgSha256": "13741b3f240b0b1603ad08912395909220c7effa8eff116e6abbd76bf914dd39",
+      "reviewedSvgSha256": "18f946976e594fbf9d92fca199a253e21e9c8266d6e4e12d16b6b387e8d669bc",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "13741b3f240b0b1603ad08912395909220c7effa8eff116e6abbd76bf914dd39",
+          "to": "18f946976e594fbf9d92fca199a253e21e9c8266d6e4e12d16b6b387e8d669bc",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "ministry-of-attorney-general",
       "orgName": "Ministry of Attorney General",
       "label": "BC / Ministry of Attorney General — gold shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "13741b3f240b0b1603ad08912395909220c7effa8eff116e6abbd76bf914dd39",
-      "currentSvgSha256": "13741b3f240b0b1603ad08912395909220c7effa8eff116e6abbd76bf914dd39",
+      "svgSha256": "18f946976e594fbf9d92fca199a253e21e9c8266d6e4e12d16b6b387e8d669bc",
+      "currentSvgSha256": "18f946976e594fbf9d92fca199a253e21e9c8266d6e4e12d16b6b387e8d669bc",
       "preview": "ministry-of-attorney-general/previews/S56-O09.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -8261,16 +8670,24 @@
         "S56-O10"
       ],
       "baselineSvgSha256": "2b4e2506f085bb49385dc42289dc940ffc779751523d85dd0a90b062b29a578e",
-      "reviewedSvgSha256": "2b4e2506f085bb49385dc42289dc940ffc779751523d85dd0a90b062b29a578e",
+      "reviewedSvgSha256": "653d300c48e114d39e9539f96286ee76d7d67e1214a5a4c8ae19982d0a245603",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "2b4e2506f085bb49385dc42289dc940ffc779751523d85dd0a90b062b29a578e",
+          "to": "653d300c48e114d39e9539f96286ee76d7d67e1214a5a4c8ae19982d0a245603",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "ministry-of-attorney-general",
       "orgName": "Ministry of Attorney General",
       "label": "BC / Ministry of Attorney General — lower white shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "2b4e2506f085bb49385dc42289dc940ffc779751523d85dd0a90b062b29a578e",
-      "currentSvgSha256": "2b4e2506f085bb49385dc42289dc940ffc779751523d85dd0a90b062b29a578e",
+      "svgSha256": "653d300c48e114d39e9539f96286ee76d7d67e1214a5a4c8ae19982d0a245603",
+      "currentSvgSha256": "653d300c48e114d39e9539f96286ee76d7d67e1214a5a4c8ae19982d0a245603",
       "preview": "ministry-of-attorney-general/previews/S56-O10.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -8319,16 +8736,24 @@
         "S56-O28"
       ],
       "baselineSvgSha256": "d81878aa061b9e338234e64cce1a1fbd8a95b6cb4d9b6f66c784e82a39ec1438",
-      "reviewedSvgSha256": "d81878aa061b9e338234e64cce1a1fbd8a95b6cb4d9b6f66c784e82a39ec1438",
+      "reviewedSvgSha256": "93e20ce5e0dd9491571cd6db370cc50a68b36e89a76e7c87f2f04538d1fa38ba",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "d81878aa061b9e338234e64cce1a1fbd8a95b6cb4d9b6f66c784e82a39ec1438",
+          "to": "93e20ce5e0dd9491571cd6db370cc50a68b36e89a76e7c87f2f04538d1fa38ba",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "ministry-of-attorney-general",
       "orgName": "Ministry of Attorney General",
       "label": "British Columbia / Ministry of Attorney General — green/gold shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "d81878aa061b9e338234e64cce1a1fbd8a95b6cb4d9b6f66c784e82a39ec1438",
-      "currentSvgSha256": "d81878aa061b9e338234e64cce1a1fbd8a95b6cb4d9b6f66c784e82a39ec1438",
+      "svgSha256": "93e20ce5e0dd9491571cd6db370cc50a68b36e89a76e7c87f2f04538d1fa38ba",
+      "currentSvgSha256": "93e20ce5e0dd9491571cd6db370cc50a68b36e89a76e7c87f2f04538d1fa38ba",
       "preview": "ministry-of-attorney-general/previews/S56-O28.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. Ministry of Attorney General is identified by the user; the separate upper Corrections rocker is indexed as S56-O62.",
       "sources": [
@@ -8867,17 +9292,25 @@
         "S56-O13"
       ],
       "baselineSvgSha256": "d29bca3ec39cf40e6a66a670a62a97c61f4a7795959f7037b251aed963fc94f1",
-      "reviewedSvgSha256": "d29bca3ec39cf40e6a66a670a62a97c61f4a7795959f7037b251aed963fc94f1",
+      "reviewedSvgSha256": "54a3d2f31c2e43638549d9678a7fbd948a78fc567ba7269d74dc9536a45624a0",
       "candidateChanges": [],
       "reviewedAt": "2026-11-24",
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "d29bca3ec39cf40e6a66a670a62a97c61f4a7795959f7037b251aed963fc94f1",
+          "to": "54a3d2f31c2e43638549d9678a7fbd948a78fc567ba7269d74dc9536a45624a0",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "highways-and-motor-vehicles",
       "orgName": "Highways and Motor Vehicles",
       "label": "Highway Patrol — white rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "d29bca3ec39cf40e6a66a670a62a97c61f4a7795959f7037b251aed963fc94f1",
-      "currentSvgSha256": "d29bca3ec39cf40e6a66a670a62a97c61f4a7795959f7037b251aed963fc94f1",
+      "svgSha256": "54a3d2f31c2e43638549d9678a7fbd948a78fc567ba7269d74dc9536a45624a0",
+      "currentSvgSha256": "54a3d2f31c2e43638549d9678a7fbd948a78fc567ba7269d74dc9536a45624a0",
       "preview": "highways-and-motor-vehicles/previews/S56-O13.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -8926,16 +9359,24 @@
         "S56-O14"
       ],
       "baselineSvgSha256": "5fb87cc056b086458b73a0e2011f622b46e8a25ac33b6c151aec43ca6aecbd3f",
-      "reviewedSvgSha256": "5fb87cc056b086458b73a0e2011f622b46e8a25ac33b6c151aec43ca6aecbd3f",
+      "reviewedSvgSha256": "f3ea4ba2e79c9ffa899a640613252023560b519b1382cbe68dfb8a17306772e5",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "5fb87cc056b086458b73a0e2011f622b46e8a25ac33b6c151aec43ca6aecbd3f",
+          "to": "f3ea4ba2e79c9ffa899a640613252023560b519b1382cbe68dfb8a17306772e5",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "highways-and-motor-vehicles",
       "orgName": "Highways and Motor Vehicles",
       "label": "BC / Ministry of Transportation and Highways — white shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "5fb87cc056b086458b73a0e2011f622b46e8a25ac33b6c151aec43ca6aecbd3f",
-      "currentSvgSha256": "5fb87cc056b086458b73a0e2011f622b46e8a25ac33b6c151aec43ca6aecbd3f",
+      "svgSha256": "f3ea4ba2e79c9ffa899a640613252023560b519b1382cbe68dfb8a17306772e5",
+      "currentSvgSha256": "f3ea4ba2e79c9ffa899a640613252023560b519b1382cbe68dfb8a17306772e5",
       "preview": "highways-and-motor-vehicles/previews/S56-O14.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -8984,17 +9425,25 @@
         "S56-O15"
       ],
       "baselineSvgSha256": "0a2cbbaa55ca0347e2e9154463b40ecb98a2210d894fa4711a72a9bb412e8aba",
-      "reviewedSvgSha256": "0a2cbbaa55ca0347e2e9154463b40ecb98a2210d894fa4711a72a9bb412e8aba",
+      "reviewedSvgSha256": "1fcbb31ae3932a4a77db754665fdc67de560b0667e0ef96f46a6a32b894d81af",
       "candidateChanges": [],
       "reviewedAt": "2026-11-24",
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "0a2cbbaa55ca0347e2e9154463b40ecb98a2210d894fa4711a72a9bb412e8aba",
+          "to": "1fcbb31ae3932a4a77db754665fdc67de560b0667e0ef96f46a6a32b894d81af",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "highways-and-motor-vehicles",
       "orgName": "Highways and Motor Vehicles",
       "label": "M.V. Inspector — white rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "0a2cbbaa55ca0347e2e9154463b40ecb98a2210d894fa4711a72a9bb412e8aba",
-      "currentSvgSha256": "0a2cbbaa55ca0347e2e9154463b40ecb98a2210d894fa4711a72a9bb412e8aba",
+      "svgSha256": "1fcbb31ae3932a4a77db754665fdc67de560b0667e0ef96f46a6a32b894d81af",
+      "currentSvgSha256": "1fcbb31ae3932a4a77db754665fdc67de560b0667e0ef96f46a6a32b894d81af",
       "preview": "highways-and-motor-vehicles/previews/S56-O15.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -9043,16 +9492,24 @@
         "S56-O16"
       ],
       "baselineSvgSha256": "9a585628d5fd727f574413021ea31d7c9ab47ce3366db8f288ee974ab2fb9192",
-      "reviewedSvgSha256": "9a585628d5fd727f574413021ea31d7c9ab47ce3366db8f288ee974ab2fb9192",
+      "reviewedSvgSha256": "c8e725339f9d70239558d36b5007354d931d959ae1fe6881e68cade40bc16426",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "9a585628d5fd727f574413021ea31d7c9ab47ce3366db8f288ee974ab2fb9192",
+          "to": "c8e725339f9d70239558d36b5007354d931d959ae1fe6881e68cade40bc16426",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "highways-and-motor-vehicles",
       "orgName": "Highways and Motor Vehicles",
       "label": "BC / Ministry of Transportation and Highways — second white shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "9a585628d5fd727f574413021ea31d7c9ab47ce3366db8f288ee974ab2fb9192",
-      "currentSvgSha256": "9a585628d5fd727f574413021ea31d7c9ab47ce3366db8f288ee974ab2fb9192",
+      "svgSha256": "c8e725339f9d70239558d36b5007354d931d959ae1fe6881e68cade40bc16426",
+      "currentSvgSha256": "c8e725339f9d70239558d36b5007354d931d959ae1fe6881e68cade40bc16426",
       "preview": "highways-and-motor-vehicles/previews/S56-O16.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -9101,17 +9558,25 @@
         "S56-O17"
       ],
       "baselineSvgSha256": "d228b9302a88146787c09c9d339b50bb7e4e0eb88e36adbd8e8cac9c16ddb589",
-      "reviewedSvgSha256": "d228b9302a88146787c09c9d339b50bb7e4e0eb88e36adbd8e8cac9c16ddb589",
+      "reviewedSvgSha256": "e478b93bf8c37ebcac4ee1991213db7376b4ca8bb09e988a93d9421c35e5450b",
       "candidateChanges": [],
       "reviewedAt": "2026-11-24",
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "d228b9302a88146787c09c9d339b50bb7e4e0eb88e36adbd8e8cac9c16ddb589",
+          "to": "e478b93bf8c37ebcac4ee1991213db7376b4ca8bb09e988a93d9421c35e5450b",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "highways-and-motor-vehicles",
       "orgName": "Highways and Motor Vehicles",
       "label": "Weighmaster — white rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "d228b9302a88146787c09c9d339b50bb7e4e0eb88e36adbd8e8cac9c16ddb589",
-      "currentSvgSha256": "d228b9302a88146787c09c9d339b50bb7e4e0eb88e36adbd8e8cac9c16ddb589",
+      "svgSha256": "e478b93bf8c37ebcac4ee1991213db7376b4ca8bb09e988a93d9421c35e5450b",
+      "currentSvgSha256": "e478b93bf8c37ebcac4ee1991213db7376b4ca8bb09e988a93d9421c35e5450b",
       "preview": "highways-and-motor-vehicles/previews/S56-O17.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -9160,16 +9625,24 @@
         "S56-O18"
       ],
       "baselineSvgSha256": "7ad374aba841a15ad0ba88813883ca5cb73c90daca0ef19af1353605a835a3af",
-      "reviewedSvgSha256": "7ad374aba841a15ad0ba88813883ca5cb73c90daca0ef19af1353605a835a3af",
+      "reviewedSvgSha256": "b78975a13beb1824381f8c912500b52e82800c31782b86230333d8e58c6d325c",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "7ad374aba841a15ad0ba88813883ca5cb73c90daca0ef19af1353605a835a3af",
+          "to": "b78975a13beb1824381f8c912500b52e82800c31782b86230333d8e58c6d325c",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "highways-and-motor-vehicles",
       "orgName": "Highways and Motor Vehicles",
       "label": "BC / Transportation, Communications and Highways — white shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "7ad374aba841a15ad0ba88813883ca5cb73c90daca0ef19af1353605a835a3af",
-      "currentSvgSha256": "7ad374aba841a15ad0ba88813883ca5cb73c90daca0ef19af1353605a835a3af",
+      "svgSha256": "b78975a13beb1824381f8c912500b52e82800c31782b86230333d8e58c6d325c",
+      "currentSvgSha256": "b78975a13beb1824381f8c912500b52e82800c31782b86230333d8e58c6d325c",
       "preview": "highways-and-motor-vehicles/previews/S56-O18.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified.",
       "sources": [
@@ -9218,16 +9691,24 @@
         "S56-O19"
       ],
       "baselineSvgSha256": "9fd7f07fad848ac0d8f3ccfa810231fdf0775fb97a0c9a4144dfbc0889846c6c",
-      "reviewedSvgSha256": "9fd7f07fad848ac0d8f3ccfa810231fdf0775fb97a0c9a4144dfbc0889846c6c",
+      "reviewedSvgSha256": "5b3c5982cf3fd85a86cb0cf053bbcb48d7448a9b6f070c27bf810b7efe642cec",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "9fd7f07fad848ac0d8f3ccfa810231fdf0775fb97a0c9a4144dfbc0889846c6c",
+          "to": "5b3c5982cf3fd85a86cb0cf053bbcb48d7448a9b6f070c27bf810b7efe642cec",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "highways-and-motor-vehicles",
       "orgName": "Highways and Motor Vehicles",
       "label": "Enforcement of Highways / Patrol — gold-bordered cloth rocker",
       "variant": null,
       "group": null,
       "medium": "Cloth rocker",
-      "svgSha256": "9fd7f07fad848ac0d8f3ccfa810231fdf0775fb97a0c9a4144dfbc0889846c6c",
-      "currentSvgSha256": "9fd7f07fad848ac0d8f3ccfa810231fdf0775fb97a0c9a4144dfbc0889846c6c",
+      "svgSha256": "5b3c5982cf3fd85a86cb0cf053bbcb48d7448a9b6f070c27bf810b7efe642cec",
+      "currentSvgSha256": "5b3c5982cf3fd85a86cb0cf053bbcb48d7448a9b6f070c27bf810b7efe642cec",
       "preview": "highways-and-motor-vehicles/previews/S56-O19.webp",
       "limitations": "The geometry is standardized to its shared construction master, removing photographic perspective/crop distortion. Readable source wording and colour edition are retained. Exact embroidered alphabet, thread colour and fine heraldic detail remain unverified. The collector-board photograph shows a textile patrol title with a gold border.",
       "sources": [
@@ -9343,7 +9824,7 @@
       "group": null,
       "medium": "Cloth patch",
       "svgSha256": "b67ce75da9a5e6cc232c517aa3bcc35e3f4707ebaacd5d32b847e830783be553",
-      "currentSvgSha256": "5585542db3c54afa05d1751366e452aff842e6eeee2583533eb832d4f03070c0",
+      "currentSvgSha256": "e974946fd91f0b1a62f03a3c415a73df4cb2d88dc172de8f45655c08905d8d4f",
       "preview": "bc-ferries/previews/S56-O37.webp",
       "limitations": "The geometry is the Parks Branch semicircles' (bc-parks-semicircles/compose.mjs): a true semicircle, its field the exact inset by the border width, the upper wording on a concentric arc and the lower on straight baselines, each an even clearance inside the field. The atlas drew this arch flatter and freehand; its letter outlines and colours are kept. The atlas read the lower line as SHERIFFS; the photograph reads FERRIES, set from the atlas's own SHERIFFS letter outlines with the same spacing. BRITISH COLUMBIA is set about a quarter larger over about ±62°, as the photograph shows it. The exact embroidered alphabet and thread colours remain unverified, from a collector-board crop about 70 × 32 pixels. The atlas read the lower line as SHERIFFS and filed the arch with the BC Sheriff Service. The photograph reads BRITISH COLUMBIA / FERRIES.",
       "sources": [
@@ -9392,16 +9873,24 @@
         "S56-O21"
       ],
       "baselineSvgSha256": "ca2cebcecfdf327676a17e324c6d31749e6c7350d6e775a4e2f783fd6b64c511",
-      "reviewedSvgSha256": "ca2cebcecfdf327676a17e324c6d31749e6c7350d6e775a4e2f783fd6b64c511",
+      "reviewedSvgSha256": "3c68b1a280852fd99f4295ec51822ce7e9a92241c8c9f0ee323a8e9d4cf00cb0",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "ca2cebcecfdf327676a17e324c6d31749e6c7350d6e775a4e2f783fd6b64c511",
+          "to": "3c68b1a280852fd99f4295ec51822ce7e9a92241c8c9f0ee323a8e9d4cf00cb0",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-hydro",
       "orgName": "BC Hydro",
       "label": "B.C. Hydro / Security — shield with round monogram",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "ca2cebcecfdf327676a17e324c6d31749e6c7350d6e775a4e2f783fd6b64c511",
-      "currentSvgSha256": "ca2cebcecfdf327676a17e324c6d31749e6c7350d6e775a4e2f783fd6b64c511",
+      "svgSha256": "3c68b1a280852fd99f4295ec51822ce7e9a92241c8c9f0ee323a8e9d4cf00cb0",
+      "currentSvgSha256": "3c68b1a280852fd99f4295ec51822ce7e9a92241c8c9f0ee323a8e9d4cf00cb0",
       "preview": "bc-hydro/previews/S56-O21.webp",
       "limitations": "The shield, gold border and B.C. HYDRO / SECURITY lettering are the atlas's reconstruction from a low-resolution collector board. The centre is BC Hydro's ringed two-star H as PofBC draws it (Logos → BC Hydro, full authority name: the manual's symbol in its scanned green and blue), on a light disc, fitted by compose.mjs in place of the atlas's plain H monogram, after the photograph. Thread colours and the symbol's size on the patch are interpreted.",
       "sources": [
@@ -9497,31 +9986,35 @@
     {
       "id": "S56-O57",
       "status": "refine",
-      "priority": "medium",
+      "priority": "low",
       "findings": [
-        "The lower edge is now straight, as on the patch, and the centre is the University of British Columbia's arms (open book with TUUM EST, wavy bars and rising sun) in place of the simplified shield.",
-        "PATROL is still wider and heavier than the tall condensed source lettering, and the drawn arms are narrower than the squat embroidered shield."
+        "Measured from a 1588 × 1191 photograph of the patch: the outline (circular top, straight sides and base, four fillets) overlaps its silhouette at IoU 0.99, and the gold edge is drawn at its measured 40.5-pixel width.",
+        "Each letter of UNIVERSITY (on its arc), OF, BRITISH COLUMBIA and PATROL is placed at its measured position and width; PATROL is tall and condensed, 16.4 units high in a 100-unit patch.",
+        "The arms are the supplied redrawing of the embroidered shield (open book, four wavy bars, rising sun with eleven rays), fitted to the stitched shield's silhouette at IoU 0.975; its bands lie within 5 px of the thread.",
+        "The substitute letter outlines are thinner than the satin stitches, so they cover 57–64 % of the upper lines' thread."
       ],
-      "proposedFix": "Refit PATROL and the upper rows to the source's condensed proportions.",
-      "evidenceLimitations": "Collector-board crop from a 480 × 640 image; blur, perspective, thread texture and uncalibrated colours limit exact contour, alphabet and heraldic-detail claims.",
+      "proposedFix": "A heavier face or a measured stroke for the captions would match the satin weight; the letterforms themselves are not recovered.",
+      "evidenceLimitations": "One uncalibrated, warmly lit photograph with no scale, straightened by 0.6° but not corrected for perspective; the 80 × 65 collector-board crop agrees with it but resolves no detail. The listing's year is the seller's.",
       "inspectedOccurrences": [
-        "S56-O57"
+        "S56-O57",
+        "SUPPLIED-UBC-1999"
       ],
       "baselineSvgSha256": "e1a414e80d7961f45fa50f147991ba30af21b8b8b26b695cc09977fe8be26aba",
-      "reviewedSvgSha256": "c7ea01970d11ed686a6f8c5573311696a954456350682c0a80e7620db63e8c67",
+      "reviewedSvgSha256": "5f260de7b5acbe3cd970e848656df938f09bbd903af9b157af2abc890093c6e7",
       "candidateChanges": [
-        "Straightened the bowed base at the depth it reached in the middle.",
-        "Replaced the centre with the public-domain UBC arms from Wikimedia Commons, gold matched to the patch thread."
+        "Rebuilt the outline, gold edge and lettering positions from measurements of the photograph (Patcher: library/supplied/ubc-patrol-shield/review/fit_photo.py).",
+        "Replaced the Wikimedia Commons arms with the supplied redrawing of the embroidered shield, fitted to its silhouette.",
+        "Overlay analysis against the photograph, with region scores for the previous and new drawings (review/measurements.json)."
       ],
       "baselineFindings": [
         "PATROL is tall and condensed in the source but wide and heavy in the reconstruction.",
         "The upper University/British Columbia rows are denser, and the central shield has fine details absent from the simplified current version."
       ],
-      "reviewedAt": "2026-11-14",
+      "reviewedAt": "2026-11-28",
       "identificationProvenance": {
-        "basis": "User identification in the 2026-11-14 correction request",
-        "recordedAt": "2026-11-14",
-        "identified": "the UBC coat of arms and a flat base"
+        "basis": "User identification in the 2026-11-28 request: the photograph supplied as \"University of British Columbia patch - 1999\" shows S56-O57",
+        "recordedAt": "2026-11-28",
+        "identified": "the photographed patch as S56-O57, and the supplied shield drawing as its embroidered arms"
       },
       "orgId": "ubc",
       "orgName": "University of British Columbia",
@@ -9529,11 +10022,38 @@
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "c7ea01970d11ed686a6f8c5573311696a954456350682c0a80e7620db63e8c67",
-      "currentSvgSha256": "c7ea01970d11ed686a6f8c5573311696a954456350682c0a80e7620db63e8c67",
+      "svgSha256": "5f260de7b5acbe3cd970e848656df938f09bbd903af9b157af2abc890093c6e7",
+      "currentSvgSha256": "5f260de7b5acbe3cd970e848656df938f09bbd903af9b157af2abc890093c6e7",
       "preview": "ubc/previews/S56-O57.webp",
-      "limitations": "The navy field, gold edge and lettering are the atlas's reconstruction from an 80 × 65 collector-board crop. compose.mjs makes the base straight, as on the patch, and replaces the simplified centre with the University of British Columbia's arms (Wikimedia Commons, public domain, after the 1915 design in the UBC Archives), its gold matched to the patch's thread, at its own proportions. PATROL's tall condensed alphabet and the exact thread colours remain interpreted.",
+      "limitations": "Measured from a 1588 × 1191 photograph of the patch, listed as \"University of British Columbia patch - 1999\": the outline (silhouette IoU 0.99), the gold edge's width, and each letter's position and width. The arms are a supplied redrawing of the embroidered shield, fitted to its silhouette (IoU 0.975). The letter outlines are substitute faces (TeX Gyre Heros, Roboto Condensed Bold), thinner than the satin stitches; thread colours are approximate and the photograph has no scale. The year is the seller's, not a dated record. See the package README for the overlay analysis.",
       "sources": [
+        {
+          "occurrenceId": "SUPPLIED-UBC-1999",
+          "sourceId": "Supplied UBC Patrol photograph",
+          "url": "https://github.com/ahzs645/patcher/blob/main/library/supplied/ubc-patrol-shield/source/reference-1999.webp",
+          "cropUrl": "patch-review/crops/SUPPLIED-UBC-1999.webp",
+          "width": 1119,
+          "height": 1119,
+          "displayPixels": [
+            1000,
+            1000
+          ],
+          "sourceKind": "photo",
+          "medium": "Cloth patch",
+          "bbox": [
+            203,
+            38,
+            1322,
+            1157
+          ],
+          "sourceDimensions": [
+            1588,
+            1191
+          ],
+          "sourceFileSha256": "78d190d98d944c61ae56820b4dcee0df769492062534456b1579929446748bda",
+          "cropSha256": "7c35ebecfb8272dc30cc2b73047050b97cbb2afe0c58025d10f01e3de4eff055",
+          "note": "A 1588 × 1191 photograph of the patch, supplied on 28 November 2026 titled \"University of British Columbia patch - 1999\" (a seller’s listing name; the year dates this specimen, not the design). Cropped to the patch; the drawing is measured from it. The listing itself is not linked."
+        },
         {
           "occurrenceId": "S56-O57",
           "sourceId": "S56",
@@ -9637,7 +10157,7 @@
         "S56-O59"
       ],
       "baselineSvgSha256": "f3b0523ebf9b964bdabcd2d5b37025127401dff6556b816125e1e511e581ac51",
-      "reviewedSvgSha256": "c279a4b76ff1ceb78be8e188c5516605976eb9a2a18d69df8b157e220e909126",
+      "reviewedSvgSha256": "7d012f0c294892772dd72d726963433cd671c67801aa17be826f82a3b2b09bdc",
       "candidateChanges": [
         "Replaced the red/blue interpreted shield with the University of Victoria shield cut from its arms.",
         "Reset the lower captions to UNIVERSITY OF VICTORIA and SERVICES; relabelled and moved from UBC to the University of Victoria."
@@ -9652,14 +10172,22 @@
         "recordedAt": "2026-11-14",
         "identified": "University of Victoria"
       },
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "c279a4b76ff1ceb78be8e188c5516605976eb9a2a18d69df8b157e220e909126",
+          "to": "7d012f0c294892772dd72d726963433cd671c67801aa17be826f82a3b2b09bdc",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "uvic",
       "orgName": "University of Victoria",
       "label": "Campus Security / University of Victoria — shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "c279a4b76ff1ceb78be8e188c5516605976eb9a2a18d69df8b157e220e909126",
-      "currentSvgSha256": "c279a4b76ff1ceb78be8e188c5516605976eb9a2a18d69df8b157e220e909126",
+      "svgSha256": "7d012f0c294892772dd72d726963433cd671c67801aa17be826f82a3b2b09bdc",
+      "currentSvgSha256": "7d012f0c294892772dd72d726963433cd671c67801aa17be826f82a3b2b09bdc",
       "preview": "uvic/previews/S56-O59.webp",
       "limitations": "The navy field, gold edge, CAMPUS and SECURITY are the atlas's reconstruction from a 78 × 62 collector-board crop. compose.mjs puts the University of Victoria's shield (cut from the full arms in its brand guidelines, as reproduced on the English Wikipedia; copyright the University of Victoria) in the centre, with UNIVERSITY OF VICTORIA curving under it and SERVICES across the bottom in outlined Roboto Condensed Bold. SERVICES is read from the blurred photograph. The embroidered alphabet, thread colours and the shield's stitched detail are interpreted. The atlas filed this patch under UBC and read UNIVERSITY OF / BRITISH COLUMBIA. The shield is the University of Victoria's (three martlets over an open book), with UNIVERSITY OF VICTORIA under it and SERVICES across the bottom.",
       "sources": [
@@ -9955,7 +10483,7 @@
         "S56-O23"
       ],
       "baselineSvgSha256": "ce38984b19c265c5c0b79aef3d6b925073db55e93475ced0caaa8655d16b47d8",
-      "reviewedSvgSha256": "a0029b139562dd84c977497fe7aac8b1a39e73218b252d4c3d4ea59173832b96",
+      "reviewedSvgSha256": "1a1968b2cc74dc0e19b627f11760974c80f2e33fd0eb1ebdec11547515756520",
       "candidateChanges": [
         "Corrected CRIME PREVENTION to EMERGENCY and added the smaller, provisionally transcribed SERVICE row beneath it using outlined letters.",
         "Reused the exact collected EXPO-over-86 vector from public/identity-collected/expo-86-corporation/expo86-symbol.svg, preserving its geometry and aspect ratio while recolouring it gold.",
@@ -9966,14 +10494,22 @@
         "The caption-to-mark spacing and relative scale differ substantially from the photographed Expo badge."
       ],
       "reviewedAt": "2026-11-13",
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "a0029b139562dd84c977497fe7aac8b1a39e73218b252d4c3d4ea59173832b96",
+          "to": "1a1968b2cc74dc0e19b627f11760974c80f2e33fd0eb1ebdec11547515756520",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "expo-86",
       "orgName": "Expo 86",
       "label": "Emergency Service / Expo 86 — shield",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "a0029b139562dd84c977497fe7aac8b1a39e73218b252d4c3d4ea59173832b96",
-      "currentSvgSha256": "a0029b139562dd84c977497fe7aac8b1a39e73218b252d4c3d4ea59173832b96",
+      "svgSha256": "1a1968b2cc74dc0e19b627f11760974c80f2e33fd0eb1ebdec11547515756520",
+      "currentSvgSha256": "1a1968b2cc74dc0e19b627f11760974c80f2e33fd0eb1ebdec11547515756520",
       "preview": "expo-86/previews/S56-O23.webp",
       "limitations": "The blue shield, dark edging, gold inset border and two magenta caption rows are reconstructed from a 75 × 57 collector-board crop. The stacked EXPO-over-86 lockup reuses PofBC's collected expo86-symbol.svg at its original aspect ratio, recoloured gold; the source is Mwtoews's third-party vector reconstruction, not an official historical master. The exact embroidered alphabet, thread colours, outline and second-line transcription remain unverified. See supplied/expo-emergency-service/README.md. EMERGENCY corrects the atlas's mistaken CRIME PREVENTION caption. SERVICE follows the user's reading of the short second line and remains provisional at 75 × 57 source pixels.",
       "sources": [
@@ -10081,16 +10617,24 @@
         "supplied-SPCA-2026-10-22"
       ],
       "baselineSvgSha256": "3fa5026931e576acd7853965f8e4bee64971d5771b3784bec26ba83946b57b6d",
-      "reviewedSvgSha256": "3fa5026931e576acd7853965f8e4bee64971d5771b3784bec26ba83946b57b6d",
+      "reviewedSvgSha256": "2181c65a055cfa15d7127242fbfbfe94f4bcf3060aa2aad56f1018cb69ddf4d3",
       "candidateChanges": [],
+      "svgUpdates": [
+        {
+          "date": "2026-11-28",
+          "from": "3fa5026931e576acd7853965f8e4bee64971d5771b3784bec26ba83946b57b6d",
+          "to": "2181c65a055cfa15d7127242fbfbfe94f4bcf3060aa2aad56f1018cb69ddf4d3",
+          "change": "Outline rebuilt from named measurements (Patcher library/supplied/outline-shapes, src/shapes.js); the rest of the drawing is unchanged. Silhouette overlap with the reviewed drawing at least 0.994, so these findings still describe it."
+        }
+      ],
       "orgId": "bc-spca",
       "orgName": "BC SPCA",
       "label": "British Columbia / SPCA — white-field navy-cross roundel",
       "variant": null,
       "group": null,
       "medium": "Cloth patch",
-      "svgSha256": "3fa5026931e576acd7853965f8e4bee64971d5771b3784bec26ba83946b57b6d",
-      "currentSvgSha256": "3fa5026931e576acd7853965f8e4bee64971d5771b3784bec26ba83946b57b6d",
+      "svgSha256": "2181c65a055cfa15d7127242fbfbfe94f4bcf3060aa2aad56f1018cb69ddf4d3",
+      "currentSvgSha256": "2181c65a055cfa15d7127242fbfbfe94f4bcf3060aa2aad56f1018cb69ddf4d3",
       "preview": "bc-spca/previews/S56-O38.webp",
       "limitations": "Reconstructed from a supplied 66 × 55 photograph using two concentric circles, a heavier equal-arm cross, taller BRITISH COLUMBIA lettering and a shallower SPCA arc (bc-spca-roundel/compose.mjs). The cloth field is pure white, as confirmed by the user; the photographed colour cast is lighting. The atlas's substitute glyph outlines are re-spaced and placed individually; the photograph is not auto-traced. The tiny source does not establish the original typeface, calibrated navy thread colour, physical dimensions or fine embroidery. Not recovered official artwork.",
       "sources": [

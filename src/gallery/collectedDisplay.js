@@ -337,6 +337,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "cpc-2000-corporation-colour": {
+  "light": {
+   "file": "identity-display/cpc-2000-corporation-colour.light.svg",
+   "aspect": 2.094,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/cpc-2000-corporation-colour.dark.svg",
+   "aspect": 2.094,
+   "recoloured": true
+  }
+ },
  "source-bc-securities-commission-bcsc-svg": {
   "light": {
    "file": "identity-display/source-bc-securities-commission-bcsc-svg.light.svg",
@@ -347,6 +359,44 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-bc-securities-commission-bcsc-svg.dark.svg",
    "aspect": 3.3399,
    "recoloured": true
+  }
+ },
+ "bcsc-2001-02-mark-colour": {
+  "light": {
+   "file": "identity-display/bcsc-2001-02-mark-colour.light.svg",
+   "aspect": 0.8164,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcsc-2001-02-mark-colour.dark.svg",
+   "aspect": 0.8164,
+   "recoloured": false
+  }
+ },
+ "bcsc-2007-08-name-black": {
+  "light": {
+   "file": "identity-display/bcsc-2007-08-name-black.light.svg",
+   "aspect": 3.7231,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcsc-2007-08-name-black.light.svg",
+   "aspect": 3.7231,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "bcsc-2012-13-horizontal-grey": {
+  "light": {
+   "file": "identity-display/bcsc-2012-13-horizontal-grey.light.svg",
+   "aspect": 6.6202,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcsc-2012-13-horizontal-grey.light.svg",
+   "aspect": 6.6202,
+   "recoloured": false,
+   "plate": true
   }
  },
  "source-columbia-basin-trust-columbia-basin-trust-white-svg": {
@@ -361,6 +411,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "cbt-2016-colour": {
+  "light": {
+   "file": "identity-display/cbt-2016-colour.light.svg",
+   "aspect": 4.6587,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/cbt-2016-colour.light.svg",
+   "aspect": 4.6587,
+   "recoloured": false
+  }
+ },
  "source-bc-energy-regulator-bc-energy-regulator-svg": {
   "light": {
    "file": "identity-display/source-bc-energy-regulator-bc-energy-regulator-svg.light.svg",
@@ -370,6 +432,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/source-bc-energy-regulator-bc-energy-regulator-svg.dark.svg",
    "aspect": 2.2606,
+   "recoloured": true
+  }
+ },
+ "bct-2001-flag-horizontal": {
+  "light": {
+   "file": "identity-display/bct-2001-flag-horizontal.light.svg",
+   "aspect": 6.5629,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bct-2001-flag-horizontal.dark.svg",
+   "aspect": 6.5629,
    "recoloured": true
   }
  },
@@ -877,6 +951,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "vch-2003-lowercase-colour": {
+  "light": {
+   "file": "identity-display/vch-2003-lowercase-colour.light.svg",
+   "aspect": 2.4936,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vch-2003-lowercase-colour.dark.svg",
+   "aspect": 2.4936,
+   "recoloured": true
+  }
+ },
+ "vch-2003-tagline-colour": {
+  "light": {
+   "file": "identity-display/vch-2003-tagline-colour.light.svg",
+   "aspect": 2.773,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vch-2003-tagline-colour.dark.svg",
+   "aspect": 2.773,
+   "recoloured": true
+  }
+ },
  "vector-fnha-icon": {
   "light": {
    "file": "identity-display/vector-fnha-icon.light.svg",
@@ -1283,6 +1381,18 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/historical-bc-buildings-corporation-2005.dark.svg",
    "aspect": 2.5044,
    "recoloured": true
+  }
+ },
+ "bcf-2001-dogwood-lockup-white": {
+  "light": {
+   "file": "identity-display/bcf-2001-dogwood-lockup-white.light.svg",
+   "aspect": 7.7002,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcf-2001-dogwood-lockup-white.dark.svg",
+   "aspect": 7.7002,
+   "recoloured": false
   }
  },
  "historical-bc-heritage-trust-2002": {
@@ -1695,6 +1805,31 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bc-transmission-corporation-2004-vector.dark.svg",
    "aspect": 5.4053,
    "recoloured": true
+  }
+ },
+ "bctc-2008-aboriginal-relations-colour": {
+  "light": {
+   "file": "identity-display/bctc-2008-aboriginal-relations-colour.light.svg",
+   "aspect": 2.8089,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bctc-2008-aboriginal-relations-colour.dark.svg",
+   "aspect": 2.8089,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bctc-2008-aboriginal-relations-white": {
+  "light": {
+   "file": "identity-display/bctc-2008-aboriginal-relations-white.light.svg",
+   "aspect": 2.8208,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bctc-2008-aboriginal-relations-white.dark.svg",
+   "aspect": 2.8208,
+   "recoloured": false
   }
  },
  "source-pacific-carbon-trust-pacific-carbon-trust-2013-svg": {
@@ -2125,6 +2260,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/leading-edge-cover-2005.dark.svg",
    "aspect": 4.4175,
    "recoloured": false
+  }
+ },
+ "leading-edge-2006-black": {
+  "light": {
+   "file": "identity-display/leading-edge-2006-black.light.svg",
+   "aspect": 1.9083,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/leading-edge-2006-black.light.svg",
+   "aspect": 1.9083,
+   "recoloured": false,
+   "plate": true
   }
  },
  "islands-trust-2019": {
@@ -5890,6 +6038,94 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "e-comm-2001-name-reversed": {
+  "light": {
+   "file": "identity-display/e-comm-2001-name-reversed.light.svg",
+   "aspect": 8.4037,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/e-comm-2001-name-reversed.dark.svg",
+   "aspect": 8.4037,
+   "recoloured": false
+  }
+ },
+ "e-comm-2001-wordmark-reversed": {
+  "light": {
+   "file": "identity-display/e-comm-2001-wordmark-reversed.light.svg",
+   "aspect": 5.0226,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/e-comm-2001-wordmark-reversed.dark.svg",
+   "aspect": 5.0226,
+   "recoloured": false
+  }
+ },
+ "e-comm-2002-wordmark-colour": {
+  "light": {
+   "file": "identity-display/e-comm-2002-wordmark-colour.light.svg",
+   "aspect": 7.4695,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/e-comm-2002-wordmark-colour.dark.svg",
+   "aspect": 7.4695,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "e-comm-2002-wordmark-reversed": {
+  "light": {
+   "file": "identity-display/e-comm-2002-wordmark-reversed.light.svg",
+   "aspect": 7.4633,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/e-comm-2002-wordmark-reversed.dark.svg",
+   "aspect": 7.4633,
+   "recoloured": false
+  }
+ },
+ "e-comm-2002-name-reversed": {
+  "light": {
+   "file": "identity-display/e-comm-2002-name-reversed.light.svg",
+   "aspect": 4.7427,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/e-comm-2002-name-reversed.dark.svg",
+   "aspect": 4.7427,
+   "recoloured": false
+  }
+ },
+ "e-comm-2002-name-white-grey": {
+  "light": {
+   "file": "identity-display/e-comm-2002-name-white-grey.light.svg",
+   "aspect": 4.7468,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/e-comm-2002-name-white-grey.dark.svg",
+   "aspect": 4.7468,
+   "recoloured": false
+  }
+ },
+ "e-comm-2008-name-reversed": {
+  "light": {
+   "file": "identity-display/e-comm-2008-name-reversed.light.svg",
+   "aspect": 4.017,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/e-comm-2008-name-reversed.dark.svg",
+   "aspect": 4.017,
+   "recoloured": false
+  }
+ },
  "source-expanded-e-comm-aspire-plan-2019-colour": {
   "light": {
    "file": "identity-display/source-expanded-e-comm-aspire-plan-2019-colour.light.svg",
@@ -5899,6 +6135,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/source-expanded-e-comm-aspire-plan-2019-colour.dark.svg",
    "aspect": 4.9103,
+   "recoloured": true
+  }
+ },
+ "aglg-2018-signature": {
+  "light": {
+   "file": "identity-display/aglg-2018-signature.light.svg",
+   "aspect": 3.4448,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/aglg-2018-signature.dark.svg",
+   "aspect": 3.4448,
    "recoloured": true
   }
  },
@@ -6161,6 +6409,84 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-expanded-bc-pension-corporation-wave-2-plan-colour.dark.svg",
    "aspect": 7.0022,
    "recoloured": false
+  }
+ },
+ "bcpc-2004-05-signature-green": {
+  "light": {
+   "file": "identity-display/bcpc-2004-05-signature-green.light.svg",
+   "aspect": 2.477,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcpc-2004-05-signature-green.dark.svg",
+   "aspect": 2.477,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bcpc-2001-02-signature-grey": {
+  "light": {
+   "file": "identity-display/bcpc-2001-02-signature-grey.light.svg",
+   "aspect": 2.4719,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcpc-2001-02-signature-grey.dark.svg",
+   "aspect": 2.4719,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bcpc-2002-03-signature-navy": {
+  "light": {
+   "file": "identity-display/bcpc-2002-03-signature-navy.light.svg",
+   "aspect": 2.477,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcpc-2002-03-signature-navy.dark.svg",
+   "aspect": 2.477,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bcpc-2003-04-signature-blue": {
+  "light": {
+   "file": "identity-display/bcpc-2003-04-signature-blue.light.svg",
+   "aspect": 2.4719,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcpc-2003-04-signature-blue.dark.svg",
+   "aspect": 2.4719,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bcpc-2005-06-signature-white": {
+  "light": {
+   "file": "identity-display/bcpc-2005-06-signature-white.light.svg",
+   "aspect": 2.4719,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/bcpc-2005-06-signature-white.dark.svg",
+   "aspect": 2.4719,
+   "recoloured": false
+  }
+ },
+ "bcpc-2004-05-short-green": {
+  "light": {
+   "file": "identity-display/bcpc-2004-05-short-green.light.svg",
+   "aspect": 2.8531,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcpc-2004-05-short-green.dark.svg",
+   "aspect": 2.8531,
+   "recoloured": true,
+   "palette": true
   }
  },
  "source-expanded-technical-safety-bc-website-logo": {
@@ -6448,6 +6774,42 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/source-expanded-bc-arts-council-arts-council-signature.dark.svg",
    "aspect": 5.2709,
+   "recoloured": true
+  }
+ },
+ "bcac-2000-01-three-line-red": {
+  "light": {
+   "file": "identity-display/bcac-2000-01-three-line-red.light.svg",
+   "aspect": 3.4217,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcac-2000-01-three-line-red.dark.svg",
+   "aspect": 3.4217,
+   "recoloured": true
+  }
+ },
+ "bcac-2006-07-supported-white": {
+  "light": {
+   "file": "identity-display/bcac-2006-07-supported-white.light.svg",
+   "aspect": 4.0016,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcac-2006-07-supported-white.dark.svg",
+   "aspect": 4.0016,
+   "recoloured": false
+  }
+ },
+ "bcac-2009-agency-colour": {
+  "light": {
+   "file": "identity-display/bcac-2009-agency-colour.light.svg",
+   "aspect": 6.3794,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcac-2009-agency-colour.dark.svg",
+   "aspect": 6.3794,
    "recoloured": true
   }
  },
@@ -9850,6 +10212,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "oipc-i-2013-horizontal": {
+  "light": {
+   "file": "identity-display/oipc-i-2013-horizontal.light.svg",
+   "aspect": 2.5967,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/oipc-i-2013-horizontal.dark.svg",
+   "aspect": 2.5967,
+   "recoloured": true
+  }
+ },
+ "oipc-i-2015-stacked": {
+  "light": {
+   "file": "identity-display/oipc-i-2015-stacked.light.svg",
+   "aspect": 1.0245,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/oipc-i-2015-stacked.dark.svg",
+   "aspect": 1.0245,
+   "recoloured": true
+  }
+ },
  "source-recovered-representative-for-children-and-youth-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-representative-for-children-and-youth-website-logo.light.svg",
@@ -12306,6 +12692,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/source-vector-electoral-boundaries-2023.dark.svg",
    "aspect": 2.0004,
+   "recoloured": true
+  }
+ },
+ "bcuc-1997-seal-black": {
+  "light": {
+   "file": "identity-display/bcuc-1997-seal-black.light.svg",
+   "aspect": 0.9952,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcuc-1997-seal-black.dark.svg",
+   "aspect": 0.9952,
    "recoloured": true
   }
  },

@@ -56,7 +56,9 @@ test('current catalogue records are never projected into the provincial governme
   const oldAuthority = HISTORICAL_BODIES.find((body) => body.id === 'bc-ferry-authority')
   assert.equal(oldAuthority.established, '1964-04-01')
   assert.equal(oldAuthority.ended, '1977-01-01')
-  assert.ok(relatedBodyById('bc-ferry-authority-2003'))
+  // The 2003 Authority was a catalogue record until it was drawn in the chronology beside BC Ferries.
+  assert.equal(relatedBodyById('bc-ferry-authority-2003'), null)
+  assert.equal(HISTORICAL_BODIES.find((body) => body.id === 'bc-ferry-authority-2003').established, '2003-04-01')
   assert.equal(relatedBodyById('bc-ferry-authority'), null)
 })
 
@@ -107,11 +109,11 @@ test('Back and Forward preserve separate related, salary and historical destinat
   }
   const place = () => readGovernmentPlace(new URL(globalThis.location.href).search)
   try {
-    writeHistory(origin + '?' + new URLSearchParams(relatedBodyPlace('bc-ferry-authority-2003')))
-    assert.equal(place().node, 'bc-ferry-authority-2003')
+    writeHistory(origin + '?' + new URLSearchParams(relatedBodyPlace('translink')))
+    assert.equal(place().node, 'translink')
     writeHistory(origin + '?view=salaries&employer=transit-police')
     globalThis.history.back()
-    assert.equal(place().node, 'bc-ferry-authority-2003')
+    assert.equal(place().node, 'translink')
     assert.equal(place().mode, 'related')
     globalThis.history.back()
     assert.equal(place().node, 'bc-ferry-authority')

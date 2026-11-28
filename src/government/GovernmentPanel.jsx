@@ -18,6 +18,7 @@ import { LogoCard } from './LogoCard.jsx'
 import { StoryText } from './StoryText.jsx'
 import { lifespanOf, ministryAt, officeHoldersTo, pathToPeople, periodsOf, PRESENT_YEAR } from './snapshot.js'
 import { ElectionStages, EventsCard, EvidenceCard, ParliamentCard, RelationsCard, StaffingCard } from './AtlasCards.jsx'
+import { BodyLinksCard } from './BodyLinksCard.jsx'
 import { LegislationCard } from './LegislationCards.jsx'
 import { ActsAdministeredCard } from './AmrCards.jsx'
 import { electionStages, eventsInYear, formatEventDate, typeOf } from './events.js'
@@ -606,7 +607,7 @@ const Connections = ({ node, government, onSelect }) => {
     const other = byId.get(outgoing ? edge.to : edge.from)
     if (!other) continue
     const relation = RELATIONS[edge.kind]
-    const label = outgoing ? relation.label : { elects: 'Elected by', appoints: 'Appointed by', confidence: 'Needs the confidence of', responsible: 'Answers to', part: 'Part of', owned: 'Owned by', partner: 'Partners with' }[edge.kind]
+    const label = outgoing ? relation.label : relation.reverse ?? { elects: 'Elected by', appoints: 'Appointed by', confidence: 'Needs the confidence of', responsible: 'Answers to', part: 'Part of', owned: 'Owned by', partner: 'Partners with' }[edge.kind]
     ;(groups[label] ??= []).push({ ...other, connectionPercent: edge.percent })
   }
   const entries = Object.entries(groups)
@@ -656,6 +657,8 @@ const PathToPeople = ({ node, government, onSelect }) => {
         ? 'The Crown acts on the advice of ministers who hold the Assembly’s confidence; it does not answer to the people through an election.'
         : node.local
           ? `A local corporation under provincial statute: it answers to its own board and electors, not to a ministry.${node.governance ? ` As its instrument of ${node.governance[0]} set it: ${node.governance[1]}` : ''}`
+        : node.lane === 'outside'
+          ? 'Outside government: not an agent of the government, and no minister answers for it. It answers to its own board and voting shareholder. The levers the Province holds on it (shares, a contract, appointments, a regulator) are under Control and relationships.'
         : government.edges.some((edge) => edge.kind === 'owned' && edge.to === node.id)
           ? 'Its owners are known, but ownership is not accountability, and no source names a body or ministry that answers for it.'
           : node.unattached
@@ -899,6 +902,7 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
       {node.kind === 'assembly' && <ParliamentCard parliament={node.parliament} />}
       <PathToPeople node={node} government={government} onSelect={onSelect} />
       <Connections node={node} government={government} onSelect={onSelect} />
+      <BodyLinksCard node={node} year={year} onSelect={onSelect} />
       <RelationsCard relations={node.relations} />
       <EvidenceCard node={node} />
     </>

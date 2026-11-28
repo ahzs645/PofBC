@@ -24,6 +24,8 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { MINISTRY_EPISODES } from '../src/government/episodes.js'
+import { CURRENT_BODIES } from '../src/government/currentData.js'
+import { LINK_TYPES, PROVINCE } from '../src/government/bodyLinks.js'
 import { dateBound, ledger } from './evidence-integrity.mjs'
 import { applyDecisions, readDecisions } from './research-decisions.mjs'
 
@@ -159,12 +161,15 @@ const SAME_AS = {
 }
 
 /**
- * Left out: regional rather than provincial bodies (TransLink and its predecessor), a company the
- * Province no longer owns (BC Ferry Services since 2003), and the Merit Commissioner, which is an
- * officer of the Legislature and is drawn from the office-holders instead.
+ * Left out: regional rather than provincial bodies (TransLink and its predecessor), and the Merit
+ * Commissioner, which is an officer of the Legislature and is drawn from the office-holders instead.
+ *
+ * BC Ferry Services is not left out. Since 2003 it has not been an agent of the government, but the
+ * Province holds its preferred shares, contracts for its routes and appoints its regulator: it is
+ * drawn outside government (kind "independent"), with those relationships in links-*.json.
  */
 const OMIT = new Set([
-  'bc-ferry-services-inc', 'greater-vancouver-transportation-authority', 'south-coast-bc-transportation-authority', 'merit-commissioner'
+  'greater-vancouver-transportation-authority', 'south-coast-bc-transportation-authority', 'merit-commissioner'
 ])
 
 /** The latest dated attestation of a body whose end is untraced: [date, source, locator, scope]. */
@@ -480,6 +485,67 @@ const localBodies = localFiles.flatMap((name) => read(name).records).map((record
   }
 })
 
+// ── Relationships between bodies (history/links-*.json) ──────────────────────────────────────────
+//
+// Control, shareholdings, regulation, contracts and the like, which are not lines of accountability
+// (src/government/bodyLinks.js says which are drawn). A link is kept only if its type is known, both
+// parties resolve, its dates say what kind of claim it is, and something other than a proposal
+// supports it; anything else is reported and left out.
+const linkFiles = readdirSync(SOURCE).filter((name) => /^links-.*\.json$/.test(name)).sort()
+const partyIds = new Set([PROVINCE, ...bodies.map((body) => body.id), ...subAgencies.map((entry) => entry.id), ...CURRENT_BODIES.map((body) => body.id)])
+const linkProblems = []
+const bodyLinks = []
+for (const name of linkFiles) {
+  const file = read(name)
+  if (!String(file.schema_version ?? '').startsWith('body-links/1')) {
+    console.error(`${name}: unknown schema ${file.schema_version}`)
+    process.exit(1)
+  }
+  for (const link of file.links ?? []) {
+    const party = (value) => (typeof value === 'string' ? (partyIds.has(value) ? value : null) : value?.name ? { name: value.name } : null)
+    const supported = (link.evidence ?? []).filter((item) => item.url && item.kind !== 'proposal')
+    const problem = !link.id ? 'no id'
+      : !LINK_TYPES[link.type] ? `unknown type ${link.type}`
+        : !party(link.from) ? `unknown party ${JSON.stringify(link.from)}`
+          : !party(link.to) ? `unknown party ${JSON.stringify(link.to)}`
+            : !link.start && !link.observed?.length ? 'neither a start nor an observation'
+              : link.start && link.observed?.length ? 'both a period and observations'
+                : !supported.length ? 'no evidence but a proposal'
+                  : bodyLinks.some((other) => other.id === link.id) ? 'duplicate id' : null
+    if (problem) {
+      accounting.record(`${name}#${link.id ?? '?'}`, 'unresolved_unmapped', link, { reason: problem })
+      linkProblems.push(`${name}#${link.id ?? '?'}: ${problem}`)
+      continue
+    }
+    accounting.record(`${name}#${link.id}`, 'accepted', link)
+    bodyLinks.push({
+      id: link.id,
+      type: link.type,
+      from: party(link.from),
+      to: party(link.to),
+      ...(link.start ? { start: String(link.start) } : {}),
+      ...(link.startMeaning ? { startMeaning: link.startMeaning } : {}),
+      ...(link.end ? { end: String(link.end) } : {}),
+      ...(link.endMeaning ? { endMeaning: link.endMeaning } : {}),
+      ...(link.lastSeen ? { lastSeen: String(link.lastSeen) } : {}),
+      ...(link.observed?.length ? { observed: link.observed.map(String) } : {}),
+      terms: link.terms ?? null,
+      note: link.note ?? null,
+      // {kind, title, source (index), locator, quote, note, observedOn}
+      evidence: link.evidence.filter((item) => item.url).map((item) => ({
+        kind: item.kind ?? null,
+        title: item.title ?? null,
+        source: sourceIndex(item.url),
+        locator: item.locator ?? null,
+        ...(item.quote ? { quote: item.quote } : {}),
+        ...(item.note ? { note: item.note } : {}),
+        ...(item.observedOn ? { observedOn: String(item.observedOn) } : {})
+      })),
+      checked: link.checked ?? file.checked ?? null
+    })
+  }
+}
+
 // ── Write ─────────────────────────────────────────────────────────────────────────────────────────
 
 const json = (value) => JSON.stringify(value)
@@ -527,6 +593,13 @@ const lines = [
   'export const OFFICE_HOLDERS = {',
   ...Object.entries(offices).map(([id, office]) => `  ${json(id)}: ${json(office)},`),
   '}',
+  '',
+  '/** Relationships between bodies that are not lines of accountability (see bodyLinks.js): {id, type,',
+  ' *  from, to, start?, end?, lastSeen?, observed?, terms, note, evidence: [{kind, title, source, locator,',
+  ' *  quote?, note?, observedOn?}]}. A party is an atlas id, "province", or {name} for one not drawn. */',
+  'export const BODY_LINKS = [',
+  ...bodyLinks.map((link) => `  ${json(link)},`),
+  ']',
   ''
 ]
 writeFileSync(OUT, lines.join('\n'))
@@ -537,6 +610,8 @@ console.log(`${bodies.length} bodies, ${Object.keys(offices).length} offices, ${
 console.log(`${subAgencies.length} sub-agencies from ${subFiles.length} files (${researchedCount} with reviewed history, ${goneCount} gone); ${typedRelations} typed relations for BC Rail and the WCB`)
 for (const warning of mergeWarnings) console.warn(`sub-agency merge: ${warning}`)
 console.log(`${periods} responsible-ministry periods from ${responsibleFiles.length} follow-up files; ${bodies.filter((body) => body.responsible.length).length} bodies have at least one`)
+console.log(`${bodyLinks.length} relationships between bodies from ${linkFiles.length} files`)
+for (const problem of linkProblems) console.warn(`relationship left out: ${problem}`)
 if (unmatched.size) {
   console.log('Unmatched portfolios (usually ones that headed no ministry of their own):')
   for (const [portfolio, count] of [...unmatched.entries()].sort((a, b) => b[1] - a[1])) console.log(`  ${count}× ${portfolio}`)
