@@ -237,6 +237,14 @@ const BY_POSTER = {
     { group: 'marks', rel: 'Uses early tourism identity', label: 'Super, Natural British Columbia', note: 'The photographed cover carries a stacked signature and Canada tagline; it is not asserted to be identical to the later vector marks.', to: { view: 'gallery', logos: 'tourism-bc-destination-bc' }, certainty: 'printed' },
     { group: 'context', rel: 'Related later advertising', label: 'Spring visitors', note: 'Related tourism wording in later advertising; the map does not establish a shared campaign.', to: piece('super-natural-spring'), certainty: 'thematic' }
   ],
+  'bc-campers-code': [
+    SERVICE_COLLECTION,
+    firePiece('reward-living-forest', 'Another Forest Service poster asking campers to follow campfire rules.')
+  ],
+  'put-er-there-pal': [
+    SERVICE_COLLECTION,
+    firePiece('use-your-ashtray', 'The same ashtray slogan appears in the 1961–62 game regulations.')
+  ],
   'use-your-ashtray': [
     {
       group: 'issuer', rel: 'Printed publication', label: 'Fish and Game Branch',

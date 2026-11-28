@@ -22,7 +22,7 @@ export const SERIES = [
     id: 'forest-service',
     title: 'British Columbia Forest Service',
     kind: 'Campaign posters, signs and advertising',
-    posters: ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'use-your-ashtray', 'coons-age']
+    posters: ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
   },
   {
     id: 'fire-prevention',
@@ -202,6 +202,36 @@ export const POSTERS = {
     // 10 × 14 in, an export size in the drawing's 5:7, not a measurement of the print.
     page: { w: 10, h: 14 },
     // 4.2 MB, nearly all of it the paint's 740,000 outline points.
+    prefetch: false
+  },
+  'bc-campers-code': {
+    id: 'bc-campers-code',
+    series: 'forest-service',
+    title: 'The Camper’s Code',
+    when: 'Undated',
+    issuer: 'BC Forest Service',
+    subject: 'Fire prevention',
+    format: 'Poster',
+    blurb: 'Five campsite rules for campers and picnickers.',
+    made: 'vector',
+    view: { x: 14, y: 15, w: 1040, h: 1444 },
+    page: { w: 1040 / 96, h: 1444 / 96 },
+    background: '#027baa',
+    prefetch: false
+  },
+  'put-er-there-pal': {
+    id: 'put-er-there-pal',
+    series: 'forest-service',
+    title: 'Put ’Er There, Pal',
+    when: 'Undated',
+    issuer: 'BC Forest Service',
+    subject: 'Fire prevention',
+    format: 'Poster',
+    blurb: 'A fire-prevention poster asking drivers to use their ashtrays.',
+    made: 'vector',
+    view: { x: 0, y: 0, w: 1071, h: 1469 },
+    page: { w: 1071 / 96, h: 1469 / 96 },
+    background: '#242522',
     prefetch: false
   },
   'dont-drop-it': {

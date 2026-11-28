@@ -12,32 +12,12 @@
 import drawingUrl from './wildlife-trees.svg?url'
 import previewUrl from './preview.png'
 import { POSTERS } from '../catalogue.js'
+import { previewDrawing } from '../previewDrawing.js'
 import { WILDLIFE_TREES } from './posters.js'
 import referenceScan from './reference.jpg'
 
-const { w, h } = POSTERS['wildlife-trees'].view
-
-const STAND_IN = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">`
-  + '<title>Wildlife Trees (preview while the drawing loads)</title>'
-  + `<rect id="paper" width="${w}" height="${h}" fill="#ffffff"/>`
-  + `<image href="${previewUrl}" width="${w}" height="${h}" preserveAspectRatio="none"/>`
-  + '</svg>'
-
-let drawing
-
-/** The drawing, fetched once; a failed fetch is forgotten, so asking again tries again. */
-const fetchDrawing = () => {
-  drawing ??= fetch(drawingUrl)
-    .then((response) => {
-      if (!response.ok) throw new Error(`Wildlife Trees: ${response.status} fetching the drawing`)
-      return response.text()
-    })
-    .catch((error) => {
-      drawing = undefined
-      throw error
-    })
-  return drawing
-}
+const { title, view } = POSTERS['wildlife-trees']
+const open = previewDrawing({ drawingUrl, previewUrl, title, view })
 
 // The Province's own scan of the sheet, reduced: the original to compare the reconstruction with.
 // It is the whole sheet, so it sits on the whole drawing.
@@ -49,7 +29,5 @@ const REFERENCE = {
 
 export const load = async () => {
   const { parts, order, regions, spotlight } = WILDLIFE_TREES
-  // Started now, so the download runs while the stand-in is on screen.
-  fetchDrawing().catch(() => {})
-  return { svgRaw: STAND_IN, upgrade: fetchDrawing, parts, order, regions, spotlight, reference: REFERENCE }
+  return { ...open(), parts, order, regions, spotlight, reference: REFERENCE }
 }

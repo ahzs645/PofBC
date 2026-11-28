@@ -9,6 +9,7 @@ import { RECORDS } from './records.js'
 import { STORIES } from './stories.js'
 import { MAX_AREA, MAX_EDGE, maxWidthFor } from './export/exportSvg.js'
 import { FOREST_SERVICE_POSTERS } from './forest-service/posters.js'
+import { CAMPAIGN_POSTERS } from './forest-service/campaign-posters.js'
 import { BC_FERRIES_POSTERS } from './bc-ferries/posters.js'
 import { WILDLIFE_TREES } from './wildlife-trees/posters.js'
 import { NOXIOUS_WEEDS_POSTERS } from './noxious-weeds/posters.js'
@@ -32,6 +33,8 @@ import { AIR_FACILITIES_POSTER } from './air-facilities-map-1977/poster.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const DRAWINGS = {
+  'bc-campers-code': read('./forest-service/bc-campers-code.svg'),
+  'put-er-there-pal': read('./forest-service/put-er-there-pal.svg'),
   [bearAwareWindowId]: read(`../../public/${bearAwareDecalSvg}`),
   'super-natural-spring': read('./super-natural-spring/spring-visitors.svg'),
   'super-natural-ferries': read('./super-natural-ferries/poster.svg'),
@@ -109,13 +112,14 @@ const DEFINITIONS = {
   'new-carecard': CARECARD_POSTER,
   'coastal-forest': { parts: COASTAL_PARTS, order: COASTAL_ORDER, regions: COASTAL_REGIONS.map(({ id }) => id) },
   ...FOREST_SERVICE_POSTERS,
+  ...CAMPAIGN_POSTERS,
   ...BC_FERRIES_POSTERS,
   'wildlife-trees': WILDLIFE_TREES,
   ...NOXIOUS_WEEDS_POSTERS,
   ...EXPO_86_POSTERS
 }
 // The posters whose panels are data.
-const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...BC_FERRIES_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
+const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
 
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
 const partsIn = (selector) => [...selector.matchAll(/\[data-part="([\w-]+)"\]/g)].map((m) => m[1])

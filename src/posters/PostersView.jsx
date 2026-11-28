@@ -14,6 +14,8 @@ import dropThumb from './forest-service/dont-drop-it.svg?url'
 import gambleThumb from './forest-service/dont-gamble-with-fire.svg?url'
 import rewardThumb from './forest-service/reward-living-forest.svg?url'
 import enjoyThumb from './forest-service/enjoy-protect-forests.svg?url'
+import camperThumb from './forest-service/bc-campers-code.thumb.webp'
+import ashtrayPosterThumb from './forest-service/put-er-there-pal.thumb.webp'
 import beCarefulThumb from './forest-service/be-careful.svg?url'
 import coonsAgeThumb from './forest-service/coons-age.thumb.jpg'
 import preventFiresThumb from './forest-service/prevent-forest-fires.thumb.jpg'
@@ -33,6 +35,7 @@ const forestService = (id) => () => import('./forest-service/index.js').then((mo
 const bcFerries = (id) => () => import('./bc-ferries/index.js').then((module) => module.loaderFor(id)())
 const noxiousWeeds = (id) => () => import('./noxious-weeds/index.js').then((module) => module.loaderFor(id)())
 const expo86 = (id) => () => import('./expo-86/index.js').then((module) => module.loaderFor(id)())
+const campaign = (id) => () => import('./forest-service/campaign.js').then(({ loaders }) => loaders[id]())
 const LOADERS = {
   [bearAwareWindowId]: () => import('./bearAwareDecal.js').then(({ loadBearAwareDecal }) => loadBearAwareDecal()),
   'super-natural-spring': () => import('./super-natural-spring/index.js').then((module) => module.load()),
@@ -46,6 +49,8 @@ const LOADERS = {
   'dont-gamble-with-fire': forestService('dont-gamble-with-fire'),
   'reward-living-forest': forestService('reward-living-forest'),
   'enjoy-protect-forests': forestService('enjoy-protect-forests'),
+  'bc-campers-code': campaign('bc-campers-code'),
+  'put-er-there-pal': campaign('put-er-there-pal'),
   'coons-age': forestService('coons-age'),
   'prevent-forest-fires': forestService('prevent-forest-fires'),
   'matches-not-for-children': forestService('matches-not-for-children'),
@@ -74,6 +79,8 @@ const THUMBNAILS = {
   'dont-gamble-with-fire': gambleThumb,
   'reward-living-forest': rewardThumb,
   'enjoy-protect-forests': enjoyThumb,
+  'bc-campers-code': camperThumb,
+  'put-er-there-pal': ashtrayPosterThumb,
   'coons-age': coonsAgeThumb,
   'prevent-forest-fires': preventFiresThumb,
   'matches-not-for-children': matchesThumb,
