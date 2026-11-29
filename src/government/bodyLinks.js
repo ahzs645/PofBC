@@ -26,6 +26,13 @@ export const LINK_TYPES = {
     forward: 'Holds non-voting shares in',
     reverse: 'Non-voting shares held by'
   },
+  // Voting shares that are not a controlling block: PHSA's 15% of the Abbotsford hospital company
+  // beside Fraser Health's 85% (2008).
+  holds_minority_shares: {
+    edge: 'stake',
+    forward: 'Holds a minority of the shares of',
+    reverse: 'Minority shareholder'
+  },
   regulates: {
     edge: 'regulates',
     forward: 'Regulates',
@@ -65,6 +72,13 @@ export const LINK_TYPES = {
     edge: 'funds',
     forward: 'Pays the expenses of',
     reverse: 'Expenses paid by'
+  },
+  // Membership of a body the Province does not own, with others: the Western Canada Lottery
+  // Foundation, 1974-1985.
+  member_of: {
+    edge: 'member',
+    forward: 'Member of',
+    reverse: 'Members include'
   },
   separate_from: {
     edge: null,

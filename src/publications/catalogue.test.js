@@ -7,15 +7,27 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   RASTER, SURFACES, compareRecords, facetOptions, groupRecords, matchesFilters, matchesQuery, modelBindingOf,
-  normaliseRecord, proportionsOf, recordProblems, seriesMembers, surfacesOf, thumbFileOf, wrapRegions, yearIn
+  normaliseRecord, proportionsOf, recordProblems, seriesMembers, seriesProblems, surfacesOf, thumbFileOf, withSeries,
+  wrapRegions, yearIn, isShared, SHARED_ARTWORK
 } from './catalogue.js'
 
 const BOOKS = fileURLToPath(new URL('./books/', import.meta.url))
+const SERIES_DIR = fileURLToPath(new URL('./series/', import.meta.url))
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const folders = readdirSync(BOOKS, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)
-const inBook = (id, file) => `${BOOKS}${id}/${file}`
+// A book's own file, or shared artwork named from the repository root.
+const inBook = (id, file) => (isShared(file) ? `${ROOT}${file.slice(1)}` : `${BOOKS}${id}/${file}`)
+const SERIES = Object.fromEntries((existsSync(SERIES_DIR) ? readdirSync(SERIES_DIR) : [])
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => [file.replace(/\.json$/, ''), JSON.parse(readFileSync(`${SERIES_DIR}${file}`, 'utf8'))]))
 const records = folders
   .filter((id) => existsSync(inBook(id, 'book.json')))
-  .map((id) => normaliseRecord(id, JSON.parse(readFileSync(inBook(id, 'book.json'), 'utf8'))))
+  .map((id) => normaliseRecord(id, JSON.parse(readFileSync(inBook(id, 'book.json'), 'utf8')), SERIES))
+
+test('every series file can be read, and every series a book names by id alone has one', () => {
+  for (const [id, series] of Object.entries(SERIES)) assert.deepEqual(seriesProblems(id, series), [], `series/${id}.json`)
+  for (const record of records) if (record.series && !record.series.title) assert.fail(`books/${record.id}: series ${record.series.id} has no series/${record.series.id}.json and no title of its own`)
+})
 
 test('every book folder holds a book.json', () => {
   assert.ok(records.length > 0)
@@ -65,10 +77,10 @@ test('vector artwork matches its record’s proportions', () => {
   }
 })
 
-test('every series number is used once', () => {
+test('every series number is used once (two printings of one number differ by edition)', () => {
   const seen = new Map()
   for (const record of records.filter((r) => r.series?.number)) {
-    const key = `${record.series.id}#${record.series.number}`
+    const key = `${record.series.id}#${record.series.number}${record.edition ? ` (${record.edition})` : ''}`
     assert.ok(!seen.has(key), `${record.id} and ${seen.get(key)} are both ${key}`)
     seen.set(key, record.id)
   }
@@ -138,4 +150,32 @@ test('filters, facets, grouping and series work over a collection', () => {
   assert.deepEqual(groupRecords(all, 'decade').map((g) => g.title), ['1970s', 'Undated'])
   assert.deepEqual(seriesMembers(all[1], all).map((r) => r.id), ['report-1976', 'report-1977'])
   assert.deepEqual(seriesMembers(all[0], all), [])
+})
+
+test('a book inherits its series’ defaults, adds to its lists, and wins where it differs', () => {
+  const seriesById = {
+    handbooks: {
+      title: 'Museum Handbooks',
+      defaults: {
+        kind: 'Handbook', binding: 'paperback', stock: '#fff',
+        issuers: [{ name: 'Museum', relationship: 'published-by' }],
+        notes: ['Shared note'], sources: [{ label: 'Series source', href: 'https://example.org/series' }]
+      }
+    }
+  }
+  const book = withSeries({ title: 'Barnacles', series: { id: 'handbooks', number: 7 }, stock: '#000', notes: ['Own note'] }, seriesById)
+  assert.equal(book.kind, 'Handbook')
+  assert.equal(book.stock, '#000')
+  assert.deepEqual(book.series, { title: 'Museum Handbooks', id: 'handbooks', number: 7 })
+  assert.deepEqual(book.notes, ['Own note', 'Shared note'])
+  assert.equal(book.sources.length, 1)
+  assert.equal(book.issuers[0].name, 'Museum')
+  assert.deepEqual(withSeries({ title: 'Alone' }, seriesById), { title: 'Alone' })
+  assert.ok(seriesProblems('handbooks', { title: 'x', defaults: { title: 'y' } }).some((problem) => problem.includes('title')))
+})
+
+test('shared artwork is named from the repository root, and only from the shared folders', () => {
+  assert.ok(SHARED_ARTWORK.test('/artwork/recreation-conservation/handbook_templates/03_HB07_Barnacles.svg'))
+  const stray = made('a', { surfaces: { front: { file: '/artwork/elsewhere/x.svg', evidence: 'reconstruction' } } })
+  assert.ok(recordProblems(stray).some((problem) => problem.includes('outside the shared artwork folders')))
 })

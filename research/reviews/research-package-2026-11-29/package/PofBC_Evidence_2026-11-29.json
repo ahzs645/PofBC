@@ -1,0 +1,2281 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "research_date": "2026-11-29",
+    "title": "PofBC historical evidence review",
+    "baseline": "Supplied attachment including 29 November2026 additions",
+    "repository": "https://github.com/ahzs645/PofBC",
+    "inspected_commit": "bbc92b8e64bb67c206508a672323a0a666b869ea",
+    "input_sha256": "561d802bfdad8c235f41a76d96f4c15d366e91ca71ca361fe3ce94825e27c7d7",
+    "input_backlog_items": 62,
+    "input_open_items": 59,
+    "input_closed_items": 3,
+    "research_records": 111,
+    "source_linked_records": 110,
+    "distinct_source_urls": 77,
+    "backlog_items_with_linked_evidence": 22,
+    "repository_changed": false,
+    "atlas_metrics_recomputed": false,
+    "important_limit": "Research records include corroboration, observations, prospective events, competing claims and limitations; counts are not a count of new events or closed backlog items."
+  },
+  "usage": "Research handoff, not a native PofBC import. Resolve legal identities and relation types, examine disposition/limits, and preserve source date precision before integration.",
+  "date_conventions": {
+    "day": "YYYY-MM-DD",
+    "month": "YYYY-MM",
+    "year": "YYYY",
+    "fiscal_year": "YYYY/YY; no artificial exact start or end",
+    "null": "Unknown or not independently dated by this source"
+  },
+  "evidence_grade_definitions": {
+    "A": "Original legal instrument or official statutory consolidation",
+    "B": "Contemporary or near-contemporary official primary report/minutes",
+    "C": "Later institution-authored retrospective statement"
+  },
+  "grade_note": "A/B/C labels come from the health review; descriptive grades in other records name the source type directly. Grades describe provenance, not automatic acceptance.",
+  "records": [
+    {
+      "id": "ROOT-001",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "Transmission Corporation Act",
+      "entity_kind": "statute",
+      "claim": "The Act received royal assent.",
+      "date": "2003-05-29",
+      "date_precision": "day",
+      "date_meaning": "royal_assent",
+      "source_title": "Transmission Corporation Act, SBC 2003 c44",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03044_pit",
+      "source_locator": "Heading: Assented to May 29, 2003",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Assent does not establish the commencement date or corporate incorporation date.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-002",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "Transmission Corporation Act",
+      "entity_kind": "statute",
+      "claim": "OIC 723/2003 was approved to bring the Act into force.",
+      "date": "2003-07-24",
+      "date_precision": "day",
+      "date_meaning": "order_approval",
+      "source_title": "OIC 723/2003",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0723_2003",
+      "source_locator": "First page, approval stamp and operative clause (visually checked)",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "The regulation bulletin supplies July 25 as the in-force date; retain approval separately.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-003",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "Transmission Corporation Act",
+      "entity_kind": "statute",
+      "claim": "The Act came into force under B.C. Reg. 306/2003.",
+      "date": "2003-07-25",
+      "date_precision": "day",
+      "date_meaning": "statutory_commencement",
+      "source_title": "2003 Cumulative B.C. Regulations Bulletin",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/regulationbulletin/regulationbulletin/2003cumulati",
+      "source_locator": "Transmission Corporation Act row, B.C. Reg.306/2003",
+      "evidence_grade": "official_compilation",
+      "disposition": "ready_for_review",
+      "limits": "This is statutory commencement; it is not proof of incorporation.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-004",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "British Columbia Transmission Corporation",
+      "entity_kind": "corporation",
+      "claim": "BCTC began operations.",
+      "date": "2003-08-01",
+      "date_precision": "day",
+      "date_meaning": "operational_start",
+      "source_title": "BC Hydro Service Plan 2004/05–2006/07",
+      "source_url": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
+      "source_locator": "Printed p9, Organizational Overview, BCTC paragraph",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-005",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "BC Hydro–BCTC Key Agreements",
+      "entity_kind": "agreements",
+      "claim": "Schedule A identifies five Key Agreements, each dated as of November 12, 2003.",
+      "date": "2003-11-12",
+      "date_precision": "day",
+      "date_meaning": "agreement_as_of_date",
+      "source_title": "OIC 1083/2003",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1083_2003",
+      "source_locator": "Schedule A: Master; Asset Management and Maintenance; Asset Lease, Licence and Transfer; Transmission Operating; Support Services agreements",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "A common as-of date is not proof of the execution date of each agreement. Executed originals remain useful.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-006",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "BC Hydro–BCTC Key Agreements",
+      "entity_kind": "agreements",
+      "claim": "The order designates the five scheduled agreements under section 3 of the Transmission Corporation Act.",
+      "date": "2003-11-20",
+      "date_precision": "day",
+      "date_meaning": "designation_order_approval",
+      "source_title": "OIC 1083/2003",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1083_2003",
+      "source_locator": "First page and Schedule A; approval stamp visually checked",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "The accompanying online resume has an apparent statutory-authority typo; use the original order.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-007",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "British Columbia Transmission Corporation",
+      "entity_kind": "corporation",
+      "claim": "The Clean Energy Act transferred BCTC shares and employees, and specified property and obligations subject to statutory exceptions, to BC Hydro.",
+      "date": "2010-07-05",
+      "date_precision": "day",
+      "date_meaning": "statutory_transfer",
+      "source_title": "Clean Energy Act, SBC 2010 c22",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
+      "source_locator": "Part 7, ss22–23 and 28; commencement table s77 for ss21–33",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Sections 21–23 exclude contracts governed by, and permits issued under, another jurisdiction’s law, with their related obligations and liabilities. This operational integration does not prove legal dissolution.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-008",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "BC Hydro–BCTC Key Agreements",
+      "entity_kind": "agreements",
+      "claim": "The designated agreements ceased under section 33.",
+      "date": "2010-07-05",
+      "date_precision": "day",
+      "date_meaning": "statutory_agreement_end",
+      "source_title": "Clean Energy Act, SBC 2010 c22",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
+      "source_locator": "Section 33 and commencement table s77",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Apply to the designated agreement relationships, not every later relationship between the corporations.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-009",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "British Columbia Transmission Corporation",
+      "entity_kind": "corporation",
+      "claim": "BC Hydro lists BCTC among inactive or dormant subsidiaries as of March 31, 2025.",
+      "date": "2025-03-31",
+      "date_precision": "day",
+      "date_meaning": "dormant_subsidiary_observation",
+      "source_title": "BC Hydro 2024/25 Annual Service Plan Report",
+      "source_url": "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf",
+      "source_locator": "Appendix B, printed p70 (PDF page70), inactive/dormant list",
+      "evidence_grade": "direct_primary",
+      "disposition": "observation_only",
+      "limits": "Contradicts treating 2010 operational integration as legal dissolution. Does not establish status after March 31, 2025.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-010",
+      "backlog_ids": [
+        "G1a"
+      ],
+      "entity": "Powerex–BCTC transmission service",
+      "entity_kind": "service_relationship",
+      "claim": "BCTC names Powerex among customers of its point-to-point wholesale transmission service.",
+      "date": "2009-09",
+      "date_precision": "month",
+      "date_meaning": "service_plan_observation",
+      "source_title": "BCTC Service Plan, September 2009 Update",
+      "source_url": "https://www.bcbudget.gov.bc.ca/2009_Sept_Update/sp/pdf/agency/bctc.pdf",
+      "source_locator": "Printed p12 (PDF page15), Key Services, point-to-point wholesale transmission",
+      "evidence_grade": "direct_primary",
+      "disposition": "observation_only",
+      "limits": "Adds a 2009 observation; does not prove uninterrupted service in intervening years.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-011",
+      "backlog_ids": [
+        "E4"
+      ],
+      "entity": "BC Ferry Services Class C preferred shares",
+      "entity_kind": "share_issuance",
+      "claim": "BC Ferry Services issued 75,477 Class C preferred shares.",
+      "date": "2003-04-02",
+      "date_precision": "day",
+      "date_meaning": "share_issue",
+      "source_title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+      "source_url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+      "source_locator": "Audited financial statements, Note 7(b), printed F-11 (PDF page98)",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Audited-account evidence; executed memorandum and original share register are still not recovered.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-012",
+      "backlog_ids": [
+        "E4"
+      ],
+      "entity": "BC Ferry Services Class B voting share",
+      "entity_kind": "share_issuance",
+      "claim": "BC Ferry Services issued one Class B voting common share.",
+      "date": "2003-04-02",
+      "date_precision": "day",
+      "date_meaning": "share_issue",
+      "source_title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+      "source_url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+      "source_locator": "Audited financial statements, Note 7(b), printed F-11 (PDF page98)",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Do not confuse the issue date with the Ferry Authority establishment date.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-013",
+      "backlog_ids": [
+        "E4"
+      ],
+      "entity": "Ferry terminal Master Agreement",
+      "entity_kind": "agreement",
+      "claim": "The terminal Master Agreement took effect March 31, 2003, with an amendment dated April 1, 2003.",
+      "date": "2003-03-31",
+      "date_precision": "day",
+      "date_meaning": "agreement_effective_date",
+      "source_title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+      "source_url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+      "source_locator": "Printed p33 (PDF page33), Terminal Leases",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "This Master Agreement date is separate from each terminal lease date.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-014",
+      "backlog_ids": [
+        "E4"
+      ],
+      "entity": "BCTFA–BC Ferry Services terminal leases",
+      "entity_kind": "lease_relationship",
+      "claim": "The terminal leases were dated and effective April 1, 2003, with initial 60-year terms and conditional 20-year renewals.",
+      "date": "2003-04-01",
+      "date_precision": "day",
+      "date_meaning": "lease_effective_date",
+      "source_title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+      "source_url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+      "source_locator": "Printed p34 (PDF page34), Terminal Lease Agreements and Term of Lease; audited Note 3 at F-9",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "A contractual future term is not an observation that the leases survived unchanged through that term; renewal is conditional.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-015",
+      "backlog_ids": [
+        "E4"
+      ],
+      "entity": "Martin Crilly as BC Ferries Commissioner",
+      "entity_kind": "officeholder_appointment",
+      "claim": "OIC 784/2003 appointed Martin Crilly as British Columbia Ferries Commissioner, effective August 11, 2003.",
+      "date": "2003-08-11",
+      "date_precision": "day",
+      "date_meaning": "appointment_effective_date",
+      "source_title": "Resume of Orders in Council, Volume 30 Number 20 (2003)",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2003resume20",
+      "source_locator": "Entry784",
+      "evidence_grade": "official_compilation",
+      "disposition": "ready_for_review",
+      "limits": "This dates the person’s appointment; the office is separately dated. It does not prove no earlier appointment existed.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-016",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Motor Vehicle Branch functions transferred to ICBC",
+      "entity_kind": "function_transfer",
+      "claim": "The first phase of the MVB–ICBC merger occurred on November 18, 1996.",
+      "date": "1996-11-18",
+      "date_precision": "day",
+      "date_meaning": "operational_transfer",
+      "source_title": "Premier news release, February 9, 1999, ICBC rates backgrounder",
+      "source_url": "https://archive.news.gov.bc.ca/releases/archive/pre2001/1999/nrs99/premier-icbcrates.asp",
+      "source_locator": "Backgrounder, MVB/ICBC merger paragraphs",
+      "evidence_grade": "official_retrospective",
+      "disposition": "ready_for_review",
+      "limits": "This is the first phase, not a demonstrated end of every Motor Vehicle Branch function.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-017",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Motor Vehicle Branch functions transferred to ICBC",
+      "entity_kind": "function_transfer",
+      "claim": "The second phase of the merger was completed in December 1997.",
+      "date": "1997-12",
+      "date_precision": "month",
+      "date_meaning": "operational_transfer",
+      "source_title": "Premier news release, February 9, 1999, ICBC rates backgrounder",
+      "source_url": "https://archive.news.gov.bc.ca/releases/archive/pre2001/1999/nrs99/premier-icbcrates.asp",
+      "source_locator": "Backgrounder, phase two paragraph",
+      "evidence_grade": "official_retrospective",
+      "disposition": "ready_for_review",
+      "limits": "Exact day, founding date and full ministry history remain open.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-018",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Gaming administrative reorganization",
+      "entity_kind": "administrative_reorganization",
+      "claim": "The government announced consolidation of five gaming organizations into BCLC and a gaming policy and enforcement division.",
+      "date": "2001-09-14",
+      "date_precision": "day",
+      "date_meaning": "reorganization_announcement",
+      "source_title": "Gaming to be improved by new management structure",
+      "source_url": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2002PSSG0022-000679.htm",
+      "source_locator": "Printed release date and paragraphs1–5",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Future-tense announcement; not a common legal dissolution day for the four predecessor regulators. Date comes from printed release, not misleading2002 identifier.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-019",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Gaming Control Act",
+      "entity_kind": "statute",
+      "claim": "OIC645/2002 commenced the provisions enumerated in paragraph(a), effective August 19, 2002.",
+      "date": "2002-08-19",
+      "date_precision": "day",
+      "date_meaning": "specified_provisions_commencement",
+      "source_title": "B.C. Reg.208/2002, Gazette PartII Vol45 No14",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz2/bcgaz2/v45n14_208-2002",
+      "source_locator": "Opening order, paragraph(a)(i)–(ii)",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Not commencement of the entire Act and not the first administrative appearance of GPEB; order approved and regulation deposited July 19, 2002.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-020",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Gaming Policy and Enforcement Branch",
+      "entity_kind": "administrative_branch",
+      "claim": "The minister’s letter names the Gaming Policy and Enforcement Branch by November 20, 2001.",
+      "date": "2001-11-20",
+      "date_precision": "day",
+      "date_meaning": "named_presence_observation",
+      "source_title": "Minister’s letter to BCLC regarding commercial bingo, November 20, 2001",
+      "source_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/gambling/gambling-in-bc/news/2001-11-20-letter-bclc-bingo-transfer.pdf",
+      "source_locator": "Letter dated November 20, 2001, branch responsibilities",
+      "evidence_grade": "direct_primary",
+      "disposition": "observation_only",
+      "limits": "Establishes a pre-2002 administrative observation, not the precise branch establishment day.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-021",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Commercial bingo responsibility transferred to BCLC",
+      "entity_kind": "planned_function_transfer",
+      "claim": "The November 20 letter schedules the responsibility transfer for January 15, 2002.",
+      "date": "2002-01-15",
+      "date_precision": "day",
+      "date_meaning": "scheduled_transfer_date",
+      "source_title": "Minister’s letter to BCLC regarding commercial bingo, November 20, 2001",
+      "source_url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/gambling/gambling-in-bc/news/2001-11-20-letter-bclc-bingo-transfer.pdf",
+      "source_locator": "Transfer direction and January 15, 2002 date",
+      "evidence_grade": "direct_primary",
+      "disposition": "planned_event_only",
+      "limits": "Needs execution evidence before becoming an actual transfer event; do not substitute the letter date.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-022",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "BC Hydro services outsourced to Accenture",
+      "entity_kind": "service_transfer",
+      "claim": "The specified service functions transferred to Accenture Business Services of British Columbia on April 1, 2003.",
+      "date": "2003-04-01",
+      "date_precision": "day",
+      "date_meaning": "operational_service_transfer",
+      "source_title": "BC Hydro Service Plan 2004/05–2006/07",
+      "source_url": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
+      "source_locator": "Printed p9, Organizational Overview, Accenture paragraph",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "This dates operations, not necessarily contract signature.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-023",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "BC Hydro services repatriated from Accenture",
+      "entity_kind": "service_transfer",
+      "claim": "The agreement records transfer of employees and repatriated services back to BC Hydro on May 1, 2018.",
+      "date": "2018-05-01",
+      "date_precision": "day",
+      "date_meaning": "operational_repatriation",
+      "source_title": "BC Hydro–MoveUP Letter of Understanding, December 2018",
+      "source_url": "https://moveuptogether.ca/wp-content/uploads/2019/01/Repatriation-BCH-MU-LOU-Dec-20-18.pdf",
+      "source_locator": "First page, background paragraphB (visually checked)",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "Dates the repatriated services and affected employees; does not prove every Accenture contract ended that day.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-024",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Powerex Corp.",
+      "entity_kind": "corporation",
+      "claim": "Powerex was incorporated on December 13, 1988.",
+      "date": "1988-12-13",
+      "date_precision": "day",
+      "date_meaning": "incorporation",
+      "source_title": "BC Hydro 2024/25 Annual Service Plan Report",
+      "source_url": "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf",
+      "source_locator": "Appendix B, printed p68 (PDF page68), Powerex paragraph 2",
+      "evidence_grade": "official_retrospective",
+      "disposition": "ready_for_review",
+      "limits": "Do not collapse separately listed British Columbia Power Exchange and Power Export corporations into this legal identity.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-025",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Powerex Corp.",
+      "entity_kind": "corporation",
+      "claim": "Powerex began operations on April 1, 1989.",
+      "date": "1989-04-01",
+      "date_precision": "day",
+      "date_meaning": "operational_start",
+      "source_title": "BC Hydro 2024/25 Annual Service Plan Report",
+      "source_url": "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf",
+      "source_locator": "Appendix B, printed p68 (PDF page68), Powerex paragraph 2",
+      "evidence_grade": "official_retrospective",
+      "disposition": "ready_for_review",
+      "limits": "",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-026",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "British Columbia Hydro International Limited",
+      "entity_kind": "corporation",
+      "claim": "The company appears in BC Hydro’s inactive or dormant subsidiaries list as of March 31, 2025.",
+      "date": "2025-03-31",
+      "date_precision": "day",
+      "date_meaning": "dormant_subsidiary_observation",
+      "source_title": "BC Hydro 2024/25 Annual Service Plan Report",
+      "source_url": "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf",
+      "source_locator": "Appendix B, printed p70 (PDF page70)",
+      "evidence_grade": "direct_primary",
+      "disposition": "observation_only",
+      "limits": "Formation and operational end remain unresolved; this is no proof of legal dissolution.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-027",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Catamaran Ferries International",
+      "entity_kind": "corporation",
+      "claim": "The government’s backgrounder dates incorporation to March 1996.",
+      "date": "1996-03",
+      "date_precision": "month",
+      "date_meaning": "incorporation",
+      "source_title": "BC Ferries to sell fast ferries, March 13, 2000",
+      "source_url": "https://archive.news.gov.bc.ca/releases/archive/pre2001/2000/3285.asp",
+      "source_locator": "Backgrounder, first paragraph under Catamaran Ferries International",
+      "evidence_grade": "official_retrospective",
+      "disposition": "ready_for_review",
+      "limits": "Month precision only; certificate/registry incorporation day still sought.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-028",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Catamaran Ferries International",
+      "entity_kind": "corporation",
+      "claim": "The government announced its planned wind-up.",
+      "date": "2000-03-13",
+      "date_precision": "day",
+      "date_meaning": "wind_up_announcement",
+      "source_title": "BC Ferries to sell fast ferries, March 13, 2000",
+      "source_url": "https://archive.news.gov.bc.ca/releases/archive/pre2001/2000/3285.asp",
+      "source_locator": "Main release and backgrounder",
+      "evidence_grade": "direct_primary",
+      "disposition": "ready_for_review",
+      "limits": "An announced wind-up is not legal dissolution.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "ROOT-029",
+      "backlog_ids": [
+        "E12"
+      ],
+      "entity": "Catamaran Ferries International Incorporated",
+      "entity_kind": "corporation",
+      "claim": "The Registrar’s voluntary-dissolution list records company 0516275 under April 1, 2006, at08:14AM Pacific.",
+      "date": "2006-04-01",
+      "date_precision": "day",
+      "date_meaning": "registered_dissolution",
+      "source_title": "Corporate Registry Notices, dissolutions, March/April 2006",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn0330fin0706",
+      "source_locator": "April 1, 2006 date heading, company 0516275",
+      "evidence_grade": "direct_primary",
+      "disposition": "corroboration_required",
+      "limits": "Page header says March 30, 2006 while entries extend toApril 4. Preserve the explicit row date and flag the page-header inconsistency; obtain corporate history for corroboration.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-001",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Oil and Gas Commission / British Columbia Energy Regulator",
+      "entity_kind": "statutory corporation",
+      "claim": "Section 5 replaces the corporate provision with an express rename of the Oil and Gas Commission as British Columbia Energy Regulator and continuation of the same corporation.",
+      "date": "2022-11-24",
+      "date_precision": "day",
+      "date_meaning": "Royal assent of the amendment; commencement is separately established by CROWN-002.",
+      "source_title": "Energy Statutes Amendment Act, 2022, SBC 2022 c 42",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/145961398",
+      "source_locator": "Section 5, substituting Oil and Gas Activities Act s 2(1), printed/PDF page 3; assent on page 1.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "Do not start a new corporation or use assent as the rename's effective date. Pair with CROWN-002.",
+      "citation_ref": "turn748882334view0",
+      "related_findings": [
+        "CROWN-002"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-002",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "British Columbia Energy Regulator",
+      "entity_kind": "statutory corporation",
+      "claim": "Sections 2(c), 5 and 7 of the Energy Statutes Amendment Act, 2022 came into force on 17 February 2023, activating the corporate rename and continuation.",
+      "date": "2023-02-17",
+      "date_precision": "day",
+      "date_meaning": "Commencement / deposit date; order approved the same day.",
+      "source_title": "B.C. Reg. 45/2023; Order in Council 101/2023",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v66n04_45-2023",
+      "source_locator": "Opening deposit/approval paragraph and sole operative paragraph.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "The regulator's 22 February 2023 bulletin is a later announcement. The expanded mandate commenced separately on 1 September 2023.",
+      "citation_ref": "turn133065364view2",
+      "related_findings": [
+        "CROWN-001"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-003",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Provincial Capital Commission",
+      "entity_kind": "statutory corporation",
+      "claim": "Section 2(1) dissolves the Provincial Capital Commission; the Act's legal effect must be paired with its commencement order.",
+      "date": "2014-03-24",
+      "date_precision": "day",
+      "date_meaning": "Royal assent; not the dissolution effective date.",
+      "source_title": "Provincial Capital Commission Dissolution Act, SBC 2014 c 1",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_14001_01",
+      "source_locator": "Assent heading; s 2(1); commencement s 21.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "Legal dissolution is 25 March 2014 under CROWN-004. Asset transfer is separately typed in CROWN-005.",
+      "citation_ref": "turn878873753view2",
+      "related_findings": [
+        "CROWN-004",
+        "CROWN-005"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-004",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Provincial Capital Commission",
+      "entity_kind": "statutory corporation",
+      "claim": "The Provincial Capital Commission Dissolution Act was brought into force on 25 March 2014.",
+      "date": "2014-03-25",
+      "date_precision": "day",
+      "date_meaning": "Commencement / deposit; approved and ordered the same day.",
+      "source_title": "B.C. Reg. 43/2014; Order in Council 128/2014",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v57n05_043-2014",
+      "source_locator": "Opening deposit/approval paragraph and operative clause (a).",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "Together with Act s 2(1), establishes the legal dissolution day. Do not substitute the 24 March assent day.",
+      "citation_ref": "turn133065364view0",
+      "related_findings": [
+        "CROWN-003"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-005",
+      "backlog_ids": [
+        "E2",
+        "E9"
+      ],
+      "entity": "Provincial Capital Commission",
+      "entity_kind": "statutory corporation",
+      "claim": "The dissolution Act directs general assets and liabilities to government but expressly vests the designated Belleville wharves in BC Transportation Financing Authority.",
+      "date": null,
+      "date_precision": null,
+      "date_meaning": "Asset-transfer rules; effective day supplied by CROWN-004.",
+      "source_title": "Provincial Capital Commission Dissolution Act, SBC 2014 c 1",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_14001_01",
+      "source_locator": "Sections 1 (definition of authority), 2(3)-(4), and 3(2).",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "Do not draw a single undifferentiated all-assets transfer to government; the statutory wharves exception matters. The parcel designation is in Reg. 43/2014 Appendix 1.",
+      "citation_ref": "turn878873753view2",
+      "related_findings": [
+        "CROWN-004"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-006",
+      "backlog_ids": [
+        "E9",
+        "E6"
+      ],
+      "entity": "Pacific Carbon Trust Inc.",
+      "entity_kind": "Business Corporations Act company; company 0819444",
+      "claim": "The Registrar records Pacific Carbon Trust Inc. as voluntarily dissolved on 13 November 2014 at 10:58 AM Pacific Time.",
+      "date": "2014-11-13",
+      "date_precision": "day",
+      "date_meaning": "Registered legal dissolution; time printed in notice.",
+      "source_title": "Corporate Registry Notices, 20 November 2014, Vol. CLIV No. 47",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn1120fin0914",
+      "source_locator": "DISSOLUTIONS — Voluntary; 13 November 2014 date heading; company 0819444.",
+      "evidence_grade": "primary_registry_notice",
+      "disposition": "ready_for_review",
+      "limits": "Publication was 20 November. Earlier board replacement, staffing transition and regulatory transfer are different events.",
+      "citation_ref": "turn748882334view1",
+      "registry_id": "0819444",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-007",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Pacific Carbon Trust / Climate Investment Branch",
+      "entity_kind": "company-to-ministry staffing transition",
+      "claim": "The 2013/14 annual report specifies that five business development positions would continue in the Ministry of Environment's Climate Investment Branch as of 1 April 2014.",
+      "date": "2014-04-01",
+      "date_precision": "day",
+      "date_meaning": "Stated staffing transition date, expressed prospectively in the report.",
+      "source_title": "Pacific Carbon Trust Annual Report 2013/14",
+      "source_url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2013_2014/pdf/agency/pct.pdf",
+      "source_locator": "Printed page 6 / PDF page 8, section 2 Corporate Governance, last paragraph.",
+      "evidence_grade": "primary_official_report",
+      "disposition": "partial_planned_transition",
+      "limits": "Despite June 2014 report publication, the sentence uses future tense. This is not an executed transfer instrument and does not establish the corporation's legal end.",
+      "citation_ref": "turn461732688view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-008",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Pacific Carbon Trust / government carbon-offset functions",
+      "entity_kind": "statutory regulatory responsibilities",
+      "claim": "From 1 July 2014, amendments put carbon-neutral public-sector offset application with the minister and replace specified Pacific Carbon Trust references with government.",
+      "date": "2014-07-01",
+      "date_precision": "day",
+      "date_meaning": "Express effective date of regulatory amendments.",
+      "source_title": "B.C. Reg. 124/2014; Order in Council 391/2014",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v57n12_124-2014",
+      "source_locator": "Operative clause (a); Appendix 1 replacing Carbon Neutral Government Regulation s 7; Appendix 2 s 2.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "Approved 20 June and deposited 23 June; those are not commencement. This transfers regulatory responsibilities, not corporate legal personality.",
+      "citation_ref": "turn262192520view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-009",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Land and Water British Columbia Inc.",
+      "entity_kind": "Business Corporations Act company; company 0258741",
+      "claim": "The Registrar's dissolution list places Land and Water British Columbia Inc. under 31 March 2006 at 11:10 AM Pacific Time.",
+      "date": "2006-03-31",
+      "date_precision": "day",
+      "date_meaning": "Dissolution date asserted by the registry row.",
+      "source_title": "Corporate Registry Notices, page labelled 30 March 2006, Vol. CXLVI No. 13",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn0330fin0706",
+      "source_locator": "DISSOLUTIONS; 31 March 2006 date heading; company 0258741.",
+      "evidence_grade": "primary_registry_notice",
+      "disposition": "review_metadata_anomaly",
+      "limits": "The page header says 30 March although its entries extend through early April. Preserve the event row and flag the publication-header inconsistency; corroborate with certificate or other registry record before silently replacing the end date.",
+      "citation_ref": "turn748882334view2",
+      "registry_id": "0258741",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-010",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Land and Water British Columbia Inc.",
+      "entity_kind": "company operational responsibilities",
+      "claim": "The September 2005 fiscal plan states that LWBC responsibilities were being formally transferred to eight ministries effective 30 September 2005.",
+      "date": "2005-09-30",
+      "date_precision": "day",
+      "date_meaning": "Planned/formally stated responsibility-transfer date.",
+      "source_title": "Budget and Fiscal Plan 2005/06–2007/08, September Update",
+      "source_url": "https://www.bcbudget.gov.bc.ca/2005_sept_update/bfp/3_three-year_fiscal_plan.htm",
+      "source_locator": "Part 1 Three-Year Fiscal Plan: introductory organizational-restructuring paragraph; later LWBC discussion after Table 1.10.",
+      "evidence_grade": "primary_official_plan",
+      "disposition": "partial_planned_transition",
+      "limits": "Contemporary plan language is not proof of executed transfer. This differs from the 2006 registry dissolution; do not code a 2005 corporate dissolution from this source.",
+      "citation_ref": "turn115773655search0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-011",
+      "backlog_ids": [
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "entity": "Forestry Innovation Investment Ltd.",
+      "entity_kind": "company; registry number 666953",
+      "claim": "The Registrar lists incorporation of Forestry Innovation Investment Ltd. on 31 March 2003.",
+      "date": "2003-03-31",
+      "date_precision": "day",
+      "date_meaning": "Company incorporation.",
+      "source_title": "British Columbia Gazette, 17 April 2003, Vol. CXLIII No. 16 — Incorporations",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/1609431095",
+      "source_locator": "INCORPORATIONS; 31 March 2003 date heading; company 666953.",
+      "evidence_grade": "primary_registry_notice",
+      "disposition": "ready_for_review",
+      "limits": "17 April is notice publication. Earlier Forestry Innovation Investment program activity must not be backdated as this company.",
+      "citation_ref": "turn776065153view0",
+      "registry_id": "666953",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-012",
+      "backlog_ids": [
+        "E1",
+        "E2"
+      ],
+      "entity": "Forestry Innovation Investment Ltd.",
+      "entity_kind": "company shareholder-representation relationship",
+      "claim": "The Ministry of Forests' 2003/04 report identifies the Province, represented by the Minister of Forests, as FII's sole shareholder.",
+      "date": "2003/04",
+      "date_precision": "fiscal_year",
+      "date_meaning": "Contemporary reporting-period observation of shareholder representation.",
+      "source_title": "Ministry of Forests 2003/04 Annual Service Plan Report",
+      "source_url": "https://www.bcbudget.gov.bc.ca/annual_reports/2003_2004/for/for_appendix2.htm",
+      "source_locator": "Appendix 2, Forest Investment Account Overview; paragraph beginning 'PwC, FII and the FBCWA'.",
+      "evidence_grade": "primary_official_report",
+      "disposition": "ready_for_review_bounded_observation",
+      "limits": "Do not infer continuous ministerial responsibility before or after this reporting period. Shareholder representation is a specific relation, not a substitute for every form of administrative control.",
+      "citation_ref": "turn362378919view3",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-013",
+      "backlog_ids": [
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "entity": "Forest Enhancement Society of BC",
+      "entity_kind": "incorporated society",
+      "claim": "FESBC was incorporated under the Society Act on 16 February 2016.",
+      "date": "2016-02-16",
+      "date_precision": "day",
+      "date_meaning": "Society incorporation.",
+      "source_title": "Forest Enhancement Society of BC 2017/18 Annual Service Plan Report",
+      "source_url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2017_2018/pdf/agency/fesbc.pdf",
+      "source_locator": "Printed/PDF page 48, Notes to Financial Statements, opening paragraph.",
+      "evidence_grade": "primary_audited_accounts",
+      "disposition": "ready_for_review",
+      "limits": "The chair's page 5 reference to establishment in March is less precise and dates a different or loosely described formation stage. Crown agency treatment begins separately in June 2017.",
+      "citation_ref": "turn133065364view4",
+      "related_findings": [
+        "CROWN-014",
+        "CROWN-015"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-014",
+      "backlog_ids": [
+        "E10"
+      ],
+      "entity": "Forest Enhancement Society of BC",
+      "entity_kind": "incorporated society",
+      "claim": "FESBC transitioned from the Society Act to the new Societies Act on 9 June 2017.",
+      "date": "2017-06-09",
+      "date_precision": "day",
+      "date_meaning": "Statutory-regime transition of the existing society.",
+      "source_title": "Forest Enhancement Society of BC 2017/18 Annual Service Plan Report",
+      "source_url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2017_2018/pdf/agency/fesbc.pdf",
+      "source_locator": "Printed/PDF page 48, Notes to Financial Statements, opening paragraph.",
+      "evidence_grade": "primary_audited_accounts",
+      "disposition": "ready_for_review",
+      "limits": "This is neither the society's original incorporation nor independently the precise day of the Government Reporting Entity decision.",
+      "citation_ref": "turn133065364view4",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-015",
+      "backlog_ids": [
+        "E6",
+        "E10"
+      ],
+      "entity": "Forest Enhancement Society of BC",
+      "entity_kind": "society / government reporting entity",
+      "claim": "FESBC entered the Government Reporting Entity and began operating as a Crown agency in June 2017.",
+      "date": "2017-06",
+      "date_precision": "month",
+      "date_meaning": "Reported government-consolidation and Crown-agency transition month.",
+      "source_title": "Forest Enhancement Society of BC 2017/18 Annual Service Plan Report",
+      "source_url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2017_2018/pdf/agency/fesbc.pdf",
+      "source_locator": "Printed/PDF page 48, Notes to Financial Statements, second paragraph; page 7 explains the June 2017 consolidation decision.",
+      "evidence_grade": "primary_audited_accounts",
+      "disposition": "ready_for_review",
+      "limits": "No exact day is given. Retroactive application of the accounting framework to 16 February 2016 does not establish Crown status from incorporation.",
+      "citation_ref": "turn133065364view5",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-016",
+      "backlog_ids": [
+        "E1"
+      ],
+      "entity": "Forest Enhancement Society of BC",
+      "entity_kind": "society ministerial-accountability observation",
+      "claim": "The 2017/18 report identifies FESBC as accountable to the Minister of Forests, Lands, Natural Resource Operations and Rural Development.",
+      "date": "2017/18",
+      "date_precision": "fiscal_year",
+      "date_meaning": "Reporting-period observation; no appointment or transfer day.",
+      "source_title": "Forest Enhancement Society of BC 2017/18 Annual Service Plan Report",
+      "source_url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2017_2018/pdf/agency/fesbc.pdf",
+      "source_locator": "Printed/PDF page 5, Chair Report Letter, final paragraph.",
+      "evidence_grade": "primary_official_report",
+      "disposition": "ready_for_review_bounded_observation",
+      "limits": "Do not extend the named ministry to the whole history or assert an exact start/end from this observation.",
+      "citation_ref": "turn748882334view3",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-017",
+      "backlog_ids": [
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "entity": "BC Family Maintenance Agency Ltd.",
+      "entity_kind": "Business Corporations Act company",
+      "claim": "BC Family Maintenance Agency Ltd. was incorporated on 17 June 2019.",
+      "date": "2019-06-17",
+      "date_precision": "day",
+      "date_meaning": "Company incorporation.",
+      "source_title": "BC Family Maintenance Agency 2021/22 Annual Service Plan Report",
+      "source_url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2021_2022/pdf/agency/bcfma.pdf",
+      "source_locator": "PDF page 31, financial-statements printed page 5, Nature of operations.",
+      "evidence_grade": "primary_audited_accounts",
+      "disposition": "ready_for_review",
+      "limits": "Do not use the earlier Family Maintenance Enforcement Program's 1988 start for the company.",
+      "citation_ref": "turn362378919view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-018",
+      "backlog_ids": [
+        "E10"
+      ],
+      "entity": "BC Family Maintenance Agency Ltd.",
+      "entity_kind": "company operational start",
+      "claim": "The agency commenced operations on 1 November 2019.",
+      "date": "2019-11-01",
+      "date_precision": "day",
+      "date_meaning": "Operational commencement.",
+      "source_title": "BC Family Maintenance Agency 2021/22 Annual Service Plan Report",
+      "source_url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2021_2022/pdf/agency/bcfma.pdf",
+      "source_locator": "PDF page 31, financial-statements printed page 5, Nature of operations, final sentence.",
+      "evidence_grade": "primary_audited_accounts",
+      "disposition": "ready_for_review",
+      "limits": "Keep separate from incorporation on 17 June 2019 and the later public communications rebrand.",
+      "citation_ref": "turn362378919view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-019",
+      "backlog_ids": [
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "entity": "BC Infrastructure Benefits Inc.",
+      "entity_kind": "Business Corporations Act company",
+      "claim": "BC Infrastructure Benefits Inc. was incorporated on 16 July 2018.",
+      "date": "2018-07-16",
+      "date_precision": "day",
+      "date_meaning": "Company incorporation.",
+      "source_title": "BC Infrastructure Benefits 2022/23 Annual Service Plan Report",
+      "source_url": "https://bcbudget.gov.bc.ca/Annual_Reports/2022_2023/pdf/agency/bcib.pdf",
+      "source_locator": "PDF page 37, financial-statements note 1 Nature of operations.",
+      "evidence_grade": "primary_audited_accounts",
+      "disposition": "ready_for_review",
+      "limits": "The statements identify the corporation as a provincial Crown corporation; incorporation is distinct from the execution and operation of individual Community Benefits Agreements.",
+      "citation_ref": "turn362378919view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-020",
+      "backlog_ids": [
+        "E1"
+      ],
+      "entity": "BC Infrastructure Benefits Inc.",
+      "entity_kind": "company ministerial-accountability observation",
+      "claim": "The 2022/23 accounts describe BCIB as directly accountable to the Minister of Finance.",
+      "date": "2022/23",
+      "date_precision": "fiscal_year",
+      "date_meaning": "Reporting-period observation of accountability.",
+      "source_title": "BC Infrastructure Benefits 2022/23 Annual Service Plan Report",
+      "source_url": "https://bcbudget.gov.bc.ca/Annual_Reports/2022_2023/pdf/agency/bcib.pdf",
+      "source_locator": "PDF page 37, financial-statements note 1 Nature of operations, first sentence.",
+      "evidence_grade": "primary_audited_accounts",
+      "disposition": "ready_for_review_bounded_observation",
+      "limits": "Do not backdate the ministerial relationship to 2018 merely because the same sentence reports incorporation.",
+      "citation_ref": "turn362378919view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-021",
+      "backlog_ids": [
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "entity": "Southern Interior Development Initiative Trust",
+      "entity_kind": "statutory corporation; expressly not a government agent",
+      "claim": "Section 5(1) establishes the Southern Interior Development Initiative Trust as a corporation.",
+      "date": "2005-11-24",
+      "date_precision": "day",
+      "date_meaning": "Royal assent; establishment takes effect at commencement supplied by CROWN-022.",
+      "source_title": "Southern Interior Development Initiative Trust Act, SBC 2005 c 39",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/05039_01",
+      "source_locator": "Assent heading; s 5(1); commencement s 27.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "Do not equate assent with commencement. Do not infer Crown-agent status from statutory creation.",
+      "citation_ref": "turn878873753view3",
+      "related_findings": [
+        "CROWN-022",
+        "CROWN-023"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-022",
+      "backlog_ids": [
+        "E7",
+        "E8",
+        "E10"
+      ],
+      "entity": "Southern Interior Development Initiative Trust",
+      "entity_kind": "statutory corporation",
+      "claim": "The SIDIT Act was brought into force by B.C. Reg. 35/2006, deposited 27 February 2006.",
+      "date": "2006-02-27",
+      "date_precision": "day",
+      "date_meaning": "Commencement / deposit.",
+      "source_title": "B.C. Reg. 35/2006; Order in Council 103/2006",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v49n04_35-2006",
+      "source_locator": "Opening deposit/approval paragraph and clause (a); the official Table of Legislative Changes also gives 27 February for ss 1–26.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "The order was approved 25 February and Gazette issue dated 28 February. Neither is the commencement date.",
+      "citation_ref": "turn133065364view1",
+      "related_findings": [
+        "CROWN-021"
+      ],
+      "corroboration_url": "https://www.bclaws.gov.bc.ca/civix/document/id/consol39/consol39/e2tlc05039",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-023",
+      "backlog_ids": [
+        "E2",
+        "E10"
+      ],
+      "entity": "Southern Interior Development Initiative Trust",
+      "entity_kind": "statutory corporation; non-agent",
+      "claim": "Section 5(3) expressly states that SIDIT is not an agent of government.",
+      "date": null,
+      "date_precision": null,
+      "date_meaning": "Statutory legal-character rule; force date supplied by CROWN-022.",
+      "source_title": "Southern Interior Development Initiative Trust Act, SBC 2005 c 39",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/05039_01",
+      "source_locator": "Section 5(3).",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "ready_for_review",
+      "limits": "Statutory creation and provincial appointments do not themselves justify a Crown-agent or government-ministry-parent label. Financial consolidation status needs its own dated evidence.",
+      "citation_ref": "turn362378919view2",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-024",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Expo 86 Corporation",
+      "entity_kind": "statutory corporation",
+      "claim": "Order in Council 1989/1987, approved and ordered 9 October 1987, expressly orders the corporation dissolved.",
+      "date": "1987-10-09",
+      "date_precision": "day",
+      "date_meaning": "Approval-and-order date of the dissolution instrument.",
+      "source_title": "Order in Council 1989/1987",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1989_1987",
+      "source_locator": "PDF page 1: approval stamp and operative clause (e); executive council meeting date 7 October is a different date.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "conflicting_evidence_preserve_order_event",
+      "limits": "The attached agreement defines 30 June 1987 for transactions, while the Auditor General later describes dissolution as 30 June. Record the October order event; keep the ultimate corporate-end selection under review rather than silently resolving the conflict.",
+      "local_source": "/workspace/scratch/def89d66a5ae/research_work/1989_1987.pdf",
+      "visual_check": "/workspace/scratch/def89d66a5ae/research_work/expo-order-page1.png",
+      "related_findings": [
+        "CROWN-025",
+        "CROWN-026"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-025",
+      "backlog_ids": [
+        "E2",
+        "E9"
+      ],
+      "entity": "Expo 86 Corporation",
+      "entity_kind": "attached asset-transfer agreement",
+      "claim": "The agreement scheduled to OIC 1989/1987 defines its Effective Date as 30 June 1987.",
+      "date": "1987-06-30",
+      "date_precision": "day",
+      "date_meaning": "Contract-defined effective date for the attached transaction provisions.",
+      "source_title": "Order in Council 1989/1987, attached agreement",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1989_1987",
+      "source_locator": "PDF page 6 / agreement AG-5, s 1.6; PDF page 20 / AG-19, s 22.1 provides transfer upon execution.",
+      "evidence_grade": "primary_legal_instrument",
+      "disposition": "partial_contract_date",
+      "limits": "The execution day and signatures are blank in the attached form. Do not treat the definition as independent proof of an executed transfer on that day or a corporate dissolution on that day.",
+      "local_source": "/workspace/scratch/def89d66a5ae/research_work/1989_1987.pdf",
+      "related_findings": [
+        "CROWN-024",
+        "CROWN-026"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-026",
+      "backlog_ids": [
+        "E9"
+      ],
+      "entity": "Expo 86 Corporation",
+      "entity_kind": "statutory corporation",
+      "claim": "The Auditor General's 1993/94 report states that Expo 86 Corporation was dissolved on 30 June 1987.",
+      "date": "1987-06-30",
+      "date_precision": "day",
+      "date_meaning": "Retrospectively reported dissolution date, conflicting with the dated operative order.",
+      "source_title": "Auditor General of British Columbia, 1993/94 Report 4: Compliance-with-Authorities Audits",
+      "source_url": "https://www.oag.bc.ca/app/uploads/sites/963/2024/08/OAGBC-19940501-compliance-authorities-audits.pdf",
+      "source_locator": "Printed page 24 / PDF page 32, paragraph on Expo 86 Corporation Act annual reporting.",
+      "evidence_grade": "primary_official_report",
+      "disposition": "conflicting_evidence_attributed_claim",
+      "limits": "Keep as the Auditor General's reported date. The October order and June agreement date require reconciliation; do not overwrite either evidence row.",
+      "local_source": "/workspace/scratch/def89d66a5ae/research_work/OAGBC-19940501-compliance-authorities-audits.pdf",
+      "citation_ref": "turn483809872search49",
+      "related_findings": [
+        "CROWN-024",
+        "CROWN-025"
+      ],
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-027",
+      "backlog_ids": [
+        "E8",
+        "E9"
+      ],
+      "entity": "Expo 86 Corporation",
+      "entity_kind": "statutory corporation",
+      "claim": "The official consolidation records the Expo 86 Corporation Act as proclaimed in force on 12 February 1981.",
+      "date": "1981-02-12",
+      "date_precision": "day",
+      "date_meaning": "Commencement recorded in official legislative annotation.",
+      "source_title": "Expo 86 Corporation Act, SBC 1980 c 59, archived consolidation to 5 December 1994",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/94consol18/94consol18/80059",
+      "source_locator": "Section 18 editorial note: B.C. Reg. 58/81, Part II Gazette Vol. 24, p. 111; s 2 establishes corporation.",
+      "evidence_grade": "official_legislative_annotation",
+      "disposition": "ready_for_review_secondary_locator",
+      "limits": "Original proclamation itself was not recovered in this pass. The 21 August 1980 assent is a different event.",
+      "citation_ref": "turn461732688view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "CROWN-028",
+      "backlog_ids": [
+        "E3"
+      ],
+      "entity": "Provincial Rental Housing Corporation",
+      "entity_kind": "company acquisition research gap",
+      "claim": "No instrument establishing the exact 1973 acquisition day was recovered in this pass.",
+      "date": null,
+      "date_precision": null,
+      "date_meaning": "Unknown exact acquisition date.",
+      "source_title": "Provincial Rental Housing Corporation search log",
+      "source_url": null,
+      "source_locator": "Direct CIVIX searches on current and former company names, including the 125-hit PRHC OIC search saved locally.",
+      "evidence_grade": "research_gap",
+      "disposition": "unresolved",
+      "limits": "This is a research-status row, not evidence of absence. The existing year-level acquisition claim should remain at year precision. Proxy appointments and later incorporation-year shorthand do not close it.",
+      "local_source": "/workspace/scratch/def89d66a5ae/research_work/prhc_oic_search.json",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1948-parks-division-creation",
+      "backlog_ids": [
+        "F4a"
+      ],
+      "entity": "Division of Parks and Recreation",
+      "entity_kind": "Forest Service division",
+      "claim": "The Parks Section of the Economics Division became a separate Division of Parks and Recreation during 1948.",
+      "date": "1948",
+      "date_precision": "year",
+      "date_meaning": "year of organizational change expressly reported",
+      "source_title": "Report of the Forest Service, 1948",
+      "source_url": "https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1945-48/annual_1948.pdf",
+      "source_locator": "Printed p. 7; PDF page 5 of 74, right-hand page, paragraph beginning During the year the Parks Section",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "requires_reconciliation — new contemporary evidence against the archival 1949 name date",
+      "limits": "This original report supports 1948 at year precision. It does not specify the day or month, and does not prove that Parks Division and Parks and Recreation Division were successive formal names. Preserve the conflicting archival claim; do not silently overwrite it.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1948-parks-parent-observation",
+      "backlog_ids": [
+        "F2",
+        "F4a"
+      ],
+      "entity": "Parks Division",
+      "entity_kind": "Forest Service division",
+      "claim": "The order identifies a Parks Division employee as an officer and employee of the Forest Service, Department of Lands and Forests.",
+      "date": "1948-11-22",
+      "date_precision": "day",
+      "date_meaning": "date of approved order containing a parent/name observation",
+      "source_title": "Order in Council 2639/1948",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2639_1948",
+      "source_locator": "Page 1, approval heading and appointment of Ole Nikolai Johansen, Park Assistant, Parks Division, Victoria",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only",
+      "limits": "The order appoints a constable; it does not establish or rename the division. Recommendation/signature date 19 November is not the 22 November approval date. No continuous parent period is established.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1948-oldham-appointment",
+      "backlog_ids": [
+        "F4a"
+      ],
+      "entity": "Provincial Parks administration",
+      "entity_kind": "departmental function",
+      "claim": "The order records Civil Service Commission approval of Earl Ganong Oldham as Forester Grade 1 for Provincial Parks administration in Lands and Forests, effective 1 May 1948.",
+      "date": "1948-05-01",
+      "date_precision": "day",
+      "date_meaning": "effective appointment date recited in an order approved 7 April 1948",
+      "source_title": "Order in Council 687/1948",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0687_1948",
+      "source_locator": "Page 1, first two recitals and operative authorization of transportation expenses",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "corroborating appointment event; do not use as division establishment",
+      "limits": "The operative provision authorizes travel expenses. May 1 dates Oldham’s appointment, not creation of Parks Division. It supplies no formal division-creation instrument.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1956-parks-parent-observation",
+      "backlog_ids": [
+        "F2",
+        "F4a"
+      ],
+      "entity": "Parks and Recreation Division",
+      "entity_kind": "Forest Service division",
+      "claim": "A certified-copy direction names Parks and Recreation Division, Forest Service, Department of Lands and Forests.",
+      "date": "1956-02-03",
+      "date_precision": "day",
+      "date_meaning": "date of approved order containing a name/parent observation",
+      "source_title": "Order in Council 266/1956",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0266_1956",
+      "source_locator": "Page 1, final operative paragraph directing a certified copy to E. G. Oldham",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only",
+      "limits": "Water reservation is the order’s subject. This corroborates the hierarchy and name on this day only.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1957-recreation-organization",
+      "backlog_ids": [
+        "D1",
+        "F4",
+        "F4a"
+      ],
+      "entity": "Provincial Parks",
+      "entity_kind": "departmental organizational unit",
+      "claim": "The Department of Recreation and Conservation organizational establishment includes Provincial Parks, effective 1 April 1957.",
+      "date": "1957-04-01",
+      "date_precision": "day",
+      "date_meaning": "express effective date of Civil Service Act organizational establishment",
+      "source_title": "Order in Council 736/1957",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0736_1957",
+      "source_locator": "Pages 1–2; approval heading 29 March 1957; recommendation pursuant to Civil Service Act s. 15; Provincial Parks staffing schedule",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "ready — closes the narrowly stated search for a 1957 implementing organization instrument",
+      "limits": "The order recites that the department has already been created. It is not the department’s constituting Act and does not itself transfer every statutory power or asset. Its heading says Provincial Parks, not Provincial Parks Branch.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1976-parks-parent-observation",
+      "backlog_ids": [
+        "F2",
+        "F4a"
+      ],
+      "entity": "Provincial Parks Branch",
+      "entity_kind": "departmental branch",
+      "claim": "The title page lists Provincial Parks Branch in Department of Recreation and Conservation; the outer cover also prints Ministry of Recreation and Travel Industry.",
+      "date": "1976",
+      "date_precision": "year",
+      "date_meaning": "annual-report observation for fiscal year ended 31 March 1976; transmittal dated October 1976",
+      "source_title": "Department of Recreation and Conservation, Annual Report 1975/76",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRTI_AR1975_76.pdf",
+      "source_locator": "Outer cover (PDF page 1), title page (PDF page 2), transmittal printed H3 (PDF page 4)",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only — parent names as printed; resolve department/ministry nesting before integration",
+      "limits": "The file’s MoRTI prefix is not its full institutional title. Do not replace the printed Department of Recreation and Conservation with the minister’s portfolio solely from the transmittal, or date the outer-cover wording to the start of fiscal 1975/76.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1977-parks-parent-observation",
+      "backlog_ids": [
+        "F2",
+        "F4a"
+      ],
+      "entity": "Provincial Parks Branch",
+      "entity_kind": "ministry branch",
+      "claim": "The 1976/77 annual report places Provincial Parks Branch within the Ministry of Recreation and Conservation.",
+      "date": "1977",
+      "date_precision": "year",
+      "date_meaning": "annual-report observation for fiscal year ended 31 March 1977",
+      "source_title": "Ministry of Recreation and Conservation, Annual Report 1976/77",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1976_77.pdf",
+      "source_locator": "Contents and Provincial Parks Branch section beginning printed p. 16 (PDF page 17)",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only",
+      "limits": "Do not stretch this report observation over the entire 1975–78 gap. The transmittal is October 1977; neither transmittal nor fiscal year establishes a reorganization day.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1978-parks-nested-parent",
+      "backlog_ids": [
+        "F2",
+        "F4a"
+      ],
+      "entity": "Provincial Parks Branch",
+      "entity_kind": "ministry branch",
+      "claim": "By the end of fiscal 1977/78, the ministry’s internal Recreation Department operated provincial parks through Parks Branch.",
+      "date": "1978-03-31",
+      "date_precision": "day",
+      "date_meaning": "fiscal-year-end observation expressly described as in place by the end of that fiscal year",
+      "source_title": "Ministry of Recreation and Conservation, Annual Report 1977/78",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1977_78.pdf",
+      "source_locator": "Foreword printed p. 5 (PDF page 6); Department of Recreation printed p. 31 (PDF page 32); contents and parks organization chart",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only",
+      "limits": "Department of Recreation is an internal unit of Ministry of Recreation and Conservation, not a separate provincial ministry. The narrative mentions restructuring early in 1977 but supplies no exact effective day for this nesting.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1986-parks-functions-transfer",
+      "backlog_ids": [
+        "D1",
+        "F4a"
+      ],
+      "entity": "Parks and outdoor recreation functions",
+      "entity_kind": "government functions",
+      "claim": "Specified parks and outdoor recreation functions transfer from Ministry of Lands, Parks and Housing to Ministry of Environment and Parks.",
+      "date": "1986-08-14",
+      "date_precision": "day",
+      "date_meaning": "approval/ordering date of transfer order; no separate delayed commencement stated",
+      "source_title": "Order in Council 1496/1986",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1496_1986",
+      "source_locator": "Page 1 clauses (c)–(e); page 2 Schedule; also BC Gazette Part I, 21 August 1986, p. 1246",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "ready for claim-level review",
+      "limits": "OIC 1495/1986 establishes the ministry and allocates votes; the express functions transfer is in OIC 1496. Map functions, Act administration and division identity separately. Gazette publication on 21 August is not the transfer date.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1987-bc-parks-alias",
+      "backlog_ids": [
+        "F4a"
+      ],
+      "entity": "Parks and Outdoor Recreation Division",
+      "entity_kind": "ministry division",
+      "claim": "The contemporary report explicitly uses BC Parks as the parenthetical name for Parks and Outdoor Recreation Division.",
+      "date": "1987",
+      "date_precision": "year",
+      "date_meaning": "name observation in the 1986/87 annual report",
+      "source_title": "Ministry of Environment and Parks, Annual Report 1986/87",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+      "source_locator": "Printed p. 11 (PDF page 12), opening sentence under Parks and Outdoor Recreation Division",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only — earlier name/alias attestation",
+      "limits": "This advances the observed alias from 2015 to the 1986/87 report. It is not a legal rename or an alias-adoption date; retain the long division name.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1987-parks-chart-parent",
+      "backlog_ids": [
+        "F2",
+        "F4a"
+      ],
+      "entity": "Parks and Outdoor Recreation",
+      "entity_kind": "ministry organizational unit",
+      "claim": "The April 1987 organization chart places Parks and Outdoor Recreation within Ministry of Environment and Parks.",
+      "date": "1987-04",
+      "date_precision": "month",
+      "date_meaning": "explicit chart date",
+      "source_title": "Ministry of Environment and Parks, Annual Report 1986/87",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+      "source_locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only",
+      "limits": "Chart observations should not be expanded into continuous periods or used as establishment dates.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1987-chart-cos",
+      "backlog_ids": [
+        "F2"
+      ],
+      "entity": "Conservation Officer Service",
+      "entity_kind": "ministry branch/service",
+      "claim": "Conservation Officer Service appears under the Assistant Deputy Minister for Environment.",
+      "date": "1987-04",
+      "date_precision": "month",
+      "date_meaning": "explicit chart date",
+      "source_title": "Ministry of Environment and Parks, Annual Report 1986/87",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+      "source_locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only; match source unit to atlas identity before integration",
+      "limits": "Ministry: Environment and Parks. This observation does not establish identity with a similarly named modern unit or a continuous parent period.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1987-chart-wildlife",
+      "backlog_ids": [
+        "F2"
+      ],
+      "entity": "Wildlife Branch",
+      "entity_kind": "ministry branch/service",
+      "claim": "Wildlife Branch appears under the Assistant Deputy Minister for Environment.",
+      "date": "1987-04",
+      "date_precision": "month",
+      "date_meaning": "explicit chart date",
+      "source_title": "Ministry of Environment and Parks, Annual Report 1986/87",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+      "source_locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only; match source unit to atlas identity before integration",
+      "limits": "Ministry: Environment and Parks. This observation does not establish identity with a similarly named modern unit or a continuous parent period.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1987-chart-recreational-fisheries",
+      "backlog_ids": [
+        "F2"
+      ],
+      "entity": "Recreational Fisheries Branch",
+      "entity_kind": "ministry branch/service",
+      "claim": "Recreational Fisheries Branch appears under the Assistant Deputy Minister for Environment.",
+      "date": "1987-04",
+      "date_precision": "month",
+      "date_meaning": "explicit chart date",
+      "source_title": "Ministry of Environment and Parks, Annual Report 1986/87",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+      "source_locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only; match source unit to atlas identity before integration",
+      "limits": "Ministry: Environment and Parks. This observation does not establish identity with a similarly named modern unit or a continuous parent period.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1987-chart-waste-management",
+      "backlog_ids": [
+        "F2"
+      ],
+      "entity": "Waste Management Branch",
+      "entity_kind": "ministry branch/service",
+      "claim": "Waste Management Branch appears under the Assistant Deputy Minister for Environment.",
+      "date": "1987-04",
+      "date_precision": "month",
+      "date_meaning": "explicit chart date",
+      "source_title": "Ministry of Environment and Parks, Annual Report 1986/87",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+      "source_locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only; match source unit to atlas identity before integration",
+      "limits": "Ministry: Environment and Parks. This observation does not establish identity with a similarly named modern unit or a continuous parent period.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1987-chart-water-management",
+      "backlog_ids": [
+        "F2"
+      ],
+      "entity": "Water Management Branch",
+      "entity_kind": "ministry branch/service",
+      "claim": "Water Management Branch appears under the Assistant Deputy Minister for Environment.",
+      "date": "1987-04",
+      "date_precision": "month",
+      "date_meaning": "explicit chart date",
+      "source_title": "Ministry of Environment and Parks, Annual Report 1986/87",
+      "source_url": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+      "source_locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "observation_only; match source unit to atlas identity before integration",
+      "limits": "Ministry: Environment and Parks. This observation does not establish identity with a similarly named modern unit or a continuous parent period.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1988-ministry-parks-created",
+      "backlog_ids": [
+        "D1",
+        "F4a"
+      ],
+      "entity": "Ministry of Parks",
+      "entity_kind": "ministry",
+      "claim": "Ministry of Parks is established and Ministry of Environment and Parks is renamed Ministry of Environment.",
+      "date": "1988-07-06",
+      "date_precision": "day",
+      "date_meaning": "approval/ordering date; no separate delayed commencement stated",
+      "source_title": "Order in Council 1307/1988",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1307_1988",
+      "source_locator": "Page 1, clauses 1 and 6; BC Gazette Part I, 21 July 1988, p. 862",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "ready for claim-level review",
+      "limits": "These are ministry events, not a formal rename of Parks and Outdoor Recreation Division. OCR of the original approval stamp misreads its final digit; the Gazette and original drafting date confirm 1988.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1988-parks-function-transfer",
+      "backlog_ids": [
+        "D1",
+        "F4a"
+      ],
+      "entity": "Parks and Outdoor Recreation",
+      "entity_kind": "government functions",
+      "claim": "Vote 35(i) Parks and Outdoor Recreation functions transfer from Environment and Parks to the Minister Responsible for Parks and Ministry of Parks.",
+      "date": "1988-07-06",
+      "date_precision": "day",
+      "date_meaning": "approval/ordering date; no separate delayed commencement stated",
+      "source_title": "Order in Council 1307/1988",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1307_1988",
+      "source_locator": "Page 1, clause 4; clauses 2–3 separately address statutory functions and Acts",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "ready for claim-level review",
+      "limits": "Resolve the vote/function to the historical organizational unit before creating a parent edge. The order does not explicitly rename the division.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1991-april-parks-transfer",
+      "backlog_ids": [
+        "D1",
+        "F4a"
+      ],
+      "entity": "Ministry of Parks",
+      "entity_kind": "ministry",
+      "claim": "Ministry of Parks is disestablished; its duties, powers, functions and Act administration pass to the new Ministry of Lands and Parks.",
+      "date": "1991-04-15",
+      "date_precision": "day",
+      "date_meaning": "approval/ordering date; no separate delayed commencement stated",
+      "source_title": "Order in Council 497/1991",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0497_1991",
+      "source_locator": "Page 1, clauses 1–2 and 6–8",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "ready for claim-level review",
+      "limits": "The original URL uses leading zero 0497. This proves ministry succession and function transfer, not that a Parks Division was formally created or renamed that day.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-1991-november-parks-transfer",
+      "backlog_ids": [
+        "D1",
+        "F4a"
+      ],
+      "entity": "Ministry of Lands and Parks",
+      "entity_kind": "ministry",
+      "claim": "Ministry of Lands and Parks is disestablished; its duties, powers, functions and Act administration pass to the new Ministry of Environment, Lands and Parks.",
+      "date": "1991-11-05",
+      "date_precision": "day",
+      "date_meaning": "approval/ordering date; no separate delayed commencement stated",
+      "source_title": "Order in Council 1374/1991",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1374_1991",
+      "source_locator": "Page 1, clauses 1–2 and 6–8; also BC Gazette Part I, 14 November 1991, p. 1570",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "ready for claim-level review",
+      "limits": "Footer drafting date 4 November is not approval date 5 November. No claim is made that the division itself changed legal identity.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "branches-2015-wildfire-document-amendment",
+      "backlog_ids": [
+        "F4"
+      ],
+      "entity": "Wildfire Management Branch / BC Wildfire Service",
+      "entity_kind": "branch/service name",
+      "claim": "The plan’s amendment log records substitution of BC Wildfire Service for Wildfire Management Branch on 6 June 2015.",
+      "date": "2015-06-06",
+      "date_precision": "day",
+      "date_meaning": "document amendment date printed in a later revised plan",
+      "source_title": "British Columbia Provincial Coordination Plan for Wildland Urban Interface Fires, revised July 2016",
+      "source_url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/emergency-preparedness-response-recovery/provincial-emergency-planning/bc-provincial-coord-plan-for-wuifire_revised_july_2016.pdf",
+      "source_locator": "Record of Amendments, printed p. 5, 6 June 2015 row",
+      "evidence_grade": "A — contemporary official primary source",
+      "disposition": "lead/observation only; exact rename remains open",
+      "limits": "This is not the renaming order. Provincial bulletins still use Wildfire Management Branch on 28 June and BC Wildfire Service on 2 July 2015. Do not treat an amendment log as legal commencement or a clean last-old/first-new interval.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A1-01",
+      "backlog_ids": [
+        "A1"
+      ],
+      "entity": "North West Regional Health Board",
+      "entity_kind": "statutory regional health board",
+      "claim": "M55/1996 appoints Raymond John Skelly to the statutory regional health board.",
+      "date": "1996-01-23",
+      "date_precision": "day",
+      "date_meaning": "order made; dated legal attestation",
+      "source_title": "Order of the Minister of Health m0055_1996",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0055_1996",
+      "source_locator": "PDF page 1, operative paragraph and handwritten made-date",
+      "evidence_grade": "A",
+      "disposition": "Add attestation; retain ended=null and legal succession unresolved.",
+      "limits": "This is a membership order, not dissolution or continuation legislation. A stated future appointment term does not establish survival to its end. The date was checked against the original scan.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A1-02",
+      "backlog_ids": [
+        "A1"
+      ],
+      "entity": "East Kootenay Regional Health Board",
+      "entity_kind": "statutory regional health board",
+      "claim": "M143/1996 rescinds Colin Ford's appointment to the statutory regional health board.",
+      "date": "1996-04-01",
+      "date_precision": "day",
+      "date_meaning": "order made; dated legal attestation",
+      "source_title": "Order of the Minister of Health m0143_1996",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0143_1996",
+      "source_locator": "PDF page 1, operative paragraph and handwritten made-date",
+      "evidence_grade": "A",
+      "disposition": "Add attestation; retain ended=null and legal succession unresolved.",
+      "limits": "This is a membership order, not dissolution or continuation legislation. A stated future appointment term does not establish survival to its end. The date was checked against the original scan.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A1-03",
+      "backlog_ids": [
+        "A1"
+      ],
+      "entity": "Upper Island/Central Coast Regional Health Board",
+      "entity_kind": "statutory regional health board",
+      "claim": "M151/1996 rescinds Joyce Davies's appointment to the statutory regional health board.",
+      "date": "1996-04-01",
+      "date_precision": "day",
+      "date_meaning": "order made; dated legal attestation",
+      "source_title": "Order of the Minister of Health m0151_1996",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0151_1996",
+      "source_locator": "PDF page 1, operative paragraph and handwritten made-date",
+      "evidence_grade": "A",
+      "disposition": "Add attestation; retain ended=null and legal succession unresolved.",
+      "limits": "This is a membership order, not dissolution or continuation legislation. A stated future appointment term does not establish survival to its end. The date was checked against the original scan.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A1-04",
+      "backlog_ids": [
+        "A1"
+      ],
+      "entity": "West Kootenay-Boundary Regional Health Board",
+      "entity_kind": "statutory regional health board",
+      "claim": "M376/1996 rescinds Laurie D. Morgan's appointment to the statutory regional health board.",
+      "date": "1996-10-16",
+      "date_precision": "day",
+      "date_meaning": "order made; dated legal attestation",
+      "source_title": "Order of the Minister of Health m0376_1996",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0376_1996",
+      "source_locator": "PDF page 1, operative paragraph and handwritten made-date",
+      "evidence_grade": "A",
+      "disposition": "Add attestation; retain ended=null and legal succession unresolved.",
+      "limits": "This is a membership order, not dissolution or continuation legislation. A stated future appointment term does not establish survival to its end. The date was checked against the original scan.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A1-05",
+      "backlog_ids": [
+        "A1"
+      ],
+      "entity": "Cariboo Regional Health Board",
+      "entity_kind": "statutory regional health board",
+      "claim": "M646/1995 rescinds the appointments of Les White, Jim King, Inez Jacques and Mildred Dean to the statutory regional health board.",
+      "date": "1995-12-18",
+      "date_precision": "day",
+      "date_meaning": "order made; dated legal attestation",
+      "source_title": "Order of the Minister of Health m0646_1995",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0646_1995",
+      "source_locator": "PDF page 1, operative paragraph and handwritten made-date",
+      "evidence_grade": "A",
+      "disposition": "Add attestation; retain ended=null and legal succession unresolved.",
+      "limits": "This is a membership order, not dissolution or continuation legislation. A stated future appointment term does not establish survival to its end. The date was checked against the original scan.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A1-06",
+      "backlog_ids": [
+        "A1"
+      ],
+      "entity": "Upper Island/Central Coast Regional Health Board",
+      "entity_kind": "statutory regional health board",
+      "claim": "An Upper Island regional health board delegation, including chair Keith Hudson, was introduced in the Legislature.",
+      "date": "1996-08-15",
+      "date_precision": "day",
+      "date_meaning": "contemporary observation",
+      "source_title": "Hansard, 15 August 1996 afternoon, volume 2 number 24",
+      "source_url": "https://api.lims.leg.bc.ca/hdms/file/Debates/36th1st/19960815pm-Hansard-v2n24.htm",
+      "source_locator": "Printed pages 2077–2078; E. Gillespie and G. Robertson introductions",
+      "evidence_grade": "B",
+      "disposition": "Optional later attestation after identity matching; retain ended=null.",
+      "limits": "Hansard uses the shortened name Upper Island regional health board. It records presence, not legal existence continuously after that date or succession to a society.",
+      "web_reference": "turn350421506view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A2-01",
+      "backlog_ids": [
+        "A2"
+      ],
+      "entity": "1997 regional health board/council amalgamations",
+      "entity_kind": "legal amalgamation events",
+      "claim": "M432/1996 makes the rescissions of the New Westminster, Tri-Cities, Ridge Meadows and six Okanagan councils conditional on amalgamation under B.C. Reg. 338/96.",
+      "date": null,
+      "date_precision": "unknown",
+      "date_meaning": "actual amalgamation execution day not stated",
+      "source_title": "Ministerial Order M432/1996",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0432_1996",
+      "source_locator": "PDF pages 1–2, clauses 4 and 5; compare clause 1",
+      "evidence_grade": "A",
+      "disposition": "Keep A2 open and retain existing year-only ends.",
+      "limits": "Clause 1 explicitly makes the attached Regional Health Boards Regulation effective 16 December 1996. It does not independently give the conditional amalgamations that effective date. This confirms a limitation of an existing source, not a newly recovered completion instrument.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-A4-01",
+      "backlog_ids": [
+        "A4"
+      ],
+      "entity": "Ministerial Order M96/1997",
+      "entity_kind": "ministerial instrument",
+      "claim": "The archived made-date has an ambiguous handwritten day in March 1997.",
+      "date": "1997-03",
+      "date_precision": "month",
+      "date_meaning": "order made, day unresolved",
+      "source_title": "Ministerial Order M96/1997",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0096_1997",
+      "source_locator": "PDF page 1, made-date line",
+      "evidence_grade": "A",
+      "disposition": "Retain month precision; seek deposited copy or Gazette entry.",
+      "limits": "The scan appears to contain both a 4th before day and an 11th after March. Visual review does not justify selecting one; no deposited copy recovered.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B3-01",
+      "backlog_ids": [
+        "B3"
+      ],
+      "entity": "Children's and Women's Health Centre of British Columbia / Sunny Hill Health Centre for Children",
+      "entity_kind": "hospital societies / prospective amalgamation",
+      "claim": "M249/1997 includes Sunny Hill among three hospital corporations and provides for hospital designation of the newly incorporated Children's and Women's society upon amalgamation.",
+      "date": "1997-06-24",
+      "date_precision": "day",
+      "date_meaning": "order made; prospective amalgamation evidence",
+      "source_title": "Ministerial Order M249/1997",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0249_1997",
+      "source_locator": "PDF page 1, clauses 1–2 and made-date",
+      "evidence_grade": "A",
+      "disposition": "Add contemporaneous evidence of Sunny Hill participation in the 1997 amalgamation plan; keep certified-party/date question open.",
+      "limits": "The instrument is conditional, not the executed amalgamation certificate. Clause 1 omits Women's in the printed name of the second hospital society; preserve the source wording and resolve identity using the registry rather than silently correcting it.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B6-01",
+      "backlog_ids": [
+        "B6"
+      ],
+      "entity": "Forensic Psychiatric Services Commission",
+      "entity_kind": "statutory corporation",
+      "claim": "The original enabling statute was the Forensic Psychiatric Services Commission Act, SBC 1974 c.35, which received Royal Assent on 30 May 1974.",
+      "date": "1974-05-30",
+      "date_precision": "day",
+      "date_meaning": "Royal Assent; not substantive commencement",
+      "source_title": "Forensic Psychiatric Services Commission Act, SBC 1974 c.35",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/201575854",
+      "source_locator": "Printed pp.165–168; title/assent on p.165, s.2 on p.165, s.13 on p.168",
+      "evidence_grade": "A",
+      "disposition": "Add original-title and assent events; link substantive commencement separately.",
+      "limits": "Section 13 defers the substantive Act to proclamation. Section 2(4) makes members a corporation upon appointment; do not flatten assent, appointment and statutory force into one date.",
+      "web_reference": "turn434510719view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B6-02",
+      "backlog_ids": [
+        "B6"
+      ],
+      "entity": "Forensic Psychiatric Services Commission",
+      "entity_kind": "statutory corporation",
+      "claim": "OIC 3334/1974 orders proclamation bringing sections 1–12 of the original Act into force effective 31 October 1974.",
+      "date": "1974-10-31",
+      "date_precision": "day",
+      "date_meaning": "statutory commencement specified in proclamation order",
+      "source_title": "Order in Council 3334/1974",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3334_1974",
+      "source_locator": "PDF page 1, operative paragraph; approval stamp 17 October 1974",
+      "evidence_grade": "A",
+      "disposition": "Add commencement event; closes the missing commencement-order search.",
+      "limits": "The order was approved 17 October, not 31 October. The separately issued proclamation itself was not retrieved. Members had already been appointed by OIC 2307/1974; retain both dates.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B6-03",
+      "backlog_ids": [
+        "B6"
+      ],
+      "entity": "Forensic Psychiatric Services Commission",
+      "entity_kind": "statutory corporation / board appointments",
+      "claim": "OIC 2307/1974 appoints ten members and designates Frederick Gordon Tucker chair and Bernard Gail Robinson vice-chair.",
+      "date": "1974-07-11",
+      "date_precision": "day",
+      "date_meaning": "approval of appointment order",
+      "source_title": "Order in Council 2307/1974",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2307_1974",
+      "source_locator": "PDF page 1, approval stamp and member appointments; page 2, chair/vice-chair designations",
+      "evidence_grade": "A",
+      "disposition": "Add appointment event; preserve the later 31 October substantive commencement event.",
+      "limits": "This is before the Act's substantive force. The legal effect of anticipatory appointments requires applying the contemporary Interpretation Act; the order alone should not be converted into a corporate-establishment date.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B6-04",
+      "backlog_ids": [
+        "B6",
+        "E1"
+      ],
+      "entity": "Forensic Psychiatric Services Commission Act",
+      "entity_kind": "statutory responsibility assignment",
+      "claim": "OIC 3335/1974 charges the Minister of Health with administration of the original Forensic Psychiatric Services Commission Act.",
+      "date": "1974-10-17",
+      "date_precision": "day",
+      "date_meaning": "order approved; Act administration assigned",
+      "source_title": "Order in Council 3335/1974",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3335_1974",
+      "source_locator": "PDF page 1, approval stamp and operative paragraph",
+      "evidence_grade": "A",
+      "disposition": "Record an express Act-administration assignment; resolve to body relationship only under the atlas's typed relation rules.",
+      "limits": "Does not by itself establish ownership or a ministry relationship for every later year. Original substantive statute commenced 31 October 1974.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B6-05",
+      "backlog_ids": [
+        "B6"
+      ],
+      "entity": "Forensic Psychiatric Services Commission",
+      "entity_kind": "statutory corporation / resource transfer",
+      "claim": "The Commission reports that under a transfer agreement it assumed Ministry of Health budget and staff resources on 1 April 1999.",
+      "date": "1999-04-01",
+      "date_precision": "day",
+      "date_meaning": "budget and staff transfer",
+      "source_title": "Forensic Psychiatric Services Commission financial statements, year ended 31 March 2025",
+      "source_url": "https://www.phsa.ca/about-site/Documents/FPSC%20Financial%20Statements%202024-25.pdf",
+      "source_locator": "Printed p.5, PDF page 10, opening entity description before note 1",
+      "evidence_grade": "C",
+      "disposition": "Corroborate the transfer event with a public URL; do not replace the already supplied 2002/03 source.",
+      "limits": "The executed agreement was not recovered. The immediately preceding claim that OIC 1424/1998 established the corporation conflicts with the 1974 statute and orders; do not import that founding claim.",
+      "web_reference": "turn350421506view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B7-01",
+      "backlog_ids": [
+        "B7"
+      ],
+      "entity": "Emergency Health Services Commission",
+      "entity_kind": "statutory legal entity",
+      "claim": "The original Emergency Health Services Act, SBC 1974 c.30, received Royal Assent 30 May 1974 and contains no deferred-commencement clause.",
+      "date": "1974-05-30",
+      "date_precision": "day",
+      "date_meaning": "Royal Assent",
+      "source_title": "Emergency Health Services Act, SBC 1974 c.30",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/832354083",
+      "source_locator": "Printed pp.145–148: title/assent p.145, ss.2–3 pp.145–146, final s.10 p.148",
+      "evidence_grade": "A",
+      "disposition": "Correct the original Act title and record assent. Reframe the commencement-order search as default-commencement verification.",
+      "limits": "No in-force date is asserted here. Interpretation Act RSBC1960 c.199 s.6 gives assent commencement where no other commencement is provided, but intervening amendments were not exhaustively checked. The 1974 replacement Interpretation Act was assented to only on 20 June and must not be treated as already in force on 30 May.",
+      "web_reference": "turn162078256view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B7-02",
+      "backlog_ids": [
+        "B7"
+      ],
+      "entity": "Emergency Health Services Commission",
+      "entity_kind": "statutory legal entity / appointments",
+      "claim": "OIC 1927/1974 appoints five commission members, designates Alan Cameron chair and Brent Parfitt vice-chair, and appoints Peter Ransford executive officer.",
+      "date": "1974-06-12",
+      "date_precision": "day",
+      "date_meaning": "order approved; appointments",
+      "source_title": "Order in Council 1927/1974",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1927_1974",
+      "source_locator": "PDF page 1, approval stamp and all operative paragraphs",
+      "evidence_grade": "A",
+      "disposition": "Add appointment event and early legal attestation.",
+      "limits": "Executive Council met 11 June; approval was 12 June. This does not alone resolve the Act's default commencement.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B7-03",
+      "backlog_ids": [
+        "B7",
+        "E1"
+      ],
+      "entity": "Emergency Health Services Act",
+      "entity_kind": "statutory responsibility assignment",
+      "claim": "OIC 4041/1974 charges the Minister of Health with administration of the Emergency Health Services Act.",
+      "date": "1974-12-23",
+      "date_precision": "day",
+      "date_meaning": "order approved; Act administration assigned",
+      "source_title": "Order in Council 4041/1974",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4041_1974",
+      "source_locator": "PDF page 1, approval stamp and operative paragraph",
+      "evidence_grade": "A",
+      "disposition": "Record an express Act-administration assignment with an open end; resolve any body relation separately.",
+      "limits": "Executive Council meeting was 19 December; approval was 23 December. No prior assignment or later end is established here.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B7-04",
+      "backlog_ids": [
+        "B7"
+      ],
+      "entity": "Emergency Health Services Commission ambulance funding",
+      "entity_kind": "program/service financing",
+      "claim": "B.C. Reg. 471/74 provides for the Commission to assume ambulance-service costs from 1 July 1974.",
+      "date": "1974-07-01",
+      "date_precision": "day",
+      "date_meaning": "ambulance service funding effective date",
+      "source_title": "Emergency Health Services Act Regulation, B.C. Reg. 471/74",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/loo62/loo62/471_74",
+      "source_locator": "Section 1; header records OIC 2305/1974 and filing 16 July 1974",
+      "evidence_grade": "A",
+      "disposition": "Add service/funding event if absent, separate from commission creation.",
+      "limits": "1 July is not the Act's assent date, the order approval date (11 July), or the filing date (16 July).",
+      "web_reference": "turn264533897search0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-01",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "Provincial Language Services",
+      "entity_kind": "PHSA program",
+      "claim": "PHSA's own history dates its establishment of Provincial Language Services to 2003.",
+      "date": "2003",
+      "date_precision": "year",
+      "date_meaning": "program established",
+      "source_title": "PHSA, Provincial Language Services",
+      "source_url": "https://www.phsa.ca/our-services/programs-services/provincial-language-services",
+      "source_locator": "About us, History of Provincial Language Services; paragraph beginning In 2003",
+      "evidence_grade": "C",
+      "disposition": "Add or correct program start at year precision and retain predecessor separately.",
+      "limits": "No day or month is stated. The history identifies the Office for Cross-cultural Care and Diversity as predecessor; it does not describe a corporate incorporation.",
+      "web_reference": "turn720316221view2",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-02",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "British Columbia Reproductive Care Program",
+      "entity_kind": "health program",
+      "claim": "The Ministry of Health and BC Medical Association initiated BCRCP in June 1988.",
+      "date": "1988-06",
+      "date_precision": "month",
+      "date_meaning": "program initiated",
+      "source_title": "Perinatal Services BC, Projected frequency of maternal characteristics and obstetric conditions, BC 2017 and 2035, August 2011",
+      "source_url": "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf",
+      "source_locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+      "evidence_grade": "B",
+      "disposition": "Represent the program identity/event at the stated precision; revise the 2002–05 source target for the PSBC name.",
+      "limits": "This program history is near-contemporary for the 2010 change but retrospective for earlier events. It does not supply day-level starts or legal-society incorporation dates.",
+      "web_reference": "turn720316221view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-03",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "British Columbia Reproductive Care Program",
+      "entity_kind": "health program",
+      "claim": "BCRCP became part of PHSA in 2001.",
+      "date": "2001",
+      "date_precision": "year",
+      "date_meaning": "program transferred into PHSA",
+      "source_title": "Perinatal Services BC, Projected frequency of maternal characteristics and obstetric conditions, BC 2017 and 2035, August 2011",
+      "source_url": "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf",
+      "source_locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+      "evidence_grade": "B",
+      "disposition": "Represent the program identity/event at the stated precision; revise the 2002–05 source target for the PSBC name.",
+      "limits": "This program history is near-contemporary for the 2010 change but retrospective for earlier events. It does not supply day-level starts or legal-society incorporation dates.",
+      "web_reference": "turn720316221view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-04",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "BC Perinatal Health Program",
+      "entity_kind": "health program",
+      "claim": "With addition of Provincial Specialized Perinatal Services, BCRCP was renamed BC Perinatal Health Program in 2007.",
+      "date": "2007",
+      "date_precision": "year",
+      "date_meaning": "program renamed / services combined",
+      "source_title": "Perinatal Services BC, Projected frequency of maternal characteristics and obstetric conditions, BC 2017 and 2035, August 2011",
+      "source_url": "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf",
+      "source_locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+      "evidence_grade": "B",
+      "disposition": "Represent the program identity/event at the stated precision; revise the 2002–05 source target for the PSBC name.",
+      "limits": "This program history is near-contemporary for the 2010 change but retrospective for earlier events. It does not supply day-level starts or legal-society incorporation dates.",
+      "web_reference": "turn720316221view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-05",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "Perinatal Services BC",
+      "entity_kind": "health program",
+      "claim": "Perinatal Services BC was created in 2010 to replace BCRCP and BC Perinatal Health Program.",
+      "date": "2010",
+      "date_precision": "year",
+      "date_meaning": "program created / predecessor programs replaced",
+      "source_title": "Perinatal Services BC, Projected frequency of maternal characteristics and obstetric conditions, BC 2017 and 2035, August 2011",
+      "source_url": "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf",
+      "source_locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+      "evidence_grade": "B",
+      "disposition": "Represent the program identity/event at the stated precision; revise the 2002–05 source target for the PSBC name.",
+      "limits": "This program history is near-contemporary for the 2010 change but retrospective for earlier events. It does not supply day-level starts or legal-society incorporation dates.",
+      "web_reference": "turn720316221view1",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-06",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "Correctional Health Services",
+      "entity_kind": "PHSA program / governance approval",
+      "claim": "The PHSA board formally approved assumption of correctional health services on 23 February 2017.",
+      "date": "2017-02-23",
+      "date_precision": "day",
+      "date_meaning": "board approval",
+      "source_title": "PHSA Board of Directors public meeting minutes, 26 October 2017",
+      "source_url": "https://www.phsa.ca/about-site/Documents/PHSA%20Open%20Minutes%2017%2010%2026.pdf",
+      "source_locator": "Printed p.2, item 3.2 Correctional Health Services Transfer",
+      "evidence_grade": "B",
+      "disposition": "Add approval event separately from operational transfer.",
+      "limits": "This is the October board's retrospective account of the February approval, not the February resolution itself. The program transfer was effective 1 October.",
+      "web_reference": "turn720316221view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-07",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "Correctional Health Services",
+      "entity_kind": "PHSA program / operational transfer",
+      "claim": "BC Mental Health and Substance Use Services assumed operational responsibility for correctional health services on behalf of PHSA on 1 October 2017.",
+      "date": "2017-10-01",
+      "date_precision": "day",
+      "date_meaning": "operational responsibility transferred",
+      "source_title": "PHSA Board of Directors public meeting minutes, 26 October 2017",
+      "source_url": "https://www.phsa.ca/about-site/Documents/PHSA%20Open%20Minutes%2017%2010%2026.pdf",
+      "source_locator": "Printed p.2, item 3.2 Correctional Health Services Transfer",
+      "evidence_grade": "B",
+      "disposition": "Add operational transfer event and a relationship expressly dated to the transfer.",
+      "limits": "This is not the first existence of correctional health services and not incorporation of a new legal body. The minutes distinguish prior BC Corrections delivery through private contractors.",
+      "web_reference": "turn720316221view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-08",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "Abbotsford Regional Hospital and Cancer Centre Inc.",
+      "entity_kind": "company / shareholding transfer",
+      "claim": "Fraser Health acquired 102 common shares (85%) of Abbotsford Regional Hospital and Cancer Centre Inc. from Partnerships British Columbia under a share transfer agreement.",
+      "date": "2008-05-06",
+      "date_precision": "day",
+      "date_meaning": "shares acquired/transferred",
+      "source_title": "Fraser Health Authority consolidated financial statements, year ended 31 March 2009",
+      "source_url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2008-09/sup-e/fraser-health-authority-fs-2008-09.pdf",
+      "source_locator": "Printed p.14 / PDF page15 (one-based), note2 Acquisition of Abbotsford Regional Hospital and Cancer Centre, Inc.; page visually verified.",
+      "evidence_grade": "B",
+      "disposition": "Add exact share-transfer event and typed ownership observations.",
+      "limits": "The executed Share Transfer Agreement was not recovered. The 2008 source names PHSA as the 15% holder; later BC Cancer branch statements must not silently be projected back to 2008. This is not the hospital opening or company incorporation date.",
+      "web_reference": "turn294730609view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-B9-09",
+      "backlog_ids": [
+        "B9"
+      ],
+      "entity": "Abbotsford Regional Hospital and Cancer Centre Inc.",
+      "entity_kind": "company / shareholding transfer",
+      "claim": "PHSA received 18 common shares (15%) of Abbotsford Regional Hospital and Cancer Centre Inc. under the share transfer agreement, at one dollar per share.",
+      "date": "2008-05-06",
+      "date_precision": "day",
+      "date_meaning": "shares acquired/transferred",
+      "source_title": "Fraser Health Authority consolidated financial statements, year ended 31 March 2009",
+      "source_url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2008-09/sup-e/fraser-health-authority-fs-2008-09.pdf",
+      "source_locator": "Printed p.14 / PDF page15 (one-based), note2 Acquisition of Abbotsford Regional Hospital and Cancer Centre, Inc.; page visually verified.",
+      "evidence_grade": "B",
+      "disposition": "Add exact share-transfer event and typed ownership observations.",
+      "limits": "The executed Share Transfer Agreement was not recovered. The 2008 source names PHSA as the 15% holder; later BC Cancer branch statements must not silently be projected back to 2008. This is not the hospital opening or company incorporation date.",
+      "web_reference": "turn294730609view0",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-C4-01",
+      "backlog_ids": [
+        "C4"
+      ],
+      "entity": "Medical Services Commission / Medical Services Act",
+      "entity_kind": "statutory commission / commencement",
+      "claim": "OIC 964/1967 orders a proclamation bringing the Medical Services Act provisions other than section 9 into force on 24 March 1967.",
+      "date": "1967-03-24",
+      "date_precision": "day",
+      "date_meaning": "statutory commencement specified by proclamation order",
+      "source_title": "Order in Council 964/1967",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0964_1967",
+      "source_locator": "PDF page 1, final operative paragraph; approved 23 March 1967",
+      "evidence_grade": "A",
+      "disposition": "Add original commencement-order source to the already dated Commission.",
+      "limits": "The order approval was 23 March. Sections 1 and 13 were already effective on Royal Assent under the Act; the separately issued proclamation itself was not recovered.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-C4-02",
+      "backlog_ids": [
+        "C4"
+      ],
+      "entity": "Medical Services Commission",
+      "entity_kind": "statutory commission / board appointments",
+      "claim": "OIC 965/1967 appoints Geoffrey Alexander Stewart as member and chair, and Peter John Banks and Gerald Stuart Bryson as members, effective 24 March 1967.",
+      "date": "1967-03-24",
+      "date_precision": "day",
+      "date_meaning": "appointment order comes into operation",
+      "source_title": "Order in Council 965/1967",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0965_1967",
+      "source_locator": "PDF page 1, appointments and final operative paragraph",
+      "evidence_grade": "A",
+      "disposition": "Add founding board appointment event supporting the established 24 March constitution date.",
+      "limits": "The order was approved 23 March; the express operative date is 24 March.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-C4-03",
+      "backlog_ids": [
+        "C4"
+      ],
+      "entity": "Medical Services Act section 9",
+      "entity_kind": "statutory commencement",
+      "claim": "OIC 966/1967 orders proclamation bringing section 9 of the Medical Services Act into force on 25 March 1967.",
+      "date": "1967-03-25",
+      "date_precision": "day",
+      "date_meaning": "section 9 commencement specified by proclamation order",
+      "source_title": "Order in Council 966/1967",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0966_1967",
+      "source_locator": "PDF page 1, final operative paragraph",
+      "evidence_grade": "A",
+      "disposition": "Record the separate section commencement; keep it apart from Commission constitution.",
+      "limits": "Approved 23 March. The separately issued proclamation was not recovered.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-C4-04",
+      "backlog_ids": [
+        "C4",
+        "E1"
+      ],
+      "entity": "Medical Services Act",
+      "entity_kind": "statutory responsibility assignment",
+      "claim": "OIC 4085/1972 designates the Minister of Health Services and Hospital Insurance under the Medical Services Act and substitutes that minister for references to the Provincial Secretary in that capacity.",
+      "date": "1972-11-21",
+      "date_precision": "day",
+      "date_meaning": "order approved; minister designation",
+      "source_title": "Order in Council 4085/1972",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4085_1972",
+      "source_locator": "PDF page 1, approval heading and operative paragraphs",
+      "evidence_grade": "A",
+      "disposition": "Add the 1972 assignment event; retain the missing 1967 designation instrument as open.",
+      "limits": "This establishes Provincial Secretary responsibility before this change but does not date its beginning. OIC 4080/1974 later describes this order as approved 25 November; the original 4085 approval heading reads 21 November.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-C4-05",
+      "backlog_ids": [
+        "C4",
+        "E1"
+      ],
+      "entity": "Medical Services Act",
+      "entity_kind": "statutory responsibility assignment",
+      "claim": "OIC 4080/1974 rescinds OIC 4085/1972 and charges the Minister of Health with administration of the Medical Services Act, explicitly citing SBC 1967 c.24.",
+      "date": "1974-12-23",
+      "date_precision": "day",
+      "date_meaning": "order approved; Act administration assigned",
+      "source_title": "Order in Council 4080/1974",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4080_1974",
+      "source_locator": "PDF page 1, approval stamp and operative paragraph",
+      "evidence_grade": "A",
+      "disposition": "Add the 1974 assignment event; retain any unknown later end.",
+      "limits": "19 December is the Executive Council meeting, not approval. The cited date for the rescinded 1972 order conflicts with that original order's heading.",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "id": "H-C4-06",
+      "backlog_ids": [
+        "C4"
+      ],
+      "entity": "Medical Services Commission",
+      "entity_kind": "statutory commission / statutory continuation",
+      "claim": "The 1991 consolidation continues the Medical Services Commission and traces its constituting provision to 1967 c.24 s.3, with later amendments in 1977 and 1983.",
+      "date": "1991-11-08",
+      "date_precision": "day",
+      "date_meaning": "consolidation observation date",
+      "source_title": "Medical Service Act, RSBC 1979 c.255, consolidation to 8 November 1991",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/91consol15/91consol15/79255",
+      "source_locator": "Section 2 and its historical note",
+      "evidence_grade": "A",
+      "disposition": "Use as continuity evidence; do not introduce a new 1968 commission solely from later financial-statement boilerplate.",
+      "limits": "A consolidation historical note does not by itself prove the absence of every 1968 statutory instrument. It strongly supports continuity from the 1967 provision and provides a check against the contradictory July 1968 founding language in some accounts.",
+      "web_reference": "turn294730609view2",
+      "retrieved_on": "2026-11-29"
+    }
+  ],
+  "additional_unresolved_health_questions": [
+    "A1: No seven-board legal ending or legal succession instrument recovered. All seven ended values remain null. Coast Garibaldi and Peace River-Liard received no later attestation in this pass.",
+    "A2: No minister specification, executed council amalgamation resolution or completion letter recovered. Do not convert conditional orders to execution dates.",
+    "A4: March 1997 retained; conflicting handwritten day unresolved.",
+    "B3: Certified parties to S0037131 and executed amalgamation date remain registry tasks.",
+    "B6: Original proclamation document and the 1999 executed transfer agreement remain unrecovered; 2002/03 funding source was already supplied and was not duplicated.",
+    "B7: Default commencement chain not exhaustively checked; 2010 PHSA commitment not recovered in this pass.",
+    "B9: Cardiac Services BC exact establishment remains open. Perinatal Services BC must be separated from its earlier program identities. Executed Abbotsford share agreement remains open despite audited confirmation of date and shares.",
+    "C4: 1967 minister-designation order and separately issued proclamation still open. No new 1968 constitution should be asserted from the contradictory later boilerplate alone.",
+    "Other A–C items were not exhausted; no conclusion of nonexistence follows from these searches."
+  ]
+}

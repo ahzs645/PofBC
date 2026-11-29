@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Disclosure } from '../site/Disclosure.jsx'
 
 export function useSvgUrl(svg) {
   const [url, setUrl] = useState(null)
@@ -57,7 +58,7 @@ export function IdentificationStage({ frontSvg, widthMm, heightMm, laminate, vie
     <div className="identification-3d" data-phase={phase}>
       <div className="identification-3d__canvas" ref={container} aria-label={`${title}, laminated card in three dimensions`} />
       {phase === 'loading' && <p className="identification-3d__status" role="status">Preparing the laminated card…</p>}
-      {phase === 'failed' && <div className="identification-3d__fallback"><img src={fallback || undefined} alt={title} /><p role="status">3D is unavailable here. The flat artwork remains available.</p><details><summary>Details</summary>{error}</details></div>}
+      {phase === 'failed' && <div className="identification-3d__fallback"><img src={fallback || undefined} alt={title} /><p role="status">3D is unavailable here. The flat artwork remains available.</p><Disclosure summary="Details">{error}</Disclosure></div>}
       <div className="identification-3d__toolbar">
         <span>Drag to turn · scroll to zoom</span>
         <button type="button" disabled={phase !== 'ready'} onClick={() => controller.current?.reset()}>Reset view</button>

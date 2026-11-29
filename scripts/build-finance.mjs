@@ -25,10 +25,10 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { HISTORICAL_BODIES, SUB_AGENCIES, LOCAL_BODIES } from '../src/government/historyData.js'
-import { CURRENT_BODIES } from '../src/government/currentData.js'
-import { RELATED_BODIES } from '../src/government/relatedBodies.js'
 import { MINISTRY_EPISODES } from '../src/government/episodes.js'
+import { atlas, fyEnd, isSiteBody, ministryJoiner, nameKey, parseCsv, related, standsOn } from './lib/finance-ids.mjs'
+
+export { isSiteBody, nameKey, parseCsv }
 
 const CHECK = process.argv.includes('--check')
 const RESEARCH = resolve('research/finance/public-accounts-23-1')
@@ -38,56 +38,9 @@ export const FINANCE_CHECKED = '2026-11-27'
 
 // ── Reading ──────────────────────────────────────────────────────────────────────────────────────
 
-/** RFC 4180 CSV, as Python's csv module writes it. */
-export const parseCsv = (text) => {
-  const rows = []
-  let row = []
-  let field = ''
-  let quoted = false
-  for (let i = 0; i < text.length; i += 1) {
-    const c = text[i]
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i += 1 } else if (c === '"') quoted = false
-      else field += c
-    } else if (c === '"') quoted = true
-    else if (c === ',') { row.push(field); field = '' } else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i += 1
-      row.push(field); rows.push(row); row = []; field = ''
-    } else field += c
-  }
-  if (field || row.length) { row.push(field); rows.push(row) }
-  const [head, ...body] = rows.filter((each) => each.length > 1 || each[0])
-  return body.map((each) => Object.fromEntries(head.map((key, at) => [key, each[at] ?? ''])))
-}
+// parseCsv, nameKey, the site's bodies (atlas, related, isSiteBody, standsOn) and the ministry join are
+// in scripts/lib/finance-ids.mjs, which scripts/build-money.mjs shares.
 const csv = (name) => parseCsv(readFileSync(join(RESEARCH, name), 'utf8'))
-
-/** A name reduced to its words, so "B.C. Games Society" and "BC Games Society" meet. */
-export const nameKey = (name) => String(name).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-  .replace(/\(pdf[^)]*\)/g, ' ').replace(/[’'.]/g, '').replace(/&/g, ' and ').replace(/[–—-]/g, ' ')
-  .replace(/\bbritish columbia\b/g, 'bc').replace(/\bb c\b/g, 'bc').replace(/^the /, '')
-  .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
-  .replace(/ (ltd|inc|limited|corp|corporation|society)$/g, '').trim()
-
-const fyEnd = (year) => `${Number(year.slice(0, 4)) + 1}-03-31`
-
-// ── The site's bodies ────────────────────────────────────────────────────────────────────────────
-
-const atlas = new Map()
-for (const body of [...HISTORICAL_BODIES, ...SUB_AGENCIES, ...LOCAL_BODIES]) if (body.name && !atlas.has(body.id)) atlas.set(body.id, body)
-for (const body of CURRENT_BODIES) if (!atlas.has(body.id)) atlas.set(body.id, body)
-const related = new Map(RELATED_BODIES.map((body) => [body.id, body]))
-export const isSiteBody = (id) => atlas.has(id) || related.has(id)
-const nameOf = (id) => atlas.get(id)?.name ?? related.get(id)?.name ?? id
-
-/** Whether a body stood on a day, from its atlas record; a related body, or one with no dates, does. */
-const standsOn = (id, day) => {
-  const body = atlas.get(id)
-  if (!body) return true
-  const start = body.established ? String(body.established) : null
-  const end = body.ended ? String(body.ended) : null
-  const pad = (date) => (date.length === 4 ? `${date}-01-01` : date.length === 7 ? `${date}-01` : date)
-  return (!start || pad(start) <= day) && (!end || pad(end) > day)
-}
 
 // ── Organizations to site ids ────────────────────────────────────────────────────────────────────
 
@@ -276,29 +229,9 @@ if (existsSync(join(FINANCE, 'transfers', 'totals.csv'))) {
 // its atlas episode by its name, the one standing at the fiscal year's end (or its start); ids.csv
 // names the offices and settles the rest.
 
-const STOP = new Set(['of', 'and', 'the', 'for', 'minister', 'ministry', 'department', 'dept', 'provincial', 'responsible'])
-const ministryKey = (name) => String(name).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’ʼ']/g, '')
-  .replace(/&/g, ' and ').replace(/[–—-]/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((word) => word && !STOP.has(word)).join(' ')
-const episodesByKey = new Map()
-for (const episode of MINISTRY_EPISODES) {
-  const key = ministryKey(episode.name)
-  if (!episodesByKey.has(key)) episodesByKey.set(key, [])
-  episodesByKey.get(key).push(episode)
-}
-const episodeIds = new Set(MINISTRY_EPISODES.map((episode) => episode.id))
-const OFFICE_IDS = new Set([...atlas.keys(), 'legislative-assembly'])
 const estimateIds = existsSync(join(FINANCE, 'estimates', 'ids.csv')) ? financeCsv('estimates/ids.csv') : []
-for (const row of estimateIds) if (!episodeIds.has(row.body_id) && !OFFICE_IDS.has(row.body_id)) throw new Error(`estimates/ids.csv: ${row.body_id} is not a ministry episode or an atlas body`)
-const spends = (episode, year) => episode.from <= year && (episode.to === null || episode.to >= year)
 /** The atlas id that accessed a vote, by the name printed in a year's schedule, or null. */
-export const ministryFor = (printed, year) => {
-  const named = estimateIds.find((row) => row.as_printed === printed && (!row.fiscal_year || row.fiscal_year === year))
-  if (named) return named.body_id
-  const end = Number(year.slice(0, 4)) + 1
-  const candidates = episodesByKey.get(ministryKey(printed)) ?? []
-  for (const pick of [candidates.filter((episode) => spends(episode, end)), candidates.filter((episode) => spends(episode, end - 1)), candidates]) if (pick.length === 1) return pick[0].id
-  return null
-}
+export const { ministryFor } = ministryJoiner(estimateIds, 'estimates/ids.csv')
 const estimates = new Map()
 const unplaced = new Map()
 const voteFile = join(FINANCE, 'estimates', 'votes.csv')

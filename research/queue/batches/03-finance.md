@@ -54,22 +54,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 3. Crown Agencies Secretariat (CAS)
-
-- **id** `crown-agencies-secretariat` · office · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat
-- **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat
-- **What it does:** Central agency in the Ministry of Finance that provides governance support and oversight for public sector organizations.
-- **Held:** no start date; first seen 2002; names on file: Crown Agencies Secretariat (seen 2025); parents on file: Ministry of Finance (seen 2006), Office of the Premier (seen 2002)
-- **Events on file:** 2002 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "Crown Agencies Secretariat", "CAS"
-- **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
-
-### 4. Gender Equity Office
+### 3. Gender Equity Office
 
 - **id** `gender-equity-office` · office · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/about-the-bc-government/gender-equity
@@ -84,7 +69,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 5. Government Chief Risk Office
+### 4. Government Chief Risk Office
 
 - **id** `government-chief-risk-office` · office · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance.
@@ -99,7 +84,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 6. Internal Audit & Advisory Services
+### 5. Internal Audit & Advisory Services
 
 - **id** `internal-audit-and-advisory-services` · office · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance.
@@ -114,7 +99,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 7. Office of the Comptroller General (OCG)
+### 6. Office of the Comptroller General (OCG)
 
 - **id** `office-of-the-comptroller-general` · office · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/office-of-the-comptroller-general
@@ -129,7 +114,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 8. Property Assessment Review Panels (PARP)
+### 7. Property Assessment Review Panels (PARP)
 
 - **id** `property-assessment-review-panels` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/housing-tenancy/owning-a-home/property-assessment-review-panels2
@@ -144,7 +129,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 9. Provincial Treasury
+### 8. Provincial Treasury
 
 - **id** `provincial-treasury` · division · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/provincial-treasury
@@ -159,7 +144,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 10. Public Sector Employers' Council Secretariat (PSEC Secretariat)
+### 9. Public Sector Employers' Council Secretariat (PSEC Secretariat)
 
 - **id** `public-sector-employers-council-secretariat` · office · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/public-sector-employers-council-secretariat
@@ -174,7 +159,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 11. Revenue Division
+### 10. Revenue Division
 
 - **id** `revenue-division` · division · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance. Official site: https://billing-and-payment.revenueservicesbc.gov.bc.ca/
@@ -189,7 +174,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 12. Treasury Board Staff (TBS)
+### 11. Treasury Board Staff (TBS)
 
 - **id** `treasury-board-staff` · division · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Finance.
@@ -202,6 +187,19 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - C. Names and parents: extend what is on file; fill the years between observations.
+
+### 12. Crown Agencies Secretariat (CAS)
+
+- **id** `crown-agencies-secretariat` · office · **P3 — dated; history over time**
+- **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat
+- **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat
+- **What it does:** Central agency in the Ministry of Finance that provides governance support and oversight for public sector organizations.
+- **Held:** began 1992 (Established as the Crown Corporations Secretariat, to advise the ministers responsible for each Crown corporation and the Cabinet Committee on Crown Corporations); first seen 2002; names on file: Crown Corporations Secretariat (1992–2001-12), Crown Agencies Secretariat (seen 2001-12), Crown Agencies Secretariat (seen 2025); parents on file: Ministry of Finance and Corporate Relations (seen 1993), Ministry of Finance (seen 2006), Office of the Premier (seen 2002)
+- **Events on file:** 1992 established; 2002 mandate change; 2002 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Crown Agencies Secretariat", "CAS", "Crown Corporations Secretariat"
+- **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
 ## Hand back
@@ -240,31 +238,6 @@ Return **one JSON object for the batch, with one record per body**, in the shape
     {
       "id": "crown-agencies-and-board-resourcing-office",
       "name": "Crown Agencies and Board Resourcing Office",
-      "kind": "office",
-      "parent_today": "ministry-of-finance-2001",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 03",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
-      "id": "crown-agencies-secretariat",
-      "name": "Crown Agencies Secretariat",
       "kind": "office",
       "parent_today": "ministry-of-finance-2001",
       "established": null,
@@ -491,6 +464,31 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       "id": "treasury-board-staff",
       "name": "Treasury Board Staff",
       "kind": "division",
+      "parent_today": "ministry-of-finance-2001",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 03",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "crown-agencies-secretariat",
+      "name": "Crown Agencies Secretariat",
+      "kind": "office",
       "parent_today": "ministry-of-finance-2001",
       "established": null,
       "first_observed": null,

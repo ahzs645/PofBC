@@ -1,0 +1,77 @@
+{
+  "source_repository": "https://github.com/ahzs645/PofBC",
+  "source_commit": "bbc92b8e64bb67c206508a672323a0a666b869ea",
+  "source_path": "artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg",
+  "source_sha256": "ed34a542b35df45b174789c07f4b32ad17298ebf2af58e53660ec2d51e38e49a",
+  "source_description": "Independent manual reconstruction of engraving on 1960 Provincial Museum annual report, printed 1961; fine anatomy interpreted from small source.",
+  "changes": [
+    "ink #6b4939 to #000000",
+    "internal paper #fffdf7 to #ffffff",
+    "tightened viewport and translation only"
+  ],
+  "limits": [
+    "Different dated specimen from notices; exact 1920/1921 printing block not established.",
+    "Fine engraving, lion face, antlers and crown remain interpretive."
+  ],
+  "geometry": {
+    "paths": 375,
+    "ellipses": 17,
+    "live_text": 0,
+    "images": 0
+  },
+  "placements": {
+    "1920": {
+      "source": "B2-11_rule-of-road_1920.jpg",
+      "box": [
+        569,
+        16,
+        351,
+        257
+      ],
+      "crop": [
+        550,
+        0,
+        940,
+        292
+      ],
+      "svg_transform": "translate(569 16) scale(1.69770254 1.46789200)",
+      "note": "Nonuniform fit to observed scanned footprint; ratio is 15.7% wider than natural held-vector proportion. Use as reconstruction, not proof of scan aspect."
+    },
+    "1921": {
+      "source": "B2-11_rule-of-road-1921.png",
+      "box": [
+        411,
+        17,
+        230,
+        172
+      ],
+      "crop": [
+        395,
+        0,
+        657,
+        200
+      ],
+      "svg_transform": "translate(411 17) scale(1.11245466 0.98240243)",
+      "note": "Nonuniform fit to observed scanned footprint; ratio is 13.2% wider than natural held-vector proportion. Use as reconstruction, not proof of scan aspect."
+    }
+  },
+  "comparison_metrics": {
+    "1920": {
+      "strict_pixel_iou": 0.24123750474503353,
+      "ink_tolerance_pixels": 2,
+      "tolerant_precision": 0.8693637621023513,
+      "tolerant_recall": 0.7333925256275728,
+      "tolerant_f1": 0.7956105242680157,
+      "note": "Diagnostic only. Source texture/blur/ruling and different engraved anatomy prevent pixel equivalence; do not treat as historic authenticity."
+    },
+    "1921": {
+      "strict_pixel_iou": 0.1569360112097151,
+      "ink_tolerance_pixels": 1,
+      "tolerant_precision": 0.45450145208131654,
+      "tolerant_recall": 0.4742613111726685,
+      "tolerant_f1": 0.46417118153782116,
+      "note": "Diagnostic only. Source texture/blur/ruling and different engraved anatomy prevent pixel equivalence; do not treat as historic authenticity."
+    }
+  },
+  "selected_sha256": "f2fd605dd82c5e8c6968fb6110cd80c34fa642eb3e921860e1a69d90dab7cf41"
+}

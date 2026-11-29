@@ -23,8 +23,13 @@ Writes:
   aliases.csv            every payee spelling matched to a body, with the rule, the years seen, the
                          number of rows, and the spellings as printed; decisions that keep a payee
                          out are listed with a blank body
-  transfers/fye<YYYY>.csv  the matched rows of each year, as printed: payee, ministry, amount
+  transfers/fye<YYYY>.csv  the matched rows of each year, as printed: payee, ministry, amount, and
+                         source_row, the row of the catalogue CSV it was read from (as a spreadsheet
+                         numbers it, so title lines above the header count)
   transfers/totals.csv   each file's row count and total, and how much of it is matched
+  transfers/payer-totals.csv  the same per paying ministry as printed, from the whole file, so the
+                         part of a ministry's payments that is not matched to a site body can be shown
+                         without writing any unmatched payee
 """
 
 import csv
@@ -81,11 +86,12 @@ def main():
 
     aliases = {}
     totals = []
+    payer_totals = []
     os.makedirs(os.path.join(out_dir, 'transfers'), exist_ok=True)
     for fye in sorted(t.FILES):
         rows = t.rows_of(cache, fye)
         matched = []
-        for payee, ministry, amount in rows:
+        for payee, ministry, amount, source_row in rows:
             key = t.payee_key(payee)
             body, rule, note = match(key)
             if rule in ('decision', 'ambiguous') or body:
@@ -94,11 +100,21 @@ def main():
                 entry['rows'] += 1
                 entry['spellings'].add(payee)
             if body:
-                matched.append({'fye': fye, 'payee_as_printed': payee, 'ministry_as_printed': ministry, 'amount': amount, 'body_id': body, 'match_rule': rule})
+                matched.append({'fye': fye, 'payee_as_printed': payee, 'ministry_as_printed': ministry, 'amount': amount, 'body_id': body, 'match_rule': rule, 'source_row': source_row})
         with open(os.path.join(out_dir, 'transfers', f'fye{fye}.csv'), 'w', newline='') as f:
-            w = csv.DictWriter(f, ['fye', 'payee_as_printed', 'ministry_as_printed', 'amount', 'body_id', 'match_rule'], lineterminator='\n')
+            w = csv.DictWriter(f, ['fye', 'payee_as_printed', 'ministry_as_printed', 'amount', 'body_id', 'match_rule', 'source_row'], lineterminator='\n')
             w.writeheader()
-            w.writerows(sorted(matched, key=lambda r: (r['body_id'], r['payee_as_printed'], r['ministry_as_printed'], -r['amount'])))
+            w.writerows(sorted(matched, key=lambda r: (r['body_id'], r['payee_as_printed'], r['ministry_as_printed'], -r['amount'], r['source_row'])))
+        # Per paying ministry, as printed: every row of the file, and the rows matched above.
+        by_payer = {}
+        for payee, ministry, amount, source_row in rows:
+            entry = by_payer.setdefault(ministry, {'fye': fye, 'ministry_as_printed': ministry, 'rows': 0, 'total': 0, 'matched_rows': 0, 'matched_total': 0})
+            entry['rows'] += 1
+            entry['total'] += amount
+        for row in matched:
+            by_payer[row['ministry_as_printed']]['matched_rows'] += 1
+            by_payer[row['ministry_as_printed']]['matched_total'] += row['amount']
+        payer_totals.extend(sorted(by_payer.values(), key=lambda e: e['ministry_as_printed']))
         totals.append({'fye': fye, 'rows': len(rows), 'total': sum(r[2] for r in rows), 'matched_rows': len(matched),
                        'matched_total': sum(r['amount'] for r in matched), 'bodies': len({r['body_id'] for r in matched}), 'source_url': t.url_of(fye)})
         print(f'FYE {fye}: {len(rows)} rows, ${totals[-1]["total"]:,}; matched {len(matched)} rows, ${totals[-1]["matched_total"]:,}, {totals[-1]["bodies"]} bodies', file=sys.stderr)
@@ -107,6 +123,10 @@ def main():
         w = csv.DictWriter(f, list(totals[0].keys()), lineterminator='\n')
         w.writeheader()
         w.writerows(totals)
+    with open(os.path.join(out_dir, 'transfers', 'payer-totals.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, ['fye', 'ministry_as_printed', 'rows', 'total', 'matched_rows', 'matched_total'], lineterminator='\n')
+        w.writeheader()
+        w.writerows(payer_totals)
     for key in decisions:
         if key not in aliases:
             print(f'alias-decisions.csv: {key} is in no file', file=sys.stderr)

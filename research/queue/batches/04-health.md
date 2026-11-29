@@ -191,7 +191,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/hlth.pdf
 - **What it does:** Manages the Medical Services Plan under the Medicare Protection Act, ensuring reasonable access to medical care and managing payment for medical services.
 - **Held:** began 1967-03-24 (the day fixed for the Medical Services Act, 1967 (s. 3 constitutes the Commission) to come into force; the first members took office the same day (OIC 965/1967))
-- **Events on file:** 1967-03-23 enabling statute assented; 1967-03-24 established; 1967-03-24 initial members appointed; 1967-03-25 provision in force authorized; 1967-03-25 staff establishment set; 1968-05-15 staff establishment increased; 1968-06-06 public announcement observed; 1968-07-01 retrospective origin claim
+- **Events on file:** 1967-03-23 enabling statute assented; 1967-03-24 executive appointment; 1967-03-24 established; 1967-03-24 initial members appointed; 1967-03-25 statute in force; 1967-03-25 provision in force authorized; 1967-03-25 staff establishment set; 1968-05-15 staff establishment increased; 1968-06-06 public announcement observed; 1968-07-01 retrospective origin claim; 1972-11-21 statute administration assigned; 1974-12-23 statute administration assigned
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Medical Services Commission", "MSC"
 - **Questions:**

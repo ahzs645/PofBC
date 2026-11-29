@@ -186,6 +186,12 @@ export const COMMISSION_HISTORIES = [
     sources: [source('Horse Racing Act, RSBC 1996, c. 198, point in time', 'https://free.bcpublications.ca/civix/document/id/complete/statreg/96198_pit'), source('Horse Racing Improvement Fund, financial statements 2002-03', 'https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2002-03/sup-e/bc-racing-commission-fs-2002-03.pdf')]
   },
   {
+    id: 'sub-bc-gaming-commission', name: 'BC Gaming Commission', period: 'Seen 2001', graphYear: 2001,
+    history: 'One of the five agencies responsible for gaming in 2001, with the Gaming Policy Secretariat, the BC Racing Commission, the Gaming Audit and Investigation Office and BCLC. Its start is not traced.',
+    outcome: 'The government announced in 2001 that the five would be consolidated into two, BCLC and the Gaming Policy and Enforcement Branch; the Gaming Control Act of 2002 brought gaming under one statute.',
+    sources: [source('Legislative Library of BC, Timelines of Major B.C. Crown Corporations (2008), p. 13, entries 2001 and 2002', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848')]
+  },
+  {
     id: 'forensic-psychiatric-services-commission', name: 'Forensic Psychiatric Services Commission', period: 'Since 1998', graphYear: 2003,
     history: 'Established as a Crown corporation by order in council in November 1998; it took over the ministry’s forensic psychiatric services on April 1, 1999, and runs the Forensic Psychiatric Hospital and community clinics.',
     outcome: 'A member of the Provincial Health Services Authority from 2001, still reporting separately as a Crown corporation in 2004.',

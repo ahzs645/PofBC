@@ -15,6 +15,7 @@ export const ENTITY_ROWS = [
   { id: 'ministries', label: 'Ministries', kinds: ['ministry', 'central-agency'], swatch: 'square' },
   { id: 'heads', label: 'Ministers & heads', kinds: ['heads'], swatch: 'head' },
   { id: 'officers', label: 'Officers of the Legislature', kinds: ['officer'], swatch: 'diamond' },
+  { id: 'committees', label: 'Committees of the Legislature', kinds: ['committee'], swatch: 'kite' },
   { id: 'crowns', label: 'Crown corporations', kinds: ['crown-corporation'], swatch: 'double' },
   { id: 'agencies', label: 'Agencies & boards', kinds: ['agency'], swatch: 'octagon' },
   { id: 'health', label: 'Health authorities', kinds: ['health-authority'], swatch: 'hexagon' },
@@ -39,7 +40,8 @@ export const RELATION_ROWS = [
   { id: 'contract', between: true, label: 'Contract or service', swatch: 'contract' },
   { id: 'operates', between: true, label: 'Operates assets of', swatch: 'operates' },
   { id: 'board', between: true, label: 'Board appointed by', swatch: 'board' },
-  { id: 'funds', between: true, label: 'Funded by', swatch: 'funds' }
+  { id: 'funds', between: true, label: 'Funded by', swatch: 'funds' },
+  { id: 'member', between: true, label: 'Member of', swatch: 'member' }
 ]
 
 /** The model's legend inks, per theme. */
@@ -61,6 +63,12 @@ const EntitySwatch = ({ shape, ink, fill, dashed = false }) => {
       </>
     ),
     diamond: <rect x="4" y="4" width="8" height="8" rx="2" transform="rotate(45 8 8)" {...stroke} />,
+    kite: (
+      <>
+        <rect x="4" y="4" width="8" height="8" rx="2" transform="rotate(45 8 8)" {...stroke} />
+        <line x1="4.6" y1="8" x2="11.4" y2="8" stroke={ink} strokeWidth="1" />
+      </>
+    ),
     hexagon: <polygon points="8.00,2.00 13.20,5.00 13.20,11.00 8.00,14.00 2.80,11.00 2.80,5.00" {...stroke} />,
     pentagon: <polygon points="8.00,2.50 13.71,6.65 11.53,13.35 4.47,13.35 2.29,6.65" {...stroke} />,
     triangle: <polygon points="8.00,2.20 14.00,13.20 2.00,13.20" {...stroke} />,
@@ -106,7 +114,8 @@ const RelationSwatch = ({ shape, ink, fill }) => {
     contract: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M10,5 L13,2.4 L16,5 L13,7.6 Z" fill={fill} stroke={ink} strokeWidth="1.1" /></>,
     operates: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="3 2" /><path d="M9.5,2.2 L12.3,5 L9.5,7.8 M13.5,2.2 L16.3,5 L13.5,7.8" fill="none" stroke={ink} strokeWidth="1.1" /></>,
     board: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M10.5,1.8 L16,5 L10.5,8.2 Z" fill={ink} /></>,
-    funds: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M9,1.8 L12.2,5 L9,8.2 Z M13,1.8 L16.2,5 L13,8.2 Z" fill={ink} /></>
+    funds: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M9,1.8 L12.2,5 L9,8.2 Z M13,1.8 L16.2,5 L13,8.2 Z" fill={ink} /></>,
+    member: <><path d="M1,8.5 Q13,2.5 25,8.5" fill="none" stroke={ink} strokeWidth="1.2" strokeDasharray="1 2" /><path d="M10.5,1.8 L16,5 L10.5,8.2 Z" fill={fill} stroke={ink} strokeWidth="1.1" /></>
   }
   return <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">{shapes[shape]}</svg>
 }

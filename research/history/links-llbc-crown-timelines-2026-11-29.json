@@ -1,0 +1,174 @@
+{
+  "schema_version": "body-links/1",
+  "about": "Relationships the LLBC Crown corporation timelines (2008) record, with BCUC’s 2003 ICBC decision and the 2004/05 Public Accounts. See links-2026-11-28.json for the rules.",
+  "checked": "2026-11-29",
+  "sources_reviewed": [
+    "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+    "BC Utilities Commission, Decision on ICBC’s 2004 Revenue Requirements Application (12 November 2003), section 1.3",
+    "British Columbia Public Accounts 2004/05, note 33 (as held for atlas:bcrail-cn-lease-2004)"
+  ],
+  "links": [
+    {
+      "id": "bcuc-regulates-bc-hydro",
+      "type": "regulates",
+      "from": "bc-utilities-commission",
+      "to": "bc-hydro",
+      "start": "1980-09-11",
+      "startMeaning": "the day the Utilities Commission Act came into force, bringing BC Hydro under general utility regulation (atlas:power-steamship-bcuc-regulates-hydro-1980)",
+      "terms": "The Commission regulates BC Hydro’s rates and major projects as a public utility, subject to government directions and exemptions; before 1980 Cabinet approved Hydro’s rates. Its first major review of a Hydro project was the Site C hearings of 1981-83.",
+      "evidence": [
+        {
+          "kind": "report",
+          "title": "Province of British Columbia, Integrated Electricity Planning Review: Regulatory approach for BC Hydro",
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/electricity-alternative-energy/electricity/iepr/iepr_regulatory_approach_for_bc_hydro.pdf",
+          "locator": "Regulatory approach for BC Hydro",
+          "note": "From a research summary supplied on 2026-11-12, citing this source."
+        },
+        {
+          "kind": "report",
+          "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "locator": "p. 5 (PDF p. 6), entries 1981 and 1983",
+          "quote": "The BC Utilities Commission (BCUC) begins holding public hearings on Hydro’s proposed Site C project for the Peace River.",
+          "observedOn": "2008-05"
+        }
+      ]
+    },
+    {
+      "id": "bcuc-regulates-icbc-basic-insurance",
+      "type": "regulates",
+      "from": "bc-utilities-commission",
+      "to": "icbc",
+      "start": "2003-08-12",
+      "startMeaning": "the day the Insurance Corporation Amendment Act, 2003 was brought into force (in part) by OIC 0805/2003",
+      "terms": "The Commission sets ICBC’s rates for basic (universal compulsory) automobile insurance, applying the Utilities Commission Act as modified by the Insurance Corporation Act; ICBC is not a public utility, and the Commission does not set rates for optional insurance. Its first decision set the rates for 2004.",
+      "evidence": [
+        {
+          "kind": "report",
+          "title": "BC Utilities Commission, Decision on ICBC’s 2004 Revenue Requirements Application (12 November 2003)",
+          "url": "https://www.ordersdecisions.bcuc.com/bcuc/decisions/en/111674/1/document.do",
+          "locator": "Section 1.3, printed p. 3 (PDF p. 6)",
+          "quote": "The Insurance Corporation Amendment Act, 2003, S.B.C 2003, c. 35 (“Act”) passed Third Reading on May 29, 2003 and was brought into force by Order in Council No. 0805 on August 12, 2003.",
+          "observedOn": "2003-11-12"
+        },
+        {
+          "kind": "report",
+          "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "locator": "p. 10 (PDF p. 11), entry 2003",
+          "quote": "The Insurance Corporation Amendment Act stipulates that auto insurance premiums be set by the BC Utilities Commission.",
+          "observedOn": "2008-05"
+        }
+      ]
+    },
+    {
+      "id": "bcrc-leases-railway-to-cn",
+      "type": "leases_property_to",
+      "from": "bc-railway-company",
+      "to": {
+        "name": "Canadian National Railway Company (CN)"
+      },
+      "start": "2004-07-14",
+      "startMeaning": "the day the BC Rail/CN transaction closed (atlas:bcrail-cn-lease-2004)",
+      "terms": "CN bought the shares of BC Rail Ltd. and the BC Rail Partnership interests and assumed the Revitalization Agreement: a long-term lease of the railbed and track infrastructure, for an initial 60 years with renewal provisions. The Province, through the British Columbia Railway Company, keeps ownership of the rail bed and line; managing the lease became the company’s prime mandate.",
+      "evidence": [
+        {
+          "kind": "financial_statement",
+          "title": "British Columbia Public Accounts 2004/05",
+          "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2004-05/public-accounts-2004-05.pdf",
+          "locator": "Printed p. 66, note 33, Significant Events: British Columbia Railway Company (BCRC) Operations",
+          "observedOn": "2005-03-31"
+        },
+        {
+          "kind": "report",
+          "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "locator": "p. 4 (PDF p. 5), entry 2004; crediting BC Rail’s Annual Service Plan 2007-2009, p. i",
+          "quote": "CN takes over BC Rail under a long-term lease agreement with the provincial government, with the government maintaining ownership of the rail bed and rail line.",
+          "observedOn": "2008-05"
+        }
+      ]
+    },
+    {
+      "id": "bc-hydro-buys-service-from-accenture",
+      "type": "buys_service_from",
+      "from": "bc-hydro",
+      "to": {
+        "name": "Accenture"
+      },
+      "start": "2003-04-01",
+      "startMeaning": "the day Accenture Business Services of British Columbia took over the services (BC Hydro’s 2004/05 service plan); the agreement was announced on 28 February 2003",
+      "lastSeen": "2018",
+      "terms": "A ten-year, $1.45 billion agreement under which Accenture took over BC Hydro’s customer services, information technology, human resources, computer services, financial systems, building and office services and purchasing; about 1,600 employees transferred. The outsourced services and their employees came back to BC Hydro on 1 May 2018 (a BC Hydro-MoveUP letter of understanding), which does not show that every Accenture contract ended that day, so no end is drawn.",
+      "evidence": [
+        {
+          "kind": "report",
+          "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "locator": "p. 6 (PDF p. 7), entry 2003; crediting BC Hydro’s release of 28 Feb. 2003",
+          "quote": "Accenture signs a 10-year deal to take over Hydro’s customer services, information technology, human resources, computer services, financial systems, building and office services and purchasing functions.",
+          "observedOn": "2008-05"
+        },
+        {
+          "kind": "service_plan",
+          "title": "BC Hydro Service Plan 2004/05-2006/07",
+          "url": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
+          "locator": "Relationship Development, Accenture Business Services of B.C.",
+          "quote": "In early 2003 BC Hydro signed a 10-year, $1.45 billion agreement and on April 1, 2003, Accenture Business Services of British Columbia (ABSBC) assumed responsibility for a number of BC Hydro’s back-office functions",
+          "observedOn": "2004"
+        },
+        {
+          "kind": "agreement",
+          "title": "BC Hydro-MoveUP Letter of Understanding, December 2018",
+          "url": "https://moveuptogether.ca/wp-content/uploads/2019/01/Repatriation-BCH-MU-LOU-Dec-20-18.pdf",
+          "locator": "First page, background paragraph B",
+          "note": "Research package of 29 Nov 2026, record ROOT-023: repatriation of the services and employees on 1 May 2018.",
+          "observedOn": "2018-05-01"
+        }
+      ]
+    },
+    {
+      "id": "alcan-contracts-with-bc-hydro",
+      "type": "contracts_with",
+      "from": {
+        "name": "Alcan"
+      },
+      "to": "bc-hydro",
+      "start": "1995",
+      "startMeaning": "the year the contract’s deliveries began, as the paper gives it; it was signed in 1990",
+      "lastSeen": "1995",
+      "terms": "A 20-year contract, signed in 1990, for the sale of electricity beginning in 1995. Drawn for 1995 only: its parties’ later arrangements and its end are not traced here.",
+      "evidence": [
+        {
+          "kind": "report",
+          "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "locator": "p. 6 (PDF p. 7), entry 1990; crediting BCUC, Kemano Completion Project Review (1994), p. 16",
+          "quote": "Alcan signs a 20-year contract with BC Hydro for the sale of electricity, beginning in 1995.",
+          "observedOn": "2008-05"
+        }
+      ]
+    },
+    {
+      "id": "province-member-of-wclf",
+      "type": "member_of",
+      "from": "province",
+      "to": "western-canada-lottery-foundation",
+      "start": "1974",
+      "startMeaning": "the year British Columbia joined Alberta, Saskatchewan and Manitoba to create the Foundation",
+      "end": "1985-04-01",
+      "endMeaning": "British Columbia’s withdrawal, when BCLC began running the province’s lotteries",
+      "terms": "One of the four provinces whose Foundation held lotteries across the West until British Columbia left to run its own.",
+      "evidence": [
+        {
+          "kind": "report",
+          "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "locator": "p. 13 (PDF p. 14), entries 1974 and 1984; crediting the Sun, 21 March 1974, and the Times-Colonist, 13 Oct. 1984 (“B.C. severs lottery ties on April 1”)",
+          "quote": "British Columbia joins with Alberta, Saskatchewan and Manitoba to create the Western Canada Lottery Foundation, with a mandate to hold lotteries in the four provinces.",
+          "observedOn": "2008-05"
+        }
+      ]
+    }
+  ]
+}

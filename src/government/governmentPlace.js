@@ -11,7 +11,10 @@ export const readGovernmentPlace = (search = '') => {
   const year = Number(params.get('year'))
   const compare = Number(params.get('compare'))
   const mode = params.get('mode')
-  const related = mode === 'related' || Boolean(relatedBodyById(params.get('node')))
+  // The Money flows mode (MoneyFlowsView.jsx) reads its own place (moneyFlows.js readMoneyPlace);
+  // any organization it names, a related body among them, stays in that mode.
+  const money = mode === 'money'
+  const related = !money && (mode === 'related' || Boolean(relatedBodyById(params.get('node'))))
   const node = params.get('node') ? canonicalId(params.get('node')) : null
   const episode = episodeById(node)
   let selectedYear = validYear(year) ? year : PRESENT_YEAR
@@ -25,7 +28,7 @@ export const readGovernmentPlace = (search = '') => {
     year: related ? PRESENT_YEAR : selectedYear,
     // Preserve links made before an episode's name was corrected.
     node,
-    mode: related ? 'related' : ['graph', 'list', 'compare', 'budget'].includes(mode) ? mode : 'graph',
+    mode: related ? 'related' : ['graph', 'list', 'compare', 'budget', 'money'].includes(mode) ? mode : 'graph',
     compare: validYear(compare) ? compare : null,
     undated: params.get('undated') !== '0',
     local: params.get('local') === '1',

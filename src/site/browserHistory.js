@@ -9,3 +9,11 @@ export const writeHistory = (url, { replace = false, state } = {}) => {
   )
   return true
 }
+
+/**
+ * The government view's Budget and Money flows modes keep their own place beside the view's: the
+ * fiscal year, and the Money flows mode's perspective, direction, year compared, display options,
+ * open evidence, flow or table, and data date (moneyFlows.js moneyParams). Moving to another view leaves them behind
+ * with the rest of the view's place (App.jsx writeView).
+ */
+export const GOVERNMENT_MODE_PLACE_KEYS = ['fy', 'measure', 'dir', 'vs', 'per100', 'all', 'edge', 'show', 'data']

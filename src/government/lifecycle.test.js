@@ -26,7 +26,7 @@ test('an untraced end is said as such, and is not a proved end on an unknown day
   const board = HISTORICAL_BODIES.find((body) => body.id === BOARD)
   const life = lifespanOf(board)
   assert.equal(life.toKind, 'untraced')
-  assert.equal(life.lastSeen, '1995-12-06')
+  assert.equal(life.lastSeen, '1995-12-18') // M646/1995 (research package, 29 Nov 2026)
   assert.equal(lifeYears(life), '1994–?')
   const timeline = lifeOf(BOARD)
   assert.equal(timeline.toKind, 'untraced')

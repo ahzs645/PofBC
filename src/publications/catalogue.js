@@ -10,6 +10,11 @@
 // any binding, and a handbook any shape. Only a title, a source and a size are required; everything
 // else can be filled in as it is found. Each surface says what its artwork is (`evidence`), so a
 // generated spine is never passed off as a photographed one.
+//
+// Nothing is stored twice. A series is a file of its own, `series/<id>.json`, whose `defaults` every
+// member inherits (publisher, size, binding, the notes and sources they share); a book names only
+// what is its own. Artwork already kept elsewhere in the repository (a gallery package's
+// reconstructions) is named by its path from the repository root, `/artwork/…`, not copied.
 
 /** How a publication relates to the Province. A book can belong here without being published by it. */
 export const RELATIONSHIPS = {
@@ -57,6 +62,14 @@ export const RASTER = /\.(webp|png|jpe?g)$/i
 /** A raster surface's small copy, beside it in the book's folder (scripts/build_publication_thumbs.py). */
 export const thumbFileOf = (surface) => `${surface}.thumb.webp`
 
+/**
+ * Artwork kept elsewhere in the repository that a record may name instead of copying it into its
+ * folder: a path from the repository root, starting with "/". Only the folders here are served;
+ * assets.js globs the same ones, so a new folder is added in both places.
+ */
+export const SHARED_ARTWORK = /^\/artwork\/recreation-conservation\/handbook_templates\/[^/]+\.svg$/
+export const isShared = (file) => String(file ?? '').startsWith('/')
+
 const FIELDS = new Set([
   'title', 'subtitle', 'edition', 'kind', 'binding', 'when', 'year', 'dateNote', 'pageCount', 'series',
   'issuers', 'distribution', 'blurb', 'stock', 'pages', 'size', 'surfaces', 'wrap', 'notes', 'sources',
@@ -69,8 +82,43 @@ export const yearIn = (when) => {
   return match ? Number(match[1]) : null
 }
 
-/** A record as the views read it: the folder's id, with every list present even where empty. */
-export const normaliseRecord = (id, raw) => ({
+/** What a series file holds. Its `defaults` may set any book field but these. */
+const SERIES_FIELDS = new Set(['title', 'blurb', 'notes', 'sources', 'defaults'])
+const NOT_INHERITED = new Set(['title', 'subtitle', 'edition', 'series', 'unlisted', 'wrap'])
+/** Lists a book adds to rather than replaces: its own first, then the series'. */
+const ADDED = ['notes', 'sources', 'related']
+
+/**
+ * A book's record with its series' defaults filled in. The book's own fields win; its notes,
+ * sources and related links come first, then the series'. The series' title is the book's
+ * series title unless the book gives one.
+ */
+export const withSeries = (raw, seriesById = {}) => {
+  const series = raw.series?.id ? seriesById[raw.series.id] : null
+  if (!series) return raw
+  const base = series.defaults ?? {}
+  const merged = { ...base, ...raw, series: { title: series.title, ...raw.series } }
+  for (const key of ADDED) if (raw[key] || base[key]) merged[key] = [...(raw[key] ?? []), ...(base[key] ?? [])]
+  return merged
+}
+
+/** Problems with a series file, in words. */
+export const seriesProblems = (id, series) => {
+  const problems = []
+  for (const key of Object.keys(series)) if (!SERIES_FIELDS.has(key)) problems.push(`unknown field ${key}`)
+  if (!series.title) problems.push('no title')
+  for (const key of Object.keys(series.defaults ?? {})) {
+    if (!FIELDS.has(key)) problems.push(`defaults: unknown field ${key}`)
+    else if (NOT_INHERITED.has(key)) problems.push(`defaults: ${key} belongs to each book, not the series`)
+  }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) problems.push('the file name must be lowercase words joined by hyphens')
+  return problems
+}
+
+/** A record as the views read it: the folder's id, its series' defaults, and every list present even where empty. */
+export const normaliseRecord = (id, book, seriesById) => normaliseOwn(id, withSeries(book, seriesById))
+
+const normaliseOwn = (id, raw) => ({
   ...raw,
   id,
   issuers: raw.issuers ?? [],
@@ -224,6 +272,9 @@ export const recordProblems = (record) => {
     if (!EVIDENCE[surface.evidence]) problems.push(`${name}: unknown evidence ${surface.evidence}`)
     if (surface.orientation && !['upright', 'horizontal'].includes(surface.orientation)) problems.push(`${name}: orientation is upright or horizontal`)
     if (surface.crop && !['x', 'y', 'w', 'h'].every((key) => Number.isFinite(surface.crop[key]))) problems.push(`${name}: a crop needs x, y, w and h`)
+  }
+  for (const file of [...Object.values(record.surfaces ?? {}).map((surface) => surface.file), record.wrap?.file]) {
+    if (isShared(file) && !SHARED_ARTWORK.test(file)) problems.push(`${file} is outside the shared artwork folders (catalogue.js SHARED_ARTWORK)`)
   }
   for (const link of record.related ?? []) if (!link.label || !link.to?.view) problems.push('a related link needs a label and a view')
   return problems

@@ -140,7 +140,7 @@ export const nodeSize = (node) => {
   if (node.kind === 'ministry') return node.employees ? scaleSqrt(node.employees, [100, 5000], [10, 16]) : 12
   if (node.kind === 'court' && node.ring === 'inner') return 15
   if (node.kind === 'central-agency') return 9
-  if (node.kind === 'officer') return 9
+  if (node.kind === 'officer' || node.kind === 'committee') return 9
   if (node.ring === 'outer') return 8
   return 10
 }

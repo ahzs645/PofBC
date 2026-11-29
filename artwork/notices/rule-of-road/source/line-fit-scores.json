@@ -1,0 +1,350 @@
+{
+ "method": [
+  "Scan ink is a local-contrast threshold (darker than its 61 px neighbourhood by 40, or darker than 120);",
+  "the 1921 scan is first deskewed by clean_y = source_y + 0.021 * (x - 521). Each line is compared inside",
+  "its measured box with a 1 px tolerant F1 of foreground pixels, and an ink ratio (vector / scan).",
+  "The ink ratio is lifted by print gain in the scans, so a ratio near 0.8 for regular-weight type is normal."
+ ],
+ "1920": {
+  "ink_weighted_f1": 0.858,
+  "lines": {
+   "department": {
+    "font": "century-bold",
+    "f1": 0.878,
+    "ink_ratio": 1.07,
+    "before": {
+     "font": "bookman-light",
+     "f1": 0.832
+    }
+   },
+   "intro-1": {
+    "font": "century",
+    "f1": 0.805,
+    "ink_ratio": 0.89,
+    "before": {
+     "font": "century",
+     "f1": 0.815
+    }
+   },
+   "intro-2": {
+    "font": "century",
+    "f1": 0.79,
+    "ink_ratio": 0.87,
+    "before": {
+     "font": "century",
+     "f1": 0.808
+    }
+   },
+   "district-1": {
+    "font": "caslon-bold",
+    "f1": 0.917,
+    "ink_ratio": 0.9,
+    "before": {
+     "font": "bookman-demi",
+     "f1": 0.86
+    }
+   },
+   "left": {
+    "font": "caslon-bold",
+    "f1": 0.908,
+    "ink_ratio": 1.07,
+    "before": {
+     "font": "bookman-demi",
+     "f1": 0.887
+    }
+   },
+   "district-2": {
+    "font": "caslon-bold",
+    "f1": 0.913,
+    "ink_ratio": 0.9,
+    "before": {
+     "font": "bookman-demi",
+     "f1": 0.866
+    }
+   },
+   "right": {
+    "font": "caslon-bold",
+    "f1": 0.914,
+    "ink_ratio": 0.99,
+    "before": {
+     "font": "bookman-demi",
+     "f1": 0.794
+    }
+   },
+   "effective": {
+    "font": "caslon-bold",
+    "f1": 0.879,
+    "ink_ratio": 0.94,
+    "before": {
+     "font": "bookman-demi",
+     "f1": 0.899
+    }
+   },
+   "details-1": {
+    "font": "century",
+    "f1": 0.839,
+    "ink_ratio": 0.89,
+    "before": {
+     "font": "century",
+     "f1": 0.843
+    }
+   },
+   "details-2": {
+    "font": "century",
+    "f1": 0.757,
+    "ink_ratio": 0.93,
+    "before": {
+     "font": "century",
+     "f1": 0.764
+    }
+   },
+   "details-3": {
+    "font": "century",
+    "f1": 0.871,
+    "ink_ratio": 0.75,
+    "before": {
+     "font": "century",
+     "f1": 0.885
+    }
+   },
+   "order": {
+    "font": "century",
+    "f1": 0.922,
+    "ink_ratio": 0.87,
+    "before": {
+     "font": "century",
+     "f1": 0.918
+    }
+   },
+   "office": {
+    "font": "century",
+    "f1": 0.853,
+    "ink_ratio": 0.81,
+    "before": {
+     "font": "century",
+     "f1": 0.898
+    }
+   },
+   "address": {
+    "font": "century",
+    "f1": 0.861,
+    "ink_ratio": 0.85,
+    "before": {
+     "font": "century",
+     "f1": 0.878
+    }
+   },
+   "printed-date": {
+    "font": "century",
+    "f1": 0.856,
+    "ink_ratio": 0.96,
+    "before": {
+     "font": "century",
+     "f1": 0.866
+    }
+   },
+   "minister": {
+    "font": "century",
+    "f1": 0.876,
+    "ink_ratio": 0.92,
+    "before": {
+     "font": "century",
+     "f1": 0.877
+    }
+   },
+   "minister-title": {
+    "font": "century",
+    "f1": 0.82,
+    "ink_ratio": 0.9,
+    "before": {
+     "font": "century",
+     "f1": 0.835
+    }
+   },
+   "printer-code": {
+    "font": "century",
+    "f1": 0.876,
+    "ink_ratio": 0.93,
+    "before": {
+     "font": "century",
+     "f1": 0.874
+    }
+   }
+  },
+  "before": {
+   "ink_weighted_f1": 0.843,
+   "note": "First delivered build: each word stretched to its measured box."
+  }
+ },
+ "1921": {
+  "ink_weighted_f1": 0.876,
+  "lines": {
+   "department": {
+    "font": "bookman-demi",
+    "f1": 0.911,
+    "ink_ratio": 0.82,
+    "before": {
+     "font": "bookman-demi",
+     "f1": 0.914
+    }
+   },
+   "intro-1": {
+    "font": "old-standard-bold",
+    "f1": 0.886,
+    "ink_ratio": 0.68,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.89
+    }
+   },
+   "intro-2": {
+    "font": "old-standard-bold",
+    "f1": 0.803,
+    "ink_ratio": 0.72,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.815
+    }
+   },
+   "intro-3": {
+    "font": "old-standard-bold",
+    "f1": 0.868,
+    "ink_ratio": 0.71,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.872
+    }
+   },
+   "effective-1": {
+    "font": "franklin-black",
+    "f1": 0.906,
+    "ink_ratio": 1.01,
+    "before": {
+     "font": "archivo-black",
+     "f1": 0.878
+    }
+   },
+   "effective-2": {
+    "font": "franklin-black",
+    "f1": 0.849,
+    "ink_ratio": 0.92,
+    "before": {
+     "font": "archivo-black",
+     "f1": 0.877
+    }
+   },
+   "keep-right": {
+    "font": "franklin-black",
+    "f1": 0.965,
+    "ink_ratio": 1.01,
+    "before": {
+     "font": "archivo-black",
+     "f1": 0.949
+    }
+   },
+   "overtaking-1": {
+    "font": "old-standard-bold",
+    "f1": 0.869,
+    "ink_ratio": 0.71,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.874
+    }
+   },
+   "overtaking-2": {
+    "font": "old-standard-bold",
+    "f1": 0.848,
+    "ink_ratio": 0.71,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.803
+    }
+   },
+   "instruction-1": {
+    "font": "old-standard-bold",
+    "f1": 0.861,
+    "ink_ratio": 0.74,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.854
+    }
+   },
+   "instruction-2": {
+    "font": "old-standard-bold",
+    "f1": 0.874,
+    "ink_ratio": 0.66,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.874
+    }
+   },
+   "order": {
+    "font": "old-standard-bold",
+    "f1": 0.922,
+    "ink_ratio": 0.65,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.925
+    }
+   },
+   "office": {
+    "font": "besley-black",
+    "f1": 0.805,
+    "ink_ratio": 0.87,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.754
+    }
+   },
+   "address": {
+    "font": "besley-black",
+    "f1": 0.847,
+    "ink_ratio": 1.02,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.799
+    }
+   },
+   "printed-date": {
+    "font": "besley-black",
+    "f1": 0.797,
+    "ink_ratio": 1.14,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.629
+    }
+   },
+   "minister": {
+    "font": "old-standard-bold",
+    "f1": 0.826,
+    "ink_ratio": 0.88,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.839
+    }
+   },
+   "minister-title": {
+    "font": "old-standard-bold",
+    "f1": 0.793,
+    "ink_ratio": 0.83,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.809
+    }
+   },
+   "printer-code": {
+    "font": "century-bold",
+    "f1": 0.889,
+    "ink_ratio": 0.92,
+    "before": {
+     "font": "old-standard-bold",
+     "f1": 0.89
+    }
+   }
+  },
+  "before": {
+   "ink_weighted_f1": 0.869,
+   "note": "First delivered build: each word stretched to its measured box."
+  }
+ }
+}

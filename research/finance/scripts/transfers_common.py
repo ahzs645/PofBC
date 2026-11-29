@@ -75,17 +75,23 @@ def amount(text):
 
 
 def rows_of(cache, fye):
-    """Every payment row of a year's file: (payee as printed, ministry as printed, whole dollars)."""
+    """Every payment row of a year's file: (payee as printed, ministry as printed, whole dollars,
+    source row).
+
+    The source row is the record's row number as a spreadsheet opening the catalogue CSV shows it:
+    the first line of the file is row 1, so a file with title lines above its header has its header
+    on row 4 or 5. Every record in the 20 files is one line, so this is also the line number.
+    """
     rows = list(csv.reader(io.StringIO(text_of(fetch(cache, fye)))))
     start = next(i for i, row in enumerate(rows) if row and re.fullmatch(r'(name|reported supplier name)', row[0].strip(), re.I))
     out = []
-    for row in rows[start + 1:]:
+    for at, row in enumerate(rows[start + 1:], start + 2):
         if len(row) < 3 or not row[0].strip():
             continue
         value = amount(row[2])
         if value is None:
             continue
-        out.append((re.sub(r'\s+', ' ', row[0]).strip(), re.sub(r'\s+', ' ', row[1]).strip(), value))
+        out.append((re.sub(r'\s+', ' ', row[0]).strip(), re.sub(r'\s+', ' ', row[1]).strip(), value, at))
     return out
 
 

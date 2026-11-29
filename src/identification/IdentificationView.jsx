@@ -7,6 +7,7 @@ import { Slider } from '../site/ui/Slider.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { downloadBlob, renderPdf } from '../export/exportLogo.js'
 import './identification.css'
+import { Disclosure } from '../site/Disclosure.jsx'
 
 const MODES = [
   { value: 'flat', label: 'Flat artwork' }, { value: 'overlay', label: 'Compare' },
@@ -63,7 +64,7 @@ function ReferenceComparison({ card, artUrl }) {
       <Range label="Reconstruction opacity" value={opacity} onChange={setOpacity} min={0} max={1} step={0.01} />
       <label className="identification__check"><input type="checkbox" checked={difference} onChange={(event) => setDifference(event.target.checked)} /> Difference view</label>
     </div>
-    <details className="identification__details"><summary>Adjust comparison registration</summary>
+    <Disclosure className="identification__details" summary="Adjust comparison registration">
       <p>The source is aligned to its paper insert. These adjustments affect only the comparison.</p>
       <div className="identification-compare__registration">
         {[
@@ -72,7 +73,7 @@ function ReferenceComparison({ card, artUrl }) {
         ].map(([key, label, min, max, step, unit]) => <Range key={key} label={label} value={adjust[key]} min={min} max={max} step={step} unit={unit} onChange={(value) => setAdjust((current) => ({ ...current, [key]: value }))} />)}
       </div>
       <button type="button" onClick={() => setAdjust({ x: 0, y: 0, scale: 1, rotation: 0 })}>Reset registration</button>
-    </details>
+    </Disclosure>
     <p className="identification__hint">Compare printed regions individually. Paper wear, photographs and reconstructed handwriting do not establish a typeface match.</p>
   </div>
 }
@@ -179,10 +180,10 @@ function CardEditor({ card, mode, onModeChange }) {
       <section className="identification-evidence" aria-label="Source and reconstruction notes">
         <div><h3>Source and reconstruction</h3><p>{card.description}</p>
           <a href={assetUrl(card.reference.path)} target="_blank" rel="noreferrer">Open original scan</a>
-          <details className="identification__details"><summary>Artwork sources and reconstruction choices</summary>
+          <Disclosure className="identification__details" summary="Artwork sources and reconstruction choices">
             <p><a href={`https://github.com/ahzs645/PofBC/blob/main/${card.armsSource.path}`} target="_blank" rel="noreferrer">View the reused provincial arms artwork</a></p>
             <ul>{card.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
-          </details>
+          </Disclosure>
         </div>
         <a className="identification-evidence__scan" href={assetUrl(card.reference.path)} target="_blank" rel="noreferrer"><img src={assetUrl(card.reference.path)} alt={`${card.title}, original scan`} loading="lazy" /></a>
       </section>
@@ -202,12 +203,12 @@ function CardEditor({ card, mode, onModeChange }) {
         <Range label="Insert corner radius" value={draft.insertRadiusMm} min={0} max={12} step={0.1} unit=" mm" onChange={(insertRadiusMm) => update({ insertRadiusMm })} />
         <Range label="Pouch corner radius" value={draft.pouchRadiusMm} min={0} max={15} step={0.1} unit=" mm" onChange={(pouchRadiusMm) => update({ pouchRadiusMm })} />
         <Range label="Gloss" value={draft.gloss} min={0} max={1} step={0.01} onChange={(gloss) => update({ gloss })} />
-        <details className="identification__details"><summary>Film and thickness</summary>
+        <Disclosure className="identification__details" summary="Film and thickness">
           <Range label="Paper thickness" value={draft.insertThicknessMm} min={0.1} max={1.5} step={0.05} unit=" mm" onChange={(insertThicknessMm) => update({ insertThicknessMm })} />
           <Range label="Each film thickness" value={draft.filmThicknessMm} min={0.05} max={0.5} step={0.025} unit=" mm" onChange={(filmThicknessMm) => update({ filmThicknessMm })} />
           <Range label="Film opacity" value={draft.opacity} min={0} max={0.6} step={0.01} onChange={(opacity) => update({ opacity })} />
           <label className="identification__input"><span>Film tint</span><input type="color" value={draft.tint} onChange={(event) => update({ tint: event.target.value })} /></label>
-        </details>
+        </Disclosure>
       </section>
       {source?.surface && <section><h3>Arms across the photograph</h3><p className="identification__hint">Its position is visible. Printing on clear film is one possible construction, so you can compare it with printing on the insert.</p>
         <label className="identification__check"><input type="checkbox" checked={draft.showSurface} onChange={(event) => update({ showSurface: event.target.checked })} /> Show surface emblem</label>

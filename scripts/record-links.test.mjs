@@ -25,7 +25,7 @@ test('event IDs and legal locators never become organization IDs', () => {
 test('a disputed past event keeps its certainty apart from its temporal status', async () => {
   const { isConflicting, isAhead } = await import('../src/government/events.js')
   const disputed = EVENTS.filter((entry) => entry.certainty === 'conflicting')
-  assert.equal(disputed.length, 13)
+  assert.equal(disputed.length, 15)
   const corrections = EVENTS.find((entry) => entry.id === 'atlas:corr-branch-1950')
   assert.equal(corrections.status, 'source_reported_past')
   assert.ok(isConflicting(corrections))

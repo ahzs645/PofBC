@@ -1,0 +1,52 @@
+{
+  "title": "Annual Report of the Department of Recreation and Conservation",
+  "blurb": "The department’s yearly report on its General Administration and its four branches: Fish and Wildlife, Provincial Parks, the Provincial Museum and Commercial Fisheries.",
+  "defaults": {
+    "kind": "Annual report",
+    "binding": "unknown",
+    "pages": "#EFE9DA",
+    "issuers": [
+      {
+        "name": "Department of Recreation and Conservation",
+        "relationship": "published-by",
+        "node": "department-of-recreation-and-conservation-1957",
+        "evidence": "Named on the front cover and the title page"
+      },
+      {
+        "name": "Queen’s Printer for British Columbia",
+        "relationship": "printed-by",
+        "evidence": "Imprint on the title page: “Printed by K. M. MacDonald, Printer to the Queen’s Most Excellent Majesty in right of the Province of British Columbia”"
+      }
+    ],
+    "notes": [
+      "The covers are page scans from the Royal BC Museum’s annual-report archive. The copies scanned are library copies, with call-number labels on the front and library stamps inside; they are left as scanned.",
+      "The spine is not in the scans, so it is lettered from the title. The report year is the year reported on; each was printed the following year."
+    ],
+    "sources": [
+      {
+        "label": "Royal BC Museum, annual report archive (colour scans of the department’s reports)",
+        "href": "https://rbcm.ca/corporate-information/reports-policies/annual-report-archive/"
+      },
+      {
+        "label": "Report variants, 1970–1975/76: where each mark is printed in each report (research package, 21 November 2026)",
+        "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/report_variants_findings.md"
+      }
+    ],
+    "related": [
+      {
+        "label": "The department’s marks: the dogwood oval and the five square symbols",
+        "to": {
+          "view": "internal",
+          "internal": "recreation-conservation"
+        }
+      },
+      {
+        "label": "Royal BC Museum logos, from the Provincial Museum’s BCPM square",
+        "to": {
+          "view": "gallery",
+          "logos": "royal-bc-museum"
+        }
+      }
+    ]
+  }
+}

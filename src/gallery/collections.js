@@ -1679,7 +1679,8 @@ export const FOLDED_UNDER = [
   { parent: 'collected-sub-british-columbia-geological-survey', children: ['collected-bcgs-mapplace', 'collected-bcgs-minfile'] },
   {
     parent: 'collected-provincial-health-services-authority',
-    children: ['collected-sub-bc-childrens-hospital', 'collected-sub-bc-womens-hospital', 'collected-sub-bc-centre-for-disease-control', 'collected-sub-bc-cancer', 'collected-bc-emergency-health-services']
+    children: ['collected-sub-bc-childrens-hospital', 'collected-sub-bc-womens-hospital', 'collected-sub-bc-centre-for-disease-control', 'collected-sub-bc-cancer', 'collected-bc-emergency-health-services',
+      'collected-sub-bc-mental-health-and-substance-use-services', 'collected-sub-bc-transplant', 'collected-sub-bc-renal', 'collected-sub-trans-care-bc']
   },
   { parent: 'collected-bc-pavilion-corporation', children: ['collected-sub-bc-place', 'collected-sub-vancouver-convention-centre'] },
   // From the review in research/identity/gallery-hierarchy-2026-11-27: each tie is the register's own

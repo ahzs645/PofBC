@@ -183,6 +183,53 @@ const tourismCampaignConnections = (id) => [
 // ── The connections, by piece ───────────────────────────────────────────────────────────────────
 
 const BY_POSTER = {
+  'rule-of-road-1920': [
+    {
+      group: 'issuer', rel: 'Issued by', label: 'Department of Public Works',
+      note: 'The department names itself in the heading and the dated Victoria imprint; J. H. King signs as Minister of Public Works.',
+      to: body('department-of-public-works-1908', 1920), certainty: 'printed'
+    },
+    {
+      group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
+      note: 'The vector reuses PofBC’s manually constructed Museum-1960 arms in black. Its horizontal tails and separate SINE scroll fit the composition; it is not the notice’s exact engraving.',
+      href: 'https://github.com/ahzs645/PofBC/blob/bbc92b8e64bb67c206508a672323a0a666b869ea/artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg',
+      certainty: 'documented'
+    },
+    {
+      group: 'objects', rel: 'Later notice', label: 'Rule of the Road · 1921',
+      note: 'The December 1921 notice announces keeping right from 6 a.m. on 1 January 1922.',
+      to: piece('rule-of-road-1921'), certainty: 'printed'
+    },
+    {
+      group: 'context', rel: 'Historical account', label: 'The Rule of the Road in British Columbia',
+      note: 'Lake Country Museum supplies historical context for the transition. Its article is not identified as the source of the uploaded scan.',
+      href: 'https://lakecountrymuseum.com/the-rule-of-the-road-in-british-columbia/', certainty: 'documented'
+    }
+  ],
+  'rule-of-road-1921': [
+    {
+      group: 'issuer', rel: 'Issued by', label: 'Department of Public Works',
+      note: 'The department and Minister J. H. King are named in the notice, which is dated 1 December 1921.',
+      to: body('department-of-public-works-1908', 1921), certainty: 'printed'
+    },
+    {
+      group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
+      note: 'The vector uses the same related Museum-1960 reconstruction as the 1920 notice. It does not establish the identity of the original 1921 printing block.',
+      href: 'https://github.com/ahzs645/PofBC/blob/bbc92b8e64bb67c206508a672323a0a666b869ea/artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg',
+      certainty: 'documented'
+    },
+    {
+      group: 'objects', rel: 'Earlier notice', label: 'Rule of the Road · 1920',
+      note: 'The June 1920 notice gives Traffic District No. 1 and Traffic District No. 2 different directions from 15 July 1920.',
+      to: piece('rule-of-road-1920'), certainty: 'printed'
+    },
+    {
+      group: 'context', rel: 'Corroborating publication', label: 'Victoria Daily Times · 23 December 1921',
+      note: 'Page 20 carries a notice corroborating the announced change for 1 January 1922. The precise original publication of the uploaded scan remains unestablished.',
+      href: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Victoria_Daily_Times_%281921-12-23%29_%28IA_victoriadailytimes19211223%29.pdf#page=20',
+      certainty: 'documented'
+    }
+  ],
   [bearAwareWindowId]: [
     {
       group: 'issuer', rel: 'Campaign', label: bearAwareTitle,

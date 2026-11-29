@@ -2179,6 +2179,134 @@ const CURATED_SUBJECTS = [
     ]
   },
   {
+    "id": "sub-bc-mental-health-and-substance-use-services",
+    "label": "BC Mental Health and Substance Use Services",
+    "name": "BC Mental Health and Substance Use Services",
+    "kind": "health-agency",
+    "family": "specialist-health",
+    "graphNode": "sub-bc-mental-health-and-substance-use-services",
+    "aliases": [
+      "BCMHSUS",
+      "BC Mental Health & Substance Use Services"
+    ],
+    "collectionIds": [
+      "collected-sub-bc-mental-health-and-substance-use-services"
+    ],
+    "salaryEmployers": [],
+    "priority": 3,
+    "scope": "core",
+    "sources": [
+      {
+        "title": "BC Mental Health & Substance Use Services",
+        "url": "https://www.bcmhsus.ca/"
+      }
+    ],
+    "nextAction": "Find the endorsed lockup (“An agency of the Provincial Health Services Authority”, purple rule) as native vector artwork.",
+    "note": "The agency’s own site SVG is held (research/identity/phsa-agencies-vector-2026-11-29). It lacks the endorsement line and purple rule of the full lockup.",
+    "relations": [
+      {
+        "subject": "provincial-health-services-authority",
+        "type": "part-of"
+      }
+    ]
+  },
+  {
+    "id": "sub-trans-care-bc",
+    "label": "Trans Care BC",
+    "name": "Trans Care BC",
+    "kind": "health-agency",
+    "family": "specialist-health",
+    "graphNode": "sub-trans-care-bc",
+    "aliases": [
+      "Trans Care BC, PHSA"
+    ],
+    "collectionIds": [
+      "collected-sub-trans-care-bc"
+    ],
+    "salaryEmployers": [],
+    "priority": 3,
+    "scope": "core",
+    "sources": [
+      {
+        "title": "Trans Care BC",
+        "url": "https://www.transcarebc.ca/"
+      }
+    ],
+    "nextAction": "Find a coloured or positive version as native vector artwork.",
+    "note": "Held as the program’s own white SVG for dark grounds (research/identity/phsa-agencies-vector-2026-11-29).",
+    "relations": [
+      {
+        "subject": "provincial-health-services-authority",
+        "type": "part-of"
+      }
+    ]
+  },
+  {
+    "id": "sub-bc-transplant",
+    "label": "BC Transplant",
+    "name": "BC Transplant",
+    "kind": "health-agency",
+    "family": "specialist-health",
+    "graphNode": "sub-bc-transplant",
+    "aliases": [
+      "BCT",
+      "BC Transplant Society"
+    ],
+    "collectionIds": [
+      "collected-sub-bc-transplant"
+    ],
+    "salaryEmployers": [],
+    "priority": 3,
+    "scope": "core",
+    "sources": [
+      {
+        "title": "BC Transplant",
+        "url": "https://www.transplant.bc.ca/"
+      }
+    ],
+    "nextAction": "Look for dated earlier designs (BC Transplant Society, 1986 onward).",
+    "note": "Extracted from the agency’s 2025 statistics factsheet (research/identity/phsa-agencies-vector-2026-11-29).",
+    "relations": [
+      {
+        "subject": "provincial-health-services-authority",
+        "type": "part-of"
+      }
+    ]
+  },
+  {
+    "id": "sub-bc-renal",
+    "label": "BC Renal",
+    "name": "BC Renal",
+    "kind": "health-agency",
+    "family": "specialist-health",
+    "graphNode": "sub-bc-renal",
+    "aliases": [
+      "BC Renal Agency",
+      "BC Provincial Renal Agency",
+      "BCPRA"
+    ],
+    "collectionIds": [
+      "collected-sub-bc-renal"
+    ],
+    "salaryEmployers": [],
+    "priority": 3,
+    "scope": "core",
+    "sources": [
+      {
+        "title": "BC Renal",
+        "url": "https://www.bcrenal.ca/"
+      }
+    ],
+    "nextAction": "Look for the BC Provincial Renal Agency’s earlier designs.",
+    "note": "Extracted from the agency’s December 2025 patient guide (research/identity/phsa-agencies-vector-2026-11-29).",
+    "relations": [
+      {
+        "subject": "provincial-health-services-authority",
+        "type": "part-of"
+      }
+    ]
+  },
+  {
     "id": "bc-hydro",
     "label": "BC Hydro",
     "name": "BC Hydro",

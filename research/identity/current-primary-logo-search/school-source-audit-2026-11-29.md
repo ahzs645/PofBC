@@ -1,0 +1,22 @@
+# Current school-district logo source audit: qathet, Sea to Sky, Bulkley Valley, Peace River North
+
+Source audit only. It does not change the four current gallery entries. Their four deployed PNGs matched the corresponding main-branch files and publisher images byte for byte on November 29, 2026. A PDF was counted as vector only if the artwork itself was made of native geometry; page borders, coloured panels and type outside a logo do not count.
+
+## Materially better references
+
+### SD60 · Peace River North — `school-district-60-logo-current`
+
+The district's [standalone emblem](https://www.prn.bc.ca/wp-content/uploads/sites/2/2020/03/SD60-Logo.png) is a **769 × 1,171 PNG**, not a vector or a replacement for the wordmark. Its painted footprint is 758 × 1,154, versus 175 × 266 for the emblem in the [current horizontal signature](https://www.prn.bc.ca/wp-content/themes/prn__district/library/images/prn__logo--print.png). The two were visually compared after cropping the alpha bounds: 99.19% silhouette overlap at the smaller size (alpha > 127), with visible differences in colour rendering. The high-resolution emblem omits all lettering. Its source file SHA-256 is `e89bfe146d27d0885d74200e190ce756b3b84fffda9a908eb17171c59a646c80`.
+
+The [2024–2029 plan, p. 1](https://www.prn.bc.ca/wp-content/uploads/sites/2/2024/06/SD60-Board-Strategic-Plan.pdf#page=1) places a 250 × 380 bitmap shield (xref 639) next to text. The [one-page summary](https://www.prn.bc.ca/wp-content/uploads/sites/2/2024/06/2024-06-18-SD60-Strategic-Plan-1-pager.pdf#page=1) has a 294 × 447 shield bitmap (xref 198); it does not resolve the earlier vector lead. The [2018–2023 plan, p. 1](https://www.prn.bc.ca/wp-content/uploads/sites/2/2020/02/Strategic-Plan-2018-2023.pdf#page=1) has a different earlier treatment as a 161 × 216 bitmap (xref 25). Do not promote it to the current entry.
+
+### SD47 · qathet — `school-district-47-logo-current`
+
+The [September 2026 report, p. 1](https://media.sd47.bc.ca/media/Default/frf/qathet-school-district-fesl-2026.4c563e10018.pdf#page=1) places the current two-line signature in a 630 × 630 image (xref 69; soft mask 1275). It trims to 419 × 325 pixels, versus 331 × 257 in the [current website PNG](https://sb45storage.blob.core.windows.net/pub/themes/Sd47/images/qathetLogo2.png). Compared after trimming: 93.66% silhouette overlap (alpha > 127) at the smaller size, with the same artwork composition, not a byte-identical master. The [2025 report, p. 1](https://media.sd47.bc.ca/media/Default/frf/5/qathet%20School%20District%20FESL%202025.pdf#page=1) and [preliminary budget, p. 1](https://media.sd47.bc.ca/media/Default/medialib/20262027-preliminary-budget-report.95ebff9679.pdf#page=1) also embed bitmap variants. The [district launch announcement](https://www.sd47.bc.ca/kc/_ci/p/7682) credits artist Kobe Galligos and designer Rachelle Harvey. No reconstruction was attempted.
+
+## Negative object checks
+
+- **SD48 · Sea to Sky, `school-district-48-logo-current`:** the [September 2026 report, p. 1](https://22.files.edl.io/fb2b/09/29/26/232940-48982d70-cdd1-48f4-bb20-d0968b4551ce.pdf#page=1) places a flattened 2,505 × 2,863 cover image (xref 252) containing the small mark. The [2024 climate report, p. 1](https://www2.gov.bc.ca/assets/gov/environment/climate-change/cnar/2024/sd/sd48_2024_ccar.pdf#page=1) uses a 160 × 69 logo image (xref 404). The [current masthead PNG](https://www.sd48seatosky.org/pics/header_logo.png) remains the better already-held reference.
+- **SD54 · Bulkley Valley, `school-district-54-logo-current` and `sd54-large-emblem`:** the [2024–2028 plan, p. 1](https://www.sd54.bc.ca/wp-content/uploads/2024/12/Strategic-Plan-Full-Version-2024-2028.pdf#page=1) has a 505 × 570 emblem bitmap (xref 22). The [fillable registration form, p. 1](https://www.sd54.bc.ca/wp-content/uploads/2025/12/SD54-Kindergarten-Registration-Form-Fillable-2025.pdf#page=1) uses a 252 × 285 emblem bitmap (xref 1526), even though the fields and unrelated text are editable. The [plan summary](https://www.sd54.bc.ca/wp-content/uploads/2024/12/Strategic-Plan-Summary-2024-2028.pdf#page=1) is flattened. The district asset named [SD54 Logo Vector 2020 1805c](https://www.sd54.bc.ca/wp-content/uploads/2023/02/SD54-Logo-Vector-2020-1805c.png) is a PNG and already represented in the collection.
+
+Keep the original-vector search open for all four. No artwork was uploaded, promoted or declared reusable. The external sources document the object types and provide reference access; they are not republication permission.

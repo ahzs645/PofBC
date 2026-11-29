@@ -36,7 +36,8 @@ test('Vancouver airport preserves the white lettering cut out of its three colou
     const entry = entries.find(({ id }) => id === design)
     assert.equal(entry.asset.id, design + '-vector')
     assert.ok(entry.versions.some(({ id }) => id === design))
-    assert.equal(collectedDisplay(entry.asset, 'dark').plate, true)
+    // A white field cut to the mark's outline keeps the lettering legible on the dark page.
+    assert.equal(collectedDisplay(entry.asset, 'dark').field, true)
   }
 })
 
