@@ -10097,6 +10097,190 @@ export const COLLECTED_BODIES = [
       }
     ],
     "status": "asset-collected"
+  },
+  {
+    "id": "bc-centre-on-substance-use",
+    "name": "British Columbia Centre on Substance Use",
+    "shortName": "BCCSU",
+    "kind": "health-authority",
+    "from": 2017,
+    "to": null,
+    "current": true,
+    "observedDate": "2026-11-29",
+    "notes": "A provincially networked centre for research, education and clinical guidance on substance use, housed within Providence Health Care and Providence Research and also a UBC Faculty of Medicine research centre. Its square symbol is a network of lines and nodes beside the three-line wordmark.",
+    "assets": [
+      {
+        "id": "bccsu-signature-2016",
+        "label": "BC Centre on Substance Use signature",
+        "evidenceType": "native-pdf-vector-extraction",
+        "publisher": "British Columbia Centre on Substance Use",
+        "sourcePage": "https://www.bccsu.ca/",
+        "sourceUrl": "https://www.bccsu.ca/wp-content/uploads/2016/11/Peer-SEP.pdf",
+        "sourceLocator": "Page 1, top left (research summary: the impact of a drug user-run outreach-based syringe exchange program)",
+        "sourceFile": "Peer-SEP.pdf",
+        "sourceDate": "2016-11-15",
+        "dateNote": "The PDF's creation date (Adobe InDesign CS6); the centre's site lists the upload on 16 November 2016. A sighting, not the design's adoption. The centre's About page gives 2017 as the year it was established, so the signature was in use before the formal start.",
+        "darkBackground": false,
+        "fidelityNote": "Extracted from the PDF's own paths. The network lines and nodes are openings in the grey square, not white ink, so they take the colour of whatever lies behind the mark. The centre's white reverse (bccsu-signature-reverse-2017) is its published version for dark grounds.",
+        "file": "identity-collected/bc-centre-on-substance-use/bccsu-signature-2016.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "A provincially networked centre for research, education and clinical guidance on substance use, housed within Providence Health Care and Providence Research and also a UBC Faculty of Medicine research centre. Its square symbol is a network of lines and nodes beside the three-line wordmark.",
+        "sha256": "4bb412e7a07007056687322e96c270dad4b4b4eaf1e3e40679e7bd65896da04d",
+        "bytes": 41873,
+        "extraction": {
+          "tool": "scripts/pdf_vector_region.py",
+          "page": 1,
+          "regionPoints": [
+            30,
+            50,
+            275,
+            140
+          ],
+          "sourceSha256": "a3bf0e27d954023aa73f3d5c85d96ecb27279baa1f5df387b6461cbdf9c39e11",
+          "method": "MuPDF page SVG with glyphs as outlines; only the elements drawn inside the region kept, unchanged."
+        },
+        "search": "providence-research-centres-vector-2026-11-29"
+      },
+      {
+        "id": "bccsu-signature-reverse-2017",
+        "label": "BC Centre on Substance Use signature (white)",
+        "evidenceType": "native-pdf-vector-extraction",
+        "publisher": "British Columbia Centre on Substance Use; British Columbia. Ministry of Health; British Columbia. Ministry of Public Safety and Solicitor General",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/216346",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/e1b7142d-46a4-425c-b2a7-9e25a6003ac4/content",
+        "sourceLocator": "Cover, lower right (page 2 of the Library's download, after its own cover sheet)",
+        "sourceFile": "A guideline for the clinical management of opioid use disorder (bc_oud_guidelines.pdf)",
+        "sourceDate": "2017",
+        "dateNote": "Published in 2017 by the Ministry of Health with the centre. The text says it becomes the provincial guideline after June 5, 2017. A sighting, not the design's adoption.",
+        "darkBackground": true,
+        "fidelityNote": "Extracted from the PDF's own paths: the published white reverse, with the symbol drawn as lines and nodes alone, without the square. A page number set beside the mark is left out. The Legislative Library adds a cover sheet to each download, so a copy's hash differs from the stored file (MD5 23df67cab73600bb9140afc7fd1bf871); this extraction is byte-identical from two separate downloads.",
+        "file": "identity-collected/bc-centre-on-substance-use/bccsu-signature-reverse-2017.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "A provincially networked centre for research, education and clinical guidance on substance use, housed within Providence Health Care and Providence Research and also a UBC Faculty of Medicine research centre. Its square symbol is a network of lines and nodes beside the three-line wordmark.",
+        "sha256": "3c78d56cbadc379f8571002d3ce747e433076caa1a6cd39f041aaff06d4fb4d0",
+        "bytes": 36598,
+        "extraction": {
+          "tool": "scripts/pdf_vector_region.py",
+          "page": 2,
+          "regionPoints": [
+            380,
+            660,
+            612,
+            792
+          ],
+          "excludeBoxes": [
+            [
+              560,
+              735,
+              576,
+              760
+            ]
+          ],
+          "sourceSha256": "3520b97fba72ff684c505b0208242753b9a054715e8ba84cb437ac8a4034f1c6",
+          "method": "MuPDF page SVG with glyphs as outlines; only the elements drawn inside the region kept, unchanged."
+        },
+        "search": "providence-research-centres-vector-2026-11-29"
+      }
+    ],
+    "status": "asset-collected"
+  },
+  {
+    "id": "bc-centre-for-excellence-in-hiv-aids",
+    "name": "British Columbia Centre for Excellence in HIV/AIDS",
+    "shortName": "BC-CfE",
+    "kind": "health-authority",
+    "from": 1992,
+    "to": null,
+    "current": true,
+    "observedDate": "2026-11-29",
+    "notes": "A provincial HIV/AIDS research, treatment and education centre at St. Paul's Hospital, Providence Health Care. It runs the Drug Treatment Program, the only source of government-funded antiretroviral therapy in BC. Its round symbol sets a rising sun over a handshake.",
+    "assets": [
+      {
+        "id": "bccfe-signature-2024",
+        "label": "BC Centre for Excellence in HIV/AIDS signature",
+        "evidenceType": "native-pdf-vector-extraction",
+        "publisher": "British Columbia Centre for Excellence in HIV/AIDS",
+        "sourcePage": "https://bccfe.ca/",
+        "sourceUrl": "https://bccfe.ca/wp-content/uploads/2026/09/bccfe_pv_2024_annualreport_public_final.pdf",
+        "sourceLocator": "Page 1, lower left (BC Centre for Excellence in HIV/AIDS Pharmacovigilance Initiative, Annual Report: 2024)",
+        "sourceFile": "bccfe_pv_2024_annualreport_public_final.pdf",
+        "sourceDate": "2026-08-28",
+        "dateNote": "The PDF's creation date; the report covers 2024. A sighting, not the design's adoption. The same signature heads the Drug Treatment Program monthly reports from 2015 to 2023.",
+        "darkBackground": false,
+        "fidelityNote": "Extracted from the PDF's own paths: the sun and handshake symbol with the serif wordmark. The address line set below it in the report is left out.",
+        "file": "identity-collected/bc-centre-for-excellence-in-hiv-aids/bccfe-signature-2024.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "A provincial HIV/AIDS research, treatment and education centre at St. Paul's Hospital, Providence Health Care. It runs the Drug Treatment Program, the only source of government-funded antiretroviral therapy in BC. Its round symbol sets a rising sun over a handshake.",
+        "sha256": "358ba43e3200c14660f2d9ec73b2d1a8700d11132604d23dbd53bea5a170d5eb",
+        "bytes": 37226,
+        "extraction": {
+          "tool": "scripts/pdf_vector_region.py",
+          "page": 1,
+          "regionPoints": [
+            70,
+            660,
+            245,
+            706
+          ],
+          "sourceSha256": "8f43f040065d3ffe54c7960182ceec39468b16b86ecc7de8d3996d5b05e3a9a7",
+          "method": "MuPDF page SVG with glyphs as outlines; only the elements drawn inside the region kept, unchanged."
+        },
+        "search": "providence-research-centres-vector-2026-11-29"
+      },
+      {
+        "id": "bccfe-signature-reverse-2026",
+        "label": "BC Centre for Excellence in HIV/AIDS signature (white)",
+        "evidenceType": "native-pdf-vector-extraction",
+        "publisher": "British Columbia Centre for Excellence in HIV/AIDS",
+        "sourcePage": "https://bccfe.ca/",
+        "sourceUrl": "https://bccfe.ca/wp-content/uploads/2026/09/bc-cfe_research_report_2026-q1.pdf",
+        "sourceLocator": "Page 1, top left (Key outputs, research, policy & innovation, reporting period 2026 Q1)",
+        "sourceFile": "bc-cfe_research_report_2026-q1.pdf",
+        "sourceDate": "2026-08-14",
+        "dateNote": "The PDF's creation date. A sighting, not the design's adoption.",
+        "darkBackground": true,
+        "fidelityNote": "Extracted from the PDF's own paths: the published one-colour white reverse.",
+        "file": "identity-collected/bc-centre-for-excellence-in-hiv-aids/bccfe-signature-reverse-2026.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "A provincial HIV/AIDS research, treatment and education centre at St. Paul's Hospital, Providence Health Care. It runs the Drug Treatment Program, the only source of government-funded antiretroviral therapy in BC. Its round symbol sets a rising sun over a handshake.",
+        "sha256": "7edc0cf3bfbc1c4b36a43200c8cec6b6de3886d542bb70fa850feb70435328c2",
+        "bytes": 24556,
+        "extraction": {
+          "tool": "scripts/pdf_vector_region.py",
+          "page": 1,
+          "regionPoints": [
+            5,
+            5,
+            250,
+            80
+          ],
+          "sourceSha256": "b5f8a00c1dc35fcf8471744e9dac6aa40b59f78724f0a676481dd509d36a5bd0",
+          "method": "MuPDF page SVG with glyphs as outlines; only the elements drawn inside the region kept, unchanged."
+        },
+        "search": "providence-research-centres-vector-2026-11-29"
+      }
+    ],
+    "status": "asset-collected"
   }
 ]
 // Published vector specimens of the one-off programs, by the timeline each belongs to.

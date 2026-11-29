@@ -24,6 +24,22 @@ const groups = [
     }
   },
   {
+    title: 'BC Centre on Substance Use signature',
+    darkVariant: 'bccsu-signature-reverse-2017',
+    versions: {
+      'bccsu-signature-2016': 'Colour',
+      'bccsu-signature-reverse-2017': 'White'
+    }
+  },
+  {
+    title: 'BC Centre for Excellence in HIV/AIDS signature',
+    darkVariant: 'bccfe-signature-reverse-2026',
+    versions: {
+      'bccfe-signature-2024': 'Colour',
+      'bccfe-signature-reverse-2026': 'White'
+    }
+  },
+  {
     title: 'Legal Aid BC horizontal logo',
     versions: {
       'source-legal-aid-bc-legal-aid-bc-horizontal-svg': 'Logo kit',

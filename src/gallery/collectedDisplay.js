@@ -2314,6 +2314,54 @@ export const COLLECTED_DISPLAY = {
    "palette": true
   }
  },
+ "bccsu-signature-2016": {
+  "light": {
+   "file": "identity-display/bccsu-signature-2016.light.svg",
+   "aspect": 2.9757,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccsu-signature-2016.light.svg",
+   "aspect": 2.9757,
+   "recoloured": false
+  }
+ },
+ "bccsu-signature-reverse-2017": {
+  "light": {
+   "file": "identity-display/bccsu-signature-reverse-2017.light.svg",
+   "aspect": 2.8522,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bccsu-signature-reverse-2017.dark.svg",
+   "aspect": 2.8522,
+   "recoloured": false
+  }
+ },
+ "bccfe-signature-2024": {
+  "light": {
+   "file": "identity-display/bccfe-signature-2024.light.svg",
+   "aspect": 4.0781,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccfe-signature-2024.light.svg",
+   "aspect": 4.0781,
+   "recoloured": false
+  }
+ },
+ "bccfe-signature-reverse-2026": {
+  "light": {
+   "file": "identity-display/bccfe-signature-reverse-2026.light.svg",
+   "aspect": 4.0783,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bccfe-signature-reverse-2026.dark.svg",
+   "aspect": 4.0783,
+   "recoloured": false
+  }
+ },
  "leading-edge-2005": {
   "light": {
    "file": "identity-display/leading-edge-2005.light.svg",
