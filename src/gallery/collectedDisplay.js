@@ -2691,6 +2691,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "asi-letterhead-component-reconstruction": {
+  "light": {
+   "file": "identity-display/asi-letterhead-component-reconstruction.light.svg",
+   "aspect": 0.6381,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/asi-letterhead-component-reconstruction.dark.svg",
+   "aspect": 0.6381,
+   "recoloured": true
+  }
+ },
+ "asi-press-square-component-reconstruction": {
+  "light": {
+   "file": "identity-display/asi-press-square-component-reconstruction.light.svg",
+   "aspect": 2.5864,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/asi-press-square-component-reconstruction.dark.svg",
+   "aspect": 2.5864,
+   "recoloured": true
+  }
+ },
  "bcpf-full-logo-charcoal": {
   "light": {
    "file": "identity-display/bcpf-full-logo-charcoal.light.svg",
@@ -3208,6 +3232,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/tota-initials.dark.svg",
    "aspect": 2.6217,
+   "recoloured": false
+  }
+ },
+ "4vi-2023-native-reverse": {
+  "light": {
+   "file": "identity-display/4vi-2023-native-reverse.light.svg",
+   "aspect": 2.5561,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/4vi-2023-native-reverse.dark.svg",
+   "aspect": 2.5561,
    "recoloured": false
   }
  },
@@ -12800,6 +12836,42 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/nwcc-wordmark-2017-white.dark.svg",
    "aspect": 5.5431,
+   "recoloured": false
+  }
+ },
+ "bccdc-foundation-dotted-native-2019": {
+  "light": {
+   "file": "identity-display/bccdc-foundation-dotted-native-2019.light.svg",
+   "aspect": 1.7526,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccdc-foundation-dotted-native-2019.dark.svg",
+   "aspect": 1.7526,
+   "recoloured": true
+  }
+ },
+ "pphf-mosaic-colour-official": {
+  "light": {
+   "file": "identity-display/pphf-mosaic-colour-official.light.svg",
+   "aspect": 1.8576,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/pphf-mosaic-colour-official.dark.svg",
+   "aspect": 1.8576,
+   "recoloured": true
+  }
+ },
+ "pphf-mosaic-white-official": {
+  "light": {
+   "file": "identity-display/pphf-mosaic-white-official.light.svg",
+   "aspect": 1.8586,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/pphf-mosaic-white-official.dark.svg",
+   "aspect": 1.8586,
    "recoloured": false
   }
  },

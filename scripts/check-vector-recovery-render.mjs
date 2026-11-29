@@ -1,16 +1,21 @@
 // Check the real gallery cards, version detail pages and downloaded bytes for the recovery batch.
 // Run with NODE_PATH pointing to Playwright and CHROMIUM_EXECUTABLE_PATH if needed.
+// Select another additions package with --package=src/gallery/vectorReadinessBatch.json.
+// Use --capture-all to save every checked subject and detail under RECOVERY_QA_DIR.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import recovery from '../src/gallery/vectorRecoveryData.json' with { type: 'json' }
 import { identitySubjectById } from '../src/gallery/identityCoverage.js'
 import { collectionOfNode } from '../src/gallery/collections.js'
+import { adoptionOf } from '../src/gallery/collectedCollections.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const packagePath = process.argv.find(argument => argument.startsWith('--package='))?.slice('--package='.length) ?? 'src/gallery/vectorRecoveryData.json'
+const recovery = JSON.parse(readFileSync(new URL(`../${packagePath}`, import.meta.url), 'utf8'))
+const captureAll = process.argv.includes('--capture-all')
 const output = process.env.RECOVERY_QA_DIR ?? '/tmp/pofbc-vector-recovery-qa'
 mkdirSync(output, { recursive: true })
 const require = createRequire(import.meta.url)
@@ -21,7 +26,7 @@ const server = spawn(process.execPath, ['scripts/preview-gallery.mjs', '--host',
 let serverLog = ''
 server.stdout.on('data', data => { serverLog += data })
 server.stderr.on('data', data => { serverLog += data })
-const report = { asOf: recovery.asOf, subjectRenders: 0, detailRenders: 0, verifiedDownloads: 0, screenshots: [], failures: [] }
+const report = { asOf: recovery.asOf, package: packagePath, subjectRenders: 0, detailRenders: 0, verifiedDownloads: 0, details: [], screenshots: [], failures: [] }
 const selectedSubjects = process.env.RECOVERY_QA_SUBJECTS?.split(',').filter(Boolean)
 if (selectedSubjects) {
   for (const id of selectedSubjects) assert.ok(recovery.additions[id], `Unknown recovery subject: ${id}`)
@@ -44,13 +49,20 @@ try {
     page.on('pageerror', error => report.failures.push({ theme, page: page.url(), error: error.message }))
     const inspectImages = async (label) => {
       const failures = await page.locator('img').evaluateAll(async images => {
-        await Promise.all(images.map(image => image.decode().catch(() => {})))
+        // Subject pages can contain lazy images below the viewport. Request them
+        // before decoding, and bound the check if a source never responds.
+        const decoding = images.map(image => {
+          image.loading = 'eager'
+          return image.decode().catch(() => {})
+        })
+        await Promise.race([Promise.all(decoding), new Promise(resolve => setTimeout(resolve, 15000))])
         return images.filter(image => !image.complete || !image.naturalWidth).map(image => image.getAttribute('src'))
       })
       if (failures.length) report.failures.push({ theme, label, brokenImages: failures })
     }
     for (const [owner, assets] of Object.entries(recovery.additions)) {
       if (selectedSubjects && !selectedSubjects.includes(owner)) continue
+      console.log(`${theme}: checking ${owner}`)
       const subject = identitySubjectById(owner)
       await page.goto(`${origin}/?view=gallery&subject=${encodeURIComponent(owner)}`, { waitUntil: 'load' })
       await page.locator('#identity-artwork').waitFor()
@@ -58,7 +70,7 @@ try {
       assert.equal(await page.locator('html').getAttribute('data-theme'), theme)
       await inspectImages(owner)
       report.subjectRenders++
-      if (representativeSubjects.has(owner)) {
+      if (captureAll || representativeSubjects.has(owner)) {
         const file = `${owner}-${theme}.png`
         await page.screenshot({ path: `${output}/${file}`, fullPage: true })
         report.screenshots.push(file)
@@ -67,19 +79,35 @@ try {
       for (const asset of assets) {
         await page.goto(`${origin}/?view=gallery&logos=${encodeURIComponent(collection.id)}&mark=${encodeURIComponent(asset.id)}`, { waitUntil: 'load' })
         await page.locator('.gallery__recovered').waitFor()
+        // A design's default can select its documented dark colourway. Explicitly
+        // select the requested version so all downloads are checked in both themes.
+        const versionGroup = page.getByRole('group', { name: 'Version', exact: true })
+        if (await versionGroup.count() && asset.versionLabel) {
+          const versionButton = versionGroup.getByRole('button', { name: asset.versionLabel, exact: true })
+          assert.equal(await versionButton.count(), 1, `${asset.id}: selectable source version`)
+          await versionButton.click()
+          assert.equal(await versionButton.getAttribute('aria-pressed'), 'true', `${asset.id}: selected version`)
+        }
         await inspectImages(asset.id)
         const sourceLink = page.locator(`a[download][href="/${asset.file}"]`)
         if (await sourceLink.count() !== 1) report.failures.push({ theme, asset: asset.id, missingDownload: asset.file })
-        const text = await page.locator('body').innerText()
-        if (!text.includes(asset.isVector ? 'Vector artwork' : 'Image')) report.failures.push({ theme, asset: asset.id, missingFormatLabel: true })
-        report.detailRenders++
-        if (theme === 'light') {
-          const response = await context.request.get(`${origin}/${asset.file}`)
-          assert.equal(response.status(), 200, asset.file)
-          assert.equal(createHash('sha256').update(await response.body()).digest('hex'), asset.sha256, `${asset.id}: source download`)
-          report.verifiedDownloads++
+        const formatLabel = await page.locator('.gallery__asset-format').innerText()
+        if (!formatLabel.includes(asset.isVector ? 'Vector artwork' : 'Image')) report.failures.push({ theme, asset: asset.id, missingFormatLabel: true })
+        assert.equal(formatLabel.includes('Reconstruction'), Boolean(asset.reconstruction), `${asset.id}: reconstruction status`)
+        if (asset.reconstruction) assert.equal(await sourceLink.innerText(), `Download reconstruction ${asset.format.toUpperCase()}`, `${asset.id}: reconstruction download label`)
+        const dateLabel = await page.locator('.gallery__recovered .gallery__head .gallery__note').innerText()
+        const adoption = adoptionOf(asset)
+        if (adoption) {
+          assert.ok(dateLabel.startsWith(`${adoption.verb} ${adoption.label}`), `${asset.id}: published adoption or announcement date`)
         }
-        if (representativeMarks.has(asset.id)) {
+        report.detailRenders++
+        const response = await context.request.get(`${origin}/${asset.file}`)
+        assert.equal(response.status(), 200, asset.file)
+        const sha256 = createHash('sha256').update(await response.body()).digest('hex')
+        assert.equal(sha256, asset.sha256, `${asset.id}: source download`)
+        report.verifiedDownloads++
+        report.details.push({ theme, asset: asset.id, file: asset.file, sha256, formatLabel, dateLabel })
+        if (captureAll || representativeMarks.has(asset.id)) {
           const file = `${asset.id}-${theme}.png`
           await page.screenshot({ path: `${output}/${file}`, fullPage: true })
           report.screenshots.push(file)

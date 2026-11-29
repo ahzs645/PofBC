@@ -1,0 +1,160 @@
+{
+  "verifiedOn": "2026-11-28",
+  "runtime": {
+    "python": "3.12.14",
+    "PyMuPDF": "1.26.6",
+    "MuPDF": "1.26.11",
+    "Pillow": "13.0.0"
+  },
+  "result": "pass",
+  "sourceExtractionReproductions": [
+    {
+      "subject": "BCCDC Foundation",
+      "script": "extract_foundation.py",
+      "argumentsVerified": [
+        "--source",
+        "--out"
+      ],
+      "sourceFile": "bccdcf-2018-19.pdf",
+      "sourceUrl": "https://pacificpublichealth.ca/wp-content/uploads/2023/11/BCCDCF_Annual-Report_2018-19.pdf",
+      "sourceSha256": "9ed195e0b6a2eabcdb843cc442f17c2a2badd9627aaa4bf9462e744f6e957a65",
+      "sourceBytes": 3657458,
+      "outputFile": "public/identity-collected/pacific-public-health-foundation/bccdc-foundation-2019-native.svg",
+      "outputSha256": "9ffcce9d018a7f2c46300a6e3665306311281a170a2b11ea709f84d1b6529dc2",
+      "outputBytes": 30527,
+      "reproducedByteForByte": true
+    },
+    {
+      "subject": "4VI",
+      "script": "extract_4vi.py",
+      "argumentsVerified": [
+        "--source",
+        "--out"
+      ],
+      "sourceFile": "4vi-impact-2023-archived-full.pdf",
+      "sourceUrl": "https://web.archive.org/web/20230428121000id_/https://forvi.ca/wp-content/uploads/2023/04/4VI-2023-ImpactReport.pdf",
+      "sourceSha256": "ab16eecd39e5d06de306bf997e9a18b6952248a7b0801db86f84a8f66263e8d1",
+      "sourceBytes": 27581482,
+      "outputFile": "public/identity-collected/tourism-partners/4vi-2023-native-reverse.svg",
+      "outputSha256": "864243c38a5d3c6ddd52eabb7bd13fb931ab01473040919ed6b1bb27e2cdd05b",
+      "outputBytes": 2112,
+      "reproducedByteForByte": true
+    }
+  ],
+  "svgFiles": [
+    {
+      "id": "bccdc-foundation-dotted-native-2019",
+      "file": "public/identity-collected/pacific-public-health-foundation/bccdc-foundation-2019-native.svg",
+      "sha256": "9ffcce9d018a7f2c46300a6e3665306311281a170a2b11ea709f84d1b6529dc2",
+      "bytes": 30527,
+      "manifestHashMatches": true,
+      "allPathElements": 45,
+      "imageElements": 0,
+      "liveTextElements": 0,
+      "externalReferences": [],
+      "unresolvedInternalReferences": [],
+      "fontDependency": false,
+      "scriptElements": 0,
+      "foreignObjects": 0,
+      "reconstruction": false,
+      "paintedLogoPaths": 44,
+      "clipDefinitionPaths": 1
+    },
+    {
+      "id": "pphf-mosaic-colour-official",
+      "file": "public/identity-collected/pacific-public-health-foundation/pphf-colour.svg",
+      "sha256": "5de8450d9a88a79c623942facf9e124681785c759cbdf429e8a650e37e8ccb11",
+      "bytes": 19613,
+      "manifestHashMatches": true,
+      "allPathElements": 31,
+      "imageElements": 0,
+      "liveTextElements": 0,
+      "externalReferences": [],
+      "unresolvedInternalReferences": [],
+      "fontDependency": false,
+      "scriptElements": 0,
+      "foreignObjects": 0,
+      "reconstruction": false,
+      "matchesDownloadedOriginalByteForByte": true
+    },
+    {
+      "id": "pphf-mosaic-white-official",
+      "file": "public/identity-collected/pacific-public-health-foundation/pphf-white.svg",
+      "sha256": "ba272ef8e3dcf0ce69c310a2ec6467e638d1bd4b8e84b6b7f41434193f5f0086",
+      "bytes": 19606,
+      "manifestHashMatches": true,
+      "allPathElements": 31,
+      "imageElements": 0,
+      "liveTextElements": 0,
+      "externalReferences": [],
+      "unresolvedInternalReferences": [],
+      "fontDependency": false,
+      "scriptElements": 0,
+      "foreignObjects": 0,
+      "reconstruction": false,
+      "matchesDownloadedOriginalByteForByte": true
+    },
+    {
+      "id": "4vi-2023-native-reverse",
+      "file": "public/identity-collected/tourism-partners/4vi-2023-native-reverse.svg",
+      "sha256": "864243c38a5d3c6ddd52eabb7bd13fb931ab01473040919ed6b1bb27e2cdd05b",
+      "bytes": 2112,
+      "manifestHashMatches": true,
+      "allPathElements": 8,
+      "imageElements": 0,
+      "liveTextElements": 0,
+      "externalReferences": [],
+      "unresolvedInternalReferences": [],
+      "fontDependency": false,
+      "scriptElements": 0,
+      "foreignObjects": 0,
+      "reconstruction": false,
+      "paintedLogoPaths": 7,
+      "clipDefinitionPaths": 1
+    },
+    {
+      "id": "asi-letterhead-component-reconstruction",
+      "file": "public/identity-collected/advanced-systems-institute-of-bc/letterhead-reconstructed.svg",
+      "sha256": "3ced4dd30e1fe477d55eb4b742437b0ef7b9c0cc1a045a9a3ad577cbadd48330",
+      "bytes": 2400,
+      "manifestHashMatches": true,
+      "allPathElements": 8,
+      "imageElements": 0,
+      "liveTextElements": 0,
+      "externalReferences": [],
+      "unresolvedInternalReferences": [],
+      "fontDependency": false,
+      "scriptElements": 0,
+      "foreignObjects": 0,
+      "reconstruction": true
+    },
+    {
+      "id": "asi-press-square-component-reconstruction",
+      "file": "public/identity-collected/advanced-systems-institute-of-bc/press-square-reconstructed.svg",
+      "sha256": "16470edf609dc796cfe69ec3405cfeeb76f65a07c5ae3ddab8d972e83930994d",
+      "bytes": 2407,
+      "manifestHashMatches": true,
+      "allPathElements": 8,
+      "imageElements": 0,
+      "liveTextElements": 0,
+      "externalReferences": [],
+      "unresolvedInternalReferences": [],
+      "fontDependency": false,
+      "scriptElements": 0,
+      "foreignObjects": 0,
+      "reconstruction": true
+    }
+  ],
+  "visualReview": {
+    "foundation": "Inspected regenerated source/SVG overlay; wordmark, dots and crop align. Existing source comparison metric reproduced exactly.",
+    "4vi": "Inspected regenerated source/SVG overlay on report background; letters and all four waves align. Existing source comparison metric reproduced exactly.",
+    "asi": "Initial/refined component comparisons visually inspected separately; source path d strings verified unchanged in the ASI build.",
+    "pphf": "Publisher originals are byte-identical to the acquired files; all shapes and lettering are outlined."
+  },
+  "limits": [
+    "Structural checks establish absence of bitmap, live text, external resources and broken internal references; they do not establish legal permission or historical adoption.",
+    "Exact PDF-to-SVG byte reproduction is verified with the listed PyMuPDF/MuPDF versions. A different conversion runtime can produce different serialization despite equivalent geometry.",
+    "The two PDF source documents are retrieved separately using acquisitions.json URLs and SHA256 values; they are not included in this repository package.",
+    "Pillow 13 emits nonblocking getdata deprecation warnings; extraction and hash checks passed."
+  ]
+}

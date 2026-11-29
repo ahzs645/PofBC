@@ -1,0 +1,291 @@
+{
+  "asOf": "2026-11-28",
+  "baseCommit": "3e4ed2e89171334bd9973ae13fe73d51b8c8d951",
+  "newBodies": [
+    {
+      "id": "pacific-public-health-foundation",
+      "name": "Pacific Public Health Foundation",
+      "shortName": "Pacific Public Health Foundation",
+      "kind": "charitable-institution",
+      "graphNode": null,
+      "current": true,
+      "from": 2004,
+      "shelf": "partners",
+      "status": "asset-collected",
+      "cover": "pphf-mosaic-colour-official",
+      "notes": "An independent charity that partners with the BC Centre for Disease Control and other organizations. Incorporated on February 13, 2004, formerly BCCDC Foundation for Population and Public Health; its public identity was BCCDC Foundation for Public Health before the Pacific Public Health Foundation name and refreshed brand were announced on January 8, 2024. These are branding periods of the same charity, separate from the BCCDC health service.",
+      "sources": [
+        {
+          "title": "Foundation 2019 annual report; former dotted identity",
+          "url": "https://pacificpublichealth.ca/wp-content/uploads/2023/11/BCCDCF_Annual-Report_2018-19.pdf"
+        },
+        {
+          "title": "New name and refreshed brand announced January 8, 2024",
+          "url": "https://pacificpublichealth.ca/whats-new/introducing-pacific-public-health-foundation-formally-bccdc-foundation-for-public-health/"
+        },
+        {
+          "title": "2024 audited financial statements, Note 1; incorporation and former legal name",
+          "url": "https://pacificpublichealth.ca/wp-content/uploads/2024/11/PPHF_Audited-Financial-Statements_2024.pdf#page=10"
+        }
+      ],
+      "nextAction": "Seek dated earlier Foundation specimens and a cited adoption record for the dotted identity. Do not infer adoption from report or upload dates.",
+      "artworkSections": [
+        {
+          "id": "foundation-former",
+          "label": "BCCDC Foundation for Public Health",
+          "marks": [
+            "bccdc-foundation-dotted-native-2019"
+          ]
+        },
+        {
+          "id": "foundation-current",
+          "label": "Pacific Public Health Foundation",
+          "marks": [
+            "pphf-mosaic-colour-official"
+          ]
+        }
+      ]
+    }
+  ],
+  "additions": {
+    "pacific-public-health-foundation": [
+      {
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "observedDate": "2026-11-28",
+        "id": "bccdc-foundation-dotted-native-2019",
+        "label": "BCCDC Foundation for Public Health: blue and green dots",
+        "sourceUrl": "https://pacificpublichealth.ca/wp-content/uploads/2023/11/BCCDCF_Annual-Report_2018-19.pdf",
+        "bytes": 30527,
+        "sha256": "9ffcce9d018a7f2c46300a6e3665306311281a170a2b11ea709f84d1b6529dc2",
+        "publisher": "BCCDC Foundation for Public Health",
+        "sourcePage": "https://pacificpublichealth.ca/wp-content/uploads/2023/11/BCCDCF_Annual-Report_2018-19.pdf#page=20",
+        "sourceDate": "2019",
+        "specimenDate": "2019",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sourceLocator": "2019 Annual Report (file named 2018–19), PDF page 20, crop [247, 668, 365, 738] pt; identical logo also on front cover.",
+        "dateNote": "The 2019 report dates this specimen, not the adoption of the dotted identity.",
+        "fidelityNote": "Copied original 44 native filled paths, source transforms, clipping, colours and outlined lettering from the PDF logo group. No redrawing, tracing or font substitution. 99.9962% ink-mask overlap at 288 dpi.",
+        "extraction": {
+          "source": "bccdcf-2018-19.pdf",
+          "sourceSha256": "9ed195e0b6a2eabcdb843cc442f17c2a2badd9627aaa4bf9462e744f6e957a65",
+          "page": 20,
+          "bounds": [
+            247.0,
+            668.0,
+            365.0,
+            738.0
+          ],
+          "paths": 44,
+          "rasterElements": 0,
+          "textElements": 0,
+          "method": "Copy native clipped PDF logo group from MuPDF SVG export",
+          "renderDpi": 288,
+          "renderSize": [
+            472,
+            280
+          ],
+          "inkMaskThreshold": 245,
+          "inkMaskIoU": 0.9999620680499185,
+          "pixelExact": false,
+          "output": "bccdc-foundation-2019-native.svg",
+          "bytes": 30527,
+          "sha256": "9ffcce9d018a7f2c46300a6e3665306311281a170a2b11ea709f84d1b6529dc2"
+        },
+        "file": "identity-collected/pacific-public-health-foundation/bccdc-foundation-2019-native.svg",
+        "role": "historical",
+        "versionLabel": "Published report vector · 2019",
+        "sourceGround": "light"
+      },
+      {
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "observedDate": "2026-11-28",
+        "id": "pphf-mosaic-colour-official",
+        "label": "Pacific Public Health Foundation: mosaic and wordmark, colour",
+        "sourceUrl": "https://pacificpublichealth.ca/wp-content/uploads/2023/11/pacific-phf-logo.svg",
+        "bytes": 19613,
+        "sha256": "5de8450d9a88a79c623942facf9e124681785c759cbdf429e8a650e37e8ccb11",
+        "publisher": "Pacific Public Health Foundation",
+        "sourcePage": "https://pacificpublichealth.ca/",
+        "sourceLocator": "Published website header/footer SVG asset",
+        "sourceDate": "2026-11-28",
+        "dateNote": "The publisher announced the new name and brand on January 8, 2024. The 2023/11 upload directory is not an adoption record.",
+        "evidenceType": "official-website-svg",
+        "fidelityNote": "Byte-for-byte official SVG. 31 paths, no embedded raster, no live text. Native published colours and lettering retained.",
+        "adoption": {
+          "date": "2024-01-08",
+          "announced": true,
+          "note": "Publisher announcement of refreshed brand and new name; announcement date, not an inferred 2023 upload-date adoption.",
+          "source": {
+            "title": "Introducing Pacific Public Health Foundation (formerly BCCDC Foundation for Public Health)",
+            "url": "https://pacificpublichealth.ca/whats-new/introducing-pacific-public-health-foundation-formally-bccdc-foundation-for-public-health/"
+          }
+        },
+        "darkBackground": false,
+        "sourceGround": "light",
+        "file": "identity-collected/pacific-public-health-foundation/pphf-colour.svg",
+        "role": "current",
+        "versionLabel": "Colour · official website",
+        "darkVariant": "pphf-mosaic-white-official"
+      },
+      {
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "observedDate": "2026-11-28",
+        "id": "pphf-mosaic-white-official",
+        "label": "Pacific Public Health Foundation: mosaic and wordmark, white",
+        "sourceUrl": "https://pacificpublichealth.ca/wp-content/uploads/2023/11/pacific-phf-white.svg",
+        "bytes": 19606,
+        "sha256": "ba272ef8e3dcf0ce69c310a2ec6467e638d1bd4b8e84b6b7f41434193f5f0086",
+        "publisher": "Pacific Public Health Foundation",
+        "sourcePage": "https://pacificpublichealth.ca/",
+        "sourceLocator": "Published website header/footer SVG asset",
+        "sourceDate": "2026-11-28",
+        "dateNote": "The publisher announced the new name and brand on January 8, 2024. The 2023/11 upload directory is not an adoption record.",
+        "evidenceType": "official-website-svg",
+        "fidelityNote": "Byte-for-byte official SVG. 31 paths, no embedded raster, no live text. Native published colours and lettering retained.",
+        "adoption": {
+          "date": "2024-01-08",
+          "announced": true,
+          "note": "Publisher announcement of refreshed brand and new name; announcement date, not an inferred 2023 upload-date adoption.",
+          "source": {
+            "title": "Introducing Pacific Public Health Foundation (formerly BCCDC Foundation for Public Health)",
+            "url": "https://pacificpublichealth.ca/whats-new/introducing-pacific-public-health-foundation-formally-bccdc-foundation-for-public-health/"
+          }
+        },
+        "variantOf": "pphf-mosaic-colour-official",
+        "darkBackground": true,
+        "sourceGround": "dark",
+        "file": "identity-collected/pacific-public-health-foundation/pphf-white.svg",
+        "role": "current",
+        "versionLabel": "White · official website"
+      }
+    ],
+    "tourism-vancouver-island": [
+      {
+        "id": "4vi-2023-native-reverse",
+        "variantOf": "4vi-2022",
+        "label": "4VI four waves signature — native reverse, 2023 impact report",
+        "versionLabel": "2023 impact report · reverse",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "publisher": "4VI (Tourism Association of Vancouver Island)",
+        "observedDate": "2026-11-28",
+        "sourceDate": "2023",
+        "specimenDate": "2023",
+        "sourceUrl": "https://web.archive.org/web/20230428121000id_/https://forvi.ca/wp-content/uploads/2023/04/4VI-2023-ImpactReport.pdf",
+        "sourcePage": "https://web.archive.org/web/20230428121000id_/https://forvi.ca/wp-content/uploads/2023/04/4VI-2023-ImpactReport.pdf#page=38",
+        "originalSourceUrl": "https://forvi.ca/wp-content/uploads/2023/04/4VI-2023-ImpactReport.pdf",
+        "sourceLocator": "2022–2023 Impact Report, back cover, PDF page 38, crop [272, 675, 340, 704] pt. Internet Archive capture 2023-04-28 12:10:00 UTC.",
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "fidelityNote": "Seven original native PDF filled paths. Source curves, lettering, transforms, clipping and colours retained; only unrelated dark full-page background removed. No tracing or redrawing. Ink-mask overlap 99.99495% against native PDF at 576 dpi.",
+        "dateNote": "2023 report/capture dates this specimen, not the design adoption. The current live report URL redirects to the 4VI Group homepage.",
+        "notes": "Same four-wave 4VI lockup as the held earlier raster, in its published reverse colourway. Upper waves retain teal, orange and purple; fourth wave and 4VI lettering are white. Keep the full-colour raster reference and this original reverse selectable; no inferred recolouring.",
+        "bytes": 2112,
+        "sha256": "864243c38a5d3c6ddd52eabb7bd13fb931ab01473040919ed6b1bb27e2cdd05b",
+        "extraction": {
+          "page": 38,
+          "bounds": [
+            272.0,
+            675.0,
+            340.0,
+            704.0
+          ],
+          "paths": 7,
+          "rasterElements": 0,
+          "textElements": 0,
+          "renderDpi": 576,
+          "inkMaskIoU": 0.9999495374264088,
+          "sourceSha256": "ab16eecd39e5d06de306bf997e9a18b6952248a7b0801db86f84a8f66263e8d1",
+          "sourceBytes": 27581482,
+          "outputSha256": "864243c38a5d3c6ddd52eabb7bd13fb931ab01473040919ed6b1bb27e2cdd05b",
+          "outputBytes": 2112,
+          "method": "Copy native SVG-converted PDF path objects; remove only page background, retain original logo colours and clipping."
+        },
+        "file": "identity-collected/tourism-partners/4vi-2023-native-reverse.svg"
+      }
+    ],
+    "advanced-systems-institute-of-bc": [
+      {
+        "id": "asi-letterhead-component-reconstruction",
+        "variantOf": "asi-letterhead",
+        "derivedFrom": "asi-letterhead",
+        "label": "ASI letterhead: square emblem over spaced initials",
+        "versionLabel": "Reconstruction · native components",
+        "file": "identity-collected/advanced-systems-institute-of-bc/letterhead-reconstructed.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": true,
+        "supplied": false,
+        "publisher": "BC Advanced Systems Institute (published references)",
+        "sourcePage": "https://web.archive.org/web/20030721000541id_/http://asi.bc.ca/pdfs/PDF__ATIF_Guidelines.pdf",
+        "sourceUrl": "https://web.archive.org/web/20030721000541id_/http://asi.bc.ca/pdfs/PDF__ATIF_Guidelines.pdf",
+        "sourceLocator": "ASI Guide to the Programs, Germination Family of Funds, page 1, upper right; original embedded 77 × 104 pixel image, object 37",
+        "sourceDate": "2000-12",
+        "observedDate": "2026-11-28",
+        "dateNote": "The reference PDF was created on December 19, 2000 and archived in July 2003; neither establishes the design’s adoption date. Reconstruction produced 28 November 2026.",
+        "evidenceType": "native-component-layout-reconstruction",
+        "provenance": "reconstructed",
+        "sourceGround": "light",
+        "sha256": "3ced4dd30e1fe477d55eb4b742437b0ef7b9c0cc1a045a9a3ad577cbadd48330",
+        "bytes": 2400,
+        "notes": "Independent reconstruction of this layout using the unchanged symbol and ASI glyph outlines from the institute’s March 2000 registration form. The original raster remains available.",
+        "fidelityNote": "Eight native source paths reused with uniform scaling and component placement; no automatic tracing or substitute font. Magenta sampled from this raster, not an authoritative colour specification. Final source-resolution overlap: 97.90% overall, 95.06% lettering, 91.94% magenta symbol details. Tiny 77 × 104 raster limits subpixel certainty.",
+        "reconstructionRecord": "artwork/reconstructions/vector-readiness-2026-11-28/asi/validation.json"
+      },
+      {
+        "id": "asi-press-square-component-reconstruction",
+        "variantOf": "asi-press-square",
+        "derivedFrom": "asi-press-square",
+        "label": "ASI press masthead: initials beside square emblem",
+        "versionLabel": "Reconstruction · native components",
+        "file": "identity-collected/advanced-systems-institute-of-bc/press-square-reconstructed.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": true,
+        "supplied": false,
+        "publisher": "BC Advanced Systems Institute (published references)",
+        "sourcePage": "https://web.archive.org/web/20030717142211id_/http://asi.bc.ca/news/press_releases/ASI_Jan1403_Exchange.pdf",
+        "sourceUrl": "https://web.archive.org/web/20030717142211id_/http://asi.bc.ca/news/press_releases/ASI_Jan1403_Exchange.pdf",
+        "sourceLocator": "ASI Exchange news release, January 14, 2003, page 1, left end of masthead; original embedded 100 × 43 pixel RGB image, object 20",
+        "sourceDate": "2003-01-14",
+        "observedDate": "2026-11-28",
+        "dateNote": "Date of the cited specimen, not a documented logo adoption date. Reconstruction produced 28 November 2026.",
+        "evidenceType": "native-component-layout-reconstruction",
+        "provenance": "reconstructed",
+        "sourceGround": "light",
+        "sha256": "16470edf609dc796cfe69ec3405cfeeb76f65a07c5ae3ddab8d972e83930994d",
+        "bytes": 2407,
+        "notes": "Independent reconstruction of this layout using the unchanged symbol and ASI glyph outlines from the institute’s March 2000 registration form. The original raster remains available.",
+        "fidelityNote": "Eight native source paths reused with uniform scaling and component placement; no automatic tracing or substitute font. Magenta sampled from this raster, not an authoritative colour specification. Final source-resolution overlap: 98.18% overall, 94.14% lettering, 94.89% magenta symbol details. Tiny 100 × 43 raster limits subpixel certainty.",
+        "reconstructionRecord": "artwork/reconstructions/vector-readiness-2026-11-28/asi/validation.json"
+      }
+    ]
+  },
+  "assetPatches": {
+    "asi-press-square": {
+      "versionLabel": "Published raster · 2003"
+    },
+    "4vi-2022": {
+      "designLabel": "4VI four waves signature",
+      "versionLabel": "Colour · published raster"
+    }
+  }
+}
