@@ -1,8 +1,8 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 1307,
-    "corroborating_duplicate": 15,
+    "accepted": 1341,
+    "corroborating_duplicate": 16,
     "unresolved_unmapped": 23
   },
   "rows": [
@@ -34176,6 +34176,197 @@
       "output_id": "sub:imax-victoria:first-observed"
     },
     {
+      "origin": "history/sub-agencies-researched.json#bc-forest-service/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1912-02-27",
+        "precision": "day",
+        "evidence": "statute",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/leg_archives/legarchives/897619588",
+        "source_id": "journals-1912-feb24-27",
+        "locator": "Journals of the Legislative Assembly 1912, 27th February, printed pp. 103-104 (PDF pp. 35-36): Bill (No. 4) 'An Act respecting Forests and Crown Timber Lands ...' among the bills to which 'His Honour was pleased, in His Majesty's name, to give assent'. The Act (S.B.C. 1912, c. 17, https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1129898297), s. 4(1), printed p. 82 (PDF p. 1): 'there shall be in the Department of Lands of the Province of British Columbia a branch known as the Forest Branch.'",
+        "checked": "2026-11-29",
+        "meaning": "Royal assent of the Forest Act, which created the Forest Branch. No commencement provision was found in the text held (s. 143 is the last section; the BC Laws scan lacks the Act's first page), so in force on assent",
+        "selection": "Agrees with the government's centenary release (27 February 2012): 'Since Feb. 27, 1912, the BC Forest Service has been in charge ...'"
+      },
+      "output_id": "sub:bc-forest-service:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-forest-service/first-observed",
+      "disposition": "accepted",
+      "input": {
+        "date": "1912-02-24",
+        "precision": "day",
+        "evidence": "legislative_journal",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/leg_archives/legarchives/897619588",
+        "source_id": "journals-1912-feb24-27",
+        "locator": "Printed p. 86 (PDF p. 18), resolution 255",
+        "checked": "2026-11-29",
+        "meaning": "Earliest dated mention located (supply vote heading)"
+      },
+      "output_id": "sub:bc-forest-service:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-forest-service/event-0",
+      "disposition": "accepted",
+      "input": {
+        "type": "centenary_observed",
+        "date": "2012-02-27",
+        "precision": "day",
+        "evidence": "news_release",
+        "source": "https://news.gov.bc.ca/releases/2012FOR0018-000198",
+        "source_id": "bcfs-centenary-2012",
+        "locator": "Para 1: 'One hundred years ago today, the Province created the first government agency to preserve B.C.'s forests ... Since Feb. 27, 1912, the BC Forest Service has been in charge of managing and protecting the province's forests and range lands.'",
+        "checked": "2026-11-29",
+        "summary": "Government celebrates the Forest Service's centenary as a living agency"
+      },
+      "output_id": "sub:bc-forest-service:event-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-forest-service/event-1",
+      "disposition": "accepted",
+      "input": {
+        "type": "publication_attribution_observed",
+        "date": "2013",
+        "precision": "year",
+        "evidence": "library_catalogue",
+        "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/discover/search/objects?query=*&f.author=British%20Columbia.%20Forest%20Service,equals&sort=dc.date.issued,DESC",
+        "source_id": "llbc-author-bcfs",
+        "locator": "Legislative Library author facet 'British Columbia. Forest Service' (397 items), latest dated item: 'Forest Act tenure transfer overview and procedures' (2013, handle 123456789/226603), published by the Ministry of Forests, Lands and Natural Resource Operations",
+        "checked": "2026-11-29",
+        "summary": "Latest catalogue attribution to the Forest Service (the Library's heading, not necessarily the imprint)"
+      },
+      "output_id": "sub:bc-forest-service:event-1"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-forest-service/claim-0",
+      "disposition": "accepted",
+      "input": {
+        "date": "1912-02-24",
+        "precision": "day",
+        "evidence": "legislative_journal",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/leg_archives/legarchives/897619588",
+        "source_id": "journals-1912-feb24-27",
+        "locator": "Journals 1912, 24th February, printed p. 86 (PDF p. 18), supply resolution 255: 'Miscellaneous (Department of Lands), Water Rights Branch, $111,040; Forest Branch, $300,404 ... to 31st March, 1913'",
+        "checked": "2026-11-29",
+        "type": "appropriation_heading",
+        "summary": "Supply vote for 1912/13 already heads a 'Forest Branch' three days before the Forest Act's assent; not evidence of an earlier branch"
+      },
+      "output_id": "sub:bc-forest-service:claim-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-forest-service/claim-1",
+      "disposition": "corroborating_duplicate",
+      "input": {
+        "date": "1912-02-27",
+        "precision": "day",
+        "evidence": "news_release",
+        "source": "https://news.gov.bc.ca/releases/2012FOR0018-000198",
+        "source_id": "bcfs-centenary-2012",
+        "locator": "Para 1",
+        "checked": "2026-11-29",
+        "type": "establishment_claim",
+        "summary": "Retrospective establishment day; agrees with the assent date"
+      },
+      "output_id": "sub:bc-forest-service:established",
+      "reason": "Same subject, date and kind as sub:bc-forest-service:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-vital-statistics-agency/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1996-04-01",
+        "precision": "day",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273829",
+        "source_id": "vsa-fpr-1998-99",
+        "locator": "Annual Financial and Performance Report for 1998/99, printed p. 1 (PDF p. 10 of the LLBC download), Message from the Chief Executive Officer: \"the British Columbia Vital Statistics Agency, established April 1, 1996\"; printed p. 11 (PDF p. 20), s. 4.1: \"The Vital Statistics Agency became a Special Operating Agency on April 1, 1996.\"",
+        "checked": "2026-11-29",
+        "meaning": "Agency established as a Special Operating Agency (the Division of Vital Statistics' change of status); provincial registration itself is far older"
+      },
+      "output_id": "sub:bc-vital-statistics-agency:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-vital-statistics-agency/claim-0",
+      "disposition": "accepted",
+      "input": {
+        "date": "1997",
+        "precision": "year",
+        "evidence": "official_webpage",
+        "source": "https://royalbcmuseum.bc.ca/assets/archivesdocs/guide_to_british_columbia_vital_event_registration_records_july_2019.pdf",
+        "source_id": "bca-vital-events-guide",
+        "locator": "BC Archives Research Guide – Vital Events (2019), PDF p. 4, footnote 10 to 'the BC Ministry of Health Division of Vital Statistics': \"BC Vital Statistics Agency since 1997.\"",
+        "checked": "2026-11-29",
+        "type": "name_claim",
+        "summary": "Archives guide dates the Agency name to 1997, a year later than the agency's own 1 April 1996 establishment statement; not used."
+      },
+      "output_id": "sub:bc-vital-statistics-agency:claim-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-vital-statistics-agency/claim-1",
+      "disposition": "accepted",
+      "input": {
+        "date": "1996",
+        "precision": "year",
+        "evidence": "official_webpage",
+        "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-vital-statistics-agency",
+        "source_id": "bca-authority-vsa",
+        "locator": "BC Archives authority record, dates of existence and history (as reported in a search-engine summary only)",
+        "checked": "2026-11-29",
+        "type": "name_claim",
+        "summary": "Unverified: the page returned a JavaScript bot challenge and was not read. The summary says the Division became the Agency in 1996, consistent with the 1998/99 report."
+      },
+      "output_id": "sub:bc-vital-statistics-agency:claim-1"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-milk-marketing-board/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1989",
+        "precision": "year",
+        "evidence": "hansard",
+        "source": "https://lims.leg.bc.ca/hdms/file/Debates/34th3rd/34p_03s_890718p.htm",
+        "source_id": "hansard-1989-07-18",
+        "locator": "Hansard, 18 July 1989 (afternoon), p. 8702, second reading of Bill 45, Milk Industry Amendment Act, 1989 (Hon. Mr. Savage): \"repeal the existing Milk Industry Act, which established the Milk Board and its authority, recreate the Milk Board as the British Columbia Milk Marketing Board under the Natural Products Marketing (BC) Act\"",
+        "checked": "2026-11-29",
+        "meaning": "Board recreated under the Natural Products Marketing (BC) Act by the Milk Industry Amendment Act, 1989 (S.B.C. 1989, c. 70); day of assent and of the establishing order not found",
+        "selection": "Year only. Bill 45 is starred as assented in the session's bill-progress index; the Milk Industry Act's consolidation (RSBC 1979 c. 258, 1994 consolidation) shows the 'board' definition changed to the BCMMB by 1989-70-1. The board's 1996/97 report is its 'Eighth Annual Report', consistent with a first dairy year of 1989/90."
+      },
+      "output_id": "sub:bc-milk-marketing-board:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-milk-marketing-board/claim-0",
+      "disposition": "accepted",
+      "input": {
+        "date": "1994-06-10",
+        "precision": "day",
+        "evidence": "statute",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/167_94",
+        "source_id": "bcmmb-reg",
+        "locator": "Header: \"B.C. Reg. 167/94 O.C. 749/94 Deposited June 10, 1994\"; s. 3 (1) \"is continued\"",
+        "checked": "2026-11-29",
+        "type": "continuation_claim",
+        "summary": "Current regulation continues the board; not its establishment."
+      },
+      "output_id": "sub:bc-milk-marketing-board:claim-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#bc-milk-marketing-board/claim-1",
+      "disposition": "accepted",
+      "input": {
+        "date": "1994-07-19",
+        "precision": "day",
+        "evidence": "statute",
+        "source": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-94-511/FullText.html",
+        "source_id": "sor-94-511",
+        "locator": "Registration 1994-07-19, P.C. 1994-1215; s. 2 'Board' means the BCMMB \"established pursuant to the Natural Products Marketing (BC) Act\"",
+        "checked": "2026-11-29",
+        "type": "federal_delegation",
+        "summary": "Federal order replacing C.R.C., c. 143, granting interprovincial and export powers."
+      },
+      "output_id": "sub:bc-milk-marketing-board:claim-1"
+    },
+    {
       "origin": "history/sub-agencies-researched.json#workers-compensation-review-board/established",
       "disposition": "accepted",
       "input": {
@@ -35013,6 +35204,369 @@
         "checked": "2026-11-29"
       },
       "output_id": "sub:catamaran-ferries-international:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "2006",
+        "precision": "year",
+        "evidence": "annual_report",
+        "source": "https://www2.gov.bc.ca/assets/gov/birth-adoption-death-marriage-and-divorce/deaths/coroners-service/reports/annual/2006.pdf",
+        "source_id": "embc-coroners-ar-2006",
+        "locator": "BC Coroners Service 2006 Annual Report, Part 2 A. Organizational Structure, printed p. 5 (PDF p. 11, 1-based): 'Emergency Management British Columbia (EMBC) is an agency established within the ministry in 2006 that oversees the integrated planning, mitigation, response and recovery activities ... The BC Coroners Service, the Provincial Emergency Program and the Office of the Fire Commissioner are all overseen by EMBC.'",
+        "checked": "2026-11-29",
+        "meaning": "Year the ministry's own agency report gives for EMBC's establishment within the Ministry of Public Safety and Solicitor General; no order, release or day found"
+      },
+      "output_id": "sub:emergency-management-bc:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/ended",
+      "disposition": "accepted",
+      "input": {
+        "date": "2022-12-07",
+        "precision": "day",
+        "evidence": "order_in_council",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0658_2022",
+        "source_id": "oic-658-2022",
+        "locator": "OIC 658/2022, approved and ordered December 7, 2022 (p. 1); Appendix A ss. 7-8 (PDF p. 2): '7 The Ministry of Emergency Management and Climate Readiness is established. 8 The duties, powers and functions of the Minister of Public Safety and Solicitor General and Deputy Premier respecting provincial emergency management planning and preparedness, disaster risk reduction and mitigation ..., and coordination of recovery activities ... are transferred to the Minister of Emergency Management and Climate Readiness.' Appendix B item 140 (PDF p. 12) charges that minister with the Emergency Program Act.",
+        "checked": "2026-11-29",
+        "meaning": "New ministry established and EMBC's functions transferred out of Public Safety and Solicitor General; EMBC's divisions, branches and staff formed the new ministry (not a rename by instrument, and not a continuing division under the old name)",
+        "boundary": "exclusive"
+      },
+      "output_id": "sub:emergency-management-bc:ended"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/first-observed",
+      "disposition": "accepted",
+      "input": {
+        "date": "2007",
+        "precision": "year",
+        "evidence": "estimates",
+        "source": "https://www.bcbudget.gov.bc.ca/2007/pdf/2007_Estimates.pdf",
+        "source_id": "est-2007",
+        "locator": "Estimates fiscal year ending March 31, 2008, Ministry of Public Safety and Solicitor General, core business summary printed p. 134 (PDF p. 142) and vote descriptions printed p. 135 (PDF p. 143)",
+        "checked": "2026-11-29",
+        "meaning": "Earliest dated budget sighting located; the Coroners Service report dates establishment to 2006"
+      },
+      "output_id": "sub:emergency-management-bc:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/event-0",
+      "disposition": "accepted",
+      "input": {
+        "type": "predecessor_state_observed",
+        "date": "2006",
+        "precision": "year",
+        "evidence": "estimates",
+        "source": "https://www.bcbudget.gov.bc.ca/2006/est/Estimates_06a.pdf",
+        "source_id": "est-2006",
+        "locator": "Estimates fiscal year ending March 31, 2007, Ministry of Public Safety and Solicitor General, printed p. 131 (PDF p. 137, 1-based): nine core businesses including 'BC Coroners Service', 'Provincial Emergency Program' and 'Office of the Fire Commissioner'; no Emergency Management BC",
+        "checked": "2026-11-29",
+        "summary": "Before EMBC: the three units are separate core businesses"
+      },
+      "output_id": "sub:emergency-management-bc:event-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/event-1",
+      "disposition": "accepted",
+      "input": {
+        "type": "name_observed",
+        "date": "2007-07-04",
+        "precision": "day",
+        "evidence": "official_webpage",
+        "source": "https://web.archive.org/web/20070704050034/http://www.pep.bc.ca/Emerg_Mgmt_BC/Emerg_Mgmt_BC.html",
+        "source_id": "pep-page-wayback-20070704",
+        "locator": "'Organization Within Government': 'The Provincial Emergency Program (PEP) is a branch of the Ministry of Public Safety and Solicitor General' (no EMBC). The page heading 'Emergency Management B.C.' is the page's topic title, the same as in captures from 4 August 2005",
+        "checked": "2026-11-29",
+        "summary": "PEP site still describes PEP as a ministry branch (website capture)"
+      },
+      "output_id": "sub:emergency-management-bc:event-1"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/event-2",
+      "disposition": "accepted",
+      "input": {
+        "type": "name_observed",
+        "date": "2007-08-16",
+        "precision": "day",
+        "evidence": "official_webpage",
+        "source": "https://web.archive.org/web/20070816044144/http://pep.bc.ca:80/Emerg_Mgmt_BC/Emerg_Mgmt_BC.html",
+        "source_id": "pep-page-wayback-20070816",
+        "locator": "'Organization Within Government': 'The Provincial Emergency Program (PEP) is a division of the Ministry of Public Safety and Solicitor General, Emergency Management BC.' Same wording in captures to 7 April 2010",
+        "checked": "2026-11-29",
+        "summary": "PEP site first describes PEP as a division within EMBC (website capture; a sighting, not the change date)"
+      },
+      "output_id": "sub:emergency-management-bc:event-2"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/event-3",
+      "disposition": "accepted",
+      "input": {
+        "type": "successor_observed",
+        "date": "2023",
+        "precision": "year",
+        "evidence": "estimates",
+        "source": "https://www.bcbudget.gov.bc.ca/2023/pdf/2023_Estimates.pdf",
+        "source_id": "est-2023",
+        "locator": "Ministry of Emergency Management and Climate Readiness, printed p. 69 (PDF p. 79, 1-based): core business and sub-vote 'Emergency Management and Climate Readiness'; no Emergency Management BC line",
+        "checked": "2026-11-29",
+        "summary": "First Estimates of the new ministry no longer carry the EMBC name"
+      },
+      "output_id": "sub:emergency-management-bc:event-3"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/claim-0",
+      "disposition": "accepted",
+      "input": {
+        "date": "2006/07",
+        "precision": "fiscal_year",
+        "evidence": "annual_report",
+        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2006_2007/pssg/pssg.pdf",
+        "source_id": "pssg-ar-2006-07",
+        "locator": "Minister's letter (PDF p. 3): 'through the creation of Emergency Management B.C.'; Highlights (PDF p. 8): 'Emergency Management B.C. was created ...'; resource table note 5 (PDF p. 34): 'This core business area includes the Provincial Emergency Program, the Office of the Fire Commissioner and the BC Coroners Service.'",
+        "checked": "2026-11-29",
+        "type": "establishment_claim",
+        "summary": "Created during fiscal 2006/07 (1 April 2006 - 31 March 2007); together with the Coroners report this puts it between April and December 2006"
+      },
+      "output_id": "sub:emergency-management-bc:claim-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#emergency-management-bc/claim-1",
+      "disposition": "accepted",
+      "input": {
+        "date": "2022-12",
+        "precision": "month",
+        "evidence": "annual_report",
+        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2022_2023/pdf/ministry/emcr.pdf",
+        "source_id": "emcr-ar-2022-23",
+        "locator": "2022/23 Annual Service Plan Report (August 2023), Purpose of the Ministry, p. 6: 'The Ministry of Public Safety and Solicitor General was restructured with Emergency Management BC and its accountabilities, divisions, branches, and staff forming the new ministry'",
+        "checked": "2026-11-29",
+        "type": "succession_claim",
+        "summary": "EMBC forms the new ministry. The report's p. 20 resource table still labels the 2022/23 sub-vote 'Emergency Management BC', reporting against that year's Estimates"
+      },
+      "output_id": "sub:emergency-management-bc:claim-1"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "2008-02-12",
+        "precision": "day",
+        "evidence": "throne_speech",
+        "source": "https://lims.leg.bc.ca/pdms/file/ldp/38th4th/Throne_Speech_2008.pdf",
+        "source_id": "throne-speech-2008",
+        "locator": "Speech from the Throne, opening of the 4th session, 38th Parliament, February 12, 2008 (cover); printed p. 14 (PDF p. 14): 'This new initiative — LiveSmart BC — will help to contain urban sprawl and reward development ...'; also pp. 18-19 ('Youth LiveSmart', 'Other LiveSmart BC education and outreach initiatives')",
+        "checked": "2026-11-29",
+        "meaning": "Initiative announced and named in the Speech from the Throne",
+        "selection": "Earliest primary announcement found. The 19 February 2008 budget day, which funds the new Efficiency Incentive Program, is kept in date_claims."
+      },
+      "output_id": "sub:livesmart-bc:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/ended",
+      "disposition": "accepted",
+      "input": {
+        "date": "2014-04-01",
+        "precision": "day",
+        "evidence": "news_release",
+        "source": "https://news.gov.bc.ca/releases/2014MEM0011-000386",
+        "source_id": "livesmart-2014-transition",
+        "locator": "News release 2014MEM0011-000386, Friday, March 28, 2014, paras 1-2: 'With the conclusion of the LiveSmart BC: Small Business program on March 31, 2014, the Business Energy Advisor (BEA) service will transition to BC Hydro.' Home program: release 2013EMNG0069-000810 (April 11, 2013), para 3: 'The program is extended for one year, until March 31, 2014'",
+        "checked": "2026-11-29",
+        "meaning": "Day after the last day of LiveSmart BC's incentive programs (both ran to March 31, 2014 inclusive); exclusive boundary computed from the stated last day",
+        "boundary": "exclusive"
+      },
+      "output_id": "sub:livesmart-bc:ended"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/first-observed",
+      "disposition": "accepted",
+      "input": {
+        "date": "2008-02-12",
+        "precision": "day",
+        "evidence": "throne_speech",
+        "source": "https://lims.leg.bc.ca/pdms/file/ldp/38th4th/Throne_Speech_2008.pdf",
+        "source_id": "throne-speech-2008",
+        "locator": "Printed p. 14",
+        "checked": "2026-11-29",
+        "meaning": "Earliest dated observation located"
+      },
+      "output_id": "sub:livesmart-bc:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/event-0",
+      "disposition": "accepted",
+      "input": {
+        "type": "end_confirmed_by_program_site",
+        "date": "2016-12-26",
+        "precision": "day",
+        "evidence": "official_webpage",
+        "source": "https://web.archive.org/web/20161226234436/http://www.livesmartbc.ca/",
+        "source_id": "livesmartbc-site-wayback-20161226",
+        "locator": "Home page news items dated April 1, 2014 and October 21, 2014: 'The LiveSmart BC rebate and incentive programmes ended on March 31, 2014. This website will remain active, sharing resources ...'",
+        "checked": "2026-11-29",
+        "summary": "Program site states the programs ended March 31, 2014 (website capture)"
+      },
+      "output_id": "sub:livesmart-bc:event-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/event-1",
+      "disposition": "accepted",
+      "input": {
+        "type": "website_redirected",
+        "date": "2017-04-22",
+        "precision": "day",
+        "evidence": "official_webpage",
+        "source": "https://web.archive.org/web/20170422205848/http://www.livesmartbc.ca/",
+        "source_id": "livesmartbc-site-wayback-20170422",
+        "locator": "HTTP 301 to www2.gov.bc.ca/gov/content/environment/climate-change; previous capture 2017-02-28 still served the site",
+        "checked": "2026-11-29",
+        "summary": "livesmartbc.ca redirected (website capture; a sighting, not an end record)"
+      },
+      "output_id": "sub:livesmart-bc:event-1"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/claim-0",
+      "disposition": "accepted",
+      "input": {
+        "date": "2008-02-19",
+        "precision": "day",
+        "evidence": "budget",
+        "source": "https://bcbudget.gov.bc.ca/2008/backgrounders/backgrounder_climate_action.htm",
+        "source_id": "budget-2008-climate-backgrounder",
+        "locator": "Backgrounder '$1 Billion for Climate Action', first list item; the budget news release (https://www.bcbudget.gov.bc.ca/2008/newsrelease/2008_News_Release.pdf) is dated February 19, 2008",
+        "checked": "2026-11-29",
+        "type": "funding_announcement",
+        "summary": "Budget 2008 funds 'the new LiveSmartBC: Efficiency Incentive Program'"
+      },
+      "output_id": "sub:livesmart-bc:claim-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/claim-1",
+      "disposition": "accepted",
+      "input": {
+        "date": "2008-05",
+        "precision": "month",
+        "evidence": "annual_report",
+        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2008_2009/empr/empr.pdf",
+        "source_id": "empr-ar-2008-09",
+        "locator": "Printed p. 8: 'In May 2008, LiveSmart BC: Efficiency Incentive Program ... were unveiled'",
+        "checked": "2026-11-29",
+        "type": "program_launch",
+        "summary": "Home Efficiency Incentive Program unveiled"
+      },
+      "output_id": "sub:livesmart-bc:claim-1"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/claim-2",
+      "disposition": "accepted",
+      "input": {
+        "date": "2011-01",
+        "precision": "month",
+        "evidence": "news_release",
+        "source": "https://news.gov.bc.ca/releases/2012EMNG0077-002092",
+        "source_id": "livesmart-2012-small-business",
+        "locator": "Quick Facts: 'In January 2011, the ministry launched a $17-million, three-year LiveSmart BC: Small Business Program'",
+        "checked": "2026-11-29",
+        "type": "program_launch",
+        "summary": "Small Business program launched"
+      },
+      "output_id": "sub:livesmart-bc:claim-2"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#livesmart-bc/claim-3",
+      "disposition": "accepted",
+      "input": {
+        "date": "2014-03-31",
+        "precision": "day",
+        "evidence": "news_release",
+        "source": "https://news.gov.bc.ca/releases/2014MEM0011-000386",
+        "source_id": "livesmart-2014-transition",
+        "locator": "Para 2: 'With the conclusion of the LiveSmart BC: Small Business program on March 31, 2014'",
+        "checked": "2026-11-29",
+        "type": "program_end",
+        "summary": "Last day of the Small Business program, as stated; the home program ran 'until March 31, 2014' (2013EMNG0069-000810)"
+      },
+      "output_id": "sub:livesmart-bc:claim-3"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#actnow-bc/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "2005-03-19",
+        "precision": "day",
+        "evidence": "news_release",
+        "source": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2005OTP0044-000322.htm",
+        "source_id": "actnow-launch-2005",
+        "locator": "News release 2005OTP0044-000322, March 19, 2005, Office of the Premier and Ministry of Health Services, 'B.C. COMMUNITIES ACT NOW TO MEET THE 2010 CHALLENGE', para 1: 'Today was proclaimed the first annual ActNow! BC day as Premier Gordon Campbell launched the Act Now! BC program'",
+        "checked": "2026-11-29",
+        "meaning": "Program launched by the Premier"
+      },
+      "output_id": "sub:actnow-bc:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#actnow-bc/first-observed",
+      "disposition": "accepted",
+      "input": {
+        "date": "2005-03-19",
+        "precision": "day",
+        "evidence": "news_release",
+        "source": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2005OTP0044-000322.htm",
+        "source_id": "actnow-launch-2005",
+        "locator": "Para 1",
+        "checked": "2026-11-29",
+        "meaning": "Launch release"
+      },
+      "output_id": "sub:actnow-bc:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#actnow-bc/event-0",
+      "disposition": "accepted",
+      "input": {
+        "type": "related_program_launched",
+        "date": "2011-05-24",
+        "precision": "day",
+        "evidence": "news_release",
+        "source": "https://news.gov.bc.ca/releases/2011PREM0057-000590",
+        "source_id": "hfbc-launch-2011",
+        "locator": "Release 2011PREM0057-000590, Tuesday, May 24, 2011: 'Premier Christy Clark launched ... the $68.7-million Healthy Families BC strategy'; ActNow BC not mentioned",
+        "checked": "2026-11-29",
+        "summary": "Healthy Families BC launched; no succession stated"
+      },
+      "output_id": "sub:actnow-bc:event-0"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#actnow-bc/event-1",
+      "disposition": "accepted",
+      "input": {
+        "type": "website_redirected",
+        "date": "2012-04-07",
+        "precision": "day",
+        "evidence": "official_webpage",
+        "source": "https://web.archive.org/web/20120407152132/http://www.actnowbc.ca/",
+        "source_id": "actnowbc-site-wayback-20120407",
+        "locator": "HTTP 301 'Moved Permanently' to www.healthyfamiliesbc.ca; the previous capture (2012-02-20) still served the ActNow BC home page",
+        "checked": "2026-11-29",
+        "summary": "actnowbc.ca redirected to Healthy Families BC (website capture; a sighting, not an end record)"
+      },
+      "output_id": "sub:actnow-bc:event-1"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#actnow-bc/claim-0",
+      "disposition": "accepted",
+      "input": {
+        "date": "2005-03",
+        "precision": "month",
+        "evidence": "annual_report",
+        "source": "https://bcbudget.gov.bc.ca/Annual_Reports/2004_2005/prem/Highlights_of_the_Year.htm",
+        "source_id": "prem-ar-2004-05",
+        "locator": "Highlights of the Year, 'ActNowBC' paragraph",
+        "checked": "2026-11-29",
+        "type": "establishment_claim",
+        "summary": "Premier launched ActNowBC in March 2005"
+      },
+      "output_id": "sub:actnow-bc:claim-0"
     }
   ]
 }

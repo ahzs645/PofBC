@@ -39,6 +39,35 @@
     "act-miscellaneous-statutes-amendment-act-2003": "The 2003 Act is not the 1985 (No. 3) Act."
   },
   "events": {
+    "sub:bc-forest-service:claim-0": {
+      "instruments": [],
+      "reason": "A supply vote in the 1912 Journals, three days before the Forest Act's assent. It heads a 'Forest Branch' but is not an instrument that did anything for the branch; the Act's establishment of the branch is the body's own established claim."
+    },
+    "sub:bc-forest-service:first-observed": {
+      "instruments": [],
+      "reason": "A sighting of the name in the same 1912 supply vote; it cites no instrument."
+    },
+    "sub:bc-milk-marketing-board:claim-0": {
+      "instruments": [
+        {
+          "cite": "B.C. Reg. 167/94",
+          "relation": null
+        }
+      ],
+      "reason": "Section 3(1) continues an existing board, so the regulation is a dated milestone of B.C. Reg. 167/94, not its establishment; the board was recreated in 1989 by the Milk Industry Amendment Act, 1989. Reviewed 2026-11-29 against the regulation's header and s. 3(1)."
+    },
+    "sub:emergency-management-bc:ended": {
+      "instruments": [
+        {
+          "cite": "OIC 658/2022",
+          "relation": "reorganized_by",
+          "provisions": [
+            "Appendix A, ss. 7-8"
+          ]
+        }
+      ],
+      "reason": "The order establishes the Ministry of Emergency Management and Climate Readiness and transfers the emergency-management duties to it. It does not name EMBC, whose divisions, branches and staff formed the new ministry (the ministry's 2022/23 report), so it is read as a reorganization, not a dissolution or a rename. Reviewed 2026-11-29 against Appendix A ss. 7-8."
+    },
     "atlas:bcer-bce-distinct-companies-1960": {
       "instruments": [
         {
@@ -958,6 +987,21 @@
     }
   },
   "bodies": {
+    "citizens-assembly-on-electoral-reform": {
+      "instruments": [
+        {
+          "cite": "OIC 495/2003",
+          "relation": "established_by",
+          "source": {
+            "title": "Order in Council 495/2003",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0495_2003"
+          },
+          "locator": "Approved and ordered May 16, 2003; terms of reference ss. 1-12; authority: Prerogative",
+          "note": "OIC 496/2003 (duties of the chair) and OIC 497/2003 (appointment of the chair) were made the same day."
+        }
+      ],
+      "reason": "Cabinet created the Assembly under the prerogative by its terms of reference, OIC 495/2003. The Legislature's resolution of 30 April 2003 supported its creation but is not the instrument that made it."
+    },
     "motor-carrier-commission": {
       "instruments": [
         {
@@ -1263,6 +1307,40 @@
     }
   },
   "legalBasis": {
+    "sub-bc-milk-marketing-board": {
+      "instruments": [
+        {
+          "cite": "B.C. Reg. 167/94",
+          "relation": "current_legal_basis",
+          "provisions": [
+            "s. 3(1)"
+          ],
+          "note": "British Columbia Milk Marketing Board Regulation, which continues the board."
+        },
+        {
+          "cite": "Milk Industry Act",
+          "relation": "current_legal_basis",
+          "provisions": [
+            "s. 1"
+          ],
+          "note": "Defines 'board' as the board established under s. 10 of the Natural Products Marketing (BC) Act."
+        }
+      ],
+      "reason": "The combined citation: the board is established under s. 10 of the Natural Products Marketing (BC) Act (R.S.B.C. 1996, c. 330), continued and constituted by B.C. Reg. 167/94, and defined in the Milk Industry Act. The catalogue's reader cannot read the Act's '(BC)' title, so that Act is named here rather than catalogued."
+    },
+    "sub-bc-vital-statistics-agency": {
+      "instruments": [
+        {
+          "cite": "Vital Statistics Act",
+          "relation": "current_legal_basis",
+          "provisions": [
+            "s. 31"
+          ],
+          "note": "Section 31 as re-enacted by S.B.C. 2002, c. 74, s. 24, in force December 19, 2002 (B.C. Reg. 381/2002)."
+        }
+      ],
+      "reason": "Section 31 of the Vital Statistics Act requires the Agency. The amending Act and the commencement regulation named in the citation only re-enacted the section; the rename they made is recorded as a name period."
+    },
     "sub-passenger-transportation-board": {
       "instruments": [],
       "reason": "This citation is an archived 2004 consolidation used to establish the historical transition. Its dated establishment relationship is recorded below, rather than labeling the historical source an undated current consolidation."

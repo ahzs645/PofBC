@@ -13,6 +13,8 @@ export const MISSING_ORGS_BATCH_SUBJECTS = records.bodies.map((body) => ({
   scope: body.scope,
   aliases: body.aliases ?? [],
   graphNode: body.graphNode ?? null,
+  // A body the graph shows only in the past opens at a year it stood.
+  ...(body.graphYear ? { graphYear: body.graphYear } : {}),
   current: body.current ?? true,
   priority: 2,
   collectionIds: body.assets.length ? ['collected-' + body.id] : [],

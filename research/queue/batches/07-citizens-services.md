@@ -22,7 +22,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 
 **Sources that work** (checked 2026-09-30): Estimates `https://www.bcbudget.gov.bc.ca/<year>/pdf/<year>_Estimates.pdf` (2020 onward) or `https://www.bcbudget.gov.bc.ca/<year>/estimates/<year>_Estimates.pdf` (2010–2019); for 2002–2009 start at `https://www.bcbudget.gov.bc.ca/<year>/default.htm` (per-ministry service plans at `<year>/sp/<ministry>/<ministry>.pdf`, Estimates under `<year>/est/toc.htm`). Service plans from 2010 are at `https://www.bcbudget.gov.bc.ca/<year>/sp/pdf/ministry/<abbr>.pdf`, where the abbreviation varies by year; find it from the year's `default.htm`. Beyond these: BC Laws for Acts and orders in council, news.gov.bc.ca for announcements (2001 onward), BC Archives authority records, and the Wayback Machine for old gov.bc.ca pages.
 
-## The bodies (11)
+## The bodies (12)
 
 ### 1. Asset Investment Recovery
 
@@ -182,6 +182,19 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Search for:** "Connected Services BC", "CSBC"
 - **Questions:**
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+
+### 12. Vital Statistics Agency (BC Vital Statistics)
+
+- **id** `bc-vital-statistics-agency` · agency · **P3 — dated; history over time**
+- **Today:** under Ministry of Citizens’ Services. Official site: https://www2.gov.bc.ca/gov/content/life-events
+- **Collected from:** https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/pdf/ministry/citz.pdf
+- **What it does:** Registers births, deaths, marriages and changes of name in B.C. and issues the certificates that prove them. The Vital Statistics Act requires a Vital Statistics Agency in the minister's ministry, supervised by the registrar general.
+- **Held:** began 1996-04-01 (Agency established as a Special Operating Agency (the Division of Vital Statistics' change of status); provincial registration itself is far older); names on file: Division of Vital Statistics (?–2002-12-19), British Columbia Vital Statistics Agency (1996-04-01–), Vital Statistics Agency (2002-12-19–), Division of Vital Statistics (seen 1997), BC Vital Statistics Agency (seen 2025); parents on file: Ministry of Health (?–2002-12-19), Ministry of Health and Ministry Responsible for Seniors (seen 1999), Ministry of Health (?–2025-08-07), Ministry of Citizens’ Services (2025-08-07–2026-11-20), Citizens’ Services and Technology (2026-11-20–)
+- **Events on file:** 1996 name claim; 1996-04-01 established; 1997 name claim
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Vital Statistics Agency", "BC Vital Statistics", "Division of Vital Statistics", "British Columbia Vital Statistics Agency", "Division of Vital Statistics", "BC Vital Statistics Agency"
+- **Questions:**
+  - C. Names and parents: extend what is on file; fill the years between observations.
 
 ## Hand back
 
@@ -445,6 +458,31 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       "id": "connected-services-bc",
       "name": "Connected Services BC",
       "kind": "division",
+      "parent_today": "ministry-of-citizens-services-2017",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 07",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "bc-vital-statistics-agency",
+      "name": "Vital Statistics Agency",
+      "kind": "agency",
       "parent_today": "ministry-of-citizens-services-2017",
       "established": null,
       "first_observed": null,

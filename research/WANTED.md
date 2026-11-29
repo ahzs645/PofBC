@@ -419,8 +419,13 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   former Liquor Control and Licensing Branch, renamed by 5 July 2018** (the provincial bulletin; now on
   its record), and the **Industry Training Appeal Board continues as the Skilled Trades BC Appeal Board**
   from 1 December 2022 (Skilled Trades BC Act s. 42; OIC 650/2022), a continuation, not a new board.
-  Open: the LCLB's exact renaming day. Also open: Emergency Management BC, the Industry Training Appeal
-  Board, BC Ambulance Service, the old Forest Service divisions, the 2002-03 core-review tribunals.
+  Settled 29 November 2026: **Emergency Management BC** was established within the public safety
+  ministry in 2006 (year only: the Coroners Service's 2006 report and the ministry's 2006/07 report) as
+  an umbrella over PEP, the Fire Commissioner and the Coroners Service, not PEP renamed; OIC 658/2022
+  created the Ministry of Emergency Management and Climate Readiness on 7 December 2022, which EMBC's
+  divisions and staff formed (`sub-emergency-management-bc`, a reorganization). Open: the LCLB's exact
+  renaming day, EMBC's day in 2006, the Industry Training Appeal Board, BC Ambulance Service, the old
+  Forest Service divisions, the 2002-03 core-review tribunals.
 - [ ] **F6 (P3) Powertech's operating start.** Settled by decisions in Round 4: the Environmental
   Appeal Board was established on 1 January 1982 (OIC 2603/1981), and Powertech's company was
   incorporated on 29 September 1988 and named on 6 January 1989. Open: when it began operating (BC

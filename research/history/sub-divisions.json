@@ -1772,6 +1772,41 @@
       "description": "Public engagement site for land and water use planning in B.C.",
       "url": "https://planninginpartnership.ca/",
       "source": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/water-land-and-resource-stewardship"
+    },
+    {
+      "id": "bc-forest-service",
+      "name": "BC Forest Service",
+      "shortName": "BCFS",
+      "parent": "ministry-of-forests-2022",
+      "kind": "division",
+      "established": "1912-02-27",
+      "description": "The provincial forest service, created in 1912 as the Forest Branch of the Department of Lands and renamed the Forest Service in 1945. The Ministry of Forests and Range Act still requires the minister to continue a forest service.",
+      "url": null,
+      "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96300_01"
+    },
+    {
+      "id": "bc-vital-statistics-agency",
+      "name": "Vital Statistics Agency",
+      "shortName": "BC Vital Statistics",
+      "parent": "ministry-of-citizens-services-2017",
+      "kind": "agency",
+      "established": "1996-04-01",
+      "description": "Registers births, deaths, marriages and changes of name in B.C. and issues the certificates that prove them. The Vital Statistics Act requires a Vital Statistics Agency in the minister's ministry, supervised by the registrar general.",
+      "url": "https://www2.gov.bc.ca/gov/content/life-events",
+      "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/pdf/ministry/citz.pdf",
+      "note": "Parent is the pre-handover graph id: OIC 399/2025 moved the Vital Statistics program from the Minister of Health to the Minister of Citizens' Services on 7 August 2025, and OIC 421/2026 (20 November 2026) assigns the Vital Statistics Act to Citizens' Services and Technology, which REORGANIZED in src/government/cabinet2026.js already carries from ministry-of-citizens-services-2017. The 2026 Estimates and 2026/27 service plans do not name the agency."
+    },
+    {
+      "id": "bc-milk-marketing-board",
+      "name": "British Columbia Milk Marketing Board",
+      "shortName": "BC Milk Marketing Board",
+      "parent": "ministry-of-agriculture-and-food-2022",
+      "kind": "board",
+      "established": "1989",
+      "description": "The statutory commodity board for milk: it licenses dairy producers, registers and allocates milk quota, and sets milk utilization classes. It is continued under the Natural Products Marketing (BC) Act and supervised by the BC Farm Industry Review Board.",
+      "url": "https://bcmilk.com/",
+      "source": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf",
+      "note": "One of the eight marketing boards and commissions listed in the 2026/27 Agriculture and Food service plan (PDF p. 11); added despite sub-tribunals.json's 'not recorded' policy because the Legislative Library holds 1,485 items for it. Supervised by BCFIRB (bc-farm-industry-review-board); the graph has no supervision relation type, so this is in the description only. Parent carried to Agriculture by REORGANIZED (OIC 421/2026 App. B items 373 and 434 assign the Milk Industry Act, except s. 12 dairy-plant matters, and the Natural Products Marketing (BC) Act to Agriculture)."
     }
   ],
   "gaps": [

@@ -18,14 +18,14 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 
 | Parent today | 2025 | 2020 | 2015 | 2010 | 2005 | 2002 |
 |---|---|---|---|---|---|---|
-| Ministry of Forests | Ministry of Forests | Ministry of Forests, Lands, Natural Resource Operations and Rural Development | Ministry of Forests, Lands and Natural Resource Operations | Ministry of Natural Resource Operations | — | — |
 | Ministry of Jobs and Economic Growth | Ministry of Jobs and Economic Growth | Ministry of Jobs, Economic Recovery and Innovation | Ministry of Jobs, Tourism and Skills Training | Ministry of Regional Economic and Skills Development | Ministry of Advanced Education | Ministry of Advanced Education |
+| Ministry of Mining and Critical Minerals | Ministry of Mining and Critical Minerals | Ministry of Energy, Mines and Low Carbon Innovation | Ministry of Energy and Mines | Ministry of Energy | Ministry of Energy, Mines and Petroleum Resources | Ministry of Energy and Mines |
 
 **Crown and agency parents** (Columbia Power Corporation): look in the parent's annual reports and service plans, and the notes to its consolidated financial statements, which list subsidiaries each year.
 
 **Sources that work** (checked 2026-09-30): Estimates `https://www.bcbudget.gov.bc.ca/<year>/pdf/<year>_Estimates.pdf` (2020 onward) or `https://www.bcbudget.gov.bc.ca/<year>/estimates/<year>_Estimates.pdf` (2010–2019); for 2002–2009 start at `https://www.bcbudget.gov.bc.ca/<year>/default.htm` (per-ministry service plans at `<year>/sp/<ministry>/<ministry>.pdf`, Estimates under `<year>/est/toc.htm`). Service plans from 2010 are at `https://www.bcbudget.gov.bc.ca/<year>/sp/pdf/ministry/<abbr>.pdf`, where the abbreviation varies by year; find it from the year's `default.htm`. Beyond these: BC Laws for Acts and orders in council, news.gov.bc.ca for announcements (2001 onward), BC Archives authority records, and the Wayback Machine for old gov.bc.ca pages.
 
-## The bodies (14)
+## The bodies (13)
 
 ### 1. Arrow Lakes Power Corporation (ALPC)
 
@@ -87,93 +87,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period.
 
-### 5. Archaeology Branch
-
-- **id** `archaeology-branch` · division · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Forests. Official site: https://www2.gov.bc.ca/gov/content/industry/natural-resource-use/archaeology
-- **Collected from:** https://www2.gov.bc.ca/gov/content/industry/natural-resource-use/archaeology
-- **What it does:** Protects archaeological sites under the Heritage Conservation Act and issues archaeology permits.
-- **Held:** no start date; first seen 2025-03-31; parents on file: Ministry of Forests (seen 2025-03-31)
-- **Events on file:** 2025-03-31 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "Archaeology Branch"
-- **Questions:**
-  - A. It is already seen in 2025-03-31. Look earlier: the 2020 checkpoint, then the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
-
-### 6. BC Wildfire Service (BCWS)
-
-- **id** `bc-wildfire-service` · agency · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Forests. Official site: https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws
-- **Collected from:** https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws
-- **What it does:** Manages wildfire prevention and response across B.C. through six regional fire centres.
-- **Held:** no start date; first seen 2016-07; parents on file: Ministry of Forests, Lands and Natural Resource Operations (seen 2016-07)
-- **Events on file:** 1874 function origin; 1905 operational start; 1912 name in use claim; 1912 unit placement; 1912 retrospective origin claim; 1912-02-27 legislation assented; 1969 legal name change; 1978 legal name change; 1979-04 legal name change; 1981-06 name first observed; 2003-11 legislation introduced; 2010 operating name change; 2013-04-10 name observed; 2015-05-26 operating name change; 2015-05-26 name last observed; 2015-06-06 name observed; 2015-06-06 document terminology change; 2015-07-02 name first observed; 2016-07 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "BC Wildfire Service", "BCWS"
-- **Questions:**
-  - A. It is already seen in 2016-07. Look earlier: the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 19 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
-
-### 7. Office of the Chief Forester
-
-- **id** `office-of-the-chief-forester` · office · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Forests. Official site: https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/timber-supply-review-and-allowable-annual-cut
-- **Collected from:** https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Estimates.pdf
-- **What it does:** Leads timber supply review and allowable annual cut decisions, forest inventory, forest genetics, silviculture and forest health programs.
-- **Held:** no start date; first seen 2020; names on file: Office of the Chief Forester (seen 2020), Office of the Chief Forester (seen 2025)
-- **Events on file:** 1912 executive appointment; 1912 office established; 1912-02 unit established; 1912-02 unit established; 2016-02-26 executive appointment; 2020 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "Office of the Chief Forester"
-- **Questions:**
-  - A. It is already seen in 2020. Look earlier: the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 6 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: extend what is on file; fill the years between observations.
-
-### 8. Tree Improvement Branch
-
-- **id** `tree-improvement-branch` · division · **P2 — undated, but some history on file**
-- **Today:** under Ministry of Forests. Official site: https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/tree-seed
-- **Collected from:** https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/tree-seed
-- **What it does:** Protects, manages and conserves B.C.'s forest genetic resources, including tree seed.
-- **Held:** no start date; first seen 2006; parents on file: Ministry of Forests and Range (seen 2006)
-- **Events on file:** 2006 name first observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "Tree Improvement Branch"
-- **Questions:**
-  - A. It is already seen in 2006. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
-  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
-
-### 9. BC Timber Sales (BCTS)
-
-- **id** `bc-timber-sales` · program · **P3 — dated; history over time**
-- **Today:** under Ministry of Forests. Official site: https://www2.gov.bc.ca/gov/content/industry/forestry/bc-timber-sales
-- **Collected from:** https://www2.gov.bc.ca/gov/content/industry/forestry/bc-timber-sales
-- **What it does:** Manages 20 per cent of B.C.'s public timber harvest and sells Crown timber at auction.
-- **Held:** began 2003-06-20 (as BC Timber Sales dates itself, in its 10th-anniversary release of 2013); first seen 2003-05-29; names on file: BC Timber Sales (seen 2005), BC Timber Sales (seen 2010); parents on file: Ministry of Forests (seen 2003), Ministry of Forests and Range (seen 2006)
-- **Events on file:** 1988-07-11 legal instrument deposited; 2003-04-01 program organization replacement; 2003-04-01 succession claim; 2003-05-29 name first observed; 2003-06-20 unit established; 2003-06-20 succession; 2004-04-02 name observed
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "BC Timber Sales", "BCTS"
-- **Questions:**
-  - C. Names and parents: extend what is on file; fill the years between observations.
-
-### 10. Managed Forest Council
-
-- **id** `managed-forest-council` · board · **P3 — dated; history over time**
-- **Today:** under Ministry of Forests. Official site: https://www.mfcouncil.ca/
-- **Collected from:** https://www.mfcouncil.ca/
-- **What it does:** Independent provincial agency under the Private Managed Forest Land Act that regulates forest practices on private managed forest land.
-- **Held:** began 2004-05 (Council establishment)
-- **Events on file:** 2004-05 established
-- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
-- **Search for:** "Managed Forest Council"
-- **Questions:**
-  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
-
-### 11. BizPaL
+### 5. BizPaL
 
 - **id** `bizpal-bc` · program · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Jobs and Economic Growth. Official site: https://www.bcbizpal.ca/
@@ -188,7 +102,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 12. EaseBiz BC
+### 6. EaseBiz BC
 
 - **id** `easebiz-bc` · program · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Jobs and Economic Growth. Official site: https://www2.gov.bc.ca/gov/content/employment-business/business/ease-of-doing-business
@@ -203,7 +117,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 13. Small Business Roundtable
+### 7. Small Business Roundtable
 
 - **id** `small-business-roundtable` · board · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Jobs and Economic Growth.
@@ -218,7 +132,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 14. Trade and Invest British Columbia
+### 8. Trade and Invest British Columbia
 
 - **id** `trade-and-invest-british-columbia` · program · **P2 — undated, but some history on file**
 - **Today:** under Ministry of Jobs and Economic Growth. Official site: https://www.britishcolumbia.ca/
@@ -232,6 +146,79 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
   - A. It is already seen in 2025. Look earlier: the 2020 checkpoint, then the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+
+### 9. Critical Minerals Office
+
+- **id** `critical-minerals-office` · office · **P2 — undated, but some history on file**
+- **Today:** under Ministry of Mining and Critical Minerals. Official site: https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/criticalminerals/critical-minerals-office
+- **Collected from:** https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/criticalminerals/critical-minerals-office
+- **What it does:** Supports the advancement of B.C. critical minerals projects.
+- **Held:** no start date; first seen 2025; parents on file: Ministry of Mining and Critical Minerals (seen 2025)
+- **Events on file:** 2025 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Critical Minerals Office"
+- **Questions:**
+  - A. It is already seen in 2025. Look earlier: the 2020 checkpoint, then the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+
+### 10. Mineral Development Office
+
+- **id** `mineral-development-office` · office · **P2 — undated, but some history on file**
+- **Today:** under Ministry of Mining and Critical Minerals. Official site: https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/british-columbia-geological-survey/mineral-development-office
+- **Collected from:** https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/british-columbia-geological-survey/mineral-development-office
+- **What it does:** Vancouver base of the BC Geological Survey that links it with the exploration and mining companies headquartered there.
+- **Held:** no start date; first seen 2014; names on file: BC Mineral Development Office (seen 2014); parents on file: British Columbia Geological Survey, Ministry of Energy and Mines (seen 2014)
+- **Events on file:** 2014 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Mineral Development Office", "BC Mineral Development Office"
+- **Questions:**
+  - A. It is already seen in 2014. Look earlier: the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+
+### 11. Mineral Titles Online (MTO)
+
+- **id** `mineral-titles-online` · program · **P2 — undated, but some history on file**
+- **Today:** under Ministry of Mining and Critical Minerals. Official site: https://www.mtonline.gov.bc.ca/mtov/home.do
+- **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/mining
+- **What it does:** Online registry for acquiring and managing mineral, placer and coal titles.
+- **Held:** no start date; first seen 2006
+- **Events on file:** 2006 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Mineral Titles Online", "MTO"
+- **Questions:**
+  - A. It is already seen in 2006. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+
+### 12. Mines Health, Safety and Enforcement
+
+- **id** `mines-health-safety-and-enforcement` · division · **P2 — undated, but some history on file**
+- **Today:** under Ministry of Mining and Critical Minerals. Official site: https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/health-safety
+- **Collected from:** https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Estimates.pdf
+- **What it does:** Oversees health, safety and reclamation at all mineral, coal and aggregate mines through inspections, investigations and enforcement.
+- **Held:** no start date; first seen 2020; parents on file: Ministry of Energy, Mines and Petroleum Resources (seen 2020)
+- **Events on file:** 2020 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "Mines Health, Safety and Enforcement"
+- **Questions:**
+  - A. It is already seen in 2020. Look earlier: the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
+
+### 13. British Columbia Geological Survey
+
+- **id** `british-columbia-geological-survey` · division · **P3 — dated; history over time**
+- **Today:** under Ministry of Mining and Critical Minerals. Official site: https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/british-columbia-geological-survey
+- **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/mining
+- **What it does:** Provides geoscience data, surveys and mineral and coal resource information for B.C.
+- **Held:** began 1895-02-21 (The Bureau of Mines Act, 1895 established the Bureau, the predecessor from which the Survey dates its history. Section 6 provided for a Provincial Mineralogist to lead it.); first seen 1989; names on file: Provincial Bureau of Mines (seen 1896-06), Mineralogical Branch (seen 1939), Geological Division (seen 1973), Geological Branch (seen 1981-12-31), Geological Survey Branch (seen 1986)
+- **Events on file:** 1895-02-21 established; 1896-01 operational; 1917 enacted; 1938-04-01 in force; 1973 renamed; 1986 renamed; 1989 name first observed
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "British Columbia Geological Survey", "Provincial Bureau of Mines", "Mineralogical Branch", "Geological Division", "Geological Branch", "Geological Survey Branch"
+- **Questions:**
+  - C. Names and parents: extend what is on file; fill the years between observations.
 
 ## Hand back
 
@@ -342,156 +329,6 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       }
     },
     {
-      "id": "archaeology-branch",
-      "name": "Archaeology Branch",
-      "kind": "division",
-      "parent_today": "ministry-of-forests-2022",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 18",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
-      "id": "bc-wildfire-service",
-      "name": "BC Wildfire Service",
-      "kind": "agency",
-      "parent_today": "ministry-of-forests-2022",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 18",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
-      "id": "office-of-the-chief-forester",
-      "name": "Office of the Chief Forester",
-      "kind": "office",
-      "parent_today": "ministry-of-forests-2022",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 18",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
-      "id": "tree-improvement-branch",
-      "name": "Tree Improvement Branch",
-      "kind": "division",
-      "parent_today": "ministry-of-forests-2022",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 18",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
-      "id": "bc-timber-sales",
-      "name": "BC Timber Sales",
-      "kind": "program",
-      "parent_today": "ministry-of-forests-2022",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 18",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
-      "id": "managed-forest-council",
-      "name": "Managed Forest Council",
-      "kind": "board",
-      "parent_today": "ministry-of-forests-2022",
-      "established": null,
-      "first_observed": null,
-      "ended": null,
-      "names": [],
-      "parents": [],
-      "relations": [],
-      "research_events": [],
-      "date_claims": [],
-      "legal_basis": null,
-      "evidence_status": null,
-      "note": "",
-      "review": {
-        "checked": null,
-        "by": null,
-        "scope": "Batch 18",
-        "sources_checked": [],
-        "unresolved_fields": [],
-        "full_history_complete": false
-      }
-    },
-    {
       "id": "bizpal-bc",
       "name": "BizPaL",
       "kind": "program",
@@ -571,6 +408,131 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       "name": "Trade and Invest British Columbia",
       "kind": "program",
       "parent_today": "ministry-of-jobs-and-economic-growth-2025",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 18",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "critical-minerals-office",
+      "name": "Critical Minerals Office",
+      "kind": "office",
+      "parent_today": "ministry-of-mining-and-critical-minerals-2024",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 18",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "mineral-development-office",
+      "name": "Mineral Development Office",
+      "kind": "office",
+      "parent_today": "ministry-of-mining-and-critical-minerals-2024",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 18",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "mineral-titles-online",
+      "name": "Mineral Titles Online",
+      "kind": "program",
+      "parent_today": "ministry-of-mining-and-critical-minerals-2024",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 18",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "mines-health-safety-and-enforcement",
+      "name": "Mines Health, Safety and Enforcement",
+      "kind": "division",
+      "parent_today": "ministry-of-mining-and-critical-minerals-2024",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 18",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "british-columbia-geological-survey",
+      "name": "British Columbia Geological Survey",
+      "kind": "division",
+      "parent_today": "ministry-of-mining-and-critical-minerals-2024",
       "established": null,
       "first_observed": null,
       "ended": null,

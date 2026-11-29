@@ -612,7 +612,7 @@
       ]
     },
     {
-      "id": "bc-milk-marketing-board",
+      "id": "sub-bc-milk-marketing-board",
       "name": "British Columbia Milk Marketing Board",
       "shortName": "BC Milk Marketing Board",
       "aliases": [
@@ -625,24 +625,24 @@
       "kind": "independent-board",
       "family": "regulators-administration",
       "scope": "core",
-      "graphNode": null,
-      "from": null,
+      "graphNode": "sub-bc-milk-marketing-board",
+      "from": 1989,
       "to": null,
       "current": true,
       "relations": [],
-      "note": "Statutory commodity board for milk, defined in the Milk Industry Act as the British Columbia Milk Marketing Board established under s. 10 of the Natural Products Marketing (BC) Act; it is supervised by the BC Farm Industry Review Board (graph sub-bc-farm-industry-review-board, not a gallery subject). The Library files its 1,485 items under two headings, 'British Columbia Milk Marketing Board' and 'British Columbia. Milk Board'. Its report for the 1996-97 dairy year calls itself the Eighth Annual Report (July 31, 1997). Two designs: a cow-and-silos roundel (seen 1997 and 2003) and the current 'BC milk / MARKETING BOARD' wordmark.",
+      "note": "Statutory commodity board for milk, supervised by the BC Farm Industry Review Board. The Milk Industry Amendment Act, 1989 recreated the Milk Board as the British Columbia Milk Marketing Board under the Natural Products Marketing (BC) Act, and B.C. Reg. 167/94 continues it. The Library files its 1,485 items under two headings, 'British Columbia Milk Marketing Board' and 'British Columbia. Milk Board'. Two designs: a cow-and-silos roundel (seen 1997 and 2003) and the current 'BC milk / MARKETING BOARD' wordmark.",
       "sources": [
         {
-          "title": "Milk Industry Act, RSBC 1996, c. 289 (definition of board)",
+          "title": "Hansard, 18 July 1989, p. 8702 (Bill 45)",
+          "url": "https://lims.leg.bc.ca/hdms/file/Debates/34th3rd/34p_03s_890718p.htm"
+        },
+        {
+          "title": "Milk Industry Act",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96289_01"
         },
         {
-          "title": "BC Milk Marketing Board, Annual Report 2024-25 (bcmilk.com)",
+          "title": "BC Milk Marketing Board annual report 2024/25",
           "url": "https://bcmilk.com/wp-content/uploads/BCM-Annual-Report-2024-25-WEB-REV3.pdf"
-        },
-        {
-          "title": "BCMMB Annual Report for the dairy year 1996-1997 (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274906"
         }
       ],
       "nextAction": "Look for a vector of the cow-and-silos roundel (pre-2005 printed reports or the board) and for when the bcmilk wordmark replaced it.",
@@ -707,7 +707,7 @@
       ]
     },
     {
-      "id": "bc-vital-statistics-agency",
+      "id": "sub-bc-vital-statistics-agency",
       "name": "British Columbia Vital Statistics Agency",
       "shortName": "BC Vital Statistics Agency",
       "aliases": [
@@ -719,24 +719,24 @@
       "kind": "agency",
       "family": "regulators-administration",
       "scope": "core",
-      "graphNode": null,
+      "graphNode": "sub-bc-vital-statistics-agency",
       "from": null,
       "to": null,
       "current": true,
       "relations": [],
-      "note": "The provincial registry of births, deaths, marriages and changes of name, part of the health ministry (graph ministry-of-health-2011; no gallery subject). Earlier reports are filed as the Division of Vital Statistics (quarterly digests from 1996). Two designs: a 'Vital Statistics' serif-and-script mark with 'British Columbia Vital Statistics Agency' (seen 1998-2003) and the BC government signature with 'Vital Statistics Agency' (seen 2013-2015).",
+      "note": "The provincial registry of births, deaths, marriages and changes of name. It became a Special Operating Agency on 1 April 1996, and the Vital Statistics Act has named it the Vital Statistics Agency, in place of the Division of Vital Statistics, since 19 December 2002. Order in Council 399/2025 moved it from the Minister of Health to the Minister of Citizens' Services on 7 August 2025. Two designs: the 'Vital Statistics' serif-and-script mark (seen 1998-2003) and the BC government signature with 'Vital Statistics Agency' (seen 2013-2015).",
       "sources": [
         {
-          "title": "Annual Financial and Performance Report for 1998/99 (LLBC)",
+          "title": "Vital Statistics Agency annual report 1998/99",
           "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273829"
         },
         {
-          "title": "Selected Vital Statistics and Health Status Indicators, Annual Report 2003 (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271113"
+          "title": "Vital Statistics Act",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96479_01"
         },
         {
-          "title": "Selected Vital Statistics and Health Status Indicators, Annual Report 2013 (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271097"
+          "title": "Order in Council 399/2025",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0399_2025"
         }
       ],
       "nextAction": "Find when the Division became the Agency (c. 1996-98) and a positive vector of the script mark.",
@@ -834,7 +834,7 @@
       ]
     },
     {
-      "id": "livesmart-bc",
+      "id": "sub-livesmart-bc",
       "name": "LiveSmart BC",
       "shortName": "LiveSmart BC",
       "aliases": [
@@ -846,24 +846,20 @@
       "kind": "service-brand",
       "family": "provincial-programs",
       "scope": "core",
-      "graphNode": null,
+      "graphNode": "sub-livesmart-bc",
       "from": 2008,
       "to": 2014,
       "current": false,
       "relations": [],
-      "note": "Provincial climate-action and energy-efficiency brand announced on 19 February 2008; its home Efficiency Incentive Program and Small Business program ended on 31 March 2014, the business advisor service passing to BC Hydro. It was run under the energy ministry (graph ministry-of-energy-mines-and-petroleum-resources-2005) with Canada's ecoENERGY. Most of the Library's 2,422 items under the heading are public-sector Carbon Neutral Action Reports (2008-2025), catalogued to it rather than published by it.",
+      "note": "Provincial energy-efficiency program first named in the Throne Speech of 12 February 2008 and funded in that month's budget; its home and small-business programs ran until 31 March 2014, when its business advisor service passed to BC Hydro. It was run under the energy ministry. Most of the Library's 2,422 items under its heading are public-sector Carbon Neutral Action Reports catalogued to it rather than published by it.",
       "sources": [
         {
-          "title": "City of Vancouver council report, 24 June 2008 (LiveSmartBC announced 19 Feb 2008)",
-          "url": "https://council.vancouver.ca/20080624/documents/a8.pdf"
+          "title": "Speech from the Throne, 12 February 2008",
+          "url": "https://lims.leg.bc.ca/pdms/file/ldp/38th4th/Throne_Speech_2008.pdf"
         },
         {
-          "title": "BC Gov News 2014MEM0011-000386 (LiveSmart BC Small Business ends 31 March 2014)",
+          "title": "News release 2014MEM0011-000386",
           "url": "https://news.gov.bc.ca/releases/2014MEM0011-000386"
-        },
-        {
-          "title": "Carbon Neutral Update 2009 (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/57048"
         }
       ],
       "nextAction": "Check the 2008 launch release on BC Gov News for the brand announcement and look for a white reverse.",
@@ -933,10 +929,11 @@
           "variantOf": null,
           "isDarkVariant": false
         }
-      ]
+      ],
+      "graphYear": 2011
     },
     {
-      "id": "actnow-bc",
+      "id": "sub-actnow-bc",
       "name": "ActNow BC",
       "shortName": "ActNow BC",
       "aliases": [
@@ -947,24 +944,16 @@
       "kind": "campaign",
       "family": "provincial-programs",
       "scope": "core",
-      "graphNode": null,
+      "graphNode": "sub-actnow-bc",
       "from": 2005,
       "to": null,
       "current": false,
       "relations": [],
-      "note": "Cross-government health-promotion initiative launched by the Premier in March 2005 (renamed from Healthy BC 2010), the health legacy goal of the 2010 Games; it was led by the Ministry of Health and then the Ministry of Healthy Living and Sport (graph ministry-of-health-2005, ministry-of-healthy-living-and-sport-2008). The wordmark is ActNow in blue (or white) with BC in gold, usually set beside the BC government logo with a gold rule; tagline 'Every move is a good move.'",
+      "note": "Cross-government health-promotion initiative launched by the Premier on 19 March 2005, the health legacy goal of the 2010 Games. It was led in turn from the health services, tourism and sport, healthy living and sport and health ministries; the Ministry of Health still printed an ActNow BC Branch in February 2012, and no source found says when it ended or what replaced it. The wordmark is ActNow in blue (or white) with BC in gold, usually set beside the BC government logo.",
       "sources": [
         {
-          "title": "Public Health Agency of Canada, The Case of ActNowBC (archived)",
-          "url": "https://www.canada.ca/en/public-health/services/reports-publications/case-actnowbc-british-columbia-canada/section-3-case-actnowbc.html"
-        },
-        {
-          "title": "Ministry of Health 2005/06 annual service plan report, Highlights",
-          "url": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2005_2006/hlth/Highlights_of_the_Year.htm"
-        },
-        {
-          "title": "ActNow BC seniors’ community parks (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/51489"
+          "title": "Premier launches ActNow BC, 19 March 2005",
+          "url": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2005OTP0044-000322.htm"
         }
       ],
       "nextAction": "Find when ActNow BC was wound down (c. 2010-2011).",
@@ -1067,7 +1056,8 @@
           "variantOf": null,
           "isDarkVariant": false
         }
-      ]
+      ],
+      "graphYear": 2008
     },
     {
       "id": "citizens-assembly-on-electoral-reform",
@@ -1081,14 +1071,14 @@
       "kind": "advisory-council",
       "family": "historical-research",
       "scope": "core",
-      "graphNode": null,
+      "graphNode": "citizens-assembly-on-electoral-reform",
       "from": 2003,
       "to": 2004,
       "current": false,
       "relations": [
         {
           "subject": "legislative-assembly",
-          "label": "Established by motion of the Legislature (2003)",
+          "label": "The Legislature supported its creation on 30 April 2003",
           "type": "related-to"
         },
         {
@@ -1097,18 +1087,18 @@
           "type": "related-to"
         }
       ],
-      "note": "160 randomly selected citizens set up by motion of the Legislature in 2003 (announced 28 April 2003) to assess the electoral system. Its final report, Making Every Vote Count, recommending BC-STV, was released on 10 December 2004 and its Technical Report on 20 December 2004; the Assembly disbanded in December 2004 and the proposal went to the 17 May 2005 referendum. The logo is two open rings beside CITIZENS’ ASSEMBLY / ON ELECTORAL REFORM in lavender and indigo.",
+      "note": "160 randomly selected citizens, created by Cabinet on 16 May 2003 (Orders in Council 495-497/2003) after the Legislature unanimously supported the idea on 30 April 2003, to assess the electoral system and report to the Attorney General. Its final report, Making Every Vote Count, recommending BC-STV, was released on 10 December 2004, and the Assembly disbanded on 15 December 2004; the proposal went to the 17 May 2005 referendum. The logo is two open rings beside CITIZENS' ASSEMBLY / ON ELECTORAL REFORM in lavender and indigo.",
       "sources": [
         {
-          "title": "Citizens’ Assembly on Electoral Reform: history (archived site at UBC)",
+          "title": "Order in Council 495/2003",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0495_2003"
+        },
+        {
+          "title": "Citizens' Assembly history",
           "url": "https://citizensassembly.arts.ubc.ca/public/inaction/history.htm"
         },
         {
-          "title": "Making Every Vote Count: Technical Report, December 2004 (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/311158"
-        },
-        {
-          "title": "Final report (archived site)",
+          "title": "Final report, Making Every Vote Count",
           "url": "https://citizensassembly.arts.ubc.ca/resources/final_report.pdf"
         }
       ],
@@ -1147,10 +1137,11 @@
           "variantOf": null,
           "isDarkVariant": false
         }
-      ]
+      ],
+      "graphYear": 2003
     },
     {
-      "id": "emergency-management-bc",
+      "id": "sub-emergency-management-bc",
       "name": "Emergency Management BC",
       "shortName": "EMBC",
       "aliases": [
@@ -1160,30 +1151,26 @@
       "kind": "service-brand",
       "family": "provincial-administration",
       "scope": "core",
-      "graphNode": null,
+      "graphNode": "sub-emergency-management-bc",
       "from": 2006,
       "to": 2022,
       "current": false,
       "relations": [
         {
           "subject": "provincial-emergency-program",
-          "label": "Successor of the Provincial Emergency Program",
-          "type": "successor-of"
+          "label": "Its umbrella from 2006; PEP continued as a division within it",
+          "type": "related-to"
         }
       ],
-      "note": "Provincial emergency-management organization: a late-2006 PEP web page already names PEP as a division of the Ministry of Public Safety and Solicitor General, Emergency Management BC. It was succeeded by the Ministry of Emergency Management and Climate Readiness in 2022 (graph ministry-of-emergency-management-and-climate-readiness-2022, not a gallery subject). Its mark is the BC government signature with 'Emergency Management' in blue and 'BC' in gold; WANTED.md F5 lists its exact dates as open. Not the same body as Health Emergency Management BC (sub-health-emergency-management-bc).",
+      "note": "The province's emergency-management organization within the public safety ministry from 2006, an umbrella over the Provincial Emergency Program, the Office of the Fire Commissioner and the Coroners Service rather than PEP renamed. Order in Council 658/2022 created the Ministry of Emergency Management and Climate Readiness on 7 December 2022, and EMBC with its divisions and staff formed it. Its mark is the BC government signature with 'Emergency Management' in blue and 'BC' in gold. Not the same body as Health Emergency Management BC.",
       "sources": [
         {
-          "title": "PEP: Emergency Management BC page (Library and Archives Canada web archive, 5 Nov 2006)",
-          "url": "https://bac-lac.wayback.archive-it.org/web/20061105071229/http:/www.pep.bc.ca/Emerg_Mgmt_BC/Emerg_Mgmt_BC.html"
+          "title": "BC Coroners Service annual report 2006 (EMBC established within the ministry in 2006)",
+          "url": "https://www2.gov.bc.ca/assets/gov/birth-adoption-death-marriage-and-divorce/deaths/coroners-service/reports/annual/2006.pdf"
         },
         {
-          "title": "One Step at a Time: A Guide to Disaster Recovery, 2012 (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/73971"
-        },
-        {
-          "title": "Earthquake and Tsunami Smart Manual, 2015 (LLBC)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88076"
+          "title": "Order in Council 658/2022",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0658_2022"
         }
       ],
       "nextAction": "Settle WANTED F5: the order or announcement that named EMBC (2006) and the day it became the ministry (2022).",
@@ -1254,7 +1241,8 @@
           "variantOf": "emergency-management-bc",
           "isDarkVariant": true
         }
-      ]
+      ],
+      "graphYear": 2015
     },
     {
       "id": "sub-perinatal-services-bc",
@@ -1405,7 +1393,7 @@
       "assets": []
     },
     {
-      "id": "bc-forest-service",
+      "id": "sub-bc-forest-service",
       "name": "British Columbia Forest Service",
       "shortName": "BC Forest Service",
       "aliases": [
@@ -1417,24 +1405,20 @@
       "kind": "government-branch",
       "family": "historical-research",
       "scope": "core",
-      "graphNode": null,
+      "graphNode": "sub-bc-forest-service",
       "from": 1912,
       "to": null,
-      "current": false,
+      "current": true,
       "relations": [],
-      "note": "The Forest Branch was created in the Department of Lands in February 1912 and became the BC Forest Service in 1945; it served under the departments of Lands and Forests (1945), Lands, Forests and Water Resources (1962), Forests (1975/76) and the Ministry of Forests (1979). The name stayed in use on Ministry of Forests publications into the 2000s. The government graph has the departments and ministries (department-of-lands-and-forests-1945, department-of-lands-forests-and-water-resources-1962, department-of-forests-1975, ministry-of-forests-1976) but no node for the service itself.",
+      "note": "The Forest Act created a Forest Branch in the Department of Lands on 27 February 1912; an amendment of 28 March 1945 named it the Forest Service. It has served the forests departments and ministries since, and the Ministry of Forests and Range Act still directs the minister to continue a forest service. Its artwork here is images: the evergreen emblem, its government lockup and the 2002 tree oval.",
       "sources": [
         {
-          "title": "Legislative Library, author facet 'British Columbia. Forest Service' (397 items)",
-          "url": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/discover/search/objects?f.author=British%20Columbia.%20Forest%20Service,equals&dsoType=ITEM"
+          "title": "Forest Act, 1912 (s. 4(1), Forest Branch)",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/leg_archives/legarchives/897619588"
         },
         {
-          "title": "A career in the British Columbia Forest Service (Publication B. 43, 1973)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/63744"
-        },
-        {
-          "title": "Nadina Forest District burn management plan (2002)",
-          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/221879"
+          "title": "Ministry of Forests and Range Act (s. 1(3)(a))",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96300_01"
         }
       ],
       "nextAction": "Decide whether the gallery shows these documented rasters or links the Departmental Logos reconstructions (forest-service-emblem, forest-service tree oval); a source vector of either design was not found in 11 sampled Library PDFs.",

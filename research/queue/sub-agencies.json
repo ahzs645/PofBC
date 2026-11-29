@@ -16,10 +16,10 @@
     "3": "P3 — dated; history over time"
   },
   "counts": {
-    "total": 240,
+    "total": 243,
     "p1": 13,
     "p2": 170,
-    "p3": 57
+    "p3": 60
   },
   "batches": [
     {
@@ -172,7 +172,8 @@
         "service-bc",
         "bc-online",
         "bc-services-card",
-        "connected-services-bc"
+        "connected-services-bc",
+        "bc-vital-statistics-agency"
       ]
     },
     {
@@ -375,24 +376,23 @@
       "file": "batches/18-columbia-power-corporation-and-more.md",
       "parents": [
         "columbia-power",
-        "ministry-of-forests-2022",
-        "ministry-of-jobs-and-economic-growth-2025"
+        "ministry-of-jobs-and-economic-growth-2025",
+        "ministry-of-mining-and-critical-minerals-2024"
       ],
       "items": [
         "arrow-lakes-power-corporation",
         "brilliant-expansion-power-corporation",
         "brilliant-power-corporation",
         "waneta-expansion-power-corporation",
-        "archaeology-branch",
-        "bc-wildfire-service",
-        "office-of-the-chief-forester",
-        "tree-improvement-branch",
-        "bc-timber-sales",
-        "managed-forest-council",
         "bizpal-bc",
         "easebiz-bc",
         "small-business-roundtable",
-        "trade-and-invest-british-columbia"
+        "trade-and-invest-british-columbia",
+        "critical-minerals-office",
+        "mineral-development-office",
+        "mineral-titles-online",
+        "mines-health-safety-and-enforcement",
+        "british-columbia-geological-survey"
       ]
     },
     {
@@ -408,47 +408,59 @@
         "animal-health-centre",
         "feed-bc",
         "bc-farm-industry-review-board",
+        "bc-milk-marketing-board",
         "buy-bc",
         "liquor-and-cannabis-regulation-branch"
       ]
     },
     {
       "number": "20",
-      "title": "Ministry of Mining and Critical Minerals and 2 more",
-      "file": "batches/20-mining-and-critical-minerals-and-more.md",
+      "title": "Ministry of Forests",
+      "file": "batches/20-forests.md",
       "parents": [
-        "ministry-of-mining-and-critical-minerals-2024",
-        "bc-housing",
-        "forestry-innovation-investment"
+        "ministry-of-forests-2022"
       ],
       "items": [
-        "critical-minerals-office",
-        "mineral-development-office",
-        "mineral-titles-online",
-        "mines-health-safety-and-enforcement",
-        "british-columbia-geological-survey",
+        "archaeology-branch",
+        "bc-wildfire-service",
+        "office-of-the-chief-forester",
+        "tree-improvement-branch",
+        "bc-forest-service",
+        "bc-timber-sales",
+        "managed-forest-council"
+      ]
+    },
+    {
+      "number": "21",
+      "title": "British Columbia Housing Management Commission and 2 more",
+      "file": "batches/21-british-columbia-housing-management-commission-and-more.md",
+      "parents": [
+        "bc-housing",
+        "forestry-innovation-investment",
+        "ministry-of-infrastructure-2024"
+      ],
+      "items": [
         "building-bc",
         "heart-and-hearth",
         "bc-housing-licensing-and-consumer-services",
         "bc-builds",
         "fii-consulting-shanghai",
         "fii-consulting-india",
-        "forestry-innovation-consulting-vietnam"
+        "forestry-innovation-consulting-vietnam",
+        "community-capital-development",
+        "infrastructure-policy-and-partnerships",
+        "real-property-division"
       ]
     },
     {
-      "number": "21",
-      "title": "Ministry of Infrastructure and 2 more",
-      "file": "batches/21-infrastructure-and-more.md",
+      "number": "22",
+      "title": "Ministry of Labour and Ministry of Transportation and Transit",
+      "file": "batches/22-labour-and-more.md",
       "parents": [
-        "ministry-of-infrastructure-2024",
         "ministry-of-labour-2017",
         "ministry-of-transportation-and-transit-2024"
       ],
       "items": [
-        "community-capital-development",
-        "infrastructure-policy-and-partnerships",
-        "real-property-division",
         "employers-advisers-office",
         "employment-standards-branch",
         "workers-advisers-office",
@@ -462,9 +474,9 @@
       ]
     },
     {
-      "number": "22",
+      "number": "23",
       "title": "British Columbia Hydro and Power Authority and 4 more",
-      "file": "batches/22-british-columbia-hydro-and-power-authority-and-more.md",
+      "file": "batches/23-british-columbia-hydro-and-power-authority-and-more.md",
       "parents": [
         "bc-hydro",
         "bclc",
@@ -489,9 +501,9 @@
       ]
     },
     {
-      "number": "23",
+      "number": "24",
       "title": "British Columbia Ferry Services Inc. and 4 more",
-      "file": "batches/23-british-columbia-ferry-services-inc-and-more.md",
+      "file": "batches/24-british-columbia-ferry-services-inc-and-more.md",
       "parents": [
         "bc-ferry-services-inc",
         "bc-railway-company",
@@ -7389,7 +7401,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "20"
     },
     {
       "id": "bc-timber-sales",
@@ -7542,7 +7554,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "20"
     },
     {
       "id": "office-of-the-chief-forester",
@@ -7668,7 +7680,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "20"
     },
     {
       "id": "archaeology-branch",
@@ -7730,7 +7742,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "20"
     },
     {
       "id": "tree-improvement-branch",
@@ -7792,7 +7804,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "20"
     },
     {
       "id": "office-of-the-provincial-health-officer",
@@ -9878,7 +9890,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "workers-advisers-office",
@@ -9953,7 +9965,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "employers-advisers-office",
@@ -10016,7 +10028,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "employment-standards-tribunal",
@@ -10113,7 +10125,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "workers-compensation-appeal-tribunal",
@@ -10239,7 +10251,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "british-columbia-geological-survey",
@@ -10399,7 +10411,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "18"
     },
     {
       "id": "mineral-development-office",
@@ -10471,7 +10483,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "18"
     },
     {
       "id": "critical-minerals-office",
@@ -10533,7 +10545,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "18"
     },
     {
       "id": "mineral-titles-online",
@@ -10586,7 +10598,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "18"
     },
     {
       "id": "mines-health-safety-and-enforcement",
@@ -10648,7 +10660,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "18"
     },
     {
       "id": "studentaid-bc",
@@ -13080,7 +13092,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "inland-ferries",
@@ -13120,7 +13132,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "commercial-vehicle-safety-and-enforcement",
@@ -13238,7 +13250,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "passenger-transportation-branch",
@@ -13336,7 +13348,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "office-of-the-bc-container-trucking-commissioner",
@@ -13373,7 +13385,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "21"
+      "batch": "22"
     },
     {
       "id": "bc-river-forecast-centre",
@@ -13814,6 +13826,482 @@
       ],
       "generic_questions": true,
       "batch": "12"
+    },
+    {
+      "id": "bc-forest-service",
+      "name": "BC Forest Service",
+      "shortName": "BCFS",
+      "kind": "division",
+      "priority": 3,
+      "tracks": [
+        "C"
+      ],
+      "parent_today": "ministry-of-forests-2022",
+      "parent_today_name": "Ministry of Forests",
+      "parent_likely_by_year": {
+        "2002": null,
+        "2005": null,
+        "2010": "Ministry of Natural Resource Operations",
+        "2015": "Ministry of Forests, Lands and Natural Resource Operations",
+        "2020": "Ministry of Forests, Lands, Natural Resource Operations and Rural Development",
+        "2025": "Ministry of Forests"
+      },
+      "official_url": null,
+      "source_today": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96300_01",
+      "description": "The provincial forest service, created in 1912 as the Forest Branch of the Department of Lands and renamed the Forest Service in 1945. The Ministry of Forests and Range Act still requires the minister to continue a forest service.",
+      "held": {
+        "established": "1912-02-27",
+        "established_meaning": "Royal assent of the Forest Act, which created the Forest Branch. No commencement provision was found in the text held (s. 143 is the last section; the BC Laws scan lacks the Act's first page), so in force on assent",
+        "first_observed": "1912-02-24",
+        "names": [
+          {
+            "name": "Forest Branch",
+            "from": "1912-02-27",
+            "to": "1945-03-28",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/904114023",
+            "locator": "From: Forest Act 1912 s. 4(1) (assent per Journals 27 Feb 1912). To: Forest Act Amendment Act, 1945 (S.B.C. 1945, c. 31), assented 28th March, 1945, s. 8(c): 'By striking out the words \"Forest Branch\" wherever they appear, and substituting the words \"Forest Service.\"'; s. 9: references to the Forest Branch 'shall be deemed to be a mention of or reference to the Forest Service'"
+          },
+          {
+            "name": "Forest Service",
+            "from": "1945-03-28",
+            "to": null,
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/904114023",
+            "locator": "S.B.C. 1945, c. 31, ss. 8(c) and 9 (no commencement section; assented 28th March, 1945)"
+          },
+          {
+            "name": "British Columbia Forest Service",
+            "from": null,
+            "to": null,
+            "observed_on": "1973",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/63744",
+            "locator": "A career ... in the British Columbia Forest Service, Publication B. 43, 'Revised and reprinted, 1973' (Library PDF p. 4)"
+          },
+          {
+            "name": "BC Forest Service",
+            "from": null,
+            "to": null,
+            "observed_on": "2012-02-27",
+            "coverage": "observation_only",
+            "source": "https://news.gov.bc.ca/releases/2012FOR0018-000198",
+            "locator": "Release 2012FOR0018-000198 (Monday, February 27, 2012), para 1: 'the centennial birthday of the BC Forest Service'"
+          }
+        ],
+        "parents": [
+          {
+            "name": "Department of Lands",
+            "from": "1912-02-27",
+            "to": "1945-03-28",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/978730807",
+            "locator": "From: Forest Act 1912 s. 4(1) ('in the Department of Lands'). To: Department of Lands Amendment Act (S.B.C. 1945, c. 45), assented 28th March, 1945, s. 2: 'Department of Lands' replaced by 'Department of Lands and Forests'"
+          },
+          {
+            "name": "Department of Lands and Forests",
+            "from": null,
+            "to": null,
+            "observed_on": "1945-03-28",
+            "coverage": "observation_only",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/978730807",
+            "locator": "S.B.C. 1945, c. 45, s. 6: 'The Deputy Minister of Forests shall have jurisdiction over the Forest Service of the Department of Lands and Forests as Forest Service is defined in the \"Forest Act\"'"
+          },
+          {
+            "name": "Department of Lands, Forests, and Water Resources",
+            "from": null,
+            "to": null,
+            "observed_on": "1973",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/63744",
+            "locator": "Publication B. 43 (1973), 'Forest Service Organization' (Library PDF p. 5): 'The Forest Service is a branch of the Department of Lands, Forests, and Water Resources'"
+          },
+          {
+            "name": "Ministry of Forests",
+            "from": null,
+            "to": null,
+            "observed_on": "1978-06-29",
+            "coverage": "observation_only",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1568644747",
+            "locator": "Ministry of Forests Act (S.B.C. 1978, c. 27), assented June 29, 1978, s. 2(1) constitutes 'the Ministry of Forests'; s. 2(3)(a): the minister 'shall continue a forest service'; s. 14: in force by proclamation (day not traced)"
+          },
+          {
+            "name": "Ministry of Forests, Lands and Natural Resource Operations",
+            "from": null,
+            "to": null,
+            "observed_on": "2012-02-27",
+            "coverage": "observation_only",
+            "source": "https://news.gov.bc.ca/releases/2012FOR0018-000198",
+            "locator": "Release 2012FOR0018-000198, quote of the 'Minister of Forests, Lands and Natural Resource Operations Steve Thomson' and contact line"
+          },
+          {
+            "name": "Ministry of Forests and Range",
+            "from": null,
+            "to": null,
+            "observed_on": "2026-11-24",
+            "coverage": "observation_only",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96300_01",
+            "locator": "Ministry of Forests and Range Act, R.S.B.C. 1996, c. 300, consolidation current to November 24, 2026, s. 1(1) 'the Ministry of Forests and Range is continued'; s. 1(3)(a): the minister 'is to continue a forest service'"
+          }
+        ],
+        "events": [
+          {
+            "date": "1912-02-24",
+            "precision": "day",
+            "type": "appropriation_heading",
+            "title": "BC Forest Service: Supply vote for 1912/13 already heads a 'Forest Branch' three days before the Forest Act's assent; not evidence of an earlier branch",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/leg_archives/legarchives/897619588"
+            ],
+            "locator": "Journals 1912, 24th February, printed p. 86 (PDF p. 18), supply resolution 255: 'Miscellaneous (Department of Lands), Water Rights Branch, $111,040; Forest Branch, $300,404 ... to 31st March, 1913'",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1912-02-24",
+            "precision": "day",
+            "type": "name_first_observed",
+            "title": "BC Forest Service: the name first seen in this review's sources",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/leg_archives/legarchives/897619588"
+            ],
+            "locator": "Printed p. 86 (PDF p. 18), resolution 255",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1912-02-27",
+            "precision": "day",
+            "type": "established",
+            "title": "BC Forest Service: Royal assent of the Forest Act, which created the Forest Branch. No commencement provision was found in the text held (s. 143 is the last section; the BC Laws scan lacks the Act's first page), so in force on assent",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/leg_archives/legarchives/897619588",
+              "https://news.gov.bc.ca/releases/2012FOR0018-000198"
+            ],
+            "locator": "Journals of the Legislative Assembly 1912, 27th February, printed pp. 103-104 (PDF pp. 35-36): Bill (No. 4) 'An Act respecting Forests and Crown Timber Lands ...' among the bills to which 'His Honour was pleased, in His Majesty's name, to give assent'. The Act (S.B.C. 1912, c. 17, https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1129898297), s. 4(1), printed p. 82 (PDF p. 1): 'there shall be in the Department of Lands of the Province of British Columbia a branch known as the Forest Branch.'",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2012-02-27",
+            "precision": "day",
+            "type": "centenary_observed",
+            "title": "BC Forest Service: Government celebrates the Forest Service's centenary as a living agency",
+            "sources": [
+              "https://news.gov.bc.ca/releases/2012FOR0018-000198"
+            ],
+            "locator": "Para 1: 'One hundred years ago today, the Province created the first government agency to preserve B.C.'s forests ... Since Feb. 27, 1912, the BC Forest Service has been in charge of managing and protecting the province's forests and range lands.'",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2013",
+            "precision": "year",
+            "type": "publication_attribution_observed",
+            "title": "BC Forest Service: Latest catalogue attribution to the Forest Service (the Library's heading, not necessarily the imprint)",
+            "sources": [
+              "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/discover/search/objects?query=*&f.author=British%20Columbia.%20Forest%20Service,equals&sort=dc.date.issued,DESC"
+            ],
+            "locator": "Legislative Library author facet 'British Columbia. Forest Service' (397 items), latest dated item: 'Forest Act tenure transfer overview and procedures' (2013, handle 123456789/226603), published by the Ministry of Forests, Lands and Natural Resource Operations",
+            "status": "source_reported_past"
+          }
+        ]
+      },
+      "review_status": "documented_partial",
+      "questions": [
+        "C. Names and parents: extend what is on file; fill the years between observations."
+      ],
+      "generic_questions": false,
+      "batch": "20"
+    },
+    {
+      "id": "bc-vital-statistics-agency",
+      "name": "Vital Statistics Agency",
+      "shortName": "BC Vital Statistics",
+      "kind": "agency",
+      "priority": 3,
+      "tracks": [
+        "C"
+      ],
+      "parent_today": "ministry-of-citizens-services-2017",
+      "parent_today_name": "Ministry of Citizens’ Services",
+      "parent_likely_by_year": {
+        "2002": "Ministry of Skills Development and Labour",
+        "2005": "Ministry of Labour and Citizen's Services",
+        "2010": "Ministry of Citizens’ Services",
+        "2015": "Ministry of Technology, Innovation and Citizen's Services",
+        "2020": "Ministry of Citizens’ Services",
+        "2025": "Ministry of Citizens’ Services"
+      },
+      "official_url": "https://www2.gov.bc.ca/gov/content/life-events",
+      "source_today": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/pdf/ministry/citz.pdf",
+      "description": "Registers births, deaths, marriages and changes of name in B.C. and issues the certificates that prove them. The Vital Statistics Act requires a Vital Statistics Agency in the minister's ministry, supervised by the registrar general.",
+      "held": {
+        "established": "1996-04-01",
+        "established_meaning": "Agency established as a Special Operating Agency (the Division of Vital Statistics' change of status); provincial registration itself is far older",
+        "first_observed": null,
+        "names": [
+          {
+            "name": "Division of Vital Statistics",
+            "from": null,
+            "to": "2002-12-19",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96479_pit",
+            "locator": "Section 31 BEFORE amended by 2002-74-24, effective December 19, 2002 (BC Reg 381/2002): \"there must be in the Ministry of Health a Division of Vital Statistics\""
+          },
+          {
+            "name": "British Columbia Vital Statistics Agency",
+            "from": "1996-04-01",
+            "to": null,
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273829",
+            "locator": "Printed p. 1 (PDF p. 10): \"the British Columbia Vital Statistics Agency, established April 1, 1996\""
+          },
+          {
+            "name": "Vital Statistics Agency",
+            "from": "2002-12-19",
+            "to": null,
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96479_pit",
+            "locator": "Section 31 re-enacted by Vital Statistics Amendment Act, 2002 (S.B.C. 2002, c. 74, s. 24; Bill 68), effective December 19, 2002 (BC Reg 381/2002): \"There must be a Vital Statistics Agency in the minister's ministry.\""
+          },
+          {
+            "name": "Division of Vital Statistics",
+            "from": null,
+            "to": null,
+            "observed_on": "1997",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271101",
+            "locator": "Selected Vital Statistics and Health Status Indicators, Annual Report 1997 (126th), front cover, LLBC download PDF p. 2: \"DIVISION OF VITAL STATISTICS\""
+          },
+          {
+            "name": "BC Vital Statistics Agency",
+            "from": null,
+            "to": null,
+            "observed_on": "2025",
+            "coverage": "observation_only",
+            "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/ministry/hlth.pdf",
+            "locator": "Ministry of Health 2024/25 Annual Service Plan Report, PDF p. 7: \"Ministry of Health and the BC Vital Statistics Agency\""
+          }
+        ],
+        "parents": [
+          {
+            "name": "Ministry of Health",
+            "from": null,
+            "to": "2002-12-19",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96479_pit",
+            "locator": "Section 31 (1) before 2002-74-24: \"there must be in the Ministry of Health a Division of Vital Statistics\"; s. 31 (3): the Director \"is directly responsible in all matters to the Minister of Health\""
+          },
+          {
+            "name": "Ministry of Health and Ministry Responsible for Seniors",
+            "from": null,
+            "to": null,
+            "observed_on": "1999",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273829",
+            "locator": "Title page (PDF pp. 2-3): \"British Columbia Vital Statistics Agency ... Annual Financial and Performance Report For 1998/99 ... Ministry of Health and Ministry Responsible for Seniors\""
+          },
+          {
+            "name": "Ministry of Health",
+            "from": null,
+            "to": "2025-08-07",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0399_2025",
+            "locator": "OIC 399/2025, approved and ordered August 7, 2025, Schedule s. 1 (adds s. 6.1 to OIC 596/2024 App. A): duties, powers and functions of the Minister of Health respecting ... the Vital Statistics program \"are transferred to the Minister of Citizens’ Services\"; s. 2 (App. B item 633, Vital Statistics Act → Citizens’ Services)"
+          },
+          {
+            "name": "Ministry of Citizens’ Services",
+            "from": "2025-08-07",
+            "to": "2026-11-20",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0399_2025",
+            "locator": "OIC 399/2025 (start); OIC 421/2026, approved November 20, 2026, Appendix B item 642 (PDF p. 44) for the end"
+          },
+          {
+            "name": "Citizens’ Services and Technology",
+            "from": "2026-11-20",
+            "to": null,
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0421_2026",
+            "locator": "OIC 421/2026, Appendix B item 642 (PDF p. 44): \"Vital Statistics Act — Citizens’ Services and Technology\""
+          }
+        ],
+        "events": [
+          {
+            "date": "1996",
+            "precision": "year",
+            "type": "name_claim",
+            "title": "Vital Statistics Agency: Unverified: the page returned a JavaScript bot challenge and was not read. The summary says the Division became the Agency in 1996, consistent with the 1998/99 report.",
+            "sources": [
+              "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-vital-statistics-agency"
+            ],
+            "locator": "BC Archives authority record, dates of existence and history (as reported in a search-engine summary only)",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1996-04-01",
+            "precision": "day",
+            "type": "established",
+            "title": "Vital Statistics Agency: Agency established as a Special Operating Agency (the Division of Vital Statistics' change of status); provincial registration itself is far older",
+            "sources": [
+              "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273829"
+            ],
+            "locator": "Annual Financial and Performance Report for 1998/99, printed p. 1 (PDF p. 10 of the LLBC download), Message from the Chief Executive Officer: \"the British Columbia Vital Statistics Agency, established April 1, 1996\"; printed p. 11 (PDF p. 20), s. 4.1: \"The Vital Statistics Agency became a Special Operating Agency on April 1, 1996.\"",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1997",
+            "precision": "year",
+            "type": "name_claim",
+            "title": "Vital Statistics Agency: Archives guide dates the Agency name to 1997, a year later than the agency's own 1 April 1996 establishment statement; not used.",
+            "sources": [
+              "https://royalbcmuseum.bc.ca/assets/archivesdocs/guide_to_british_columbia_vital_event_registration_records_july_2019.pdf"
+            ],
+            "locator": "BC Archives Research Guide – Vital Events (2019), PDF p. 4, footnote 10 to 'the BC Ministry of Health Division of Vital Statistics': \"BC Vital Statistics Agency since 1997.\"",
+            "status": "source_reported_past"
+          }
+        ]
+      },
+      "review_status": "documented_partial",
+      "questions": [
+        "C. Names and parents: extend what is on file; fill the years between observations."
+      ],
+      "generic_questions": false,
+      "batch": "07"
+    },
+    {
+      "id": "bc-milk-marketing-board",
+      "name": "British Columbia Milk Marketing Board",
+      "shortName": "BC Milk Marketing Board",
+      "kind": "board",
+      "priority": 3,
+      "tracks": [
+        "C"
+      ],
+      "parent_today": "ministry-of-agriculture-and-food-2022",
+      "parent_today_name": "Ministry of Agriculture and Food",
+      "parent_likely_by_year": {
+        "2002": "Ministry of Agriculture, Food and Fisheries",
+        "2005": "Ministry of Agriculture and Lands",
+        "2010": "Ministry of Agriculture",
+        "2015": "Ministry of Agriculture",
+        "2020": "Ministry of Agriculture, Food and Fisheries",
+        "2025": "Ministry of Agriculture and Food"
+      },
+      "official_url": "https://bcmilk.com/",
+      "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf",
+      "description": "The statutory commodity board for milk: it licenses dairy producers, registers and allocates milk quota, and sets milk utilization classes. It is continued under the Natural Products Marketing (BC) Act and supervised by the BC Farm Industry Review Board.",
+      "held": {
+        "established": "1989",
+        "established_meaning": "Board recreated under the Natural Products Marketing (BC) Act by the Milk Industry Amendment Act, 1989 (S.B.C. 1989, c. 70); day of assent and of the establishing order not found",
+        "first_observed": null,
+        "names": [
+          {
+            "name": "Milk Board",
+            "from": null,
+            "to": "1989",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://lims.leg.bc.ca/hdms/file/Debates/34th3rd/34p_03s_890718p.htm",
+            "locator": "p. 8702: \"the existing Milk Industry Act, which established the Milk Board\" ... \"recreate the Milk Board as the British Columbia Milk Marketing Board\""
+          },
+          {
+            "name": "British Columbia Milk Marketing Board",
+            "from": "1989",
+            "to": null,
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/94consol18/94consol18/79258",
+            "locator": "Milk Industry Act, RSBC 1979 c. 258 (1994 consolidation), s. 1: \"'board' means the British Columbia Milk Marketing Board established under section 12 of the Natural Products Marketing (BC) Act\"; Historical Note(s) ... 1989-70-1"
+          },
+          {
+            "name": "British Columbia Milk Marketing Board",
+            "from": null,
+            "to": null,
+            "observed_on": "1997-07-31",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274906",
+            "locator": "Annual Report for the 1996/1997 Dairy Year, cover: \"Eighth Annual Report, July 31, 1997\"; p. 3 \"Welcome to the Eighth Annual General Meeting of the British Columbia Milk Marketing Board\""
+          },
+          {
+            "name": "BC Milk Marketing Board",
+            "from": null,
+            "to": null,
+            "observed_on": "2026",
+            "coverage": "observation_only",
+            "source": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf",
+            "locator": "Ministry of Agriculture and Food 2026/27 – 2028/29 Service Plan, PDF p. 11, 'Marketing Boards and Commissions'"
+          }
+        ],
+        "parents": [
+          {
+            "name": "Ministry of Agriculture and Food",
+            "from": null,
+            "to": null,
+            "observed_on": "2026",
+            "coverage": "observation_only",
+            "source": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf",
+            "locator": "PDF p. 11: \"The Marketing Boards and Commissions include: ... BC Milk Marketing Board ...\""
+          },
+          {
+            "name": "Agriculture",
+            "from": "2026-11-20",
+            "to": null,
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0421_2026",
+            "locator": "OIC 421/2026, Appendix B item 434 (PDF p. 33), Natural Products Marketing (BC) Act → Agriculture; item 373 (PDF p. 27), Milk Industry Act except s. 12 dairy-plant matters → Agriculture"
+          }
+        ],
+        "events": [
+          {
+            "date": "1989",
+            "precision": "year",
+            "type": "established",
+            "title": "British Columbia Milk Marketing Board: Board recreated under the Natural Products Marketing (BC) Act by the Milk Industry Amendment Act, 1989 (S.B.C. 1989, c. 70); day of assent and of the establishing order not found",
+            "sources": [
+              "https://lims.leg.bc.ca/hdms/file/Debates/34th3rd/34p_03s_890718p.htm"
+            ],
+            "locator": "Hansard, 18 July 1989 (afternoon), p. 8702, second reading of Bill 45, Milk Industry Amendment Act, 1989 (Hon. Mr. Savage): \"repeal the existing Milk Industry Act, which established the Milk Board and its authority, recreate the Milk Board as the British Columbia Milk Marketing Board under the Natural Products Marketing (BC) Act\"",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1994-06-10",
+            "precision": "day",
+            "type": "continuation_claim",
+            "title": "British Columbia Milk Marketing Board: Current regulation continues the board; not its establishment.",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/167_94"
+            ],
+            "locator": "Header: \"B.C. Reg. 167/94 O.C. 749/94 Deposited June 10, 1994\"; s. 3 (1) \"is continued\"",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1994-07-19",
+            "precision": "day",
+            "type": "federal_delegation",
+            "title": "British Columbia Milk Marketing Board: Federal order replacing C.R.C., c. 143, granting interprovincial and export powers.",
+            "sources": [
+              "https://laws-lois.justice.gc.ca/eng/regulations/SOR-94-511/FullText.html"
+            ],
+            "locator": "Registration 1994-07-19, P.C. 1994-1215; s. 2 'Board' means the BCMMB \"established pursuant to the Natural Products Marketing (BC) Act\"",
+            "status": "source_reported_past"
+          }
+        ]
+      },
+      "review_status": "documented_partial",
+      "questions": [
+        "C. Names and parents: extend what is on file; fill the years between observations."
+      ],
+      "generic_questions": false,
+      "batch": "19"
     },
     {
       "id": "bc-review-board",
@@ -15965,7 +16453,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "20"
     },
     {
       "id": "bc-cancer",
@@ -17325,7 +17813,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "powertech-labs",
@@ -17503,7 +17991,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "bchpa-captive-insurance",
@@ -17565,7 +18053,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "columbia-hydro-constructors",
@@ -17632,7 +18120,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "tongass-power-and-light",
@@ -17694,7 +18182,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "playnow",
@@ -17746,7 +18234,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "bc-lottotech-international",
@@ -17809,7 +18297,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "bc-builds",
@@ -17857,7 +18345,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "21"
     },
     {
       "id": "bc-housing-licensing-and-consumer-services",
@@ -17919,7 +18407,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "21"
     },
     {
       "id": "heart-and-hearth",
@@ -17972,7 +18460,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "21"
     },
     {
       "id": "building-bc",
@@ -18035,7 +18523,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "21"
     },
     {
       "id": "arrow-lakes-power-corporation",
@@ -18284,7 +18772,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "23"
+      "batch": "24"
     },
     {
       "id": "fii-consulting-shanghai",
@@ -18346,7 +18834,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "21"
     },
     {
       "id": "fii-consulting-india",
@@ -18398,7 +18886,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "21"
     },
     {
       "id": "forestry-innovation-consulting-vietnam",
@@ -18460,7 +18948,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "20"
+      "batch": "21"
     },
     {
       "id": "vancouver-convention-centre",
@@ -18512,7 +19000,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "bc-place",
@@ -18564,7 +19052,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "bc-renaissance-capital-fund",
@@ -18617,7 +19105,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "23"
+      "batch": "24"
     },
     {
       "id": "bcr-properties",
@@ -18679,7 +19167,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "23"
+      "batch": "24"
     },
     {
       "id": "pattullo-bridge-replacement",
@@ -19044,7 +19532,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "bc-cannabis-stores",
@@ -19097,7 +19585,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "bc-archives",
@@ -19159,7 +19647,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "imax-victoria",
@@ -19211,7 +19699,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "22"
+      "batch": "23"
     },
     {
       "id": "quadreal-property-group",
@@ -19260,7 +19748,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "23"
+      "batch": "24"
     },
     {
       "id": "pacific-marine-leasing",
@@ -19300,7 +19788,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": true,
-      "batch": "23"
+      "batch": "24"
     },
     {
       "id": "pacific-marine-holdings",
@@ -19336,7 +19824,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "23"
+      "batch": "24"
     }
   ]
 }

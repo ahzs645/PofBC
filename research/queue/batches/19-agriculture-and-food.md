@@ -22,7 +22,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 
 **Sources that work** (checked 2026-09-30): Estimates `https://www.bcbudget.gov.bc.ca/<year>/pdf/<year>_Estimates.pdf` (2020 onward) or `https://www.bcbudget.gov.bc.ca/<year>/estimates/<year>_Estimates.pdf` (2010–2019); for 2002–2009 start at `https://www.bcbudget.gov.bc.ca/<year>/default.htm` (per-ministry service plans at `<year>/sp/<ministry>/<ministry>.pdf`, Estimates under `<year>/est/toc.htm`). Service plans from 2010 are at `https://www.bcbudget.gov.bc.ca/<year>/sp/pdf/ministry/<abbr>.pdf`, where the abbreviation varies by year; find it from the year's `default.htm`. Beyond these: BC Laws for Acts and orders in council, news.gov.bc.ca for announcements (2001 onward), BC Archives authority records, and the Wayback Machine for old gov.bc.ca pages.
 
-## The bodies (7)
+## The bodies (8)
 
 ### 1. Agriculture Insurance and Income Protection programs
 
@@ -93,7 +93,20 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: extend what is on file; fill the years between observations.
 
-### 6. Buy BC
+### 6. British Columbia Milk Marketing Board (BC Milk Marketing Board)
+
+- **id** `bc-milk-marketing-board` · board · **P3 — dated; history over time**
+- **Today:** under Ministry of Agriculture and Food. Official site: https://bcmilk.com/
+- **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf
+- **What it does:** The statutory commodity board for milk: it licenses dairy producers, registers and allocates milk quota, and sets milk utilization classes. It is continued under the Natural Products Marketing (BC) Act and supervised by the BC Farm Industry Review Board.
+- **Held:** began 1989 (Board recreated under the Natural Products Marketing (BC) Act by the Milk Industry Amendment Act, 1989 (S.B.C. 1989, c. 70); day of assent and of the establishing order not found); names on file: Milk Board (?–1989), British Columbia Milk Marketing Board (1989–), British Columbia Milk Marketing Board (seen 1997-07-31), BC Milk Marketing Board (seen 2026); parents on file: Ministry of Agriculture and Food (seen 2026), Agriculture (2026-11-20–)
+- **Events on file:** 1989 established; 1994-06-10 continuation claim; 1994-07-19 federal delegation
+- **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
+- **Search for:** "British Columbia Milk Marketing Board", "BC Milk Marketing Board", "Milk Board", "BC Milk Marketing Board"
+- **Questions:**
+  - C. Names and parents: extend what is on file; fill the years between observations.
+
+### 7. Buy BC
 
 - **id** `buy-bc` · program · **P3 — dated; history over time**
 - **Today:** under Ministry of Agriculture and Food. Official site: https://buybc.gov.bc.ca/
@@ -106,7 +119,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Questions:**
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
-### 7. Liquor and Cannabis Regulation Branch (LCRB)
+### 8. Liquor and Cannabis Regulation Branch (LCRB)
 
 - **id** `liquor-and-cannabis-regulation-branch` · division · **P3 — dated; history over time**
 - **Today:** under Ministry of Agriculture and Food. Official site: https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing
@@ -231,6 +244,31 @@ Return **one JSON object for the batch, with one record per body**, in the shape
       "id": "bc-farm-industry-review-board",
       "name": "British Columbia Farm Industry Review Board",
       "kind": "tribunal",
+      "parent_today": "ministry-of-agriculture-and-food-2022",
+      "established": null,
+      "first_observed": null,
+      "ended": null,
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": null,
+      "note": "",
+      "review": {
+        "checked": null,
+        "by": null,
+        "scope": "Batch 19",
+        "sources_checked": [],
+        "unresolved_fields": [],
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "bc-milk-marketing-board",
+      "name": "British Columbia Milk Marketing Board",
+      "kind": "board",
       "parent_today": "ministry-of-agriculture-and-food-2022",
       "established": null,
       "first_observed": null,
