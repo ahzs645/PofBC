@@ -7,6 +7,9 @@ Used by scripts/extract-vancouver-guide.py and for single extractions recorded i
 
 A recipe is { page (1-based), region: [x0, y0, x1, y1] in PDF points from the top-left,
 excludeFills?: ["#c22134", "" for unfilled], excludeBoxes?: [[x0, y0, x1, y1]] }.
+With keepImages: true, the bitmaps the page draws inside the region are kept too (placed or masked
+images that are part of the mark, such as a shaded globe). The result then contains bitmaps: it is
+bitmap-containing artwork, not pure vector, and its counts say so.
 """
 import copy
 import re
@@ -80,8 +83,15 @@ def extent(points, m):
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
 
 
-def drawn(root):
-    """Each drawn element outside <defs>, with its composed matrix, its extent and its fill."""
+def image_extent(node, m):
+    x, y = float(node.get('x', 0)), float(node.get('y', 0))
+    w, h = float(node.get('width', 0)), float(node.get('height', 0))
+    return extent([(x, y), (x + w, y), (x, y + h), (x + w, y + h)], m)
+
+
+def drawn(root, images=False):
+    """Each drawn element outside <defs>, with its composed matrix, its extent and its fill.
+    Bitmaps count only when `images` is set; otherwise they have no extent and are never kept."""
     definitions = {node.get('id'): node for node in root.iter() if node.get('id')}
     found = []
 
@@ -92,9 +102,14 @@ def drawn(root):
         fill = node.get('fill', fill)
         if node.tag == TAG('path'):
             found.append((node, extent(points_of(node.get('d', '')), m), fill))
+        elif node.tag == TAG('image'):
+            found.append((node, image_extent(node, m) if images else None, fill))
         elif node.tag == TAG('use'):
             target = definitions[(node.get(HREF[1]) or node.get(HREF[0]))[1:]]
             inner = multiply(m, matrix_of(target))
+            if target.tag == TAG('image'):
+                found.append((node, image_extent(target, inner) if images else None, fill))
+                return
             pts = [p for part in target.iter(TAG('path')) for p in points_of(part.get('d', ''))]
             found.append((node, extent(pts, inner), fill))
         for child in node:
@@ -120,7 +135,7 @@ def produce(recipe, document):
     x0, y0, x1, y1 = recipe['region']
     excluded = {colour.lower() for colour in recipe.get('excludeFills', [])}
     tolerance = 0.5
-    selected = [(node, box) for node, box, fill in drawn(root)
+    selected = [(node, box) for node, box, fill in drawn(root, recipe.get('keepImages', False))
                 if box and box[0] >= x0 - tolerance and box[1] >= y0 - tolerance
                 and box[2] <= x1 + tolerance and box[3] <= y1 + tolerance
                 and (fill or '').lower() not in excluded

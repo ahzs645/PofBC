@@ -16,6 +16,7 @@ record in `src/gallery/archivalReportArtwork.js`. The exceptions are the AGLG, r
 | BC Ferries (Crown corporation) | The corporation's own vector of the geometric dogwood lockup, in white, now leading that era ahead of the reconstructions | Annual report 2000/01, handle 274739 |
 | BC Transit | The flag beside the name, the earliest dated sighting of the flag design (2001; it had been "by 2007–2008") | Performance Plan 2001–2004, handle 286254 |
 | bcIMC (now BCI) | The globe-and-initials mark and its "Investing responsibly for results" lockup, raster only | Annual Report 2014/15, handle 291471; Responsible Investing Newsletter April 2015, handle 216851 |
+| bcIMC, earlier design (added 29 Nov) | `bcimc-2003-boxed-initials`: the initials in two boxes with an offset shadow under a pale globe, with the full name. It is mixed artwork: vector paths with the PDF's own 18 × 18 px globe image. The 2005/06 report is a sighting. | Annual reports 2003/04 and 2005/06, handles 291466 and 291486 |
 | Leading Edge BC | The black version of the framed mark; a 2006 sighting of the white cover wordmark | ICT cluster brochure, 2006, handle 316442 |
 | Auditor General for Local Government | A new body (2012–2022): symbol, name and values line | CRD performance audit, December 2018, handle 223537 |
 
@@ -45,6 +46,11 @@ already added, and mixed-media copies.
   published artwork, not a layout the office printed.
 - **bcIMC:** All the sources found are raster or mixed: the 2014/15 report draws the globe as an image
   inside vector lettering. The best raster is shown until a pure-vector copy turns up.
+  The 2003/04 and 2005/06 reports (checked 29 November) carry an earlier design, whose globe's sphere
+  is likewise an image (18 × 18 and 12 × 12 px), so it is kept as an SVG that contains bitmap artwork.
+  It was extracted with the new `keepImages` option of `scripts/pdf_vector_region.py`. Rendered with
+  its images, the 2014/15 globe's masked highlights do not survive MuPDF's SVG, so that mark stays the
+  1000 dpi rendering.
 - **Display copies:** These PDFs draw letters one by one, so the automatic redraw left many marks
   half-recoloured. The overrides in `scripts/collected-display-overrides.json` use each body's own
   documented colourway where one exists: Pension white, BCTC white, E-Comm black. Otherwise they use
@@ -52,7 +58,7 @@ already added, and mixed-media copies.
 
 ## Open leads
 
-- **bcIMC:** a pure-vector mark, most likely in the 2001–2013 annual reports of the same run.
+- **bcIMC:** a pure-vector mark, in the run's reports not yet opened: 1999/2000–2002/03 (handles 291467, 291480, 291487, 291474), 2004/05 (291479) and 2006/07–2013/14 (291473 onward).
 - **BC Pension Corporation:** the 2000/01 report (handle 289944), the run's earliest, not yet opened.
 - **BC Transit:** the 2001 annual report (handle 272787).
 - **AGLG:** its first reports, 2013–2014, and a government-graph node.

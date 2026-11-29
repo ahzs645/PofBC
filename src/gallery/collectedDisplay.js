@@ -459,6 +459,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "bcimc-2003-boxed-initials": {
+  "light": {
+   "file": "identity-display/bcimc-2003-boxed-initials.light.svg",
+   "aspect": 2.6708,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/bcimc-2003-boxed-initials.dark.svg",
+   "aspect": 2.6708,
+   "recoloured": false
+  }
+ },
  "vector-infrastructure-bc-2026-colour-source-vector": {
   "light": {
    "file": "identity-display/vector-infrastructure-bc-2026-colour-source-vector.light.svg",
