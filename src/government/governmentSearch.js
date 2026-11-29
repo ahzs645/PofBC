@@ -88,7 +88,9 @@ export const buildSearchIndex = () => {
 let index = null
 const searchIndex = () => (index ??= buildSearchIndex())
 
-export const normal = (text) => String(text ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9 ]+/g, ' ')
+export const normal = (text) => String(text ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  .replace(/\b(?:[a-z]\.){2,}(?:[a-z]\.?)?/g, (initials) => initials.replaceAll('.', ''))
+  .replace(/[^a-z0-9 ]+/g, ' ')
 
 /** Up to ten matches for every word of `query`: bodies before people, the most recent first. */
 export const search = (query) => {

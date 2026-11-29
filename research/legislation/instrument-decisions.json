@@ -1,6 +1,6 @@
 {
   "schema": "instrument-decisions/1",
-  "reviewed_on": "2026-11-28",
+  "reviewed_on": "2026-11-29",
   "note": "Reviewed readings of citations the instrument catalogue's rules leave for review (research/audit/instruments-review.json). Each decision is read from the event's own title and locator, or the body's own record, as already held in the repository: no new research. `cite` must read as exactly one instrument; `relation` null keeps the instrument as a dated event citing it, without a stated relationship; an empty `instruments` list records that the citation names no instrument to catalogue. `body` overrides the event's subject where the relationship is with another body the event names.",
   "aliases": {
     "act-park-act": {
@@ -39,6 +39,24 @@
     "act-miscellaneous-statutes-amendment-act-2003": "The 2003 Act is not the 1985 (No. 3) Act."
   },
   "events": {
+    "atlas:bcer-bce-distinct-companies-1960": {
+      "instruments": [
+        {
+          "cite": "British Columbia Electric Company Limited Act, 1960 [SBC 1960] c. 65",
+          "relation": null
+        }
+      ],
+      "reason": "The preamble names the existing English Railway company and the distinct provincial Electric company. Section 11 makes commencement conditional on acquisition of the undertaking. Keep the legal-identity attestation as a milestone of the Act, without inferring incorporation, a completed transfer, or dissolution. Reviewed 2026-11-29 against the event's cited preamble and section 11."
+    },
+    "atlas:bcer-undertaking-sale-approved-1960": {
+      "instruments": [
+        {
+          "cite": "OIC 2789/1960",
+          "relation": null
+        }
+      ],
+      "reason": "The cited order approves the proposed sale of the Railway company's undertaking. Catalogue this as an authorization milestone of OIC 2789/1960, not a completed transfer, incorporation, or legal end. Reviewed 2026-11-29 against the event's 6 December approval and attached Public Utilities Commission order of 1 December."
+    },
     "atlas:bcfsa-replaces-ficom-2019-11-01": {
       "instruments": [
         {

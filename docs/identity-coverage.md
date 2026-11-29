@@ -8,6 +8,18 @@ This change introduces an explicit identity-subject register, accepts source art
 
 BC Parks Foundation has its own identity collection and register entry under Affiliated organizations. Its official charitable partnership links both collections. The [Foundation’s media kit](https://bcparksfoundation.ca/press-room/) supplies the seven current signature colourways. The white mark on [printed page 10 of *Connecting with Place*](https://nrs.objectstore.gov.bc.ca/kuwyyf/connecting_with_place_973426eb63.pdf#page=11) documents an earlier use in 2019. All eight downloadable signatures preserve the publisher’s native vector paths. The two gallery diagrams interpret the clear-space and colour-proportion pages shown in the [2025 launch](https://bcparksfoundation.ca/updates/bc-parks-foundation-launches-a-bold-new-visual-identity/).
 
+## BC Electric Railway: 29 November 2026 integration
+
+The Railway Company was already named in the 14 November missing-subsidiary audit and in unresolved 1897 origin events, but it had no integrated organization record or searchable gallery subject. The Electric Company's existing Crown record is a separate legal entity. The [history research](../research/history/bc-electric-railway-2026-11-29.md) now connects those records without projecting Crown ownership back to the private Railway in 1898. Two explicitly linked period views represent the same Railway company: private origins in 1897 and Crown-subsidiary status documented in the financial statements at 31 March 1965. Its own legal end remains untraced; the parent's 1965 amalgamation does not supply that date.
+
+The canonical `bc-electric-railway-company` identity subject has full-name and BCER aliases, a dated organization link, and an explicit relationship to the shared historical B.C. Electric identity. Dotted initialisms such as `B.C.E.R.` are searched as words instead of four unrelated letters. BCER also legitimately identifies the modern BC Energy Regulator, so a bare acronym can return both subjects with their full names.
+
+The [logo research and manifest](../research/identity/bc-electric-railway-2026-11-29/README.md) retain two distinct raster specimens under `bc-electric-historical-identity`: the script-oval thunderbird in the group report dated 27 March 1952 and the initials-oval thunderbird on the 18 October 1957 transit guide. The latter is displayed in its full guide context because the emblem itself is only 57 × 75 pixels. Neither is assigned exclusively to the Railway or used to fill the Crown parent's artwork gap. The circular emblem signed 1915 remains a qualified lead, with its original publication still unverified. No original vector or adoption record was found.
+
+The 12 September 1898 reduced-fare handbill is a separately rendered historical artifact, matched byte-for-byte to New Westminster Archives record 41813. Its typeset company name does not count as an accepted logo. The 1957 guide also appears as Railway transit evidence. Source dates, private-period labels, original downloads and archival links stay attached to both objects.
+
+Review routes: `?view=gallery&subject=bc-electric-railway-company`, `?view=gallery&subject=bc-electric-historical-identity`, and `?view=gallery&logos=collected-bc-electric-historical-identity`. Focused checks are `node --test src/gallery/bcElectricRailway.test.js src/government/bcElectricRailway.test.js` and `node scripts/check-bc-electric-railway-render.mjs`.
+
 ## 20 November 2026 acquisition update
 
 The [missing-artwork recovery](../research/identity/missing-recovery-2026-11-20/README.md)

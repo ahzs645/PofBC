@@ -25,7 +25,9 @@ export const COVERAGE_FAMILIES = [
 ]
 
 const unique = (items, key = (item) => item.id) => [...new Map(items.map((item) => [key(item), item])).values()]
+// Dotted initialisms remain words: B.C.E.R. must not become the broad query b + c + e + r.
 const fold = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\b(?:[a-z]\.){2,}(?:[a-z]\.?)?/g, (initials) => initials.replaceAll('.', ''))
 const words = (value) => fold(value).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 const vectorProvenance = new Set(['original_supplied', 'published_vector', 'extracted_from_official_vector'])
 const reconstructedProvenance = new Set(['reconstructed', 'third_party_reconstruction', 'synthetic_name_variant'])

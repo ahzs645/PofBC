@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-11-29",
+  "observationTimezone": "Etc/UTC",
+  "pathBase": "repository-root",
+  "identitySubjectId": "bc-electric-historical-identity",
+  "description": "Held source specimens and research proof for the shared historical BC Electric service identity. Dates are specimen/report dates; no logo adoption date is established. Only files committed with this research pass are listed in assets.",
+  "extractionEnvironment": {
+    "PyMuPDF": "1.26.6",
+    "Pillow": "13.0.0"
+  },
+  "sourceIndex": "research/identity/bc-electric-railway-2026-11-29/sources-index.json",
+  "acceptedSpecimenFiles": [
+    "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-report-1952.png",
+    "public/identity-collected/bc-electric-historical-identity/bce-guide-1957.jpg"
+  ],
+  "sourcePdf": {
+    "sourceId": "mcgill-bc-power-1951-report",
+    "url": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637392.pdf",
+    "sha256": "a68afcc744056e5abd92c85b0ec839f2ce6312bbdf0064b1e62158e787fc0c55",
+    "bytes": 20695708,
+    "heldInRepository": false,
+    "reason": "The 20.7 MB full PDF is not committed; the exact embedded cover and relevant context/date proof pages are held."
+  },
+  "assets": [
+    {
+      "file": "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-report-1952.png",
+      "sha256": "33972adb1ff13d1f5ff124e608fd08ee5a01a68543b4f94838718438e7b7dcf1",
+      "bytes": 195808,
+      "width": 380,
+      "height": 430,
+      "mode": "RGB",
+      "mediaType": "image/png",
+      "role": "accepted-specimen",
+      "identitySubjectId": "bc-electric-historical-identity",
+      "sourceId": "mcgill-bc-power-1951-report",
+      "sourceDate": {
+        "date": "1952-03-27",
+        "kind": "report-date",
+        "note": "President’s report dated 27 March 1952 on printed page 13 (PDF page 15). The cover names reporting year 1951. Neither the exact publication day nor a logo adoption date is established."
+      },
+      "attribution": "Private-era BC Electric group/service identity; source issuer is British Columbia Power Corporation, Limited. No exclusive legal-entity logo ownership is inferred.",
+      "artworkType": "raster",
+      "extraction": {
+        "method": "pixel-crop-of-pdf-embedded-raster",
+        "sourceFile": "public/identity-collected/bc-electric-historical-identity/bc-power-report-1951-cover.jpg",
+        "pdfPageIndex": 0,
+        "imageXref": 6,
+        "cropBoundsPixels": [
+          100,
+          1850,
+          480,
+          2280
+        ],
+        "boundsConvention": "left/top inclusive; right/bottom exclusive",
+        "transformations": "Pixel crop encoded as PNG. No resampling, cleanup, tracing, recolouring or reconstruction."
+      },
+      "fidelityNote": "Source paper/photo background, library stamp and scanner streaks are retained.",
+      "vectorStatus": "No matching source vector verified; PDF cover has zero drawing objects and one JPEG image."
+    },
+    {
+      "file": "public/identity-collected/bc-electric-historical-identity/bc-power-report-1951-cover.jpg",
+      "sha256": "0ae0835c7b2662c6236d7b110c2e2d1afa8e793eccd12dd0d0d8887f67120c2f",
+      "bytes": 598476,
+      "width": 1714,
+      "height": 2461,
+      "mode": "RGB",
+      "mediaType": "image/jpeg",
+      "role": "source-context",
+      "sourceId": "mcgill-bc-power-1951-report",
+      "sourceDate": {
+        "date": "1952-03-27",
+        "kind": "report-date",
+        "note": "President’s report dated 27 March 1952 on printed page 13 (PDF page 15). The cover names reporting year 1951. Neither the exact publication day nor a logo adoption date is established."
+      },
+      "artworkType": "raster",
+      "extraction": {
+        "method": "pdf-embedded-raster-original-bytes",
+        "pdfPageIndex": 0,
+        "imageXref": 6,
+        "pdfImageFilter": "DCTDecode",
+        "sourceImageDimensions": [
+          1714,
+          2461
+        ],
+        "transformations": "Original embedded JPEG bytes extracted with PyMuPDF; no resampling or editing."
+      }
+    },
+    {
+      "file": "public/identity-collected/bc-electric-historical-identity/bce-guide-1957.jpg",
+      "sha256": "e1ed0601a6012d69a2ea7797c9c391505e1f3fdc3b48fe03c42431d97ea4e8b6",
+      "bytes": 35489,
+      "width": 345,
+      "height": 400,
+      "mode": "RGB",
+      "mediaType": "image/jpeg",
+      "role": "accepted-specimen",
+      "identitySubjectId": "bc-electric-historical-identity",
+      "sourceId": "mov-h2015-37-136-guide-1957",
+      "sourceDate": {
+        "date": "1957-10-18",
+        "kind": "edition-date",
+        "note": "Cover reads October 18th, 2nd Edition of 1957. This dates the specimen, not adoption of either mark."
+      },
+      "attribution": "Private-era BC Electric/BCER transit-service specimen. The Museum of Vancouver identifies the thunderbird/BCE emblem on the bus and records BCER routes in the guide.",
+      "artworkType": "raster-artifact-photograph",
+      "extraction": {
+        "method": "original-download",
+        "transformations": "Original museum JPEG bytes preserved without alteration."
+      },
+      "fidelityNote": "The full 345×400 artifact image preserves visible edition date and transit context. The emblem alone is only 57×75 pixels; a high-resolution source remains an open lead.",
+      "vectorStatus": "No matching source vector verified; available museum object image is JPEG."
+    },
+    {
+      "file": "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-initials-guide-1957.png",
+      "sha256": "8e2302b7f0617d174aee535ff5476de859a2c2999358ebbb693107e3fbffdc5c",
+      "bytes": 9253,
+      "width": 57,
+      "height": 75,
+      "mode": "RGB",
+      "mediaType": "image/png",
+      "role": "supporting-detail",
+      "sourceId": "mov-h2015-37-136-guide-1957",
+      "sourceDate": {
+        "date": "1957-10-18",
+        "kind": "edition-date",
+        "note": "Cover reads October 18th, 2nd Edition of 1957. This dates the specimen, not adoption of either mark."
+      },
+      "artworkType": "raster",
+      "extraction": {
+        "method": "pixel-crop-of-source-jpeg",
+        "sourceFile": "public/identity-collected/bc-electric-historical-identity/bce-guide-1957.jpg",
+        "cropBoundsPixels": [
+          229,
+          215,
+          286,
+          290
+        ],
+        "boundsConvention": "left/top inclusive; right/bottom exclusive",
+        "transformations": "Pixel crop encoded as PNG; no resampling, cleanup, tracing, recolouring or reconstruction."
+      },
+      "fidelityNote": "Low-resolution supporting detail. The full guide is the accepted specimen; this crop is not another design or a new original source."
+    },
+    {
+      "file": "research/identity/bc-electric-railway-2026-11-29/bc-power-report-1951-principal-companies-page-2.png",
+      "sha256": "a7878233ad6c5c59ba3785ae7de0e1e1e54597a79dedb8236709f594ef9f8bb3",
+      "bytes": 993215,
+      "width": 891,
+      "height": 1196,
+      "mode": "RGB",
+      "mediaType": "image/png",
+      "role": "corporate-context-proof",
+      "sourceId": "mcgill-bc-power-1951-report",
+      "sourceDate": {
+        "date": "1952-03-27",
+        "kind": "report-date",
+        "note": "President’s report dated 27 March 1952 on printed page 13 (PDF page 15). The cover names reporting year 1951. Neither the exact publication day nor a logo adoption date is established."
+      },
+      "artworkType": "raster-page-render",
+      "extraction": {
+        "method": "pdf-page-render",
+        "pdfPageIndex": 3,
+        "printedPage": 2,
+        "renderScale": 1.5,
+        "transformations": "Direct PyMuPDF page render for legible research proof; no content edits."
+      }
+    },
+    {
+      "file": "research/identity/bc-electric-railway-2026-11-29/bc-power-report-1951-report-date-page-13.png",
+      "sha256": "a20f7984e55a53477a28d576e3cfd83d8756ed46ebfdc9827dc7c4c7380cc29d",
+      "bytes": 809622,
+      "width": 878,
+      "height": 1170,
+      "mode": "RGB",
+      "mediaType": "image/png",
+      "role": "date-proof",
+      "sourceId": "mcgill-bc-power-1951-report",
+      "sourceDate": {
+        "date": "1952-03-27",
+        "kind": "report-date",
+        "note": "President’s report dated 27 March 1952 on printed page 13 (PDF page 15). The cover names reporting year 1951. Neither the exact publication day nor a logo adoption date is established."
+      },
+      "artworkType": "raster-page-render",
+      "extraction": {
+        "method": "pdf-page-render",
+        "pdfPageIndex": 14,
+        "printedPage": 13,
+        "renderScale": 1.5,
+        "transformations": "Direct PyMuPDF page render for legible research proof; no content edits."
+      }
+    }
+  ]
+}
