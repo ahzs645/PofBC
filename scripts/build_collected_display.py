@@ -246,9 +246,118 @@ def source_svg(asset, work):
     return svg.read_text(encoding="utf-8")
 
 
+def drop_ground(text, asset_id):
+    """The file without the rectangle of page it was cut from.
+
+    A logo cropped out of a publication (Poppler's and PyMuPDF's PDF-to-SVG output, or a
+    publisher's SVG exported with its artboard filled) can carry the page, or the band it was
+    printed on, as a filled rectangle under the whole canvas. The gallery shows the mark isolated
+    on its own ground; the colour of the dropped field is kept in mind through a palette where the
+    mark was printed in reverse on it. The first filled <rect> covering the viewBox is removed."""
+    vx, vy, vw, vh = view_box(ROOT_TAG.search(text).group(0))
+    number = r"(-?[\d.]+(?:e-?\d+)?)"
+    for match in re.finditer(r"<rect\b[^>]*?/?>", text):
+        tag = match.group(0)
+        get = lambda name: float(m.group(1)) if (m := re.search(rf"\s{name}\s*=\s*[\"']{number}", tag)) else 0.0
+        x, y, w, h = get("x"), get("y"), get("width"), get("height")
+        fill = re.search(r"\sfill\s*=\s*[\"']([^\"']*)", tag)
+        if "transform" in tag or (fill and fill.group(1).strip() == "none"):
+            continue
+        tolerance = 0.01 * max(vw, vh)
+        if x <= vx + tolerance and y <= vy + tolerance and x + w >= vx + vw - tolerance and y + h >= vy + vh - tolerance:
+            return text[:match.start()] + text[match.end():]
+    raise SystemExit(f"{asset_id}: drop-ground found no filled rectangle covering the canvas")
+
+
+def fill_holes(content, settings, asset_id):
+    """Fill the openings of one shape, such as a sun knocked out of a field, on one ground.
+
+    A knockout shows whatever lies under the logo: the paper it was printed on, or the gallery's
+    dark page. Each subpath of the named element is drawn solid, in the given colour, just beneath
+    it, so the opening shows that colour while the shape's outline is unchanged."""
+    element_id, colour = settings["id"], settings["fill"]
+    match = re.search(r"<path\b[^>]*\sid\s*=\s*[\"']%s[\"'][^>]*?/?>" % re.escape(element_id), content)
+    if not match:
+        raise SystemExit(f"{asset_id}: fill-holes names no path {element_id!r}")
+    tag = match.group(0)
+    d = re.search(r"\sd\s*=\s*[\"']([^\"']*)", tag).group(1)
+    if re.search(r"m", d[1:]):
+        raise SystemExit(f"{asset_id}: fill-holes needs absolute subpaths in {element_id!r}")
+    transform = re.search(r"\stransform\s*=\s*[\"'][^\"']*[\"']", tag)
+    under = "".join(f'<path d="{part.strip()}"{transform.group(0) if transform else ""} '
+                    f'style="fill:{colour};fill-rule:nonzero;stroke:none"/>'
+                    for part in re.split(r"(?=M)", d) if part.strip())
+    return content[:match.start()] + under + content[match.start():]
+
+
+def place_centres(place, count):
+    """Where each colour setting's ink lies, as the centre of what it paints, in fractions of the
+    trimmed drawing's width and height (None for a setting whose ink is all covered)."""
+    height, width = place.shape
+    ys, xs = np.nonzero(place >= 0)
+    owner = place[ys, xs]
+    order = np.argsort(owner, kind="stable")
+    owner, xs, ys = owner[order], xs[order], ys[order]
+    bounds = np.searchsorted(owner, np.arange(count + 1))
+    # The median, so that a few stray pixels where two codes blend at a clip's edge cannot move it.
+    return [((np.median(xs[a:b]) + 0.5) / width, (np.median(ys[a:b]) + 0.5) / height) if b > a else None
+            for a, b in zip(bounds[:-1], bounds[1:])]
+
+
+def add_field(content, field, alpha, box, asset_id):
+    """Set the logo on a field of its own outline, drawn first, under everything else.
+
+    For a logo whose dark parts would vanish into the dark page and cannot be redrawn apart, this
+    stands in for the paper it was printed on, cut to the logo's convex outline (optionally only
+    the part inside `region`, as [x0, y0, x1, y1] fractions of the drawing) and grown by `margin`,
+    a fraction of the drawing's longer side, rather than a rectangle behind the whole drawing.
+    The drawing's box grows with the margin, so the field is not cut off."""
+    from scipy.spatial import ConvexHull
+    height, width = alpha.shape
+    ink = alpha > 0.5
+    x0, y0, x1, y1 = field.get("region", [0, 0, 1, 1])
+    window = np.zeros_like(ink)
+    window[int(round(y0 * height)):int(round(y1 * height)), int(round(x0 * width)):int(round(x1 * width))] = True
+    ink &= window
+    if not ink.any():
+        raise SystemExit(f"{asset_id}: field region holds no ink")
+    unit = max(box[2] / width, box[3] / height)
+    grow = field.get("margin", 0) * max(box[2], box[3]) / unit
+    if grow > 0:
+        ink = ndimage.distance_transform_edt(~ink) <= grow
+    edge = ink & ~ndimage.binary_erosion(ink)
+    ys, xs = np.nonzero(edge)
+    corners = np.concatenate([np.column_stack([xs + dx, ys + dy]) for dx in (0, 1) for dy in (0, 1)])
+    hull = corners[ConvexHull(corners).vertices]
+    points = [(box[0] + px * box[2] / width, box[1] + py * box[3] / height) for px, py in hull]
+    if field.get("shape") == "circle":
+        # A round seal or crest: the circle about the middle of its extent that holds all of it.
+        xs_, ys_ = [x for x, _ in points], [y for _, y in points]
+        cx, cy = (min(xs_) + max(xs_)) / 2, (min(ys_) + max(ys_)) / 2
+        r = max(np.hypot(x - cx, y - cy) for x, y in points)
+        d = (f"M{cx - r:.3f} {cy:.3f} A{r:.3f} {r:.3f} 0 1 0 {cx + r:.3f} {cy:.3f} "
+             f"A{r:.3f} {r:.3f} 0 1 0 {cx - r:.3f} {cy:.3f} Z")
+        points = [(cx - r, cy - r), (cx + r, cy + r)]
+    else:
+        d = "M" + " L".join(f"{x:.3f} {y:.3f}" for x, y in points) + " Z"
+    root = ROOT_TAG.search(content).group(0)
+    left = min(box[0], min(x for x, _ in points))
+    top = min(box[1], min(y for _, y in points))
+    right = max(box[0] + box[2], max(x for x, _ in points))
+    bottom = max(box[1] + box[3], max(y for _, y in points))
+    grown = [left, top, right - left, bottom - top]
+    tag = set_attribute(root, "viewBox", " ".join(f"{v:.3f}".rstrip("0").rstrip(".") for v in grown))
+    tag = set_attribute(tag, "width", f"{grown[2]:.2f}")
+    tag = set_attribute(tag, "height", f"{grown[3]:.2f}")
+    under = f'<path d="{d}" style="fill:{field["fill"]};fill-opacity:1;stroke:none"/>'
+    return content.replace(root, tag + under, 1), grown[2] / grown[3]
+
+
 def build_vector(asset, settings, work):
     """Trim the vector and prepare a legible display copy for each gallery theme."""
     text = source_svg(asset, work)
+    if settings.get("drop-ground"):
+        text = drop_ground(text, asset["id"])
     # Make the default black explicit, so lettering drawn with no fill can be recoloured too.
     root_tag = ROOT_TAG.search(text).group(0)
     if not re.search(r"\sfill\s*=", root_tag):
@@ -309,6 +418,11 @@ def build_vector(asset, settings, work):
     place = np.where(exact, levels[..., 0] * 256 + levels[..., 1] * 16 + levels[..., 2] - 1, -1)
     place[place >= len(places)] = -1
     alpha = pixels[..., 3]
+    # For locating each setting's ink (region palettes), only pixels inside a shape count: where two
+    # codes blend along a clip's anti-aliased edge the mix can land on a third setting's code, but
+    # only along a line one pixel wide.
+    inside = (ndimage.minimum_filter(place, size=3) == ndimage.maximum_filter(place, size=3))
+    located = np.where(inside, place, -1)
 
     outputs = {}
     palettes = {}
@@ -320,18 +434,36 @@ def build_vector(asset, settings, work):
         # all light on the dark page), but whose few colours can be mapped so that each part keeps
         # its contrast with its neighbours, as a printer's reverse artwork would.
         palette = {k.lower(): v for k, v in (settings.get(f"{theme}-palette") or {}).items()}
-        if palette and places:
-            parts, last, used = [], 0, set()
-            for start, end, colour in places:
-                shown = palette.get(hex_of(colour))
+        # The same, for only the ink drawn inside one part of the logo: a wordmark set in the same
+        # colour as the emblem beside it, which a palette by colour alone cannot tell apart.
+        regions = [(region["region"], {k.lower(): v for k, v in region["map"].items()})
+                   for region in settings.get(f"{theme}-region-palette") or []]
+        if (palette or regions) and places:
+            centre = place_centres(located, len(places))
+            parts, last, used, used_in = [], 0, set(), [set() for _ in regions]
+            for k, (start, end, colour) in enumerate(places):
+                shown = None
+                for n, ((x0, y0, x1, y1), mapping) in enumerate(regions):
+                    if centre[k] is not None and x0 <= centre[k][0] <= x1 and y0 <= centre[k][1] <= y1 \
+                            and hex_of(colour) in mapping:
+                        shown = mapping[hex_of(colour)]
+                        used_in[n].add(hex_of(colour))
+                        break
+                if DEBUG and regions:
+                    print(f"  {theme} region-palette {k} {hex_of(colour)} centre={centre[k]} -> {shown}")
+                if shown is None and (shown := palette.get(hex_of(colour))):
+                    used.add(hex_of(colour))
                 if shown:
                     parts += [trimmed[last:start], shown]
                     last = end
-                    used.add(hex_of(colour))
             parts.append(trimmed[last:])
             unused = set(palette) - used
             if unused:
                 raise SystemExit(f"{asset['id']}: {theme}-palette names colours the file does not use: {sorted(unused)}")
+            for n, (_, mapping) in enumerate(regions):
+                if set(mapping) - used_in[n]:
+                    raise SystemExit(f"{asset['id']}: {theme}-region-palette region {n} has no ink in "
+                                     f"{sorted(set(mapping) - used_in[n])}")
             content, recoloured = "".join(parts), True
             palettes[theme] = True
         elif settings.get(theme) == "all" and places:
@@ -374,13 +506,20 @@ def build_vector(asset, settings, work):
             content = content.replace(trimmed_tag, trimmed_tag + f"<style>{css}</style>", 1)
             recoloured = True
             palettes[theme] = True
-        outputs[theme] = (name, content, recoloured)
+        if holes := settings.get(f"{theme}-fill-holes"):
+            content = fill_holes(content, holes, asset["id"])
+            recoloured = True
+        shown_aspect = aspect
+        if field := settings.get(f"{theme}-field"):
+            content, shown_aspect = add_field(content, field, alpha, box, asset["id"])
+            recoloured = True
+        outputs[theme] = (name, content, recoloured, shown_aspect)
     if outputs["dark"][1] == outputs["light"][1]:
         outputs["dark"] = outputs["light"]
     entry = {}
-    for theme, (name, content, recoloured) in outputs.items():
+    for theme, (name, content, recoloured, shown_aspect) in outputs.items():
         (PUBLIC / OUT_DIR / name).write_text(content, encoding="utf-8")
-        entry[theme] = {"file": f"{OUT_DIR}/{name}", "aspect": round(aspect, 4), "recoloured": recoloured}
+        entry[theme] = {"file": f"{OUT_DIR}/{name}", "aspect": round(shown_aspect, 4), "recoloured": recoloured}
         if asset.get("placement"):
             # Placement measures ink height before the half-pixel anti-aliasing border.
             entry[theme]["inkInset"] = round(pad / box[3], 8)
@@ -392,6 +531,12 @@ def build_vector(asset, settings, work):
             entry[theme]["preserveCanvas"] = True
         if palettes.get(theme):
             entry[theme]["palette"] = True
+        if settings.get(f"{theme}-fill-holes"):
+            entry[theme]["fillsHoles"] = True
+        if settings.get(f"{theme}-field"):
+            entry[theme]["field"] = True
+        if settings.get("drop-ground"):
+            entry[theme]["dropsGround"] = True
     return entry
 
 

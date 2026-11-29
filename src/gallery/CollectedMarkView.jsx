@@ -118,6 +118,8 @@ const SourceMarkView = ({ entry }) => {
         {display && (
           <div><dt>Shown</dt><dd>{display.preserveCanvas
             ? 'The full artwork is shown with its original margins.'
+            : display.fillsHoles
+            ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, with the openings knocked out of it filled in, as the publisher prints them, rather than showing the page through.`
             : asset.pose && display.palette
             ? 'The dark preview keeps the original colours and adds a fine edge around the darkest shapes.'
             : display.palette
@@ -126,7 +128,7 @@ const SourceMarkView = ({ entry }) => {
             ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, with ink that would disappear into it reversed or ${theme === 'dark' ? 'lightened' : 'darkened'}.`
             : display.plate
               ? 'Trimmed to the logo and shown in its own colours on a plate, as its overlapping parts cannot be recoloured apart.'
-              : 'Trimmed to the logo, in its own colours.'} {downloadNote}</dd></div>
+              : 'Trimmed to the logo, in its own colours.'}{display.dropsGround ? ' The filled background behind it is left out; the original file keeps it.' : ''}{display.field ? ' Parts that would vanish into the page are set on a white field cut to the logo’s own outline, standing in for the paper it was printed on.' : ''} {downloadNote}</dd></div>
         )}
         {asset.sourcePage && <div><dt>Publication</dt><dd><a href={asset.sourcePage} target="_blank" rel="noreferrer">View source publication or page</a>{asset.sourceLocator ? ` · ${asset.sourceLocator}` : ''}</dd></div>}
         {entry.brandGuidelines && <div><dt>Brand guidelines</dt><dd><a href={entry.brandGuidelines.url} target="_blank" rel="noreferrer">{entry.brandGuidelines.title}</a></dd></div>}

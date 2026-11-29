@@ -380,10 +380,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/bcsc-2007-08-name-black.light.svg",
+   "file": "identity-display/bcsc-2007-08-name-black.dark.svg",
    "aspect": 3.7231,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "bcsc-2012-13-horizontal-grey": {
@@ -393,10 +393,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/bcsc-2012-13-horizontal-grey.light.svg",
+   "file": "identity-display/bcsc-2012-13-horizontal-grey.dark.svg",
    "aspect": 6.6202,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "source-columbia-basin-trust-columbia-basin-trust-white-svg": {
@@ -2293,10 +2293,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/leading-edge-2006-black.light.svg",
+   "file": "identity-display/leading-edge-2006-black.dark.svg",
    "aspect": 1.9083,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "islands-trust-2019": {
@@ -3912,13 +3912,16 @@ export const COLLECTED_DISPLAY = {
  "canada-winter-games-pg-white-2015": {
   "light": {
    "file": "identity-display/canada-winter-games-pg-white-2015.light.svg",
-   "aspect": 1.9039,
-   "recoloured": false
+   "aspect": 2.4861,
+   "recoloured": true,
+   "palette": true,
+   "dropsGround": true
   },
   "dark": {
-   "file": "identity-display/canada-winter-games-pg-white-2015.light.svg",
-   "aspect": 1.9039,
-   "recoloured": false
+   "file": "identity-display/canada-winter-games-pg-white-2015.dark.svg",
+   "aspect": 2.4861,
+   "recoloured": false,
+   "dropsGround": true
   }
  },
  "lheidli-tenneh-2015": {
@@ -4217,10 +4220,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/airport-cyka-horizontal.light.svg",
+   "file": "identity-display/airport-cyka-horizontal.dark.svg",
    "aspect": 2.3721,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "airport-cyka-stacked-reverse": {
@@ -4316,8 +4319,7 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/airport-cycd-pride.light.svg",
    "aspect": 2.267,
-   "recoloured": false,
-   "plate": true
+   "recoloured": false
   }
  },
  "airport-cycd-mountain-aircraft-2005-colour": {
@@ -4555,10 +4557,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/airport-cyvr-signature.light.svg",
+   "file": "identity-display/airport-cyvr-signature.dark.svg",
    "aspect": 3.5824,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "airport-cyvr-beyond-every-day-vector": {
@@ -4568,10 +4570,11 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/airport-cyvr-beyond-every-day-vector.light.svg",
+   "file": "identity-display/airport-cyvr-beyond-every-day-vector.dark.svg",
    "aspect": 2.5181,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true,
+   "field": true
   }
  },
  "airport-cyvr-tricolour-symbol-vector": {
@@ -4581,10 +4584,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/airport-cyvr-tricolour-symbol-vector.light.svg",
+   "file": "identity-display/airport-cyvr-tricolour-symbol-vector.dark.svg",
    "aspect": 2.0976,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "field": true
   }
  },
  "airport-cyvr-yvr-beyond-every-day-2007-white": {
@@ -6912,26 +6915,31 @@ export const COLLECTED_DISPLAY = {
  "rd-alberni-clayoquot-horizontal": {
   "light": {
    "file": "identity-display/rd-alberni-clayoquot-horizontal.light.svg",
-   "aspect": 4.5687,
+   "aspect": 4.5662,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/rd-alberni-clayoquot-horizontal.light.svg",
-   "aspect": 4.5687,
-   "recoloured": false,
-   "plate": true
+   "file": "identity-display/rd-alberni-clayoquot-horizontal.dark.svg",
+   "aspect": 4.5662,
+   "recoloured": true,
+   "palette": true,
+   "field": true
   }
  },
  "rd-alberni-clayoquot-stacked": {
   "light": {
    "file": "identity-display/rd-alberni-clayoquot-stacked.light.svg",
-   "aspect": 1.449,
-   "recoloured": false
+   "aspect": 1.4114,
+   "recoloured": false,
+   "dropsGround": true
   },
   "dark": {
-   "file": "identity-display/rd-alberni-clayoquot-stacked.light.svg",
-   "aspect": 1.449,
-   "recoloured": false
+   "file": "identity-display/rd-alberni-clayoquot-stacked.dark.svg",
+   "aspect": 1.4114,
+   "recoloured": true,
+   "palette": true,
+   "field": true,
+   "dropsGround": true
   }
  },
  "rd-alberni-clayoquot-website": {
@@ -6989,10 +6997,11 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/rd-central-coast-website.light.svg",
+   "file": "identity-display/rd-central-coast-website.dark.svg",
    "aspect": 2.983,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true,
+   "field": true
   }
  },
  "rd-central-coast-mountains-2010": {
@@ -7130,13 +7139,15 @@ export const COLLECTED_DISPLAY = {
  "rd-fraser-valley-landscape-2004": {
   "light": {
    "file": "identity-display/rd-fraser-valley-landscape-2004.light.svg",
-   "aspect": 0.9727,
-   "recoloured": false
+   "aspect": 1.0723,
+   "recoloured": false,
+   "dropsGround": true
   },
   "dark": {
    "file": "identity-display/rd-fraser-valley-landscape-2004.light.svg",
-   "aspect": 0.9727,
-   "recoloured": false
+   "aspect": 1.0723,
+   "recoloured": false,
+   "dropsGround": true
   }
  },
  "rd-fraser-fort-george-mountain-stacked": {
@@ -7446,10 +7457,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/rd-sunshine-coast-website.light.svg",
+   "file": "identity-display/rd-sunshine-coast-website.dark.svg",
    "aspect": 1.0,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "fillsHoles": true
   }
  },
  "rd-sunshine-coast-strategic-plan-rosette": {
@@ -7467,13 +7478,16 @@ export const COLLECTED_DISPLAY = {
  "rd-comox-strathcona-signature-2006": {
   "light": {
    "file": "identity-display/rd-comox-strathcona-signature-2006.light.svg",
-   "aspect": 4.3504,
-   "recoloured": false
+   "aspect": 5.1023,
+   "recoloured": true,
+   "palette": true,
+   "dropsGround": true
   },
   "dark": {
-   "file": "identity-display/rd-comox-strathcona-signature-2006.light.svg",
-   "aspect": 4.3504,
-   "recoloured": false
+   "file": "identity-display/rd-comox-strathcona-signature-2006.dark.svg",
+   "aspect": 5.1023,
+   "recoloured": false,
+   "dropsGround": true
   }
  },
  "municipal-abbotsford-annual-report-2025": {
@@ -8553,10 +8567,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/municipal-cumberland-official-community-plan-2014-colour-crest.light.svg",
-   "aspect": 1.008,
-   "recoloured": false,
-   "plate": true
+   "file": "identity-display/municipal-cumberland-official-community-plan-2014-colour-crest.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true,
+   "field": true
   }
  },
  "municipal-delta-annual-report-teal": {
@@ -8997,14 +9011,15 @@ export const COLLECTED_DISPLAY = {
  "municipal-pitt-meadows-strategic-plan-2023": {
   "light": {
    "file": "identity-display/municipal-pitt-meadows-strategic-plan-2023.light.svg",
-   "aspect": 4.1352,
+   "aspect": 4.1265,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/municipal-pitt-meadows-strategic-plan-2023.light.svg",
-   "aspect": 4.1352,
-   "recoloured": false,
-   "plate": true
+   "file": "identity-display/municipal-pitt-meadows-strategic-plan-2023.dark.svg",
+   "aspect": 4.1265,
+   "recoloured": true,
+   "palette": true,
+   "field": true
   }
  },
  "source-recovered-municipal-port-alice-website-logo": {
@@ -11437,10 +11452,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/school-district-87-stikine-number-sign.light.svg",
+   "file": "identity-display/school-district-87-stikine-number-sign.dark.svg",
    "aspect": 1.2409,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "field": true
   }
  },
  "school-district-91-logo-current": {
@@ -11967,12 +11982,14 @@ export const COLLECTED_DISPLAY = {
   "light": {
    "file": "identity-display/recovered-official-okanagan-college-vector.light.svg",
    "aspect": 5.5261,
-   "recoloured": false
+   "recoloured": false,
+   "dropsGround": true
   },
   "dark": {
-   "file": "identity-display/recovered-official-okanagan-college-vector.light.svg",
+   "file": "identity-display/recovered-official-okanagan-college-vector.dark.svg",
    "aspect": 5.5261,
-   "recoloured": false
+   "recoloured": true,
+   "dropsGround": true
   }
  },
  "recovered-official-selkirk-college-vector": {
@@ -13479,12 +13496,15 @@ export const COLLECTED_DISPLAY = {
   "light": {
    "file": "identity-display/shared-services-bc-2015-brochure-vector.light.svg",
    "aspect": 3.6324,
-   "recoloured": false
+   "recoloured": true,
+   "palette": true,
+   "dropsGround": true
   },
   "dark": {
-   "file": "identity-display/shared-services-bc-2015-brochure-vector.light.svg",
+   "file": "identity-display/shared-services-bc-2015-brochure-vector.dark.svg",
    "aspect": 3.6324,
-   "recoloured": false
+   "recoloured": false,
+   "dropsGround": true
   }
  },
  "shared-services-bc-2015-brochure-vector-transparent": {
@@ -13967,10 +13987,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/ecosystems-at-risk-badge.light.svg",
+   "file": "identity-display/ecosystems-at-risk-badge.dark.svg",
    "aspect": 1.0019,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "field": true
   }
  },
  "ecosystems-at-risk-garry-oak-1993": {
@@ -13980,10 +14000,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/ecosystems-at-risk-garry-oak-1993.light.svg",
+   "file": "identity-display/ecosystems-at-risk-garry-oak-1993.dark.svg",
    "aspect": 0.9264,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "field": true
   }
  },
  "reswest-colour-rebuilt": {
