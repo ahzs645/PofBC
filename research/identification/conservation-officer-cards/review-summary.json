@@ -1,0 +1,222 @@
+{
+  "registration": "All retained pass comparisons use the same reference insert crop and declared region bounds.",
+  "interpretation": "Ink diagnostics measure selected visible print. They are not authenticity or overall accuracy percentages.",
+  "comparisons": [
+    {
+      "card": "leighton",
+      "region": "issuer",
+      "beforePass": "01-initial",
+      "before": {
+        "referenceInkPixels": 1493,
+        "reconstructionInkPixels": 1680,
+        "strictInkIoU": 0.38559,
+        "onePixelPrecision": 0.90417,
+        "onePixelRecall": 0.93369,
+        "onePixelF1": 0.91869
+      },
+      "after": {
+        "referenceInkPixels": 1493,
+        "reconstructionInkPixels": 1644,
+        "strictInkIoU": 0.50672,
+        "onePixelPrecision": 0.96655,
+        "onePixelRecall": 0.97991,
+        "onePixelF1": 0.97318
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "title",
+      "beforePass": "01-initial",
+      "before": {
+        "referenceInkPixels": 1950,
+        "reconstructionInkPixels": 1691,
+        "strictInkIoU": 0.18948,
+        "onePixelPrecision": 0.61206,
+        "onePixelRecall": 0.53333,
+        "onePixelF1": 0.56999
+      },
+      "after": {
+        "referenceInkPixels": 1950,
+        "reconstructionInkPixels": 1671,
+        "strictInkIoU": 0.57161,
+        "onePixelPrecision": 0.95153,
+        "onePixelRecall": 0.90513,
+        "onePixelF1": 0.92775
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "certification",
+      "beforePass": "01-initial",
+      "before": {
+        "referenceInkPixels": 1855,
+        "reconstructionInkPixels": 2227,
+        "strictInkIoU": 0.28689,
+        "onePixelPrecision": 0.67759,
+        "onePixelRecall": 0.79137,
+        "onePixelF1": 0.73008
+      },
+      "after": {
+        "referenceInkPixels": 1855,
+        "reconstructionInkPixels": 1898,
+        "strictInkIoU": 0.55985,
+        "onePixelPrecision": 0.93361,
+        "onePixelRecall": 0.96011,
+        "onePixelF1": 0.94668
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "name",
+      "beforePass": "01-initial",
+      "before": {
+        "referenceInkPixels": 1343,
+        "reconstructionInkPixels": 714,
+        "strictInkIoU": 0.23916,
+        "onePixelPrecision": 0.82633,
+        "onePixelRecall": 0.58675,
+        "onePixelF1": 0.68623
+      },
+      "after": {
+        "referenceInkPixels": 1343,
+        "reconstructionInkPixels": 1740,
+        "strictInkIoU": 0.43663,
+        "onePixelPrecision": 0.82931,
+        "onePixelRecall": 0.80864,
+        "onePixelF1": 0.81884
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "role",
+      "beforePass": "01-initial",
+      "before": {
+        "referenceInkPixels": 1206,
+        "reconstructionInkPixels": 1475,
+        "strictInkIoU": 0.29143,
+        "onePixelPrecision": 0.66373,
+        "onePixelRecall": 0.78441,
+        "onePixelF1": 0.71904
+      },
+      "after": {
+        "referenceInkPixels": 1206,
+        "reconstructionInkPixels": 1277,
+        "strictInkIoU": 0.27138,
+        "onePixelPrecision": 0.69616,
+        "onePixelRecall": 0.74627,
+        "onePixelF1": 0.72035
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "arms",
+      "beforePass": "02-knockouts-and-type",
+      "before": {
+        "referenceInkPixels": 2159,
+        "reconstructionInkPixels": 661,
+        "strictInkIoU": 0.19441,
+        "onePixelPrecision": 0.94705,
+        "onePixelRecall": 0.48912,
+        "onePixelF1": 0.64507
+      },
+      "after": {
+        "referenceInkPixels": 2159,
+        "reconstructionInkPixels": 1931,
+        "strictInkIoU": 0.47653,
+        "onePixelPrecision": 0.95961,
+        "onePixelRecall": 0.93238,
+        "onePixelF1": 0.9458
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "body-1",
+      "beforePass": "02-knockouts-and-type",
+      "before": {
+        "referenceInkPixels": 2214,
+        "reconstructionInkPixels": 2441,
+        "strictInkIoU": 0.28061,
+        "onePixelPrecision": 0.69152,
+        "onePixelRecall": 0.77642,
+        "onePixelF1": 0.73152
+      },
+      "after": {
+        "referenceInkPixels": 2214,
+        "reconstructionInkPixels": 2117,
+        "strictInkIoU": 0.60229,
+        "onePixelPrecision": 0.97638,
+        "onePixelRecall": 0.97019,
+        "onePixelF1": 0.97328
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "body-2",
+      "beforePass": "02-knockouts-and-type",
+      "before": {
+        "referenceInkPixels": 2142,
+        "reconstructionInkPixels": 2376,
+        "strictInkIoU": 0.29049,
+        "onePixelPrecision": 0.70455,
+        "onePixelRecall": 0.79038,
+        "onePixelF1": 0.745
+      },
+      "after": {
+        "referenceInkPixels": 2142,
+        "reconstructionInkPixels": 2106,
+        "strictInkIoU": 0.57684,
+        "onePixelPrecision": 0.96344,
+        "onePixelRecall": 0.96592,
+        "onePixelF1": 0.96468
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "body-3",
+      "beforePass": "02-knockouts-and-type",
+      "before": {
+        "referenceInkPixels": 2048,
+        "reconstructionInkPixels": 2367,
+        "strictInkIoU": 0.28943,
+        "onePixelPrecision": 0.71103,
+        "onePixelRecall": 0.79785,
+        "onePixelF1": 0.75194
+      },
+      "after": {
+        "referenceInkPixels": 2048,
+        "reconstructionInkPixels": 1975,
+        "strictInkIoU": 0.58511,
+        "onePixelPrecision": 0.97519,
+        "onePixelRecall": 0.96826,
+        "onePixelF1": 0.97171
+      }
+    },
+    {
+      "card": "leighton",
+      "region": "body-4",
+      "beforePass": "02-knockouts-and-type",
+      "before": {
+        "referenceInkPixels": 599,
+        "reconstructionInkPixels": 626,
+        "strictInkIoU": 0.26419,
+        "onePixelPrecision": 0.73003,
+        "onePixelRecall": 0.76127,
+        "onePixelF1": 0.74532
+      },
+      "after": {
+        "referenceInkPixels": 599,
+        "reconstructionInkPixels": 560,
+        "strictInkIoU": 0.65808,
+        "onePixelPrecision": 0.9875,
+        "onePixelRecall": 0.97997,
+        "onePixelF1": 0.98372
+      }
+    }
+  ],
+  "remainingLimits": [
+    "Exact historical typefaces and engraving variants are unverified.",
+    "Handwriting remains manually authored approximation and is excluded from scores.",
+    "Sinclair, Lenfesty and Fowkes typography remains more provisional than the refined Leighton print.",
+    "Lenfesty separate film placement and the covered flat photo-background patch are explicitly unconfirmed."
+  ]
+}

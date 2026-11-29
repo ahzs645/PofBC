@@ -871,6 +871,49 @@ put both under `public/paper-models/<series>/`, and add it to `src/paper-models/
 
 ---
 
+## Identification cards
+
+**Identification** in the Objects menu (`?view=identification`) holds four supplied historical
+Conservation Officer card studies: Leighton, Sinclair, Lenfesty and Fowkes. Each retains its
+original scan, a reproducible authored SVG layout, an outlined export, an editable Template
+Printer package and explicit source/uncertainty notes. The Leighton drawing contains no raster
+images; the other three retain photographic portrait crops within their vector layouts.
+
+The cards use the existing PofBC museum arms reconstruction or enclosed provincial mark, as
+documented per record. The chosen typefaces and manually drawn signatures are reconstruction
+choices, not recovered originals. Scans do not establish physical size: the initial 90 mm width
+is an adjustable study setting, with the scan's insert proportions preserved.
+
+The **Compare** view aligns the reconstruction to a fixed paper-insert crop, with opacity,
+difference, offset, rotation and scale controls. Comparison registration never changes the
+printed artwork. Reproducible masked ink comparisons and retained before/after proofs are in
+[`research/identification/conservation-officer-cards`](research/identification/conservation-officer-cards/).
+
+[Template Printer](https://github.com/ahzs645/template-printer) is pinned at
+`vendor/template-printer`. Its framework-independent `embed/laminated.ts` builds the Three.js
+preview: paper stock, two transparent films, independent film printing, rounded corners,
+physical thickness, gloss and an exploded view. The Lenfesty emblem is modelled independently
+because it crosses the photograph/paper seam; its placement on the film remains an unconfirmed
+construction hypothesis and can be switched to the insert. No reverse artwork is invented.
+
+**Download outlined SVG**, **Editable SVG** and **Vector PDF** export the current insert.
+**Film artwork SVG** exports only the surface ink on a pouch-sized transparent artboard.
+The current editable package contains the fields, open fonts and separate laminate settings
+and artwork; it excludes the reference scan. **Open original in Template Printer** opens the
+original package in the full pinned editor, built at `identification-editor/`. The editor owns
+its React/Tailwind dependencies and local browser storage independently of the host page.
+
+```bash
+git submodule update --init vendor/template-printer
+npm run build:template-printer       # also part of build:assets
+npm run build:identification         # Python, fontTools and Pillow
+python3 scripts/build-identification.py --proof  # plus Inkscape, NumPy and SciPy
+```
+
+The generated editor output is ignored; the source gitlink, historical assets and reconstruction
+script are committed. The deployment fetches the exact pin and caches the built editor by that
+revision. See [`src/identification/README.md`](src/identification/README.md) for integration details.
+
 ## Historic document arms
 
 **Historic** (the historic arms) in the Identity builder adds four fixed historical-heading studies: arms alone,

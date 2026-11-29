@@ -1,0 +1,190 @@
+{
+  "scope": "insert-radius and laminate-default regressions",
+  "checkedAt": "2026-11-29T18:17:58.310Z",
+  "pofbcBaseCommit": "bbc92b8e64bb67c206508a672323a0a666b869ea",
+  "templatePrinterCommit": "239a81b36560cc86bd60b63670cb9249979a9db6",
+  "editorBuild": {
+    "revision": "239a81b36560cc86bd60b63670cb9249979a9db6",
+    "lock": "07628b6adc6f5b85df705083002bf5749846cad9e43c1e567abd4cf3de8aa886",
+    "builder": 1
+  },
+  "nodeVersion": "v24.22.3",
+  "playwrightVersion": "1.57.0",
+  "sourceHashes": {
+    "scripts/check-identification-browser.mjs": "e365b3100d334ef16e44ca1e6832b94563769c3d83d247b12bf7977d716099ad",
+    "scripts/build-template-printer.mjs": "17ff8c4ce37c33b446faeb627a7e7b5f3b3dae882db10fed453b017b6d61215c",
+    "src/identification/artwork.js": "51be156df54f4b69d618757b462716892f975985da7670b25061f5737ff383b8",
+    "src/identification/IdentificationView.jsx": "68dc94d515e3e944cff70379703e18cf73452756bd66c85695e756355a910f7f",
+    "src/identification/IdentificationStage.jsx": "e39c539dc89bcd4ee8d3e2f35f1f92e4dfab46fdeb24110bcad3d3e803753d35",
+    "src/identification/identification.css": "93682cfb48c5751d575b8c16878ace6bd6c71897b5c53c38c237003cddf458d0",
+    "src/identification/catalogue.js": "1f4b4e42b76cf3c2d302cae03723576724200d61fa95ef281732905a727646b4",
+    "public/identification/leighton/front.svg": "449af9ee427550facce13651a4e80c9c373953d560acc7d08284b57817165bd0",
+    "public/identification/leighton/original.template-printer.zip": "c344de00bb40d7ab974aeca292fb814019618e9e9bbee8239712edc6efc79f54",
+    "public/identification/sinclair/front.svg": "573237aef4fe4e0250410be0ec7c6916daf7eda0aeb12e8fad021e4a0354c327",
+    "public/identification/sinclair/original.template-printer.zip": "cf23f9edcbaabf0fc0aa2fa2966bbd6669f0a438e48bd94cc649e10596b75076",
+    "public/identification/lenfesty/front.svg": "676d73afc0723aa528551ac62fbff37dece363abcaf6f4b0195a1f69bfc74a0e",
+    "public/identification/lenfesty/original.template-printer.zip": "009b2edfda68dc0b13068fb07424eaf1ebc451ae88ebc9794d1eb54c10787631",
+    "public/identification/fowkes/front.svg": "4c96e545e1acade67a30081671d0c75d352a9787ea4d8b0681c5ed7204f459be",
+    "public/identification/fowkes/original.template-printer.zip": "4997fe3c36dd4ef33ea5ab475c3a8d7073c9275d8f24ef9e6d85d977096c200c"
+  },
+  "checks": [
+    {
+      "name": "leighton: 0 mm insert radius updates the paper, both clips and rendered corner alpha",
+      "card": "leighton",
+      "radiusMm": 0,
+      "expectedRadiusSvgUnits": 0,
+      "radii": {
+        "#paper": 0,
+        "#card-insert-clip rect": 0,
+        "#pofbc-identification-trim rect": 0
+      },
+      "cornerAlpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "centreAlpha": 255
+    },
+    {
+      "name": "leighton: 12 mm insert radius updates the paper, both clips and rendered corner alpha",
+      "card": "leighton",
+      "radiusMm": 12,
+      "expectedRadiusSvgUnits": 81.06666666666666,
+      "radii": {
+        "#paper": 81.06666666666666,
+        "#card-insert-clip rect": 81.06666666666666,
+        "#pofbc-identification-trim rect": 81.06666666666666
+      },
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centreAlpha": 255
+    },
+    {
+      "name": "lenfesty: 0 mm insert radius updates the paper, both clips and rendered corner alpha",
+      "card": "lenfesty",
+      "radiusMm": 0,
+      "expectedRadiusSvgUnits": 0,
+      "radii": {
+        "#paper": 0,
+        "#card-insert-clip rect": 0,
+        "#pofbc-identification-trim rect": 0
+      },
+      "cornerAlpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "centreAlpha": 255
+    },
+    {
+      "name": "lenfesty: 12 mm insert radius updates the paper, both clips and rendered corner alpha",
+      "card": "lenfesty",
+      "radiusMm": 12,
+      "expectedRadiusSvgUnits": 74.13333333333334,
+      "radii": {
+        "#paper": 74.13333333333334,
+        "#card-insert-clip rect": 74.13333333333334,
+        "#pofbc-identification-trim rect": 74.13333333333334
+      },
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centreAlpha": 255
+    },
+    {
+      "name": "leighton: fresh host laminate settings match the catalogue and original package",
+      "laminate": {
+        "version": 1,
+        "marginMm": 3.1,
+        "insertRadiusMm": 7.105263,
+        "insertThicknessMm": 0.3,
+        "pouchRadiusMm": 9.105263,
+        "filmThicknessMm": 0.125,
+        "opacity": 0.12,
+        "gloss": 0.84,
+        "tint": "#f1f4ec"
+      }
+    },
+    {
+      "name": "sinclair: fresh host laminate settings match the catalogue and original package",
+      "laminate": {
+        "version": 1,
+        "marginMm": 1.5,
+        "insertRadiusMm": 0,
+        "insertThicknessMm": 0.3,
+        "pouchRadiusMm": 2,
+        "filmThicknessMm": 0.125,
+        "opacity": 0.12,
+        "gloss": 0.84,
+        "tint": "#f1f4ec"
+      }
+    },
+    {
+      "name": "lenfesty: fresh host laminate settings match the catalogue and original package",
+      "laminate": {
+        "version": 1,
+        "marginMm": 2,
+        "insertRadiusMm": 4.208633,
+        "insertThicknessMm": 0.3,
+        "pouchRadiusMm": 6.208633,
+        "filmThicknessMm": 0.125,
+        "opacity": 0.12,
+        "gloss": 0.84,
+        "tint": "#f1f4ec",
+        "frontArtworkFile": "laminate/front.svg"
+      }
+    },
+    {
+      "name": "fowkes: fresh host laminate settings match the catalogue and original package",
+      "laminate": {
+        "version": 1,
+        "marginMm": 1.5,
+        "insertRadiusMm": 0,
+        "insertThicknessMm": 0.3,
+        "pouchRadiusMm": 2,
+        "filmThicknessMm": 0.125,
+        "opacity": 0.12,
+        "gloss": 0.84,
+        "tint": "#f1f4ec"
+      }
+    },
+    {
+      "name": "No uncaught browser errors or failed HTTP resources"
+    }
+  ],
+  "screenshots": [],
+  "downloads": [
+    {
+      "name": "defaults-leighton.template-printer.zip",
+      "bytes": 190605,
+      "sha256": "8b57f985efa6c66c81c6c89a218f343e9f9abc434988f09b8b3ee2cc805c8cac"
+    },
+    {
+      "name": "defaults-sinclair.template-printer.zip",
+      "bytes": 431858,
+      "sha256": "ecc5bd9296ecc39ceb3ffcfbaa7d20eb2963ce606e51ad52a98a6981c6e5ba38"
+    },
+    {
+      "name": "defaults-lenfesty.template-printer.zip",
+      "bytes": 297468,
+      "sha256": "6ad9770cc9fe1ce3d70bb5173ad53d85976957344721885895807a49c3f427af"
+    },
+    {
+      "name": "defaults-fowkes.template-printer.zip",
+      "bytes": 405084,
+      "sha256": "7ee4ba943d766ec047fb030c0a02ffa2a657e46cbdc3e9210026c1f438e8b606"
+    }
+  ],
+  "pageErrors": [],
+  "failedResources": [],
+  "browserVersion": "158.0.8127.0"
+}

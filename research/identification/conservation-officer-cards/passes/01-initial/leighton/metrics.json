@@ -1,0 +1,132 @@
+{
+  "card": "leighton",
+  "registration": {
+    "method": "fixed source insert crop; no candidate-dependent fit",
+    "insert": [
+      26,
+      27,
+      608,
+      425
+    ]
+  },
+  "mask": "only declared printed-word and arms rectangles; dark pixels below mean RGB 126; portraits and handwriting excluded",
+  "metrics": "Strict binary ink intersection-over-union and symmetric 1-pixel-tolerant F1. Diagnostics, not overall authenticity or accuracy percentages.",
+  "sourceSha256": "de288a12baf2b43411a0c9d32948f9f5f32bf83670feb9b644401b8ed4bf6191",
+  "svgSha256": "d48538bb0a1992413a84f020465cd248092c9955726053b624d71c29b7e72f55",
+  "regions": {
+    "issuer": {
+      "referenceInkPixels": 1493,
+      "reconstructionInkPixels": 1680,
+      "strictInkIoU": 0.38559,
+      "onePixelPrecision": 0.90417,
+      "onePixelRecall": 0.93369,
+      "onePixelF1": 0.91869
+    },
+    "title": {
+      "referenceInkPixels": 1950,
+      "reconstructionInkPixels": 1691,
+      "strictInkIoU": 0.18948,
+      "onePixelPrecision": 0.61206,
+      "onePixelRecall": 0.53333,
+      "onePixelF1": 0.56999
+    },
+    "certification": {
+      "referenceInkPixels": 1855,
+      "reconstructionInkPixels": 2227,
+      "strictInkIoU": 0.28689,
+      "onePixelPrecision": 0.67759,
+      "onePixelRecall": 0.79137,
+      "onePixelF1": 0.73008
+    },
+    "name": {
+      "referenceInkPixels": 1343,
+      "reconstructionInkPixels": 714,
+      "strictInkIoU": 0.23916,
+      "onePixelPrecision": 0.82633,
+      "onePixelRecall": 0.58675,
+      "onePixelF1": 0.68623
+    },
+    "role": {
+      "referenceInkPixels": 1206,
+      "reconstructionInkPixels": 1475,
+      "strictInkIoU": 0.29143,
+      "onePixelPrecision": 0.66373,
+      "onePixelRecall": 0.78441,
+      "onePixelF1": 0.71904
+    },
+    "body": {
+      "referenceInkPixels": 7130,
+      "reconstructionInkPixels": 7995,
+      "strictInkIoU": 0.28287,
+      "onePixelPrecision": 0.69969,
+      "onePixelRecall": 0.78457,
+      "onePixelF1": 0.7397
+    },
+    "arms": {
+      "referenceInkPixels": 2159,
+      "reconstructionInkPixels": 2786,
+      "strictInkIoU": 0.52859,
+      "onePixelPrecision": 0.91816,
+      "onePixelRecall": 0.93886,
+      "onePixelF1": 0.9284
+    },
+    "director-caption": {
+      "referenceInkPixels": 1388,
+      "reconstructionInkPixels": 1315,
+      "strictInkIoU": 0.35285,
+      "onePixelPrecision": 0.82738,
+      "onePixelRecall": 0.82925,
+      "onePixelF1": 0.82831
+    }
+  },
+  "regionBoxesInOriginalReference": {
+    "issuer": [
+      63,
+      58,
+      170,
+      50
+    ],
+    "title": [
+      195,
+      129,
+      265,
+      35
+    ],
+    "certification": [
+      93,
+      176,
+      506,
+      21
+    ],
+    "name": [
+      195,
+      216,
+      239,
+      29
+    ],
+    "role": [
+      211,
+      254,
+      233,
+      22
+    ],
+    "body": [
+      62,
+      285,
+      538,
+      68
+    ],
+    "arms": [
+      283,
+      45,
+      95,
+      82
+    ],
+    "director-caption": [
+      310,
+      403,
+      271,
+      23
+    ]
+  }
+}

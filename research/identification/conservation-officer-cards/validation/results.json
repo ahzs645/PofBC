@@ -1,0 +1,715 @@
+{
+  "checkedAt": "2026-11-29T18:09:53.244Z",
+  "pofbcBaseCommit": "bbc92b8e64bb67c206508a672323a0a666b869ea",
+  "templatePrinterCommit": "9ed04d79ffbf3b7b0669a6c3f3a708ae39b08c5e",
+  "editorBuild": {
+    "revision": "9ed04d79ffbf3b7b0669a6c3f3a708ae39b08c5e",
+    "lock": "07628b6adc6f5b85df705083002bf5749846cad9e43c1e567abd4cf3de8aa886",
+    "builder": 1
+  },
+  "nodeVersion": "v24.22.3",
+  "playwrightVersion": "1.57.0",
+  "sourceHashes": {
+    "scripts/check-identification-browser.mjs": "2422ff524c766f70d106d2fd1bd26dd39d71d6bab3c3b4784533cf099ecb6a0b",
+    "scripts/build-template-printer.mjs": "17ff8c4ce37c33b446faeb627a7e7b5f3b3dae882db10fed453b017b6d61215c",
+    "src/identification/artwork.js": "849f689e2c2e51458f61ed68a70e1b68146425de0f89732b24a10b9fbc6e2f21",
+    "src/identification/IdentificationView.jsx": "fe2a711e847090af4b073d9f6b6a16c3590400fba3998463cdd7c0e9b4f03a0e",
+    "src/identification/IdentificationStage.jsx": "e39c539dc89bcd4ee8d3e2f35f1f92e4dfab46fdeb24110bcad3d3e803753d35",
+    "src/identification/identification.css": "93682cfb48c5751d575b8c16878ace6bd6c71897b5c53c38c237003cddf458d0",
+    "src/identification/catalogue.js": "9ee58b08837e0edd9ea920a1e2632be6d642fcbdba6c38cd5e8965b743b4aa02",
+    "public/identification/leighton/front.svg": "449af9ee427550facce13651a4e80c9c373953d560acc7d08284b57817165bd0",
+    "public/identification/leighton/original.template-printer.zip": "2f10d706be860002f500ea2930ac2822f024d35bc80abd2963e800a7b012db20",
+    "public/identification/sinclair/front.svg": "573237aef4fe4e0250410be0ec7c6916daf7eda0aeb12e8fad021e4a0354c327",
+    "public/identification/sinclair/original.template-printer.zip": "6b377d6d4855a9a7a4cfe7de1559c22f6d5f16a15335ca22bdfcf8fc6c4e3896",
+    "public/identification/lenfesty/front.svg": "676d73afc0723aa528551ac62fbff37dece363abcaf6f4b0195a1f69bfc74a0e",
+    "public/identification/lenfesty/original.template-printer.zip": "3ff0eaf66ff90d0242b2cafd89929f40beac83d8ea7db3c614bee0618884be0f",
+    "public/identification/fowkes/front.svg": "4c96e545e1acade67a30081671d0c75d352a9787ea4d8b0681c5ed7204f459be",
+    "public/identification/fowkes/original.template-printer.zip": "874c79daf9a4a95f90d5e73380fb8e3597efa935b146c95ad4f26a87d3827bfc"
+  },
+  "checks": [
+    {
+      "name": "Four catalogue entries load with the initial vector artwork"
+    },
+    {
+      "name": "leighton: editable vector artwork retains only its declared portrait media"
+    },
+    {
+      "name": "leighton: reference comparison, difference mode and edit persistence work"
+    },
+    {
+      "name": "leighton: current package preserves separate film, percent fields, bundled fonts and an undocumented reverse"
+    },
+    {
+      "name": "leighton: edited live and outlined SVG extents agree at 1200 px",
+      "extents": [
+        {
+          "field": "name",
+          "editable": [
+            340,
+            380,
+            792,
+            427
+          ],
+          "outlined": [
+            340,
+            381,
+            790,
+            427
+          ],
+          "maximumExtentDifferencePx": 2
+        },
+        {
+          "field": "number",
+          "editable": [
+            972,
+            88,
+            1064,
+            130
+          ],
+          "outlined": [
+            972,
+            87,
+            1064,
+            129
+          ],
+          "maximumExtentDifferencePx": 1
+        },
+        {
+          "field": "role",
+          "editable": [
+            373,
+            454,
+            808,
+            478
+          ],
+          "outlined": [
+            373,
+            454,
+            808,
+            479
+          ],
+          "maximumExtentDifferencePx": 1
+        }
+      ]
+    },
+    {
+      "name": "Leighton PDF has the selected physical size and vector artwork without a page bitmap",
+      "pageSizePoints": {
+        "width": 283.46456692913387,
+        "height": 198.14546141732285
+      }
+    },
+    {
+      "name": "leighton: WebGL assembled, exploded, keyboard rotation, reset, flip and disposal work"
+    },
+    {
+      "name": "sinclair: editable vector artwork retains only its declared portrait media"
+    },
+    {
+      "name": "sinclair: reference comparison, difference mode and edit persistence work"
+    },
+    {
+      "name": "sinclair: current package preserves separate film, percent fields, bundled fonts and an undocumented reverse"
+    },
+    {
+      "name": "sinclair: edited live and outlined SVG extents agree at 1200 px",
+      "extents": [
+        {
+          "field": "name",
+          "editable": [
+            658,
+            282,
+            1018,
+            324
+          ],
+          "outlined": [
+            658,
+            283,
+            1017,
+            324
+          ],
+          "maximumExtentDifferencePx": 1
+        },
+        {
+          "field": "number",
+          "editable": [
+            172,
+            453,
+            264,
+            499
+          ],
+          "outlined": [
+            172,
+            453,
+            263,
+            498
+          ],
+          "maximumExtentDifferencePx": 1
+        },
+        {
+          "field": "role",
+          "editable": [
+            475,
+            335,
+            1062,
+            366
+          ],
+          "outlined": [
+            475,
+            335,
+            1062,
+            365
+          ],
+          "maximumExtentDifferencePx": 1
+        }
+      ]
+    },
+    {
+      "name": "sinclair: WebGL assembled, exploded, keyboard rotation, reset, flip and disposal work"
+    },
+    {
+      "name": "lenfesty: editable vector artwork retains only its declared portrait media"
+    },
+    {
+      "name": "lenfesty: reference comparison, difference mode and edit persistence work"
+    },
+    {
+      "name": "lenfesty: current package preserves separate film, percent fields, bundled fonts and an undocumented reverse"
+    },
+    {
+      "name": "lenfesty: edited live and outlined SVG extents agree at 1200 px",
+      "extents": [
+        {
+          "field": "name",
+          "editable": [
+            587,
+            204,
+            911,
+            236
+          ],
+          "outlined": [
+            587,
+            204,
+            911,
+            236
+          ],
+          "maximumExtentDifferencePx": 0
+        },
+        {
+          "field": "number",
+          "editable": [
+            161,
+            635,
+            318,
+            696
+          ],
+          "outlined": [
+            162,
+            635,
+            319,
+            696
+          ],
+          "maximumExtentDifferencePx": 1
+        },
+        {
+          "field": "role",
+          "editable": [
+            611,
+            409,
+            1132,
+            439
+          ],
+          "outlined": [
+            611,
+            408,
+            1131,
+            439
+          ],
+          "maximumExtentDifferencePx": 1
+        }
+      ]
+    },
+    {
+      "name": "Lenfesty film export uses pouch dimensions; placement and portrait controls affect the correct layer"
+    },
+    {
+      "name": "lenfesty: WebGL assembled, exploded, keyboard rotation, reset, flip and disposal work"
+    },
+    {
+      "name": "fowkes: editable vector artwork retains only its declared portrait media"
+    },
+    {
+      "name": "fowkes: reference comparison, difference mode and edit persistence work"
+    },
+    {
+      "name": "fowkes: current package preserves separate film, percent fields, bundled fonts and an undocumented reverse"
+    },
+    {
+      "name": "fowkes: edited live and outlined SVG extents agree at 1200 px",
+      "extents": [
+        {
+          "field": "name",
+          "editable": [
+            536,
+            310,
+            837,
+            352
+          ],
+          "outlined": [
+            536,
+            312,
+            837,
+            352
+          ],
+          "maximumExtentDifferencePx": 2
+        },
+        {
+          "field": "number",
+          "editable": [
+            285,
+            451,
+            346,
+            513
+          ],
+          "outlined": [
+            284,
+            451,
+            345,
+            513
+          ],
+          "maximumExtentDifferencePx": 1
+        },
+        {
+          "field": "role",
+          "editable": [
+            525,
+            379,
+            1059,
+            413
+          ],
+          "outlined": [
+            525,
+            380,
+            1057,
+            412
+          ],
+          "maximumExtentDifferencePx": 2
+        }
+      ]
+    },
+    {
+      "name": "fowkes: WebGL assembled, exploded, keyboard rotation, reset, flip and disposal work"
+    },
+    {
+      "name": "Dark theme and 390 px layout remain usable without horizontal overflow"
+    },
+    {
+      "name": "leighton: current package imports and rerenders editable fields at their saved positions",
+      "id": "leighton",
+      "inputs": [
+        "number",
+        "name",
+        "role"
+      ],
+      "fields": [
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        }
+      ],
+      "portrait": false,
+      "laminate": true,
+      "surface": false,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "leighton: original package imports and rerenders editable fields at their saved positions",
+      "id": "leighton",
+      "inputs": [
+        "number",
+        "name",
+        "role"
+      ],
+      "fields": [
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 0.00000799734426948362,
+          "yDifference": 0.000005581306444568668
+        },
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0.0000017509156826633898,
+          "yDifference": 4.6964893840595323e-7
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0.00000507454821629949,
+          "yDifference": 0.000006749472689193681
+        }
+      ],
+      "portrait": false,
+      "laminate": true,
+      "surface": false,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "sinclair: current package imports and rerenders editable fields at their saved positions",
+      "id": "sinclair",
+      "inputs": [
+        "name",
+        "role",
+        "number"
+      ],
+      "fields": [
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        }
+      ],
+      "portrait": true,
+      "laminate": true,
+      "surface": false,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "sinclair: original package imports and rerenders editable fields at their saved positions",
+      "id": "sinclair",
+      "inputs": [
+        "photoPath",
+        "name",
+        "role",
+        "number"
+      ],
+      "fields": [
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0.000010856506229117713,
+          "yDifference": 6.837326296249557e-7
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0.000008052071549968787,
+          "yDifference": 0.00001811362571402242
+        },
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 0.0000017123881530523022,
+          "yDifference": 0.000018478954871170572
+        }
+      ],
+      "portrait": true,
+      "laminate": true,
+      "surface": false,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "lenfesty: current package imports and rerenders editable fields at their saved positions",
+      "id": "lenfesty",
+      "inputs": [
+        "name",
+        "role",
+        "number"
+      ],
+      "fields": [
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        }
+      ],
+      "portrait": true,
+      "laminate": true,
+      "surface": true,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "lenfesty: original package imports and rerenders editable fields at their saved positions",
+      "id": "lenfesty",
+      "inputs": [
+        "photoPath",
+        "name",
+        "role",
+        "number"
+      ],
+      "fields": [
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0.000006468399561754268,
+          "yDifference": 0.0000041727285449155715
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0.000007483830728460816,
+          "yDifference": 0.000010285208837501614
+        },
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 0.00000431371809384018,
+          "yDifference": 0.000005079259537410508
+        }
+      ],
+      "portrait": true,
+      "laminate": true,
+      "surface": true,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "fowkes: current package imports and rerenders editable fields at their saved positions",
+      "id": "fowkes",
+      "inputs": [
+        "name",
+        "role",
+        "number"
+      ],
+      "fields": [
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        },
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 0,
+          "yDifference": 0
+        }
+      ],
+      "portrait": true,
+      "laminate": true,
+      "surface": false,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "fowkes: original package imports and rerenders editable fields at their saved positions",
+      "id": "fowkes",
+      "inputs": [
+        "photoPath",
+        "name",
+        "role",
+        "number"
+      ],
+      "fields": [
+        {
+          "id": "name",
+          "text": "PACKAGE FIELD CHECK",
+          "lines": 1,
+          "xDifference": 0.0000014572614688290741,
+          "yDifference": 0.000014159586882556141
+        },
+        {
+          "id": "role",
+          "text": "ARCHIVE STUDY",
+          "lines": 1,
+          "xDifference": 0.00000811521268673232,
+          "yDifference": 0.000004776216755431051
+        },
+        {
+          "id": "number",
+          "text": "9999",
+          "lines": 1,
+          "xDifference": 8.420455195334853e-7,
+          "yDifference": 0.000011203973173223858
+        }
+      ],
+      "portrait": true,
+      "laminate": true,
+      "surface": false,
+      "back": false,
+      "missingFonts": []
+    },
+    {
+      "name": "leighton: same-origin built editor opens its original package and exposes the laminated form"
+    },
+    {
+      "name": "sinclair: same-origin built editor opens its original package and exposes the laminated form"
+    },
+    {
+      "name": "lenfesty: same-origin built editor opens its original package and exposes the laminated form"
+    },
+    {
+      "name": "fowkes: same-origin built editor opens its original package and exposes the laminated form"
+    },
+    {
+      "name": "No uncaught browser errors or failed HTTP resources"
+    }
+  ],
+  "screenshots": [
+    "leighton-desktop.png",
+    "leighton-comparison.png",
+    "leighton-laminated.png",
+    "leighton-layers.png",
+    "sinclair-comparison.png",
+    "sinclair-laminated.png",
+    "sinclair-layers.png",
+    "lenfesty-comparison.png",
+    "lenfesty-laminated.png",
+    "lenfesty-layers.png",
+    "fowkes-comparison.png",
+    "fowkes-laminated.png",
+    "fowkes-layers.png",
+    "fowkes-dark.png",
+    "fowkes-mobile.png",
+    "nested-editor-leighton.png",
+    "nested-editor-lenfesty-laminate.png"
+  ],
+  "downloads": [
+    {
+      "name": "leighton-bc-conservation-leighton.template-printer.zip",
+      "bytes": 190612,
+      "sha256": "9fd8f289911c0ad37c270fd30a383344beb4234816d9dad2d5f7a23ea5c40d2b"
+    },
+    {
+      "name": "leighton-bc-conservation-leighton-insert-editable.svg",
+      "bytes": 330187,
+      "sha256": "9c0bdd688b3f0419ff1f86dc4f0a2e3dd5a598fdb0ea2470238b559278042e54"
+    },
+    {
+      "name": "leighton-bc-conservation-leighton-insert-outlined.svg",
+      "bytes": 186500,
+      "sha256": "e7c44361afa3fe61295ba4cc452d0b16fae746c12d1ca998cf42c8a691e25278"
+    },
+    {
+      "name": "leighton-bc-conservation-leighton-insert.pdf",
+      "bytes": 477909,
+      "sha256": "36aeadac22b5cfe820df720bef3430de816f3c0956113c79bcc7400bf65ba11a"
+    },
+    {
+      "name": "sinclair-bc-conservation-sinclair.template-printer.zip",
+      "bytes": 431859,
+      "sha256": "d07e4f5ef22a7db5b44ab8c905c2486bfc68cdf6c65e9c54acf225f08b55fc56"
+    },
+    {
+      "name": "sinclair-bc-conservation-sinclair-insert-editable.svg",
+      "bytes": 582283,
+      "sha256": "c12db3b28dacd1a87e4ba47d795c6cd22ed09c2039bf825c34f6e817551a02d0"
+    },
+    {
+      "name": "sinclair-bc-conservation-sinclair-insert-outlined.svg",
+      "bytes": 220373,
+      "sha256": "f25b622641987def90d4587bd8f000e8c05ec208216e79c5dd52f18babcb427b"
+    },
+    {
+      "name": "lenfesty-bc-conservation-lenfesty.template-printer.zip",
+      "bytes": 297472,
+      "sha256": "a2e60166c09314cbfff9fbf9af546bc975a828f5d32df0a63163227163f50efd"
+    },
+    {
+      "name": "lenfesty-bc-conservation-lenfesty-insert-editable.svg",
+      "bytes": 345060,
+      "sha256": "7ce5634edeed14db75022668bf55ebbc44c3ba55e275af1dcb84f3b9b5068868"
+    },
+    {
+      "name": "lenfesty-bc-conservation-lenfesty-insert-outlined.svg",
+      "bytes": 174024,
+      "sha256": "88b5f99465d19f2d3a0088816ee3aa4d14a9ecb710cfc4c66e6a8bb0c7075dd7"
+    },
+    {
+      "name": "lenfesty-bc-conservation-lenfesty-film-artwork.svg",
+      "bytes": 77281,
+      "sha256": "4f8276e006f5c66c7a076255e4b86b35e3960ee8405c87febee8daac40a609fc"
+    },
+    {
+      "name": "fowkes-bc-conservation-fowkes.template-printer.zip",
+      "bytes": 405085,
+      "sha256": "bb2f75a73682c1489f96f9687dac6f088b3661af0ca942b3910b827ca3914be2"
+    },
+    {
+      "name": "fowkes-bc-conservation-fowkes-insert-editable.svg",
+      "bytes": 491366,
+      "sha256": "d5178aedbaeef2a8d1ede0900a20d79b116b6d29f7fd1737a4be811b614ee920"
+    },
+    {
+      "name": "fowkes-bc-conservation-fowkes-insert-outlined.svg",
+      "bytes": 132438,
+      "sha256": "13e0c03fd723ae8d293c0c7742f5d3e913fa956f021399b7c9a752229999ff33"
+    }
+  ],
+  "pageErrors": [],
+  "failedResources": [],
+  "browserVersion": "158.0.8127.0"
+}

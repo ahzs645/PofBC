@@ -1,0 +1,104 @@
+{
+  "card": "fowkes",
+  "registration": {
+    "method": "fixed source insert crop; no candidate-dependent fit",
+    "insert": [
+      0,
+      0,
+      607,
+      342
+    ]
+  },
+  "mask": "only declared printed-word and arms rectangles; dark pixels below mean RGB 126; portraits and handwriting excluded",
+  "metrics": "Strict binary ink intersection-over-union and symmetric 1-pixel-tolerant F1. Diagnostics, not overall authenticity or accuracy percentages.",
+  "sourceSha256": "5f630463765af926cb31391700bb2cd8a7081180d9a4f8632f3057d4b1212f3e",
+  "svgSha256": "55aead5ae25ac8b88967ddbd82ab1b5549921de995846e175be1a165399fea66",
+  "regions": {
+    "issuer": {
+      "referenceInkPixels": 2630,
+      "reconstructionInkPixels": 2612,
+      "strictInkIoU": 0.27885,
+      "onePixelPrecision": 0.68224,
+      "onePixelRecall": 0.73156,
+      "onePixelF1": 0.70604
+    },
+    "certification": {
+      "referenceInkPixels": 1252,
+      "reconstructionInkPixels": 1414,
+      "strictInkIoU": 0.32901,
+      "onePixelPrecision": 0.73338,
+      "onePixelRecall": 0.78594,
+      "onePixelF1": 0.75875
+    },
+    "name": {
+      "referenceInkPixels": 712,
+      "reconstructionInkPixels": 493,
+      "strictInkIoU": 0.08363,
+      "onePixelPrecision": 0.39554,
+      "onePixelRecall": 0.34831,
+      "onePixelF1": 0.37043
+    },
+    "role": {
+      "referenceInkPixels": 1478,
+      "reconstructionInkPixels": 1946,
+      "strictInkIoU": 0.19846,
+      "onePixelPrecision": 0.5221,
+      "onePixelRecall": 0.68809,
+      "onePixelF1": 0.59371
+    },
+    "act": {
+      "referenceInkPixels": 1381,
+      "reconstructionInkPixels": 1511,
+      "strictInkIoU": 0.22855,
+      "onePixelPrecision": 0.66645,
+      "onePixelRecall": 0.73063,
+      "onePixelF1": 0.69706
+    },
+    "arms": {
+      "referenceInkPixels": 2515,
+      "reconstructionInkPixels": 1949,
+      "strictInkIoU": 0.61388,
+      "onePixelPrecision": 0.9764,
+      "onePixelRecall": 0.96302,
+      "onePixelF1": 0.96966
+    }
+  },
+  "regionBoxesInOriginalReference": {
+    "issuer": [
+      388,
+      24,
+      160,
+      94
+    ],
+    "certification": [
+      264,
+      138,
+      262,
+      24
+    ],
+    "name": [
+      266,
+      155,
+      183,
+      27
+    ],
+    "role": [
+      263,
+      189,
+      276,
+      24
+    ],
+    "act": [
+      265,
+      213,
+      306,
+      25
+    ],
+    "arms": [
+      282,
+      22,
+      82,
+      82
+    ]
+  }
+}

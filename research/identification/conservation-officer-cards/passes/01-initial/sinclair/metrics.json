@@ -1,0 +1,90 @@
+{
+  "card": "sinclair",
+  "registration": {
+    "method": "fixed source insert crop; no candidate-dependent fit",
+    "insert": [
+      0,
+      0,
+      416,
+      264
+    ]
+  },
+  "mask": "only declared printed-word and arms rectangles; dark pixels below mean RGB 126; portraits and handwriting excluded",
+  "metrics": "Strict binary ink intersection-over-union and symmetric 1-pixel-tolerant F1. Diagnostics, not overall authenticity or accuracy percentages.",
+  "sourceSha256": "e2af5a0781bd24a3573ad66126b24e7361c3bdda6689bbb452c9de2d8dd7c337",
+  "svgSha256": "2aceb1fe9ab68e3370ce2e1878a0174d688268b089a57052b0e62457e31e3a0a",
+  "regions": {
+    "issuer": {
+      "referenceInkPixels": 454,
+      "reconstructionInkPixels": 1025,
+      "strictInkIoU": 0.09393,
+      "onePixelPrecision": 0.42439,
+      "onePixelRecall": 0.79295,
+      "onePixelF1": 0.55288
+    },
+    "title": {
+      "referenceInkPixels": 770,
+      "reconstructionInkPixels": 812,
+      "strictInkIoU": 0.11644,
+      "onePixelPrecision": 0.50123,
+      "onePixelRecall": 0.52208,
+      "onePixelF1": 0.51144
+    },
+    "role": {
+      "referenceInkPixels": 727,
+      "reconstructionInkPixels": 971,
+      "strictInkIoU": 0.19746,
+      "onePixelPrecision": 0.6241,
+      "onePixelRecall": 0.75241,
+      "onePixelF1": 0.68227
+    },
+    "body": {
+      "referenceInkPixels": 725,
+      "reconstructionInkPixels": 1210,
+      "strictInkIoU": 0.08161,
+      "onePixelPrecision": 0.44298,
+      "onePixelRecall": 0.65931,
+      "onePixelF1": 0.52991
+    },
+    "arms": {
+      "referenceInkPixels": 818,
+      "reconstructionInkPixels": 1349,
+      "strictInkIoU": 0.44082,
+      "onePixelPrecision": 0.85693,
+      "onePixelRecall": 0.98166,
+      "onePixelF1": 0.91507
+    }
+  },
+  "regionBoxesInOriginalReference": {
+    "issuer": [
+      140,
+      16,
+      181,
+      37
+    ],
+    "title": [
+      138,
+      53,
+      184,
+      24
+    ],
+    "role": [
+      162,
+      114,
+      212,
+      18
+    ],
+    "body": [
+      135,
+      154,
+      263,
+      40
+    ],
+    "arms": [
+      331,
+      18,
+      66,
+      61
+    ]
+  }
+}

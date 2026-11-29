@@ -22,6 +22,8 @@ const brandkit = (path) => fileURLToPath(new URL(`./vendor/brandkit/${path}`, im
 // alone, and `plateforge` is the renderer and gallery API. Its fonts come from the @fontsource
 // packages this app installs at PlateForge's pinned versions.
 const plateforge = (entry) => fileURLToPath(new URL(`./vendor/plateforge/src/embed/${entry}`, import.meta.url))
+// Only the framework-independent physical preview: no second React, Fabric or printer app bundle.
+const templatePrinter = (entry) => fileURLToPath(new URL(`./vendor/template-printer/frontend/src/embed/${entry}`, import.meta.url))
 
 // geo-toolkit (maps, map UI) is a submodule too. Its source is TypeScript with Tailwind CSS, so the
 // site imports its compiled dist/, which scripts/build-geo-toolkit.mjs builds as part of
@@ -43,10 +45,11 @@ export default defineConfig(({ command }) => ({
       { find: /^brandkit$/, replacement: brandkit('src/engine/index.js') },
       { find: /^plateforge\/bc$/, replacement: plateforge('bc.ts') },
       { find: /^plateforge$/, replacement: plateforge('index.ts') },
+      { find: /^template-printer\/laminated$/, replacement: templatePrinter('laminated.ts') },
       { find: /^@pgmaps\/geo-toolkit\/styles\.css$/, replacement: geoToolkit('styles.css') },
       { find: /^@pgmaps\/geo-toolkit\/(map|ui|workspace|format|calculations)$/, replacement: geoToolkit('$1/index.js') }
     ],
-    dedupe: ['react', 'react-dom', 'maplibre-gl']
+    dedupe: ['react', 'react-dom', 'maplibre-gl', 'three', 'dompurify']
   },
   // GitHub Pages serves a project site from a repository subpath; local dev serves it from the
   // root. BASE_PATH lets the workflow pass the real repository name, so renaming the repository

@@ -1,0 +1,99 @@
+.identification { margin: 24px auto 64px; max-width: 1400px; }
+.identification__intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: end; padding: 12px 4px 28px; }
+.identification__intro h1 { font-size: clamp(28px, 3vw, 42px); font-weight: 500; letter-spacing: -.045em; margin: 8px 0 0; }
+.identification__intro p { max-width: 520px; margin: 0; color: var(--ink-muted); line-height: 1.65; font-size: 14px; }
+.identification__eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-muted); }
+.identification__catalogue { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+.identification__catalogue a { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--surface); border: 1px solid transparent; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.identification__catalogue a[aria-current] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.identification__catalogue a:hover { background: var(--hover); }
+.identification__catalogue img { width: 80px; height: 56px; object-fit: contain; border-radius: 4px; }
+.identification__catalogue strong { display: block; font-size: 13px; font-weight: 600; }
+.identification__catalogue small { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 6px; }
+.identification-editor { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+.identification-editor__main { min-width: 0; }
+.identification-editor__heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin: 12px 4px 20px; }
+.identification-editor__heading h2 { font-weight: 500; font-size: 25px; letter-spacing: -.025em; margin: 6px 0; }
+.identification-editor__heading p { color: var(--ink-muted); font-size: 13px; margin: 0; line-height: 1.5; }
+.identification__status { font-size: 10px; line-height: 1.4; border: 1px solid var(--mid); padding: 6px 9px; border-radius: 30px; white-space: nowrap; margin-top: 8px; }
+.identification-editor__stage { margin-top: 12px; min-height: 380px; background: var(--surface); border-radius: 12px; padding: 32px; overflow: hidden; }
+.identification-editor__stage--3d { padding: 0; }
+.identification-editor__flat { min-height: 370px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.identification-editor__flat img { display: block; width: 100%; max-width: 720px; max-height: 540px; object-fit: contain; filter: drop-shadow(0 6px 12px #0002); }
+.identification-editor__flat p { color: var(--ink-muted); font-size: 11px; margin: 0; }
+.identification__downloads { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.identification button:not(:where(.segmented button)), .identification__downloads button { font: inherit; font-size: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--mid); padding: 9px 12px; border-radius: 7px; cursor: pointer; line-height: 1.4; }
+.identification button:hover:not(:disabled) { background: var(--hover); }
+.identification button:disabled { opacity: .5; cursor: default; }
+.identification button.identification__primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.identification button.identification__primary:hover:not(:disabled) { background: var(--primary-hover); }
+.identification__notice { font-size: 12px; min-height: 18px; margin: 8px 0 0; color: var(--ink-muted); }
+.identification__hint { font-size: 12px; color: var(--ink-muted); line-height: 1.6; margin: 8px 0 14px; }
+.identification-editor__settings { background: var(--surface); border-radius: 12px; overflow: hidden; }
+.identification-editor__settings section { padding: 20px; border-bottom: 1px solid var(--outline); }
+.identification-editor__settings section:last-child { border-bottom: 0; }
+.identification h3 { font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+.identification a:not(.identification__catalogue a) { color: inherit; text-underline-offset: 3px; font-size: 12px; }
+.identification__input { display: block; margin: 12px 0; font-size: 12px; }
+.identification__input span { display: block; margin-bottom: 6px; color: var(--ink-muted); }
+.identification__input input { width: 100%; min-width: 0; border: 1px solid var(--mid); border-radius: 7px; background: var(--page); color: var(--ink); padding: 8px 9px; font: inherit; box-sizing: border-box; }
+.identification__input input[type='color'] { height: 34px; padding: 2px; }
+.identification__check { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.5; margin: 14px 0; cursor: pointer; }
+.identification__check input { accent-color: var(--ink); margin: 0; }
+.identification__range { display: grid; gap: 8px; margin: 16px 0; font-size: 12px; }
+.identification__range > span { display: flex; gap: 8px; justify-content: space-between; }
+.identification__range output { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.identification__dimensions { padding: 9px 12px; border-radius: 6px; background: var(--page); color: var(--ink-muted); font-size: 12px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.identification__details { font-size: 12px; color: var(--ink-muted); margin: 16px 0 0; }
+.identification__details summary { cursor: pointer; color: var(--ink); }
+.identification__details p { line-height: 1.6; }
+.identification-evidence { display: grid; grid-template-columns: 1fr 230px; gap: 28px; border-top: 1px solid var(--mid); padding: 24px 4px; margin-top: 24px; }
+.identification-evidence p, .identification-evidence li { font-size: 12px; line-height: 1.7; color: var(--ink-muted); }
+.identification-evidence ul { margin: 16px 0 0; padding-left: 16px; }
+.identification-evidence li + li { margin-top: 7px; }
+.identification-evidence__scan img { width: 100%; display: block; border-radius: 6px; }
+.identification-compare__paper { max-width: 760px; position: relative; margin: 0 auto; overflow: hidden; background: white; }
+.identification-compare__paper > svg { display: block; width: 100%; height: 100%; }
+.identification-compare__drawing { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center; }
+.identification-compare__controls { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.identification-compare__registration { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.identification-3d { position: relative; }
+.identification-3d__canvas { height: 510px; min-height: 360px; width: 100%; background: radial-gradient(ellipse at 45% 35%, #465451 0%, #25332f 65%, #1c2623 100%); }
+.identification-3d__canvas canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.identification-3d__toolbar { display: flex; align-items: center; justify-content: end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--outline); }
+.identification-3d__toolbar span { margin-right: auto; font-size: 11px; color: var(--ink-muted); }
+.identification-3d > .identification__hint { margin: 0; padding: 0 20px 16px; }
+.identification-3d__status { position: absolute; top: 42%; left: 0; width: 100%; text-align: center; font-size: 13px; color: var(--ink-muted); pointer-events: none; }
+.identification-3d__fallback { position: absolute; inset: 20px 20px 100px; padding: 20px; background: var(--surface); text-align: center; }
+.identification-3d__fallback img { max-height: 75%; max-width: 90%; }
+.identification-3d__fallback p, .identification-3d__fallback details { font-size: 12px; }
+@media (max-width: 1050px) {
+  .identification__catalogue a { flex-direction: column; align-items: start; }
+  .identification__catalogue img { width: 100%; height: 80px; }
+  .identification-editor { grid-template-columns: minmax(0, 1fr) 255px; gap: 14px; }
+  .identification-editor__stage { padding: 20px; }
+  .identification-editor__stage--3d { padding: 0; }
+  .identification-evidence { grid-template-columns: 1fr; }
+  .identification-evidence__scan { max-width: 250px; }
+}
+@media (max-width: 760px) {
+  .identification { margin-top: 12px; }
+  .identification__intro { grid-template-columns: 1fr; gap: 16px; }
+  .identification__catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .identification__catalogue a { flex-direction: row; align-items: center; gap: 9px; padding: 9px; }
+  .identification__catalogue img { width: 56px; height: 44px; }
+  .identification__catalogue strong { font-size: 11px; }
+  .identification__catalogue small { font-size: 10px; }
+  .identification-editor { display: flex; flex-direction: column; }
+  .identification-editor__main, .identification-editor__settings { width: 100%; }
+  .identification-editor__heading { flex-wrap: wrap; gap: 8px; }
+  .identification-editor__heading h2 { font-size: 22px; }
+  .identification-editor__stage { min-height: 200px; padding: 18px; }
+  .identification-editor__stage--3d { padding: 0; }
+  .identification-editor__flat { min-height: 200px; }
+  .identification-compare__controls { grid-template-columns: 1fr; gap: 0; }
+  .identification-compare__registration { grid-template-columns: 1fr; }
+  .identification-3d__canvas { height: 360px; }
+  .identification-3d__toolbar { flex-wrap: wrap; padding: 12px; }
+  .identification-3d__toolbar span { flex-basis: 100%; }
+}
