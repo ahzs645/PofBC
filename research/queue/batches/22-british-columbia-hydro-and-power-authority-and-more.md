@@ -69,8 +69,8 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under British Columbia Hydro and Power Authority. Official site: https://powerex.com
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/agency/bchydro.pdf
 - **What it does:** Wholly owned energy marketing subsidiary of BC Hydro that trades wholesale power, natural gas and environmental products across North America.
-- **Held:** began 1988; parents on file: BC Hydro (seen 2026-09-30)
-- **Events on file:** 1988 operational history claim
+- **Held:** began 1988-12-13 (Incorporated under the Company Act; operations began on 1 April 1989); parents on file: BC Hydro (seen 2026-09-30), BC Hydro (seen 1995)
+- **Events on file:** 1988 operational history claim; 1988-12-13 established; 1989-04-01 operational start
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Powerex Corp.", "Powerex"
 - **Questions:**

@@ -2262,6 +2262,58 @@ export const COLLECTED_DISPLAY = {
    "palette": true
   }
  },
+ "bcmhsus-2024": {
+  "light": {
+   "file": "identity-display/bcmhsus-2024.light.svg",
+   "aspect": 6.263,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcmhsus-2024.dark.svg",
+   "aspect": 6.263,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "trans-care-bc-white": {
+  "light": {
+   "file": "identity-display/trans-care-bc-white.light.svg",
+   "aspect": 4.4342,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/trans-care-bc-white.dark.svg",
+   "aspect": 4.4342,
+   "recoloured": false
+  }
+ },
+ "bc-transplant-phsa": {
+  "light": {
+   "file": "identity-display/bc-transplant-phsa.light.svg",
+   "aspect": 4.6932,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-transplant-phsa.dark.svg",
+   "aspect": 4.6932,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bc-renal-phsa": {
+  "light": {
+   "file": "identity-display/bc-renal-phsa.light.svg",
+   "aspect": 2.6152,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-renal-phsa.dark.svg",
+   "aspect": 2.6152,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "leading-edge-2005": {
   "light": {
    "file": "identity-display/leading-edge-2005.light.svg",

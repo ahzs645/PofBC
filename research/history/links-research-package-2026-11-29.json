@@ -1,0 +1,83 @@
+{
+  "schema_version": "body-links/1",
+  "about": "Relationships the 29 November 2026 research package dates: BC Hydro and BCTC's designated Key Agreements (2003-2010), and the shareholders of the Abbotsford hospital project company from 2008. Changes to links already held are made in links-2026-11-28.json. See that file for the rules.",
+  "checked": "2026-11-29",
+  "sources_reviewed": [
+    "Clean Energy Act, SBC 2010 c22",
+    "Fraser Health Authority consolidated financial statements, year ended 31 March 2009",
+    "OIC 1083/2003"
+  ],
+  "links": [
+    {
+      "id": "bc-hydro-contracts-with-bctc-key-agreements",
+      "type": "contracts_with",
+      "from": "bc-hydro",
+      "to": "bc-transmission-corporation",
+      "start": "2003-11-12",
+      "startMeaning": "the common \"as of\" date of the five Key Agreements (Schedule A to OIC 1083/2003); designated by that order on 20 November 2003. Each agreement's execution day is not recovered",
+      "end": "2010-07-05",
+      "endMeaning": "the designated agreements ceased under s. 33 of the Clean Energy Act, in force that day",
+      "terms": "Five Key Agreements: a master agreement; asset management and maintenance; asset lease, licence and transfer; transmission operating; and support services. They were designated under s. 3 of the Transmission Corporation Act.",
+      "evidence": [
+        {
+          "kind": "regulation",
+          "title": "OIC 1083/2003",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1083_2003",
+          "locator": "First page and Schedule A; approval stamp visually checked",
+          "note": "Package record ROOT-006."
+        },
+        {
+          "kind": "statute",
+          "title": "Clean Energy Act, SBC 2010 c22",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
+          "locator": "Section 33 and commencement table s77",
+          "note": "Package record ROOT-008."
+        }
+      ]
+    },
+    {
+      "id": "fraser-health-holds-arhcc",
+      "type": "holds_voting_control",
+      "from": "fraser-health",
+      "to": {
+        "name": "Abbotsford Regional Hospital and Cancer Centre Inc."
+      },
+      "start": "2008-05-06",
+      "startMeaning": "the share transfer from Partnerships BC, as Fraser Health's audited statements give it",
+      "lastSeen": "2009-03-31",
+      "terms": "102 common shares, 85% of the company, acquired from Partnerships British Columbia under a share transfer agreement (not recovered). Drawn to the statements' year end only.",
+      "evidence": [
+        {
+          "kind": "financial_statement",
+          "title": "Fraser Health Authority consolidated financial statements, year ended 31 March 2009",
+          "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2008-09/sup-e/fraser-health-authority-fs-2008-09.pdf",
+          "locator": "Printed p.14 / PDF page15 (one-based), note2 Acquisition of Abbotsford Regional Hospital and Cancer Centre, Inc.; page visually verified.",
+          "observedOn": "2009-03-31",
+          "note": "Package record H-B9-08."
+        }
+      ]
+    },
+    {
+      "id": "phsa-holds-arhcc-shares",
+      "type": "holds_minority_shares",
+      "from": "provincial-health-services-authority",
+      "to": {
+        "name": "Abbotsford Regional Hospital and Cancer Centre Inc."
+      },
+      "start": "2008-05-06",
+      "startMeaning": "the share transfer from Partnerships BC, as Fraser Health's audited statements give it",
+      "lastSeen": "2009-03-31",
+      "terms": "18 common shares, 15% of the company, at one dollar a share. Later statements that name BC Cancer as the holder are not read back to 2008.",
+      "evidence": [
+        {
+          "kind": "financial_statement",
+          "title": "Fraser Health Authority consolidated financial statements, year ended 31 March 2009",
+          "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2008-09/sup-e/fraser-health-authority-fs-2008-09.pdf",
+          "locator": "Printed p.14 / PDF page15 (one-based), note2 Acquisition of Abbotsford Regional Hospital and Cancer Centre, Inc.; page visually verified.",
+          "observedOn": "2009-03-31",
+          "note": "Package record H-B9-09."
+        }
+      ]
+    }
+  ]
+}

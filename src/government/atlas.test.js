@@ -257,7 +257,8 @@ test('Parks is held only by the ministries its sources name, and called what the
   assert.equal(find(1980, 'sub-bc-parks').parent, 'ministry-of-lands-parks-and-housing-1978')
   // A ministry named in 1939 or 1978 is not followed into what it became, or into a near name.
   assert.ok(find(1946, 'sub-bc-parks').unplacedSub)
-  assert.ok(find(1977, 'sub-bc-parks').unplacedSub)
+  // The 1976/77 annual report places it in Recreation and Conservation (research package, 29 Nov 2026).
+  assert.equal(find(1977, 'sub-bc-parks').parent, 'ministry-of-recreation-and-conservation-1976')
   assert.ok(find(1990, 'sub-bc-parks').unplacedSub)
   // A name whose end is not recorded gives way to a later one, and today's is today's.
   assert.equal(find(1985, 'sub-bc-parks').name, 'Parks and Outdoor Recreation Division')
@@ -297,12 +298,70 @@ test('a sub-agency has its full name beside its short one, so a cluster can be r
 })
 
 test('a current body with no start but a sourced responsibility period is drawn from that sighting, not founded then', () => {
+  // Forestry Innovation Investment was the example until its incorporation was dated (31 March 2003,
+  // research package of 29 Nov 2026): it is now founded then.
   const fii = (year) => governmentIn(year).nodes.find((node) => node.id === 'forestry-innovation-investment')
   assert.equal(fii(2002), undefined)
-  assert.equal(fii(2010)?.presence, 'seen')
-  assert.equal(fii(2010).firstSeen, '2003')
-  assert.equal(fii(2010).established, null)
+  assert.equal(fii(2010)?.established, '2003-03-31')
   const bccie = (year) => governmentIn(year).nodes.find((node) => node.id === 'bc-council-for-international-education')
   assert.equal(bccie(2012), undefined)
   assert.equal(bccie(2015)?.firstSeen, '2013')
+})
+
+// The Legislative Library's Crown corporation timelines (2008), integrated 29 November 2026
+// (research/reviews/llbc-crown-timelines-2026-11-29).
+
+test('the Crown corporations committees sit in the Legislature, appointed by the Assembly, each in its own years', () => {
+  const at = (year, id) => {
+    const government = governmentIn(year)
+    return { node: government.nodes.find((node) => node.id === id), edges: government.edges.filter((edge) => edge.to === id) }
+  }
+  const statutory = at(1980, 'crown-corporations-committee-1977')
+  assert.equal(statutory.node?.kind, 'committee')
+  assert.equal(statutory.node.branch, 'legislative')
+  assert.equal(statutory.node.ring, 'oversight')
+  assert.deepEqual(statutory.edges.map((edge) => [edge.from, edge.kind]), [['legislative-assembly', 'appoints']])
+  assert.equal(at(1986, 'crown-corporations-committee-1977').node, undefined)
+  assert.equal(at(1995, 'crown-corporations-committee-2001').node, undefined)
+  assert.equal(at(2005, 'crown-corporations-committee-2001').node?.kind, 'committee')
+  // Its end is untraced: drawn to its last sighting (2007), not on to today.
+  assert.equal(at(2010, 'crown-corporations-committee-2001').node, undefined)
+})
+
+test('the Western Canada Lottery Foundation is drawn outside government while B.C. was a member, under no ministry', () => {
+  const government = governmentIn(1980)
+  const wclf = government.nodes.find((node) => node.id === 'western-canada-lottery-foundation')
+  assert.equal(wclf?.lane, 'outside')
+  assert.equal(wclf.group, null)
+  assert.ok(!government.edges.some((edge) => edge.to === wclf.id && edge.kind === 'responsible'))
+  assert.ok(government.edges.some((edge) => edge.to === wclf.id && edge.kind === 'member' && edge.from === 'lieutenant-governor'))
+  // B.C. left on 1 April 1985: drawn through 1984, not in 1985 or after.
+  assert.equal(find(1984, 'western-canada-lottery-foundation')?.id, 'western-canada-lottery-foundation')
+  assert.equal(find(1985, 'western-canada-lottery-foundation'), undefined)
+})
+
+test('the Liquor Control Board is headed by its sole commissioner of the year', () => {
+  assert.equal(find(1940, 'liquor-control-board').head?.person, 'W.F. Kennedy')
+  assert.equal(find(1960, 'liquor-control-board').head?.person, 'Donald McGugan')
+  assert.equal(find(1925, 'liquor-control-board').head, null)
+})
+
+test('the Liquor Control and Licensing Branch starts with its Act on 31 December 1976, under that name until 2018', () => {
+  assert.equal(find(1975, 'sub-liquor-and-cannabis-regulation-branch'), undefined)
+  assert.equal(find(1980, 'sub-liquor-and-cannabis-regulation-branch')?.name, 'Liquor Control and Licensing Branch')
+  assert.equal(find(2020, 'sub-liquor-and-cannabis-regulation-branch')?.name, 'Liquor and Cannabis Regulation Branch')
+})
+
+test('the paper’s inquiries are inquiries, its year-only entries stay years, and it never repeats a held date', () => {
+  const paper = EVENTS.filter((event) => event.id.startsWith('llbc2008:'))
+  assert.ok(paper.length > 100)
+  assert.equal(typeOf(paper.find((event) => event.id === 'llbc2008:icbc-wootton-commission-1966')).kind, 'inquiry')
+  assert.equal(paper.find((event) => event.id === 'llbc2008:icbc-strike-1981').date.start, '1981')
+  // The same subject, kind and year as a held event only where the paper says something the held
+  // event does not (a finer date, or the other side of a disagreement) and names that event.
+  const held = EVENTS.filter((event) => !event.id.startsWith('llbc2008:'))
+  for (const event of paper) {
+    const same = held.filter((other) => other.subject === event.subject && other.type === event.type && other.date.start.slice(0, 4) === event.date.start.slice(0, 4))
+    for (const other of same) assert.ok((event.relatedEvents ?? []).includes(other.id), `${event.id} repeats ${other.id}`)
+  }
 })

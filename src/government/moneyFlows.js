@@ -1,0 +1,829 @@
+// The Money flows mode's logic (?view=government&mode=money), kept apart from React so it can be
+// tested against the real year files.
+//
+// A year file (public/money/<fiscal-year>.json, research/finance/README.md section E) holds reported
+// relationships: one printed row of one published schedule, payer to payee. This module picks the
+// rows a reader is looking at — one organization, one perspective, one direction — and groups them
+// so that nothing is ever summed across schedules of different periods, nothing published but not
+// matched is drawn as if it were a recipient, and a missing schedule reads as "not collected", never
+// as "paid nobody". The five data rules in the feature's contract are the brief; each function says
+// which one it serves.
+
+import { MONEY_CHECKED, MONEY_NODES, MONEY_YEARS } from './moneyIndex.js'
+import { episodeById, predecessorsOf, successorsOf } from './episodes.js'
+
+// ── Vocabulary ──────────────────────────────────────────────────────────────────────────────────
+
+export const MEASURES = [
+  { id: 'overview', label: 'Province overview', short: 'Overview' },
+  { id: 'transfers', label: 'Transfers', short: 'Transfers' },
+  { id: 'accounts', label: 'Organization accounts', short: 'Accounts' },
+  { id: 'suppliers', label: 'Suppliers and grants', short: 'Suppliers' }
+]
+const MEASURE_IDS = MEASURES.map((measure) => measure.id)
+export const DIRECTIONS = ['in', 'out']
+/** How a perspective's rows are shown: as the flow (rows with ribbons, or a ranked list on a phone), or as a table. */
+export const SHOW_AS = ['flow', 'table']
+
+/** How many counterparts are drawn one by one before the rest become one "other" band. */
+export const TOP = 10
+
+export const TYPE_LABELS = {
+  ministry: 'Ministry',
+  office: 'Office',
+  body: 'Public body',
+  'sub-agency': 'Sub-agency',
+  local: 'Hospital district',
+  related: 'Related body',
+  entity: 'Reporting entity'
+}
+
+/** What a figure is (rule A). A schedule's `basis` and the statement's accrual lines. */
+export const FIGURE_KINDS = {
+  cash: 'Cash paid during the period',
+  grant: 'Grant or contribution paid: cash during the period',
+  revenue: 'Revenue recognized (accrual)',
+  expense: 'Expense recorded (accrual)',
+  summary: 'Summary figure, $ millions as printed'
+}
+
+/** What kind of relationship a schedule reports: a grant is not a payment for goods or services. */
+export const KIND_LABELS = {
+  transfer: 'Government transfers',
+  'supplier-payment': 'Supplier payments',
+  grant: 'Grants and contributions paid'
+}
+/** A schedule's figure in words: its basis, and for a grants schedule that it is a grant. */
+export const figureKind = (schedule) => (schedule.kind === 'grant' && schedule.basis === 'cash' ? FIGURE_KINDS.grant : FIGURE_KINDS[schedule.basis] ?? schedule.basis)
+
+const FROM_JOINS = {
+  'name-end': 'Joined by name: the one ministry of this name standing in the calendar year the fiscal year ends.',
+  'name-start': 'Joined by name: the one ministry of this name standing in the calendar year the fiscal year starts.',
+  decision: 'Joined by a hand decision recorded in the research (transfers/payer-ids.csv).',
+  unjoined: 'Not joined to an atlas identity: the printed payer names no single ministry or office.',
+  schedule: 'The schedule’s own payer: the organization that published it.'
+}
+const TO_JOINS = {
+  name: 'Matched by name: the printed payee’s words equal one of the organization’s names.',
+  'school-district': 'Matched by school district number.',
+  decision: 'Matched by a hand decision recorded in the research (alias-decisions.csv).'
+}
+export const fromJoinText = (join) => FROM_JOINS[join] ?? `Joined by rule “${join}”.`
+export const toJoinText = (join) => TO_JOINS[join] ?? `Matched by rule “${join}”.`
+
+// ── Years ───────────────────────────────────────────────────────────────────────────────────────
+
+export const FISCAL_YEARS = MONEY_YEARS.map((entry) => entry.year)
+export const LATEST_FISCAL_YEAR = FISCAL_YEARS.at(-1)
+export const yearEntry = (year, years = MONEY_YEARS) => years.find((entry) => entry.year === year) ?? null
+
+/** "2024-25" from the calendar year it starts in; "1999-00" keeps its century turn. */
+export const fiscalLabel = (start) => `${start}-${String(start + 1).slice(2)}`
+export const fiscalStart = (label) => Number(String(label).slice(0, 4))
+/** The calendar year a provincial fiscal year ends in: the atlas's year for it. */
+export const fiscalEnd = (label) => fiscalStart(label) + 1
+
+/** Every fiscal year in runs of `[first, last]`, as a set. */
+export const yearsOfRuns = (runs = []) => {
+  const years = new Set()
+  for (const [first, last] of runs) {
+    for (let start = fiscalStart(first); start <= fiscalStart(last); start++) years.add(fiscalLabel(start))
+  }
+  return years
+}
+
+/**
+ * The fiscal years an organization has something for in a perspective, each with what it has:
+ * `paid`/`received` for the schedules; `lines`/`summary` for accounts. The picker shows the rest as
+ * gaps, so a year with nothing collected is visibly a gap and not a zero.
+ */
+export const yearsWithData = (id, measure, { nodes = MONEY_NODES, finance = null, years = FISCAL_YEARS } = {}) => {
+  const out = new Map()
+  const node = id ? nodes[id] : null
+  if (measure === 'overview') {
+    for (const year of years) out.set(year, ['schedule'])
+    return out
+  }
+  if (!node) return out
+  const add = (set, what) => { for (const year of set) if (years.includes(year)) out.set(year, [...(out.get(year) ?? []), what]) }
+  if (measure === 'transfers') { add(yearsOfRuns(node.tp), 'paid'); add(yearsOfRuns(node.tr), 'received') }
+  if (measure === 'suppliers') { add(yearsOfRuns([...(node.sp ?? []), ...(node.gp ?? [])]), 'paid'); add(yearsOfRuns([...(node.sr ?? []), ...(node.gr ?? [])]), 'received') }
+  if (measure === 'accounts' && finance) {
+    add(new Set(finance.b ?? []), 'lines')
+    if (finance.ty) add(yearsOfRuns([finance.ty]), 'summary')
+  }
+  return out
+}
+
+/** Which side an organization is looked at from first: what it paid, if it paid in this year's schedule. */
+export const defaultDirection = (id, measure, year, nodes = MONEY_NODES) => {
+  const node = id ? nodes[id] : null
+  if (!node || (measure !== 'transfers' && measure !== 'suppliers')) return 'in'
+  const paid = yearsOfRuns(measure === 'transfers' ? node.tp : [...(node.sp ?? []), ...(node.gp ?? [])])
+  const received = yearsOfRuns(measure === 'transfers' ? node.tr : [...(node.sr ?? []), ...(node.gr ?? [])])
+  if (paid.has(year)) return 'out'
+  if (received.has(year)) return 'in'
+  // Neither this year: the side it has in any year, so the not-collected state names the right thing.
+  return paid.size && !received.size ? 'out' : 'in'
+}
+
+/**
+ * The perspective an organization opens in when a reader goes to it: the one they are in, unless that
+ * is the province overview; then its transfers, or its supplier and grants schedules when it has
+ * those in the year and no transfers.
+ */
+export const measureFor = (id, current, year, nodes = MONEY_NODES) => {
+  if (current !== 'overview') return current
+  const node = id ? nodes[id] : null
+  if (!node) return 'transfers'
+  const has = (runs) => yearsOfRuns(runs ?? []).has(year)
+  const transfers = has(node.tp) || has(node.tr)
+  const suppliers = has(node.sp) || has(node.sr) || has(node.gp) || has(node.gr)
+  return !transfers && suppliers ? 'suppliers' : 'transfers'
+}
+
+// ── The address ─────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * The mode's place from the address bar. Every value is checked against what exists; anything
+ * unknown or stale falls back to a safe default rather than an empty view.
+ */
+export const readMoneyPlace = (search = '', { nodes = MONEY_NODES, years = FISCAL_YEARS, checked = MONEY_CHECKED } = {}) => {
+  const params = new URLSearchParams(search)
+  const fy = years.includes(params.get('fy')) ? params.get('fy') : years.at(-1)
+  const node = Object.hasOwn(nodes, params.get('node') ?? '') ? params.get('node') : null
+  const requested = params.get('measure')
+  const measure = MEASURE_IDS.includes(requested) ? (node || requested === 'overview' ? requested : 'overview') : (node ? 'transfers' : 'overview')
+  const dir = DIRECTIONS.includes(params.get('dir')) ? params.get('dir') : defaultDirection(node, measure, fy, nodes)
+  const vs = years.includes(params.get('vs')) && params.get('vs') !== fy ? params.get('vs') : null
+  const data = params.get('data') || null
+  return {
+    fy,
+    node,
+    measure,
+    dir,
+    vs,
+    per100: params.get('per100') === '1',
+    all: params.get('all') === '1',
+    edge: params.get('edge') || null,
+    show: SHOW_AS.includes(params.get('show')) ? params.get('show') : 'flow',
+    data,
+    stale: Boolean(data && data !== checked),
+    // An unknown organization in the link is reported, not silently swapped for another.
+    unknownNode: params.get('node') && !node ? params.get('node') : null
+  }
+}
+
+/** The mode's parameters, for a link or the address bar; defaults are left out. */
+export const moneyParams = ({ fy, node, measure, dir, vs, per100, all, edge, show }, { withData = false, checked = MONEY_CHECKED } = {}) => {
+  const params = { view: 'government', mode: 'money', fy, node: node ?? null, measure: measure && measure !== 'overview' ? measure : null }
+  if (node && (measure === 'transfers' || measure === 'suppliers')) params.dir = dir
+  if (vs) params.vs = vs
+  if (per100) params.per100 = 1
+  if (all) params.all = 1
+  if (edge) params.edge = edge
+  if (show === 'table') params.show = 'table'
+  if (withData) params.data = checked
+  return params
+}
+
+// ── Formatting ──────────────────────────────────────────────────────────────────────────────────
+
+const whole = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 0 })
+const cents = new Intl.NumberFormat('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+/**
+ * Dollars as printed: whole dollars, or cents where the schedule prints them. `inCents` is the
+ * schedule's own `cents`: a schedule printed in dollars and cents shows every amount, its whole ones
+ * too, with two decimals. Sums are rounded to the cent first, so 0.1 + 0.2 reads $0.30.
+ */
+export const formatDollars = (value, inCents = false) => {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—'
+  const size = Math.round(Math.abs(value) * 100) / 100
+  return `${value < 0 && size ? '−' : ''}$${(inCents || !Number.isInteger(size) ? cents : whole).format(size)}`
+}
+/** "$1.63 billion", "$11.6 million", "$80,000": for labels beside a band. */
+export const formatCompact = (value) => {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—'
+  const sign = value < 0 ? '−' : ''
+  const size = Math.abs(value)
+  if (size >= 1e9) return `${sign}$${(size / 1e9).toFixed(size >= 1e10 ? 1 : 2)} billion`
+  if (size >= 1e6) return `${sign}$${(size / 1e6).toFixed(size >= 1e8 ? 0 : 1)} million`
+  return `${sign}$${whole.format(Math.round(size))}`
+}
+/** "12 April 2024", from an ISO date. */
+export const formatDate = (iso) => {
+  if (!iso) return '—'
+  const [year, month, day] = iso.split('-').map(Number)
+  return `${day} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1]} ${year}`
+}
+export const periodText = (period) => `${period.label} (${formatDate(period.start)} to ${formatDate(period.end)})`
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** "1 Apr 2024", from an ISO date: for the short labels on a total. */
+export const formatShortDate = (iso) => {
+  if (!iso) return '—'
+  const [year, month, day] = iso.split('-').map(Number)
+  return `${day} ${MONTHS_SHORT[month - 1]} ${year}`
+}
+/** "1 Apr 2024 – 31 Mar 2025": a schedule's real dates, whatever its label. */
+export const periodRange = (period) => `${formatShortDate(period.start)} – ${formatShortDate(period.end)}`
+
+/** The fiscal year `delta` steps from `fy`, or null past either end. */
+export const stepYear = (fy, delta, years = FISCAL_YEARS) => {
+  const at = years.indexOf(fy)
+  if (at < 0) return null
+  return years[at + delta] ?? null
+}
+
+/** An amount as a share of $100 of `base`: the "per $100" display. Never of total government spending. */
+export const perHundred = (amount, base) => (base > 0 ? (amount / base) * 100 : null)
+export const formatPerHundred = (value) => (value === null ? '—' : `$${value.toFixed(2)}`)
+
+// ── Organizations ───────────────────────────────────────────────────────────────────────────────
+
+/** An id's name: the year file's (as the episode or body was named), else the index's. */
+export const nameOf = (id, data, nodes = MONEY_NODES) => data?.nodes?.[id]?.name ?? nodes[id]?.n ?? id
+export const typeOf = (id, data, nodes = MONEY_NODES) => data?.nodes?.[id]?.type ?? nodes[id]?.t ?? null
+
+/**
+ * Where an organization's own record is: the atlas in the year the fiscal year ends (the atlas
+ * moves a retired ministry to its last year itself), a related body's catalogue page, or nowhere
+ * for a reporting entity the atlas does not hold.
+ */
+export const atlasPlace = (id, type, fy, { relatedPlace = () => null, presentYear = Infinity } = {}) => {
+  if (!id) return null
+  if (type === 'related') return relatedPlace(id)
+  if (type === 'entity') return null
+  const year = Math.min(presentYear, fiscalEnd(fy))
+  return { view: 'government', node: id, year, ...(type === 'local' ? { local: 1 } : {}) }
+}
+
+/** Organization search over the money index: every word must appear; a name starting with the query first. */
+export const searchMoneyNodes = (query, { nodes = MONEY_NODES, limit = 12 } = {}) => {
+  const fold = (text) => String(text).toLocaleLowerCase('en-CA').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const words = fold(query).split(' ').filter(Boolean)
+  if (!words.length) return []
+  const found = []
+  for (const [id, node] of Object.entries(nodes)) {
+    const name = fold(node.n)
+    const haystack = `${name} ${id.replace(/-/g, ' ')}`
+    if (!words.every((word) => haystack.includes(word))) continue
+    const bare = name.replace(/^ministry of /, '')
+    const rank = name.startsWith(words.join(' ')) || bare.startsWith(words.join(' ')) ? 0 : 1
+    found.push({ id, node, rank })
+  }
+  return found
+    .sort((a, b) => a.rank - b.rank || latestYearOf(b.node).localeCompare(latestYearOf(a.node)) || a.node.n.localeCompare(b.node.n))
+    .slice(0, limit)
+}
+
+const latestYearOf = (node) => [node.tp, node.tr, node.sp, node.sr, node.gp, node.gr].flat().filter(Boolean).map((run) => run[1]).sort().at(-1) ?? ''
+
+/** "Transfers 2006-07 to 2025-26 · suppliers 2024-25": the years an organization is covered. */
+export const coverageSummary = (node) => {
+  const span = (runs) => runs.map(([first, last]) => (first === last ? first : `${first} to ${last}`)).join(', ')
+  const parts = []
+  const transfers = [...(node.tp ?? []), ...(node.tr ?? [])]
+  const suppliers = [...(node.sp ?? []), ...(node.sr ?? [])]
+  const grants = [...(node.gp ?? []), ...(node.gr ?? [])]
+  if (transfers.length) parts.push(`Transfers ${span(mergeRuns(transfers))}`)
+  if (suppliers.length) parts.push(`suppliers ${span(mergeRuns(suppliers))}`)
+  if (grants.length) parts.push(`grants ${span(mergeRuns(grants))}`)
+  return parts.join(' · ')
+}
+const mergeRuns = (runs) => {
+  const sorted = [...runs].sort((a, b) => a[0].localeCompare(b[0]))
+  const out = []
+  for (const run of sorted) {
+    const last = out.at(-1)
+    if (last && fiscalStart(run[0]) <= fiscalStart(last[1]) + 1) { if (run[1] > last[1]) last[1] = run[1] } else out.push([...run])
+  }
+  return out
+}
+
+// ── Flows ───────────────────────────────────────────────────────────────────────────────────────
+
+/** The schedule kinds behind each perspective: a body's grants are shown beside its supplier payments, as their own groups. */
+export const KINDS_OF_MEASURE = { transfers: ['transfer'], suppliers: ['supplier-payment', 'grant'] }
+const KIND_ORDER = ['transfer', 'supplier-payment', 'grant']
+export const edgeKey = (edge) => `${edge.schedule}~${edge.row}`
+
+/** A group's heading: what kind of relationship it is, and its real period. */
+export const groupTitle = (group) => `${KIND_LABELS[group.kind] ?? group.kind} · ${periodText(group.period)}`
+
+/** What a group's total is, in words (rule B): every total on the page carries one of these. */
+export const scopeLabel = (group) => {
+  const schedules = group.schedules.length
+  if (group.kind === 'transfer') {
+    return group.direction === 'out'
+      ? `payments from this ministry to organizations the site holds, in the ${group.period.label} Government Transfers schedule`
+      : `payments to this organization from ministries, in the ${group.period.label} Government Transfers schedule`
+  }
+  if (group.kind === 'grant') {
+    return group.direction === 'out'
+      ? `grants and contributions from this organization to organizations the site holds, in its own grants schedule for ${group.period.label}`
+      : `grants and contributions received by this organization, reported in ${schedules === 1 ? 'one grants schedule' : `${schedules} grants schedules`} for ${group.period.label}`
+  }
+  return group.direction === 'out'
+    ? `payments from this organization to suppliers the site holds, in its own schedule for ${group.period.label}`
+    : `payments received by this organization reported in ${schedules === 1 ? 'one supplier schedule' : `${schedules} supplier schedules`} for ${group.period.label}`
+}
+
+const plural = (count, one, many) => `${count.toLocaleString('en-CA')} ${count === 1 ? one : many}`
+
+/**
+ * The same scope in a few words, for the line under a group's total: whom it counts and which
+ * schedule. "to 28 suppliers the site holds · its own schedule".
+ */
+export const scopeShort = (group) => {
+  const count = group.rows.length
+  const schedules = group.schedules.length
+  if (group.kind === 'transfer') {
+    return group.direction === 'out'
+      ? `to ${plural(count, 'organization', 'organizations')} the site holds · Government Transfers schedule`
+      : `from ${plural(count, 'ministry or payer', 'ministries and payers')} · Government Transfers schedule`
+  }
+  if (group.kind === 'grant') {
+    return group.direction === 'out'
+      ? `to ${plural(count, 'recipient', 'recipients')} the site holds · its own grants schedule`
+      : `reported in ${plural(schedules, 'grants schedule', 'grants schedules')}`
+  }
+  return group.direction === 'out'
+    ? `to ${plural(count, 'supplier', 'suppliers')} the site holds · its own supplier schedule`
+    : `reported in ${plural(schedules, 'supplier schedule', 'supplier schedules')}`
+}
+
+/** What a group's figures are (rule A) and their real dates (rule D): "Cash paid · 1 Apr 2024 – 31 Mar 2025". */
+export const figureLine = (group) => {
+  const bases = [...new Set(group.schedules.map((schedule) => schedule.basis ?? 'cash'))]
+  const what = bases.length === 1 && bases[0] === 'cash'
+    ? (group.kind === 'grant' ? 'Grants paid, cash' : 'Cash paid')
+    : bases.map((basis) => FIGURE_KINDS[basis] ?? basis).join(' / ')
+  return `${what} · ${periodRange(group.period)}`
+}
+/**
+ * The reported rows for one organization, perspective and direction, as groups (rule D): what it
+ * paid, one group per schedule; what it was paid, one group per period, so a municipality's calendar
+ * 2024 and a March year-end schedule are two groups, each with its own dates and total, never one
+ * sum (rule B).
+ *
+ * Within a group, each counterpart is one row: the edges between it and the organization, which
+ * are rows of the same schedule (a payee printed under two spellings stays two edges in the row).
+ * `direction` 'out' is what the organization paid; 'in' what others reported paying it.
+ */
+export const flowGroups = (data, id, measure, direction) => {
+  const kinds = KINDS_OF_MEASURE[measure]
+  if (!data || !id || !kinds) return []
+  const schedules = data.schedules.filter((schedule) => kinds.includes(schedule.kind))
+  const byId = new Map(schedules.map((schedule) => [schedule.id, schedule]))
+  const edges = data.edges.filter((edge) => byId.has(edge.schedule) && (direction === 'out' ? edge.from === id : edge.to === id))
+  // Paying: every schedule that prints the organization as a payer, even with no matched row, so a
+  // ministry whose payees are none of them site bodies still shows its published total.
+  const payerSchedules = direction === 'out'
+    ? schedules.filter((schedule) => schedule.payer === id || schedule.payers?.some((payer) => payer.id === id))
+    : []
+  const groups = new Map()
+  // What an organization paid is one group per schedule: "payments from this organization in this
+  // schedule". What it was paid is one group per period (its dates): schedules of several payers
+  // over the same dates may share a diagram, each payer its own band, each schedule's label kept.
+  // Grants and supplier payments are never one group: a grant is not a payment for goods or services.
+  const groupFor = (schedule) => {
+    const { kind } = schedule
+    const key = direction === 'out' ? `${kind}:out:${schedule.id}` : `${kind}:in:${schedule.period.start}|${schedule.period.end}`
+    if (!groups.has(key)) groups.set(key, { key, kind, direction, period: { ...schedule.period }, schedules: [], rows: new Map(), cents: false })
+    const group = groups.get(key)
+    if (!group.schedules.includes(schedule)) {
+      group.schedules.push(schedule)
+      if (schedule.cents) group.cents = true
+      const labels = [...new Set(group.schedules.map((each) => each.period.label))]
+      group.period.label = labels.join(' / ')
+    }
+    return group
+  }
+  for (const schedule of payerSchedules) groupFor(schedule)
+  for (const edge of edges) {
+    const group = groupFor(byId.get(edge.schedule))
+    const otherId = direction === 'out' ? edge.to : edge.from
+    const printed = direction === 'out' ? edge.toName : edge.fromName
+    const key = otherId ? `${edge.schedule}|${otherId}` : `${edge.schedule}|printed:${printed}`
+    if (!group.rows.has(key)) {
+      group.rows.set(key, {
+        key,
+        id: otherId,
+        name: otherId ? nameOf(otherId, data) : printed,
+        type: otherId ? typeOf(otherId, data) : null,
+        schedule: edge.schedule,
+        kind: group.kind,
+        cents: Boolean(byId.get(edge.schedule).cents),
+        printed: [],
+        amount: 0,
+        edges: []
+      })
+    }
+    const row = group.rows.get(key)
+    row.edges.push(edge)
+    row.amount += edge.amount
+    if (!row.printed.includes(printed)) row.printed.push(printed)
+  }
+  return [...groups.values()].map((group) => {
+    const rows = [...group.rows.values()]
+      .map((row) => ({ ...row, amount: roundCents(row.amount), edges: [...row.edges].sort((a, b) => b.amount - a.amount || a.row - b.row) }))
+      .sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name))
+    return { ...group, rows, total: roundCents(rows.reduce((sum, row) => sum + row.amount, 0)) }
+  }).sort((a, b) => b.period.end.localeCompare(a.period.end) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || b.total - a.total)
+}
+
+const roundCents = (value) => Math.round(value * 100) / 100
+
+/**
+ * The rows drawn one by one, and the rest as one "other" band: exactly the sum of the collected,
+ * matched rows not drawn individually. Rows at or under zero are never drawn as a band (a band
+ * cannot be negative); they stay in the table, listed as `notDrawn`.
+ */
+export const visibleRows = (rows, { all = false, top = TOP } = {}) => {
+  const positive = rows.filter((row) => row.amount > 0)
+  const notDrawn = rows.filter((row) => !(row.amount > 0))
+  if (all || positive.length <= top + 1) return { shown: positive, other: null, notDrawn }
+  const rest = positive.slice(top)
+  return {
+    shown: positive.slice(0, top),
+    other: { key: 'other', count: rest.length, amount: roundCents(rest.reduce((sum, row) => sum + row.amount, 0)), rows: rest },
+    notDrawn
+  }
+}
+
+// ── Coverage (rule E) ───────────────────────────────────────────────────────────────────────────
+
+/**
+ * What is and is not behind a perspective's diagram, as distinct states: `matched` (collected and
+ * drawn), `unmatched` (published but the payee is not a site body), `aggregate` (a listed line that
+ * is not one payee: debt servicing, refunds), `threshold` (under the disclosure threshold, printed
+ * only as a total if at all), `published` (a printed total), `not-collected` (no schedule held),
+ * `none` (collected, but no row matched this organization) and `note` (a reconciliation). An amount
+ * is given only where the schedule prints or the research counts one; otherwise `amount` is null and
+ * the text says why. A state that belongs to one schedule or group carries its `scope` ({ key,
+ * label, cents }): the coverage of two schedules is shown as two blocks, never one sum (rule B). An
+ * amount printed in thousands carries `thousands`, the printed figure.
+ */
+export const coverageStates = ({ data, id, measure, direction, groups, nodes = MONEY_NODES }) => {
+  const states = []
+  const kinds = KINDS_OF_MEASURE[measure]
+  if (!data || !kinds) return states
+  const schedules = data.schedules.filter((schedule) => kinds.includes(schedule.kind))
+  const yearLabel = data.year
+  if (measure === 'transfers') {
+    const schedule = schedules[0]
+    if (!schedule) return [{ state: 'not-collected', text: `No Government Transfers schedule is held for ${yearLabel}.` }]
+    const threshold = { state: 'threshold', amount: null, text: `Payees paid less than ${formatDollars(schedule.threshold)} in the year are not listed in the schedule; their payments are not published one by one.` }
+    if (direction === 'out') {
+      const payers = (schedule.payers ?? []).filter((payer) => payer.id === id)
+      if (!payers.length) return [{ state: 'none', text: `${nameOf(id, data, nodes)} is not printed as a paying ministry in the ${yearLabel} schedule.` }, threshold]
+      const sum = (key) => payers.reduce((total, payer) => total + payer[key], 0)
+      const printed = payers.map((payer) => `“${payer.name}”`).join(', ')
+      states.push({ state: 'matched', amount: sum('matchedTotal'), rows: sum('matchedRows'), text: `Paid to organizations the site holds (printed as ${printed}).` })
+      states.push({ state: 'unmatched', amount: roundCents(sum('total') - sum('matchedTotal')), rows: sum('rows') - sum('matchedRows'), text: 'Published, paid to payees the site does not hold: other organizations and individuals. Not drawn.' })
+      states.push({ state: 'published', amount: sum('total'), rows: sum('rows'), text: 'Everything the schedule prints for this ministry.' })
+      states.push(threshold)
+      return states
+    }
+    const total = roundCents(groups.reduce((sum, group) => sum + group.total, 0))
+    const count = groups.reduce((sum, group) => sum + group.rows.reduce((n, row) => n + row.edges.length, 0), 0)
+    if (!count) states.push({ state: 'none', text: `No row of the ${yearLabel} schedule is matched to this organization. That is not the same as receiving nothing: a payment under a spelling the research did not match, or under the threshold, would not be here.` })
+    else states.push({ state: 'matched', amount: total, rows: count, text: 'Every row the schedule prints under a spelling matched to this organization.' })
+    states.push({ state: 'unmatched', amount: null, text: 'Rows printed under a spelling not matched to this organization are not counted; how much, if any, is not known here.' })
+    states.push(threshold)
+    return states
+  }
+  // Supplier and grants schedules: each of the organization's own is one block.
+  if (direction === 'out') {
+    const own = schedules.filter((schedule) => schedule.payer === id)
+    if (!own.length) {
+      const node = nodes[id]
+      const other = [...yearsOfRuns([...(node?.sp ?? []), ...(node?.gp ?? [])])].filter((each) => each !== yearLabel)
+      return [{ state: 'not-collected', text: `Supplier data not collected for this organization for ${yearLabel}.${other.length ? ` Collected for ${other.join(', ')}.` : ''} This does not mean it paid nobody.` }]
+    }
+    for (const schedule of own) states.push(...scheduleStates(schedule))
+    return states
+  }
+  const count = groups.reduce((sum, group) => sum + group.rows.reduce((n, row) => n + row.edges.length, 0), 0)
+  const payers = [...new Set(schedules.map((schedule) => nameOf(schedule.payer, data, nodes)))]
+  if (count) {
+    for (const group of groups) {
+      const n = group.schedules.length
+      const what = group.kind === 'grant' ? (n === 1 ? 'one grants schedule' : `${n} grants schedules`) : (n === 1 ? 'one supplier schedule' : `${n} supplier schedules`)
+      states.push({
+        state: 'matched', amount: group.total, rows: group.rows.reduce((sum, row) => sum + row.edges.length, 0),
+        scope: { key: group.key, kind: group.kind, label: groupTitle(group), cents: group.cents },
+        text: `${group.kind === 'grant' ? 'Grants and contributions reported paid to it' : 'Payments to it as a supplier'}, in ${what} for ${group.period.label}.`
+      })
+    }
+  } else if (schedules.length) {
+    states.push({ state: 'none', text: `None of the ${schedules.length === 1 ? 'one schedule' : `${schedules.length} supplier and grants schedules`} collected for ${yearLabel} (${payers.join(', ')}) lists this organization as a matched payee.` })
+  }
+  states.push({ state: 'not-collected', text: schedules.length
+    ? `Supplier and grants schedules are collected for ${payers.length === 1 ? 'one organization' : `${payers.length} organizations`} in ${yearLabel}: ${payers.join(', ')}. Payments to this organization in any other body’s schedule are not collected.`
+    : `No supplier schedule is collected for ${yearLabel}. Payments to this organization in other bodies’ schedules are not collected.` })
+  return states
+}
+
+/**
+ * One schedule's coverage, for what its payer paid: the matched rows, the listed rows not matched,
+ * lines that are not one payee, the part under the threshold and the printed totals, each as the
+ * schedule prints it. A schedule that prints its summary in thousands (the Province's Other Supplier
+ * Payments, `coverage.printed`) is shown in thousands, never restated as exact dollars.
+ */
+const scheduleStates = (schedule) => {
+  const coverage = schedule.coverage
+  const grant = schedule.kind === 'grant'
+  const scope = { key: schedule.id, kind: schedule.kind, label: `${KIND_LABELS[schedule.kind]} · ${periodText(schedule.period)}`, cents: Boolean(schedule.cents) }
+  const printed = coverage.printed?.unit === 'thousands' ? coverage.printed : null
+  const aggregate = coverage.aggregateTotal ?? 0
+  const threshold = schedule.threshold === null || schedule.threshold === undefined ? 'the threshold' : formatDollars(schedule.threshold)
+  const payees = grant ? 'grant recipients' : 'suppliers'
+  const states = [
+    { state: 'matched', scope, amount: coverage.matchedTotal, rows: coverage.matchedRows, text: grant ? 'Grants and contributions paid to organizations the site holds.' : 'Paid to suppliers the site holds.' },
+    { state: 'unmatched', scope, amount: roundCents(coverage.total - coverage.matchedTotal - aggregate), rows: coverage.rows - coverage.matchedRows - (coverage.aggregateRows ?? 0), text: `Listed ${payees} the site does not hold, and individuals. Published, not drawn.` }
+  ]
+  if (aggregate) states.push({ state: 'aggregate', scope, amount: aggregate, rows: coverage.aggregateRows, text: 'Listed lines that are not one supplier (public debt servicing, revenue refunds, juror and witness payments and the like). Inside the listed total, never drawn.' })
+  if (printed) {
+    states.push({ state: 'threshold', scope, amount: printed.underThreshold * 1000, thousands: printed.underThreshold, text: 'Suppliers paid less than $25,000 in the year, printed only as one total, in thousands.' })
+    states.push({ state: 'published', scope, amount: printed.total * 1000, thousands: printed.total, text: `The schedule’s printed total, in thousands: listed ${formatThousands(printed.listed)}, under $25,000 ${formatThousands(printed.underThreshold)}, and the transfer of benefits to the salary listing ${formatThousands(printed.benefitsTransfer)}.` })
+  } else {
+    const under = coverage.underThresholdTotal
+    states.push({ state: 'threshold', scope, amount: under ?? null, text: under === null || under === undefined ? `${grant ? 'Grants' : 'Suppliers paid'} ${threshold} or less are not listed, and the schedule prints no total for them.` : `${grant ? 'Grants of' : 'Suppliers paid'} ${threshold} or less, printed only as one total.` })
+    if (coverage.grandTotal !== null && coverage.grandTotal !== undefined) states.push({ state: 'published', scope, amount: coverage.grandTotal, text: `The schedule’s printed total paid to all ${payees}.` })
+  }
+  if (coverage.reconciled === false) {
+    const why = schedule.note ? ' The schedule’s note, in the evidence for any of its rows, says why.' : ''
+    const text = printed
+      ? `The listed rows add to ${formatDollars(coverage.total)}; the schedule’s summary prints ${formatThousands(printed.listed)} for them.${why}`
+      : coverage.listedTotal === null || coverage.listedTotal === undefined
+        ? `The schedule prints no total of its listed rows; they add to ${formatDollars(coverage.total, scope.cents)}.${why}`
+        : `The listed rows add to ${formatDollars(coverage.total, scope.cents)}; the printed listed total is ${formatDollars(coverage.listedTotal, scope.cents)}.${why}`
+    states.push({ state: 'note', scope, text })
+  }
+  return states
+}
+
+/**
+ * One block of coverage states (one schedule's, or the perspective's) in one line: how much of what
+ * the schedule publishes is to organizations the site holds, or why nothing is drawn. The states
+ * themselves stay one click away; this line is what a reader sees first.
+ */
+export const coverageReading = (states) => {
+  const find = (name) => states.find((state) => state.state === name)
+  const matched = find('matched')
+  const known = states.filter((state) => ['matched', 'unmatched', 'aggregate', 'threshold'].includes(state.state) && state.amount > 0)
+  const published = find('published')
+  const approximate = states.some((state) => state.thousands !== undefined)
+  const whole = published?.amount ?? known.reduce((sum, state) => sum + state.amount, 0)
+  if (matched && whole > matched.amount) {
+    const share = (matched.amount / whole) * 100
+    const percent = share > 0 && share < 1 ? 'under 1%' : `${Math.round(share)}%`
+    return `${formatCompact(matched.amount)} of ${approximate ? 'about ' : ''}${formatCompact(whole)} published is to organizations the site holds (${percent}). The rest is not drawn.`
+  }
+  if (matched) return 'Only rows printed under a name matched to an organization the site holds are counted; other spellings and payments under the threshold are not.'
+  const none = find('none')
+  if (none) return none.text
+  const missing = find('not-collected')
+  if (missing) return missing.text
+  return states[0]?.text ?? ''
+}
+
+/** "$59,408 thousand": a figure printed in thousands, as printed. */
+export const formatThousands = (value) => `${value < 0 ? '−' : ''}$${Math.abs(value).toLocaleString('en-CA')} thousand`
+
+// ── Province overview ───────────────────────────────────────────────────────────────────────────
+
+/** The year's paying ministries as printed, largest published total first, with the matched part. */
+export const overviewPayers = (data) => {
+  const schedule = data?.schedules.find((each) => each.kind === 'transfer')
+  if (!schedule) return []
+  return [...(schedule.payers ?? [])]
+    .map((payer) => ({ ...payer, siteName: payer.id ? nameOf(payer.id, data) : null }))
+    .sort((a, b) => b.total - a.total)
+}
+
+/**
+ * Real places to start from, for the landing page and the empty search: the year's largest paying
+ * ministries joined to an atlas identity, and every organization whose own supplier or grants
+ * schedule is collected for the year (one entry per payer, its schedules' published totals kept apart).
+ */
+export const startingPoints = (data, { top = 5 } = {}) => {
+  const ministries = overviewPayers(data).filter((payer) => payer.id).slice(0, top)
+  const payers = new Map()
+  for (const schedule of data?.schedules ?? []) {
+    if ((schedule.kind !== 'supplier-payment' && schedule.kind !== 'grant') || !schedule.payer) continue
+    if (!payers.has(schedule.payer)) payers.set(schedule.payer, { id: schedule.payer, name: nameOf(schedule.payer, data), schedules: [] })
+    payers.get(schedule.payer).schedules.push(schedule)
+  }
+  const schedules = [...payers.values()]
+    .map((payer) => ({ ...payer, largest: Math.max(...payer.schedules.map((schedule) => schedule.coverage?.total ?? 0)) }))
+    .sort((a, b) => b.largest - a.largest || a.name.localeCompare(b.name))
+  return { ministries, schedules }
+}
+
+// ── The trail ───────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * The organizations a reader hopped through to get here, oldest first, kept in the browser's history
+ * entry (history.state) rather than the address: a shared link starts a trail of its own, and Back
+ * restores the trail that entry had. Each hop is one history entry, so the entry `n` steps back is
+ * the one with `n` fewer places in its trail.
+ */
+export const readTrail = (state) => (Array.isArray(state?.moneyTrail)
+  ? state.moneyTrail.filter((entry) => entry && typeof entry === 'object' && typeof entry.name === 'string')
+  : [])
+export const trailAfter = (trail, { node, measure, fy }, name) => [...trail, { node: node ?? null, measure, fy, name }]
+
+// ── Comparing years ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * The identities in `candidates` that `id` became or came from, walking the atlas's lineage
+ * (episodes.js) breadth first, a few steps at most. Ministries are episodes: a renamed or
+ * reorganized ministry has another id in another year, and this is how the two are found. Ids
+ * that are not episodes (bodies) have no lineage here and match only themselves.
+ */
+export const lineageMatches = (id, candidates, { predecessors = predecessorsOf, successors = successorsOf, depth = 4 } = {}) => {
+  const want = candidates instanceof Set ? candidates : new Set(candidates)
+  if (!id) return []
+  if (want.has(id)) return [id]
+  const found = new Set()
+  for (const step of [predecessors, successors]) {
+    let frontier = [id]
+    const seen = new Set([id])
+    for (let level = 0; level < depth && frontier.length; level++) {
+      const next = []
+      for (const at of frontier) {
+        for (const other of step(at)) {
+          const otherId = other?.id
+          if (!otherId || seen.has(otherId)) continue
+          seen.add(otherId)
+          if (want.has(otherId)) found.add(otherId)
+          else next.push(otherId)
+        }
+      }
+      frontier = next
+    }
+  }
+  return [...found]
+}
+
+/**
+ * Rows of two years side by side, in one stable order, so each counterpart keeps its slot. Rows
+ * with the same id pair up. A ministry with another id in the other year pairs with it only when
+ * the lineage joins exactly those two (a rename); a split or merger leaves both rows unpaired, each
+ * annotated with what it was reorganized from or into, so a reorganization never reads as a cut
+ * and two identities are never silently merged. `a` is the year on screen, `b` the one compared.
+ */
+export const alignYears = (rowsA, rowsB, options = {}) => {
+  // Rows of different kinds (a body's supplier payments and its grants to the same organization)
+  // are different relationships: each kind is aligned on its own, and no row is dropped.
+  const kinds = [...new Set([...rowsA, ...rowsB].map((row) => row.kind ?? ''))]
+  const out = kinds.flatMap((kind) => alignKind(rowsA.filter((row) => (row.kind ?? '') === kind), rowsB.filter((row) => (row.kind ?? '') === kind), options)
+    .map((row) => (kind ? { ...row, key: `${kind}|${row.key}` } : row)))
+  // One order for both years: the larger of the two amounts, then the name.
+  return out.sort((x, y) => Math.max(y.a?.amount ?? 0, y.b?.amount ?? 0) - Math.max(x.a?.amount ?? 0, x.b?.amount ?? 0) || (x.a ?? x.b).name.localeCompare((y.a ?? y.b).name))
+}
+
+const alignKind = (rowsA, rowsB, { aYear, bYear, lineage = lineageMatches } = {}) => {
+  const idsA = new Set(rowsA.map((row) => row.id).filter(Boolean))
+  const idsB = new Set(rowsB.map((row) => row.id).filter(Boolean))
+  const keyOf = (row) => row.id ?? `printed:${row.printed?.[0] ?? row.name}`
+  // A counterpart in two groups of one kind (two periods) keeps both rows: the second is keyed apart.
+  const keyed = (rows) => {
+    const map = new Map()
+    for (const row of rows) {
+      let key = keyOf(row)
+      for (let n = 2; map.has(key); n++) key = `${keyOf(row)}#${n}`
+      map.set(key, row)
+    }
+    return map
+  }
+  const mapA = keyed(rowsA)
+  const mapB = keyed(rowsB)
+  const linkAB = new Map()
+  const linkBA = new Map()
+  for (const row of rowsA) if (row.id && !idsB.has(row.id)) linkAB.set(row.id, lineage(row.id, [...idsB].filter((other) => !idsA.has(other))))
+  for (const row of rowsB) if (row.id && !idsA.has(row.id)) linkBA.set(row.id, lineage(row.id, [...idsA].filter((other) => !idsB.has(other))))
+  const used = new Set()
+  const out = []
+  const earlierIsA = aYear && bYear ? aYear < bYear : false
+  const status = (a, b) => {
+    if (a && !b) return earlierIsA ? 'disappeared' : 'appeared'
+    if (b && !a) return earlierIsA ? 'appeared' : 'disappeared'
+    const [early, late] = earlierIsA ? [a.amount, b.amount] : [b.amount, a.amount]
+    return late > early ? 'grew' : late < early ? 'shrank' : 'unchanged'
+  }
+  for (const [key, a] of mapA) {
+    let b = mapB.get(key) ?? null
+    let identity = null
+    let reorganized = null
+    if (!b && a.id && linkAB.has(a.id)) {
+      const matches = linkAB.get(a.id)
+      const exclusive = matches.length === 1 && (linkBA.get(matches[0]) ?? []).length === 1 && linkBA.get(matches[0])[0] === a.id
+      if (exclusive) {
+        b = mapB.get(matches[0])
+        identity = { id: b.id, name: b.name, printed: b.printed ?? [] }
+      } else if (matches.length) {
+        reorganized = matches.map((match) => mapB.get(match)?.name ?? match)
+      }
+    }
+    if (b) used.add([...mapB].find(([, row]) => row === b)[0])
+    out.push({ key: `a:${key}`, a, b, identity, reorganized, status: status(a, b), change: b ? roundCents(a.amount - b.amount) : null })
+  }
+  for (const [key, b] of mapB) {
+    if (used.has(key)) continue
+    const matches = b.id ? linkBA.get(b.id) ?? [] : []
+    out.push({ key: `b:${key}`, a: null, b, identity: null, reorganized: matches.length ? matches.map((match) => mapA.get(match)?.name ?? match) : null, status: status(null, b), change: null })
+  }
+  return out
+}
+
+/**
+ * Who the focus organization was in the other year: itself when it has rows there, else the
+ * identities the lineage joins it to among that year's payers. The reader is told, by name and
+ * id, whenever these differ: the comparison is never a silent merge of two identities.
+ */
+export const identityInYear = (id, data, measure, direction, { lineage = lineageMatches } = {}) => {
+  if (!data || !id) return { ids: [], same: false }
+  const kinds = KINDS_OF_MEASURE[measure]
+  const present = new Set()
+  for (const schedule of data.schedules) {
+    if (kinds && !kinds.includes(schedule.kind)) continue
+    if (schedule.payer) present.add(schedule.payer)
+    for (const payer of schedule.payers ?? []) if (payer.id) present.add(payer.id)
+  }
+  const ofKind = new Set(data.schedules.filter((schedule) => !kinds || kinds.includes(schedule.kind)).map((schedule) => schedule.id))
+  for (const edge of data.edges) { if (!ofKind.has(edge.schedule)) continue; if (edge.from) present.add(edge.from); present.add(edge.to) }
+  if (present.has(id)) return { ids: [id], same: true }
+  const ids = episodeById(id) ? lineage(id, present) : []
+  return { ids, same: false }
+}
+
+// ── Organization accounts ───────────────────────────────────────────────────────────────────────
+
+/**
+ * What the accounts perspective has for an organization in a year: its transcribed statement of
+ * operations (`lines`), only the Adjusted Net Income table's row (`summary`), only a published
+ * statement not transcribed (`statement`), or nothing (`none`).
+ */
+export const accountsFor = (record, year) => {
+  if (!record) return { state: 'none' }
+  const breakdown = record.breakdowns?.find((each) => each.year === year)
+  if (breakdown) return { state: 'lines', breakdown }
+  const summary = record.table?.filter((row) => row.year === year) ?? []
+  const statement = record.statements?.find((each) => each.year === year) ?? null
+  if (summary.length) return { state: 'summary', summary, statement }
+  if (statement) return { state: 'statement', statement }
+  return { state: 'none' }
+}
+
+// ── The table and its export ────────────────────────────────────────────────────────────────────
+
+/** Sorts table rows by a column, ascending or descending; names by their site name. */
+export const sortRows = (rows, column, ascending) => {
+  const value = (row) => (column === 'name' ? row.name : column === 'locator' ? (row.edges?.[0]?.row ?? 0) : row.amount)
+  const sorted = [...rows].sort((a, b) => {
+    const x = value(a)
+    const y = value(b)
+    return typeof x === 'string' ? x.localeCompare(y) : x - y
+  })
+  return ascending ? sorted : sorted.reverse()
+}
+
+/** Every edge of the groups as CSV rows: one per printed row, with its schedule, period and locator. */
+export const edgesCsvRows = (groups, { focusId, data }) => groups.flatMap((group) => group.rows.flatMap((row) => row.edges.map((edge) => {
+  const schedule = group.schedules.find((each) => each.id === edge.schedule)
+  return [
+    schedule.title,
+    schedule.period.label,
+    schedule.period.start,
+    schedule.period.end,
+    figureKind(schedule),
+    edge.fromName,
+    edge.from ?? '',
+    edge.from ? nameOf(edge.from, data) : '',
+    edge.fromJoin,
+    edge.toName,
+    edge.to,
+    nameOf(edge.to, data),
+    edge.toJoin,
+    // As printed: a schedule printed in cents keeps two decimals ("50000.00"), which a number would drop.
+    schedule.cents ? edge.amount.toFixed(2) : edge.amount,
+    schedule.locator === 'page' ? edge.page : null,
+    edge.row,
+    schedule.source.url,
+    focusId
+  ]
+})))
+export const EDGES_CSV_HEADER = ['Schedule', 'Period', 'Period start', 'Period end', 'Figure', 'Payer as printed', 'Payer id', 'Payer (site name)', 'Payer joined by', 'Payee as printed', 'Payee id', 'Payee (site name)', 'Payee matched by', 'Amount (dollars)', 'PDF page', 'Row', 'Source URL', 'Selected organization']
+
+/** Finds an edge by its key among loaded year files. */
+export const findEdge = (key, ...files) => {
+  if (!key) return null
+  for (const data of files) {
+    const edge = data?.edges.find((each) => edgeKey(each) === key)
+    if (edge) return { edge, data, schedule: data.schedules.find((each) => each.id === edge.schedule) }
+  }
+  return null
+}

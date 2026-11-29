@@ -9919,6 +9919,184 @@ export const COLLECTED_BODIES = [
       }
     ],
     "status": "asset-collected"
+  },
+  {
+    "id": "sub-bc-mental-health-and-substance-use-services",
+    "name": "BC Mental Health and Substance Use Services",
+    "shortName": "BCMHSUS",
+    "kind": "health-authority",
+    "from": null,
+    "to": null,
+    "current": true,
+    "observedDate": "2026-11-29",
+    "notes": "The PHSA agency for tertiary mental health and substance use services, forensic psychiatry and correctional health care. Its leaf emblem stands beside the two-line wordmark.",
+    "assets": [
+      {
+        "id": "bcmhsus-2024",
+        "label": "BC Mental Health & Substance Use Services",
+        "evidenceType": "website-svg",
+        "publisher": "BC Mental Health & Substance Use Services",
+        "sourcePage": "https://www.bcmhsus.ca/",
+        "sourceUrl": "https://www.bcmhsus.ca/themes/custom/phsa_glider/logo.svg",
+        "sourceLocator": "Site header logo (theme file logo.svg)",
+        "sourceFile": "logo.svg",
+        "sourceDate": "2026",
+        "dateNote": "Served by the agency's website on 29 November 2026: a sighting, not the design's adoption. The site's theme dates from its 2024 move to the PHSA web platform.",
+        "darkBackground": false,
+        "fidelityNote": "The agency's own SVG, copied byte for byte. It omits the endorsement line (\"Provincial Health Services Authority\" or \"An agency of the Provincial Health Services Authority\") and the purple rule of the full lockup, which were found only as images (the site's raster header, and the June 2024 LEAP report's cover, where the white lockup is part of the background photograph).",
+        "file": "identity-collected/sub-bc-mental-health-and-substance-use-services/bcmhsus-2024.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "The PHSA agency for tertiary mental health and substance use services, forensic psychiatry and correctional health care. Its leaf emblem stands beside the two-line wordmark.",
+        "sha256": "5466ef9b228eefd5218a29857e2c98b31adbbb34e65975cd07b913222a80ab4f",
+        "bytes": 12986,
+        "search": "phsa-agencies-vector-2026-11-29"
+      }
+    ],
+    "status": "asset-collected"
+  },
+  {
+    "id": "sub-trans-care-bc",
+    "name": "Trans Care BC",
+    "kind": "health-authority",
+    "from": 2015,
+    "to": null,
+    "current": true,
+    "observedDate": "2026-11-29",
+    "notes": "The PHSA program coordinating gender-affirming care across the province.",
+    "assets": [
+      {
+        "id": "trans-care-bc-white",
+        "label": "Trans Care BC — Provincial Health Services Authority (white)",
+        "evidenceType": "website-svg",
+        "publisher": "Trans Care BC, Provincial Health Services Authority",
+        "sourcePage": "https://www.transcarebc.ca/",
+        "sourceUrl": "https://www.transcarebc.ca/themes/custom/transcarebc/img/logos/logo-horizontal-white.svg",
+        "sourceLocator": "Site footer logo (theme file logo-horizontal-white.svg; the header's logo-white.svg is the same file)",
+        "sourceFile": "logo-horizontal-white.svg",
+        "sourceDate": "2026",
+        "dateNote": "Served by the program's website on 29 November 2026: a sighting, not the design's adoption.",
+        "darkBackground": true,
+        "fidelityNote": "The program's own SVG, copied byte for byte: an all-white wordmark with the PHSA endorsement, for dark grounds. No coloured version was found.",
+        "file": "identity-collected/sub-trans-care-bc/trans-care-bc-white.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "The PHSA program coordinating gender-affirming care across the province.",
+        "sha256": "fcbe61a5218d993e7b2da1847fa1672bf40036e9ad0077523ab12abeca7005fd",
+        "bytes": 36621,
+        "search": "phsa-agencies-vector-2026-11-29"
+      }
+    ],
+    "status": "asset-collected"
+  },
+  {
+    "id": "sub-bc-transplant",
+    "name": "BC Transplant",
+    "shortName": "BCT",
+    "kind": "health-authority",
+    "from": 1986,
+    "to": null,
+    "current": true,
+    "observedDate": "2026-11-29",
+    "notes": "The PHSA agency for organ donation and transplantation. Its emblem is two figures forming a heart.",
+    "assets": [
+      {
+        "id": "bc-transplant-phsa",
+        "label": "BC Transplant — Provincial Health Services Authority",
+        "evidenceType": "native-pdf-vector-extraction",
+        "publisher": "BC Transplant",
+        "sourcePage": "https://www.transplant.bc.ca/about/organ-donation-transplant-statistics",
+        "sourceUrl": "https://www.transplant.bc.ca/Documents/Statistics/bct-2025-stats-factsheet-web.pdf",
+        "sourceLocator": "Page 1, upper right",
+        "sourceFile": "2025 Organ Donation and Transplant Highlights (bct-2025-stats-factsheet-web.pdf)",
+        "sourceDate": "2026-01-19",
+        "dateNote": "The PDF's creation date (Adobe Illustrator); the factsheet reports 2025. A sighting, not the design's adoption.",
+        "darkBackground": false,
+        "file": "identity-collected/sub-bc-transplant/bc-transplant-phsa.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "The PHSA agency for organ donation and transplantation. Its emblem is two figures forming a heart.",
+        "sha256": "b79e5efafa386f1b64d0a96bbf4e39a9a2f1730427efb11f2a6bcc6cf6c102b0",
+        "bytes": 18220,
+        "extraction": {
+          "tool": "scripts/pdf_vector_region.py",
+          "page": 1,
+          "regionPoints": [
+            400,
+            36,
+            592,
+            90
+          ],
+          "sourceSha256": "92f1245164a57f15ba4498a90f65559fa1ab5b05ca58e82d4d3093eb08cdbc86",
+          "method": "MuPDF page SVG with glyphs as outlines; only the elements drawn inside the region kept, unchanged."
+        },
+        "fidelityNote": "Extracted from the PDF's own paths; the endorsement line is the PDF's glyph outlines. No tracing, retyping or recolouring.",
+        "search": "phsa-agencies-vector-2026-11-29"
+      }
+    ],
+    "status": "asset-collected"
+  },
+  {
+    "id": "sub-bc-renal",
+    "name": "BC Renal",
+    "kind": "health-authority",
+    "from": 1997,
+    "to": null,
+    "current": true,
+    "observedDate": "2026-11-29",
+    "notes": "The PHSA agency that plans and monitors kidney care in BC. Its emblem is a kidney in purple with an olive swash.",
+    "assets": [
+      {
+        "id": "bc-renal-phsa",
+        "label": "BC Renal — Provincial Health Services Authority",
+        "evidenceType": "native-pdf-vector-extraction",
+        "publisher": "BC Renal",
+        "sourcePage": "https://www.bcrenal.ca/",
+        "sourceUrl": "https://www.bcrenal.ca/resource-gallery/Documents/Your_First_Few_Months_With_KCC_Patient_Guide.pdf",
+        "sourceLocator": "Cover (page 1), upper left",
+        "sourceFile": "Your First Few Months with the Kidney Care Clinic: Patient Guide",
+        "sourceDate": "2025-12-17",
+        "dateNote": "The PDF's creation date (Adobe InDesign). A sighting, not the design's adoption.",
+        "darkBackground": false,
+        "file": "identity-collected/sub-bc-renal/bc-renal-phsa.svg",
+        "format": "svg",
+        "isVector": true,
+        "supplied": false,
+        "reconstruction": false,
+        "role": "current",
+        "observedDate": "2026-11-29",
+        "notes": "The PHSA agency that plans and monitors kidney care in BC. Its emblem is a kidney in purple with an olive swash.",
+        "sha256": "07392f42c571e66797ec801b8ba7087608b9951753d63c00cb4be614620078ff",
+        "bytes": 14573,
+        "extraction": {
+          "tool": "scripts/pdf_vector_region.py",
+          "page": 1,
+          "regionPoints": [
+            56,
+            36,
+            224,
+            108
+          ],
+          "sourceSha256": "9bd951c98713c121c4dd0e0b7402bd23c9ecfea96cefb5f0f5953056fe347b13",
+          "method": "MuPDF page SVG with glyphs as outlines; only the elements drawn inside the region kept, unchanged."
+        },
+        "fidelityNote": "Extracted from the PDF's own paths; the endorsement line is the PDF's glyph outlines. No tracing, retyping or recolouring.",
+        "search": "phsa-agencies-vector-2026-11-29"
+      }
+    ],
+    "status": "asset-collected"
   }
 ]
 // Published vector specimens of the one-off programs, by the timeline each belongs to.

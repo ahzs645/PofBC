@@ -1,0 +1,56 @@
+{
+  "title": "British Columbia Provincial Museum Handbooks",
+  "blurb": "The Provincial Museum’s numbered natural-history handbooks, in the card covers of the 1970s: a rounded title panel with the number, an illustration panel, and the museum’s name in a panel at the foot.",
+  "defaults": {
+    "kind": "Handbook",
+    "binding": "paperback",
+    "pages": "#EFE7D3",
+    "issuers": [
+      {
+        "name": "British Columbia Provincial Museum",
+        "relationship": "published-by",
+        "node": "royal-bc-museum",
+        "evidence": "Named in the panel at the foot of the front cover: “British Columbia Provincial Museum, Victoria, Canada”"
+      }
+    ],
+    "size": {
+      "width": 1000,
+      "height": 1400,
+      "thickness": 40,
+      "unit": "proportional",
+      "measure": "proportional",
+      "note": "The proportions of the series’ cover panels (1000 × 1400), fitted to photographs by straightening each cover’s four corners. The physical size, page count and spine thickness of each handbook are not recorded; the thickness is one estimate for the series."
+    },
+    "notes": [
+      "The front cover is the series’ branding panel redrawn for this copy: the title and number panel, the subject emblem where one is printed, and the museum panel with its BCPM monogram. The illustration field is left open and the authors’ names are left out. It is not a facsimile of the whole cover; a photograph or scan will replace it when one is held.",
+      "The lettering is outlined from Neue Helvetica 43 Extended Light, the closest modern face found; the handbooks’ own typeface is not confirmed. Colours are estimates from photographs, not recorded inks.",
+      "The panels were redrawn from booksellers’ photographs, which are not kept here. A bookseller’s date is the seller’s, not a printing date, so a handbook is dated only where its edition notice was photographed."
+    ],
+    "sources": [
+      {
+        "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+        "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+      },
+      {
+        "label": "Notes on the 24 branding panels and how they were drawn",
+        "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
+      }
+    ],
+    "related": [
+      {
+        "label": "Royal BC Museum logos, from the Provincial Museum’s BCPM square",
+        "to": {
+          "view": "gallery",
+          "logos": "royal-bc-museum"
+        }
+      },
+      {
+        "label": "The Department of Recreation and Conservation’s marks, the family the BCPM square belongs to",
+        "to": {
+          "view": "internal",
+          "internal": "recreation-conservation"
+        }
+      }
+    ]
+  }
+}

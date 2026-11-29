@@ -70,12 +70,11 @@ test('BC Ferries is drawn outside government from its conversion, with the Autho
   assert.equal(HISTORICAL_BODIES.find((body) => body.id === 'bc-ferry-corporation').became, 'bc-ferry-services-inc')
 })
 
-test('the Province’s preferred shares are drawn only in the years a source shows them', () => {
-  assert.ok(edgesOf(2026).includes(`${PROVINCE_NODE} stake bc-ferry-services-inc`))
-  assert.ok(edgesOf(2025).includes(`${PROVINCE_NODE} stake bc-ferry-services-inc`))
-  assert.ok(!edgesOf(2010).some((edge) => edge.endsWith('stake bc-ferry-services-inc')))
+test('the Province’s preferred shares are drawn from their issue on 2 April 2003 to the latest statements', () => {
+  for (const year of [2003, 2010, 2025, 2026]) assert.ok(edgesOf(year).includes(`${PROVINCE_NODE} stake bc-ferry-services-inc`), `${year}`)
   const stake = nodeIn(2010, 'bc-ferry-services-inc').links.find((link) => link.id === 'province-preferred-shares-bcfs')
-  assert.equal(stake.standing, false, 'listed under other years, not as standing')
+  assert.equal(stake.standing, true)
+  assert.equal(stake.start, '2003-04-02')
   assert.match(stake.terms, /convertible to Class A voting/)
 })
 

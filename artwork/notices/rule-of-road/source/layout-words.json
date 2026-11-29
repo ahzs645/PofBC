@@ -1,0 +1,4302 @@
+{
+  "1920": {
+    "width": 1438,
+    "height": 1473,
+    "source": "upload/B2-11_rule-of-road_1920.jpg",
+    "lines": [
+      {
+        "id": "department",
+        "group": "department-heading",
+        "font": "century-bold",
+        "text": "DEPARTMENT OF PUBLIC WORKS",
+        "box": [
+          307,
+          313,
+          1188,
+          358
+        ],
+        "words": [
+          {
+            "text": "DEPARTMENT",
+            "box": [
+              311,
+              317,
+              669,
+              356
+            ],
+            "normalized_box": [
+              311,
+              318.31,
+              669,
+              355.19
+            ]
+          },
+          {
+            "text": "OF",
+            "box": [
+              689,
+              317,
+              759,
+              355
+            ],
+            "normalized_box": [
+              689,
+              317.5,
+              759,
+              356.0
+            ]
+          },
+          {
+            "text": "PUBLIC",
+            "box": [
+              779,
+              317,
+              969,
+              356
+            ],
+            "normalized_box": [
+              779,
+              317.5,
+              969,
+              356.0
+            ]
+          },
+          {
+            "text": "WORKS",
+            "box": [
+              988,
+              318,
+              1184,
+              356
+            ],
+            "normalized_box": [
+              988,
+              317.5,
+              1184,
+              356.0
+            ]
+          }
+        ],
+        "segmentation_cost": 0.7181,
+        "baseline": 355.19,
+        "font_size_px": 54.23,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          311,
+          317,
+          1184,
+          356
+        ],
+        "normalized_ink_box": [
+          311,
+          317.5,
+          1184,
+          356.0
+        ]
+      },
+      {
+        "id": "intro-1",
+        "group": "body-copy",
+        "font": "century",
+        "text": "NOTICE IS HEREBY GIVEN that in accordance with the provisions of",
+        "box": [
+          149,
+          679,
+          1408,
+          714
+        ],
+        "words": [
+          {
+            "text": "NOTICE",
+            "box": [
+              153,
+              681,
+              291,
+              708
+            ],
+            "normalized_box": [
+              153,
+              684.0,
+              291,
+              709.0
+            ]
+          },
+          {
+            "text": "IS",
+            "box": [
+              304,
+              683,
+              342,
+              708
+            ],
+            "normalized_box": [
+              304,
+              684.0,
+              342,
+              709.0
+            ]
+          },
+          {
+            "text": "HEREBY",
+            "box": [
+              359,
+              683,
+              523,
+              709
+            ],
+            "normalized_box": [
+              359,
+              684.5,
+              523,
+              709.0
+            ],
+            "automatic_box": [
+              359,
+              680,
+              523,
+              713
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "GIVEN",
+            "box": [
+              542,
+              683,
+              662,
+              708
+            ],
+            "normalized_box": [
+              542,
+              684.0,
+              662,
+              709.0
+            ]
+          },
+          {
+            "text": "that",
+            "box": [
+              680,
+              684,
+              749,
+              709
+            ],
+            "normalized_box": [
+              680,
+              684.0,
+              749,
+              709.0
+            ]
+          },
+          {
+            "text": "in",
+            "box": [
+              765,
+              684,
+              797,
+              709
+            ],
+            "normalized_box": [
+              765,
+              684.67,
+              797,
+              708.5
+            ]
+          },
+          {
+            "text": "accordance",
+            "box": [
+              815,
+              684,
+              1008,
+              711
+            ],
+            "normalized_box": [
+              815,
+              684.0,
+              1008,
+              709.0
+            ]
+          },
+          {
+            "text": "with",
+            "box": [
+              1019,
+              684,
+              1096,
+              709
+            ],
+            "normalized_box": [
+              1019,
+              684.0,
+              1096,
+              709.0
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              1112,
+              685,
+              1166,
+              710
+            ],
+            "normalized_box": [
+              1112,
+              684.0,
+              1166,
+              709.0
+            ]
+          },
+          {
+            "text": "provisions",
+            "box": [
+              1181,
+              683,
+              1355,
+              714
+            ],
+            "normalized_box": [
+              1181,
+              684.67,
+              1355,
+              715.33
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              1373,
+              685,
+              1406,
+              709
+            ],
+            "normalized_box": [
+              1373,
+              684.0,
+              1406,
+              709.0
+            ]
+          }
+        ],
+        "segmentation_cost": 2.0217,
+        "baseline": 708.5,
+        "font_size_px": 33.33,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          153,
+          681,
+          1406,
+          714
+        ],
+        "normalized_ink_box": [
+          153,
+          684.0,
+          1406,
+          715.33
+        ]
+      },
+      {
+        "id": "intro-2",
+        "group": "body-copy",
+        "font": "century",
+        "text": "the \u201cHighway Act\u201d the Rule of the road is as follows:\u2014",
+        "box": [
+          89,
+          721,
+          1089,
+          758
+        ],
+        "words": [
+          {
+            "text": "the",
+            "box": [
+              92,
+              725,
+              145,
+              750
+            ],
+            "normalized_box": [
+              92,
+              725.0,
+              145,
+              751.0
+            ]
+          },
+          {
+            "text": "\u201cHighway",
+            "box": [
+              161,
+              724,
+              325,
+              758
+            ],
+            "normalized_box": [
+              161,
+              725.0,
+              325,
+              757.59
+            ]
+          },
+          {
+            "text": "Act\u201d",
+            "box": [
+              340,
+              725,
+              416,
+              751
+            ],
+            "normalized_box": [
+              340,
+              725.0,
+              416,
+              751.0
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              433,
+              726,
+              487,
+              752
+            ],
+            "normalized_box": [
+              433,
+              725.0,
+              487,
+              751.0
+            ]
+          },
+          {
+            "text": "Rule",
+            "box": [
+              503,
+              726,
+              582,
+              751
+            ],
+            "normalized_box": [
+              503,
+              725.0,
+              582,
+              751.0
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              600,
+              726,
+              632,
+              751
+            ],
+            "normalized_box": [
+              600,
+              725.0,
+              632,
+              751.0
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              646,
+              727,
+              699,
+              753
+            ],
+            "normalized_box": [
+              646,
+              725.0,
+              699,
+              751.0
+            ]
+          },
+          {
+            "text": "road",
+            "box": [
+              716,
+              727,
+              791,
+              751
+            ],
+            "normalized_box": [
+              716,
+              725.0,
+              791,
+              751.0
+            ]
+          },
+          {
+            "text": "is",
+            "box": [
+              808,
+              726,
+              836,
+              752
+            ],
+            "normalized_box": [
+              808,
+              725.69,
+              836,
+              751.0
+            ]
+          },
+          {
+            "text": "as",
+            "box": [
+              851,
+              733,
+              885,
+              751
+            ],
+            "normalized_box": [
+              851,
+              733.84,
+              885,
+              751.0
+            ]
+          },
+          {
+            "text": "follows:\u2014",
+            "box": [
+              901,
+              727,
+              1085,
+              752
+            ],
+            "normalized_box": [
+              901,
+              725.0,
+              1085,
+              751.0
+            ],
+            "automatic_box": [
+              901,
+              727,
+              1035,
+              752
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          }
+        ],
+        "segmentation_cost": 2.0581,
+        "baseline": 750.48,
+        "font_size_px": 34.67,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          92,
+          724,
+          1085,
+          758
+        ],
+        "normalized_ink_box": [
+          92,
+          725.0,
+          1085,
+          757.59
+        ]
+      },
+      {
+        "id": "district-1",
+        "group": "traffic-instructions",
+        "font": "caslon-bold",
+        "text": "In Traffic District No. 1.",
+        "box": [
+          169,
+          806,
+          711,
+          854
+        ],
+        "words": [
+          {
+            "text": "In",
+            "box": [
+              174,
+              810,
+              218,
+              848
+            ],
+            "normalized_box": [
+              174,
+              811.88,
+              218,
+              847.48
+            ]
+          },
+          {
+            "text": "Traffic",
+            "box": [
+              234,
+              809,
+              383,
+              848
+            ],
+            "normalized_box": [
+              234,
+              809.0,
+              383,
+              848.0
+            ]
+          },
+          {
+            "text": "District",
+            "box": [
+              401,
+              810,
+              562,
+              848
+            ],
+            "normalized_box": [
+              401,
+              809.26,
+              562,
+              848.0
+            ]
+          },
+          {
+            "text": "No.",
+            "box": [
+              580,
+              811,
+              652,
+              849
+            ],
+            "normalized_box": [
+              580,
+              811.88,
+              652,
+              848.26
+            ]
+          },
+          {
+            "text": "1.",
+            "box": [
+              673,
+              812,
+              708,
+              848
+            ],
+            "normalized_box": [
+              673,
+              811.88,
+              708,
+              848.26
+            ]
+          }
+        ],
+        "segmentation_cost": 1.0147,
+        "baseline": 847.48,
+        "font_size_px": 52.35,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          174,
+          809,
+          708,
+          849
+        ],
+        "normalized_ink_box": [
+          174,
+          809.0,
+          708,
+          848.26
+        ]
+      },
+      {
+        "id": "left",
+        "group": "traffic-instructions",
+        "font": "caslon-bold",
+        "text": "KEEP TO THE LEFT:",
+        "box": [
+          733,
+          806,
+          1340,
+          853
+        ],
+        "words": [
+          {
+            "text": "KEEP",
+            "box": [
+              737,
+              810,
+              886,
+              848
+            ],
+            "normalized_box": [
+              737,
+              810.0,
+              886,
+              847.59
+            ]
+          },
+          {
+            "text": "TO",
+            "box": [
+              920,
+              810,
+              996,
+              848
+            ],
+            "normalized_box": [
+              920,
+              809.17,
+              996,
+              848.41
+            ]
+          },
+          {
+            "text": "THE",
+            "box": [
+              1031,
+              810,
+              1147,
+              848
+            ],
+            "normalized_box": [
+              1031,
+              810.0,
+              1147,
+              847.59
+            ]
+          },
+          {
+            "text": "LEFT:",
+            "box": [
+              1182,
+              810,
+              1333,
+              848
+            ],
+            "normalized_box": [
+              1182,
+              810.0,
+              1333,
+              848.41
+            ]
+          }
+        ],
+        "segmentation_cost": 0.5489,
+        "baseline": 847.59,
+        "font_size_px": 55.28,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          737,
+          810,
+          1333,
+          848
+        ],
+        "normalized_ink_box": [
+          737,
+          809.17,
+          1333,
+          848.41
+        ]
+      },
+      {
+        "id": "district-2",
+        "group": "traffic-instructions",
+        "font": "caslon-bold",
+        "text": "In Traffic District No. 2.",
+        "box": [
+          168,
+          907,
+          712,
+          953
+        ],
+        "words": [
+          {
+            "text": "In",
+            "box": [
+              174,
+              910,
+              216,
+              948
+            ],
+            "normalized_box": [
+              174,
+              911.88,
+              216,
+              947.48
+            ]
+          },
+          {
+            "text": "Traffic",
+            "box": [
+              233,
+              909,
+              384,
+              948
+            ],
+            "normalized_box": [
+              233,
+              909.0,
+              384,
+              948.0
+            ]
+          },
+          {
+            "text": "District",
+            "box": [
+              402,
+              910,
+              563,
+              948
+            ],
+            "normalized_box": [
+              402,
+              909.26,
+              563,
+              948.0
+            ]
+          },
+          {
+            "text": "No.",
+            "box": [
+              580,
+              910,
+              653,
+              948
+            ],
+            "normalized_box": [
+              580,
+              911.88,
+              653,
+              948.26
+            ]
+          },
+          {
+            "text": "2.",
+            "box": [
+              671,
+              912,
+              709,
+              948
+            ],
+            "normalized_box": [
+              671,
+              911.09,
+              709,
+              948.26
+            ]
+          }
+        ],
+        "segmentation_cost": 1.0004,
+        "baseline": 947.48,
+        "font_size_px": 52.35,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          174,
+          909,
+          709,
+          948
+        ],
+        "normalized_ink_box": [
+          174,
+          909.0,
+          709,
+          948.26
+        ]
+      },
+      {
+        "id": "right",
+        "group": "traffic-instructions",
+        "font": "caslon-bold",
+        "text": "KEEP TO THE RIGHT:",
+        "box": [
+          733,
+          906,
+          1339,
+          953
+        ],
+        "words": [
+          {
+            "text": "KEEP",
+            "box": [
+              740,
+              909,
+              874,
+              947
+            ],
+            "normalized_box": [
+              740,
+              909.91,
+              874,
+              947.09
+            ]
+          },
+          {
+            "text": "TO",
+            "box": [
+              908,
+              910,
+              980,
+              948
+            ],
+            "normalized_box": [
+              908,
+              909.09,
+              980,
+              947.91
+            ]
+          },
+          {
+            "text": "THE",
+            "box": [
+              1015,
+              910,
+              1121,
+              947
+            ],
+            "normalized_box": [
+              1015,
+              909.91,
+              1121,
+              947.09
+            ]
+          },
+          {
+            "text": "RIGHT:",
+            "box": [
+              1156,
+              910,
+              1332,
+              947
+            ],
+            "normalized_box": [
+              1156,
+              910,
+              1332,
+              947
+            ],
+            "previous_box": [
+              1143,
+              909.09,
+              1333,
+              947.91
+            ],
+            "measurement_note": "Re-measured from connected ink components in the scan (29 Nov 2026)."
+          }
+        ],
+        "segmentation_cost": 0.5795,
+        "baseline": 947.09,
+        "font_size_px": 54.67,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          740,
+          909,
+          1333,
+          949
+        ],
+        "normalized_ink_box": [
+          740,
+          909.09,
+          1333,
+          947.91
+        ]
+      },
+      {
+        "id": "effective",
+        "group": "traffic-instructions",
+        "font": "caslon-bold",
+        "text": "on and after July 15, 1920.",
+        "box": [
+          443,
+          1005,
+          1052,
+          1059
+        ],
+        "words": [
+          {
+            "text": "on",
+            "box": [
+              447,
+              1025,
+              500,
+              1049
+            ],
+            "normalized_box": [
+              447,
+              1021.59,
+              500,
+              1049.0
+            ],
+            "automatic_box": [
+              447,
+              1025,
+              500,
+              1055
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "and",
+            "box": [
+              518,
+              1010,
+              598,
+              1049
+            ],
+            "normalized_box": [
+              518,
+              1010.26,
+              598,
+              1049.0
+            ]
+          },
+          {
+            "text": "after",
+            "box": [
+              618,
+              1010,
+              723,
+              1049
+            ],
+            "normalized_box": [
+              618,
+              1009.73,
+              723,
+              1049.0
+            ]
+          },
+          {
+            "text": "July",
+            "box": [
+              739,
+              1010,
+              833,
+              1058
+            ],
+            "normalized_box": [
+              739,
+              1010.26,
+              833,
+              1060.07
+            ]
+          },
+          {
+            "text": "15,",
+            "box": [
+              853,
+              1011,
+              916,
+              1058
+            ],
+            "normalized_box": [
+              853,
+              1010.26,
+              916,
+              1054.8
+            ]
+          },
+          {
+            "text": "1920.",
+            "box": [
+              935,
+              1011,
+              1046,
+              1049
+            ],
+            "normalized_box": [
+              935,
+              1011.84,
+              1046,
+              1049.26
+            ]
+          }
+        ],
+        "segmentation_cost": 1.1557,
+        "baseline": 1048.47,
+        "font_size_px": 52.71,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          447,
+          1010,
+          1046,
+          1058
+        ],
+        "normalized_ink_box": [
+          447,
+          1009.73,
+          1046,
+          1060.07
+        ]
+      },
+      {
+        "id": "details-1",
+        "group": "body-copy",
+        "font": "century",
+        "text": "The said traffic districts are more particularly described in Section 3 of",
+        "box": [
+          149,
+          1107,
+          1411,
+          1145
+        ],
+        "words": [
+          {
+            "text": "The",
+            "box": [
+              152,
+              1110,
+              216,
+              1137
+            ],
+            "normalized_box": [
+              152,
+              1111.0,
+              216,
+              1137.0
+            ]
+          },
+          {
+            "text": "said",
+            "box": [
+              230,
+              1110,
+              296,
+              1135
+            ],
+            "normalized_box": [
+              230,
+              1111.0,
+              296,
+              1137.0
+            ]
+          },
+          {
+            "text": "traffic",
+            "box": [
+              314,
+              1110,
+              411,
+              1136
+            ],
+            "normalized_box": [
+              314,
+              1111.0,
+              411,
+              1137.0
+            ]
+          },
+          {
+            "text": "districts",
+            "box": [
+              426,
+              1110,
+              566,
+              1136
+            ],
+            "normalized_box": [
+              426,
+              1111.0,
+              566,
+              1137.0
+            ]
+          },
+          {
+            "text": "are",
+            "box": [
+              580,
+              1118,
+              636,
+              1138
+            ],
+            "normalized_box": [
+              580,
+              1119.84,
+              636,
+              1137.0
+            ]
+          },
+          {
+            "text": "more",
+            "box": [
+              650,
+              1117,
+              737,
+              1137
+            ],
+            "normalized_box": [
+              650,
+              1119.84,
+              737,
+              1137.0
+            ]
+          },
+          {
+            "text": "particularly",
+            "box": [
+              752,
+              1111,
+              953,
+              1141
+            ],
+            "normalized_box": [
+              752,
+              1111.0,
+              953,
+              1143.59
+            ]
+          },
+          {
+            "text": "described",
+            "box": [
+              972,
+              1111,
+              1129,
+              1137
+            ],
+            "normalized_box": [
+              972,
+              1111.0,
+              1129,
+              1137.0
+            ]
+          },
+          {
+            "text": "in",
+            "box": [
+              1146,
+              1112,
+              1178,
+              1138
+            ],
+            "normalized_box": [
+              1146,
+              1111.69,
+              1178,
+              1136.48
+            ]
+          },
+          {
+            "text": "Section",
+            "box": [
+              1198,
+              1112,
+              1319,
+              1138
+            ],
+            "normalized_box": [
+              1198,
+              1111.0,
+              1319,
+              1137.0
+            ]
+          },
+          {
+            "text": "3",
+            "box": [
+              1339,
+              1113,
+              1354,
+              1138
+            ],
+            "normalized_box": [
+              1339,
+              1112.04,
+              1354,
+              1137.0
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              1373,
+              1114,
+              1407,
+              1138
+            ],
+            "normalized_box": [
+              1373,
+              1111.0,
+              1407,
+              1137.0
+            ]
+          }
+        ],
+        "segmentation_cost": 2.4725,
+        "baseline": 1136.48,
+        "font_size_px": 34.67,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          152,
+          1110,
+          1407,
+          1141
+        ],
+        "normalized_ink_box": [
+          152,
+          1111.0,
+          1407,
+          1143.59
+        ]
+      },
+      {
+        "id": "details-2",
+        "group": "body-copy",
+        "font": "century",
+        "text": "the \u201cHighway Act Amendment Act, 1920,\u201d and shown on Rule of the Road",
+        "box": [
+          86,
+          1149,
+          1409,
+          1189
+        ],
+        "words": [
+          {
+            "text": "the",
+            "box": [
+              87,
+              1153,
+              142,
+              1179
+            ],
+            "normalized_box": [
+              87,
+              1154.0,
+              142,
+              1180.0
+            ]
+          },
+          {
+            "text": "\u201cHighway",
+            "box": [
+              159,
+              1153,
+              328,
+              1183
+            ],
+            "normalized_box": [
+              159,
+              1154.0,
+              328,
+              1186.59
+            ]
+          },
+          {
+            "text": "Act",
+            "box": [
+              341,
+              1153,
+              399,
+              1179
+            ],
+            "normalized_box": [
+              341,
+              1154.0,
+              399,
+              1180.0
+            ]
+          },
+          {
+            "text": "Amendment",
+            "box": [
+              414,
+              1153,
+              620,
+              1180
+            ],
+            "normalized_box": [
+              414,
+              1154.0,
+              620,
+              1180.0
+            ]
+          },
+          {
+            "text": "Act,",
+            "box": [
+              635,
+              1153,
+              701,
+              1183
+            ],
+            "normalized_box": [
+              635,
+              1154.0,
+              701,
+              1185.89
+            ]
+          },
+          {
+            "text": "1920,\u201d",
+            "box": [
+              720,
+              1154,
+              830,
+              1184
+            ],
+            "normalized_box": [
+              720,
+              1154.0,
+              830,
+              1185.89
+            ]
+          },
+          {
+            "text": "and",
+            "box": [
+              848,
+              1155,
+              907,
+              1180
+            ],
+            "normalized_box": [
+              848,
+              1154.0,
+              907,
+              1180.0
+            ]
+          },
+          {
+            "text": "shown",
+            "box": [
+              922,
+              1155,
+              1029,
+              1180
+            ],
+            "normalized_box": [
+              922,
+              1154.0,
+              1029,
+              1180.0
+            ]
+          },
+          {
+            "text": "on",
+            "box": [
+              1046,
+              1161,
+              1086,
+              1180
+            ],
+            "normalized_box": [
+              1046,
+              1162.84,
+              1086,
+              1180.0
+            ]
+          },
+          {
+            "text": "Rule",
+            "box": [
+              1103,
+              1155,
+              1184,
+              1181
+            ],
+            "normalized_box": [
+              1103,
+              1154.0,
+              1184,
+              1180.0
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              1197,
+              1155,
+              1232,
+              1181
+            ],
+            "normalized_box": [
+              1197,
+              1154.0,
+              1232,
+              1180.0
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              1248,
+              1155,
+              1303,
+              1182
+            ],
+            "normalized_box": [
+              1248,
+              1154.0,
+              1303,
+              1180.0
+            ]
+          },
+          {
+            "text": "Road",
+            "box": [
+              1316,
+              1156,
+              1405,
+              1181
+            ],
+            "normalized_box": [
+              1316,
+              1154.0,
+              1405,
+              1180.0
+            ]
+          }
+        ],
+        "segmentation_cost": 2.5121,
+        "baseline": 1179.48,
+        "font_size_px": 34.67,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          87,
+          1153,
+          1405,
+          1184
+        ],
+        "normalized_ink_box": [
+          87,
+          1154.0,
+          1405,
+          1186.59
+        ]
+      },
+      {
+        "id": "details-3",
+        "group": "body-copy",
+        "font": "century",
+        "text": "Maps posted in public buildings.",
+        "box": [
+          85,
+          1193,
+          660,
+          1229
+        ],
+        "words": [
+          {
+            "text": "Maps",
+            "box": [
+              89,
+              1195,
+              176,
+              1225
+            ],
+            "normalized_box": [
+              89,
+              1196.46,
+              176,
+              1225.0
+            ]
+          },
+          {
+            "text": "posted",
+            "box": [
+              192,
+              1197,
+              298,
+              1225
+            ],
+            "normalized_box": [
+              192,
+              1196.0,
+              298,
+              1225.0
+            ]
+          },
+          {
+            "text": "in",
+            "box": [
+              314,
+              1197,
+              346,
+              1222
+            ],
+            "normalized_box": [
+              314,
+              1196.62,
+              346,
+              1218.68
+            ]
+          },
+          {
+            "text": "public",
+            "box": [
+              363,
+              1197,
+              465,
+              1226
+            ],
+            "normalized_box": [
+              363,
+              1196.0,
+              465,
+              1225.0
+            ]
+          },
+          {
+            "text": "buildings.",
+            "box": [
+              482,
+              1196,
+              647,
+              1225
+            ],
+            "normalized_box": [
+              482,
+              1196.0,
+              647,
+              1225.0
+            ]
+          }
+        ],
+        "segmentation_cost": 0.7528,
+        "baseline": 1218.68,
+        "font_size_px": 30.85,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          89,
+          1195,
+          647,
+          1226
+        ],
+        "normalized_ink_box": [
+          89,
+          1196.0,
+          647,
+          1225.0
+        ]
+      },
+      {
+        "id": "order",
+        "group": "imprint",
+        "font": "century",
+        "text": "By Order.",
+        "box": [
+          658,
+          1251,
+          846,
+          1288
+        ],
+        "words": [
+          {
+            "text": "By",
+            "box": [
+              662,
+              1257,
+              709,
+              1286
+            ],
+            "normalized_box": [
+              662,
+              1256.66,
+              709,
+              1286.57
+            ]
+          },
+          {
+            "text": "Order.",
+            "box": [
+              736,
+              1256,
+              841,
+              1281
+            ],
+            "normalized_box": [
+              736,
+              1256.17,
+              841,
+              1280.43
+            ]
+          }
+        ],
+        "segmentation_cost": 0.1618,
+        "baseline": 1279.94,
+        "font_size_px": 32.34,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          662,
+          1256,
+          841,
+          1286
+        ],
+        "normalized_ink_box": [
+          662,
+          1256.17,
+          841,
+          1286.57
+        ]
+      },
+      {
+        "id": "office",
+        "group": "imprint",
+        "font": "century",
+        "text": "Department of Public Works,",
+        "box": [
+          135,
+          1293,
+          661,
+          1331
+        ],
+        "words": [
+          {
+            "text": "Department",
+            "box": [
+              139,
+              1299,
+              341,
+              1328
+            ],
+            "normalized_box": [
+              139,
+              1299.14,
+              341,
+              1328.52
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              359,
+              1299,
+              393,
+              1323
+            ],
+            "normalized_box": [
+              359,
+              1298.66,
+              393,
+              1322.48
+            ]
+          },
+          {
+            "text": "Public",
+            "box": [
+              412,
+              1299,
+              519,
+              1324
+            ],
+            "normalized_box": [
+              412,
+              1298.66,
+              519,
+              1322.48
+            ]
+          },
+          {
+            "text": "Works,",
+            "box": [
+              537,
+              1298,
+              658,
+              1327
+            ],
+            "normalized_box": [
+              537,
+              1298.66,
+              658,
+              1327.88
+            ]
+          }
+        ],
+        "segmentation_cost": 0.5259,
+        "baseline": 1322.01,
+        "font_size_px": 31.76,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          139,
+          1298,
+          658,
+          1328
+        ],
+        "normalized_ink_box": [
+          139,
+          1298.66,
+          658,
+          1328.52
+        ]
+      },
+      {
+        "id": "address",
+        "group": "imprint",
+        "font": "century",
+        "text": "Parliament Buildings, Victoria, B. C.",
+        "box": [
+          84,
+          1336,
+          732,
+          1375
+        ],
+        "words": [
+          {
+            "text": "Parliament",
+            "box": [
+              87,
+              1341,
+              278,
+              1367
+            ],
+            "normalized_box": [
+              87,
+              1341.14,
+              278,
+              1366.0
+            ]
+          },
+          {
+            "text": "Buildings,",
+            "box": [
+              295,
+              1341,
+              465,
+              1372
+            ],
+            "normalized_box": [
+              295,
+              1341.14,
+              465,
+              1372.3
+            ]
+          },
+          {
+            "text": "Victoria,",
+            "box": [
+              480,
+              1341,
+              628,
+              1371
+            ],
+            "normalized_box": [
+              480,
+              1341.64,
+              628,
+              1371.64
+            ]
+          },
+          {
+            "text": "B.",
+            "box": [
+              648,
+              1342,
+              681,
+              1366
+            ],
+            "normalized_box": [
+              648,
+              1341.64,
+              681,
+              1366.0
+            ]
+          },
+          {
+            "text": "C.",
+            "box": [
+              697,
+              1341,
+              726,
+              1366
+            ],
+            "normalized_box": [
+              697,
+              1341.14,
+              726,
+              1366.0
+            ]
+          }
+        ],
+        "segmentation_cost": 0.9212,
+        "baseline": 1365.5,
+        "font_size_px": 33.15,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          87,
+          1341,
+          726,
+          1372
+        ],
+        "normalized_ink_box": [
+          87,
+          1341.14,
+          726,
+          1372.3
+        ]
+      },
+      {
+        "id": "printed-date",
+        "group": "imprint",
+        "font": "century",
+        "text": "June 10th, 1920.",
+        "box": [
+          248,
+          1379,
+          550,
+          1418
+        ],
+        "words": [
+          {
+            "text": "June",
+            "box": [
+              252,
+              1384,
+              333,
+              1410
+            ],
+            "normalized_box": [
+              252,
+              1382.48,
+              333,
+              1408.0
+            ]
+          },
+          {
+            "text": "10th,",
+            "box": [
+              352,
+              1383,
+              435,
+              1413
+            ],
+            "normalized_box": [
+              352,
+              1381.96,
+              435,
+              1413.9
+            ]
+          },
+          {
+            "text": "1920.",
+            "box": [
+              454,
+              1383,
+              542,
+              1408
+            ],
+            "normalized_box": [
+              454,
+              1383.0,
+              542,
+              1408.0
+            ]
+          }
+        ],
+        "segmentation_cost": 0.3432,
+        "baseline": 1407.48,
+        "font_size_px": 34.72,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          252,
+          1383,
+          542,
+          1413
+        ],
+        "normalized_ink_box": [
+          252,
+          1381.96,
+          542,
+          1413.9
+        ]
+      },
+      {
+        "id": "minister",
+        "group": "imprint",
+        "font": "century",
+        "text": "J. H. KING,",
+        "box": [
+          1068,
+          1337,
+          1286,
+          1375
+        ],
+        "words": [
+          {
+            "text": "J.",
+            "box": [
+              1068,
+              1343,
+              1095,
+              1368
+            ],
+            "normalized_box": [
+              1068,
+              1343.0,
+              1095,
+              1368.0
+            ]
+          },
+          {
+            "text": "H.",
+            "box": [
+              1115,
+              1343,
+              1153,
+              1370
+            ],
+            "normalized_box": [
+              1115,
+              1343.0,
+              1153,
+              1368.0
+            ]
+          },
+          {
+            "text": "KING,",
+            "box": [
+              1172,
+              1343,
+              1280,
+              1373
+            ],
+            "normalized_box": [
+              1172,
+              1342.49,
+              1280,
+              1373.78
+            ]
+          }
+        ],
+        "segmentation_cost": 0.4222,
+        "baseline": 1367.49,
+        "font_size_px": 34.01,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          1068,
+          1343,
+          1280,
+          1373
+        ],
+        "normalized_ink_box": [
+          1068,
+          1342.49,
+          1280,
+          1373.78
+        ]
+      },
+      {
+        "id": "minister-title",
+        "group": "imprint",
+        "font": "century",
+        "text": "Minister of Public Works.",
+        "box": [
+          944,
+          1380,
+          1409,
+          1418
+        ],
+        "words": [
+          {
+            "text": "Minister",
+            "box": [
+              949,
+              1384,
+              1091,
+              1410
+            ],
+            "normalized_box": [
+              949,
+              1385.51,
+              1091,
+              1410.5
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              1107,
+              1386,
+              1141,
+              1410
+            ],
+            "normalized_box": [
+              1107,
+              1385.0,
+              1141,
+              1410.5
+            ]
+          },
+          {
+            "text": "Public",
+            "box": [
+              1158,
+              1385,
+              1267,
+              1411
+            ],
+            "normalized_box": [
+              1158,
+              1385.0,
+              1267,
+              1410.5
+            ]
+          },
+          {
+            "text": "Works.",
+            "box": [
+              1283,
+              1386,
+              1403,
+              1411
+            ],
+            "normalized_box": [
+              1283,
+              1385.0,
+              1403,
+              1410.5
+            ]
+          }
+        ],
+        "segmentation_cost": 0.5834,
+        "baseline": 1409.99,
+        "font_size_px": 34.0,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          949,
+          1384,
+          1403,
+          1411
+        ],
+        "normalized_ink_box": [
+          949,
+          1385.0,
+          1403,
+          1410.5
+        ]
+      },
+      {
+        "id": "printer-code",
+        "group": "imprint",
+        "font": "century",
+        "text": "19-2",
+        "box": [
+          705,
+          1415,
+          786,
+          1445
+        ],
+        "words": [
+          {
+            "text": "19-2",
+            "box": [
+              709,
+              1418,
+              780,
+              1443
+            ],
+            "normalized_box": [
+              709,
+              1418.0,
+              780,
+              1443.0
+            ]
+          }
+        ],
+        "segmentation_cost": 0.0,
+        "baseline": 1442.48,
+        "font_size_px": 34.72,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          709,
+          1418,
+          780,
+          1443
+        ],
+        "normalized_ink_box": [
+          709,
+          1418.0,
+          780,
+          1443.0
+        ]
+      }
+    ],
+    "measurement_method": "Source-ink x projections and whitespace constrained by supplied transcription, with source visual review. No glyph contours were extracted. Printing defects and paper rules were excluded where separable."
+  },
+  "1921": {
+    "width": 1043,
+    "height": 1176,
+    "source": "work/typography/1921-deskewed.png",
+    "deskew_slope": 0.021,
+    "deskew_pivot": 521,
+    "lines": [
+      {
+        "id": "department",
+        "group": "department-heading",
+        "font": "bookman-demi",
+        "text": "DEPARTMENT OF PUBLIC WORKS",
+        "box": [
+          228,
+          205,
+          816,
+          241
+        ],
+        "words": [
+          {
+            "text": "DEPARTMENT",
+            "box": [
+              233,
+              209,
+              476,
+              235
+            ],
+            "normalized_box": [
+              233,
+              209.82,
+              476,
+              234.73
+            ]
+          },
+          {
+            "text": "OF",
+            "box": [
+              489,
+              209,
+              533,
+              234
+            ],
+            "normalized_box": [
+              489,
+              209.27,
+              533,
+              235.27
+            ]
+          },
+          {
+            "text": "PUBLIC",
+            "box": [
+              546,
+              209,
+              671,
+              235
+            ],
+            "normalized_box": [
+              546,
+              209.27,
+              671,
+              235.27
+            ]
+          },
+          {
+            "text": "WORKS",
+            "box": [
+              685,
+              210,
+              812,
+              236
+            ],
+            "normalized_box": [
+              685,
+              209.27,
+              812,
+              235.27
+            ]
+          }
+        ],
+        "segmentation_cost": 0.7225,
+        "baseline": 234.73,
+        "font_size_px": 36.62,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          233,
+          209,
+          812,
+          236
+        ],
+        "normalized_ink_box": [
+          233,
+          209.27,
+          812,
+          235.27
+        ]
+      },
+      {
+        "id": "intro-1",
+        "group": "body-copy",
+        "font": "old-standard-bold",
+        "text": "Notice is hereby given that in accordance with the provisions",
+        "box": [
+          68,
+          480,
+          1029,
+          516
+        ],
+        "words": [
+          {
+            "text": "Notice",
+            "box": [
+              71,
+              484,
+              164,
+              509
+            ],
+            "normalized_box": [
+              71,
+              484.85,
+              164,
+              507.46
+            ]
+          },
+          {
+            "text": "is",
+            "box": [
+              181,
+              485,
+              202,
+              508
+            ],
+            "normalized_box": [
+              181,
+              484.85,
+              202,
+              507.0
+            ]
+          },
+          {
+            "text": "hereby",
+            "box": [
+              220,
+              485,
+              317,
+              513
+            ],
+            "normalized_box": [
+              220,
+              485.0,
+              317,
+              513.92
+            ]
+          },
+          {
+            "text": "given",
+            "box": [
+              336,
+              484,
+              413,
+              511
+            ],
+            "normalized_box": [
+              336,
+              484.85,
+              413,
+              513.92
+            ]
+          },
+          {
+            "text": "that",
+            "box": [
+              431,
+              484,
+              488,
+              507
+            ],
+            "normalized_box": [
+              431,
+              485.0,
+              488,
+              507.0
+            ]
+          },
+          {
+            "text": "in",
+            "box": [
+              507,
+              484,
+              533,
+              507
+            ],
+            "normalized_box": [
+              507,
+              484.85,
+              533,
+              506.85
+            ]
+          },
+          {
+            "text": "accordance",
+            "box": [
+              551,
+              485,
+              712,
+              507
+            ],
+            "normalized_box": [
+              551,
+              485.0,
+              712,
+              507.0
+            ]
+          },
+          {
+            "text": "with",
+            "box": [
+              731,
+              485,
+              793,
+              507
+            ],
+            "normalized_box": [
+              731,
+              484.85,
+              793,
+              507.15
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              814,
+              485,
+              855,
+              507
+            ],
+            "normalized_box": [
+              814,
+              485.0,
+              855,
+              507.0
+            ]
+          },
+          {
+            "text": "provisions",
+            "box": [
+              875,
+              487,
+              1023,
+              514
+            ],
+            "normalized_box": [
+              875,
+              484.85,
+              1023,
+              513.77
+            ]
+          }
+        ],
+        "segmentation_cost": 1.767,
+        "baseline": 506.85,
+        "font_size_px": 30.77,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          71,
+          484,
+          1023,
+          514
+        ],
+        "normalized_ink_box": [
+          71,
+          484.85,
+          1023,
+          513.92
+        ]
+      },
+      {
+        "id": "intro-2",
+        "group": "body-copy",
+        "font": "old-standard-bold",
+        "text": "of the \u201cHighway Act Amendment Act, 1920 and 1921,\u201d the Rule",
+        "box": [
+          20,
+          521,
+          1029,
+          559
+        ],
+        "words": [
+          {
+            "text": "of",
+            "box": [
+              24,
+              528,
+              51,
+              551
+            ],
+            "normalized_box": [
+              24,
+              525.84,
+              51,
+              549.0
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              67,
+              527,
+              111,
+              551
+            ],
+            "normalized_box": [
+              67,
+              526.0,
+              111,
+              549.0
+            ]
+          },
+          {
+            "text": "\u201cHighway",
+            "box": [
+              127,
+              526,
+              285,
+              555
+            ],
+            "normalized_box": [
+              127,
+              525.36,
+              285,
+              556.24
+            ]
+          },
+          {
+            "text": "Act",
+            "box": [
+              303,
+              522,
+              349,
+              549
+            ],
+            "normalized_box": [
+              303,
+              525.36,
+              349,
+              549.0
+            ]
+          },
+          {
+            "text": "Amendment",
+            "box": [
+              369,
+              525,
+              543,
+              549
+            ],
+            "normalized_box": [
+              369,
+              525.36,
+              543,
+              549.0
+            ]
+          },
+          {
+            "text": "Act,",
+            "box": [
+              562,
+              524,
+              619,
+              553
+            ],
+            "normalized_box": [
+              562,
+              525.36,
+              619,
+              555.11
+            ]
+          },
+          {
+            "text": "1920",
+            "box": [
+              638,
+              525,
+              700,
+              548
+            ],
+            "normalized_box": [
+              638,
+              525.84,
+              700,
+              549.0
+            ]
+          },
+          {
+            "text": "and",
+            "box": [
+              716,
+              526,
+              767,
+              549
+            ],
+            "normalized_box": [
+              716,
+              526.0,
+              767,
+              549.0
+            ]
+          },
+          {
+            "text": "1921,\u201d",
+            "box": [
+              788,
+              525,
+              880,
+              553
+            ],
+            "normalized_box": [
+              788,
+              525.84,
+              880,
+              555.11
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              899,
+              527,
+              942,
+              550
+            ],
+            "normalized_box": [
+              899,
+              526.0,
+              942,
+              549.0
+            ]
+          },
+          {
+            "text": "Rule",
+            "box": [
+              961,
+              527,
+              1022,
+              551
+            ],
+            "normalized_box": [
+              961,
+              526.0,
+              1022,
+              549.64
+            ]
+          }
+        ],
+        "segmentation_cost": 2.0519,
+        "baseline": 548.84,
+        "font_size_px": 32.17,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          24,
+          522,
+          1022,
+          555
+        ],
+        "normalized_ink_box": [
+          24,
+          525.36,
+          1022,
+          556.24
+        ]
+      },
+      {
+        "id": "intro-3",
+        "group": "body-copy",
+        "font": "old-standard-bold",
+        "text": "of the Road on and after",
+        "box": [
+          17,
+          563,
+          407,
+          600
+        ],
+        "words": [
+          {
+            "text": "of",
+            "box": [
+              19,
+              568,
+              50,
+              592
+            ],
+            "normalized_box": [
+              19,
+              567.6,
+              50,
+              590.68
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              64,
+              568,
+              113,
+              591
+            ],
+            "normalized_box": [
+              64,
+              567.76,
+              113,
+              590.68
+            ],
+            "automatic_box": [
+              64,
+              568,
+              117,
+              597
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "Road",
+            "box": [
+              125,
+              568,
+              196,
+              591
+            ],
+            "normalized_box": [
+              125,
+              567.76,
+              196,
+              591.32
+            ]
+          },
+          {
+            "text": "on",
+            "box": [
+              211,
+              575,
+              244,
+              590
+            ],
+            "normalized_box": [
+              211,
+              575.13,
+              244,
+              590.68
+            ]
+          },
+          {
+            "text": "and",
+            "box": [
+              260,
+              568,
+              310,
+              591
+            ],
+            "normalized_box": [
+              260,
+              567.76,
+              310,
+              590.68
+            ]
+          },
+          {
+            "text": "after",
+            "box": [
+              327,
+              567,
+              397,
+              590
+            ],
+            "normalized_box": [
+              327,
+              567.6,
+              397,
+              590.68
+            ]
+          }
+        ],
+        "segmentation_cost": 1.2165,
+        "baseline": 590.52,
+        "font_size_px": 32.06,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          19,
+          567,
+          397,
+          592
+        ],
+        "normalized_ink_box": [
+          19,
+          567.6,
+          397,
+          591.32
+        ]
+      },
+      {
+        "id": "effective-1",
+        "group": "traffic-instructions",
+        "font": "franklin-black",
+        "text": "6 O\u2019CLOCK SUNDAY MORNING,",
+        "box": [
+          77,
+          642,
+          980,
+          695
+        ],
+        "words": [
+          {
+            "text": "6",
+            "box": [
+              82,
+              648,
+              115,
+              686
+            ],
+            "normalized_box": [
+              82,
+              647.41,
+              115,
+              686.0
+            ]
+          },
+          {
+            "text": "O\u2019CLOCK",
+            "box": [
+              149,
+              647,
+              391,
+              686
+            ],
+            "normalized_box": [
+              149,
+              647.41,
+              391,
+              686.0
+            ],
+            "automatic_box": [
+              149,
+              647,
+              391,
+              695
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "SUNDAY",
+            "box": [
+              433,
+              645,
+              659,
+              686
+            ],
+            "normalized_box": [
+              433,
+              647.41,
+              659,
+              686.0
+            ],
+            "automatic_box": [
+              433,
+              645,
+              659,
+              689
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "MORNING,",
+            "box": [
+              698,
+              645,
+              972,
+              693
+            ],
+            "normalized_box": [
+              698,
+              647.41,
+              972,
+              695.92
+            ]
+          }
+        ],
+        "segmentation_cost": 0.443,
+        "baseline": 685.72,
+        "font_size_px": 55.13,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "font_suggestion": "barlow-condensed-black",
+        "font_note": "Compare broadened Barlow Condensed Black against chosen Archivo Black; exact historic face remains unconfirmed.",
+        "ink_box": [
+          82,
+          645,
+          972,
+          693
+        ],
+        "normalized_ink_box": [
+          82,
+          647.41,
+          972,
+          695.92
+        ]
+      },
+      {
+        "id": "effective-2",
+        "group": "traffic-instructions",
+        "font": "franklin-black",
+        "text": "JANUARY 1st, 1922, IS:\u2014",
+        "box": [
+          197,
+          695,
+          864,
+          747
+        ],
+        "words": [
+          {
+            "text": "JANUARY",
+            "box": [
+              200,
+              700,
+              458,
+              740
+            ],
+            "normalized_box": [
+              200,
+              698.9,
+              458,
+              735.73
+            ],
+            "automatic_box": [
+              200,
+              695,
+              458,
+              740
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "1st,",
+            "box": [
+              485,
+              699,
+              566,
+              745
+            ],
+            "normalized_box": [
+              485,
+              698.9,
+              566,
+              745.27
+            ]
+          },
+          {
+            "text": "1922,",
+            "box": [
+              593,
+              698,
+              735,
+              745
+            ],
+            "normalized_box": [
+              593,
+              698.64,
+              735,
+              745.27
+            ]
+          },
+          {
+            "text": "IS:\u2014",
+            "box": [
+              754,
+              700,
+              857,
+              736
+            ],
+            "normalized_box": [
+              754,
+              698.64,
+              857,
+              735.73
+            ],
+            "automatic_box": [
+              754,
+              700,
+              817,
+              736
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          }
+        ],
+        "segmentation_cost": 1.4045,
+        "baseline": 735.47,
+        "font_size_px": 52.99,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "font_suggestion": "barlow-condensed-black",
+        "font_note": "Compare broadened Barlow Condensed Black against chosen Archivo Black; exact historic face remains unconfirmed.",
+        "ink_box": [
+          200,
+          698,
+          857,
+          745
+        ],
+        "normalized_ink_box": [
+          200,
+          698.64,
+          857,
+          745.27
+        ]
+      },
+      {
+        "id": "keep-right",
+        "group": "traffic-instructions",
+        "font": "franklin-black",
+        "text": "KEEP TO THE RIGHT",
+        "box": [
+          232,
+          749,
+          815,
+          795
+        ],
+        "words": [
+          {
+            "text": "KEEP",
+            "box": [
+              239,
+              754,
+              386,
+              791
+            ],
+            "normalized_box": [
+              239,
+              752.5,
+              386,
+              789.73
+            ]
+          },
+          {
+            "text": "TO",
+            "box": [
+              410,
+              753,
+              484,
+              790
+            ],
+            "normalized_box": [
+              410,
+              752.23,
+              484,
+              790.0
+            ]
+          },
+          {
+            "text": "THE",
+            "box": [
+              508,
+              751,
+              615,
+              789
+            ],
+            "normalized_box": [
+              508,
+              752.5,
+              615,
+              789.73
+            ]
+          },
+          {
+            "text": "RIGHT",
+            "box": [
+              642,
+              752,
+              807,
+              790
+            ],
+            "normalized_box": [
+              642,
+              752.23,
+              807,
+              790.0
+            ]
+          }
+        ],
+        "segmentation_cost": 0.5908,
+        "baseline": 789.73,
+        "font_size_px": 53.95,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "font_suggestion": "barlow-condensed-black",
+        "font_note": "Compare broadened Barlow Condensed Black against chosen Archivo Black; exact historic face remains unconfirmed.",
+        "ink_box": [
+          239,
+          751,
+          807,
+          791
+        ],
+        "normalized_ink_box": [
+          239,
+          752.23,
+          807,
+          790.0
+        ]
+      },
+      {
+        "id": "overtaking-1",
+        "group": "body-copy",
+        "font": "old-standard-bold",
+        "text": "When overtaking any vehicle going in the same direction pass",
+        "box": [
+          74,
+          829,
+          1031,
+          867
+        ],
+        "words": [
+          {
+            "text": "When",
+            "box": [
+              77,
+              836,
+              156,
+              860
+            ],
+            "normalized_box": [
+              77,
+              834.09,
+              156,
+              857.83
+            ]
+          },
+          {
+            "text": "overtaking",
+            "box": [
+              174,
+              836,
+              333,
+              863
+            ],
+            "normalized_box": [
+              174,
+              833.93,
+              333,
+              864.66
+            ]
+          },
+          {
+            "text": "any",
+            "box": [
+              349,
+              843,
+              400,
+              865
+            ],
+            "normalized_box": [
+              349,
+              841.57,
+              400,
+              864.66
+            ]
+          },
+          {
+            "text": "vehicle",
+            "box": [
+              419,
+              834,
+              518,
+              858
+            ],
+            "normalized_box": [
+              419,
+              833.93,
+              518,
+              857.5
+            ]
+          },
+          {
+            "text": "going",
+            "box": [
+              535,
+              833,
+              615,
+              861
+            ],
+            "normalized_box": [
+              535,
+              833.93,
+              615,
+              864.66
+            ]
+          },
+          {
+            "text": "in",
+            "box": [
+              632,
+              833,
+              656,
+              856
+            ],
+            "normalized_box": [
+              632,
+              833.93,
+              656,
+              857.18
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              674,
+              833,
+              717,
+              857
+            ],
+            "normalized_box": [
+              674,
+              834.09,
+              717,
+              857.34
+            ]
+          },
+          {
+            "text": "same",
+            "box": [
+              733,
+              841,
+              802,
+              857
+            ],
+            "normalized_box": [
+              733,
+              841.57,
+              802,
+              857.34
+            ]
+          },
+          {
+            "text": "direction",
+            "box": [
+              820,
+              833,
+              948,
+              859
+            ],
+            "normalized_box": [
+              820,
+              833.93,
+              948,
+              857.34
+            ]
+          },
+          {
+            "text": "pass",
+            "box": [
+              968,
+              845,
+              1026,
+              866
+            ],
+            "normalized_box": [
+              968,
+              841.57,
+              1026,
+              864.5
+            ]
+          }
+        ],
+        "segmentation_cost": 1.7729,
+        "baseline": 857.18,
+        "font_size_px": 32.52,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          77,
+          833,
+          1026,
+          866
+        ],
+        "normalized_ink_box": [
+          77,
+          833.93,
+          1026,
+          864.66
+        ]
+      },
+      {
+        "id": "overtaking-2",
+        "group": "body-copy",
+        "font": "old-standard-bold",
+        "text": "to the left, except street cars",
+        "box": [
+          29,
+          874,
+          479,
+          908
+        ],
+        "words": [
+          {
+            "text": "to",
+            "box": [
+              34,
+              875,
+              61,
+              900
+            ],
+            "normalized_box": [
+              34,
+              878.68,
+              61,
+              899.61
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              71,
+              878,
+              113,
+              901
+            ],
+            "normalized_box": [
+              71,
+              878,
+              113,
+              901
+            ],
+            "automatic_box": [
+              67,
+              878,
+              113,
+              908
+            ],
+            "measurement_note": "Re-measured from connected ink components in the scan (29 Nov 2026).",
+            "previous_box": [
+              67,
+              877.6,
+              113,
+              899.61
+            ]
+          },
+          {
+            "text": "left,",
+            "box": [
+              132,
+              878,
+              186,
+              901
+            ],
+            "normalized_box": [
+              132,
+              877.44,
+              186,
+              905.46
+            ]
+          },
+          {
+            "text": "except",
+            "box": [
+              204,
+              881,
+              295,
+              906
+            ],
+            "normalized_box": [
+              204,
+              878.68,
+              295,
+              906.39
+            ]
+          },
+          {
+            "text": "street",
+            "box": [
+              314,
+              880,
+              392,
+              900
+            ],
+            "normalized_box": [
+              314,
+              878.68,
+              392,
+              899.61
+            ]
+          },
+          {
+            "text": "cars",
+            "box": [
+              411,
+              883,
+              470,
+              899
+            ],
+            "normalized_box": [
+              411,
+              884.68,
+              470,
+              899.61
+            ]
+          }
+        ],
+        "segmentation_cost": 1.1706,
+        "baseline": 899.46,
+        "font_size_px": 30.79,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          34,
+          875,
+          470,
+          906
+        ],
+        "normalized_ink_box": [
+          34,
+          877.44,
+          470,
+          906.39
+        ]
+      },
+      {
+        "id": "instruction-1",
+        "group": "body-copy",
+        "font": "old-standard-bold",
+        "text": "All persons in charge of vehicles on any highway within the",
+        "box": [
+          78,
+          918,
+          1032,
+          956
+        ],
+        "words": [
+          {
+            "text": "All",
+            "box": [
+              82,
+              922,
+              119,
+              947
+            ],
+            "normalized_box": [
+              82,
+              922.52,
+              119,
+              945.84
+            ]
+          },
+          {
+            "text": "persons",
+            "box": [
+              141,
+              932,
+              247,
+              953
+            ],
+            "normalized_box": [
+              141,
+              930.51,
+              247,
+              953.03
+            ]
+          },
+          {
+            "text": "in",
+            "box": [
+              267,
+              925,
+              289,
+              948
+            ],
+            "normalized_box": [
+              267,
+              923.0,
+              289,
+              945.84
+            ]
+          },
+          {
+            "text": "charge",
+            "box": [
+              309,
+              925,
+              405,
+              952
+            ],
+            "normalized_box": [
+              309,
+              923.16,
+              405,
+              953.19
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              424,
+              924,
+              452,
+              947
+            ],
+            "normalized_box": [
+              424,
+              923.0,
+              452,
+              946.0
+            ]
+          },
+          {
+            "text": "vehicles",
+            "box": [
+              472,
+              924,
+              585,
+              946
+            ],
+            "normalized_box": [
+              472,
+              923.0,
+              585,
+              946.16
+            ],
+            "automatic_box": [
+              472,
+              918,
+              585,
+              946
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "on",
+            "box": [
+              603,
+              930,
+              636,
+              946
+            ],
+            "normalized_box": [
+              603,
+              930.51,
+              636,
+              946.0
+            ]
+          },
+          {
+            "text": "any",
+            "box": [
+              656,
+              931,
+              706,
+              952
+            ],
+            "normalized_box": [
+              656,
+              930.51,
+              706,
+              953.19
+            ]
+          },
+          {
+            "text": "highway",
+            "box": [
+              727,
+              923,
+              850,
+              953
+            ],
+            "normalized_box": [
+              727,
+              923.0,
+              850,
+              953.19
+            ]
+          },
+          {
+            "text": "within",
+            "box": [
+              871,
+              924,
+              962,
+              949
+            ],
+            "normalized_box": [
+              871,
+              923.0,
+              962,
+              946.16
+            ]
+          },
+          {
+            "text": "the",
+            "box": [
+              985,
+              927,
+              1026,
+              950
+            ],
+            "normalized_box": [
+              985,
+              923.16,
+              1026,
+              946.0
+            ]
+          }
+        ],
+        "segmentation_cost": 2.282,
+        "baseline": 945.84,
+        "font_size_px": 31.94,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          82,
+          922,
+          1026,
+          953
+        ],
+        "normalized_ink_box": [
+          82,
+          922.52,
+          1026,
+          953.19
+        ]
+      },
+      {
+        "id": "instruction-2",
+        "group": "body-copy",
+        "font": "old-standard-bold",
+        "text": "Province will please govern themselves accordingly",
+        "box": [
+          34,
+          960,
+          818,
+          997
+        ],
+        "words": [
+          {
+            "text": "Province",
+            "box": [
+              39,
+              960,
+              157,
+              988
+            ],
+            "normalized_box": [
+              39,
+              965.49,
+              157,
+              988.0
+            ]
+          },
+          {
+            "text": "will",
+            "box": [
+              175,
+              967,
+              224,
+              989
+            ],
+            "normalized_box": [
+              175,
+              965.49,
+              224,
+              988.0
+            ]
+          },
+          {
+            "text": "please",
+            "box": [
+              243,
+              967,
+              327,
+              995
+            ],
+            "normalized_box": [
+              243,
+              965.65,
+              327,
+              994.67
+            ]
+          },
+          {
+            "text": "govern",
+            "box": [
+              345,
+              973,
+              444,
+              994
+            ],
+            "normalized_box": [
+              345,
+              972.79,
+              444,
+              994.83
+            ]
+          },
+          {
+            "text": "themselves",
+            "box": [
+              462,
+              964,
+              619,
+              988
+            ],
+            "normalized_box": [
+              462,
+              965.65,
+              619,
+              988.0
+            ]
+          },
+          {
+            "text": "accordingly",
+            "box": [
+              635,
+              964,
+              806,
+              994
+            ],
+            "normalized_box": [
+              635,
+              965.49,
+              806,
+              994.83
+            ]
+          }
+        ],
+        "segmentation_cost": 0.8836,
+        "baseline": 987.69,
+        "font_size_px": 31.05,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          39,
+          960,
+          806,
+          995
+        ],
+        "normalized_ink_box": [
+          39,
+          965.49,
+          806,
+          994.83
+        ]
+      },
+      {
+        "id": "order",
+        "group": "imprint",
+        "font": "old-standard-bold",
+        "text": "By Order",
+        "box": [
+          540,
+          1010,
+          689,
+          1049
+        ],
+        "words": [
+          {
+            "text": "By",
+            "box": [
+              545,
+              1019,
+              583,
+              1049
+            ],
+            "normalized_box": [
+              545,
+              1018.43,
+              583,
+              1049.75
+            ]
+          },
+          {
+            "text": "Order",
+            "box": [
+              597,
+              1018,
+              683,
+              1043
+            ],
+            "normalized_box": [
+              597,
+              1018.26,
+              683,
+              1042.25
+            ]
+          }
+        ],
+        "segmentation_cost": 0.2096,
+        "baseline": 1042.09,
+        "font_size_px": 33.32,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          545,
+          1018,
+          683,
+          1049
+        ],
+        "normalized_ink_box": [
+          545,
+          1018.26,
+          683,
+          1049.75
+        ]
+      },
+      {
+        "id": "office",
+        "group": "imprint",
+        "font": "besley-black",
+        "text": "Department of Public Works",
+        "box": [
+          83,
+          1040,
+          458,
+          1072
+        ],
+        "words": [
+          {
+            "text": "Department",
+            "box": [
+              89,
+              1048,
+              228,
+              1065
+            ],
+            "normalized_box": [
+              89,
+              1048.44,
+              228,
+              1069.22
+            ],
+            "automatic_box": [
+              89,
+              1044,
+              228,
+              1065
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "of",
+            "box": [
+              244,
+              1048,
+              266,
+              1064
+            ],
+            "normalized_box": [
+              244,
+              1048.33,
+              266,
+              1064.33
+            ]
+          },
+          {
+            "text": "Public",
+            "box": [
+              281,
+              1049,
+              356,
+              1065
+            ],
+            "normalized_box": [
+              281,
+              1048.33,
+              356,
+              1064.33
+            ]
+          },
+          {
+            "text": "Works",
+            "box": [
+              371,
+              1048,
+              453,
+              1065
+            ],
+            "normalized_box": [
+              371,
+              1048.44,
+              453,
+              1064.67
+            ]
+          }
+        ],
+        "segmentation_cost": 0.5043,
+        "baseline": 1064.22,
+        "font_size_px": 22.22,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          89,
+          1048,
+          453,
+          1065
+        ],
+        "normalized_ink_box": [
+          89,
+          1048.33,
+          453,
+          1069.22
+        ]
+      },
+      {
+        "id": "address",
+        "group": "imprint",
+        "font": "besley-black",
+        "text": "Parliament Buildings, Victoria, B.C.",
+        "box": [
+          33,
+          1073,
+          510,
+          1106
+        ],
+        "words": [
+          {
+            "text": "Parliament",
+            "box": [
+              38,
+              1080,
+              177,
+              1097
+            ],
+            "normalized_box": [
+              38,
+              1080.32,
+              177,
+              1096.82
+            ],
+            "automatic_box": [
+              38,
+              1077,
+              177,
+              1097
+            ],
+            "measurement_note": "Reviewed against source; excluded print damage or restored em dash removed by rule filtering."
+          },
+          {
+            "text": "Buildings,",
+            "box": [
+              193,
+              1079,
+              314,
+              1100
+            ],
+            "normalized_box": [
+              193,
+              1080.32,
+              314,
+              1101.98
+            ]
+          },
+          {
+            "text": "Victoria,",
+            "box": [
+              333,
+              1082,
+              438,
+              1101
+            ],
+            "normalized_box": [
+              333,
+              1080.32,
+              438,
+              1101.18
+            ]
+          },
+          {
+            "text": "B.C.",
+            "box": [
+              456,
+              1081,
+              504,
+              1099
+            ],
+            "normalized_box": [
+              456,
+              1080.32,
+              504,
+              1096.82
+            ]
+          }
+        ],
+        "segmentation_cost": 0.4837,
+        "baseline": 1096.71,
+        "font_size_px": 22.92,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          38,
+          1079,
+          504,
+          1101
+        ],
+        "normalized_ink_box": [
+          38,
+          1080.32,
+          504,
+          1101.98
+        ]
+      },
+      {
+        "id": "printed-date",
+        "group": "imprint",
+        "font": "besley-black",
+        "text": "December 1, 1921",
+        "box": [
+          156,
+          1101,
+          379,
+          1130
+        ],
+        "words": [
+          {
+            "text": "December",
+            "box": [
+              163,
+              1106,
+              282,
+              1124
+            ],
+            "normalized_box": [
+              163,
+              1106,
+              282,
+              1124
+            ],
+            "automatic_box": [
+              163,
+              1106,
+              265,
+              1124
+            ],
+            "measurement_note": "Re-measured from connected ink components in the scan (29 Nov 2026).",
+            "previous_box": [
+              163,
+              1109.11,
+              265,
+              1125.0
+            ]
+          },
+          {
+            "text": "1,",
+            "box": [
+              297,
+              1109,
+              311,
+              1127
+            ],
+            "normalized_box": [
+              297,
+              1109,
+              311,
+              1127
+            ],
+            "previous_box": [
+              274,
+              1109.11,
+              302,
+              1129.22
+            ],
+            "measurement_note": "Re-measured from connected ink components in the scan (29 Nov 2026)."
+          },
+          {
+            "text": "1921",
+            "box": [
+              326,
+              1109,
+              372,
+              1126
+            ],
+            "normalized_box": [
+              326,
+              1109,
+              372,
+              1126
+            ],
+            "previous_box": [
+              309,
+              1109.0,
+              372,
+              1125.0
+            ],
+            "measurement_note": "Re-measured from connected ink components in the scan (29 Nov 2026)."
+          }
+        ],
+        "segmentation_cost": 0.7063,
+        "baseline": 1124.89,
+        "font_size_px": 22.22,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          163,
+          1108,
+          372,
+          1126
+        ],
+        "normalized_ink_box": [
+          163,
+          1109.0,
+          372,
+          1129.22
+        ]
+      },
+      {
+        "id": "minister",
+        "group": "imprint",
+        "font": "old-standard-bold",
+        "text": "J. H. KING",
+        "box": [
+          744,
+          1046,
+          930,
+          1083
+        ],
+        "words": [
+          {
+            "text": "J.",
+            "box": [
+              750,
+              1053,
+              774,
+              1077
+            ],
+            "normalized_box": [
+              750,
+              1053.65,
+              774,
+              1077.0
+            ]
+          },
+          {
+            "text": "H.",
+            "box": [
+              791,
+              1054,
+              821,
+              1077
+            ],
+            "normalized_box": [
+              791,
+              1053.65,
+              821,
+              1077.0
+            ]
+          },
+          {
+            "text": "KING",
+            "box": [
+              841,
+              1054,
+              924,
+              1078
+            ],
+            "normalized_box": [
+              841,
+              1053.49,
+              924,
+              1077.49
+            ]
+          }
+        ],
+        "segmentation_cost": 0.4803,
+        "baseline": 1076.84,
+        "font_size_px": 32.65,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          750,
+          1053,
+          924,
+          1078
+        ],
+        "normalized_ink_box": [
+          750,
+          1053.49,
+          924,
+          1077.49
+        ]
+      },
+      {
+        "id": "minister-title",
+        "group": "imprint",
+        "font": "old-standard-bold",
+        "text": "Minister of Public Works",
+        "box": [
+          642,
+          1080,
+          1037,
+          1120
+        ],
+        "words": [
+          {
+            "text": "Minister",
+            "box": [
+              645,
+              1088,
+              766,
+              1113
+            ],
+            "normalized_box": [
+              645,
+              1089.0,
+              766,
+              1113.17
+            ]
+          },
+          {
+            "text": "of",
+            "box": [
+              784,
+              1089,
+              811,
+              1112
+            ],
+            "normalized_box": [
+              784,
+              1089.0,
+              811,
+              1112.83
+            ]
+          },
+          {
+            "text": "Public",
+            "box": [
+              825,
+              1089,
+              919,
+              1113
+            ],
+            "normalized_box": [
+              825,
+              1089.0,
+              919,
+              1112.83
+            ]
+          },
+          {
+            "text": "Works",
+            "box": [
+              940,
+              1091,
+              1034,
+              1115
+            ],
+            "normalized_box": [
+              940,
+              1089.16,
+              1034,
+              1113.33
+            ]
+          }
+        ],
+        "segmentation_cost": 0.5355,
+        "baseline": 1112.67,
+        "font_size_px": 33.11,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          645,
+          1088,
+          1034,
+          1115
+        ],
+        "normalized_ink_box": [
+          645,
+          1089.0,
+          1034,
+          1113.33
+        ]
+      },
+      {
+        "id": "printer-code",
+        "group": "imprint",
+        "font": "century-bold",
+        "text": "No. 5522",
+        "box": [
+          927,
+          1125,
+          1038,
+          1158
+        ],
+        "words": [
+          {
+            "text": "No.",
+            "box": [
+              932,
+              1133,
+              972,
+              1150
+            ],
+            "normalized_box": [
+              932,
+              1133.3,
+              972,
+              1150.68
+            ]
+          },
+          {
+            "text": "5522",
+            "box": [
+              986,
+              1133,
+              1035,
+              1151
+            ],
+            "normalized_box": [
+              986,
+              1132.71,
+              1035,
+              1150.32
+            ]
+          }
+        ],
+        "segmentation_cost": 0.2141,
+        "baseline": 1150.2,
+        "font_size_px": 23.81,
+        "review_flags": [],
+        "word_boxes_reviewed": true,
+        "measurement_note": "Word breaks and horizontal ink extents visually checked. normalized_box shares one font scale and baseline per line; box preserves local observed ink bounds.",
+        "ink_box": [
+          932,
+          1133,
+          1035,
+          1151
+        ],
+        "normalized_ink_box": [
+          932,
+          1132.71,
+          1035,
+          1150.68
+        ]
+      }
+    ],
+    "measurement_method": "Source-ink x projections and whitespace constrained by supplied transcription, with source visual review. No glyph contours were extracted. Printing defects and paper rules were excluded where separable."
+  }
+}

@@ -20,9 +20,11 @@ dash is read as nil.
 | File | What it is |
 |---|---|
 | `transfers/alias-decisions.csv` | Decisions made by hand: a payee spelling and the body it is, or a blank body to keep the payee out. |
-| `aliases.csv` | Every payee spelling matched to a site body (287 spellings; 281 matched, 6 kept out by decision), with the rule, first and last year seen, rows and the spellings as printed. Decisions that keep a payee out are listed with a blank body. |
-| `transfers/fye<YYYY>.csv` | The matched rows of each year, as printed. |
+| `aliases.csv` | Every payee spelling matched to a site body (289 spellings; 283 matched, 6 kept out by decision), with the rule, first and last year seen, rows and the spellings as printed. Decisions that keep a payee out are listed with a blank body. |
+| `transfers/fye<YYYY>.csv` | The matched rows of each year, as printed, each with `source_row`: its row in the catalogue CSV (section E). |
 | `transfers/totals.csv` | Each file's row count and total, and how much of it is matched. FYE 2025: 16,648 rows, $66,243,987,195; 434 rows and $46.7 billion matched to 148 bodies. |
+| `transfers/payer-totals.csv` | The same per paying ministry as printed, from the whole file (section E). |
+| `transfers/payer-ids.csv` | Decisions made by hand joining a printed paying ministry to an atlas id, or leaving it unjoined (section E). |
 
 **Matching** (`scripts/build_transfers.py`), in order: the hand decisions; school districts by
 number ("SCHOOL DISTRICT NO 5 …", "BOARD OF EDUCATION OF SCHOOL DISTRICT NO. 91 …"); then a payee whose
@@ -129,3 +131,777 @@ actuals (the ministry pages of the same PDF) are not extracted. 2009-10 and earl
 - **From ministries**: a year's payments by ministry, with the note that these are cash payments to
   payees paid $25,000 or more and need not equal the revenue the body recognizes.
 - Figures are never added across bodies: money moving between government bodies is counted by each.
+
+## D. Supplier schedules: what a body paid to its suppliers
+
+Research, 29 November 2026. A body's own schedule of payments to suppliers, published in its
+Statement of Financial Information under the Financial Information Act: every supplier paid more than
+the threshold in the period, with the amount, and the printed totals. These are the
+organization-to-organization payments collected downstream of the ministries, for the Money flows
+view (section E). Northern Health 2024-25 was the first schedule; the second collection added
+Northern Health's other years, Interior Health, BC Hydro, ICBC, the University of Northern British
+Columbia and the City of Prince George. Every figure is cash paid in the period, as printed.
+
+### Collected schedules
+
+Fourteen schedules, fetched 29 November 2026: twelve of payments to suppliers (`kind`
+`supplier-payment`) and two of grants and contributions (`kind` `grant`, below). "Printed totals" are
+the listed suppliers / the suppliers at or under the threshold / all suppliers, as the document prints
+them ("–" where it prints none). "Parsed" is the sum of every listed row read; "matched" are the rows
+whose supplier is a site body (or a ministry episode or registered entity), which are the only rows
+committed.
+
+| Payer (`payer_id`) | Period | Document | PDF pages | Rows | Printed totals | Parsed | Reconciled | Matched |
+|---|---|---|---|---:|---|---:|---|---|
+| Northern Health (`northern-health`) | 2019-20 (2019-04-01 to 2020-03-31) | [vendor payments 2019-20](https://web.archive.org/web/20250823131027/https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2019-20.pdf) (Internet Archive) | 1–28 | 1,163 | 488,447,273 / 14,052,319 / 502,499,592 | 488,447,272 | no: $1 under | 24 rows, $60,538,142, 23 bodies |
+| Northern Health | 2020-21 | [vendor payments 2020-21](https://web.archive.org/web/20260905165512/https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2020-21.pdf) (Internet Archive) | 1–30 | 1,239 | 538,023,404 / 13,205,667 / 551,229,071 | 538,023,411 | no: $7 over | 20 rows, $57,091,243, 20 bodies |
+| Northern Health | 2021-22 | [vendor payments 2021-22](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2021-22.pdf) | 1–34 | 1,380 | 731,173,749 / 14,981,825 / 746,155,574 | 731,173,754 | no: $5 over | 24 rows, $68,796,855, 23 bodies |
+| Northern Health | 2022-23 | [vendor payments 2022-23](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2022-23.pdf) | 1–35 | 1,429 | 894,670,143 / 15,779,199 / 910,449,341 | 894,670,152 | no: $9 over | 25 rows, $74,072,056, 22 bodies |
+| Northern Health | 2023-24 | [vendor payments 2023-24](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2023-24.pdf) | 1–40 | 1,665 | 1,065,256,977 / 15,547,347 / 1,080,804,324 | 1,065,257,007 | no: $30 over | 26 rows, $73,301,113, 25 bodies |
+| Northern Health | 2024-25 | [vendor payments 2024-25](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2024-25.pdf) | 1–45 | 1,805 | 1,216,581,498 / 16,531,650 / 1,233,113,148 | 1,216,581,497 | no: $1 under | 29 rows, $86,386,076, 28 bodies |
+| Northern Health | 2025-26 | [vendor payments 2025-26](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2025-26.pdf) | 1–45 | 1,811 | 1,195,532,351 / 15,354,856 / 1,210,887,207 | 1,195,532,344 | no: $7 under | 28 rows, $76,298,842, 26 bodies |
+| Interior Health (`interior-health`) | 2024-25 | [Schedule of Suppliers of Goods or Services 2025](https://www.interiorhealth.ca/sites/default/files/PDFS/schedule-of-suppliers-of-goods-or-services-2025.pdf) | 1–44 | 2,849 | 2,590,574,389 / 27,159,263 / 2,617,733,652 | 2,590,574,396 | no: $7 over | 32 rows, $137,472,511, 32 bodies |
+| BC Hydro (`bc-hydro`) | 2024-25 | [Financial Information Act Return F2025](https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/accountability-reports/financial-reports/annual-reports/f2025-financial-information-act-return.pdf) | 151–188 of 209 | 2,614 | – / 70,428,589 / 6,765,175,728 | 6,694,747,176 | no: no listed total printed; parsed + printed under-threshold is $37 over the printed total | 55 rows, $167,101,189, 55 bodies |
+| ICBC (`icbc`) | 2024-25 | [Statements and Schedules of Financial Information 2024/25](https://www.icbc.com/assets/en/10CXGK0oeSAq5ybfK0NgdC/financial-info-2024-2025.pdf.pdf) | 110–151 of 153 | 4,407 | 4,519,190,028 / 59,212,538 / 4,578,402,566 | 4,519,190,028 | **yes** | 17 rows, $57,429,003, 16 bodies |
+| UNBC (`university-of-northern-bc`) | 2024-25 | [Statement of Financial Information 2024/2025](https://www.unbc.ca/sites/default/files/sections/finance/unbc-sofi-2025-final-submission-be-uploaded-website.pdf) | 40–44 of 45 | 261 | 53,698,343.62 / 13,727,886.86 / 67,426,230.48 | 53,698,343.62 | **yes** | 12 rows, $6,143,231.76, 10 bodies |
+| UNBC, grants and contributions (`grant`) | 2024-25 (2024-04-01 to 2025-03-31) | the same SOFI | 45 | 9 | 1,542,488.42 / – / – | 1,542,488.42 | **yes** | 2 rows, $164,552.97, 2 bodies |
+| City of Prince George (`city-of-prince-george`, entity) | `2024` (2024-01-01 to 2024-12-31) | [2024 SOFI (Public Bodies Report)](https://www.princegeorge.ca/sites/default/files/2025-07/2024%20SOFI%20%28FIA%29%20Statement%20of%20Financial%20Information%20-%20Final.pdf) | 25–35 of 39 | 380 | 214,327,827.06 / 6,057,475.03 / 220,385,302.09 | 214,327,827.06 | **yes** (and the printed count, 380) | 16 rows, $51,026,441.89, 16 bodies |
+| City of Prince George, grants (`grant`) | 2024 (2024-01-01 to 2024-12-31) | the same SOFI | 36 | 12 | 5,575,786.98 / 350,783.63 / 5,926,570.61 | 5,575,786.98 | **yes** (count 12) | 3 rows, $687,000.00, 3 bodies |
+
+Every "no" is a difference of $1 to $37 on schedules printed in whole dollars, and in each a second,
+independent reading of the text layer gives the same rows and sum. It is read as rounding (the printed
+total taken from unrounded amounts); it cannot be shown from the published figures. UNBC and Prince
+George print dollars and cents and reconcile to the cent; ICBC prints whole dollars and reconciles
+exactly. Northern Health 2022-23's own printed totals do not add: $894,670,143 listed and $15,779,199
+at or under the threshold make $910,449,342, and the document prints "TOTAL PAID TO VENDORS"
+$910,449,341 (page 35, read again from the text layer on 29 November; the `index.csv` note said they
+added exactly, and was corrected). Every other schedule printing all three totals adds exactly.
+
+**Largest matched bodies** (sum of the matched rows, per schedule):
+
+- Northern Health: the Provincial Health Services Authority every year ($20.3 million in 2019-20 to
+  $28.3 million in 2024-25), WorkSafeBC ($6.6 to $20.1 million), the Ministry of Citizens' Services
+  ($11.2 to $17.2 million, 2019-20 to 2024-25; no row in 2025-26), BC Hydro ($5.1 to $6.4 million),
+  BC Emergency Health Services, the Health Employers Association of BC, Infrastructure BC.
+- Interior Health 2024-25: PHSA $59,600,021; WorkSafeBC $53,809,804; the Health Employers Association
+  of BC $8,354,677; BC Hydro $5,995,806; Northern Health $2,892,432; and 14 school districts.
+- BC Hydro 2024-25: Waneta Expansion Power Corporation $59,783,462, Arrow Lakes Power Corporation
+  $46,158,877 and Brilliant Expansion Power $33,785,718 (Columbia Power's subsidiaries, held as
+  sub-agencies); WorkSafeBC $5,969,022; UBC $3,090,276; the City of Prince George $2,789,377; 15
+  school districts.
+- ICBC 2024-25: the Ministry of Health $46,612,568; the Medical Services Plan $3,932,852; Vancouver
+  Coastal Health $2,502,471.
+- UNBC 2024-25: UBC $2,596,696.48 (three rows: "University of British Columbia" and two Okanagan-campus
+  rows), BC Hydro $1,004,436.15, BCNET $891,588.78, Northern Health $576,614.59, the City of Prince
+  George $371,710.80. Grants: UBC $127,539.97, University of Victoria $37,013.00.
+- City of Prince George 2024: the Regional District of Fraser-Fort George $19,379,448.69, the
+  Fraser-Fort George Regional Hospital District $15,533,734.17, BC Transit $6,113,435.72, BC Hydro
+  $4,474,802.58, Tourism Prince George $1,880,672.76. Grants: Tourism Prince George $327,000, UNBC
+  $310,000, the Regional District of Bulkley-Nechako $50,000.
+
+So the collected payers now meet: UNBC pays Northern Health and the City; the City pays UNBC (a
+grant), BC Hydro and ICBC; Northern Health and Interior Health pay each other and BC Hydro, and
+Northern Health pays the City every year; BC Hydro pays both health authorities, UNBC and the City; ICBC pays BC
+Hydro, both health authorities and the City.
+
+| File | What it is |
+|---|---|
+| `suppliers/index.csv` | One row per collected schedule: payer, `kind` (`supplier-payment` or `grant`), period label and its dates, document and URL, PDF pages, threshold, basis, unit, the row count and sum of the full parse, the printed totals, whether they reconcile, the matched count and sum, method, date checked, and a note giving where the document was linked, its size, date and sha256, the printed totals with their pages, the reconciliation, and what it says about its basis, quoted with the page. |
+| `suppliers/<payer_id>/<period_label>.csv` | The matched rows only (`<period_label>-grants.csv` for a schedule of kind `grant`), in printed order: supplier as printed, amount, PDF page, the row's ordinal in the schedule (`source_row`, from 1), body and rule. |
+| `suppliers/alias-decisions.csv` | Decisions made by hand: a supplier spelling and the body, ministry episode or entity it is, or a blank body to keep it out; a blank `payer_id` holds for every payer. |
+| `suppliers/entities.csv` | Reporting bodies the atlas does not hold: `city-of-prince-george` (kind `municipality`, year end `12-31`, `link` its employer key in the salaries data, `src/salaries/municipalProfiles.js`). |
+
+### Basis, and what each document says about reconciling to its statements
+
+All are cash. Quoted in full, with the page, in each `index.csv` note.
+
+- **Northern Health** (every year, last page): "This schedule is not directly reconcilable to the
+  Statement of Operations. 1. The financial statements are prepared on an accrual basis while the
+  above schedule is prepared on a cash basis. ..."
+- **Interior Health** (page 44): "The schedule is prepared on a cash basis while the financial
+  statements are prepared on an accrual basis"; capital payments are in the statement of financial
+  position; amounts paid to vendors on behalf of employees are in the remuneration schedule.
+- **BC Hydro** (page 208): "A reconciliation of amounts reported in the Financial Information Act Return
+  and the audited consolidated financial statements has not been prepared. ... the amounts reported in
+  the Financial Information Act Return are based on cash payments in the year."
+- **ICBC** (page 73): the same, "due to the significant volume and complexity of reporting for supplier
+  payments", and names the other differences (non-operating and capital payments, claims suppliers).
+- **UNBC** (page 44): it "uses accrual accounting ... As a result, total payments made to vendors in a
+  year is not equal to total operating expenditures in the financial statements." It prints no
+  reconciliation.
+- **City of Prince George** (page 24): prints a "Reconciliation of Supplier Payments to Financial
+  Statements": supplier payments $220,385,302, grants $5,926,571 and employee and elected officials'
+  expenses make "Total payments per Financial Information Statements" $227,695,764, which with salaries,
+  depreciation, accruals, capital expenditures, "Payments made to other taxing authorities"
+  ($61,442,000) and other items becomes "Amount per Consolidated Financial Statements Note 18"
+  $208,484,000. It states no basis in words; the schedule is payments.
+
+### Method
+
+`scripts/extract_supplier_schedule.py` reads the PDF's text layer page by page (`pdftotext -layout`)
+into the full row list in `cache/suppliers/<payer>/<period>/rows.csv`, with the printed totals in
+`totals.csv` (label, the printed count of suppliers where there is one, amount, page) and anything it
+could not place in `warnings.txt`. `--pages FIRST-LAST` reads only the supplier schedule of a combined
+SOFI (never its remuneration schedules). The second collection met layouts the first did not, and the
+extractor now handles, generally:
+
+- **Pages in two columns** (BC Hydro, ICBC): rows are ordered down the first column, then the second;
+  a total printed in the second column beside a row in the first is still a total.
+- **A title block above a column heading** ("Vendor name  Amount", "SUPPLIER NAME  AMOUNTS  SUPPLIER
+  NAME  AMOUNTS"): everything above the heading is skipped, so UNBC's repeated page titles are no
+  longer taken for wrapped names. Text set apart from the rows by a blank line is never part of a name.
+  A line that is only a page number ("38", "Page | 23") is a footer.
+- **Summary lines**: a label that says "total" or states the threshold with a dollar figure ("Suppliers
+  greater than $25,000:", "OTHERS UNDER $25,000"), with a printed count where there is one ("380 $
+  214,327,827.06"); an unlabelled line of figures after the rows (Prince George prints its listed and
+  grand totals so) is kept as "(no label)" and noted. A total's label wrapped onto two lines is joined
+  (BC Hydro's "Consolidated total of other suppliers / with payments of $25,000 or less").
+- **Suppliers named "Total"** ("Total Hydraulics Inc.", "TOTAL BODY HEALTH"): a "total" with more rows
+  after it in the schedule is read back as a row and noted.
+- **A name too long for its line** whose amount `-layout` sets on the next line (Interior Health page 2;
+  BC Hydro page 163, where the amount starts the next line beside the second column's row), and a long
+  name that meets its amount with a single space (six ICBC rows: only a figure with thousands
+  separators is split off). Control characters in the text layer ("$\x08" in ICBC's totals) are dropped.
+
+**Regression.** After every change the extractor was re-run on every collected schedule: Northern
+Health 2024-25 still gives exactly the first collection's `rows.csv` (1,805 rows, $1,216,581,497,
+byte for byte) and totals, and every other schedule's rows and totals were unchanged by each later
+change.
+
+**Second reading.** Each schedule was read a second time, independently, from PyMuPDF's words (grouped
+into lines, and split at mid-page for the two-column schedules); every schedule gave the same rows and
+sum once its title lines were set aside. Every committed row was found on its PDF page with its amount,
+and pages were looked at as images for each payer.
+
+`scripts/build_suppliers.py <payer_id> <schedule_key> …` (the key is the period label, with `-grants`
+for a grants schedule) matches suppliers by the Government Transfers rules (section A, through
+`transfers_common.payee_key`): the hand decisions; school districts by number ("School District #57",
+"SCHOOL DISTRICT #05", "School District - 33 (Chilliwack)"); then a supplier whose words equal one of a
+body's names. A body matched by rule must have stood during the period. Two additions:
+
+- **Ministry episodes.** `--episodes` takes the dump of `scripts/dump_episodes.mjs` (every ministry
+  episode with its `from` and `to` years, from `src/government/episodes.js`). A decision may name an
+  episode; it must have stood in the schedule's period (its years overlap the period's), or the build
+  stops. Ministries are never matched by rule: a name runs through several episodes, so a ministry
+  decision is made per payer.
+- **Entities.** A decision may name an entity from `entities.csv` (the City of Prince George, which
+  other bodies pay). Entities are never matched by rule.
+
+It writes the matched rows and the counted columns of the schedule's `index.csv` row (the rest of the
+row is written by hand), checks that the printed totals typed into `index.csv` are ones the extractor
+read, and reports decisions made for this payer that the schedule does not use. After matching, the
+whole unmatched list of each schedule was read by eye for public bodies the rule missed (for Northern
+Health's other years, every spelling not already read in 2024-25).
+
+### Decisions (`alias-decisions.csv`, each with its reason)
+
+**Ministries as payees** (task of the Addendum, item 2):
+
+- Northern Health's "Ministry Of Citizen's Services" → `ministry-of-citizens-services-2017` (2017 to
+  2026), every year 2019-20 to 2024-25 ($17,239,722 in 2024-25, page 35). Decided for Northern Health
+  only, since another payer's schedule from before 2017 or after the 2026 change would need another
+  episode.
+- Northern Health's "Ministry Of Children And Family" (and "& Family") → the Ministry of Children and
+  Family Development, `ministry-of-children-and-family-development-2001` ($191,141 in 2024-25; also
+  2019-20).
+- **"Ministry - BC Mail" is kept out** ($341,816 in 2024-25, and every year): BC Mail Plus is a service
+  of the Ministry of Citizens' Services, not the ministry, and the site holds no BC Mail body.
+- Northern Health 2025-26's "Ministry - Kings Printer" ($32,795) → the King's Printer
+  (`sub-kings-printer`), which, unlike BC Mail, the site holds as an office of its own.
+- The City of Prince George's "Ministry of Transportation Infrastucture" ($62,463.57) →
+  `ministry-of-transportation-and-infrastructure-2008`, which stood until it became Transportation and
+  Transit in November 2024: the printed name is that episode's, though a late-2024 payment may have
+  reached the renamed ministry.
+- ICBC's "MINISTRY OF HEALTH" ($46,612,568) → `ministry-of-health-2011`, decided for ICBC.
+
+**Other joins**: the City of Prince George (printed by UNBC, BC Hydro, ICBC and Northern Health every
+year) → the entity; "Provincial Health Services" (Northern Health and BC Hydro) → PHSA; "BC Cancer
+Agency" → `sub-bc-cancer`; "Medical Services Plan Of BC" → `sub-medical-services-plan`; UBC's Okanagan
+campus, Continuing Professional Development and the Canadian Microbiology Proficiency Testing program
+→ UBC; "Vancouver Coastal - Pathology" → Vancouver Coastal Health; "Northern Lights College Dawson
+Creek" → the college; "Worksafe BC" / "WORK SAFE BC" → WorkSafeBC; "Vancouver School Board" → School
+District No. 39; "Coast Mountain Bus Co. Ltd." → Coast Mountain Bus Company; "SERVICE BC - STEWART
+GOVERNMENT AGENT" → Service BC; and the first collection's (Vancouver Island Health, Coast Mountains
+School District 82, Workers Compensation for Northern Health).
+
+**Kept out by decision** (besides the first collection's): "Workers' Compensation Board" with no
+province (Interior Health $68,666 and ICBC $1,610,108 print WorkSafeBC as a separate row beside it);
+"Fraser Fort George Regional" and "Northern Rockies Regional" (cut short; could be either of two
+bodies, or a municipality); "Vancouver General Hospital" (a hospital of Vancouver Coastal Health, not a
+body of its own; not attributed to the authority); "Government Agent - Atlin / Bella Coola / Dease
+Lake" (probably Service BC offices, but not named so); "Ministry of Finance Ambulance Services"; every
+"Minister of Finance - <account>" row (ICBC prints thirteen: Public Safety $25,019,755, Employer Health
+Tax $10,289,962, Transportation $3,346,285 and $85,500, Tech Solutions, Service BC, Citizens' Services,
+BC Mail Plus, Civil Resolution, Climate Action, GeoBC, Cloud BC, Finance & Admin; Northern Health
+2025-26 "Accommodation & Real Estate" $24,776,249): the payee is the Minister of Finance, and the suffix
+names an account, not a payee (those naming a site body or ministry carry a decision with this
+reason); the BC Hydro Pension Plan, the Municipal Pension Plan, UBC Properties
+Trust, the BC Cancer Foundation, Providence Health Care Research Institute.
+
+Not site bodies, so not matched: municipalities other than Prince George, regional districts other
+than Fraser-Fort George and Bulkley-Nechako, First Nations, federal port and airport authorities, other
+provinces' bodies, ICBC's "PROVINCE OF BC (MVB FEES / PREMIUM TAX / SST/PST / MVB FINES / BC ONLINE)"
+remittances ($1,292,839,452 together), unions, private companies, charities, and every individual.
+
+### Grants schedules
+
+UNBC and the City of Prince George print their grants and contributions as a schedule of their own,
+beside the supplier schedule. A grant is not a payment for goods or services, so each is collected as
+a separate `index.csv` row of **`kind` `grant`**, never merged with the supplier schedule and never
+read as one. `index.csv`'s `kind` column says what every schedule is: `supplier-payment` (a schedule of
+payments to suppliers) or `grant` (a schedule of grants and contributions); nothing is inferred from a
+label or title. The grants row's `period_label` is the real label (`2024-25`, `2024`), its period
+dates the real ones, and its `schedule_title` as printed ("GRANTS AND CONTRIBUTIONSS", with the
+document's typo; "Individual Suppliers - Grants"). A payer has at most one schedule of a kind for
+overlapping dates; the file of a grants schedule is keyed `<period_label>-grants`
+(`university-of-northern-bc/2024-25-grants.csv`, `city-of-prince-george/2024-grants.csv`), which is
+also the `<schedule_key>` `build_suppliers.py` takes and the cache folder's name. `build-money` gives
+them the schedule kind `grant` and the id `grants:<payer_id>:<period_label>` (section E); the Money
+flows view shows them as "Grants and contributions paid", a group of their own with its own total and
+coverage. Both carry `basis` `cash` in `index.csv`, as payments made in the period (the City's
+reconciliation on page 24 counts its grants among its payments). BC Hydro's
+Statement of Grants and Contributions (page 189) prints only consolidated totals (contributions
+$740,246) and no payee, so it is not collected.
+
+### Reproduce
+
+The PDFs are fetched into the gitignored cache first (each URL is in `index.csv`; BC Hydro's and ICBC's
+servers want a browser user agent):
+
+    node research/finance/scripts/dump_bodies.mjs research/finance/cache/bodies.json
+    node research/finance/scripts/dump_episodes.mjs research/finance/cache/episodes.json
+    C=research/finance/cache/suppliers
+    X="python3 -I research/finance/scripts/extract_supplier_schedule.py"
+    $X $C/northern-health/vendor-payments-2024-25.pdf $C/northern-health/2024-25     # and each year
+    $X $C/interior-health/schedule-of-suppliers-2025.pdf $C/interior-health/2024-25
+    $X $C/bc-hydro/f2025-fia-return.pdf $C/bc-hydro/2024-25 --pages 151-188
+    $X $C/icbc/financial-info-2024-2025.pdf $C/icbc/2024-25 --pages 110-151
+    $X $C/university-of-northern-bc/unbc-sofi-2025.pdf $C/university-of-northern-bc/2024-25 --pages 40-44
+    $X $C/university-of-northern-bc/unbc-sofi-2025.pdf $C/university-of-northern-bc/2024-25-grants --pages 45-45
+    $X $C/city-of-prince-george/2024-sofi.pdf $C/city-of-prince-george/2024 --pages 25-35
+    $X $C/city-of-prince-george/2024-sofi.pdf $C/city-of-prince-george/2024-grants --pages 36-36
+    # then, for each payer and period:
+    python3 -I research/finance/scripts/build_suppliers.py <payer> <period> $C/<payer>/<period>/rows.csv \
+        research/finance/cache/bodies.json research/finance/suppliers --episodes research/finance/cache/episodes.json
+    # the same with --check writes nothing and exits 1 if a committed file is out of date
+    npm run build:money && npm run check:money
+
+A new schedule needs its `index.csv` row written by hand first (document, period, threshold, printed
+totals, note).
+
+### Open
+
+- **Not collected, no text layer.** PHSA's "Supplier payments greater than $25,000" for 2024-25
+  ([FY2025](https://www.phsa.ca/about-site/Documents/FY2025-Supplier-Payments-Exceeding-25000.pdf), 74
+  pages, linked from phsa.ca/about/accountability/budget-financials) and BC Transit's Statement of
+  Financial Information FY2025 ([PDF](https://www.bctransit.com/wp-content/uploads/2025/09/Statement-of-Financial-Information-FY2025-Final-with-FS.pdf),
+  67 pages) are page images with no fonts; thousands of names would need OCR, so neither is collected.
+- **Not found.** BC Housing's 2024-25 Statement of Financial Information: not found on bchousing.org
+  (the report pages tried return 404) or by search.
+- **Not collected yet**: the Powerex Corp. and BCHPA Captive Insurance supplier schedules in BC Hydro's
+  return (pages 194 to 197 and 205); Interior Health's other years (2018 to 2026 are linked from its
+  financial reporting page); UNBC's and Prince George's other years.
+- Northern Health 2019-20 and 2020-21 are no longer linked by Northern Health and their URLs return 404;
+  they are read from Internet Archive captures of those URLs (dates in `index.csv`).
+- The differences of $1 to $37 are put down to rounding but cannot be shown from the published figures;
+  BC Hydro prints no listed total at all.
+- Judgments worth a second look: "Workers Compensation" → WorkSafeBC for Northern Health only; the
+  campus and department rows joined to UBC; "Vancouver School Board" → School District No. 39; the
+  Prince George row joined to the 2008 Transportation and Infrastructure episode; the "Minister of
+  Finance - <account>" rows kept out (a decision could join, say, "Minister of Finance - Civil
+  Resolution" to the Civil Resolution Tribunal if such payments are taken to be the tribunal's).
+- Northern Health 2022-23's printed totals differ from each other by $1 (above); the document gives no
+  reason.
+
+## E. Money flows: shared relationships
+
+Built 29 November 2026. `scripts/build-money.mjs` (`npm run build:money`, `npm run check:money`) turns
+the transfers (section A), the bodies' supplier and grants schedules (section D) and the Province's
+Other Supplier Payments (section F) into one set of reported relationships, payer to payee, by
+provincial fiscal year, for the atlas's Money flows view (`?view=government&mode=money`). Each
+relationship is an **edge**: one printed row of one schedule, with the payer and payee as printed beside
+the ids they are joined to, the amount, and where the row is. Edges are never added together across
+schedules or payers, and nothing allocates one edge to another: Health's payment to Northern Health and
+Northern Health's payment to BC Hydro are two reported relationships, not a traced dollar.
+
+### Transfers additions
+
+- **`source_row`**, the last column of `transfers/fye<YYYY>.csv`: the row's number in the catalogue CSV
+  as a spreadsheet opening it shows it. The first line of the file is row 1, so title lines count:
+  the header is on row 1 for FYE 2016 to 2018, row 4 for FYE 2007 to 2011 and row 5 for the others,
+  and the first payment is on the row after it. Every record in the 20 files is one line (CRLF, no
+  quoted line breaks), so this is also the line number. (The working contract said "header is row 1";
+  that holds only for the three files without title lines.)
+- **`transfers/payer-totals.csv`**: `fye,ministry_as_printed,rows,total,matched_rows,matched_total`, per
+  paying ministry as printed, from every row of the year's file. The part of a ministry's payments that
+  went to payees the site does not hold (organizations and individuals) is `total − matched_total`;
+  no unmatched payee is written. 449 ministry-years; each year's rows add exactly to `totals.csv`.
+- Rerunning with a fresh `bodies.json` (the cached one was older than the site's committed bodies) added rows
+  without changing any other: `bc-ferry-services-inc` (an atlas body) now matches
+  "B C FERRY SERVICES INC" / "BRITISH COLUMBIA FERRY SERVICES INC." (18 rows, FYE 2007 to 2023, among
+  them $308,000,000 from Transportation and Infrastructure in FYE 2021), and `st-michaels-centre`
+  gained the alias "St. Michael's Centre Hospital Society" (12 rows, FYE 2010 to 2022). Every other
+  column of every year file, and of `totals.csv` and `aliases.csv`, is unchanged apart from those rows
+  and the counts that include them.
+
+### Paying ministries joined to atlas identities
+
+A transfer's payer is a ministry's printed name ("Health") in a fiscal year. It is joined as the
+estimates are (section C), by the shared code in `scripts/lib/finance-ids.mjs` (`ministryJoiner`):
+
+1. `transfers/payer-ids.csv` (`as_printed,fye,body_id,note`; blank `fye` = every year; blank
+   `body_id` = deliberately not joined, and then a note is required) — join `decision`;
+2. else the one episode of that name standing in the calendar year the fiscal year ends — `name-end`;
+3. else the one standing in the calendar year it starts — `name-start`.
+
+The joined id must stand in the fiscal year (an episode's years overlap it; an office's dates do), or
+the build fails. A name no rule settles fails the build until `payer-ids.csv` decides it; nothing is
+guessed. A ministry renamed during a year is printed under one name; it is joined to the identity that
+name had in that year, and the printed name stays on every edge (`fromName`). Example: FYE 2020 prints
+"Advanced Education, Skills and Training", which became "Advanced Education and Skills Training" in
+November 2020; both names reduce to the same key, and FYE 2020 joins the 2017 episode (`name-start`).
+
+**Joined: 410 of 449 ministry-years; by dollars, 100.0% (to one decimal) in every year except FYE 2007 (99.8%), FYE
+2016 (98.8%) and FYE 2021 (99.7%).** Decisions: "Office of the Premier" → `office-of-the-premier`
+(every year); five FYE 2007 to 2009 spellings with a typo or abbreviation ("Aboriginal Relations and
+Reconcilliation", "Aboriginal Rel & Reconciliation", "Advanced Education & LMD", "Energy, Mines &
+Petroleum Res", "Small Business, Tech & Econ Dev") → the episode they spell. **Not joined** (edges keep
+`from: null` and the printed name):
+
+| Printed payer | Years (FYE) | Why |
+|---|---|---|
+| Officers of the Legislature | 2008 to 2026 | One line for the independent offices together; it names no single office. |
+| Other Appropriations | 2007, 2009 to 2011, 2013 to 2026 | Province-wide appropriations, not a ministry. FYE 2021: 983 rows. |
+| Public Safety and Solicitor General | 2016 | The atlas has no episode standing in 2015-16 (2001 episode ends 2012, the next begins 2017); the same gap as the estimates. 278 rows, 23 matched. |
+| (blank) | 2021 | One row prints no ministry. |
+
+Rows per year joined: every payer row except those above (253,221 of 254,807 rows over 20 years).
+
+### Generated files
+
+**`public/money/<fiscal-year>.json`** (`2024-25.json` for 1 April 2024 to 31 March 2025), one per
+fiscal year with any edge: FYE 2007 to FYE 2026 today, 20 files, 3.1 MB. A schedule goes in the file
+of the fiscal year its period ends in, and keeps its own label and dates (a municipality's calendar
+2024 goes in `2024-25.json` labelled `2024`).
+
+| Field | What it is |
+|---|---|
+| `year`, `period.start`, `period.end` | The provincial fiscal year. |
+| `checked` | When the build was last checked against the research (`MONEY_CHECKED`). |
+| `schedules[]` | Each published schedule the year holds: the transfers, then the bodies' supplier schedules, then their grants schedules, then the Province's Other Supplier Payments (each group by id). |
+| `edges[]` | Every matched row of those schedules, sorted by schedule (in that order), printed payer (English collation, the same on every machine), amount (largest first), row. |
+| `nodes` | `id → { name, type, kind? }` for every id an edge or schedule names in the file. |
+
+A **schedule**:
+
+| Field | What it is |
+|---|---|
+| `id` | `transfers:<year>`, `suppliers:<payer_id>:<period_label>`, `grants:<payer_id>:<period_label>` or `crf-suppliers:<year>` (section F); edges point to it. |
+| `kind` | `transfer` (the Province's Government Transfers), `supplier-payment` (a body's schedule of payments to suppliers for goods and services, or the Province's Other Supplier Payments) or `grant` (a body's schedule of grants and contributions, `index.csv` `kind` `grant`; never a supplier payment). |
+| `payer`, `payerName` | The paying id and its printed name when the schedule has one payer (supplier and grants schedules); `payer` is `null` for transfers, whose payers are listed in `payers`. |
+| `title` | The schedule's own title. |
+| `source` | `{ title, url }` of the document: for transfers the year's catalogue CSV (`url`) and the dataset (`dataset`); for suppliers the PDF and `pages: [first, last]`. |
+| `period` | `{ label, start, end }`: the schedule's own label and real dates. |
+| `basis` | `cash` (every kind is cash paid in the period, not expense or revenue recognized). |
+| `status` | `actual` (as first published; a restatement would be a separate schedule). |
+| `threshold`, `unit` | The disclosure threshold in dollars (25000) and `dollars`. |
+| `cents` | `true` only on a supplier or grants schedule printed in dollars and cents (a row amount or printed total with two decimals: UNBC's and Prince George's); the view then shows every amount of it with cents, whole ones too. Absent otherwise. |
+| `method`, `locator` | How it was read; `row` (transfers: an edge's `row` is the catalogue CSV row) or `page` (suppliers: `page` is the PDF page and `row` the row's ordinal in the schedule, from 1). |
+| `coverage` | See below. |
+| `payers[]` | Transfers only: each paying ministry as printed: `id` (or `null`), `name` (printed), `join`, `note` (decisions), and its `rows`, `total`, `matchedRows`, `matchedTotal` from `payer-totals.csv`, largest total first. |
+| `checked`, `note` | Supplier and grants schedules: from `suppliers/index.csv` (the CRF schedules: `note` from `crf-suppliers/summary.csv`). |
+
+**Coverage** (rule E: missing coverage is shown, not hidden):
+
+| Field | Meaning |
+|---|---|
+| `rows`, `total` | Every listed row of the published schedule and their sum (transfers: the whole catalogue file; suppliers: the full parse, `parsed_total`). |
+| `matchedRows`, `matchedTotal` | The rows whose payee is a site body, which are the schedule's edges. `total − matchedTotal` is **published but not matched**: payees the site does not hold, and individuals. |
+| `recipients` | Transfers: distinct site bodies paid. |
+| `listedTotal`, `underThresholdTotal`, `grandTotal` | Supplier and grants schedules: the printed totals (listed payees; payees at or under the threshold, which the schedule prints only as a total; all payees), `null` where the document prints none (BC Hydro prints no listed total; UNBC's grants print only the listed total; the CRF schedules print theirs in thousands, `printed`, section F). `underThresholdTotal` is the **below the threshold** state: never itemized, never an edge. |
+| `reconciled` | Supplier and grants schedules: `true` when the parse equals the printed listed total to the cent; when `false`, the schedule's `note` says why. |
+
+Per ministry, `payers[].total − payers[].matchedTotal` is that ministry's published-but-not-matched
+amount. A body with no supplier schedule in a year has none in the file: that is **not collected**,
+never "paid nobody".
+
+An **edge**:
+
+| Field | What it is |
+|---|---|
+| `schedule` | The schedule's `id`. |
+| `from`, `fromName` | The payer id (`null` when not joined) and the payer as printed. |
+| `fromJoin` | How the payer was joined: `name-end`, `name-start`, `decision`, `unjoined` (transfers), `schedule` (supplier, grants and CRF schedules: the schedule's own payer). |
+| `to`, `toName` | The payee id and the payee as printed. |
+| `toJoin` | How the payee was matched: `decision`, `school-district` or `name` (a ministry episode or office only by `decision`). |
+| `amount` | Dollars as printed (whole dollars; two decimals only where a schedule prints cents, `"50000.00"` becoming `50000` in JSON, which is why the schedule carries `cents`). Negative or zero where printed so (transfers have negative adjustments; CRF FYE 2023 prints two rows of 0). |
+| `row`, `page` | The locator (see `locator`). |
+
+**Node types**: `ministry` (a ministry episode, named as the episode is), `office` (the Legislative
+Assembly, an independent officer or a central agency such as the Office of the Premier), `body` (an
+atlas body), `sub-agency`, `local` (regional hospital and hospital improvement districts), `related`
+(the related-body catalogue: universities, colleges, school districts, societies), `entity` (from
+`suppliers/entities.csv`, with `kind`).
+
+Excerpt (`public/money/2024-25.json`, one payer, two edges and three nodes shown):
+
+```json
+{
+  "year": "2024-25", "period": { "start": "2024-04-01", "end": "2025-03-31" }, "checked": "2026-11-29",
+  "schedules": [{
+    "id": "transfers:2024-25", "kind": "transfer", "payer": null,
+    "title": "Government Transfers for the Fiscal Year Ended March 31, 2025",
+    "source": { "title": "CRF Detailed Schedules of Payments – Government Transfers (BC Data Catalogue, Open Government Licence – British Columbia)",
+                "url": "https://catalogue.data.gov.bc.ca/dataset/903c41c4-09c7-4af9-a43c-af3b6ff5c705/resource/bb8595a9-6a6f-4265-821e-30b36d60b628/download/fye25-govt-transfers.csv",
+                "dataset": "https://catalogue.data.gov.bc.ca/dataset/903c41c4-09c7-4af9-a43c-af3b6ff5c705" },
+    "period": { "label": "2024-25", "start": "2024-04-01", "end": "2025-03-31" },
+    "basis": "cash", "status": "actual", "threshold": 25000, "unit": "dollars", "method": "catalogue csv", "locator": "row",
+    "coverage": { "rows": 16648, "total": 66243987195, "matchedRows": 434, "matchedTotal": 46728528755, "recipients": 148 },
+    "payers": [
+      { "id": "ministry-of-health-2011", "name": "Health", "join": "name-end", "rows": 214, "total": 37278588952, "matchedRows": 19, "matchedTotal": 28599860693 },
+      { "id": null, "name": "Officers of the Legislature", "join": "unjoined", "note": "One line for the independent offices together (…)", "rows": 17, "total": 8519938, "matchedRows": 5, "matchedTotal": 216185 }
+    ]
+  }, {
+    "id": "suppliers:northern-health:2024-25", "kind": "supplier-payment", "payer": "northern-health", "payerName": "NORTHERN HEALTH AUTHORITY",
+    "title": "Vendors who received aggregate payments exceeding $25,000",
+    "source": { "title": "Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2025: Schedule of Payments to Suppliers of Goods and Services",
+                "url": "https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2024-25.pdf", "pages": [1, 45] },
+    "period": { "label": "2024-25", "start": "2024-04-01", "end": "2025-03-31" },
+    "basis": "cash", "status": "actual", "threshold": 25000, "unit": "dollars", "method": "pdf text layer (pdftotext -layout)", "locator": "page",
+    "coverage": { "rows": 1805, "total": 1216581497, "matchedRows": 29, "matchedTotal": 86386076,
+                  "listedTotal": 1216581498, "underThresholdTotal": 16531650, "grandTotal": 1233113148, "reconciled": false },
+    "checked": "2026-11-29", "note": "Linked as \"Vendor payments 2024-25\" from (…)"
+  }],
+  "edges": [
+    { "schedule": "transfers:2024-25", "from": "ministry-of-health-2011", "fromName": "Health", "fromJoin": "name-end",
+      "to": "northern-health", "toName": "NORTHERN HEALTH AUTHORITY", "toJoin": "name", "amount": 1634729019, "row": 10078 },
+    { "schedule": "suppliers:northern-health:2024-25", "from": "northern-health", "fromName": "NORTHERN HEALTH AUTHORITY", "fromJoin": "schedule",
+      "to": "bc-hydro", "toName": "BC Hydro", "toJoin": "name", "amount": 6290382, "row": 112, "page": 4 }
+  ],
+  "nodes": {
+    "bc-hydro": { "name": "British Columbia Hydro and Power Authority", "type": "body" },
+    "ministry-of-health-2011": { "name": "Ministry of Health", "type": "ministry" },
+    "northern-health": { "name": "Northern Health Authority", "type": "body" }
+  }
+}
+```
+
+**`src/government/moneyIndex.js`** (generated, 74.0 KB, 13.2 KB gzipped), shipped with the page:
+
+- `MONEY_CHECKED`: the date above.
+- `MONEY_YEARS`: one entry per year file, oldest first: `{ year, start, end, schedules, edges,
+  transfer: { rows, total, matchedRows, matchedTotal, recipients, payers, edges }, supplierPayment: [{
+  id, payer, label, start, end, rows, total, matchedRows, matchedTotal, reconciled }], grant?: [ the
+  same ] }`. `supplierPayment` lists the bodies' supplier schedules, then the year's CRF schedule
+  (section F); `grant` lists the grants schedules and is present only in a year that has one
+  (2024-25 today). Coverage is listed per schedule and never summed across payers or kinds.
+- `MONEY_SOURCES`: `{ transfers: { title, url }, crfSuppliers: { title, url }, suppliers: [{ id, payer,
+  title, url }] }`; `suppliers` has one entry per body's supplier or grants schedule (by `id`).
+- `MONEY_NODES`: `id → { n: name, t: type, k?: entity kind, tp?, tr?, sp?, sr?, gp?, gr? }`: the fiscal
+  years the organization pays (`tp`) or is paid (`tr`) in the transfers, pays (`sp`) or is paid
+  (`sr`) in supplier schedules (the CRF's among them), and pays (`gp`) or is paid (`gr`) in grants
+  schedules, as runs of consecutive years `[first, last]`. Example:
+  `"tourism-prince-george": {"n":"Tourism Prince George","t":"related","gr":[["2024-25","2024-25"]],"sr":[["2024-25","2024-25"]],"tr":[["2011-12","2011-12"],["2020-21","2022-23"],["2024-25","2024-25"]]}`.
+  A ministry is a payer (`tp`) in every year the schedule prints it, even when none of its payees is
+  a site body (its file then shows its published total with no edge). 351 organizations.
+
+**Edges per year** (transfers + the bodies' supplier schedules + grants + CRF supplier payments):
+2006-07 575 + 90 (CRF), 2007-08 417 + 101, 2008-09 404 + 119, 2009-10 382 + 99, 2010-11 378 + 112,
+2011-12 377 + 118, 2012-13 362 + 111, 2013-14 347 + 106, 2014-15 366 + 95, 2015-16 358 + 97, 2016-17
+348 + 107, 2017-18 373 + 99, 2018-19 345 + 97, 2019-20 379 + 24 + 100, 2020-21 415 + 20 + 131, 2021-22
+401 + 24 + 97, 2022-23 416 + 25 + 74, 2023-24 400 + 26 + 67, 2024-25 434 + 161 + 5 grants + 72,
+2025-26 460 + 28 + 102. 10,244 in all: 7,937 transfers, 308 supplier rows of bodies' schedules, 5
+grants and 1,994 CRF supplier payments.
+
+### How supplier schedules are read
+
+`build-money` reads `suppliers/index.csv`, each `suppliers/<payer_id>/<period_label>.csv` (with
+`-grants` for a row of `kind` `grant`) and `suppliers/entities.csv` when they exist (section D); with
+no `suppliers/` folder it builds the transfers alone. Each row's `kind` gives the schedule's kind and
+id: `supplier-payment` → `suppliers:<payer_id>:<period_label>`, `grant` → `grants:<payer_id>:<period_label>`.
+It fails if a `kind` is neither; a `period_label` ends in `-grants` (the label is the schedule's own;
+the kind says what it is); a payer is neither a site body standing during the period nor an entity;
+a payee's `body_id` is none of a site body standing during the period, an entity, or a ministry
+episode or office joined by decision (below); a payer has two schedules of one kind with the same
+label or overlapping dates; a schedule file is missing; `matched_rows` or `matched_total` is not its
+file's count and sum, or `matched_rows` exceeds `rows`; an amount is not whole dollars or dollars and
+cents; a `source_row` repeats within a schedule; `reconciled` is `yes` while the parsed and printed
+listed totals differ, `no` while they are equal, or `no` with no note; or the printed listed and
+under-threshold totals do not add to the printed grand total, unless the note says "printed totals do
+not add" (Northern Health 2022-23, section D). Printed totals are read from their printed form (`$`,
+commas).
+
+A supplier row's `body_id` may also be a **ministry episode id or `legislative-assembly`** (contract
+addendum, item 2; atlas offices such as `office-of-the-premier` are site bodies already). It must be
+joined by `decision` (with its note in `suppliers/alias-decisions.csv`) and stand in the schedule's
+period (`episodeStandsDuring` in `scripts/lib/finance-ids.mjs`: the episode's years overlap the
+period's calendar years); its node is typed `ministry` with the episode's name, or `office`. The build
+fails on an episode that did not stand, one joined by `name` or `school-district`, or an id that is
+nothing the site holds.
+
+### The Province's Other Supplier Payments (section F), added 29 November
+
+`build-money` also reads `crf-suppliers/` when `totals.csv` is there: one schedule per fiscal year,
+**`crf-suppliers:<year>`** (distinct from `transfers:<year>` and `suppliers:<payer>:<label>`), kind
+`supplier-payment`, paid by the entity **`consolidated-revenue-fund`** (`suppliers/entities.csv`, kind
+`provincial-fund`): the files name no paying ministry, so no edge is attributed to one and the
+schedule has no `payers` list. Each year file lists these schedules **after** the transfers and the
+bodies' own supplier and grants schedules, so the earlier order is unchanged. Fields added (nothing renamed or
+moved):
+
+| Where | Field | What it is |
+|---|---|---|
+| schedule | `source.dataset`, `source.format` | The catalogue dataset, and the file's real format (`csv`, or `xlsx` for FYE 2025, which the catalogue labels CSV). |
+| schedule | `source.publication` | `{ title, url, page }`: the Public Accounts' *CRF Detailed Schedules of Payments* PDF and the page of its Summary of Payments. |
+| schedule | `method`, `locator` | `catalogue csv` or `catalogue xlsx (labelled CSV)`; `row` (an edge's `row` is the file's row as a spreadsheet shows it, title lines counted; no `page`). |
+| `coverage` | `recipients` | Distinct site bodies paid. |
+| `coverage` | `aggregateRows`, `aggregateTotal` | Lines that are not one supplier (debt servicing, revenue refunds, juror payments …, `crf-suppliers/aggregate-lines.csv`): inside `rows` and `total`, never edges. |
+| `coverage` | `printed` | `{ unit: 'thousands', listed, underThreshold, benefitsTransfer, total }`: the Summary of Payments' "Other Suppliers receiving $25 thousand or greater", "… less than $25 thousand" (the **below the threshold** state), "Transfer of benefits to salary listing" and the schedule total, in thousands as printed. `listedTotal`, `underThresholdTotal` and `grandTotal` (dollars) are `null`: nothing is printed in dollars. |
+| `coverage` | `reconciled` | `true` when `total` rounded to the thousand is `printed.listed`; when `false` the schedule's `note` says where the file and the PDF differ. |
+| index | `MONEY_YEARS[].supplierPayment[]` | Each year's CRF schedule, same fields as a body schedule's (`payer` is `consolidated-revenue-fund`), listed last. |
+| index | `MONEY_SOURCES.crfSuppliers` | `{ title, url }` of the dataset. `MONEY_SOURCES.suppliers` stays one entry per body's supplier or grants schedule; each CRF schedule names its own file. |
+| index | `MONEY_NODES` | The fund is `{"n":"Consolidated Revenue Fund of British Columbia","t":"entity","k":"provincial-fund","sp":[["2006-07","2025-26"]]}`; the bodies it pays gain `sr` years. |
+
+With the CRF schedules `moneyIndex.js` grew from 51.7 KB to 70.0 KB; with the grants kind (`grant`,
+`gp`/`gr`, section D) it is 74.0 KB (13.2 KB gzipped), 351 organizations, and `public/money/` 3.1 MB.
+Edges: 10,244 in all, of which 1,994 are CRF supplier payments (section E's count by year). The build fails if the entity is missing; a year's rows, total, bodies
+or matched rows disagree with `totals.csv`; a `source_row` repeats or is under 2; an amount is not
+whole dollars; a body is not a site body or did not stand in the fiscal year; `reconciled` in
+`totals.csv` is not what the figures give; a non-reconciled year has no note; or the printed summary
+lines do not add to their printed total.
+
+### Checks and reproducing
+
+`scripts/money.test.mjs` (in `check:money`): the outputs are what the build makes; every edge id is a
+node, and every node a site body, episode, office or entity; every transfer edge equals its research
+row (payee, ministry, amount, body, rule, `source_row`); no edge or source row repeats; each year's
+coverage is `totals.csv` and its ministries add to it; every joined payer stands in its year, and the
+unjoined list is exactly the table above; the index agrees with the year files (grants listed apart,
+with their own `gp`/`gr` years); supplier and grants fixtures (a temporary folder) for placement by
+period end, coverage, the `grant` kind (its id, real label, `cents`, order after the supplier
+schedules) and each validation; the collected grants schedules are kind `grant` with their real
+labels; and, when the raw
+catalogue files are in `cache/transfers/`, the CSV row `source_row` holds the edge's payee, ministry
+and amount (skipped when the cache is absent).
+
+`src/government/moneyFlows.test.js` and `moneyFlowsLayout.test.js` (also in `check:money`) test the
+view's logic against the real year files: groups never summed across periods or kinds (a grants
+schedule is its own group), coverage per schedule (the CRF's aggregate lines and its summary in
+thousands kept apart), cents, comparing years without dropping a row, and the address.
+`npm run check:money-render` (`scripts/check-money-render.mjs`) drives the page in Chromium, as
+`check:segmented` does, and so needs Playwright: every perspective, choosing an organization,
+evidence, a shared link after a reload, the not-collected state, the grants group, a 390px viewport,
+and leaving the view.
+
+    node research/finance/scripts/dump_bodies.mjs research/finance/cache/bodies.json
+    python3 -I research/finance/scripts/build_transfers.py research/finance/cache/transfers research/finance/cache/bodies.json research/finance
+    npm run build:finance && npm run build:money
+    npm run check:finance && npm run check:money
+
+### Open
+
+- "Public Safety and Solicitor General" in FYE 2016 waits for an atlas episode for 2015-16 (as the
+  estimates do); "Officers of the Legislature" could be split only from another source.
+- Transfer recipients are matched by name without checking that the body stood in the year (the
+  section A rule); supplier recipients are checked.
+- Payees the site does not hold are counted in coverage only. The bodies' schedules collected are
+  section D's (Northern Health, Interior Health, BC Hydro, ICBC, UNBC, the City of Prince George); the
+  other health authorities, Crowns and universities are not collected yet.
+
+## F. From the Consolidated Revenue Fund: Other Supplier Payments
+
+Research, 29 November 2026. What the Province itself paid its suppliers, the sibling of the
+Government Transfers (section A): a different relationship (a purchase, not a transfer), shown
+separately and never added to the transfers.
+
+**Source.** *CRF Detailed Schedules of Payments – Other Supplier Payments*, BC Data Catalogue
+([dataset](https://catalogue.data.gov.bc.ca/dataset/f6bad1d5-d1dc-4fdd-a076-650f55cc3fbc), Open
+Government Licence – British Columbia; the API's `package_show` lists 20 resources, FYE 2007 to FYE
+2026, each labelled CSV). The dataset's description, in full: "The details of payees receiving $25,000
+or more. Published in the Province of British Columbia Public Accounts." The files are the "Other
+Suppliers" schedule of the Public Accounts' *Consolidated Revenue Fund Detailed Schedules of Payments*
+(`https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/<yyyy-yy>/pa-<yyyy-yy>-crf-detailed-schedules-of-payments.pdf`,
+linked from [Public Accounts](https://www2.gov.bc.ca/gov/content/governments/finances/public-accounts)),
+whose Summary of Payments (PDF page 6 or 7) prints, every year, "Other Suppliers receiving $25
+thousand or greater", "Other Suppliers receiving less than $25 thousand" and "Transfer of benefits to
+salary listing", "(In Thousands–Unaudited)".
+
+**What is and is not in it**, as the PDF's notes to that summary say (2025-26, page 7; the first
+paragraph is worded the same, with its own dates, in every year from 2006-07): "The following schedules report invoices posted to the corporate accounting
+system between April 1, 2025 and March 31, 2026. … These schedules include invoices, which could relate
+to either fiscal year 2025/26 or 2026/27. The expense for the invoice will be reported in the
+appropriate year but the payment information will appear in the fiscal year 2026/27 report. These
+schedules are done on a cash basis, and reflect invoices for operating expenses and financing
+transactions. Listing of salaries, travel and supplier payments made by Legislation are shown
+separately under the Supplementary Information." And (a footnote from 2007-08; not in 2006-07):
+"Travel and government transfers do not include GST. GST is reported under other suppliers." So: cash
+posted in the fiscal year, operating and financing payments, GST included, payments "made by
+Legislation" listed elsewhere (the notes do not say more; the Public Accounts page also links a
+separate Legislative Assembly payments PDF), suppliers under $25,000 a year only as a total, and a
+deduction for benefits already shown in the salary listing. Only Consolidated Revenue Fund payments: Crown corporations, health authorities and other
+bodies pay from their own accounts and are not here.
+
+**Payer detail.** None: each row is a supplier name and an amount (two columns). **No row names a
+paying ministry**, so the payer is the Consolidated Revenue Fund as a whole, the entity
+`consolidated-revenue-fund` in `suppliers/entities.csv`; nothing is attributed to a ministry. A few
+lines carry a ministry-like prefix in the name itself from FYE 2022 ("AE B C GRANTS", "FC SEVERANCE
+SETTLEMENTS"); that is part of the printed name, not a payer column, and those lines are aggregates
+in any case.
+
+**The files, read by content** (`scripts/build_crf_suppliers.py`). Every CSV record is one line (CRLF),
+so `source_row` is the line number; for the workbook it is the sheet's own row number. Amounts are
+whole dollars in every file (".00" in FYE 2009 to 2011 and 2014); no negatives; FYE 2023 prints two
+school-district rows as 0, kept as printed.
+
+| FYE | Real format | Encoding | Header row: header | Rows | Total ($) | Printed ($ thousands) | Reconciles | Aggregate lines | Matched rows / $ | Bodies |
+|---|---|---|---|---:|---:|---:|---|---|---|---:|
+| 2007 | csv | utf-8 | 1: Name, Amount | 5,682 | 6,153,386,302 | 6,153,386 | yes | 15 / 1,590,257,465 | 90 / 991,916,722 | 87 |
+| 2008 | csv | utf-8 | 1: Name, Amount | 5,605 | 7,284,179,442 | 7,284,179 | yes | 16 / 2,313,727,400 | 101 / 1,033,480,172 | 96 |
+| 2009 | csv | utf-8 | 1: Name, Amount | 5,548 | 7,738,913,072 | 7,738,913 | yes | 12 / 2,049,984,719 | 119 / 1,270,975,427 | 113 |
+| 2010 | csv | utf-8 | 1: Reported Supplier Name, Rounded | 5,204 | 7,621,513,174 | 7,621,513 | yes | 12 / 2,065,185,495 | 99 / 1,115,045,819 | 92 |
+| 2011 | csv | utf-8 | 1: Name, Amount | 4,968 | 7,625,997,652 | 7,625,998 | yes | 13 / 2,189,106,382 | 112 / 1,305,777,960 | 105 |
+| 2012 | csv | utf-8 | 1: Name, Amount | 4,745 | 7,767,990,105 | 7,767,990 | yes | 12 / 2,269,658,137 | 118 / 1,135,002,985 | 111 |
+| 2013 | csv | utf-8 | 1: NAME, AMOUNT | 4,976 | 8,142,327,402 | 8,142,327 | yes | 13 / 2,235,319,914 | 111 / 1,263,590,393 | 103 |
+| 2014 | csv | utf-8 | 1: NAME, AMOUNT | 4,597 | 8,558,058,385 | 8,558,058 | yes | 13 / 2,883,990,507 | 106 / 1,255,726,399 | 100 |
+| 2015 | csv | windows-1252 | 1: Name, Amount | 4,535 | 7,705,642,746 | 7,705,643 | yes | 14 / 2,085,407,772 | 95 / 1,171,464,242 | 89 |
+| 2016 | csv | windows-1252 | 1: Name, Amount | 4,561 | 8,097,448,788 | 8,097,449 | yes | 13 / 2,362,660,690 | 97 / 1,361,263,472 | 92 |
+| 2017 | csv | windows-1252 | 1: Name, Amount | 4,662 | 8,418,452,084 | 8,418,452 | yes | 15 / 2,807,310,250 | 107 / 1,314,224,948 | 100 |
+| 2018 | csv | windows-1252 | 1: Name, Amount | 5,168 | 8,885,735,796 | 8,885,736 | yes | 17 / 2,935,119,636 | 99 / 1,349,766,531 | 95 |
+| 2019 | csv | windows-1252 | 1: Name, Amount | 5,308 | 8,875,872,085 | 8,875,877 | **no** | 14 / 2,611,126,791 | 97 / 1,428,118,591 | 92 |
+| 2020 | csv | windows-1252 | 5: Name, Amount | 4,946 | 9,706,803,814 | 9,706,804 | yes | 13 / 3,144,308,171 | 100 / 1,829,482,373 | 95 |
+| 2021 | csv | windows-1252 | 5: Name, Amount | 5,048 | 10,053,991,492 | 10,053,991 | yes | 12 / 2,853,077,697 | 131 / 1,544,871,823 | 125 |
+| 2022 | csv | windows-1252 | 5: Name, Amount | 5,691 | 11,143,168,262 | 11,143,168 | yes | 12 / 2,888,691,422 | 97 / 1,945,079,684 | 94 |
+| 2023 | csv | windows-1252 | 5: Name, Amount | 5,107 | 10,682,737,467 | 10,682,737 | yes | 13 / 2,718,202,544 | 74 / 1,345,425,567 | 69 |
+| 2024 | csv | windows-1252 | 5: Name, Amount | 5,931 | 13,405,088,412 | 13,405,273 | **no** | 12 / 4,304,892,980 | 67 / 1,410,799,399 | 63 |
+| 2025 | **xlsx** (labelled CSV) | xml (utf-8) | 5: Name, Amount | 6,018 | 15,638,501,316 | 15,541,668 | **no** | 12 / 5,319,008,995 | 72 / 1,843,785,838 | 68 |
+| 2026 | csv | windows-1252 | 5: Name, Amount | 4,893 | 16,040,612,027 | 16,040,241 | **no** | 8 / 5,611,075,978 | 102 / 1,450,179,844 | 100 |
+
+Quirks: from FYE 2020 four title lines precede the header ("Other Suppliers", "for the Fiscal Year
+Ended March 31, <yyyy>", "(Details of payees receiving $25,000 or more)", a blank line); FYE 2025's
+workbook (a single sheet, no formulas, with a stale external link to an internal working file) has the
+same title rows. FYE 2010 prints its grand total ($7,621,513,174) on a last line with no name; the
+rows add to it exactly. FYE 2011 and FYE 2017 carry editing notes in a third column (11 and 2
+lines: "Remove Z/PT and add "Bank Service Charges"", "updated"), ignored. FYE 2015 has three empty
+trailing columns; FYE 2012 pads its header and amounts with spaces; FYE 2007 to 2009 end with empty
+records. The only non-ASCII character in the Windows-1252 files is an en dash. FYE 2023 lists its
+aggregate lines out of alphabetical order at the end.
+
+**Reconciliation** (`crf-suppliers/summary.csv`, typed from each year's Summary of Payments page, with
+the page; each year's three lines add to its printed total). Sixteen years add to the printed figure
+to the thousand. The other four were compared amount by amount against the PDF's Other Suppliers
+listing (2018-19, 2023-24, 2024-25 and 2025-26 read in full with `pdftotext -layout`), and each
+difference is found and noted in `summary.csv` (it becomes the schedule's `note`): in FYE 2019, 2024
+and 2026 the catalogue file's severance-settlements line differs from the PDF's ($8,198,727 against
+$8,203,901; $8,336,048 against $8,521,000; $12,973,243 against $12,602,695), every other amount being
+the same; in FYE 2025 the workbook has seven bank lines the PDF does not print ($96,833,122: Bank of
+Montreal (Mastercard), Toronto-Dominion, Amex, Royal Bank, CIBC, HSBC, Bank of New York Mellon) and
+splits one First Nation's line in two. With those corrections each PDF listing adds to its printed
+figure exactly. The edges are the catalogue files' rows (none of the differing lines is a site body).
+
+| File | What it is |
+|---|---|
+| `crf-suppliers/fye<YYYY>.csv` | The matched rows of each year: `fye,supplier_as_printed,amount,body_id,match_rule,source_row`. No ministry column: the source has none. |
+| `crf-suppliers/totals.csv` | Per year: rows and total of the whole file, matched rows, total and bodies, source URL, real format, encoding, title lines, header row and text, a printed nameless total, editing notes found, aggregate rows and total, the printed listed total in thousands, and `reconciled`. |
+| `crf-suppliers/summary.csv` | The Summary of Payments' Other Suppliers lines per year, in thousands, with the PDF and page, and a note for every year that does not reconcile. |
+| `crf-suppliers/alias-decisions.csv` | Hand decisions (`payee_key,body_id,note`, the shape of `transfers/alias-decisions.csv`): 66, of which 16 keep a payee out. |
+| `crf-suppliers/aggregate-lines.csv` | 31 spellings that are a category of payments, not a supplier (`payee_key,note`). |
+| `crf-suppliers/aliases.csv` | Every spelling matched to a body or kept out by decision (271), with rule, years, rows and the spellings as printed, as `aliases.csv` is for the transfers. |
+
+**Matching**, as section A (`transfers_common.payee_key` and `build_transfers.py`'s rules, imported
+unchanged): hand decisions; school districts by number; a name whose words equal one of a body's
+names, a spelling naming more than one body kept out. Added: a body matched by school district or
+name must have stood during the fiscal year (atlas dates), else the row is kept out and reported; a
+decision whose body did not stand stops the run. Unmatched organizations and every individual are
+kept out; only matched rows are written, and the raw files and the review list of unmatched
+spellings (`cache/crf-suppliers/unmatched.csv`) stay in the cache. The largest unmatched spellings and
+every one that looked like a public body were read by hand.
+
+**Matched: 1,994 rows, $27,365,978,189, 206 bodies over 20 years** (1,118 rows by name, 414 by
+school-district number, 462 by decision). Largest:
+
+| Body | Years (FYE) | Rows | Total ($) |
+|---|---|---:|---:|
+| `bc-transportation-financing-authority` | 2007–2026 | 20 | 7,319,828,118 |
+| `translink` | 2007–2026 | 32 | 6,707,962,056 |
+| `bc-ferry-services-inc` | 2007–2026 | 20 | 4,212,226,849 |
+| `bc-housing` | 2007–2026 | 16 | 1,963,701,362 |
+| `sub-broadway-subway-project` | 2021–2026 | 6 | 1,417,581,092 |
+| `bc-hydro` | 2007–2026 | 41 | 506,326,925 |
+| `bc-transit` | 2007–2026 | 20 | 491,646,322 |
+| `provincial-health-services-authority` | 2007–2026 | 20 | 432,017,383 |
+| `transportation-investment-corporation` | 2009–2026 | 17 | 396,220,649 |
+| `workers-compensation-board` | 2007–2026 | 39 | 358,405,417 |
+| `vancouver-coastal-health` | 2007–2026 | 20 | 350,773,151 |
+| `interior-health` | 2007–2026 | 20 | 229,452,495 |
+| `island-health` | 2007–2026 | 20 | 213,388,571 |
+| `icbc` | 2007–2026 | 20 | 206,001,040 |
+
+A body printed under two spellings in one year (TransLink as "South Coast British Columbia
+Transportation Authority" and "Greater Vancouver Transportation Authority"; BC Hydro with and without
+"SBC") has two rows, both kept as printed.
+
+**Decisions** (each with its reason in `alias-decisions.csv`): the transfers' decisions where the same
+spelling recurs (BC Transit Victoria, E-Comm, the First Peoples' Heritage, Language and Culture
+Council, the Conseil scolaire francophone, the Liquor Distribution Branch, Tourism Vancouver Island,
+Legal Services Society of BC, Lheidli T'enneh kept out), copied, the transfers files untouched; 28
+regional hospital districts printed "Regional Hospital District of X" (or, for Powell River, under a
+historical name the name rule does not read); WorkSafeBC as "WORK SAFE BC"; the Oil and Gas
+Commission without "BC"; UBC Okanagan and UBC Continuing Studies; SFU's multi-tenant facility; the
+JIBC Centre for Conflict Resolution; the BCCDC as a PHSA "society branch"; BC Place Stadium; the GVRD
+as "Regional District of Greater Vancouver"; the BC Medical Association; BC Hydro with the suffix
+"SBC" ($197 million over 19 years; the schedule does not say what the suffix marks) and its "Energy
+Rebate Program" ($107 million in FYE 2013 and 2014).
+
+**Kept out by decision**: offices of the government paid from the same fund (Queen's Printer $266
+million, Product Distribution Centre, BC OnLine, the Legislative Assembly): charges inside the
+government, not payments between organizations, although the site holds three of them as
+sub-agencies or an office; the Minister of Finance; the Public Service superannuation fund and the
+long-term disability plan; the Public Guardian and Trustee *in trust*; the Greater Vancouver
+Sewerage and Drainage and Water Districts (Metro Vancouver's separate corporations, which the site
+does not hold); two regional hospital district spellings that are ambiguous ("Cariboo",
+"Northern Rockies"). Aggregate lines (`aggregate-lines.csv`, $57.2 billion over 20 years): public
+debt servicing costs (the largest line of every year, $1.3 to $5.0 billion), revenue refunds, B.C.
+grants (student aid), postage, severance and grievance settlements, gratuities, death benefits,
+juror, witness and victim payments, sundry accounts, damage claims, disaster assistance, interest on
+rebates and suitors' deposits, and "MISCELLANEOUS UNDER 25K" (FYE 2008 $946,413,908, FYE 2011
+$12,537,431), which despite its name is inside the listed total, not the printed under-$25,000 total.
+
+**Out of the atlas's dates, kept out** (the name matched, the body had not begun or had ended):
+"B C BUILDINGS CORP" FYE 2007 ($1,109,147; BCBC ended 2006); "KNOWLEDGE NETWORK" FYE 2007 ($50,729;
+the corporation dates from May 2007); "BRITISH COLUMBIA TRANSMISSION CORPORATION" FYE 2011
+($430,671; the atlas ends BCTC in "2010", read as 1 January); "EMERGENCY HEALTH SERVICES COMMISSION"
+FYE 2014 ($289,498; ended "2013"); "PACIFIC CARBON TRUST INC." FYE 2014 and 2015 ($2,440,309 and
+$2,484,364; ended "2013"); "BRITISH COLUMBIA SAFETY AUTHORITY" FYE 2026 ($120,593; the atlas ends the
+BC Safety Authority in 2017 when it became Technical Safety BC, whose legal name it still is).
+
+Reproduce (the files are fetched into the gitignored cache):
+
+    node research/finance/scripts/dump_bodies.mjs research/finance/cache/bodies.json
+    python3 -I research/finance/scripts/build_crf_suppliers.py research/finance/cache/crf-suppliers research/finance/cache/bodies.json research/finance
+    # the same with --check writes nothing and exits 1 if a committed file is out of date
+    npm run build:money && npm run check:money
+
+`scripts/money.test.mjs` checks: one CRF schedule a year, paid by the entity, never a ministry, with
+distinct schedule ids; every edge is its research row and every row an edge, with a body standing in
+the year and no individual's name; coverage equals `totals.csv` and `summary.csv`, with notes where
+it does not reconcile; aggregate lines and kept-out spellings are never edges; the index entries;
+when the raw files are cached, the file's row (CSV line, or the workbook through the research
+script's reader) holds the edge's supplier and amount; and copies of the research with a repeated
+row, a wrong total, a body out of its dates, a wrong `reconciled`, a missing note, unbalanced printed
+lines or no entity each fail.
+
+**Open.**
+- The six out-of-dates rows: the BCTC, EHSC and Pacific Carbon Trust ones fall inside a year the
+  atlas gives only as a year (an end in "2010" or "2013" is read as 1 January); exact end dates in the
+  atlas would let them match. The FYE 2026 "British Columbia Safety Authority" is Technical Safety BC
+  by its legal name; a decision cannot be year-limited in this file's shape.
+- `dump_bodies.mjs` reads `names` given as strings or `{ name }`, not the `[name, from, to, …]`
+  tuples the regional hospital districts use, so their historical names (Powell River) need decisions.
+- What "SBC" on BC Hydro's line marks, and what IRMA ($246 million, FYE 2021 to 2026), "HOSPITALS
+  PROTECTION PROGRAM" and "BC STUDENT LOANS" are, is not stated in the schedule; IRMA and the other
+  two are left unmatched and not classed as aggregates.
+- "Regional Hospital District of Cariboo" (FYE 2009 to 2014): which of the two Cariboo districts.
+- The differing severance lines and the FYE 2025 bank lines: why the catalogue files differ from the
+  published PDF is not explained by either.
+- Not done: no ministry detail exists to collect; the "for the Month Ended April 30" schedules (the
+  next year's first month) are not read.

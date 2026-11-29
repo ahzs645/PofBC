@@ -6,7 +6,10 @@
 // side of it and to the rest of its series.
 //
 // The open book is kept in the address (`?view=publications&publication=wilderness-survival`), so
-// a link opens it. How the index was being browsed is kept with its history entry, so coming back
+// a link opens it. On the shelf a book can also be taken down where it stands (Lectern.jsx): it
+// comes forward, its cover opens and closes, and it goes back, without leaving the shelf. That
+// book is in the address too (`?view=publications&open=<id>`), replaced rather than added to the
+// history, so a link opens the shelf with it down and Back still leaves the shelf. How the index was being browsed is kept with its history entry, so coming back
 // from a book finds the index as it was left. The page follows the site's light or dark theme
 // throughout; the covers keep their own printed colours in both.
 
@@ -24,6 +27,7 @@ import {
 import { LISTED, PUBLICATIONS } from './records.js'
 import { assetUrl, previewOf } from './assets.js'
 import { CssBook, FlatCover } from './CssBook.jsx'
+import { Lectern } from './Lectern.jsx'
 import '../posters/shelfTools.css'
 import './publications.css'
 
@@ -31,6 +35,7 @@ const BookStage = lazy(() => import('./BookStage.jsx'))
 const loadStage = () => import('./BookStage.jsx').catch(() => {})
 
 const PARAM = 'publication'
+const OPEN = 'open'
 const DESCRIPTION = 'Books, handbooks and reports issued by or about the Province, with their covers, spines and backs in 3D'
 const LAYOUTS = [
   { value: 'covers', label: 'Covers' },
@@ -42,17 +47,39 @@ const readPlace = () => {
   const id = new URLSearchParams(globalThis.location?.search ?? '').get(PARAM)
   return PUBLICATIONS[id] ? id : null
 }
-const readBrowse = () => ({ ...BROWSE_DEFAULTS, ...(globalThis.history?.state?.publicationsIndex ?? {}) })
+/** The book taken down on the shelf, if the address names one. */
+const readOpen = () => {
+  const id = new URLSearchParams(globalThis.location?.search ?? '').get(OPEN)
+  return PUBLICATIONS[id] ? id : null
+}
+// A link to a book taken down opens the shelf, whatever layout was last used.
+const readBrowse = () => ({ ...BROWSE_DEFAULTS, ...(globalThis.history?.state?.publicationsIndex ?? {}), ...(readOpen() ? { layout: 'shelf' } : {}) })
 
 const kindLine = (record) => [record.kind, BINDINGS[record.binding]?.label, record.when].filter(Boolean).join(' · ')
 const ratio = (value) => value.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')
 const plural = (n) => `${n} ${n === 1 ? 'publication' : 'publications'}`
 const linkTo = (id) => ({ view: 'publications', [PARAM]: id })
+/** A series member in its series' list: its number where the title doesn't already carry it (a handbook's, not a report's year). */
+const memberLabel = (member) => {
+  const number = member.series?.number
+  const prefix = number && !member.title.includes(String(number)) ? `No. ${number} · ` : ''
+  return `${prefix}${member.title}${member.edition ? ` · ${member.edition}` : ''}`
+}
 
 export const PublicationsView = () => {
   const [id, setId] = useState(readPlace)
   const [browse, setBrowse] = useState(readBrowse)
+  const [openId, setOpenId] = useState(readOpen)
   const parentNavigate = useNavigate()
+
+  // Taking a book down or putting it back changes the address in place: no history entry.
+  const openOnShelf = useCallback((next) => {
+    setOpenId(next)
+    const url = new URL(globalThis.location.href)
+    if (next) url.searchParams.set(OPEN, next)
+    else url.searchParams.delete(OPEN)
+    writeHistory(url, { replace: true })
+  }, [])
 
   // How the index is being browsed lives with this history entry, not in the address.
   const changeBrowse = useCallback((patch) => {
@@ -70,6 +97,8 @@ export const PublicationsView = () => {
     url.searchParams.set('view', 'publications')
     if (next) url.searchParams.set(PARAM, next)
     else url.searchParams.delete(PARAM)
+    url.searchParams.delete(OPEN)
+    setOpenId(null)
     writeHistory(url)
     globalThis.scrollTo?.({ top: 0 })
   }, [])
@@ -92,12 +121,12 @@ export const PublicationsView = () => {
     <NavigationContext.Provider value={navigate}>
       {record
         ? <PublicationPage key={record.id} record={record} />
-        : <PublicationIndex browse={browse} onBrowse={changeBrowse} />}
+        : <PublicationIndex browse={browse} onBrowse={changeBrowse} openId={openId} onOpen={openOnShelf} />}
     </NavigationContext.Provider>
   )
 }
 
-const PublicationIndex = ({ browse, onBrowse }) => {
+const PublicationIndex = ({ browse, onBrowse, openId, onOpen }) => {
   const tools = useRef(null)
   const { layout, query, filters, sort, grouping } = browse
   const facets = useMemo(() => facetOptions(LISTED), [])
@@ -105,6 +134,9 @@ const PublicationIndex = ({ browse, onBrowse }) => {
     .filter((record) => matchesQuery(record, query) && matchesFilters(record, filters))
     .sort(SORTS[sort]?.compare ?? SORTS.date.compare), [query, filters, sort])
   const narrowed = Boolean(query.trim()) || Object.values(filters).some(Boolean)
+  // A book taken down goes back when the shelf stops showing it (another layout, or a search that leaves it out).
+  const shown = layout === 'shelf' && found.some((record) => record.id === openId)
+  useEffect(() => { if (openId && !shown) onOpen(null) }, [openId, shown, onOpen])
   // Changing how the index is laid out redraws everything under the toolbar; the toolbar stays put.
   const change = (patch) => {
     holdScroll(tools.current)
@@ -116,7 +148,7 @@ const PublicationIndex = ({ browse, onBrowse }) => {
     <section className="pubs" aria-label="Publications">
       <div className="pubs__intro">
         <h2>Publications</h2>
-        <p>Books, handbooks and reports issued by or about the Province, kept as the objects they are: each at its own proportions, with its front, spine and back. Open one to turn it over in 3D.</p>
+        <p>Books, handbooks and reports issued by or about the Province, kept as the objects they are: each at its own proportions, with its front, spine and back. Take one down from the shelf to open it, or open its page to turn it over in 3D.</p>
       </div>
       <div className="shelf-tools" role="group" aria-label="Browse the publications" ref={tools}>
         <div className="shelf-tools__toggle" role="group" aria-label="Layout">
@@ -165,7 +197,7 @@ const PublicationIndex = ({ browse, onBrowse }) => {
       </div>
       {!found.length
         ? <div className="pubs__panel"><p className="pubs__none">No publication matches. <button type="button" className="shelf-tools__clear" onClick={clear}>Clear the search and filters</button></p></div>
-        : layout === 'shelf' ? <Shelves records={found} grouping={grouping} /> : <Covers records={found} />}
+        : layout === 'shelf' ? <Shelves records={found} grouping={grouping} openId={openId} onOpen={onOpen} /> : <Covers records={found} />}
     </section>
   )
 }
@@ -187,29 +219,70 @@ const Covers = ({ records }) => (
   </div>
 )
 
-const Shelves = ({ records, grouping }) => {
+const Shelves = ({ records, grouping, openId, onOpen }) => {
   const groups = groupRecords(records, grouping)
+  // When a book goes back, the reader's place returns to its spine.
+  const putBack = useRef(null)
+  const take = (id) => {
+    if (!id) putBack.current = openId
+    onOpen(id)
+  }
+  useEffect(() => {
+    if (openId || !putBack.current) return
+    globalThis.document?.querySelector(`[data-book="${putBack.current}"]`)?.focus({ preventScroll: true })
+    putBack.current = null
+  }, [openId])
   return (
     <div className="pubs__panel">
-      {groups.map((group) => (
-        <section key={group.id} className="pubs__shelf" aria-label={group.title}>
-          {grouping !== 'none' && (
-            <header className="pubs__shelf-head">
-              <h3>{group.title}</h3>
-              <span>{plural(group.records.length)}</span>
-            </header>
-          )}
-          <div className="pubs__row">
-            {group.records.map((record) => (
-              <SiteLink key={record.id} to={linkTo(record.id)} className="pubs__book" aria-label={`${record.title}, ${kindLine(record)}`} onPointerEnter={loadStage} onFocus={loadStage}>
-                <CssBook record={record} surfaces={surfacesOf(record)} size="shelf" />
-                <span className="pubs__book-label" aria-hidden="true">{record.title}</span>
-              </SiteLink>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p className="pubs__shelf-note">Each book stands at its own proportions, and a measured one at its true height. Point at a spine to draw it out; select it to open it.</p>
+      {groups.map((group) => {
+        const at = group.records.findIndex((record) => record.id === openId)
+        const down = at >= 0 ? group.records[at] : null
+        return (
+          <section key={group.id} className="pubs__shelf" data-open={down ? true : undefined} aria-label={group.title}>
+            {grouping !== 'none' && (
+              <header className="pubs__shelf-head">
+                <h3>{group.title}</h3>
+                <span>{plural(group.records.length)}</span>
+              </header>
+            )}
+            <div className="pubs__row">
+              {group.records.map((record) => (
+                <SiteLink
+                  key={record.id}
+                  to={linkTo(record.id)}
+                  className="pubs__book"
+                  data-book={record.id}
+                  data-out={record.id === openId || undefined}
+                  aria-label={`${record.title}, ${kindLine(record)}`}
+                  aria-expanded={record.id === openId}
+                  onPointerEnter={loadStage}
+                  onFocus={loadStage}
+                  // A plain click takes the book down here; a click with a modifier still opens its page.
+                  onClick={(event) => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                    event.preventDefault()
+                    take(record.id === openId ? null : record.id)
+                  }}
+                >
+                  <CssBook record={record} surfaces={surfacesOf(record)} size="shelf" />
+                  <span className="pubs__book-label" aria-hidden="true">{record.title}</span>
+                </SiteLink>
+              ))}
+            </div>
+            {down && (
+              <Lectern
+                record={down}
+                surfaces={surfacesOf(down)}
+                previous={group.records[at - 1] ?? null}
+                next={group.records[at + 1] ?? null}
+                kindLine={kindLine(down)}
+                onOpen={take}
+              />
+            )}
+          </section>
+        )
+      })}
+      <p className="pubs__shelf-note">Each book stands at its own proportions, and a measured one at its true height. Select a spine to take the book down: open its cover, turn it over, or step along the shelf, then put it back. Its record and 3D view are a link away.</p>
     </div>
   )
 }
@@ -313,8 +386,8 @@ const PublicationPage = ({ record }) => {
                 {series.map((member) => (
                   <li key={member.id}>
                     {member === record
-                      ? <span aria-current="page">{member.title}{member.edition ? ` · ${member.edition}` : ''}</span>
-                      : <SiteLink to={linkTo(member.id)}>{member.title}{member.edition ? ` · ${member.edition}` : ''}</SiteLink>}
+                      ? <span aria-current="page">{memberLabel(member)}</span>
+                      : <SiteLink to={linkTo(member.id)}>{memberLabel(member)}</SiteLink>}
                     {member.when && <span className="pub__small">{member.when}</span>}
                   </li>
                 ))}

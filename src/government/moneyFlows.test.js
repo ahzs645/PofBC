@@ -1,0 +1,400 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { MONEY_CHECKED, MONEY_NODES } from './moneyIndex.js'
+import {
+  FISCAL_YEARS, LATEST_FISCAL_YEAR, TOP, alignYears, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
+  edgesCsvRows, EDGES_CSV_HEADER, findEdge, fiscalLabel, flowGroups, formatCompact, formatDollars, identityInYear,
+  lineageMatches, moneyParams, overviewPayers, perHundred, readMoneyPlace, searchMoneyNodes, sortRows, visibleRows,
+  yearsOfRuns, yearsWithData, KIND_LABELS, figureKind, groupTitle, coverageReading, figureLine, periodRange, readTrail,
+  scopeShort, startingPoints, stepYear, trailAfter, measureFor
+} from './moneyFlows.js'
+import { readGovernmentPlace } from './governmentPlace.js'
+import { GOVERNMENT_MODE_PLACE_KEYS } from '../site/browserHistory.js'
+
+const year = (label) => JSON.parse(readFileSync(new URL(`../../public/money/${label}.json`, import.meta.url)))
+const y2425 = year('2024-25')
+const y2021 = year('2020-21')
+const sum = (values) => values.reduce((total, value) => total + value, 0)
+
+test('the address restores every part of the view, and unknown values fall back safely', () => {
+  const place = readMoneyPlace('?view=government&mode=money&fy=2024-25&node=northern-health&measure=suppliers&dir=out&vs=2020-21&per100=1&all=1&edge=suppliers:northern-health:2024-25~112&data=2001-01-01')
+  assert.deepEqual(
+    { ...place },
+    { fy: '2024-25', node: 'northern-health', measure: 'suppliers', dir: 'out', vs: '2020-21', per100: true, all: true, edge: 'suppliers:northern-health:2024-25~112', show: 'flow', data: '2001-01-01', stale: true, unknownNode: null }
+  )
+  const fallback = readMoneyPlace('?mode=money&fy=1850-51&node=not-a-body&measure=sideways&dir=up&vs=2024-25&fy=2024-25')
+  assert.equal(fallback.fy, LATEST_FISCAL_YEAR)
+  assert.equal(fallback.node, null)
+  assert.equal(fallback.unknownNode, 'not-a-body')
+  assert.equal(fallback.measure, 'overview')
+  assert.equal(readMoneyPlace(`?data=${MONEY_CHECKED}`).stale, false)
+  // A comparison with the year itself is no comparison.
+  assert.equal(readMoneyPlace('?fy=2024-25&vs=2024-25').vs, null)
+  // Without a measure, an organization opens on its transfers, from the side it has that year.
+  assert.equal(readMoneyPlace('?fy=2024-25&node=ministry-of-health-2011').measure, 'transfers')
+  assert.equal(readMoneyPlace('?fy=2024-25&node=ministry-of-health-2011').dir, 'out')
+  assert.equal(readMoneyPlace('?fy=2024-25&node=northern-health').dir, 'in')
+  assert.equal(readMoneyPlace('?fy=2024-25&node=northern-health&measure=suppliers').dir, 'out')
+  // A body only listed by others opens on what it was paid.
+  const nodes = { listed: { n: 'Listed', t: 'body', sr: [['2024-25', '2024-25']] } }
+  assert.equal(readMoneyPlace('?fy=2024-25&node=listed&measure=suppliers', { nodes }).dir, 'in')
+})
+
+test('the parameters written are the ones read back', () => {
+  const state = { fy: '2020-21', node: 'bc-hydro', measure: 'transfers', dir: 'in', vs: '2024-25', per100: true, all: false, edge: 'transfers:2020-21~5', show: 'table' }
+  const params = moneyParams(state, { withData: true })
+  assert.equal(params.data, MONEY_CHECKED)
+  const back = readMoneyPlace(new URLSearchParams(Object.entries(params).filter(([, value]) => value !== null).map(([key, value]) => [key, String(value)])).toString())
+  for (const key of Object.keys(state)) assert.deepEqual(back[key], state[key], key)
+})
+
+test('the government view keeps the money mode, even for a related body', () => {
+  assert.equal(readGovernmentPlace('?view=government&mode=money&node=northern-health').mode, 'money')
+  const related = Object.entries(MONEY_NODES).find(([, node]) => node.t === 'related')[0]
+  const place = readGovernmentPlace(`?view=government&mode=money&node=${related}`)
+  assert.equal(place.mode, 'money')
+  assert.equal(place.node, related)
+  assert.equal(readGovernmentPlace(`?view=government&node=${related}`).mode, 'related')
+})
+
+test('years are read from runs, and the picker sees gaps as gaps', () => {
+  assert.deepEqual([...yearsOfRuns([['2006-07', '2008-09'], ['2010-11', '2010-11']])], ['2006-07', '2007-08', '2008-09', '2010-11'])
+  assert.equal(fiscalLabel(1999), '1999-00')
+  const nodes = { x: { n: 'X', t: 'body', sp: [['2024-25', '2024-25']], tr: [['2019-20', '2020-21']] } }
+  const suppliers = yearsWithData('x', 'suppliers', { nodes })
+  assert.deepEqual(suppliers.get('2024-25'), ['paid'])
+  assert.equal(suppliers.has('2020-21'), false)
+  assert.deepEqual([...yearsWithData('x', 'transfers', { nodes }).keys()], ['2019-20', '2020-21'])
+  assert.ok(yearsWithData('northern-health', 'suppliers').get('2024-25').includes('paid'))
+  assert.equal(yearsWithData('northern-health', 'transfers').size, FISCAL_YEARS.length)
+  const accounts = yearsWithData('northern-health', 'accounts', { finance: { b: ['2021-22', '2024-25'], ty: null } })
+  assert.deepEqual([...accounts.keys()], ['2021-22', '2024-25'])
+})
+
+test('a recipient’s transfers are one group, every paying ministry a row, the total their sum', () => {
+  const groups = flowGroups(y2425, 'northern-health', 'transfers', 'in')
+  assert.equal(groups.length, 1)
+  const [group] = groups
+  assert.equal(group.period.label, '2024-25')
+  const edges = y2425.edges.filter((edge) => edge.schedule === 'transfers:2024-25' && edge.to === 'northern-health')
+  assert.equal(group.total, sum(edges.map((edge) => edge.amount)))
+  assert.equal(group.rows[0].id, 'ministry-of-health-2011')
+  assert.equal(group.rows[0].amount, 1634729019)
+  assert.ok(group.rows.every((row, at) => !at || group.rows[at - 1].amount >= row.amount))
+  assert.ok(group.rows.every((row) => row.printed.length >= 1 && row.edges.length >= 1))
+})
+
+test('a ministry’s payments: the shown rows and the "other" band add to exactly the matched rows', () => {
+  const [group] = flowGroups(y2425, 'ministry-of-education-and-child-care-2022', 'transfers', 'out')
+  assert.ok(group.rows.length > TOP + 1)
+  const { shown, other, notDrawn } = visibleRows(group.rows)
+  assert.equal(shown.length, TOP)
+  assert.equal(other.count, group.rows.filter((row) => row.amount > 0).length - TOP)
+  assert.equal(Math.round(sum(shown.map((row) => row.amount)) + other.amount + sum(notDrawn.map((row) => row.amount))), Math.round(group.total))
+  const all = visibleRows(group.rows, { all: true })
+  assert.equal(all.other, null)
+  // One row past the top is drawn, not folded into an "other" of one.
+  assert.equal(visibleRows(group.rows.slice(0, TOP + 1)).other, null)
+})
+
+test('a ministry’s coverage separates matched, published-not-matched and the threshold', () => {
+  const groups = flowGroups(y2425, 'ministry-of-health-2011', 'transfers', 'out')
+  const states = coverageStates({ data: y2425, id: 'ministry-of-health-2011', measure: 'transfers', direction: 'out', groups })
+  const by = Object.fromEntries(states.map((state) => [state.state, state]))
+  const payer = y2425.schedules[0].payers.find((each) => each.id === 'ministry-of-health-2011')
+  assert.equal(by.matched.amount, payer.matchedTotal)
+  assert.equal(by.matched.amount, groups[0].total)
+  assert.equal(by.published.amount, payer.total)
+  assert.equal(by.unmatched.amount, payer.total - payer.matchedTotal)
+  assert.equal(by.threshold.amount, null)
+})
+
+test('supplier payments: a collected schedule, its printed totals, and the not-collected state', () => {
+  const out = flowGroups(y2425, 'northern-health', 'suppliers', 'out')
+  assert.equal(out.length, 1)
+  const schedule = y2425.schedules.find((each) => each.payer === 'northern-health')
+  assert.equal(out[0].total, schedule.coverage.matchedTotal)
+  const states = coverageStates({ data: y2425, id: 'northern-health', measure: 'suppliers', direction: 'out', groups: out })
+  const by = Object.fromEntries(states.map((state) => [state.state, state]))
+  assert.equal(by.threshold.amount, schedule.coverage.underThresholdTotal)
+  assert.equal(by.unmatched.amount, schedule.coverage.total - schedule.coverage.matchedTotal)
+  // An organization with no schedule of its own is "not collected", never an empty flow.
+  const without = Object.entries(MONEY_NODES).find(([id, node]) => node.t === 'body' && !node.sp && !y2425.schedules.some((each) => each.payer === id))[0]
+  const none = coverageStates({ data: y2425, id: without, measure: 'suppliers', direction: 'out', groups: flowGroups(y2425, without, 'suppliers', 'out') })
+  assert.equal(none[0].state, 'not-collected')
+  assert.match(none[0].text, /not collected/)
+  // BC Hydro is listed by Northern Health: the reverse direction finds it.
+  const hydro = flowGroups(y2425, 'bc-hydro', 'suppliers', 'in')
+  const fromNorthern = hydro.flatMap((group) => group.rows).find((row) => row.id === 'northern-health')
+  assert.equal(fromNorthern.amount, 6290382)
+  const hydroStates = coverageStates({ data: y2425, id: 'bc-hydro', measure: 'suppliers', direction: 'in', groups: hydro })
+  assert.ok(hydroStates.some((state) => state.state === 'not-collected'))
+})
+
+test('schedules with different periods stay separate groups, never one sum', () => {
+  const data = structuredClone(y2425)
+  const base = data.schedules.find((each) => each.kind === 'supplier-payment')
+  data.schedules.push({ ...base, id: 'suppliers:city-x:2024', payer: 'city-x', payerName: 'CITY X', period: { label: 'test-2024', start: '2024-01-02', end: '2024-12-30' } })
+  data.edges.push({ schedule: 'suppliers:city-x:2024', from: 'city-x', fromName: 'CITY X', fromJoin: 'schedule', to: 'bc-hydro', toName: 'BC HYDRO', toJoin: 'name', amount: 1000, row: 3, page: 2 })
+  const groups = flowGroups(data, 'bc-hydro', 'suppliers', 'in')
+  const calendar = groups.filter((group) => group.period.label === 'test-2024')
+  assert.equal(calendar.length, 1)
+  assert.equal(calendar[0].total, 1000)
+  assert.ok(groups.some((group) => group.period.label === '2024-25' && group.rows.some((row) => row.id === 'northern-health')))
+  assert.ok(groups.every((group) => group.schedules.every((schedule) => schedule.period.start === group.period.start && schedule.period.end === group.period.end)))
+  // What a payer paid is one group per schedule, even two schedules over the same dates.
+  const twice = structuredClone(y2425)
+  twice.schedules.push({ ...base, id: 'suppliers:northern-health:test-grants', period: { ...base.period, label: 'grants' } })
+  twice.edges.push({ schedule: 'suppliers:northern-health:test-grants', from: 'northern-health', fromName: 'N', fromJoin: 'schedule', to: 'bc-hydro', toName: 'BC HYDRO', toJoin: 'name', amount: 5, row: 1, page: 1 })
+  assert.equal(flowGroups(twice, 'northern-health', 'suppliers', 'out').length, flowGroups(y2425, 'northern-health', 'suppliers', 'out').length + 1)
+})
+
+test('the lineage finds a renamed ministry, and a split is never paired', () => {
+  const payers2021 = new Set(y2021.schedules[0].payers.map((payer) => payer.id).filter(Boolean))
+  assert.deepEqual(lineageMatches('ministry-of-education-and-child-care-2022', payers2021), ['ministry-of-education-1998'])
+  assert.deepEqual(lineageMatches('ministry-of-infrastructure-2024', payers2021), ['ministry-of-transportation-and-infrastructure-2008'])
+  const focus = identityInYear('ministry-of-education-and-child-care-2022', y2021, 'transfers', 'out')
+  assert.deepEqual(focus, { ids: ['ministry-of-education-1998'], same: false })
+  assert.deepEqual(identityInYear('northern-health', y2021, 'transfers', 'in'), { ids: ['northern-health'], same: true })
+
+  const a = flowGroups(y2425, 'northern-health', 'transfers', 'in')[0].rows
+  const b = flowGroups(y2021, 'northern-health', 'transfers', 'in')[0].rows
+  const rows = alignYears(a, b, { aYear: '2024-25', bYear: '2020-21' })
+  const health = rows.find((row) => row.a?.id === 'ministry-of-health-2011')
+  assert.ok(health.b && !health.identity)
+  // Transportation and Infrastructure split in 2024: its 2020-21 row is not paired with either successor.
+  const split = rows.find((row) => row.b?.id === 'ministry-of-transportation-and-infrastructure-2008')
+  if (split) {
+    assert.equal(split.a, null)
+    assert.ok(split.reorganized?.length >= 1)
+  }
+  // Every row of both years is present exactly once.
+  assert.equal(rows.filter((row) => row.a).length, a.length)
+  assert.equal(rows.filter((row) => row.b).length, b.length)
+})
+
+test('a rename pairs, and is labelled with the other identity', () => {
+  const a = [{ id: 'ministry-of-education-and-child-care-2022', name: 'Ministry of Education and Child Care', amount: 10 }, { id: 'x', name: 'X', amount: 5 }]
+  const b = [{ id: 'ministry-of-education-1998', name: 'Ministry of Education', printed: ['Education'], amount: 8 }, { id: 'y', name: 'Y', amount: 3 }]
+  const rows = alignYears(a, b, { aYear: '2024-25', bYear: '2020-21' })
+  const education = rows.find((row) => row.a?.id === 'ministry-of-education-and-child-care-2022')
+  assert.equal(education.b.id, 'ministry-of-education-1998')
+  assert.deepEqual(education.identity, { id: 'ministry-of-education-1998', name: 'Ministry of Education', printed: ['Education'] })
+  assert.equal(education.status, 'grew')
+  assert.equal(education.change, 2)
+  assert.equal(rows.find((row) => row.a?.id === 'x').status, 'appeared')
+  assert.equal(rows.find((row) => row.b?.id === 'y').status, 'disappeared')
+  // Comparing with a later year reads time the right way round.
+  assert.equal(alignYears(a, b, { aYear: '2020-21', bYear: '2024-25' }).find((row) => row.a?.id === 'x').status, 'disappeared')
+})
+
+test('per $100 restates a share of the named total, and figures read as printed', () => {
+  assert.equal(perHundred(25, 200), 12.5)
+  assert.equal(perHundred(1, 0), null)
+  assert.equal(formatDollars(1634729019), '$1,634,729,019')
+  assert.equal(formatDollars(-540), '−$540')
+  assert.equal(formatDollars(12.5), '$12.50')
+  assert.equal(formatCompact(1634729019), '$1.63 billion')
+  assert.equal(formatCompact(11637654), '$11.6 million')
+  assert.equal(formatCompact(80000), '$80,000')
+})
+
+test('the overview lists the year’s paying ministries, and unjoined payers stay unjoined', () => {
+  const payers = overviewPayers(y2425)
+  assert.equal(payers[0].id, 'ministry-of-health-2011')
+  assert.ok(payers.some((payer) => payer.id === null && payer.name === 'Officers of the Legislature'))
+  assert.equal(sum(payers.map((payer) => payer.total)), y2425.schedules[0].coverage.total)
+})
+
+test('search finds organizations by any of their words', () => {
+  assert.equal(searchMoneyNodes('northern health')[0].id, 'northern-health')
+  assert.ok(searchMoneyNodes('hydro').some((result) => result.id === 'bc-hydro'))
+  assert.equal(searchMoneyNodes('health').find((result) => result.id.startsWith('ministry-of-health'))?.id, 'ministry-of-health-2011')
+  assert.deepEqual(searchMoneyNodes('   '), [])
+})
+
+test('places, accounts, sorting, the CSV and the selected edge', () => {
+  assert.deepEqual(atlasPlace('bc-hydro', 'body', '2024-25', { presentYear: 2026 }), { view: 'government', node: 'bc-hydro', year: 2025 })
+  assert.equal(atlasPlace('x', 'entity', '2024-25'), null)
+  assert.deepEqual(atlasPlace('x', 'related', '2024-25', { relatedPlace: (id) => ({ view: 'government', mode: 'related', node: id }) }), { view: 'government', mode: 'related', node: 'x' })
+  assert.equal(accountsFor(null, '2024-25').state, 'none')
+  assert.equal(accountsFor({ breakdowns: [{ year: '2024-25' }] }, '2024-25').state, 'lines')
+  assert.equal(accountsFor({ table: [{ year: '2024-25' }], statements: [] }, '2024-25').state, 'summary')
+  assert.equal(accountsFor({ statements: [{ year: '2024-25' }] }, '2024-25').state, 'statement')
+  const [group] = flowGroups(y2425, 'northern-health', 'transfers', 'in')
+  assert.equal(sortRows(group.rows, 'amount', true)[0].amount, Math.min(...group.rows.map((row) => row.amount)))
+  assert.equal(sortRows(group.rows, 'name', true)[0].name, [...group.rows].map((row) => row.name).sort((x, y) => x.localeCompare(y))[0])
+  const csv = edgesCsvRows([group], { focusId: 'northern-health', data: y2425 })
+  assert.equal(csv.length, sum(group.rows.map((row) => row.edges.length)))
+  assert.equal(csv[0].length, EDGES_CSV_HEADER.length)
+  const key = edgeKey(group.rows[0].edges[0])
+  assert.equal(findEdge(key, y2021, y2425).edge, group.rows[0].edges[0])
+  assert.equal(findEdge('transfers:2024-25~0', y2425), null)
+})
+
+test('defaults: a ministry pays, a body receives', () => {
+  assert.equal(defaultDirection('ministry-of-health-2011', 'transfers', '2024-25'), 'out')
+  assert.equal(defaultDirection('bc-hydro', 'transfers', '2024-25'), 'in')
+  assert.equal(defaultDirection('x', 'suppliers', '2024-25', { x: { n: 'X', t: 'body', sr: [['2023-24', '2023-24']] } }), 'in')
+  assert.equal(defaultDirection('x', 'suppliers', '2024-25', { x: { n: 'X', t: 'body', sp: [['2023-24', '2023-24']] } }), 'out')
+  assert.equal(defaultDirection('bc-hydro', 'accounts', '2024-25'), 'in')
+})
+
+// ── Review fixes (29 November): grants, coverage per schedule, cents, compare, address ─────────────
+
+test('a grants schedule is its own group, labelled as grants, with its own total and coverage', () => {
+  const out = flowGroups(y2425, 'university-of-northern-bc', 'suppliers', 'out')
+  assert.deepEqual(out.map((group) => [group.kind, group.period.label]), [['supplier-payment', '2024-25'], ['grant', '2024-25']])
+  const [suppliers, grants] = out
+  const schedule = (id) => y2425.schedules.find((each) => each.id === id)
+  assert.equal(grants.total, schedule('grants:university-of-northern-bc:2024-25').coverage.matchedTotal)
+  assert.equal(suppliers.total, schedule('suppliers:university-of-northern-bc:2024-25').coverage.matchedTotal)
+  assert.match(groupTitle(grants), /^Grants and contributions paid · 2024-25 \(1 April 2024 to 31 March 2025\)$/)
+  assert.equal(figureKind(grants.schedules[0]), 'Grant or contribution paid: cash during the period')
+  assert.equal(KIND_LABELS[suppliers.kind], 'Supplier payments')
+  // The coverage is two blocks, one per schedule, each adding to its own schedule's figures.
+  const states = coverageStates({ data: y2425, id: 'university-of-northern-bc', measure: 'suppliers', direction: 'out', groups: out })
+  const scopes = [...new Set(states.map((state) => state.scope?.key))]
+  assert.deepEqual(scopes, ['suppliers:university-of-northern-bc:2024-25', 'grants:university-of-northern-bc:2024-25'])
+  const grantStates = states.filter((state) => state.scope.kind === 'grant')
+  assert.match(grantStates.find((state) => state.state === 'matched').text, /^Grants and contributions/)
+  assert.match(grantStates.find((state) => state.state === 'threshold').text, /prints no total/)
+  // Received: the City's grant to UNBC is its own calendar-2024 grants group, never a supplier payment.
+  const received = flowGroups(y2425, 'university-of-northern-bc', 'suppliers', 'in')
+  const grant = received.find((group) => group.kind === 'grant')
+  assert.deepEqual([grant.period.label, grant.total, grant.rows[0].id], ['2024', 310000, 'city-of-prince-george'])
+  assert.ok(received.filter((group) => group.kind === 'supplier-payment').every((group) => group.rows.every((row) => !row.edges.some((edge) => edge.schedule.startsWith('grants:')))))
+  // The year picker and the default side see grants too.
+  assert.ok(yearsWithData('tourism-prince-george', 'suppliers').get('2024-25').includes('received'))
+  assert.equal(defaultDirection('x', 'suppliers', '2024-25', { x: { n: 'X', t: 'body', gp: [['2024-25', '2024-25']] } }), 'out')
+})
+
+test('comparing years never drops a row: a supplier and a grant recipient with one id are two rows', () => {
+  const rows = flowGroups(y2425, 'city-of-prince-george', 'suppliers', 'out').flatMap((group) => group.rows)
+  assert.ok(rows.filter((row) => row.id === 'tourism-prince-george').length === 2)
+  const aligned = alignYears(rows, [], { aYear: '2024-25', bYear: '2023-24' })
+  assert.equal(aligned.filter((row) => row.a).length, rows.length)
+  assert.equal(new Set(aligned.map((row) => row.key)).size, aligned.length)
+  // Two rows of one kind for one counterpart (two periods) are both kept.
+  const twice = [{ id: 'x', name: 'X', kind: 'supplier-payment', amount: 5 }, { id: 'x', name: 'X', kind: 'supplier-payment', amount: 3 }]
+  assert.equal(alignYears(twice, [twice[0]], { aYear: '2024-25', bYear: '2023-24' }).length, 2)
+})
+
+test('the identity in the other year is looked for in the perspective’s own schedules only', () => {
+  // BC Hydro is paid in 2020-21's transfers, but no supplier or grants schedule of 2020-21 names it.
+  assert.equal(identityInYear('bc-hydro', y2021, 'transfers', 'in').same, true)
+  const suppliers2021 = y2021.schedules.filter((each) => each.kind !== 'transfer')
+  const named = suppliers2021.some((each) => each.payer === 'bc-hydro') || y2021.edges.some((edge) => edge.to === 'bc-hydro' && !edge.schedule.startsWith('transfers:'))
+  assert.equal(identityInYear('bc-hydro', y2021, 'suppliers', 'in').same, named)
+})
+
+test('the Province’s Other Supplier Payments: aggregate lines apart, the summary in thousands, never a dash', () => {
+  const schedule = y2425.schedules.find((each) => each.id === 'crf-suppliers:2024-25')
+  const groups = flowGroups(y2425, 'consolidated-revenue-fund', 'suppliers', 'out')
+  const states = coverageStates({ data: y2425, id: 'consolidated-revenue-fund', measure: 'suppliers', direction: 'out', groups })
+  const by = Object.fromEntries(states.map((state) => [state.state, state]))
+  const { coverage } = schedule
+  assert.equal(by.aggregate.amount, coverage.aggregateTotal)
+  assert.equal(by.unmatched.amount, coverage.total - coverage.matchedTotal - coverage.aggregateTotal)
+  assert.equal(by.matched.amount + by.unmatched.amount + by.aggregate.amount, coverage.total)
+  assert.equal(by.threshold.thousands, coverage.printed.underThreshold)
+  assert.equal(by.published.thousands, coverage.printed.total)
+  assert.doesNotMatch(by.threshold.text, /prints no total/)
+  assert.doesNotMatch(by.note.text, /—/)
+  assert.match(by.note.text, /thousand/)
+})
+
+test('a schedule printed in cents is shown in cents throughout, and sums are rounded to the cent', () => {
+  assert.equal(formatDollars(101950, true), '$101,950.00')
+  assert.equal(formatDollars(101950), '$101,950')
+  assert.equal(formatDollars(0.1 + 0.2), '$0.30')
+  assert.equal(formatDollars(-0.001), '$0')
+  const [suppliers] = flowGroups(y2425, 'city-of-prince-george', 'suppliers', 'out')
+  assert.equal(suppliers.cents, true)
+  assert.ok(suppliers.rows.every((row) => Math.abs(row.amount * 100 - Math.round(row.amount * 100)) < 1e-6))
+  assert.equal(suppliers.total, 51026441.89)
+  assert.equal(flowGroups(y2425, 'northern-health', 'suppliers', 'out')[0].cents, false)
+  const grants = flowGroups(y2425, 'city-of-prince-george', 'suppliers', 'out').find((group) => group.kind === 'grant')
+  const csv = edgesCsvRows([grants], { focusId: 'city-of-prince-george', data: y2425 })
+  assert.deepEqual(csv.map((row) => row[EDGES_CSV_HEADER.indexOf('Amount (dollars)')]).sort(), ['310000.00', '327000.00', '50000.00'])
+  assert.ok(csv.every((row) => row[EDGES_CSV_HEADER.indexOf('Figure')] === 'Grant or contribution paid: cash during the period'))
+})
+
+test('every parameter the mode writes is one the site clears when leaving the view', () => {
+  const params = moneyParams({ fy: '2024-25', node: 'bc-hydro', measure: 'suppliers', dir: 'in', vs: '2023-24', per100: true, all: true, edge: 'x~1', show: 'table' }, { withData: true })
+  assert.equal(params.show, 'table')
+  for (const key of Object.keys(params)) if (!['view', 'mode', 'node'].includes(key)) assert.ok(GOVERNMENT_MODE_PLACE_KEYS.includes(key), key)
+  // App.jsx clears them in writeView.
+  assert.match(readFileSync(new URL('../site/App.jsx', import.meta.url), 'utf8'), /\.\.\.GOVERNMENT_MODE_PLACE_KEYS/)
+})
+
+test('the flow or the table is part of the address; the flow is the default and is left out', () => {
+  assert.equal(readMoneyPlace('?fy=2024-25&node=northern-health&show=table').show, 'table')
+  assert.equal(readMoneyPlace('?fy=2024-25&node=northern-health&show=sideways').show, 'flow')
+  assert.equal(moneyParams({ fy: '2024-25', node: 'northern-health', measure: 'suppliers', dir: 'out', show: 'flow' }).show, undefined)
+})
+
+test('the year stepper moves one fiscal year and stops at either end', () => {
+  assert.equal(stepYear('2024-25', -1), '2023-24')
+  assert.equal(stepYear('2024-25', 1), '2025-26')
+  assert.equal(stepYear(FISCAL_YEARS[0], -1), null)
+  assert.equal(stepYear(LATEST_FISCAL_YEAR, 1), null)
+  assert.equal(stepYear('1850-51', 1), null)
+})
+
+test('a total says what kind of figure it is, its real dates and its scope, in a few words', () => {
+  const [suppliers, grants] = flowGroups(y2425, 'city-of-prince-george', 'suppliers', 'out')
+  assert.equal(periodRange(suppliers.period), '1 Jan 2024 – 31 Dec 2024')
+  assert.equal(figureLine(suppliers), 'Cash paid · 1 Jan 2024 – 31 Dec 2024')
+  assert.equal(figureLine(grants), 'Grants paid, cash · 1 Jan 2024 – 31 Dec 2024')
+  assert.match(scopeShort(grants), /^to \d+ recipients? the site holds · its own grants schedule$/)
+  assert.match(scopeShort(suppliers), /^to \d+ suppliers? the site holds · its own supplier schedule$/)
+  const [into] = flowGroups(y2425, 'bc-hydro', 'suppliers', 'in')
+  assert.match(scopeShort(into), /^reported in \d+ (supplier|grants) schedules?$/)
+  const [health] = flowGroups(y2425, 'ministry-of-health-2011', 'transfers', 'out')
+  assert.match(scopeShort(health), /organizations the site holds · Government Transfers schedule$/)
+})
+
+test('coverage reads in one line: the share published to site bodies, or why nothing is drawn', () => {
+  const groups = flowGroups(y2425, 'northern-health', 'suppliers', 'out')
+  const states = coverageStates({ data: y2425, id: 'northern-health', measure: 'suppliers', direction: 'out', groups })
+  const own = states.filter((state) => state.scope?.kind === 'supplier-payment')
+  assert.match(coverageReading(own), /^\$\d[\d.]* million of \$\d[\d.]* (billion|million) published is to organizations the site holds \(\d+%\)\. The rest is not drawn\.$/)
+  const unschedule = Object.entries(MONEY_NODES).find(([, node]) => node.t === 'body' && !node.sp && !node.gp && node.sr)[0]
+  const missing = coverageStates({ data: y2425, id: unschedule, measure: 'suppliers', direction: 'out', groups: [] })
+  assert.match(coverageReading(missing), /does not mean it paid nobody/)
+  const into = coverageStates({ data: y2425, id: 'northern-health', measure: 'transfers', direction: 'in', groups: flowGroups(y2425, 'northern-health', 'transfers', 'in') })
+  assert.match(coverageReading(into), /^Only rows printed under a name matched/)
+  assert.equal(coverageReading([]), '')
+})
+
+test('the landing page’s starting points are real: the largest joined paying ministries and every collected schedule’s payer', () => {
+  const { ministries, schedules } = startingPoints(y2425, { top: 4 })
+  assert.equal(ministries.length, 4)
+  assert.ok(ministries.every((payer) => payer.id))
+  for (let at = 1; at < ministries.length; at++) assert.ok(ministries[at - 1].total >= ministries[at].total)
+  const payers = new Set(y2425.schedules.filter((schedule) => (schedule.kind === 'supplier-payment' || schedule.kind === 'grant') && schedule.payer).map((schedule) => schedule.payer))
+  assert.deepEqual(new Set(schedules.map((entry) => entry.id)), payers)
+  // A payer with a supplier and a grants schedule is one starting point, its schedules kept apart.
+  const pg = schedules.find((entry) => entry.id === 'city-of-prince-george')
+  assert.equal(pg.schedules.length, 2)
+  assert.deepEqual(startingPoints(null), { ministries: [], schedules: [] })
+})
+
+test('the trail lives in the history entry and grows one hop at a time', () => {
+  assert.deepEqual(readTrail(null), [])
+  assert.deepEqual(readTrail({ moneyTrail: 'nope' }), [])
+  const one = trailAfter([], { node: 'northern-health', measure: 'suppliers', fy: '2024-25' }, 'Northern Health Authority')
+  const two = trailAfter(one, { node: null, measure: 'overview', fy: '2024-25' }, 'Province overview')
+  assert.equal(two.length, 2)
+  assert.deepEqual(readTrail({ moneyTrail: [...two, null, { node: 'x' }] }), two)
+})
+
+test('going to an organization keeps the perspective, and leaves the overview for one it has data in', () => {
+  assert.equal(measureFor('northern-health', 'accounts', '2024-25'), 'accounts')
+  assert.equal(measureFor('northern-health', 'overview', '2024-25'), 'transfers')
+  const nodes = { only: { n: 'Only suppliers', t: 'entity', sp: [['2024-25', '2024-25']] } }
+  assert.equal(measureFor('only', 'overview', '2024-25', nodes), 'suppliers')
+  assert.equal(measureFor('only', 'overview', '2020-21', nodes), 'transfers')
+})

@@ -1,0 +1,73 @@
+{
+  "rule-r": {
+    "strict_iou": 0.9034,
+    "source_ink_pixels": 9663,
+    "vector_ink_pixels": 9390
+  },
+  "rule-u": {
+    "strict_iou": 0.8341,
+    "source_ink_pixels": 9493,
+    "vector_ink_pixels": 9211
+  },
+  "rule-l": {
+    "strict_iou": 0.9106,
+    "source_ink_pixels": 5428,
+    "vector_ink_pixels": 5407
+  },
+  "rule-e": {
+    "strict_iou": 0.8903,
+    "source_ink_pixels": 7110,
+    "vector_ink_pixels": 6888
+  },
+  "of-o": {
+    "strict_iou": 0.9028,
+    "source_ink_pixels": 2022,
+    "vector_ink_pixels": 2050
+  },
+  "of-f": {
+    "strict_iou": 0.8227,
+    "source_ink_pixels": 1552,
+    "vector_ink_pixels": 1521
+  },
+  "the-t": {
+    "strict_iou": 0.8703,
+    "source_ink_pixels": 1392,
+    "vector_ink_pixels": 1290
+  },
+  "the-h": {
+    "strict_iou": 0.877,
+    "source_ink_pixels": 2179,
+    "vector_ink_pixels": 2063
+  },
+  "the-e": {
+    "strict_iou": 0.8566,
+    "source_ink_pixels": 1936,
+    "vector_ink_pixels": 1961
+  },
+  "road-r": {
+    "strict_iou": 0.8893,
+    "source_ink_pixels": 9527,
+    "vector_ink_pixels": 9459
+  },
+  "road-o": {
+    "strict_iou": 0.9527,
+    "source_ink_pixels": 8639,
+    "vector_ink_pixels": 8666
+  },
+  "road-a": {
+    "strict_iou": 0.9405,
+    "source_ink_pixels": 7852,
+    "vector_ink_pixels": 7666
+  },
+  "road-d": {
+    "strict_iou": 0.9309,
+    "source_ink_pixels": 9461,
+    "vector_ink_pixels": 9275
+  },
+  "aggregate": {
+    "strict_iou": 0.9003,
+    "two_pixel_tolerance_f1": 0.989,
+    "threshold": 100,
+    "note": "Overlap is measured only in headline glyph regions. It does not establish typeface identity."
+  }
+}

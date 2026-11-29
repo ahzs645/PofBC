@@ -47,23 +47,24 @@
     "spine": {
       "file": "spine.svg",
       "evidence": "reconstruction",
-      "note": "Inferred: not drawn from a photograph of the spine. The curled edge in the back-cover photograph shows the dark field above, then the canoe panel’s green and water, then the hiker panel, running across the spine. The colours are continued from the front’s edge, with the hiker panel’s trees as flat bands. No lettering is drawn, since none can be seen."
+      "note": "Inferred: not drawn from a photograph of the spine. The curled edge in the back-cover photograph shows the dark field above, then the canoe panel’s green and water, then the hiker panel, running across the spine. The water’s stripes are the ones both photographs show at the spine edges. The colours are continued from the front’s edge, with the hiker panel’s trees as flat bands. No lettering is drawn, since none can be seen."
     },
     "back": {
       "file": "back.svg",
       "evidence": "reconstruction",
-      "note": "Redrawn from a photograph of the back cover. The provincial coat of arms and “Province of British Columbia” in the lower left are left out."
+      "note": "Redrawn from a photograph of the back cover. The provincial mark and “Province of British Columbia” in the lower left are the logo generator’s own artwork: its provincial mark and Helvetica Bold, outlined. They are set side by side as on the cover, sized and placed from the photograph (scripts/build-outdoor-safety-lockup.mjs)."
     }
   },
   "wrap": {
     "file": "wrap.svg",
     "evidence": "reconstruction",
-    "note": "Back, spine and front laid out flat, without bleed. The front’s canoe and hiker panels continue across the spine to the back’s edge."
+    "note": "Back, spine and front laid out flat, without bleed. The front’s canoe and hiker panels continue across the spine to the back’s edge. Built from the three covers by scripts/build-publication-wrap.py."
   },
   "notes": [
     "Both covers are vector reconstructions with outlined lettering, not official masters. They were built shape by shape and compared with perspective-corrected photographs; no tracing was used. The title silhouette overlaps the photograph by about 95%. Colours are photographic estimates, not recorded inks.",
     "The botanical drawing on the back (a wild rose) is the least exact part, since the photograph is too small to resolve every line. The snowshoe lacing, knot and small snowmobile parts are drawn as clean geometry.",
-    "The water stripes of the back’s angler panel and the front’s canoe panel meet at the spine. Their patterns differ, and the photograph cannot show how they join.",
+    "Overlap analysis, 29 November 2026: each photograph was registered to its drawing by a perspective transform fitted over the whole cover (correlation 0.95 back, 0.94 front), and the two were compared colour by colour. Pixel agreement is 0.90 over each whole cover. Every 60-unit tile was also checked for local shift. The provincial lockup, the water stripes and the canoeist’s paddle were then fitted locally: the paddle moved 1.25 units and turned 0.75° (overlap 0.72 to 0.86 IoU), and the lockup’s overlap with the photograph rose from 0.78 to 0.86 pixel agreement. The paddler and hull are within a unit of the photograph.",
+    "The water of the back’s angler panel and the front’s canoe panel is one band of stripes that runs round the spine. Both photographs show the same sequence at the spine edges: a thin white line, a broad blue stripe, then three narrower blue stripes. The stripes are drawn to that sequence on all three surfaces, at the average of the two photographs’ positions: registered to the drawings, the front photograph puts them about 1.7 units higher than the back one, so each side is about a unit off its own photograph. On the back, the top white line is wider to the left of the angler’s legs than from the legs to the spine. The hiker panel’s water, which also runs round the spine, is drawn the same way from the front photograph.",
     "The photographs the reconstruction was made from are a seller’s and are not kept here. The page edges and inside covers are generated in the paper colour."
   ],
   "sources": [
