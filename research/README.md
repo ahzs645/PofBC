@@ -262,3 +262,45 @@ Each such relationship is a link in `history/links-<topic>.json`, with a `type` 
 Bodies outside government that the Province holds a stake in or a lever on take `kind:
 "independent"` and are drawn in their own lane, **Outside government**, never under a ministry.
 
+## Crown corporation timelines, committees and memberships (29 November 2026)
+
+`reviews/llbc-crown-timelines-2026-11-29/` integrates the Legislative Library's *Timelines of Major
+B.C. Crown Corporations* (2008). Its `convert.py` writes `atlas/events-llbc-crown-timelines-2008.json`,
+`history/links-llbc-crown-timelines-2026-11-29.json` and `history/bodies-llbc-crown-timelines-2026-11-29.json`.
+It also patches `holders.json` and `sub-agencies-researched.json`. Its README says what changed. Three
+additions to the model can be reused:
+
+- **`kind: "committee"`** is a committee of the Legislative Assembly (the Select Standing Committee on
+  Crown Corporations). It is drawn in the Legislative sector beside the officers, appointed by the
+  Assembly.
+- **`member_of`** is a link for membership of a body the Province belongs to with others but does
+  not own (the Western Canada Lottery Foundation, 1974–1985). It is drawn as *Member of*.
+- **Inquiry and operations event types** are named in `src/government/events.js`:
+  - `royal_commission`, `royal_commission_appointed`, `legislative_inquiry`, `inquiry_reported`,
+    `audit_report`, `policy_review`, `regulatory_hearing` and `regulatory_decision`
+  - `labour_dispute`, `incident`, `rate_change`, `rate_freeze`, `workforce_change`,
+    `fleet_addition` and `infrastructure_completed`
+  - `asset_sale`, `contract_awarded`, `agreement_announced` and `membership_ended`
+
+  Use them for any body.
+
+A historical body whose id is an office in `holders.json` now shows that year's holder as its head
+(the Liquor Control Board's sole commissioners).
+
+## Research package of 29 November 2026
+
+`reviews/research-package-2026-11-29/` integrates a supplied research handoff: 111 records against
+the WANTED.md items of that day, kept as delivered in `package/`. Its `convert.py` runs after the
+Round 4 and LLBC converters. It writes:
+- `atlas/events-research-package-2026-11-29.json` (65 events)
+- `history/links-research-package-2026-11-29.json`
+- `history/bodies-research-package-2026-11-29.json`
+
+It also patches held files. Every BCTC, PCC, Pacific Carbon Trust, Land and Water BC, Expo 86, FPSC
+and Catamaran Ferries date it moves rests on a source re-read on 29 November. Its README lists what
+changed, six conflicts and what was left out. Two conventions are new:
+- An **event's `evidence.package_record`** names the handoff record it came from. Its source and
+  locator are that record's own.
+- **`holds_minority_shares`** is a link for voting shares short of control (PHSA's 15% of the
+  Abbotsford hospital company), drawn as a stake.
+

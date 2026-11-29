@@ -2,12 +2,19 @@
 // Only URLs: nothing is fetched until a card or a book shows it. Kept apart from the catalogue so
 // the records can be read and tested without Vite.
 
-import { RASTER, thumbFileOf } from './catalogue.js'
+import { RASTER, isShared, thumbFileOf } from './catalogue.js'
 
 const FILES = import.meta.glob('./books/*/*.{svg,webp,png,jpg,jpeg}', { eager: true, query: '?url', import: 'default' })
+// Artwork kept elsewhere in the repository and named by its path from the root ("/artwork/…"). The
+// same folders as catalogue.js SHARED_ARTWORK: a folder added there is added here too.
+const SHARED = import.meta.glob('../../artwork/recreation-conservation/handbook_templates/*.svg', { eager: true, query: '?url', import: 'default' })
 
-/** The served URL of a file in a book's folder, or null. */
-export const assetUrl = (record, file) => (file ? FILES[`./books/${record.id}/${file}`] ?? null : null)
+/** The served URL of a file in a book's folder, or of shared artwork named from the root, or null. */
+export const assetUrl = (record, file) => {
+  if (!file) return null
+  if (isShared(file)) return SHARED[`../..${file}`] ?? null
+  return FILES[`./books/${record.id}/${file}`] ?? null
+}
 
 /**
  * What a card, a shelf spine or a list should show for a surface: its small copy where the artwork

@@ -6,6 +6,7 @@ Books, handbooks and reports at `?view=publications`. Each publication is one fo
 
 1. Make a folder `books/<id>/`. The id is the book's address (`?view=publications&publication=<id>`), so use lowercase words joined by hyphens and don't change it later. For an edition or an annual issue, put the year in the id: `annual-report-1981-82`.
 2. Put the artwork in the folder: `front.svg` / `front.webp` / `front.jpg`, and the same for `spine` and `back`, or one flattened `wrap` (back, spine, front, left to right).
+   When the covers are separate SVGs and the book also has a `wrap`, rebuild it from them with `python3 scripts/build-publication-wrap.py src/publications/books/<id>` rather than editing it by hand.
 3. Write `book.json` (fields below). Only `title`, `size` and one entry in `sources` are required. A book with no artwork yet still shows, with a lettered cover and spine that are marked as generated.
 4. If any artwork is a photograph or scan, run `npm run build:publication-thumbs`. It makes the small copies the index and the shelf load instead of the full scans.
 5. Run `node --test src/publications/catalogue.test.js`. It checks every book and says in words what to fix.
@@ -53,6 +54,46 @@ Books, handbooks and reports at `?view=publications`. Each publication is one fo
 - **crop**: in the image's own pixels. Use it to cut a cover out of a photograph without editing the file. The thumbnail script warns if the cut shape is more than 3% off `size`.
 - **orientation**: `horizontal` for a spine drawn or photographed lying down. It is turned to read top to bottom on the book.
 
+## Series: what the members share
+
+A numbered series or a run of annual reports keeps what its members share in one file,
+`series/<id>.json`, so it is written once rather than in every book:
+
+```jsonc
+{
+  "title": "British Columbia Provincial Museum Handbooks",
+  "blurb": "…",
+  "defaults": {                       // any book field but title, subtitle, edition, series, wrap, unlisted
+    "kind": "Handbook", "binding": "paperback",
+    "issuers": [ … ], "size": { … },
+    "notes": [ … ], "sources": [ … ], "related": [ … ]
+  }
+}
+```
+
+A member names it with `"series": { "id": "bc-provincial-museum-handbooks", "number": 7 }` and gives
+only what is its own. Its own fields win. Its `notes`, `sources` and `related` are added to the
+series' (its own first). Two printings of one number are told apart by `edition`.
+
+## Artwork kept elsewhere
+
+Artwork the repository already holds for another view is named by its path from the repository
+root, not copied: `"file": "/artwork/recreation-conservation/handbook_templates/03_HB07_Barnacles.svg"`.
+Only the folders in `SHARED_ARTWORK` (catalogue.js) are served, and assets.js globs the same
+folders; add a folder to both. The test checks every such file exists and holds no bitmap.
+
+## What is here
+
+- **Provincial Museum handbooks** (`museum-handbook-*`, series `bc-provincial-museum-handbooks`):
+  24 copies of 23 numbers, from the Recreation and Conservation package (21 November 2026). Their
+  fronts are the package's branding panels in `artwork/recreation-conservation/handbook_templates/`,
+  with the illustration open. The booksellers' photographs they were drawn from are not kept here;
+  replace a front with a photograph or scan when one is cleared.
+- **Department of Recreation and Conservation annual reports, 1970–1973**
+  (`recreation-conservation-annual-report-*`): front and back covers from the Royal BC Museum's
+  public scans. The package's reconstructed cover blocks and back-cover stacks stay in
+  `artwork/recreation-conservation/`.
+
 Photographs taken by booksellers or other people stay out of the repository unless their use is cleared. The repository is public.
 
 ## How it fits together
@@ -61,4 +102,8 @@ Photographs taken by booksellers or other people stay out of the repository unle
 - `records.js` and `assets.js`: find the folders and their files with Vite.
 - `PublicationsView.jsx`: the index (covers or shelves; search, filters, sort, shelving) and each book's page.
 - `CssBook.jsx`: the CSS 3D book on the shelf, the flat card cover, and the fallback where WebGL is off.
+- `Lectern.jsx`: a book taken down from the shelf, in place: it comes forward to its cover, the cover
+  opens on a lettered title page (marked generated until the inside is scanned), it turns over, and
+  steps along its shelf. Under the shelf on a wide screen; a bottom sheet on a phone (swipe the
+  handle down to put it back). Its address is `?view=publications&open=<id>`, replaced in place.
 - `BookStage.jsx`, `bookScene.js` and `bookModel.js`: the WebGL book. three.js loads only when a book is opened.

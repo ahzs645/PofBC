@@ -446,7 +446,7 @@ export const BudgetView = ({ onChangeView, themeName, onToggleTheme }) => {
               The result also takes in {statement.between.map((line) => `${line.heading.replace(/^Less: /, '').toLowerCase()} (${formatMillions(line.actual)})`).join(' and ')}, printed below the expense total.
             </p>
           )}
-          <p className="gov-links"><SiteLink to={{ view: 'government' }}>← The government diagram</SiteLink></p>
+          <p className="gov-links"><SiteLink to={{ view: 'government' }}>← The government diagram</SiteLink> · <SiteLink to={{ view: 'government', mode: 'money', fy: year }}>Money flows: reported payments between organizations</SiteLink></p>
         </header>
 
         <section className="gov-card" aria-labelledby="budget-flow-title">

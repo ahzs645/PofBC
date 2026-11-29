@@ -31,7 +31,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf
 - **What it does:** Independent regulator under the Coastal Ferry Act that sets the price cap on fares for BC's coastal ferry operators and approves major capital expenditures.
 - **Held:** began 2003-04-01 (the office of the British Columbia Ferries Commissioner, which the Coastal Ferry Act required the Lieutenant Governor in Council to appoint, from the Act's coming into force; the first appointment is not yet traced); first seen 2010; names on file: BC Ferry Commission (seen 2010), British Columbia Ferry Commission (seen 2015), British Columbia Ferry Commission (seen 2020), British Columbia Ferry Commission (seen 2025)
-- **Events on file:** 2003-04-01 established; 2010 name first observed
+- **Events on file:** 2003-04-01 established; 2003-08-11 executive appointment; 2010 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "British Columbia Ferry Commission", "BC Ferry Commission"
 - **Questions:**

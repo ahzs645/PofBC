@@ -55,7 +55,40 @@ export const EVENT_TYPES = {
   logo_observed: { label: 'Logo seen', kind: 'identity' },
   identity_observed: { label: 'Identity seen', kind: 'identity' },
   symbol_adopted: { label: 'Symbol adopted', kind: 'symbol' },
-  symbol_granted: { label: 'Symbol granted', kind: 'symbol' }
+  symbol_granted: { label: 'Symbol granted', kind: 'symbol' },
+  // Inquiries into a body: by a Royal Commission, a committee of the Legislature, the Auditor
+  // General or a policy review. Named explicitly, since "commission" would otherwise read as people.
+  royal_commission: { label: 'Royal Commission', kind: 'inquiry' },
+  royal_commission_appointed: { label: 'Royal Commission appointed', kind: 'inquiry' },
+  legislative_inquiry: { label: 'Legislative committee inquiry', kind: 'inquiry' },
+  inquiry_reported: { label: 'Inquiry reported', kind: 'inquiry' },
+  audit_report: { label: 'Auditor General reported', kind: 'inquiry' },
+  policy_review: { label: 'Policy review', kind: 'inquiry' },
+  regulatory_hearing: { label: 'Regulatory hearing', kind: 'inquiry' },
+  regulatory_decision: { label: 'Regulatory decision', kind: 'inquiry' },
+  // What happened to a body in its work: strikes, accidents, rates, its fleet and plant.
+  labour_dispute: { label: 'Labour dispute', kind: 'operations' },
+  labour_agreement: { label: 'Labour agreement', kind: 'operations' },
+  incident: { label: 'Incident', kind: 'operations' },
+  rate_change: { label: 'Rates changed', kind: 'operations' },
+  rate_freeze: { label: 'Rates frozen', kind: 'operations' },
+  workforce_change: { label: 'Workforce change', kind: 'operations' },
+  fleet_addition: { label: 'Fleet addition', kind: 'operations' },
+  infrastructure_completed: { label: 'Infrastructure completed', kind: 'operations' },
+  operational_restriction: { label: 'Operations restricted', kind: 'operations' },
+  program_ended: { label: 'Program ended', kind: 'operations' },
+  // Its dealings with others: what it sold, and the contracts it let.
+  asset_sale: { label: 'Assets sold', kind: 'relationship' },
+  asset_sale_announced: { label: 'Sale announced', kind: 'relationship' },
+  contract_awarded: { label: 'Contract awarded', kind: 'relationship' },
+  agreement_announced: { label: 'Agreement announced', kind: 'relationship' },
+  agreement_ratified: { label: 'Agreement ratified', kind: 'relationship' },
+  membership_ended: { label: 'Membership ended', kind: 'relationship' },
+  private_service_context: { label: 'Private service (context)', kind: 'origin' },
+  court_decision: { label: 'Court decision', kind: 'law' },
+  referendum: { label: 'Referendum', kind: 'policy' },
+  policy_change: { label: 'Policy changed', kind: 'policy' },
+  mandate_change: { label: 'Mandate changed', kind: 'structure' }
 }
 
 /**

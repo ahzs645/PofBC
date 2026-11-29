@@ -104,6 +104,17 @@ function within(container) {
   } }
 }
 
+// The way back is the page's trail (site/Breadcrumbs.jsx): its nearest step back, the last link
+// before the page itself.
+function backStep(container) {
+  assert.ok(container, 'Query container exists')
+  const trail = container.querySelector('nav.gallery__crumbs')
+  assert.ok(trail, 'The page has a trail back')
+  const steps = [...trail.querySelectorAll('button, a')]
+  assert.ok(steps.length > 0, 'The trail has a step back')
+  return steps.at(-1)
+}
+
 const errors = []
 const originalError = console.error
 console.error = (...args) => { errors.push(args.map(String).join(' ')); originalError(...args) }
@@ -308,7 +319,7 @@ try {
     assert.equal(document.querySelectorAll('.salaries-record').length, expectedDetailRows)
     assert.ok(document.querySelector('.salaries__person').textContent.includes(targetSpan))
     assert.ok(new URL(location.href).searchParams.has('person'))
-    fireEvent.click(within(document.querySelector('.salaries__person')).getByRole('button', { name: 'Back' }))
+    fireEvent.click(backStep(document.querySelector('.salaries__person')))
     await ready(miladCount)
     assert.equal(location.href, originalUrl)
     assert.ok(target())
@@ -453,7 +464,7 @@ try {
       assert.equal(document.querySelector('#salaries-person')?.textContent, targetName)
       assert.equal(new URL(location.href).searchParams.get('person-at'), northernHealth.slug)
     })
-    fireEvent.click(within(document.querySelector('section[aria-labelledby="salaries-person"]')).getByRole('button', { name: 'Back' }))
+    fireEvent.click(backStep(document.querySelector('section[aria-labelledby="salaries-person"]')))
     await waitFor(() => {
       assert.equal(document.querySelector('#salaries-employer')?.textContent, northernHealth.names.at(-1))
       assert.equal(location.href, employerUrl)
@@ -468,7 +479,7 @@ try {
       assert.equal(document.querySelector('#salaries-employer')?.textContent, northernHealth.names.at(-1))
       assert.equal(location.href, employerUrl)
     })
-    fireEvent.click(within(document.querySelector('section[aria-labelledby="salaries-employer"]')).getByRole('button', { name: 'Back' }))
+    fireEvent.click(backStep(document.querySelector('section[aria-labelledby="salaries-employer"]')))
     await readyEmployer('northern health', northernHealth)
     assert.equal(location.href, originalUrl)
   })
@@ -484,7 +495,7 @@ try {
       assert.ok(document.querySelector('section[aria-labelledby="salaries-records"]'))
     })
     assert.ok(requests.some(request => request.path === `/salaries/employers/${entry.slug}.json.gzip` && request.status === 200))
-    fireEvent.click(within(document.querySelector('section[aria-labelledby="salaries-employer"]')).getByRole('button', { name: 'Back' }))
+    fireEvent.click(backStep(document.querySelector('section[aria-labelledby="salaries-employer"]')))
     await readyEmployer(query, entry)
     assert.equal(new URL(location.href).searchParams.has('employer'), false)
   })
@@ -572,11 +583,11 @@ try {
       assert.ok(document.querySelector('#salaries-person'))
       assert.equal(new URL(location.href).searchParams.get('person-at'), policyEmployer.slug)
     })
-    fireEvent.click(within(document.querySelector('section[aria-labelledby="salaries-person"]')).getByRole('button', { name: 'Back' }))
+    fireEvent.click(backStep(document.querySelector('section[aria-labelledby="salaries-person"]')))
     await waitFor(() => assert.equal(titleKey(document.querySelector('#salaries-role')?.textContent), policyKey))
-    fireEvent.click(within(document.querySelector('section[aria-labelledby="salaries-role"]')).getByRole('button', { name: 'Back' }))
+    fireEvent.click(backStep(document.querySelector('section[aria-labelledby="salaries-role"]')))
     await expectTitleEmployers('all')
-    fireEvent.click(within(titleHeading()).getByRole('button', { name: 'Back' }))
+    fireEvent.click(backStep(titleHeading()))
     await readyTitles('senior policy analyst', resultScope)
     assert.equal(location.href, originalUrl)
     selectedSector(document.querySelector('.salaries__desktop-filters [aria-label="Sector"]'), 'all')

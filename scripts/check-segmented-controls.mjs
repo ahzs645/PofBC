@@ -30,6 +30,10 @@ const detailPages = [
   { view: 'posters', poster: 'coastal-forest' },
   { view: 'pins', pin: 'welcome-bc-pattison' },
   { view: 'gallery', logos: 'bc-hydro', mark: 'bc-hydro-current-colour' },
+  // The government view's Money flows mode: the overview, and an organization's perspectives with the direction control.
+  { view: 'government', mode: 'money', fy: '2024-25' },
+  { view: 'government', mode: 'money', fy: '2024-25', node: 'northern-health', measure: 'transfers' },
+  { view: 'government', mode: 'money', fy: '2024-25', node: 'city-of-prince-george', measure: 'suppliers', dir: 'out' },
   { view: 'gallery', logos: 'collected-advanced-systems-institute-of-bc', mark: 'asi-exchange-square' },
   { view: 'gallery', logos: 'collected-advanced-systems-institute-of-bc', mark: 'asi-nextphase' }
 ]
@@ -150,6 +154,8 @@ try {
           if (params.employer) await page.getByRole('group', { name: 'Show records', exact: true }).waitFor()
           if (params.patch) await page.locator('.patch').first().waitFor()
           if (params.pin) await page.locator('.pv:not(.pv-loading)').first().waitFor()
+          // The money mode fetches its year before the direction control is drawn.
+          if (params.mode === 'money') await page.locator(params.node ? '.gov-flows__direction' : '#money-overview-title').first().waitFor()
           if (params.poster) {
             const exportButton = page.getByRole('button', { name: 'Export', exact: true })
             await exportButton.click()

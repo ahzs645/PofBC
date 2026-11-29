@@ -1,0 +1,544 @@
+// Builds the Money flows explorer's data: every reported payment from one organization to another
+// that the finance research holds, by provincial fiscal year, with the schedule it was read from.
+//
+// Inputs (research/finance/, see its README, section D):
+//
+//   transfers/fye<YYYY>.csv        the Government Transfers rows whose payee is a site body, each with
+//                                  its row in the catalogue CSV (scripts/build_transfers.py)
+//   transfers/totals.csv           each year's whole-file and matched rows and totals
+//   transfers/payer-totals.csv     the same per paying ministry as printed
+//   transfers/payer-ids.csv        hand decisions joining a printed ministry to an atlas id, or not
+//   suppliers/index.csv            one row per collected schedule of payments to suppliers, or of
+//                                  grants and contributions (kind grant), (optional)
+//   suppliers/<payer>/<label>.csv  its rows whose supplier is a site body (<label>-grants.csv for a
+//                                  grants schedule)
+//   suppliers/entities.csv         reporting bodies the atlas does not hold (a municipality, the
+//                                  Consolidated Revenue Fund)
+//   crf-suppliers/fye<YYYY>.csv    the Province's Other Supplier Payments whose supplier is a site
+//                                  body (scripts/build_crf_suppliers.py; optional): one schedule a
+//                                  year, paid by the Consolidated Revenue Fund as a whole
+//   crf-suppliers/totals.csv       each year's whole-file and matched rows and totals, aggregate lines
+//   crf-suppliers/summary.csv      the Public Accounts' printed totals for the schedule, in thousands
+//
+// Outputs:
+//
+//   public/money/<fiscal-year>.json   per year: the schedules, their coverage, the edges and the nodes
+//   src/government/moneyIndex.js      the years, their coverage, and per organization the years it
+//                                     pays or is paid in, so search and the year picker need no fetch
+//
+// An edge is one reported payment row: payer, payee and amount, as printed beside the ids they are
+// joined to. Edges are never added together across schedules or payers, and nothing allocates one
+// edge to another: a ministry's payment to a health authority and the authority's payment to a
+// supplier are two reported relationships (research/finance/README.md, sections D to F).
+//
+//   node scripts/build-money.mjs          write the outputs
+//   node scripts/build-money.mjs --check  fail if any output differs from what is on disk
+//   node scripts/build-money.mjs --report also print the payer joins by year
+
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import {
+  EPISODES, OFFICE_IDS, bodyType, episodeStandsDuring, episodeStandsIn, isSiteBody, ministryJoiner, nameOf, parseCsv, standsDuring
+} from './lib/finance-ids.mjs'
+
+export const MONEY_CHECKED = '2026-11-29'
+const TRANSFERS_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/903c41c4-09c7-4af9-a43c-af3b6ff5c705'
+const TRANSFERS_TITLE = 'CRF Detailed Schedules of Payments – Government Transfers (BC Data Catalogue, Open Government Licence – British Columbia)'
+const CRF_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/f6bad1d5-d1dc-4fdd-a076-650f55cc3fbc'
+const CRF_TITLE = 'CRF Detailed Schedules of Payments – Other Supplier Payments (BC Data Catalogue, Open Government Licence – British Columbia)'
+/** The entity in suppliers/entities.csv that pays the Other Supplier Payments: the fund as a whole. */
+export const CRF_PAYER = 'consolidated-revenue-fund'
+const PAYER_JOINS = ['name-end', 'name-start', 'decision']
+/**
+ * What a body's schedule in suppliers/index.csv is (column `kind`): payments to suppliers for goods
+ * and services, or grants and contributions, which a body may print as a schedule of its own beside
+ * it. Each maps to the schedule id's prefix and the file key's suffix: a grants schedule for the same
+ * payer and period is suppliers/<payer>/<label>-grants.csv, id grants:<payer>:<label>.
+ */
+export const SCHEDULE_KINDS = {
+  'supplier-payment': { prefix: 'suppliers', suffix: '' },
+  grant: { prefix: 'grants', suffix: '-grants' }
+}
+// One named locale, not the machine's default, so --check gives the same order on every machine.
+const byText = new Intl.Collator('en').compare
+const MATCH_RULES = ['decision', 'school-district', 'name']
+
+/** "2024-25" for the fiscal year ending 31 March 2025. */
+export const yearOfFye = (fye) => `${fye - 1}-${String(fye).slice(2)}`
+/** The provincial fiscal year (1 April to 31 March) a day falls in. */
+export const fiscalYearOf = (day) => {
+  const [year, month] = day.split('-').map(Number)
+  return month >= 4 ? yearOfFye(year + 1) : yearOfFye(year)
+}
+const periodOf = (year) => ({ start: `${year.slice(0, 4)}-04-01`, end: `${Number(year.slice(0, 4)) + 1}-03-31` })
+const ISO = /^\d{4}-\d{2}-\d{2}$/
+const fail = (message) => { throw new Error(message) }
+
+/** A printed total such as "1,234,567", "$1,234,567.89" or "(1,234)", as a number; null when blank. */
+const printedAmount = (text, where) => {
+  const t = String(text ?? '').replace(/[$,\s]/g, '')
+  if (!t) return null
+  const m = t.match(/^(\(|-)?(\d+(?:\.\d{1,2})?)\)?$/)
+  if (!m) fail(`${where}: ${JSON.stringify(text)} is not an amount`)
+  return m[1] ? -Number(m[2]) : Number(m[2])
+}
+const cents = (value) => Math.round(value * 100)
+
+/**
+ * Everything build-money writes, as text, without writing it: { files: Map(name → text), indexSource,
+ * stats }. `finance` is the research folder; `suppliers` defaults to its suppliers/ folder, which may
+ * be absent.
+ */
+export const buildMoney = ({ finance = resolve('research/finance'), suppliers = join(finance, 'suppliers'), crf = join(finance, 'crf-suppliers') } = {}) => {
+  const csv = (path) => parseCsv(readFileSync(path, 'utf8'))
+  const years = new Map()
+  const yearOf = (year) => {
+    if (!years.has(year)) years.set(year, { year, period: periodOf(year), schedules: [], edges: [] })
+    return years.get(year)
+  }
+
+  // Entities: reporting bodies the atlas does not hold. Read first, since a supplier schedule's payer
+  // or recipient may be one.
+  const entities = new Map()
+  const entityFile = join(suppliers, 'entities.csv')
+  if (existsSync(entityFile)) {
+    for (const row of csv(entityFile)) {
+      if (!/^[a-z0-9-]+$/.test(row.entity_id)) fail(`suppliers/entities.csv: ${JSON.stringify(row.entity_id)} is not an id`)
+      if (isSiteBody(row.entity_id) || EPISODES.has(row.entity_id) || OFFICE_IDS.has(row.entity_id)) fail(`suppliers/entities.csv: ${row.entity_id} is already a site id`)
+      if (entities.has(row.entity_id)) fail(`suppliers/entities.csv: ${row.entity_id} twice`)
+      if (!row.name) fail(`suppliers/entities.csv: ${row.entity_id} has no name`)
+      entities.set(row.entity_id, row)
+    }
+  }
+
+  // The node map: every id an edge or schedule names, with a display name and a type.
+  const nodeOf = (id) => {
+    if (EPISODES.has(id)) return { name: EPISODES.get(id).name, type: 'ministry' }
+    if (entities.has(id)) return { name: entities.get(id).name, type: 'entity', ...(entities.get(id).kind ? { kind: entities.get(id).kind } : {}) }
+    if (id === 'legislative-assembly') return { name: 'Legislative Assembly of British Columbia', type: 'office' }
+    if (isSiteBody(id)) return { name: nameOf(id), type: bodyType(id) }
+    return fail(`${id} is not a site body, ministry episode, office or entity`)
+  }
+
+  // ── Government transfers ─────────────────────────────────────────────────────────────────────────
+
+  const transferDir = join(finance, 'transfers')
+  const totals = csv(join(transferDir, 'totals.csv'))
+  const payerTotals = csv(join(transferDir, 'payer-totals.csv'))
+  const payerIds = existsSync(join(transferDir, 'payer-ids.csv')) ? csv(join(transferDir, 'payer-ids.csv')) : []
+  for (const row of payerIds) {
+    if (row.fye && !/^\d{4}$/.test(row.fye)) fail(`transfers/payer-ids.csv: ${row.as_printed} has fye ${row.fye}`)
+    if (!row.body_id && !row.note) fail(`transfers/payer-ids.csv: ${row.as_printed} ${row.fye} leaves the payer unjoined with no note`)
+  }
+  const { match } = ministryJoiner(payerIds.map((row) => ({ ...row, fiscal_year: row.fye ? yearOfFye(Number(row.fye)) : '' })), 'transfers/payer-ids.csv')
+  const decisionUsed = new Set()
+  const joins = []
+
+  for (const file of totals) {
+    const fye = Number(file.fye)
+    const year = yearOfFye(fye)
+    const { start, end } = periodOf(year)
+    const id = `transfers:${year}`
+
+    // Each paying ministry as printed, joined to the atlas identity standing in the year.
+    const payers = new Map()
+    for (const row of payerTotals.filter((each) => Number(each.fye) === fye)) {
+      const printed = row.ministry_as_printed
+      if (payers.has(printed)) fail(`transfers/payer-totals.csv: ${printed} twice in FYE ${fye}`)
+      const found = match(printed, year)
+      if (!found) fail(`FYE ${fye}: no atlas identity for the payer ${JSON.stringify(printed)}; decide it in transfers/payer-ids.csv`)
+      if (found.how === 'decision') decisionUsed.add(payerIds.find((each) => each.as_printed === printed && (!each.fye || Number(each.fye) === fye)))
+      if (found.id) {
+        const stands = EPISODES.has(found.id) ? episodeStandsIn(found.id, year) : standsDuring(found.id, start, end)
+        if (!stands) fail(`FYE ${fye}: ${JSON.stringify(printed)} joins ${found.id} (${found.how}), which does not stand in ${year}; decide it in transfers/payer-ids.csv`)
+        nodeOf(found.id)
+      }
+      if (!PAYER_JOINS.includes(found.how)) fail(`FYE ${fye}: ${JSON.stringify(printed)} joins ${found.id} only by a name no episode bears in ${year}; decide it in transfers/payer-ids.csv`)
+      const join = found.id ? found.how : 'unjoined'
+      payers.set(printed, {
+        id: found.id, name: printed, join, ...(found.note ? { note: found.note } : {}),
+        rows: Number(row.rows), total: Number(row.total), matchedRows: Number(row.matched_rows), matchedTotal: Number(row.matched_total)
+      })
+      joins.push({ fye, printed, id: found.id, join, note: found.note, rows: Number(row.rows), total: Number(row.total) })
+    }
+
+    // The per-ministry totals add to the file's.
+    const sum = (key) => [...payers.values()].reduce((total, payer) => total + payer[key], 0)
+    const coverage = { rows: Number(file.rows), total: Number(file.total), matchedRows: Number(file.matched_rows), matchedTotal: Number(file.matched_total) }
+    for (const key of Object.keys(coverage)) if (sum(key) !== coverage[key]) fail(`FYE ${fye}: payer-totals.csv ${key} adds to ${sum(key)}, totals.csv says ${coverage[key]}`)
+
+    const edges = []
+    const seenRows = new Set()
+    const matchedBy = new Map()
+    for (const row of csv(join(transferDir, `fye${fye}.csv`))) {
+      if (Number(row.fye) !== fye) fail(`transfers/fye${fye}.csv: a row of FYE ${row.fye}`)
+      const sourceRow = Number(row.source_row)
+      if (!Number.isInteger(sourceRow) || sourceRow < 2) fail(`transfers/fye${fye}.csv: ${row.payee_as_printed} has source_row ${JSON.stringify(row.source_row)}`)
+      if (seenRows.has(sourceRow)) fail(`transfers/fye${fye}.csv: source_row ${sourceRow} twice`)
+      seenRows.add(sourceRow)
+      if (!isSiteBody(row.body_id)) fail(`transfers/fye${fye}.csv: ${row.body_id} is not a site body`)
+      if (!MATCH_RULES.includes(row.match_rule)) fail(`transfers/fye${fye}.csv: match rule ${row.match_rule}`)
+      const amount = Number(row.amount)
+      if (!Number.isInteger(amount)) fail(`transfers/fye${fye}.csv row ${sourceRow}: amount ${row.amount}`)
+      const payer = payers.get(row.ministry_as_printed) ?? fail(`transfers/fye${fye}.csv row ${sourceRow}: ${row.ministry_as_printed} is not in payer-totals.csv`)
+      nodeOf(row.body_id)
+      const by = matchedBy.get(payer.name) ?? { rows: 0, total: 0 }
+      matchedBy.set(payer.name, { rows: by.rows + 1, total: by.total + amount })
+      edges.push({
+        schedule: id, from: payer.id, fromName: row.ministry_as_printed, fromJoin: payer.join,
+        to: row.body_id, toName: row.payee_as_printed, toJoin: row.match_rule, amount, row: sourceRow
+      })
+    }
+    if (edges.length !== coverage.matchedRows) fail(`transfers/fye${fye}.csv has ${edges.length} rows, totals.csv says ${coverage.matchedRows}`)
+    if (edges.reduce((total, edge) => total + edge.amount, 0) !== coverage.matchedTotal) fail(`transfers/fye${fye}.csv does not add to totals.csv's matched total`)
+    for (const payer of payers.values()) {
+      const by = matchedBy.get(payer.name) ?? { rows: 0, total: 0 }
+      if (by.rows !== payer.matchedRows || by.total !== payer.matchedTotal) fail(`FYE ${fye} ${payer.name}: matched rows disagree with payer-totals.csv`)
+    }
+
+    const target = yearOf(year)
+    target.schedules.push({
+      id, kind: 'transfer', payer: null,
+      title: `Government Transfers for the Fiscal Year Ended March 31, ${fye}`,
+      source: { title: TRANSFERS_TITLE, url: file.source_url, dataset: TRANSFERS_DATASET },
+      period: { label: year, start, end }, basis: 'cash', status: 'actual', threshold: 25000, unit: 'dollars',
+      method: 'catalogue csv', locator: 'row',
+      coverage: { ...coverage, recipients: Number(file.bodies) },
+      payers: [...payers.values()].sort((a, b) => b.total - a.total || byText(a.name, b.name))
+    })
+    target.edges.push(...edges)
+  }
+  for (const row of payerIds) if (!decisionUsed.has(row)) fail(`transfers/payer-ids.csv: ${row.as_printed} ${row.fye} matches no printed payer`)
+
+  // ── Supplier schedules ───────────────────────────────────────────────────────────────────────────
+
+  const indexFile = join(suppliers, 'index.csv')
+  const supplierSchedules = []
+  if (existsSync(indexFile)) {
+    const seen = new Map()
+    for (const entry of csv(indexFile)) {
+      const where = `suppliers/index.csv ${entry.payer_id} ${entry.kind} ${entry.period_label}`
+      const payer = entry.payer_id
+      const kind = SCHEDULE_KINDS[entry.kind] ?? fail(`${where}: kind is ${JSON.stringify(entry.kind)}, not one of ${Object.keys(SCHEDULE_KINDS).join(', ')}`)
+      if (!isSiteBody(payer) && !entities.has(payer)) fail(`${where}: ${payer} is not a site body or an entity in suppliers/entities.csv`)
+      if (!entry.period_label || /[\\/]/.test(entry.period_label) || /-grants$/.test(entry.period_label)) fail(`${where}: period_label is the schedule's own label; a grants schedule says so in kind`)
+      if (!ISO.test(entry.period_start) || !ISO.test(entry.period_end) || entry.period_start > entry.period_end) fail(`${where}: period ${entry.period_start} to ${entry.period_end}`)
+      // One schedule of a kind per payer and period: two whose dates overlap would count a payment twice.
+      const same = `${payer} ${entry.kind}`
+      for (const other of seen.get(same) ?? []) {
+        if (other.period_label === entry.period_label) fail(`${where}: twice`)
+        if (other.period_start <= entry.period_end && entry.period_start <= other.period_end) fail(`${where}: overlaps ${other.period_label} (${other.period_start} to ${other.period_end})`)
+      }
+      seen.set(same, [...(seen.get(same) ?? []), entry])
+      if (isSiteBody(payer) && !standsDuring(payer, entry.period_start, entry.period_end)) fail(`${where}: ${payer} does not stand in the period`)
+      if (!/^https?:\/\//.test(entry.document_url)) fail(`${where}: document_url`)
+      if (!['yes', 'no'].includes(entry.reconciled)) fail(`${where}: reconciled is ${JSON.stringify(entry.reconciled)}`)
+      const whole = (key) => {
+        const value = Number(entry[key])
+        if (entry[key] === '' || !Number.isInteger(value) || value < 0) fail(`${where}: ${key} is ${JSON.stringify(entry[key])}`)
+        return value
+      }
+      const amountOf = (key) => {
+        const value = printedAmount(entry[key], `${where} ${key}`)
+        if (value === null) fail(`${where}: ${key} is blank`)
+        return value
+      }
+      const year = fiscalYearOf(entry.period_end)
+      const id = `${kind.prefix}:${payer}:${entry.period_label}`
+      const key = `${entry.period_label}${kind.suffix}`
+      const file = join(suppliers, payer, `${key}.csv`)
+      if (!existsSync(file)) fail(`${where}: no ${payer}/${key}.csv`)
+      const rows = csv(file)
+      const sourceRows = new Set()
+      const edges = rows.map((row) => {
+        const at = `suppliers/${payer}/${key}.csv row ${row.source_row}`
+        const sourceRow = Number(row.source_row)
+        if (!Number.isInteger(sourceRow) || sourceRow < 1) fail(`${at}: source_row`)
+        if (sourceRows.has(sourceRow)) fail(`${at}: source_row twice`)
+        sourceRows.add(sourceRow)
+        if (!/^-?\d+(\.\d{2})?$/.test(row.amount)) fail(`${at}: amount ${JSON.stringify(row.amount)} is not whole dollars or dollars and cents`)
+        const page = Number(row.pdf_page)
+        if (row.pdf_page !== '' && (!Number.isInteger(page) || page < 1)) fail(`${at}: pdf_page`)
+        // A payee is a site body or an entity, or (contract addendum, item 2) a ministry episode or the
+        // Legislative Assembly, joined by a hand decision and standing in the schedule's period.
+        const episode = EPISODES.has(row.body_id)
+        const assembly = row.body_id === 'legislative-assembly'
+        if (!isSiteBody(row.body_id) && !entities.has(row.body_id) && !episode && !assembly) fail(`${at}: ${row.body_id} is not a site body, entity, ministry episode or office`)
+        if (isSiteBody(row.body_id) && !standsDuring(row.body_id, entry.period_start, entry.period_end)) fail(`${at}: ${row.body_id} does not stand in the period`)
+        if (episode && !episodeStandsDuring(row.body_id, entry.period_start, entry.period_end)) fail(`${at}: the episode ${row.body_id} does not stand in the period`)
+        if ((episode || assembly) && row.match_rule !== 'decision') fail(`${at}: a ministry or office is joined only by a decision, not ${row.match_rule}`)
+        if (!MATCH_RULES.includes(row.match_rule)) fail(`${at}: match rule ${row.match_rule}`)
+        if (!row.supplier_as_printed) fail(`${at}: no supplier name`)
+        nodeOf(row.body_id)
+        return {
+          schedule: id, from: payer, fromName: entry.payer_as_printed, fromJoin: 'schedule',
+          to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, amount: Number(row.amount),
+          row: sourceRow, ...(row.pdf_page !== '' ? { page } : {})
+        }
+      })
+      const matchedRows = whole('matched_rows')
+      const matchedTotal = amountOf('matched_total')
+      if (matchedRows > whole('rows')) fail(`${where}: more matched rows than rows`)
+      if (edges.length !== matchedRows) fail(`${where}: matched_rows is ${matchedRows}, the file has ${edges.length}`)
+      if (cents(edges.reduce((total, edge) => total + edge.amount, 0)) !== cents(matchedTotal)) fail(`${where}: matched_total is ${matchedTotal}, the file adds to ${edges.reduce((total, edge) => total + edge.amount, 0)}`)
+      const listed = printedAmount(entry.listed_total_as_printed, `${where} listed_total_as_printed`)
+      const total = amountOf('parsed_total')
+      if (entry.reconciled === 'yes' && (listed === null || cents(listed) !== cents(total))) fail(`${where}: reconciled is yes but the parsed total ${total} is not the printed listed total ${listed}`)
+      if (entry.reconciled === 'no' && !entry.note) fail(`${where}: not reconciled, and no note says why`)
+      if (entry.reconciled === 'no' && listed !== null && cents(listed) === cents(total)) fail(`${where}: reconciled is no, but the parsed total is the printed listed total`)
+      const under = printedAmount(entry.under_threshold_total_as_printed, `${where} under_threshold_total_as_printed`)
+      const grand = printedAmount(entry.grand_total_as_printed, `${where} grand_total_as_printed`)
+      // The printed totals add up, or the note says, in these words, that the document's own do not.
+      if (listed !== null && under !== null && grand !== null && cents(listed) + cents(under) !== cents(grand) && !/printed totals do not add/.test(entry.note)) fail(`${where}: the printed listed and under-threshold totals do not add to the printed grand total, and the note does not say so`)
+      // A schedule printed in dollars and cents is shown in cents throughout, its whole-dollar rows too.
+      const printsCents = [...rows.map((row) => row.amount), entry.listed_total_as_printed, entry.under_threshold_total_as_printed, entry.grand_total_as_printed, entry.parsed_total].some((text) => /\.\d{2}$/.test(String(text ?? '').trim()))
+      nodeOf(payer)
+      const pages = [entry.pdf_page_first, entry.pdf_page_last].map(Number)
+      const schedule = {
+        id, kind: entry.kind, payer, payerName: entry.payer_as_printed,
+        title: entry.schedule_title,
+        source: { title: entry.document_title, url: entry.document_url, ...(pages.every((page) => Number.isInteger(page) && page > 0) ? { pages } : {}) },
+        period: { label: entry.period_label, start: entry.period_start, end: entry.period_end },
+        basis: entry.basis || 'cash', status: 'actual', threshold: entry.threshold === '' ? null : Number(entry.threshold), unit: entry.unit || 'dollars',
+        ...(printsCents ? { cents: true } : {}),
+        method: entry.method, locator: 'page',
+        coverage: {
+          rows: whole('rows'), total, matchedRows, matchedTotal,
+          listedTotal: listed,
+          underThresholdTotal: under,
+          grandTotal: grand,
+          reconciled: entry.reconciled === 'yes'
+        },
+        ...(entry.checked ? { checked: entry.checked } : {}),
+        ...(entry.note ? { note: entry.note } : {})
+      }
+      if (schedule.threshold !== null && !Number.isFinite(schedule.threshold)) fail(`${where}: threshold`)
+      yearOf(year).schedules.push(schedule)
+      yearOf(year).edges.push(...edges)
+      supplierSchedules.push({ year, schedule })
+    }
+  }
+
+  // ── The Province's Other Supplier Payments ──────────────────────────────────────────────────────
+  //
+  // One schedule a fiscal year: every supplier the Consolidated Revenue Fund paid $25,000 or more,
+  // with no paying ministry. The payer is the fund as a whole (an entity), so nothing here is
+  // attributed to a ministry. Lines that are not one supplier (debt servicing, revenue refunds and the
+  // like, crf-suppliers/aggregate-lines.csv) are counted in the coverage, never as edges.
+
+  const crfSchedules = []
+  if (existsSync(join(crf, 'totals.csv'))) {
+    if (!entities.has(CRF_PAYER)) fail(`crf-suppliers/ needs ${CRF_PAYER} in suppliers/entities.csv`)
+    const summary = new Map(csv(join(crf, 'summary.csv')).map((row) => [Number(row.fye), row]))
+    for (const file of csv(join(crf, 'totals.csv'))) {
+      const fye = Number(file.fye)
+      const year = yearOfFye(fye)
+      const { start, end } = periodOf(year)
+      const id = `crf-suppliers:${year}`
+      const where = `crf-suppliers/fye${fye}.csv`
+      const printed = summary.get(fye) ?? fail(`crf-suppliers/summary.csv: no row for FYE ${fye}`)
+      const thousands = (key) => {
+        const value = Number(printed[key])
+        if (printed[key] === '' || !Number.isInteger(value)) fail(`crf-suppliers/summary.csv FYE ${fye}: ${key}`)
+        return value
+      }
+      const listed = thousands('listed_thousands')
+      const underThreshold = thousands('under_threshold_thousands')
+      const benefitsTransfer = thousands('benefits_transfer_thousands')
+      const scheduleTotal = thousands('schedule_total_thousands')
+      if (listed + underThreshold + benefitsTransfer !== scheduleTotal) fail(`crf-suppliers/summary.csv FYE ${fye}: the printed lines do not add to the printed total`)
+      const reconciled = Math.round(Number(file.total) / 1000) === listed
+      if ((file.reconciled === 'yes') !== reconciled) fail(`crf-suppliers/totals.csv FYE ${fye}: reconciled is ${file.reconciled}`)
+      if (!reconciled && !printed.note) fail(`crf-suppliers/summary.csv FYE ${fye}: not reconciled, and no note says why`)
+
+      const sourceRows = new Set()
+      const edges = csv(join(crf, `fye${fye}.csv`)).map((row) => {
+        const sourceRow = Number(row.source_row)
+        const at = `${where} row ${row.source_row}`
+        if (Number(row.fye) !== fye) fail(`${at}: a row of FYE ${row.fye}`)
+        if (!Number.isInteger(sourceRow) || sourceRow < 2) fail(`${at}: source_row`)
+        if (sourceRows.has(sourceRow)) fail(`${at}: source_row twice`)
+        sourceRows.add(sourceRow)
+        if (!/^-?\d+$/.test(row.amount)) fail(`${at}: amount ${JSON.stringify(row.amount)} is not whole dollars`)
+        if (!isSiteBody(row.body_id)) fail(`${at}: ${row.body_id} is not a site body`)
+        if (!standsDuring(row.body_id, start, end)) fail(`${at}: ${row.body_id} does not stand in ${year}`)
+        if (!MATCH_RULES.includes(row.match_rule)) fail(`${at}: match rule ${row.match_rule}`)
+        if (!row.supplier_as_printed) fail(`${at}: no supplier name`)
+        nodeOf(row.body_id)
+        return {
+          schedule: id, from: CRF_PAYER, fromName: 'Consolidated Revenue Fund', fromJoin: 'schedule',
+          to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, amount: Number(row.amount), row: sourceRow
+        }
+      })
+      const coverage = {
+        rows: Number(file.rows), total: Number(file.total), matchedRows: Number(file.matched_rows), matchedTotal: Number(file.matched_total),
+        recipients: Number(file.bodies), listedTotal: null, underThresholdTotal: null, grandTotal: null, reconciled,
+        aggregateRows: Number(file.aggregate_rows), aggregateTotal: Number(file.aggregate_total),
+        printed: { unit: 'thousands', listed, underThreshold, benefitsTransfer, total: scheduleTotal }
+      }
+      for (const [key, value] of Object.entries(coverage)) if (typeof value === 'number' && !Number.isInteger(value)) fail(`crf-suppliers/totals.csv FYE ${fye}: ${key}`)
+      if (edges.length !== coverage.matchedRows) fail(`${where} has ${edges.length} rows, totals.csv says ${coverage.matchedRows}`)
+      if (edges.reduce((sum, edge) => sum + edge.amount, 0) !== coverage.matchedTotal) fail(`${where} does not add to totals.csv's matched total`)
+      if (new Set(edges.map((edge) => edge.to)).size !== coverage.recipients) fail(`${where}: totals.csv's bodies is not the file's`)
+      if (!/^https:\/\//.test(file.source_url) || !/^https:\/\//.test(printed.document_url)) fail(`crf-suppliers FYE ${fye}: a source URL`)
+      const schedule = {
+        id, kind: 'supplier-payment', payer: CRF_PAYER, payerName: 'Consolidated Revenue Fund',
+        title: `Other Suppliers for the Fiscal Year Ended March 31, ${fye} (Details of payees receiving $25,000 or more)`,
+        source: {
+          title: CRF_TITLE, url: file.source_url, dataset: CRF_DATASET, format: file.format,
+          publication: {
+            title: `Public Accounts ${year.replace('-', '/')}, Consolidated Revenue Fund Detailed Schedules of Payments: Summary of Payments, Other Suppliers`,
+            url: printed.document_url, page: Number(printed.pdf_page)
+          }
+        },
+        period: { label: year, start, end }, basis: 'cash', status: 'actual', threshold: 25000, unit: 'dollars',
+        method: file.format === 'xlsx' ? 'catalogue xlsx (labelled CSV)' : 'catalogue csv', locator: 'row',
+        coverage,
+        ...(printed.note ? { note: printed.note } : {})
+      }
+      yearOf(year).schedules.push(schedule)
+      yearOf(year).edges.push(...edges)
+      crfSchedules.push({ year, schedule })
+    }
+    nodeOf(CRF_PAYER)
+  }
+
+  // ── Writing ──────────────────────────────────────────────────────────────────────────────────────
+
+  const files = new Map()
+  const index = []
+  const indexEntry = (schedule) => ({
+    id: schedule.id, payer: schedule.payer, label: schedule.period.label, start: schedule.period.start, end: schedule.period.end,
+    rows: schedule.coverage.rows, total: schedule.coverage.total, matchedRows: schedule.coverage.matchedRows, matchedTotal: schedule.coverage.matchedTotal,
+    reconciled: schedule.coverage.reconciled
+  })
+  const nodes = new Map()
+  const role = (id, key, year) => {
+    if (!nodes.has(id)) nodes.set(id, { ...nodeOf(id), roles: {} })
+    const roles = nodes.get(id).roles
+    if (!roles[key]) roles[key] = new Set()
+    roles[key].add(year)
+  }
+  const kindKey = { transfer: ['tp', 'tr'], 'supplier-payment': ['sp', 'sr'], grant: ['gp', 'gr'] }
+  for (const year of [...years.keys()].sort()) {
+    const { period, schedules, edges } = years.get(year)
+    const kindOf = new Map(schedules.map((schedule) => [schedule.id, schedule.kind]))
+    const order = new Map(schedules.map((schedule, at) => [schedule.id, at]))
+    // Transfers first, then the bodies' own supplier schedules, then their grants schedules, then the
+    // Province's Other Supplier Payments (added later: kept last so the order of the earlier schedules
+    // does not change).
+    const rank = (schedule) => (schedule.kind === 'transfer' ? 0 : schedule.payer === CRF_PAYER ? 3 : schedule.kind === 'grant' ? 2 : 1)
+    schedules.sort((a, b) => rank(a) - rank(b) || byText(a.id, b.id))
+    schedules.forEach((schedule, at) => order.set(schedule.id, at))
+    edges.sort((a, b) => order.get(a.schedule) - order.get(b.schedule) || byText(a.fromName, b.fromName) || b.amount - a.amount || a.row - b.row)
+    const ids = new Set()
+    for (const edge of edges) {
+      const [paying, paid] = kindKey[kindOf.get(edge.schedule)]
+      if (edge.from) { ids.add(edge.from); role(edge.from, paying, year) }
+      ids.add(edge.to); role(edge.to, paid, year)
+    }
+    for (const schedule of schedules) {
+      if (schedule.payer) { ids.add(schedule.payer); role(schedule.payer, kindKey[schedule.kind][0], year) }
+      for (const payer of schedule.payers ?? []) if (payer.id) { ids.add(payer.id); role(payer.id, kindKey[schedule.kind][0], year) }
+    }
+    const yearNodes = Object.fromEntries([...ids].sort().map((id) => [id, nodeOf(id)]))
+    files.set(`${year}.json`, `${JSON.stringify({ year, period, checked: MONEY_CHECKED, schedules, edges, nodes: yearNodes })}\n`)
+    const transfer = schedules.find((schedule) => schedule.kind === 'transfer')
+    index.push({
+      year, start: period.start, end: period.end, schedules: schedules.length, edges: edges.length,
+      ...(transfer ? { transfer: { ...transfer.coverage, payers: transfer.payers.length, edges: edges.filter((edge) => edge.schedule === transfer.id).length } } : {}),
+      supplierPayment: schedules.filter((schedule) => schedule.kind === 'supplier-payment').map(indexEntry),
+      // Grants and contributions, only in a year that has a grants schedule: never mixed into supplierPayment.
+      ...(schedules.some((schedule) => schedule.kind === 'grant') ? { grant: schedules.filter((schedule) => schedule.kind === 'grant').map(indexEntry) } : {})
+    })
+  }
+
+  // Per organization: its name and type, and the fiscal years it pays or is paid in, by kind, as runs
+  // of consecutive fiscal years, each [first, last] ("2024-25" alone is ["2024-25", "2024-25"]).
+  const runs = (set) => {
+    const starts = [...set].map((year) => Number(year.slice(0, 4))).sort((a, b) => a - b)
+    const out = []
+    for (const start of starts) {
+      const last = out.at(-1)
+      if (last && last[1] === start - 1) last[1] = start
+      else out.push([start, start])
+    }
+    return out.map((run) => run.map((start) => yearOfFye(start + 1)))
+  }
+  const indexNodes = Object.fromEntries([...nodes.keys()].sort().map((id) => {
+    const { name, type, kind, roles } = nodes.get(id)
+    return [id, { n: name, t: type, ...(kind ? { k: kind } : {}), ...Object.fromEntries(Object.keys(roles).sort().map((key) => [key, runs(roles[key])])) }]
+  }))
+  const sources = {
+    transfers: { title: TRANSFERS_TITLE, url: TRANSFERS_DATASET },
+    // One entry for the Province's yearly files (each year file's schedule names its own file).
+    crfSuppliers: { title: CRF_TITLE, url: CRF_DATASET },
+    suppliers: supplierSchedules.map(({ schedule }) => ({ id: schedule.id, payer: schedule.payer, title: schedule.source.title, url: schedule.source.url }))
+  }
+  const indexSource = `// Generated by scripts/build-money.mjs from research/finance/ (transfers/, suppliers/,
+// crf-suppliers/). Do not edit.
+//
+// MONEY_YEARS: each provincial fiscal year with a reported relationship, its dates, how many
+// schedules and edges its file holds, the Government Transfers schedule's coverage (rows and total of
+// the whole published file, the rows and total matched to site bodies, paying ministries, recipient
+// bodies, edges), and each supplier schedule's coverage, the Province's own Other Supplier Payments
+// (crf-suppliers:<year>, paid by the consolidated-revenue-fund entity, no ministry) last; in a year
+// with one, each schedule of grants and contributions (grant). Coverage is never summed across
+// schedules.
+// MONEY_NODES: per organization id, n its name, t its type (ministry, office, body, sub-agency,
+// local, related, entity; k an entity's kind), and the fiscal years it pays (tp, sp, gp) or is paid
+// (tr, sr, gr) in government transfers (t…), supplier payments (s…) and grants and contributions
+// (g…), as runs of consecutive fiscal years, each [first, last]. A ministry is a payer (tp) in every year the schedule prints it, even
+// when none of its payees is a site body. The edges themselves are in
+// public/money/<fiscal-year>.json (research/finance/README.md, section E).
+
+export const MONEY_CHECKED = ${JSON.stringify(MONEY_CHECKED)}
+export const MONEY_YEARS = ${JSON.stringify(index)}
+export const MONEY_SOURCES = ${JSON.stringify(sources, null, 2)}
+export const MONEY_NODES = ${JSON.stringify(indexNodes)}
+`
+  const stats = {
+    years: index.length,
+    edges: index.reduce((total, year) => total + year.edges, 0),
+    supplierSchedules: supplierSchedules.filter(({ schedule }) => schedule.kind === 'supplier-payment').length,
+    grantSchedules: supplierSchedules.filter(({ schedule }) => schedule.kind === 'grant').length,
+    crfSchedules: crfSchedules.length,
+    nodes: nodes.size,
+    joins
+  }
+  return { files, indexSource, stats }
+}
+
+// ── Command line ─────────────────────────────────────────────────────────────────────────────────
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const CHECK = process.argv.includes('--check')
+  const INDEX_OUT = resolve('src/government/moneyIndex.js')
+  const PUBLIC_OUT = resolve('public/money')
+  const { files, indexSource, stats } = buildMoney()
+  if (CHECK) {
+    const stale = []
+    if (!existsSync(INDEX_OUT) || readFileSync(INDEX_OUT, 'utf8') !== indexSource) stale.push(INDEX_OUT)
+    const onDisk = existsSync(PUBLIC_OUT) ? readdirSync(PUBLIC_OUT) : []
+    for (const [name, text] of files) if (!onDisk.includes(name) || readFileSync(join(PUBLIC_OUT, name), 'utf8') !== text) stale.push(`public/money/${name}`)
+    for (const name of onDisk) if (!files.has(name)) stale.push(`public/money/${name} (no longer generated)`)
+    if (stale.length) { console.error(`Money outputs need rebuilding (node scripts/build-money.mjs):\n${stale.join('\n')}`); process.exit(1) }
+  } else {
+    writeFileSync(INDEX_OUT, indexSource)
+    if (existsSync(PUBLIC_OUT)) rmSync(PUBLIC_OUT, { recursive: true })
+    mkdirSync(PUBLIC_OUT, { recursive: true })
+    for (const [name, text] of files) writeFileSync(join(PUBLIC_OUT, name), text)
+  }
+  const joined = stats.joins.filter((each) => each.id)
+  console.log(`${stats.years} years, ${stats.edges} edges, ${stats.supplierSchedules} supplier schedules, ${stats.grantSchedules} grants schedules, ${stats.crfSchedules} CRF supplier schedules, ${stats.nodes} organizations; transfer payers joined ${joined.length} of ${stats.joins.length} (by rows ${joined.reduce((sum, each) => sum + each.rows, 0)} of ${stats.joins.reduce((sum, each) => sum + each.rows, 0)})${CHECK ? ' — up to date' : ''}`)
+  if (process.argv.includes('--report')) {
+    for (const fye of [...new Set(stats.joins.map((each) => each.fye))]) {
+      const all = stats.joins.filter((each) => each.fye === fye)
+      const done = all.filter((each) => each.id)
+      const pct = (part, whole) => `${((100 * part) / whole).toFixed(1)}%`
+      const dollars = (list) => list.reduce((sum, each) => sum + each.total, 0)
+      console.log(`FYE ${fye}: ${done.length}/${all.length} payers joined (${pct(dollars(done), dollars(all))} of dollars); unjoined: ${all.filter((each) => !each.id).map((each) => JSON.stringify(each.printed)).join(', ') || 'none'}`)
+    }
+  }
+}

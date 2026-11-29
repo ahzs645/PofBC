@@ -478,7 +478,11 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     const period = stated ? statedPeriod(record) : null
     // FNHA is governed by First Nations, not by a ministry: it is a partner, never a child.
     const partnerOnly = PARTNERS.some((partner) => partner.body === body.id)
-    const group = partnerOnly ? null : transfer?.id ?? stated ?? (present && currentById.has(body.id) ? inferredGroup(body) : inferredGroup(presentOf(record ?? body)))
+    // A body drawn outside government answers to a ministry only where a source says so: it is never
+    // placed under the ministry of the body its services passed to (the Western Canada Lottery
+    // Foundation's to BCLC).
+    const outside = Boolean(body.lane) && !transfer && !stated
+    const group = partnerOnly || outside ? null : transfer?.id ?? stated ?? (present && currentById.has(body.id) ? inferredGroup(body) : inferredGroup(presentOf(record ?? body)))
     const family = lineage(body.id)
     const subjects = [body.id, ...family.cameFrom.map((entry) => entry.id), family.became?.id].filter(Boolean)
     const operating = operatingNameIn(body.id, year)
@@ -526,7 +530,8 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     })
     placed.add(body.id)
     if (group) link(group, node.id, 'responsible')
-    if (body.kind === 'officer') link(assembly.id, node.id, 'appoints')
+    // Officers of the Legislature and its committees are the Assembly's own appointments.
+    if (body.kind === 'officer' || body.kind === 'committee') link(assembly.id, node.id, 'appoints')
     if (body.kind === 'central-agency' && !group) link(premierNode.id, node.id, 'responsible')
     return node
   }
@@ -554,7 +559,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     place({ ...body, established, head: head ?? null, description: body.description ?? record?.description ?? null }, record)
   }
 
-  const KIND = { 'crown-corporation': 'crown-corporation', agency: 'agency', tribunal: 'tribunal', 'health-authority': 'health-authority', independent: 'independent' }
+  const KIND = { 'crown-corporation': 'crown-corporation', agency: 'agency', tribunal: 'tribunal', 'health-authority': 'health-authority', independent: 'independent', committee: 'committee' }
   // What a body was called on the day: the period an order gave it, or its record's name.
   const nameOn = (record) => (record.names ?? []).find(([, from, to]) => (!from || startOf(from) <= day) && (!to || startOf(to) > day)) ?? null
   // Between the last day the old name is shown and the latest day of the rename, either name may be the
@@ -593,8 +598,10 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     place({
       id: record.id,
       kind: KIND[record.kind] ?? 'agency',
-      branch: 'executive',
-      ring: 'outer',
+      // A committee of the Legislature (the Crown corporations committees, 1977-1985 and from 2001)
+      // sits in the legislative sector beside the officers; every other body is the executive's.
+      branch: record.kind === 'committee' ? 'legislative' : 'executive',
+      ring: record.kind === 'committee' ? 'oversight' : 'outer',
       // Not an agent of the government, though the Province holds a stake in it or a lever on it (BC
       // Ferries since 2003): drawn apart from the ministries, in a lane of its own.
       ...(record.kind === 'independent' ? { lane: 'outside' } : {}),
@@ -606,7 +613,9 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       ...(record.identityFacet ? { identityFacet: record.identityFacet } : {}),
       established: record.established,
       ended: record.ended,
-      head: null,
+      // Whoever held its office that year, where the holders are recorded (the Liquor Control
+      // Board's sole commissioners, 1932-1969).
+      head: OFFICES.has(record.id) ? officeHolderOn(record.id, day) : null,
       description: record.description,
       historical: true,
       ...(seenOn ? { presence: 'seen', firstSeen: seenOn } : {}),
