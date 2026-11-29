@@ -371,9 +371,10 @@ const ICBC_RIGHTS = {
 const BCLC_RIGHTS = { status: 'unresolved', note: `BCLC’s mark. ${NO_PERMISSION}` }
 
 /** A mark from a package, drawn as the file has it, with `reverse` the file to show on a dark page. */
-const supplied = (identity) => ({ id, label, note, years, reverse, onDark, alternates, markLabel }) => ({
+// `owner`: the graph body a mark belongs to, when not the collection's own (a successor's identity).
+const supplied = (identity) => ({ id, label, note, years, reverse, onDark, alternates, markLabel, owner }) => ({
   id, kind: 'supplied', mark: id, label, note, years, ...(reverse ? { reverse } : {}), ...(onDark ? { onDark } : {}),
-  ...(alternates ? { alternates } : {}), ...(markLabel ? { markLabel } : {}), identity
+  ...(alternates ? { alternates } : {}), ...(markLabel ? { markLabel } : {}), ...(owner ? { owner } : {}), identity
 })
 
 /** Rebuilt by the package's researcher from a registry drawing, a photograph or a screenshot. */
@@ -669,6 +670,9 @@ const BCF_ENTRIES = {
       rights: BCF_RIGHTS
     })({
       id: 'bcf-wave',
+      // The identity of British Columbia Ferry Services Inc., the company that replaced the Crown
+      // corporation on 2 April 2003, so its node in the graph finds this collection.
+      owner: 'bc-ferry-services-inc',
       label: 'Wave and wordmark',
       years: '2003–present',
       reverse: 'bcf-wave-white',

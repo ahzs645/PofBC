@@ -1583,9 +1583,48 @@ const CURATED_SUBJECTS = [
     "note": "A corporation without share capital holding BC Ferries’ voting share; do not overwrite the 1964–1977 Authority.",
     "relations": [
       {
-        "subject": "bc-ferry-corporation",
+        "subject": "bc-ferry-services-inc",
         "type": "shareholder-of",
         "note": "Under the Coastal Ferry Act of 2003 the Authority holds the single voting share of BC Ferry Services Inc., the operator that succeeded the British Columbia Ferry Corporation; the Province holds its preferred shares."
+      }
+    ]
+  },
+  {
+    "id": "bc-ferry-services-inc",
+    "label": "BC Ferries (British Columbia Ferry Services Inc.)",
+    "name": "British Columbia Ferry Services Inc.",
+    "kind": "public-corporation",
+    "family": "ferries",
+    "graphNode": "bc-ferry-services-inc",
+    "aliases": [
+      "BC Ferries",
+      "British Columbia Ferry Services",
+      "BC Ferry Services Inc."
+    ],
+    "collectionIds": [
+      "bc-ferries"
+    ],
+    "salaryEmployers": [],
+    "priority": 2,
+    "scope": "core",
+    "sources": [
+      {
+        "title": "BC Ferries consolidated financial statements, years ended 31 March 2026 and 2025",
+        "url": "https://www.bcferries.com/web_image/hc6/h92/9091176464414.pdf",
+        "note": "Company overview (PDF p. 10): incorporated under the Company Act by way of conversion on April 2, 2003."
+      },
+      {
+        "title": "Coastal Ferry Act, 2003 (historical version)",
+        "url": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1039790163"
+      }
+    ],
+    "nextAction": "Find the company’s own announcement or graphic standards for the wave signature introduced with it.",
+    "note": "The coastal ferry operator since 2 April 2003, when the British Columbia Ferry Corporation was converted into a company and stopped being an agent of the government. Its wave signature was introduced with the company; the Crown corporation’s marks stay with the Crown corporation in the same collection.",
+    "relations": [
+      {
+        "subject": "bc-ferry-corporation",
+        "type": "successor-of",
+        "label": "Converted from the Crown corporation on 2 April 2003"
       }
     ]
   },

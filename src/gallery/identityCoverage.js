@@ -77,13 +77,21 @@ export const buildIdentityCoverage = (subjects, collections) => subjects.map((su
 // Retain the complete earlier queue without making its two legal kinds the eligibility rule.
 // The curated register takes precedence when it has a more specific account of the same subject.
 const curatedIds = new Set(IDENTITY_SUBJECTS.map((subject) => subject.id))
+// Names a legacy body also goes by that its register record lacks, so search and the missing-
+// organizations audit find it under them.
+const LEGACY_ALIASES = {
+  // First Peoples' Heritage, Language and Culture Act, RSBC 1996 c. 147, s. 3: the corporation's
+  // statutory name, and the Legislative Library's author heading for its reports.
+  'first-peoples-cultural-council': ['First Peoples’ Heritage, Language and Culture Council', 'First Peoples’ Heritage, Language & Culture Council']
+}
+
 export const LEGACY_IDENTITY_SUBJECTS = COLLECTING.filter((body) => !curatedIds.has(body.id)).map((body) => {
   const research = COLLECTION_RESEARCH.get(body.id)
   return {
     id: body.id, label: body.shortName || body.name, name: body.name, kind: body.kind,
     family: body.kind === 'health-authority' ? 'atlas-health' : 'atlas-crowns',
     graphNode: body.id, graphYear: body.current ? null : body.to ? body.to - 1 : body.from,
-    aliases: [body.shortName].filter(Boolean), scope: 'core', priority: 3,
+    aliases: [body.shortName, ...(LEGACY_ALIASES[body.id] ?? [])].filter(Boolean), scope: 'core', priority: 3,
     collectionIds: GALLERY_COLLECTIONS.filter((collection) => nodesOf(collection).includes(body.id)).map((collection) => collection.id),
     entryOwner: body.id, sources: [], relations: [], salaryEmployers: [],
     identityStatus: research?.status === 'source-found' ? undefined : 'artwork-missing',
