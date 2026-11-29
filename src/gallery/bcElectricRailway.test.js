@@ -4,15 +4,29 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import {
   BCER_ID, BCE_IDENTITY_ID, BCER_BODY, BCER_SUBJECT, BCER_HANDBILL, BCER_GUIDE,
-  BCE_IDENTITY_BODY, BCE_SCRIPT_LOGO, BCE_INITIALS_LOGO
+  BCER_SCRIPT_WORDMARK, BCE_IDENTITY_BODY, BCE_SERVICES_EMBLEM, BCE_SCRIPT_LOGO,
+  BCE_SCRIPT_CLEAN_LOGO, BCE_INITIALS_LOGO, BCE_RIGHT_INITIALS_LOGO
 } from './bcElectricRailway.js'
-import { identitySubjectById, searchIdentitySubjects } from './identityCoverage.js'
+import { IDENTITY_COVERAGE, identitySubjectById, searchIdentitySubjects } from './identityCoverage.js'
 import { adoptionOf, collectedEntriesOf } from './collectedCollections.js'
-import { GALLERY_COLLECTIONS, entriesOf } from './collections.js'
+import { collectingFrom } from './collectingSource.js'
+import { GALLERY_COLLECTIONS, collectionById, entriesOf, findGalleryEntry } from './collections.js'
+import { CURRENT_BODIES } from '../government/currentData.js'
+import { HISTORICAL_BODIES } from '../government/historyData.js'
 import { governmentIn } from '../government/snapshot.js'
 
 const parentId = 'bc-electric-company-crown'
 const manifest = JSON.parse(readFileSync(new URL('../../research/identity/bc-electric-railway-2026-11-29/assets-manifest.json', import.meta.url), 'utf8'))
+const artworkBodies = [BCER_BODY, BCE_IDENTITY_BODY]
+const artworkAssets = artworkBodies.flatMap(({ assets }) => assets)
+const expectedDates = new Map([
+  [BCER_SCRIPT_WORDMARK.id, ['1915-11-19', 'publication-date']],
+  [BCE_SERVICES_EMBLEM.id, ['1946-03-21', 'report-date']],
+  [BCE_SCRIPT_LOGO.id, ['1952-03-27', 'report-date']],
+  [BCE_SCRIPT_CLEAN_LOGO.id, ['1955-03-24', 'report-date']],
+  [BCE_INITIALS_LOGO.id, ['1957-10-18', 'edition-date']],
+  [BCE_RIGHT_INITIALS_LOGO.id, ['1959-02-23', 'report-date']]
+])
 
 test('Railway aliases find its legal record without conflating BC Rail or the Crown parent', () => {
   for (const query of ['BCER', 'B.C.E.R.', 'BC Electric Railway', 'B. C. Electric Railway Co.', 'British Columbia Electric Railway Company']) {
@@ -27,21 +41,26 @@ test('Railway aliases find its legal record without conflating BC Rail or the Cr
   assert.ok(searchIdentitySubjects('BC Electric Railway logo').some(({ id }) => id === BCE_IDENTITY_ID))
 })
 
-test('artifacts and a shared identity do not fill either legal company’s artwork gap', () => {
+test('the 1915 advertisement establishes Railway artwork while the Crown parent’s gap stays open', () => {
   const railway = identitySubjectById(BCER_ID)
   const parent = identitySubjectById(parentId)
   const shared = identitySubjectById(BCE_IDENTITY_ID)
-  assert.equal(railway.state, 'shared-identity')
+  assert.equal(railway.state, 'raster-held')
+  assert.equal(railway.hasArtwork, true)
+  assert.deepEqual(railway.entries.map(({ id }) => id), [BCER_SCRIPT_WORDMARK.id])
+  assert.deepEqual(railway.collections.map(({ id }) => id), [`collected-${BCER_ID}`])
+  assert.ok(railway.entries.every(({ owner }) => owner === BCER_ID))
+  assert.deepEqual(BCER_BODY.assets, [BCER_SCRIPT_WORDMARK])
+  assert.match(BCER_SCRIPT_WORDMARK.notes, /advertisement explicitly naming British Columbia Electric Railway Company, Limited/)
+  assert.match(BCER_SCRIPT_WORDMARK.notes, /private period/)
+  assert.match(BCER_SCRIPT_WORDMARK.notes, /without claiming exclusive trademark ownership/)
   assert.equal(parent.state, 'source-located')
-  for (const subject of [railway, parent]) {
-    assert.equal(subject.hasArtwork, false, subject.id)
-    assert.deepEqual(subject.entries, [], subject.id)
-    assert.deepEqual(subject.collections, [], subject.id)
-  }
-  assert.deepEqual(BCER_BODY.assets, [])
+  assert.equal(parent.hasArtwork, false)
+  assert.deepEqual(parent.entries, [])
+  assert.deepEqual(parent.collections, [])
   assert.deepEqual(railway.artifacts.map(({ id }) => id), [BCER_HANDBILL.id, BCER_GUIDE.id])
   assert.equal(shared.state, 'raster-held')
-  assert.equal(shared.entries.length, 2)
+  assert.equal(shared.entries.length, 4)
   assert.ok(shared.entries.every(({ owner }) => owner === BCE_IDENTITY_ID))
   assert.ok(!GALLERY_COLLECTIONS.flatMap(entriesOf).some((entry) =>
     entry.id === BCER_HANDBILL.id || entry.asset?.file === BCER_HANDBILL.file), 'the handbill is an artifact, not a logo entry')
@@ -50,59 +69,126 @@ test('artifacts and a shared identity do not fill either legal company’s artwo
   assert.match(BCER_HANDBILL.note, /does not establish a standardized corporate logo or Crown-period use/)
 })
 
-test('the script and initials designs stay distinct, with the tiny detail kept as a download', () => {
-  const entries = collectedEntriesOf(BCE_IDENTITY_ID)
-  assert.deepEqual(entries.map(({ id }) => id), [BCE_SCRIPT_LOGO.id, BCE_INITIALS_LOGO.id])
-  assert.equal(new Set(entries.map(({ asset }) => asset.file)).size, 2)
+test('six original raster specimens form five designs in two separately attributed collections', () => {
+  const railway = collectedEntriesOf(BCER_ID)
+  const shared = collectedEntriesOf(BCE_IDENTITY_ID)
+  assert.deepEqual(railway.map(({ id }) => id), [BCER_SCRIPT_WORDMARK.id])
+  assert.deepEqual(shared.map(({ id }) => id), [
+    BCE_SERVICES_EMBLEM.id, BCE_SCRIPT_LOGO.id, BCE_INITIALS_LOGO.id, BCE_RIGHT_INITIALS_LOGO.id
+  ])
+  const entries = [...railway, ...shared]
+  assert.equal(entries.length, 5)
+  assert.equal(artworkAssets.length, 6)
+  assert.equal(new Set(artworkAssets.map(({ file }) => file)).size, 6)
+  assert.equal(entries.flatMap((entry) => entry.versions ?? [entry.asset]).length, 6)
   for (const entry of entries) {
-    assert.equal(entry.owner, BCE_IDENTITY_ID)
-    assert.equal(entry.asset.isVector, false)
-    assert.equal(entry.asset.reconstruction, false)
     assert.equal(entry.identity.provenance, 'published_raster')
-    assert.equal(entry.asset.variantOf, undefined)
-    assert.equal(entry.versions, undefined, 'two different layouts must not become versions of one design')
+    for (const asset of entry.versions ?? [entry.asset]) {
+      assert.equal(asset.isVector, false, asset.id)
+      assert.equal(asset.reconstruction, false, asset.id)
+    }
   }
-  assert.equal(entries[1].asset.file, BCER_GUIDE.file, 'the dated full guide is the principal specimen')
-  const detail = BCE_INITIALS_LOGO.downloads[0]
-  assert.ok(!entries.some(({ asset }) => asset.file === detail.file), 'the 57 × 75 crop is not a third design')
-  assert.equal(manifest.assets.find(({ file }) => file === `public/${detail.file}`).role, 'supporting-detail')
+  for (const body of artworkBodies) {
+    const collection = collectionById(`collected-${body.id}`)
+    assert.ok(collection)
+    assert.ok(collection.entries.every(({ owner }) => owner === body.id))
+  }
 })
 
-test('1952 report and 1957 edition dates remain sightings rather than adoption dates', () => {
-  const expected = new Map([[BCE_SCRIPT_LOGO.id, '1952-03-27'], [BCE_INITIALS_LOGO.id, '1957-10-18']])
-  for (const entry of collectedEntriesOf(BCE_IDENTITY_ID)) {
-    const date = expected.get(entry.id)
-    assert.equal(entry.asset.specimenDate, date)
-    assert.equal(entry.asset.sourceDate, date)
-    assert.equal(adoptionOf(entry.asset), undefined)
-    assert.equal(entry.years, `Seen ${date}`)
+test('the cleaner 1955 script becomes the default without losing the 1952 route or source version', () => {
+  const entry = findGalleryEntry(BCE_SCRIPT_LOGO.id)
+  assert.equal(entry.id, BCE_SCRIPT_LOGO.id, 'the established design URL is stable')
+  assert.equal(entry.asset.id, BCE_SCRIPT_CLEAN_LOGO.id)
+  assert.equal(entry.asset.file, BCE_SCRIPT_CLEAN_LOGO.file)
+  assert.equal(findGalleryEntry(BCE_SCRIPT_CLEAN_LOGO.id), entry)
+  assert.deepEqual(entry.versions.map(({ id }) => id), [BCE_SCRIPT_CLEAN_LOGO.id, BCE_SCRIPT_LOGO.id])
+  assert.deepEqual(entry.versions.map(({ versionLabel }) => versionLabel), [
+    '1955 report · cleaner specimen', '1952 report · earlier specimen'
+  ])
+  const earlier = entry.versions.find(({ id }) => id === BCE_SCRIPT_LOGO.id)
+  assert.equal(earlier.file, BCE_SCRIPT_LOGO.file)
+  assert.equal(earlier.sourceUrl, BCE_SCRIPT_LOGO.sourceUrl)
+  assert.equal(earlier.variantOf, BCE_SCRIPT_CLEAN_LOGO.id)
+  assert.equal(collectionById(`collected-${BCE_IDENTITY_ID}`).cover, entry.id)
+})
+
+test('left- and right-facing initials stay distinct, with the guide detail kept as a download', () => {
+  const entries = collectedEntriesOf(BCE_IDENTITY_ID)
+  const transit = entries.find(({ id }) => id === BCE_INITIALS_LOGO.id)
+  const right = entries.find(({ id }) => id === BCE_RIGHT_INITIALS_LOGO.id)
+  assert.notEqual(transit, right)
+  for (const entry of [transit, right]) {
+    assert.equal(entry.asset.variantOf, undefined)
+    assert.equal(entry.versions, undefined, 'different layouts must not become source versions of one design')
+  }
+  assert.equal(transit.asset.file, BCER_GUIDE.file, 'the dated full guide is the principal transit specimen')
+  assert.match(BCE_RIGHT_INITIALS_LOGO.notes, /right-facing/)
+  assert.match(BCE_RIGHT_INITIALS_LOGO.notes, /differs from the left-facing transit insignia/)
+  const detail = BCE_INITIALS_LOGO.downloads[0]
+  assert.ok(!artworkAssets.some(({ file }) => file === detail.file), 'the 57 × 75 crop is not a separate specimen')
+  assert.equal(manifest.assets.find(({ file }) => file === `public/${detail.file}`).role, 'supporting-detail')
+  const earlierSighting = BCE_INITIALS_LOGO.alsoSeen.find(({ date }) => date === '1954-03-01')
+  assert.equal(earlierSighting?.source, 'https://localhistory.vpl.ca/link/photos14428')
+  assert.match(earlierSighting.label, /Artray 82465/)
+  const photograph = manifest.assets.find(({ sourceId }) => sourceId === 'vpl-artray-82465-insignia-1954')
+  assert.equal(photograph.role, 'corroborating-sighting')
+  assert.deepEqual([photograph.sourceDate.date, photograph.sourceDate.kind], ['1954-03-01', 'photograph-date'])
+  assert.ok(!manifest.acceptedSpecimenFiles.includes(photograph.file))
+})
+
+test('publication, report, edition and photograph dates remain sightings rather than adoption dates', () => {
+  for (const asset of artworkAssets) {
+    const [date, kind] = expectedDates.get(asset.id)
+    assert.equal(asset.specimenDate, date, asset.id)
+    assert.equal(asset.sourceDate, date, asset.id)
+    assert.equal(adoptionOf(asset), undefined, asset.id)
+    const row = manifest.assets.find(({ file }) => file === `public/${asset.file}`)
+    assert.deepEqual([row.sourceDate.date, row.sourceDate.kind], [date, kind], asset.id)
+  }
+  const expectedLabels = new Map([
+    [BCER_SCRIPT_WORDMARK.id, 'Seen 1915-11-19'],
+    [BCE_SERVICES_EMBLEM.id, 'Seen 1946-03-21'],
+    [BCE_SCRIPT_LOGO.id, 'Seen 1952-03-27 and 1955-03-24'],
+    [BCE_INITIALS_LOGO.id, 'Seen 1954-03-01 and 1957-10-18'],
+    [BCE_RIGHT_INITIALS_LOGO.id, 'Seen 1959-02-23']
+  ])
+  for (const entry of artworkBodies.flatMap(({ id }) => collectedEntriesOf(id))) {
+    assert.equal(entry.years, expectedLabels.get(entry.id), entry.id)
     assert.equal(entry.identity.applicability.kind, 'dated_specimen')
     assert.match(entry.identity.applicability.note, /not a verified first use or adoption date/)
+    assert.doesNotMatch(entry.years, /1897/, 'the establishment inscription does not date the emblem')
   }
+  for (const asset of [BCE_SERVICES_EMBLEM, BCE_SCRIPT_LOGO, BCE_SCRIPT_CLEAN_LOGO, BCE_RIGHT_INITIALS_LOGO]) {
+    assert.match(asset.dateNote, /not an established publication day or logo adoption date/, asset.id)
+    assert.match(asset.dateNote, /reporting year/, asset.id)
+  }
+  assert.match(BCER_SCRIPT_WORDMARK.dateNote, /newspaper publication date/)
+  assert.match(BCE_SERVICES_EMBLEM.notes, /1897.*does not date the emblem/)
   assert.match(BCE_SCRIPT_LOGO.dateNote, /1951 is the reporting year/)
-  assert.match(BCE_SCRIPT_LOGO.dateNote, /not an established publication day or logo adoption date/)
-  assert.match(BCE_SCRIPT_LOGO.notes, /27 March 1952; 1951 is the reporting year/)
-  const sourceDates = manifest.assets.filter(({ role }) => role === 'accepted-specimen').map(({ sourceDate }) => [sourceDate.date, sourceDate.kind])
-  assert.deepEqual(sourceDates, [['1952-03-27', 'report-date'], ['1957-10-18', 'edition-date']])
 })
 
-test('held public originals and downloads agree with their provenance hashes', () => {
+test('schema 2 provenance covers every held specimen, download and proof with matching hashes', () => {
+  assert.equal(manifest.schemaVersion, 2)
+  assert.deepEqual([...manifest.identitySubjectIds].sort(), [BCER_ID, BCE_IDENTITY_ID].sort())
+  assert.equal(manifest.assets.length, 19)
+  assert.equal(new Set(manifest.assets.map(({ file }) => file)).size, 19)
   const publicRows = manifest.assets.filter(({ file }) => file.startsWith('public/'))
-  const expectedFiles = [BCE_SCRIPT_LOGO, BCE_INITIALS_LOGO].flatMap((asset) => [asset.file, ...asset.downloads.map(({ file }) => file)])
+  const expectedFiles = artworkAssets.flatMap((asset) => [asset.file, ...asset.downloads.map(({ file }) => file)])
   assert.deepEqual(publicRows.map(({ file }) => file).sort(), expectedFiles.map((file) => `public/${file}`).sort())
-  assert.deepEqual(manifest.acceptedSpecimenFiles, [BCE_SCRIPT_LOGO.file, BCE_INITIALS_LOGO.file].map((file) => `public/${file}`))
-  assert.equal(manifest.identitySubjectId, BCE_IDENTITY_ID)
-  const files = [...publicRows, { ...BCER_HANDBILL, file: `public/${BCER_HANDBILL.file}` }]
+  assert.deepEqual([...manifest.acceptedSpecimenFiles].sort(), artworkAssets.map(({ file }) => `public/${file}`).sort())
+  assert.deepEqual(manifest.assets.filter(({ role }) => role === 'accepted-specimen').map(({ file }) => file).sort(), [...manifest.acceptedSpecimenFiles].sort())
+  const files = [...manifest.assets, { ...BCER_HANDBILL, file: `public/${BCER_HANDBILL.file}` }]
   for (const record of files) {
     const data = readFileSync(new URL(`../../${record.file}`, import.meta.url))
     assert.equal(data.length, record.bytes, `${record.file}: byte length`)
     assert.equal(createHash('sha256').update(data).digest('hex'), record.sha256, `${record.file}: SHA-256`)
   }
-  for (const asset of [BCE_SCRIPT_LOGO, BCE_INITIALS_LOGO]) {
+  for (const body of artworkBodies) for (const asset of body.assets) {
     const row = publicRows.find(({ file }) => file === `public/${asset.file}`)
     assert.equal(row.sha256, asset.sha256)
     assert.equal(row.bytes, asset.bytes)
-    assert.equal(row.identitySubjectId, BCE_IDENTITY_ID)
+    assert.equal(row.identitySubjectId, body.id)
+    assert.deepEqual([row.width, row.height], [asset.previewWidth, asset.previewHeight])
   }
   assert.equal(BCER_GUIDE.sha256, BCE_INITIALS_LOGO.sha256)
 })
@@ -124,4 +210,13 @@ test('the legal subject navigates to documented 1965 ownership while the visual 
   assert.equal(shared.type, 'shares-identity-with')
   assert.equal(ownership.type, 'owned-by')
   assert.match(ownership.label, /documented 31 March 1965/)
+})
+
+test('the automatic collecting queue does not turn an ownership view into a second Railway company', () => {
+  const crownView = BCER_SUBJECT.graphNode
+  assert.ok(HISTORICAL_BODIES.some(({ id, identityFacetOf }) => id === crownView && identityFacetOf === BCER_ID))
+  assert.ok(!collectingFrom(CURRENT_BODIES, HISTORICAL_BODIES).some(({ id }) => id === crownView))
+  assert.equal(IDENTITY_COVERAGE.filter(({ id }) => id === BCER_ID).length, 1)
+  assert.equal(identitySubjectById(crownView), null)
+  assert.equal(identitySubjectById(BCER_ID).graphNode, crownView, 'the single legal subject still reaches its Crown ownership evidence')
 })

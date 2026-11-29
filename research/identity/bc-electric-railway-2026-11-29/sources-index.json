@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "observedDate": "2026-11-29",
-  "description": "Source and investigation index. Unheld downloads are distinguished from the six repository files enumerated in assets-manifest.json. No source here supplies an adoption record.",
+  "description": "Investigated publications and archive objects, acceptance decisions and source-file checksums. Only the repository files enumerated in assets-manifest.json are held. Dates remain sightings; no adoption record was found.",
   "sources": [
     {
       "id": "mcgill-bc-power-1951-report",
@@ -112,7 +112,8 @@
         "heldInRepository": false
       },
       "sourceLimit": "Flickr uploader Harbeckian states that the original source was forgotten and suggests a local transit-history book. The upstream publication and complete artist identity remain unverified.",
-      "rightsNote": "Commons applies Canadian and US public-domain templates. These remain attributed uploader classifications; this pass did not independently establish all underlying artist/publication facts."
+      "rightsNote": "Commons applies Canadian and US public-domain templates. These remain attributed uploader classifications; this pass did not independently establish all underlying artist/publication facts.",
+      "followUp": "A 19 November 1915 primary newspaper advertisement confirms an emblem competition, but it does not reproduce this candidate, name a winner or identify J.D.B. Its two sample emblems belong to other utilities. No competition outcome or adoption is inferred."
     },
     {
       "id": "bcer-public-service-book-1926",
@@ -134,7 +135,7 @@
         "heldInRepository": false
       },
       "locator": "Printed page 28, photographs of billboards bearing full Railway Company name and small circular emblems.",
-      "sourceLimit": "The full scan is 6830×5212, but the emblem details are small, angled and halftoned; an exact match to the separate 1915 PNG is not established. UBC access was blocked in this session; the openly hosted Commons scan was inspected as a separate public source.",
+      "sourceLimit": "The full Commons scan is 6830×5212, but the emblem details are small, angled and halftoned; no exact match to the separate 1915 PNG was established. Follow-up retrieved bibliographic metadata and full text through the documented UBC public API; that response did not supply a usable page-image download.",
       "rightsNote": "Commons applies PD Canada and PD US templates to the 1926 publication; preserve source metadata."
     },
     {
@@ -226,6 +227,190 @@
         "basis": "Museum dates the object using the logo lettering/font. Not exact adoption evidence."
       },
       "inspection": "Museum catalogue consulted; separate service wordmark on cup and saucer. No image from this source is accepted in this pass."
+    },
+    {
+      "id": "mcgill-bc-power-1945-report",
+      "decision": "accepted-source",
+      "title": "British Columbia Power Corporation, Limited, Annual Report 1945",
+      "url": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/B/British_Columbia_Power_Corporation_1945.pdf",
+      "rightsNote": "McGill scan of a company publication. No blanket artwork reuse licence verified. Do not represent artwork as covered by repository code licence.",
+      "publisher": "British Columbia Power Corporation, Limited",
+      "custodian": "McGill University Library",
+      "date": {
+        "value": "1946-03-21",
+        "kind": "report-date",
+        "basis": "President's signed report, PDF page 13 (zero-based index 12). Reporting year 1945 is distinct; no adoption or exact publication day established."
+      },
+      "originalDownload": {
+        "sha256": "b313ae0c9e955ac00cc8fac793af3996f4e2a44a68267f354fb46c8f4431057e",
+        "bytes": 3927453,
+        "heldInRepository": false
+      },
+      "nativeGeometryInspection": {
+        "drawingObjectsOnPage": 0,
+        "embeddedImagesOnPage": 2,
+        "logoImageXref": 23,
+        "logoDimensions": [
+          496,
+          496
+        ],
+        "logoBitsPerComponent": 8,
+        "logoColorSpace": "DeviceRGB",
+        "logoFilter": "DCTDecode",
+        "originalRawDctBytesPreserved": true,
+        "otherImage": "xref22, 1520×1920, 1-bit JBIG2 body text",
+        "cropBounds": null
+      }
+    },
+    {
+      "id": "mcgill-bc-power-1954-report",
+      "decision": "accepted-source",
+      "title": "British Columbia Power Corporation, Limited, Annual Report 1954",
+      "url": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637389.pdf",
+      "rightsNote": "McGill scan of a company publication. No blanket artwork reuse licence verified. Do not represent artwork as covered by repository code licence.",
+      "publisher": "British Columbia Power Corporation, Limited",
+      "custodian": "McGill University Library",
+      "date": {
+        "value": "1955-03-24",
+        "kind": "report-date",
+        "basis": "President's signed report, printed page 12, PDF page 14 (index 13). Reporting year 1954 is distinct; no adoption or exact publication day established."
+      },
+      "originalDownload": {
+        "sha256": "5b41ef703c2f13a5017266644030781a6f8c38a44f11a0d75a72c568884dce93",
+        "bytes": 13823863,
+        "heldInRepository": false
+      },
+      "nativeGeometryInspection": {
+        "drawingObjectsOnPage": 0,
+        "embeddedImagesOnPage": 1,
+        "imageXref": 99,
+        "imageDimensions": [
+          1706,
+          2317
+        ],
+        "bitsPerComponent": 8,
+        "colorSpace": "DeviceRGB",
+        "filter": "DCTDecode",
+        "originalRawDctBytesPreserved": true,
+        "cropBounds": [
+          640,
+          1430,
+          1010,
+          1850
+        ],
+        "cropConvention": "left/top inclusive; right/bottom exclusive",
+        "cropDimensions": [
+          370,
+          420
+        ]
+      },
+      "userSuppliedPdfByteIdentical": true
+    },
+    {
+      "id": "mcgill-bc-power-1958-report",
+      "decision": "accepted-source",
+      "title": "British Columbia Power Corporation, Limited, Annual Report 1958",
+      "url": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637385.pdf",
+      "rightsNote": "McGill scan of a company publication. No blanket artwork reuse licence verified. Do not represent artwork as covered by repository code licence.",
+      "publisher": "British Columbia Power Corporation, Limited",
+      "custodian": "McGill University Library",
+      "date": {
+        "value": "1959-02-23",
+        "kind": "report-date",
+        "basis": "President's signed report, printed page 12, PDF page 14 (index 13). Reporting year 1958 is distinct; no adoption or exact publication day established."
+      },
+      "originalDownload": {
+        "sha256": "ba404df3da1aab7f6b44f2045ff56c84ab6712c085fb70319880fc7634c52e2b",
+        "bytes": 11502272,
+        "heldInRepository": false
+      },
+      "nativeGeometryInspection": {
+        "drawingObjectsOnPage": 0,
+        "embeddedImagesOnPage": 1,
+        "imageXref": 99,
+        "imageDimensions": [
+          1660,
+          2186
+        ],
+        "bitsPerComponent": 8,
+        "colorSpace": "DeviceRGB",
+        "filter": "DCTDecode",
+        "cropBounds": [
+          380,
+          1678,
+          475,
+          1787
+        ],
+        "cropConvention": "left/top inclusive; right/bottom exclusive",
+        "cropDimensions": [
+          95,
+          109
+        ]
+      }
+    },
+    {
+      "id": "vpl-artray-82465-insignia-1954",
+      "decision": "corroborating-sighting",
+      "title": "B.C. Electric bus with new insignia",
+      "url": "https://localhistory.vpl.ca/link/photos14428",
+      "rightsNote": "Vancouver Public Library Copyright",
+      "imageUrl": "https://localhistory.vpl.ca/media/2703/82465.jpg?width=1200",
+      "institution": "Vancouver Public Library",
+      "collection": "Artray Collection",
+      "photographer": "Harry Nygard / Artray",
+      "accession": "82465",
+      "limits": "The archive title calls the insignia new, but no exact corporate adoption announcement is established. The downloaded original JPEG is 550×439 despite width=1200 URL parameter. Logo is photographed and not original vector artwork.",
+      "date": {
+        "value": "1954-03-01",
+        "kind": "photograph-date",
+        "basis": "Photo date supplied by archive"
+      }
+    },
+    {
+      "id": "mov-h2015-37-13-token",
+      "decision": "fare-media-reuse-context-not-corporate-logo",
+      "title": "BC Electric transit token B",
+      "url": "https://openmovportal.ca/argus/final/Portal/Main.aspx?component=AAFG&record=233138fa-2875-46c8-a9af-9a8ef8b6727f",
+      "rightsNote": "Museum states third-party copyright may apply and identifies fair-dealing research/education/review uses; high-resolution images can be ordered. No open reuse licence asserted.",
+      "imageUrl": "https://openmovportal.ca/argus/final/ViewImage.aspx?template=Image&field=DerivedIma&hash=40090b1f174be071e21ef4e48703af2d&width=max&height=max&r=-1735779844&lang=en-CA",
+      "institution": "Museum of Vancouver",
+      "catalogueNumber": "H2015.37.13",
+      "dateOfUse": "1960s / 1960–1970 (museum catalogue range)",
+      "whatItEstablishes": "Museum documents continued use of BC Electric-labelled A/B fare tokens under BC Hydro after 1962. Actual B token has name inscription and a large B; no thunderbird emblem is visible.",
+      "limits": "Museum attribution is retrospective evidence for reuse of existing fare media, not a dated contemporary adoption announcement or a newly verified Crown-period corporate logo."
+    },
+    {
+      "id": "uvic-victoria-times-1915-11-19",
+      "decision": "accepted-source",
+      "title": "Victoria Daily Times, 19 November 1915, BCER emblem-competition advertisement",
+      "url": "https://archive.org/details/victoriadailytimes19151119",
+      "pdfUrl": "https://archive.org/download/victoriadailytimes19151119/1915_11_19.pdf",
+      "publicMirror": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Victoria_Daily_Times_%281915-11-19%29_%28IA_victoriadailytimes19151119%29.pdf",
+      "publisher": "Victoria Daily Times; advertiser British Columbia Electric Railway Company, Limited",
+      "custodian": "University of Victoria Libraries newspaper collection via Internet Archive",
+      "date": {
+        "value": "1915-11-19",
+        "kind": "publication-date",
+        "basis": "The newspaper page header visibly prints Friday, November 19, 1915; the archive item title agrees."
+      },
+      "locator": "Printed page 2; standalone script signature below the company advertisement",
+      "originalDownload": {
+        "sha256": "7c8b296b86e9285e9b2ab0347700afc4f9685e4215a4e106ed8b7dd51f89e26e",
+        "bytes": 16915687,
+        "heldInRepository": false
+      },
+      "nativeGeometryInspection": {
+        "pdfPageIndex": 1,
+        "imageXref": 18,
+        "imageFilter": "JPXDecode",
+        "nativeImageDimensions": [
+          4112,
+          5168
+        ],
+        "result": "Original newspaper is a raster scan, decoded without resampling before exact pixel crop."
+      },
+      "sourceLimit": "The ad does not show the ornate circular candidate, name a winner or identify J.D.B. Similar subject matter and the inscribed year do not establish that the candidate won, was adopted, or originated in this competition.",
+      "rightsNote": "Historically attributed company advertisement; no permission to reproduce it here has been sought or documented. No blanket artwork reuse licence asserted."
     }
   ]
 }

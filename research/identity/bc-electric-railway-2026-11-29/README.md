@@ -1,126 +1,233 @@
 # BC Electric Railway and the shared BC Electric identity
 
-Research observed on **29 November 2026**. This pass holds two dated raster specimens for
-`bc-electric-historical-identity`: the BC Electric group/service identity associated with the
-Railway Company and the Electric Company. The Railway's legal subject can link to this shared
-identity with `shares-identity-with`. These private-era specimens do not establish the Crown
-parent's own artwork or close its separate artwork gap.
+Research observed on **29 November 2026**. The production collection now holds **six dated raster
+specimens across five designs in two collections**. One standalone script wordmark is directly
+attributed to the Railway Company's own advertisement. Four other designs document the shared
+historical BC Electric group/service identity; two specimens of the script-oval design remain
+selectable versions of that one design.
 
-## Accepted specimens
+The collections preserve the distinction between the legal Railway company and the common
+service identity:
 
-| Specimen | Source and date | What the evidence establishes |
+- `bc-electric-railway-company` holds the directly attributed 1915 Railway wordmark.
+- `bc-electric-historical-identity` holds the services emblem, the script-oval thunderbird,
+  the left-facing transit initials layout and the right-facing report initials layout.
+
+The Railway subject links to the shared identity with `shares-identity-with`. All six accepted
+specimens are from the private-company period. They do not establish the separate Crown
+Electric parent's own artwork or close its artwork gap. **No adoption record was found.**
+
+## Accepted designs and specimens
+
+| Design | Source and dated specimen | Collection and evidence |
 | --- | --- | --- |
-| Thunderbird above an oval containing the script company name | [British Columbia Power Corporation, Limited, *Annual Report 1951*](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637392.pdf), front cover; president's report dated **27 March 1952** on printed p. 13 | A dated private-era BC Electric group specimen. The issuer is the holding company, so exclusive logo ownership by the Railway or Electric Company is not inferred. |
-| Red thunderbird above a **BCE** initials oval, photographed on a bus | [Museum of Vancouver H2015.37.136](https://openmovportal.ca/argus/final/ViewRecord.aspx?record=bab37f44-9635-44c2-9b22-377cd30783b7&template=Object), *B.C. Electric Guide to Greater Vancouver*, **18 October 1957, second edition** | A dated BC Electric/BCER transit-service specimen. The museum identifies the emblem on the 5 Robson bus and records the guide's BCER bus and interurban routes. |
+| Standalone B.C. Electric script | [*Victoria Daily Times*, 19 November 1915, p. 2](https://archive.org/download/victoriadailytimes19151119/1915_11_19.pdf#page=2) | Railway collection. The advertisement explicitly names British Columbia Electric Railway Company, Limited and ends with this script signature. |
+| Blue services emblem with laurel wreath | [BC Power, *Annual Report 1945*](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/B/British_Columbia_Power_Corporation_1945.pdf#page=3), report dated **21 March 1946** | Shared identity. A distinct emblem combines a tram, transmission tower, lightning and flame. |
+| Right-facing thunderbird over full script-name oval | [*Annual Report 1951*](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637392.pdf), report dated **27 March 1952**; [*Annual Report 1954*](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637389.pdf#page=32), report dated **24 March 1955** | Shared identity. Two specimens of one design; the cleaner 1955 image is the default and the 1952 version remains available. |
+| Left-facing thunderbird over BCE initials oval | [Museum of Vancouver H2015.37.136](https://openmovportal.ca/argus/final/ViewRecord.aspx?record=bab37f44-9635-44c2-9b22-377cd30783b7&template=Object), guide dated **18 October 1957**, second edition | Shared identity. The complete guide preserves its transit context and edition date. A separate VPL photograph dated **1 March 1954** is recorded as an earlier sighting. |
+| Right-facing thunderbird over BCE initials oval | [*Annual Report 1958*](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637385.pdf#page=32), report dated **23 February 1959** | Shared identity. A small flat printed specimen whose bird orientation differs from the transit version. |
 
-These are different layouts: the report oval contains the full script name, while the bus oval
-contains initials. They remain separate entries. **Neither source records adoption.**
+The 1954 photograph is corroborating evidence, not a seventh accepted specimen or sixth design.
+The 1898 handbill remains a historical artifact outside these artwork counts. Report dates date
+the records; they are not independently established publication days, first-use dates or adoption
+dates. Newspaper and guide dates likewise establish sightings.
 
-### Report specimen: reporting year 1951, report dated 1952
+## Company scope and ownership
 
-The cover names the reporting year **1951**. The president's report is dated **1952-03-27** on
-printed page 13 (PDF page 15, zero-based index 14). The latter is the dated record used for the
-specimen. It does not establish an exact publication day, the first use of the mark, or adoption.
-The proof is held as [the report-date page](bc-power-report-1951-report-date-page-13.png).
+The [five-company audit](../../history/bc-power-five-company-audit-2026-11-29.md) explains the
+legal entities on printed p. 2 of the user's [1954 annual report](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637389.pdf#page=4).
+The report distinguishes **voting-share control** of Electric and Railway from the **wholly owned**
+Engineering and Motor Transportation subsidiaries. Its collective term “the Company” does not
+make all five one corporation or assign exclusive ownership of the shared artwork.
 
-Printed page 2 (PDF page 4, index 3) identifies the corporate chain: BC Power is a holding company
-with no utility operations; the Electric Company is its wholly owned subsidiary; the Railway
-Company is wholly owned by the Electric Company; and B.C. Motor Transportation is a Railway
-subsidiary. The page explains that general references to the business use the collective term
-“the Company”. [That context page](bc-power-report-1951-principal-companies-page-2.png) supports
-the shared-identity classification. It does not transfer this pre-acquisition mark into the
-later Crown parent's artwork record.
+The separate [history integration](../../history/bc-electric-railway-2026-11-29.md) records Railway's
+voluntary liquidation in **December 1960** and completed asset sale to Electric in **January 1961**,
+following [BC Power's 1960 report, printed p. 3](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637383.pdf#page=5).
+Both events retain month precision. Hydro's financial statements subsequently document Railway
+as Electric's wholly owned subsidiary at [31 March 1964](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632603.pdf#page=26)
+and [31 March 1965](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632604.pdf#page=26).
+These are ownership observations, not new incorporation dates or proof of continuing independent
+operations. Liquidation, asset transfer and the parent's later amalgamation do not establish the
+Railway company's legal end.
 
-The cover is a scan. PyMuPDF inspection found **zero drawing objects and one embedded JPEG**
-(xref 6, 1714 × 2461 pixels, RGB, DCTDecode). The original embedded image is held byte-for-byte
-as `public/identity-collected/bc-electric-historical-identity/bc-power-report-1951-cover.jpg`.
-The accepted 380 × 430 PNG crop uses pixel bounds **[100, 1850, 480, 2280]**, with left/top
-inclusive and right/bottom exclusive. The library stamp, scanner streaks, and paper/photo
-background are retained. There is no cleanup, tracing, recolouring, or generated reconstruction.
+Of the five report companies, the PR has standalone legal records for Electric and Railway.
+Power Corporation, Engineering and Motor Transportation remain research-only in the five-company
+audit; the shared branding collection does not substitute for their legal-entity records or
+establish their Crown status.
 
-### Guide specimen: 18 October 1957
+## Specimen provenance
 
-The Museum of Vancouver's catalogue number is **H2015.37.136**, accession **2015.9.136**.
-The visible cover supplies the edition date. The museum records Evergreen Press Limited as
-printer and copyright claimant, B.C. Electric as distributor, and Lyanne Smith as donor.
+### Railway script: 19 November 1915
 
+The [newspaper advertisement](https://archive.org/details/victoriadailytimes19151119), printed p. 2,
+provides direct attribution to British Columbia Electric Railway Company, Limited. The accepted
+standalone script is a **785 × 163** grayscale crop of the original **4112 × 5168** newspaper image
+at PDF page 2 / index 1, xref 18. Its JPEG2000 image was decoded to lossless PNG and cropped at
+**[2901, 4143, 3686, 4306]**. No resampling, retouching, deskewing, background removal or tracing was
+applied. The complete advertisement uses bounds **[2750, 2454, 3795, 4351]** and remains available
+as a [context download](../../../public/identity-collected/bc-electric-railway-company/bcer-emblem-competition-ad-1915.png).
+The [full-page proof](victoria-daily-times-1915-11-19-page-2.png) preserves the newspaper date.
+
+This documents the Railway Company's use of the script during its private period. It does not
+assert exclusive trademark ownership, an adoption date, or exact identity with the lettering
+inside the later thunderbird ovals. The separate ornate emblem signed 1915 remains unresolved,
+as explained below.
+
+### Services emblem: report dated 21 March 1946
+
+PDF page 3 of the [1945 report](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/B/British_Columbia_Power_Corporation_1945.pdf#page=3)
+contains the blue services emblem on its officers/directors page. The inspected page has **zero
+native drawing objects and two embedded images**: a body-text image and the separate **496 × 496
+RGB JPEG at xref 23**. The accepted `bce-laurel-services-report-1946.jpg` preserves the raw DCT
+bytes exactly; it is not a crop of a page render or original vector artwork.
+
+The signed report date is **21 March 1946**, on PDF page 13; the [date proof](bc-power-report-1945-date-page-13.png)
+and [complete source-page render](../../../public/identity-collected/bc-electric-historical-identity/bc-power-report-1945-officers-page.png)
+are held. The design's **Estb. 1897** inscription records the identity's claimed origins. It does
+not date the design's creation or adoption.
+
+### Script-oval thunderbird: 1952 and 1955 specimens of one design
+
+The first report's cover names reporting year 1951, while its president signs **27 March 1952**
+on printed p. 13 / PDF p. 15 / index 14. The [held date page](bc-power-report-1951-report-date-page-13.png)
+records that distinction. Its [principal-companies page](bc-power-report-1951-principal-companies-page-2.png)
+documents the earlier group relationships; that year's wording must not silently replace the
+voting-control wording in the user's 1954 report.
+
+The user's `637389(1).pdf` is byte-for-byte identical to McGill's 1954 report. Its president signs
+**24 March 1955**, printed p. 12 / PDF p. 14 / index 13, preserved in the [held date proof](bc-power-report-1954-date-page-12.png).
+The back cover supplies a cleaner example of the same right-facing bird and full script-name
+oval. The production default uses this 1955 specimen while preserving the stable design ID and
+URL identifier **`bce-thunderbird-script-report-1952`**. The earlier specimen remains a selectable
+version; the newer source does not create a second design or establish a redesign.
+
+| Specimen | Native source image | Exact crop and output |
+| --- | --- | --- |
+| Report dated 1952 | Front cover, PDF p. 1, xref 6; **1714 × 2461** JPEG | **[100, 1850, 480, 2280]**, producing **380 × 430** PNG |
+| Report dated 1955 | Back cover, PDF p. 32, xref 99; **1706 × 2317** JPEG | **[640, 1430, 1010, 1850]**, producing **370 × 420** PNG |
+
+Both inspected pages contain one raster image and zero native drawing objects. The original
+embedded JPEGs are preserved as `bc-power-report-1951-cover.jpg` and
+`bc-power-report-1954-back-cover.jpg`. The first specimen retains its library stamp; the second
+retains its blue printed rule. Both retain paper colour and scanner streaks. “Cleaner” describes
+the unobscured lettering, not a higher pixel count or a retouched reconstruction.
+
+### Left-facing transit initials: 1954 sighting and 1957 guide
+
+[VPL's Artray photograph 82465](https://localhistory.vpl.ca/link/photos14428), attributed to Harry
+Nygard and dated **1 March 1954**, shows the left-facing thunderbird/BCE oval on a Cambie trolley
+bus. The [held original JPEG](vpl-artray-82465-insignia-1954.jpg) is **550 × 439**, despite the
+source URL's `width=1200` parameter. Production records this evidence in the guide design's
+`alsoSeen` field. The archive title calls the insignia new; it does not establish an exact
+adoption day. The photograph is research proof, not a separate artwork entry.
+
+The Museum of Vancouver guide is catalogue **H2015.37.136**, accession **2015.9.136**. Its cover
+visibly dates the second edition to **18 October 1957**. The museum records Evergreen Press
+Limited as printer and copyright claimant, B.C. Electric as distributor, and Lyanne Smith as donor.
 The [original public JPEG](https://openmovportal.ca/argus/final/ViewImage.aspx?field=DerivedIma&hash=b2d1177fa3b2c4435ae0c1d709b8c748&lang=en-CA&r=1569810390&template=Image)
-is preserved without alteration as
-`public/identity-collected/bc-electric-historical-identity/bce-guide-1957.jpg` (345 × 400).
-The full artifact is the accepted specimen because it retains the date and transit context.
-A 57 × 75 supporting detail uses bounds **[229, 215, 286, 290]**. That small crop is not a
-third design or an independent original source. Higher-resolution artwork remains an open lead.
+is preserved unchanged as `bce-guide-1957.jpg`, **345 × 400**. It remains the principal specimen
+because it retains the edition date and transit context. A **57 × 75** supporting detail uses
+bounds **[229, 215, 286, 290]**. That detail is not another design or independent source.
 
-## The 1898 handbill is an artifact
+### Right-facing initials: report dated 23 February 1959
+
+The [1958 report's back cover](https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637385.pdf#page=32)
+shows an orange/red right-facing thunderbird over BCE initials beside the holding company's
+name. Its president signs **23 February 1959**, printed p. 12 / PDF p. 14, preserved in the
+[date proof](bc-power-report-1958-date-page-12.png). This date was checked visually because OCR
+misread the final digit.
+
+The source page has zero drawing objects and one **1660 × 2186 RGB JPEG at xref 99**. The original
+is held as `bc-power-report-1958-back-cover.jpg`; the exact crop **[380, 1678, 475, 1787]** produces
+`bce-thunderbird-right-initials-report-1959.png`, **95 × 109**. The small native size remains a
+limitation. Its right-facing bird distinguishes it from the left-facing transit layout, and its
+initials distinguish it from the full script-name oval. The three layouts remain separate.
+
+## The 1898 handbill is a historical artifact
 
 The user's fare notice is [New Westminster Archives record 41813](https://archives.newwestcity.ca/permalink/41813/),
 Pamphlet Collection item 766, dated **12 September 1898**. It announces reduced tramway fares
-after the New Westminster fire and names its issuer as B. C. Electric Railway Co.
+after the New Westminster fire and names B. C. Electric Railway Co. The archive JPEG is held
+with the Railway's historical artifacts, separately from the accepted identity specimens and
+this artwork manifest.
 
-The notice establishes a company-name usage in a dated private-era document. It does not
-establish that its typesetting was a standardized corporate logo, document logo adoption, or
-demonstrate Crown-period use. It is therefore held with the Railway's historical artifacts,
-separately from the two identity specimens above. Its file and provenance are maintained with
-the Railway artifact record, rather than duplicated in this manifest.
+Its company-name typesetting does not establish a standardized corporate logo, an adoption date
+or Crown-period use. The 1957 guide also appears as Railway transit evidence while supplying its
+accepted shared-identity specimen; those two uses do not create two artwork designs.
 
-## Qualified leads and sources that did not close the gap
+## Qualified leads and adoption limits
 
-### Circular BCER emblem signed J.D.B. 1915
+### The 1915 competition and the ornate circular candidate
 
-The [Commons file](https://commons.wikimedia.org/wiki/File:British_Columbia_Electric_Railway_Company_Limited_Logo_-_1915_-_Transparent.png)
-shows an ornate circular emblem with the full Railway Company name, an allegorical figure,
-and the signature **J.D.B. 1915**. The 1024 × 1020 transparent PNG cites a
-[Flickr upload](https://www.flickr.com/photos/topspeed_jmv/3784415040/) whose author explicitly
-says they forgot the original source and thought it was a local transit-history book.
+The [19 November 1915 advertisement](https://archive.org/download/victoriadailytimes19151119/1915_11_19.pdf#page=2)
+invites emblem designs representing transportation, lighting, power and heating. It offers $50
+and $25 prizes, sets a Victoria submission deadline of **14 December 1915**, and reserves the
+company's right to use none of the submitted designs. This establishes a competition, not its
+outcome or an adoption event. Its two illustrative emblems belong to **New York Edison Company**
+and **Portland Railway, Light & Power Company**. They are foreign utility examples, not BCER
+artwork; only the directly attributed script signature is accepted from this advertisement.
 
-The signature is visible, but the upstream original publication, complete artist identity,
-and adoption evidence remain unverified. The Commons date and public-domain labels are
-uploader metadata. This pass records a research lead without accepting that file as verified
-artwork or treating 1915 as an adoption date.
+The [Commons circular emblem](https://commons.wikimedia.org/wiki/File:British_Columbia_Electric_Railway_Company_Limited_Logo_-_1915_-_Transparent.png)
+contains the full Railway name, an allegorical figure and **J.D.B. 1915**. Its cited
+[Flickr uploader](https://www.flickr.com/photos/topspeed_jmv/3784415040/) did not recall the original
+source book. The competition advertisement does not reproduce that design, identify J.D.B., name
+a winner or show the candidate in use. The similar service themes and inscribed year do not
+establish that it won, was adopted or originated in that competition. The original contemporary
+publication, complete artist identity and competition outcome remain unverified; the ornate
+image remains a lead outside the accepted counts. Commons' date and public-domain labels remain
+attributed uploader metadata.
 
-### BCER's 1926 book and billboard photographs
+### The 1926 book and other inspected publications
 
-Pages 28–29 of the company's *Twenty nine years of public service* contain billboard photographs
-with the full Railway name and small circular emblems. The inspected
-[Commons scan](https://commons.wikimedia.org/wiki/File:Twenty_nine_years_of_public_service_British_Columbia_Electric_Railway_Company_-_Telling_the_Public.jpg)
-cites [UBC's original book](https://open.library.ubc.ca/collections/bcbooks/items/1.0376496),
-DOI **10.14288/1.0376496**. The source scan is 6830 × 5212, but the photographed emblems are
-small, angled, and halftoned. They do not establish an exact match to the separate 1915 PNG.
-The 1926 scan is a useful primary-publication lead, not a verified replacement artwork file.
+The inspected [Commons spread](https://commons.wikimedia.org/wiki/File:Twenty_nine_years_of_public_service_British_Columbia_Electric_Railway_Company_-_Telling_the_Public.jpg)
+from *Twenty nine years of public service*, pp. 28–29, shows billboard photographs with full
+Railway names and small circular emblems. [UBC's official catalogue](https://open.library.ubc.ca/collections/bcbooks/items/1.0376496),
+DOI **10.14288/1.0376496**, identifies BCER as creator and publisher and assigns the book to 1926.
+The catalogue's year-end sort value is not an exact publication date. The photographed emblems
+are small, angled and halftoned; they do not establish an exact match to the separate ornate PNG.
 
-### Other inspected material
+Other inspected material remains documented in [the source index](sources-index.json):
 
-- [The Buzzer, 8 July 1955](https://www.translink.ca/-/media/translink/documents/rider-guide/buzzer-archives/1950s/1955/buzzer_1955_07_08.pdf)
-  has a bird-head newsletter masthead and explicitly names the Railway Company as publisher.
-  That verifies publication imagery; it does not supply the corporate-name oval or make the
-  complete Buzzer masthead a generic company logo.
-- [The Buzzer, 29 December 1961](https://www.translink.ca/-/media/translink/documents/rider-guide/buzzer-archives/1960s/1961/buzzer_1961_12_29.pdf)
-  has a plain publisher line for British Columbia Electric Company Limited and a Buzzer masthead.
-  Its inspected first page did not supply the missing distinctive Crown-period corporate mark.
-- A [1962 employee pass reproduced by Power Pioneers](https://www.powerpioneers.com/our-community/bc-hydro-history/1962-1972/)
-  contains ordinary company-name typography. Its retrospective caption's chronology should not
-  override the independently established legal acquisition dates.
+- [*The Buzzer*, 8 July 1955](https://www.translink.ca/-/media/translink/documents/rider-guide/buzzer-archives/1950s/1955/buzzer_1955_07_08.pdf)
+  has a bird-head newsletter masthead and names the Railway as publisher. It does not make the
+  complete Buzzer masthead a generic corporate logo.
+- [*The Buzzer*, 29 December 1961](https://www.translink.ca/-/media/translink/documents/rider-guide/buzzer-archives/1960s/1961/buzzer_1961_12_29.pdf)
+  and the [1962 employee pass reproduced by Power Pioneers](https://www.powerpioneers.com/our-community/bc-hydro-history/1962-1972/)
+  provide ordinary company-name typography, without resolving the distinctive Crown-parent mark.
 - [MOV H2015.37.150a-b](https://openmovportal.ca/argus/final/ViewRecord.aspx?record=e8281570-4337-4fcd-9fec-821ded01d15d&template=Object)
-  documents a cup and saucer with a separate courteous-service wordmark, dated **1939–1942**
-  by the museum using its lettering. This is a dated-range artifact lead, not an adoption record.
+  documents a courteous-service wordmark on a cup and saucer, dated **1939–1942** by the museum.
+  It remains an artifact lead rather than an adoption record or accepted specimen in this pass.
 
-## Source fidelity, rights, and remaining work
+### Crown-era fare-token reuse
 
-No matching source vector was verified in the local holdings or the investigated publications
-and archive objects. The report's original PDF contains raster artwork at the inspected cover,
-and the museum provides a JPEG object image. A matching source vector or cleaner contemporary
-print remains preferable if one is recovered. Do not relabel a raster-containing SVG or a future
-trace as original vector artwork.
+[MOV H2015.37.13](https://openmovportal.ca/argus/final/Portal/Main.aspx?component=AAFG&record=233138fa-2875-46c8-a9af-9a8ef8b6727f)
+catalogues a B transit token used in the **1960s / 1960–1970**. Its artifact history records
+continued use of BC Electric-labelled A/B tokens under Hydro after 1962. The inspected token
+has a circular company-name inscription and a large B, without a thunderbird. This supports
+continued use of existing fare media; the retrospective museum account does not supply an exact
+contemporary issue date or a Crown corporate-mark adoption. The Crown parent's separate artwork
+gap remains open.
 
-The McGill scan is an attributable company-issued publication; this pass did not establish a
-blanket reuse licence for its artwork. The Museum of Vancouver states that third-party copyright
-may apply and describes allowable fair-dealing uses, with high-resolution images available by
-request. These source records are preserved for historical documentation. Neither logo is
-represented as covered by the repository's general code licence. Commons public-domain labels
-for the unaccepted leads remain attributed to Commons metadata.
+## Source fidelity, rights and manifest scope
 
-[assets-manifest.json](assets-manifest.json) lists **only the six files held by this pass**, with
-SHA-256 hashes, dimensions, source locators, and extraction details. It also records the source
-PDF's hash without committing that 20.7 MB PDF. [sources-index.json](sources-index.json) separately
-records investigated sources, acceptance decisions, and unheld-file checksums. Dates remain
-report, edition, artifact, or inscription dates throughout; no adoption record was found.
+No matching original vector was verified in the holdings or inspected sources. The accepted
+artwork consists of original raster images and exact source-pixel crops. All crop bounds above
+use left/top inclusive and right/bottom exclusive coordinates. Source pixels, paper backgrounds
+and defects are preserved; none was traced, cleaned, recoloured, resampled or generated. A future
+trace or raster-containing SVG must not be described as original vector artwork.
+
+The company advertisements and McGill report scans are attributable primary sources, but this
+pass did not establish a blanket artwork reuse licence or document reproduction permission.
+VPL explicitly identifies its photograph as **Vancouver Public Library Copyright**. The Museum
+of Vancouver states that third-party copyright may apply and describes allowable fair-dealing
+uses, with higher-resolution images available by request. The repository's code licence does
+not license these source artworks. Commons labels for unaccepted leads do not resolve those
+rights questions.
+
+The schema-2 [assets manifest](assets-manifest.json) inventories **19 held artwork, source-context,
+detail and proof files**, including the **six accepted specimens**. It separately links **five
+full source PDFs that are not committed**, retaining their hashes and byte lengths. The
+[source index](sources-index.json) records **16 investigated sources**, their acceptance decisions,
+limits, rights notes and unheld-source checksums. These counts exclude the separately maintained
+1898 handbill. The full manifests and production records preserve exact extraction, date and
+source details alongside the visible gallery entries.

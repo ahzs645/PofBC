@@ -1,7 +1,8 @@
 // The original automatic Crown/health register (scripts/build-collecting.mjs). These two kinds
 // define this legacy import, not gallery eligibility: identitySubjects.js explicitly selects
 // regional bodies, agencies, officers, institutions and services. identityCoverage.js combines
-// both registers and derives evidence states from actual artwork.
+// both registers and derives evidence states from actual artwork. A dated atlas view of an
+// existing legal identity is not a second collecting target; its curated subject links that view.
 
 export const COLLECTED_KINDS = ['crown-corporation', 'health-authority']
 
@@ -15,6 +16,7 @@ const yearOf = (value) => (value ? Number(String(value).slice(0, 4)) : null)
 export const collectingFrom = (current, history) => {
   const byId = new Map()
   for (const body of history) {
+    if (body.identityFacetOf) continue
     if (!COLLECTED_KINDS.includes(body.kind) || !body.name) continue
     // No end and none untraced is a body that stands today, as the atlas draws it.
     const untraced = !body.ended && (body.endStatus === 'untraced' || body.endStatus === 'occurred_date_unknown')
