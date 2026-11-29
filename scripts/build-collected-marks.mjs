@@ -26,7 +26,7 @@ const bcCancerNow = read('research/identity/bc-cancer-current-2026-11-12/source-
 const PROGRAM_PACKAGES = ['health-program-signatures', 'provincial-emergency-program', 'bc-travel-industry-2026-11-12', 'justice-institute-2026-11-12', 'auditor-general-2026-11-12', 'bc-online-2026-11-12', 'bc-cancer-agency-2026-11-12', 'solutions-bc-vector-2026-11-12', 'healthlink-bc-2026-11-12', 'bc-cancer-modern-2026-11-12', 'bc-environment-vector-2026-11-22', 'tourism-recreation-culture-vector-2026-11-22', 'superhost-vector-2026-11-22', 'bcts', 'bc-150-years']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // Supplied packages that add a vector to a body, each read with the search it came from.
-const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25', 'phsa-agencies-vector-2026-11-29', 'providence-research-centres-vector-2026-11-29']
+const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25', 'phsa-agencies-vector-2026-11-29', 'providence-research-centres-vector-2026-11-29', 'missing-orgs-batch-2026-11-29']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // A package may bring the body it is for, when the inventory never searched for that body.
 // One package may bring several (the PHSA agencies, 29 Nov 2026).
@@ -426,7 +426,10 @@ for (const { bodyId, verification, ...asset } of innovate.assets) {
 }
 for (const { search, register: packaged } of PACKAGES) for (const { bodyId, verification, ...asset } of packaged.assets) {
   if (!bodyIds.has(bodyId)) throw new Error(`Unknown body: ${bodyId}`)
-  if (!verification?.genuineVectorVerified || verification.embeddedImages !== 0 || verification.textElements !== 0 || verification.externalResources?.length !== 0) {
+  // Every file is verified as pure vector unless its record says plainly that it is not: an image,
+  // or an SVG that keeps a bitmap (the missing-organizations batch of 29 Nov 2026 brings both).
+  const declaredRaster = asset.isVector === false && asset.containsRaster === true
+  if (!declaredRaster && (!verification?.genuineVectorVerified || verification.embeddedImages !== 0 || verification.textElements !== 0 || verification.externalResources?.length !== 0)) {
     throw new Error(`Not verified as pure vector: ${asset.id}`)
   }
   for (const extra of asset.downloads ?? []) checked({ file: extra.file, sha256: extra.sha256 })

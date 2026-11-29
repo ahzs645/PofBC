@@ -687,5 +687,13 @@
     "light": "all",
     "note": "The published white reverse, its lettering drawn glyph by glyph: redraw every white shape for the light page."
   },
-  "bcimc-2003-boxed-initials": { "light": false, "light-region-palette": [{ "region": [0.6, 0, 1, 1], "map": { "#ffffff": "#0d0d0d" } }], "note": "Printed on a blue band: on the light page the boxes and globe keep their own colours and white imc; only the white name beside them is darkened." }
+  "bcimc-2003-boxed-initials": { "light": false, "light-region-palette": [{ "region": [0.6, 0, 1, 1], "map": { "#ffffff": "#0d0d0d" } }], "note": "Printed on a blue band: on the light page the boxes and globe keep their own colours and white imc; only the white name beside them is darkened." },
+  "bc-vital-statistics-agency-script-reverse": { "light": "all", "note": "The published white reverse, its lettering drawn glyph by glyph: redraw every white shape for the light page." },
+  "actnow-bc-government-lockup": { "dark": "all", "note": "Navy lettering drawn glyph by glyph: redraw every ink too faint for the dark page." },
+  "bc-vital-statistics-agency-signature": { "dark": "all", "note": "Navy lettering drawn glyph by glyph: redraw every ink too faint for the dark page." },
+  "bc-milk-marketing-board": { "dark-palette": { "#005697": "#5aa6e0" }, "note": "Lighten the navy BC and MARKETING BOARD on the dark page; the light blues stay." },
+  "citizens-assembly-on-electoral-reform": { "dark-palette": { "#636ea9": "#aab2e0", "#757fb3": "#b8bfe6" }, "note": "Lighten the indigo rings and lettering on the dark page." },
+  "livesmart-bc": { "dark-palette": { "#004b8d": "#6aa8e0", "#336fa4": "#7fb3e3" }, "note": "Lighten the navy lettering and blue leaf on the dark page; the green leaf stays." },
+  "livesmart-bc-ca": { "dark-palette": { "#004b8d": "#6aa8e0", "#32619e": "#7fb3e3" }, "note": "Lighten the navy lettering and blue leaf on the dark page; the green leaf stays." },
+  "lrb-symbol-site-2023": { "dark": "all", "note": "Two navy forms too dark for the dark page: redraw every ink too faint for it." }
 }

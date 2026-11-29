@@ -472,6 +472,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "bcimc-2000-boxed-initials-name": {
+  "light": {
+   "file": "identity-display/bcimc-2000-boxed-initials-name.light.svg",
+   "aspect": 2.8447,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcimc-2000-boxed-initials-name.dark.svg",
+   "aspect": 2.8447,
+   "recoloured": false
+  }
+ },
+ "bcimc-2002-boxed-initials-symbol": {
+  "light": {
+   "file": "identity-display/bcimc-2002-boxed-initials-symbol.light.svg",
+   "aspect": 1.6498,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcimc-2002-boxed-initials-symbol.light.svg",
+   "aspect": 1.6498,
+   "recoloured": false
+  }
+ },
  "vector-infrastructure-bc-2026-colour-source-vector": {
   "light": {
    "file": "identity-display/vector-infrastructure-bc-2026-colour-source-vector.light.svg",
@@ -2372,6 +2396,286 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/bccfe-signature-reverse-2026.dark.svg",
    "aspect": 4.0783,
+   "recoloured": false
+  }
+ },
+ "iio-colour-2026": {
+  "light": {
+   "file": "identity-display/iio-colour-2026.light.svg",
+   "aspect": 5.4405,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/iio-colour-2026.dark.svg",
+   "aspect": 5.4405,
+   "recoloured": true
+  }
+ },
+ "iio-white-2013": {
+  "light": {
+   "file": "identity-display/iio-white-2013.light.svg",
+   "aspect": 5.4413,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/iio-white-2013.dark.svg",
+   "aspect": 5.4413,
+   "recoloured": false
+  }
+ },
+ "pgt-site-header-2026": {
+  "light": {
+   "file": "identity-display/pgt-site-header-2026.light.svg",
+   "aspect": 6.2536,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/pgt-site-header-2026.dark.svg",
+   "aspect": 6.2536,
+   "recoloured": true
+  }
+ },
+ "pgt-navy-2024": {
+  "light": {
+   "file": "identity-display/pgt-navy-2024.light.svg",
+   "aspect": 6.2659,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/pgt-navy-2024.dark.svg",
+   "aspect": 6.2659,
+   "recoloured": true
+  }
+ },
+ "pgt-reverse-2025": {
+  "light": {
+   "file": "identity-display/pgt-reverse-2025.light.svg",
+   "aspect": 6.2661,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/pgt-reverse-2025.dark.svg",
+   "aspect": 6.2661,
+   "recoloured": false
+  }
+ },
+ "lrb-symbol-site-2023": {
+  "light": {
+   "file": "identity-display/lrb-symbol-site-2023.light.svg",
+   "aspect": 1.347,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/lrb-symbol-site-2023.dark.svg",
+   "aspect": 1.347,
+   "recoloured": true
+  }
+ },
+ "osa-colour-2019": {
+  "light": {
+   "file": "identity-display/osa-colour-2019.light.svg",
+   "aspect": 4.4123,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/osa-colour-2019.dark.svg",
+   "aspect": 4.4123,
+   "recoloured": true
+  }
+ },
+ "osa-reverse-2026": {
+  "light": {
+   "file": "identity-display/osa-reverse-2026.light.svg",
+   "aspect": 4.4097,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/osa-reverse-2026.dark.svg",
+   "aspect": 4.4097,
+   "recoloured": false
+  }
+ },
+ "orl-colour-2026": {
+  "light": {
+   "file": "identity-display/orl-colour-2026.light.svg",
+   "aspect": 9.4783,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/orl-colour-2026.dark.svg",
+   "aspect": 9.4783,
+   "recoloured": true
+  }
+ },
+ "orl-grey-2026": {
+  "light": {
+   "file": "identity-display/orl-grey-2026.light.svg",
+   "aspect": 9.4783,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/orl-grey-2026.light.svg",
+   "aspect": 9.4783,
+   "recoloured": false
+  }
+ },
+ "bc-milk-marketing-board": {
+  "light": {
+   "file": "identity-display/bc-milk-marketing-board.light.svg",
+   "aspect": 2.5264,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-milk-marketing-board.dark.svg",
+   "aspect": 2.5264,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bc-vital-statistics-agency-script-reverse": {
+  "light": {
+   "file": "identity-display/bc-vital-statistics-agency-script-reverse.light.svg",
+   "aspect": 0.9311,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bc-vital-statistics-agency-script-reverse.dark.svg",
+   "aspect": 0.9311,
+   "recoloured": false
+  }
+ },
+ "bc-vital-statistics-agency-signature": {
+  "light": {
+   "file": "identity-display/bc-vital-statistics-agency-signature.light.svg",
+   "aspect": 3.6278,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-vital-statistics-agency-signature.dark.svg",
+   "aspect": 3.6278,
+   "recoloured": true
+  }
+ },
+ "livesmart-bc": {
+  "light": {
+   "file": "identity-display/livesmart-bc.light.svg",
+   "aspect": 3.4024,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/livesmart-bc.dark.svg",
+   "aspect": 3.4024,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "livesmart-bc-ca": {
+  "light": {
+   "file": "identity-display/livesmart-bc-ca.light.svg",
+   "aspect": 4.2606,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/livesmart-bc-ca.dark.svg",
+   "aspect": 4.2606,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "actnow-bc-wordmark": {
+  "light": {
+   "file": "identity-display/actnow-bc-wordmark.light.svg",
+   "aspect": 6.1457,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/actnow-bc-wordmark.dark.svg",
+   "aspect": 6.1457,
+   "recoloured": true
+  }
+ },
+ "actnow-bc-wordmark-reverse": {
+  "light": {
+   "file": "identity-display/actnow-bc-wordmark-reverse.light.svg",
+   "aspect": 6.4047,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/actnow-bc-wordmark-reverse.dark.svg",
+   "aspect": 6.4047,
+   "recoloured": false
+  }
+ },
+ "actnow-bc-government-lockup": {
+  "light": {
+   "file": "identity-display/actnow-bc-government-lockup.light.svg",
+   "aspect": 3.6462,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/actnow-bc-government-lockup.dark.svg",
+   "aspect": 3.6462,
+   "recoloured": true
+  }
+ },
+ "citizens-assembly-on-electoral-reform": {
+  "light": {
+   "file": "identity-display/citizens-assembly-on-electoral-reform.light.svg",
+   "aspect": 2.7423,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/citizens-assembly-on-electoral-reform.dark.svg",
+   "aspect": 2.7423,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "emergency-management-bc": {
+  "light": {
+   "file": "identity-display/emergency-management-bc.light.svg",
+   "aspect": 4.0123,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/emergency-management-bc.dark.svg",
+   "aspect": 4.0123,
+   "recoloured": true
+  }
+ },
+ "emergency-management-bc-gold": {
+  "light": {
+   "file": "identity-display/emergency-management-bc-gold.light.svg",
+   "aspect": 4.1545,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/emergency-management-bc-gold.light.svg",
+   "aspect": 4.1545,
+   "recoloured": false
+  }
+ },
+ "perinatal-services-bc": {
+  "light": {
+   "file": "identity-display/perinatal-services-bc.light.svg",
+   "aspect": 3.5306,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/perinatal-services-bc.dark.svg",
+   "aspect": 3.5306,
+   "recoloured": true
+  }
+ },
+ "perinatal-services-bc-reverse": {
+  "light": {
+   "file": "identity-display/perinatal-services-bc-reverse.light.svg",
+   "aspect": 3.5306,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/perinatal-services-bc-reverse.dark.svg",
+   "aspect": 3.5306,
    "recoloured": false
   }
  },

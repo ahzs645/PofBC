@@ -13,13 +13,16 @@ import { HISTORICAL_BODIES } from '../government/historyData.js'
 import { IDENTITY_COVERAGE } from './identityCoverage.js'
 
 const root = new URL('../../', import.meta.url)
+const missingOrgsBatch = JSON.parse(readFileSync(new URL('research/identity/missing-orgs-batch-2026-11-29/source-register.json', root), 'utf8'))
 
 test('every requested body is accounted for without inventing collected artwork', () => {
   const supplemental = ['sub-bc-housing-licensing-and-consumer-services',
     // PHSA agencies' vectors (research/identity/phsa-agencies-vector-2026-11-29).
     'sub-bc-mental-health-and-substance-use-services', 'sub-trans-care-bc', 'sub-bc-transplant', 'sub-bc-renal',
     // Provincial research centres at St. Paul's (research/identity/providence-research-centres-vector-2026-11-29).
-    'bc-centre-on-substance-use', 'bc-centre-for-excellence-in-hiv-aids']
+    'bc-centre-on-substance-use', 'bc-centre-for-excellence-in-hiv-aids',
+    // Bodies added from the 29 Nov missing-organizations audit (research/identity/missing-orgs-batch-2026-11-29).
+    ...missingOrgsBatch.bodies.map((body) => body.id)]
   assert.deepEqual(COLLECTED_BODIES.map((body) => body.id).sort(), [...COLLECTING.map((body) => body.id), ...supplemental].sort())
   assert.equal(new Set(COLLECTED_BODIES.map((body) => body.id)).size, COLLECTED_BODIES.length)
   for (const body of COLLECTED_BODIES) {

@@ -1,3 +1,5 @@
+import { MISSING_ORGS_BATCH_GROUPS } from './missingOrgsBatch.js'
+
 // Reviewed versions of one drawing. Keep every published file and its own evidence.
 // Each first ID is the existing design page. Subsequent IDs still open their named version.
 const groups = [
@@ -125,7 +127,7 @@ const groups = [
 ]
 
 const reviewed = new Map()
-for (const { title, versions, darkVariant } of groups) {
+for (const { title, versions, darkVariant } of [...groups, ...MISSING_ORGS_BATCH_GROUPS]) {
   const [designId] = Object.keys(versions)
   for (const [id, versionLabel] of Object.entries(versions)) {
     reviewed.set(id, id === designId
