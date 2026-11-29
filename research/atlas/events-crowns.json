@@ -15,10 +15,10 @@
     "raw_material_dir": "tmp/research/atlas/raw/",
     "event_count": 163,
     "subject_count": 49,
-    "events_with_local_subject_id": 154,
+    "events_with_local_subject_id": 157,
     "event_type_counts": {
       "enabling_statute_assented": 29,
-      "legal_establishment": 19,
+      "legal_establishment": 18,
       "executive_appointment": 16,
       "operational_start": 9,
       "legal_name_change": 8,
@@ -26,8 +26,8 @@
       "function_origin": 7,
       "functions_transferred": 7,
       "executive_departure": 6,
+      "retrospective_origin_claim": 6,
       "acquisition": 5,
-      "retrospective_origin_claim": 4,
       "logo_change": 4,
       "statute_in_force": 3,
       "enabling_statute_retitled": 3,
@@ -45,7 +45,6 @@
       "enabling_statute_reenacted": 1,
       "enabling_statute_revised": 1,
       "function_origin_boundary": 1,
-      "predecessor_name_change": 1,
       "program_launch": 1,
       "identity_in_use": 1,
       "legal_basis_change": 1,
@@ -838,10 +837,10 @@
     },
     {
       "id": "atlas:transit-bcer-1897",
-      "subject_id": null,
+      "subject_id": "bc-electric-railway-company",
       "subject_key": "bc-electric-railway-company",
-      "event_type": "predecessor_name_change",
-      "title": "Tramway company becomes B.C. Electric Railway Company (private)",
+      "event_type": "retrospective_origin_claim",
+      "title": "BC Transit traces its private BC Electric Railway predecessor to 1897",
       "date": {
         "start": "1897",
         "end": null,
@@ -856,16 +855,21 @@
         "quote": "It later became the B.C. Electric Railway (BCER) Company in 1897.",
         "publisher": "BC Transit"
       },
-      "interpretation_notes": "Private predecessor.",
+      "interpretation_notes": "Private predecessor. Linked to the distinct English Railway company on 29 November 2026. This is private-company history, not a Crown establishment in 1897 or proof that the Railway and the provincial Electric company were one legal corporation. The earlier predecessor-name-change interpretation is refined to a retrospective origin claim: the modern service history alone does not prove a legal corporate rename of the Victoria company.",
       "reviewed_on": "2026-09-25",
-      "integration_status": "needs_local_id_mapping_and_review"
+      "integration_status": "integrated-2026-11-29",
+      "related_subject_ids": [
+        "bc-electric-railway-company-crown",
+        "bc-electric-company-crown",
+        "bc-hydro"
+      ]
     },
     {
       "id": "atlas:transit-province-buys-bcer-1961",
       "subject_id": "bc-electric-company-crown",
       "subject_key": "bc-electric-company-crown",
       "event_type": "acquisition",
-      "title": "Premier W.A.C. Bennett purchases BCER for the Province",
+      "title": "Province acquires BC Electric in 1961 (BC Transit’s BCER service-lineage account)",
       "date": {
         "start": "1961",
         "end": null,
@@ -880,7 +884,7 @@
         "quote": "In 1961, Premier William A.C. Bennett purchased BCER for the Province.",
         "publisher": "BC Transit"
       },
-      "interpretation_notes": "See statutory event atlas:hydro-pda-1961-vesting for the exact effective time.",
+      "interpretation_notes": "See statutory event atlas:hydro-pda-1961-vesting for the exact effective time. BC Transit uses BCER as a service-lineage name. The statutory share acquisition concerned the separate British Columbia Electric Company Limited; this event does not establish a dissolution of the English Railway subsidiary.",
       "reviewed_on": "2026-09-25",
       "integration_status": "needs_local_id_mapping_and_review"
     },
@@ -1114,7 +1118,7 @@
     },
     {
       "id": "atlas:bce-origin-1897",
-      "subject_id": null,
+      "subject_id": "bc-electric-railway-company",
       "subject_key": "bc-electric-company-private",
       "event_type": "function_origin",
       "title": "BC Electric begins as British Columbia Electric Railway (private streetcar and lighting utility)",
@@ -1132,9 +1136,14 @@
         "quote": "BC Electric Company began as the British Columbia Electric Railway, streetcar, and lighting utility, in Victoria, Vancouver, and New Westminster in 1897.",
         "publisher": "BC Hydro"
       },
-      "interpretation_notes": "Private predecessor; lineage only.",
+      "interpretation_notes": "Private predecessor; lineage only. Linked to the distinct English Railway company on 29 November 2026. This is private-company history, not a Crown establishment in 1897 or proof that the Railway and the provincial Electric company were one legal corporation.",
       "reviewed_on": "2026-09-25",
-      "integration_status": "needs_local_id_mapping_and_review"
+      "integration_status": "integrated-2026-11-29",
+      "related_subject_ids": [
+        "bc-electric-railway-company-crown",
+        "bc-electric-company-crown",
+        "bc-hydro"
+      ]
     },
     {
       "id": "atlas:bcpc-epa-assent-1945",

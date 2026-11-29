@@ -1,7 +1,7 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 2623,
+    "accepted": 2627,
     "unresolved_unmapped": 168,
     "intentionally_excluded": 3,
     "conflicting": 1
@@ -22632,10 +22632,13 @@
         "becameId": "bc-hydro",
         "predecessorIds": [],
         "responsible": [],
-        "description": "The private BC Electric utility, whose shares were vested in the Crown with effect from 2 p.m. on 1 August 1961 (confirmed retroactively in 1964 after the 1963 judgment and settlement). It operated with the Power Commission as BC Hydro from 1962 and was amalgamated into the Authority on 20 August 1965.",
-        "source": "https://en.wikipedia.org/wiki/British_Columbia_Electric_Railway",
+        "description": "The private BC Electric utility, whose shares were vested in the Crown with effect from 2 p.m. on 1 August 1961 (confirmed retroactively in 1964 after the 1963 judgment and settlement). It operated with the Power Commission as BC Hydro from 1962 and was amalgamated into the Authority on 20 August 1965. It was a different legal company from the English-incorporated British Columbia Electric Railway Company Limited, which the 1964/65 financial statements identify as its wholly owned subsidiary. The Railway subsidiary’s own legal end is not established by these parent-company dates.",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1185989628",
         "otherSources": [
-          "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-power-commission-2"
+          "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-power-commission-2",
+          "https://en.wikipedia.org/wiki/British_Columbia_Electric_Railway",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/lc/psl/60065_01",
+          "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632604.pdf#page=26"
         ],
         "endedMeaning": "amalgamated with the reconstituted Authority, at 5 p.m. Vancouver time (agreement ratified by the Power Measures Act, 1966); the statutory amalgamation of 30 March 1962 had been held ultra vires in 1963. It was formally dissolved by OIC 2387/1965 on 23 August 1965"
       }
@@ -24539,6 +24542,95 @@
           "https://www.heu.org/shared-health-services-updates",
           "https://news.gov.bc.ca/releases/2025HLTH0103-001195",
           "https://www.bcbudget.gov.bc.ca/Annual_Reports/2025_2026/pdf/ministry/hlth.pdf"
+        ]
+      }
+    },
+    {
+      "origin": "bodies.json#bc-electric-railway-company",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-electric-railway-company",
+        "name": "British Columbia Electric Railway Company Limited (private history)",
+        "shortName": "BC Electric Railway / BCER",
+        "kind": "independent",
+        "identityFacet": "private-history",
+        "established": "1897",
+        "establishedMeaning": "the year BC Hydro and BC Transit give for the private British Columbia Electric Railway origin; the source gives a year, not an exact incorporation day. This record describes the private history of the English company, separately from its later Crown-subsidiary observation",
+        "establishedSource": "https://www.bchydro.com/toolbar/about/who_we_are/history.html",
+        "establishedLocator": "Our history, About BC Electric Company",
+        "ended": null,
+        "endStatus": "untraced",
+        "attestations": [
+          {
+            "date": "1960-12-06",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2789_1960",
+            "locator": "Order approved 6 December 1960 and attached Public Utilities Commission order of 1 December 1960",
+            "scope": "the Railway company's private-period undertaking and shareholding before the 1961 acquisition of the parent; not its dissolution or the completed sale date"
+          },
+          {
+            "date": "1961-01",
+            "source": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637383.pdf#page=5",
+            "locator": "BC Power annual report 1960, printed p. 3 (PDF p. 5), final paragraph",
+            "scope": "completed sale of the English Railway company's assets to the Electric company in January 1961, before provincial acquisition of the parent; not a legal end"
+          }
+        ],
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "The private streetcar, interurban railway and lighting company formed in 1897 for Victoria, Vancouver and New Westminster. The 1898 Vancouver–Westminster reduced-fare poster belongs to this private period. The 1960 BC Electric Company Limited Act distinguishes this English-incorporated Railway company from the provincially incorporated BC Electric Company Limited, originally BC Electric Power & Gas Company. OIC 2789/1960 approved the proposed sale of the Railway company's entire provincial undertaking to BC Electric Company; approval alone does not establish completion or legal end. BC Power's 1960 annual report subsequently records voluntary liquidation in December 1960 and the completed sale of the Railway company's assets in January 1961, with month precision. Neither event establishes its dissolution. The parent entered Crown ownership in 1961. Hydro's 1963/64 and 1964/65 accounts still name the Railway company as the parent's wholly owned subsidiary. That Crown observation is recorded under bc-electric-railway-company-crown, a dated view of this same legal entity. This private-history view is confirmed only through the January 1961 asset sale and is not extended forward as a claim of continued private ownership. It is unrelated to the Pacific Great Eastern / British Columbia Railway company.",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/psl/60065_01",
+        "otherSources": [
+          "https://www.bchydro.com/toolbar/about/who_we_are/history.html",
+          "https://www.bctransit.com/about/history/",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2789_1960",
+          "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632604.pdf#page=26",
+          "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/637383.pdf#page=5",
+          "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632603.pdf#page=26"
+        ]
+      }
+    },
+    {
+      "origin": "bodies.json#bc-electric-railway-company-crown",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-electric-railway-company-crown",
+        "name": "British Columbia Electric Railway Company Limited (Crown subsidiary)",
+        "shortName": "BC Electric Railway / BCER (Crown period)",
+        "kind": "crown-corporation",
+        "identityFacetOf": "bc-electric-railway-company",
+        "identityFacet": "crown-ownership-observation",
+        "established": null,
+        "firstSeen": {
+          "date": "1964-03-31",
+          "source": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632603.pdf#page=26",
+          "locator": "BC Hydro 1963/64 annual report, printed p. 24 (PDF p. 26), Notes to financial statements as at 31 March 1964, Note 7, Taxes on income"
+        },
+        "ended": null,
+        "endStatus": "untraced",
+        "attestations": [
+          {
+            "date": "1964-03-31",
+            "source": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632603.pdf#page=26",
+            "locator": "Printed p. 24 (PDF p. 26), Note 7, Taxes on income",
+            "scope": "a wholly owned subsidiary of provincially owned British Columbia Electric Company Limited; an ownership observation, not a new incorporation or takeover date"
+          },
+          {
+            "date": "1965-03-31",
+            "source": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632604.pdf#page=26",
+            "locator": "Printed p. 24 (PDF p. 26), Note 5, Taxes on income",
+            "scope": "a wholly owned subsidiary of provincially owned British Columbia Electric Company Limited; an ownership observation, not a new incorporation or takeover date"
+          }
+        ],
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "The Crown-owned period of the SAME British Columbia Electric Railway Company Limited recorded under bc-electric-railway-company. BC Hydro's accounts as at 31 March 1964 and 31 March 1965 explicitly identify it as British Columbia Electric Company Limited's wholly owned subsidiary. The parent had entered provincial ownership effective 1 August 1961, so these observations establish indirect Crown ownership, not a separate directly owned Crown company. The exact beginning of this subsidiary's wholly owned status and its later legal end have not been established from the reviewed primary records. The parent's amalgamation into BC Hydro on 20 August 1965 and its dissolution order of 23 August do not establish a dissolution date for this subsidiary. Its 1897 private origin and the 1898 poster must not be described as Crown-period activity. This dated view is shown for the documented 1964 and 1965 observations and is not carried forward as a live Crown corporation to the present.",
+        "source": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632604.pdf#page=26",
+        "otherSources": [
+          "https://www.bclaws.gov.bc.ca/civix/document/id/lc/psl/60065_01",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2789_1960",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1185989628",
+          "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632603.pdf#page=26"
         ]
       }
     },
@@ -72554,6 +72646,56 @@
             "locator": "Powerex and BCTC (PDF p. 2)",
             "quote": "Since 1997, pursuant to BC Hydro’s Wholesale Transmission Service (“WTS”) tariff and Powerex’s Power Marketing Authorisation (“PMA”) issued by the Federal Energy Regulatory Commission (“FERC”), Powerex and BC Hydro have abided by FERC Order 888 compliant standards of conduct, as approved by the BCUC. … Powerex, in accessing BC Hydro transmission, has had to abide by the rules of the “open access” Wholesale Transmission Service (“WTS”) tariff.",
             "observedOn": "2004"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-bc-electric-railway-2026-11-29.json#bce-owns-bcer-observed-1964",
+      "disposition": "accepted",
+      "input": {
+        "id": "bce-owns-bcer-observed-1964",
+        "type": "holds_voting_control",
+        "from": "bc-electric-company-crown",
+        "to": "bc-electric-railway-company-crown",
+        "observed": [
+          "1964-03-31"
+        ],
+        "terms": "British Columbia Electric Company Limited's wholly owned subsidiary, British Columbia Electric Railway Company Limited. The parent's provincial ownership makes this an indirect Crown holding.",
+        "note": "A dated financial-statement observation. The 1960 transfer authorization is not evidence of a completed sale or a legal end, and the parent's 1965 amalgamation/dissolution dates are not assigned to its Railway subsidiary. No ministry-accountability relationship is inferred from ownership. The subsequent corporate report establishes a January 1961 asset sale, still not the Railway company's legal end.",
+        "evidence": [
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Hydro and Power Authority, annual report 1963/64",
+            "url": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632603.pdf#page=26",
+            "locator": "Printed p. 24 (PDF p. 26), Notes to financial statements as at 31 March 1964, Note 7, Taxes on income",
+            "quote": "British Columbia Electric Company Limited and its wholly-owned subsidiary British Columbia Electric Railway Company Limited",
+            "observedOn": "1964-03-31"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-bc-electric-railway-2026-11-29.json#bce-owns-bcer-observed-1965",
+      "disposition": "accepted",
+      "input": {
+        "id": "bce-owns-bcer-observed-1965",
+        "type": "holds_voting_control",
+        "from": "bc-electric-company-crown",
+        "to": "bc-electric-railway-company-crown",
+        "observed": [
+          "1965-03-31"
+        ],
+        "terms": "British Columbia Electric Company Limited's wholly owned subsidiary, British Columbia Electric Railway Company Limited. The parent's provincial ownership makes this an indirect Crown holding.",
+        "note": "A dated financial-statement observation. The 1960 transfer authorization is not evidence of a completed sale or a legal end, and the parent's 1965 amalgamation/dissolution dates are not assigned to its Railway subsidiary. No ministry-accountability relationship is inferred from ownership. The subsequent corporate report establishes a January 1961 asset sale, still not the Railway company's legal end.",
+        "evidence": [
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Hydro and Power Authority, annual report 1964/65",
+            "url": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632604.pdf#page=26",
+            "locator": "Printed p. 24 (PDF p. 26), Notes to financial statements as at 31 March 1965, Note 5, Taxes on income",
+            "quote": "British Columbia Electric Company Limited and its wholly-owned subsidiary British Columbia Electric Railway Company Limited",
+            "observedOn": "1965-03-31"
           }
         ]
       }

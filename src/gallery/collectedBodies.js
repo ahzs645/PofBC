@@ -41,12 +41,15 @@ import { withVectorRecovery } from './vectorRecovery.js'
 import { withPrimaryLogoVersions } from './primaryLogoVersions.js'
 
 import { PARKS_FOUNDATION_BODY } from './bcParksFoundation.js'
+import { BCER_BODY, BCE_IDENTITY_BODY } from './bcElectricRailway.js'
 
 const additionalBodies = [
   ...DOCUMENT_COLLECTIONS,
   ...RURAL_HEALTH_COLLECTIONS,
   ASI_COLLECTION,
   PARKS_FOUNDATION_BODY,
+  BCER_BODY,
+  BCE_IDENTITY_BODY,
   ...AGRICULTURAL_PARTNER_BODIES,
   ...TOURISM_PARTNER_BODIES,
   ...AIRPORT_BODIES,

@@ -1,6 +1,6 @@
 {
   "asOf": "2026-11-14",
-  "note": "Audit of B.C. Crown corporation subsidiaries, joint ventures and partly-owned companies against the repo. inRepo is the node id in src/government/historyData.js (subsidiaries use the 'sub-' prefix; research/history/sub-subsidiaries.json uses the same id without it). null means no node, even where a gaps note or a description names the company. Sources other than repo files are primary or contemporary documents. 'lead' means the claim is unverified.",
+  "note": "Audit of B.C. Crown corporation subsidiaries, joint ventures and partly-owned companies against the repo. inRepo is the node id in src/government/historyData.js (subsidiaries use the 'sub-' prefix; research/history/sub-subsidiaries.json uses the same id without it). null means no node, even where a gaps note or a description names the company. Sources other than repo files are primary or contemporary documents. 'lead' means the claim is unverified. Dated integrations preserve the original audit state in inRepoAtAudit and identify the follow-up with integratedOn; asOf remains the original audit date.",
   "records": [
     {
       "name": "The First Capital City Development Company Limited",
@@ -201,7 +201,7 @@
       "name": "British Columbia Electric Railway Company Limited",
       "parent": "bc-electric-company-crown",
       "relationship": "wholly-owned",
-      "inRepo": null,
+      "inRepo": "bc-electric-railway-company-crown",
       "sources": [
         {
           "url": "https://archive.org/details/McGillLibrary-632604-27827",
@@ -210,7 +210,11 @@
       ],
       "confidence": "sourced",
       "note": "Held by BC Electric after the 1961 takeover and so by the Crown; folded into BC Hydro's operations. Dates not established here.",
-      "group": "BC Hydro"
+      "group": "BC Hydro",
+      "inRepoAtAudit": null,
+      "integratedOn": "2026-11-29",
+      "identitySubject": "bc-electric-railway-company",
+      "integrationNote": "Integrated as a dated Crown-ownership observation at 31 March 1965, with a separate private-history facet of the SAME English Railway legal entity. The parent Electric company is distinct. Exact Crown-subsidiary start and Railway legal end remain untraced; the 1960 sale authorization is not recorded as a completed transfer or dissolution. Original audit note retained above."
     },
     {
       "name": "International Power and Engineering Consultants Limited",

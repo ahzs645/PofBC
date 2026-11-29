@@ -24,6 +24,7 @@ import { Select } from '../site/ui/Select.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { UnbcOrigins, UnbcOriginsLink, hasUnbcOrigins, useUnbcOriginsRequested } from './UnbcOrigins.jsx'
+import { IdentityHistoricalArtifacts } from './IdentityHistoricalArtifacts.jsx'
 
 const Status = ({ subject }) => (
   <span className="identity-status" data-held={subject.hasArtwork || undefined} title={COVERAGE_STATES[subject.state].description}>
@@ -431,6 +432,10 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
     !connected.has(item.id) && (!subject.municipal || regionOf(item) === regionOf(subject)))
   const familyTitle = subject.municipal ? `Also in ${regionOf(subject).replace(/^No separate regional district$/, 'this group')}` : `More in ${family?.label ?? 'this family'}`
   const heldEntries = subject.entries.map((entry) => ({ entry, collection: subject.collections.find((collection) => entriesOf(collection).some((item) => item.id === entry.id)) }))
+  const sharedIdentities = subject.state === 'shared-identity'
+    ? (subject.relations ?? []).filter((relation) => relation.type === 'shares-identity-with')
+      .map((relation) => identitySubjectById(relation.subject)).filter((target) => target?.hasArtwork)
+    : []
   const { municipal } = subject
   const kind = IDENTITY_KIND_LABELS[subject.kind] ?? subject.kind.replace(/-/g, ' ')
   const SHOWN = 16
@@ -489,9 +494,18 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
                   <span className="identity-artwork__label">{entry.label}</span><span className="identity-muted">{entry.years}</span>
                 </button>
               ))}</div>
-              : subject.id !== CNC_SUBJECT && <div className="identity-empty"><strong>{subject.artworkReview ? 'No separately held artwork.' : 'Still wanted.'}</strong> {subject.nextAction}</div>}
+              : subject.id !== CNC_SUBJECT && <div className="identity-empty">
+                {sharedIdentities.length ? <>
+                  <strong>Shared branding.</strong>
+                  <p>Open the shared collection for the documented designs and their dates:</p>
+                  {sharedIdentities.map((target) => <p key={target.id}><SubjectLink id={target.id} onOpen={onOpenSubject}>{target.label} →</SubjectLink></p>)}
+                  <p><strong>Still to find:</strong> {subject.nextAction}</p>
+                </> : <><strong>{subject.artworkReview ? 'No separately held artwork.' : 'Still wanted.'}</strong> {subject.nextAction}</>}
+              </div>}
             {subject.artworkReview && <PostsecondaryArtworkReview review={subject.artworkReview} subjectId={subject.id} onOpenSubject={onOpenSubject} />}
           </section>
+
+          <IdentityHistoricalArtifacts artifacts={subject.artifacts} />
 
           {(subject.sources?.length > 0 || (heldEntries.length > 0 && subject.nextAction)) && (
             <Disclosure className="identity-research" summary="Research notes" hint={[heldEntries.length > 0 && subject.nextAction ? 'next step' : null, subject.sources?.length ? `${subject.sources.length} ${subject.sources.length === 1 ? 'source' : 'sources'}` : null].filter(Boolean).join(' · ')}>

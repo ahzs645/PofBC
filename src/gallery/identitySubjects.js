@@ -41,11 +41,13 @@ import { SURVEY_AND_LIBRARY_SUBJECTS } from './geologicalSurveyAndLibrary.js'
 import { ENDORSED_2019_SUBJECT } from './endorsed2019.js'
 import { CLEANBC_SUBJECT } from './cleanbc.js'
 import { LEGISLATIVE_ASSEMBLY_SUBJECT } from './legislativeAssembly.js'
+import { BCER_SUBJECT, BCE_IDENTITY_SUBJECT } from './bcElectricRailway.js'
 
 export const IDENTITY_KIND_LABELS = {
   ministry: 'Ministry',
   airport: 'Airport',
   'identity-guide': 'Identity guide',
+  'historical-company': 'Historical company · ownership varies by period',
   'tourism-association': 'Tourism association',
   'tourism-region': 'Tourism region',
   'tourism-collaboration': 'Tourism collaboration',
@@ -3673,7 +3675,9 @@ const CURATED_SUBJECTS = [
     "graphYear": 1964,
     "aliases": [
       "British Columbia Electric Company",
-      "BC Electric Company"
+      "British Columbia Electric Company Limited",
+      "BC Electric Company",
+      "BCE"
     ],
     "collectionIds": [],
     "salaryEmployers": [],
@@ -3681,8 +3685,9 @@ const CURATED_SUBJECTS = [
     "scope": "core",
     "sources": [
       {
-        "title": "BC Hydro",
-        "url": "https://www.bchydro.com/"
+        "title": "BC Hydro annual report 1964/65, printed page 24, Note 5",
+        "url": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/6/632604.pdf#page=26",
+        "note": "Names the distinct Railway Company as this company’s wholly owned subsidiary. This evidence of ownership does not establish a Crown-period logo."
       }
     ],
     "nextAction": "Find a clean contemporary mark demonstrably used during provincial ownership.",
@@ -3807,7 +3812,7 @@ const CURATED_SUBJECTS = [
 // Municipalities come before the historical-research family in the register.
 export const IDENTITY_FAMILIES = [...CURATED_FAMILIES.slice(0, -1), ...RECONCILED_FAMILIES, ...MUNICIPAL_FAMILIES, REGIONAL_DISTRICT_FAMILY, AGRICULTURAL_PARTNER_FAMILY, TOURISM_PARTNER_FAMILY, AIRPORT_IDENTITY_FAMILY, SCHOOL_FAMILY, POSTSECONDARY_FAMILY, CURATED_FAMILIES.at(-1)]
 const recoveredById = new Map(RECOVERED_IDENTITY_BODIES.map((body) => [body.id, body]))
-export const IDENTITY_SUBJECTS = [...CURATED_SUBJECTS, ...DOCUMENT_SUBJECTS, ...RURAL_HEALTH_SUBJECTS, ENDORSED_2019_SUBJECT, ASI_SUBJECT, ...LIQUOR_SUBJECTS, ...SURVEY_AND_LIBRARY_SUBJECTS, CLEANBC_SUBJECT, LEGISLATIVE_ASSEMBLY_SUBJECT, ...YOUTH_SUBJECTS, ...AGRICULTURAL_PARTNER_SUBJECTS, ...TOURISM_PARTNER_SUBJECTS, ...AIRPORT_IDENTITY_SUBJECTS, ...HEALTH_COUNCIL_SUBJECTS, ...ADDITIONAL_COUNCIL_SUBJECTS, ...FOREST_GENETICS_SUBJECTS, SIFERP_SUBJECT, FORREX_SUBJECT, FAMILY_COUNCIL_SUBJECT, ALCOHOL_AND_DRUG_COMMISSION_SUBJECT, PARKS_FOUNDATION_SUBJECT, ...RECONCILED_SUBJECTS, ...MUNICIPAL_SUBJECTS, ...REGIONAL_DISTRICT_SUBJECTS, ...SCHOOL_IDENTITY_SUBJECTS, ...POSTSECONDARY_SUBJECTS]
+export const IDENTITY_SUBJECTS = [...CURATED_SUBJECTS, BCER_SUBJECT, BCE_IDENTITY_SUBJECT, ...DOCUMENT_SUBJECTS, ...RURAL_HEALTH_SUBJECTS, ENDORSED_2019_SUBJECT, ASI_SUBJECT, ...LIQUOR_SUBJECTS, ...SURVEY_AND_LIBRARY_SUBJECTS, CLEANBC_SUBJECT, LEGISLATIVE_ASSEMBLY_SUBJECT, ...YOUTH_SUBJECTS, ...AGRICULTURAL_PARTNER_SUBJECTS, ...TOURISM_PARTNER_SUBJECTS, ...AIRPORT_IDENTITY_SUBJECTS, ...HEALTH_COUNCIL_SUBJECTS, ...ADDITIONAL_COUNCIL_SUBJECTS, ...FOREST_GENETICS_SUBJECTS, SIFERP_SUBJECT, FORREX_SUBJECT, FAMILY_COUNCIL_SUBJECT, ALCOHOL_AND_DRUG_COMMISSION_SUBJECT, PARKS_FOUNDATION_SUBJECT, ...RECONCILED_SUBJECTS, ...MUNICIPAL_SUBJECTS, ...REGIONAL_DISTRICT_SUBJECTS, ...SCHOOL_IDENTITY_SUBJECTS, ...POSTSECONDARY_SUBJECTS]
   .map((subject) => recoveredById.get(subject.id)?.nextAction
     ? { ...subject, nextAction: recoveredById.get(subject.id).nextAction }
     : subject)

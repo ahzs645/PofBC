@@ -192,6 +192,10 @@ const bodies = researched
     name: record.name,
     ...(record.shortName ? { shortName: record.shortName } : {}),
     kind: record.kind,
+    // A dated ownership view can describe the same legal entity as an earlier private-history
+    // record. Keep that identity explicit; it is not incorporation, succession or dissolution.
+    ...(record.identityFacetOf ? { identityFacetOf: record.identityFacetOf } : {}),
+    ...(record.identityFacet ? { identityFacet: record.identityFacet } : {}),
     established: record.established ? String(record.established) : null,
     ...(record.establishedMeaning ? { establishedMeaning: record.establishedMeaning } : {}),
     // A body whose start is unknown, drawn from the earliest day a source shows it.
