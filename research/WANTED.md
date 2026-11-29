@@ -70,18 +70,28 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   521/95. *Where:* BC Laws ministerial-order archive for 1996-1998 (`mo/hmo/m####_1996` to `_1998`);
   the 1996-1998 cumulative regulation bulletins. *Hand back:* `ended` with the order and its effective
   day, or a later dated `attestations` row.
+  **29 November 2026 (research package):** later sightings are now attestations: North West
+  23 Jan. 1996 (M55/1996), East Kootenay and Upper Island/Central Coast 1 April 1996 (M143, M151/1996),
+  West Kootenay-Boundary 16 Oct. 1996 (M376/1996), Cariboo 18 Dec. 1995 (M646/1995), and an Upper Island
+  board delegation in the Legislature on 15 Aug. 1996. All are membership orders or appearances: none
+  ends a board. The seven legal ends are still open.
 - [ ] **A2 (P1) The day each folded council was amalgamated.** *Evidence not recovered.* 43 councils
   reconcile (42 dated in Round 4, Prince George before). Each ends in 1997 by year only; the diagram
   reads a year-only end as its first day for drawing, which is not a claim that the amalgamation was
   executed on 1 January. Wanted: the minister's specification under Reg. 338/96 s. 4, or each board's
   1997 resolution or completion letter. *Where:* Executive Records schedule 102906 and ORCS 122352 at
   BC Archives or the Ministry of Health records office. The 442-order sweep of 2001-2002 found none.
+  **29 November 2026:** M432/1996 makes the New Westminster, Tri-Cities, Ridge Meadows and six Okanagan
+  councils' rescissions conditional on amalgamation; its 16 December 1996 clause dates only the attached
+  regulation. Still open.
 - [x] **A3 The 82-council plan.** Closed by Round 4: 30 continuing, 43 folded into boards and 9
   merged into four new 1997 councils, 86 council identities 1994-97, all now dated. A contemporary
   1995 roster would only confirm it.
 - [ ] **A4 (P3) One handwritten day.** M96/1997 is read as March 1997. *Where:* its deposited copy, or
   its B.C. Reg. entry in the 1997 cumulative regulation bulletin or Gazette Part II. (Sea to Sky's day
   is settled: 16 December 1994, M441/1994, whose archived annex is swapped with M444's.)
+  **29 November 2026:** the scan has both a 4 before the day and an 11 after March; visual review does
+  not settle it. Still open.
 - [ ] **A5 (P3) When the renamings took effect.** Twenty-three renaming orders of 1995-1999 are dated
   by the day they were made. *Where:* the Gazette Part II annual indexes 1995-1999 (Courthouse
   Libraries, KP36.5, print) for each order's B.C. Reg. number and deposit day.
@@ -130,19 +140,28 @@ designation days of 51 more councils and corrected the Capital Health Board's st
 - [ ] **B3 (P2) Children's and Women's.** The three predecessors' registry histories and their
   15 July 1997 dissolutions are now events. Open: the certified list of parties to S0037131, and
   Sunny Hill's joining (1997 or 2000). *Where:* the S0037131 amalgamation application and certificate
-  (BC Registries).
+  (BC Registries). **29 November 2026:** M249/1997 (24 June 1997) names Sunny Hill among the three
+  hospital corporations of the planned amalgamation (now an event), which points to 1997; the
+  certified parties are still wanted.
 - [ ] **B4 (P2) BCCDC:** the parties to the 2 April 2001 amalgamation (S0042940), and why a second
   society (S0042656) was registered in January 2001. *Where:* the certified amalgamation application,
   with the S0037212 and S0042656 files (BC Registries, a paid search).
 - [ ] **B5 (P2) The December 2001 branch societies:** which numbered society (S0044073-78) continued
   which agency. *Where:* the five 31 December 2001 amalgamation filings (BC Registries).
 - [ ] **B6 (P2) Forensic Psychiatric Services and Riverview.** *Supplied, not integrated:* the 2002/03 statements URL is recovered (R3H-086). OIC 1424/1998 reconstitutes the
-  Commission's board; it did not create it. Open: the Forensic Psychiatry Act and its commencement;
-  the 1 April 1999 resource transfer and 2002/03 PHSA funding, with URLs; Riverview's site, hospital,
-  society and service kept apart.
+  Commission's board; it did not create it. **29 November 2026:** the statute is the Forensic
+  Psychiatric Services Commission Act, SBC 1974, c. 35 (assent 30 May 1974; members appointed 11 July,
+  OIC 2307/1974; ss. 1-12 in force 31 October, OIC 3334/1974; administration to the Minister of Health,
+  OIC 3335/1974). The Commission now starts in 1974, and the 1 April 1999 resource transfer is an event.
+  Open: which of the 1974 days began the corporation (the anticipatory-appointment rule of the
+  Interpretation Act of the day); the proclamation itself; 2002/03 PHSA funding; Riverview's site,
+  hospital, society and service kept apart.
 - [ ] **B7 (P2) BCEHS and PHSA.** EHSC's finances passed to PHSA on 1 April 2011 (now an event).
-  Open: the Health Emergency Act's 1974 commencement order (BC Laws OIC archive, 1974) and the 2010
-  commitment.
+  **29 November 2026:** the statute is the Emergency Health Services Act, SBC 1974, c. 30 (assent
+  30 May 1974), with no deferred commencement, so there may be no commencement order to find. Members
+  appointed 12 June 1974 (OIC 1927/1974), ambulance costs from 1 July (B.C. Reg. 471/74), administration
+  to the Minister of Health 23 Dec. 1974 (OIC 4041/1974): now events. Open: whether it took effect on
+  assent (Interpretation Act, RSBC 1960, c. 199, s. 6, and any amendments), and the 2010 commitment.
 - [ ] **B8 (P3) Shared services.** Now events: the society's 15 October 2008 registration, its
   operating start on 1 April 2009 and the transfer of its net assets to PHSA's Health Shared Services
   BC division on 17 September 2010 (the 2010/11 statements, recovered by the review); the members'
@@ -151,7 +170,12 @@ designation days of 51 more councils and corrected the Capital Health Board's st
 - [ ] **B9 (P3) Other PHSA programs.** PHSA's 2004/05 list of the ten agencies and programs it
   manages is known. Open: Cardiac Services BC, Perinatal Services BC and Provincial Language Services'
   starts (PHSA annual reports 2002/03-2004/05); Correctional Health Services (1 October 2017); the
-  Abbotsford hospital company's 2008 share transfer, with URLs.
+  Abbotsford hospital company's 2008 share transfer, with URLs. **29 November 2026:** now events or
+  links: Provincial Language Services (2003, year only); the Reproductive Care Program (June 1988), its
+  move into PHSA (2001), the BC Perinatal Health Program (2007) and Perinatal Services BC (2010, a new
+  identity, so the 2002/03-2004/05 reports can only date its predecessors); correctional health (board
+  approval 23 Feb. 2017; BCMHSUS operating it from 1 Oct. 2017); the Abbotsford company (Fraser Health
+  85% and PHSA 15% from 6 May 2008). Open: Cardiac Services BC; Provincial Language Services' day.
 
 ## C. The health ministry and its direct programs
 
@@ -169,8 +193,10 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   that order's deposit day (the 1994 cumulative regulation bulletin) and the statutory chain
   1911-2008.
 - [ ] **C4 (P3) Programs.** *Supplied, not integrated:* the Health Insurance BC annual-report source is recovered (R3H-100), an administrative contract, not an incorporation. The Medical Services Commission is now apart from the Plan (constituted
-  24 March 1967; 1 July 1968 is Medicare's start). Open: the 1967 proclamation and the minister
-  designated under the 1967 Act (BC Gazette and `arc_oic`, March-April 1967); whether the 1968
+  24 March 1967; 1 July 1968 is Medicare's start). **29 November 2026:** OIC 965/1967 (members, from
+  24 March), OIC 966/1967 (s. 9 from 25 March), OIC 4085/1972 (Minister of Health Services and Hospital
+  Insurance, replacing the Provincial Secretary) and OIC 4080/1974 (Minister of Health) are events.
+  Open: the 1967 proclamations themselves and the 1967 designation of the Provincial Secretary (BC Gazette and `arc_oic`, March-April 1967); whether the 1968
   Medical Service Act re-constituted the Commission; BC Hospital Insurance Service (1949);
   PharmaCare's 1974 and 1987 orders; Health Insurance BC (1 April 2005), with a URL.
 - [ ] **C5 (P2) Health profession regulators.** *Supplied, not integrated:* all 25 distinct sources
@@ -237,10 +263,13 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   (`history/links-2026-11-28.json`): the Authority's one Class B voting share, the Province's 75,477
   Class C preferred shares convertible to voting control on a sale, the contract, the Commissioner,
   the BCTFA terminal leases, board appointments (2 of 9 until 22 May 2019, 4 since) and expenses. The
-  Commissioner's office is dated from the Act's force (1 April 2003). Still open: **when the
-  preferred shares were issued** (the 2003 deck planned 75,000; drawn only for 2025 and 2026 until
-  then; BC Ferries' 2003/04 annual report or statements); **the ferry terminal lease's own date and
-  term** (drawn for 2003 only, from the contract's definition); the Item URLs of the two Legislative
+  Commissioner's office is dated from the Act's force (1 April 2003). **29 November 2026:** the
+  2004 prospectus dates the share issue (one Class B share and 75,477 Class C preferred shares,
+  2 April 2003) and the terminal leases (dated and effective 1 April 2003, 60 years plus a conditional
+  20; the Master Agreement 31 March 2003, amended 1 April); the links now run from those days. Martin
+  Crilly's appointment as Commissioner (OIC 784/2003, effective 11 August 2003) is an event. Still
+  open: the executed memorandum and share register, the lease originals, Crilly's term's end; the
+  Item URLs of the two Legislative
   Library PDFs cited (the January 2003 BC Ferries deck and Powerex's 2004 note on BCTC), which the
   repository search did not surface.
 - [ ] **E5 (P2) Pensions and land titles.** The Public Sector Pension Plans Act's 1999/2000
@@ -270,18 +299,24 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   1982 rename), MTOC's operational end (1 June 1985), BC Hydro (30 March 1962). Open: when the Liquor
   Administration Branch began to be called the Liquor Distribution Branch, 1973-1976 (the Public
   Accounts and Estimates of 1973/74-1975/76, under the Attorney General's and then Consumer
-  Services' votes); MTOC's legal end (the table of repealed statutes for its Act); the Merit
-  Commissioner's dissolution day (2026); OGC to BC Energy Regulator (2023); Pacific Carbon Trust's
-  wind-up; Land and Water BC's end (2005); the Provincial Capital Commission's dissolution; Legal Aid
-  BC's operating name; Expo 86 Corporation.
+  Services' votes; **29 November 2026:** its companion, the Liquor Control and Licensing Branch, is
+  now dated by statute to 31 December 1976, OIC 3490/1976); MTOC's legal end (the table of repealed statutes for its Act); the Merit
+  Commissioner's dissolution day (2026); Legal Aid BC's operating name; Expo 86 Corporation's start
+  (BC Archives' 1979 against the Act's proclamation on 12 Feb. 1981) and its dissolution day (OIC
+  1989/1987 of 9 Oct. 1987 against 30 June 1987; drawn to 1987). **29 November 2026, settled:** OGC's
+  rename (assent 24 Nov. 2022, in force 17 Feb. 2023); the PCC's dissolution (25 March 2014); Pacific
+  Carbon Trust (dissolved 13 Nov. 2014); Land and Water BC (dissolved 31 March 2006; its registry page
+  header says 30 March, so its corporate history would confirm it).
 - [ ] **E10 (P3) Bodies left out for want of a date.** The BC Harbours Board is now drawn from 1983
   to its 30 May 1985 dissolution: wanted, the Harbour Board Act (1967?) and its commencement, and the
   orders transferring its assets (1983-1985). Still out: the Environmental Assessment Office's start,
   the Law Reform Commission's and Alcohol and Drug Commission's ends, the Land Settlement Board, the BC
   Housing Corporation, **Dunhill Development Corporation** (its end, and whether the 1976 company of
-  that name is the same), Southern Interior Development Initiative Trust, BC Film + Media, BC Council
-  for International Education, BC Family Maintenance Agency, Forest Enhancement Society, Forestry
-  Innovation Investment, BC Infrastructure Benefits.
+  that name is the same), BC Film + Media, BC Council for International Education. **29 November 2026:** the
+  Southern Interior Development Initiative Trust is drawn from 27 Feb. 2006, outside government (its
+  Act, s. 5(3): not an agent of the government); FII, FESBC, BCFMA and BCIB (already drawn as current
+  bodies) have their incorporation days. Open: whether the Northern Development Initiative Trust and
+  Island Coastal Economic Trust Acts say the same as SIDIT's, since both are drawn as agencies.
 - [ ] **E11 (P3) Older Crown histories.** Vancouver Wharves: bought by BC Rail on or before 30 March
   1993; its 75% partnership interest approved for transfer on 30 December 2003. Open: the 1993
   closing day and buyer (the share-purchase agreement), BC Rail Ltd. (1984) and BCR Properties.
@@ -292,6 +327,36 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   contemporary releases and audited accounts; the TSB's retrospective 15 July date is retained as
   an attributed claim. A separate next-day operational handover has not been established. The
   operating business, statutory Crown corporation and public railway infrastructure remain distinct.
+
+- [ ] **E12 (P2) Leads from the LLBC Crown corporation timelines.** *Evidence not recovered.*
+  **29 November 2026:** the paper (`reviews/llbc-crown-timelines-2026-11-29/`) added 122 events, 6
+  links, the two Crown corporations committees, the Western Canada Lottery Foundation, the LCB's
+  commissioners, the LCLB's statutory start (31 Dec. 1976) and the Crown Corporations Secretariat's
+  1992 start. Still open:
+  - the Crown Corporation Reporting Act (S.B.C. 1977, c. 49): its assent, the committee's
+    appointment, and the day of its repeal (S.B.C. 1985, c. 11)
+  - when the Select Standing Committee on Crown Corporations was last appointed after 2007
+  - **the Motor Vehicle Branch:** its start and its ministries (**29 Nov. 2026:** the merger's first
+    phase was in place 18 Nov. 1996 and its second completed in December 1997, now events; what
+    remained after is open)
+  - **the Gaming Policy Secretariat, BC Gaming Commission and Gaming Audit and Investigation
+    Office:** their starts and the days they were folded in (**29 Nov. 2026:** the restructuring was
+    announced 14 Sept. 2001; GPEB is named by 20 Nov. 2001; specified Gaming Control Act provisions
+    took effect 19 Aug. 2002; bingo was scheduled to pass to BCLC on 15 Jan. 2002, not yet shown done)
+  - **the Accenture agreement (2003):** its end (**29 Nov. 2026:** services passed on 1 April 2003 and
+    came back on 1 May 2018; whether every contract ended then is open)
+  - **Alcan's 1990 contract:** its parties and its end
+  - when B.C. Hydro International was formed (dormant in 2025). **29 Nov. 2026, settled:** Powerex
+    was incorporated 13 Dec. 1988 and operating from 1 April 1989; Catamaran Ferries was incorporated
+    in March 1996 and dissolved 1 April 2006
+
+  *Where:*
+  - the Crown Corporations Secretariat's 1992/93 annual report
+  - the Committee's annual reviews (1978–1983)
+  - BCLC's 2001/02 annual report, p. 10
+  - ICBC's 1996 and 1997 annual reports
+  - the LLBC papers *Transit in BC* (handle 123456789/322238) and *The Site C Dam* (handle
+    123456789/323136)
 
 ## F. Branches and sub-agencies
 
@@ -317,9 +382,11 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   sheriffs' rosters in the BC Gazette from 1890.
 - [ ] **F4 (P2) Enforcement and lands branches.** BC Parks: the transfer took effect 1 April 1957.
   The COS was separated from Fish and Wildlife by April-May 1980 and is named in OIC 2085/1980.
-  Open: the 1957 implementing instrument (`arc_oic`, 28 March-1 April 1957); the 1980 separation
+  The 1957 implementing instrument is OIC 736/1957 (approved 29 March, effective 1 April 1957; now an
+  event). Open: the 1980 separation
   directive (Ministry of Environment GR series at BC Archives; 1980 news releases); the 1905, 1961
-  and 2002 COS instruments; the 1965 Park Act; the order renaming the Wildfire Management Branch; the
+  and 2002 COS instruments; the 1965 Park Act; the order renaming the Wildfire Management Branch (a plan's amendment log
+  has the new name on 6 June 2015, between bulletins of 28 June and 2 July: an event, not the order); the
   Surveyor General's 2019 division.
 - [ ] **F4a (P2) Parks' ministries and names over time.** Drawn now from BC Archives' two
   authority records (`reviews/parks-lineage-2026-10-22`): the Parks Section of the Forest Branch from
@@ -333,6 +400,18 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   the 1991 Parks Division is this division renamed; the receiving branch of the 2007 transfer of
   duties. *Where:* the Estimates' vote structure and ministry annual reports, 1980-2005; BC Archives'
   ministry hierarchy records once its search is back (it returned 503 on 22 October 2026).
+  **29 November 2026 (research package):**
+  - The Forest Service's own 1948 report has the separate division formed during 1948. It is kept
+    beside the archives' 1949 as a conflict.
+  - Parent and name sightings: 1948 and 1956 (Lands and Forests, by orders); 1976, 1977 and March 1978
+    (Recreation and Conservation, by annual reports); April 1987 (Environment and Parks, by an
+    organization chart). 1977 and 1987 are now placed.
+  - "BC Parks" is printed as the division's parenthetical name in 1986/87.
+  - The 1986, 1988 and April and November 1991 function transfers are events (OIC 1496/1986,
+    1307/1988, 497/1991, 1374/1991).
+
+  Still open: the ministry 1945-1947 and 1988-2005 as a period (the transfers move functions, not the
+  division by name), and whether the 1991 Parks Division is this division.
 - [ ] **F5 (P2) Bodies that are gone, with a successor still drawn.** The Game Commission now ends
   1 April 1957, as the Fish and Game Branch. The Liquor Control and Licensing Branch's statutory start
   (31 December 1976) is known: wanted, the order or Act that renamed or ended it (the 2018 Cannabis
@@ -362,10 +441,17 @@ designation days of 51 more councils and corrected the Capital Health Board's st
   branches and hospital-district evidence covers.
 - [ ] **G1a (P2) BCTC's agreements and periods.** BCTC's links rest on its 2005 service plan and
   Powerex's 2004 note: operations from August 2003 and the Act's force in July 2003 are months, not
-  days. Open: the Transmission Corporation Act's assent and commencement days, the Key Agreements
-  with BC Hydro designated by Order in Council in November 2003 (the OIC number), BCTC's 2010 end
-  day under the Clean Energy Act, and later sightings of Powerex as a BCTC transmission customer
-  (drawn for 2004 and 2005 only).
+  days.
+  **29 November 2026, settled:**
+  - the Act's assent (29 May 2003) and force (25 July 2003, B.C. Reg. 306/2003; BC Hydro's plan says
+    24 July)
+  - operations from 1 August 2003
+  - the five Key Agreements (dated as of 12 Nov. 2003, designated by OIC 1083/2003 on 20 Nov., ceased
+    5 July 2010, now a link)
+  - the 5 July 2010 transfer to BC Hydro, the body's end
+  - Powerex seen as a customer in September 2009
+
+  BCTC is still a dormant BC Hydro subsidiary (31 March 2025), so its legal end is open.
 - [ ] **G2 (P1) Scrutiny and remedy routes, body by body.** *Supplied, not integrated:* the review's
   handoff has the earlier scrutiny, remedy, Ombudsperson, Auditor General and FOIPPA datasets
   (`datasets/root/`); keep their dated coverage, and do not backfill present law into the past. FOIPPA's local-public-body classes are in

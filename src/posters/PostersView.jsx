@@ -8,6 +8,8 @@ import springThumb from './super-natural-spring/thumbnail.jpg'
 import tourismFerriesThumb from './super-natural-ferries/thumbnail.jpg'
 import tourismLakeThumb from './super-natural-lake/thumbnail.jpg'
 import airFacilitiesThumb from './air-facilities-map-1977/thumbnail.jpg'
+import road1920Thumb from './rule-of-road/rule-of-road-1920.svg?url'
+import road1921Thumb from './rule-of-road/rule-of-road-1921.svg?url'
 import coastalThumb from './coastal-forest/thumbnail.jpg'
 import ashtrayThumb from './forest-service/use-your-ashtray.svg?url'
 import dropThumb from './forest-service/dont-drop-it.svg?url'
@@ -36,7 +38,10 @@ const bcFerries = (id) => () => import('./bc-ferries/index.js').then((module) =>
 const noxiousWeeds = (id) => () => import('./noxious-weeds/index.js').then((module) => module.loaderFor(id)())
 const expo86 = (id) => () => import('./expo-86/index.js').then((module) => module.loaderFor(id)())
 const campaign = (id) => () => import('./forest-service/campaign.js').then(({ loaders }) => loaders[id]())
+const ruleOfRoad = (id) => () => import('./rule-of-road/index.js').then((module) => module.loaderFor(id)())
 const LOADERS = {
+  'rule-of-road-1920': ruleOfRoad('rule-of-road-1920'),
+  'rule-of-road-1921': ruleOfRoad('rule-of-road-1921'),
   [bearAwareWindowId]: () => import('./bearAwareDecal.js').then(({ loadBearAwareDecal }) => loadBearAwareDecal()),
   'super-natural-spring': () => import('./super-natural-spring/index.js').then((module) => module.load()),
   'super-natural-ferries': () => import('./super-natural-ferries/index.js').then((module) => module.load()),
@@ -67,6 +72,8 @@ const LOADERS = {
 }
 
 const THUMBNAILS = {
+  'rule-of-road-1920': road1920Thumb,
+  'rule-of-road-1921': road1921Thumb,
   [bearAwareWindowId]: import.meta.env.BASE_URL + bearAwareDecalSvg,
   'super-natural-spring': springThumb,
   'super-natural-ferries': tourismFerriesThumb,

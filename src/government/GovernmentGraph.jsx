@@ -247,6 +247,14 @@ export const GLYPHS = {
       <rect x={-size * 0.42} y={-size * 0.42} width={size * 0.84} height={size * 0.84} rx={1} {...props} fill="none" />
     </g>
   ),
+  // A committee of the Legislature: an officer's diamond with a bar across it, since it is the
+  // Assembly's own members sitting together rather than an office.
+  kite: (size, props) => (
+    <g>
+      <rect x={-size * 0.62} y={-size * 0.62} width={size * 1.24} height={size * 1.24} rx={2} transform="rotate(45)" {...props} />
+      <line x1={-size * 0.5} y1={0} x2={size * 0.5} y2={0} stroke={props.stroke} strokeWidth={props.strokeWidth ?? 1.2} vectorEffect={props.vectorEffect} />
+    </g>
+  ),
   octagon: (size, props) => <polygon points={polygon(8, size * 0.9, Math.PI / 8)} {...props} />,
   pentagon: (size, props) => <polygon points={polygon(5, size * 0.9)} {...props} />,
   hexagon: (size, props) => <polygon points={polygon(6, size * 0.9)} {...props} />,
@@ -269,6 +277,7 @@ export const KINDS = {
   ministry: { glyph: 'square', label: 'Ministries', one: 'Ministry' },
   'central-agency': { glyph: 'square', label: 'Central agencies', one: 'Central agency' },
   officer: { glyph: 'diamond', label: 'Officers of the Legislature', one: 'Officer of the Legislature' },
+  committee: { glyph: 'kite', label: 'Committees of the Legislature', one: 'Committee of the Legislature' },
   'crown-corporation': { glyph: 'double', label: 'Crown corporations', one: 'Crown corporation' },
   agency: { glyph: 'octagon', label: 'Agencies and boards', one: 'Agency or board' },
   tribunal: { glyph: 'pentagon', label: 'Tribunals', one: 'Tribunal' },
@@ -300,7 +309,8 @@ export const RELATIONS = {
   operates: { label: 'Operates the assets of', reverse: 'Its assets operated by', legend: 'Operates assets of', marker: 'chevrons', dash: '3 2', curve: true },
   // Not the constitutional "appoints" line, which the path to the people follows.
   board: { label: 'Appoints directors of', reverse: 'Directors appointed by', legend: 'Board appointed by', marker: 'filled', dash: '1 2', curve: true },
-  funds: { label: 'Pays the expenses of', reverse: 'Expenses paid by', legend: 'Funded by', marker: 'double', dash: '1 2', curve: true }
+  funds: { label: 'Pays the expenses of', reverse: 'Expenses paid by', legend: 'Funded by', marker: 'double', dash: '1 2', curve: true },
+  member: { label: 'Member of', reverse: 'Members include', legend: 'Member of', marker: 'hollow', dash: '1 2', curve: true }
 }
 
 const MARKERS = {

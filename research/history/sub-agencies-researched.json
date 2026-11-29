@@ -605,7 +605,16 @@
       "note": "GPEB was already present in the uploaded records, so it is end-dated there rather than duplicated in gone. Its original establishment and ministry transfers remain unresolved. The end is the effective replacement boundary, not the previous calendar day.",
       "research_events": [],
       "date_claims": [],
-      "first_observed": null,
+      "first_observed": {
+        "date": "2001-11-20",
+        "precision": "day",
+        "meaning": "Named in the minister's letter to BCLC of 20 November 2001; a sighting, not its start",
+        "evidence": "letter",
+        "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/gambling/gambling-in-bc/news/2001-11-20-letter-bclc-bingo-transfer.pdf",
+        "source_id": "pkg20261129-ROOT-020",
+        "locator": "Letter dated November 20, 2001, branch responsibilities",
+        "checked": "2026-11-29"
+      },
       "review": {
         "checked": "2026-09-26",
         "scope": "selected historical claims only",
@@ -5510,7 +5519,16 @@
       "official_url": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat",
       "source_today": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat",
       "description": "Central agency in the Ministry of Finance that provides governance support and oversight for public sector organizations.",
-      "established": null,
+      "established": {
+        "date": "1992",
+        "precision": "year",
+        "meaning": "Established as the Crown Corporations Secretariat, to advise the ministers responsible for each Crown corporation and the Cabinet Committee on Crown Corporations",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 15, entry 1992; crediting Ministry of Finance and Corporate Relations, Crown Corporations Secretariat: Annual Report, April 1, 1992 to March 31, 1993, p. 1",
+        "checked": "2026-11-29"
+      },
       "ended": null,
       "first_observed": {
         "date": "2002",
@@ -5524,6 +5542,28 @@
       },
       "names": [
         {
+          "name": "Crown Corporations Secretariat",
+          "from": "1992",
+          "to": "2001-12",
+          "from_precision": "year",
+          "to_precision": "month",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "coverage": "documented_period",
+          "locator": "LLBC Background Paper 2007:01 (2008), pp. 15-16, entries 1992 and 2002: established under this name in 1992; “the renamed Crown Agencies Secretariat” by its 2002 service plan, and the new name in use by its December 2001 Guidelines. The rename’s day is not given: December 2001 is the latest it can have been.",
+          "checked": "2026-11-29"
+        },
+        {
+          "name": "Crown Agencies Secretariat",
+          "observed_on": "2001-12",
+          "coverage": "observation_only",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), sources p. 29: Crown Agencies Secretariat, Guidelines for Government Organizations Service Plans (December 2001)",
+          "checked": "2026-11-29"
+        },
+        {
           "name": "Crown Agencies Secretariat",
           "observed_on": "2025",
           "observed_precision": "year",
@@ -5536,6 +5576,17 @@
         }
       ],
       "parents": [
+        {
+          "ministry_as_printed": "Ministry of Finance and Corporate Relations",
+          "relation": "part_of",
+          "observed_on": "1993",
+          "coverage": "observation_only",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), sources p. 28: its first annual report (1 April 1992 to 31 March 1993) was issued under the Ministry of Finance and Corporate Relations",
+          "checked": "2026-11-29"
+        },
         {
           "ministry_as_printed": "Ministry of Finance",
           "relation": "part_of",
@@ -5562,7 +5613,7 @@
       "date_claims": [],
       "legal_basis": null,
       "evidence_status": "documented_partial",
-      "note": "Current identity fields are copied from the queue. Finance budget placement is preserved in the companion matrix; no structural parent is automatically asserted. Missing names at other checkpoints are scoped search outcomes, not lifecycle boundaries. Full founding, identity, naming and parent histories remain open. Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed.",
+      "note": "Current identity fields are copied from the queue. Finance budget placement is preserved in the companion matrix; no structural parent is automatically asserted. Missing names at other checkpoints are scoped search outcomes, not lifecycle boundaries. Full founding, identity, naming and parent histories remain open. Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. LLBC 2008 paper (29 Nov 2026): established 1992 as the Crown Corporations Secretariat; renamed by December 2001. Sources are the Secretariat’s own publications as the paper credits them.",
       "review": {
         "checked": "2026-10-21",
         "sources_checked": [
@@ -7720,7 +7771,16 @@
       "official_url": "https://powerex.com",
       "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/agency/bchydro.pdf",
       "description": "Wholly owned energy marketing subsidiary of BC Hydro that trades wholesale power, natural gas and environmental products across North America.",
-      "established": null,
+      "established": {
+        "date": "1988-12-13",
+        "precision": "day",
+        "meaning": "Incorporated under the Company Act; operations began on 1 April 1989",
+        "evidence": "official_report",
+        "source": "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf",
+        "source_id": "pkg20261129-ROOT-024",
+        "locator": "Appendix B, printed p68 (PDF page68), Powerex paragraph 2",
+        "checked": "2026-11-29"
+      },
       "ended": null,
       "first_observed": null,
       "names": [],
@@ -7735,6 +7795,17 @@
           "source_id": "r2-hydro-subsidiaries",
           "locator": "Powerex, first paragraph",
           "checked": "2026-09-30"
+        },
+        {
+          "ministry_as_printed": "BC Hydro",
+          "relation": "subsidiary_of",
+          "observed_on": "1995",
+          "coverage": "observation_only",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 6, entry 1995: Hydro restructures around three business units “and two subsidiaries, Powerex and B.C. Hydro International Ltd.”; crediting BC Hydro, 1995 Annual Report, p. 1",
+          "checked": "2026-11-29"
         }
       ],
       "relations": [],
@@ -11234,6 +11305,76 @@
           "locator": "History field: 'in May of that year, it changed back to its earlier name, Parks and Outdoor Recreation Division'",
           "checked": "2026-09-25",
           "note": "How long the name stood is not in the record; a Parks Division of 1991 (BC Archives, Parks and Protected Areas Branch) is not said to be this division."
+        },
+        {
+          "name": "Division of Parks and Recreation",
+          "observed_on": "1948",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1945-48/annual_1948.pdf",
+          "source_id": "pkg20261129-branches-1948-parks-division-creation",
+          "locator": "Printed p. 7; PDF page 5 of 74, right-hand page, paragraph beginning During the year the Parks Section; \"During the year the Parks Section ... became a separate Division of Parks and Recreation\": the Forest Service's 1948 report, against the archives' 1949 for the Parks and Recreation Division name",
+          "checked": "2026-11-29"
+        },
+        {
+          "name": "Parks Division",
+          "observed_on": "1948-11-22",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2639_1948",
+          "source_id": "pkg20261129-branches-1948-parks-parent-observation",
+          "locator": "Page 1, approval heading and appointment of Ole Nikolai Johansen, Park Assistant, Parks Division, Victoria",
+          "checked": "2026-11-29"
+        },
+        {
+          "name": "Parks and Recreation Division",
+          "observed_on": "1956-02-03",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0266_1956",
+          "source_id": "pkg20261129-branches-1956-parks-parent-observation",
+          "locator": "Page 1, final operative paragraph directing a certified copy to E. G. Oldham",
+          "checked": "2026-11-29"
+        },
+        {
+          "name": "Provincial Parks Branch",
+          "observed_on": "1976",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRTI_AR1975_76.pdf",
+          "source_id": "pkg20261129-branches-1976-parks-parent-observation",
+          "locator": "Outer cover (PDF page 1), title page (PDF page 2), transmittal printed H3 (PDF page 4)",
+          "checked": "2026-11-29"
+        },
+        {
+          "name": "Provincial Parks Branch",
+          "observed_on": "1977",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1976_77.pdf",
+          "source_id": "pkg20261129-branches-1977-parks-parent-observation",
+          "locator": "Contents and Provincial Parks Branch section beginning printed p. 16 (PDF page 17)",
+          "checked": "2026-11-29"
+        },
+        {
+          "name": "Parks Branch",
+          "observed_on": "1978-03-31",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1977_78.pdf",
+          "source_id": "pkg20261129-branches-1978-parks-nested-parent",
+          "locator": "Foreword printed p. 5 (PDF page 6); Department of Recreation printed p. 31 (PDF page 32); contents and parks organization chart",
+          "checked": "2026-11-29"
+        },
+        {
+          "name": "Parks and Outdoor Recreation Division",
+          "observed_on": "1987",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+          "source_id": "pkg20261129-branches-1987-bc-parks-alias",
+          "locator": "Printed p. 11 (PDF page 12), opening sentence under Parks and Outdoor Recreation Division; printed with \"BC Parks\" as its parenthetical name",
+          "checked": "2026-11-29"
         }
       ],
       "parents": [
@@ -11292,6 +11433,72 @@
           "locator": "History field: 'On December 5, 1978, the Parks Branch was amalgamated with the Land Management Branch and the housing function of the Ministry of Municipal Affairs and Housing to form the Ministry of Lands, Parks and Housing'",
           "checked": "2026-09-25",
           "relation": "part_of"
+        },
+        {
+          "ministry_as_printed": "Department of Lands and Forests",
+          "relation": "part_of",
+          "observed_on": "1948-11-22",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2639_1948",
+          "source_id": "pkg20261129-branches-1948-parks-parent-observation",
+          "locator": "Page 1, approval heading and appointment of Ole Nikolai Johansen, Park Assistant, Parks Division, Victoria; through the Forest Service",
+          "checked": "2026-11-29"
+        },
+        {
+          "ministry_as_printed": "Department of Lands and Forests",
+          "relation": "part_of",
+          "observed_on": "1956-02-03",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0266_1956",
+          "source_id": "pkg20261129-branches-1956-parks-parent-observation",
+          "locator": "Page 1, final operative paragraph directing a certified copy to E. G. Oldham; through the Forest Service",
+          "checked": "2026-11-29"
+        },
+        {
+          "ministry_as_printed": "Department of Recreation and Conservation",
+          "relation": "part_of",
+          "observed_on": "1976",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRTI_AR1975_76.pdf",
+          "source_id": "pkg20261129-branches-1976-parks-parent-observation",
+          "locator": "Outer cover (PDF page 1), title page (PDF page 2), transmittal printed H3 (PDF page 4); title page; the outer cover prints Ministry of Recreation and Travel Industry",
+          "checked": "2026-11-29"
+        },
+        {
+          "ministry_as_printed": "Ministry of Recreation and Conservation",
+          "relation": "part_of",
+          "observed_on": "1977",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1976_77.pdf",
+          "source_id": "pkg20261129-branches-1977-parks-parent-observation",
+          "locator": "Contents and Provincial Parks Branch section beginning printed p. 16 (PDF page 17)",
+          "checked": "2026-11-29"
+        },
+        {
+          "ministry_as_printed": "Ministry of Recreation and Conservation",
+          "relation": "part_of",
+          "observed_on": "1978-03-31",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1977_78.pdf",
+          "source_id": "pkg20261129-branches-1978-parks-nested-parent",
+          "locator": "Foreword printed p. 5 (PDF page 6); Department of Recreation printed p. 31 (PDF page 32); contents and parks organization chart; through its internal Department of Recreation",
+          "checked": "2026-11-29"
+        },
+        {
+          "ministry_as_printed": "Ministry of Environment and Parks",
+          "relation": "part_of",
+          "observed_on": "1987-04",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+          "source_id": "pkg20261129-branches-1987-parks-chart-parent",
+          "locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+          "checked": "2026-11-29"
         }
       ],
       "relations": [],
@@ -11360,7 +11567,7 @@
       "date_claims": [],
       "legal_basis": null,
       "evidence_status": "documented_partial",
-      "note": "Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. The 1957 report supplies the effective day of the Parks Branch transfer; the end of the Department period (1975 reorganisation onward) is left open here. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed.",
+      "note": "Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. The 1957 report supplies the effective day of the Parks Branch transfer; the end of the Department period (1975 reorganisation onward) is left open here. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. Research package 29 Nov 2026: the Forest Service's own 1948 report has the separate division formed during 1948 (the archives say 1949 for the name); the 1957 establishment order is OIC 736/1957, effective 1 April 1957; \"BC Parks\" is printed as the division's parenthetical name in the 1986/87 report; ministry function transfers of 1986, 1988 and 1991 are events.",
       "review": {
         "checked": "2026-10-22",
         "sources_checked": [
@@ -11474,6 +11681,17 @@
           "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2005_2006/env/env.pdf",
           "source_id": "R3F-DOC-238",
           "locator": "PDF p. 14 (one-based)"
+        },
+        {
+          "ministry_as_printed": "Ministry of Environment and Parks",
+          "relation": "part_of",
+          "observed_on": "1987-04",
+          "coverage": "observation_only",
+          "evidence": "primary",
+          "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+          "source_id": "pkg20261129-branches-1987-chart-cos",
+          "locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987; under the Assistant Deputy Minister for Environment",
+          "checked": "2026-11-29"
         }
       ],
       "relations": [],
@@ -13556,7 +13774,16 @@
       "official_url": "https://www.phsa.ca/our-services/programs-services/perinatal-services-bc",
       "source_today": "https://www.phsa.ca/our-services/programs-services/perinatal-services-bc",
       "description": "Provides leadership, support and coordination for the strategic planning of perinatal services and is the province's central source of perinatal information.",
-      "established": null,
+      "established": {
+        "date": "2010",
+        "precision": "year",
+        "meaning": "Created to replace the British Columbia Reproductive Care Program (1988) and the BC Perinatal Health Program (2007), as the program's 2011 history gives it",
+        "evidence": "official_retrospective",
+        "source": "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf",
+        "source_id": "pkg20261129-H-B9-05",
+        "locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+        "checked": "2026-11-29"
+      },
       "ended": null,
       "first_observed": {
         "date": "2010",
@@ -13769,7 +13996,16 @@
       "official_url": "https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing",
       "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf",
       "description": "Regulates and licenses the provincial liquor and cannabis sectors under the Liquor Control and Licensing Act and the Cannabis Control and Licensing Act.",
-      "established": null,
+      "established": {
+        "date": "1976-12-31",
+        "precision": "day",
+        "meaning": "Established by section 2(1) of the Liquor Control and Licensing Act (S.B.C. 1975, c. 38) when the Act came into force",
+        "evidence": "order_in_council",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3490_1976",
+        "source_id": "oic-3490-1976",
+        "locator": "OIC 3490/1976 (approved 2 December 1976): proclamation bringing the Act into force on 31 December 1976, except ss. 31, 35, 38(1), 61 and 63(2)(b)-(c); Act s. 2(1): “There is hereby established in the department of the minister a Liquor Control and Licensing Branch.” (https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1305767717, PDF p. 3)",
+        "checked": "2026-11-29"
+      },
       "ended": null,
       "first_observed": {
         "date": "1977-09-01",
@@ -13782,6 +14018,18 @@
         "checked": "2026-10-21"
       },
       "names": [
+        {
+          "name": "Liquor Control and Licensing Branch",
+          "from": "1976-12-31",
+          "to": "2018-07-05",
+          "from_precision": "day",
+          "to_precision": "day",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3490_1976",
+          "source_id": "oic-3490-1976",
+          "coverage": "documented_period",
+          "locator": "Named by the Act, s. 2(1), in force 31 December 1976 (OIC 3490/1976); renamed the Liquor and Cannabis Regulation Branch by 5 July 2018 (news release 2018AG0053-001343), the latest day the rename can have been",
+          "checked": "2026-11-29"
+        },
         {
           "name": "Liquor Control and Licensing Branch",
           "observed_on": "1977-09-01",
@@ -13824,7 +14072,7 @@
       "date_claims": [],
       "legal_basis": null,
       "evidence_status": "documented_partial",
-      "note": "Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. Integration review §3 (claims R3F-C-0204, R3F-C-0265): the identity bridge from the LCLB is explicit; the exact renaming day is open.",
+      "note": "Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. Integration review §3 (claims R3F-C-0204, R3F-C-0265): the identity bridge from the LCLB is explicit; the exact renaming day is open. Established 31 December 1976 by s. 2(1) of the 1975 Act on its coming into force (OIC 3490/1976), read in the order and the Act on 29 Nov 2026. The LLBC 2008 paper dates the split into two branches to 1975, the Acts’ assent.",
       "review": {
         "checked": "2026-10-21",
         "sources_checked": [
@@ -22886,6 +23134,292 @@
         "by": "Claude (integration of the packages)",
         "full_history_complete": false
       }
+    },
+    {
+      "id": "gaming-policy-secretariat",
+      "name": "Gaming Policy Secretariat",
+      "kind": "office",
+      "parent_today": null,
+      "parent_today_name": null,
+      "official_url": null,
+      "source_today": null,
+      "description": "One of the five agencies responsible for gaming that the government announced in 2001 would be consolidated into BCLC and the Gaming Policy and Enforcement Branch.",
+      "held": {
+        "established": null,
+        "events_on_file": []
+      },
+      "established": null,
+      "ended": null,
+      "end_status": "occurred_date_unknown",
+      "first_observed": {
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+        "checked": "2026-11-29"
+      },
+      "last_observed": {
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+        "checked": "2026-11-29"
+      },
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": "documented_partial",
+      "note": "Its start, parent and the day it was folded into GPEB are not given.",
+      "review": {
+        "checked": "2026-11-29",
+        "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+        "by": "Claude (integration of the paper)",
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "bc-gaming-commission",
+      "name": "BC Gaming Commission",
+      "kind": "tribunal",
+      "parent_today": null,
+      "parent_today_name": null,
+      "official_url": null,
+      "source_today": null,
+      "description": "One of the five agencies responsible for gaming that the government announced in 2001 would be consolidated into BCLC and the Gaming Policy and Enforcement Branch.",
+      "held": {
+        "established": null,
+        "events_on_file": []
+      },
+      "established": null,
+      "ended": null,
+      "end_status": "occurred_date_unknown",
+      "first_observed": {
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+        "checked": "2026-11-29"
+      },
+      "last_observed": {
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+        "checked": "2026-11-29"
+      },
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": "documented_partial",
+      "note": "Its start, parent and the day it was folded into GPEB are not given.",
+      "review": {
+        "checked": "2026-11-29",
+        "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+        "by": "Claude (integration of the paper)",
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "gaming-audit-and-investigation-office",
+      "name": "Gaming Audit and Investigation Office",
+      "kind": "office",
+      "parent_today": null,
+      "parent_today_name": null,
+      "official_url": null,
+      "source_today": null,
+      "description": "One of the five agencies responsible for gaming that the government announced in 2001 would be consolidated into BCLC and the Gaming Policy and Enforcement Branch.",
+      "held": {
+        "established": null,
+        "events_on_file": []
+      },
+      "established": null,
+      "ended": null,
+      "end_status": "occurred_date_unknown",
+      "first_observed": {
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+        "checked": "2026-11-29"
+      },
+      "last_observed": {
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+        "checked": "2026-11-29"
+      },
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": "documented_partial",
+      "note": "Its start, parent and the day it was folded into GPEB are not given.",
+      "review": {
+        "checked": "2026-11-29",
+        "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+        "by": "Claude (integration of the paper)",
+        "full_history_complete": false
+      },
+      "shortName": "GAIO"
+    },
+    {
+      "id": "motor-vehicle-branch",
+      "name": "Motor Vehicle Branch",
+      "kind": "division",
+      "parent_today": null,
+      "parent_today_name": null,
+      "official_url": null,
+      "source_today": null,
+      "description": "The provincial branch for driver and vehicle licensing, whose amalgamation with ICBC the government announced in 1996.",
+      "held": {
+        "established": null,
+        "events_on_file": []
+      },
+      "established": null,
+      "ended": null,
+      "end_status": "occurred_date_unknown",
+      "first_observed": {
+        "date": "1996",
+        "precision": "year",
+        "meaning": "Named in the announcement of its amalgamation with ICBC; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 9, entry 1996; crediting Glenn Bohn, “ICBC, motor vehicle branch to amalgamate,” Vancouver Sun, 5 March 1996, p. B1",
+        "checked": "2026-11-29"
+      },
+      "last_observed": {
+        "date": "1996",
+        "precision": "year",
+        "meaning": "Named in the announcement of its amalgamation with ICBC; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 9, entry 1996; crediting Glenn Bohn, “ICBC, motor vehicle branch to amalgamate,” Vancouver Sun, 5 March 1996, p. B1",
+        "checked": "2026-11-29"
+      },
+      "names": [],
+      "parents": [],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": "documented_partial",
+      "note": "Its start, its ministries and the day its functions passed to ICBC are not given here (WANTED.md E12).",
+      "review": {
+        "checked": "2026-11-29",
+        "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+        "by": "Claude (integration of the paper)",
+        "full_history_complete": false
+      }
+    },
+    {
+      "id": "catamaran-ferries-international",
+      "name": "Catamaran Ferries International Inc.",
+      "kind": "subsidiary",
+      "parent_today": null,
+      "parent_today_name": null,
+      "official_url": null,
+      "source_today": null,
+      "description": "The company that built the three PacifiCat fast ferries; in March 2000 the Province announced its assets would be disposed of.",
+      "held": {
+        "established": null,
+        "events_on_file": []
+      },
+      "established": {
+        "date": "1996-03",
+        "precision": "month",
+        "meaning": "Incorporated as a wholly owned subsidiary of the British Columbia Ferry Corp., as the government's backgrounder gives it (month only)",
+        "evidence": "news_release",
+        "source": "https://archive.news.gov.bc.ca/releases/archive/pre2001/2000/3285.asp",
+        "source_id": "pkg20261129-ROOT-027",
+        "locator": "Backgrounder, first paragraph under Catamaran Ferries International",
+        "checked": "2026-11-29"
+      },
+      "ended": {
+        "date": "2006-04-01",
+        "precision": "day",
+        "meaning": "Voluntarily dissolved, as the Registrar's notice records under 1 April 2006 (company 0516275); its wind-up was announced on 13 March 2000",
+        "evidence": "registry_notice",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn0330fin0706",
+        "source_id": "pkg20261129-ROOT-029",
+        "locator": "April 1, 2006 date heading, company 0516275",
+        "checked": "2026-11-29",
+        "boundary": "exclusive"
+      },
+      "first_observed": {
+        "date": "2000-03-13",
+        "precision": "day",
+        "meaning": "Named in the Province’s announcement that its assets were to be disposed of; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 7, entry 2000; crediting BC Ferry Corp., news release dated 13 March 2000 (“… PacifiCats up for sale and CFI’s assets to be disposed”)",
+        "checked": "2026-11-29"
+      },
+      "last_observed": {
+        "date": "2000-03-13",
+        "precision": "day",
+        "meaning": "Named in the Province’s announcement that its assets were to be disposed of; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "source_id": "llbc-crown-timelines-2008",
+        "locator": "LLBC Background Paper 2007:01 (2008), p. 7, entry 2000; crediting BC Ferry Corp., news release dated 13 March 2000 (“… PacifiCats up for sale and CFI’s assets to be disposed”)",
+        "checked": "2026-11-29"
+      },
+      "names": [],
+      "parents": [
+        {
+          "ministry_as_printed": "British Columbia Ferry Corporation",
+          "relation": "subsidiary_of",
+          "observed_on": "2000",
+          "coverage": "observation_only",
+          "evidence": "secondary",
+          "source": "https://www.marinelink.com/amp/news/maritime/catamaran-ferries-international",
+          "locator": "MarineLink news item on Catamaran Ferries International: BC Ferries’ wholly owned subsidiary that built the PacifiCats",
+          "checked": "2026-11-29"
+        }
+      ],
+      "relations": [],
+      "research_events": [],
+      "date_claims": [],
+      "legal_basis": null,
+      "evidence_status": "documented_partial",
+      "note": "Described as BC Ferries’ wholly owned subsidiary by a trade report (the parent row below, a lead from the 2026-11-14 subsidiary audit); its incorporation and wind-up days are not given.",
+      "review": {
+        "checked": "2026-11-29",
+        "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+        "by": "Claude (integration of the paper)",
+        "full_history_complete": false
+      },
+      "shortName": "CFI"
     }
   ],
   "prior_repository_metadata": {

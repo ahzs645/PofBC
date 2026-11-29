@@ -32,10 +32,13 @@ import { RelatedBodiesView } from './RelatedBodiesView.jsx'
 import { search } from './governmentSearch.js'
 import { relatedBodyById, relatedBodyPlace } from './relatedBodies.js'
 import { readGovernmentPlace } from './governmentPlace.js'
+import { MONEY_NODES } from './moneyIndex.js'
 import './government.css'
 
 // The Budget mode is its own page, loaded when it is opened.
 const BudgetView = lazy(() => import('./BudgetView.jsx').then((module) => ({ default: module.BudgetView })))
+// So is the Money flows mode, which reads and writes its own place (moneyFlows.js).
+const MoneyFlowsView = lazy(() => import('./MoneyFlowsView.jsx').then((module) => ({ default: module.MoneyFlowsView })))
 
 const readParams = () => readGovernmentPlace(globalThis.location?.search ?? '')
 
@@ -169,6 +172,8 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
   const life = useMemo(() => lifeOf(selectedId), [selectedId])
 
   useEffect(() => {
+    // The Money flows mode keeps its own place in the address bar.
+    if (mode === 'money') return
     writeParams({ year, node: selected ? selectedId : null, mode, compare: compareYear, undated: includeUndated, local: includeLocal, instrument: instrumentId })
   }, [year, selectedId, selected, mode, compareYear, includeUndated, includeLocal, instrumentId])
 
@@ -306,6 +311,7 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
   )
 
   if (mode === 'budget') return <Suspense fallback={null}><BudgetView onChangeView={onChangeView} themeName={themeName} onToggleTheme={toggle} /></Suspense>
+  if (mode === 'money') return <Suspense fallback={null}><MoneyFlowsView onChangeView={onChangeView} themeName={themeName} onToggleTheme={toggle} /></Suspense>
 
   if (mode === 'related') return <RelatedBodiesView
     selectedId={selectedId} onChangeView={onChangeView} themeName={themeName} onToggleTheme={toggle}
@@ -328,6 +334,7 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
           <Search onPick={pick} />
           <div className="gov__tools">
             <SiteLink className="gov-button gov__related-link" to={{ view: 'government', mode: 'budget' }}>Budget</SiteLink>
+            <SiteLink className="gov-button gov__related-link" to={{ view: 'government', mode: 'money', fy: `${year - 1}-${String(year).slice(2)}`, ...(selected && MONEY_NODES[selectedId] ? { node: selectedId } : {}) }}>Money flows</SiteLink>
             <SiteLink className="gov-button gov__related-link" to={{ view: 'government', mode: 'related' }}>Related bodies</SiteLink>
             {!narrow && themeButton}
             {/* Narrow, a chosen body opens in the sheet, which carries these arrows itself. */}

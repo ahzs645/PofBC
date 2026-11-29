@@ -13,6 +13,11 @@ import { bearAwareDecalView, bearAwareId, bearAwareTitle, bearAwareWindowId, bea
 export const SERIES = [
   { id: bearAwareId, title: bearAwareTitle, kind: 'Wildlife education · 1997', posters: [bearAwareWindowId] },
   {
+    id: 'public-works', title: 'Department of Public Works',
+    kind: 'Rule of the Road · Public notices',
+    posters: ['rule-of-road-1920', 'rule-of-road-1921']
+  },
+  {
     id: 'environment',
     title: 'Ministry of Environment',
     kind: 'Habitat posters',
@@ -81,6 +86,24 @@ export const SERIES = [
  * words each; `blurb` is one line on what the piece asks or says, shown on its card.
  */
 export const POSTERS = {
+  'rule-of-road-1920': {
+    id: 'rule-of-road-1920', series: 'public-works', issuer: 'Department of Public Works',
+    subject: 'Road traffic', format: 'Public notice', made: 'vector',
+    title: 'Rule of the Road · 1920', when: 'Dated 10 June 1920 · effective 15 July 1920',
+    blurb: 'Traffic District No. 1 keeps left; Traffic District No. 2 keeps right, from 15 July 1920.',
+    view: { x: 0, y: 0, w: 1438, h: 1473 },
+    // Working export dimensions in the supplied scan’s proportions; original paper size unknown.
+    page: { w: 14.38, h: 14.73 }, prefetch: false
+  },
+  'rule-of-road-1921': {
+    id: 'rule-of-road-1921', series: 'public-works', issuer: 'Department of Public Works',
+    subject: 'Road traffic', format: 'Public notice', made: 'vector',
+    title: 'Rule of the Road · 1921', when: 'Dated 1 December 1921 · effective 1 January 1922',
+    blurb: 'Keep to the right from six o’clock on Sunday morning, 1 January 1922.',
+    view: { x: 0, y: 0, w: 1043, h: 1176 },
+    // Working export dimensions in the supplied scan’s proportions; original paper size unknown.
+    page: { w: 10.43, h: 11.76 }, prefetch: false
+  },
   [bearAwareWindowId]: {
     ...bearAwareWindowMeta, id: bearAwareWindowId, series: bearAwareId,
     view: bearAwareDecalView, page: { w: 7.2, h: 7.84 }, format: 'Window decal',

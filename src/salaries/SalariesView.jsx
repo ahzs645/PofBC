@@ -38,6 +38,7 @@ import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
 import { connectRelatedSalaryBodies } from '../government/relatedBodies.js'
 import { loadSalaryIndexes } from './browseIndex.js'
 import { BrowseBar } from './CompanionShell.jsx'
+import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 const CouncilPayView = lazy(() => import('./CouncilPayView.jsx'))
 const WorkforceView = lazy(() => import('./WorkforceView.jsx'))
@@ -527,8 +528,10 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
     hidden: personList.length - atEmployer.length,
     onShowAll: () => setPlace((current) => ({ ...current, personAt: null }))
   } : null
-  if (place.person && (linkShards[linkShard] === 'failed' || personShards.some((shard) => shards[shard] === 'failed'))) return withSearch(<div>{back}<p className="gallery__intro" role="alert">The name’s records could not all be loaded. <button type="button" onClick={retryNames}>Retry</button></p></div>)
-  if (place.person && (!personRows || !personLinks)) return withSearch(<div>{back}<p className="gallery__intro" role="status">Loading the name…</p></div>)
+  // While a name loads, or fails to, its page's trail is already in place.
+  const personTrail = <Breadcrumbs label="Salaries" steps={[...back, { label: place.q || 'Name' }]} />
+  if (place.person && (linkShards[linkShard] === 'failed' || personShards.some((shard) => shards[shard] === 'failed'))) return withSearch(<div>{personTrail}<p className="gallery__intro" role="alert">The name’s records could not all be loaded. <button type="button" onClick={retryNames}>Retry</button></p></div>)
+  if (place.person && (!personRows || !personLinks)) return withSearch(<div>{personTrail}<p className="gallery__intro" role="status">Loading the name…</p></div>)
   if (chosen) {
     return withSearch(
       <div className="salaries">

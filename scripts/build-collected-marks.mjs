@@ -26,12 +26,13 @@ const bcCancerNow = read('research/identity/bc-cancer-current-2026-11-12/source-
 const PROGRAM_PACKAGES = ['health-program-signatures', 'provincial-emergency-program', 'bc-travel-industry-2026-11-12', 'justice-institute-2026-11-12', 'auditor-general-2026-11-12', 'bc-online-2026-11-12', 'bc-cancer-agency-2026-11-12', 'solutions-bc-vector-2026-11-12', 'healthlink-bc-2026-11-12', 'bc-cancer-modern-2026-11-12', 'bc-environment-vector-2026-11-22', 'tourism-recreation-culture-vector-2026-11-22', 'superhost-vector-2026-11-22', 'bcts', 'bc-150-years']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // Supplied packages that add a vector to a body, each read with the search it came from.
-const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25']
+const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25', 'phsa-agencies-vector-2026-11-29']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // A package may bring the body it is for, when the inventory never searched for that body.
-for (const { register: packaged } of PACKAGES) if (packaged.body) {
-  if (inventory.bodies.some((body) => body.id === packaged.body.id)) throw new Error(`Body already in the inventory: ${packaged.body.id}`)
-  inventory.bodies.push(packaged.body)
+// One package may bring several (the PHSA agencies, 29 Nov 2026).
+for (const { register: packaged } of PACKAGES) for (const brought of packaged.bodies ?? (packaged.body ? [packaged.body] : [])) {
+  if (inventory.bodies.some((body) => body.id === brought.id)) throw new Error(`Body already in the inventory: ${brought.id}`)
+  inventory.bodies.push(brought)
 }
 // Histories of a body's earlier identities: dated pictures of a mark in use (kept as images, and
 // said to be) beside any of its vectors, with a design's other sightings as its versions.

@@ -18,8 +18,8 @@
   "counts": {
     "total": 240,
     "p1": 13,
-    "p2": 173,
-    "p3": 54
+    "p2": 170,
+    "p3": 57
   },
   "batches": [
     {
@@ -79,7 +79,6 @@
       "items": [
         "anti-money-laundering-secretariat",
         "crown-agencies-and-board-resourcing-office",
-        "crown-agencies-secretariat",
         "gender-equity-office",
         "government-chief-risk-office",
         "internal-audit-and-advisory-services",
@@ -88,7 +87,8 @@
         "provincial-treasury",
         "public-sector-employers-council-secretariat",
         "revenue-division",
-        "treasury-board-staff"
+        "treasury-board-staff",
+        "crown-agencies-secretariat"
       ]
     },
     {
@@ -269,30 +269,8 @@
     },
     {
       "number": "13",
-      "title": "Provincial Health Services Authority",
-      "file": "batches/13-provincial-health-services-authority.md",
-      "parents": [
-        "provincial-health-services-authority"
-      ],
-      "items": [
-        "bc-centre-for-disease-control",
-        "bc-childrens-hospital",
-        "bc-mental-health-and-substance-use-services",
-        "bc-womens-hospital",
-        "cardiac-services-bc",
-        "health-emergency-management-bc",
-        "perinatal-services-bc",
-        "bc-cancer",
-        "bc-renal",
-        "bc-transplant",
-        "provincial-laboratory-medicine-services",
-        "trans-care-bc"
-      ]
-    },
-    {
-      "number": "14",
       "title": "Ministry of Environment and Parks",
-      "file": "batches/14-environment-and-parks.md",
+      "file": "batches/13-environment-and-parks.md",
       "parents": [
         "ministry-of-environment-and-parks-2024"
       ],
@@ -307,9 +285,9 @@
       ]
     },
     {
-      "number": "15",
+      "number": "14",
       "title": "Ministry of Housing and Municipal Affairs and Transportation Investment Corporation",
-      "file": "batches/15-housing-and-municipal-affairs-and-more.md",
+      "file": "batches/14-housing-and-municipal-affairs-and-more.md",
       "parents": [
         "ministry-of-housing-and-municipal-affairs-2024",
         "transportation-investment-corporation"
@@ -330,9 +308,9 @@
       ]
     },
     {
-      "number": "16",
+      "number": "15",
       "title": "Ministry of Tourism, Arts, Culture and Sport",
-      "file": "batches/16-tourism-arts-culture-and-sport.md",
+      "file": "batches/15-tourism-arts-culture-and-sport.md",
       "parents": [
         "ministry-of-tourism-arts-culture-and-sport-2020"
       ],
@@ -347,26 +325,31 @@
       ]
     },
     {
-      "number": "17",
-      "title": "Ministry of Agriculture and Food",
-      "file": "batches/17-agriculture-and-food.md",
+      "number": "16",
+      "title": "Provincial Health Services Authority",
+      "file": "batches/16-provincial-health-services-authority.md",
       "parents": [
-        "ministry-of-agriculture-and-food-2022"
+        "provincial-health-services-authority"
       ],
       "items": [
-        "bc-agriculture-insurance-and-income-protection",
-        "agriservice-bc",
-        "animal-health-centre",
-        "feed-bc",
-        "liquor-and-cannabis-regulation-branch",
-        "bc-farm-industry-review-board",
-        "buy-bc"
+        "bc-centre-for-disease-control",
+        "bc-childrens-hospital",
+        "bc-mental-health-and-substance-use-services",
+        "bc-womens-hospital",
+        "cardiac-services-bc",
+        "health-emergency-management-bc",
+        "bc-cancer",
+        "bc-renal",
+        "bc-transplant",
+        "perinatal-services-bc",
+        "provincial-laboratory-medicine-services",
+        "trans-care-bc"
       ]
     },
     {
-      "number": "18",
+      "number": "17",
       "title": "Ministry of Emergency Management and Climate Readiness and Ministry of Indigenous Relations and Reconciliation",
-      "file": "batches/18-emergency-management-and-climate-readiness-and-more.md",
+      "file": "batches/17-emergency-management-and-climate-readiness-and-more.md",
       "parents": [
         "ministry-of-emergency-management-and-climate-readiness-2022",
         "ministry-of-indigenous-relations-and-reconciliation-2017"
@@ -387,9 +370,9 @@
       ]
     },
     {
-      "number": "19",
+      "number": "18",
       "title": "Columbia Power Corporation and 2 more",
-      "file": "batches/19-columbia-power-corporation-and-more.md",
+      "file": "batches/18-columbia-power-corporation-and-more.md",
       "parents": [
         "columbia-power",
         "ministry-of-forests-2022",
@@ -410,6 +393,23 @@
         "easebiz-bc",
         "small-business-roundtable",
         "trade-and-invest-british-columbia"
+      ]
+    },
+    {
+      "number": "19",
+      "title": "Ministry of Agriculture and Food",
+      "file": "batches/19-agriculture-and-food.md",
+      "parents": [
+        "ministry-of-agriculture-and-food-2022"
+      ],
+      "items": [
+        "bc-agriculture-insurance-and-income-protection",
+        "agriservice-bc",
+        "animal-health-centre",
+        "feed-bc",
+        "bc-farm-industry-review-board",
+        "buy-bc",
+        "liquor-and-cannabis-regulation-branch"
       ]
     },
     {
@@ -645,17 +645,15 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "17"
+      "batch": "19"
     },
     {
       "id": "liquor-and-cannabis-regulation-branch",
       "name": "Liquor and Cannabis Regulation Branch",
       "shortName": "LCRB",
       "kind": "division",
-      "priority": 2,
+      "priority": 3,
       "tracks": [
-        "A",
-        "B",
         "C"
       ],
       "parent_today": "ministry-of-agriculture-and-food-2022",
@@ -672,10 +670,19 @@
       "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf",
       "description": "Regulates and licenses the provincial liquor and cannabis sectors under the Liquor Control and Licensing Act and the Cannabis Control and Licensing Act.",
       "held": {
-        "established": null,
-        "established_meaning": null,
+        "established": "1976-12-31",
+        "established_meaning": "Established by section 2(1) of the Liquor Control and Licensing Act (S.B.C. 1975, c. 38) when the Act came into force",
         "first_observed": "1977-09-01",
         "names": [
+          {
+            "name": "Liquor Control and Licensing Branch",
+            "from": "1976-12-31",
+            "to": "2018-07-05",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3490_1976",
+            "locator": "Named by the Act, s. 2(1), in force 31 December 1976 (OIC 3490/1976); renamed the Liquor and Cannabis Regulation Branch by 5 July 2018 (news release 2018AG0053-001343), the latest day the rename can have been"
+          },
           {
             "name": "Liquor Control and Licensing Branch",
             "from": null,
@@ -688,6 +695,28 @@
         ],
         "parents": [],
         "events": [
+          {
+            "date": "1976-12-31",
+            "precision": "day",
+            "type": "statute_in_force",
+            "title": "Liquor Control and Licensing Act in force: section 2 establishes the Liquor Control and Licensing Branch",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3490_1976"
+            ],
+            "locator": "OIC 3490/1976, operative paragraph: “orders that a proclamation be issued bringing into force the Liquor Control and Licensing Act, S.B.C. 1975, Chapter 38, except sections 31, 35, 38(1), 61 and 63(2)(b) and (c) on the 31st day of December, 1976.” Act, s. 2(1) (S.B.C. 1975, c. 38, PDF p. 3): “There is hereby established in the department of the minister a Liquor Control and Licensing Branch.”",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1976-12-31",
+            "precision": "day",
+            "type": "established",
+            "title": "Liquor and Cannabis Regulation Branch: Established by section 2(1) of the Liquor Control and Licensing Act (S.B.C. 1975, c. 38) when the Act came into force",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3490_1976"
+            ],
+            "locator": "OIC 3490/1976 (approved 2 December 1976): proclamation bringing the Act into force on 31 December 1976, except ss. 31, 35, 38(1), 61 and 63(2)(b)-(c); Act s. 2(1): “There is hereby established in the department of the minister a Liquor Control and Licensing Branch.” (https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1305767717, PDF p. 3)",
+            "status": "source_reported_past"
+          },
           {
             "date": "1977-09-01",
             "precision": "day",
@@ -714,12 +743,10 @@
       },
       "review_status": "documented_partial",
       "questions": [
-        "A. It is already seen in 1977-09-01. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
-        "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
+        "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "17"
+      "batch": "19"
     },
     {
       "id": "animal-health-centre",
@@ -771,7 +798,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "17"
+      "batch": "19"
     },
     {
       "id": "agriservice-bc",
@@ -834,7 +861,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "17"
+      "batch": "19"
     },
     {
       "id": "bc-agriculture-insurance-and-income-protection",
@@ -874,7 +901,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": true,
-      "batch": "17"
+      "batch": "19"
     },
     {
       "id": "buy-bc",
@@ -954,7 +981,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "17"
+      "batch": "19"
     },
     {
       "id": "feed-bc",
@@ -1006,7 +1033,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "17"
+      "batch": "19"
     },
     {
       "id": "bc-prosecution-service",
@@ -4002,7 +4029,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "disaster-financial-assistance",
@@ -4084,7 +4111,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "preparedbc",
@@ -4136,7 +4163,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "emergencyinfobc",
@@ -4188,7 +4215,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "climatereadybc",
@@ -4240,7 +4267,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "disaster-resilience-division",
@@ -4280,7 +4307,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": true,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "climate-action-secretariat",
@@ -4816,6 +4843,69 @@
             "coverage": "start_documented_end_unknown",
             "source": "https://search.bcarchives.gov.bc.ca/british-columbia-parks-and-outdoor-recreation-division-2",
             "locator": "History field: 'in May of that year, it changed back to its earlier name, Parks and Outdoor Recreation Division'"
+          },
+          {
+            "name": "Division of Parks and Recreation",
+            "from": null,
+            "to": null,
+            "observed_on": "1948",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1945-48/annual_1948.pdf",
+            "locator": "Printed p. 7; PDF page 5 of 74, right-hand page, paragraph beginning During the year the Parks Section; \"During the year the Parks Section ... became a separate Division of Parks and Recreation\": the Forest Service's 1948 report, against the archives' 1949 for the Parks and Recreation Division name"
+          },
+          {
+            "name": "Parks Division",
+            "from": null,
+            "to": null,
+            "observed_on": "1948-11-22",
+            "coverage": "observation_only",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2639_1948",
+            "locator": "Page 1, approval heading and appointment of Ole Nikolai Johansen, Park Assistant, Parks Division, Victoria"
+          },
+          {
+            "name": "Parks and Recreation Division",
+            "from": null,
+            "to": null,
+            "observed_on": "1956-02-03",
+            "coverage": "observation_only",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0266_1956",
+            "locator": "Page 1, final operative paragraph directing a certified copy to E. G. Oldham"
+          },
+          {
+            "name": "Provincial Parks Branch",
+            "from": null,
+            "to": null,
+            "observed_on": "1976",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRTI_AR1975_76.pdf",
+            "locator": "Outer cover (PDF page 1), title page (PDF page 2), transmittal printed H3 (PDF page 4)"
+          },
+          {
+            "name": "Provincial Parks Branch",
+            "from": null,
+            "to": null,
+            "observed_on": "1977",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1976_77.pdf",
+            "locator": "Contents and Provincial Parks Branch section beginning printed p. 16 (PDF page 17)"
+          },
+          {
+            "name": "Parks Branch",
+            "from": null,
+            "to": null,
+            "observed_on": "1978-03-31",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1977_78.pdf",
+            "locator": "Foreword printed p. 5 (PDF page 6); Department of Recreation printed p. 31 (PDF page 32); contents and parks organization chart"
+          },
+          {
+            "name": "Parks and Outdoor Recreation Division",
+            "from": null,
+            "to": null,
+            "observed_on": "1987",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+            "locator": "Printed p. 11 (PDF page 12), opening sentence under Parks and Outdoor Recreation Division; printed with \"BC Parks\" as its parenthetical name"
           }
         ],
         "parents": [
@@ -4854,6 +4944,60 @@
             "coverage": "start_documented_end_unknown",
             "source": "https://search.bcarchives.gov.bc.ca/british-columbia-parks-branch-3",
             "locator": "History field: 'On December 5, 1978, the Parks Branch was amalgamated with the Land Management Branch and the housing function of the Ministry of Municipal Affairs and Housing to form the Ministry of Lands, Parks and Housing'"
+          },
+          {
+            "name": "Department of Lands and Forests",
+            "from": null,
+            "to": null,
+            "observed_on": "1948-11-22",
+            "coverage": "observation_only",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2639_1948",
+            "locator": "Page 1, approval heading and appointment of Ole Nikolai Johansen, Park Assistant, Parks Division, Victoria; through the Forest Service"
+          },
+          {
+            "name": "Department of Lands and Forests",
+            "from": null,
+            "to": null,
+            "observed_on": "1956-02-03",
+            "coverage": "observation_only",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0266_1956",
+            "locator": "Page 1, final operative paragraph directing a certified copy to E. G. Oldham; through the Forest Service"
+          },
+          {
+            "name": "Department of Recreation and Conservation",
+            "from": null,
+            "to": null,
+            "observed_on": "1976",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRTI_AR1975_76.pdf",
+            "locator": "Outer cover (PDF page 1), title page (PDF page 2), transmittal printed H3 (PDF page 4); title page; the outer cover prints Ministry of Recreation and Travel Industry"
+          },
+          {
+            "name": "Ministry of Recreation and Conservation",
+            "from": null,
+            "to": null,
+            "observed_on": "1977",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1976_77.pdf",
+            "locator": "Contents and Provincial Parks Branch section beginning printed p. 16 (PDF page 17)"
+          },
+          {
+            "name": "Ministry of Recreation and Conservation",
+            "from": null,
+            "to": null,
+            "observed_on": "1978-03-31",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1977_78.pdf",
+            "locator": "Foreword printed p. 5 (PDF page 6); Department of Recreation printed p. 31 (PDF page 32); contents and parks organization chart; through its internal Department of Recreation"
+          },
+          {
+            "name": "Ministry of Environment and Parks",
+            "from": null,
+            "to": null,
+            "observed_on": "1987-04",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+            "locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987"
           }
         ],
         "events": [
@@ -5014,6 +5158,17 @@
           {
             "date": "1957-04-01",
             "precision": "day",
+            "type": "organizational_establishment",
+            "title": "OIC 736/1957 sets the Department of Recreation and Conservation's establishment, including Provincial Parks, effective 1 April 1957",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0736_1957"
+            ],
+            "locator": "Pages 1–2; approval heading 29 March 1957; recommendation pursuant to Civil Service Act s. 15; Provincial Parks staffing schedule",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1957-04-01",
+            "precision": "day",
             "type": "administrative_transfer_and_rename",
             "title": "BC Parks: The Parks and Recreation Division of the Forest Service enters the new Department of Recreation and Conservation and becomes the Provincial Parks Branch",
             "sources": [
@@ -5075,6 +5230,17 @@
               "https://search.bcarchives.gov.bc.ca/british-columbia-parks-and-outdoor-recreation-division-2"
             ],
             "locator": "History field",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1987",
+            "precision": "year",
+            "type": "name_observed",
+            "title": "\"BC Parks\" used as the Parks and Outdoor Recreation Division's parenthetical name",
+            "sources": [
+              "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf"
+            ],
+            "locator": "Printed p. 11 (PDF page 12), opening sentence under Parks and Outdoor Recreation Division",
             "status": "source_reported_past"
           },
           {
@@ -5159,11 +5325,11 @@
       "review_status": "documented_partial",
       "questions": [
         "A. It is already seen in 1939. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 27 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
+        "B. Start: 29 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "14"
+      "batch": "13"
     },
     {
       "id": "conservation-officer-service",
@@ -5240,6 +5406,15 @@
             "coverage": "observation_only",
             "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2005_2006/env/env.pdf",
             "locator": "PDF p. 14 (one-based)"
+          },
+          {
+            "name": "Ministry of Environment and Parks",
+            "from": null,
+            "to": null,
+            "observed_on": "1987-04",
+            "coverage": "observation_only",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+            "locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987; under the Assistant Deputy Minister for Environment"
           }
         ],
         "events": [
@@ -5505,7 +5680,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "14"
+      "batch": "13"
     },
     {
       "id": "environmental-assessment-office",
@@ -5665,7 +5840,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "14"
+      "batch": "13"
     },
     {
       "id": "recreation-sites-and-trails-bc",
@@ -5718,7 +5893,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "14"
+      "batch": "13"
     },
     {
       "id": "report-all-poachers-and-polluters",
@@ -5801,7 +5976,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "14"
+      "batch": "13"
     },
     {
       "id": "park-enhancement-fund",
@@ -5853,7 +6028,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "14"
+      "batch": "13"
     },
     {
       "id": "sustainable-environment-fund",
@@ -5915,7 +6090,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "14"
+      "batch": "13"
     },
     {
       "id": "treasury-board-staff",
@@ -6537,10 +6712,8 @@
       "name": "Crown Agencies Secretariat",
       "shortName": "CAS",
       "kind": "office",
-      "priority": 2,
+      "priority": 3,
       "tracks": [
-        "A",
-        "B",
         "C"
       ],
       "parent_today": "ministry-of-finance-2001",
@@ -6557,10 +6730,28 @@
       "source_today": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat",
       "description": "Central agency in the Ministry of Finance that provides governance support and oversight for public sector organizations.",
       "held": {
-        "established": null,
-        "established_meaning": null,
+        "established": "1992",
+        "established_meaning": "Established as the Crown Corporations Secretariat, to advise the ministers responsible for each Crown corporation and the Cabinet Committee on Crown Corporations",
         "first_observed": "2002",
         "names": [
+          {
+            "name": "Crown Corporations Secretariat",
+            "from": "1992",
+            "to": "2001-12",
+            "observed_on": null,
+            "coverage": "documented_period",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "LLBC Background Paper 2007:01 (2008), pp. 15-16, entries 1992 and 2002: established under this name in 1992; “the renamed Crown Agencies Secretariat” by its 2002 service plan, and the new name in use by its December 2001 Guidelines. The rename’s day is not given: December 2001 is the latest it can have been."
+          },
+          {
+            "name": "Crown Agencies Secretariat",
+            "from": null,
+            "to": null,
+            "observed_on": "2001-12",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "LLBC Background Paper 2007:01 (2008), sources p. 29: Crown Agencies Secretariat, Guidelines for Government Organizations Service Plans (December 2001)"
+          },
           {
             "name": "Crown Agencies Secretariat",
             "from": null,
@@ -6572,6 +6763,15 @@
           }
         ],
         "parents": [
+          {
+            "name": "Ministry of Finance and Corporate Relations",
+            "from": null,
+            "to": null,
+            "observed_on": "1993",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "LLBC Background Paper 2007:01 (2008), sources p. 28: its first annual report (1 April 1992 to 31 March 1993) was issued under the Ministry of Finance and Corporate Relations"
+          },
           {
             "name": "Ministry of Finance",
             "from": null,
@@ -6593,6 +6793,28 @@
         ],
         "events": [
           {
+            "date": "1992",
+            "precision": "year",
+            "type": "established",
+            "title": "The Crown Corporations Secretariat is established to advise the ministers responsible for each corporation and the Cabinet Committee on Crown Corporations",
+            "sources": [
+              "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848"
+            ],
+            "locator": "LLBC Background Paper 2007:01 (2008), p. 15 (PDF p. 16), entry 1992: “The Crown Corporations Secretariat is established. Its purpose is to advise ministers responsible for each corporation and to advise the Cabinet Committee on Crown Corporations.” The paper credits (sources, pp. 28-29): Ministry of Finance and Corporate Relations, Crown Corporations Secretariat: Annual Report, April 1, 1992 to March 31, 1993 (1993), p. 1.",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2002",
+            "precision": "year",
+            "type": "mandate_change",
+            "title": "The renamed Crown Agencies Secretariat turns from managing individual Crown agencies to overseeing the whole system",
+            "sources": [
+              "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848"
+            ],
+            "locator": "LLBC Background Paper 2007:01 (2008), p. 16 (PDF p. 17), entry 2002: “In its service plan, the renamed Crown Agencies Secretariat notes organizational changes, including a shift from “focusing on operational management issues of individual Crown agencies to strategically overseeing the entire system of Crown Agencies in B.C.”” The paper credits (sources, pp. 28-29): Crown Agencies Secretariat, Service Plan 2002/2005 (2002).",
+            "status": "source_reported_past"
+          },
+          {
             "date": "2002",
             "precision": "year",
             "type": "name_first_observed",
@@ -6607,9 +6829,7 @@
       },
       "review_status": "documented_partial",
       "questions": [
-        "A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
-        "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
+        "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
       "batch": "03"
@@ -7119,6 +7339,17 @@
           {
             "date": "2015-06-06",
             "precision": "day",
+            "type": "name_observed",
+            "title": "A provincial coordination plan's amendment log substitutes \"BC Wildfire Service\" for \"Wildfire Management Branch\"",
+            "sources": [
+              "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/emergency-preparedness-response-recovery/provincial-emergency-planning/bc-provincial-coord-plan-for-wuifire_revised_july_2016.pdf"
+            ],
+            "locator": "Record of Amendments, printed p. 5, 6 June 2015 row",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2015-06-06",
+            "precision": "day",
             "type": "document_terminology_change",
             "title": "BC Wildfire Service: Provincial wildfire coordination plan records replacing Wildfire Management Branch with BC Wildfire Service. This is the document-edit date, not proof of the administrative renaming order.",
             "sources": [
@@ -7154,11 +7385,11 @@
       "review_status": "documented_partial",
       "questions": [
         "A. It is already seen in 2016-07. Look earlier: the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 18 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
+        "B. Start: 19 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "bc-timber-sales",
@@ -7311,7 +7542,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "office-of-the-chief-forester",
@@ -7437,7 +7668,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "archaeology-branch",
@@ -7499,7 +7730,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "tree-improvement-branch",
@@ -7561,7 +7792,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "office-of-the-provincial-health-officer",
@@ -8461,7 +8692,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "short-term-rental-branch",
@@ -8533,7 +8764,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "building-and-safety-standards",
@@ -8605,7 +8836,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "public-libraries-branch",
@@ -8657,7 +8888,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "university-endowment-lands",
@@ -8765,7 +8996,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "housing-targets-program",
@@ -8828,7 +9059,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "declaration-act-secretariat",
@@ -8876,7 +9107,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "first-citizens-fund",
@@ -8928,7 +9159,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "government-to-government-and-community-relations-division",
@@ -8968,7 +9199,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": true,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "policy-intergovernmental-relations-and-legislation-division",
@@ -9008,7 +9239,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": true,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "programs-and-partnerships-division",
@@ -9048,7 +9279,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": true,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "ministers-advisory-council-on-indigenous-women",
@@ -9101,7 +9332,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "18"
+      "batch": "17"
     },
     {
       "id": "real-property-division",
@@ -9359,7 +9590,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "small-business-roundtable",
@@ -9448,7 +9679,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "easebiz-bc",
@@ -9511,7 +9742,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "bizpal-bc",
@@ -9563,7 +9794,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "employment-standards-branch",
@@ -12451,7 +12682,7 @@
         "C. Names and parents: extend what is on file; fill the years between observations."
       ],
       "generic_questions": false,
-      "batch": "16"
+      "batch": "15"
     },
     {
       "id": "office-of-the-bc-athletic-commissioner",
@@ -12503,7 +12734,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "16"
+      "batch": "15"
     },
     {
       "id": "heritage-branch",
@@ -12565,7 +12796,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "16"
+      "batch": "15"
     },
     {
       "id": "mountain-resorts-branch",
@@ -12627,7 +12858,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "16"
+      "batch": "15"
     },
     {
       "id": "lets-go-bc",
@@ -12690,7 +12921,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "16"
+      "batch": "15"
     },
     {
       "id": "bc-arts-and-culture-endowment",
@@ -12749,7 +12980,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "16"
+      "batch": "15"
     },
     {
       "id": "physical-fitness-and-amateur-sports-fund",
@@ -12801,7 +13032,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "16"
+      "batch": "15"
     },
     {
       "id": "drivebc",
@@ -15140,6 +15371,17 @@
             "status": "source_reported_past"
           },
           {
+            "date": "2003-08-11",
+            "precision": "day",
+            "type": "executive_appointment",
+            "title": "Martin Crilly appointed British Columbia Ferries Commissioner (OIC 784/2003)",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2003resume20"
+            ],
+            "locator": "Entry784",
+            "status": "source_reported_past"
+          },
+          {
             "date": "2010",
             "precision": "year",
             "type": "name_first_observed",
@@ -15362,6 +15604,17 @@
           {
             "date": "1967-03-24",
             "precision": "day",
+            "type": "executive_appointment",
+            "title": "OIC 965/1967 appoints Geoffrey Alexander Stewart chair and Peter John Banks and Gerald Stuart Bryson members of the Medical Services Commission",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0965_1967"
+            ],
+            "locator": "PDF page 1, appointments and final operative paragraph",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1967-03-24",
+            "precision": "day",
             "type": "established",
             "title": "Medical Services Commission: the day fixed for the Medical Services Act, 1967 (s. 3 constitutes the Commission) to come into force; the first members took office the same day (OIC 965/1967)",
             "sources": [
@@ -15379,6 +15632,17 @@
               "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0965_1967"
             ],
             "locator": "OIC 965/1967, PDF p. 1: 'this order shall come into operation on the 24th day of March, 1967'",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1967-03-25",
+            "precision": "day",
+            "type": "statute_in_force",
+            "title": "Section 9 of the Medical Services Act in force",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0966_1967"
+            ],
+            "locator": "PDF page 1, final operative paragraph",
             "status": "source_reported_past"
           },
           {
@@ -15434,6 +15698,28 @@
               "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/medical-services-plan/bluebook2002.pdf"
             ],
             "locator": "MSC financial statements 2002 (Blue Book), printed p. 6, Note 1",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1972-11-21",
+            "precision": "day",
+            "type": "statute_administration_assigned",
+            "title": "OIC 4085/1972 designates the Minister of Health Services and Hospital Insurance under the Medical Services Act, in place of the Provincial Secretary",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4085_1972"
+            ],
+            "locator": "PDF page 1, approval heading and operative paragraphs",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1974-12-23",
+            "precision": "day",
+            "type": "statute_administration_assigned",
+            "title": "OIC 4080/1974 rescinds OIC 4085/1972 and charges the Minister of Health with the administration of the Medical Services Act",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4080_1974"
+            ],
+            "locator": "PDF page 1, approval stamp and operative paragraph",
             "status": "source_reported_past"
           }
         ]
@@ -15679,7 +15965,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "bc-cancer",
@@ -15826,7 +16112,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "bc-centre-for-disease-control",
@@ -15999,7 +16285,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "bc-childrens-hospital",
@@ -16131,6 +16417,17 @@
             "status": "source_reported_past"
           },
           {
+            "date": "1997-06-24",
+            "precision": "day",
+            "type": "amalgamation_authorized",
+            "title": "M249/1997 names Sunny Hill among three hospital corporations and provides for designating the new Children's and Women's society a hospital on amalgamation",
+            "sources": [
+              "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0249_1997"
+            ],
+            "locator": "PDF page 1, clauses 1–2 and made-date",
+            "status": "source_reported_past"
+          },
+          {
             "date": "1997-07-15",
             "precision": "day",
             "type": "amalgamation",
@@ -16190,11 +16487,11 @@
       "review_status": "documented_partial",
       "questions": [
         "A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 13 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
+        "B. Start: 14 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "bc-womens-hospital",
@@ -16312,7 +16609,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "bc-mental-health-and-substance-use-services",
@@ -16376,17 +16673,28 @@
             ],
             "locator": "Release 2015MNGD0086-002113, 17 December 2015, quotes section, attribution for Lynn Pelletier",
             "status": "source_reported_past"
+          },
+          {
+            "date": "2017-10-01",
+            "precision": "day",
+            "type": "operations_transferred",
+            "title": "BC Mental Health and Substance Use Services takes operational responsibility for correctional health services, on PHSA's behalf",
+            "sources": [
+              "https://www.phsa.ca/about-site/Documents/PHSA%20Open%20Minutes%2017%2010%2026.pdf"
+            ],
+            "locator": "Printed p.2, item 3.2 Correctional Health Services Transfer",
+            "status": "source_reported_past"
           }
         ]
       },
       "review_status": "documented_partial",
       "questions": [
         "A. It is already seen in 2015-12-17. Look earlier: the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
+        "B. Start: 3 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "bc-renal",
@@ -16455,7 +16763,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "bc-transplant",
@@ -16581,7 +16889,7 @@
         "D. Reconcile: the review found competing dates. Find the instrument that settles it; do not choose between them yourself — record every claim with its source."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "cardiac-services-bc",
@@ -16643,17 +16951,15 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "perinatal-services-bc",
       "name": "Perinatal Services BC",
       "shortName": "PSBC",
       "kind": "agency",
-      "priority": 2,
+      "priority": 3,
       "tracks": [
-        "A",
-        "B",
         "C"
       ],
       "parent_today": "provincial-health-services-authority",
@@ -16670,8 +16976,8 @@
       "source_today": "https://www.phsa.ca/our-services/programs-services/perinatal-services-bc",
       "description": "Provides leadership, support and coordination for the strategic planning of perinatal services and is the province's central source of perinatal information.",
       "held": {
-        "established": null,
-        "established_meaning": null,
+        "established": "2010",
+        "established_meaning": "Created to replace the British Columbia Reproductive Care Program (1988) and the BC Perinatal Health Program (2007), as the program's 2011 history gives it",
         "first_observed": "2010",
         "names": [
           {
@@ -16687,6 +16993,61 @@
         "parents": [],
         "events": [
           {
+            "date": "1988-06",
+            "precision": "month",
+            "type": "program_launch",
+            "title": "The Ministry of Health and the BC Medical Association initiate the British Columbia Reproductive Care Program",
+            "sources": [
+              "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf"
+            ],
+            "locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2001",
+            "precision": "year",
+            "type": "operations_transferred",
+            "title": "The British Columbia Reproductive Care Program becomes part of PHSA",
+            "sources": [
+              "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf"
+            ],
+            "locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2007",
+            "precision": "year",
+            "type": "name_change",
+            "title": "With Provincial Specialized Perinatal Services added, the Reproductive Care Program is renamed the BC Perinatal Health Program",
+            "sources": [
+              "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf"
+            ],
+            "locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2010",
+            "precision": "year",
+            "type": "replacement_of_predecessor_bodies",
+            "title": "Perinatal Services BC created to replace the Reproductive Care Program and the BC Perinatal Health Program",
+            "sources": [
+              "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf"
+            ],
+            "locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "2010",
+            "precision": "year",
+            "type": "established",
+            "title": "Perinatal Services BC: Created to replace the British Columbia Reproductive Care Program (1988) and the BC Perinatal Health Program (2007), as the program's 2011 history gives it",
+            "sources": [
+              "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf"
+            ],
+            "locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+            "status": "source_reported_past"
+          },
+          {
             "date": "2010",
             "precision": "year",
             "type": "name_first_observed",
@@ -16701,12 +17062,10 @@
       },
       "review_status": "documented_partial",
       "questions": [
-        "A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.",
-        "B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.",
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "provincial-laboratory-medicine-services",
@@ -16743,7 +17102,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "trans-care-bc",
@@ -16813,7 +17172,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "health-emergency-management-bc",
@@ -16876,7 +17235,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "13"
+      "batch": "16"
     },
     {
       "id": "powerex",
@@ -16901,8 +17260,8 @@
       "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/agency/bchydro.pdf",
       "description": "Wholly owned energy marketing subsidiary of BC Hydro that trades wholesale power, natural gas and environmental products across North America.",
       "held": {
-        "established": "1988",
-        "established_meaning": null,
+        "established": "1988-12-13",
+        "established_meaning": "Incorporated under the Company Act; operations began on 1 April 1989",
         "first_observed": null,
         "names": [],
         "parents": [
@@ -16914,6 +17273,15 @@
             "coverage": "observation_only",
             "source": "https://www.bchydro.com/toolbar/about/who_we_are/subsidiaries.html",
             "locator": "Powerex, first paragraph"
+          },
+          {
+            "name": "BC Hydro",
+            "from": null,
+            "to": null,
+            "observed_on": "1995",
+            "coverage": "observation_only",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "LLBC Background Paper 2007:01 (2008), p. 6, entry 1995: Hydro restructures around three business units “and two subsidiaries, Powerex and B.C. Hydro International Ltd.”; crediting BC Hydro, 1995 Annual Report, p. 1"
           }
         ],
         "events": [
@@ -16926,6 +17294,28 @@
               "https://clean24x7.powerex.com/"
             ],
             "locator": "About Powerex, first paragraph",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1988-12-13",
+            "precision": "day",
+            "type": "established",
+            "title": "Powerex Corp.: Incorporated under the Company Act; operations began on 1 April 1989",
+            "sources": [
+              "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf"
+            ],
+            "locator": "Appendix B, printed p68 (PDF page68), Powerex paragraph 2",
+            "status": "source_reported_past"
+          },
+          {
+            "date": "1989-04-01",
+            "precision": "day",
+            "type": "operational_start",
+            "title": "Powerex Corp. begins operations",
+            "sources": [
+              "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf"
+            ],
+            "locator": "Appendix B, printed p68 (PDF page68), Powerex paragraph 2",
             "status": "source_reported_past"
           }
         ]
@@ -17698,7 +18088,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "brilliant-expansion-power-corporation",
@@ -17751,7 +18141,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "brilliant-power-corporation",
@@ -17804,7 +18194,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "waneta-expansion-power-corporation",
@@ -17857,7 +18247,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "19"
+      "batch": "18"
     },
     {
       "id": "columbia-basin-broadband-corporation",
@@ -18341,7 +18731,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "broadway-subway-project",
@@ -18393,7 +18783,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "surrey-langley-skytrain",
@@ -18445,7 +18835,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "fraser-river-tunnel-project",
@@ -18497,7 +18887,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "steveston-interchange-project",
@@ -18549,7 +18939,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "belleville-terminal-redevelopment",
@@ -18601,7 +18991,7 @@
         "C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period."
       ],
       "generic_questions": false,
-      "batch": "15"
+      "batch": "14"
     },
     {
       "id": "bcliquor",

@@ -3977,11 +3977,22 @@ export const SCHOOL_DISTRICT_DATA = {
           "date": "2023-09-25",
           "precision": "day",
           "type": "public-name-adopted",
-          "title": "District adopted qathet name",
-          "detail": "The district announced that its qathet School District name took effect in public use on September 25, 2023. A later letter requested the provincial legal-name change, so this event records the district announcement rather than assuming it is the legal order date.",
+          "title": "qathet name entered public use",
+          "detail": "The district announced that qathet School District entered public use on September 25, 2023. This was the public-name change, not the July 2, 2024 provincial legal rename.",
           "sourceUrl": "https://sd47.bc.ca/_ci/p/5355",
           "sourceTitle": "Official Name Change: qathet School District",
           "locator": "September 25, 2023 announcement",
+          "predecessors": []
+        },
+        {
+          "date": "2024-07-02",
+          "precision": "day",
+          "type": "renamed",
+          "title": "Province legally renamed School District 47",
+          "detail": "Order in Council 381/2024 changed School District No. 47 (Powell River) to School District No. 47 (qathet) under section 176(1)(d) of the School Act. The order was approved and ordered July 2, 2024 and specifies no separate effective date.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0381_2024",
+          "sourceTitle": "Order in Council 381/2024",
+          "locator": "Page 1, approval date and operative clause",
           "predecessors": []
         },
         {
@@ -4057,6 +4068,11 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "Official Name Change: qathet School District",
           "url": "https://sd47.bc.ca/_ci/p/5355",
           "locator": "September 25, 2023 announcement"
+        },
+        {
+          "title": "Order in Council 381/2024",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0381_2024",
+          "locator": "Page 1, approval date and operative clause"
         },
         {
           "title": "Clarita Helbig-Matoto, Description of the leadership in British Columbia's public elementary schools (1993), original district correspondence in appendices (sd47-powell-river-1991)",

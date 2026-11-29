@@ -15,7 +15,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { FINANCE_INDEX, FINANCE_SOURCES } from './financeIndex.js'
 import { SourceList } from '../site/SourceList.jsx'
-import { Breakdown, BudgetActual, FromMinistries } from './MoneyParts.jsx'
+import { Breakdown, BudgetActual, FromMinistries, fiscalYearEnding } from './MoneyParts.jsx'
+import { MONEY_NODES, MONEY_YEARS } from './moneyIndex.js'
+import { SiteLink } from '../site/navigation.jsx'
 import './money.css'
 
 const fetched = new Map()
@@ -116,6 +118,10 @@ export const Money = ({ node, year }) => {
   return (
     <section className="gov-card gov-money" aria-labelledby={heading}>
       <h2 id={heading} className="gov-card__heading">Money</h2>
+      {MONEY_NODES[node.id] && <p className="gov-links gov-money__flows-link">
+        {/* The reported payments to and from this body, in the government view's Money flows mode. */}
+        <SiteLink to={{ view: 'government', mode: 'money', node: node.id, ...(MONEY_YEARS.some((entry) => entry.year === fiscalYearEnding(Number(year))) ? { fy: fiscalYearEnding(Number(year)) } : {}) }}>Explore in Money flows →</SiteLink>
+      </p>}
       {state.status === 'loading' && <p className="gov-muted" role="status">Loading the Public Accounts records…</p>}
       {state.status === 'failed' && <p className="gov-muted" role="alert">The Public Accounts records could not be loaded. <button type="button" onClick={() => setVersion((value) => value + 1)}>Retry</button></p>}
       {state.status === 'ready' && <>

@@ -15,7 +15,9 @@ import { IDENTITY_COVERAGE } from './identityCoverage.js'
 const root = new URL('../../', import.meta.url)
 
 test('every requested body is accounted for without inventing collected artwork', () => {
-  const supplemental = ['sub-bc-housing-licensing-and-consumer-services']
+  const supplemental = ['sub-bc-housing-licensing-and-consumer-services',
+    // PHSA agencies' vectors (research/identity/phsa-agencies-vector-2026-11-29).
+    'sub-bc-mental-health-and-substance-use-services', 'sub-trans-care-bc', 'sub-bc-transplant', 'sub-bc-renal']
   assert.deepEqual(COLLECTED_BODIES.map((body) => body.id).sort(), [...COLLECTING.map((body) => body.id), ...supplemental].sort())
   assert.equal(new Set(COLLECTED_BODIES.map((body) => body.id)).size, COLLECTED_BODIES.length)
   for (const body of COLLECTED_BODIES) {

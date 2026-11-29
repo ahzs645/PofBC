@@ -1,5 +1,5 @@
 {
-  "_comment": "Per-logo settings for build_collected_display.py, keyed by collected asset id. facing: the share of a faint shape's edge that must meet the page for it to be redrawn (default 0.5; higher keeps more of a logo's own colours). light / dark: false keeps the file's own colours on that ground; \"plate\" shows them on a light plate of their own there. light-palette / dark-palette: {\"#source\": \"#shown\"} maps the file's colours by hand for that ground (every key must be a colour the file uses). \"all\" for light / dark redraws every colour too faint for that ground, without the test of whether it meets the page (for lettering drawn letter by letter in clipped fills). skip: true leaves the file out. light-css / dark-css: a selector-specific rule applied to the display copy for that theme. preserve-canvas: keep the full page of a stationery specimen.",
+  "_comment": "Per-logo settings for build_collected_display.py, keyed by collected asset id. facing: the share of a faint shape's edge that must meet the page for it to be redrawn (default 0.5; higher keeps more of a logo's own colours). light / dark: false keeps the file's own colours on that ground; \"plate\" shows them on a light plate of their own there. light-palette / dark-palette: {\"#source\": \"#shown\"} maps the file's colours by hand for that ground (every key must be a colour the file uses). \"all\" for light / dark redraws every colour too faint for that ground, without the test of whether it meets the page (for lettering drawn letter by letter in clipped fills). skip: true leaves the file out. light-css / dark-css: a selector-specific rule applied to the display copy for that theme. preserve-canvas: keep the full page of a stationery specimen. light-region-palette / dark-region-palette: [{\"region\": [x0, y0, x1, y1], \"map\": {\"#source\": \"#shown\"}}] maps colours only where the ink lies inside the region (fractions of the trimmed drawing), for a wordmark that shares its colour with the emblem beside it. light-field / dark-field: {\"fill\": colour, \"margin\": fraction, \"region\": [x0, y0, x1, y1], \"shape\": \"circle\" (optional)} sets the logo, or the part of it inside the region, on a field cut to its own convex outline, in place of a plate. drop-ground: true removes the filled rectangle of page or printed band that covers the whole canvas of a cropped publication, so the mark is shown isolated (pair it with a light-palette that gives reversed white the dropped field's colour); the download keeps the field. light-fill-holes / dark-fill-holes: {\"id\": path id, \"fill\": colour} fills the openings knocked out of that path, such as a sun cut from a field, on that ground.",
   "bc-assessment-map-1982-reconstruction": { "dark": "all" },
   "bc-assessment-map-1982-reconstruction-black": { "dark": "all" },
   "bcsc-monogram-1987": { "dark": "all" },
@@ -13,11 +13,11 @@
     "dark-palette": { "#008a9b": "#45adbd" }
   },
   "airport-cyqq-green-and-teal-2015": { "light": false, "dark": false },
-  "airport-cyka-horizontal": { "light": false, "dark": "plate" },
-  "airport-cycd-pride": { "light": false, "dark": "plate" },
-  "airport-cyvr-signature": { "light": false, "dark": "plate" },
-  "airport-cyvr-tricolour-symbol-vector": { "light": false, "dark": "plate" },
-  "airport-cyvr-beyond-every-day-vector": { "light": false, "dark": "plate" },
+  "airport-cyka-horizontal": { "light": false, "dark": false, "dark-region-palette": [{ "region": [0.635, 0, 1, 1], "map": { "#182750": "#f5f5f5" } }], "note": "On the dark page the navy box keeps its white YKA and flight path, as reverse artwork would; only the Kamloops Airport lettering beside it is reversed." },
+  "airport-cycd-pride": { "light": false, "note": "The rainbow letters keep their colours on the dark page; only ink too faint for it is redrawn." },
+  "airport-cyvr-signature": { "light": false, "dark": false, "dark-region-palette": [{ "region": [0.6, 0, 1, 1], "map": { "#01558a": "#f5f5f5" } }], "note": "On the dark page the three blocks keep their colours and white letters; the airport name beside them is reversed." },
+  "airport-cyvr-tricolour-symbol-vector": { "light": false, "dark": false, "dark-field": { "fill": "#ffffff" }, "note": "The letters and the arc are cut out of the three blocks, so on the dark page they would take the page's colour. There a white field the shape of the symbol shows through them, as the white letters of the signature (airport-cyvr-signature) are drawn." },
+  "airport-cyvr-beyond-every-day-vector": { "light": false, "dark": false, "dark-field": { "fill": "#ffffff", "region": [0, 0, 0.59, 0.7] }, "dark-region-palette": [{ "region": [0.6, 0, 1, 1], "map": { "#00558a": "#f5f5f5" } }, { "region": [0, 0.75, 1, 1], "map": { "#00558a": "#f5f5f5" } }], "note": "On the dark page a white field under the blocks shows through their cut-out letters, as in the signature (airport-cyvr-signature); the airport name and tagline are reversed." },
   "nbcta-map-red-2012": {
     "light-css": "path[fill=\"#ffffff\"]{stroke:#888178;stroke-width:.7;paint-order:stroke fill}",
     "note": "Outline the pale regions on the light page while preserving their original fill."
@@ -26,7 +26,7 @@
     "dark-palette": { "#0019c4": "#9aabff" },
     "note": "Lighten the blue lettering and artwork on the dark page."
   },
-  "ecosystems-at-risk-badge": { "dark": "plate" },
+  "ecosystems-at-risk-badge": { "dark": false, "dark-field": { "fill": "#ffffff", "margin": 0.03 }, "note": "On the dark page the tilted badge keeps its colours on a white field cut to its own outline, like the paper it was printed on, since its black frame and lettering would vanish and cannot be redrawn apart from the white." },
   "reswest-colour-rebuilt": {
     "dark-palette": { "#4f649f": "#566ba4" }
   },
@@ -50,11 +50,11 @@
   "municipal-west-vancouver-annual-report-notice-colour": {
     "dark-palette": { "#196fc1": "#70b8f0", "#231f20": "#eceae4" }
   },
-  "school-district-87-stikine-number-sign": { "dark": "plate" },
+  "school-district-87-stikine-number-sign": { "dark": false, "dark-field": { "fill": "#ffffff", "margin": 0.03 }, "note": "On the dark page the sign keeps its colours on a white field cut to its own outline: its black linework, red and white are drawn against one another and cannot be redrawn apart." },
   "school-district-44-stacked-leaf-signature": {
     "dark-palette": { "#6d5833": "#c3aa81", "#6ea31b": "#a9ce5e" }
   },
-  "ecosystems-at-risk-garry-oak-1993": { "dark": "plate" },
+  "ecosystems-at-risk-garry-oak-1993": { "dark": false, "dark-field": { "fill": "#ffffff", "margin": 0.03 }, "note": "As ecosystems-at-risk-badge: on the dark page the badge keeps its colours on a white field cut to its own outline." },
   "rrdfp-forum-2017": { "dark": "all" },
   "bc-150-years": { "light": false, "dark": "all" },
   "source-recovered-bcic-2008-09": { "light": false, "dark": false },
@@ -513,8 +513,10 @@
     "note": "Preserve the blue city lettering and make the two-line name legible on dark."
   },
   "municipal-pitt-meadows-strategic-plan-2023": {
-    "dark": "plate",
-    "note": "The white heron and dark blue-grey field retain their original contrast."
+    "dark": false,
+    "dark-field": { "fill": "#ffffff", "region": [0, 0, 0.265, 1] },
+    "dark-region-palette": [{ "region": [0.27, 0, 1, 1], "map": { "#4d6378": "#f5f5f5" } }],
+    "note": "The heron and reeds are cut out of the blue-grey tile. On the dark page a white field under the tile keeps them white, and the lettering beside it is reversed."
   },
   "municipal-esquimalt-annual-report-2009": {
     "dark-palette": {
@@ -547,20 +549,56 @@
     "note": "Keep the supplied inks and white shield outline on both backgrounds."
   },
   "municipal-cumberland-official-community-plan-2014-colour-crest": {
-    "dark": "plate",
-    "note": "Keep the black tool silhouettes and fine lamp linework on the source’s light field."
+    "dark": false,
+    "dark-field": { "fill": "#ffffff", "margin": 0.015, "shape": "circle" },
+    "note": "Keep the black tool silhouettes and fine lamp linework on the source’s light field, cut on the dark page to the crest’s own round outline."
   },
   "rd-alberni-clayoquot-horizontal": {
-    "dark": "plate",
-    "note": "Keep the source colours in the orca, landscape and circular border."
+    "dark": false,
+    "dark-field": { "fill": "#ffffff", "region": [0, 0, 0.29, 1], "margin": 0.012 },
+    "dark-region-palette": [{ "region": [0.3, 0, 1, 1], "map": { "#000000": "#f5f5f5" } }],
+    "note": "Keep the source colours in the orca, landscape and circular border: on the dark page the emblem sits on a white field cut to its outline, and the lettering, which shares the orca’s black, is reversed."
   },
   "rd-central-coast-website": {
-    "dark": "plate",
-    "note": "Keep the published colours of the illustrated mark and wordmark."
+    "dark": false,
+    "dark-field": { "fill": "#ffffff", "region": [0, 0, 0.38, 1], "margin": 0.012 },
+    "dark-region-palette": [{ "region": [0.39, 0, 1, 1], "map": { "#2d2d2f": "#f5f5f5" } }],
+    "note": "Keep the published colours of the illustrated mark: on the dark page it sits on a white field cut to its outline, and the dark grey wordmark is reversed."
   },
   "rd-sunshine-coast-website": {
-    "dark": "plate",
-    "note": "Use a light field behind the open star in the blue rosette."
+    "dark-fill-holes": { "id": "Path_699", "fill": "#ffffff" },
+    "note": "The sun is knocked out of the blue rosette, so on the dark page it would take the page's colour. There it is filled white, as the district's own 2023 strategic plan draws it (rd-sunshine-coast-strategic-plan-rosette); the rosette is shown without a plate."
+  },
+  "rd-comox-strathcona-signature-2006": {
+    "drop-ground": true,
+    "light-palette": { "#ffffff": "#5c788c" },
+    "note": "Cut from the publication with the slate band it was printed on. The band is dropped so the signature stands on its own; on the light page its white takes that band's slate (#5c788c)."
+  },
+  "recovered-official-okanagan-college-vector": {
+    "drop-ground": true,
+    "dark": "all",
+    "note": "The college's SVG fills its artboard white. The display copy drops that rectangle; the download keeps it."
+  },
+  "rd-alberni-clayoquot-stacked": {
+    "drop-ground": true,
+    "dark": false,
+    "dark-field": { "fill": "#ffffff", "region": [0, 0, 1, 0.69], "margin": 0.012 },
+    "dark-region-palette": [{ "region": [0, 0.7, 1, 1], "map": { "#000000": "#f5f5f5" } }],
+    "note": "Cut from the publication with its pale grey page (#ebeeef), which the display copy drops. On the dark page, as on the horizontal signature (rd-alberni-clayoquot-horizontal), the emblem sits on a white field cut to its outline and the lettering, which shares the orca’s black, is reversed. The gallery card itself shows the published reverse (rd-alberni-clayoquot-website)."
+  },
+  "rd-fraser-valley-landscape-2004": {
+    "drop-ground": true,
+    "note": "Cut from the publication with the grey-green page around the badge; the badge keeps its own white field."
+  },
+  "canada-winter-games-pg-white-2015": {
+    "drop-ground": true,
+    "light-palette": { "#ffffff": "#4a8f9c" },
+    "note": "The white mark as printed on the travel guide's teal. The teal field is dropped; on the light page the white takes that teal (#4a8f9c)."
+  },
+  "shared-services-bc-2015-brochure-vector": {
+    "drop-ground": true,
+    "light-palette": { "#ffffff": "#1e4672" },
+    "note": "The reversed signature on the brochure's blue field. The field is dropped; on the light page the white takes that blue (#1e4672)."
   },
   "vancouver-emblem-2006-black": { "dark": "all" },
   "vancouver-engineering-services-black": { "dark": "all" },
@@ -606,7 +644,7 @@
   "bctc-2008-aboriginal-relations-white": { "light": "all", "note": "White as printed on the green cover; every faint colour is redrawn on the light page." },
   "bcf-2001-dogwood-lockup-white": { "light": "all", "note": "White as printed on the khaki back cover, the flower knocked out of the flag; every faint colour is redrawn on the light page." },
   "bct-2001-flag-horizontal": { "dark": "all", "note": "The blue name and flag are drawn shape by shape; every faint colour is redrawn on the dark page. The flag's white stripes are unprinted paper in the source." },
-  "leading-edge-2006-black": { "dark": "plate", "note": "A black frame around a white inset: reversing the frame would run it into the inset, so on the dark page it keeps its own colours on a light plate." },
+  "leading-edge-2006-black": { "dark-palette": { "#231f20": "#f5f5f5", "#ffffff": "#211e1a" }, "note": "A black frame around a white inset. On the dark page the two inks trade places, as a one-colour reverse would: a light frame around an inset of the page’s own colour, with light lettering." },
   "aglg-2018-signature": { "dark": "all", "note": "The navy name is drawn letter by letter; every faint colour is redrawn on the dark page." },
   "vch-2003-lowercase-colour": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
   "vch-2003-tagline-colour": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
@@ -615,13 +653,30 @@
   "bcac-2006-07-supported-white": { "light": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
   "bcac-2009-agency-colour": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
   "bcsc-2001-02-mark-colour": { "light": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
-  "bcsc-2007-08-name-black": { "dark": "plate", "note": "The white zigzag sits inside the dark square, so reversing the square erases it; on the dark page the lockup keeps its own colours on a light plate." },
-  "bcsc-2012-13-horizontal-grey": { "dark": "plate", "note": "The white zigzag sits inside the dark square, so reversing the square erases it; on the dark page the lockup keeps its own colours on a light plate." },
+  "bcsc-2007-08-name-black": { "dark-palette": { "#000000": "#f5f5f5", "#ffffff": "#211e1a" }, "note": "The white zigzag sits inside the dark square. On the dark page black and white trade places, as a one-colour reverse would, so the square turns light with the zigzag in the page’s colour." },
+  "bcsc-2012-13-horizontal-grey": { "dark-palette": { "#231f20": "#f5f5f5", "#ffffff": "#211e1a" }, "note": "The white zigzag sits inside the square. On the dark page black and white trade places, as a one-colour reverse would; the grey is kept." },
   "bcuc-1997-seal-black": { "dark": "all", "note": "Letters drawn one by one (some with no fill attribute); every faint colour is redrawn on this ground." },
   "oipc-i-2013-horizontal": { "dark": "all", "note": "Navy and grey letters drawn one by one; every faint colour is redrawn on the dark page." },
   "oipc-i-2015-stacked": { "dark": "all", "note": "Navy and grey letters drawn one by one; every faint colour is redrawn on the dark page." },
   "e-comm-2008-name-reversed": {
     "light-palette": { "#ffffff": "#231f20" },
     "note": "White as printed on the back page's black panel. On the light page the white takes the black (#231f20) of the same lettering in the 2019 strategic plan's positive copy (source-expanded-e-comm-aspire-plan-2019-colour)."
+  },
+  "bcmhsus-2024": {
+    "dark-palette": { "#121716": "#ecebe6" },
+    "note": "Reverse the near-black wordmark on the dark page; the leaf keeps its colours."
+  },
+  "trans-care-bc-white": {
+    "dark": false,
+    "light-palette": { "#ffffff": "#211e1a" },
+    "note": "The published file is white, for dark grounds; on the light page its one ink is shown dark."
+  },
+  "bc-transplant-phsa": {
+    "dark-palette": { "#005daa": "#5aa7e8" },
+    "note": "Lighten the blue figure and lettering evenly on the dark page."
+  },
+  "bc-renal-phsa": {
+    "dark-palette": { "#3d296c": "#a99ad8", "#888736": "#bdbb62" },
+    "note": "Lighten the purple and olive on the dark page."
   }
 }

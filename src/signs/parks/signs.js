@@ -29,6 +29,11 @@ const LINKS = [
     to: { view: 'gallery', logos: 'bc-parks' }
   },
   {
+    label: 'The 1971 annual report',
+    note: 'Publications · the department’s report the sheet is printed in, with its scanned covers',
+    to: { view: 'publications', publication: 'recreation-conservation-annual-report-1971' }
+  },
+  {
     label: 'Department of Recreation and Conservation, 1971',
     note: 'Government · the department the Parks Branch belonged to',
     to: { view: 'government', year: 1971, node: 'department-of-recreation-and-conservation-1957' }

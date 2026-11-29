@@ -11,6 +11,7 @@ import { MAX_AREA, MAX_EDGE, maxWidthFor } from './export/exportSvg.js'
 import { FOREST_SERVICE_POSTERS } from './forest-service/posters.js'
 import { CAMPAIGN_POSTERS } from './forest-service/campaign-posters.js'
 import { BC_FERRIES_POSTERS } from './bc-ferries/posters.js'
+import { RULE_OF_ROAD_POSTERS } from './rule-of-road/posters.js'
 import { WILDLIFE_TREES } from './wildlife-trees/posters.js'
 import { NOXIOUS_WEEDS_POSTERS } from './noxious-weeds/posters.js'
 import { EXPO_86_POSTERS } from './expo-86/posters.js'
@@ -33,6 +34,8 @@ import { AIR_FACILITIES_POSTER } from './air-facilities-map-1977/poster.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const DRAWINGS = {
+  'rule-of-road-1920': read('./rule-of-road/rule-of-road-1920.svg'),
+  'rule-of-road-1921': read('./rule-of-road/rule-of-road-1921.svg'),
   'bc-campers-code': read('./forest-service/bc-campers-code.svg'),
   'put-er-there-pal': read('./forest-service/put-er-there-pal.svg'),
   [bearAwareWindowId]: read(`../../public/${bearAwareDecalSvg}`),
@@ -114,12 +117,13 @@ const DEFINITIONS = {
   ...FOREST_SERVICE_POSTERS,
   ...CAMPAIGN_POSTERS,
   ...BC_FERRIES_POSTERS,
+  ...RULE_OF_ROAD_POSTERS,
   'wildlife-trees': WILDLIFE_TREES,
   ...NOXIOUS_WEEDS_POSTERS,
   ...EXPO_86_POSTERS
 }
 // The posters whose panels are data.
-const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
+const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_POSTERS, ...RULE_OF_ROAD_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
 
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
 const partsIn = (selector) => [...selector.matchAll(/\[data-part="([\w-]+)"\]/g)].map((m) => m[1])
@@ -408,7 +412,7 @@ test('the shelf can be filtered: every card names its issuer, subject and format
   }
   for (const { key } of FACETS) {
     const values = new Set(listedPosterIds().map((id) => POSTERS[id][key]))
-    const limit = key === 'issuer' ? 11 : 10
+    const limit = { issuer: 12, subject: 10, format: 11 }[key]
     assert.ok(values.size > 1 && values.size <= limit, `${key}: ${values.size} values is no use as a filter`)
   }
 })

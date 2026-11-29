@@ -76,6 +76,11 @@ def main(argv):
         if only and folder.name not in only:
             continue
         record = json.loads(path.read_text())
+        # A member of a series takes the size it does not give from series/<id>.json (catalogue.js withSeries).
+        series_id = (record.get('series') or {}).get('id')
+        series_file = BOOKS.parent / 'series' / f'{series_id}.json'
+        if 'size' not in record and series_id and series_file.exists():
+            record['size'] = (json.loads(series_file.read_text()).get('defaults') or {}).get('size')
         for name in SURFACES:
             thumb = folder / f'{name}.thumb.webp'
             source = source_of(record, name)

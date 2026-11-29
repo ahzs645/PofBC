@@ -51,6 +51,14 @@
           "locator": "Slide 7, Financial framework (PDF p. 8)",
           "quote": "100 Class B Common Shares • Voting, fully participating • Held by Authority",
           "note": "The proposal's 100 Class B shares became one Class B share in the Act."
+        },
+        {
+          "kind": "financial_statement",
+          "title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+          "url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+          "locator": "Audited financial statements, Note 7(b), printed F-11 (PDF page98)",
+          "observedOn": "2004-10-05",
+          "note": "Package record ROOT-012."
         }
       ]
     },
@@ -59,12 +67,8 @@
       "type": "holds_non_voting_shares",
       "from": "province",
       "to": "bc-ferry-services-inc",
-      "observed": [
-        "2025-03-31",
-        "2026-03-31"
-      ],
       "terms": "75,477 Class C non-voting, 8% cumulative preferred shares of $1,000 par (about $75.5 million), convertible to Class A voting common shares upon the sale of the outstanding Class B share by its initial shareholder, the Authority. Their special rights restrict BC Ferries' ability to issue shares and declare dividends. Dividends paid were $6.04 million in each of the two years. The Province has no voting interest in BC Ferries or the Authority.",
-      "note": "When the shares were issued is not yet traced: the 2003 proposal planned 75,000; the statements show 75,477 at both year ends. Drawn only in the years a source shows them.",
+      "note": "Issued 2 April 2003 (prospectus of 5 October 2004, audited Note 7(b)); the 2003 proposal planned 75,000. Drawn from the issue to the latest statements that show them; the share register and executed memorandum are not recovered.",
       "evidence": [
         {
           "kind": "financial_statement",
@@ -81,8 +85,19 @@
           "locator": "Slide 7, Financial framework (PDF p. 8)",
           "quote": "75,000 Preferred Shares, Non-voting, Fixed Dividend, Convertible to Class A shares … If any Share is sold",
           "note": "The proposal's mechanism, by which the Province would take voting control if the Authority sold any share, is the one the statements describe."
+        },
+        {
+          "kind": "financial_statement",
+          "title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+          "url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+          "locator": "Audited financial statements, Note 7(b), printed F-11 (PDF page98)",
+          "observedOn": "2004-10-05",
+          "note": "Package record ROOT-011."
         }
-      ]
+      ],
+      "start": "2003-04-02",
+      "startMeaning": "the day the 75,477 Class C preferred shares were issued, as the 2004 prospectus's audited statements give it",
+      "lastSeen": "2026-03-31"
     },
     {
       "id": "province-coastal-ferry-services-contract",
@@ -130,11 +145,8 @@
       "type": "leases_property_to",
       "from": "bc-transportation-financing-authority",
       "to": "bc-ferry-services-inc",
-      "observed": [
-        "2003-04-01"
-      ],
-      "terms": "Ferry terminal leases: terminal properties designated under the Act vest in the BC Transportation Financing Authority, which may lease them to a ferry operator. The contract of 1 April 2003 defines a Ferry Terminal Lease as one between the BC Transportation Financing Authority and BC Ferries.",
-      "note": "The lease's own date and term are not yet traced. BC Ferries' 2025/26 statements show right-of-use terminal lease assets and security over ferry terminal leases, without naming the lessor, so they are not counted as a sighting of this link.",
+      "terms": "Leases of the ferry terminals for an initial 60 years, with a conditional 20-year renewal. A contractual term is not a sighting: drawn to the 2004 prospectus that describes them.",
+      "note": "BC Ferries' 2025/26 statements show right-of-use terminal lease assets without naming the lessor, so they are not counted as a sighting.",
       "evidence": [
         {
           "kind": "agreement",
@@ -157,8 +169,19 @@
           "locator": "Slide 8 (PDF p. 9)",
           "quote": "Province of British Columbia retains ownership of ferry terminals",
           "note": "The Act routes that ownership through the BC Transportation Financing Authority."
+        },
+        {
+          "kind": "financial_statement",
+          "title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+          "url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+          "locator": "Printed p34 (PDF page34), Terminal Lease Agreements and Term of Lease; audited Note 3 at F-9",
+          "observedOn": "2004-10-05",
+          "note": "Package record ROOT-014."
         }
-      ]
+      ],
+      "start": "2003-04-01",
+      "startMeaning": "the terminal leases are dated and effective 1 April 2003; their Master Agreement took effect on 31 March 2003, amended 1 April",
+      "lastSeen": "2004-10-05"
     },
     {
       "id": "ferries-commissioner-regulates-bcfs",
@@ -317,9 +340,9 @@
       "type": "operates_assets_of",
       "from": "bc-transmission-corporation",
       "to": "bc-hydro",
-      "start": "2003-08",
+      "start": "2003-08-01",
       "startMeaning": "the month BCTC began operations, as its 2005 service plan gives it (no day)",
-      "end": "2010",
+      "end": "2010-07-05",
       "endMeaning": "BCTC's reintegration with BC Hydro, at the year precision the atlas holds BCTC's end",
       "terms": "BCTC operated, planned, maintained and expanded BC Hydro's transmission system under the Transmission Corporation Act and Key Agreements with BC Hydro designated by Order in Council in November 2003. BC Hydro continued to own and finance the transmission assets; BCTC owned the control centre assets. It ran until BCTC was reintegrated with BC Hydro in 2010.",
       "evidence": [
@@ -338,6 +361,22 @@
           "locator": "Who is BCTC? (PDF p. 2)",
           "quote": "the British Columbia Transmission Corporation is a British Columbia Crown corporation that independently manages, maintains and operates BC Hydro’s high voltage transmission assets. … BC Hydro continues to own the core transmission assets.",
           "observedOn": "2004"
+        },
+        {
+          "kind": "service_plan",
+          "title": "BC Hydro Service Plan 2004/05–2006/07",
+          "url": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
+          "locator": "Printed p9, Organizational Overview, BCTC paragraph",
+          "quote": "The British Columbia Transmission Corporation (BCTC) officially began operation on August 1, 2003",
+          "observedOn": "2004",
+          "note": "Package record ROOT-004."
+        },
+        {
+          "kind": "statute",
+          "title": "Clean Energy Act, SBC 2010 c22",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
+          "locator": "Part 7, ss22–23 and 28; commencement table s77 for ss21–33",
+          "note": "Package record ROOT-007."
         }
       ]
     },
@@ -407,7 +446,8 @@
       "to": "bc-transmission-corporation",
       "observed": [
         "2004",
-        "2005-01-27"
+        "2005-01-27",
+        "2009-09"
       ],
       "terms": "Point-to-point wholesale transmission service under the open-access Wholesale Transmission Service tariff, on the same terms as every other user. Powerex provides no transmission service in BC; it buys from independent power producers and self-generators using BCTC's transmission.",
       "evidence": [
@@ -426,6 +466,14 @@
           "locator": "Organizational overview (PDF p. 6)",
           "quote": "Point-to-point wholesale transmission services are provided to BC Hydro, Powerex and a number of marketers for enabling electricity trade in Western North America.",
           "observedOn": "2005-01-27"
+        },
+        {
+          "kind": "service_plan",
+          "title": "BCTC Service Plan, September 2009 Update",
+          "url": "https://www.bcbudget.gov.bc.ca/2009_Sept_Update/sp/pdf/agency/bctc.pdf",
+          "locator": "Printed p12 (PDF page15), Key Services, point-to-point wholesale transmission",
+          "observedOn": "2009-09",
+          "note": "Package record ROOT-010."
         }
       ]
     },

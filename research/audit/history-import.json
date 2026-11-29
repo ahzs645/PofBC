@@ -1,7 +1,7 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 2600,
+    "accepted": 2623,
     "unresolved_unmapped": 168,
     "intentionally_excluded": 3,
     "conflicting": 1
@@ -22928,8 +22928,13 @@
         "description": "Commission created by legislation in 1974 to provide a provincial ambulance service (BC Ambulance Service) and medical disaster planning; became BC Emergency Health Services, a PHSA division, in 2013.",
         "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-emergency-health-services-commission",
         "otherSources": [
-          "https://emergency.med.ubc.ca/2013/04/30/bcehs-is-now-officially-a-division-of-the-provincial-health-services-authority/"
-        ]
+          "https://emergency.med.ubc.ca/2013/04/30/bcehs-is-now-officially-a-division-of-the-provincial-health-services-authority/",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1927_1974",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/loo62/loo62/471_74"
+        ],
+        "establishedMeaning": "the year its statute received royal assent (30 May 1974, with no deferred commencement) and its members were appointed (12 June 1974); it assumed the cost of ambulance services from 1 July 1974",
+        "establishedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/832354083",
+        "establishedLocator": "SBC 1974, c. 30, printed pp. 145-148; OIC 1927/1974; B.C. Reg. 471/74, s. 1"
       }
     },
     {
@@ -23086,7 +23091,7 @@
         "shortName": "PCC",
         "kind": "agency",
         "established": "1977",
-        "ended": "2014",
+        "ended": "2014-03-25",
         "becameId": null,
         "predecessorIds": [
           "capital-improvement-district-commission"
@@ -23096,8 +23101,11 @@
         "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-provincial-capital-commission",
         "otherSources": [
           "https://en.wikipedia.org/wiki/Provincial_Capital_Commission",
-          "https://globalnews.ca/news/976862/b-c-carbon-trust-capital-commission-chopped/"
-        ]
+          "https://globalnews.ca/news/976862/b-c-carbon-trust-capital-commission-chopped/",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_14001_01"
+        ],
+        "endedMeaning": "dissolved by s. 2(1) of its dissolution statute, brought into force by regulation deposited that day (OIC 128/2014). Assent was the day before",
+        "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v57n05_043-2014"
       }
     },
     {
@@ -23201,15 +23209,19 @@
         "name": "Expo 86 Corporation",
         "kind": "crown-corporation",
         "established": "1979",
-        "ended": "1986",
+        "ended": "1987",
         "becameId": null,
         "predecessorIds": [],
         "responsible": [],
         "description": "Provincial nonprofit agency, set up under the Transpo 86 Corporation Act of 1980, that planned and ran the Expo 86 world's fair (2 May-13 October 1986), headed by Jim Pattison.",
         "source": "https://search-bcarchives.royalbcmuseum.bc.ca/expo-86-corporation",
         "otherSources": [
-          "https://en.wikipedia.org/wiki/Expo_86"
-        ]
+          "https://en.wikipedia.org/wiki/Expo_86",
+          "https://www.oag.bc.ca/app/uploads/sites/963/2024/08/OAGBC-19940501-compliance-authorities-audits.pdf",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/94consol18/94consol18/80059"
+        ],
+        "endedMeaning": "dissolved in 1987: the dissolution order was approved on 9 October 1987, while its attached agreement takes 30 June 1987 as its effective date and the Auditor General later gives 30 June. The day is drawn at year precision until the two are reconciled",
+        "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1989_1987"
       }
     },
     {
@@ -24060,7 +24072,7 @@
         "shortName": "LWBC",
         "kind": "crown-corporation",
         "established": "2002",
-        "ended": "2005",
+        "ended": "2006-03-31",
         "becameId": null,
         "predecessorIds": [
           "bc-assets-and-land-corporation"
@@ -24069,8 +24081,11 @@
         "description": "BCAL renamed in 2002 with an expanded mandate over water licensing and allocation as well as Crown land; eliminated in the 2005 government reorganization.",
         "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-assets-and-land-corporation",
         "otherSources": [
-          "https://www.dogwoodbc.ca/news/bcs_land_and_water_scattered/"
-        ]
+          "https://www.dogwoodbc.ca/news/bcs_land_and_water_scattered/",
+          "https://www.bcbudget.gov.bc.ca/2005_sept_update/bfp/3_three-year_fiscal_plan.htm"
+        ],
+        "endedMeaning": "dissolved, as the Registrar's notice records under that day (company 0258741). Its responsibilities were stated as transferred to eight ministries effective 30 September 2005",
+        "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn0330fin0706"
       }
     },
     {
@@ -24082,12 +24097,21 @@
         "shortName": "BCTC",
         "kind": "crown-corporation",
         "established": "2003",
-        "ended": "2010",
+        "ended": "2010-07-05",
         "becameId": "bc-hydro",
         "predecessorIds": [],
         "responsible": [],
         "description": "Crown corporation formed under the Transmission Corporation Act of 2003 to operate BC Hydro's transmission system independently; re-merged into BC Hydro in 2010 under the Clean Energy Act.",
-        "source": "https://en.wikipedia.org/wiki/BC_Transmission_Corporation"
+        "source": "https://en.wikipedia.org/wiki/BC_Transmission_Corporation",
+        "endedMeaning": "drawn until its shares, employees and specified property and obligations passed to BC Hydro under Part 7 of the Clean Energy Act, in force that day. The company itself was not dissolved: BC Hydro lists it among its dormant subsidiaries on 31 March 2025",
+        "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
+        "establishedMeaning": "the year its statute took effect (25 July 2003) and it began operating (1 August 2003); its incorporation day is not recovered",
+        "establishedSource": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
+        "establishedLocator": "BC Hydro Service Plan 2004/05-2006/07, Relationship Development, Transmission Corporation: \"officially began operation on August 1, 2003\"",
+        "otherSources": [
+          "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03044_pit",
+          "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf"
+        ]
       }
     },
     {
@@ -24270,12 +24294,18 @@
         "name": "Pacific Carbon Trust",
         "kind": "crown-corporation",
         "established": "2008",
-        "ended": "2013",
+        "ended": "2014-11-13",
         "becameId": null,
         "predecessorIds": [],
         "responsible": [],
         "description": "Crown carbon-offset agency established in 2008; its elimination was announced on 19 November 2013 and its offset program was moved into the Environment Ministry.",
-        "source": "https://globalnews.ca/news/976862/b-c-carbon-trust-capital-commission-chopped/"
+        "source": "https://globalnews.ca/news/976862/b-c-carbon-trust-capital-commission-chopped/",
+        "endedMeaning": "voluntarily dissolved, as the Registrar records (company 0819444). Its elimination was announced in 2013; staff were to continue in the Climate Investment Branch from 1 April 2014, and its regulatory role passed to the minister on 1 July 2014",
+        "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn1120fin0914",
+        "otherSources": [
+          "https://www.bcbudget.gov.bc.ca/Annual_Reports/2013_2014/pdf/agency/pct.pdf",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v57n12_124-2014"
+        ]
       }
     },
     {
@@ -28703,6 +28733,85 @@
       }
     },
     {
+      "origin": "bodies.json#crown-corporations-committee-1977",
+      "disposition": "accepted",
+      "input": {
+        "id": "crown-corporations-committee-1977",
+        "name": "Select Standing Committee on Crown Corporations",
+        "shortName": "Committee on Crown Corporations",
+        "kind": "committee",
+        "established": "1977",
+        "establishedMeaning": "the year the statute providing for the committee was passed (cited in the locator); its assent and the committee’s appointment day are not given",
+        "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "establishedLocator": "LLBC Background Paper 2007:01 (2008), p. 15, entry 1977; crediting Crown Corporations Reporting Act, S.B.C. 1977, c. 49, and Hansard, 25 Aug. 1977",
+        "ended": "1985",
+        "endedMeaning": "the year the Crown Corporation Reporting Act was repealed (Legislative Assembly Miscellaneous Amendments Act, S.B.C. 1985, c. 11); the day is not given",
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "A committee of the Legislative Assembly with its own staff, set up under the Crown Corporation Reporting Act of 1977 to inquire into the management and operation of ICBC, BC Hydro, BC Rail, BC Ferries and the Housing Corporation of BC. Its inquiries reported on Hydro’s transit business (1978) and Columbia projects (1979), B.C. Ferries (1981), the railway (1982) and ICBC (1983). Its staff were removed in 1983 and the Act was repealed in 1985.",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848"
+      }
+    },
+    {
+      "origin": "bodies.json#crown-corporations-committee-2001",
+      "disposition": "accepted",
+      "input": {
+        "id": "crown-corporations-committee-2001",
+        "name": "Select Standing Committee on Crown Corporations",
+        "shortName": "Committee on Crown Corporations",
+        "kind": "committee",
+        "established": "2001",
+        "establishedMeaning": "appointed by the Assembly to review the annual reports and service plans of Crown corporations",
+        "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "establishedLocator": "LLBC Background Paper 2007:01 (2008), p. 16, entry 2001; crediting the Committee’s Report for the Second Session of the Thirty-Seventh Parliament (2002)",
+        "ended": null,
+        "endStatus": "untraced",
+        "attestations": [
+          {
+            "date": "2002",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "Its Report for the Second Session of the Thirty-Seventh Parliament (2002), as the paper credits it (sources, p. 29)"
+          },
+          {
+            "date": "2007-02-02",
+            "source": "https://www.leg.bc.ca/content/legacy/Web/cmt/38thParl/session-2/cc/reports/Rpt-CC-38-2-2Feb2007.htm",
+            "locator": "Report of the Select Standing Committee on Crown Corporations, 2nd Session, 38th Parliament, 2 February 2007",
+            "scope": "a report of the committee"
+          }
+        ],
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "A select standing committee appointed by the Legislative Assembly, from 2001, to review the annual reports and service plans of the province’s Crown corporations under the budget accountability legislation. A different body from the statutory committee of 1977-1985. When it was last appointed is not traced here.",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848"
+      }
+    },
+    {
+      "origin": "bodies.json#western-canada-lottery-foundation",
+      "disposition": "accepted",
+      "input": {
+        "id": "western-canada-lottery-foundation",
+        "name": "Western Canada Lottery Foundation",
+        "shortName": "WCLF",
+        "kind": "independent",
+        "established": "1974",
+        "establishedMeaning": "created by British Columbia, Alberta, Saskatchewan and Manitoba to hold lotteries in the four provinces",
+        "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+        "establishedLocator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 1974; crediting the Sun, 21 March 1974, p. 11, and BCLC’s 2004/2005 Annual Report, p. 4",
+        "ended": "1985-04-01",
+        "endedMeaning": "drawn until British Columbia left it, when BCLC took over the province’s lotteries; the Foundation itself continued for the other provinces, so this is not its dissolution",
+        "becameId": null,
+        "predecessorIds": [],
+        "serviceSuccessorIds": [
+          "bc-lottery-corporation"
+        ],
+        "responsible": [],
+        "description": "An interprovincial foundation that ran lotteries in the four western provinces from 1974. British Columbia was a member, not its owner, and is drawn as one (the Province’s membership is a link); it left on 1 April 1985 to run its own lotteries through BCLC. The Foundation went on for the other provinces.",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848"
+      }
+    },
+    {
       "origin": "bodies.json#homeowner-protection-office",
       "disposition": "accepted",
       "input": {
@@ -29015,7 +29124,7 @@
         "id": "forensic-psychiatric-services-commission",
         "name": "Forensic Psychiatric Services Commission",
         "kind": "crown-corporation",
-        "established": "1998-11",
+        "established": "1974",
         "ended": null,
         "becameId": null,
         "predecessorIds": [],
@@ -29024,12 +29133,15 @@
         "source": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2003-04/sup-e/forensic-psychiatric-services-commission-fs-2003-04.pdf",
         "otherSources": [
           "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/1999-00/sup-e/forensic-psychiatric-services-commission-fs-1999-00.pdf",
-          "https://bcmhsus.ca/about-us/who-we-are/governance/forensic-psychiatry-act"
+          "https://bcmhsus.ca/about-us/who-we-are/governance/forensic-psychiatry-act",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3334_1974",
+          "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2307_1974",
+          "https://www.phsa.ca/about-site/Documents/FPSC%20Financial%20Statements%202024-25.pdf"
         ],
         "shortName": "FPSC",
-        "establishedMeaning": "established as a Crown corporation by Order in Council 1424 (November 1998); it took over the budget and staff of the ministry’s forensic psychiatric services on 1 April 1999",
-        "establishedSource": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2003-04/sup-e/forensic-psychiatric-services-commission-fs-2003-04.pdf",
-        "establishedLocator": "Notes to the financial statements, years ended 31 March 2004 and 2003, note 1, Operations (PDF page 7, a scan)",
+        "establishedMeaning": "the year its statute was passed (30 May), its members appointed (11 July) and its substantive sections brought into force (31 October). Which of these began the corporation is not settled; the 1998 order reconstituted its board, and it took over the ministry's forensic budget and staff on 1 April 1999",
+        "establishedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/201575854",
+        "establishedLocator": "SBC 1974, c. 35, printed pp. 165-168 (s. 2(4) makes the members a corporation on appointment; s. 13 proclamation); OIC 2307/1974; OIC 3334/1974",
         "endStatus": "untraced",
         "endedMeaning": "Its statements stop after 2003-04. It became a member of the Provincial Health Services Authority and in 2004 still described itself as a Crown corporation; the Forensic Psychiatry Act still provides for a commission, so no end is recorded.",
         "attestations": [
@@ -29406,6 +29518,109 @@
       }
     },
     {
+      "origin": "bodies.json#forestry-innovation-investment",
+      "disposition": "accepted",
+      "input": {
+        "id": "forestry-innovation-investment",
+        "name": "Forestry Innovation Investment Ltd.",
+        "kind": "crown-corporation",
+        "established": "2003-03-31",
+        "establishedMeaning": "incorporated, as the Registrar's notice records it (published 17 April 2003)",
+        "establishedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/1609431095",
+        "establishedLocator": "INCORPORATIONS; 31 March 2003 date heading; company 666953. (package record CROWN-011)",
+        "ended": null,
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "The Province's forest-products market development company. Its incorporation is not the start of the earlier Forestry Innovation Investment program, which is not backdated to it.",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/1609431095",
+        "shortName": "FII"
+      }
+    },
+    {
+      "origin": "bodies.json#forest-enhancement-society",
+      "disposition": "accepted",
+      "input": {
+        "id": "forest-enhancement-society",
+        "name": "Forest Enhancement Society of BC",
+        "kind": "crown-corporation",
+        "established": "2016-02-16",
+        "establishedMeaning": "incorporated as a society; it entered the government reporting entity and began operating as a Crown agency in June 2017",
+        "establishedSource": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2017_2018/pdf/agency/fesbc.pdf",
+        "establishedLocator": "Printed/PDF page 48, Notes to Financial Statements, opening paragraph. (package record CROWN-013)",
+        "ended": null,
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "A society funding wildfire risk reduction, forest rehabilitation and better use of fibre. Incorporated in February 2016; a Crown agency from June 2017 (an event).",
+        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2017_2018/pdf/agency/fesbc.pdf",
+        "shortName": "FESBC"
+      }
+    },
+    {
+      "origin": "bodies.json#bc-family-maintenance-agency",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-family-maintenance-agency",
+        "name": "BC Family Maintenance Agency Ltd.",
+        "kind": "crown-corporation",
+        "established": "2019-06-17",
+        "establishedMeaning": "incorporated; operations began on 1 November 2019",
+        "establishedSource": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2021_2022/pdf/agency/bcfma.pdf",
+        "establishedLocator": "PDF page 31, financial-statements printed page 5, Nature of operations. (package record CROWN-017)",
+        "ended": null,
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "The Crown corporation that runs family maintenance enforcement. The Family Maintenance Enforcement Program's 1988 start is the program's, not the company's.",
+        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2021_2022/pdf/agency/bcfma.pdf",
+        "shortName": "BCFMA"
+      }
+    },
+    {
+      "origin": "bodies.json#bc-infrastructure-benefits",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-infrastructure-benefits",
+        "name": "BC Infrastructure Benefits Inc.",
+        "kind": "crown-corporation",
+        "established": "2018-07-16",
+        "establishedMeaning": "incorporated, as its audited statements record it",
+        "establishedSource": "https://bcbudget.gov.bc.ca/Annual_Reports/2022_2023/pdf/agency/bcib.pdf",
+        "establishedLocator": "PDF page 37, financial-statements note 1 Nature of operations. (package record CROWN-019)",
+        "ended": null,
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "The Crown corporation that employs the workforce on public infrastructure projects under Community Benefits Agreements. Its incorporation is distinct from each agreement's execution and operation.",
+        "source": "https://bcbudget.gov.bc.ca/Annual_Reports/2022_2023/pdf/agency/bcib.pdf",
+        "shortName": "BCIB"
+      }
+    },
+    {
+      "origin": "bodies.json#southern-interior-development-initiative-trust",
+      "disposition": "accepted",
+      "input": {
+        "id": "southern-interior-development-initiative-trust",
+        "name": "Southern Interior Development Initiative Trust",
+        "kind": "independent",
+        "established": "2006-02-27",
+        "establishedMeaning": "its establishing statute came into force on deposit of the commencement regulation (approved 25 February 2006)",
+        "establishedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v49n04_35-2006",
+        "establishedLocator": "Opening deposit/approval paragraph and clause (a); the official Table of Legislative Changes also gives 27 February for ss 1–26. (package record CROWN-022)",
+        "ended": null,
+        "becameId": null,
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "A regional economic development trust for the southern interior, established as a corporation by statute in 2006. The statute says it is not an agent of the government (s. 5(3)), so it is drawn outside government; whether it was ever in the government reporting entity is not traced.",
+        "source": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v49n04_35-2006",
+        "shortName": "SIDIT",
+        "otherSources": [
+          "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/05039_01"
+        ]
+      }
+    },
+    {
       "origin": "bodies.json#bc-harbours-board",
       "disposition": "accepted",
       "input": {
@@ -29463,6 +29678,12 @@
             "scope": "one of the twenty boards M597/1995 designates",
             "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0597_1995",
             "locator": "M597/1995, made 6 December 1995 (B.C. Reg. 521/95), schedule of boards"
+          },
+          {
+            "date": "1996-10-16",
+            "scope": "a member's appointment rescinded (M376/1996)",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0376_1996",
+            "locator": "PDF page 1, operative paragraph and handwritten made-date (research package 29 Nov 2026, H-A1-04)"
           }
         ],
         "becameId": null,
@@ -29514,6 +29735,12 @@
             "scope": "one of the twenty boards M597/1995 designates",
             "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0597_1995",
             "locator": "M597/1995, made 6 December 1995 (B.C. Reg. 521/95), schedule of boards"
+          },
+          {
+            "date": "1996-04-01",
+            "scope": "a member's appointment rescinded (M143/1996)",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0143_1996",
+            "locator": "PDF page 1, operative paragraph and handwritten made-date (research package 29 Nov 2026, H-A1-02)"
           }
         ],
         "becameId": null,
@@ -29565,6 +29792,12 @@
             "scope": "one of the twenty boards M597/1995 designates",
             "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0597_1995",
             "locator": "M597/1995, made 6 December 1995 (B.C. Reg. 521/95), schedule of boards"
+          },
+          {
+            "date": "1995-12-18",
+            "scope": "four members' appointments rescinded (M646/1995; the handwritten day is 18, OCR reads 19)",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0646_1995",
+            "locator": "PDF page 1, operative paragraph and handwritten made-date (research package 29 Nov 2026, H-A1-05)"
           }
         ],
         "becameId": null,
@@ -29616,6 +29849,18 @@
             "scope": "one of the twenty boards M597/1995 designates",
             "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0597_1995",
             "locator": "M597/1995, made 6 December 1995 (B.C. Reg. 521/95), schedule of boards"
+          },
+          {
+            "date": "1996-04-01",
+            "scope": "a member's appointment rescinded (M151/1996)",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0151_1996",
+            "locator": "PDF page 1, operative paragraph and handwritten made-date (research package 29 Nov 2026, H-A1-03)"
+          },
+          {
+            "date": "1996-08-15",
+            "scope": "a delegation of the \"Upper Island regional health board\", with its chair, introduced in the Legislature",
+            "source": "https://api.lims.leg.bc.ca/hdms/file/Debates/36th1st/19960815pm-Hansard-v2n24.htm",
+            "locator": "Printed pages 2077–2078; E. Gillespie and G. Robertson introductions (research package 29 Nov 2026, H-A1-06)"
           }
         ],
         "becameId": null,
@@ -29682,6 +29927,12 @@
             "scope": "one of the twenty boards M597/1995 designates",
             "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0597_1995",
             "locator": "M597/1995, made 6 December 1995 (B.C. Reg. 521/95), schedule of boards"
+          },
+          {
+            "date": "1996-01-23",
+            "scope": "a member appointed (M55/1996); a membership order, not a continuation",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0055_1996",
+            "locator": "PDF page 1, operative paragraph and handwritten made-date (research package 29 Nov 2026, H-A1-01)"
           }
         ],
         "becameId": null,
@@ -39963,6 +40214,33 @@
       }
     },
     {
+      "origin": "holders.json#liquor-control-board",
+      "disposition": "accepted",
+      "input": {
+        "id": "liquor-control-board",
+        "title": "Liquor Control Board (sole commissioner)",
+        "established": "1932",
+        "holders": [
+          {
+            "name": "W.F. Kennedy",
+            "from": "1932",
+            "to": "1951",
+            "acting": false,
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "note": "LLBC Background Paper 2007:01 (2008), p. 11, entries 1932 and 1951; crediting the Sun, 26 Feb. 1932, and the Province, 11 Aug. 1951 (Kennedy’s death)"
+          },
+          {
+            "name": "Donald McGugan",
+            "from": "1951",
+            "to": "1969",
+            "acting": false,
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "note": "LLBC Background Paper 2007:01 (2008), p. 11, entry 1951; crediting the Sun, 17 Aug. 1951 (appointment) and 1 April 1969 (end of term)"
+          }
+        ]
+      }
+    },
+    {
       "origin": "sub-divisions.json#bc-farm-industry-review-board",
       "disposition": "accepted",
       "input": {
@@ -44553,7 +44831,16 @@
         "note": "GPEB was already present in the uploaded records, so it is end-dated there rather than duplicated in gone. Its original establishment and ministry transfers remain unresolved. The end is the effective replacement boundary, not the previous calendar day.",
         "research_events": [],
         "date_claims": [],
-        "first_observed": null,
+        "first_observed": {
+          "date": "2001-11-20",
+          "precision": "day",
+          "meaning": "Named in the minister's letter to BCLC of 20 November 2001; a sighting, not its start",
+          "evidence": "letter",
+          "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/gambling/gambling-in-bc/news/2001-11-20-letter-bclc-bingo-transfer.pdf",
+          "source_id": "pkg20261129-ROOT-020",
+          "locator": "Letter dated November 20, 2001, branch responsibilities",
+          "checked": "2026-11-29"
+        },
         "review": {
           "checked": "2026-09-26",
           "scope": "selected historical claims only",
@@ -49671,7 +49958,16 @@
         "official_url": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat",
         "source_today": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat",
         "description": "Central agency in the Ministry of Finance that provides governance support and oversight for public sector organizations.",
-        "established": null,
+        "established": {
+          "date": "1992",
+          "precision": "year",
+          "meaning": "Established as the Crown Corporations Secretariat, to advise the ministers responsible for each Crown corporation and the Cabinet Committee on Crown Corporations",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 15, entry 1992; crediting Ministry of Finance and Corporate Relations, Crown Corporations Secretariat: Annual Report, April 1, 1992 to March 31, 1993, p. 1",
+          "checked": "2026-11-29"
+        },
         "ended": null,
         "first_observed": {
           "date": "2002",
@@ -49685,6 +49981,28 @@
         },
         "names": [
           {
+            "name": "Crown Corporations Secretariat",
+            "from": "1992",
+            "to": "2001-12",
+            "from_precision": "year",
+            "to_precision": "month",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "source_id": "llbc-crown-timelines-2008",
+            "coverage": "documented_period",
+            "locator": "LLBC Background Paper 2007:01 (2008), pp. 15-16, entries 1992 and 2002: established under this name in 1992; “the renamed Crown Agencies Secretariat” by its 2002 service plan, and the new name in use by its December 2001 Guidelines. The rename’s day is not given: December 2001 is the latest it can have been.",
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "Crown Agencies Secretariat",
+            "observed_on": "2001-12",
+            "coverage": "observation_only",
+            "evidence": "secondary",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "source_id": "llbc-crown-timelines-2008",
+            "locator": "LLBC Background Paper 2007:01 (2008), sources p. 29: Crown Agencies Secretariat, Guidelines for Government Organizations Service Plans (December 2001)",
+            "checked": "2026-11-29"
+          },
+          {
             "name": "Crown Agencies Secretariat",
             "observed_on": "2025",
             "observed_precision": "year",
@@ -49697,6 +50015,17 @@
           }
         ],
         "parents": [
+          {
+            "ministry_as_printed": "Ministry of Finance and Corporate Relations",
+            "relation": "part_of",
+            "observed_on": "1993",
+            "coverage": "observation_only",
+            "evidence": "secondary",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "source_id": "llbc-crown-timelines-2008",
+            "locator": "LLBC Background Paper 2007:01 (2008), sources p. 28: its first annual report (1 April 1992 to 31 March 1993) was issued under the Ministry of Finance and Corporate Relations",
+            "checked": "2026-11-29"
+          },
           {
             "ministry_as_printed": "Ministry of Finance",
             "relation": "part_of",
@@ -49723,7 +50052,7 @@
         "date_claims": [],
         "legal_basis": null,
         "evidence_status": "documented_partial",
-        "note": "Current identity fields are copied from the queue. Finance budget placement is preserved in the companion matrix; no structural parent is automatically asserted. Missing names at other checkpoints are scoped search outcomes, not lifecycle boundaries. Full founding, identity, naming and parent histories remain open. Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed.",
+        "note": "Current identity fields are copied from the queue. Finance budget placement is preserved in the companion matrix; no structural parent is automatically asserted. Missing names at other checkpoints are scoped search outcomes, not lifecycle boundaries. Full founding, identity, naming and parent histories remain open. Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. LLBC 2008 paper (29 Nov 2026): established 1992 as the Crown Corporations Secretariat; renamed by December 2001. Sources are the Secretariat’s own publications as the paper credits them.",
         "review": {
           "checked": "2026-10-21",
           "sources_checked": [
@@ -51933,7 +52262,16 @@
         "official_url": "https://powerex.com",
         "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/agency/bchydro.pdf",
         "description": "Wholly owned energy marketing subsidiary of BC Hydro that trades wholesale power, natural gas and environmental products across North America.",
-        "established": null,
+        "established": {
+          "date": "1988-12-13",
+          "precision": "day",
+          "meaning": "Incorporated under the Company Act; operations began on 1 April 1989",
+          "evidence": "official_report",
+          "source": "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf",
+          "source_id": "pkg20261129-ROOT-024",
+          "locator": "Appendix B, printed p68 (PDF page68), Powerex paragraph 2",
+          "checked": "2026-11-29"
+        },
         "ended": null,
         "first_observed": null,
         "names": [],
@@ -51948,6 +52286,17 @@
             "source_id": "r2-hydro-subsidiaries",
             "locator": "Powerex, first paragraph",
             "checked": "2026-09-30"
+          },
+          {
+            "ministry_as_printed": "BC Hydro",
+            "relation": "subsidiary_of",
+            "observed_on": "1995",
+            "coverage": "observation_only",
+            "evidence": "secondary",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "source_id": "llbc-crown-timelines-2008",
+            "locator": "LLBC Background Paper 2007:01 (2008), p. 6, entry 1995: Hydro restructures around three business units “and two subsidiaries, Powerex and B.C. Hydro International Ltd.”; crediting BC Hydro, 1995 Annual Report, p. 1",
+            "checked": "2026-11-29"
           }
         ],
         "relations": [],
@@ -55589,6 +55938,76 @@
             "locator": "History field: 'in May of that year, it changed back to its earlier name, Parks and Outdoor Recreation Division'",
             "checked": "2026-09-25",
             "note": "How long the name stood is not in the record; a Parks Division of 1991 (BC Archives, Parks and Protected Areas Branch) is not said to be this division."
+          },
+          {
+            "name": "Division of Parks and Recreation",
+            "observed_on": "1948",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1945-48/annual_1948.pdf",
+            "source_id": "pkg20261129-branches-1948-parks-division-creation",
+            "locator": "Printed p. 7; PDF page 5 of 74, right-hand page, paragraph beginning During the year the Parks Section; \"During the year the Parks Section ... became a separate Division of Parks and Recreation\": the Forest Service's 1948 report, against the archives' 1949 for the Parks and Recreation Division name",
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "Parks Division",
+            "observed_on": "1948-11-22",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2639_1948",
+            "source_id": "pkg20261129-branches-1948-parks-parent-observation",
+            "locator": "Page 1, approval heading and appointment of Ole Nikolai Johansen, Park Assistant, Parks Division, Victoria",
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "Parks and Recreation Division",
+            "observed_on": "1956-02-03",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0266_1956",
+            "source_id": "pkg20261129-branches-1956-parks-parent-observation",
+            "locator": "Page 1, final operative paragraph directing a certified copy to E. G. Oldham",
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "Provincial Parks Branch",
+            "observed_on": "1976",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRTI_AR1975_76.pdf",
+            "source_id": "pkg20261129-branches-1976-parks-parent-observation",
+            "locator": "Outer cover (PDF page 1), title page (PDF page 2), transmittal printed H3 (PDF page 4)",
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "Provincial Parks Branch",
+            "observed_on": "1977",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1976_77.pdf",
+            "source_id": "pkg20261129-branches-1977-parks-parent-observation",
+            "locator": "Contents and Provincial Parks Branch section beginning printed p. 16 (PDF page 17)",
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "Parks Branch",
+            "observed_on": "1978-03-31",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1977_78.pdf",
+            "source_id": "pkg20261129-branches-1978-parks-nested-parent",
+            "locator": "Foreword printed p. 5 (PDF page 6); Department of Recreation printed p. 31 (PDF page 32); contents and parks organization chart",
+            "checked": "2026-11-29"
+          },
+          {
+            "name": "Parks and Outdoor Recreation Division",
+            "observed_on": "1987",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+            "source_id": "pkg20261129-branches-1987-bc-parks-alias",
+            "locator": "Printed p. 11 (PDF page 12), opening sentence under Parks and Outdoor Recreation Division; printed with \"BC Parks\" as its parenthetical name",
+            "checked": "2026-11-29"
           }
         ],
         "parents": [
@@ -55647,6 +56066,72 @@
             "locator": "History field: 'On December 5, 1978, the Parks Branch was amalgamated with the Land Management Branch and the housing function of the Ministry of Municipal Affairs and Housing to form the Ministry of Lands, Parks and Housing'",
             "checked": "2026-09-25",
             "relation": "part_of"
+          },
+          {
+            "ministry_as_printed": "Department of Lands and Forests",
+            "relation": "part_of",
+            "observed_on": "1948-11-22",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2639_1948",
+            "source_id": "pkg20261129-branches-1948-parks-parent-observation",
+            "locator": "Page 1, approval heading and appointment of Ole Nikolai Johansen, Park Assistant, Parks Division, Victoria; through the Forest Service",
+            "checked": "2026-11-29"
+          },
+          {
+            "ministry_as_printed": "Department of Lands and Forests",
+            "relation": "part_of",
+            "observed_on": "1956-02-03",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0266_1956",
+            "source_id": "pkg20261129-branches-1956-parks-parent-observation",
+            "locator": "Page 1, final operative paragraph directing a certified copy to E. G. Oldham; through the Forest Service",
+            "checked": "2026-11-29"
+          },
+          {
+            "ministry_as_printed": "Department of Recreation and Conservation",
+            "relation": "part_of",
+            "observed_on": "1976",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRTI_AR1975_76.pdf",
+            "source_id": "pkg20261129-branches-1976-parks-parent-observation",
+            "locator": "Outer cover (PDF page 1), title page (PDF page 2), transmittal printed H3 (PDF page 4); title page; the outer cover prints Ministry of Recreation and Travel Industry",
+            "checked": "2026-11-29"
+          },
+          {
+            "ministry_as_printed": "Ministry of Recreation and Conservation",
+            "relation": "part_of",
+            "observed_on": "1977",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1976_77.pdf",
+            "source_id": "pkg20261129-branches-1977-parks-parent-observation",
+            "locator": "Contents and Provincial Parks Branch section beginning printed p. 16 (PDF page 17)",
+            "checked": "2026-11-29"
+          },
+          {
+            "ministry_as_printed": "Ministry of Recreation and Conservation",
+            "relation": "part_of",
+            "observed_on": "1978-03-31",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoRC_AR1977_78.pdf",
+            "source_id": "pkg20261129-branches-1978-parks-nested-parent",
+            "locator": "Foreword printed p. 5 (PDF page 6); Department of Recreation printed p. 31 (PDF page 32); contents and parks organization chart; through its internal Department of Recreation",
+            "checked": "2026-11-29"
+          },
+          {
+            "ministry_as_printed": "Ministry of Environment and Parks",
+            "relation": "part_of",
+            "observed_on": "1987-04",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+            "source_id": "pkg20261129-branches-1987-parks-chart-parent",
+            "locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987",
+            "checked": "2026-11-29"
           }
         ],
         "relations": [],
@@ -55715,7 +56200,7 @@
         "date_claims": [],
         "legal_basis": null,
         "evidence_status": "documented_partial",
-        "note": "Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. The 1957 report supplies the effective day of the Parks Branch transfer; the end of the Department period (1975 reorganisation onward) is left open here. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed.",
+        "note": "Budget sightings from the six-checkpoint historical research (2002, 2005, 2010, 2015, 2020, 2025). A sighting is presence in that year's Estimates, not a founding date or proof of the years between; the ministry it was printed under is budget presentation, not a parent. The 1957 report supplies the effective day of the Parks Branch transfer; the end of the Department period (1975 reorganisation onward) is left open here. Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. Research package 29 Nov 2026: the Forest Service's own 1948 report has the separate division formed during 1948 (the archives say 1949 for the name); the 1957 establishment order is OIC 736/1957, effective 1 April 1957; \"BC Parks\" is printed as the division's parenthetical name in the 1986/87 report; ministry function transfers of 1986, 1988 and 1991 are events.",
         "review": {
           "checked": "2026-10-22",
           "sources_checked": [
@@ -55833,6 +56318,17 @@
             "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2005_2006/env/env.pdf",
             "source_id": "R3F-DOC-238",
             "locator": "PDF p. 14 (one-based)"
+          },
+          {
+            "ministry_as_printed": "Ministry of Environment and Parks",
+            "relation": "part_of",
+            "observed_on": "1987-04",
+            "coverage": "observation_only",
+            "evidence": "primary",
+            "source": "https://www.for.gov.bc.ca/hfd/Library/Annual/MoEP_AR1986_87.pdf",
+            "source_id": "pkg20261129-branches-1987-chart-cos",
+            "locator": "Printed p. 7 (PDF page 8), organization chart dated April 1987; under the Assistant Deputy Minister for Environment",
+            "checked": "2026-11-29"
           }
         ],
         "relations": [],
@@ -58033,7 +58529,16 @@
         "official_url": "https://www.phsa.ca/our-services/programs-services/perinatal-services-bc",
         "source_today": "https://www.phsa.ca/our-services/programs-services/perinatal-services-bc",
         "description": "Provides leadership, support and coordination for the strategic planning of perinatal services and is the province's central source of perinatal information.",
-        "established": null,
+        "established": {
+          "date": "2010",
+          "precision": "year",
+          "meaning": "Created to replace the British Columbia Reproductive Care Program (1988) and the BC Perinatal Health Program (2007), as the program's 2011 history gives it",
+          "evidence": "official_retrospective",
+          "source": "https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Reports/SurveillanceSpecialReportsMaternalandOBSProjections2011.pdf",
+          "source_id": "pkg20261129-H-B9-05",
+          "locator": "Printed p.3 (PDF page 3), About Perinatal Services British Columbia",
+          "checked": "2026-11-29"
+        },
         "ended": null,
         "first_observed": {
           "date": "2010",
@@ -58262,7 +58767,16 @@
         "official_url": "https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing",
         "source_today": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf",
         "description": "Regulates and licenses the provincial liquor and cannabis sectors under the Liquor Control and Licensing Act and the Cannabis Control and Licensing Act.",
-        "established": null,
+        "established": {
+          "date": "1976-12-31",
+          "precision": "day",
+          "meaning": "Established by section 2(1) of the Liquor Control and Licensing Act (S.B.C. 1975, c. 38) when the Act came into force",
+          "evidence": "order_in_council",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3490_1976",
+          "source_id": "oic-3490-1976",
+          "locator": "OIC 3490/1976 (approved 2 December 1976): proclamation bringing the Act into force on 31 December 1976, except ss. 31, 35, 38(1), 61 and 63(2)(b)-(c); Act s. 2(1): “There is hereby established in the department of the minister a Liquor Control and Licensing Branch.” (https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1305767717, PDF p. 3)",
+          "checked": "2026-11-29"
+        },
         "ended": null,
         "first_observed": {
           "date": "1977-09-01",
@@ -58275,6 +58789,18 @@
           "checked": "2026-10-21"
         },
         "names": [
+          {
+            "name": "Liquor Control and Licensing Branch",
+            "from": "1976-12-31",
+            "to": "2018-07-05",
+            "from_precision": "day",
+            "to_precision": "day",
+            "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3490_1976",
+            "source_id": "oic-3490-1976",
+            "coverage": "documented_period",
+            "locator": "Named by the Act, s. 2(1), in force 31 December 1976 (OIC 3490/1976); renamed the Liquor and Cannabis Regulation Branch by 5 July 2018 (news release 2018AG0053-001343), the latest day the rename can have been",
+            "checked": "2026-11-29"
+          },
           {
             "name": "Liquor Control and Licensing Branch",
             "observed_on": "1977-09-01",
@@ -58317,7 +58843,7 @@
         "date_claims": [],
         "legal_basis": null,
         "evidence_status": "documented_partial",
-        "note": "Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. Integration review §3 (claims R3F-C-0204, R3F-C-0265): the identity bridge from the LCLB is explicit; the exact renaming day is open.",
+        "note": "Additive research; held dates are not removed. Automated searches are logged separately from source passages actually reviewed. Integration review §3 (claims R3F-C-0204, R3F-C-0265): the identity bridge from the LCLB is explicit; the exact renaming day is open. Established 31 December 1976 by s. 2(1) of the 1975 Act on its coming into force (OIC 3490/1976), read in the order and the Act on 29 Nov 2026. The LLBC 2008 paper dates the split into two branches to 1975, the Acts’ assent.",
         "review": {
           "checked": "2026-10-21",
           "sources_checked": [
@@ -67940,6 +68466,312 @@
       }
     },
     {
+      "origin": "sub-agencies-researched.json#gaming-policy-secretariat",
+      "disposition": "accepted",
+      "input": {
+        "id": "gaming-policy-secretariat",
+        "name": "Gaming Policy Secretariat",
+        "kind": "office",
+        "parent_today": null,
+        "parent_today_name": null,
+        "official_url": null,
+        "source_today": null,
+        "description": "One of the five agencies responsible for gaming that the government announced in 2001 would be consolidated into BCLC and the Gaming Policy and Enforcement Branch.",
+        "held": {
+          "established": null,
+          "events_on_file": []
+        },
+        "established": null,
+        "ended": null,
+        "end_status": "occurred_date_unknown",
+        "first_observed": {
+          "date": "2001",
+          "precision": "year",
+          "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+          "checked": "2026-11-29"
+        },
+        "last_observed": {
+          "date": "2001",
+          "precision": "year",
+          "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+          "checked": "2026-11-29"
+        },
+        "names": [],
+        "parents": [],
+        "relations": [],
+        "research_events": [],
+        "date_claims": [],
+        "legal_basis": null,
+        "evidence_status": "documented_partial",
+        "note": "Its start, parent and the day it was folded into GPEB are not given.",
+        "review": {
+          "checked": "2026-11-29",
+          "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+          "by": "Claude (integration of the paper)",
+          "full_history_complete": false
+        }
+      }
+    },
+    {
+      "origin": "sub-agencies-researched.json#bc-gaming-commission",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-gaming-commission",
+        "name": "BC Gaming Commission",
+        "kind": "tribunal",
+        "parent_today": null,
+        "parent_today_name": null,
+        "official_url": null,
+        "source_today": null,
+        "description": "One of the five agencies responsible for gaming that the government announced in 2001 would be consolidated into BCLC and the Gaming Policy and Enforcement Branch.",
+        "held": {
+          "established": null,
+          "events_on_file": []
+        },
+        "established": null,
+        "ended": null,
+        "end_status": "occurred_date_unknown",
+        "first_observed": {
+          "date": "2001",
+          "precision": "year",
+          "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+          "checked": "2026-11-29"
+        },
+        "last_observed": {
+          "date": "2001",
+          "precision": "year",
+          "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+          "checked": "2026-11-29"
+        },
+        "names": [],
+        "parents": [],
+        "relations": [],
+        "research_events": [],
+        "date_claims": [],
+        "legal_basis": null,
+        "evidence_status": "documented_partial",
+        "note": "Its start, parent and the day it was folded into GPEB are not given.",
+        "review": {
+          "checked": "2026-11-29",
+          "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+          "by": "Claude (integration of the paper)",
+          "full_history_complete": false
+        }
+      }
+    },
+    {
+      "origin": "sub-agencies-researched.json#gaming-audit-and-investigation-office",
+      "disposition": "accepted",
+      "input": {
+        "id": "gaming-audit-and-investigation-office",
+        "name": "Gaming Audit and Investigation Office",
+        "kind": "office",
+        "parent_today": null,
+        "parent_today_name": null,
+        "official_url": null,
+        "source_today": null,
+        "description": "One of the five agencies responsible for gaming that the government announced in 2001 would be consolidated into BCLC and the Gaming Policy and Enforcement Branch.",
+        "held": {
+          "established": null,
+          "events_on_file": []
+        },
+        "established": null,
+        "ended": null,
+        "end_status": "occurred_date_unknown",
+        "first_observed": {
+          "date": "2001",
+          "precision": "year",
+          "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+          "checked": "2026-11-29"
+        },
+        "last_observed": {
+          "date": "2001",
+          "precision": "year",
+          "meaning": "Named among the five gaming agencies to be consolidated; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 13, entry 2001; crediting BCLC, Annual Report 2001/2002, p. 10",
+          "checked": "2026-11-29"
+        },
+        "names": [],
+        "parents": [],
+        "relations": [],
+        "research_events": [],
+        "date_claims": [],
+        "legal_basis": null,
+        "evidence_status": "documented_partial",
+        "note": "Its start, parent and the day it was folded into GPEB are not given.",
+        "review": {
+          "checked": "2026-11-29",
+          "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+          "by": "Claude (integration of the paper)",
+          "full_history_complete": false
+        },
+        "shortName": "GAIO"
+      }
+    },
+    {
+      "origin": "sub-agencies-researched.json#motor-vehicle-branch",
+      "disposition": "accepted",
+      "input": {
+        "id": "motor-vehicle-branch",
+        "name": "Motor Vehicle Branch",
+        "kind": "division",
+        "parent_today": null,
+        "parent_today_name": null,
+        "official_url": null,
+        "source_today": null,
+        "description": "The provincial branch for driver and vehicle licensing, whose amalgamation with ICBC the government announced in 1996.",
+        "held": {
+          "established": null,
+          "events_on_file": []
+        },
+        "established": null,
+        "ended": null,
+        "end_status": "occurred_date_unknown",
+        "first_observed": {
+          "date": "1996",
+          "precision": "year",
+          "meaning": "Named in the announcement of its amalgamation with ICBC; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 9, entry 1996; crediting Glenn Bohn, “ICBC, motor vehicle branch to amalgamate,” Vancouver Sun, 5 March 1996, p. B1",
+          "checked": "2026-11-29"
+        },
+        "last_observed": {
+          "date": "1996",
+          "precision": "year",
+          "meaning": "Named in the announcement of its amalgamation with ICBC; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 9, entry 1996; crediting Glenn Bohn, “ICBC, motor vehicle branch to amalgamate,” Vancouver Sun, 5 March 1996, p. B1",
+          "checked": "2026-11-29"
+        },
+        "names": [],
+        "parents": [],
+        "relations": [],
+        "research_events": [],
+        "date_claims": [],
+        "legal_basis": null,
+        "evidence_status": "documented_partial",
+        "note": "Its start, its ministries and the day its functions passed to ICBC are not given here (WANTED.md E12).",
+        "review": {
+          "checked": "2026-11-29",
+          "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+          "by": "Claude (integration of the paper)",
+          "full_history_complete": false
+        }
+      }
+    },
+    {
+      "origin": "sub-agencies-researched.json#catamaran-ferries-international",
+      "disposition": "accepted",
+      "input": {
+        "id": "catamaran-ferries-international",
+        "name": "Catamaran Ferries International Inc.",
+        "kind": "subsidiary",
+        "parent_today": null,
+        "parent_today_name": null,
+        "official_url": null,
+        "source_today": null,
+        "description": "The company that built the three PacifiCat fast ferries; in March 2000 the Province announced its assets would be disposed of.",
+        "held": {
+          "established": null,
+          "events_on_file": []
+        },
+        "established": {
+          "date": "1996-03",
+          "precision": "month",
+          "meaning": "Incorporated as a wholly owned subsidiary of the British Columbia Ferry Corp., as the government's backgrounder gives it (month only)",
+          "evidence": "news_release",
+          "source": "https://archive.news.gov.bc.ca/releases/archive/pre2001/2000/3285.asp",
+          "source_id": "pkg20261129-ROOT-027",
+          "locator": "Backgrounder, first paragraph under Catamaran Ferries International",
+          "checked": "2026-11-29"
+        },
+        "ended": {
+          "date": "2006-04-01",
+          "precision": "day",
+          "meaning": "Voluntarily dissolved, as the Registrar's notice records under 1 April 2006 (company 0516275); its wind-up was announced on 13 March 2000",
+          "evidence": "registry_notice",
+          "source": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn0330fin0706",
+          "source_id": "pkg20261129-ROOT-029",
+          "locator": "April 1, 2006 date heading, company 0516275",
+          "checked": "2026-11-29",
+          "boundary": "exclusive"
+        },
+        "first_observed": {
+          "date": "2000-03-13",
+          "precision": "day",
+          "meaning": "Named in the Province’s announcement that its assets were to be disposed of; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 7, entry 2000; crediting BC Ferry Corp., news release dated 13 March 2000 (“… PacifiCats up for sale and CFI’s assets to be disposed”)",
+          "checked": "2026-11-29"
+        },
+        "last_observed": {
+          "date": "2000-03-13",
+          "precision": "day",
+          "meaning": "Named in the Province’s announcement that its assets were to be disposed of; a sighting, not its start",
+          "evidence": "secondary",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+          "source_id": "llbc-crown-timelines-2008",
+          "locator": "LLBC Background Paper 2007:01 (2008), p. 7, entry 2000; crediting BC Ferry Corp., news release dated 13 March 2000 (“… PacifiCats up for sale and CFI’s assets to be disposed”)",
+          "checked": "2026-11-29"
+        },
+        "names": [],
+        "parents": [
+          {
+            "ministry_as_printed": "British Columbia Ferry Corporation",
+            "relation": "subsidiary_of",
+            "observed_on": "2000",
+            "coverage": "observation_only",
+            "evidence": "secondary",
+            "source": "https://www.marinelink.com/amp/news/maritime/catamaran-ferries-international",
+            "locator": "MarineLink news item on Catamaran Ferries International: BC Ferries’ wholly owned subsidiary that built the PacifiCats",
+            "checked": "2026-11-29"
+          }
+        ],
+        "relations": [],
+        "research_events": [],
+        "date_claims": [],
+        "legal_basis": null,
+        "evidence_status": "documented_partial",
+        "note": "Described as BC Ferries’ wholly owned subsidiary by a trade report (the parent row below, a lead from the 2026-11-14 subsidiary audit); its incorporation and wind-up days are not given.",
+        "review": {
+          "checked": "2026-11-29",
+          "scope": "LLBC Timelines of Major B.C. Crown Corporations (2008); see research/reviews/llbc-crown-timelines-2026-11-29/",
+          "by": "Claude (integration of the paper)",
+          "full_history_complete": false
+        },
+        "shortName": "CFI"
+      }
+    },
+    {
       "origin": "local-hospital-districts.json#rhd-alberni-clayoquot-1967",
       "disposition": "accepted",
       "input": {
@@ -71222,6 +72054,14 @@
             "locator": "Slide 7, Financial framework (PDF p. 8)",
             "quote": "100 Class B Common Shares • Voting, fully participating • Held by Authority",
             "note": "The proposal's 100 Class B shares became one Class B share in the Act."
+          },
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+            "url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+            "locator": "Audited financial statements, Note 7(b), printed F-11 (PDF page98)",
+            "observedOn": "2004-10-05",
+            "note": "Package record ROOT-012."
           }
         ]
       }
@@ -71234,12 +72074,8 @@
         "type": "holds_non_voting_shares",
         "from": "province",
         "to": "bc-ferry-services-inc",
-        "observed": [
-          "2025-03-31",
-          "2026-03-31"
-        ],
         "terms": "75,477 Class C non-voting, 8% cumulative preferred shares of $1,000 par (about $75.5 million), convertible to Class A voting common shares upon the sale of the outstanding Class B share by its initial shareholder, the Authority. Their special rights restrict BC Ferries' ability to issue shares and declare dividends. Dividends paid were $6.04 million in each of the two years. The Province has no voting interest in BC Ferries or the Authority.",
-        "note": "When the shares were issued is not yet traced: the 2003 proposal planned 75,000; the statements show 75,477 at both year ends. Drawn only in the years a source shows them.",
+        "note": "Issued 2 April 2003 (prospectus of 5 October 2004, audited Note 7(b)); the 2003 proposal planned 75,000. Drawn from the issue to the latest statements that show them; the share register and executed memorandum are not recovered.",
         "evidence": [
           {
             "kind": "financial_statement",
@@ -71256,8 +72092,19 @@
             "locator": "Slide 7, Financial framework (PDF p. 8)",
             "quote": "75,000 Preferred Shares, Non-voting, Fixed Dividend, Convertible to Class A shares … If any Share is sold",
             "note": "The proposal's mechanism, by which the Province would take voting control if the Authority sold any share, is the one the statements describe."
+          },
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+            "url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+            "locator": "Audited financial statements, Note 7(b), printed F-11 (PDF page98)",
+            "observedOn": "2004-10-05",
+            "note": "Package record ROOT-011."
           }
-        ]
+        ],
+        "start": "2003-04-02",
+        "startMeaning": "the day the 75,477 Class C preferred shares were issued, as the 2004 prospectus's audited statements give it",
+        "lastSeen": "2026-03-31"
       }
     },
     {
@@ -71313,11 +72160,8 @@
         "type": "leases_property_to",
         "from": "bc-transportation-financing-authority",
         "to": "bc-ferry-services-inc",
-        "observed": [
-          "2003-04-01"
-        ],
-        "terms": "Ferry terminal leases: terminal properties designated under the Act vest in the BC Transportation Financing Authority, which may lease them to a ferry operator. The contract of 1 April 2003 defines a Ferry Terminal Lease as one between the BC Transportation Financing Authority and BC Ferries.",
-        "note": "The lease's own date and term are not yet traced. BC Ferries' 2025/26 statements show right-of-use terminal lease assets and security over ferry terminal leases, without naming the lessor, so they are not counted as a sighting of this link.",
+        "terms": "Leases of the ferry terminals for an initial 60 years, with a conditional 20-year renewal. A contractual term is not a sighting: drawn to the 2004 prospectus that describes them.",
+        "note": "BC Ferries' 2025/26 statements show right-of-use terminal lease assets without naming the lessor, so they are not counted as a sighting.",
         "evidence": [
           {
             "kind": "agreement",
@@ -71340,8 +72184,19 @@
             "locator": "Slide 8 (PDF p. 9)",
             "quote": "Province of British Columbia retains ownership of ferry terminals",
             "note": "The Act routes that ownership through the BC Transportation Financing Authority."
+          },
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Ferry Services Inc., Prospectus, October 5, 2004",
+            "url": "https://www.bcferries.com/web_image/h35/hfd/8798828036126.pdf",
+            "locator": "Printed p34 (PDF page34), Terminal Lease Agreements and Term of Lease; audited Note 3 at F-9",
+            "observedOn": "2004-10-05",
+            "note": "Package record ROOT-014."
           }
-        ]
+        ],
+        "start": "2003-04-01",
+        "startMeaning": "the terminal leases are dated and effective 1 April 2003; their Master Agreement took effect on 31 March 2003, amended 1 April",
+        "lastSeen": "2004-10-05"
       }
     },
     {
@@ -71528,9 +72383,9 @@
         "type": "operates_assets_of",
         "from": "bc-transmission-corporation",
         "to": "bc-hydro",
-        "start": "2003-08",
+        "start": "2003-08-01",
         "startMeaning": "the month BCTC began operations, as its 2005 service plan gives it (no day)",
-        "end": "2010",
+        "end": "2010-07-05",
         "endMeaning": "BCTC's reintegration with BC Hydro, at the year precision the atlas holds BCTC's end",
         "terms": "BCTC operated, planned, maintained and expanded BC Hydro's transmission system under the Transmission Corporation Act and Key Agreements with BC Hydro designated by Order in Council in November 2003. BC Hydro continued to own and finance the transmission assets; BCTC owned the control centre assets. It ran until BCTC was reintegrated with BC Hydro in 2010.",
         "evidence": [
@@ -71549,6 +72404,22 @@
             "locator": "Who is BCTC? (PDF p. 2)",
             "quote": "the British Columbia Transmission Corporation is a British Columbia Crown corporation that independently manages, maintains and operates BC Hydro’s high voltage transmission assets. … BC Hydro continues to own the core transmission assets.",
             "observedOn": "2004"
+          },
+          {
+            "kind": "service_plan",
+            "title": "BC Hydro Service Plan 2004/05–2006/07",
+            "url": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
+            "locator": "Printed p9, Organizational Overview, BCTC paragraph",
+            "quote": "The British Columbia Transmission Corporation (BCTC) officially began operation on August 1, 2003",
+            "observedOn": "2004",
+            "note": "Package record ROOT-004."
+          },
+          {
+            "kind": "statute",
+            "title": "Clean Energy Act, SBC 2010 c22",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
+            "locator": "Part 7, ss22–23 and 28; commencement table s77 for ss21–33",
+            "note": "Package record ROOT-007."
           }
         ]
       }
@@ -71630,7 +72501,8 @@
         "to": "bc-transmission-corporation",
         "observed": [
           "2004",
-          "2005-01-27"
+          "2005-01-27",
+          "2009-09"
         ],
         "terms": "Point-to-point wholesale transmission service under the open-access Wholesale Transmission Service tariff, on the same terms as every other user. Powerex provides no transmission service in BC; it buys from independent power producers and self-generators using BCTC's transmission.",
         "evidence": [
@@ -71649,6 +72521,14 @@
             "locator": "Organizational overview (PDF p. 6)",
             "quote": "Point-to-point wholesale transmission services are provided to BC Hydro, Powerex and a number of marketers for enabling electricity trade in Western North America.",
             "observedOn": "2005-01-27"
+          },
+          {
+            "kind": "service_plan",
+            "title": "BCTC Service Plan, September 2009 Update",
+            "url": "https://www.bcbudget.gov.bc.ca/2009_Sept_Update/sp/pdf/agency/bctc.pdf",
+            "locator": "Printed p12 (PDF page15), Key Services, point-to-point wholesale transmission",
+            "observedOn": "2009-09",
+            "note": "Package record ROOT-010."
           }
         ]
       }
@@ -71674,6 +72554,275 @@
             "locator": "Powerex and BCTC (PDF p. 2)",
             "quote": "Since 1997, pursuant to BC Hydro’s Wholesale Transmission Service (“WTS”) tariff and Powerex’s Power Marketing Authorisation (“PMA”) issued by the Federal Energy Regulatory Commission (“FERC”), Powerex and BC Hydro have abided by FERC Order 888 compliant standards of conduct, as approved by the BCUC. … Powerex, in accessing BC Hydro transmission, has had to abide by the rules of the “open access” Wholesale Transmission Service (“WTS”) tariff.",
             "observedOn": "2004"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-llbc-crown-timelines-2026-11-29.json#bcuc-regulates-bc-hydro",
+      "disposition": "accepted",
+      "input": {
+        "id": "bcuc-regulates-bc-hydro",
+        "type": "regulates",
+        "from": "bc-utilities-commission",
+        "to": "bc-hydro",
+        "start": "1980-09-11",
+        "startMeaning": "the day the Utilities Commission Act came into force, bringing BC Hydro under general utility regulation (atlas:power-steamship-bcuc-regulates-hydro-1980)",
+        "terms": "The Commission regulates BC Hydro’s rates and major projects as a public utility, subject to government directions and exemptions; before 1980 Cabinet approved Hydro’s rates. Its first major review of a Hydro project was the Site C hearings of 1981-83.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "Province of British Columbia, Integrated Electricity Planning Review: Regulatory approach for BC Hydro",
+            "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/electricity-alternative-energy/electricity/iepr/iepr_regulatory_approach_for_bc_hydro.pdf",
+            "locator": "Regulatory approach for BC Hydro",
+            "note": "From a research summary supplied on 2026-11-12, citing this source."
+          },
+          {
+            "kind": "report",
+            "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "p. 5 (PDF p. 6), entries 1981 and 1983",
+            "quote": "The BC Utilities Commission (BCUC) begins holding public hearings on Hydro’s proposed Site C project for the Peace River.",
+            "observedOn": "2008-05"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-llbc-crown-timelines-2026-11-29.json#bcuc-regulates-icbc-basic-insurance",
+      "disposition": "accepted",
+      "input": {
+        "id": "bcuc-regulates-icbc-basic-insurance",
+        "type": "regulates",
+        "from": "bc-utilities-commission",
+        "to": "icbc",
+        "start": "2003-08-12",
+        "startMeaning": "the day the Insurance Corporation Amendment Act, 2003 was brought into force (in part) by OIC 0805/2003",
+        "terms": "The Commission sets ICBC’s rates for basic (universal compulsory) automobile insurance, applying the Utilities Commission Act as modified by the Insurance Corporation Act; ICBC is not a public utility, and the Commission does not set rates for optional insurance. Its first decision set the rates for 2004.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "BC Utilities Commission, Decision on ICBC’s 2004 Revenue Requirements Application (12 November 2003)",
+            "url": "https://www.ordersdecisions.bcuc.com/bcuc/decisions/en/111674/1/document.do",
+            "locator": "Section 1.3, printed p. 3 (PDF p. 6)",
+            "quote": "The Insurance Corporation Amendment Act, 2003, S.B.C 2003, c. 35 (“Act”) passed Third Reading on May 29, 2003 and was brought into force by Order in Council No. 0805 on August 12, 2003.",
+            "observedOn": "2003-11-12"
+          },
+          {
+            "kind": "report",
+            "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "p. 10 (PDF p. 11), entry 2003",
+            "quote": "The Insurance Corporation Amendment Act stipulates that auto insurance premiums be set by the BC Utilities Commission.",
+            "observedOn": "2008-05"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-llbc-crown-timelines-2026-11-29.json#bcrc-leases-railway-to-cn",
+      "disposition": "accepted",
+      "input": {
+        "id": "bcrc-leases-railway-to-cn",
+        "type": "leases_property_to",
+        "from": "bc-railway-company",
+        "to": {
+          "name": "Canadian National Railway Company (CN)"
+        },
+        "start": "2004-07-14",
+        "startMeaning": "the day the BC Rail/CN transaction closed (atlas:bcrail-cn-lease-2004)",
+        "terms": "CN bought the shares of BC Rail Ltd. and the BC Rail Partnership interests and assumed the Revitalization Agreement: a long-term lease of the railbed and track infrastructure, for an initial 60 years with renewal provisions. The Province, through the British Columbia Railway Company, keeps ownership of the rail bed and line; managing the lease became the company’s prime mandate.",
+        "evidence": [
+          {
+            "kind": "financial_statement",
+            "title": "British Columbia Public Accounts 2004/05",
+            "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2004-05/public-accounts-2004-05.pdf",
+            "locator": "Printed p. 66, note 33, Significant Events: British Columbia Railway Company (BCRC) Operations",
+            "observedOn": "2005-03-31"
+          },
+          {
+            "kind": "report",
+            "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "p. 4 (PDF p. 5), entry 2004; crediting BC Rail’s Annual Service Plan 2007-2009, p. i",
+            "quote": "CN takes over BC Rail under a long-term lease agreement with the provincial government, with the government maintaining ownership of the rail bed and rail line.",
+            "observedOn": "2008-05"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-llbc-crown-timelines-2026-11-29.json#bc-hydro-buys-service-from-accenture",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-hydro-buys-service-from-accenture",
+        "type": "buys_service_from",
+        "from": "bc-hydro",
+        "to": {
+          "name": "Accenture"
+        },
+        "start": "2003-04-01",
+        "startMeaning": "the day Accenture Business Services of British Columbia took over the services (BC Hydro’s 2004/05 service plan); the agreement was announced on 28 February 2003",
+        "lastSeen": "2018",
+        "terms": "A ten-year, $1.45 billion agreement under which Accenture took over BC Hydro’s customer services, information technology, human resources, computer services, financial systems, building and office services and purchasing; about 1,600 employees transferred. The outsourced services and their employees came back to BC Hydro on 1 May 2018 (a BC Hydro-MoveUP letter of understanding), which does not show that every Accenture contract ended that day, so no end is drawn.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "p. 6 (PDF p. 7), entry 2003; crediting BC Hydro’s release of 28 Feb. 2003",
+            "quote": "Accenture signs a 10-year deal to take over Hydro’s customer services, information technology, human resources, computer services, financial systems, building and office services and purchasing functions.",
+            "observedOn": "2008-05"
+          },
+          {
+            "kind": "service_plan",
+            "title": "BC Hydro Service Plan 2004/05-2006/07",
+            "url": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
+            "locator": "Relationship Development, Accenture Business Services of B.C.",
+            "quote": "In early 2003 BC Hydro signed a 10-year, $1.45 billion agreement and on April 1, 2003, Accenture Business Services of British Columbia (ABSBC) assumed responsibility for a number of BC Hydro’s back-office functions",
+            "observedOn": "2004"
+          },
+          {
+            "kind": "agreement",
+            "title": "BC Hydro-MoveUP Letter of Understanding, December 2018",
+            "url": "https://moveuptogether.ca/wp-content/uploads/2019/01/Repatriation-BCH-MU-LOU-Dec-20-18.pdf",
+            "locator": "First page, background paragraph B",
+            "note": "Research package of 29 Nov 2026, record ROOT-023: repatriation of the services and employees on 1 May 2018.",
+            "observedOn": "2018-05-01"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-llbc-crown-timelines-2026-11-29.json#alcan-contracts-with-bc-hydro",
+      "disposition": "accepted",
+      "input": {
+        "id": "alcan-contracts-with-bc-hydro",
+        "type": "contracts_with",
+        "from": {
+          "name": "Alcan"
+        },
+        "to": "bc-hydro",
+        "start": "1995",
+        "startMeaning": "the year the contract’s deliveries began, as the paper gives it; it was signed in 1990",
+        "lastSeen": "1995",
+        "terms": "A 20-year contract, signed in 1990, for the sale of electricity beginning in 1995. Drawn for 1995 only: its parties’ later arrangements and its end are not traced here.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "p. 6 (PDF p. 7), entry 1990; crediting BCUC, Kemano Completion Project Review (1994), p. 16",
+            "quote": "Alcan signs a 20-year contract with BC Hydro for the sale of electricity, beginning in 1995.",
+            "observedOn": "2008-05"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-llbc-crown-timelines-2026-11-29.json#province-member-of-wclf",
+      "disposition": "accepted",
+      "input": {
+        "id": "province-member-of-wclf",
+        "type": "member_of",
+        "from": "province",
+        "to": "western-canada-lottery-foundation",
+        "start": "1974",
+        "startMeaning": "the year British Columbia joined Alberta, Saskatchewan and Manitoba to create the Foundation",
+        "end": "1985-04-01",
+        "endMeaning": "British Columbia’s withdrawal, when BCLC began running the province’s lotteries",
+        "terms": "One of the four provinces whose Foundation held lotteries across the West until British Columbia left to run its own.",
+        "evidence": [
+          {
+            "kind": "report",
+            "title": "Legislative Library of British Columbia, Timelines of Major B.C. Crown Corporations (Background Paper 2007:01, Emily Yearwood-Lee, April 2007, updated May 2008)",
+            "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
+            "locator": "p. 13 (PDF p. 14), entries 1974 and 1984; crediting the Sun, 21 March 1974, and the Times-Colonist, 13 Oct. 1984 (“B.C. severs lottery ties on April 1”)",
+            "quote": "British Columbia joins with Alberta, Saskatchewan and Manitoba to create the Western Canada Lottery Foundation, with a mandate to hold lotteries in the four provinces.",
+            "observedOn": "2008-05"
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-research-package-2026-11-29.json#bc-hydro-contracts-with-bctc-key-agreements",
+      "disposition": "accepted",
+      "input": {
+        "id": "bc-hydro-contracts-with-bctc-key-agreements",
+        "type": "contracts_with",
+        "from": "bc-hydro",
+        "to": "bc-transmission-corporation",
+        "start": "2003-11-12",
+        "startMeaning": "the common \"as of\" date of the five Key Agreements (Schedule A to OIC 1083/2003); designated by that order on 20 November 2003. Each agreement's execution day is not recovered",
+        "end": "2010-07-05",
+        "endMeaning": "the designated agreements ceased under s. 33 of the Clean Energy Act, in force that day",
+        "terms": "Five Key Agreements: a master agreement; asset management and maintenance; asset lease, licence and transfer; transmission operating; and support services. They were designated under s. 3 of the Transmission Corporation Act.",
+        "evidence": [
+          {
+            "kind": "regulation",
+            "title": "OIC 1083/2003",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1083_2003",
+            "locator": "First page and Schedule A; approval stamp visually checked",
+            "note": "Package record ROOT-006."
+          },
+          {
+            "kind": "statute",
+            "title": "Clean Energy Act, SBC 2010 c22",
+            "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
+            "locator": "Section 33 and commencement table s77",
+            "note": "Package record ROOT-008."
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-research-package-2026-11-29.json#fraser-health-holds-arhcc",
+      "disposition": "accepted",
+      "input": {
+        "id": "fraser-health-holds-arhcc",
+        "type": "holds_voting_control",
+        "from": "fraser-health",
+        "to": {
+          "name": "Abbotsford Regional Hospital and Cancer Centre Inc."
+        },
+        "start": "2008-05-06",
+        "startMeaning": "the share transfer from Partnerships BC, as Fraser Health's audited statements give it",
+        "lastSeen": "2009-03-31",
+        "terms": "102 common shares, 85% of the company, acquired from Partnerships British Columbia under a share transfer agreement (not recovered). Drawn to the statements' year end only.",
+        "evidence": [
+          {
+            "kind": "financial_statement",
+            "title": "Fraser Health Authority consolidated financial statements, year ended 31 March 2009",
+            "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2008-09/sup-e/fraser-health-authority-fs-2008-09.pdf",
+            "locator": "Printed p.14 / PDF page15 (one-based), note2 Acquisition of Abbotsford Regional Hospital and Cancer Centre, Inc.; page visually verified.",
+            "observedOn": "2009-03-31",
+            "note": "Package record H-B9-08."
+          }
+        ]
+      }
+    },
+    {
+      "origin": "links-research-package-2026-11-29.json#phsa-holds-arhcc-shares",
+      "disposition": "accepted",
+      "input": {
+        "id": "phsa-holds-arhcc-shares",
+        "type": "holds_minority_shares",
+        "from": "provincial-health-services-authority",
+        "to": {
+          "name": "Abbotsford Regional Hospital and Cancer Centre Inc."
+        },
+        "start": "2008-05-06",
+        "startMeaning": "the share transfer from Partnerships BC, as Fraser Health's audited statements give it",
+        "lastSeen": "2009-03-31",
+        "terms": "18 common shares, 15% of the company, at one dollar a share. Later statements that name BC Cancer as the holder are not read back to 2008.",
+        "evidence": [
+          {
+            "kind": "financial_statement",
+            "title": "Fraser Health Authority consolidated financial statements, year ended 31 March 2009",
+            "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2008-09/sup-e/fraser-health-authority-fs-2008-09.pdf",
+            "locator": "Printed p.14 / PDF page15 (one-based), note2 Acquisition of Abbotsford Regional Hospital and Cancer Centre, Inc.; page visually verified.",
+            "observedOn": "2009-03-31",
+            "note": "Package record H-B9-09."
           }
         ]
       }

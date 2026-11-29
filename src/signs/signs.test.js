@@ -5,7 +5,7 @@ import { bearAwareWindow } from './bearAwareWindow.js'
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { SIGNS, SIGN_SERIES, signIds } from './catalogue.js'
 import { FOREST_SERVICE_SIGNS } from './forest-service/signs.js'
 import { FISH_WILDLIFE_SIGNS } from './fish-wildlife/signs.js'
@@ -83,6 +83,8 @@ test('every link lands somewhere that exists, and no text has an em dash', async
             if (to.page) assert.ok(section.guide?.chapters.flatMap((entry) => entry.pages)[to.page - 1], `no guide page ${to.page}`)
           } else if (to.view === 'government') {
             assert.ok(GOVERNMENT.includes(`"${to.node}"`), `${id}/${partId}: no body ${to.node}`)
+          } else if (to.view === 'publications') {
+            assert.ok(existsSync(new URL(`../publications/books/${to.publication}/book.json`, import.meta.url)), `${id}/${partId}: no publication ${to.publication}`)
           } else assert.ok(['internal', 'generator'].includes(to.view), `${id}/${partId}: unexpected view ${to.view}`)
         }
       }
