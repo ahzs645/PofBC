@@ -1,8 +1,9 @@
 name: Government evidence integrity
+# Manual only: Actions → Government evidence integrity → Run workflow, or `gh workflow run government-evidence.yml`.
+# The Pages deploy's `npm test` still runs the government test files on every push to main; the
+# drift check (`npm run check:government`) runs only here, so run this after a research import.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

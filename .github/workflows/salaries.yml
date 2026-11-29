@@ -1,35 +1,8 @@
 name: Verify salary sources and exports
 
+# Manual only: Actions → Verify salary sources and exports → Run workflow, or `gh workflow run salaries.yml`.
+# About 8 minutes; run it after changing salary sources, parsers or exports. A manual run selects every check.
 on:
-  pull_request:
-    paths:
-      - 'research/salaries/**'
-      - 'public/salaries/**'
-      - 'scripts/**'
-      - 'src/salaries/**'
-      - 'src/government/Salaries.jsx'
-      - 'src/government/salaries.test.js'
-      - 'src/government/salaryIndex.js'
-      - 'src/site/site.css'
-      - 'package*.json'
-      - '.github/workflows/salaries.yml'
-      - '.github/workflows/salary-search.yml'
-      - '.github/ci/**'
-  push:
-    branches: [main]
-    paths:
-      - 'research/salaries/**'
-      - 'public/salaries/**'
-      - 'scripts/**'
-      - 'src/salaries/**'
-      - 'src/government/Salaries.jsx'
-      - 'src/government/salaries.test.js'
-      - 'src/government/salaryIndex.js'
-      - 'src/site/site.css'
-      - 'package*.json'
-      - '.github/workflows/salaries.yml'
-      - '.github/workflows/salary-search.yml'
-      - '.github/ci/**'
   workflow_dispatch:
 
 permissions:

@@ -1,31 +1,8 @@
 name: Compare saved OpenCompensation coverage
 
+# Manual only: Actions → Compare saved OpenCompensation coverage → Run workflow, or `gh workflow run opencompensation-comparison.yml`.
+# Reproduces the saved comparison; run it after changing salary data or the matching code.
 on:
-  pull_request:
-    paths:
-      - 'scripts/*opencompensation*.mjs'
-      - 'scripts/lib/opencompensation.mjs'
-      - 'scripts/lib/sunshine-*.mjs'
-      - 'scripts/lib/salary-employers.mjs'
-      - 'public/salaries/**'
-      - 'research/salaries/opencompensation/**'
-      - 'research/salaries/baseline-manifest.json'
-      - 'research/salaries/compiled-baseline.json.gzip'
-      - 'package.json'
-      - '.github/workflows/opencompensation-comparison.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/*opencompensation*.mjs'
-      - 'scripts/lib/opencompensation.mjs'
-      - 'scripts/lib/sunshine-*.mjs'
-      - 'scripts/lib/salary-employers.mjs'
-      - 'public/salaries/**'
-      - 'research/salaries/opencompensation/**'
-      - 'research/salaries/baseline-manifest.json'
-      - 'research/salaries/compiled-baseline.json.gzip'
-      - 'package.json'
-      - '.github/workflows/opencompensation-comparison.yml'
   workflow_dispatch:
 
 permissions:

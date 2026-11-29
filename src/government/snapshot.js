@@ -568,8 +568,20 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     const next = (record.names ?? []).find(([, from, , , , bounds]) => bounds?.after && from && startOf(bounds.after) < day && startOf(from) > day)
     return next ? { name: next[0], after: next[5].after, by: next[1] } : null
   }
+  // Private history and a later ownership observation can be dated views of one legal company.
+  // Once the later view is evidenced, do not also draw its earlier view as an unconfirmed company.
+  // A later view's untraced end still follows the ordinary includeUndated rule below.
+  const identityFacets = new Map()
+  for (const record of HISTORICAL_BODIES) {
+    if (!record.identityFacetOf) continue
+    const from = lifespanOf(record).from
+    if (!from || startOf(from) > day) continue
+    const held = identityFacets.get(record.identityFacetOf)
+    if (!held || startOf(from) > startOf(held.from)) identityFacets.set(record.identityFacetOf, { id: record.id, from })
+  }
   for (const record of HISTORICAL_BODIES) {
     if (placed.has(record.id) || record.current || !record.name) continue
+    if (identityFacets.has(record.id) || (record.identityFacetOf && identityFacets.get(record.identityFacetOf)?.id !== record.id)) continue
     // A body whose start is unknown is drawn from the first day a source shows it, and says so. One
     // whose end is untraced is drawn as far as a source shows it standing; after that only on the
     // layer for bodies not confirmed that year, never as if it stood to today.
@@ -597,6 +609,8 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       ...(nameOn(record) && nameOn(record)[0] !== record.name ? { laterName: record.name, nameSince: nameOn(record) } : {}),
       ...(nameTransitionOn(record) ? { nameTransition: nameTransitionOn(record) } : {}),
       shortName: record.shortName,
+      ...(record.identityFacetOf ? { identityFacetOf: record.identityFacetOf } : {}),
+      ...(record.identityFacet ? { identityFacet: record.identityFacet } : {}),
       established: record.established,
       ended: record.ended,
       // Whoever held its office that year, where the holders are recorded (the Liquor Control

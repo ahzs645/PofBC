@@ -202,3 +202,26 @@ a.identity-subject-link, .identity-relations a, .identity-collection-links a { t
   object-position: left center;
 }
 .identity-editorial-specimens figcaption { margin-top: .5rem; }
+
+.identity-artifact {
+  display: grid;
+  grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--mid);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.identity-artifact + .identity-artifact { margin-top: 16px; }
+.identity-artifact__image { display: block; align-self: start; }
+.identity-artifact__image:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.identity-artifact__image img { display: block; width: 100%; height: auto; }
+.identity-artifact h4 { margin: 0 0 8px; font-size: 17px; line-height: 1.35; }
+.identity-artifact p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; }
+.identity-artifact__date { color: var(--ink-muted); }
+.identity-artifact .identity-actions { margin-top: 16px; }
+@media (max-width: 620px) {
+  .identity-artifact { grid-template-columns: 1fr; padding: 16px; }
+  .identity-artifact__image { max-width: 210px; }
+}
