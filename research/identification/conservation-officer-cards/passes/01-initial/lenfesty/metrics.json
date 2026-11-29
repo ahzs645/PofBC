@@ -1,0 +1,76 @@
+{
+  "card": "lenfesty",
+  "registration": {
+    "method": "fixed source insert crop; no candidate-dependent fit",
+    "insert": [
+      18,
+      14,
+      556,
+      351
+    ]
+  },
+  "mask": "only declared printed-word and arms rectangles; dark pixels below mean RGB 126; portraits and handwriting excluded",
+  "metrics": "Strict binary ink intersection-over-union and symmetric 1-pixel-tolerant F1. Diagnostics, not overall authenticity or accuracy percentages.",
+  "sourceSha256": "75866b68a5748d28ab9f5e84187c4869eff8398a8a39b1f2e81612a88c073ba6",
+  "svgSha256": "2d91b8f74641aa28f046a63a9b913f015c51241f65073f67e9852a807cdb5624",
+  "regions": {
+    "issuer": {
+      "referenceInkPixels": 1838,
+      "reconstructionInkPixels": 3167,
+      "strictInkIoU": 0.14217,
+      "onePixelPrecision": 0.41648,
+      "onePixelRecall": 0.64037,
+      "onePixelF1": 0.50471
+    },
+    "name": {
+      "referenceInkPixels": 412,
+      "reconstructionInkPixels": 355,
+      "strictInkIoU": 0.20787,
+      "onePixelPrecision": 0.67606,
+      "onePixelRecall": 0.64078,
+      "onePixelF1": 0.65794
+    },
+    "employment": {
+      "referenceInkPixels": 927,
+      "reconstructionInkPixels": 1385,
+      "strictInkIoU": 0.13724,
+      "onePixelPrecision": 0.41588,
+      "onePixelRecall": 0.58576,
+      "onePixelF1": 0.48642
+    },
+    "role": {
+      "referenceInkPixels": 871,
+      "reconstructionInkPixels": 622,
+      "strictInkIoU": 0.0741,
+      "onePixelPrecision": 0.37942,
+      "onePixelRecall": 0.3651,
+      "onePixelF1": 0.37212
+    }
+  },
+  "regionBoxesInOriginalReference": {
+    "issuer": [
+      270,
+      14,
+      242,
+      73
+    ],
+    "name": [
+      287,
+      104,
+      161,
+      24
+    ],
+    "employment": [
+      294,
+      138,
+      221,
+      41
+    ],
+    "role": [
+      297,
+      197,
+      247,
+      24
+    ]
+  }
+}

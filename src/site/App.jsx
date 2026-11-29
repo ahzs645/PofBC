@@ -26,6 +26,7 @@ const PostersView = lazyView('posters', 'PostersView')
 const SignsView = lazyView('signs', 'SignsView')
 const PublicationsView = lazyView('publications', 'PublicationsView')
 const CardsView = lazyView('cards', 'CardsView')
+const IdentificationView = lazyView('identification', 'IdentificationView')
 const CertificatesView = lazyView('certificates', 'CertificatesView')
 const StickersView = lazyView('stickers', 'StickersView')
 const PinsView = lazyView('pins', 'PinsView')
@@ -182,7 +183,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'sticker', 'pin', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design']) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash)) url.hash = ''
   if (view !== 'generator') url.searchParams.set('view', view)
   writeHistory(url)
@@ -371,6 +372,12 @@ export const App = () => {
       {view === 'cards' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the cards…</p>}>
           <CardsView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'identification' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading identification cards…</p>}>
+          <IdentificationView key={visit} />
         </Suspense>
       )}
 

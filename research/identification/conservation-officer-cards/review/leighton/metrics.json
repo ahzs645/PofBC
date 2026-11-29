@@ -1,0 +1,182 @@
+{
+  "card": "leighton",
+  "registration": {
+    "method": "fixed source insert crop; no candidate-dependent fit",
+    "insert": [
+      26,
+      27,
+      608,
+      425
+    ]
+  },
+  "mask": "only declared printed-word and arms rectangles; dark pixels below mean RGB 126; portraits and handwriting excluded",
+  "metrics": "Strict binary ink intersection-over-union and symmetric 1-pixel-tolerant F1. Diagnostics, not overall authenticity or accuracy percentages.",
+  "sourceSha256": "de288a12baf2b43411a0c9d32948f9f5f32bf83670feb9b644401b8ed4bf6191",
+  "svgSha256": "14d60805a7bf513f362d2c89f27163d3065e83aadb1fb5d306925fddea8cdeab",
+  "regions": {
+    "issuer": {
+      "referenceInkPixels": 1493,
+      "reconstructionInkPixels": 1644,
+      "strictInkIoU": 0.50672,
+      "onePixelPrecision": 0.96655,
+      "onePixelRecall": 0.97991,
+      "onePixelF1": 0.97318
+    },
+    "title": {
+      "referenceInkPixels": 1950,
+      "reconstructionInkPixels": 1671,
+      "strictInkIoU": 0.57161,
+      "onePixelPrecision": 0.95153,
+      "onePixelRecall": 0.90513,
+      "onePixelF1": 0.92775
+    },
+    "certification": {
+      "referenceInkPixels": 1855,
+      "reconstructionInkPixels": 1898,
+      "strictInkIoU": 0.55985,
+      "onePixelPrecision": 0.93361,
+      "onePixelRecall": 0.96011,
+      "onePixelF1": 0.94668
+    },
+    "name": {
+      "referenceInkPixels": 1343,
+      "reconstructionInkPixels": 1740,
+      "strictInkIoU": 0.43663,
+      "onePixelPrecision": 0.82931,
+      "onePixelRecall": 0.80864,
+      "onePixelF1": 0.81884
+    },
+    "role": {
+      "referenceInkPixels": 1206,
+      "reconstructionInkPixels": 1277,
+      "strictInkIoU": 0.27138,
+      "onePixelPrecision": 0.69616,
+      "onePixelRecall": 0.74627,
+      "onePixelF1": 0.72035
+    },
+    "body-1": {
+      "referenceInkPixels": 2214,
+      "reconstructionInkPixels": 2117,
+      "strictInkIoU": 0.60229,
+      "onePixelPrecision": 0.97638,
+      "onePixelRecall": 0.97019,
+      "onePixelF1": 0.97328
+    },
+    "body-2": {
+      "referenceInkPixels": 2142,
+      "reconstructionInkPixels": 2106,
+      "strictInkIoU": 0.57684,
+      "onePixelPrecision": 0.96344,
+      "onePixelRecall": 0.96592,
+      "onePixelF1": 0.96468
+    },
+    "body-3": {
+      "referenceInkPixels": 2048,
+      "reconstructionInkPixels": 1975,
+      "strictInkIoU": 0.58511,
+      "onePixelPrecision": 0.97519,
+      "onePixelRecall": 0.96826,
+      "onePixelF1": 0.97171
+    },
+    "body-4": {
+      "referenceInkPixels": 599,
+      "reconstructionInkPixels": 560,
+      "strictInkIoU": 0.65808,
+      "onePixelPrecision": 0.9875,
+      "onePixelRecall": 0.97997,
+      "onePixelF1": 0.98372
+    },
+    "arms": {
+      "referenceInkPixels": 2159,
+      "reconstructionInkPixels": 1931,
+      "strictInkIoU": 0.47653,
+      "onePixelPrecision": 0.95961,
+      "onePixelRecall": 0.93238,
+      "onePixelF1": 0.9458
+    },
+    "director-caption": {
+      "referenceInkPixels": 905,
+      "reconstructionInkPixels": 850,
+      "strictInkIoU": 0.35626,
+      "onePixelPrecision": 0.84,
+      "onePixelRecall": 0.85414,
+      "onePixelF1": 0.84701
+    }
+  },
+  "regionBoxesInOriginalReference": {
+    "issuer": [
+      63,
+      58,
+      170,
+      50
+    ],
+    "title": [
+      195,
+      129,
+      265,
+      35
+    ],
+    "certification": [
+      93,
+      176,
+      506,
+      21
+    ],
+    "name": [
+      195,
+      216,
+      239,
+      29
+    ],
+    "role": [
+      211,
+      254,
+      233,
+      22
+    ],
+    "body-1": [
+      62,
+      285,
+      538,
+      20
+    ],
+    "body-2": [
+      62,
+      303,
+      538,
+      18
+    ],
+    "body-3": [
+      62,
+      319,
+      538,
+      18
+    ],
+    "body-4": [
+      62,
+      335,
+      140,
+      20
+    ],
+    "arms": [
+      283,
+      45,
+      95,
+      82
+    ],
+    "director-caption": [
+      310,
+      403,
+      271,
+      23
+    ]
+  },
+  "excludedOcclusions": [
+    [
+      495,
+      403,
+      93,
+      20
+    ]
+  ]
+}

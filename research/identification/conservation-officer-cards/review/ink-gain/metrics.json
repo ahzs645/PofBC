@@ -1,0 +1,43 @@
+{
+  "order": "Reference; gain 0; gain 0.6; gain 0.9; gain 1.2",
+  "selected": 0.9,
+  "reason": "0.9 balances legible small-scale engraving against fine-detail closure; 1.2 is not selected simply for its higher overlap.",
+  "pathCoordinates": "unchanged from the held Museum engraving",
+  "sourceSha256": "de288a12baf2b43411a0c9d32948f9f5f32bf83670feb9b644401b8ed4bf6191",
+  "referenceRegion": [
+    283,
+    45,
+    95,
+    82
+  ],
+  "measurements": [
+    {
+      "nativeStrokeWidthIncrement": 0,
+      "referenceInkPixels": 2159,
+      "reconstructionInkPixels": 661,
+      "strictInkIoU": 0.19441,
+      "onePixelF1": 0.64507
+    },
+    {
+      "nativeStrokeWidthIncrement": 0.6,
+      "referenceInkPixels": 2159,
+      "reconstructionInkPixels": 1675,
+      "strictInkIoU": 0.43274,
+      "onePixelF1": 0.92873
+    },
+    {
+      "nativeStrokeWidthIncrement": 0.9,
+      "referenceInkPixels": 2159,
+      "reconstructionInkPixels": 1931,
+      "strictInkIoU": 0.47653,
+      "onePixelF1": 0.9458
+    },
+    {
+      "nativeStrokeWidthIncrement": 1.2,
+      "referenceInkPixels": 2159,
+      "reconstructionInkPixels": 2134,
+      "strictInkIoU": 0.51162,
+      "onePixelF1": 0.9506
+    }
+  ]
+}

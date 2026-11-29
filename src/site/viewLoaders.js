@@ -20,6 +20,8 @@ export const VIEW_LOADERS = {
   // A publication's 3D view brings three.js, fetched only when a book is opened (BookStage.jsx).
   publications: () => import('../publications/PublicationsView.jsx'),
   cards: () => import('../cards/CardsView.jsx'),
+  // Historical ID templates and the laminated preview from Template Printer.
+  identification: () => import('../identification/IdentificationView.jsx'),
   certificates: () => import('../certificates/CertificatesView.jsx'),
   stickers: () => import('../stickers/StickersView.jsx'),
   pins: () => import('../pins/PinsView.jsx'),
