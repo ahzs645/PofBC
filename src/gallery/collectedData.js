@@ -4846,6 +4846,91 @@ export const COLLECTED_BODIES = [
         "search": "bc-systems-vector-2026-11-12",
         "versionLabel": "Black",
         "variantOf": "bcsc-1983-white"
+      },
+      {
+        "format": "svg",
+        "isVector": true,
+        "supplied": true,
+        "reconstruction": true,
+        "publisher": "British Columbia Systems Corporation",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/210868",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2bf220d5-5bac-4774-be22-321ab32e87ab/content",
+        "sourceLocator": "Products & services news, Vol. 2 No. 11 (November 1987), masthead on the first page of the issue (PDF page 2, after the Library's cover sheet)",
+        "sourceFile": "v2_no11_1987_nov.pdf",
+        "sourceDate": "November 1987",
+        "observedDate": "2026-11-28",
+        "dateNote": "Seen on the cover of the 1985/86 annual report, issued in 1986, and on the masthead of Products & services news from Vol. 2 No. 3 (February 1987) to Vol. 4 No. 5 (November 1989). The 1984/85 annual report still carries the BCSC wordmark. The January 1987 issue and the 1986/87 and 1987/88 report covers set the word CORPORATION under systems, a different layout. The designer and adoption date are unconfirmed.",
+        "alsoSeen": [
+          {
+            "date": "February 1987",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/210870"
+          },
+          {
+            "date": "November 1989",
+            "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/210875"
+          }
+        ],
+        "evidenceType": "supplied-vector-reconstruction",
+        "id": "bcsc-monogram-1987",
+        "label": "BC Systems: bc monogram and systems, Products & services news masthead",
+        "file": "identity-collected/bc-systems-corporation/bcsc-monogram-1987.svg",
+        "notes": "A lower-case b and c drawn as concentric bands, with the c closing round a heavy, extended systems. The newsletter prints the bands in a grey tint and the word in black. Designer and adoption date unconfirmed.",
+        "fidelityNote": "A supplied geometric reconstruction, not original artwork. The bands are built from straight stems and smooth cubic curves (19 segments). The letters are drawn glyph outlines, with the three s letters made identical. It was compared with the November 1987 masthead, with about 94% overlap and a mean edge difference of 0.44 scan pixels, and was not traced from the bitmap. The grey, #777777, is the scan's average tint, not a recorded ink. The lettering resembles a Helvetica or Swiss 721 Black Extended, but the typeface is not identified. The masthead scan is kept as a download.",
+        "sha256": "2808d5d57c04434a255d08468929e1b62a9c6f0c6e107b7d7911c2af27c43b61",
+        "bytes": 6155,
+        "darkBackground": false,
+        "downloads": [
+          {
+            "label": "Download November 1987 masthead scan (PNG)",
+            "file": "identity-collected/bc-systems-corporation/bcsc-monogram-1987-newsletter-masthead.png",
+            "sha256": "3bf65a5a0e42caf252f8d3a1ffa2c18b6a07106512c27d0eb3c4dd32f13d38c0"
+          },
+          {
+            "label": "Download bc symbol alone, reconstruction (SVG)",
+            "file": "identity-collected/bc-systems-corporation/bcsc-monogram-symbol.svg",
+            "sha256": "686f86b31bced34399e980dbbf81e530fe071f7807991b5681805b6b751375b6"
+          },
+          {
+            "label": "Download masthead corporate name, reconstruction (SVG)",
+            "file": "identity-collected/bc-systems-corporation/bcsc-corporate-name-1987.svg",
+            "sha256": "99c1273e9eaa71379ad5948d9020e3f0c230f0f789a3d07c16df3d4aef11c049"
+          }
+        ],
+        "search": "bc-systems-monogram-vector-2026-11-28",
+        "versionLabel": "Grey and black (newsletter masthead, 1987)"
+      },
+      {
+        "format": "svg",
+        "isVector": true,
+        "supplied": true,
+        "reconstruction": true,
+        "publisher": "British Columbia Systems Corporation",
+        "sourcePage": "https://archive.org/details/micro_IA40243213_0569",
+        "sourceUrl": "https://archive.org/download/micro_IA40243213_0569/micro_IA40243213_0569.pdf",
+        "sourceLocator": "Annual report 1985/86, cover (PDF page 1)",
+        "sourceFile": "British Columbia Systems Corporation annual report 1985/86",
+        "sourceDate": "1986",
+        "observedDate": "2026-11-28",
+        "dateNote": "The report covers the year to 31 March 1986; its publication data is dated June 1986. The designer and adoption date are unconfirmed.",
+        "evidenceType": "supplied-vector-reconstruction",
+        "id": "bcsc-monogram-black",
+        "label": "BC Systems: bc monogram and systems, black",
+        "file": "identity-collected/bc-systems-corporation/bcsc-monogram-black.svg",
+        "notes": "The same mark in solid black, as printed on the cover of the 1985/86 annual report.",
+        "fidelityNote": "The package's black version: the same geometry as the grey-and-black reconstruction, compared with the November 1987 masthead rather than this cover. The cover scan is kept as a download.",
+        "sha256": "0cc83230ac345deefbea960321c3d75120fb703f9fa3d729d9429b384ba5ac77",
+        "bytes": 6155,
+        "darkBackground": false,
+        "downloads": [
+          {
+            "label": "Download 1985/86 cover scan (PNG)",
+            "file": "identity-collected/bc-systems-corporation/bcsc-monogram-1986-annual-report-cover.png",
+            "sha256": "9cb25f7ffb91acebd4d5feea1892b8e3db78adc6c95e5bf9fddb348cb3275d38"
+          }
+        ],
+        "search": "bc-systems-monogram-vector-2026-11-28",
+        "versionLabel": "Black (annual report cover, 1986)",
+        "variantOf": "bcsc-monogram-1987"
       }
     ]
   },

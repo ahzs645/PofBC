@@ -439,12 +439,15 @@ export const RECONCILED_SUBJECTS = [
       { title: 'Department of Recreation and Conservation, Annual Report 1973', url: 'https://www.for.gov.bc.ca/hfd/Library/Annual/DoRC_AR1973.pdf' }
     ],
     nextAction: 'Find who designed the five square symbols, and any identity manual; date the 1970 oval beyond its one report.',
-    note: 'A provincial department, 1957–1976. Its 1970 oval, the five square symbols of its 1971–1973 reports and the separate Fish and Wildlife oval and Parks shield are held as reconstructions from the reports. The oval also appears on the 1972–73 hunting regulations cover. The department is a ministry in the government atlas, not a separate agency, and its branches have no atlas bodies of their own, so their marks sit with it; the Parks Branch’s two are also on BC Parks’ timeline.'
+    note: 'A provincial department, 1957–1976. Its 1970 oval, the five square symbols of its 1971–1973 reports and the separate Fish and Wildlife oval and Parks shield are held as reconstructions from the reports. The oval also appears on the 1972–73 hunting regulations cover. The department is a ministry in the government atlas, not a separate agency, so its marks sit with it. Of its branches only the Fish and Wildlife Branch has an atlas body of its own, which holds its own copies of its three marks; the Parks Branch’s two are also on BC Parks’ timeline.'
   }),
   subject({
     id: 'fish-and-wildlife-branch',
     label: 'Fish and Wildlife Branch',
     kind: 'government-branch',
+    graphNode: 'fish-and-wildlife-branch',
+    // The year of its 1973 report marks, under the Department of Recreation and Conservation.
+    graphYear: 1973,
     aliases: ['Fish & Wildlife Branch', 'F&W', 'Fish and Game Branch'],
     collectionIds: ['fish-wildlife-branch'],
     priority: 3,

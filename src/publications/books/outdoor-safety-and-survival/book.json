@@ -1,0 +1,92 @@
+{
+  "title": "Outdoor Safety and Survival",
+  "kind": "Handbook",
+  "binding": "paperback",
+  "when": "1979 or earlier; reissued 1984",
+  "year": 1979,
+  "dateNote": "The copy photographed is not dated on its covers, so its edition is not known. A Ministry of Education guide of September 1979 already cites the handbook, from the Ministries of Forests and Environment. A 1982 directory lists it at $3.50. The Library's 1984 catalogue of government publications lists a 1984 edition of 153 pages.",
+  "pageCount": 153,
+  "issuers": [
+    {
+      "name": "Ministry of Forests",
+      "relationship": "published-by",
+      "evidence": "Named with the Ministry of Environment in the September 1979 Outdoor Education Safety Guide’s reading list; not printed on the covers held here",
+      "node": "ministry-of-forests-1976"
+    },
+    {
+      "name": "Ministry of Environment",
+      "relationship": "published-by",
+      "evidence": "Named in the 1979 reading list. In 1984 its Information Services Branch and the Provincial Emergency Program were co-publishers",
+      "node": "ministry-of-environment-1979"
+    },
+    {
+      "name": "Parks and Outdoor Recreation Division, Ministry of Lands, Parks and Housing",
+      "relationship": "published-by",
+      "evidence": "Its Outdoor Recreation Branch offered the book in 1982 ($3.50, free to non-profit course organisers), and the Division compiled the 1984 edition",
+      "node": "ministry-of-lands-parks-and-housing-1978"
+    }
+  ],
+  "distribution": "In 1982 the Outdoor Recreation Branch sold it for $3.50 and gave it free to non-profit organisations running outdoor safety courses. The Outdoor Recreation Council of B.C. also listed it.",
+  "blurb": "A pocket handbook on outdoor safety and survival. Its covers form one wraparound picture of flat-colour panels: canoeing, hiking, snowmobiling, hunting, angling and skiing. The front’s canoe and hiker panels run on round the spine.",
+  "stock": "#EDE8D8",
+  "pages": "#EFE7D3",
+  "size": {
+    "width": 600,
+    "height": 1020,
+    "thickness": 47,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "Width and height in the proportions of the photographed covers. The spine thickness is estimated by comparison with Wilderness Survival (152 pages), since the 1984 edition has 153 pages. Physical size not measured."
+  },
+  "surfaces": {
+    "front": {
+      "file": "front.svg",
+      "evidence": "reconstruction",
+      "note": "Redrawn from a photograph of the front cover, with outlined title lettering. The canoe and hiker panels bleed off the left edge onto the spine."
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "Inferred: not drawn from a photograph of the spine. The curled edge in the back-cover photograph shows the dark field above, then the canoe panel’s green and water, then the hiker panel, running across the spine. The colours are continued from the front’s edge, with the hiker panel’s trees as flat bands. No lettering is drawn, since none can be seen."
+    },
+    "back": {
+      "file": "back.svg",
+      "evidence": "reconstruction",
+      "note": "Redrawn from a photograph of the back cover. The provincial coat of arms and “Province of British Columbia” in the lower left are left out."
+    }
+  },
+  "wrap": {
+    "file": "wrap.svg",
+    "evidence": "reconstruction",
+    "note": "Back, spine and front laid out flat, without bleed. The front’s canoe and hiker panels continue across the spine to the back’s edge."
+  },
+  "notes": [
+    "Both covers are vector reconstructions with outlined lettering, not official masters. They were built shape by shape and compared with perspective-corrected photographs; no tracing was used. The title silhouette overlaps the photograph by about 95%. Colours are photographic estimates, not recorded inks.",
+    "The botanical drawing on the back (a wild rose) is the least exact part, since the photograph is too small to resolve every line. The snowshoe lacing, knot and small snowmobile parts are drawn as clean geometry.",
+    "The water stripes of the back’s angler panel and the front’s canoe panel meet at the spine. Their patterns differ, and the photograph cannot show how they join.",
+    "The photographs the reconstruction was made from are a seller’s and are not kept here. The page edges and inside covers are generated in the paper colour."
+  ],
+  "sources": [
+    {
+      "label": "Outdoor Education Safety Guide, Ministry of Education, Science and Technology, September 1979, p. 37 (PDF p. 41), reading list: “British Columbia Ministry of Forests and Ministry of Environment. Outdoor Safety and Survival. Victoria.”",
+      "href": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/70910"
+    },
+    {
+      "label": "Directory of Outdoor Recreation Organizations, Safety and Education Programs, Parks and Outdoor Recreation Division, 1982, Outdoor Recreation Branch publications, p. 289 (PDF p. 288)",
+      "href": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/82544"
+    },
+    {
+      "label": "British Columbia Government Publications 1984, Legislative Library, entry 948 (PDF p. 37): “Outdoor safety and survival. 1984. 153p.”",
+      "href": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/82478"
+    }
+  ],
+  "related": [
+    {
+      "label": "Wilderness Survival, the Forest Service’s earlier handbook",
+      "to": {
+        "view": "publications",
+        "publication": "wilderness-survival"
+      }
+    }
+  ]
+}

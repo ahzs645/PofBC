@@ -1,7 +1,7 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 2595,
+    "accepted": 2600,
     "unresolved_unmapped": 168,
     "intentionally_excluded": 3,
     "conflicting": 1
@@ -22256,12 +22256,13 @@
         "kind": "agency",
         "established": "1934",
         "ended": "1957-04-01",
-        "becameId": null,
+        "endedMeaning": "became the Fish and Game Branch of the new Department of Recreation and Conservation",
+        "becameId": "fish-and-wildlife-branch",
         "predecessorIds": [
           "provincial-game-commissioner"
         ],
         "responsible": [],
-        "description": "Commission established in 1934 and constituted by statute in 1935, replacing the Provincial Game Commissioner.",
+        "description": "Commission established in 1934 and constituted by statute in 1935, replacing the Provincial Game Commissioner. On 1 April 1957 it became the Fish and Game Branch of the Department of Recreation and Conservation.",
         "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-provincial-game-commissioner"
       }
     },
@@ -24565,6 +24566,188 @@
         "otherSources": [
           "https://www.bcferryauthority.com/about-us/",
           "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_01"
+        ]
+      }
+    },
+    {
+      "origin": "bodies.json#game-laws-enforcement-branch",
+      "disposition": "accepted",
+      "input": {
+        "id": "game-laws-enforcement-branch",
+        "name": "Game Laws Enforcement Branch",
+        "kind": "agency",
+        "established": "1926",
+        "establishedMeaning": "set up as a separate branch within the British Columbia Provincial Police; the sheet gives the year only",
+        "establishedSource": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+        "establishedLocator": "Table row '1926': \"A separate Game Laws Enforcement Branch was established within the BC Provincial Police.\"",
+        "ended": "1929-06-01",
+        "endedMeaning": "the BC Game Department was re-established and the Provincial Police no longer administered the fish and wildlife laws; forty-five members of the police formed the nucleus of the new department",
+        "becameId": null,
+        "predecessorIds": [],
+        "serviceSuccessorIds": [
+          "provincial-game-commissioner"
+        ],
+        "responsible": [
+          {
+            "ministry": "Department of the Attorney-General",
+            "from": "1926",
+            "to": "1929-06-01",
+            "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-provincial-police-force-2",
+            "note": "A branch of the British Columbia Provincial Police, which answered to the Attorney-General from 1871 to 1950 (BC Archives). The start is the sheet's year; the end is the day the Game Department was re-established."
+          }
+        ],
+        "description": "A separate branch of the British Columbia Provincial Police for enforcing the game laws. From 1918 the police administered the Game Act while the Game Conservation Board directed game management; this branch was formed within the police in 1926. On 1 June 1929 the Game Department was re-established under a Game Commissioner, with forty-five members of the Provincial Police as its nucleus, and the police and the board no longer administered the fish and wildlife laws.",
+        "source": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+        "otherSources": [
+          "https://a100.gov.bc.ca/pub/acat/documents/r22560/BCHunt-Reg-2006_1302274612849_c6f39a1ae8071865a6644c488c6c9e8e53123f77e36657766a8e9e405acca6bc.pdf#page=85",
+          "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-provincial-police-force-2"
+        ]
+      }
+    },
+    {
+      "origin": "bodies.json#fish-and-wildlife-branch",
+      "disposition": "accepted",
+      "input": {
+        "id": "fish-and-wildlife-branch",
+        "name": "Fish and Wildlife Branch",
+        "kind": "agency",
+        "established": "1957-04-01",
+        "establishedMeaning": "the Game Commission became part of the new Department of Recreation and Conservation as its Fish and Game Branch",
+        "establishedSource": "https://oc-index.library.ubc.ca/collections/bcsessional/items/1.0354514",
+        "establishedLocator": "Department of Recreation and Conservation, Report 1957, Fish and Game Branch history (II 9): the Game Commission becomes part of the new department; its present title is the Fish and Game Branch",
+        "ended": null,
+        "endStatus": "untraced",
+        "attestations": [
+          {
+            "date": "1985",
+            "scope": "the last hunting and trapping synopsis whose running footer reads 'Fish and Wildlife Branch'; from 1986-87 the footers read 'Wildlife Branch'",
+            "source": "https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=22560",
+            "locator": "1985-86 synopsis, running footer (see research/identity/fish-wildlife-branch-after-1976-2026-11-27/README.md)"
+          }
+        ],
+        "names": [
+          {
+            "name": "Fish and Game Branch",
+            "from": "1957-04-01",
+            "to": "1966",
+            "source": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+            "locator": "Table rows '1957' and '1966'; the day is from the department's 1957 report"
+          },
+          {
+            "name": "Fish and Wildlife Branch",
+            "from": "1966",
+            "source": "https://web.archive.org/web/20190103101015/https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-fish-and-wildlife-branch-2",
+            "locator": "BC Archives authority record 4108, History: \"In 1966 the Fish and Game Branch changed its name to Fish and Wildlife Branch.\" The year only."
+          }
+        ],
+        "becameId": null,
+        "predecessorIds": [
+          "game-commission"
+        ],
+        "responsible": [
+          {
+            "ministry": "Department of Recreation and Conservation",
+            "from": "1957-04-01",
+            "to": "1975-12-22",
+            "source": "https://oc-index.library.ubc.ca/collections/bcsessional/items/1.0354514",
+            "locator": "Report 1957, Fish and Game Branch history (II 9)",
+            "note": "The end is the department's: the executive council record has a Minister of Recreation and Tourism from 22 December 1975. No source closes the branch's own period. The 1976-77 synopsis names the Department of Recreation and Travel Industry, and the 1977-78 and 1978-79 synopses the Ministry of Recreation and Conservation."
+          },
+          {
+            "ministry": "Ministry of the Environment",
+            "from": "1978-12",
+            "to": null,
+            "source": "https://web.archive.org/web/20190103101015/https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-fish-and-wildlife-branch-2",
+            "locator": "BC Archives authority record 4108, History: \"The branch was transferred in December 1978 to Ministry of the Environment.\"",
+            "note": "No source closes the period; the branch's end is untraced."
+          }
+        ],
+        "description": "The Game Commission's successor. It became the Department of Recreation and Conservation's Fish and Game Branch on 1 April 1957 and was named the Fish and Wildlife Branch in 1966. Game wardens, renamed conservation officers in 1961, worked in it until 1980, when they formed their own branch in the Ministry of Environment, separate from Fish and Wildlife: the Conservation Officer Service. BC Archives records the branch's transfer to the Ministry of Environment in December 1978. The hunting synopses' footers read 'Wildlife Branch' from 1986-87, and the ministry had a Fish and Wildlife Branch again by 2006; no record of either change has been found.",
+        "source": "https://web.archive.org/web/20190103101015/https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-fish-and-wildlife-branch-2",
+        "otherSources": [
+          "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+          "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-game-commission",
+          "https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=22560",
+          "https://bac-lac.wayback.archive-it.org/web/20061229061732/http://www.env.gov.bc.ca/fw"
+        ]
+      }
+    },
+    {
+      "origin": "bodies.json#environment-enforcement-branch",
+      "disposition": "accepted",
+      "input": {
+        "id": "environment-enforcement-branch",
+        "name": "Enforcement Branch",
+        "kind": "agency",
+        "established": "1988",
+        "establishedMeaning": "the year the Conservation Officer Service began operating under the Enforcement and Outdoor Recreational Safety Program; the sheet gives the year only",
+        "establishedSource": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+        "establishedLocator": "Table row '1988': \"The Conservation Officer Service now operated under the Enforcement and Outdoor Recreational Safety Program.\"",
+        "ended": "1994",
+        "endedMeaning": "merged with the Environmental Emergencies Branch to become the Enforcement & Environmental Emergencies Branch",
+        "names": [
+          {
+            "name": "Enforcement and Outdoor Recreational Safety Program",
+            "from": "1988",
+            "to": "1990",
+            "source": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+            "locator": "Table rows '1988' and '1990'"
+          },
+          {
+            "name": "Enforcement Branch",
+            "from": "1990",
+            "to": "1994",
+            "source": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+            "locator": "Table rows '1990' and '1994'"
+          }
+        ],
+        "becameId": "enforcement-and-environmental-emergencies-branch",
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "The Ministry of Environment's enforcement unit, under which the Conservation Officer Service operated: the Enforcement and Outdoor Recreational Safety Program from 1988, renamed the Enforcement Branch in 1990. In 1994 it merged with the Environmental Emergencies Branch. The Conservation Officer Service's sheet gives the years only and does not name the ministry.",
+        "source": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf"
+      }
+    },
+    {
+      "origin": "bodies.json#environmental-emergencies-branch",
+      "disposition": "accepted",
+      "input": {
+        "id": "environmental-emergencies-branch",
+        "name": "Environmental Emergencies Branch",
+        "kind": "agency",
+        "established": null,
+        "ended": "1994",
+        "endedMeaning": "merged with the Enforcement Branch to become the Enforcement & Environmental Emergencies Branch",
+        "becameId": "enforcement-and-environmental-emergencies-branch",
+        "predecessorIds": [],
+        "responsible": [],
+        "description": "A branch that merged with the Enforcement Branch in 1994 to form the Enforcement & Environmental Emergencies Branch. The Conservation Officer Service's sheet names it only at the merger; its start and ministry are not recorded.",
+        "source": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf"
+      }
+    },
+    {
+      "origin": "bodies.json#enforcement-and-environmental-emergencies-branch",
+      "disposition": "accepted",
+      "input": {
+        "id": "enforcement-and-environmental-emergencies-branch",
+        "name": "Enforcement & Environmental Emergencies Branch",
+        "kind": "agency",
+        "established": "1994",
+        "establishedMeaning": "formed by merging the Enforcement Branch and the Environmental Emergencies Branch; the sheet gives the year only",
+        "establishedSource": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+        "establishedLocator": "Table row '1994': \"The Enforcement Branch is merged with Environmental Emergencies Branch, to become the Enforcement & Environmental Emergencies Branch.\"",
+        "ended": "2002",
+        "endedMeaning": "split; the Conservation Officer Service, which had operated under it, was confirmed in legislation as a separate program (Environment Management Amendment Act 2002, assented 9 May 2002). Where the emergencies side went is not in the sheet",
+        "becameId": null,
+        "predecessorIds": [],
+        "serviceSuccessorIds": [
+          "sub-conservation-officer-service"
+        ],
+        "responsible": [],
+        "description": "The unit the Conservation Officer Service operated under from 1994, formed by merging the Enforcement Branch with the Environmental Emergencies Branch. It was split in 2002, when the Conservation Officer Service was confirmed in legislation as a separate and distinct government program. The sheet gives years only and does not name the ministry.",
+        "source": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/program_names.pdf",
+        "otherSources": [
+          "https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1203260726"
         ]
       }
     },

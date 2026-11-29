@@ -5,6 +5,7 @@
 
 import { bearAwareId, bearAwareTitle, bearAwareWindowId, bearAwareWindowMeta } from '../initiatives/bearAwareArtwork.js'
 import { ENTRY_CARDS } from './entering-bc/signs.js'
+import { INFORMATION_CARDS } from './information-signs/signs.js'
 
 export const SIGN_SERIES = [
   { id: bearAwareId, title: bearAwareTitle, kind: 'Window sign · 1997', signs: [bearAwareWindowId] },
@@ -19,6 +20,12 @@ export const SIGN_SERIES = [
     title: 'Entering British Columbia',
     kind: 'Highway information signs',
     signs: Object.keys(ENTRY_CARDS)
+  },
+  {
+    id: 'information-signs',
+    title: 'Government Communications and Public Engagement',
+    kind: 'Caution, warning and danger templates',
+    signs: Object.keys(INFORMATION_CARDS)
   },
   {
     id: 'tourism',
@@ -46,6 +53,7 @@ export const SIGN_SERIES = [
 
 export const SIGNS = {
   ...ENTRY_CARDS,
+  ...INFORMATION_CARDS,
   [bearAwareWindowId]: { ...bearAwareWindowMeta, id: bearAwareWindowId, series: bearAwareId },
   'fire-day': {
     id: 'fire-day', series: 'forest-service', title: 'TO-DAY IS A FIRE DAY',

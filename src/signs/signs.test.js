@@ -10,6 +10,7 @@ import { SIGNS, SIGN_SERIES, signIds } from './catalogue.js'
 import { FOREST_SERVICE_SIGNS } from './forest-service/signs.js'
 import { FISH_WILDLIFE_SIGNS } from './fish-wildlife/signs.js'
 import { ENTRY_SIGNS } from './entering-bc/signs.js'
+import { INFORMATION_SIGNS, informationEditionFile } from './information-signs/signs.js'
 import { TOURISM_SIGNS } from './tourism/signs.js'
 import { PARKS_SIGNS } from './parks/signs.js'
 import { loadInitiative } from '../initiatives/initiatives.js'
@@ -21,6 +22,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const DRAWINGS = {
   [bearAwareWindowId]: read(`../../public/${bearAwareWindowSvg}`),
   ...Object.fromEntries(Object.keys(ENTRY_SIGNS).map((id) => [id, read(`./entering-bc/${id}.svg`)])),
+  ...Object.fromEntries(Object.keys(INFORMATION_SIGNS).map((id) => [id, read(`./information-signs/${id}.svg`)])),
   'fire-day': read('./forest-service/fire-day.svg'),
   'cheakamus-notice-to-anglers': read('./fish-wildlife/cheakamus.svg'),
   lookout: read('./forest-service/lookout.svg'),
@@ -29,7 +31,7 @@ const DRAWINGS = {
   'super-natural': read('./tourism/super-natural.svg'),
   'proposed-park-symbols': read('./parks/proposed-park-symbols.svg')
 }
-const ALL_SIGNS = { [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS }
+const ALL_SIGNS = { [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...INFORMATION_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
@@ -120,6 +122,33 @@ test('each entry sign offers both outlined and live-text lettering editions', ()
       for (const region of regions) for (const layerId of idsIn(parts[region].layer)) {
         assert.ok(drawing.includes(`id="${layerId}"`), `${file}: no #${layerId}`)
       }
+    }
+  }
+})
+
+test('each information sign is outlined, offers both editions, and draws the design system’s BC mark', () => {
+  const mark = read('../../artwork/signs/information-signs/source/bc-mark-horizontal.svg')
+  const shapes = (svg) => [...svg.matchAll(/<(path|rect|polygon)\b([^>]*)\/>/g)]
+    .map(([, tag, attrs]) => [tag, attrs.replace(/\s*fill="[^"]*"/, '').trim()])
+  const markShapes = shapes(mark)
+  assert.equal(markShapes.length, 20)
+  for (const [id, { parts, regions, variations }] of Object.entries(INFORMATION_SIGNS)) {
+    assert.deepEqual(variations.options.map(({ id }) => id), ['v4', 'v2'])
+    assert.equal(typeof variations.options[1].loadSvg, 'function')
+    const files = parts.overview.panel.blocks.find((block) => block.downloads).downloads.map(({ file }) => file)
+    assert.deepEqual(files.slice(0, 2), [informationEditionFile(id, 'v4'), informationEditionFile(id, 'v2')])
+    // The site's drawing is the Version 4 outline file.
+    assert.equal(read(`../../public/${files[0]}`), DRAWINGS[id])
+    for (const file of files) {
+      const drawing = read(`../../public/${file}`)
+      assert.doesNotMatch(drawing, /<(image|foreignObject)\b/, file)
+      assert.equal(/<text\b/.test(drawing), file.endsWith('-editable.svg'), file)
+      assert.equal(drawing.match(/viewBox="([^"]+)"/)[1], '0 0 1224 1222', file)
+      assert.ok(drawing.includes(`id="${id}-panel"`), file)
+      for (const region of regions) for (const layerId of idsIn(parts[region].layer)) assert.ok(drawing.includes(`id="${layerId}"`), `${file}: no #${layerId}`)
+      // The mark's shapes are the source file's, unchanged, in its own order.
+      const group = drawing.split(`id="${id}-mark"`)[1].split('</g>')[0]
+      assert.deepEqual(shapes(group), markShapes, file)
     }
   }
 })

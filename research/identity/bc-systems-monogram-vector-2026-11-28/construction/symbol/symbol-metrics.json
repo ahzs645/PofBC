@@ -1,0 +1,44 @@
+{
+  "reference_preprocessing": "Gaussian sigma 0.8 px, ink threshold 0.275, three separated symbol components. Metrics evaluate a denoised silhouette, not raw halftone dots.",
+  "iterations": [
+    {
+      "intersection_over_union": 0.9138738738738739,
+      "dice": 0.9549990585577104,
+      "mean_symmetric_edge_distance_px": 0.7035494410047223,
+      "95th_percentile_edge_distance_px": 1.4142135623730951,
+      "reference_area_px": 10406,
+      "vector_area_px": 10838,
+      "symmetric_difference_px": 956,
+      "iteration": "v1"
+    },
+    {
+      "intersection_over_union": 0.956813104988831,
+      "dice": 0.9779299847792998,
+      "mean_symmetric_edge_distance_px": 0.3578177686860562,
+      "95th_percentile_edge_distance_px": 1.0,
+      "reference_area_px": 10406,
+      "vector_area_px": 10618,
+      "symmetric_difference_px": 464,
+      "iteration": "v2"
+    },
+    {
+      "intersection_over_union": 0.9621254946297343,
+      "dice": 0.9806972054163066,
+      "mean_symmetric_edge_distance_px": 0.31188334054444955,
+      "95th_percentile_edge_distance_px": 1.0,
+      "reference_area_px": 10406,
+      "vector_area_px": 10420,
+      "symmetric_difference_px": 402,
+      "iteration": "v3"
+    }
+  ],
+  "independent_inkscape_render_metrics": {
+    "intersection_over_union": 0.9606805293005671,
+    "dice": 0.9799460084843811,
+    "mean_symmetric_edge_distance_px": 0.32363082819238437,
+    "95th_percentile_edge_distance_px": 1.0,
+    "reference_area_px": 10406,
+    "vector_area_px": 10338,
+    "symmetric_difference_px": 416
+  }
+}

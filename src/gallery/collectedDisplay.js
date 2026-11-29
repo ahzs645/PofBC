@@ -1468,6 +1468,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bcsc-monogram-1987": {
+  "light": {
+   "file": "identity-display/bcsc-monogram-1987.light.svg",
+   "aspect": 2.0987,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcsc-monogram-1987.dark.svg",
+   "aspect": 2.0987,
+   "recoloured": true
+  }
+ },
+ "bcsc-monogram-black": {
+  "light": {
+   "file": "identity-display/bcsc-monogram-black.light.svg",
+   "aspect": 2.0987,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcsc-monogram-black.dark.svg",
+   "aspect": 2.0987,
+   "recoloured": true
+  }
+ },
  "urban-transit-authority-1980-arrow-rebuilt": {
   "light": {
    "file": "identity-display/urban-transit-authority-1980-arrow-rebuilt.light.svg",

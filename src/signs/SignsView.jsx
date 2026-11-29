@@ -10,6 +10,7 @@ import cheakamusThumb from './fish-wildlife/cheakamus.svg?url'
 import cheakamusReference from './fish-wildlife/cheakamus.reference.png?url'
 import { ENTRY_SIGNS, entryReconstructionFile } from './entering-bc/signs.js'
 import { TOURISM_SIGNS } from './tourism/signs.js'
+import { INFORMATION_SIGNS, informationReference } from './information-signs/signs.js'
 import { PARKS_SIGNS } from './parks/signs.js'
 import fireDayReference from './forest-service/fire-day.reference.png?url'
 import fireDayThumb from './forest-service/fire-day.svg?url'
@@ -36,9 +37,19 @@ const entryDrawing = fromData(ENTRY_SIGNS)
 const entryRaw = import.meta.glob('./entering-bc/*.svg', { query: '?raw' })
 const entryFiles = Object.keys(ENTRY_SIGNS).map((id) => [id, `./entering-bc/${id}.svg`])
 
+const informationDrawing = fromData(INFORMATION_SIGNS)
+const informationRaw = import.meta.glob('./information-signs/*.svg', { query: '?raw' })
+const informationUrls = import.meta.glob('./information-signs/*.svg', { query: '?url', import: 'default', eager: true })
+const informationReferences = import.meta.glob('./information-signs/*.reference.png', { query: '?url', import: 'default', eager: true })
+const informationIds = Object.keys(INFORMATION_SIGNS)
+
 const LOADERS = {
   [bearAwareWindowId]: () => import('./bearAwareWindow.js').then(({ loadBearAwareWindow }) => loadBearAwareWindow()),
   ...Object.fromEntries(entryFiles.map(([id, file]) => [id, entryDrawing(id, entryRaw[file])])),
+  ...Object.fromEntries(informationIds.map((id) => [id, informationDrawing(id, informationRaw[`./information-signs/${id}.svg`], {
+    ...informationReference(id),
+    src: informationReferences[`./information-signs/${id}.reference.png`]
+  })])),
   'fire-day': forestService('fire-day', () => import('./forest-service/fire-day.svg?raw'), {
     src: fireDayReference,
     box: SIGNS['fire-day'].view,
@@ -63,6 +74,7 @@ const LOADERS = {
 const THUMBNAILS = {
   [bearAwareWindowId]: import.meta.env.BASE_URL + bearAwareWindowScan,
   ...Object.fromEntries(entryFiles.map(([id]) => [id, `${import.meta.env.BASE_URL}${entryReconstructionFile(id)}`])),
+  ...Object.fromEntries(informationIds.map((id) => [id, informationUrls[`./information-signs/${id}.svg`]])),
   'fire-day': fireDayThumb,
   lookout: lookoutThumb,
   'forest-closure': forestClosureThumb,

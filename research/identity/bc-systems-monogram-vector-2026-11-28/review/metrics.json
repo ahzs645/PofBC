@@ -1,0 +1,133 @@
+{
+  "source_resolutions": {
+    "logo": [
+      504,
+      280
+    ],
+    "corporate_name": [
+      1124,
+      192
+    ]
+  },
+  "wordmark_preprocessing": "Ink density blurred with Gaussian sigma 0.65 source px, threshold 0.34, explicit lettering region excludes symbol and page artifacts. All historical wordmark stages re-evaluated using the same ROI.",
+  "wordmark_iterations": [
+    {
+      "stage": "01_constructed",
+      "silhouette_iou": 0.8255938996969401,
+      "dice": 0.904466102602549,
+      "mean_boundary_distance_source_px": 1.0768385193375998,
+      "boundary_p95_source_px": 3.0
+    },
+    {
+      "stage": "02_spacing",
+      "silhouette_iou": 0.8513752455795678,
+      "dice": 0.9197219716665782,
+      "mean_boundary_distance_source_px": 0.9412707970500904,
+      "boundary_p95_source_px": 2.8284271247461903
+    },
+    {
+      "stage": "03_curves",
+      "silhouette_iou": 0.9171330387825233,
+      "dice": 0.9567755812762471,
+      "mean_boundary_distance_source_px": 0.5415564392786626,
+      "boundary_p95_source_px": 2.0
+    },
+    {
+      "stage": "04_refined",
+      "silhouette_iou": 0.9268603966228156,
+      "dice": 0.9620420848830692,
+      "mean_boundary_distance_source_px": 0.4770217281951005,
+      "boundary_p95_source_px": 2.0
+    },
+    {
+      "stage": "05_polished",
+      "silhouette_iou": 0.9196078431372549,
+      "dice": 0.958120531154239,
+      "mean_boundary_distance_source_px": 0.5248898620592142,
+      "boundary_p95_source_px": 2.0
+    }
+  ],
+  "wordmark_native_svg_render": {
+    "silhouette_iou": 0.9189771725286568,
+    "dice": 0.9577781181395824,
+    "mean_boundary_distance_source_px": 0.5530558042035959,
+    "boundary_p95_source_px": 2.0
+  },
+  "logo_native_svg_render": {
+    "silhouette_iou": 0.9399845990951968,
+    "dice": 0.9690639807487161,
+    "mean_boundary_distance_source_px": 0.43750953901733036,
+    "boundary_p95_source_px": 1.4142135623730951
+  },
+  "symbol": {
+    "reference_preprocessing": "Gaussian sigma 0.8 px, ink threshold 0.275, three separated symbol components. Metrics evaluate a denoised silhouette, not raw halftone dots.",
+    "iterations": [
+      {
+        "intersection_over_union": 0.9138738738738739,
+        "dice": 0.9549990585577104,
+        "mean_symmetric_edge_distance_px": 0.7035494410047223,
+        "95th_percentile_edge_distance_px": 1.4142135623730951,
+        "reference_area_px": 10406,
+        "vector_area_px": 10838,
+        "symmetric_difference_px": 956,
+        "iteration": "v1"
+      },
+      {
+        "intersection_over_union": 0.956813104988831,
+        "dice": 0.9779299847792998,
+        "mean_symmetric_edge_distance_px": 0.3578177686860562,
+        "95th_percentile_edge_distance_px": 1.0,
+        "reference_area_px": 10406,
+        "vector_area_px": 10618,
+        "symmetric_difference_px": 464,
+        "iteration": "v2"
+      },
+      {
+        "intersection_over_union": 0.9621254946297343,
+        "dice": 0.9806972054163066,
+        "mean_symmetric_edge_distance_px": 0.31188334054444955,
+        "95th_percentile_edge_distance_px": 1.0,
+        "reference_area_px": 10406,
+        "vector_area_px": 10420,
+        "symmetric_difference_px": 402,
+        "iteration": "v3"
+      }
+    ],
+    "independent_inkscape_render_metrics": {
+      "intersection_over_union": 0.9606805293005671,
+      "dice": 0.9799460084843811,
+      "mean_symmetric_edge_distance_px": 0.32363082819238437,
+      "95th_percentile_edge_distance_px": 1.0,
+      "reference_area_px": 10406,
+      "vector_area_px": 10338,
+      "symmetric_difference_px": 416
+    }
+  },
+  "corporate_name": {
+    "registered": {
+      "iou": 0.8061344291165248,
+      "dice": 0.8926627122775657,
+      "mean_symmetric_boundary_distance_px": 0.3028407661366849,
+      "grayscale_rmse": 0.12753526844384824,
+      "source_resolution": [
+        1124,
+        192
+      ],
+      "reference_threshold": 128,
+      "fit_kind": "Manual glyph skeletons + constrained geometric parameter fitting; no contour tracing"
+    },
+    "normalized_with_translation_only": {
+      "iou": 0.7712140529820087,
+      "dice": 0.8708310005598656,
+      "mean_symmetric_boundary_distance_px": 0.3572528572774027,
+      "grayscale_rmse": 0.14608194151541604,
+      "source_resolution": [
+        1124,
+        192
+      ],
+      "reference_threshold": 128,
+      "fit_kind": "Manual glyph skeletons + constrained geometric parameter fitting; no contour tracing"
+    }
+  },
+  "interpretation": "Silhouette overlap is a comparison to low-resolution scans, not a probability of historical accuracy. Thin name-line strokes make IoU much more sensitive to subpixel placement than the heavy logo."
+}

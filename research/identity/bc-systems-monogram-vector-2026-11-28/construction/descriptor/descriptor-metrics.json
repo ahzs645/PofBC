@@ -1,0 +1,26 @@
+{
+  "registered": {
+    "iou": 0.8061344291165248,
+    "dice": 0.8926627122775657,
+    "mean_symmetric_boundary_distance_px": 0.3028407661366849,
+    "grayscale_rmse": 0.12753526844384824,
+    "source_resolution": [
+      1124,
+      192
+    ],
+    "reference_threshold": 128,
+    "fit_kind": "Manual glyph skeletons + constrained geometric parameter fitting; no contour tracing"
+  },
+  "normalized_with_translation_only": {
+    "iou": 0.7712140529820087,
+    "dice": 0.8708310005598656,
+    "mean_symmetric_boundary_distance_px": 0.3572528572774027,
+    "grayscale_rmse": 0.14608194151541604,
+    "source_resolution": [
+      1124,
+      192
+    ],
+    "reference_threshold": 128,
+    "fit_kind": "Manual glyph skeletons + constrained geometric parameter fitting; no contour tracing"
+  }
+}

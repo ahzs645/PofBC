@@ -26,7 +26,7 @@ const bcCancerNow = read('research/identity/bc-cancer-current-2026-11-12/source-
 const PROGRAM_PACKAGES = ['health-program-signatures', 'provincial-emergency-program', 'bc-travel-industry-2026-11-12', 'justice-institute-2026-11-12', 'auditor-general-2026-11-12', 'bc-online-2026-11-12', 'bc-cancer-agency-2026-11-12', 'solutions-bc-vector-2026-11-12', 'healthlink-bc-2026-11-12', 'bc-cancer-modern-2026-11-12', 'bc-environment-vector-2026-11-22', 'tourism-recreation-culture-vector-2026-11-22', 'superhost-vector-2026-11-22', 'bcts', 'bc-150-years']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // Supplied packages that add a vector to a body, each read with the search it came from.
-const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25']
+const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // A package may bring the body it is for, when the inventory never searched for that body.
 for (const { register: packaged } of PACKAGES) if (packaged.body) {
@@ -201,6 +201,7 @@ const VARIANT_OF = {
   'source-innovate-bc-innovate-bc-white-eps': 'innovate-bc-2024-colour',
   'bcr-dogwood-dark': 'bcr-dogwood-white',
   'bcsc-1983-black': 'bcsc-1983-white',
+  'bcsc-monogram-black': 'bcsc-monogram-1987',
   'jibc-logo-reversed': 'jibc-logo',
   'bcpc-stacked-black': 'bcpc-stacked-white',
   'bcpc-emblem-white': 'bcpc-emblem-black',
@@ -255,6 +256,8 @@ const VERSION_LABELS = {
   'bcr-dogwood-dark': 'Dark lettering',
   'bcsc-1983-white': 'White (as printed)',
   'bcsc-1983-black': 'Black',
+  'bcsc-monogram-1987': 'Grey and black (newsletter masthead, 1987)',
+  'bcsc-monogram-black': 'Black (annual report cover, 1986)',
   'jibc-logo': 'On white',
   'jibc-logo-reversed': 'Reversed (as supplied)',
   'bcpc-stacked-white': 'White (as printed)',
