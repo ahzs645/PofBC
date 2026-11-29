@@ -1,0 +1,198 @@
+{
+  "native_component_file": "public/identity-collected/advanced-systems-institute-of-bc/exchange-square-2000.svg",
+  "native_component_sha256": "3de328f1e8068e691939a022c8b21601fc9c7c13b9d4c8dbfdd2fa8606d7df04",
+  "method": "Fixed native paths; uniform scaling, component placement and sampled colour only. No tracing, font substitution or invented contours.",
+  "metrics_note": "IoU at minimum RGB channel threshold 180 at the original raster resolution. Separate symbol/lettering regions and magenta-only symbol masks prevent the square dominating the assessment. These are reference-pixel comparisons, not proof of historical exactness.",
+  "results": [
+    {
+      "case": "letterhead",
+      "asset": "public/identity-collected/advanced-systems-institute-of-bc/letterhead-reconstructed.svg",
+      "reference": "public/identity-collected/advanced-systems-institute-of-bc/letterhead-colour.png",
+      "reference_size": [
+        77,
+        104
+      ],
+      "source_url": "https://web.archive.org/web/20030721000541id_/http://asi.bc.ca/pdfs/PDF__ATIF_Guidelines.pdf",
+      "source_locator": "ASI Guide to the Programs, Germination Family of Funds, page 1, upper right; original embedded 77 \u00d7 104 pixel image, object 37",
+      "specimen_date": "2000-12",
+      "sha256": "3ced4dd30e1fe477d55eb4b742437b0ef7b9c0cc1a045a9a3ad577cbadd48330",
+      "bytes": 2400,
+      "metrics": {
+        "all": {
+          "before": {
+            "iou_at_180": 0.9423076923076923,
+            "source_ink_pixels": 2703,
+            "reconstruction_ink_pixels": 2751,
+            "precision": 0.9618320610687023,
+            "recall": 0.978912319644839,
+            "mean_nearest_ink_distance_source_pixels": 0.034397464439143405
+          },
+          "after": {
+            "iou_at_180": 0.9789626405513239,
+            "source_ink_pixels": 2703,
+            "reconstruction_ink_pixels": 2753,
+            "precision": 0.9803850345078097,
+            "recall": 0.998520162782094,
+            "mean_nearest_ink_distance_source_pixels": 0.010622630843310643
+          }
+        },
+        "symbol": {
+          "before": {
+            "iou_at_180": 0.9448015122873346,
+            "source_ink_pixels": 2545,
+            "reconstruction_ink_pixels": 2599,
+            "precision": 0.9615236629472874,
+            "recall": 0.9819253438113948,
+            "mean_nearest_ink_distance_source_pixels": 0.033324100061813
+          },
+          "after": {
+            "iou_at_180": 0.9807321772639692,
+            "source_ink_pixels": 2545,
+            "reconstruction_ink_pixels": 2595,
+            "precision": 0.9807321772639692,
+            "recall": 1.0,
+            "mean_nearest_ink_distance_source_pixels": 0.00971372130296206
+          }
+        },
+        "lettering": {
+          "before": {
+            "iou_at_180": 0.901840490797546,
+            "source_ink_pixels": 158,
+            "reconstruction_ink_pixels": 152,
+            "precision": 0.9671052631578947,
+            "recall": 0.930379746835443,
+            "mean_nearest_ink_distance_source_pixels": 0.05125749500333111
+          },
+          "after": {
+            "iou_at_180": 0.9506172839506173,
+            "source_ink_pixels": 158,
+            "reconstruction_ink_pixels": 158,
+            "precision": 0.9746835443037974,
+            "recall": 0.9746835443037974,
+            "mean_nearest_ink_distance_source_pixels": 0.02531645569620253
+          }
+        },
+        "magenta_symbol": {
+          "before": {
+            "iou_at_180": 0.837979094076655,
+            "source_ink_pixels": 515,
+            "reconstruction_ink_pixels": 540,
+            "precision": 0.8907407407407407,
+            "recall": 0.9339805825242719,
+            "mean_nearest_ink_distance_source_pixels": 0.08994052482512202
+          },
+          "after": {
+            "iou_at_180": 0.9193548387096774,
+            "source_ink_pixels": 515,
+            "reconstruction_ink_pixels": 556,
+            "precision": 0.9226618705035972,
+            "recall": 0.996116504854369,
+            "mean_nearest_ink_distance_source_pixels": 0.04098330653178414
+          }
+        }
+      },
+      "path_count": 8,
+      "unchanged_native_paths": 8,
+      "embedded_images": 0,
+      "live_text": 0,
+      "reconstruction": true,
+      "colour": "#ad4273",
+      "limits": "Source pixels are small, antialiased and compressed. Registration and sampled magenta are reconstruction choices, not publisher specifications. Font family is not asserted: original ASI glyph outlines are reused."
+    },
+    {
+      "case": "press-square",
+      "asset": "public/identity-collected/advanced-systems-institute-of-bc/press-square-reconstructed.svg",
+      "reference": "public/identity-collected/advanced-systems-institute-of-bc/press-square.png",
+      "reference_size": [
+        100,
+        43
+      ],
+      "source_url": "https://web.archive.org/web/20030717142211id_/http://asi.bc.ca/news/press_releases/ASI_Jan1403_Exchange.pdf",
+      "source_locator": "ASI Exchange news release, January 14, 2003, page 1, left end of masthead; original embedded 100 \u00d7 43 pixel RGB image, object 20",
+      "specimen_date": "2003-01-14",
+      "sha256": "16470edf609dc796cfe69ec3405cfeeb76f65a07c5ae3ddab8d972e83930994d",
+      "bytes": 2407,
+      "metrics": {
+        "all": {
+          "before": {
+            "iou_at_180": 0.8869084204056545,
+            "source_ink_pixels": 1536,
+            "reconstruction_ink_pixels": 1534,
+            "precision": 0.940677966101695,
+            "recall": 0.939453125,
+            "mean_nearest_ink_distance_source_pixels": 0.06104602788864834
+          },
+          "after": {
+            "iou_at_180": 0.98180636777128,
+            "source_ink_pixels": 1536,
+            "reconstruction_ink_pixels": 1514,
+            "precision": 0.9980184940554822,
+            "recall": 0.9837239583333334,
+            "mean_nearest_ink_distance_source_pixels": 0.00912877380559225
+          }
+        },
+        "symbol": {
+          "before": {
+            "iou_at_180": 0.9322964318389753,
+            "source_ink_pixels": 1061,
+            "reconstruction_ink_pixels": 1051,
+            "precision": 0.9695528068506185,
+            "recall": 0.9604147031102733,
+            "mean_nearest_ink_distance_source_pixels": 0.03501624501955411
+          },
+          "after": {
+            "iou_at_180": 1.0,
+            "source_ink_pixels": 1061,
+            "reconstruction_ink_pixels": 1061,
+            "precision": 1.0,
+            "recall": 1.0,
+            "mean_nearest_ink_distance_source_pixels": 0.0
+          }
+        },
+        "lettering": {
+          "before": {
+            "iou_at_180": 0.7940074906367042,
+            "source_ink_pixels": 475,
+            "reconstruction_ink_pixels": 483,
+            "precision": 0.8778467908902692,
+            "recall": 0.8926315789473684,
+            "mean_nearest_ink_distance_source_pixels": 0.11834750232565591
+          },
+          "after": {
+            "iou_at_180": 0.9414225941422594,
+            "source_ink_pixels": 475,
+            "reconstruction_ink_pixels": 453,
+            "precision": 0.9933774834437086,
+            "recall": 0.9473684210526315,
+            "mean_nearest_ink_distance_source_pixels": 0.029627047751829904
+          }
+        },
+        "magenta_symbol": {
+          "before": {
+            "iou_at_180": 0.752895752895753,
+            "source_ink_pixels": 227,
+            "reconstruction_ink_pixels": 227,
+            "precision": 0.8590308370044053,
+            "recall": 0.8590308370044053,
+            "mean_nearest_ink_distance_source_pixels": 0.14825360306027593
+          },
+          "after": {
+            "iou_at_180": 0.948936170212766,
+            "source_ink_pixels": 227,
+            "reconstruction_ink_pixels": 231,
+            "precision": 0.9653679653679653,
+            "recall": 0.9823788546255506,
+            "mean_nearest_ink_distance_source_pixels": 0.027023156155564707
+          }
+        }
+      },
+      "path_count": 8,
+      "unchanged_native_paths": 8,
+      "embedded_images": 0,
+      "live_text": 0,
+      "reconstruction": true,
+      "colour": "#a60f5e",
+      "limits": "Source pixels are small, antialiased and compressed. Registration and sampled magenta are reconstruction choices, not publisher specifications. Font family is not asserted: original ASI glyph outlines are reused."
+    }
+  ]
+}

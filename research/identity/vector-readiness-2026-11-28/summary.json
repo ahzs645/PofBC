@@ -1,0 +1,511 @@
+{
+  "asOf": "2026-11-28",
+  "sourceCommit": "3e4ed2e89171334bd9973ae13fe73d51b8c8d951",
+  "xmlValidation": {
+    "filesChecked": 1391,
+    "joinedAndComponentDocumentsChecked": 174,
+    "failures": [],
+    "method": "Python xml.etree.ElementTree parsed every available registered SVG source, applied-artwork SVG, rejoined Patcher drawing and ForestOval component; this verifies XML well-formedness, not visual fidelity."
+  },
+  "snapshot": {
+    "baseCommit": "3e4ed2e89171334bd9973ae13fe73d51b8c8d951",
+    "inspectedState": "working-tree",
+    "workingTreeDirty": true,
+    "catalogueAndAssetDigest": "3750f695f68cb365c9aaeb317edbef7e4909256494a134203e048d82dd507043",
+    "note": "The base commit identifies repository ancestry. The audit reads the working tree, including new files; its content digest identifies these catalogue and inspected-asset records."
+  },
+  "visualTriage": {
+    "file": "research/identity/vector-readiness-2026-11-28/visual-triage.json",
+    "method": "All 420 primary source records lacking a preferred vector or preferred reconstruction were visually reviewed on 14 contact sheets. This is thumbnail-level feasibility triage, not detailed artwork certification, and includes context graphics and unpromoted alternatives. Routes express what to investigate next, not verified source-vector availability. Existing alternative vectors are resolved separately in the structural inventory.",
+    "records": 420,
+    "matchedGalleryEntries": 420,
+    "unmatchedReviewIds": []
+  },
+  "gallery": {
+    "collections": 618,
+    "designEntries": 1305,
+    "uniqueDesignIds": 1305,
+    "byKind": {
+      "artwork": 18,
+      "collected": 1230,
+      "current": 2,
+      "flag": 2,
+      "hydro": 7,
+      "hydro-mark": 4,
+      "supplied": 42
+    },
+    "byStatus": {
+      "generated-name-variant": 2,
+      "mixed-or-bitmap-svg-only": 9,
+      "raster-only": 396,
+      "reconstructed-vector-held": 178,
+      "source-derived-vector-held": 1,
+      "source-vector-held": 716,
+      "vector-container-unverified": 3
+    },
+    "byRoute": {
+      "find-published-lockup": 2,
+      "inspect-logo-region-and-preserve-native-objects": 3,
+      "retain-and-verify-matching-source": 708,
+      "review-existing-reconstruction": 163,
+      "review-recorded-tracing-method": 15,
+      "separate-vector-parts-and-rebuild-raster-components": 9,
+      "source-search-and-visual-triage": 286,
+      "source-search-then-component-reconstruction": 24,
+      "source-search-then-type-and-geometry-study": 86,
+      "verify-derived-treatment-against-reference": 1,
+      "verify-exact-source-variant-match": 8
+    },
+    "byRole": {
+      "campaign": 10,
+      "commemorative": 15,
+      "decorative": 4,
+      "event": 1,
+      "identity": 1272,
+      "partner": 3
+    },
+    "sourceVectorBehindNonvectorDefault": 8
+  },
+  "collectedAssets": {
+    "records": 1870,
+    "byStructure": {
+      "mixed-vector-raster-svg": 10,
+      "path-only-svg": 1132,
+      "raster-image": 718,
+      "vector-container-not-certified": 5,
+      "vector-with-live-text": 5
+    },
+    "byOrigin": {
+      "reconstruction": 176,
+      "source-derived-treatment": 35,
+      "source-or-method-unverified": 452,
+      "source-recorded": 1207
+    }
+  },
+  "generatedGalleryAssets": {
+    "records": 75,
+    "byStructure": {
+      "path-only-svg": 73,
+      "vector-with-live-text": 2
+    }
+  },
+  "politicalParties": {
+    "roster": 27,
+    "partiesWithArtwork": 12,
+    "designs": 34,
+    "files": 65,
+    "byStatus": {
+      "mixed-or-bitmap-svg-only": 2,
+      "raster-only": 24,
+      "source-vector-held": 1,
+      "third-party-vector-held": 4,
+      "vector-container-unverified": 3
+    },
+    "byStructure": {
+      "mixed-vector-raster-svg": 2,
+      "path-only-svg": 6,
+      "raster-image": 51,
+      "vector-container-not-certified": 6
+    }
+  },
+  "forestDepartmental": {
+    "designs": 8,
+    "variants": 38,
+    "byStatus": {
+      "reconstructed-vector-held": 8
+    },
+    "byStructure": {
+      "path-only-svg": 20,
+      "vector-renderer-with-live-text": 18
+    },
+    "sourceComponentsInspected": true,
+    "dynamicVariantsInspectedFromSource": 18,
+    "note": "Tracked ForestOval source components and live-text construction were inspected. Dynamic variants were not individually browser-rendered by this audit. They remain reference reconstructions with font qualifications."
+  },
+  "patcher": {
+    "inspected": true,
+    "pinnedCommit": "2cf98cc03ef5b3b5c3a4b90281b4ec5177d19398",
+    "manifest": "vendor/patcher/library/manifest.json",
+    "manifestSha256": "b2b56b09471b9abfd50960067542526b9f3cd74759cb2165e7220417717329bc",
+    "checkoutCommit": "2cf98cc03ef5b3b5c3a4b90281b4ec5177d19398",
+    "checkoutMatchesPinned": true,
+    "checkoutDirty": false,
+    "source": {
+      "name": "BC Forestry Patch Atlas",
+      "driveId": null,
+      "snapshotSha256": "02f524d650e28b12a9600bfcd220e492d0fcb2b7cdce039d97e6655ab231c563",
+      "note": "Reference-based vector reconstructions, not authenticated issue artwork. See each patch's limitations."
+    },
+    "organisations": 23,
+    "records": 166,
+    "cardsWithVariantsCollapsed": 142,
+    "variantGroups": 8,
+    "byCollection": {
+      "badges": 14,
+      "patches": 152
+    },
+    "byStatus": {
+      "reconstructed-vector-held": 166
+    },
+    "byStructure": {
+      "path-only-svg": 166
+    },
+    "sharedBlocks": 53,
+    "sharedPaths": 299,
+    "checksumFailures": [],
+    "method": "Rejoined every library SVG using the package joiner and its shared native blocks/paths; checked full bytes and SHA-256 against the manifest, scanned structure and parsed each resulting SVG.",
+    "limitation": "The package identifies these as reference-based reconstructions, not authenticated issue artwork. Native paths alone do not establish a manual or non-tracing construction method. Individual recorded limitations remain attached; this audit does not recertify all patch photographs or lettering. These catalogue entries overlap other PofBC logo collections and must not be added as unique visual identities."
+  },
+  "appliedArtwork": {
+    "catalogues": {
+      "posters": {
+        "all": 27,
+        "listed": 27
+      },
+      "signs": {
+        "all": 16,
+        "listed": 16
+      },
+      "cards": {
+        "all": 3,
+        "listed": 3
+      },
+      "pins": {
+        "all": 5,
+        "listed": 5
+      }
+    },
+    "svgFilesInspected": 52,
+    "byStructure": {
+      "mixed-vector-raster-svg": 10,
+      "path-only-svg": 42
+    }
+  },
+  "identityRegister": {
+    "subjects": 876,
+    "noAcceptedGalleryArtwork": 219,
+    "byState": {
+      "artwork-missing": 134,
+      "distinct-unconfirmed": 29,
+      "shared-identity": 4,
+      "source-located": 52
+    }
+  },
+  "validation": {
+    "missingFiles": [],
+    "unavailableRenderers": [],
+    "vectorMetadataConflicts": [],
+    "traceMethodReview": [
+      {
+        "id": "pge-square-diamond-unshaded-c1934-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-square-diamond-unshaded-c1934-rebuilt.svg",
+        "statements": [
+          "A vector reconstruction, not original artwork: the outer diamond, the four corners of the inner diamond and the ring are fitted lines and circles; the interlaced monogram is an automatic outline (potrace, from the illustration upsampled ×4) used as drawn, not hand-redrawn."
+        ]
+      },
+      {
+        "id": "pge-circular-script-monogram-1935-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-circular-script-monogram-1935-rebuilt.svg",
+        "statements": [
+          "A vector reconstruction, not original artwork: the heavy ring and the thin circle are fitted to both edges of each; the script letters are an automatic outline (potrace, from the illustration upsampled ×4) used as drawn, not hand-redrawn."
+        ]
+      },
+      {
+        "id": "pge-caribou-rolling-stock-1945-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-caribou-rolling-stock-1945-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the 300-dpi illustration upsampled ×4, specks under 40 px removed) used as drawn, not hand-redrawn; overall overlap 0.86."
+        ]
+      },
+      {
+        "id": "pge-caribou-corporate-light-1946-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-caribou-corporate-light-1946-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the 300-dpi illustration upsampled ×4, specks under 40 px removed) used as drawn, not hand-redrawn; overall overlap 0.91."
+        ]
+      },
+      {
+        "id": "pge-caribou-corporate-bold-1948-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-caribou-corporate-bold-1948-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the 300-dpi illustration upsampled ×4, specks under 40 px removed) used as drawn, not hand-redrawn; overall overlap 0.88."
+        ]
+      },
+      {
+        "id": "pge-caribou-rolling-stock-mid1946-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-caribou-rolling-stock-mid1946-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the 300-dpi illustration upsampled ×4, specks under 40 px removed) used as drawn, not hand-redrawn; overall overlap 0.88."
+        ]
+      },
+      {
+        "id": "pge-caribou-passenger-roman-1947-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-caribou-passenger-roman-1947-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the 300-dpi illustration upsampled ×4, specks under 40 px removed) used as drawn, not hand-redrawn; overall overlap 0.84."
+        ]
+      },
+      {
+        "id": "pge-caribou-oval-advertising-1956-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-caribou-oval-advertising-1956-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the 300-dpi illustration upsampled ×4, specks under 40 px removed) used as drawn, not hand-redrawn; overall overlap 0.87."
+        ]
+      },
+      {
+        "id": "pge-brochure-logo-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-brochure-logo-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the scan’s green channel upsampled ×4) used as drawn; overall overlap 0.85."
+        ]
+      },
+      {
+        "id": "pge-scenic-route-brochure-logo-rebuilt",
+        "file": "public/identity-collected/pacific-great-eastern-railway/pge-scenic-route-brochure-logo-rebuilt.svg",
+        "statements": [
+          "The caribou is an automatic outline (potrace, from the scan’s red channel upsampled ×4) used as drawn; the soft colour scan loses the neck shading."
+        ]
+      },
+      {
+        "id": "okanagan-similkameen-health-region-traced",
+        "file": "public/identity-collected/okanagan-similkameen-health-region/okanagan-similkameen-health-region-traced.svg",
+        "statements": [
+          "Okanagan Similkameen Health Region: logo, traced vector The silhouettes of two adults and a child inside an arc, with OKANAGAN SIMILKAMEEN set around it and HEALTH REGION reversed out of a bar below.",
+          "Traced with Potrace from the supplied GIF, not original artwork: its outlines overlap the GIF's ink 98 percent at the GIF's size, the difference being the image's stair-stepped edges.",
+          "The lettering is the traced shapes, not a font."
+        ]
+      },
+      {
+        "id": "simon-fraser-health-region-monochrome-rebuilt",
+        "file": "public/identity-collected/simon-fraser-health-region/simon-fraser-health-region-monochrome-rebuilt.svg",
+        "statements": [
+          "The hand-lettered “region” is an outline fitted automatically to the bitmap contour (disclosed bitmap-contour fitting, not a font)."
+        ]
+      },
+      {
+        "id": "coast-garibaldi-health-rebuilt",
+        "file": "public/identity-collected/coast-garibaldi-community-health-services-society/coast-garibaldi-health-rebuilt.svg",
+        "statements": [
+          "Disc and bars are geometry measured from the 765 × 246 px bitmap preserved in the society’s June 2000 Word header (circle fit, bar centroids); the white ridge and sun lines are stroked Bézier paths fitted to that bitmap’s skeletonised centrelines, clipped to the disc."
+        ]
+      },
+      {
+        "id": "bcpf-study-poster-protect",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/poster-protect.svg",
+        "statements": [
+          "The reconstructed SVG separates the traced lettering, signature and button from the aerial photograph."
+        ]
+      },
+      {
+        "id": "bcpf-study-aurora-landscape",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/aurora-landscape.svg",
+        "statements": [
+          "Broad gradients describe the northern lights, and traced shapes preserve the mountain ridge and the lit tent."
+        ]
+      },
+      {
+        "id": "legislative-library-digital-collections-rebuilt",
+        "file": "public/identity-collected/legislative-library-bc/digital-collections-header-rebuilt.svg",
+        "statements": [
+          "The letter outlines were traced from the published PNG and retain its line positions and spacing."
+        ]
+      },
+      {
+        "id": "bc-ambulance-service-circular-badge-rebuilt",
+        "file": "public/identity-recovered/bc-ambulance-service/circular-badge.svg",
+        "statements": [
+          "The rings are fitted circles and the lettering is traced to Bézier paths."
+        ]
+      }
+    ],
+    "liveTextAssets": [
+      {
+        "id": "bcpf-study-type-specimen",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/type-specimen.svg",
+        "textElements": 6,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "bcpf-study-type-hierarchy",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/type-hierarchy.svg",
+        "textElements": 13,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "bcpf-study-glass-panel",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/glass-panel.svg",
+        "textElements": 3,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "bcpf-study-section-divider",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/section-divider.svg",
+        "textElements": 7,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "bcpf-study-signature-pairings",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/signature-pairings.svg",
+        "textElements": 3,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "bcpf-study-wildlife-graphic",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/wildlife-graphic.svg",
+        "textElements": 8,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "bcpf-study-wildlife-overlay",
+        "file": "public/identity-collected/bc-parks-foundation/playbook/wildlife-overlay.svg",
+        "textElements": 8,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "rendered:bc-parks",
+        "file": "renderer:flag/bc-parks",
+        "textElements": 2,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "rendered:bc-lands",
+        "file": "renderer:flag/bc-lands",
+        "textElements": 2,
+        "inspectedFromRendererSource": false
+      },
+      {
+        "id": "forest:forests:colour",
+        "file": "renderer:forestoval/forests/colour",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forests:black",
+        "file": "renderer:forestoval/forests/black",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forests:green",
+        "file": "renderer:forestoval/forests/green",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forests:reversed",
+        "file": "renderer:forestoval/forests/reversed",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forests:wildfire",
+        "file": "renderer:forestoval/forests/wildfire",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:long-ministry:colour",
+        "file": "renderer:forestoval/long-ministry/colour",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:long-ministry:black",
+        "file": "renderer:forestoval/long-ministry/black",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:long-ministry:green",
+        "file": "renderer:forestoval/long-ministry/green",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:long-ministry:reversed",
+        "file": "renderer:forestoval/long-ministry/reversed",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:long-ministry:wildfire",
+        "file": "renderer:forestoval/long-ministry/wildfire",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:colour",
+        "file": "renderer:forestoval/forest-service/colour",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:black",
+        "file": "renderer:forestoval/forest-service/black",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:green",
+        "file": "renderer:forestoval/forest-service/green",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:reversed",
+        "file": "renderer:forestoval/forest-service/reversed",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:black-gold",
+        "file": "renderer:forestoval/forest-service/black-gold",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:navy-gold",
+        "file": "renderer:forestoval/forest-service/navy-gold",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:wildfire-management",
+        "file": "renderer:forestoval/forest-service/wildfire-management",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      },
+      {
+        "id": "forest:forest-service:airtanker-package",
+        "file": "renderer:forestoval/forest-service/airtanker-package",
+        "textElements": null,
+        "inspectedFromRendererSource": true
+      }
+    ],
+    "patcherChecksumFailures": []
+  },
+  "limits": [
+    "Design counts follow application IDs, not a visual deduplication. Shared drawings and historical colourways can occupy multiple catalogue entries.",
+    "Source-vector-held means source provenance is recorded and the SVG structure was inspected. It is not a fresh visual authenticity or exact-match certification of every logo.",
+    "Automatic SVG inspection conservatively rejects every image-containing SVG as path-only, including legitimate mixed layouts.",
+    "EPS, AI and PDF containers require separate native-object or logo-region inspection; this script never assumes vector geometry from an extension.",
+    "Reconstruction recommendations are metadata triage. Fonts, curves, source quality and historical variants still need individual reference comparisons.",
+    "ForestOval is a tracked vendored runtime: its native components and live-text construction are inspected, without claiming a browser render or exact-reference comparison of every variant.",
+    "The package identifies these as reference-based reconstructions, not authenticated issue artwork. Native paths alone do not establish a manual or non-tracing construction method. Individual recorded limitations remain attached; this audit does not recertify all patch photographs or lettering. These catalogue entries overlap other PofBC logo collections and must not be added as unique visual identities.",
+    "The main provincial generator can create arbitrary ministry/name/colour/lockup combinations. These are not enumerated as an infinite set of distinct historical logos.",
+    "No adoption date is inferred from upload, specimen, filename or capture dates."
+  ],
+  "followupQueue": {
+    "designEntries": 432,
+    "byRoute": {
+      "inspect-logo-region-and-preserve-native-objects": 3,
+      "review-recorded-tracing-method": 15,
+      "separate-vector-parts-and-rebuild-raster-components": 9,
+      "source-search-and-visual-triage": 286,
+      "source-search-then-component-reconstruction": 24,
+      "source-search-then-type-and-geometry-study": 86,
+      "verify-derived-treatment-against-reference": 1,
+      "verify-exact-source-variant-match": 8
+    }
+  }
+}

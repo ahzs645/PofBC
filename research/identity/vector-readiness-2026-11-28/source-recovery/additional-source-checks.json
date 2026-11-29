@@ -1,0 +1,115 @@
+[
+  {
+    "subject": "4VI four-waves signature",
+    "sourceUrl": "https://tourismtofino.com/site/assets/files/42838/creating_equitable_destinations_-_october_2024.pdf",
+    "sourceFile": "4vi-equitable-2024.pdf",
+    "sourceSha256": "9d086576289011448f32c8827e65f90da68708e0d60cc353a3c670c59d48c4a8",
+    "page": 183,
+    "result": "logo-raster",
+    "note": "The 4VI logo is a single embedded image; page decorative/other partner vectors do not qualify.",
+    "imageInfo": [
+      {
+        "bbox": [
+          39.11811447143555,
+          114.82977294921875,
+          91.41732025146484,
+          143.24896240234375
+        ],
+        "width": 109,
+        "height": 60
+      }
+    ]
+  },
+  {
+    "subject": "4TVI and 4EVER",
+    "sourceUrl": "https://static1.squarespace.com/static/673d014a1748f079ef6ca375/t/69dd64ec6f007b1ce0919dcb/1776116980269/Situation%2BAnalysis%2BChapter%2B8.pdf",
+    "sourceFile": "4vi-situation-2026.pdf",
+    "sourceSha256": "2dc228080a028dcb6fec36d52d6223771cac7dbaa39959e671763989acb259e6",
+    "page": 1,
+    "result": "logo-raster",
+    "note": "The two institutional logos are embedded images on page 1. Header decoration is vector but not the logo.",
+    "imageInfo": [
+      {
+        "bbox": [
+          340.5765075683594,
+          163.255859375,
+          939.076416015625,
+          611.755859375
+        ],
+        "width": 1210,
+        "height": 908
+      },
+      {
+        "bbox": [
+          156.5903778076172,
+          524.0198974609375,
+          215.0903778076172,
+          555.5198974609375
+        ],
+        "width": 625,
+        "height": 334
+      },
+      {
+        "bbox": [
+          286.2638244628906,
+          523.7078247070312,
+          365.0138244628906,
+          555.2078247070312
+        ],
+        "width": 625,
+        "height": 250
+      },
+      {
+        "bbox": [
+          215.14889526367188,
+          520.4197387695312,
+          290.1488952636719,
+          570.6697387695312
+        ],
+        "width": 171,
+        "height": 115
+      }
+    ]
+  },
+  {
+    "subject": "4VI impact report 2022\u201323",
+    "sourceUrl": "https://forvi.ca/wp-content/uploads/2023/04/4VI-2023-ImpactReport.pdf",
+    "result": "redirect-to-html-homepage",
+    "redirectUrl": "https://www.4vigroup.com/",
+    "note": "Search still indexes old PDF text; live URL no longer returns a PDF. Native logo geometry unverified."
+  },
+  {
+    "subject": "4VI Group launch",
+    "sourceUrl": "https://forvi.ca/wp-content/uploads/2024/07/20240600-MR-4VI-Group-Launch-2-1.pdf",
+    "result": "redirect-to-html-homepage",
+    "redirectUrl": "https://www.4vigroup.com/",
+    "note": "Linked from official older /home page, but now redirects to homepage."
+  },
+  {
+    "subject": "4VI Biosphere Commitment flyer",
+    "sourceUrl": "https://www.tourismcowichan.com/wp-content/uploads/2024/07/4VI-Biosphere-Commitment-Program-One-Pager.pdf",
+    "result": "HTTP-403",
+    "note": "No verified native geometry; keep as source lead."
+  },
+  {
+    "subject": "4VI/4TVI/4EVER/4GOOD official web logos",
+    "sourceUrl": "https://www.4vigroup.com/home",
+    "result": "official-raster",
+    "note": "Current listed full colour lockup downloads remain Squarespace-hosted PNGs. No linked logo SVG/EPS/PDF found on checked page."
+  },
+  {
+    "subject": "4VI impact report 2022\u201323 archived full edition",
+    "sourceUrl": "https://web.archive.org/web/20230428121000id_/https://forvi.ca/wp-content/uploads/2023/04/4VI-2023-ImpactReport.pdf",
+    "result": "native-source-vector-verified",
+    "page": 38,
+    "paths": 7,
+    "manifest": "4vi-source-manifest.json"
+  },
+  {
+    "subject": "BCCDC Foundation 2016 workshop proceedings",
+    "sourceUrl": "https://www.bccdc.ca/resource-gallery/Documents/Educational%20Materials/EH/FPS/Fish/BCCDC%20Marine%20Biotoxin%20Workshop%20Report%20_FINAL.pdf",
+    "result": "embedded-raster",
+    "page": 2,
+    "note": "Report describes October 2016 workshop, published 2017; foundation dotted mark with tagline is an embedded bitmap. Preserve as earlier specimen lead, do not date logo adoption from workshop date."
+  }
+]
