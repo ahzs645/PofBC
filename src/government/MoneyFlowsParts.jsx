@@ -543,7 +543,11 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
           <dt>File read</dt>
           <dd>
             <span title={schedule.source.version.sha256}>SHA-256 <code>{schedule.source.version.sha256.slice(0, 12)}…</code></span>, {schedule.source.version.bytes.toLocaleString('en-CA')} bytes{schedule.source.version.retrieved ? `, read ${schedule.source.version.retrieved}` : ''}.
-            {schedule.source.version.archive ? <> <a href={schedule.source.version.archive} target="_blank" rel="noreferrer">Archived copy<span aria-hidden="true"> ↗</span></a>.</> : ' If the file at the link has changed since, its hash will differ.'}
+            {schedule.source.version.archive
+              ? schedule.source.version.archiveStatus === 'same'
+                ? <> <a href={schedule.source.version.archive} target="_blank" rel="noreferrer">Archived copy<span aria-hidden="true"> ↗</span></a>, the same file.</>
+                : <> An <a href={schedule.source.version.archive} target="_blank" rel="noreferrer">archived copy<span aria-hidden="true"> ↗</span></a> exists; {schedule.source.version.archiveStatus === 'different' ? 'it is a different version.' : 'it has not been compared with the file read.'}</>
+              : ' If the file at the link has changed since, its hash will differ.'}
           </dd>
         </>}
       </dl>

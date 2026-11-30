@@ -133,7 +133,7 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     for (const row of csv(versionFile)) {
       if (!row.sha256) continue
       if (!/^[0-9a-f]{64}$/.test(row.sha256)) fail(`source-versions.csv ${row.source} ${row.key}: sha256`)
-      versions.set(`${row.source}|${row.key}`, { sha256: row.sha256, bytes: Number(row.bytes), retrieved: row.retrieved, ...(row.archive_url ? { archive: row.archive_url } : {}) })
+      versions.set(`${row.source}|${row.key}`, { sha256: row.sha256, bytes: Number(row.bytes), retrieved: row.retrieved, ...(row.archive_url ? { archive: row.archive_url, archiveStatus: row.archive_status || 'unverified' } : {}) })
     }
   }
   const versionOf = (source, key) => versions.get(`${source}|${key}`) ?? null
