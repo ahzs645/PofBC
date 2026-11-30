@@ -1,0 +1,9 @@
+{
+  "method": "Binary flame silhouettes only; source crop x193 y48 width520 height520. Source grayscale threshold <125, vector threshold <128 after high-resolution rasterization and downsampling. Three connected source components selected by interior points. No registration optimisation. Typography and colours are excluded from this measure.",
+  "first_pass_iou": 0.9708861019877812,
+  "final_flame_iou": 0.9841570863989036,
+  "final_flame_dice": 0.9920152926853941,
+  "source_only_pixels": 1164,
+  "vector_only_pixels": 1125,
+  "limitations": "Photo resolution, photographic distortion, antialiasing, and threshold selection affect these values. IoU is a silhouette-area overlap measure, not a claim of original-artwork or colour accuracy."
+}

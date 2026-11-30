@@ -54,6 +54,7 @@ const DRAWINGS = {
   'coons-age': read('./forest-service/coons-age.svg'),
   'prevent-forest-fires': read('./forest-service/prevent-forest-fires.svg'),
   'matches-not-for-children': read('./forest-service/matches-not-for-children.svg'),
+  'fire-kills': read('./forest-service/fire-kills.svg'),
   'go-bc-ferries': read('./bc-ferries/go-bc-ferries.svg'),
   'queen-of-sidney': read('./bc-ferries/queen-of-sidney.svg'),
   'wildlife-trees': read('./wildlife-trees/wildlife-trees.svg'),
@@ -340,7 +341,7 @@ test('a mark, the pieces that use it and the object made of it name each other',
 })
 
 test('no card dates a piece more firmly than its evidence', () => {
-  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'wildlife-trees', 'beware-these-alien-invaders', 'shattering-the-environment', 'explosion-in-slow-motion', 'queen-of-sidney']) {
+  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'fire-kills', 'wildlife-trees', 'beware-these-alien-invaders', 'shattering-the-environment', 'explosion-in-slow-motion', 'queen-of-sidney']) {
     assert.match(POSTERS[id].when, /^Undated/, `${id}: ${POSTERS[id].when}`)
   }
   assert.match(POSTERS['coastal-forest'].when, /1979–86 or 1988–91/)
@@ -448,8 +449,8 @@ test('neighbours step through the posters in catalogue order', () => {
 })
 
 // The pieces imported from supplied packages: the 1960 decal, the 1971 advertisement, the
-// Prevent Forest Fires and matches posters, and two of the Expo 86 posters.
-const IMPORTED = ['be-careful', 'coons-age', 'prevent-forest-fires', 'matches-not-for-children', 'expo-86-fiorucci', 'our-british-columbia']
+// Prevent Forest Fires, matches and Fire Kills posters, and two of the Expo 86 posters.
+const IMPORTED = ['be-careful', 'coons-age', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'expo-86-fiorucci', 'our-british-columbia']
 
 test('the imported pieces say nothing with an em dash, on the card, in the panels, the story or the drawing’s title', () => {
   const strings = (value) => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(strings) : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []
@@ -467,6 +468,7 @@ test('the imported drawings keep their ids to themselves', () => {
   for (const id of ids(DRAWINGS['coons-age'])) assert.ok(/^(coon-|ad-emblem-|forest-service-emblem$)/.test(id), `coons-age: ${id}`)
   for (const id of ids(DRAWINGS['prevent-forest-fires'])) assert.ok(id.startsWith('pff-'), `prevent-forest-fires: ${id}`)
   for (const id of ids(DRAWINGS['matches-not-for-children'])) assert.ok(id.startsWith('mnc-'), `matches-not-for-children: ${id}`)
+  for (const id of ids(DRAWINGS['fire-kills'])) assert.ok(id.startsWith('fk-'), `fire-kills: ${id}`)
   for (const id of ids(DRAWINGS['expo-86-fiorucci'])) assert.ok(id.startsWith('fio-'), `expo-86-fiorucci: ${id}`)
   for (const id of ids(DRAWINGS['our-british-columbia'])) assert.ok(id.startsWith('obc-'), `our-british-columbia: ${id}`)
   for (const piece of IMPORTED) {

@@ -5,6 +5,7 @@ import { FOREST_SERVICE_POSTERS } from './posters.js'
 import rewardComparison from './reward-comparison.webp'
 import ashtrayReference from './use-your-ashtray.reference.png'
 import raccoon from './coons-age-raccoon.webp'
+import fireKillsReference from './fire-kills.reference.jpg'
 
 // Proof sheets a panel shows, by the name the data gives them.
 const FIGURES = { 'reward-living-forest': { 'reward-comparison': rewardComparison } }
@@ -14,6 +15,11 @@ const REFERENCES = {
     src: ashtrayReference,
     box: FOREST_SERVICE_POSTERS['use-your-ashtray'].parts.overview.box,
     caption: 'The 754 × 227 pixel notice from the first foldout of British Columbia Game Regulations 1961–62, at the colour scan’s native resolution.'
+  },
+  'fire-kills': {
+    src: fireKillsReference,
+    box: FOREST_SERVICE_POSTERS['fire-kills'].parts.overview.box,
+    caption: 'The artwork in the supplied photograph PDP05348, cropped to the poster’s square at 520 × 520 pixels: drawn in black, its colours given in the margin.'
   }
 }
 
@@ -31,7 +37,8 @@ const DRAWINGS = {
   'enjoy-protect-forests': () => import('./enjoy-protect-forests.svg?raw'),
   'coons-age': () => import('./coons-age.svg?raw'),
   'prevent-forest-fires': () => import('./prevent-forest-fires.svg?raw'),
-  'matches-not-for-children': () => import('./matches-not-for-children.svg?raw')
+  'matches-not-for-children': () => import('./matches-not-for-children.svg?raw'),
+  'fire-kills': () => import('./fire-kills.svg?raw')
 }
 
 export const loaderFor = (id) => async () => {

@@ -1290,6 +1290,127 @@ export const MATCHES_NOT_FOR_CHILDREN = {
   order: ['overview', 'paint', 'gallows', 'figure', 'headline', 'credit', 'seal', 'centennial', 'marks']
 }
 
+// ── Fire Kills: Be Careful ──────────────────────────────────────────────────────────────────────
+
+export const FIRE_KILLS = {
+  id: 'fire-kills',
+  spotlight: { keep: ['fk-background'] },
+  regions: ['flames', 'headline', 'careful', 'credit'],
+  parts: {
+    overview: {
+      label: 'Whole poster',
+      box: box('fire-kills'),
+      pad: 0.04,
+      panel: {
+        eyebrow: 'B.C. Forest Service · fire-prevention poster',
+        heading: 'Fire Kills',
+        em: 'Be Careful',
+        lede: 'One great flame fills the square, its tongues streaming off the right edge. FIRE KILLS stands in outlined capitals in the white at the top left, and BE CAREFUL sits in green at the foot.',
+        blocks: [
+          { facts: [
+            ['Issued by', 'B.C. Forest Service, from the credit'],
+            ['Date', 'undated'],
+            ['Rebuilt from', 'one photograph of the finished artwork, labelled PDP05348, a BC Archives reference'],
+            ['The artwork', 'drawn in black on board, with colour notes and swatches in the margin: orange for the flames, green for BE CAREFUL, black for the rest'],
+            ['Drawing', '520 × 520 units on the photograph’s own pixel grid, 56 paths in five named layers, lettering outlined']
+          ] },
+          { palette: [
+            { name: 'Flames', value: '#B83E24' },
+            { name: 'BE CAREFUL', value: '#57982E' },
+            { name: 'Black', value: '#000000' },
+            { name: 'Paper', value: '#FFFFFF' }
+          ] },
+          'A note on the board says the drawing must be returned to the B.C. Forest Service Information Office. The artwork itself is in black; the colours are the ones its margin calls for.',
+          { note: 'The orange and green are sampled from the photographed swatches, not specified inks, and the white is a clean-paper reading. The archive record was not consulted, so the date, size, artist and whether the poster was printed are not established. The typefaces are not identified.' }
+        ]
+      }
+    },
+    flames: {
+      label: 'Flames',
+      hint: 'three flame shapes',
+      box: box('fire-kills'),
+      pad: 0.04,
+      layer: '#fk-flames',
+      hit: 'shape',
+      panel: {
+        eyebrow: 'The flames',
+        heading: 'One fire, streaming right',
+        lede: 'A large flame rises from the lower left and breaks into long tongues off the right edge, with a separate upper tongue and a curl at the lower right. The white cut into it reads as wind through the fire.',
+        blocks: [
+          { facts: [
+            ['Layer', 'three paths of cubic curves; the large flame’s opening is a cut-out'],
+            ['Colour', 'orange #B83E24, after the swatch marked FLAMES'],
+            ['Fit', '98.42% silhouette overlap with the photograph, flames alone, at its resolution']
+          ] },
+          { note: 'The overlap is an area measure on a low-resolution photograph: it does not settle the finest curves.' }
+        ]
+      }
+    },
+    headline: {
+      label: 'FIRE KILLS',
+      hint: 'the headline',
+      box: { x: 236, y: 85, w: 183, h: 94 },
+      pad: 0.08,
+      layer: '#fk-title-lettering',
+      hit: 'letters',
+      panel: {
+        eyebrow: 'The headline',
+        heading: 'FIRE KILLS',
+        lede: 'Two lines of heavy, square-shouldered capitals in black, each letter ringed by a thin white gap and a black keyline.',
+        blocks: [
+          { facts: [
+            ['Lettering', 'nine letters, each constructed in three passes: keyline, white gap and solid fill'],
+            ['Colour', 'black, after the margin note BLACK LETTERS']
+          ] },
+          { note: 'The letters are drawn to the photograph, not set in a known face.' },
+          { links: [poster('matches-not-for-children', 'headline', 'Posters · another Forest Service poster that makes its case in a few large words')] }
+        ]
+      }
+    },
+    careful: {
+      label: 'BE CAREFUL',
+      hint: 'in green',
+      box: { x: 304, y: 518, w: 218, h: 20 },
+      pad: 0.2,
+      layer: '#fk-footer-green',
+      hit: 'letters',
+      gap: 2,
+      panel: {
+        eyebrow: 'The slogan',
+        heading: 'BE CAREFUL',
+        lede: 'Widely spaced bold capitals in green, set in the white under the fire.',
+        blocks: [
+          { facts: [
+            ['Lettering', 'outlined Nimbus Sans Bold, fitted letter by letter, with a redrawn R'],
+            ['Colour', 'green #57982E, after the swatch marked LETTERS']
+          ] },
+          { note: 'Nimbus Sans is a stand-in fitted to the photograph, not an identification.' },
+          { links: [poster('be-careful', 'careful', 'Posters · the 1960 decal, where B and C also spell Be Careful')] }
+        ]
+      }
+    },
+    credit: {
+      label: 'Credit',
+      hint: 'B.C. Forest Service',
+      box: { x: 381, y: 543, w: 143, h: 8 },
+      pad: 0.6,
+      layer: '#fk-footer-black',
+      hit: 'letters',
+      gap: 2,
+      panel: {
+        eyebrow: 'The credit',
+        heading: 'B.C. Forest Service',
+        lede: 'The service’s name, small and spaced out in black, under the slogan.',
+        blocks: [
+          { facts: [['Lettering', 'outlined Nimbus Sans Regular, fitted to the photograph and slightly weighted']] },
+          { links: [poster('prevent-forest-fires', 'credit', 'Posters · another poster signed by the service')] }
+        ]
+      }
+    }
+  },
+  order: ['overview', 'flames', 'headline', 'careful', 'credit']
+}
+
 // Each with its story (../stories.js) attached to its parts.
-export const FOREST_SERVICE_POSTERS = Object.fromEntries([DONT_DROP_IT, DONT_GAMBLE, REWARD, ENJOY_PROTECT, BE_CAREFUL, COONS_AGE, PREVENT_FOREST_FIRES, MATCHES_NOT_FOR_CHILDREN, ASHTRAY_PANEL]
+export const FOREST_SERVICE_POSTERS = Object.fromEntries([DONT_DROP_IT, DONT_GAMBLE, REWARD, ENJOY_PROTECT, BE_CAREFUL, COONS_AGE, PREVENT_FOREST_FIRES, MATCHES_NOT_FOR_CHILDREN, FIRE_KILLS, ASHTRAY_PANEL]
   .map((poster) => [poster.id, { ...poster, parts: withStories(poster.id, poster.parts) }]))

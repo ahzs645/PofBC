@@ -154,6 +154,24 @@ export const STORIES = {
       'And under it, small and spaced out, the signature: BC Forest Service.'
     ]
   },
+  'fire-kills': {
+    overview: [
+      'Two words and a fire. The Forest Service puts the cost first and the request second.',
+      'Read it from the flame to the name at the foot.'
+    ],
+    flames: [
+      'A single flame takes nearly the whole sheet, its tongues running off the right edge as if the wind were behind it. Nothing in the picture is burning yet; the fire is the picture.'
+    ],
+    headline: [
+      'FIRE KILLS, in heavy outlined capitals, set in the one open corner the flame leaves. It names no victim: trees, animals and people are all left to the reader.'
+    ],
+    careful: [
+      'Then, small and in green at the foot, the request: BE CAREFUL. The green is the colour of what the fire would take.'
+    ],
+    credit: [
+      'Under it, smaller still, the signature: B.C. Forest Service.'
+    ]
+  },
   'coons-age': {
     overview: [
       'A newspaper advertisement from December 1971: a photograph, one sentence, and a signature.',

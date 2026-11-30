@@ -524,6 +524,15 @@ const BY_POSTER = {
       certainty: 'inferred'
     }
   ],
+  'fire-kills': [
+    { ...SERVICE_COLLECTION, label: 'B.C. Forest Service' },
+    firePiece('be-careful', 'Posters · the 1960 decal, which also asks the reader to Be Careful. No record ties the two together.'),
+    firePiece('matches-not-for-children', 'Posters · the service’s matches poster, F. P. 19, from about 1966–67'),
+    firePiece('prevent-forest-fires', 'Posters · another Forest Service poster, its case made as a loss of timber and wages'),
+    firePiece('dont-drop-it', 'Posters · one cause of fire, a dropped cigarette, as a badge'),
+    FIRE_CONTROL_PATCH,
+    PREVENTION_BADGE
+  ],
   'wildlife-trees': [
     {
       group: 'issuer',

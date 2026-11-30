@@ -27,7 +27,7 @@ export const SERIES = [
     id: 'forest-service',
     title: 'British Columbia Forest Service',
     kind: 'Campaign posters, signs and advertising',
-    posters: ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
+    posters: ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
   },
   {
     id: 'fire-prevention',
@@ -226,6 +226,21 @@ export const POSTERS = {
     page: { w: 10, h: 14 },
     // 4.2 MB, nearly all of it the paint's 740,000 outline points.
     prefetch: false
+  },
+  'fire-kills': {
+    id: 'fire-kills',
+    issuer: 'BC Forest Service',
+    subject: 'Fire prevention',
+    format: 'Poster',
+    blurb: 'Flames sweep across the sheet under FIRE KILLS, with a quieter BE CAREFUL at the foot.',
+    series: 'forest-service',
+    title: 'Fire Kills: Be Careful',
+    when: 'Undated',
+    made: 'vector',
+    // The drawing keeps the photograph's pixel grid, so the reference lays over it exactly.
+    view: { x: 193, y: 48, w: 520, h: 520 },
+    // 300 mm square, the package's export size; the artwork was not measured.
+    page: { w: 11.811, h: 11.811 }
   },
   'bc-campers-code': {
     id: 'bc-campers-code',
