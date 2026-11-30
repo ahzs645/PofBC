@@ -41,6 +41,8 @@ import { pathToFileURL } from 'node:url'
 import {
   EPISODES, OFFICE_IDS, bodyType, episodeStandsDuring, episodeStandsIn, isSiteBody, ministryJoiner, nameOf, parseCsv, searchNamesOf, standsDuring
 } from './lib/finance-ids.mjs'
+import { atlas, related } from './lib/finance-ids.mjs'
+import { SALARY_EMPLOYERS, SALARY_INDEX } from '../src/government/salaryIndex.js'
 
 export const MONEY_CHECKED = '2026-11-29'
 const TRANSFERS_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/903c41c4-09c7-4af9-a43c-af3b6ff5c705'
@@ -123,6 +125,19 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     return fail(`${id} is not a site body, ministry episode, office or entity`)
   }
 
+  // The exact version of each official file read (source-versions.csv, record_source_versions.py):
+  // its SHA-256, size, the day it was read and a captured copy, so evidence stays tied to the file.
+  const versions = new Map()
+  const versionFile = join(finance, 'source-versions.csv')
+  if (existsSync(versionFile)) {
+    for (const row of csv(versionFile)) {
+      if (!row.sha256) continue
+      if (!/^[0-9a-f]{64}$/.test(row.sha256)) fail(`source-versions.csv ${row.source} ${row.key}: sha256`)
+      versions.set(`${row.source}|${row.key}`, { sha256: row.sha256, bytes: Number(row.bytes), retrieved: row.retrieved, ...(row.archive_url ? { archive: row.archive_url } : {}) })
+    }
+  }
+  const versionOf = (source, key) => versions.get(`${source}|${key}`) ?? null
+
   // ── Government transfers ─────────────────────────────────────────────────────────────────────────
 
   const transferDir = join(finance, 'transfers')
@@ -132,6 +147,14 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
   for (const row of payerIds) {
     if (row.fye && !/^\d{4}$/.test(row.fye)) fail(`transfers/payer-ids.csv: ${row.as_printed} has fye ${row.fye}`)
     if (!row.body_id && !row.note) fail(`transfers/payer-ids.csv: ${row.as_printed} ${row.fye} leaves the payer unjoined with no note`)
+  }
+  // What every unmatched row is (transfers/unmatched.csv, optional): a program total, kept out by a
+  // decision, ambiguous, a payee printed with an organization's name form, or other. Counts only.
+  const UNMATCHED_CLASSES = ['program', 'kept-out', 'ambiguous', 'organization-form', 'other']
+  const unmatchedRows = existsSync(join(transferDir, 'unmatched.csv')) ? csv(join(transferDir, 'unmatched.csv')) : null
+  for (const row of unmatchedRows ?? []) {
+    if (!UNMATCHED_CLASSES.includes(row.class)) fail(`transfers/unmatched.csv: class ${row.class}`)
+    if ((row.class === 'program') !== Boolean(row.program)) fail(`transfers/unmatched.csv: ${row.class} with program ${JSON.stringify(row.program)}`)
   }
   const { match } = ministryJoiner(payerIds.map((row) => ({ ...row, fiscal_year: row.fye ? yearOfFye(Number(row.fye)) : '' })), 'transfers/payer-ids.csv')
   const decisionUsed = new Set()
@@ -163,6 +186,30 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
         rows: Number(row.rows), total: Number(row.total), matchedRows: Number(row.matched_rows), matchedTotal: Number(row.matched_total)
       })
       joins.push({ fye, printed, id: found.id, join, note: found.note, rows: Number(row.rows), total: Number(row.total) })
+    }
+
+    // The unmatched rows by class, per payer and for the year; each must add to what is not matched.
+    let unmatchedYear = null
+    if (unmatchedRows) {
+      const mine = unmatchedRows.filter((each) => Number(each.fye) === fye)
+      const add = (list, row) => {
+        const found = list.find((each) => each.class === row.class && (each.program ?? '') === row.program)
+        if (found) { found.rows += Number(row.rows); found.total += Number(row.total) } else list.push({ class: row.class, ...(row.program ? { program: row.program } : {}), rows: Number(row.rows), total: Number(row.total) })
+      }
+      const order = (list) => list.sort((a, b) => UNMATCHED_CLASSES.indexOf(a.class) - UNMATCHED_CLASSES.indexOf(b.class) || b.total - a.total)
+      unmatchedYear = []
+      for (const row of mine) {
+        const payer = payers.get(row.ministry_as_printed) ?? fail(`transfers/unmatched.csv FYE ${fye}: ${row.ministry_as_printed} is not in payer-totals.csv`)
+        payer.unmatched ??= []
+        add(payer.unmatched, row)
+        add(unmatchedYear, row)
+      }
+      for (const payer of payers.values()) {
+        const list = order(payer.unmatched ?? [])
+        if (list.reduce((sum, each) => sum + each.rows, 0) !== payer.rows - payer.matchedRows || list.reduce((sum, each) => sum + each.total, 0) !== payer.total - payer.matchedTotal) fail(`transfers/unmatched.csv FYE ${fye} ${payer.name}: the classes do not add to what is not matched`)
+        if (!list.length) delete payer.unmatched
+      }
+      order(unmatchedYear)
     }
 
     // The per-ministry totals add to the file's.
@@ -205,10 +252,10 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     target.schedules.push({
       id, kind: 'transfer', payer: null,
       title: `Government Transfers for the Fiscal Year Ended March 31, ${fye}`,
-      source: { title: TRANSFERS_TITLE, url: file.source_url, dataset: TRANSFERS_DATASET },
+      source: { title: TRANSFERS_TITLE, url: file.source_url, dataset: TRANSFERS_DATASET, ...(versionOf('transfers', String(fye)) ? { version: versionOf('transfers', String(fye)) } : {}) },
       period: { label: year, start, end }, basis: 'cash', status: 'actual', threshold: 25000, unit: 'dollars',
       method: 'catalogue csv', locator: 'row',
-      coverage: { ...coverage, recipients: Number(file.bodies) },
+      coverage: { ...coverage, recipients: Number(file.bodies), ...(unmatchedYear ? { unmatched: unmatchedYear } : {}) },
       payers: [...payers.values()].sort((a, b) => b.total - a.total || byText(a.name, b.name))
     })
     target.edges.push(...edges)
@@ -302,7 +349,10 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       const schedule = {
         id, kind: entry.kind, payer, payerName: entry.payer_as_printed,
         title: entry.schedule_title,
-        source: { title: entry.document_title, url: entry.document_url, ...(pages.every((page) => Number.isInteger(page) && page > 0) ? { pages } : {}) },
+        source: {
+          title: entry.document_title, url: entry.document_url, ...(pages.every((page) => Number.isInteger(page) && page > 0) ? { pages } : {}),
+          ...(versionOf('suppliers', `${payer}/${entry.period_label}`) ? { version: versionOf('suppliers', `${payer}/${entry.period_label}`) } : {})
+        },
         period: { label: entry.period_label, start: entry.period_start, end: entry.period_end },
         basis: entry.basis || 'cash', status: 'actual', threshold: entry.threshold === '' ? null : Number(entry.threshold), unit: entry.unit || 'dollars',
         ...(printsCents ? { cents: true } : {}),
@@ -391,6 +441,7 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
         title: `Other Suppliers for the Fiscal Year Ended March 31, ${fye} (Details of payees receiving $25,000 or more)`,
         source: {
           title: CRF_TITLE, url: file.source_url, dataset: CRF_DATASET, format: file.format,
+          ...(versionOf('crf-suppliers', String(fye)) ? { version: versionOf('crf-suppliers', String(fye)) } : {}),
           publication: {
             title: `Public Accounts ${year.replace('-', '/')}, Consolidated Revenue Fund Detailed Schedules of Payments: Summary of Payments, Other Suppliers`,
             url: printed.document_url, page: Number(printed.pdf_page)
@@ -451,7 +502,8 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     const transfer = schedules.find((schedule) => schedule.kind === 'transfer')
     index.push({
       year, start: period.start, end: period.end, schedules: schedules.length, edges: edges.length,
-      ...(transfer ? { transfer: { ...transfer.coverage, payers: transfer.payers.length, edges: edges.filter((edge) => edge.schedule === transfer.id).length } } : {}),
+      // The unmatched breakdown stays in the year file; the index keeps the counts search needs.
+      ...(transfer ? { transfer: { ...Object.fromEntries(Object.entries(transfer.coverage).filter(([key]) => key !== 'unmatched')), payers: transfer.payers.length, edges: edges.filter((edge) => edge.schedule === transfer.id).length } } : {}),
       supplierPayment: schedules.filter((schedule) => schedule.kind === 'supplier-payment').map(indexEntry),
       // Grants and contributions, only in a year that has a grants schedule: never mixed into supplierPayment.
       ...(schedules.some((schedule) => schedule.kind === 'grant') ? { grant: schedules.filter((schedule) => schedule.kind === 'grant').map(indexEntry) } : {})
@@ -511,6 +563,28 @@ export const MONEY_YEARS = ${JSON.stringify(index)}
 export const MONEY_SOURCES = ${JSON.stringify(sources, null, 2)}
 export const MONEY_NODES = ${JSON.stringify(indexNodes)}
 `
+  // Salaries held for an organization, for its holdings panel: the employer key the Salaries view
+  // opens (the salary index's, a body's own salaryEmployers, an entity's link) and, where the
+  // government salary index holds the employer, its first and last year and how many years. Keyed by
+  // organization id, for every organization with either, so a finance-only body has one too.
+  const salaries = {}
+  const salaryOf = (id, slug) => {
+    if (!slug || salaries[id]) return
+    const years = Object.keys(SALARY_INDEX[slug] ?? {}).sort()
+    salaries[id] = { l: slug, ...(years.length ? { y: [years[0], years.at(-1), years.length] } : {}) }
+  }
+  for (const [id, slug] of Object.entries(SALARY_EMPLOYERS)) salaryOf(id, slug)
+  for (const [id, body] of [...atlas, ...related]) salaryOf(id, body.salaryEmployers?.[0]?.slug)
+  for (const [id, entity] of entities) salaryOf(id, entity.link)
+  const holdingsSource = `// Generated by scripts/build-money.mjs from src/government/salaryIndex.js, the site's bodies and
+// research/finance/suppliers/entities.csv. Do not edit.
+//
+// MONEY_SALARIES: per organization id, l the employer key the Salaries view opens, and y, where the
+// government salary index holds the employer, [first year, last year, number of years]. Without y the
+// salaries are held in the Salaries view's own data, whose years are not counted here.
+
+export const MONEY_SALARIES = ${JSON.stringify(Object.fromEntries(Object.entries(salaries).sort(([a], [b]) => a.localeCompare(b))))}
+`
   const stats = {
     years: index.length,
     edges: index.reduce((total, year) => total + year.edges, 0),
@@ -520,7 +594,7 @@ export const MONEY_NODES = ${JSON.stringify(indexNodes)}
     nodes: nodes.size,
     joins
   }
-  return { files, indexSource, stats }
+  return { files, indexSource, holdingsSource, stats }
 }
 
 // ── Command line ─────────────────────────────────────────────────────────────────────────────────
@@ -528,17 +602,20 @@ export const MONEY_NODES = ${JSON.stringify(indexNodes)}
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const CHECK = process.argv.includes('--check')
   const INDEX_OUT = resolve('src/government/moneyIndex.js')
+  const HOLDINGS_OUT = resolve('src/government/moneyHoldings.js')
   const PUBLIC_OUT = resolve('public/money')
-  const { files, indexSource, stats } = buildMoney()
+  const { files, indexSource, holdingsSource, stats } = buildMoney()
   if (CHECK) {
     const stale = []
     if (!existsSync(INDEX_OUT) || readFileSync(INDEX_OUT, 'utf8') !== indexSource) stale.push(INDEX_OUT)
+    if (!existsSync(HOLDINGS_OUT) || readFileSync(HOLDINGS_OUT, 'utf8') !== holdingsSource) stale.push(HOLDINGS_OUT)
     const onDisk = existsSync(PUBLIC_OUT) ? readdirSync(PUBLIC_OUT) : []
     for (const [name, text] of files) if (!onDisk.includes(name) || readFileSync(join(PUBLIC_OUT, name), 'utf8') !== text) stale.push(`public/money/${name}`)
     for (const name of onDisk) if (!files.has(name)) stale.push(`public/money/${name} (no longer generated)`)
     if (stale.length) { console.error(`Money outputs need rebuilding (node scripts/build-money.mjs):\n${stale.join('\n')}`); process.exit(1) }
   } else {
     writeFileSync(INDEX_OUT, indexSource)
+    writeFileSync(HOLDINGS_OUT, holdingsSource)
     if (existsSync(PUBLIC_OUT)) rmSync(PUBLIC_OUT, { recursive: true })
     mkdirSync(PUBLIC_OUT, { recursive: true })
     for (const [name, text] of files) writeFileSync(join(PUBLIC_OUT, name), text)

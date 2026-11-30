@@ -367,7 +367,23 @@ const StateList = ({ states, per100 }) => (
           {state.rows !== undefined && <span className="gov-muted"> · {state.rows.toLocaleString('en-CA')} {state.rows === 1 ? 'row' : 'rows'}</span>}
           {per100 && state.state === 'matched' && state.amount > 0 && <span className="gov-muted"> · the $100 the per-$100 figures divide</span>}
           <br /><span className="gov-flows__state-text">{state.text}</span>
+          {state.parts && <UnmatchedParts parts={state.parts} />}
         </span>
+      </li>
+    ))}
+  </ul>
+)
+
+/**
+ * What the rows not drawn are, class by class (research/finance/transfers/unmatched.csv): each with
+ * its amount and rows, program totals with their programs. Never a payee's name.
+ */
+export const UnmatchedParts = ({ parts }) => (
+  <ul className="gov-flows__unmatched">
+    {parts.map((part) => (
+      <li key={part.key} data-class={part.key}>
+        <span className="gov-flows__num">{formatCompact(part.amount)}</span> <span className="gov-muted">· {part.rows.toLocaleString('en-CA')} {part.rows === 1 ? 'row' : 'rows'}</span>
+        {' '}{part.label}{part.programs.length > 0 && <>: {part.programs.map((program) => `${program.name} ${formatCompact(program.amount)}`).join('; ')}</>}
       </li>
     ))}
   </ul>
@@ -523,6 +539,13 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
         <dd>{thresholdText(schedule)}</dd>
         <dt>Read by</dt>
         <dd>{schedule.method}{schedule.checked ? `, checked ${schedule.checked}` : ''}{data.checked ? ` · data built ${data.checked}` : ''}</dd>
+        {schedule.source.version && <>
+          <dt>File read</dt>
+          <dd>
+            <span title={schedule.source.version.sha256}>SHA-256 <code>{schedule.source.version.sha256.slice(0, 12)}…</code></span>, {schedule.source.version.bytes.toLocaleString('en-CA')} bytes{schedule.source.version.retrieved ? `, read ${schedule.source.version.retrieved}` : ''}.
+            {schedule.source.version.archive ? <> <a href={schedule.source.version.archive} target="_blank" rel="noreferrer">Archived copy<span aria-hidden="true"> ↗</span></a>.</> : ' If the file at the link has changed since, its hash will differ.'}
+          </dd>
+        </>}
       </dl>
       {others.length > 0 && (
         <div className="gov-flows__evidence-rows">
@@ -659,8 +682,11 @@ const STATUS_LABELS = { grew: 'Grew', shrank: 'Shrank', unchanged: 'Unchanged', 
  * paired bars on one scale, the change, and a note wherever an identity differs between the years.
  * Choosing a year's amount shows its evidence; the arrow goes to the organization.
  */
-export const CompareRows = ({ rows: every, aYear, bYear, onSelectNode, onPickEdge, focusNote, all = false, onToggleAll, selected }) => {
-  const max = Math.max(1, ...every.flatMap((row) => [row.a?.amount ?? 0, row.b?.amount ?? 0]))
+export const CompareRows = ({ rows: every, aYear, bYear, onSelectNode, onPickEdge, focusNote, all = false, onToggleAll, selected, per100 = false, bases = null }) => {
+  // Per $100: each year's amount as a share of that year's own total (`bases`), so two years of
+  // different size compare by share; bars then use the per-$100 figures on one scale.
+  const scaled = per100 && bases ? (side, amount) => perHundred(amount, bases[side]) ?? 0 : (side, amount) => amount
+  const max = Math.max(1, ...every.flatMap((row) => [scaled('a', row.a?.amount ?? 0), scaled('b', row.b?.amount ?? 0)]))
   // The largest rows first, the rest on request: the order is the same either way, so no row moves.
   const limit = 12
   const rows = all || every.length <= limit + 1 ? every : every.slice(0, limit)
@@ -674,10 +700,10 @@ export const CompareRows = ({ rows: every, aYear, bYear, onSelectNode, onPickEdg
     const missing = uncollected ? 'schedule not collected' : 'not listed or not matched in the schedule'
     return (
       <button type="button" className="gov-flows__pair" disabled={!key} aria-pressed={key ? selected === key : undefined} onClick={() => key && onPickEdge(key)}
-        aria-label={`${(row.a ?? row.b).name}, ${label}: ${entry ? formatDollars(entry.amount, entry.cents) : missing}${key ? '. Show the evidence.' : ''}`}>
+        aria-label={`${(row.a ?? row.b).name}, ${label}: ${entry ? formatDollars(entry.amount, entry.cents) : missing}${entry && per100 && bases ? `, ${formatPerHundred(perHundred(entry.amount, bases[side]))} per $100 of ${label}’s total` : ''}${key ? '. Show the evidence.' : ''}`}>
         <span className="gov-flows__pair-year">{label}</span>
-        <span className="gov-flows__pair-track"><span className="gov-flows__pair-bar" data-year={side} style={{ width: width(entry?.amount ?? 0) }} /></span>
-        <span className="gov-flows__num" data-missing={entry ? undefined : uncollected ? 'not-collected' : 'none'}>{entry ? formatCompact(entry.amount) : uncollected ? 'not collected' : 'not listed'}</span>
+        <span className="gov-flows__pair-track"><span className="gov-flows__pair-bar" data-year={side} style={{ width: width(scaled(side, entry?.amount ?? 0)) }} /></span>
+        <span className="gov-flows__num" data-missing={entry ? undefined : uncollected ? 'not-collected' : 'none'}>{entry ? shownAmount(entry.amount, { per100: per100 && Boolean(bases), base: bases?.[side] }) : uncollected ? 'not collected' : 'not listed'}</span>
       </button>
     )
   }
@@ -687,7 +713,7 @@ export const CompareRows = ({ rows: every, aYear, bYear, onSelectNode, onPickEdg
       <div className="gov-flows__compare-key" aria-hidden="true">
         <span><i className="gov-flows__key" data-year="a" />{aYear}</span>
         <span><i className="gov-flows__key" data-year="b" />{bYear}</span>
-        <span className="gov-muted">One scale; rows keep their place in both years.</span>
+        <span className="gov-muted">{per100 && bases ? `Per $100 of each year’s own total (${formatCompact(bases.a)}; ${formatCompact(bases.b)}); ` : ''}One scale; rows keep their place in both years.</span>
       </div>
       <ol className="gov-flows__compare-rows">
         {rows.map((row) => {
@@ -706,7 +732,7 @@ export const CompareRows = ({ rows: every, aYear, bYear, onSelectNode, onPickEdg
               </div>
               {year(row, 'a', aYear)}
               {year(row, 'b', bYear)}
-              {row.change !== null && row.change !== 0 && <p className="gov-flows__change">{aYear} against {bYear}: {row.change > 0 ? '+' : '−'}{formatDollars(Math.abs(row.change), row.a?.cents || row.b?.cents)}</p>}
+              {row.change !== null && row.change !== 0 && <p className="gov-flows__change">{aYear} against {bYear}: {row.change > 0 ? '+' : '−'}{formatDollars(Math.abs(row.change), row.a?.cents || row.b?.cents)}{per100 && bases && row.a && row.b ? ` · ${formatPerHundred(perHundred(row.a.amount, bases.a))} against ${formatPerHundred(perHundred(row.b.amount, bases.b))} per $100` : ''}</p>}
               {row.identity && <p className="gov-flows__identity">Paid under a different ministry identity in {bYear}: <strong>{row.identity.name}</strong> (printed {row.identity.printed.map((name) => `“${name}”`).join(', ') || 'as above'}). The atlas’s lineage joins the two as a rename; they are shown side by side, not merged.</p>}
               {reorganized && !row.identity && <p className="gov-flows__identity">Reorganized: in {row.a ? bYear : aYear} the lineage leads to {row.reorganized.join(', ')}. A split or merger is not paired, so this is not read as {row.a ? 'a new payment' : 'a cut'}.</p>}
             </li>
@@ -728,7 +754,7 @@ const lineKey = (side, at) => `${side === 'revenue' ? 'rev' : 'exp'}:${at}`
 const lineLabel = (line, side) => `${line.label}: ${formatDollars(line.amount)}, ${side === 'revenue' ? 'revenue recognized' : 'expense recorded'}${line.amount > 0 ? '' : ', not drawn'}. Show the evidence.`
 
 /** One stack of a statement: its lines as rows, each drawn to its segment of the stack by a ribbon. */
-const AccountsStack = ({ side, title, lines, total, year, scale, strip, selected, active, setActive, roving, onPick }) => {
+const AccountsStack = ({ side, title, lines, total, year, scale, strip, selected, active, setActive, roving, onPick, per100 = false }) => {
   const listRef = useRef(null)
   const headingId = useId()
   const keyed = useMemo(() => lines.map((line, at) => ({ ...line, key: lineKey(side, at) })), [lines, side])
@@ -766,7 +792,7 @@ const AccountsStack = ({ side, title, lines, total, year, scale, strip, selected
                   <span className="gov-flows__row-text">
                     <span className="gov-flows__row-name">{line.label}</span>
                     <span className="gov-flows__row-meta">
-                      <strong className="gov-flows__num">{formatCompact(line.amount)}</strong>
+                      <strong className="gov-flows__num">{shownAmount(line.amount, { per100, base: total.amount })}</strong>
                       <span className="gov-flows__row-kind"> · {side === 'revenue' ? CATEGORY_LABELS[line.category] ?? line.category : 'expense line'}{line.amount > 0 ? '' : ' · not drawn: not positive as printed'}</span>
                     </span>
                   </span>
@@ -788,7 +814,7 @@ const AccountsStack = ({ side, title, lines, total, year, scale, strip, selected
  * surplus or deficit are stated in words, not drawn as a balance. The rows are accounting
  * categories, not organizations: square marks and no arrow.
  */
-export const AccountsFlow = ({ breakdown, selected, onPick }) => {
+export const AccountsFlow = ({ breakdown, selected, onPick, per100 = false }) => {
   const [ref, width] = useWidth()
   const [active, setActive] = useState(null)
   const sides = [['revenue', 'Revenue recognized', breakdown.revenue, breakdown.revenueTotal], ['expense', 'Expense recorded', breakdown.expense, breakdown.expenseTotal]]
@@ -808,7 +834,7 @@ export const AccountsFlow = ({ breakdown, selected, onPick }) => {
         <div className="gov-flows__stacks">
           {sides.map(([side, title, lines, total]) => (
             <AccountsStack key={side} side={side} title={title} lines={lines} total={total} year={breakdown.year} scale={scale} strip={strip}
-              selected={selected} active={active} setActive={setActive} roving={roving} onPick={onPick} />
+              selected={selected} active={active} setActive={setActive} roving={roving} onPick={onPick} per100={per100} />
           ))}
         </div>
       )}
@@ -821,7 +847,7 @@ export const AccountsFlow = ({ breakdown, selected, onPick }) => {
  * The statement's lines as two ranked lists, for a phone: each line a row with its amount and a bar
  * at one scale for both sides. Square marks and no arrow: these are categories, not organizations.
  */
-export const AccountsRows = ({ breakdown, selected, onPick }) => {
+export const AccountsRows = ({ breakdown, selected, onPick, per100 = false }) => {
   const max = Math.max(1, ...[...breakdown.revenue, ...breakdown.expense].map((line) => line.amount))
   const keys = [...breakdown.revenue.map((_, at) => `rev:${at}`), ...breakdown.expense.map((_, at) => `exp:${at}`)]
   const roving = useRoving(keys, selected)
@@ -841,7 +867,7 @@ export const AccountsRows = ({ breakdown, selected, onPick }) => {
                     <i className="gov-flows__line-mark" aria-hidden="true" />
                     <span className="gov-flows__row-text">
                       <span className="gov-flows__row-name">{line.label}</span>
-                      <span className="gov-flows__row-meta"><strong className="gov-flows__num">{formatCompact(line.amount)}</strong>{side === 'revenue' && <span className="gov-flows__row-kind"> · {CATEGORY_LABELS[line.category] ?? line.category}</span>}</span>
+                      <span className="gov-flows__row-meta"><strong className="gov-flows__num">{shownAmount(line.amount, { per100, base: total.amount })}</strong>{side === 'revenue' && <span className="gov-flows__row-kind"> · {CATEGORY_LABELS[line.category] ?? line.category}</span>}</span>
                       <span className="gov-flows__row-track" aria-hidden="true"><span className="gov-flows__row-bar" style={{ width: `${Math.max(0.6, (Math.max(0, line.amount) / max) * 100)}%` }} /></span>
                     </span>
                   </button>
@@ -856,16 +882,17 @@ export const AccountsRows = ({ breakdown, selected, onPick }) => {
 }
 
 /** The statement's lines as tables, in dollars, with the printed unit said. */
-export const AccountsTables = ({ breakdown, selected, onPick }) => {
+export const AccountsTables = ({ breakdown, selected, onPick, per100 = false }) => {
   const divisor = UNIT_DIVISOR[breakdown.unit] ?? 1
   const printed = (amount) => (amount / divisor).toLocaleString('en-CA')
-  const rows = (side, lines) => lines.map((line, at) => {
+  const rows = (side, lines, total) => lines.map((line, at) => {
     const key = `${side === 'revenue' ? 'rev' : 'exp'}:${at}`
     return (
       <tr key={key} data-selected={selected === key ? '' : undefined}>
         <th scope="row">{side === 'revenue' && <i className={`gov-money__swatch gov-money__seg--${line.category}`} />} {line.label}{side === 'revenue' && <span className="gov-money__tag">{CATEGORY_LABELS[line.category] ?? line.category}</span>}</th>
         <td><button type="button" className="gov-link-button gov-flows__num" onClick={(event) => onPick(key, { keyboard: byKeyboard(event) })}>{formatDollars(line.amount)}</button></td>
         <td className="gov-muted" data-column="printed">{printed(line.amount)}</td>
+        {per100 && <td data-column="per100">{formatPerHundred(perHundred(line.amount, total.amount))}</td>}
       </tr>
     )
   })
@@ -875,11 +902,11 @@ export const AccountsTables = ({ breakdown, selected, onPick }) => {
       {[['revenue', 'Revenue recognized', breakdown.revenue, breakdown.revenueTotal], ['expense', 'Expense recorded', breakdown.expense, breakdown.expenseTotal]].map(([side, title, lines, total]) => (
         <table key={side} className="gov-money__table gov-flows__table">
           <caption className="gov-flows__caption-row">{title} (accrual), {breakdown.year}</caption>
-          <thead><tr><th scope="col">Line as printed</th><th scope="col">Dollars</th><th scope="col" data-column="printed">As printed, {unit}</th></tr></thead>
+          <thead><tr><th scope="col">Line as printed</th><th scope="col">Dollars</th><th scope="col" data-column="printed">As printed, {unit}</th>{per100 && <th scope="col" data-column="per100">Per $100</th>}</tr></thead>
           <tbody>
-            {rows(side, lines)}
-            <tr className="gov-budget__total"><th scope="row">{/^\(total/.test(total.label) ? `Total ${side}` : total.label} <span className="gov-money__tag">printed total of this statement</span></th><td className="gov-flows__num">{formatDollars(total.amount)}</td><td className="gov-muted" data-column="printed">{printed(total.amount)}</td></tr>
-            {side === 'expense' && breakdown.surplus && <tr className="gov-budget__total"><th scope="row">{breakdown.surplus.label}</th><td className="gov-flows__num">{formatDollars(breakdown.surplus.amount)}</td><td className="gov-muted" data-column="printed">{printed(breakdown.surplus.amount)}</td></tr>}
+            {rows(side, lines, total)}
+            <tr className="gov-budget__total"><th scope="row">{/^\(total/.test(total.label) ? `Total ${side}` : total.label} <span className="gov-money__tag">printed total of this statement</span></th><td className="gov-flows__num">{formatDollars(total.amount)}</td><td className="gov-muted" data-column="printed">{printed(total.amount)}</td>{per100 && <td data-column="per100">$100.00</td>}</tr>
+            {side === 'expense' && breakdown.surplus && <tr className="gov-budget__total"><th scope="row">{breakdown.surplus.label}</th><td className="gov-flows__num">{formatDollars(breakdown.surplus.amount)}</td><td className="gov-muted" data-column="printed">{printed(breakdown.surplus.amount)}</td>{per100 && <td data-column="per100">—</td>}</tr>}
           </tbody>
         </table>
       ))}

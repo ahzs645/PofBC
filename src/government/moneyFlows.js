@@ -206,7 +206,9 @@ export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_
     data,
     stale: Boolean(data && data !== checked),
     // An unknown organization in the link is reported, not silently swapped for another.
-    unknownNode: params.get('node') && !node ? params.get('node') : null
+    unknownNode: params.get('node') && !node ? params.get('node') : null,
+    // A perspective the link names without an organization: kept for the organization chosen next.
+    want: !node && MEASURE_IDS.includes(requested) && requested !== 'overview' ? requested : null
   }
 }
 
@@ -351,6 +353,44 @@ export const coverageSummary = (node) => {
   if (!parts.length && node.f) return 'Financial records only: no payment relationship matched'
   return parts.join(' · ').replace(/^./, (first) => first.toUpperCase())
 }
+/**
+ * What the site holds for an organization, kind by kind, for its holdings panel: published statements
+ * (and how many years are transcribed), the Adjusted Net Income table, transfers received and paid,
+ * its own supplier and grants schedules, its appearances in other bodies' schedules, estimates (a
+ * ministry or office), and salaries. Each item: { key, label, value (text, or null when none is
+ * collected), measure and dir to open it in, salaries (the employer key) }. A ministry lists what a
+ * ministry has; other organizations what they have. Each kind is its own measure: none is summed into
+ * another.
+ */
+export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, salaries = {} } = {}) => {
+  const node = nodes[id]
+  if (!node) return []
+  const record = finance[id] ?? null
+  const span = (runs) => (runs?.length ? mergeRuns(runs).map(([first, last]) => (first === last ? first : `${first} to ${last}`)).join(', ') : null)
+  const count = (runs) => yearsOfRuns(runs ?? []).size
+  const years = (runs) => { const n = count(runs); return n ? `${span(runs)} (${n} ${n === 1 ? 'year' : 'years'})` : null }
+  const items = []
+  const ministry = node.t === 'ministry' || node.t === 'office'
+  if (!ministry || record?.s) {
+    const statements = record?.s ? `${record.s} published${record.sy ? `, ${record.sy[0] === record.sy[1] ? record.sy[0] : `${record.sy[0]} to ${record.sy[1]}`}` : ''}${record.b?.length ? `; detailed figures for ${record.b.length} ${record.b.length === 1 ? 'year' : 'years'}` : '; none transcribed'}` : null
+    items.push({ key: 'statements', label: 'Financial statements', value: statements, measure: 'accounts' })
+    if (record?.ty) items.push({ key: 'summary', label: 'Public Accounts summary row', value: years([record.ty]), measure: 'accounts' })
+  }
+  if (ministry) {
+    items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out' })
+    if (record?.e) items.push({ key: 'estimates', label: 'Estimates against actual', value: years([record.e]) })
+  } else {
+    items.push({ key: 'transfers-in', label: 'Transfers received', value: years(node.tr), measure: 'transfers', dir: 'in' })
+    if (node.tp?.length) items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out' })
+  }
+  if (!ministry || node.sp?.length) items.push({ key: 'suppliers-out', label: 'Own supplier schedules', value: years(node.sp), measure: 'suppliers', dir: 'out' })
+  if (node.gp?.length) items.push({ key: 'grants-out', label: 'Own grants schedules', value: years(node.gp), measure: 'suppliers', dir: 'out' })
+  if (!ministry) items.push({ key: 'suppliers-in', label: 'Listed in others’ schedules', value: years([...(node.sr ?? []), ...(node.gr ?? [])]), measure: 'suppliers', dir: 'in' })
+  const pay = salaries[id] ?? (node.l ? { l: node.l } : null)
+  if (pay || !ministry) items.push({ key: 'salaries', label: 'Salaries', value: pay ? (pay.y ? `${pay.y[0] === pay.y[1] ? pay.y[0] : `${pay.y[0]} to ${pay.y[1]}`} (${pay.y[2]} ${pay.y[2] === 1 ? 'year' : 'years'})` : 'held in the Salaries view') : null, salaries: pay?.l ?? null })
+  return items
+}
+
 const mergeRuns = (runs) => {
   const sorted = [...runs].sort((a, b) => a[0].localeCompare(b[0]))
   const out = []
@@ -541,7 +581,8 @@ export const coverageStates = ({ data, id, measure, direction, groups, nodes = O
       const sum = (key) => payers.reduce((total, payer) => total + payer[key], 0)
       const printed = payers.map((payer) => `“${payer.name}”`).join(', ')
       states.push({ state: 'matched', amount: sum('matchedTotal'), rows: sum('matchedRows'), text: `Paid to organizations the site holds (printed as ${printed}).` })
-      states.push({ state: 'unmatched', amount: roundCents(sum('total') - sum('matchedTotal')), rows: sum('rows') - sum('matchedRows'), text: 'Published, paid to payees the site does not hold: other organizations and individuals. Not drawn.' })
+      const parts = unmatchedParts(payers.flatMap((payer) => payer.unmatched ?? []))
+      states.push({ state: 'unmatched', amount: roundCents(sum('total') - sum('matchedTotal')), rows: sum('rows') - sum('matchedRows'), text: 'Published, paid to payees the site does not hold: other organizations and individuals. Not drawn.', ...(parts ? { parts } : {}) })
       states.push({ state: 'published', amount: sum('total'), rows: sum('rows'), text: 'Everything the schedule prints for this ministry.' })
       states.push(threshold)
       return states
@@ -648,6 +689,38 @@ export const coverageReading = (states) => {
   const missing = find('not-collected')
   if (missing) return missing.text
   return states[0]?.text ?? ''
+}
+
+/** What each class of unmatched transfer rows is (research/finance/transfers/unmatched.csv). */
+export const UNMATCHED_LABELS = {
+  program: 'Program totals printed as one line',
+  'kept-out': 'Kept out by a reviewed decision',
+  ambiguous: 'A name more than one organization the site holds bears',
+  'organization-form': 'Printed with an organization’s form of name, not matched: outside the site’s catalogue, or awaiting a match',
+  other: 'Other payees: individuals, and organizations without such a word in their name (not separated)'
+}
+
+/**
+ * The transfer rows not drawn, by what they are: program totals (each program named), rows kept out
+ * by a decision, ambiguous names, payees printed with an organization's form of name, and the rest.
+ * The name-form class is a heuristic, and is said to be one. Null when the breakdown is not held.
+ */
+export const unmatchedParts = (list) => {
+  if (!list?.length) return null
+  const parts = []
+  for (const each of list) {
+    let part = parts.find((one) => one.key === each.class)
+    if (!part) { part = { key: each.class, label: UNMATCHED_LABELS[each.class] ?? each.class, amount: 0, rows: 0, programs: [] }; parts.push(part) }
+    part.amount += each.total
+    part.rows += each.rows
+    if (each.program) {
+      const program = part.programs.find((one) => one.name === each.program)
+      if (program) program.amount += each.total
+      else part.programs.push({ name: each.program, amount: each.total })
+    }
+  }
+  for (const part of parts) part.programs.sort((a, b) => b.amount - a.amount)
+  return parts
 }
 
 /** "$59,408 thousand": a figure printed in thousands, as printed. */

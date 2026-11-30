@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { MONEY_CHECKED, MONEY_NODES } from './moneyIndex.js'
 import {
-  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, TOP, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
+  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, TOP, holdingsOf, unmatchedParts, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
   edgesCsvRows, EDGES_CSV_HEADER, findEdge, fiscalLabel, flowGroups, formatCompact, formatDollars, identityInYear,
   lineageMatches, moneyParams, overviewPayers, perHundred, readMoneyPlace, searchMoneyNodes, sortRows, visibleRows,
   yearsOfRuns, yearsWithData, KIND_LABELS, figureKind, groupTitle, coverageReading, figureLine, periodRange, readTrail,
@@ -22,8 +22,11 @@ test('the address restores every part of the view, and unknown values fall back 
   const place = readMoneyPlace('?view=government&mode=money&fy=2024-25&node=northern-health&measure=suppliers&dir=out&vs=2020-21&per100=1&all=1&edge=suppliers:northern-health:2024-25~112&data=2001-01-01')
   assert.deepEqual(
     { ...place },
-    { fy: '2024-25', node: 'northern-health', measure: 'suppliers', dir: 'out', vs: '2020-21', per100: true, all: true, edge: 'suppliers:northern-health:2024-25~112', show: 'flow', data: '2001-01-01', stale: true, unknownNode: null }
+    { fy: '2024-25', node: 'northern-health', measure: 'suppliers', dir: 'out', vs: '2020-21', per100: true, all: true, edge: 'suppliers:northern-health:2024-25~112', show: 'flow', data: '2001-01-01', stale: true, unknownNode: null, want: null }
   )
+  // A perspective named without an organization is kept for the organization chosen next.
+  assert.equal(readMoneyPlace('?measure=accounts').want, 'accounts')
+  assert.equal(readMoneyPlace('?measure=accounts').measure, 'overview')
   const fallback = readMoneyPlace('?mode=money&fy=1850-51&node=not-a-body&measure=sideways&dir=up&vs=2024-25&fy=2024-25')
   assert.equal(fallback.fy, LATEST_FISCAL_YEAR)
   assert.equal(fallback.node, null)
@@ -467,4 +470,36 @@ test('the coverage line names an organization’s own schedules apart from its a
   const hydro = coverageSummary(MONEY_NODES['bc-hydro'])
   assert.match(hydro, /own supplier schedule 2024-25/)
   assert.match(hydro, /paid as a supplier 2006-07 to 2025-26/)
+})
+
+test('the holdings panel says, kind by kind, what is held and what is not collected', () => {
+  const salaries = { 'bc-hydro': { l: 'bc-hydro', y: ['2012-13', '2023-24', 12] } }
+  const hydro = Object.fromEntries(holdingsOf('bc-hydro', { salaries }).map((item) => [item.key, item]))
+  assert.match(hydro['suppliers-out'].value, /^2024-25 \(1 year\)$/)
+  assert.match(hydro['suppliers-in'].value, /2006-07 to 2025-26 \(20 years\)/)
+  assert.equal(hydro['suppliers-out'].dir, 'out')
+  assert.match(hydro.salaries.value, /2012-13 to 2023-24 \(12 years\)/)
+  // A finance-only organization: statements held, every payment kind not collected.
+  const bcsc = Object.fromEntries(holdingsOf('bc-securities-commission').map((item) => [item.key, item]))
+  assert.match(bcsc.statements.value, /published/)
+  assert.equal(bcsc['transfers-in'].value, null)
+  assert.equal(bcsc['suppliers-out'].value, null)
+  // A ministry: what it paid, not statements it does not publish.
+  const health = holdingsOf('ministry-of-health-2011').map((item) => item.key)
+  assert.ok(health.includes('transfers-out') && !health.includes('transfers-in') && !health.includes('statements'))
+})
+
+test('the transfer rows not drawn are broken down by class, adding to exactly what is not matched', () => {
+  const y2526 = year('2025-26')
+  const schedule = y2526.schedules.find((each) => each.kind === 'transfer')
+  const parts = unmatchedParts(schedule.coverage.unmatched)
+  assert.equal(parts.reduce((sum, part) => sum + part.amount, 0), schedule.coverage.total - schedule.coverage.matchedTotal)
+  assert.equal(parts.reduce((sum, part) => sum + part.rows, 0), schedule.coverage.rows - schedule.coverage.matchedRows)
+  const programs = parts.find((part) => part.key === 'program').programs.map((program) => program.name)
+  for (const name of ['Medical Services Plan claims', 'Income assistance', 'PharmaCare']) assert.ok(programs.includes(name), name)
+  // A ministry's own coverage carries its part.
+  const health = schedule.payers.find((payer) => payer.name === 'Health')
+  const states = coverageStates({ data: y2526, id: health.id, measure: 'transfers', direction: 'out', groups: flowGroups(y2526, health.id, 'transfers', 'out') })
+  const unmatched = states.find((state) => state.state === 'unmatched')
+  assert.equal(unmatched.parts.reduce((sum, part) => sum + part.amount, 0), unmatched.amount)
 })

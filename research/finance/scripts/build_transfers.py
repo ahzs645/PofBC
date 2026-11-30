@@ -41,11 +41,39 @@ Writes:
 
 import csv
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import transfers_common as t  # noqa: E402
 from finance_identity import NOT_A_BOARD, SCHOOL, Identities, stood, strip  # noqa: E402,F401 (re-exported for build_crf_suppliers.py)
+
+
+# A payee printed with an organization's form of name: a company, society, government, First Nation,
+# school, church and the like. A heuristic for the research queue and the coverage's breakdown, said
+# so wherever it is shown: some organizations have no such word, and the rest is not "individuals".
+ORGANIZATION_FORM = re.compile(
+    r'\b(LTD|LIMITED|INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LP|LLP|ULC|PARTNERSHIP|SOCIETY|ASSOCIATION|'
+    r'FOUNDATION|COUNCIL|TRUST|TRUSTEE|FUND|CLUB|CHURCH|PARISH|DIOCESE|ARCHDIOCESE|NATION|NATIONS|BAND|TRIBAL|'
+    r'CITY|TOWN|VILLAGE|DISTRICT|MUNICIPALITY|REGIONAL|COUNTY|GOVERNMENT|MINISTER|MINISTRY|RECEIVER|'
+    r'UNIVERSITY|COLLEGE|SCHOOL|SCHOOLS|ACADEMY|INSTITUTE|HOSPITAL|CENTRE|CENTER|AUTHORITY|BOARD|COMMISSION|'
+    r'AGENCY|SERVICES|COOPERATIVE|COOP|YMCA|YWCA|BANK|CREDIT UNION|ENTERPRISES|GROUP|HOLDINGS|INDUSTRIES|'
+    r'CONSULTING|CONSULTANTS|ASSOC|SOC|INST)\b')
+
+
+def unmatched_class(key, rule):
+    """The class of a payee not matched: kept out by decision, ambiguous, printed with an
+    organization's name form, or other (individuals and organizations not recognizable by name)."""
+    if rule == 'decision':
+        return 'kept-out'
+    if rule == 'ambiguous':
+        return 'ambiguous'
+    return 'organization-form' if ORGANIZATION_FORM.search(key) else 'other'
+
+
+def count(classes, ministry, kind, program, amount):
+    n, total = classes.get((ministry, kind, program), (0, 0))
+    classes[(ministry, kind, program)] = (n + 1, total + amount)
 
 
 def main():
@@ -68,6 +96,20 @@ def main():
 
     review = []
 
+    # Program totals (transfers/program-lines.csv): a line that is a program's payments printed as one
+    # payee, not an organization. Never matched; counted apart, like the CRF's aggregate lines.
+    programs = {}
+    with open(os.path.join(out_dir, 'transfers', 'program-lines.csv'), newline='') as f:
+        for row in csv.DictReader(f):
+            key = t.payee_key(row['payee_key'])
+            if key != row['payee_key'] or key in decisions or not row['program'] or not row['note']:
+                raise SystemExit(f'program-lines.csv: {row["payee_key"]}')
+            programs[key] = row
+    seen_programs = set()
+    # What every row not matched is, for the coverage (transfers/unmatched.csv): never a payee's name.
+    unmatched = []
+    queue = {}
+
     aliases = {}
     totals = []
     payer_totals = []
@@ -75,9 +117,22 @@ def main():
     for fye in sorted(t.FILES):
         rows = t.rows_of(cache, fye)
         matched = []
+        classes = {}
         for payee, ministry, amount, source_row in rows:
             key = t.payee_key(payee)
+            if key in programs:
+                seen_programs.add(key)
+                count(classes, ministry, 'program', programs[key]['program'], amount)
+                continue
             body, rule, note = match(key, fye)
+            if not body:
+                kind = unmatched_class(key, rule)
+                count(classes, ministry, kind, '', amount)
+                if kind == 'organization-form':
+                    q = queue.setdefault(key, {'payee_key': key, 'rows': 0, 'total': 0, 'first_fye': fye, 'last_fye': fye})
+                    q['rows'] += 1
+                    q['total'] += amount
+                    q['last_fye'] = fye
             if body and not stood(identities.record(body), f'{fye - 1}-04-01', f'{fye}-03-31'):
                 review.append((fye, payee, ministry, amount, body))
             if rule in ('decision', 'ambiguous') or body:
@@ -101,6 +156,11 @@ def main():
             by_payer[row['ministry_as_printed']]['matched_rows'] += 1
             by_payer[row['ministry_as_printed']]['matched_total'] += row['amount']
         payer_totals.extend(sorted(by_payer.values(), key=lambda e: e['ministry_as_printed']))
+        for (ministry, kind, program), (n, total) in sorted(classes.items()):
+            unmatched.append({'fye': fye, 'ministry_as_printed': ministry, 'class': kind, 'program': program, 'rows': n, 'total': total})
+        # Everything not matched is in exactly one class.
+        if sum(n for n, _ in classes.values()) != len(rows) - len(matched) or sum(v for _, v in classes.values()) != sum(r[2] for r in rows) - sum(r['amount'] for r in matched):
+            raise SystemExit(f'FYE {fye}: the unmatched classes do not add to the unmatched rows')
         totals.append({'fye': fye, 'rows': len(rows), 'total': sum(r[2] for r in rows), 'matched_rows': len(matched),
                        'matched_total': sum(r['amount'] for r in matched), 'bodies': len({r['body_id'] for r in matched}), 'source_url': t.url_of(fye)})
         print(f'FYE {fye}: {len(rows)} rows, ${totals[-1]["total"]:,}; matched {len(matched)} rows, ${totals[-1]["matched_total"]:,}, {totals[-1]["bodies"]} bodies', file=sys.stderr)
@@ -116,6 +176,19 @@ def main():
     for key in decisions:
         if not any(seen == key for seen, _ in aliases):
             print(f'alias-decisions.csv: {key} is in no file', file=sys.stderr)
+    for key in programs:
+        if key not in seen_programs:
+            print(f'program-lines.csv: {key} is in no file', file=sys.stderr)
+    with open(os.path.join(out_dir, 'transfers', 'unmatched.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, ['fye', 'ministry_as_printed', 'class', 'program', 'rows', 'total'], lineterminator='\n')
+        w.writeheader()
+        w.writerows(unmatched)
+    # The research queue: payees printed with an organization's name form and not matched, largest
+    # first. Written to the cache only, like every unmatched name (it is not reviewed for individuals).
+    with open(os.path.join(cache, 'unmatched-organizations.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, ['payee_key', 'rows', 'total', 'first_fye', 'last_fye'], lineterminator='\n')
+        w.writeheader()
+        w.writerows(sorted(queue.values(), key=lambda e: -e['total']))
     for row in identities.unused():
         print(f'identity-decisions.csv: {row["payee_key"]} → {row["body_id"]} ({row["from"] or "…"} to {row["to"] or "…"}) matched no transfer', file=sys.stderr)
     for fye, payee, ministry, amount, body in review:

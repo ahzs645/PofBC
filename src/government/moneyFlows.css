@@ -192,6 +192,7 @@
 .gov-flows__search-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 16px; }
 .gov-flows__picks { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
 .gov-flows__picks-title { margin: 14px 8px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--gov-ink-4); }
+.gov-flows__picks-note { margin: 10px 8px 2px; font-size: 13px; color: var(--gov-ink-3); }
 .gov-flows__picks-empty { padding: 12px 8px; font-size: 14px; color: var(--gov-ink-3); }
 .gov-flows__pick {
   display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: center; column-gap: 10px;
@@ -237,6 +238,14 @@
 .gov-flows__org-text .gov-eyebrow, .gov-flows__intro .gov-eyebrow { margin-bottom: 4px; }
 .gov-flows__org-name { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -0.005em; text-wrap: balance; }
 .gov-flows__org-years { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--gov-ink-3); }
+.gov-flows__holdings-block { margin-top: 14px; }
+.gov-flows__holdings-block .gov-flows__subheading { margin: 0 0 6px; }
+.gov-flows__holdings { display: grid; gap: 4px; margin: 0; font-size: 13px; line-height: 1.4; }
+.gov-flows__holding { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 8px; }
+.gov-flows__holding dt { color: var(--gov-ink-3); }
+.gov-flows__holding dd { margin: 0; min-width: 0; }
+.gov-flows__holding .gov-link-button { text-align: left; }
+.gov-flows__holdings-fold { margin-top: 8px; }
 .gov-flows__org-links { margin: 6px 0 0; font-size: 13.5px; }
 .gov-flows__org-links a { text-decoration: none; }
 .gov-flows__org-links a:hover { text-decoration: underline; }
@@ -670,3 +679,9 @@ div.gov-flows__row-main { cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .gov-flows__band, .gov-flows__thin-line, .gov-flows__stage[data-pending] > * { transition: none; }
 }
+
+/* What the transfer rows not drawn are, class by class. */
+.gov-flows__unmatched { display: grid; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.4; }
+.gov-flows__unmatched li { padding-left: 10px; border-left: 3px solid var(--gov-outline); }
+.gov-flows__unmatched li[data-class='program'] { border-left-color: var(--gov-mid); }
+.gov-flows__unmatched-fold { margin-top: 8px; }

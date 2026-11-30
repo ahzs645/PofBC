@@ -98,10 +98,14 @@ test('each year’s transfer coverage is totals.csv, and its ministries add to i
     const fye = fyeOf(file.year)
     const printed = totals.find((row) => Number(row.fye) === fye)
     const schedule = file.schedules.find((each) => each.kind === 'transfer')
-    assert.deepEqual(schedule.coverage, {
+    const { unmatched, ...counts } = schedule.coverage
+    assert.deepEqual(counts, {
       rows: Number(printed.rows), total: Number(printed.total), matchedRows: Number(printed.matched_rows),
       matchedTotal: Number(printed.matched_total), recipients: Number(printed.bodies)
     })
+    // What is not matched is broken down by class (transfers/unmatched.csv), adding to it exactly.
+    assert.equal(unmatched.reduce((sum, each) => sum + each.rows, 0), counts.rows - counts.matchedRows, file.year)
+    assert.equal(unmatched.reduce((sum, each) => sum + each.total, 0), counts.total - counts.matchedTotal, file.year)
     const edges = transferEdges(file)
     assert.equal(edges.reduce((sum, edge) => sum + edge.amount, 0), Number(printed.matched_total), file.year)
     for (const key of ['rows', 'total', 'matchedRows', 'matchedTotal']) {
@@ -166,7 +170,8 @@ test('the index agrees with the year files', () => {
     assert.equal(entry.schedules, file.schedules.length)
     assert.equal(entry.edges, file.edges.length)
     const transfer = file.schedules.find((each) => each.kind === 'transfer')
-    assert.deepEqual(entry.transfer, { ...transfer.coverage, payers: transfer.payers.length, edges: transferEdges(file).length })
+    const { unmatched, ...counts } = transfer.coverage
+    assert.deepEqual(entry.transfer, { ...counts, payers: transfer.payers.length, edges: transferEdges(file).length })
     assert.deepEqual(entry.supplierPayment.map((each) => each.id), file.schedules.filter((each) => each.kind === 'supplier-payment').map((each) => each.id))
     // Grants schedules are listed apart, and only in a year that has one.
     const grants = file.schedules.filter((each) => each.kind === 'grant')

@@ -37,19 +37,20 @@ import { holdScrollFrom } from '../site/holdScroll.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { csvText, saveText } from '../salaries/exportCsv.js'
 import { MONEY_CHECKED } from './moneyIndex.js'
+import { MONEY_SALARIES } from './moneyHoldings.js'
 import { FINANCE_INDEX } from './financeIndex.js'
 import { relatedBodyPlace } from './relatedBodies.js'
 import { PRESENT_YEAR } from './snapshot.js'
 import { Sheet } from './Sheet.jsx'
 import {
   EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, ORG_NODES, TYPE_LABELS, clampYear, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
-  comparisonGaps, defaultDirection, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
+  comparisonGaps, defaultDirection, formatPerHundred, holdingsOf, perHundred, unmatchedParts, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
   measureFor, moneyParams, nameOf, overviewPayers, periodRange, readMoneyPlace, readTrail, scopeShort, searchMoneyNodes, startingPoints,
   stepYear, trailAfter, typeOf, visibleRows, yearEntry, yearsFor, yearsWithData
 } from './moneyFlows.js'
 import {
   AccountsFlow, AccountsRows, AccountsTables, CompareRows, Coverage, EdgeEvidence, FlowRows, FlowTable, KindMark, LineEvidence,
-  Mark, OtherEvidence, useArrowGroup, useLogo, useWidth
+  Mark, OtherEvidence, UnmatchedParts, shownAmount, useArrowGroup, useLogo, useWidth
 } from './MoneyFlowsParts.jsx'
 import './money.css'
 import './budget.css'
@@ -236,7 +237,7 @@ const OptionsMenu = ({ fy, vs, years = FISCAL_YEARS, per100, onCompare, onPer100
  * Empty, it offers real starting points: where the reader has been, the year's largest paying
  * ministries and the organizations whose own schedules are collected.
  */
-const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current }) => {
+const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current, wanted = null }) => {
   const [query, setQuery] = useState('')
   const input = useRef(null)
   const box = useRef(null)
@@ -278,6 +279,7 @@ const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current })
           <button type="button" className="gov-button gov-flows__search-close" onClick={onClose}>Cancel</button>
         </div>
         <div className="gov-flows__search-body">
+          {wanted && wanted !== 'overview' && <p className="gov-flows__picks-note">The organization you choose opens on {MEASURES.find((each) => each.id === wanted)?.label.toLowerCase()}.</p>}
           {query
             ? (
               <ul className="gov-flows__picks" aria-label="Organizations found">
@@ -316,13 +318,13 @@ const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current })
 const OVERVIEW_TOP = 8
 
 /** A paying ministry's published total, with the part paid to organizations the site holds solid. */
-const PayerRow = ({ payer, max, onHop }) => {
+const PayerRow = ({ payer, max, onHop, per100 = false, base = 0 }) => {
   const body = (
     <>
       <KindMark type={payer.id ? 'ministry' : null} />
       <span className="gov-flows__row-text">
         <span className="gov-flows__row-name">{payer.siteName ?? payer.name}{!payer.id && <span className="gov-muted"> · not joined to an atlas identity</span>}</span>
-        <span className="gov-flows__row-meta"><strong className="gov-flows__num">{formatCompact(payer.total)}</strong><span className="gov-flows__row-kind"> published · {formatCompact(payer.matchedTotal)} to organizations the site holds</span></span>
+        <span className="gov-flows__row-meta"><strong className="gov-flows__num">{shownAmount(payer.total, { per100, base })}</strong><span className="gov-flows__row-kind"> published · {per100 ? `${formatPerHundred(perHundred(payer.matchedTotal, base))} per $100` : formatCompact(payer.matchedTotal)} to organizations the site holds</span></span>
         <span className="gov-flows__payer-track" aria-hidden="true">
           <span className="gov-flows__payer-bar" style={{ width: `${Math.max(0.6, (payer.total / max) * 100)}%` }}>
             <span className="gov-flows__payer-matched" style={{ width: `${payer.total ? (payer.matchedTotal / payer.total) * 100 : 0}%` }} />
@@ -341,7 +343,7 @@ const PayerRow = ({ payer, max, onHop }) => {
   )
 }
 
-const Overview = ({ data, fy, dataB, vs, onHop, onHopMeasure }) => {
+const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) => {
   const [all, setAll] = useState(false)
   const schedule = data.schedules.find((each) => each.kind === 'transfer')
   const payers = overviewPayers(data)
@@ -349,6 +351,7 @@ const Overview = ({ data, fy, dataB, vs, onHop, onHopMeasure }) => {
   const max = Math.max(1, ...payers.map((payer) => payer.total))
   const { schedules } = startingPoints(data)
   const coverage = schedule?.coverage
+  const unmatched = unmatchedParts(coverage?.unmatched)
   const compare = useMemo(() => {
     if (!dataB) return null
     const rows = (file) => overviewPayers(file).map((payer) => ({ id: payer.id, name: payer.siteName ?? payer.name, type: payer.id ? 'ministry' : null, printed: [payer.name], amount: payer.total, edges: [] }))
@@ -369,11 +372,18 @@ const Overview = ({ data, fy, dataB, vs, onHop, onHopMeasure }) => {
               <span data-state="unmatched" style={{ flexGrow: coverage.total - coverage.matchedTotal, flexBasis: 0 }} />
             </div>
             <p className="gov-flows__reading">{formatCompact(coverage.matchedTotal)} to {coverage.recipients} organizations the site holds (solid); {formatCompact(coverage.total - coverage.matchedTotal)} to other payees and individuals, not drawn (hatched). Not the Province’s spending: that is the <SiteLink to={{ view: 'government', mode: 'budget', fy }}>Budget view’s statement</SiteLink>.</p>
+            {unmatched && (
+              <Disclosure className="gov-flows__unmatched-fold" summary={`What the ${formatCompact(coverage.total - coverage.matchedTotal)} not drawn is`}>
+                <UnmatchedParts parts={unmatched} />
+                <p className="gov-flows__foot">The name-form class is read from words in the printed name (Ltd., Society, City of, Nation, School…): a research queue, not a finding. No payee’s name is shown, since individuals are among them.</p>
+              </Disclosure>
+            )}
           </div>
         )}
         <h3 className="gov-flows__subheading">Paying ministries, largest first</h3>
         <ol className="gov-flows__rows gov-flows__rows--list">
-          {shown.map((payer) => <PayerRow key={`${payer.id}-${payer.name}`} payer={payer} max={max} onHop={(id) => onHopMeasure(id, 'transfers', 'out')} />)}
+          {per100 && coverage && <p className="gov-flows__figure-line">Each ministry per $100 of the {formatDollars(coverage.total)} the schedule publishes, not of government spending</p>}
+          {shown.map((payer) => <PayerRow key={`${payer.id}-${payer.name}`} payer={payer} max={max} per100={per100} base={coverage?.total ?? 0} onHop={(id) => onHopMeasure(id, 'transfers', 'out')} />)}
         </ol>
         {payers.length > OVERVIEW_TOP && <button type="button" className="gov-flows__more" aria-expanded={all} onClick={(event) => { if (all) holdScrollFrom(event); setAll((value) => !value) }}>{all ? `Show the largest ${OVERVIEW_TOP}` : `Show all ${payers.length} paying ministries`}</button>}
       </section>
@@ -404,7 +414,8 @@ const Overview = ({ data, fy, dataB, vs, onHop, onHopMeasure }) => {
       {compare && (
         <section className="gov-card gov-flows__group" aria-labelledby="money-overview-compare">
           <h2 className="gov-flows__group-title" id="money-overview-compare">{fy} against {vs} <span className="gov-muted">· published totals by paying ministry</span></h2>
-          <CompareRows rows={compare} aYear={fy} bYear={vs} onSelectNode={(id) => onHop(id)} onPickEdge={() => {}} all={all} onToggleAll={() => setAll((value) => !value)} />
+          <CompareRows rows={compare} aYear={fy} bYear={vs} onSelectNode={(id) => onHop(id)} onPickEdge={() => {}} all={all} onToggleAll={() => setAll((value) => !value)}
+            per100={per100} bases={{ a: coverage?.total ?? 0, b: dataB.schedules.find((each) => each.kind === 'transfer')?.coverage.total ?? 0 }} />
         </section>
       )}
     </>
@@ -455,7 +466,38 @@ const Trail = ({ trail, compact }) => {
  * and its coverage goes below the rows (`coverageBelow` links to it), so the rows start on the
  * first screen. On a wide screen the main pane carries the page's heading, so the panel's is h2.
  */
-const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, coverageBelow, perspectiveNote, panel }) => {
+/**
+ * What the site holds for the organization, kind by kind: statements, transfers, its own schedules,
+ * its appearances in others', salaries. A held kind opens its perspective (or the Salaries view); a
+ * kind with nothing reads "none collected", never a zero. Each kind is a different measure.
+ */
+const Holdings = ({ node, onOpen, folded }) => {
+  const items = holdingsOf(node, { salaries: MONEY_SALARIES })
+  if (!items.length) return null
+  const list = (
+    <dl className="gov-flows__holdings">
+      {items.map((item) => (
+        <div key={item.key} className="gov-flows__holding" data-held={item.value ? '' : undefined}>
+          <dt>{item.label}</dt>
+          <dd>
+            {!item.value
+              ? <span className="gov-muted">none collected</span>
+              : item.measure
+                ? <button type="button" className="gov-link-button" onClick={() => onOpen(item.measure, item.dir)}>{item.value}</button>
+                : item.salaries
+                  ? <SiteLink to={{ view: 'salaries', employer: item.salaries }}>{item.value} →</SiteLink>
+                  : item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+  return folded
+    ? <Disclosure className="gov-flows__holdings-fold" summary="What the site holds">{list}</Disclosure>
+    : <section className="gov-flows__holdings-block" aria-label="What the site holds"><h3 className="gov-flows__subheading">What the site holds</h3>{list}</section>
+}
+
+const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, coverageBelow, perspectiveNote, panel, onOpen }) => {
   const orgType = typeOf(node, data)
   const atlas = atlasPlace(node, orgType, fy, { relatedPlace: relatedBodyPlace, presentYear: PRESENT_YEAR })
   const Heading = panel ? 'h2' : 'h1'
@@ -475,7 +517,7 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
         <div className="gov-flows__org-text">
           {!tight && <p className="gov-eyebrow">{kind}</p>}
           <Heading className="gov-flows__org-name" id={titleId}>{nameOf(node, data)}</Heading>
-          {!compact && <p className="gov-flows__org-years">{coverageSummary(ORG_NODES[node]) || 'No reported payment collected'}</p>}
+          {!compact && !onOpen && <p className="gov-flows__org-years">{coverageSummary(ORG_NODES[node]) || 'No reported payment collected'}</p>}
           {tight
             ? (
               <p className="gov-flows__org-links gov-flows__org-line">
@@ -488,6 +530,7 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
             : <p className="gov-flows__org-links">{link}</p>}
         </div>
       </div>
+      {onOpen && !tight && <Holdings node={node} onOpen={onOpen} folded={compact} />}
       {perspectiveNote}
       {coverage}
       {!compact && <About />}
@@ -524,6 +567,9 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
   const [trail, setTrail] = useState(() => readTrail(globalThis.history?.state))
   const [copied, setCopied] = useState(false)
   const [searching, setSearching] = useState(false)
+  // The perspective a reader chose before any organization (a perspective button on the overview, or
+  // a link that names one without an organization): the organization they then pick opens in it.
+  const [wanted, setWanted] = useState(() => place.want ?? null)
   const orgButton = useRef(null)
   const lastRow = useRef(null)
   const [stageRef, stageWidth] = useWidth()
@@ -565,8 +611,10 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
   // A year before the payment files begin (accounts reach back to 1999-00) has no year file to load.
   const year = useJson(FISCAL_YEARS.includes(fy) ? `money/${fy}.json` : null)
   const other = useJson(vs && FISCAL_YEARS.includes(vs) ? `money/${vs}.json` : null)
-  // While another year loads, the last one stays on screen, dimmed, so nothing jumps.
-  const data = year.data ?? year.previous
+  // While another year loads, the last one stays on screen, dimmed, so nothing jumps. Once the load
+  // has failed (or the year has no file) it is not shown: another year's figures under this year's
+  // label would read as this year's.
+  const data = year.data ?? (year.loading ? year.previous : null)
   const pending = year.loading && Boolean(year.previous)
   const dataB = other.data
   const finance = node ? FINANCE_INDEX[node] : null
@@ -600,6 +648,11 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
     const nextYear = clampYear(fy, next)
     update({ measure: next, fy: nextYear, vs: vs && yearsFor(next).includes(vs) && vs !== nextYear ? vs : null, dir: defaultDirection(node, next, nextYear), edge: null, all: false })
   }
+  // A kind in the holdings panel opens its perspective, from the side it names.
+  const openHolding = useCallback((next, nextDir) => {
+    const nextYear = clampYear(fy, next)
+    update({ measure: next, fy: nextYear, vs: vs && yearsFor(next).includes(vs) && vs !== nextYear ? vs : null, dir: nextDir ?? defaultDirection(node, next, nextYear), edge: null, all: false })
+  }, [fy, vs, node, update])
   const setYear = (next) => { if (next) update({ fy: next, vs: vs === next ? null : vs, edge: null }) }
   // A row chosen from the keyboard hands the focus to its evidence's heading once that is drawn.
   const focusEvidence = useRef(false)
@@ -640,6 +693,12 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
     }
     return alignYears(rowsA, rowsB, { aYear: fy, bYear: vs, held })
   }, [identityB, groups, fy, vs, data, dataB, node, focusB, dir])
+
+  // Per $100 in a comparison divides each year by its own total: only where each year has one group.
+  const compareBases = useMemo(() => {
+    const groupsB = identityB?.chosen?.groups ?? []
+    return groups.length === 1 && groupsB.length === 1 ? { a: groups[0].total, b: groupsB[0].total } : null
+  }, [groups, identityB])
 
   // What the evidence shows.
   const evidence = useMemo(() => {
@@ -742,7 +801,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
   const empty = groups.length === 0 || groups.every((group) => !group.rows.length && !group.total)
   const coverage = flowing && data && states.length > 0 && !empty && <Coverage states={states} per100={per100} folded={!wide && !tight} />
   const org = node && !landing && (
-    <OrgContext node={node} data={data} fy={fy} logo={logo} trail={trail} compact={!wide} tight={tight} panel={wide} coverage={tight ? null : coverage} coverageBelow={tight && Boolean(coverage)} />
+    <OrgContext node={node} data={data} fy={fy} logo={logo} trail={trail} compact={!wide} tight={tight} panel={wide} coverage={tight ? null : coverage} coverageBelow={tight && Boolean(coverage)} onOpen={openHolding} />
   )
   // On a tight screen the coverage follows the rows, in the page and one tap from the header (rule E).
   const coverageCard = tight && coverage && (
@@ -789,8 +848,10 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
       ? (
         <section className="gov-card gov-flows__group" aria-labelledby="money-flow-title">
           <h2 className="gov-flows__group-title" id="money-flow-title">{measureLabel}: {fy} against {vs}</h2>
+          {per100 && !compareBases && <p className="gov-notice">Per $100 needs one total in each year; this comparison has more than one schedule in a year, which are never added together, so it is shown in dollars.</p>}
           <CompareRows
             rows={compareRows} aYear={fy} bYear={vs} onSelectNode={(id) => selectNode(id)} onPickEdge={pickEdge} selected={edge}
+            per100={per100} bases={compareBases}
             all={all} onToggleAll={() => update({ all: !all })}
             focusNote={compareGaps.length
               ? compareGaps.map((gap, at) => <p key={at} className="gov-notice" data-gap={gap.state}>{gap.text}</p>)
@@ -861,7 +922,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
       {!finance && <AccountsState state="none" orgType={orgType} />}
       {finance && record.loading && <p className="gov-muted" role="status">Loading its Public Accounts records…</p>}
       {finance && record.error && <p className="gov-money__warning" role="alert">Its records could not be loaded. <button type="button" className="gov-link-button" onClick={record.retry}>Retry</button></p>}
-      {record.data && <Accounts record={record.data} fy={fy} vs={vs} selected={edge} onPick={pickEdge} orgType={orgType} show={show} wideChart={ribbons} />}
+      {record.data && <Accounts record={record.data} fy={fy} vs={vs} selected={edge} onPick={pickEdge} orgType={orgType} show={show} wideChart={ribbons} per100={per100} />}
     </section>
   )
 
@@ -889,7 +950,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
         </button>
         <div className="segmented gov-segmented gov-flows__measures" ref={measuresRef} role="group" aria-label="Perspective">
           {MEASURES.map((each) => (
-            <button key={each.id} type="button" data-roving={`m:${each.id}`} tabIndex={bar.tabIndexFor(`m:${each.id}`)} aria-pressed={measure === each.id} onClick={(event) => (node || each.id === 'overview' ? setMeasure(each.id, event) : setSearching(true))}
+            <button key={each.id} type="button" data-roving={`m:${each.id}`} tabIndex={bar.tabIndexFor(`m:${each.id}`)} aria-pressed={measure === each.id} onClick={(event) => (node || each.id === 'overview' ? setMeasure(each.id, event) : (setWanted(each.id), setSearching(true)))}
               aria-label={!node && each.id !== 'overview' ? `${each.label}: choose an organization first` : each.label}>
               {/* Both labels are drawn and CSS shows the one that fits, so a resize never catches the wrong one. */}
               <span className="gov-flows__label-long">{SHORT_LABELS[each.id]}</span>
@@ -926,7 +987,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
             : node && <h1 className="gov-flows__sr" id="money-org-title">{orgName}</h1>)}
           {!wide && (landing ? intro : org)}
           {!data && year.loading && <p className="gov-card gov-muted gov-flows__loading" role="status">Loading the {fy} relationships…</p>}
-          {data && landing && <Overview data={data} fy={fy} dataB={dataB} vs={vs} onHop={(id) => selectNode(id)} onHopMeasure={(id, nextMeasure, nextDir) => selectNode(id, nextMeasure, nextDir)} />}
+          {data && landing && <Overview data={data} fy={fy} dataB={dataB} vs={vs} per100={per100} onHop={(id) => selectNode(id)} onHopMeasure={(id, nextMeasure, nextDir) => selectNode(id, nextMeasure, nextDir)} />}
           {!landing && (flowing || measure === 'accounts') && flowHead}
           {!landing && flows}
           {!landing && coverageCard}
@@ -948,8 +1009,9 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
       {searching && (
         <SearchDialog
           data={data} fy={fy} trail={trail} current={node}
-          onPick={(id) => selectNode(id)}
-          onOverview={toOverview}
+          wanted={node ? null : wanted}
+          onPick={(id) => { selectNode(id, !node && wanted ? wanted : undefined); setWanted(null) }}
+          onOverview={() => { setWanted(null); toOverview() }}
           onClose={() => { setSearching(false); requestAnimationFrame(() => orgButton.current?.focus()) }}
         />
       )}
@@ -967,7 +1029,7 @@ const AccountsState = ({ state, orgType, statement }) => (
   </div>
 )
 
-const Accounts = ({ record, fy, vs, selected, onPick, orgType, show, wideChart }) => {
+const Accounts = ({ record, fy, vs, selected, onPick, orgType, show, wideChart, per100 = false }) => {
   const account = accountsFor(record, fy)
   const accountB = vs ? accountsFor(record, vs) : null
   const years = (record.breakdowns ?? []).map((each) => each.year)
@@ -979,10 +1041,10 @@ const Accounts = ({ record, fy, vs, selected, onPick, orgType, show, wideChart }
           <p className="gov-flows__total"><strong className="gov-flows__num">{formatDollars(account.breakdown.expenseTotal.amount)}</strong> <span>expense recorded</span></p>
           {account.breakdown.surplus && <p className="gov-flows__total gov-flows__surplus"><strong className="gov-flows__num">{formatDollars(account.breakdown.surplus.amount)}</strong> <span>{account.breakdown.surplus.label.replace(/\s*\(note[^)]*\)/i, '')}, as printed: stated, not drawn as a balance</span></p>}
           {show === 'table'
-            ? <AccountsTables breakdown={account.breakdown} selected={selected} onPick={onPick} />
+            ? <AccountsTables breakdown={account.breakdown} selected={selected} onPick={onPick} per100={per100} />
             : wideChart
-              ? <AccountsFlow breakdown={account.breakdown} selected={selected} onPick={onPick} />
-              : <AccountsRows breakdown={account.breakdown} selected={selected} onPick={onPick} />}
+              ? <AccountsFlow breakdown={account.breakdown} selected={selected} onPick={onPick} per100={per100} />
+              : <AccountsRows breakdown={account.breakdown} selected={selected} onPick={onPick} per100={per100} />}
         </>
         : <AccountsState state={account.state} orgType={orgType} statement={account.statement} />}
       {account.state === 'summary' && (
