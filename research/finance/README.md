@@ -50,6 +50,44 @@ Reproduce:
     node research/finance/scripts/dump_bodies.mjs research/finance/cache/bodies.json
     python3 -I research/finance/scripts/build_transfers.py research/finance/cache/transfers research/finance/cache/bodies.json research/finance
 
+**What is not matched** (`transfers/unmatched.csv`). Every row not matched is counted in one class,
+per year and paying ministry as printed, and the classes add exactly to the rows and dollars not
+matched (the build stops otherwise). No payee's name is written: only counts and totals.
+
+| Class | What it is |
+|---|---|
+| `program` | A program's payments printed as one payee line, listed by hand in `transfers/program-lines.csv` with the program it belongs to (Medical Services Plan claims, income assistance, PharmaCare, child care, the Seniors' Supplement, foster care, youth agreements, disaster financial assistance, the pandemic benefit programs, LiveSmart BC, election expenses, "MISCELLANEOUS"). Never matched, like the CRF's aggregate lines. |
+| `kept-out` | A payee kept out by a decision in `alias-decisions.csv` (a parent advisory council, a foundation). |
+| `ambiguous` | A spelling naming more than one identity. |
+| `organization-form` | A payee whose printed name has an organization's form (Ltd., Inc., Society, Association, City of, District, Nation, Band, School, University, Centre, Government, Minister, Receiver General…): an organization outside the catalogue, or one awaiting a match. A heuristic, said to be one wherever it is shown; the list of these names, largest first, is written to `cache/transfers/unmatched-organizations.csv` only, as a research queue. |
+| `other` | Everything else: individuals, and organizations with no such word in their name. The two are not separated. |
+
+FYE 2026: $19.24 billion not matched is $11.19 billion of program totals (Medical Services Plan
+claims $5.47 billion, income assistance $3.35 billion, PharmaCare $2.14 billion, child care $143
+million, …), $7.24 billion printed with an organization's form of name (9,528 rows), $795 million
+other (5,750 rows) and $6.5 million kept out by decision.
+
+## Source versions
+
+`source-versions.csv` records every official file the research reads (the 20 Government Transfers
+CSVs, the 20 Other Supplier Payments files, and each supplier schedule's document): its URL, SHA-256,
+size in bytes, the day it was read, and a captured copy where there is one (a document read from the
+Internet Archive is its own capture). An official file can be replaced at the same URL; the hash says
+whether the file at the link is still the one read. Each schedule in the Money year files carries its
+version (`source.version`), shown in a row's evidence.
+
+    python3 -I research/finance/scripts/record_source_versions.py research/finance           # record (fetches missing documents)
+    python3 -I research/finance/scripts/record_source_versions.py research/finance --check   # exit 1 if a cached file changed
+
+Recording keeps the day of a file whose hash is unchanged. Where a schedule's `index.csv` note gave a
+shortened hash ("sha256 2856aa86...d71a44"), the file must agree with it or recording stops: BC
+Hydro's note had two characters transposed ("…1c9bcb8b" for "…9c1bcb8b"; the same 209-page file,
+modified 29 September 2025) and was corrected. Northern Health 2019-20 and 2020-21 are read from
+Internet Archive captures, which refused automated requests when the versions were recorded: their
+rows carry the capture URL and the shortened hash from the note, and no full hash yet. The raw files
+stay in the gitignored cache; the record is what makes a change detectable and the archived copy
+findable.
+
 ## B. Revenue by source and expense by function
 
 **Source.** Each body's own audited statement of operations: the Public Accounts' `sup-e` PDFs, and the
@@ -610,13 +648,23 @@ Excerpt (`public/money/2024-25.json`, one payer, two edges and three nodes shown
   (2024-25 today). Coverage is listed per schedule and never summed across payers or kinds.
 - `MONEY_SOURCES`: `{ transfers: { title, url }, crfSuppliers: { title, url }, suppliers: [{ id, payer,
   title, url }] }`; `suppliers` has one entry per body's supplier or grants schedule (by `id`).
-- `MONEY_NODES`: `id → { n: name, t: type, k?: entity kind, tp?, tr?, sp?, sr?, gp?, gr? }`: the fiscal
+- `MONEY_NODES`: `id → { n: name, t: type, k?: entity kind, a?: other names, l?: salaries employer key, tp?, tr?, sp?, sr?, gp?, gr? }`
+  (`a` holds the short names, aliases and legal names search reads: "UNBC", "SD57", "Association of
+  Doctors of BC"): the fiscal
   years the organization pays (`tp`) or is paid (`tr`) in the transfers, pays (`sp`) or is paid
   (`sr`) in supplier schedules (the CRF's among them), and pays (`gp`) or is paid (`gr`) in grants
   schedules, as runs of consecutive years `[first, last]`. Example:
   `"tourism-prince-george": {"n":"Tourism Prince George","t":"related","gr":[["2024-25","2024-25"]],"sr":[["2024-25","2024-25"]],"tr":[["2011-12","2011-12"],["2020-21","2022-23"],["2024-25","2024-25"]]}`.
   A ministry is a payer (`tp`) in every year the schedule prints it, even when none of its payees is
   a site body (its file then shows its published total with no edge). 351 organizations.
+
+**`src/government/moneyHoldings.js`** (generated with it): `MONEY_SALARIES`, per organization the
+employer key the Salaries view opens and, where the government salary index holds the employer, its
+first and last year and number of years. The organization card's "What the site holds" panel reads it
+with `MONEY_NODES` and the finance index (`holdingsOf` in `moneyFlows.js`): statements, the Adjusted
+Net Income row, transfers, the organization's own schedules, its appearances in others', and
+salaries, each a measure of its own and none summed into another; a kind with nothing held reads
+"none collected".
 
 **Edges per year** (transfers + the bodies' supplier schedules + grants + CRF supplier payments):
 2006-07 575 + 90 (CRF), 2007-08 417 + 101, 2008-09 404 + 119, 2009-10 382 + 99, 2010-11 378 + 112,
@@ -716,10 +764,14 @@ and leaving the view.
 - "Public Safety and Solicitor General" in FYE 2016 waits for an atlas episode for 2015-16 (as the
   estimates do); "Officers of the Legislature" could be split only from another source.
 - Transfer recipients are matched by name without checking that the body stood in the year (the
-  section A rule); supplier recipients are checked.
-- Payees the site does not hold are counted in coverage only. The bodies' schedules collected are
-  section D's (Northern Health, Interior Health, BC Hydro, ICBC, UNBC, the City of Prince George); the
-  other health authorities, Crowns and universities are not collected yet.
+  section A rule); supplier recipients are checked. Six transfer rows, $262.7 million, fall outside
+  their body's atlas dates and are listed for review by `build_transfers.py`.
+- Payees the site does not hold are counted in coverage only, by class (section A, "What is not
+  matched"). The bodies' schedules collected are section D's; most other health authorities, Crowns
+  and universities are not collected yet.
+- A schedule goes in the year file of the fiscal year its period ends in. School District No. 57's
+  2025-26 report (July 2025 to June 2026) would open a 2026-27 year that has no transfers or CRF
+  schedule yet, which the build does not support; it is not collected.
 
 ## F. From the Consolidated Revenue Fund: Other Supplier Payments
 
