@@ -16,7 +16,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { FINANCE_INDEX, FINANCE_SOURCES } from './financeIndex.js'
 import { SourceList } from '../site/SourceList.jsx'
 import { Breakdown, BudgetActual, FromMinistries, fiscalYearEnding } from './MoneyParts.jsx'
-import { MONEY_NODES, MONEY_YEARS } from './moneyIndex.js'
+import { moneyAvailability } from './moneyFlows.js'
 import { SiteLink } from '../site/navigation.jsx'
 import './money.css'
 
@@ -75,8 +75,17 @@ const fifthHeadings = (rows) => {
   return runs
 }
 
+const FLOWS_LINK = {
+  transfers: 'Explore its payments in Money flows →',
+  suppliers: 'Explore its supplier and grants schedules in Money flows →',
+  accounts: 'Explore its accounts in Money flows →'
+}
+
 export const Money = ({ node, year }) => {
   const entry = FINANCE_INDEX[node.id]
+  // The explorer's own rule for what it holds about this body (moneyFlows.js): the card is shown, and
+  // links into the explorer, whenever there is either a Public Accounts record or a reported payment.
+  const flows = useMemo(() => moneyAvailability(node.id, { year: year ? fiscalYearEnding(Number(year)) : null }), [node.id, year])
   const [state, setState] = useState({ status: 'idle' })
   const [version, setVersion] = useState(0)
   const [allStatements, setAllStatements] = useState(false)
@@ -107,7 +116,7 @@ export const Money = ({ node, year }) => {
     return [...byText.entries()]
   }, [rows])
 
-  if (!entry) return null
+  if (!entry && !flows) return null
   const heading = `money-${node.id}`
   const latestName = rows[0]?.name
   const twice = new Set(rows.filter((row, at) => rows.findIndex((other) => other.year === row.year) !== at).map((row) => row.year))
@@ -118,10 +127,12 @@ export const Money = ({ node, year }) => {
   return (
     <section className="gov-card gov-money" aria-labelledby={heading}>
       <h2 id={heading} className="gov-card__heading">Money</h2>
-      {MONEY_NODES[node.id] && <p className="gov-links gov-money__flows-link">
-        {/* The reported payments to and from this body, in the government view's Money flows mode. */}
-        <SiteLink to={{ view: 'government', mode: 'money', node: node.id, ...(MONEY_YEARS.some((entry) => entry.year === fiscalYearEnding(Number(year))) ? { fy: fiscalYearEnding(Number(year)) } : {}) }}>Explore in Money flows →</SiteLink>
+      {flows && <p className="gov-links gov-money__flows-link">
+        {/* This body in the government view's Money flows mode: its payments, or its accounts where no payment is matched. */}
+        <SiteLink to={flows.to}>{FLOWS_LINK[flows.measure]}</SiteLink>
+        {year && flows.fy !== fiscalYearEnding(Number(year)) && <span className="gov-muted"> Opens {flows.fy}, the nearest year held.</span>}
       </p>}
+      {!entry && <p className="gov-muted gov-money__note">No Public Accounts record (statements, the Adjusted Net Income table or estimates) is held for this body. Its reported payments are in Money flows.</p>}
       {state.status === 'loading' && <p className="gov-muted" role="status">Loading the Public Accounts records…</p>}
       {state.status === 'failed' && <p className="gov-muted" role="alert">The Public Accounts records could not be loaded. <button type="button" onClick={() => setVersion((value) => value + 1)}>Retry</button></p>}
       {state.status === 'ready' && <>

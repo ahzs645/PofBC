@@ -131,11 +131,13 @@ export const yearsOfRuns = (runs = []) => {
  * Net Income table's row) and `statement` (a published statement, not transcribed). The picker
  * shows the rest as gaps, so a year with nothing collected is visibly a gap and not a zero.
  */
-export const yearsWithData = (id, measure, { nodes = ORG_NODES, finance = null, years = yearsFor(measure) } = {}) => {
+export const yearsWithData = (id, measure, { nodes = ORG_NODES, finance = null, years = yearsFor(measure), index = MONEY_YEARS } = {}) => {
   const out = new Map()
   const node = id ? nodes[id] : null
   if (measure === 'overview') {
-    for (const year of years) out.set(year, ['schedule'])
+    // The overview is the Province's Government Transfers schedule: a year whose file holds only
+    // organizations' own schedules (a school district's July-to-June year) is marked as such.
+    for (const year of years) out.set(year, [yearEntry(year, index)?.transfer ? 'schedule' : 'own'])
     return out
   }
   if (!node) return out
@@ -179,6 +181,40 @@ export const measureFor = (id, current, year, nodes = ORG_NODES) => {
   const transfers = has(node.tp) || has(node.tr)
   const suppliers = has(node.sp) || has(node.sr) || has(node.gp) || has(node.gr)
   return !transfers && suppliers ? 'suppliers' : 'transfers'
+}
+
+/**
+ * What financial information the site holds for an organization, and where a Money entry point to it
+ * opens: the one rule the organization pages (atlas panel, related bodies), the atlas toolbar and the
+ * explorer share, so a body the explorer can open is never without a way into it. Null when the
+ * site holds nothing: no reported payment and no Public Accounts record. Otherwise:
+ *
+ *   measures   the years each perspective holds for it (transfers, suppliers and grants, accounts);
+ *   measure    the perspective its entry point opens: accounts for a body with records only, else
+ *              transfers, or its supplier and grants schedules when those are what it has;
+ *   fy         the year it opens on: `year` (a fiscal year such as "2024-25") when held, else the
+ *              latest held year before it, else the earliest held;
+ *   to         the address, for a SiteLink.
+ */
+export const moneyAvailability = (id, { year = null, nodes = ORG_NODES, finance = FINANCE_INDEX } = {}) => {
+  const node = id ? nodes[id] : null
+  if (!node) return null
+  const record = finance[id] ?? null
+  const runs = (...keys) => [...yearsOfRuns(keys.flatMap((key) => node[key] ?? []))].sort()
+  const measures = {
+    transfers: runs('tp', 'tr'),
+    suppliers: runs('sp', 'sr', 'gp', 'gr'),
+    accounts: record ? [...yearsWithData(id, 'accounts', { nodes, finance: record }).keys()].sort() : []
+  }
+  if (!record && !measures.transfers.length && !measures.suppliers.length) return null
+  const wanted = year ?? LATEST_FISCAL_YEAR
+  let measure = node.f ? 'accounts' : measureFor(id, 'overview', wanted, nodes)
+  if (!measures[measure].length) measure = ['transfers', 'suppliers', 'accounts'].find((each) => measures[each].length) ?? 'accounts'
+  const list = measures[measure]
+  const fy = list.length
+    ? (list.includes(wanted) ? wanted : list.filter((each) => each < wanted).at(-1) ?? list[0])
+    : clampYear(wanted, measure)
+  return { measures, measure, fy, to: moneyParams({ fy, node: id, measure, dir: defaultDirection(id, measure, fy, nodes) }) }
 }
 
 // ── The address ─────────────────────────────────────────────────────────────────────────────────
@@ -406,19 +442,43 @@ export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, sal
     items.push({ key: 'statements', label: 'Financial statements', value: statements, measure: 'accounts' })
     if (record?.ty) items.push({ key: 'summary', label: 'Public Accounts summary row', value: years([record.ty]), measure: 'accounts' })
   }
+  // The Money years each kind is held in (`years`), and an organization's own schedules one by one
+  // with the year each is filed under (`schedules`), so a holding opens a year that has it.
+  const held = (runs) => [...yearsOfRuns(runs ?? [])].sort()
+  const filed = (key) => index.flatMap((entry) => (entry[key] ?? []).filter((schedule) => schedule.payer === id).map((schedule) => ({ fy: entry.year, label: schedule.label })))
   if (ministry) {
-    items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out' })
+    items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out', years: held(node.tp) })
     if (record?.e) items.push({ key: 'estimates', label: 'Estimates against actual', value: years([record.e]) })
   } else {
-    items.push({ key: 'transfers-in', label: 'Transfers received', value: years(node.tr), measure: 'transfers', dir: 'in' })
-    if (node.tp?.length) items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out' })
+    items.push({ key: 'transfers-in', label: 'Transfers received', value: years(node.tr), measure: 'transfers', dir: 'in', years: held(node.tr) })
+    if (node.tp?.length) items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out', years: held(node.tp) })
   }
-  if (!ministry || node.sp?.length) items.push({ key: 'suppliers-out', label: 'Own supplier schedules', value: ownSchedules('supplierPayment') ?? years(node.sp), measure: 'suppliers', dir: 'out' })
-  if (node.gp?.length) items.push({ key: 'grants-out', label: 'Own grants schedules', value: ownSchedules('grant') ?? years(node.gp), measure: 'suppliers', dir: 'out' })
-  if (!ministry) items.push({ key: 'suppliers-in', label: 'Listed in others’ schedules', value: years([...(node.sr ?? []), ...(node.gr ?? [])]), measure: 'suppliers', dir: 'in' })
+  if (!ministry || node.sp?.length) items.push({ key: 'suppliers-out', label: 'Own supplier schedules', value: ownSchedules('supplierPayment') ?? years(node.sp), measure: 'suppliers', dir: 'out', years: held(node.sp), schedules: filed('supplierPayment') })
+  if (node.gp?.length) items.push({ key: 'grants-out', label: 'Own grants schedules', value: ownSchedules('grant') ?? years(node.gp), measure: 'suppliers', dir: 'out', years: held(node.gp), schedules: filed('grant') })
+  if (!ministry) items.push({ key: 'suppliers-in', label: 'Listed in others’ schedules', value: years([...(node.sr ?? []), ...(node.gr ?? [])]), measure: 'suppliers', dir: 'in', years: held([...(node.sr ?? []), ...(node.gr ?? [])]) })
   const pay = salaries[id] ?? (node.l ? { l: node.l } : null)
   if (pay || !ministry) items.push({ key: 'salaries', label: 'Salaries', value: pay ? (pay.y ? `${pay.y[0] === pay.y[1] ? pay.y[0] : `${pay.y[0]} to ${pay.y[1]}`} (${pay.y[2]} ${pay.y[2] === 1 ? 'year' : 'years'})` : 'held in the Salaries view') : null, salaries: pay?.l ?? null })
   return items
+}
+
+const SCHEDULE_WORDS = { 'suppliers-out': 'supplier schedule', 'grants-out': 'grants schedule' }
+/**
+ * Where a held kind in the holdings panel opens, when the year on screen does not hold it. Ordinary
+ * switching keeps the year; a holding names what is held, so it opens a year that holds it, saying
+ * which: [] when the year on screen holds it (or it has no years, as accounts reach every year);
+ * each of an organization's own schedules, newest first, by its own label ("Open 2024 supplier
+ * schedule"); else the nearest held year (the latest before the one on screen, or the earliest after).
+ */
+export const holdingTargets = (item, fy) => {
+  if (!item?.value || !item.measure || !item.years?.length || item.years.includes(fy)) return []
+  if (item.schedules?.length) {
+    const words = SCHEDULE_WORDS[item.key] ?? 'schedule'
+    return [...item.schedules].sort((a, b) => b.fy.localeCompare(a.fy) || b.label.localeCompare(a.label))
+      .map((schedule) => ({ fy: schedule.fy, text: `Open ${schedule.label} ${words}`, note: schedule.label !== schedule.fy ? `filed under ${schedule.fy}` : null }))
+  }
+  const before = item.years.filter((year) => year < fy).at(-1)
+  const target = before ?? item.years.find((year) => year > fy)
+  return target ? [{ fy: target, text: `Open ${target}`, note: null }] : []
 }
 
 const mergeRuns = (runs) => {
@@ -765,6 +825,22 @@ export const overviewPayers = (data) => {
   return [...(schedule.payers ?? [])]
     .map((payer) => ({ ...payer, siteName: payer.id ? nameOf(payer.id, data) : null }))
     .sort((a, b) => b.total - a.total)
+}
+
+/**
+ * The overview's comparison of two years, paying ministry by paying ministry. A ministry is listed in
+ * one year only as a change only when both years hold the Province's Government Transfers schedule:
+ * a year without it (not yet published, or a year holding only organizations' own schedules) has no
+ * ministry rows to compare, so nothing reads as appeared or disappeared. Returns null without a
+ * year to compare; `{ state: 'not-collected', missing }` (the years without the schedule) when the
+ * comparison cannot be made; else `{ state: 'compared', rows }`.
+ */
+export const overviewComparison = (dataA, dataB) => {
+  if (!dataA || !dataB) return null
+  const missing = [dataA, dataB].filter((data) => !data.schedules.some((schedule) => schedule.kind === 'transfer')).map((data) => data.year)
+  if (missing.length) return { state: 'not-collected', missing, rows: [] }
+  const rows = (file) => overviewPayers(file).map((payer) => ({ id: payer.id, name: payer.siteName ?? payer.name, type: payer.id ? 'ministry' : null, printed: [payer.name], amount: payer.total, edges: [] }))
+  return { state: 'compared', missing: [], rows: alignYears(rows(dataA), rows(dataB), { aYear: dataA.year, bYear: dataB.year }) }
 }
 
 /**

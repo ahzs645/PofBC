@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { MONEY_CHECKED, MONEY_NODES } from './moneyIndex.js'
 import {
-  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, PROVINCIAL_YEARS, TOP, holdingsOf, unmatchedParts, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
+  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, PROVINCIAL_YEARS, TOP, holdingTargets, holdingsOf, moneyAvailability, overviewComparison, unmatchedParts, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
   edgesCsvRows, EDGES_CSV_HEADER, findEdge, fiscalLabel, flowGroups, formatCompact, formatDollars, identityInYear,
   lineageMatches, moneyParams, overviewPayers, perHundred, readMoneyPlace, searchMoneyNodes, sortRows, visibleRows,
   yearsOfRuns, yearsWithData, KIND_LABELS, figureKind, groupTitle, coverageReading, figureLine, periodRange, readTrail,
@@ -522,4 +522,62 @@ test('a year with only bodies’ own schedules is held, but the mode opens on th
   assert.ok(!file.schedules.some((each) => each.kind === 'transfer'))
   const states = coverageStates({ data: file, id: 'school-district-57', measure: 'transfers', direction: 'in', groups: [] })
   assert.equal(states[0].state, 'not-collected')
+})
+
+test('the overview compares paying ministries only when both years hold the Province’s schedule', () => {
+  const last = FISCAL_YEARS.at(-1)
+  const own = year(last)
+  const provincial = year(LATEST_FISCAL_YEAR)
+  // A year without the Government Transfers schedule: no ministry reads as appeared or disappeared.
+  for (const [a, b] of [[own, provincial], [provincial, own]]) {
+    const compared = overviewComparison(a, b)
+    assert.equal(compared.state, 'not-collected')
+    assert.deepEqual(compared.missing, [last])
+    assert.deepEqual(compared.rows, [])
+  }
+  // Two provincial years still compare, every paying ministry a row.
+  const ordinary = overviewComparison(provincial, y2425)
+  assert.equal(ordinary.state, 'compared')
+  assert.ok(ordinary.rows.length > 0)
+  assert.ok(ordinary.rows.every((row) => row.status !== 'not-collected'))
+  assert.equal(overviewComparison(provincial, null), null)
+  // The overview's year picker tells a provincial year from one with organizations' schedules only.
+  const has = yearsWithData(null, 'overview')
+  assert.deepEqual(has.get(LATEST_FISCAL_YEAR), ['schedule'])
+  assert.deepEqual(has.get(last), ['own'])
+})
+
+test('a holding names a period held: it opens that period when the year on screen does not hold it', () => {
+  const item = (id, key) => holdingsOf(id).find((each) => each.key === key)
+  // BC Hydro's only own schedule is 2024-25: from 2025-26 the holding opens 2024-25 and says so.
+  assert.deepEqual(holdingTargets(item('bc-hydro', 'suppliers-out'), '2025-26'), [{ fy: '2024-25', text: 'Open 2024-25 supplier schedule', note: null }])
+  assert.deepEqual(holdingTargets(item('bc-hydro', 'suppliers-out'), '2024-25'), [])
+  // A calendar-year schedule by its own label, with the Money year it is filed under.
+  assert.deepEqual(holdingTargets(item('city-of-prince-george', 'grants-out'), '2025-26'), [{ fy: '2024-25', text: 'Open 2024 grants schedule', note: 'filed under 2024-25' }])
+  // Several schedules: each one, newest first.
+  assert.deepEqual(holdingTargets(item('school-district-57', 'suppliers-out'), '2024-25').map((target) => target.fy), [FISCAL_YEARS.at(-1), '2025-26'])
+  // Nothing held: nothing to open.
+  assert.deepEqual(holdingTargets(item('bc-securities-commission', 'suppliers-out'), '2025-26'), [])
+})
+
+test('every organization the explorer can open has a Money entry point, opening a perspective and year it holds', () => {
+  for (const id of Object.keys(ORG_NODES)) {
+    const found = moneyAvailability(id)
+    assert.ok(found, id)
+    const years = found.measures[found.measure]
+    assert.ok(!years.length || years.includes(found.fy), `${id} opens ${found.measure} ${found.fy}`)
+    assert.equal(readMoneyPlace(`?${new URLSearchParams(Object.entries(found.to).filter(([, value]) => value !== null))}`).node, id)
+  }
+  // Records only: its accounts.
+  const accountsOnly = Object.keys(ORG_NODES).find((id) => ORG_NODES[id].f)
+  assert.equal(moneyAvailability(accountsOnly).measure, 'accounts')
+  // Payments without a Public Accounts record: a body listed only in others' supplier schedules opens
+  // them, in the latest year held before the one asked for.
+  const listedOnly = Object.keys(MONEY_NODES).find((id) => !FINANCE_INDEX[id] && !MONEY_NODES[id].tr && !MONEY_NODES[id].tp && MONEY_NODES[id].sr && !yearsOfRuns(MONEY_NODES[id].sr).has(LATEST_FISCAL_YEAR))
+  if (listedOnly) {
+    const found = moneyAvailability(listedOnly, { year: LATEST_FISCAL_YEAR })
+    assert.equal(found.measure, 'suppliers')
+    assert.ok(found.fy < LATEST_FISCAL_YEAR)
+  }
+  assert.equal(moneyAvailability('no-such-body'), null)
 })

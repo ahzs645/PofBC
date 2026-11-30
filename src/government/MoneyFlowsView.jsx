@@ -44,8 +44,8 @@ import { PRESENT_YEAR } from './snapshot.js'
 import { Sheet } from './Sheet.jsx'
 import {
   EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, ORG_NODES, TYPE_LABELS, clampYear, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
-  comparisonGaps, defaultDirection, formatPerHundred, holdingsOf, perHundred, unmatchedParts, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
-  measureFor, moneyParams, nameOf, overviewPayers, periodRange, readMoneyPlace, readTrail, scopeShort, searchMoneyNodes, startingPoints,
+  comparisonGaps, defaultDirection, formatPerHundred, holdingTargets, holdingsOf, perHundred, unmatchedParts, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
+  measureFor, moneyParams, nameOf, overviewComparison, overviewPayers, periodRange, readMoneyPlace, readTrail, scopeShort, searchMoneyNodes, startingPoints,
   stepYear, trailAfter, typeOf, visibleRows, yearEntry, yearsFor, yearsWithData
 } from './moneyFlows.js'
 import {
@@ -127,7 +127,7 @@ const SearchGlyph = () => (
 
 // ── The toolbar ─────────────────────────────────────────────────────────────────────────────────
 
-const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'detailed figures', summary: 'summary row', statement: 'published statement, not transcribed', schedule: 'schedule' }
+const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'detailed figures', summary: 'summary row', statement: 'published statement, not transcribed', schedule: 'provincial transfer schedule', own: 'organization schedules only, no provincial transfer schedule' }
 
 /**
  * The year as a stepper: one year back or on, and the year itself opens every year, each marked
@@ -171,7 +171,7 @@ const YearControl = ({ value, years = FISCAL_YEARS, has, onChange, describe, tab
             {years.map((year) => (
               <button
                 key={year} type="button" data-year={year} aria-pressed={year === value} data-has={has.get(year) ? '' : undefined}
-                data-level={has.get(year)?.length === 1 && has.get(year)[0] === 'statement' ? 'statement' : undefined}
+                data-level={has.get(year)?.length === 1 && (has.get(year)[0] === 'statement' || has.get(year)[0] === 'own') ? 'statement' : undefined}
                 aria-label={`${year}: ${what(year)}`} title={`${year}: ${what(year)}`}
                 onClick={() => { onChange(year); setOpen(false); trigger.current?.focus() }}
               >
@@ -183,6 +183,9 @@ const YearControl = ({ value, years = FISCAL_YEARS, has, onChange, describe, tab
             <span className="gov-flows__year-key" data-has="" aria-hidden="true" /> data in this perspective
             {[...has.values()].some((what) => what.includes('statement') && !what.includes('lines') && !what.includes('summary')) && <>
               <span className="gov-flows__year-key" data-has="" data-level="statement" aria-hidden="true" /> statement only, not transcribed
+            </>}
+            {[...has.values()].some((what) => what.includes('own')) && <>
+              <span className="gov-flows__year-key" data-has="" data-level="statement" aria-hidden="true" /> organization schedules only
             </>}
             <span className="gov-flows__year-key" aria-hidden="true" /> nothing collected
           </p>
@@ -352,11 +355,9 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
   const { schedules } = startingPoints(data)
   const coverage = schedule?.coverage
   const unmatched = unmatchedParts(coverage?.unmatched)
-  const compare = useMemo(() => {
-    if (!dataB) return null
-    const rows = (file) => overviewPayers(file).map((payer) => ({ id: payer.id, name: payer.siteName ?? payer.name, type: payer.id ? 'ministry' : null, printed: [payer.name], amount: payer.total, edges: [] }))
-    return alignYears(rows(data), rows(dataB), { aYear: fy, bYear: vs })
-  }, [data, dataB, fy, vs])
+  // Only two years that both hold the Province's schedule are compared: a missing schedule is not a
+  // ministry that stopped (or started) paying.
+  const compare = useMemo(() => overviewComparison(data, dataB), [data, dataB])
   return (
     <>
       <section className="gov-card gov-flows__group" aria-labelledby="money-overview-title">
@@ -419,8 +420,14 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
       {compare && (
         <section className="gov-card gov-flows__group" aria-labelledby="money-overview-compare">
           <h2 className="gov-flows__group-title" id="money-overview-compare">{fy} against {vs} <span className="gov-muted">· published totals by paying ministry</span></h2>
-          <CompareRows rows={compare} aYear={fy} bYear={vs} onSelectNode={(id) => onHop(id)} onPickEdge={() => {}} all={all} onToggleAll={() => setAll((value) => !value)}
-            per100={per100} bases={{ a: coverage?.total ?? 0, b: dataB.schedules.find((each) => each.kind === 'transfer')?.coverage.total ?? 0 }} />
+          {compare.state === 'compared'
+            ? <CompareRows rows={compare.rows} aYear={fy} bYear={vs} onSelectNode={(id) => onHop(id)} onPickEdge={() => {}} all={all} onToggleAll={() => setAll((value) => !value)}
+              per100={per100} bases={{ a: coverage?.total ?? 0, b: dataB.schedules.find((each) => each.kind === 'transfer')?.coverage.total ?? 0 }} />
+            : (
+              <div className="gov-flows__empty" data-state="not-collected">
+                <p><strong>Provincial transfer data are not available for this comparison.</strong> The Province’s Government Transfers schedule is not held for {compare.missing.join(' or ')}, so no paying ministry can be compared between {fy} and {vs}. This is a gap in the sources, not a change in payments.</p>
+              </div>
+              )}
         </section>
       )}
     </>
@@ -476,17 +483,32 @@ const Trail = ({ trail, compact }) => {
  * its appearances in others', salaries. A held kind opens its perspective (or the Salaries view); a
  * kind with nothing reads "none collected", never a zero. Each kind is a different measure.
  */
-const Holdings = ({ node, onOpen, folded }) => {
+const Holdings = ({ node, fy, onOpen, folded }) => {
   const items = holdingsOf(node, { salaries: MONEY_SALARIES })
   if (!items.length) return null
   const list = (
     <dl className="gov-flows__holdings">
-      {items.map((item) => (
+      {items.map((item) => {
+        // A holding not held in the year on screen opens the period it names, and says so.
+        const targets = holdingTargets(item, fy)
+        return (
         <div key={item.key} className="gov-flows__holding" data-held={item.value ? '' : undefined}>
           <dt>{item.label}</dt>
           <dd>
             {!item.value
               ? <span className="gov-muted">none collected</span>
+              : item.measure && targets.length
+                ? <>
+                  {item.value}
+                  <span className="gov-flows__holding-open">
+                    <span className="gov-muted">Not held for {fy}.</span>
+                    {targets.map((target) => (
+                      <button key={`${target.fy}-${target.text}`} type="button" className="gov-link-button" onClick={() => onOpen(item.measure, item.dir, target.fy)}>
+                        {target.text}{target.note && <span className="gov-muted"> ({target.note})</span>} →
+                      </button>
+                    ))}
+                  </span>
+                </>
               : item.measure
                 ? <button type="button" className="gov-link-button" onClick={() => onOpen(item.measure, item.dir)}>{item.value}</button>
                 : item.salaries
@@ -494,7 +516,8 @@ const Holdings = ({ node, onOpen, folded }) => {
                   : item.value}
           </dd>
         </div>
-      ))}
+        )
+      })}
     </dl>
   )
   return folded
@@ -535,7 +558,7 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
             : <p className="gov-flows__org-links">{link}</p>}
         </div>
       </div>
-      {onOpen && !tight && <Holdings node={node} onOpen={onOpen} folded={compact} />}
+      {onOpen && !tight && <Holdings node={node} fy={fy} onOpen={onOpen} folded={compact} />}
       {perspectiveNote}
       {coverage}
       {!compact && <About />}
@@ -653,9 +676,10 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
     const nextYear = clampYear(fy, next)
     update({ measure: next, fy: nextYear, vs: vs && yearsFor(next).includes(vs) && vs !== nextYear ? vs : null, dir: defaultDirection(node, next, nextYear), edge: null, all: false })
   }
-  // A kind in the holdings panel opens its perspective, from the side it names.
-  const openHolding = useCallback((next, nextDir) => {
-    const nextYear = clampYear(fy, next)
+  // A kind in the holdings panel opens its perspective, from the side it names: in the year on screen,
+  // or in the year of the schedule it names when the year on screen does not hold it.
+  const openHolding = useCallback((next, nextDir, wantedYear) => {
+    const nextYear = wantedYear ?? clampYear(fy, next)
     update({ measure: next, fy: nextYear, vs: vs && yearsFor(next).includes(vs) && vs !== nextYear ? vs : null, dir: nextDir ?? defaultDirection(node, next, nextYear), edge: null, all: false })
   }, [fy, vs, node, update])
   const setYear = (next) => { if (next) update({ fy: next, vs: vs === next ? null : vs, edge: null }) }

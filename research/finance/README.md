@@ -875,6 +875,18 @@ and leaving the view.
   Where an organization's own schedules are named (the holdings panel, the coverage line), they go by
   their own labels and periods ("2024-25, 2025-26, each July to June"), not the Money years they are
   filed under; its appearances in others' schedules still go by Money year.
+- The overview compares two years paying ministry by paying ministry only when both hold the
+  Government Transfers schedule (`overviewComparison`); otherwise it says provincial transfer data are
+  not available for the comparison, and no ministry reads as appeared or disappeared. Its year picker
+  marks a year holding only organizations' own schedules apart from a provincial year.
+- A holding the year on screen does not hold opens the period it names (`holdingTargets`): "Open
+  2024-25 supplier schedule", or each of several schedules, with the Money year it is filed under.
+  Switching perspective otherwise keeps the year.
+- One rule says whether the site holds financial information for an organization and where its Money
+  entry point opens (`moneyAvailability`): any organization the explorer can open (`ORG_NODES`, the
+  payment identities and the finance index together). The organization pages' Money card uses it, so
+  a body with accounts only opens its accounts, and a body with payments but no Public Accounts record
+  still has a card and a link, opening the latest year held at or before the one on screen.
 
 ## F. From the Consolidated Revenue Fund: Other Supplier Payments
 

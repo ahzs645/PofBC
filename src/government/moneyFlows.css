@@ -245,6 +245,7 @@
 .gov-flows__holding dt { color: var(--gov-ink-3); }
 .gov-flows__holding dd { margin: 0; min-width: 0; }
 .gov-flows__holding .gov-link-button { text-align: left; }
+.gov-flows__holding-open { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 2px; }
 .gov-flows__holdings-fold { margin-top: 8px; }
 .gov-flows__org-links { margin: 6px 0 0; font-size: 13.5px; }
 .gov-flows__org-links a { text-decoration: none; }
