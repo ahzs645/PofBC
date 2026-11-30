@@ -88,22 +88,35 @@ is what makes a change detectable and an archived copy findable.
 **Archived copies.** `--archive` looks up each file's closest Internet Archive capture through the
 availability API on archive.org, slowly (it refuses bursts), and `archive_status` says what is known:
 `same` (the capture's bytes were fetched and hash to the record), `different`, `unverified` (a capture
-exists; its bytes were not compared), `none` (no capture). On 30 November 46 of the 58 files had a
-capture and 12 had none: the transfer and CRF CSVs for FYE 2024 to FYE 2026, and the supplier documents
-of BC Housing, CNC, Northern Health 2025-26, School District No. 57 (both years) and UNBC. (A first pass
-found no capture for four more, which a second found: the API's answers vary between calls.) None could be byte-verified here: web.archive.org itself
-(captures, and the CDX index that gives each capture's digest) drops every connection from this
-environment's network, which is otherwise unrestricted, and the web fetcher refuses the host too. So
-Northern Health 2019-20 and 2020-21, read from their captures on 29 November, still carry only the
-shortened hash from their note. From a network that reaches web.archive.org:
+exists; its bytes were not compared), `none` (no capture).
 
-    curl -L -o nh-2019-20.pdf 'https://web.archive.org/web/20250823131027id_/https://www.northernhealth.ca/…/vendor-payments-2019-20.pdf'
-    python3 -I research/finance/scripts/record_source_versions.py research/finance --verified suppliers/northern-health/2019-20=nh-2019-20.pdf
+Status on 30 November, of 58 files: **13 `same`, 44 `unverified`, 1 `none`.**
 
-records the full hash (after checking it against the note) and marks the capture `same`; the same
-command with any recorded file compares its capture. Submitting the twelve uncaptured files to the
-Internet Archive's Save Page Now would make each recoverable; that is a request to an outside service
-and was not made.
+- web.archive.org itself (captures, and the CDX index that gives each capture's digest) drops every
+  connection from this environment's network, which is otherwise unrestricted, so captures were
+  saved and compared from another network.
+- The twelve files that had no capture were submitted to the Internet Archive's Save Page Now. For
+  each that was saved, the replay of its exact timestamp (`…/web/<timestamp>id_/<url>`) was
+  downloaded and hashed: the transfer and CRF files for FYE 2024 to FYE 2026, BC Housing, CNC,
+  Northern Health 2025-26 and UNBC are the same bytes. School District No. 57's 2024-25 file is
+  `same` at another address (`22.files.edl.io`), since the sd57.bc.ca link could not be saved (HTTP
+  520). Its 2025-26 final report could not be saved either and stays `none`: the board attachments
+  found instead were a memo and a draft, not the report.
+- The official downloads made at the same time matched every recorded size and hash, so none of the
+  twelve has changed at its link since it was read.
+- Northern Health 2019-20 and 2020-21 were read from captures. Their replays were fetched, agree with
+  the shortened hashes in their notes, and now carry their full hash and size (`same`). The same rows
+  come out of this repository's `--verified` command run on those two files.
+- The 44 `unverified` rows are captures made by others before this work, mostly September 2024 for
+  the catalogue files. They exist, but their bytes have not been compared.
+
+From a network that reaches web.archive.org, compare a capture with the file read:
+
+    curl -L -o capture 'https://web.archive.org/web/<timestamp>id_/<original url>'
+    python3 -I research/finance/scripts/record_source_versions.py research/finance --verified <source>/<key>=capture
+
+First check that a real document came back, not an error page. For a row with no hash yet, the
+command records the capture's hash after checking it against the note's shortened one.
 
 ## B. Revenue by source and expense by function
 
