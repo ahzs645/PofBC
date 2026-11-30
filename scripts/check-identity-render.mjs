@@ -123,6 +123,12 @@ try {
   assert.ok(overview.includes('Browse the register'), 'register is not reachable from overview')
   const { CollectedMarkView } = await server.ssrLoadModule('/src/gallery/CollectedMarkView.jsx')
   const { collectedEntriesOf } = await server.ssrLoadModule('/src/gallery/collectedCollections.js')
+  const keremeos = collectedEntriesOf('municipality-keremeos')
+    .find(({ id }) => id === 'keremeos-development-guide-2011')
+  assert.ok(keremeos, 'the Keremeos guide mark has no gallery entry')
+  const keremeosDetail = renderToStaticMarkup(React.createElement(CollectedMarkView, { entry: keremeos }))
+  assert.ok(keremeosDetail.includes('href="/PofBC/identity-archival-reports/keremeos-development-guide-2011.svg"'))
+  assert.ok(keremeosDetail.includes('href="https://soscp.org/wp-content/uploads/2017/07/keremeos_development_guide.pdf#page=12"'))
   const surveyDesigns = collectedEntriesOf('sub-british-columbia-geological-survey')
   for (const id of ['bcgs-survey-seal', 'bcgs-centennial-1995', 'bcgs-anniversary-2020', 'bcgs-founding-year-seal']) {
     const design = surveyDesigns.find((entry) => entry.id === id)
