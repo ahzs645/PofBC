@@ -195,8 +195,10 @@ Columbia and the City of Prince George. Every figure is cash paid in the period,
 
 ### Collected schedules
 
-Fourteen schedules, fetched 29 November 2026: twelve of payments to suppliers (`kind`
-`supplier-payment`) and two of grants and contributions (`kind` `grant`, below). "Printed totals" are
+Twenty schedules: fourteen fetched 29 November 2026 and six on 30 November (School District No. 57,
+the Regional District of Fraser-Fort George's two, the College of New Caledonia, BC Housing and PHSA);
+seventeen of payments to suppliers (`kind` `supplier-payment`) and three of grants and contributions
+(`kind` `grant`, below). "Printed totals" are
 the listed suppliers / the suppliers at or under the threshold / all suppliers, as the document prints
 them ("–" where it prints none). "Parsed" is the sum of every listed row read; "matched" are the rows
 whose supplier is a site body (or a ministry episode or registered entity), which are the only rows
@@ -218,9 +220,16 @@ committed.
 | UNBC, grants and contributions (`grant`) | 2024-25 (2024-04-01 to 2025-03-31) | the same SOFI | 45 | 9 | 1,542,488.42 / – / – | 1,542,488.42 | **yes** | 2 rows, $164,552.97, 2 bodies |
 | City of Prince George (`city-of-prince-george`, entity) | `2024` (2024-01-01 to 2024-12-31) | [2024 SOFI (Public Bodies Report)](https://www.princegeorge.ca/sites/default/files/2025-07/2024%20SOFI%20%28FIA%29%20Statement%20of%20Financial%20Information%20-%20Final.pdf) | 25–35 of 39 | 380 | 214,327,827.06 / 6,057,475.03 / 220,385,302.09 | 214,327,827.06 | **yes** (and the printed count, 380) | 16 rows, $51,026,441.89, 16 bodies |
 | City of Prince George, grants (`grant`) | 2024 (2024-01-01 to 2024-12-31) | the same SOFI | 36 | 12 | 5,575,786.98 / 350,783.63 / 5,926,570.61 | 5,575,786.98 | **yes** (count 12) | 3 rows, $687,000.00, 3 bodies |
+| School District No. 57 (`school-district-57`) | 2024-25 (**2024-07-01 to 2025-06-30**, the district's July–June year) | [2024-25 Statement of Financial Information](https://sd57.bc.ca/wp-content/uploads/2026/02/2024-25StatementofFinancialInformation.pdf) | 74–77 of 78 | 145 | 54,123,939.64 / 7,940,600.45 / 62,064,540.09 | 54,123,939.64 | **yes** | 10 rows, $4,562,456.46, 9 bodies |
+| Regional District of Fraser-Fort George (`regional-district-fraser-fort-george`) | `2024` (2024-01-01 to 2024-12-31) | [Statement of Financial Information 2024](https://www.rdffg.ca/media/file/statement-financial-information-2024pdf) | 69–71 of 74 | 132 | 39,756,097 / 3,438,804 / – | 39,756,098 | no ($1) | 5 rows, $8,806,708, 5 bodies |
+| Regional District of Fraser-Fort George, grants (`grant`) | 2024 | the same SOFI | 72 | 21 | 2,825,695 / – / – | 2,825,696 | no ($1) | none |
+| College of New Caledonia (`college-of-new-caledonia`) | 2024-25 | [SOFI Report 2024-2025](https://cnc.bc.ca/docs/public/governance/budgets---financial-statements/statement-of-financial-information/sofi-report-2024-2025.pdf) (a scan: OCR) | 13–16 of 19 | 190 | 36,813,500 / 8,911,409 / 45,724,909 | 36,813,510 | no ($10) | 10 rows, $2,292,185, 10 bodies |
+| BC Housing (`bc-housing`) | 2024-25 | [Statement of Financial Information 2025](https://www.bchousing.org/sites/default/files/media/documents/BC-Housing-Management-Commission-Statement-of-Financial-Information-2025.pdf) (page images: OCR) | 29–41 of 42 | 604 | 450,792,266 / 6,921,814 / 457,714,080 (**capital-inclusive**) | 450,792,287 | no ($21) | 3 rows, $4,679,920, 3 bodies |
+| PHSA (`provincial-health-services-authority`) | 2024-25 | [Supplier payments greater than $25,000, FY2025](https://www.phsa.ca/about-site/Documents/FY2025-Supplier-Payments-Exceeding-25000.pdf) (page images: OCR) | 1–74 of 74 | 3,167 | 5,687,113,211 / – / – | 5,687,113,211 | **yes** | 30 rows, $1,332,223,931, 30 bodies |
 
 Every "no" is a difference of $1 to $37 on schedules printed in whole dollars, and in each a second,
-independent reading of the text layer gives the same rows and sum. It is read as rounding (the printed
+independent reading (of the text layer, or for the scans of every amount by OCR at other settings and
+by eye) gives the same rows and sum. It is read as rounding (the printed
 total taken from unrounded amounts); it cannot be shown from the published figures. UNBC and Prince
 George print dollars and cents and reconcile to the cent; ICBC prints whole dollars and reconciles
 exactly. Northern Health 2022-23's own printed totals do not add: $894,670,143 listed and $15,779,199
@@ -249,6 +258,51 @@ added exactly, and was corrected). Every other schedule printing all three total
   Fraser-Fort George Regional Hospital District $15,533,734.17, BC Transit $6,113,435.72, BC Hydro
   $4,474,802.58, Tourism Prince George $1,880,672.76. Grants: Tourism Prince George $327,000, UNBC
   $310,000, the Regional District of Bulkley-Nechako $50,000.
+
+- School District No. 57 2024-25 (July 2024 to June 2025, placed in Money year 2025-26 by its period
+  end): WorkSafeBC $2,012,382.58, BC Hydro ("B C HYDRO") $1,508,724.04, the College of New Caledonia
+  $423,475.81, the City of Prince George $375,609.61 (its "- UTILITIES" row joined by decision), UNBC
+  $79,314.83, Technical Safety BC, School Districts No. 28 and 91, ICBC. Its reconciliation page says
+  the schedule is cash and includes capitalized payments and 100% of GST; it prints no grants schedule.
+  The two pension commissioners and "MINISTRY OF FINANCE EHT" (Employer Health Tax) are kept out.
+- Regional District of Fraser-Fort George 2024: the City of Prince George $7,494,649 (printed "PRINCE
+  GEORGE, CITY OF", by decision), E-Comm $614,775 (by decision), BC Hydro $351,999, WorkSafeBC
+  $205,385, ICBC $139,900. The Municipal Finance Authority of BC ($9,273,747, its largest payee) is not
+  a site body. Each row prints the district's vendor number before the name (taken off with the
+  extractor's `--vendor-codes`); the under-threshold total is printed only in a summary on the grants
+  page (read with `--totals-pages 72-72`), and no total of suppliers alone is printed. No grant
+  recipient is a site body (the Lheidli T'enneh First Nation and the Huble Homestead society have only
+  travel-guide records, not identities).
+- College of New Caledonia 2024-25: a scan with no text layer, deskewed and read by tesseract into a
+  text-layer copy kept in the cache, then by the unchanged extractor; nine OCR misreadings of names
+  corrected against the page images, no amount changed. BC Hydro $774,617, BCNET $655,960,
+  Infrastructure BC $380,490, WorkSafeBC $159,447, the City of Prince George $78,908, Camosun College,
+  ICBC, Northern Health ("Corporate Office", by decision), the Climate Action Secretariat and the
+  Ministry of Post-Secondary Education and Future Skills (by a decision for CNC: the printed words are
+  also a 1986 episode's name). Its grants schedule is printed "-Nil-". The College Pension Fund and the
+  Receiver General are kept out.
+- BC Housing 2024-25: page images ("Print To PDF"), read by `scripts/ocr_supplier_schedule_bc_housing.py`
+  (tesseract 5.3.4 at 300 dpi, the amount column read twice, checked by a digit-by-digit glyph
+  comparison; every disagreement read on the page image). **Two scopes**, on page 41: the 604 listed
+  suppliers ($450,792,266) and $6,921,814 at or under $25,000 make "Total supplier payment including
+  capital expenditure" $457,714,080; "Less: capital expenditure" $327,100,075 leaves "Total supplier
+  payment" $130,614,006, the capital-excluded figure the Reconciliation of Expenditures (page 42)
+  carries to the Statement of Operations. The rows and every total collected are capital-inclusive;
+  the capital-excluded figure is not split by supplier and is kept in the note. The page's own
+  figures differ by $1 (457,714,080 less 327,100,075 is 130,614,005). Eight names were corrected
+  (`bc-housing/2024-25-ocr-fixes.csv`). BC Hydro $4,539,884, Technical Safety BC $79,358, UNBC
+  $60,678; Lonsdale Energy Corporation (the City of North Vancouver's utility) is kept out. A grants
+  total ($1,032,881,099 over $25,000) is printed with no list of recipients.
+- PHSA 2024-25: page images at 150 dpi, read by `scripts/ocr_supplier_schedule_phsa.py`: rows cut
+  from each page's ink profile, each amount read three times (the page; the amount column at 300 dpi;
+  the column at 400 dpi, digits and commas only), checked for comma grouping and the amount's inked
+  width. 3,116 of 3,168 lines agreed all three times; in the other 52 one pass read an 8 as a 3 and was
+  outvoted, each confirmed on the page image. The rows add to the printed total exactly. Vancouver
+  Coastal Health $340.4 million, Interior Health $217.1 million, Fraser Health $203.8 million, Island
+  Health $202.2 million, WorkSafeBC $132.8 million (printed "Workers Compensation Board", decided for
+  PHSA only), UBC $71.9 million, Providence $46.5 million, E-Comm $45.9 million, Northern Health $45.2
+  million, BC Hydro $7.8 million. 25 OCR-damaged names were corrected from the images; the corrections
+  name individuals, so they stay in the cache.
 
 So the collected payers now meet: UNBC pays Northern Health and the City; the City pays UNBC (a
 grant), BC Hydro and ICBC; Northern Health and Interior Health pay each other and BC Hydro, and
@@ -431,6 +485,12 @@ servers want a browser user agent):
     $X $C/university-of-northern-bc/unbc-sofi-2025.pdf $C/university-of-northern-bc/2024-25-grants --pages 45-45
     $X $C/city-of-prince-george/2024-sofi.pdf $C/city-of-prince-george/2024 --pages 25-35
     $X $C/city-of-prince-george/2024-sofi.pdf $C/city-of-prince-george/2024-grants --pages 36-36
+    $X $C/school-district-57/sd57-sofi-2024-25.pdf $C/school-district-57/2024-25 --pages 74-77   # sd57.bc.ca refuses scripts: fetch with a browser
+    $X $C/regional-district-fraser-fort-george/sofi-2024.pdf $C/regional-district-fraser-fort-george/2024 --pages 69-71 --vendor-codes --totals-pages 72-72
+    $X $C/regional-district-fraser-fort-george/sofi-2024.pdf $C/regional-district-fraser-fort-george/2024-grants --pages 72-72 --vendor-codes
+    # CNC: deskew and OCR pages 13-16 into a text-layer copy (tesseract --psm 6, PDF output), then the extractor on it (index.csv note)
+    # BC Housing and PHSA (page images): research/finance/scripts/ocr_supplier_schedule_bc_housing.py and
+    #   ocr_supplier_schedule_phsa.py, each with its usage in its docstring (OMP_THREAD_LIMIT=1 for PHSA)
     # then, for each payer and period:
     python3 -I research/finance/scripts/build_suppliers.py <payer> <period> $C/<payer>/<period>/rows.csv \
         research/finance/cache/bodies.json research/finance/suppliers --episodes research/finance/cache/episodes.json
@@ -442,13 +502,19 @@ totals, note).
 
 ### Open
 
-- **Not collected, no text layer.** PHSA's "Supplier payments greater than $25,000" for 2024-25
-  ([FY2025](https://www.phsa.ca/about-site/Documents/FY2025-Supplier-Payments-Exceeding-25000.pdf), 74
-  pages, linked from phsa.ca/about/accountability/budget-financials) and BC Transit's Statement of
-  Financial Information FY2025 ([PDF](https://www.bctransit.com/wp-content/uploads/2025/09/Statement-of-Financial-Information-FY2025-Final-with-FS.pdf),
-  67 pages) are page images with no fonts; thousands of names would need OCR, so neither is collected.
-- **Not found.** BC Housing's 2024-25 Statement of Financial Information: not found on bchousing.org
-  (the report pages tried return 404) or by search.
+- **Not collected, no text layer.** BC Transit's Statement of Financial Information FY2025
+  ([PDF](https://www.bctransit.com/wp-content/uploads/2025/09/Statement-of-Financial-Information-FY2025-Final-with-FS.pdf),
+  67 pages) is page images. PHSA, BC Housing and CNC, also images, are now read by OCR (above); the two
+  OCR scripts are tuned to their own layouts (column positions), so BC Transit would need its own.
+- School District No. 57's 2025-26 report (July 2025 to June 2026, 168 rows, reconciles exactly) is
+  linked but not collected: by its period end it opens a Money year 2026-27 that has no transfers or
+  CRF schedule yet (section E, "Open").
+- "FAMILY MAINTENANCE ENFORCEMENT PROGRAM" in PHSA's schedule ($110,125) is left unmatched: it could be
+  joined to the BC Family Maintenance Agency, but it is maintenance passed through to families.
+- New decisions that hold for every payer ("BC HYDRO & POWER", E-Comm's legal name, "GREATER VANCOUVER
+  SEWERAGE" to Metro Vancouver, the Northern Health corporate office, the Receiver General and three
+  "MINISTER OF FINANCE - …" keep-outs) were checked against the other cached schedules; Northern
+  Health 2019-20 and 2020-21 could not be fetched again to check.
 - **Not collected yet**: the Powerex Corp. and BCHPA Captive Insurance supplier schedules in BC Hydro's
   return (pages 194 to 197 and 205); Interior Health's other years (2018 to 2026 are linked from its
   financial reporting page); UNBC's and Prince George's other years.
