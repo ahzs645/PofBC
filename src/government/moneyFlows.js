@@ -87,7 +87,14 @@ export const toJoinText = (join) => TO_JOINS[join] ?? `Matched by rule “${join
 // ── Years ───────────────────────────────────────────────────────────────────────────────────────
 
 export const FISCAL_YEARS = MONEY_YEARS.map((entry) => entry.year)
-export const LATEST_FISCAL_YEAR = FISCAL_YEARS.at(-1)
+/**
+ * The year the mode opens on: the latest with the Province's Government Transfers schedule. A later
+ * year can exist with only bodies' own schedules (a school district's July-to-June year ending after
+ * the last provincial year published); it is shown when chosen, never by default.
+ */
+export const LATEST_FISCAL_YEAR = MONEY_YEARS.filter((entry) => entry.transfer).at(-1)?.year ?? FISCAL_YEARS.at(-1)
+/** The years with the Province's schedules (Government Transfers): the overview's years. */
+export const PROVINCIAL_YEARS = MONEY_YEARS.filter((entry) => entry.transfer).map((entry) => entry.year)
 /**
  * The years the accounts perspective can show: every year with a reported payment, and every year
  * of the Public Accounts' records (from 1999-00), which reach further back than the payment files.
@@ -99,7 +106,7 @@ export const yearsFor = (measure) => (measure === 'accounts' ? ACCOUNT_YEARS : F
 export const clampYear = (fy, measure) => {
   const list = yearsFor(measure)
   if (list.includes(fy)) return fy
-  return list.find((year) => year > fy) ?? list.at(-1)
+  return list.find((year) => year > fy) ?? (list.includes(LATEST_FISCAL_YEAR) ? LATEST_FISCAL_YEAR : list.at(-1))
 }
 export const yearEntry = (year, years = MONEY_YEARS) => years.find((entry) => entry.year === year) ?? null
 
@@ -180,11 +187,11 @@ export const measureFor = (id, current, year, nodes = ORG_NODES) => {
  * The mode's place from the address bar. Every value is checked against what exists; anything
  * unknown or stale falls back to a safe default rather than an empty view.
  */
-export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_YEARS, checked = MONEY_CHECKED } = {}) => {
+export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_YEARS, checked = MONEY_CHECKED, latest: opening = years === FISCAL_YEARS ? LATEST_FISCAL_YEAR : years.at(-1) } = {}) => {
   const params = new URLSearchParams(search)
   const node = Object.hasOwn(nodes, params.get('node') ?? '') ? params.get('node') : null
   const requested = params.get('measure')
-  const latest = years.at(-1)
+  const latest = opening
   const measure = MEASURE_IDS.includes(requested) ? (node || requested === 'overview' ? requested : 'overview') : (node ? measureFor(node, 'overview', years.includes(params.get('fy')) ? params.get('fy') : latest, nodes) : 'overview')
   // The accounts perspective keeps a year before the payment files begin (from 1999-00): a request
   // for 2002-03 is not turned into the latest year.
@@ -340,19 +347,38 @@ const latestYearOf = (node) => [node.tp, node.tr, node.sp, node.sr, node.gp, nod
  * bodies' schedules are named apart, so a long run of appearances as a recipient is never read as
  * a long run of its own published schedules.
  */
-export const coverageSummary = (node) => {
+export const coverageSummary = (node, id = null) => {
   if (!node) return ''
   const span = (runs) => runs.map(([first, last]) => (first === last ? first : `${first} to ${last}`)).join(', ')
   const parts = []
   const transfers = [...(node.tp ?? []), ...(node.tr ?? [])]
   if (transfers.length) parts.push(`Transfers ${span(mergeRuns(transfers))}`)
-  if (node.sp?.length) parts.push(`own supplier schedule ${span(mergeRuns(node.sp))}`)
-  if (node.gp?.length) parts.push(`own grants schedule ${span(mergeRuns(node.gp))}`)
+  // Own schedules by their own labels where the id is known (a July-to-June year is not filed under its label).
+  const own = (key, runs) => (id && ownScheduleText(id, key)) || span(mergeRuns(runs))
+  if (node.sp?.length) parts.push(`own supplier schedule ${own('supplierPayment', node.sp)}`)
+  if (node.gp?.length) parts.push(`own grants schedule ${own('grant', node.gp)}`)
   if (node.sr?.length) parts.push(`paid as a supplier ${span(mergeRuns(node.sr))}`)
   if (node.gr?.length) parts.push(`granted ${span(mergeRuns(node.gr))}`)
   if (!parts.length && node.f) return 'Financial records only: no payment relationship matched'
   return parts.join(' · ').replace(/^./, (first) => first.toUpperCase())
 }
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+/**
+ * An organization's own schedules of a kind (`supplierPayment` or `grant` in MONEY_YEARS) by their own
+ * labels, with their period where it is not April to March or a calendar year: "2024-25, 2025-26 (2
+ * schedules, each July to June)". Null when it publishes none of that kind.
+ */
+export const ownScheduleText = (id, key, index = MONEY_YEARS) => {
+  const list = index.flatMap((entry) => entry[key] ?? []).filter((schedule) => schedule.payer === id)
+  if (!list.length) return null
+  const labels = [...new Set(list.map((schedule) => schedule.label))]
+  const shapes = [...new Set(list.map((schedule) => `${schedule.start.slice(5)}|${schedule.end.slice(5)}`))]
+  const [start, end] = shapes[0].split('|')
+  const usual = (start === '04-01' && end === '03-31') || (start === '01-01' && end === '12-31')
+  const period = shapes.length === 1 && !usual ? `, ${labels.length === 1 ? '' : 'each '}${MONTH_NAMES[Number(start.slice(0, 2)) - 1]} to ${MONTH_NAMES[Number(end.slice(0, 2)) - 1]}` : ''
+  return `${labels.join(', ')} (${labels.length} ${labels.length === 1 ? 'schedule' : 'schedules'}${period})`
+}
+
 /**
  * What the site holds for an organization, kind by kind, for its holdings panel: published statements
  * (and how many years are transcribed), the Adjusted Net Income table, transfers received and paid,
@@ -362,9 +388,13 @@ export const coverageSummary = (node) => {
  * ministry has; other organizations what they have. Each kind is its own measure: none is summed into
  * another.
  */
-export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, salaries = {} } = {}) => {
+export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, salaries = {}, years: index = MONEY_YEARS } = {}) => {
   const node = nodes[id]
   if (!node) return []
+  // An organization's own schedules by their own labels and periods (a school district's "2024-25"
+  // runs July to June and is filed under the Money year its period ends in, 2025-26): never by the
+  // Money years they are filed under.
+  const ownSchedules = (key) => ownScheduleText(id, key, index)
   const record = finance[id] ?? null
   const span = (runs) => (runs?.length ? mergeRuns(runs).map(([first, last]) => (first === last ? first : `${first} to ${last}`)).join(', ') : null)
   const count = (runs) => yearsOfRuns(runs ?? []).size
@@ -383,8 +413,8 @@ export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, sal
     items.push({ key: 'transfers-in', label: 'Transfers received', value: years(node.tr), measure: 'transfers', dir: 'in' })
     if (node.tp?.length) items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out' })
   }
-  if (!ministry || node.sp?.length) items.push({ key: 'suppliers-out', label: 'Own supplier schedules', value: years(node.sp), measure: 'suppliers', dir: 'out' })
-  if (node.gp?.length) items.push({ key: 'grants-out', label: 'Own grants schedules', value: years(node.gp), measure: 'suppliers', dir: 'out' })
+  if (!ministry || node.sp?.length) items.push({ key: 'suppliers-out', label: 'Own supplier schedules', value: ownSchedules('supplierPayment') ?? years(node.sp), measure: 'suppliers', dir: 'out' })
+  if (node.gp?.length) items.push({ key: 'grants-out', label: 'Own grants schedules', value: ownSchedules('grant') ?? years(node.gp), measure: 'suppliers', dir: 'out' })
   if (!ministry) items.push({ key: 'suppliers-in', label: 'Listed in others’ schedules', value: years([...(node.sr ?? []), ...(node.gr ?? [])]), measure: 'suppliers', dir: 'in' })
   const pay = salaries[id] ?? (node.l ? { l: node.l } : null)
   if (pay || !ministry) items.push({ key: 'salaries', label: 'Salaries', value: pay ? (pay.y ? `${pay.y[0] === pay.y[1] ? pay.y[0] : `${pay.y[0]} to ${pay.y[1]}`} (${pay.y[2]} ${pay.y[2] === 1 ? 'year' : 'years'})` : 'held in the Salaries view') : null, salaries: pay?.l ?? null })

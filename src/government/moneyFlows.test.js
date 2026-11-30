@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { MONEY_CHECKED, MONEY_NODES } from './moneyIndex.js'
 import {
-  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, TOP, holdingsOf, unmatchedParts, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
+  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, PROVINCIAL_YEARS, TOP, holdingsOf, unmatchedParts, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
   edgesCsvRows, EDGES_CSV_HEADER, findEdge, fiscalLabel, flowGroups, formatCompact, formatDollars, identityInYear,
   lineageMatches, moneyParams, overviewPayers, perHundred, readMoneyPlace, searchMoneyNodes, sortRows, visibleRows,
   yearsOfRuns, yearsWithData, KIND_LABELS, figureKind, groupTitle, coverageReading, figureLine, periodRange, readTrail,
@@ -71,7 +71,8 @@ test('years are read from runs, and the picker sees gaps as gaps', () => {
   assert.equal(suppliers.has('2020-21'), false)
   assert.deepEqual([...yearsWithData('x', 'transfers', { nodes }).keys()], ['2019-20', '2020-21'])
   assert.ok(yearsWithData('northern-health', 'suppliers').get('2024-25').includes('paid'))
-  assert.equal(yearsWithData('northern-health', 'transfers').size, FISCAL_YEARS.length)
+  // Every year with the Province's transfers: a later year holding only bodies' own schedules has none.
+  assert.equal(yearsWithData('northern-health', 'transfers').size, PROVINCIAL_YEARS.length)
   const accounts = yearsWithData('northern-health', 'accounts', { finance: { b: ['2021-22', '2024-25'], ty: null } })
   assert.deepEqual([...accounts.keys()], ['2021-22', '2024-25'])
 })
@@ -343,7 +344,9 @@ test('the year stepper moves one fiscal year and stops at either end', () => {
   assert.equal(stepYear('2024-25', -1), '2023-24')
   assert.equal(stepYear('2024-25', 1), '2025-26')
   assert.equal(stepYear(FISCAL_YEARS[0], -1), null)
-  assert.equal(stepYear(LATEST_FISCAL_YEAR, 1), null)
+  assert.equal(stepYear(FISCAL_YEARS.at(-1), 1), null)
+  // From the year the mode opens on, a later year with only bodies' own schedules is one step on.
+  assert.equal(stepYear(LATEST_FISCAL_YEAR, 1), FISCAL_YEARS.at(-1) === LATEST_FISCAL_YEAR ? null : FISCAL_YEARS.at(-1))
   assert.equal(stepYear('1850-51', 1), null)
 })
 
@@ -469,14 +472,17 @@ test('accounts keep a year before the payment files begin, and say what each yea
 test('the coverage line names an organization’s own schedules apart from its appearances in others’', () => {
   const hydro = coverageSummary(MONEY_NODES['bc-hydro'])
   assert.match(hydro, /own supplier schedule 2024-25/)
-  assert.match(hydro, /paid as a supplier 2006-07 to 2025-26/)
+  assert.match(hydro, new RegExp(`paid as a supplier 2006-07 to ${FISCAL_YEARS.at(-1)}`))
 })
 
 test('the holdings panel says, kind by kind, what is held and what is not collected', () => {
   const salaries = { 'bc-hydro': { l: 'bc-hydro', y: ['2012-13', '2023-24', 12] } }
   const hydro = Object.fromEntries(holdingsOf('bc-hydro', { salaries }).map((item) => [item.key, item]))
-  assert.match(hydro['suppliers-out'].value, /^2024-25 \(1 year\)$/)
-  assert.match(hydro['suppliers-in'].value, /2006-07 to 2025-26 \(20 years\)/)
+  assert.equal(hydro['suppliers-out'].value, '2024-25 (1 schedule)')
+  // A school district's own schedules by their labels, July to June, not the Money years they are filed in.
+  const sd57 = Object.fromEntries(holdingsOf('school-district-57').map((item) => [item.key, item]))
+  assert.equal(sd57['suppliers-out'].value, '2024-25, 2025-26 (2 schedules, each July to June)')
+  assert.match(hydro['suppliers-in'].value, new RegExp(`2006-07 to ${FISCAL_YEARS.at(-1)} \\(${FISCAL_YEARS.length} years\\)`))
   assert.equal(hydro['suppliers-out'].dir, 'out')
   assert.match(hydro.salaries.value, /2012-13 to 2023-24 \(12 years\)/)
   // A finance-only organization: statements held, every payment kind not collected.
@@ -502,4 +508,18 @@ test('the transfer rows not drawn are broken down by class, adding to exactly wh
   const states = coverageStates({ data: y2526, id: health.id, measure: 'transfers', direction: 'out', groups: flowGroups(y2526, health.id, 'transfers', 'out') })
   const unmatched = states.find((state) => state.state === 'unmatched')
   assert.equal(unmatched.parts.reduce((sum, part) => sum + part.amount, 0), unmatched.amount)
+})
+
+test('a year with only bodies’ own schedules is held, but the mode opens on the latest provincial year', () => {
+  const last = FISCAL_YEARS.at(-1)
+  assert.ok(!PROVINCIAL_YEARS.includes(last), 'the latest year file holds no Government Transfers schedule')
+  assert.equal(LATEST_FISCAL_YEAR, PROVINCIAL_YEARS.at(-1))
+  assert.equal(readMoneyPlace('').fy, LATEST_FISCAL_YEAR)
+  // Chosen, it is shown: School District No. 57's July 2025 to June 2026 schedule is in it.
+  assert.equal(readMoneyPlace(`?fy=${last}`).fy, last)
+  const file = year(last)
+  assert.ok(file.schedules.some((each) => each.id === 'suppliers:school-district-57:2025-26'))
+  assert.ok(!file.schedules.some((each) => each.kind === 'transfer'))
+  const states = coverageStates({ data: file, id: 'school-district-57', measure: 'transfers', direction: 'in', groups: [] })
+  assert.equal(states[0].state, 'not-collected')
 })

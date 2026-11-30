@@ -284,7 +284,7 @@ const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current, w
             ? (
               <ul className="gov-flows__picks" aria-label="Organizations found">
                 {results.length === 0 && <li className="gov-flows__picks-empty">No organization found under that name or its other recorded names. That is not evidence it was never paid: a payment may be printed under a name not yet matched. Try “Health”, “Hydro” or “School District”.</li>}
-                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${result.via ? `Found as “${result.via}” · ` : ''}${TYPE_LABELS[result.node.t] ?? result.node.t} · ${coverageSummary(result.node) || 'no years'}`} />)}
+                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${result.via ? `Found as “${result.via}” · ` : ''}${TYPE_LABELS[result.node.t] ?? result.node.t} · ${coverageSummary(result.node, result.id) || 'no years'}`} />)}
               </ul>
               )
             : (
@@ -380,7 +380,12 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
             )}
           </div>
         )}
-        <h3 className="gov-flows__subheading">Paying ministries, largest first</h3>
+        {!schedule && (
+          <div className="gov-flows__empty" data-state="not-collected">
+            <p><strong>Not published yet.</strong> The Province’s Government Transfers schedule for {fy} is not published, so no ministry’s transfers are held for it. The year holds only organizations’ own schedules whose period ends in it (below), such as a school district’s July-to-June year.</p>
+          </div>
+        )}
+        {schedule && <h3 className="gov-flows__subheading">Paying ministries, largest first</h3>}
         <ol className="gov-flows__rows gov-flows__rows--list">
           {per100 && coverage && <p className="gov-flows__figure-line">Each ministry per $100 of the {formatDollars(coverage.total)} the schedule publishes, not of government spending</p>}
           {shown.map((payer) => <PayerRow key={`${payer.id}-${payer.name}`} payer={payer} max={max} per100={per100} base={coverage?.total ?? 0} onHop={(id) => onHopMeasure(id, 'transfers', 'out')} />)}
@@ -517,7 +522,7 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
         <div className="gov-flows__org-text">
           {!tight && <p className="gov-eyebrow">{kind}</p>}
           <Heading className="gov-flows__org-name" id={titleId}>{nameOf(node, data)}</Heading>
-          {!compact && !onOpen && <p className="gov-flows__org-years">{coverageSummary(ORG_NODES[node]) || 'No reported payment collected'}</p>}
+          {!compact && !onOpen && <p className="gov-flows__org-years">{coverageSummary(ORG_NODES[node], node) || 'No reported payment collected'}</p>}
           {tight
             ? (
               <p className="gov-flows__org-links gov-flows__org-line">

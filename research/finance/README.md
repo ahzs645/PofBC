@@ -82,11 +82,28 @@ version (`source.version`), shown in a row's evidence.
 Recording keeps the day of a file whose hash is unchanged. Where a schedule's `index.csv` note gave a
 shortened hash ("sha256 2856aa86...d71a44"), the file must agree with it or recording stops: BC
 Hydro's note had two characters transposed ("…1c9bcb8b" for "…9c1bcb8b"; the same 209-page file,
-modified 29 September 2025) and was corrected. Northern Health 2019-20 and 2020-21 are read from
-Internet Archive captures, which refused automated requests when the versions were recorded: their
-rows carry the capture URL and the shortened hash from the note, and no full hash yet. The raw files
-stay in the gitignored cache; the record is what makes a change detectable and the archived copy
-findable.
+modified 29 September 2025) and was corrected. The raw files stay in the gitignored cache; the record
+is what makes a change detectable and an archived copy findable.
+
+**Archived copies.** `--archive` looks up each file's closest Internet Archive capture through the
+availability API on archive.org, slowly (it refuses bursts), and `archive_status` says what is known:
+`same` (the capture's bytes were fetched and hash to the record), `different`, `unverified` (a capture
+exists; its bytes were not compared), `none` (no capture). On 30 November 46 of the 58 files had a
+capture and 12 had none: the transfer and CRF CSVs for FYE 2024 to FYE 2026, and the supplier documents
+of BC Housing, CNC, Northern Health 2025-26, School District No. 57 (both years) and UNBC. (A first pass
+found no capture for four more, which a second found: the API's answers vary between calls.) None could be byte-verified here: web.archive.org itself
+(captures, and the CDX index that gives each capture's digest) drops every connection from this
+environment's network, which is otherwise unrestricted, and the web fetcher refuses the host too. So
+Northern Health 2019-20 and 2020-21, read from their captures on 29 November, still carry only the
+shortened hash from their note. From a network that reaches web.archive.org:
+
+    curl -L -o nh-2019-20.pdf 'https://web.archive.org/web/20250823131027id_/https://www.northernhealth.ca/…/vendor-payments-2019-20.pdf'
+    python3 -I research/finance/scripts/record_source_versions.py research/finance --verified suppliers/northern-health/2019-20=nh-2019-20.pdf
+
+records the full hash (after checking it against the note) and marks the capture `same`; the same
+command with any recorded file compares its capture. Submitting the twelve uncaptured files to the
+Internet Archive's Save Page Now would make each recoverable; that is a request to an outside service
+and was not made.
 
 ## B. Revenue by source and expense by function
 
@@ -195,10 +212,10 @@ Columbia and the City of Prince George. Every figure is cash paid in the period,
 
 ### Collected schedules
 
-Twenty schedules: fourteen fetched 29 November 2026 and six on 30 November (School District No. 57,
-the Regional District of Fraser-Fort George's two, the College of New Caledonia, BC Housing and PHSA);
-seventeen of payments to suppliers (`kind` `supplier-payment`) and three of grants and contributions
-(`kind` `grant`, below). "Printed totals" are
+Twenty-one schedules: fourteen fetched 29 November 2026 and seven on 30 November (School District
+No. 57's two years, the Regional District of Fraser-Fort George's two, the College of New Caledonia,
+BC Housing and PHSA); eighteen of payments to suppliers (`kind` `supplier-payment`) and three of grants
+and contributions (`kind` `grant`, below). "Printed totals" are
 the listed suppliers / the suppliers at or under the threshold / all suppliers, as the document prints
 them ("–" where it prints none). "Parsed" is the sum of every listed row read; "matched" are the rows
 whose supplier is a site body (or a ministry episode or registered entity), which are the only rows
@@ -221,6 +238,7 @@ committed.
 | City of Prince George (`city-of-prince-george`, entity) | `2024` (2024-01-01 to 2024-12-31) | [2024 SOFI (Public Bodies Report)](https://www.princegeorge.ca/sites/default/files/2025-07/2024%20SOFI%20%28FIA%29%20Statement%20of%20Financial%20Information%20-%20Final.pdf) | 25–35 of 39 | 380 | 214,327,827.06 / 6,057,475.03 / 220,385,302.09 | 214,327,827.06 | **yes** (and the printed count, 380) | 16 rows, $51,026,441.89, 16 bodies |
 | City of Prince George, grants (`grant`) | 2024 (2024-01-01 to 2024-12-31) | the same SOFI | 36 | 12 | 5,575,786.98 / 350,783.63 / 5,926,570.61 | 5,575,786.98 | **yes** (count 12) | 3 rows, $687,000.00, 3 bodies |
 | School District No. 57 (`school-district-57`) | 2024-25 (**2024-07-01 to 2025-06-30**, the district's July–June year) | [2024-25 Statement of Financial Information](https://sd57.bc.ca/wp-content/uploads/2026/02/2024-25StatementofFinancialInformation.pdf) | 74–77 of 78 | 145 | 54,123,939.64 / 7,940,600.45 / 62,064,540.09 | 54,123,939.64 | **yes** | 10 rows, $4,562,456.46, 9 bodies |
+| School District No. 57 | 2025-26 (**2025-07-01 to 2026-06-30**; Money year 2026-27) | [2025-26 Statement of Financial Information](https://sd57.bc.ca/wp-content/uploads/2026/11/2025-26-Statement-of-Financial-Information.pdf) | 73–76 of 77 | 168 | 56,638,855.35 / 5,174,885.46 / 61,813,740.81 | 56,638,855.35 | **yes** | 9 rows, $4,911,318.62, 8 bodies |
 | Regional District of Fraser-Fort George (`regional-district-fraser-fort-george`) | `2024` (2024-01-01 to 2024-12-31) | [Statement of Financial Information 2024](https://www.rdffg.ca/media/file/statement-financial-information-2024pdf) | 69–71 of 74 | 132 | 39,756,097 / 3,438,804 / – | 39,756,098 | no ($1) | 5 rows, $8,806,708, 5 bodies |
 | Regional District of Fraser-Fort George, grants (`grant`) | 2024 | the same SOFI | 72 | 21 | 2,825,695 / – / – | 2,825,696 | no ($1) | none |
 | College of New Caledonia (`college-of-new-caledonia`) | 2024-25 | [SOFI Report 2024-2025](https://cnc.bc.ca/docs/public/governance/budgets---financial-statements/statement-of-financial-information/sofi-report-2024-2025.pdf) (a scan: OCR) | 13–16 of 19 | 190 | 36,813,500 / 8,911,409 / 45,724,909 | 36,813,510 | no ($10) | 10 rows, $2,292,185, 10 bodies |
@@ -506,11 +524,11 @@ totals, note).
   ([PDF](https://www.bctransit.com/wp-content/uploads/2025/09/Statement-of-Financial-Information-FY2025-Final-with-FS.pdf),
   67 pages) is page images. PHSA, BC Housing and CNC, also images, are now read by OCR (above); the two
   OCR scripts are tuned to their own layouts (column positions), so BC Transit would need its own.
-- School District No. 57's 2025-26 report (July 2025 to June 2026, 168 rows, reconciles exactly) is
-  linked but not collected: by its period end it opens a Money year 2026-27 that has no transfers or
-  CRF schedule yet (section E, "Open").
-- "FAMILY MAINTENANCE ENFORCEMENT PROGRAM" in PHSA's schedule ($110,125) is left unmatched: it could be
-  joined to the BC Family Maintenance Agency, but it is maintenance passed through to families.
+- School District No. 57's 2025-26 schedule (July 2025 to June 2026) is collected; by its period end
+  it is filed under Money year 2026-27, which has no provincial schedule yet (section E).
+- "FAMILY MAINTENANCE ENFORCEMENT PROGRAM" in PHSA's schedule ($110,125) is kept out by decision, as the
+  pension plans are: support an employer remits into the program the BC Family Maintenance Agency
+  runs, to pass to families, not a payment to the agency for goods or services.
 - New decisions that hold for every payer ("BC HYDRO & POWER", E-Comm's legal name, "GREATER VANCOUVER
   SEWERAGE" to Metro Vancouver, the Northern Health corporate office, the Receiver General and three
   "MINISTER OF FINANCE - …" keep-outs) were checked against the other cached schedules; Northern
@@ -725,8 +743,9 @@ Excerpt (`public/money/2024-25.json`, one payer, two edges and three nodes shown
   a site body (its file then shows its published total with no edge). 351 organizations.
 
 **`src/government/moneyHoldings.js`** (generated with it): `MONEY_SALARIES`, per organization the
-employer key the Salaries view opens and, where the government salary index holds the employer, its
-first and last year and number of years. The organization card's "What the site holds" panel reads it
+employer key the Salaries view opens and its first and last reporting period with disclosure rows and
+how many, from the Salaries view's own employer index (`public/salaries/employers/index.json`, fiscal
+years and, for municipalities, calendar years): 140 organizations, every one with years. The organization card's "What the site holds" panel reads it
 with `MONEY_NODES` and the finance index (`holdingsOf` in `moneyFlows.js`): statements, the Adjusted
 Net Income row, transfers, the organization's own schedules, its appearances in others', and
 salaries, each a measure of its own and none summed into another; a kind with nothing held reads
@@ -836,8 +855,13 @@ and leaving the view.
   matched"). The bodies' schedules collected are section D's; most other health authorities, Crowns
   and universities are not collected yet.
 - A schedule goes in the year file of the fiscal year its period ends in. School District No. 57's
-  2025-26 report (July 2025 to June 2026) would open a 2026-27 year that has no transfers or CRF
-  schedule yet, which the build does not support; it is not collected.
+  2025-26 schedule (July 2025 to June 2026) is the only one in `2026-27.json`, a year with no
+  Government Transfers or Other Supplier Payments schedule yet. Such a later year is allowed (only
+  bodies' own schedules, after the last provincial year); the mode still opens on the latest year with
+  the transfers (`LATEST_FISCAL_YEAR`), and the overview says the provincial schedule is not published.
+  Where an organization's own schedules are named (the holdings panel, the coverage line), they go by
+  their own labels and periods ("2024-25, 2025-26, each July to June"), not the Money years they are
+  filed under; its appearances in others' schedules still go by Money year.
 
 ## F. From the Consolidated Revenue Fund: Other Supplier Payments
 

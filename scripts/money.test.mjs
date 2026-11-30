@@ -13,7 +13,11 @@ import { CRF_PAYER, buildMoney, fiscalYearOf } from './build-money.mjs'
 
 const FINANCE = 'research/finance'
 const table = (path) => parseCsv(readFileSync(`${FINANCE}/${path}`, 'utf8'))
-const years = readdirSync('public/money').sort().map((name) => JSON.parse(readFileSync(`public/money/${name}`, 'utf8')))
+const allYears = readdirSync('public/money').sort().map((name) => JSON.parse(readFileSync(`public/money/${name}`, 'utf8')))
+// The provincial years: each has the Government Transfers and Other Supplier Payments schedules. A later
+// year may hold only bodies' own schedules whose period ends in it (a July-to-June school district year).
+const years = allYears.filter((file) => file.schedules.some((schedule) => schedule.kind === 'transfer'))
+const laterYears = allYears.filter((file) => !years.includes(file))
 const totals = table('transfers/totals.csv')
 const fyeOf = (year) => Number(year.slice(0, 4)) + 1
 const transferEdges = (file) => file.edges.filter((edge) => edge.schedule.startsWith('transfers:'))
@@ -27,10 +31,15 @@ test('the outputs are what the generator makes from the research', () => {
 
 test('one file per fiscal year of the transfers, each with its schedules, edges and nodes', () => {
   assert.deepEqual(years.map((file) => fyeOf(file.year)), totals.map((row) => Number(row.fye)))
-  for (const file of years) {
+  // A year after the last provincial one holds only bodies' own schedules, and comes after it.
+  for (const file of laterYears) {
+    assert.ok(file.year > years.at(-1).year, file.year)
+    assert.ok(file.schedules.length && file.schedules.every((schedule) => schedule.kind !== 'transfer' && schedule.payer !== CRF_PAYER), file.year)
+  }
+  for (const file of allYears) {
     assert.deepEqual(file.period, { start: `${file.year.slice(0, 4)}-04-01`, end: `${fyeOf(file.year)}-03-31` })
     const transfer = file.schedules.filter((schedule) => schedule.kind === 'transfer')
-    assert.equal(transfer.length, 1, file.year)
+    assert.equal(transfer.length, years.includes(file) ? 1 : 0, file.year)
     for (const schedule of file.schedules) {
       assert.ok(['transfer', 'supplier-payment', 'grant'].includes(schedule.kind))
       assert.equal(schedule.basis, 'cash')
@@ -161,17 +170,19 @@ test('worked examples: Health to Northern Health in 2024-25, and a ministry rena
 })
 
 test('the index agrees with the year files', () => {
-  assert.deepEqual(MONEY_YEARS.map((entry) => entry.year), years.map((file) => file.year))
+  assert.deepEqual(MONEY_YEARS.map((entry) => entry.year), allYears.map((file) => file.year))
   const roles = {}
   const key = { transfer: ['tp', 'tr'], 'supplier-payment': ['sp', 'sr'], grant: ['gp', 'gr'] }
   const mark = (id, role, year) => { roles[id] ??= {}; (roles[id][role] ??= new Set()).add(year) }
-  for (const file of years) {
+  for (const file of allYears) {
     const entry = MONEY_YEARS.find((each) => each.year === file.year)
     assert.equal(entry.schedules, file.schedules.length)
     assert.equal(entry.edges, file.edges.length)
     const transfer = file.schedules.find((each) => each.kind === 'transfer')
-    const { unmatched, ...counts } = transfer.coverage
-    assert.deepEqual(entry.transfer, { ...counts, payers: transfer.payers.length, edges: transferEdges(file).length })
+    if (transfer) {
+      const { unmatched, ...counts } = transfer.coverage
+      assert.deepEqual(entry.transfer, { ...counts, payers: transfer.payers.length, edges: transferEdges(file).length })
+    } else assert.equal(entry.transfer, undefined, file.year)
     assert.deepEqual(entry.supplierPayment.map((each) => each.id), file.schedules.filter((each) => each.kind === 'supplier-payment').map((each) => each.id))
     // Grants schedules are listed apart, and only in a year that has one.
     const grants = file.schedules.filter((each) => each.kind === 'grant')
@@ -198,7 +209,7 @@ test('the index agrees with the year files', () => {
     for (const role of ['tp', 'tr', 'sp', 'sr', 'gp', 'gr']) assert.deepEqual(expand(node[role] ?? []), [...(roles[id][role] ?? [])].sort(), `${id} ${role}`)
   }
   // The Province's own yearly files share one entry (crfSuppliers); every other supplier schedule has its own.
-  assert.equal(MONEY_SOURCES.suppliers.length, years.flatMap((file) => file.schedules).filter((each) => each.kind !== 'transfer' && each.payer !== CRF_PAYER).length)
+  assert.equal(MONEY_SOURCES.suppliers.length, allYears.flatMap((file) => file.schedules).filter((each) => each.kind !== 'transfer' && each.payer !== CRF_PAYER).length)
   assert.match(MONEY_SOURCES.crfSuppliers.url, /^https:\/\/catalogue\.data\.gov\.bc\.ca\/dataset\//)
   // MONEY_NODES carries each organization's other names for search (short names, aliases, legal names).
   assert.ok(readFileSync('src/government/moneyIndex.js').length < 88000, 'moneyIndex.js stays small')
@@ -498,7 +509,7 @@ test('aggregate lines and kept-out decisions are never edges', () => {
 })
 
 test('the index lists each CRF schedule with its coverage', () => {
-  for (const entry of MONEY_YEARS) {
+  for (const entry of MONEY_YEARS.filter((each) => years.some((file) => file.year === each.year))) {
     const crfEntry = entry.supplierPayment.find((each) => each.id === `crf-suppliers:${entry.year}`)
     const schedule = crfOf(years.find((file) => file.year === entry.year))
     assert.deepEqual(crfEntry, {
