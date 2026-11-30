@@ -7542,6 +7542,59 @@
         "image": 0,
         "text": 0
       }
+    },
+    {
+      "subjectId": "bc-utilities-commission",
+      "name": "British Columbia Utilities Commission",
+      "status": "verified-source-vector",
+      "asset": {
+        "id": "source-vector-bcuc-2022-colour-lockup",
+        "label": "British Columbia Utilities Commission: Orange dot-map emblem with purple name",
+        "file": "identity-vector-audit-2026/bc-utilities-commission/bcuc-2022-colour-lockup.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "darkBackground": false,
+        "publisher": "British Columbia Utilities Commission",
+        "sourceUrl": "https://docs.bcuc.com/documents/AnnualReports/2023/BCUCF2021-22AnnualReport.pdf",
+        "sourcePage": "https://docs.bcuc.com/documents/AnnualReports/2023/BCUCF2021-22AnnualReport.pdf#page=1",
+        "sourceDate": "2021/22",
+        "specimenDate": "2021/22",
+        "observedDate": "2026-11-29",
+        "sourceLocator": "BCUC Annual Report 2021/22 (PDF dated 12 July 2023), PDF page 1, front cover, lower right; region [420.5, 685.4, 568.3, 743.3] pt from the top-left. The Legislative Library's copy (download 377042) carries the same cover on its PDF page 2, after the library's stamped cover sheet.",
+        "dateNote": "Annual Report 2021/22: a publication sighting, not an adoption record.",
+        "evidenceType": "native-pdf-vector-extraction",
+        "fidelityNote": "Native PDF paths and shading converted to SVG by Poppler's pdftocairo, which writes the dots' axial shading as an SVG linearGradient (#fbb616 to #f06724) clipped to the dots; the region filter of scripts/pdf_vector_region.py kept the 41 paths inside the logo's box (research/identity/asdt-2026-11-27/extract_cairo_region.py). No tracing, retyping or raster.",
+        "notes": "Orange dot-map emblem with purple name. Native PDF paths and shading converted to SVG by Poppler's pdftocairo, which writes the dots' axial shading as an SVG linearGradient (#fbb616 to #f06724) clipped to the dots; the region filter of scripts/pdf_vector_region.py kept the 41 paths inside the logo's box (research/identity/asdt-2026-11-27/extract_cairo_region.py). No tracing, retyping or raster.",
+        "bytes": 52577,
+        "sha256": "a8481fa4256a4e8a1b4885817a2a3f62e710a9f4c7abca4cdc028b263eb97ccf",
+        "variantOf": "official-raster-bcuc-2023-colour-lockup",
+        "versionLabel": "2021/22 annual report · source vector",
+        "sourceGround": "light",
+        "designLabel": "British Columbia Utilities Commission: Orange dot-map emblem with purple name"
+      },
+      "geometry": {
+        "path": 41,
+        "use": 0,
+        "polygon": 0,
+        "image": 0,
+        "text": 0
+      },
+      "extraction": {
+        "source": "BCUCF2021-22AnnualReport.pdf",
+        "sourceSha256": "72426de61e5a8d667be1654a72f68697dc063b5ecb0073bc46368f0140bd8b1f",
+        "page": 1,
+        "region": [
+          405,
+          670,
+          592,
+          770
+        ],
+        "method": "pdftocairo -svg -f 1 -l 1; extract_cairo_region.py page.svg 1 405 670 592 770"
+      },
+      "visualReview": "Rendered beside a 300 dpi Poppler render of the cover crop: dots, gradient and lettering match. Supersedes a user-supplied MuPDF-style selection of the same cover, whose dot gradient was a 68 × 59 px bitmap."
     }
   ],
   "relatedProposals": [

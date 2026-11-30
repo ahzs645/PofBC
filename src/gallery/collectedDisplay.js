@@ -13189,6 +13189,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "source-vector-bcuc-2022-colour-lockup": {
+  "light": {
+   "file": "identity-display/source-vector-bcuc-2022-colour-lockup.light.svg",
+   "aspect": 2.5526,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/source-vector-bcuc-2022-colour-lockup.dark.svg",
+   "aspect": 2.5526,
+   "recoloured": true
+  }
+ },
  "bcuc-1997-seal-black": {
   "light": {
    "file": "identity-display/bcuc-1997-seal-black.light.svg",
