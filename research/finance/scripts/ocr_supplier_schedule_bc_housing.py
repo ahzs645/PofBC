@@ -2,7 +2,7 @@
 
 Usage (from the repository root):
 
-    python3 -I research/finance/scripts/ocr_supplier_schedule.py <schedule.pdf> <out-dir> \
+    python3 -I research/finance/scripts/ocr_supplier_schedule_bc_housing.py <schedule.pdf> <out-dir> \
         --pages FIRST-LAST [--dpi 300] [--split 0.72] [--dollar 0.75] [--fixes fixes.csv]
 
 Some Statements of Financial Information are page images with no fonts (BC Housing's 2024/25 SOFI is a
