@@ -178,7 +178,7 @@ def main():
         'pdf_page_first': str(min(pages)), 'pdf_page_last': str(max(pages)), 'rows': str(len(parsed)),
         'parsed_total': money(parsed_total),
         'reconciled': 'yes' if listed and Decimal(listed) == parsed_total else 'no',
-        'matched_rows': str(len(matched)), 'matched_total': money(sum(Decimal(r['amount']) for r in matched)),
+        'matched_rows': str(len(matched)), 'matched_total': money(sum((Decimal(r['amount']) for r in matched), Decimal(0))),
     })
 
     # The printed totals in index.csv are typed by hand: each must be one the extractor read.

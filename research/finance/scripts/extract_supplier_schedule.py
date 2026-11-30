@@ -3,7 +3,7 @@
 Usage (from the repository root):
 
     python3 -I research/finance/scripts/extract_supplier_schedule.py \
-        <schedule.pdf> <out-dir> [--pages FIRST-LAST]
+        <schedule.pdf> <out-dir> [--pages FIRST-LAST] [--vendor-codes] [--totals-pages FIRST-LAST]
 
 A Statement of Financial Information under the Financial Information Act prints one line per supplier
 paid more than the threshold (usually $25,000): the supplier's name and the amount paid in the year,
@@ -42,6 +42,14 @@ How lines are read, and why:
     ("380 $ 214,327,827.06"), kept as the total's count. A line of figures with no label at all after
     the rows ("$ 214,327,827.06", "1934 $ 220,385,302.09") is an unlabelled printed total: kept with
     the label "(no label)" and noted in warnings.txt, to be read against the page.
+  - --vendor-codes: the schedule prints the payer's own vendor number in a column before each name
+    ("BCHY001  BC HYDRO AND POWER AUTHORITY  351,999", the Regional District of Fraser-Fort George).
+    The number is the payer's account key, not part of the supplier's name: it is taken off the name,
+    and a row with no such number is noted in warnings.txt. Without the option nothing is taken off.
+  - --totals-pages FIRST-LAST: pages outside --pages that print the schedule's totals beside another
+    schedule's rows (the Regional District of Fraser-Fort George prints its suppliers at or under the
+    threshold in a summary under its grants list). Only the labelled summary lines of those pages are
+    read, as printed totals; nothing on them is read as a row.
 """
 
 import csv
@@ -67,6 +75,9 @@ PAGE_NUMBER = re.compile(r'^(?:\d{1,4}|page\s*\|?\s*\d+(?:\s+of\s+\d+)?)$', re.I
 # A label that states the disclosure threshold: "greater than $25,000", "> $25,000", "or less".
 THRESHOLD = re.compile(r'\b(?:greater|less|more|fewer) than\b|\bexceed|\bor less\b|\bor under\b|[<>]|\b(?:under|over) \$', re.I)
 COUNT = re.compile(r'^\d{1,6}$')
+# A payer's vendor number before the name (--vendor-codes): letters (and a hyphen), then digits, set
+# apart from the name: "ACME001", "E-CO001", "TRUE08".
+VENDOR_CODE = re.compile(r'^([A-Za-z][A-Za-z0-9-]*\d{2,})\s+(\S.*)$')
 SUBTOTAL = re.compile(r'\b(?:sub-?total|page total|carried forward|balance forward)\b', re.I)
 
 
@@ -159,15 +170,29 @@ def main():
         i = args.index('--pages')
         first, last = (int(x) for x in args[i + 1].split('-'))
         del args[i:i + 2]
+    totals_first, totals_last = 0, -1
+    if '--totals-pages' in args:
+        i = args.index('--totals-pages')
+        totals_first, totals_last = (int(x) for x in args[i + 1].split('-'))
+        del args[i:i + 2]
+    vendor_codes = '--vendor-codes' in args
+    args = [a for a in args if a != '--vendor-codes']
     pdf, out_dir = args
     os.makedirs(out_dir, exist_ok=True)
 
     # Every row and total in printed order: (page, column, line, kind, fields). A "total" is checked
     # once the whole schedule is read: a supplier whose name holds the word ("Total Hydraulics Inc.")
     # is followed by more rows, and is read back as a row.
-    items, warnings, notes = [], [], []
+    items, warnings, notes, outside = [], [], [], []
     for page, text in pages_of(pdf):
         if not first <= page <= last:
+            if totals_first <= page <= totals_last:
+                # Another schedule's page: only its labelled summary lines, as this schedule's printed totals.
+                for line in text.split('\n'):
+                    summary = summary_of(line)
+                    if summary and summary[0] != '(no label)':
+                        label, count, value, _ = summary
+                        outside.append({'label': label, 'count': count, 'amount': value, 'pdf_page': page})
             continue
         found = []
         lines = text.split('\n')
@@ -258,10 +283,17 @@ def main():
                 kind, fields = 'row', {'supplier_as_printed': fields['label'], 'amount': fields['amount'], 'pdf_page': page, 'column': column, 'line': number}
             else:
                 warnings.append(f'p{page} l{number}: a printed total with rows after it: {fields["label"]!r}')
+        if kind == 'row' and vendor_codes:
+            code = VENDOR_CODE.match(fields['supplier_as_printed'])
+            if code:
+                fields = {**fields, 'supplier_as_printed': code.group(2)}
+            else:
+                warnings.append(f'p{page} l{number}: a row with no vendor number before its name: {fields["supplier_as_printed"]!r}')
         if kind == 'row':
             rows.append({'ordinal': len(rows) + 1, **fields})
         else:
             totals.append(fields)
+    totals.extend(outside)
     last_at = (items[last_row][0], items[last_row][2]) if last_row >= 0 else (0, 0)
     for page, number, words in notes:
         if (page, number) < last_at:

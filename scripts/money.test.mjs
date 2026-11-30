@@ -353,10 +353,13 @@ test('schedule kinds, labels, periods and printed totals are validated', () => {
 test('the collected grants schedules are kind grant, with their real labels, never supplier payments', () => {
   const file = years.find((each) => each.year === '2024-25')
   const grants = file.schedules.filter((each) => each.kind === 'grant')
-  assert.deepEqual(grants.map((each) => [each.id, each.period.label]), [['grants:city-of-prince-george:2024', '2024'], ['grants:university-of-northern-bc:2024-25', '2024-25']])
+  assert.deepEqual(grants.map((each) => [each.id, each.period.label]), [['grants:city-of-prince-george:2024', '2024'], ['grants:regional-district-fraser-fort-george:2024', '2024'], ['grants:university-of-northern-bc:2024-25', '2024-25']])
   for (const schedule of file.schedules) assert.doesNotMatch(schedule.period.label, /grants/, schedule.id)
   assert.ok(file.schedules.filter((each) => each.kind === 'supplier-payment').every((each) => !/grant/i.test(each.title)))
-  for (const schedule of grants) assert.equal(schedule.cents, true)
+  // UNBC and the City print dollars and cents; the Regional District prints whole dollars.
+  assert.deepEqual(Object.fromEntries(grants.map((each) => [each.id, each.cents === true])), {
+    'grants:city-of-prince-george:2024': true, 'grants:regional-district-fraser-fort-george:2024': false, 'grants:university-of-northern-bc:2024-25': true
+  })
   // Every edge of a grants schedule is a grant: no supplier-payment edge points to it.
   const ids = new Set(grants.map((each) => each.id))
   assert.equal(file.edges.filter((edge) => ids.has(edge.schedule)).length, 5)
