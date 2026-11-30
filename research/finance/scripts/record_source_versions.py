@@ -61,10 +61,11 @@ def lookup_capture(url):
 
 
 def archive_pass(rows, pause=4.0):
-    """Look up a capture for every row without one, slowly (the API refuses bursts)."""
+    """Look up a capture for every row without one, slowly (the API refuses bursts). A row found to
+    have none is looked up again each time, so a capture made since is found."""
     import time
     for row in rows:
-        if row['archive_url'] or row['archive_status'] == 'none':
+        if row['archive_url']:
             continue
         for attempt in range(4):
             try:
