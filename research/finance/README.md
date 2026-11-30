@@ -21,7 +21,7 @@ dash is read as nil.
 |---|---|
 | `transfers/alias-decisions.csv` | Decisions made by hand: a payee spelling and the body it is, or a blank body to keep the payee out. |
 | `identity-decisions.csv` | Decisions shared by every importer (transfers, the Province's supplier payments, the bodies' own schedules), each with its source, optionally dated (`from`, `to`) where one printed name belongs to different identities over time: a legal name kept after a body's public-facing name changed (British Columbia Safety Authority, operating as Technical Safety BC from 20 September 2017), or a former legal name printed abbreviated (the British Columbia Medical Association's, before it became the Association of Doctors of BC on 22 April 2020). |
-| `aliases.csv` | Every payee spelling matched to a site body or entity (298 spellings; 291 matched, 7 kept out by decision), with the rule, first and last year seen, rows and the spellings as printed. A spelling that dated decisions give to two identities has a row for each. Decisions that keep a payee out are listed with a blank body. |
+| `aliases.csv` | Every payee spelling matched to a site body or entity (304 spellings; 298 matched, 6 kept out by decision), with the rule, first and last year seen, rows and the spellings as printed. A spelling that dated decisions give to two identities has a row for each. Decisions that keep a payee out are listed with a blank body. |
 | `transfers/fye<YYYY>.csv` | The matched rows of each year, as printed, each with `source_row`: its row in the catalogue CSV (section E). |
 | `transfers/totals.csv` | Each file's row count and total, and how much of it is matched. FYE 2025: 16,648 rows, $66,243,987,195; 447 rows and $47.3 billion matched to 153 bodies and entities. |
 | `transfers/payer-totals.csv` | The same per paying ministry as printed, from the whole file (section E). |
@@ -298,12 +298,14 @@ added exactly, and was corrected). Every other schedule printing all three total
   The two pension commissioners and "MINISTRY OF FINANCE EHT" (Employer Health Tax) are kept out.
 - Regional District of Fraser-Fort George 2024: the City of Prince George $7,494,649 (printed "PRINCE
   GEORGE, CITY OF", by decision), E-Comm $614,775 (by decision), BC Hydro $351,999, WorkSafeBC
-  $205,385, ICBC $139,900. The Municipal Finance Authority of BC ($9,273,747, its largest payee) is not
-  a site body. Each row prints the district's vendor number before the name (taken off with the
+  $205,385, ICBC $139,900. The Municipal Finance Authority of BC ($9,273,747, its largest payee) is
+  joined since 30 November 2026, as is the Village of McBride ($88,412) and Valemount ($35,603). Each row prints the district's vendor number before the name (taken off with the
   extractor's `--vendor-codes`); the under-threshold total is printed only in a summary on the grants
-  page (read with `--totals-pages 72-72`), and no total of suppliers alone is printed. No grant
-  recipient is a site body (the Lheidli T'enneh First Nation and the Huble Homestead society have only
-  travel-guide records, not identities).
+  page (read with `--totals-pages 72-72`), and no total of suppliers alone is printed. Three grant
+  recipients are joined since 30 November 2026: the McBride and Valemount public library associations
+  and the Village of Valemount ($390,126 together); the others, a museum, galleries and societies, the
+  Lheidli T'enneh First Nation and the district's own Pineview Recreation Commission, have no identity
+  (the First Nation and the Huble Homestead society only travel-guide records).
 - College of New Caledonia 2024-25: a scan with no text layer, deskewed and read by tesseract into a
   text-layer copy kept in the cache, then by the unchanged extractor; nine OCR misreadings of names
   corrected against the page images, no amount changed. BC Hydro $774,617, BCNET $655,960,
@@ -345,7 +347,8 @@ Hydro, both health authorities and the City.
 | `suppliers/index.csv` | One row per collected schedule: payer, `kind` (`supplier-payment` or `grant`), period label and its dates, document and URL, PDF pages, threshold, basis, unit, the row count and sum of the full parse, the printed totals, whether they reconcile, the matched count and sum, method, date checked, and a note giving where the document was linked, its size, date and sha256, the printed totals with their pages, the reconciliation, and what it says about its basis, quoted with the page. |
 | `suppliers/<payer_id>/<period_label>.csv` | The matched rows only (`<period_label>-grants.csv` for a schedule of kind `grant`), in printed order: supplier as printed, amount, PDF page, the row's ordinal in the schedule (`source_row`, from 1), body and rule. |
 | `suppliers/alias-decisions.csv` | Decisions made by hand: a supplier spelling and the body, ministry episode or entity it is, or a blank body to keep it out; a blank `payer_id` holds for every payer. |
-| `suppliers/entities.csv` | Reporting bodies the atlas does not hold: `city-of-prince-george` (kind `municipality`, year end `12-31`, `link` its employer key in the salaries data, `src/salaries/municipalProfiles.js`). |
+| `suppliers/entities.csv` | Identities the atlas does not hold, for every importer: what each is (`kind`), how it stands to government (`control`), whether the name rule may find it by its name and `aliases` (`match` `name`) or only a hand decision (`match` `decision`), its year end where known, `link` its employer key in the salaries data, and a source for its legal form (`source_title`, `source_url`). The City of Prince George, the Consolidated Revenue Fund, and from 30 November 2026 the Municipal Finance Authority, the Province, three public libraries and two villages ("Financial counterparties outside the atlas", below). |
+| `suppliers/relationships.csv` | Rows of a body's schedule typed by hand as other than a payment for goods or services, each by payer, schedule kind and label and its name exactly as printed: `relationship` `remittance` (taxes, fees or fines paid over to a government), with a note. The build fails if one names no matched row. |
 
 ### Basis, and what each document says about reconciling to its statements
 
@@ -476,8 +479,62 @@ Trust, the BC Cancer Foundation, Providence Health Care Research Institute.
 
 Not site bodies, so not matched: municipalities other than Prince George, regional districts other
 than Fraser-Fort George and Bulkley-Nechako, First Nations, federal port and airport authorities, other
-provinces' bodies, ICBC's "PROVINCE OF BC (MVB FEES / PREMIUM TAX / SST/PST / MVB FINES / BC ONLINE)"
-remittances ($1,292,839,452 together), unions, private companies, charities, and every individual.
+provinces' bodies, unions, private companies, charities, and every individual.
+
+### Financial counterparties outside the atlas (30 November 2026)
+
+A payment is drawn only when its payee is an identity the site holds. Some of the largest rows of the
+collected schedules went to organizations the atlas does not hold and need not hold as bodies of the
+provincial government: they are now identities in `entities.csv`, each with its legal form, its
+relation to government and a source, so a library or a village paid public money is never shown as a
+Crown body. Kind and control are separate columns:
+
+| Entity | `kind` | `control` | Source of its legal form |
+|---|---|---|---|
+| `municipal-finance-authority-of-bc` | `municipal-finance-authority` | `local-government-members` | Municipal Finance Authority Act, s. 2: a corporation without share capital whose members the regional boards appoint |
+| `province-of-british-columbia` | `province` | `province` | Financial Administration Act, s. 12; `match` `decision` |
+| `prince-george-public-library` | `municipal-library` | `municipal-board` | BC Public Libraries Statistics (BC Data Catalogue): BPG, "Municipal Library"; Library Act, s. 5 (council appoints the board) |
+| `mcbride-public-library-association` | `public-library-association` | `association` | the same: BMB, "Public Library Association"; legal name "McBride & District Public Library" to 2023, "McBride Public Library Association" from 2024; Library Act, Part 4 |
+| `valemount-public-library` | `public-library-association` | `association` | the same: BVALE, "Public Library Association" |
+| `village-of-mcbride`, `village-of-valemount` | `municipality` | `local-government` | Legally Defined Administrative Areas of BC, records 37 ("The Corporation of the Village of McBride") and 39; also in the site's municipal register and salaries data |
+
+The City of Prince George (`local-government`, record 38) and the Consolidated Revenue Fund
+(`province`, Financial Administration Act s. 12) carry the same columns. `build-money` writes `k`
+(kind), `g` (control) and, for an entity whose salaries employer has a municipal profile, `p` (the
+gallery subject) into `MONEY_NODES`; Money flows names an entity by its legal form ("Public library
+association") and its relation to government, never as a "body".
+
+**The Province, by decision only.** "PROVINCE OF BC" covers taxes, fees, fines and purchases alike,
+so the name rule never matches the Province (`match` `decision`): BC Hydro's "Province of British
+Columbia" ($269,721,266 in 2024-25) and the CRF's two "PROVINCE OF BC TRUST" rows (FYE 2011 and 2013) stay unmatched
+until a decision reads their accounts. ICBC's five rows on page 141 are joined by decisions for ICBC.
+Four are typed `remittance` in `relationships.csv` (motor vehicle fees $635,289,283, premium tax
+$267,914,683, sales tax $290,178,005, motor vehicle fines $99,406,853: $1,292,788,824); BC OnLine
+($50,628), a provincial service ICBC pays for, is joined but not typed. The Province stays apart from
+the Consolidated Revenue Fund (no schedule says which account a payment reached) and from any ministry
+(no ministry is read from an account label). A remittance is its own row in Money flows, never added
+into the counterpart's ordinary payments; its evidence says what it is, and the CSV export carries a
+`Relationship` column.
+
+**What the new identities join.** Every row they gain is an added row; no existing row was matched
+differently. Bodies' schedules: the Municipal Finance Authority from the Regional District
+($9,273,747) and the City ($2,762,826.69); the Prince George Public Library's grant from the City
+($4,350,082.98, printed "PG Public Library"); the regional district's grants to the two library
+associations and Valemount, and its payments to both villages; the villages in Northern Health 2022-23,
+2023-24 and 2025-26, BC Hydro 2024-25 and School District No. 57 2024-25. Government Transfers: the
+three libraries and both villages, FYE 2007 to 2026 (+159 rows over the twenty years). The CRF's Other
+Supplier Payments: both villages and the Municipal Finance Authority (FYE 2008 to 2022, eight rows).
+
+**Re-matched, and not.** Every collected schedule whose source could be fetched was re-matched with the
+new identities, from files whose SHA-256 equals `source-versions.csv`: the Government Transfers and
+CRF files, ICBC, the City, the Regional District, Northern Health 2021-22 to 2025-26, BC Hydro, and
+School District No. 57 2024-25 (from the archived copy on files.edl.io the version table names). CNC,
+BC Housing and PHSA were read by OCR (tesseract 5.3.4) for the new names: none prints one, so their
+files are unchanged; Interior Health and UNBC print none either. **Not re-matched**: Northern Health
+2019-20 and 2020-21 (the Internet Archive reset every connection from the build environment) and
+School District No. 57 2025-26 (sd57.bc.ca refuses scripted requests, and no archived copy is
+accepted). Both villages appear in Northern Health's and the 2024-25 district schedules, so these three
+files may lack village rows until they are re-run.
 
 ### Grants schedules
 
@@ -537,6 +594,13 @@ totals, note).
   ([PDF](https://www.bctransit.com/wp-content/uploads/2025/09/Statement-of-Financial-Information-FY2025-Final-with-FS.pdf),
   67 pages) is page images. PHSA, BC Housing and CNC, also images, are now read by OCR (above); the two
   OCR scripts are tuned to their own layouts (column positions), so BC Transit would need its own.
+- **Not re-matched with the counterparties of 30 November 2026**: Northern Health 2019-20 and 2020-21
+  and School District No. 57 2025-26 (above). Not added as identities yet: the other municipalities and
+  regional districts that ICBC, the transfers and the CRF pay (ICBC alone prints over fifty), the
+  Regional District's museum, gallery and society grantees, the Lheidli T'enneh First Nation (an
+  identity for a First Nation government needs its own research), and other public libraries (CNC
+  pays the Fort St. James and Vanderhoof libraries). BC Hydro's "Province of British Columbia" row
+  ($269.7 million) awaits a decision on what it pays.
 - School District No. 57's 2025-26 schedule (July 2025 to June 2026) is collected; by its period end
   it is filed under Money year 2026-27, which has no provincial schedule yet (section E).
 - "FAMILY MAINTENANCE ENFORCEMENT PROGRAM" in PHSA's schedule ($110,125) is kept out by decision, as the
@@ -753,7 +817,7 @@ Excerpt (`public/money/2024-25.json`, one payer, two edges and three nodes shown
   schedules, as runs of consecutive years `[first, last]`. Example:
   `"tourism-prince-george": {"n":"Tourism Prince George","t":"related","gr":[["2024-25","2024-25"]],"sr":[["2024-25","2024-25"]],"tr":[["2011-12","2011-12"],["2020-21","2022-23"],["2024-25","2024-25"]]}`.
   A ministry is a payer (`tp`) in every year the schedule prints it, even when none of its payees is
-  a site body (its file then shows its published total with no edge). 351 organizations.
+  a site body (its file then shows its published total with no edge). 365 organizations.
 
 **`src/government/moneyHoldings.js`** (generated with it): `MONEY_SALARIES`, per organization the
 employer key the Salaries view opens and its first and last reporting period with disclosure rows and
@@ -765,12 +829,12 @@ salaries, each a measure of its own and none summed into another; a kind with no
 "none collected".
 
 **Edges per year** (transfers + the bodies' supplier schedules + grants + CRF supplier payments):
-2006-07 575 + 90 (CRF), 2007-08 417 + 101, 2008-09 404 + 119, 2009-10 382 + 99, 2010-11 378 + 112,
-2011-12 377 + 118, 2012-13 362 + 111, 2013-14 347 + 106, 2014-15 366 + 95, 2015-16 358 + 97, 2016-17
-348 + 107, 2017-18 373 + 99, 2018-19 345 + 97, 2019-20 379 + 24 + 100, 2020-21 415 + 20 + 131, 2021-22
-401 + 24 + 97, 2022-23 416 + 25 + 74, 2023-24 400 + 26 + 67, 2024-25 434 + 161 + 5 grants + 72,
-2025-26 460 + 28 + 102. 10,244 in all: 7,937 transfers, 308 supplier rows of bodies' schedules, 5
-grants and 1,994 CRF supplier payments.
+2006-07 587 + 94 (CRF), 2007-08 429 + 104, 2008-09 416 + 122, 2009-10 394 + 102, 2010-11 388 + 116,
+2011-12 388 + 121, 2012-13 378 + 114, 2013-14 362 + 112, 2014-15 378 + 99, 2015-16 371 + 101, 2016-17
+364 + 111, 2017-18 388 + 103, 2018-19 363 + 101, 2019-20 395 + 24 + 105, 2020-21 439 + 20 + 136, 2021-22
+419 + 24 + 102, 2022-23 440 + 26 + 77, 2023-24 430 + 27 + 72, 2024-25 460 + 220 + 9 grants + 75,
+2025-26 482 + 42 + 107, 2026-27 9 (School District No. 57 only). 10,746 in all: 8,271 transfers, 392
+supplier rows of bodies' schedules, 9 grants and 2,074 CRF supplier payments (30 November 2026).
 
 ### How supplier schedules are read
 
@@ -822,8 +886,9 @@ moved):
 | index | `MONEY_NODES` | The fund is `{"n":"Consolidated Revenue Fund of British Columbia","t":"entity","k":"provincial-fund","sp":[["2006-07","2025-26"]]}`; the bodies it pays gain `sr` years. |
 
 With the CRF schedules `moneyIndex.js` grew from 51.7 KB to 70.0 KB; with the grants kind (`grant`,
-`gp`/`gr`, section D) it is 74.0 KB (13.2 KB gzipped), 351 organizations, and `public/money/` 3.1 MB.
-Edges: 10,244 in all, of which 1,994 are CRF supplier payments (section E's count by year). The build fails if the entity is missing; a year's rows, total, bodies
+`gp`/`gr`, section D) it was 74.0 KB (13.2 KB gzipped); with the financial counterparties of 30
+November 2026 it is 88.5 KB (16.6 KB gzipped), 365 organizations, and `public/money/` 3.4 MB.
+Edges: 10,746 in all, of which 2,074 are CRF supplier payments (section E's count by year). The build fails if the entity is missing; a year's rows, total, bodies
 or matched rows disagree with `totals.csv`; a `source_row` repeats or is under 2; an amount is not
 whole dollars; a body is not a site body or did not stand in the fiscal year; `reconciled` in
 `totals.csv` is not what the figures give; a non-reconciled year has no note; or the printed summary

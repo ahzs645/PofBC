@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { MONEY_CHECKED, MONEY_NODES } from './moneyIndex.js'
 import {
-  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, PROVINCIAL_YEARS, TOP, holdingTargets, holdingsOf, moneyAvailability, overviewComparison, unmatchedParts, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
+  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, PROVINCIAL_YEARS, TOP, CONTROL_LABELS, ENTITY_KIND_LABELS, holdingTargets, holdingsOf, moneyAvailability, typeLabel, overviewComparison, unmatchedParts, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
   edgesCsvRows, EDGES_CSV_HEADER, findEdge, fiscalLabel, flowGroups, formatCompact, formatDollars, identityInYear,
   lineageMatches, moneyParams, overviewPayers, perHundred, readMoneyPlace, searchMoneyNodes, sortRows, visibleRows,
   yearsOfRuns, yearsWithData, KIND_LABELS, figureKind, groupTitle, coverageReading, figureLine, periodRange, readTrail,
@@ -318,11 +318,12 @@ test('a schedule printed in cents is shown in cents throughout, and sums are rou
   const [suppliers] = flowGroups(y2425, 'city-of-prince-george', 'suppliers', 'out')
   assert.equal(suppliers.cents, true)
   assert.ok(suppliers.rows.every((row) => Math.abs(row.amount * 100 - Math.round(row.amount * 100)) < 1e-6))
-  assert.equal(suppliers.total, 51026441.89)
+  // With the Municipal Finance Authority's $2,762,826.69, joined on 30 November 2026.
+  assert.equal(suppliers.total, 53789268.58)
   assert.equal(flowGroups(y2425, 'northern-health', 'suppliers', 'out')[0].cents, false)
   const grants = flowGroups(y2425, 'city-of-prince-george', 'suppliers', 'out').find((group) => group.kind === 'grant')
   const csv = edgesCsvRows([grants], { focusId: 'city-of-prince-george', data: y2425 })
-  assert.deepEqual(csv.map((row) => row[EDGES_CSV_HEADER.indexOf('Amount (dollars)')]).sort(), ['310000.00', '327000.00', '50000.00'])
+  assert.deepEqual(csv.map((row) => row[EDGES_CSV_HEADER.indexOf('Amount (dollars)')]).sort(), ['310000.00', '327000.00', '4350082.98', '50000.00'])
   assert.ok(csv.every((row) => row[EDGES_CSV_HEADER.indexOf('Figure')] === 'Grant or contribution paid: cash during the period'))
 })
 
@@ -580,4 +581,39 @@ test('every organization the explorer can open has a Money entry point, opening 
     assert.ok(found.fy < LATEST_FISCAL_YEAR)
   }
   assert.equal(moneyAvailability('no-such-body'), null)
+})
+
+test('counterparties outside the atlas: the Municipal Finance Authority, public libraries and villages, each typed', () => {
+  const to = (payer, kind, id) => flowGroups(y2425, payer, 'suppliers', 'out').filter((group) => group.kind === kind).flatMap((group) => group.rows).filter((row) => row.id === id)
+  // The regional district's largest payee, and the City's, now joined.
+  assert.deepEqual(to('regional-district-fraser-fort-george', 'supplier-payment', 'municipal-finance-authority-of-bc').map((row) => row.amount), [9273747])
+  assert.deepEqual(to('city-of-prince-george', 'supplier-payment', 'municipal-finance-authority-of-bc').map((row) => row.amount), [2762826.69])
+  // Grants to local public bodies: printed "PG Public Library", "MCBRIDE & DISTRICT PUBLIC LIBRARY ASSOCIATION".
+  assert.deepEqual(to('city-of-prince-george', 'grant', 'prince-george-public-library').map((row) => [row.amount, row.printed]), [[4350082.98, ['PG Public Library']]])
+  assert.deepEqual(to('regional-district-fraser-fort-george', 'grant', 'mcbride-public-library-association').map((row) => row.amount), [201074])
+  // What each is, and how it stands to government, is stated; nothing is called a provincial body.
+  for (const [id, node] of Object.entries(MONEY_NODES)) {
+    if (node.t !== 'entity') continue
+    assert.ok(ENTITY_KIND_LABELS[node.k], `${id}: kind ${node.k}`)
+    assert.ok(CONTROL_LABELS[node.g], `${id}: control ${node.g}`)
+  }
+  assert.equal(typeLabel('entity', 'public-library-association'), 'Public library association')
+  assert.equal(typeLabel('entity', 'municipal-finance-authority'), 'Municipal finance authority')
+  assert.equal(typeLabel('body'), 'Public body')
+})
+
+test('the Province as a recipient: joined only by decision, its remittances a row of their own', () => {
+  const edges = FISCAL_YEARS.flatMap((label) => year(label).edges).filter((edge) => edge.to === 'province-of-british-columbia')
+  // Never by name: a payment printed to the Province is read account by account.
+  assert.ok(edges.length > 0 && edges.every((edge) => edge.toJoin === 'decision' && edge.from === 'icbc'))
+  const [group] = flowGroups(y2425, 'icbc', 'suppliers', 'out')
+  const province = group.rows.filter((row) => row.id === 'province-of-british-columbia')
+  // Fees, taxes and fines apart from BC OnLine, a service ICBC pays for: never one sum.
+  assert.deepEqual(province.map((row) => [row.rel ?? null, row.amount]), [['remittance', 1292788824], [null, 50628]])
+  assert.equal(province[0].edges.length, 4)
+  const csv = edgesCsvRows([group], { focusId: 'icbc', data: y2425 })
+  const column = EDGES_CSV_HEADER.indexOf('Relationship')
+  assert.deepEqual(csv.filter((row) => row[EDGES_CSV_HEADER.indexOf('Payee id')] === 'province-of-british-columbia').map((row) => row[column]).sort(), ['', 'Remittance', 'Remittance', 'Remittance', 'Remittance'])
+  // Kept apart from the Consolidated Revenue Fund: no schedule says which account a payment reached.
+  assert.notEqual(MONEY_NODES['province-of-british-columbia'].k, MONEY_NODES['consolidated-revenue-fund'].k)
 })

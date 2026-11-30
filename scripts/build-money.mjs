@@ -43,8 +43,9 @@ import {
 } from './lib/finance-ids.mjs'
 import { atlas, related } from './lib/finance-ids.mjs'
 import { SALARY_EMPLOYERS, SALARY_INDEX } from '../src/government/salaryIndex.js'
+import { MUNICIPAL_PROFILE_BY_EMPLOYER } from '../src/salaries/municipalProfiles.js'
 
-export const MONEY_CHECKED = '2026-11-29'
+export const MONEY_CHECKED = '2026-11-30'
 const TRANSFERS_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/903c41c4-09c7-4af9-a43c-af3b6ff5c705'
 const TRANSFERS_TITLE = 'CRF Detailed Schedules of Payments – Government Transfers (BC Data Catalogue, Open Government Licence – British Columbia)'
 const CRF_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/f6bad1d5-d1dc-4fdd-a076-650f55cc3fbc'
@@ -65,6 +66,13 @@ export const SCHEDULE_KINDS = {
 // One named locale, not the machine's default, so --check gives the same order on every machine.
 const byText = new Intl.Collator('en').compare
 const MATCH_RULES = ['decision', 'school-district', 'name']
+/** How an entity stands to government (suppliers/entities.csv `control`; finance_identity.py CONTROLS). */
+export const ENTITY_CONTROLS = ['province', 'local-government', 'local-government-members', 'municipal-board', 'association']
+/**
+ * What a printed row of a body's schedule is, where it is not a payment for goods or services
+ * (suppliers/relationships.csv): `remittance`, taxes, fees or fines paid over to a government.
+ */
+export const RELATIONSHIPS = ['remittance']
 
 /** "2024-25" for the fiscal year ending 31 March 2025. */
 export const yearOfFye = (fye) => `${fye - 1}-${String(fye).slice(2)}`
@@ -112,6 +120,11 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       if (isSiteBody(row.entity_id) || EPISODES.has(row.entity_id) || OFFICE_IDS.has(row.entity_id)) fail(`suppliers/entities.csv: ${row.entity_id} is already a site id`)
       if (entities.has(row.entity_id)) fail(`suppliers/entities.csv: ${row.entity_id} twice`)
       if (!row.name) fail(`suppliers/entities.csv: ${row.entity_id} has no name`)
+      // What an entity is (kind) and how it stands to government (control) are separate facts, each
+      // stated: a library or a village paid public money is not thereby a provincial body.
+      if (!ENTITY_CONTROLS.includes(row.control)) fail(`suppliers/entities.csv: ${row.entity_id} control ${JSON.stringify(row.control)} is not one of ${ENTITY_CONTROLS.join(', ')}`)
+      if (!['name', 'decision'].includes(row.match)) fail(`suppliers/entities.csv: ${row.entity_id} match ${JSON.stringify(row.match)}`)
+      if (!row.kind || !row.source_title || !/^https:\/\//.test(row.source_url ?? '')) fail(`suppliers/entities.csv: ${row.entity_id} needs a kind and a source`)
       entities.set(row.entity_id, row)
     }
   }
@@ -119,7 +132,10 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
   // The node map: every id an edge or schedule names, with a display name and a type.
   const nodeOf = (id) => {
     if (EPISODES.has(id)) return { name: EPISODES.get(id).name, type: 'ministry' }
-    if (entities.has(id)) return { name: entities.get(id).name, type: 'entity', ...(entities.get(id).kind ? { kind: entities.get(id).kind } : {}) }
+    if (entities.has(id)) {
+      const entity = entities.get(id)
+      return { name: entity.name, type: 'entity', ...(entity.kind ? { kind: entity.kind } : {}), ...(entity.control ? { control: entity.control } : {}) }
+    }
     if (id === 'legislative-assembly') return { name: 'Legislative Assembly of British Columbia', type: 'office' }
     if (isSiteBody(id)) return { name: nameOf(id), type: bodyType(id) }
     return fail(`${id} is not a site body, ministry episode, office or entity`)
@@ -266,6 +282,19 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
 
   const indexFile = join(suppliers, 'index.csv')
   const supplierSchedules = []
+  // Rows typed by hand as other than a payment for goods or services, each by its schedule and its
+  // name exactly as printed (suppliers/relationships.csv). Every one must name a matched row.
+  const relationships = new Map()
+  const relationshipFile = join(suppliers, 'relationships.csv')
+  if (existsSync(relationshipFile)) {
+    for (const row of csv(relationshipFile)) {
+      const key = `${row.payer_id}|${row.kind}|${row.period_label}|${row.supplier_as_printed}`
+      if (!RELATIONSHIPS.includes(row.relationship)) fail(`suppliers/relationships.csv: ${key} relationship ${JSON.stringify(row.relationship)}`)
+      if (!row.note) fail(`suppliers/relationships.csv: ${key} has no note`)
+      if (relationships.has(key)) fail(`suppliers/relationships.csv: ${key} twice`)
+      relationships.set(key, { relationship: row.relationship, used: false })
+    }
+  }
   if (existsSync(indexFile)) {
     const seen = new Map()
     for (const entry of csv(indexFile)) {
@@ -322,10 +351,12 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
         if (!MATCH_RULES.includes(row.match_rule)) fail(`${at}: match rule ${row.match_rule}`)
         if (!row.supplier_as_printed) fail(`${at}: no supplier name`)
         nodeOf(row.body_id)
+        const typed = relationships.get(`${payer}|${entry.kind}|${entry.period_label}|${row.supplier_as_printed}`)
+        if (typed) typed.used = true
         return {
           schedule: id, from: payer, fromName: entry.payer_as_printed, fromJoin: 'schedule',
           to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, amount: Number(row.amount),
-          row: sourceRow, ...(row.pdf_page !== '' ? { page } : {})
+          row: sourceRow, ...(row.pdf_page !== '' ? { page } : {}), ...(typed ? { rel: typed.relationship } : {})
         }
       })
       const matchedRows = whole('matched_rows')
@@ -373,6 +404,7 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       supplierSchedules.push({ year, schedule })
     }
   }
+  for (const [key, typed] of relationships) if (!typed.used) fail(`suppliers/relationships.csv: ${key} names no matched row`)
 
   // ── The Province's Other Supplier Payments ──────────────────────────────────────────────────────
   //
@@ -523,14 +555,16 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     return out.map((run) => run.map((start) => yearOfFye(start + 1)))
   }
   const indexNodes = Object.fromEntries([...nodes.keys()].sort().map((id) => {
-    const { name, type, kind, roles } = nodes.get(id)
+    const { name, type, kind, control, roles } = nodes.get(id)
     const entity = entities.get(id)
     const also = searchNamesOf(id, name, entity?.aliases ? entity.aliases.split('|') : [])
     return [id, {
-      n: name, t: type, ...(kind ? { k: kind } : {}),
+      n: name, t: type, ...(kind ? { k: kind } : {}), ...(control ? { g: control } : {}),
       ...(also.length ? { a: also } : {}),
-      // An entity's key in the site's salaries data, so its card can go to its employer record.
+      // An entity's key in the site's salaries data, so its card can go to its employer record, and its
+      // profile in the gallery's register where that employer has one (a municipality's logo and arms).
       ...(entity?.link ? { l: entity.link } : {}),
+      ...(entity?.link && MUNICIPAL_PROFILE_BY_EMPLOYER[entity.link] ? { p: MUNICIPAL_PROFILE_BY_EMPLOYER[entity.link] } : {}),
       ...Object.fromEntries(Object.keys(roles).sort().map((key) => [key, runs(roles[key])]))
     }]
   }))
@@ -551,7 +585,8 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
 // with one, each schedule of grants and contributions (grant). Coverage is never summed across
 // schedules.
 // MONEY_NODES: per organization id, n its name, t its type (ministry, office, body, sub-agency,
-// local, related, entity; k an entity's kind, l its key in the salaries data), a the other names it
+// local, related, entity; k an entity's kind, g how it stands to government, l its key in the
+// salaries data, p its profile in the gallery's register), a the other names it
 // may be searched by (short name, aliases, recorded and legal names), and the fiscal years it pays (tp, sp, gp) or is paid
 // (tr, sr, gr) in government transfers (t…), supplier payments (s…) and grants and contributions
 // (g…), as runs of consecutive fiscal years, each [first, last]. A ministry is a payer (tp) in every year the schedule prints it, even

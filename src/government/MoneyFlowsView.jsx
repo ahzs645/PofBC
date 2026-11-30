@@ -43,10 +43,10 @@ import { relatedBodyPlace } from './relatedBodies.js'
 import { PRESENT_YEAR } from './snapshot.js'
 import { Sheet } from './Sheet.jsx'
 import {
-  EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, ORG_NODES, TYPE_LABELS, clampYear, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
+  CONTROL_LABELS, EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, ORG_NODES, clampYear, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
   comparisonGaps, defaultDirection, formatPerHundred, holdingTargets, holdingsOf, perHundred, unmatchedParts, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
   measureFor, moneyParams, nameOf, overviewComparison, overviewPayers, periodRange, readMoneyPlace, readTrail, scopeShort, searchMoneyNodes, startingPoints,
-  stepYear, trailAfter, typeOf, visibleRows, yearEntry, yearsFor, yearsWithData
+  stepYear, trailAfter, typeLabel, typeOf, visibleRows, yearEntry, yearsFor, yearsWithData
 } from './moneyFlows.js'
 import {
   AccountsFlow, AccountsRows, AccountsTables, CompareRows, Coverage, EdgeEvidence, FlowRows, FlowTable, KindMark, LineEvidence,
@@ -287,14 +287,14 @@ const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current, w
             ? (
               <ul className="gov-flows__picks" aria-label="Organizations found">
                 {results.length === 0 && <li className="gov-flows__picks-empty">No organization found under that name or its other recorded names. That is not evidence it was never paid: a payment may be printed under a name not yet matched. Try “Health”, “Hydro” or “School District”.</li>}
-                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${result.via ? `Found as “${result.via}” · ` : ''}${TYPE_LABELS[result.node.t] ?? result.node.t} · ${coverageSummary(result.node, result.id) || 'no years'}`} />)}
+                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${result.via ? `Found as “${result.via}” · ` : ''}${typeLabel(result.node.t, result.node.k)} · ${coverageSummary(result.node, result.id) || 'no years'}`} />)}
               </ul>
               )
             : (
               <>
                 {recent.length > 0 && <>
                   <h2 className="gov-flows__picks-title">Where you have been</h2>
-                  <ul className="gov-flows__picks">{recent.map((entry) => <Pick key={entry.node} id={entry.node} name={entry.name} detail={TYPE_LABELS[ORG_NODES[entry.node]?.t] ?? ''} />)}</ul>
+                  <ul className="gov-flows__picks">{recent.map((entry) => <Pick key={entry.node} id={entry.node} name={entry.name} detail={ORG_NODES[entry.node] ? typeLabel(ORG_NODES[entry.node].t, ORG_NODES[entry.node].k) : ''} />)}</ul>
                 </>}
                 {starts.ministries.length > 0 && <>
                   <h2 className="gov-flows__picks-title">Ministries that paid the most, {fy}</h2>
@@ -530,13 +530,18 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
   const atlas = atlasPlace(node, orgType, fy, { relatedPlace: relatedBodyPlace, presentYear: PRESENT_YEAR })
   const Heading = panel ? 'h2' : 'h1'
   const titleId = panel ? 'money-org-panel-title' : 'money-org-title'
-  const kind = `${TYPE_LABELS[orgType] ?? 'Organization'}${ORG_NODES[node]?.k ? ` · ${ORG_NODES[node].k.replace(/-/g, ' ')}` : ''}`
+  // An entity outside the atlas goes by its own legal form ("Public library association"), and says
+  // how it stands to government; its role in the schedules (payer, payee) is read from its rows.
+  const kind = typeLabel(orgType, ORG_NODES[node]?.k)
+  const control = CONTROL_LABELS[ORG_NODES[node]?.g]
   const salaries = ORG_NODES[node]?.l ? { view: 'salaries', employer: ORG_NODES[node].l } : null
+  const profile = ORG_NODES[node]?.p ? <> <SiteLink to={{ view: 'gallery', subject: ORG_NODES[node].p }}>Its profile in the register →</SiteLink></> : null
+  const outside = <><span className="gov-muted">Not an atlas organization: held as a financial counterparty the schedules name.{control ? ` ${control}` : ''}</span>{profile}</>
   const link = atlas
     ? <SiteLink to={atlas}>Atlas record and history →</SiteLink>
     : salaries
-      ? <><span className="gov-muted">A reporting entity the site lists for its schedules, not an atlas organization.</span> <SiteLink to={salaries}>Its salaries →</SiteLink></>
-      : <span className="gov-muted">A reporting entity the site lists for its schedule, not an atlas organization.</span>
+      ? <>{outside} <SiteLink to={salaries}>Its salaries →</SiteLink></>
+      : outside
   return (
     <section className="gov-card gov-flows__org" aria-labelledby={titleId} data-compact={compact ? '' : undefined} data-tight={tight ? '' : undefined}>
       <Trail trail={trail} compact={compact} />

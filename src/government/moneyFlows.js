@@ -51,6 +51,32 @@ export const TYPE_LABELS = {
   entity: 'Reporting entity'
 }
 
+/** What an entity outside the atlas is (suppliers/entities.csv `kind`): its own legal form, never "a body". */
+export const ENTITY_KIND_LABELS = {
+  municipality: 'Municipality',
+  'provincial-fund': 'Provincial fund',
+  province: 'The Province',
+  'municipal-finance-authority': 'Municipal finance authority',
+  'municipal-library': 'Municipal library',
+  'public-library-association': 'Public library association'
+}
+/** How an entity stands to government (suppliers/entities.csv `control`), in words. */
+export const CONTROL_LABELS = {
+  province: 'The Province of British Columbia itself.',
+  'local-government': 'A local government.',
+  'local-government-members': 'A statutory corporation whose members the regional districts appoint; not a provincial body.',
+  'municipal-board': 'Its board is appointed by the municipal council.',
+  association: 'A corporation of its members, which elect its board: publicly funded, not a government body.'
+}
+/** An organization's type in words: an entity by its own legal form, anything else by its atlas type. */
+export const typeLabel = (type, entityKind = null) => (type === 'entity' && ENTITY_KIND_LABELS[entityKind]) || TYPE_LABELS[type] || 'Organization'
+
+/** What a printed row is, where a schedule lists it but it is not a payment for goods or services. */
+export const RELATIONSHIP_LABELS = { remittance: 'Remittance' }
+export const RELATIONSHIP_TEXT = {
+  remittance: 'A remittance: taxes, fees or fines paid over to a government, as the schedule prints the account. Listed in the payer’s schedule of payments, but not a payment for goods or services.'
+}
+
 /** What a figure is (rule A). A schedule's `basis` and the statement's accrual lines. */
 export const FIGURE_KINDS = {
   cash: 'Cash paid during the period',
@@ -595,13 +621,18 @@ export const flowGroups = (data, id, measure, direction) => {
     const group = groupFor(byId.get(edge.schedule))
     const otherId = direction === 'out' ? edge.to : edge.from
     const printed = direction === 'out' ? edge.toName : edge.fromName
-    const key = otherId ? `${edge.schedule}|${otherId}` : `${edge.schedule}|printed:${printed}`
+    // A row typed as other than a payment for goods or services (a remittance) is its own row, never
+    // added into the counterpart's ordinary payments.
+    const rel = edge.rel ?? null
+    const key = `${otherId ? `${edge.schedule}|${otherId}` : `${edge.schedule}|printed:${printed}`}${rel ? `|${rel}` : ''}`
     if (!group.rows.has(key)) {
       group.rows.set(key, {
         key,
         id: otherId,
         name: otherId ? nameOf(otherId, data) : printed,
         type: otherId ? typeOf(otherId, data) : null,
+        ...(otherId && data.nodes?.[otherId]?.kind ? { entityKind: data.nodes[otherId].kind } : {}),
+        ...(rel ? { rel } : {}),
         schedule: edge.schedule,
         kind: group.kind,
         cents: Boolean(byId.get(edge.schedule).cents),
@@ -1126,6 +1157,7 @@ export const edgesCsvRows = (groups, { focusId, data }) => groups.flatMap((group
     schedule.period.start,
     schedule.period.end,
     figureKind(schedule),
+    edge.rel ? RELATIONSHIP_LABELS[edge.rel] ?? edge.rel : '',
     edge.fromName,
     edge.from ?? '',
     edge.from ? nameOf(edge.from, data) : '',
@@ -1142,7 +1174,7 @@ export const edgesCsvRows = (groups, { focusId, data }) => groups.flatMap((group
     focusId
   ]
 })))
-export const EDGES_CSV_HEADER = ['Schedule', 'Period', 'Period start', 'Period end', 'Figure', 'Payer as printed', 'Payer id', 'Payer (site name)', 'Payer joined by', 'Payee as printed', 'Payee id', 'Payee (site name)', 'Payee matched by', 'Amount (dollars)', 'PDF page', 'Row', 'Source URL', 'Selected organization']
+export const EDGES_CSV_HEADER = ['Schedule', 'Period', 'Period start', 'Period end', 'Figure', 'Relationship', 'Payer as printed', 'Payer id', 'Payer (site name)', 'Payer joined by', 'Payee as printed', 'Payee id', 'Payee (site name)', 'Payee matched by', 'Amount (dollars)', 'PDF page', 'Row', 'Source URL', 'Selected organization']
 
 /** Finds an edge by its key among loaded year files. */
 export const findEdge = (key, ...files) => {
