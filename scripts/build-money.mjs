@@ -39,7 +39,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
-  EPISODES, OFFICE_IDS, bodyType, episodeStandsDuring, episodeStandsIn, isSiteBody, ministryJoiner, nameOf, parseCsv, standsDuring
+  EPISODES, OFFICE_IDS, bodyType, episodeStandsDuring, episodeStandsIn, isSiteBody, ministryJoiner, nameOf, parseCsv, searchNamesOf, standsDuring
 } from './lib/finance-ids.mjs'
 
 export const MONEY_CHECKED = '2026-11-29'
@@ -90,7 +90,7 @@ const cents = (value) => Math.round(value * 100)
  * stats }. `finance` is the research folder; `suppliers` defaults to its suppliers/ folder, which may
  * be absent.
  */
-export const buildMoney = ({ finance = resolve('research/finance'), suppliers = join(finance, 'suppliers'), crf = join(finance, 'crf-suppliers') } = {}) => {
+export const buildMoney = ({ finance = resolve('research/finance'), suppliers = join(finance, 'suppliers'), crf = join(finance, 'crf-suppliers'), entityFile = null } = {}) => {
   const csv = (path) => parseCsv(readFileSync(path, 'utf8'))
   const years = new Map()
   const yearOf = (year) => {
@@ -100,9 +100,11 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
 
   // Entities: reporting bodies the atlas does not hold. Read first, since a supplier schedule's payer
   // or recipient may be one.
+  // The entities are identities for every schedule, transfers included, so they are read even when
+  // no supplier schedule is: from the suppliers folder, else the research folder's own table.
   const entities = new Map()
-  const entityFile = join(suppliers, 'entities.csv')
-  if (existsSync(entityFile)) {
+  entityFile ??= [join(suppliers, 'entities.csv'), join(finance, 'suppliers', 'entities.csv'), resolve('research/finance/suppliers/entities.csv')].find((path) => existsSync(path)) ?? null
+  if (entityFile) {
     for (const row of csv(entityFile)) {
       if (!/^[a-z0-9-]+$/.test(row.entity_id)) fail(`suppliers/entities.csv: ${JSON.stringify(row.entity_id)} is not an id`)
       if (isSiteBody(row.entity_id) || EPISODES.has(row.entity_id) || OFFICE_IDS.has(row.entity_id)) fail(`suppliers/entities.csv: ${row.entity_id} is already a site id`)
@@ -177,7 +179,9 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       if (!Number.isInteger(sourceRow) || sourceRow < 2) fail(`transfers/fye${fye}.csv: ${row.payee_as_printed} has source_row ${JSON.stringify(row.source_row)}`)
       if (seenRows.has(sourceRow)) fail(`transfers/fye${fye}.csv: source_row ${sourceRow} twice`)
       seenRows.add(sourceRow)
-      if (!isSiteBody(row.body_id)) fail(`transfers/fye${fye}.csv: ${row.body_id} is not a site body`)
+      // A payee is a site body or a reporting entity (suppliers/entities.csv): one identity for the
+      // transfers, the Province's supplier payments and the bodies' own schedules.
+      if (!isSiteBody(row.body_id) && !entities.has(row.body_id)) fail(`transfers/fye${fye}.csv: ${row.body_id} is not a site body or an entity`)
       if (!MATCH_RULES.includes(row.match_rule)) fail(`transfers/fye${fye}.csv: match rule ${row.match_rule}`)
       const amount = Number(row.amount)
       if (!Number.isInteger(amount)) fail(`transfers/fye${fye}.csv row ${sourceRow}: amount ${row.amount}`)
@@ -361,8 +365,8 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
         if (sourceRows.has(sourceRow)) fail(`${at}: source_row twice`)
         sourceRows.add(sourceRow)
         if (!/^-?\d+$/.test(row.amount)) fail(`${at}: amount ${JSON.stringify(row.amount)} is not whole dollars`)
-        if (!isSiteBody(row.body_id)) fail(`${at}: ${row.body_id} is not a site body`)
-        if (!standsDuring(row.body_id, start, end)) fail(`${at}: ${row.body_id} does not stand in ${year}`)
+        if (!isSiteBody(row.body_id) && !entities.has(row.body_id)) fail(`${at}: ${row.body_id} is not a site body or an entity`)
+        if (isSiteBody(row.body_id) && !standsDuring(row.body_id, start, end)) fail(`${at}: ${row.body_id} does not stand in ${year}`)
         if (!MATCH_RULES.includes(row.match_rule)) fail(`${at}: match rule ${row.match_rule}`)
         if (!row.supplier_as_printed) fail(`${at}: no supplier name`)
         nodeOf(row.body_id)
@@ -468,7 +472,15 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
   }
   const indexNodes = Object.fromEntries([...nodes.keys()].sort().map((id) => {
     const { name, type, kind, roles } = nodes.get(id)
-    return [id, { n: name, t: type, ...(kind ? { k: kind } : {}), ...Object.fromEntries(Object.keys(roles).sort().map((key) => [key, runs(roles[key])])) }]
+    const entity = entities.get(id)
+    const also = searchNamesOf(id, name, entity?.aliases ? entity.aliases.split('|') : [])
+    return [id, {
+      n: name, t: type, ...(kind ? { k: kind } : {}),
+      ...(also.length ? { a: also } : {}),
+      // An entity's key in the site's salaries data, so its card can go to its employer record.
+      ...(entity?.link ? { l: entity.link } : {}),
+      ...Object.fromEntries(Object.keys(roles).sort().map((key) => [key, runs(roles[key])]))
+    }]
   }))
   const sources = {
     transfers: { title: TRANSFERS_TITLE, url: TRANSFERS_DATASET },
@@ -487,7 +499,8 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
 // with one, each schedule of grants and contributions (grant). Coverage is never summed across
 // schedules.
 // MONEY_NODES: per organization id, n its name, t its type (ministry, office, body, sub-agency,
-// local, related, entity; k an entity's kind), and the fiscal years it pays (tp, sp, gp) or is paid
+// local, related, entity; k an entity's kind, l its key in the salaries data), a the other names it
+// may be searched by (short name, aliases, recorded and legal names), and the fiscal years it pays (tp, sp, gp) or is paid
 // (tr, sr, gr) in government transfers (t…), supplier payments (s…) and grants and contributions
 // (g…), as runs of consecutive fiscal years, each [first, last]. A ministry is a payer (tp) in every year the schedule prints it, even
 // when none of its payees is a site body. The edges themselves are in

@@ -36,16 +36,16 @@ import { writeHistory } from '../site/browserHistory.js'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { csvText, saveText } from '../salaries/exportCsv.js'
-import { MONEY_CHECKED, MONEY_NODES } from './moneyIndex.js'
+import { MONEY_CHECKED } from './moneyIndex.js'
 import { FINANCE_INDEX } from './financeIndex.js'
 import { relatedBodyPlace } from './relatedBodies.js'
 import { PRESENT_YEAR } from './snapshot.js'
 import { Sheet } from './Sheet.jsx'
 import {
-  EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, TYPE_LABELS, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
-  defaultDirection, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, identityInYear,
+  EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, ORG_NODES, TYPE_LABELS, clampYear, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
+  comparisonGaps, defaultDirection, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
   measureFor, moneyParams, nameOf, overviewPayers, periodRange, readMoneyPlace, readTrail, scopeShort, searchMoneyNodes, startingPoints,
-  stepYear, trailAfter, typeOf, visibleRows, yearEntry, yearsWithData
+  stepYear, trailAfter, typeOf, visibleRows, yearEntry, yearsFor, yearsWithData
 } from './moneyFlows.js'
 import {
   AccountsFlow, AccountsRows, AccountsTables, CompareRows, Coverage, EdgeEvidence, FlowRows, FlowTable, KindMark, LineEvidence,
@@ -126,20 +126,20 @@ const SearchGlyph = () => (
 
 // ── The toolbar ─────────────────────────────────────────────────────────────────────────────────
 
-const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'statement lines', summary: 'summary row', schedule: 'schedule' }
+const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'detailed figures', summary: 'summary row', statement: 'published statement, not transcribed', schedule: 'schedule' }
 
 /**
  * The year as a stepper: one year back or on, and the year itself opens every year, each marked
  * with whether the organization has data in this perspective — a gap is visibly a gap, not a zero.
  */
-const YearControl = ({ value, has, onChange, describe, tabIndexFor }) => {
+const YearControl = ({ value, years = FISCAL_YEARS, has, onChange, describe, tabIndexFor }) => {
   const [open, setOpen] = useState(false)
   const box = useRef(null)
   const trigger = useRef(null)
   const close = useCallback(() => setOpen(false), [])
   usePopover(open, close, box, trigger)
-  const prev = stepYear(value, -1)
-  const next = stepYear(value, 1)
+  const prev = stepYear(value, -1, years)
+  const next = stepYear(value, 1, years)
   const entry = yearEntry(value)
   const what = (year) => (has.get(year) ? has.get(year).map((each) => HAS_LABELS[each]).join(' and ') : 'nothing collected in this perspective')
   useLayoutEffect(() => { if (open) box.current?.querySelector('[aria-pressed="true"]')?.focus() }, [open])
@@ -167,9 +167,10 @@ const YearControl = ({ value, has, onChange, describe, tabIndexFor }) => {
           <p className="gov-flows__popover-title">Fiscal year <span className="gov-muted">· 1 April to 31 March</span></p>
           {describe && <p className="gov-flows__popover-note">{describe}</p>}
           <div className="gov-flows__years">
-            {FISCAL_YEARS.map((year) => (
+            {years.map((year) => (
               <button
                 key={year} type="button" data-year={year} aria-pressed={year === value} data-has={has.get(year) ? '' : undefined}
+                data-level={has.get(year)?.length === 1 && has.get(year)[0] === 'statement' ? 'statement' : undefined}
                 aria-label={`${year}: ${what(year)}`} title={`${year}: ${what(year)}`}
                 onClick={() => { onChange(year); setOpen(false); trigger.current?.focus() }}
               >
@@ -179,6 +180,9 @@ const YearControl = ({ value, has, onChange, describe, tabIndexFor }) => {
           </div>
           <p className="gov-flows__legend-line">
             <span className="gov-flows__year-key" data-has="" aria-hidden="true" /> data in this perspective
+            {[...has.values()].some((what) => what.includes('statement') && !what.includes('lines') && !what.includes('summary')) && <>
+              <span className="gov-flows__year-key" data-has="" data-level="statement" aria-hidden="true" /> statement only, not transcribed
+            </>}
             <span className="gov-flows__year-key" aria-hidden="true" /> nothing collected
           </p>
         </div>
@@ -188,7 +192,7 @@ const YearControl = ({ value, has, onChange, describe, tabIndexFor }) => {
 }
 
 /** Everything that is not the organization, the perspective or the year: one menu. */
-const OptionsMenu = ({ fy, vs, per100, onCompare, onPer100, onCopy, copied, onDownload, compact, tabIndex }) => {
+const OptionsMenu = ({ fy, vs, years = FISCAL_YEARS, per100, onCompare, onPer100, onCopy, copied, onDownload, compact, tabIndex }) => {
   const [open, setOpen] = useState(false)
   const box = useRef(null)
   const trigger = useRef(null)
@@ -208,7 +212,7 @@ const OptionsMenu = ({ fy, vs, per100, onCompare, onPer100, onCopy, copied, onDo
             <span>Compare with</span>
             <select value={vs ?? ''} onChange={(event) => onCompare(event.target.value || null)}>
               <option value="">No other year</option>
-              {FISCAL_YEARS.filter((each) => each !== fy).map((each) => <option key={each} value={each}>{each}</option>)}
+              {years.filter((each) => each !== fy).map((each) => <option key={each} value={each}>{each}</option>)}
             </select>
           </label>
           <label className="gov-flows__menu-row gov-flows__menu-check">
@@ -254,7 +258,7 @@ const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current })
   const Pick = ({ id, name, detail }) => (
     <li>
       <button type="button" className="gov-flows__pick" onClick={() => onPick(id)}>
-        <KindMark type={MONEY_NODES[id]?.t} />
+        <KindMark type={ORG_NODES[id]?.t} />
         <span className="gov-flows__pick-name">{name}</span>
         <span className="gov-flows__pick-detail">{detail}</span>
       </button>
@@ -277,15 +281,15 @@ const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current })
           {query
             ? (
               <ul className="gov-flows__picks" aria-label="Organizations found">
-                {results.length === 0 && <li className="gov-flows__picks-empty">No organization by that name has a reported payment. Try “Health”, “Hydro” or “School District”.</li>}
-                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${TYPE_LABELS[result.node.t] ?? result.node.t} · ${coverageSummary(result.node) || 'no years'}`} />)}
+                {results.length === 0 && <li className="gov-flows__picks-empty">No organization found under that name or its other recorded names. That is not evidence it was never paid: a payment may be printed under a name not yet matched. Try “Health”, “Hydro” or “School District”.</li>}
+                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${result.via ? `Found as “${result.via}” · ` : ''}${TYPE_LABELS[result.node.t] ?? result.node.t} · ${coverageSummary(result.node) || 'no years'}`} />)}
               </ul>
               )
             : (
               <>
                 {recent.length > 0 && <>
                   <h2 className="gov-flows__picks-title">Where you have been</h2>
-                  <ul className="gov-flows__picks">{recent.map((entry) => <Pick key={entry.node} id={entry.node} name={entry.name} detail={TYPE_LABELS[MONEY_NODES[entry.node]?.t] ?? ''} />)}</ul>
+                  <ul className="gov-flows__picks">{recent.map((entry) => <Pick key={entry.node} id={entry.node} name={entry.name} detail={TYPE_LABELS[ORG_NODES[entry.node]?.t] ?? ''} />)}</ul>
                 </>}
                 {starts.ministries.length > 0 && <>
                   <h2 className="gov-flows__picks-title">Ministries that paid the most, {fy}</h2>
@@ -383,7 +387,7 @@ const Overview = ({ data, fy, dataB, vs, onHop, onHopMeasure }) => {
             {schedules.map((payer) => (
               <li key={payer.id} className="gov-flows__row" data-row="">
                 <button type="button" className="gov-flows__row-main" onClick={() => onHopMeasure(payer.id, 'suppliers', 'out')}>
-                  <KindMark type={MONEY_NODES[payer.id]?.t} />
+                  <KindMark type={ORG_NODES[payer.id]?.t} />
                   <span className="gov-flows__row-text">
                     <span className="gov-flows__row-name">{payer.name}</span>
                     {payer.schedules.map((each) => (
@@ -456,8 +460,13 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
   const atlas = atlasPlace(node, orgType, fy, { relatedPlace: relatedBodyPlace, presentYear: PRESENT_YEAR })
   const Heading = panel ? 'h2' : 'h1'
   const titleId = panel ? 'money-org-panel-title' : 'money-org-title'
-  const kind = `${TYPE_LABELS[orgType] ?? 'Organization'}${MONEY_NODES[node]?.k ? ` · ${MONEY_NODES[node].k.replace(/-/g, ' ')}` : ''}`
-  const link = atlas ? <SiteLink to={atlas}>Atlas record and history →</SiteLink> : <span className="gov-muted">A reporting entity the site lists for its schedule, not an atlas organization.</span>
+  const kind = `${TYPE_LABELS[orgType] ?? 'Organization'}${ORG_NODES[node]?.k ? ` · ${ORG_NODES[node].k.replace(/-/g, ' ')}` : ''}`
+  const salaries = ORG_NODES[node]?.l ? { view: 'salaries', employer: ORG_NODES[node].l } : null
+  const link = atlas
+    ? <SiteLink to={atlas}>Atlas record and history →</SiteLink>
+    : salaries
+      ? <><span className="gov-muted">A reporting entity the site lists for its schedules, not an atlas organization.</span> <SiteLink to={salaries}>Its salaries →</SiteLink></>
+      : <span className="gov-muted">A reporting entity the site lists for its schedule, not an atlas organization.</span>
   return (
     <section className="gov-card gov-flows__org" aria-labelledby={titleId} data-compact={compact ? '' : undefined} data-tight={tight ? '' : undefined}>
       <Trail trail={trail} compact={compact} />
@@ -466,12 +475,13 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
         <div className="gov-flows__org-text">
           {!tight && <p className="gov-eyebrow">{kind}</p>}
           <Heading className="gov-flows__org-name" id={titleId}>{nameOf(node, data)}</Heading>
-          {!compact && <p className="gov-flows__org-years">{coverageSummary(MONEY_NODES[node]) || 'No reported payment collected'}</p>}
+          {!compact && <p className="gov-flows__org-years">{coverageSummary(ORG_NODES[node]) || 'No reported payment collected'}</p>}
           {tight
             ? (
               <p className="gov-flows__org-links gov-flows__org-line">
                 <span className="gov-muted">{kind}</span>
                 {atlas && <> · <SiteLink to={atlas}>Atlas record →</SiteLink></>}
+                {!atlas && salaries && <> · <SiteLink to={salaries}>Salaries →</SiteLink></>}
                 {coverageBelow && <> · <a href="#money-coverage" onClick={(event) => { event.preventDefault(); document.getElementById('money-coverage')?.scrollIntoView({ block: 'start' }) }}>Coverage ↓</a></>}
               </p>
               )
@@ -552,8 +562,9 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
     setPlace((current) => ({ ...current, data: null, ...patch }))
   }, [])
 
-  const year = useJson(`money/${fy}.json`)
-  const other = useJson(vs ? `money/${vs}.json` : null)
+  // A year before the payment files begin (accounts reach back to 1999-00) has no year file to load.
+  const year = useJson(FISCAL_YEARS.includes(fy) ? `money/${fy}.json` : null)
+  const other = useJson(vs && FISCAL_YEARS.includes(vs) ? `money/${vs}.json` : null)
   // While another year loads, the last one stays on screen, dimmed, so nothing jumps.
   const data = year.data ?? year.previous
   const pending = year.loading && Boolean(year.previous)
@@ -577,14 +588,17 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
   const selectNode = useCallback((id, measureWanted, dirWanted) => {
     if (!id) return
     const nextMeasure = measureWanted ?? measureFor(id, measure, fy)
-    go({ node: id, measure: nextMeasure, dir: dirWanted ?? defaultDirection(id, nextMeasure, fy) })
-  }, [go, measure, fy])
-  const toOverview = useCallback(() => go({ measure: 'overview' }), [go])
+    const nextYear = clampYear(fy, nextMeasure)
+    go({ node: id, measure: nextMeasure, fy: nextYear, vs: vs && yearsFor(nextMeasure).includes(vs) && vs !== nextYear ? vs : null, dir: dirWanted ?? defaultDirection(id, nextMeasure, nextYear) })
+  }, [go, measure, fy, vs])
+  const toOverview = useCallback(() => go({ measure: 'overview', fy: clampYear(fy, 'overview'), vs: vs && FISCAL_YEARS.includes(vs) ? vs : null }), [go, fy, vs])
 
   const setMeasure = (next, event) => {
     if (next === measure) return
     if (event) holdScrollFrom(event)
-    update({ measure: next, dir: defaultDirection(node, next, fy), edge: null, all: false })
+    // Another perspective may not reach the year (accounts go back to 1999-00, payments to 2006-07).
+    const nextYear = clampYear(fy, next)
+    update({ measure: next, fy: nextYear, vs: vs && yearsFor(next).includes(vs) && vs !== nextYear ? vs : null, dir: defaultDirection(node, next, nextYear), edge: null, all: false })
   }
   const setYear = (next) => { if (next) update({ fy: next, vs: vs === next ? null : vs, edge: null }) }
   // A row chosen from the keyboard hands the focus to its evidence's heading once that is drawn.
@@ -613,12 +627,19 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
       .sort((a, b) => b.groups.reduce((sum, group) => sum + group.total, 0) - a.groups.reduce((sum, group) => sum + group.total, 0))
     return { ...found, options, chosen: options[0] ?? null }
   }, [flowing, dataB, node, measure, dir])
+  // The focus organization's id in the year compared: itself, or the identity the lineage joins it to.
+  const focusB = identityB?.chosen?.id ?? node
+  const compareGaps = useMemo(() => (identityB ? comparisonGaps({ dataA: data, dataB, focusA: node, focusB, measure, direction: dir }) : []), [identityB, data, dataB, node, focusB, measure, dir])
   const compareRows = useMemo(() => {
     if (!identityB) return null
     const rowsA = groups.flatMap((group) => group.rows)
     const rowsB = (identityB.chosen?.groups ?? []).flatMap((group) => group.rows)
-    return alignYears(rowsA, rowsB, { aYear: fy, bYear: vs })
-  }, [identityB, groups, fy, vs])
+    const held = {
+      a: (row) => holdsScheduleFor(data, row, { focus: node, direction: dir }),
+      b: (row) => holdsScheduleFor(dataB, row, { focus: focusB, direction: dir })
+    }
+    return alignYears(rowsA, rowsB, { aYear: fy, bYear: vs, held })
+  }, [identityB, groups, fy, vs, data, dataB, node, focusB, dir])
 
   // What the evidence shows.
   const evidence = useMemo(() => {
@@ -694,7 +715,8 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
 
   // The toolbar is one Tab stop (its role says so), the arrow keys move inside it; so are the
   // direction and the flow-or-table switch. Disabled steps are skipped.
-  const bar = useArrowGroup('org', ['org', ...MEASURES.map((each) => `m:${each.id}`), ...(stepYear(fy, -1) ? ['prev'] : []), 'year', ...(stepYear(fy, 1) ? ['next'] : []), 'opts'])
+  const years = yearsFor(measure)
+  const bar = useArrowGroup('org', ['org', ...MEASURES.map((each) => `m:${each.id}`), ...(stepYear(fy, -1, years) ? ['prev'] : []), 'year', ...(stepYear(fy, 1, years) ? ['next'] : []), 'opts'])
   const dirGroup = useArrowGroup(dir, ['out', 'in'])
   const showGroup = useArrowGroup(show, ['flow', 'table'])
   const skipLabel = landing ? 'Skip to the paying ministries' : measure === 'accounts' ? 'Skip to the statement' : 'Skip to the payments'
@@ -770,7 +792,9 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
           <CompareRows
             rows={compareRows} aYear={fy} bYear={vs} onSelectNode={(id) => selectNode(id)} onPickEdge={pickEdge} selected={edge}
             all={all} onToggleAll={() => update({ all: !all })}
-            focusNote={identityB && !identityB.same && (
+            focusNote={compareGaps.length
+              ? compareGaps.map((gap, at) => <p key={at} className="gov-notice" data-gap={gap.state}>{gap.text}</p>)
+              : identityB && !identityB.same && (
               identityB.chosen
                 ? <p className="gov-notice">In {vs} this {orgType === 'ministry' ? 'ministry' : 'organization'} paid or was paid under a different identity: <strong>{nameOf(identityB.chosen.id, dataB)}</strong> (<code>{identityB.chosen.id}</code>), which the atlas’s lineage joins to {orgName}. {identityB.options.length > 1 ? `The lineage also leads to ${identityB.options.slice(1).map((option) => nameOf(option.id, dataB)).join(', ')}; the largest is compared, the others are not merged into it.` : 'The two are compared side by side, not merged.'}</p>
                 : <p className="gov-notice">{orgName} has no rows in {vs}, under this identity or any the atlas’s lineage joins it to. That is not a cut: it may not have existed, or not been collected.</p>
@@ -874,11 +898,11 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
           ))}
         </div>
         <YearControl
-          value={fy} has={has} onChange={setYear} tabIndexFor={bar.tabIndexFor}
-          describe={node && measure !== 'overview' ? `Solid years: ${orgName} has ${measureLabel.toLowerCase()} data. Dashed: nothing collected.${orgType === 'ministry' ? ' A ministry is one identity of the atlas; its other years may be under a predecessor or successor, which Compare names.' : ''}` : null}
+          value={fy} years={years} has={has} onChange={setYear} tabIndexFor={bar.tabIndexFor}
+          describe={node && measure !== 'overview' ? `Solid years: ${orgName} has ${measureLabel.toLowerCase()} data${measure === 'accounts' ? ' (detailed figures, a summary row, or a published statement not transcribed: each year says which)' : ''}. Dashed: nothing collected.${orgType === 'ministry' ? ' A ministry is one identity of the atlas; its other years may be under a predecessor or successor, which Compare names.' : ''}` : null}
         />
         <OptionsMenu
-          fy={fy} vs={vs} per100={per100} compact={!wide} tabIndex={bar.tabIndexFor('opts')}
+          fy={fy} vs={vs} years={years} per100={per100} compact={!wide} tabIndex={bar.tabIndexFor('opts')}
           onCompare={(value) => update({ vs: value })} onPer100={(value) => update({ per100: value })}
           onCopy={copyCitation} copied={copied} onDownload={download}
         />

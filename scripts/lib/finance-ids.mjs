@@ -50,16 +50,30 @@ export const related = new Map(RELATED_BODIES.map((body) => [body.id, body]))
 export const isSiteBody = (id) => atlas.has(id) || related.has(id)
 export const nameOf = (id) => atlas.get(id)?.name ?? related.get(id)?.name ?? id
 
-const pad = (date) => (date.length === 4 ? `${date}-01-01` : date.length === 7 ? `${date}-01` : date)
+// A date has a precision: "2013" is some day in 2013, "2013-06" some day in June 2013. A body's
+// lifetime is read generously at both ends, as research/finance/scripts/finance_identity.py reads
+// it: established on the first day the date can mean, ended on the last.
+const firstDay = (date) => (date.length === 4 ? `${date}-01-01` : date.length === 7 ? `${date}-01` : date)
+const lastDay = (date) => {
+  if (date.length === 4) return `${date}-12-31`
+  if (date.length === 7) return `${date}-${String(new Date(Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)), 0)).getUTCDate()).padStart(2, '0')}`
+  return date
+}
 const datesOf = (id) => {
   const body = atlas.get(id)
-  return { start: body?.established ? pad(String(body.established)) : null, end: body?.ended ? pad(String(body.ended)) : null }
+  return { start: body?.established ? firstDay(String(body.established)) : null, end: body?.ended ? lastDay(String(body.ended)) : null }
 }
 
-/** Whether a body stood on a day, from its atlas record; a related body, or one with no dates, does. */
+/**
+ * Whether a body stood on a day, from its atlas record; a related body, or one with no dates, does.
+ * This picks the one body standing on a day (a statement's year end), so it reads a year-only end
+ * strictly, as its first day: a body renamed in a year is not also its successor on 31 March.
+ */
 export const standsOn = (id, day) => {
   if (!atlas.has(id)) return true
-  const { start, end } = datesOf(id)
+  const body = atlas.get(id)
+  const start = body?.established ? firstDay(String(body.established)) : null
+  const end = body?.ended ? firstDay(String(body.ended)) : null
   return (!start || start <= day) && (!end || end > day)
 }
 
@@ -141,4 +155,49 @@ export const episodeStandsIn = (id, year) => {
 export const episodeStandsDuring = (id, first, last) => {
   const episode = EPISODES.get(id)
   return Boolean(episode) && episode.from <= Number(last.slice(0, 4)) && (episode.to === null || episode.to >= Number(first.slice(0, 4)))
+}
+
+// ── Searching ────────────────────────────────────────────────────────────────────────────────────
+
+/** A name folded for search: lower case, no accents or apostrophes, words separated by one space. */
+export const searchFold = (text) => String(text).toLocaleLowerCase('en-CA').normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+
+/**
+ * The other names a reader may look an organization up by: the atlas's or catalogue's short name,
+ * aliases and recorded names, then any `extra` spellings (accepted payee spellings, an entity's own
+ * names). The display name and repeats (once folded) are left out, so a search index stays small.
+ */
+export const searchNamesOf = (id, display, extra = []) => {
+  const body = atlas.get(id) ?? related.get(id)
+  const recorded = body ? [body.name, body.shortName, ...(body.aliases ?? []), ...(body.names ?? []).map((each) => (typeof each === 'string' ? each : each?.name))] : []
+  // Left out as well, since the search finds them anyway: a name whose words are all words of the
+  // display name or the id ("School District 42" beside "School District No. 42 (Maple Ridge)"), a
+  // spacing of one already kept ("SD 42" beside "SD42": the search reads both), and a web address.
+  const own = new Set(`${searchFold(display)} ${id.replace(/-/g, ' ')}`.split(' '))
+  const seen = new Set([searchFold(display).replace(/ /g, '')])
+  const out = []
+  for (const name of [...recorded, ...extra]) {
+    if (typeof name !== 'string' || !name.trim() || /^[\w-]+(\.[\w-]+)+$/.test(name.trim())) continue
+    const folded = searchFold(name)
+    const squeezed = folded.replace(/ /g, '')
+    if (!folded || seen.has(squeezed) || folded.split(' ').every((word) => own.has(word))) continue
+    seen.add(squeezed)
+    out.push(name.trim())
+  }
+  return out
+}
+
+// ── Reporting entities ───────────────────────────────────────────────────────────────────────────
+
+/**
+ * The reporting entities the atlas does not hold (research/finance/suppliers/entities.csv): a
+ * municipality, the Consolidated Revenue Fund. They are financial identities like the site's bodies,
+ * for every importer (research/finance/scripts/finance_identity.py), so a payee or payer may be one.
+ * Read only when a script asks: { id → row }, empty when the file is absent.
+ */
+export const readEntities = (financeDir, read) => {
+  const path = `${financeDir}/suppliers/entities.csv`
+  const text = read(path)
+  return new Map(text === null ? [] : parseCsv(text).map((row) => [row.entity_id, row]))
 }

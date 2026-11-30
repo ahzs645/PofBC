@@ -3,13 +3,14 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { MONEY_CHECKED, MONEY_NODES } from './moneyIndex.js'
 import {
-  FISCAL_YEARS, LATEST_FISCAL_YEAR, TOP, alignYears, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
+  ACCOUNT_YEARS, FISCAL_YEARS, LATEST_FISCAL_YEAR, ORG_NODES, TOP, alignYears, clampYear, comparisonGaps, coverageSummary, holdsScheduleFor, accountsFor, atlasPlace, coverageStates, defaultDirection, edgeKey,
   edgesCsvRows, EDGES_CSV_HEADER, findEdge, fiscalLabel, flowGroups, formatCompact, formatDollars, identityInYear,
   lineageMatches, moneyParams, overviewPayers, perHundred, readMoneyPlace, searchMoneyNodes, sortRows, visibleRows,
   yearsOfRuns, yearsWithData, KIND_LABELS, figureKind, groupTitle, coverageReading, figureLine, periodRange, readTrail,
   scopeShort, startingPoints, stepYear, trailAfter, measureFor
 } from './moneyFlows.js'
 import { readGovernmentPlace } from './governmentPlace.js'
+import { FINANCE_INDEX } from './financeIndex.js'
 import { GOVERNMENT_MODE_PLACE_KEYS } from '../site/browserHistory.js'
 
 const year = (label) => JSON.parse(readFileSync(new URL(`../../public/money/${label}.json`, import.meta.url)))
@@ -397,4 +398,73 @@ test('going to an organization keeps the perspective, and leaves the overview fo
   const nodes = { only: { n: 'Only suppliers', t: 'entity', sp: [['2024-25', '2024-25']] } }
   assert.equal(measureFor('only', 'overview', '2024-25', nodes), 'suppliers')
   assert.equal(measureFor('only', 'overview', '2020-21', nodes), 'transfers')
+})
+
+test('a schedule collected for one year only reads as not collected, never as a new or stopped payment', () => {
+  const y2324 = year('2023-24')
+  // BC Hydro's own supplier schedule is held for 2024-25 only. It is paid in 2023-24, which must not
+  // stand in for its own missing schedule.
+  assert.deepEqual(identityInYear('bc-hydro', y2324, 'suppliers', 'out'), { ids: [], same: false })
+  const rowsA = flowGroups(y2425, 'bc-hydro', 'suppliers', 'out').flatMap((group) => group.rows)
+  assert.ok(rowsA.length > 10)
+  const held = { a: (row) => holdsScheduleFor(y2425, row, { focus: 'bc-hydro', direction: 'out' }), b: (row) => holdsScheduleFor(y2324, row, { focus: 'bc-hydro', direction: 'out' }) }
+  const rows = alignYears(rowsA, [], { aYear: '2024-25', bYear: '2023-24', held })
+  assert.ok(rows.every((row) => row.status === 'not-collected'))
+  const gaps = comparisonGaps({ dataA: y2425, dataB: y2324, focusA: 'bc-hydro', measure: 'suppliers', direction: 'out' })
+  assert.deepEqual(gaps.map((gap) => [gap.state, gap.kind, gap.year]), [['not-collected', 'supplier-payment', '2023-24']])
+
+  // Paid to Hydro: a payer whose schedule is held in one year only is additional source coverage;
+  // Northern Health, held in both years, still compares as a change.
+  const inA = flowGroups(y2425, 'bc-hydro', 'suppliers', 'in').flatMap((group) => group.rows)
+  const inB = flowGroups(y2324, 'bc-hydro', 'suppliers', 'in').flatMap((group) => group.rows)
+  const heldIn = { a: (row) => holdsScheduleFor(y2425, row, { direction: 'in' }), b: (row) => holdsScheduleFor(y2324, row, { direction: 'in' }) }
+  const aligned = alignYears(inA, inB, { aYear: '2024-25', bYear: '2023-24', held: heldIn })
+  assert.equal(aligned.find((row) => row.a?.id === 'icbc').status, 'not-collected')
+  assert.notEqual(aligned.find((row) => row.a?.id === 'northern-health').status, 'not-collected')
+  const added = comparisonGaps({ dataA: y2425, dataB: y2324, focusA: 'bc-hydro', measure: 'suppliers', direction: 'in' })
+  assert.ok(added.length && added.every((gap) => gap.state === 'added-source' && gap.year === '2023-24'))
+  assert.ok(!added.some((gap) => gap.payer === 'northern-health'))
+
+  // Without `held`, rows on one side only keep their old reading.
+  assert.equal(alignYears(rowsA, [], { aYear: '2024-25', bYear: '2023-24' })[0].status, 'appeared')
+})
+
+test('search reads the names an organization is recorded under, not only its display name', () => {
+  for (const [query, id] of [['UNBC', 'university-of-northern-bc'], ['CNC', 'college-of-new-caledonia'], ['WorkSafeBC', 'workers-compensation-board'], ['SD57', 'school-district-57'], ['sd 57', 'school-district-57'], ['Association of Doctors of BC', 'doctors-of-bc']]) {
+    const results = searchMoneyNodes(query)
+    assert.equal(results[0]?.id, id, `${query} finds ${id} first`)
+  }
+  assert.equal(searchMoneyNodes('UNBC')[0].via, 'UNBC')
+  // A name match needs no "via".
+  assert.equal(searchMoneyNodes('northern health')[0].via, undefined)
+})
+
+test('an organization with financial records and no payment relationship opens on its accounts', () => {
+  assert.ok(!MONEY_NODES['bc-securities-commission'])
+  assert.equal(ORG_NODES['bc-securities-commission'].f, 1)
+  const place = readMoneyPlace('?node=bc-securities-commission&measure=accounts')
+  assert.equal(place.node, 'bc-securities-commission')
+  assert.equal(place.measure, 'accounts')
+  assert.equal(readMoneyPlace('?node=bc-securities-commission').measure, 'accounts')
+  assert.ok(searchMoneyNodes('securities commission').some((result) => result.id === 'bc-securities-commission'))
+  assert.match(coverageSummary(ORG_NODES['bc-securities-commission']), /Financial records only/)
+})
+
+test('accounts keep a year before the payment files begin, and say what each year holds', () => {
+  assert.ok(ACCOUNT_YEARS[0] < FISCAL_YEARS[0])
+  const place = readMoneyPlace('?node=bc-hydro&measure=accounts&fy=2002-03')
+  assert.equal(place.fy, '2002-03')
+  // Another perspective does not reach that year: it is the latest instead, as before.
+  assert.equal(readMoneyPlace('?node=bc-hydro&measure=transfers&fy=2002-03').fy, LATEST_FISCAL_YEAR)
+  assert.equal(clampYear('2002-03', 'transfers'), FISCAL_YEARS[0])
+  // UNBC's published statements before its lines were transcribed are years with something, not gaps.
+  const unbc = yearsWithData('university-of-northern-bc', 'accounts', { finance: FINANCE_INDEX['university-of-northern-bc'] })
+  assert.deepEqual(unbc.get('2010-11'), ['statement'])
+  assert.deepEqual(unbc.get('2024-25'), ['lines'])
+})
+
+test('the coverage line names an organization’s own schedules apart from its appearances in others’', () => {
+  const hydro = coverageSummary(MONEY_NODES['bc-hydro'])
+  assert.match(hydro, /own supplier schedule 2024-25/)
+  assert.match(hydro, /paid as a supplier 2006-07 to 2025-26/)
 })

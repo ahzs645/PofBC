@@ -22,9 +22,9 @@ in a third column (FYE 2011, FYE 2017), a printed grand total on a line with no 
 two encodings (UTF-8 to FYE 2014, Windows-1252 from FYE 2015, where the only non-ASCII character is
 an en dash).
 
-A supplier is matched to a body exactly as the Government Transfers are (build_transfers.py, through
-transfers_common.payee_key): the hand decisions in crf-suppliers/alias-decisions.csv; school districts
-by number; then a name whose words equal one of a body's names, a spelling naming more than one body
+A supplier is matched exactly as the Government Transfers are, through the shared resolver
+(finance_identity.py): the hand decisions in crf-suppliers/alias-decisions.csv, then the shared and
+possibly dated identity-decisions.csv; school districts by number; then a name whose words equal one of a body's names, a spelling naming more than one body
 being kept out. One rule is added: a body matched by school district or name must have stood during
 the fiscal year (its atlas dates), or the row is kept out and reported; a decision whose body did not
 stand fails the run.
@@ -60,7 +60,7 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import transfers_common as t  # noqa: E402
-from build_transfers import NOT_A_BOARD, SCHOOL, strip  # noqa: E402
+from finance_identity import Identities, stood  # noqa: E402
 
 DATASET = 'https://catalogue.data.gov.bc.ca/dataset/f6bad1d5-d1dc-4fdd-a076-650f55cc3fbc'
 FILES = {
@@ -183,18 +183,6 @@ def read(path):
             'rows': rows, 'printed_total': printed_total, 'notes': notes}
 
 
-def pad(day):
-    day = str(day)
-    return day + '-01-01' if len(day) == 4 else day + '-01' if len(day) == 7 else day
-
-
-def stands_during(body, first, last):
-    """As scripts/lib/finance-ids.mjs standsDuring: a body with no dates stands."""
-    start = pad(body['established']) if body.get('established') else None
-    end = pad(body['ended']) if body.get('ended') else None
-    return (not start or start <= last) and (not end or end > first)
-
-
 def table(path):
     with open(path, newline='') as f:
         return list(csv.DictReader(f))
@@ -219,19 +207,15 @@ def main():
     check = '--check' in sys.argv
     cache, bodies_path, out_dir = args[:3]
     folder = os.path.join(out_dir, 'crf-suppliers')
-    bodies = {b['id']: b for b in json.load(open(bodies_path))}
-    by_name = defaultdict(set)
-    for body in bodies.values():
-        for name in body['names']:
-            by_name[strip(t.payee_key(name))].add(body['id'])
+    identities = Identities(bodies_path, out_dir)
 
     decisions = {}
     for row in table(os.path.join(folder, 'alias-decisions.csv')):
         key = t.payee_key(row['payee_key'])
         if key != row['payee_key']:
             raise SystemExit(f'alias-decisions.csv: write {row["payee_key"]!r} as its key {key!r}')
-        if row['body_id'] and row['body_id'] not in bodies:
-            raise SystemExit(f'alias-decisions.csv: {row["body_id"]} is not a site body')
+        if row['body_id'] and not identities.known(row['body_id']):
+            raise SystemExit(f'alias-decisions.csv: {row["body_id"]} is not a site body or an entity')
         if not row['note'] and not row['body_id']:
             raise SystemExit(f'alias-decisions.csv: {key} is kept out with no note')
         if key in decisions:
@@ -251,23 +235,13 @@ def main():
             return (None, 'aggregate', '')
         if key in decisions:
             row = decisions[key]
-            if row['body_id'] and not stands_during(bodies[row['body_id']], first, last):
+            if row['body_id'] and not stood(identities.record(row['body_id']), first, last):
                 raise SystemExit(f'alias-decisions.csv: {key} → {row["body_id"]}, which did not stand in FYE {fye}')
             return (row['body_id'] or None, 'decision', row['note'])
-        m = SCHOOL.match(key)
-        found, rule = set(), None
-        if m and not NOT_A_BOARD.search(m.group(2)) and f'school-district-{int(m.group(1))}' in bodies:
-            found, rule = {f'school-district-{int(m.group(1))}'}, 'school-district'
-        else:
-            found, rule = by_name.get(strip(key), set()), 'name'
-        if len(found) > 1:
-            return (None, 'ambiguous', 'Names more than one site body: ' + ', '.join(sorted(found)))
-        if len(found) == 1:
-            body = next(iter(found))
-            if not stands_during(bodies[body], first, last):
-                return (None, 'out-of-period', f'{body} did not stand in FYE {fye}')
-            return (body, rule, '')
-        return (None, None, '')
+        body, rule, note = identities.resolve(key, first, last)
+        if rule == 'not-standing':
+            return (None, 'out-of-period', note)
+        return (body, rule, note)
 
     aliases, totals, unmatched, out_of_period = {}, [], defaultdict(lambda: [0, 0, set(), set()]), []
     stale, seen_aggregates = [], set()
@@ -289,7 +263,7 @@ def main():
             if rule == 'out-of-period':
                 out_of_period.append((fye, supplier, amount, note))
             if rule in ('decision', 'ambiguous') or body:
-                entry = aliases.setdefault(key, {'payee_key': key, 'body_id': body or '', 'rule': rule, 'first_fye': fye, 'last_fye': fye, 'rows': 0, 'spellings': set(), 'note': note})
+                entry = aliases.setdefault((key, body or ''), {'payee_key': key, 'body_id': body or '', 'rule': rule, 'first_fye': fye, 'last_fye': fye, 'rows': 0, 'spellings': set(), 'note': note})
                 entry['last_fye'] = fye
                 entry['rows'] += 1
                 entry['spellings'].add(supplier)
@@ -331,7 +305,7 @@ def main():
 
     write(os.path.join(folder, 'totals.csv'), list(totals[0].keys()), totals, check, stale)
     for key in decisions:
-        if key not in aliases:
+        if not any(seen == key for seen, _ in aliases):
             print(f'alias-decisions.csv: {key} is in no file', file=sys.stderr)
     for key in aggregates:
         if key not in seen_aggregates:

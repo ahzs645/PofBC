@@ -26,7 +26,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { MINISTRY_EPISODES } from '../src/government/episodes.js'
-import { atlas, fyEnd, isSiteBody, ministryJoiner, nameKey, parseCsv, related, standsOn } from './lib/finance-ids.mjs'
+import { atlas, bodyType, fyEnd, isSiteBody, ministryJoiner, nameKey, parseCsv, readEntities, related, searchNamesOf, standsOn } from './lib/finance-ids.mjs'
 
 export { isSiteBody, nameKey, parseCsv }
 
@@ -153,6 +153,9 @@ for (const row of csv('adjusted-net-income.csv')) {
 // printed in the CSV, in the statement's unit, and turned into whole dollars here.
 
 const FINANCE = resolve('research/finance')
+// A transfer's payee may be a reporting entity (a municipality) as well as a site body.
+const ENTITIES = readEntities(FINANCE, (path) => (existsSync(path) ? readFileSync(path, 'utf8') : null))
+const isFinanceIdentity = (id) => isSiteBody(id) || ENTITIES.has(id)
 const financeCsv = (name) => parseCsv(readFileSync(join(FINANCE, name), 'utf8'))
 export const REVENUE_CATEGORIES = ['province', 'federal', 'own-source', 'other-entity', 'investment', 'deferred-capital-amortization', 'other']
 const UNITS = { dollars: 1, thousands: 1000, millions: 1000000 }
@@ -202,14 +205,14 @@ const TRANSFERS_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/903c41c4-09c
 const transfers = new Map()
 const transferYears = []
 if (existsSync(join(FINANCE, 'transfers', 'totals.csv'))) {
-  for (const alias of financeCsv('aliases.csv')) if (alias.body_id && !isSiteBody(alias.body_id)) throw new Error(`aliases.csv: ${alias.payee_key} names ${alias.body_id}, which is not an atlas or related body`)
+  for (const alias of financeCsv('aliases.csv')) if (alias.body_id && !isFinanceIdentity(alias.body_id)) throw new Error(`aliases.csv: ${alias.payee_key} names ${alias.body_id}, which is not an atlas or related body or an entity`)
   for (const file of financeCsv('transfers/totals.csv')) {
     const fye = Number(file.fye)
     const year = `${fye - 1}-${String(fye).slice(2)}`
     transferYears.push({ fye, year, url: file.source_url, rows: Number(file.rows), total: Number(file.total), matchedRows: Number(file.matched_rows), matchedTotal: Number(file.matched_total) })
     const byBody = new Map()
     for (const row of financeCsv(`transfers/fye${fye}.csv`)) {
-      if (!isSiteBody(row.body_id)) throw new Error(`transfers/fye${fye}.csv: ${row.body_id} is not a site body`)
+      if (!isFinanceIdentity(row.body_id)) throw new Error(`transfers/fye${fye}.csv: ${row.body_id} is not a site body or an entity`)
       if (!byBody.has(row.body_id)) byBody.set(row.body_id, [])
       byBody.get(row.body_id).push({ ministry: row.ministry_as_printed, amount: Number(row.amount), payee: row.payee_as_printed })
     }
@@ -261,6 +264,16 @@ const estimateYears = [...new Set(existsSync(voteFile) ? financeCsv('estimates/v
 
 // ── Writing ──────────────────────────────────────────────────────────────────────────────────────
 
+/** Fiscal years ("2007-08") as runs of consecutive years, each [first, last]. */
+const yearRuns = (list) => {
+  const out = []
+  for (const year of [...list].sort()) {
+    const last = out.at(-1)
+    if (last && Number(last[1].slice(0, 4)) + 1 === Number(year.slice(0, 4))) last[1] = year
+    else out.push([year, year])
+  }
+  return out
+}
 const bodies = [...new Set([...statements.keys(), ...table.keys(), ...breakdowns.keys(), ...transfers.keys(), ...estimates.keys()])].sort()
 const byYearDesc = (a, b) => b.year.localeCompare(a.year)
 const files = new Map()
@@ -277,14 +290,17 @@ for (const id of bodies) {
   const parts = (breakdowns.get(id) ?? []).sort(byYearDesc)
   const paid = (transfers.get(id) ?? []).sort(byYearDesc)
   const voted = [...(estimates.get(id)?.values() ?? [])].map(({ names, ...year }) => ({ ...year, names: [...names] })).sort(byYearDesc)
+  const name = atlas.get(id)?.name ?? related.get(id)?.name ?? MINISTRY_EPISODES.find((episode) => episode.id === id)?.name ?? ENTITIES.get(id)?.name ?? (id === 'legislative-assembly' ? 'Legislative Assembly of British Columbia' : id)
+  const type = bodyType(id) ?? (ENTITIES.has(id) ? 'entity' : MINISTRY_EPISODES.some((episode) => episode.id === id) ? 'ministry' : null)
+  const also = searchNamesOf(id, name)
   index[id] = {
-    s: own.length, ...(years.length ? { sy: [years[0], years.at(-1)] } : {}),
+    n: name, ...(type ? { o: type } : {}), ...(also.length ? { a: also } : {}),
+    s: own.length, ...(years.length ? { sy: [years[0], years.at(-1)], sl: yearRuns(years) } : {}),
     t: rows.length, ...(rows.length ? { ty: [rows.at(-1).year, rows[0].year] } : {}),
     ...(parts.length ? { b: parts.map((each) => each.year).sort() } : {}),
     ...(paid.length ? { tr: [paid.at(-1).year, paid[0].year] } : {}),
     ...(voted.length ? { e: [voted.at(-1).year, voted[0].year] } : {})
   }
-  const name = atlas.get(id)?.name ?? related.get(id)?.name ?? MINISTRY_EPISODES.find((episode) => episode.id === id)?.name ?? (id === 'legislative-assembly' ? 'Legislative Assembly of British Columbia' : id)
   files.set(`${id}.json`, `${JSON.stringify({
     body: id, name, checked: FINANCE_CHECKED, statements: own, table: rows,
     ...(parts.length ? { breakdowns: parts } : {}),
@@ -297,8 +313,9 @@ files.set('sectors.json', `${JSON.stringify({ checked: FINANCE_CHECKED, note: 'S
 const tableYears = [...headings.keys()].sort()
 const indexSource = `// Generated by scripts/build-finance.mjs from research/finance/public-accounts-23-1/. Do not edit.
 //
-// Per body: s, the number of published financial statements found (sy, their first and last fiscal
-// years); t, the number of years the Public Accounts' Adjusted Net Income table has a row for it
+// Per body: n, its name; o, its type (body, sub-agency, local, related, office, ministry, entity);
+// a, the other names it may be searched by; s, the number of published financial statements found (sy, their first and last fiscal
+// years; sl, the fiscal years with one, as runs of consecutive years, each [first, last]); t, the number of years the Public Accounts' Adjusted Net Income table has a row for it
 // (ty, the first and last); b, the fiscal years whose statement of operations is transcribed line by
 // line; tr, the first and last fiscal years with government transfers paid to it; e, for a ministry
 // or office, the first and last fiscal years of its votes' estimates against actual. The records

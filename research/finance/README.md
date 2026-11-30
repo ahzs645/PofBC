@@ -20,17 +20,30 @@ dash is read as nil.
 | File | What it is |
 |---|---|
 | `transfers/alias-decisions.csv` | Decisions made by hand: a payee spelling and the body it is, or a blank body to keep the payee out. |
-| `aliases.csv` | Every payee spelling matched to a site body (289 spellings; 283 matched, 6 kept out by decision), with the rule, first and last year seen, rows and the spellings as printed. Decisions that keep a payee out are listed with a blank body. |
+| `identity-decisions.csv` | Decisions shared by every importer (transfers, the Province's supplier payments, the bodies' own schedules), each with its source, optionally dated (`from`, `to`) where one printed name belongs to different identities over time: a legal name kept after a body's public-facing name changed (British Columbia Safety Authority, operating as Technical Safety BC from 20 September 2017), or a former legal name printed abbreviated (the British Columbia Medical Association's, before it became the Association of Doctors of BC on 22 April 2020). |
+| `aliases.csv` | Every payee spelling matched to a site body or entity (298 spellings; 291 matched, 7 kept out by decision), with the rule, first and last year seen, rows and the spellings as printed. A spelling that dated decisions give to two identities has a row for each. Decisions that keep a payee out are listed with a blank body. |
 | `transfers/fye<YYYY>.csv` | The matched rows of each year, as printed, each with `source_row`: its row in the catalogue CSV (section E). |
-| `transfers/totals.csv` | Each file's row count and total, and how much of it is matched. FYE 2025: 16,648 rows, $66,243,987,195; 434 rows and $46.7 billion matched to 148 bodies. |
+| `transfers/totals.csv` | Each file's row count and total, and how much of it is matched. FYE 2025: 16,648 rows, $66,243,987,195; 447 rows and $47.3 billion matched to 153 bodies and entities. |
 | `transfers/payer-totals.csv` | The same per paying ministry as printed, from the whole file (section E). |
 | `transfers/payer-ids.csv` | Decisions made by hand joining a printed paying ministry to an atlas id, or leaving it unjoined (section E). |
 
-**Matching** (`scripts/build_transfers.py`), in order: the hand decisions; school districts by
-number ("SCHOOL DISTRICT NO 5 …", "BOARD OF EDUCATION OF SCHOOL DISTRICT NO. 91 …"); then a payee whose
-words equal one of a body's names, with "British Columbia" read as "BC" and Ltd./Inc./Corporation/Society
-ignored. A spelling that names more than one body is kept out. **Unmatched payees and every individual
-are kept out**: only matched rows are written, and the raw files stay in the cache.
+**Matching** (`scripts/build_transfers.py`), in order: the hand decisions; the shared, possibly dated
+`identity-decisions.csv`; school districts by number ("SCHOOL DISTRICT NO 5 …", "BOARD OF EDUCATION OF
+SCHOOL DISTRICT NO. 91 …"); then a payee whose words equal one of the names of a body or of a reporting
+entity (`suppliers/entities.csv`: the City of Prince George is paid in the transfers as well as in the
+bodies' schedules), with "British Columbia" read as "BC" and Ltd./Inc./Corporation/Society ignored. A
+spelling that names more than one is kept out. **Unmatched payees and every individual are kept out**:
+only matched rows are written, and the raw files stay in the cache.
+
+**One resolver** (`scripts/finance_identity.py`). The transfers, the Province's Other Supplier
+Payments (section G) and the bodies' own schedules (section D) resolve a printed name against the same
+identities by the same rules, each after its own `alias-decisions.csv`. Dates have a precision: an
+atlas `ended` of "2013" is some day in 2013, read as its last day when asking whether a body stood
+during a period (`established` as its first). The supplier schedules keep out a body that did not stand
+in the period; the transfers keep such a row (a winding-up payment, or a legal name used after a
+rename, can be right) and list it on standard error for review: six rows in FYE 2007 to FYE 2012, $262.7
+million (Knowledge Network, the Open Learning Agency, the Vancouver Convention Centre Expansion Project,
+the Interim First Nations Health Authority).
 
 Reproduce:
 
@@ -284,8 +297,8 @@ body's names. A body matched by rule must have stood during the period. Two addi
   episode; it must have stood in the schedule's period (its years overlap the period's), or the build
   stops. Ministries are never matched by rule: a name runs through several episodes, so a ministry
   decision is made per payer.
-- **Entities.** A decision may name an entity from `entities.csv` (the City of Prince George, which
-  other bodies pay). Entities are never matched by rule.
+- **Entities.** An entity from `entities.csv` (the City of Prince George, which other bodies pay) is
+  an identity like a site body: a decision may name it, and the name rule matches it.
 
 It writes the matched rows and the counted columns of the schedule's `index.csv` row (the rest of the
 row is written by hand), checks that the printed totals typed into `index.csv` are ones the extractor

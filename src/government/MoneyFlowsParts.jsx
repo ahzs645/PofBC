@@ -652,7 +652,7 @@ export const FlowTable = ({ group, focusName, per100, selected, onSelect, onHop 
 
 // ── Comparing two years ─────────────────────────────────────────────────────────────────────────
 
-const STATUS_LABELS = { grew: 'Grew', shrank: 'Shrank', unchanged: 'Unchanged', appeared: 'Appeared', disappeared: 'Disappeared' }
+const STATUS_LABELS = { grew: 'Grew', shrank: 'Shrank', unchanged: 'Unchanged', appeared: 'Later year only', disappeared: 'Earlier year only', 'not-collected': 'Not collected' }
 
 /**
  * Two years row by row, in one stable order: each counterpart keeps its slot in both years, with
@@ -668,12 +668,16 @@ export const CompareRows = ({ rows: every, aYear, bYear, onSelectNode, onPickEdg
   const year = (row, side, label) => {
     const entry = row[side]
     const key = entry?.edges?.[0] ? edgeKey(entry.edges[0]) : null
+    // A missing side is either a schedule held with no matched row for this counterpart, or a
+    // schedule not collected at all: the two are never both read as "none".
+    const uncollected = row.status === 'not-collected'
+    const missing = uncollected ? 'schedule not collected' : 'not listed or not matched in the schedule'
     return (
       <button type="button" className="gov-flows__pair" disabled={!key} aria-pressed={key ? selected === key : undefined} onClick={() => key && onPickEdge(key)}
-        aria-label={`${(row.a ?? row.b).name}, ${label}: ${entry ? formatDollars(entry.amount, entry.cents) : 'none reported'}${key ? '. Show the evidence.' : ''}`}>
+        aria-label={`${(row.a ?? row.b).name}, ${label}: ${entry ? formatDollars(entry.amount, entry.cents) : missing}${key ? '. Show the evidence.' : ''}`}>
         <span className="gov-flows__pair-year">{label}</span>
         <span className="gov-flows__pair-track"><span className="gov-flows__pair-bar" data-year={side} style={{ width: width(entry?.amount ?? 0) }} /></span>
-        <span className="gov-flows__num">{entry ? formatCompact(entry.amount) : 'none reported'}</span>
+        <span className="gov-flows__num" data-missing={entry ? undefined : uncollected ? 'not-collected' : 'none'}>{entry ? formatCompact(entry.amount) : uncollected ? 'not collected' : 'not listed'}</span>
       </button>
     )
   }

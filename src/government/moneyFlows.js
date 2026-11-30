@@ -10,7 +10,20 @@
 // which one it serves.
 
 import { MONEY_CHECKED, MONEY_NODES, MONEY_YEARS } from './moneyIndex.js'
+import { FINANCE_INDEX, FINANCE_TABLE_YEARS } from './financeIndex.js'
 import { episodeById, predecessorsOf, successorsOf } from './episodes.js'
+
+/**
+ * Every organization the mode can open: each one with a reported payment (MONEY_NODES), and each
+ * one with only financial records (statements, the Adjusted Net Income table, estimates) in the
+ * finance index, which opens on its accounts (`f`: no payment relationship is matched to it). One
+ * shape: n name, t type, a other names, and the payment runs where there are any.
+ */
+export const ORG_NODES = { ...MONEY_NODES }
+for (const [id, record] of Object.entries(FINANCE_INDEX)) {
+  if (Object.hasOwn(ORG_NODES, id) || !record.n) continue
+  ORG_NODES[id] = { n: record.n, t: record.o ?? 'body', ...(record.a ? { a: record.a } : {}), f: 1 }
+}
 
 // ── Vocabulary ──────────────────────────────────────────────────────────────────────────────────
 
@@ -75,6 +88,19 @@ export const toJoinText = (join) => TO_JOINS[join] ?? `Matched by rule “${join
 
 export const FISCAL_YEARS = MONEY_YEARS.map((entry) => entry.year)
 export const LATEST_FISCAL_YEAR = FISCAL_YEARS.at(-1)
+/**
+ * The years the accounts perspective can show: every year with a reported payment, and every year
+ * of the Public Accounts' records (from 1999-00), which reach further back than the payment files.
+ */
+export const ACCOUNT_YEARS = [...new Set([...FINANCE_TABLE_YEARS, ...FISCAL_YEARS])].sort()
+/** The years a perspective can be shown in. */
+export const yearsFor = (measure) => (measure === 'accounts' ? ACCOUNT_YEARS : FISCAL_YEARS)
+/** A year a perspective can show: the year itself, else the nearest such year (the latest after it). */
+export const clampYear = (fy, measure) => {
+  const list = yearsFor(measure)
+  if (list.includes(fy)) return fy
+  return list.find((year) => year > fy) ?? list.at(-1)
+}
 export const yearEntry = (year, years = MONEY_YEARS) => years.find((entry) => entry.year === year) ?? null
 
 /** "2024-25" from the calendar year it starts in; "1999-00" keeps its century turn. */
@@ -94,10 +120,11 @@ export const yearsOfRuns = (runs = []) => {
 
 /**
  * The fiscal years an organization has something for in a perspective, each with what it has:
- * `paid`/`received` for the schedules; `lines`/`summary` for accounts. The picker shows the rest as
- * gaps, so a year with nothing collected is visibly a gap and not a zero.
+ * `paid`/`received` for the schedules; for accounts `lines` (transcribed), `summary` (the Adjusted
+ * Net Income table's row) and `statement` (a published statement, not transcribed). The picker
+ * shows the rest as gaps, so a year with nothing collected is visibly a gap and not a zero.
  */
-export const yearsWithData = (id, measure, { nodes = MONEY_NODES, finance = null, years = FISCAL_YEARS } = {}) => {
+export const yearsWithData = (id, measure, { nodes = ORG_NODES, finance = null, years = yearsFor(measure) } = {}) => {
   const out = new Map()
   const node = id ? nodes[id] : null
   if (measure === 'overview') {
@@ -109,14 +136,17 @@ export const yearsWithData = (id, measure, { nodes = MONEY_NODES, finance = null
   if (measure === 'transfers') { add(yearsOfRuns(node.tp), 'paid'); add(yearsOfRuns(node.tr), 'received') }
   if (measure === 'suppliers') { add(yearsOfRuns([...(node.sp ?? []), ...(node.gp ?? [])]), 'paid'); add(yearsOfRuns([...(node.sr ?? []), ...(node.gr ?? [])]), 'received') }
   if (measure === 'accounts' && finance) {
-    add(new Set(finance.b ?? []), 'lines')
+    const lines = new Set(finance.b ?? [])
+    add(lines, 'lines')
     if (finance.ty) add(yearsOfRuns([finance.ty]), 'summary')
+    // A published statement counts where its lines are not transcribed: the year is not empty.
+    if (finance.sl) add([...yearsOfRuns(finance.sl)].filter((year) => !lines.has(year)), 'statement')
   }
   return out
 }
 
 /** Which side an organization is looked at from first: what it paid, if it paid in this year's schedule. */
-export const defaultDirection = (id, measure, year, nodes = MONEY_NODES) => {
+export const defaultDirection = (id, measure, year, nodes = ORG_NODES) => {
   const node = id ? nodes[id] : null
   if (!node || (measure !== 'transfers' && measure !== 'suppliers')) return 'in'
   const paid = yearsOfRuns(measure === 'transfers' ? node.tp : [...(node.sp ?? []), ...(node.gp ?? [])])
@@ -132,10 +162,12 @@ export const defaultDirection = (id, measure, year, nodes = MONEY_NODES) => {
  * is the province overview; then its transfers, or its supplier and grants schedules when it has
  * those in the year and no transfers.
  */
-export const measureFor = (id, current, year, nodes = MONEY_NODES) => {
+export const measureFor = (id, current, year, nodes = ORG_NODES) => {
   if (current !== 'overview') return current
   const node = id ? nodes[id] : null
   if (!node) return 'transfers'
+  // An organization with financial records and no payment relationship opens on its accounts.
+  if (node.f) return 'accounts'
   const has = (runs) => yearsOfRuns(runs ?? []).has(year)
   const transfers = has(node.tp) || has(node.tr)
   const suppliers = has(node.sp) || has(node.sr) || has(node.gp) || has(node.gr)
@@ -148,14 +180,18 @@ export const measureFor = (id, current, year, nodes = MONEY_NODES) => {
  * The mode's place from the address bar. Every value is checked against what exists; anything
  * unknown or stale falls back to a safe default rather than an empty view.
  */
-export const readMoneyPlace = (search = '', { nodes = MONEY_NODES, years = FISCAL_YEARS, checked = MONEY_CHECKED } = {}) => {
+export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_YEARS, checked = MONEY_CHECKED } = {}) => {
   const params = new URLSearchParams(search)
-  const fy = years.includes(params.get('fy')) ? params.get('fy') : years.at(-1)
   const node = Object.hasOwn(nodes, params.get('node') ?? '') ? params.get('node') : null
   const requested = params.get('measure')
-  const measure = MEASURE_IDS.includes(requested) ? (node || requested === 'overview' ? requested : 'overview') : (node ? 'transfers' : 'overview')
+  const latest = years.at(-1)
+  const measure = MEASURE_IDS.includes(requested) ? (node || requested === 'overview' ? requested : 'overview') : (node ? measureFor(node, 'overview', years.includes(params.get('fy')) ? params.get('fy') : latest, nodes) : 'overview')
+  // The accounts perspective keeps a year before the payment files begin (from 1999-00): a request
+  // for 2002-03 is not turned into the latest year.
+  const allowed = measure === 'accounts' ? [...new Set([...years, ...ACCOUNT_YEARS])] : years
+  const fy = allowed.includes(params.get('fy')) ? params.get('fy') : latest
   const dir = DIRECTIONS.includes(params.get('dir')) ? params.get('dir') : defaultDirection(node, measure, fy, nodes)
-  const vs = years.includes(params.get('vs')) && params.get('vs') !== fy ? params.get('vs') : null
+  const vs = allowed.includes(params.get('vs')) && params.get('vs') !== fy ? params.get('vs') : null
   const data = params.get('data') || null
   return {
     fy,
@@ -241,8 +277,8 @@ export const formatPerHundred = (value) => (value === null ? '—' : `$${value.t
 // ── Organizations ───────────────────────────────────────────────────────────────────────────────
 
 /** An id's name: the year file's (as the episode or body was named), else the index's. */
-export const nameOf = (id, data, nodes = MONEY_NODES) => data?.nodes?.[id]?.name ?? nodes[id]?.n ?? id
-export const typeOf = (id, data, nodes = MONEY_NODES) => data?.nodes?.[id]?.type ?? nodes[id]?.t ?? null
+export const nameOf = (id, data, nodes = ORG_NODES) => data?.nodes?.[id]?.name ?? nodes[id]?.n ?? id
+export const typeOf = (id, data, nodes = ORG_NODES) => data?.nodes?.[id]?.type ?? nodes[id]?.t ?? null
 
 /**
  * Where an organization's own record is: the atlas in the year the fiscal year ends (the atlas
@@ -257,19 +293,37 @@ export const atlasPlace = (id, type, fy, { relatedPlace = () => null, presentYea
   return { view: 'government', node: id, year, ...(type === 'local' ? { local: 1 } : {}) }
 }
 
-/** Organization search over the money index: every word must appear; a name starting with the query first. */
-export const searchMoneyNodes = (query, { nodes = MONEY_NODES, limit = 12 } = {}) => {
+/**
+ * Organization search over every organization the mode holds: by its name, its id, and the other
+ * names it is recorded under (short name and abbreviation, aliases, former and legal names), so
+ * “UNBC”, “WorkSafeBC” or “SD57” find it. Every word must appear in one name; a name starting with
+ * the query ranks first, then an exact other name. A result found by another name carries it
+ * (`via`), so the reader sees why it matched.
+ */
+export const searchMoneyNodes = (query, { nodes = ORG_NODES, limit = 12 } = {}) => {
   const fold = (text) => String(text).toLocaleLowerCase('en-CA').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
   const words = fold(query).split(' ').filter(Boolean)
   if (!words.length) return []
+  const phrase = words.join(' ')
+  const squeezed = words.join('')
   const found = []
   for (const [id, node] of Object.entries(nodes)) {
     const name = fold(node.n)
-    const haystack = `${name} ${id.replace(/-/g, ' ')}`
-    if (!words.every((word) => haystack.includes(word))) continue
     const bare = name.replace(/^ministry of /, '')
-    const rank = name.startsWith(words.join(' ')) || bare.startsWith(words.join(' ')) ? 0 : 1
-    found.push({ id, node, rank })
+    const own = `${name} ${id.replace(/-/g, ' ')}`
+    let rank = null
+    let via = null
+    if (words.every((word) => own.includes(word))) rank = name.startsWith(phrase) || bare.startsWith(phrase) ? 0 : 2
+    for (const other of node.a ?? []) {
+      const folded = fold(other)
+      // "sd 57" finds "SD57" and the reverse: an abbreviation is matched with its spaces taken out.
+      const exact = folded === phrase || folded.replace(/ /g, '') === squeezed
+      const hit = exact || words.every((word) => folded.includes(word))
+      if (!hit) continue
+      const otherRank = exact ? 1 : folded.startsWith(phrase) ? 2 : 3
+      if (rank === null || otherRank < rank) { rank = otherRank; via = other }
+    }
+    if (rank !== null) found.push({ id, node, rank, ...(via ? { via } : {}) })
   }
   return found
     .sort((a, b) => a.rank - b.rank || latestYearOf(b.node).localeCompare(latestYearOf(a.node)) || a.node.n.localeCompare(b.node.n))
@@ -278,17 +332,24 @@ export const searchMoneyNodes = (query, { nodes = MONEY_NODES, limit = 12 } = {}
 
 const latestYearOf = (node) => [node.tp, node.tr, node.sp, node.sr, node.gp, node.gr].flat().filter(Boolean).map((run) => run[1]).sort().at(-1) ?? ''
 
-/** "Transfers 2006-07 to 2025-26 · suppliers 2024-25": the years an organization is covered. */
+/**
+ * "Transfers 2006-07 to 2025-26 · own supplier schedule 2024-25 · paid as a supplier 2006-07 to
+ * 2025-26": the years an organization is covered. Its own schedules and its appearances in other
+ * bodies' schedules are named apart, so a long run of appearances as a recipient is never read as
+ * a long run of its own published schedules.
+ */
 export const coverageSummary = (node) => {
+  if (!node) return ''
   const span = (runs) => runs.map(([first, last]) => (first === last ? first : `${first} to ${last}`)).join(', ')
   const parts = []
   const transfers = [...(node.tp ?? []), ...(node.tr ?? [])]
-  const suppliers = [...(node.sp ?? []), ...(node.sr ?? [])]
-  const grants = [...(node.gp ?? []), ...(node.gr ?? [])]
   if (transfers.length) parts.push(`Transfers ${span(mergeRuns(transfers))}`)
-  if (suppliers.length) parts.push(`suppliers ${span(mergeRuns(suppliers))}`)
-  if (grants.length) parts.push(`grants ${span(mergeRuns(grants))}`)
-  return parts.join(' · ')
+  if (node.sp?.length) parts.push(`own supplier schedule ${span(mergeRuns(node.sp))}`)
+  if (node.gp?.length) parts.push(`own grants schedule ${span(mergeRuns(node.gp))}`)
+  if (node.sr?.length) parts.push(`paid as a supplier ${span(mergeRuns(node.sr))}`)
+  if (node.gr?.length) parts.push(`granted ${span(mergeRuns(node.gr))}`)
+  if (!parts.length && node.f) return 'Financial records only: no payment relationship matched'
+  return parts.join(' · ').replace(/^./, (first) => first.toUpperCase())
 }
 const mergeRuns = (runs) => {
   const sorted = [...runs].sort((a, b) => a[0].localeCompare(b[0]))
@@ -464,7 +525,7 @@ export const visibleRows = (rows, { all = false, top = TOP } = {}) => {
  * label, cents }): the coverage of two schedules is shown as two blocks, never one sum (rule B). An
  * amount printed in thousands carries `thousands`, the printed figure.
  */
-export const coverageStates = ({ data, id, measure, direction, groups, nodes = MONEY_NODES }) => {
+export const coverageStates = ({ data, id, measure, direction, groups, nodes = ORG_NODES }) => {
   const states = []
   const kinds = KINDS_OF_MEASURE[measure]
   if (!data || !kinds) return states
@@ -685,7 +746,7 @@ export const alignYears = (rowsA, rowsB, options = {}) => {
   return out.sort((x, y) => Math.max(y.a?.amount ?? 0, y.b?.amount ?? 0) - Math.max(x.a?.amount ?? 0, x.b?.amount ?? 0) || (x.a ?? x.b).name.localeCompare((y.a ?? y.b).name))
 }
 
-const alignKind = (rowsA, rowsB, { aYear, bYear, lineage = lineageMatches } = {}) => {
+const alignKind = (rowsA, rowsB, { aYear, bYear, lineage = lineageMatches, held = null } = {}) => {
   const idsA = new Set(rowsA.map((row) => row.id).filter(Boolean))
   const idsB = new Set(rowsB.map((row) => row.id).filter(Boolean))
   const keyOf = (row) => row.id ?? `printed:${row.printed?.[0] ?? row.name}`
@@ -708,7 +769,11 @@ const alignKind = (rowsA, rowsB, { aYear, bYear, lineage = lineageMatches } = {}
   const used = new Set()
   const out = []
   const earlierIsA = aYear && bYear ? aYear < bYear : false
+  // A row on one side only is a change only when the other year holds the schedule that would have
+  // listed it; otherwise that year's source is simply not collected (`held`, from holdsScheduleFor).
   const status = (a, b) => {
+    if (a && !b && held?.b && !held.b(a)) return 'not-collected'
+    if (b && !a && held?.a && !held.a(b)) return 'not-collected'
     if (a && !b) return earlierIsA ? 'disappeared' : 'appeared'
     if (b && !a) return earlierIsA ? 'appeared' : 'disappeared'
     const [early, late] = earlierIsA ? [a.amount, b.amount] : [b.amount, a.amount]
@@ -747,17 +812,99 @@ const alignKind = (rowsA, rowsB, { aYear, bYear, lineage = lineageMatches } = {}
 export const identityInYear = (id, data, measure, direction, { lineage = lineageMatches } = {}) => {
   if (!data || !id) return { ids: [], same: false }
   const kinds = KINDS_OF_MEASURE[measure]
+  // Only the side being compared counts: an organization paid in a year is not thereby a payer in
+  // it, so finding it as a recipient never stands in for its own missing schedule (and the reverse).
+  const paying = direction !== 'in'
+  const paid = direction !== 'out'
   const present = new Set()
-  for (const schedule of data.schedules) {
-    if (kinds && !kinds.includes(schedule.kind)) continue
-    if (schedule.payer) present.add(schedule.payer)
-    for (const payer of schedule.payers ?? []) if (payer.id) present.add(payer.id)
+  if (paying) {
+    for (const schedule of data.schedules) {
+      if (kinds && !kinds.includes(schedule.kind)) continue
+      if (schedule.payer) present.add(schedule.payer)
+      for (const payer of schedule.payers ?? []) if (payer.id) present.add(payer.id)
+    }
   }
   const ofKind = new Set(data.schedules.filter((schedule) => !kinds || kinds.includes(schedule.kind)).map((schedule) => schedule.id))
-  for (const edge of data.edges) { if (!ofKind.has(edge.schedule)) continue; if (edge.from) present.add(edge.from); present.add(edge.to) }
+  for (const edge of data.edges) {
+    if (!ofKind.has(edge.schedule)) continue
+    if (paying && edge.from) present.add(edge.from)
+    if (paid) present.add(edge.to)
+  }
   if (present.has(id)) return { ids: [id], same: true }
   const ids = episodeById(id) ? lineage(id, present) : []
   return { ids, same: false }
+}
+
+/**
+ * Whether a year's file holds the schedule that would list a compared row, so a row missing from
+ * that year can be read as a change rather than as a source not collected. A transfer row needs the
+ * year's Government Transfers schedule. A supplier or grants row needs the payer's own schedule of
+ * that kind: the focus organization's when looking at what it paid (`direction` out, `focus` its id
+ * in that year), the counterpart's when looking at what it was paid.
+ */
+export const holdsScheduleFor = (data, row, { focus, direction }) => {
+  if (!data) return false
+  const kind = row.kind ?? null
+  if (kind === 'transfer' || !kind) return data.schedules.some((schedule) => schedule.kind === 'transfer')
+  const payer = direction === 'out' ? focus : row.id
+  if (!payer) return false
+  return data.schedules.some((schedule) => schedule.kind === kind && schedule.payer === payer)
+}
+
+/**
+ * What stops two years of a perspective from being compared as like for like, before any row is:
+ *
+ *   not-collected   the focus organization's own schedule of a kind is held for one year only, so
+ *                   its rows in the other year are unknown, not absent (direction out);
+ *   added-source    a payer's schedule is held for one year only, so the rows it lists for the focus
+ *                   organization are additional source coverage, not new or stopped payments
+ *                   (direction in);
+ *   period          the two years' schedules of a kind cover periods of different lengths.
+ *
+ * Each gap: { state, kind, year (the year without the source, for the first two), payer, text }.
+ * `focusA` and `focusB` are the focus organization's ids in each year (a renamed ministry differs).
+ */
+export const comparisonGaps = ({ dataA, dataB, focusA, focusB = focusA, measure, direction, nodes = ORG_NODES }) => {
+  const kinds = KINDS_OF_MEASURE[measure]
+  if (!dataA || !dataB || !kinds) return []
+  const gaps = []
+  const yearA = dataA.year
+  const yearB = dataB.year
+  const ofKind = (data, kind) => data.schedules.filter((schedule) => schedule.kind === kind)
+  const days = (period) => Math.round((Date.parse(period.end) - Date.parse(period.start)) / 86400000)
+  for (const kind of kinds) {
+    const label = KIND_LABELS[kind].toLowerCase()
+    if (kind === 'transfer') {
+      for (const [data, year] of [[dataA, yearA], [dataB, yearB]]) {
+        if (!ofKind(data, kind).length) gaps.push({ state: 'not-collected', kind, year, payer: null, text: `No Government Transfers schedule is held for ${year}, so its rows cannot be compared.` })
+      }
+      continue
+    }
+    if (direction === 'out') {
+      const ownA = ofKind(dataA, kind).filter((schedule) => schedule.payer === focusA)
+      const ownB = ofKind(dataB, kind).filter((schedule) => schedule.payer === focusB)
+      const name = nameOf(focusA, dataA, nodes)
+      if (ownA.length && !ownB.length) gaps.push({ state: 'not-collected', kind, year: yearB, payer: focusB, text: `Comparison data not collected: ${name}’s own ${label} schedule is held for ${yearA} but not for ${yearB}. Its ${yearA} rows are not new payments; the ${yearB} schedule has not been collected.` })
+      if (ownB.length && !ownA.length) gaps.push({ state: 'not-collected', kind, year: yearA, payer: focusA, text: `Comparison data not collected: ${name}’s own ${label} schedule is held for ${yearB} but not for ${yearA}. Its ${yearB} rows did not stop; the ${yearA} schedule has not been collected.` })
+      if (ownA.length && ownB.length) {
+        const [a, b] = [ownA[0].period, ownB[0].period]
+        if (Math.abs(days(a) - days(b)) > 7) gaps.push({ state: 'period', kind, year: null, payer: focusA, text: `The two ${label} schedules cover periods of different lengths (${periodText(a)}; ${periodText(b)}), so their amounts are not like for like.` })
+      }
+      continue
+    }
+    const payersA = new Set(ofKind(dataA, kind).map((schedule) => schedule.payer))
+    const payersB = new Set(ofKind(dataB, kind).map((schedule) => schedule.payer))
+    const listed = (data, payer) => data.edges.some((edge) => edge.from === payer && edge.to === (data === dataA ? focusA : focusB) && data.schedules.some((schedule) => schedule.id === edge.schedule && schedule.kind === kind))
+    for (const payer of payersA) {
+      if (payersB.has(payer) || !listed(dataA, payer)) continue
+      gaps.push({ state: 'added-source', kind, year: yearB, payer, text: `Additional source coverage: ${nameOf(payer, dataA, nodes)}’s ${label} schedule is held for ${yearA} but not for ${yearB}. What it lists in ${yearA} is not new spending, only a source collected for one year.` })
+    }
+    for (const payer of payersB) {
+      if (payersA.has(payer) || !listed(dataB, payer)) continue
+      gaps.push({ state: 'added-source', kind, year: yearA, payer, text: `Additional source coverage: ${nameOf(payer, dataB, nodes)}’s ${label} schedule is held for ${yearB} but not for ${yearA}. What it lists in ${yearB} did not stop; the ${yearA} schedule has not been collected.` })
+    }
+  }
+  return gaps
 }
 
 // ── Organization accounts ───────────────────────────────────────────────────────────────────────

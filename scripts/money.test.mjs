@@ -195,7 +195,8 @@ test('the index agrees with the year files', () => {
   // The Province's own yearly files share one entry (crfSuppliers); every other supplier schedule has its own.
   assert.equal(MONEY_SOURCES.suppliers.length, years.flatMap((file) => file.schedules).filter((each) => each.kind !== 'transfer' && each.payer !== CRF_PAYER).length)
   assert.match(MONEY_SOURCES.crfSuppliers.url, /^https:\/\/catalogue\.data\.gov\.bc\.ca\/dataset\//)
-  assert.ok(readFileSync('src/government/moneyIndex.js').length < 80000, 'moneyIndex.js stays small')
+  // MONEY_NODES carries each organization's other names for search (short names, aliases, legal names).
+  assert.ok(readFileSync('src/government/moneyIndex.js').length < 88000, 'moneyIndex.js stays small')
 })
 
 // ── The raw catalogue files, when they are in the cache (they are not committed) ──────────────────
@@ -239,12 +240,13 @@ test('spot check: the catalogue CSV’s row holds the edge’s payee, ministry a
 
 const INDEX_HEAD = 'payer_id,payer_as_printed,kind,period_label,period_start,period_end,document_title,document_url,schedule_title,pdf_page_first,pdf_page_last,threshold,basis,unit,rows,listed_total_as_printed,under_threshold_total_as_printed,grand_total_as_printed,parsed_total,reconciled,matched_rows,matched_total,method,checked,note'
 const ROWS_HEAD = 'supplier_as_printed,amount,pdf_page,source_row,body_id,match_rule'
-// The Consolidated Revenue Fund entity, which research/finance/crf-suppliers/ (read in every build) needs.
-const CRF_ENTITY = `${CRF_PAYER},Consolidated Revenue Fund of British Columbia,provincial-fund,03-31,,The fund.`
+// The research's own entities, which every build needs: the Consolidated Revenue Fund pays
+// research/finance/crf-suppliers/, and an entity (the City of Prince George) is paid in the transfers.
+const REAL_ENTITIES = readFileSync(`${FINANCE}/suppliers/entities.csv`, 'utf8').trimEnd().split('\n').slice(1)
 const fixture = ({ index, files, entities }) => {
   const dir = mkdtempSync(join(tmpdir(), 'money-suppliers-'))
   writeFileSync(join(dir, 'index.csv'), `${INDEX_HEAD}\n${index.join('\n')}\n`)
-  writeFileSync(join(dir, 'entities.csv'), `entity_id,name,kind,year_end,link,note\n${[CRF_ENTITY, ...(entities ?? [])].join('\n')}\n`)
+  writeFileSync(join(dir, 'entities.csv'), `entity_id,name,kind,year_end,link,note\n${[...REAL_ENTITIES, ...(entities ?? [])].join('\n')}\n`)
   for (const [path, rows] of Object.entries(files)) {
     mkdirSync(join(dir, path.split('/')[0]), { recursive: true })
     writeFileSync(join(dir, `${path}.csv`), `${ROWS_HEAD}\n${rows.join('\n')}\n`)
@@ -285,7 +287,7 @@ test('supplier schedules: placed in the fiscal year their period ends in, with t
     assert.deepEqual(town.period, { label: '2024', start: '2024-01-01', end: '2024-12-31' })
     assert.equal(town.coverage.reconciled, false)
     assert.equal(town.coverage.listedTotal, null)
-    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
+    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","l":"https:\/\/example\.org","sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
   } finally { rmSync(dir, { recursive: true }) }
 })
 
@@ -324,7 +326,7 @@ test('a grants schedule is its own kind: its own id, its real label, its own ind
     assert.ok(ids.indexOf('suppliers:fixture-town:2024') < ids.indexOf('grants:fixture-town:2024'))
     assert.equal(y2425.schedules.find((each) => each.id === 'suppliers:fixture-town:2024').cents, undefined)
     assert.deepEqual(y2425.edges.filter((edge) => edge.schedule === grants.id).map((edge) => [edge.from, edge.to, edge.amount, edge.page, edge.row]), [['fixture-town', 'bc-hydro', 75000, 10, 3]])
-    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","gp":\[\["2024-25","2024-25"\]\],"sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
+    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","l":"https:\/\/example\.org","gp":\[\["2024-25","2024-25"\]\],"sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
     assert.match(indexSource, /"grant":\[\{"id":"grants:fixture-town:2024","payer":"fixture-town","label":"2024"/)
   } finally { rmSync(dir, { recursive: true }) }
 })
@@ -379,7 +381,7 @@ test('the transfers are validated hard: repeated rows, totals that disagree, and
   }
   const broken = {
     'a repeated source row': (edit) => edit('fye2025.csv', (text) => { const lines = text.split('\n'); const row = lines[2].split(',').at(-1); lines[1] = lines[1].replace(/,\d+$/, `,${row}`); return lines.join('\n') }),
-    'a matched total that is not totals.csv': (edit) => edit('totals.csv', (text) => text.replace(',46728528755,', ',46728528756,')),
+    'a matched total that is not totals.csv': (edit) => edit('totals.csv', (text) => text.replace(',47267352841,', ',47267352842,')),
     'payer totals that do not add to totals.csv': (edit) => edit('payer-totals.csv', (text) => text.replace(/^(2025,Health,\d+,)(\d+)/m, (_, head, total) => `${head}${Number(total) + 1}`)),
     'a payer with no decision': (edit) => edit('payer-ids.csv', (text) => text.split('\n').filter((line) => !line.startsWith('Other Appropriations')).join('\n')),
     'a decision that matches nothing': (edit) => edit('payer-ids.csv', (text) => `${text}Ministry of Nowhere,2025,,No such payer.\n`)
@@ -570,7 +572,7 @@ test('the CRF schedules are validated hard', () => {
       assert.doesNotThrow(() => buildMoney({ suppliers, crf: dir }))
       // Without the fund's entity the schedules have no payer.
       const bare = mkdtempSync(join(tmpdir(), 'money-bare-'))
-      writeFileSync(join(bare, 'entities.csv'), 'entity_id,name,kind,year_end,link,note\n')
+      writeFileSync(join(bare, 'entities.csv'), `entity_id,name,kind,year_end,link,note\n${REAL_ENTITIES.filter((line) => !line.startsWith(`${CRF_PAYER},`)).join('\n')}\n`)
       try { assert.throws(() => buildMoney({ suppliers: bare, crf: dir }), /needs consolidated-revenue-fund/) } finally { rmSync(bare, { recursive: true }) }
     } finally { rmSync(dir, { recursive: true }) }
   } finally { rmSync(suppliers, { recursive: true }) }

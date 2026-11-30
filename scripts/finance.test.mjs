@@ -11,7 +11,11 @@ import { FINANCE_INDEX, FINANCE_TABLE_YEARS } from '../src/government/financeInd
 import { MINISTRY_EPISODES } from '../src/government/episodes.js'
 
 const RESEARCH = 'research/finance/public-accounts-23-1'
-const ids = new Set([...HISTORICAL_BODIES, ...SUB_AGENCIES, ...LOCAL_BODIES, ...CURRENT_BODIES, ...RELATED_BODIES].map((body) => body.id))
+// The financial identities: the site's bodies, and the reporting entities the atlas does not hold
+// (research/finance/suppliers/entities.csv, such as the City of Prince George), which every importer
+// resolves alike (research/finance/scripts/finance_identity.py).
+const ENTITY_IDS = readFileSync('research/finance/suppliers/entities.csv', 'utf8').trimEnd().split('\n').slice(1).map((line) => line.split(',')[0])
+const ids = new Set([...HISTORICAL_BODIES, ...SUB_AGENCIES, ...LOCAL_BODIES, ...CURRENT_BODIES, ...RELATED_BODIES].map((body) => body.id).concat(ENTITY_IDS))
 // Ministries and the Legislative Assembly carry only their votes' estimates against actual.
 const voteHolders = new Set([...MINISTRY_EPISODES.map((episode) => episode.id), 'legislative-assembly'])
 const files = readdirSync('public/finance').filter((name) => name !== 'sectors.json')

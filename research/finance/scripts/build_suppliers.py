@@ -17,8 +17,8 @@ kind, the period, the threshold, the basis, the printed totals, the note); this 
 columns it can count: pdf_page_first, pdf_page_last, rows, parsed_total, reconciled, matched_rows and
 matched_total.
 
-A supplier is matched to a body by the same rules as the Government Transfers
-(build_transfers.py), in order:
+A supplier is matched by the same resolver as the Government Transfers and the Province's supplier
+payments (finance_identity.py), in order:
 
   1. decision  suppliers/alias-decisions.csv, read by hand: a spelling and the body it is, or a blank
                body to keep it out. A decision with a blank payer_id holds for every payer; one with a
@@ -27,9 +27,9 @@ A supplier is matched to a body by the same rules as the Government Transfers
                dumped by dump_episodes.mjs), which must have stood in the schedule's period. Ministry
                names are never matched by rule, since one name runs through several episodes. A
                decision can also name an entity in suppliers/entities.csv (a municipality that
-               reports its own schedule), which is likewise never matched by rule;
+               reports its own schedule). Then the shared identity-decisions.csv, which may be dated;
   2. school-district  "SCHOOL DISTRICT NO 57 …", "School District #57": the district by its number;
-  3. name      the supplier's words equal one of a body's names, with "British Columbia" read as "BC"
+  3. name      the supplier's words equal one of a body's or entity's names, with "British Columbia" read as "BC"
                and a corporate suffix (Ltd., Inc., Corporation, Society) ignored. A spelling that names
                more than one body is kept out.
 
@@ -58,11 +58,8 @@ from decimal import Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import transfers_common as t  # noqa: E402
-
-# The same rules as build_transfers.py, kept here so the two builds can change independently.
-SUFFIX = re.compile(r' (LTD|INC|LIMITED|CORP|CORPORATION|SOCIETY)$')
-SCHOOL = re.compile(r'^(?:BOARD OF (?:EDUCATION|SCHOOL TRUSTEES) OF )?SCHOOL DISTRICT (?:NO )?0*(\d{1,2})\b(.*)$')
-NOT_A_BOARD = re.compile(r'\b(FOUNDATION|PARENT|PAC|DPAC|ASSOCIATION|SOCIETY|TEACHERS|UNION|CLUB|COUNCIL|STUDENTS|CUPE)\b')
+# The same identities and rules as build_transfers.py and build_crf_suppliers.py: one resolver.
+from finance_identity import ENTITY_COLUMNS, Identities, stood  # noqa: E402
 
 INDEX_COLUMNS = ['payer_id', 'payer_as_printed', 'kind', 'period_label', 'period_start', 'period_end', 'document_title',
                  'document_url', 'schedule_title', 'pdf_page_first', 'pdf_page_last', 'threshold', 'basis', 'unit',
@@ -73,10 +70,6 @@ INDEX_COLUMNS = ['payer_id', 'payer_as_printed', 'kind', 'period_label', 'period
 KINDS = {'supplier-payment': '', 'grant': '-grants'}
 ROW_COLUMNS = ['supplier_as_printed', 'amount', 'pdf_page', 'source_row', 'body_id', 'match_rule']
 DECISION_COLUMNS = ['supplier_as_printed', 'payer_id', 'body_id', 'note']
-
-
-def strip(key):
-    return SUFFIX.sub('', key)
 
 
 def money(value):
@@ -105,12 +98,6 @@ def schedule_key(entry):
     return entry['period_label'] + KINDS[entry['kind']]
 
 
-def stood(body, start, end):
-    """Whether a body stood at some point in [start, end]: ISO dates and bare years compare as text."""
-    established, ended = body.get('established'), body.get('ended')
-    return (established is None or str(established) <= end) and (ended is None or str(ended) >= start)
-
-
 def episode_stood(episode, start, end):
     """Whether a ministry episode stood at some point in [start, end]. Episodes are kept in whole
     years (the year the ministry took the name, the year it lost it), so the years are compared."""
@@ -128,11 +115,8 @@ def main():
         del args[i:i + 2]
     payer, period, rows_path, bodies_path, out_dir = args
 
-    bodies = {b['id']: b for b in json.load(open(bodies_path))}
-    by_name = defaultdict(set)
-    for body in bodies.values():
-        for name in body['names']:
-            by_name[strip(t.payee_key(name))].add(body['id'])
+    identities = Identities(bodies_path, os.path.dirname(os.path.normpath(out_dir)))
+    bodies = identities.bodies
 
     index_path = os.path.join(out_dir, 'index.csv')
     index = read_csv(index_path, INDEX_COLUMNS)
@@ -143,7 +127,7 @@ def main():
     if entry is None:
         raise SystemExit(f'index.csv: write the row for {payer} {period} by hand first (document, period, printed totals)')
     start, end = entry['period_start'], entry['period_end']
-    entities = {r['entity_id'] for r in read_csv(os.path.join(out_dir, 'entities.csv'), ['entity_id', 'name', 'kind', 'year_end', 'link', 'note'])}
+    entities = {r['entity_id'] for r in read_csv(os.path.join(out_dir, 'entities.csv'), ENTITY_COLUMNS)}
     if payer not in bodies and payer not in entities:
         raise SystemExit(f'{payer} is neither a site body nor in entities.csv')
 
@@ -171,22 +155,8 @@ def main():
         if key in decisions:
             row = decisions[key]
             return (row['body_id'] or None, 'decision', row['note'])
-        found = set()
-        m = SCHOOL.match(key)
-        if m and not NOT_A_BOARD.search(m.group(2)):
-            body = f'school-district-{int(m.group(1))}'
-            if body in bodies:
-                found, rule = {body}, 'school-district'
-        if not found:
-            found, rule = by_name.get(strip(key), set()), 'name'
-        if len(found) > 1:
-            return (None, 'ambiguous', 'Names more than one site body: ' + ', '.join(sorted(found)))
-        if found:
-            body = next(iter(found))
-            if not stood(bodies[body], start, end):
-                return (None, 'not-standing', f'{body} did not stand in {start} to {end}')
-            return (body, rule, '')
-        return (None, '', '')
+        body, rule, note = identities.resolve(key, start, end)
+        return (body, rule or '', note)
 
     parsed = read_csv(rows_path, ['ordinal', 'supplier_as_printed', 'amount', 'pdf_page', 'column', 'line'])
     matched, report, used = [], [], set()

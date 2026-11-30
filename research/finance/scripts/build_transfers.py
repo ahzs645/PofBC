@@ -6,15 +6,22 @@ Usage (from the repository root):
     python3 -I research/finance/scripts/build_transfers.py \
         research/finance/cache/transfers  research/finance/cache/bodies.json  research/finance
 
-A payee is matched to a body by, in order:
+A payee is matched to a body, or to a reporting entity the atlas does not hold (suppliers/entities.csv,
+such as the City of Prince George), by, in order:
 
   1. decision  transfers/alias-decisions.csv, read by hand: a payee spelling and the body it is, or a
-               blank body to keep the payee out (an ambiguous or wrong match);
+               blank body to keep the payee out (an ambiguous or wrong match); then the decisions
+               shared by every importer, identity-decisions.csv, which may be dated;
   2. school-district  "SCHOOL DISTRICT NO 5 …", "BOARD OF EDUCATION OF SCHOOL DISTRICT NO. 5 …":
                the district by its number;
-  3. name      the payee's words equal one of a body's names (its name, short name or aliases), with
-               "British Columbia" read as "BC" and a corporate suffix (Ltd., Inc., Corporation,
-               Society) ignored. A spelling that names more than one body is kept out.
+  3. name      the payee's words equal one of a body's or entity's names (its name, short name or
+               aliases), with "British Columbia" read as "BC" and a corporate suffix (Ltd., Inc.,
+               Corporation, Society) ignored. A spelling that names more than one is kept out.
+
+Rules 2 and 3 are finance_identity.py's, shared with build_crf_suppliers.py and build_suppliers.py.
+Unlike those, a transfer is not kept out because the atlas's dates say the body did not stand in the
+year (a winding-up payment, or a legal name kept after a rename, can be right): such rows are kept
+and listed on standard error for review.
 
 Everything else is kept out: unmatched organizations and every individual. The raw files stay in the
 cache, which is not committed; only matched rows are written.
@@ -33,56 +40,33 @@ Writes:
 """
 
 import csv
-import json
 import os
-import re
 import sys
-from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import transfers_common as t  # noqa: E402
-
-SUFFIX = re.compile(r' (LTD|INC|LIMITED|CORP|CORPORATION|SOCIETY)$')
-SCHOOL = re.compile(r'^(?:BOARD OF (?:EDUCATION|SCHOOL TRUSTEES) OF )?SCHOOL DISTRICT (?:NO )?0*(\d{1,2})\b(.*)$')
-NOT_A_BOARD = re.compile(r'\b(FOUNDATION|PARENT|PAC|DPAC|ASSOCIATION|SOCIETY|TEACHERS|UNION|CLUB|COUNCIL|STUDENTS|CUPE)\b')
-
-
-def strip(key):
-    return SUFFIX.sub('', key)
+from finance_identity import NOT_A_BOARD, SCHOOL, Identities, stood, strip  # noqa: E402,F401 (re-exported for build_crf_suppliers.py)
 
 
 def main():
     cache, bodies_path, out_dir = sys.argv[1:4]
-    bodies = json.load(open(bodies_path))
-    ids = {b['id'] for b in bodies}
-    by_name = defaultdict(set)
-    for body in bodies:
-        for name in body['names']:
-            by_name[strip(t.payee_key(name))].add(body['id'])
+    identities = Identities(bodies_path, out_dir)
 
     decisions = {}
     with open(os.path.join(out_dir, 'transfers', 'alias-decisions.csv'), newline='') as f:
         for row in csv.DictReader(f):
             key = t.payee_key(row['payee_key'])
-            if row['body_id'] and row['body_id'] not in ids:
-                raise SystemExit(f'alias-decisions.csv: {row["body_id"]} is not a site body')
+            if row['body_id'] and not identities.known(row['body_id']):
+                raise SystemExit(f'alias-decisions.csv: {row["body_id"]} is not a site body or an entity')
             decisions[key] = row
 
-    def match(key):
+    def match(key, fye):
         if key in decisions:
             row = decisions[key]
             return (row['body_id'] or None, 'decision', row['note'])
-        m = SCHOOL.match(key)
-        if m and not NOT_A_BOARD.search(m.group(2)):
-            body = f'school-district-{int(m.group(1))}'
-            if body in ids:
-                return (body, 'school-district', '')
-        found = by_name.get(strip(key), set())
-        if len(found) == 1:
-            return (next(iter(found)), 'name', '')
-        if len(found) > 1:
-            return (None, 'ambiguous', 'Names more than one site body: ' + ', '.join(sorted(found)))
-        return (None, None, '')
+        return identities.resolve(key, f'{fye - 1}-04-01', f'{fye}-03-31', check_dates=False)
+
+    review = []
 
     aliases = {}
     totals = []
@@ -93,9 +77,11 @@ def main():
         matched = []
         for payee, ministry, amount, source_row in rows:
             key = t.payee_key(payee)
-            body, rule, note = match(key)
+            body, rule, note = match(key, fye)
+            if body and not stood(identities.record(body), f'{fye - 1}-04-01', f'{fye}-03-31'):
+                review.append((fye, payee, ministry, amount, body))
             if rule in ('decision', 'ambiguous') or body:
-                entry = aliases.setdefault(key, {'payee_key': key, 'body_id': body or '', 'rule': rule, 'first_fye': fye, 'last_fye': fye, 'rows': 0, 'spellings': set(), 'note': note})
+                entry = aliases.setdefault((key, body or ''), {'payee_key': key, 'body_id': body or '', 'rule': rule, 'first_fye': fye, 'last_fye': fye, 'rows': 0, 'spellings': set(), 'note': note})
                 entry['last_fye'] = fye
                 entry['rows'] += 1
                 entry['spellings'].add(payee)
@@ -128,8 +114,12 @@ def main():
         w.writeheader()
         w.writerows(payer_totals)
     for key in decisions:
-        if key not in aliases:
+        if not any(seen == key for seen, _ in aliases):
             print(f'alias-decisions.csv: {key} is in no file', file=sys.stderr)
+    for row in identities.unused():
+        print(f'identity-decisions.csv: {row["payee_key"]} → {row["body_id"]} ({row["from"] or "…"} to {row["to"] or "…"}) matched no transfer', file=sys.stderr)
+    for fye, payee, ministry, amount, body in review:
+        print(f'review: FYE {fye} {payee!r} ({ministry}, ${amount:,}) → {body}, which the atlas dates do not place in the year', file=sys.stderr)
     with open(os.path.join(out_dir, 'aliases.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, ['payee_key', 'body_id', 'rule', 'first_fye', 'last_fye', 'rows', 'spellings', 'note'], lineterminator='\n')
         w.writeheader()

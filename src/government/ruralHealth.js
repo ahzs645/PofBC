@@ -24,6 +24,7 @@ export const ruralSources = {
   rtvs: source('RCCbc, RTVS visual identity guidelines, August 2024', uploads + '2022/10/RTVS-Logo-Brand-Identity-Guidelines-August-2024.pdf'),
   rtvsResources: source('RCCbc, RTVS logos and resources', 'https://rccbc.ca/initiatives/rtvs/rtvs-media-resources/rtvs-resources/'),
   media: source('RCCbc, media inquiries and toolkit access', 'https://rccbc.ca/connect/media/'),
+  doctorsStatements: source('Association of Doctors of BC, Financial Statements, year ended December 31, 2020, note 1 (PDF p. 9)', 'https://www.doctorsofbc.ca/sites/default/files/2020-12-31_association_of_doctors_of_bc_fs-ar.pdf#page=9'),
   banner: source('RCCbc, The new RCCbc banner!, photographed May 10, 2018', 'https://www.flickr.com/photos/54624077@N07/42451137062/')
 }
 
@@ -50,8 +51,9 @@ export const RURAL_HEALTH_BODIES = [
   body(jsc, 'Joint Standing Committee on Rural Issues', 'JSC', 'joint-committee',
     'Formed in 2001 under the Rural Practice Subsidiary Agreement, the committee brings together the Ministry of Health, Doctors of BC and health authority representatives to develop and manage rural physician programs.', [s.jsc, s.guide, s.conference]),
   body(doctors, 'Doctors of BC', 'Doctors of BC', 'professional-association',
-    'British Columbia’s professional association of physicians represents doctors on the Joint Standing Committee on Rural Issues.', [s.jsc, s.conference],
-    { aliases: ['British Columbia Medical Association', 'BCMA'], officialUrl: 'https://www.doctorsofbc.ca/' }),
+    'British Columbia’s professional association of physicians represents doctors on the Joint Standing Committee on Rural Issues.', [s.jsc, s.conference, s.doctorsStatements],
+    { aliases: ['Association of Doctors of BC', 'British Columbia Medical Association', 'BCMA'], officialUrl: 'https://www.doctorsofbc.ca/',
+      historyNote: 'The British Columbia Medical Association (Canadian Medical Association – B.C. Division) changed its legal name to Association of Doctors of BC on April 22, 2020, as note 1 of its 2020 audited financial statements records. Doctors of BC is the public name it had used since January 2014.' }),
   body(division, 'Rural and Remote Division of Family Practice', 'Rural and Remote Division', 'medical-division',
     'The division and RCCbc jointly hosted the third Rural Locum Forum on February 25, 2017. Each used its own signature in the forum report.', [s.forum],
     { aliases: ['RRDFP'], officialUrl: 'https://divisionsbc.ca/rural-and-remote' }),
