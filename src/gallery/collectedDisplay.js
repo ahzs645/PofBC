@@ -11138,6 +11138,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "keremeos-development-guide-2011": {
+  "light": {
+   "file": "identity-display/keremeos-development-guide-2011.light.svg",
+   "aspect": 2.8843,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/keremeos-development-guide-2011.light.svg",
+   "aspect": 2.8843,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "gcpe-estimate-notes-2024-rebuilt": {
   "light": {
    "file": "identity-display/gcpe-estimate-notes-2024-rebuilt.light.svg",

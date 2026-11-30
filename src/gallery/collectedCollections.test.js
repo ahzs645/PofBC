@@ -179,6 +179,22 @@ test('the gallery can feature a dated native specimen while preserving the curre
   }
 })
 
+test('Keremeos keeps the development-guide vector separate from its newer signature', () => {
+  const collection = collectionById('collected-municipality-keremeos')
+  const id = 'keremeos-development-guide-2011'
+  assert.equal(collection.cover, 'source-recovered-followup-municipality-keremeos-council-highlights-2024')
+  assert.equal(collection.shelfSpecimen, id)
+  const { asset, years } = findGalleryEntry(id)
+  assert.equal(asset.role, 'historical')
+  assert.equal(asset.isVector && !asset.containsRaster && !asset.reconstruction, true)
+  assert.equal(asset.variantOf, undefined)
+  assert.equal(years, 'Seen 2011')
+  assert.equal(adoptionOf(asset), undefined)
+  const svg = readFileSync(new URL('public/' + asset.file, root))
+  assert.equal(createHash('sha256').update(svg).digest('hex'), asset.sha256)
+  assert.doesNotMatch(svg.toString(), /<(?:image|text)\b/)
+})
+
 test('the Survey separates its current and earlier seals from anniversary artwork', () => {
   const survey = collectionById('collected-sub-british-columbia-geological-survey')
   const sections = survey.artworkSections.map(({ label, entries }) => [label, entries.map(({ id }) => id)])

@@ -36,6 +36,32 @@ const universitySource = {
 }
 
 const artwork = {
+  'municipality-keremeos': [{
+    id: 'keremeos-development-guide-2011',
+    role: 'historical',
+    label: 'Village of Keremeos · Outlined landscape signature',
+    versionLabel: 'Full colour · development guide',
+    publisher: 'South Okanagan Similkameen Conservation Program, with support from the Village of Keremeos and partners',
+    sourceUrl: 'https://soscp.org/wp-content/uploads/2017/07/keremeos_development_guide.pdf',
+    sourcePage: 'https://soscp.org/wp-content/uploads/2017/07/keremeos_development_guide.pdf#page=12',
+    sourceFile: 'Village of Keremeos: A Guide to Development in Sensitive Areas',
+    sourceLocator: 'PDF p. 12, rightmost mark in the partner strip. The front cover also prints this signature.',
+    sourceDate: '2011',
+    specimenDate: '2011',
+    observedDate: '2026-11-30',
+    sourceGround: 'light',
+    dateNote: '2011 is the PDF production year. Neither the production date nor the 2017 web upload establishes logo adoption.',
+    notes: 'The black mountain and bank outlines distinguish this specimen from the unoutlined landscape in the July 2024 Council Highlights signature. This is not the current logo master.',
+    fidelityNote: 'Preserves 46 native filled paths, including the outlined lettering, on a transparent background. Omits the flattened backing and shadow fragments; no tracing, fonts, bitmap or external resources.',
+    extraction: {
+      method: 'scripts/pdf_vector_region.py, PyMuPDF 1.26.6, page 12 region [293, 338, 347, 363], keepImages false.',
+      page: 12,
+      pdfBounds: [295.408, 341.062, 345.365, 358.309],
+      sourceSha256: '037038689ae15d99e1dc54184638ad36f3203a3592dc22049a191efcc72aaab4',
+    },
+    sha256: '1fa8d81efbb1cd5946a3feec8fc137175cd2cee1c8502923736d1d44e876f628',
+    bytes: 65351,
+  }],
   'bc-human-rights-commission': [{
     id: 'bchrc-2000-01-cover-colour',
     variantOf: 'historical-source-human-rights-2001-lockup',
