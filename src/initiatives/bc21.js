@@ -12,6 +12,11 @@ const sources = [
   source('now-audit', 'Auditor General of British Columbia · Review of NOW Communications Group contracts', 'https://www.oag.bc.ca/app/uploads/sites/963/2024/08/OAGBC-19950501-NOW-communications-group.pdf', '1995-05'),
   source('nukko', 'Ministry of Education · Nukko Lake Elementary groundbreaking', 'https://archive.news.gov.bc.ca/releases/archive/pre2001/1995/nr05-08-95.asp', '1995-08-09'),
   source('internet', 'Ministry of Women’s Equality · BC 21 Community Internet Training Program', 'https://archive.news.gov.bc.ca/releases/archive/pre2001/1996/960411-weq.asp', '1996-04-11'),
+  source('build-bc-estimates', 'British Columbia · 2004/05 Estimates, Other Appropriations', 'https://www.bcbudget.gov.bc.ca/2004/est/40-47_Other_Appropriations.html', '2004'),
+  source('build-bc-repeal', 'BC Laws · Build BC Act point-in-time record', 'https://www.bclaws.gov.bc.ca/civix/document/id/consol21/consol21/96040_pit', '2004-12-31'),
+  source('transportation-act', 'Transportation Act, S.B.C. 2004, c. 44, section 25', 'https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/04044_01#section25', '2004-12-31'),
+  source('hydro-tender-ad', 'Gulf Islands Driftwood · BC Hydro invitation to tender', 'https://saltspringarchives.com/driftwood/1995/v36n25june21-1995A.pdf', '1995-06-21'),
+  source('ferries-ad', 'Gulf Islands Driftwood · BC Ferries expansion advertisement', 'https://saltspringarchives.com/driftwood/1995/v36n14April5-1995.pdf', '1995-04-05'),
   source('courts', 'Ministry of Attorney General · Prince George Law Courts backgrounder', 'https://archive.news.gov.bc.ca/releases/archive/pre2001/1997/9709sept/96PGcrt.asp', '1997')
 ]
 
@@ -41,7 +46,7 @@ export const bc21Detail = (entry) => ({
       records: [
         { id: 'bc21-standard-mark', title: 'Building B.C. for the 21st Century', kind: 'program-identity',
           description: 'White BC and yellow 21 sit inside a blue square above a three-line slogan. The colour values and serif typeface are approximations. A five-specimen overlay informed revisions to the numerals; the final B and C have equal 44.5-unit side margins within the 1,000-unit field.',
-          images: artwork, sourceRefs: [ref('highway-agreement', 97, 'Reproduced agreement cover'), ref('mackenzie', 3)] },
+          images: artwork, sourceRefs: [ref('highway-agreement', 97, 'Reproduced agreement cover'), ref('mackenzie', 3), ref('hydro-tender-ad', 43, 'Monochrome standard logo on tender notice; page scan'), ref('ferries-ad', 16, 'Monochrome standard logo on BC Ferries advertisement; page scan')] },
         { id: 'bc21-community-projects-mark', title: 'BC 21 Community Projects', kind: 'program-identity', statusLabel: 'Period scan · original vector sought',
           description: 'The grant advertisement adds COMMUNITY above the square and PROJECTS down its right edge. It is not the standard BC 21 lockup.',
           sourceRefs: [ref('community-ad', 11, 'Printed page A11, grant advertisement')] },
@@ -64,7 +69,9 @@ export const bc21Detail = (entry) => ({
       { id: 'tender-identity', date: '1994-06-30', title: 'Legislature discusses BC 21 on tender ads', description: 'In estimates, Glen Clark discussed the mark on B.C. Buildings Corporation tenders as a sign that projects had been reviewed within the coordinated investment strategy.', sourceRefs: [ref('hansard')] },
       { id: 'nukko-lake-school', date: '1995-08-09', title: 'Nukko Lake Elementary addition begins', description: 'The Province announced construction of a $4.4 million addition, with funding coordinated through BC 21’s consolidated capital planning process.', sourceRefs: [ref('nukko')] },
       { id: 'internet-training', date: '1996-04-11', title: 'Community Internet Training Program announced', description: 'The $500,000 program aimed to help about 145 community organizations get online and train new users.', sourceRefs: [ref('internet')] },
-      { id: 'prince-george-law-courts', date: '1997', title: 'Prince George Law Courts completion documented', description: 'The provincial backgrounder identifies the completed $29.9 million courthouse as a BC 21 initiative and records 160 person-years of employment.', sourceRefs: [ref('courts')] }
+      { id: 'prince-george-law-courts', date: '1997', title: 'Prince George Law Courts completion documented', description: 'The provincial backgrounder identifies the completed $29.9 million courthouse as a BC 21 initiative and records 160 person-years of employment.', sourceRefs: [ref('courts')] },
+      { id: 'build-bc-account-closed', date: '2004-03-31', title: 'Build BC Special Account eliminated', description: 'The provincial estimates record the closing of the account. This is a funding milestone, not a date for the end of BC 21 branding.', sourceRefs: [ref('build-bc-estimates', null, 'Build BC special account')] },
+      { id: 'build-bc-act-repealed', date: '2004-12-31', title: 'Build BC Act repealed; financing authority continued', description: 'The Transportation Act repealed the Build BC Act and continued the BC Transportation Financing Authority under section 25. The repeal did not dissolve the authority or establish when the BC 21 logo fell out of use.', sourceRefs: [ref('build-bc-repeal'), ref('transportation-act')] }
     ] },
     { id: 'sources', label: 'Sources', type: 'sources', title: 'Legislation, audit and period specimens',
       description: 'The May 1995 audit documents NOW Communications’ work on BC 21 communications and signage. It is a lead for production files, not proof of logo authorship.', records: sources }

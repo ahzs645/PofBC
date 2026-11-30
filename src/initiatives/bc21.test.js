@@ -65,7 +65,12 @@ test('the rendered BC 21 mark links to the reconstruction and page-numbered evid
     assert.match(html, /href="\/PofBC\/initiatives\/bc-21\/period-punctuation\.svg" download/)
     assert.match(html, /Download reconstructed SVG/)
     assert.match(html, /Braundy-Lessons-Learned-and-Best-Practices-2018-Nov-29.pdf#page=97/)
-    assert.match(render({ section: 'timeline' }), /Nukko Lake Elementary addition begins/)
+    const timeline = render({ section: 'timeline' })
+    assert.match(timeline, /Nukko Lake Elementary addition begins/)
+    assert.match(timeline, /Build BC Special Account eliminated/)
+    assert.match(timeline, /Build BC Act repealed; financing authority continued/)
+    assert.match(timeline, /04044_01#section25/)
+    assert.match(html, /v36n25june21-1995A\.pdf#page=43/)
     assert.match(render({ record: 'bc21-community-projects-mark' }), /v35n9March2-1994A\.pdf#page=11/)
   } finally {
     await server.close()
