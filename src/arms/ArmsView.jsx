@@ -168,12 +168,20 @@ const needsLightGround = (image) => {
     let clear = 0
     let inked = 0
     let light = 0
+    let dark = 0
+    let grey = 0
     for (let at = 0; at < data.length; at += 4) {
       if (data[at + 3] < 16) { clear += 1; continue }
       inked += 1
-      light += (0.2126 * data[at] + 0.7152 * data[at + 1] + 0.0722 * data[at + 2]) / 255
+      const luminance = (0.2126 * data[at] + 0.7152 * data[at + 1] + 0.0722 * data[at + 2]) / 255
+      light += luminance
+      if (luminance < 0.25) dark += 1
+      if (Math.max(data[at], data[at + 1], data[at + 2]) - Math.min(data[at], data[at + 1], data[at + 2]) < 20) grey += 1
     }
-    return clear > size * size * 0.05 && inked > 0 && light / inked < 0.35
+    if (!(clear > size * size * 0.05 && inked > 0)) return false
+    // Mostly dark ink; or black-and-white line art whose outlines sit around opaque white fills,
+    // which on a dark tile would lose its outlines and show only the fills.
+    return light / inked < 0.35 || (grey / inked > 0.95 && dark / inked > 0.1)
   } catch {
     return false
   }

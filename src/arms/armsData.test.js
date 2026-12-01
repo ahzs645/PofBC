@@ -255,7 +255,7 @@ test('the account runs oldest first, with the modern renderings set apart at the
   assert.deepEqual(PROVINCE_STORY.filter(({ stage }) => stage).map(({ stage }) => stage.year), ['1895', '1906', '1987'])
   // Third-party and supplied drawings are kept out of the dated sections.
   const renderings = PROVINCE_STORY.at(-1).groups.flatMap(({ entries }) => entries).map(({ id }) => id)
-  for (const id of ['province-1895-fenn-o-manic', 'province-current-leonid2', 'province-shield-fry1989', 'province-shield-zorlot', 'reconstruction-colour-ornate', 'reconstruction-monochrome-engraved', 'reconstruction-monochrome-line']) {
+  for (const id of ['province-1895-fenn-o-manic', 'province-current-leonid2', 'province-shield-fry1989', 'province-shield-zorlot', 'reconstruction-colour-ornate', 'reconstruction-monochrome-engraved', 'reconstruction-monochrome-line', 'reconstruction-hatched-line']) {
     assert.ok(renderings.includes(id), `${id} is a modern rendering`)
   }
   for (const entry of dated.flatMap(({ groups }) => groups.flatMap(({ entries }) => entries))) {
