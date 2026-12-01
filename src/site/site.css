@@ -148,7 +148,7 @@ a { color: inherit; text-underline-offset: 2px; }
   outline-offset: 2px;
 }
 
-:root[data-pointer-focus] :focus-visible:where(a[href], button, summary, [tabindex]:not(input, select, textarea, [contenteditable])) {
+:root[data-pointer-focus] :focus-visible:where(a[href], button, .disclosure__summary, [tabindex]:not(input, select, textarea, [contenteditable])) {
   outline: none;
 }
 
