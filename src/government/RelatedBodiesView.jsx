@@ -1,3 +1,4 @@
+import { OrganizationLinks } from './OrganizationLinks.jsx'
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
@@ -118,7 +119,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
             <p className="gov-description">{selected.description}</p>
             {selected.historyNote && <p className="gov-muted">{selected.historyNote}</p>}
             {selected.schoolDistrict && <p className="gov-links"><SiteLink to={{ view: 'school-districts', district: selected.schoolDistrict }}>Open in School Districts →</SiteLink></p>}
-            {selected.officialUrl && <p className="gov-links"><a href={selected.officialUrl} target="_blank" rel="noreferrer">Official website ↗</a></p>}
+            <OrganizationLinks body={selected} />
           </section>
 
           <SupportProvided id={selected.id} />
