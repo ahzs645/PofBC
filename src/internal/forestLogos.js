@@ -1,5 +1,7 @@
 // History comments distinguish a pictured badge, related uses and an adoption date.
 // Forest Oval provides the artwork; PofBC's existing research provides the dated context.
+import { FOREST_SERVICE_CENTENARY_PLACE } from '../events/eventPlaces.js'
+
 const forestOval = {
   title: 'Forest Oval reference collection',
   url: 'https://projects.ahmadjalil.com/forestoval/'
@@ -155,6 +157,9 @@ export const FOREST_LOGOS = [
     ],
     seenOn: [
       onPoster('wildlife-trees', 'Wildlife Trees', 'Forest Practices Branch poster, undated (its artist’s mark suggests 2001) · bottom right, beside the ministry’s signature', 'oval')
+    ],
+    events: [
+      { title: 'BC Forest Service Centenary', note: 'The anniversary emblem pairs the tree oval with a ribbon marking 1912–2012.', to: FOREST_SERVICE_CENTENARY_PLACE }
     ],
     sources: [
       forestOval,

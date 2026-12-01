@@ -17,6 +17,7 @@ import { loadInitiative } from '../initiatives/initiatives.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { FOREST_SERVICE_POSTERS } from '../posters/forest-service/posters.js'
 import { GALLERY_COLLECTIONS } from '../gallery/collections.js'
+import { EVENTS } from '../events/events.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const DRAWINGS = {
@@ -85,6 +86,8 @@ test('every link lands somewhere that exists, and no text has an em dash', async
             assert.ok(GOVERNMENT.includes(`"${to.node}"`), `${id}/${partId}: no body ${to.node}`)
           } else if (to.view === 'publications') {
             assert.ok(existsSync(new URL(`../publications/books/${to.publication}/book.json`, import.meta.url)), `${id}/${partId}: no publication ${to.publication}`)
+          } else if (to.view === 'events') {
+            assert.ok(EVENTS.some(({ id }) => id === to.event), `${id}/${partId}: no event ${to.event}`)
           } else assert.ok(['internal', 'generator'].includes(to.view), `${id}/${partId}: unexpected view ${to.view}`)
         }
       }

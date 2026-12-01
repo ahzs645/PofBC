@@ -26,6 +26,7 @@ export const VIEWS = [
   { id: 'gallery', label: 'Logos', group: 'identity', description: 'BC Hydro, BC Timber Sales, BC Parks, and the Province’s one-off marks' },
   { id: 'internal', label: 'Departmental Logos', group: 'identity', description: 'Logos of provincial departments and services, including Forests and Travel Industry' },
   { id: 'initiatives', label: 'Initiatives', group: 'identity', description: 'Programs, campaigns and their websites, identities and publications', badge: 'New' },
+  { id: 'events', label: 'Events', group: 'identity', description: 'Commemorations and the artwork made for them' },
   { id: 'airports', label: 'Airports', group: 'identity', description: 'British Columbia’s airports, aviation facilities and their published artwork' },
   { id: 'arms', label: 'Coats of Arms', group: 'identity', description: 'The Province’s arms and its dated drawings, and the arms of public bodies and universities' },
   { id: 'guides', label: 'Visual Guides', group: 'identity', description: 'Identity manuals, rebuilt page by page' },

@@ -21,6 +21,7 @@ import { objectsForLogo } from '../posters/connections.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
+import { FOREST_SERVICE_CENTENARY_PLACE } from '../events/eventPlaces.js'
 
 const FOREST_OVAL = { title: 'Forest Oval reference collection', url: 'https://projects.ahmadjalil.com/forestoval/' }
 
@@ -45,6 +46,7 @@ const ForestsPage = ({ headingRef }) => (
       official withdrawal and was approved again for internal and employee use by October 1981.{' '}
       <SiteLink to={forestStoryPlace()}>Read the story <span aria-hidden="true">→</span></SiteLink>
       {' · '}<SiteLink to={forestStoryPlace(null, 'timeline')}>Explore the dated evidence</SiteLink>
+      {' · '}<SiteLink to={FOREST_SERVICE_CENTENARY_PLACE}>See the 2012 centenary</SiteLink>
     </p>
     <p className="gallery__intro">
       All are reconstructions. Three of the ovals are reconstructed in Forest Oval from supplied references; the Lands
@@ -231,6 +233,19 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
         </div>
       </div>
       <SeenOn logo={logo} />
+      {logo.events?.length > 0 && (
+        <section className="gallery__history" aria-labelledby="forest-related-events">
+          <h2 id="forest-related-events" className="gallery__shelf-title">Related events</h2>
+          <ul className="gallery__history-records">
+            {logo.events.map(({ title, note, to }) => (
+              <li key={title}>
+                <SiteLink to={to}>{title} <span aria-hidden="true">→</span></SiteLink>
+                <p className="gallery__note">{note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="gallery__intro"><SiteLink to={forestStoryPlace()}>Follow the Forest Service identity story <span aria-hidden="true">→</span></SiteLink></p>
       <AboutForestMark logo={logo} />
     </section>
