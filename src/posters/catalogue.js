@@ -48,12 +48,6 @@ export const SERIES = [
     posters: ['beware-these-alien-invaders', 'shattering-the-environment', 'explosion-in-slow-motion']
   },
   {
-    id: 'bc-ferries',
-    title: 'British Columbia Ferries',
-    kind: 'Car decals',
-    posters: ['go-bc-ferries', 'queen-of-sidney']
-  },
-  {
     id: 'health', title: 'Ministry of Health', kind: 'Public health advertising',
     posters: ['new-carecard']
   },
@@ -289,11 +283,11 @@ export const POSTERS = {
     id: 'dont-gamble-with-fire',
     issuer: 'BC Forest Service',
     subject: 'Fire prevention',
-    format: 'Badge',
+    format: 'Decal',
     blurb: 'Carelessness as a bet, with the dice already in the air.',
     series: 'fire-prevention',
     title: 'Don’t gamble with FIRE',
-    when: 'Undated',
+    when: '1960, from the Protection Bulletin',
     made: 'vector',
     view: { x: 0, y: 0, w: 1233, h: 1233 },
     page: { w: 12, h: 12 }
@@ -389,32 +383,6 @@ export const POSTERS = {
     made: 'mixed',
     view: { x: 0, y: 0, w: 1584, h: 2592 },
     page: { w: 22, h: 36 }
-  },
-  'go-bc-ferries': {
-    id: 'go-bc-ferries',
-    issuer: 'BC Ferries',
-    subject: 'Coastal travel',
-    format: 'Decal',
-    blurb: 'The ferry system sold as a trip to the coast, its routes round the rim.',
-    series: 'bc-ferries',
-    title: 'GO B.C. FERRIES',
-    when: '1960–64, from its wording',
-    made: 'vector',
-    view: { x: 0, y: 0, w: 1354, h: 1161 },
-    page: { w: 5.4, h: 4.63 }
-  },
-  'queen-of-sidney': {
-    id: 'queen-of-sidney',
-    issuer: 'BC Ferries',
-    subject: 'Coastal travel',
-    format: 'Decal',
-    blurb: 'One ship as a souvenir, seen through a ship’s wheel.',
-    series: 'bc-ferries',
-    title: 'Queen of Sidney',
-    when: 'Undated · the ship took this name in 1963',
-    made: 'vector',
-    view: { x: 0, y: 0, w: 1305, h: 1206 },
-    page: { w: 5.2, h: 4.81 }
   },
   'expo-86-davidson': {
     id: 'expo-86-davidson',

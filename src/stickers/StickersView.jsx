@@ -1,24 +1,26 @@
 import { ShelfView } from '../posters/ShelfView.jsx'
+import { FOREST_FIRE_STICKER_ID, PARKS_STICKER_ID, STICKERS, STICKER_SERIES } from './catalogue.js'
+import forestFireThumb from './forest-service/prevent-forest-fires.svg?url'
+import goFerriesThumb from './bc-ferries/go-bc-ferries.svg?url'
+import queenThumb from './bc-ferries/queen-of-sidney.svg?url'
 import thumbnail from './i-heart-bc-parks.svg?url'
 import svgRaw from './i-heart-bc-parks.svg?raw'
 import photoCrop from './i-heart-bc-parks-reference.webp'
 
-const id = 'i-heart-bc-parks'
-const view = { x: 0, y: 0, w: 740, h: 114 }
-const series = [{ id: 'bc-parks', title: 'BC Parks', kind: 'Outreach', stickers: [id] }]
-const itemsOf = (entry) => entry.stickers
-const thumbnails = { [id]: thumbnail }
-const items = {
-  [id]: {
-    id, series: 'bc-parks', title: 'I ♥ BC PARKS', format: 'Vehicle sticker',
-    when: 'Undated',
-    made: 'vector', view, page: { w: 7.4, h: 1.14 }
-  }
+const { view } = STICKERS[PARKS_STICKER_ID]
+
+const thumbnails = {
+  [PARKS_STICKER_ID]: thumbnail,
+  [FOREST_FIRE_STICKER_ID]: forestFireThumb,
+  'go-bc-ferries': goFerriesThumb,
+  'queen-of-sidney': queenThumb
 }
+const itemsOf = (entry) => entry.stickers
 
 const sources = [
   { label: 'Becoming Design Office, photograph of the vehicle sticker', href: 'https://cdn.prod.website-files.com/60d2303d770c7e4f4545cdd3/63bf52089924f4e6821c2222_Image-Right-Align-3.avif' },
-  { label: 'Becoming’s BC Parks case study and brand guide excerpts', href: 'https://www.wearebecoming.ca/work/bc-parks' }
+  { label: 'Becoming’s BC Parks case study and brand guide excerpts', href: 'https://www.wearebecoming.ca/work/bc-parks' },
+  { label: 'Internet Archive, Becoming’s BC Parks case study captured 24 March 2023', href: 'https://web.archive.org/web/20230324115407/https://www.wearebecoming.ca/work/bc-parks' }
 ]
 
 const parts = {
@@ -31,6 +33,7 @@ const parts = {
         { facts: [
           ['Artwork', 'Vector reconstruction of the horizontal sticker'],
           ['Reference', 'Vehicle photograph published by Becoming Design Office'],
+          ['Date', 'Issue date unknown. The 24 March 2023 archive of the design studio’s case study links to the same vehicle photograph.'],
           ['Size', 'Original dimensions unknown. The export uses a proportional 7.4 × 1.14 inch page.']
         ] },
         { note: 'The photograph was cropped and its baseline levelled before the contours were fitted with curves. The brand guide also shows a stacked arrangement.' },
@@ -58,8 +61,20 @@ const parts = {
   }
 }
 
+const bcFerries = (id) => () => import('./bc-ferries/index.js').then(({ loaderFor }) => loaderFor(id)())
 const loaders = {
-  [id]: async () => ({
+  'go-bc-ferries': bcFerries('go-bc-ferries'),
+  'queen-of-sidney': bcFerries('queen-of-sidney'),
+  [FOREST_FIRE_STICKER_ID]: async () => {
+    const [{ forestFireSticker }, { default: svgRaw }, { default: src }] = await Promise.all([
+      import('./forest-service/prevent-forest-fires.js'),
+      import('./forest-service/prevent-forest-fires.svg?raw'),
+      import('./forest-service/prevent-forest-fires-reference.webp')
+    ])
+    const reference = { src, box: STICKERS[FOREST_FIRE_STICKER_ID].view, caption: 'Supplied reference image of the Forest Service sticker.' }
+    return { ...forestFireSticker, svgRaw, reference }
+  },
+  [PARKS_STICKER_ID]: async () => ({
     svgRaw, parts, order: ['overview', 'lettering', 'heart'], regions: ['lettering', 'heart'],
     spotlight: { keep: ['sticker-backing'] }, reference: { src: photoCrop, box: view, caption: 'Becoming’s vehicle photograph, cropped and levelled.' }
   })
@@ -67,5 +82,5 @@ const loaders = {
 
 export const StickersView = () => (
   <ShelfView view="stickers" param="sticker" title="Stickers" noun="sticker"
-    series={series} itemsOf={itemsOf} items={items} loaders={loaders} thumbnails={thumbnails} />
+    series={STICKER_SERIES} itemsOf={itemsOf} items={STICKERS} loaders={loaders} thumbnails={thumbnails} />
 )

@@ -280,7 +280,7 @@ export const STORIES = {
     ],
     subtitle: [
       'Under it, one small black line names who ran the ships: British Columbia Toll Authority Ferry Systems.',
-      'That wording belongs to the years from 1960 to 1964, before the ferries had an authority of their own. It places the design; when this sticker was printed is not known.'
+      'The routes around the rim and the Toll Authority name suggest late 1961 to early 1964 for the design. The exact issue date is unknown.'
     ],
     flag: [
       'At the foot, a green flag with a cream dogwood, the province’s flower, on a pole that splits the lower route in two.',

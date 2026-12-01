@@ -14,6 +14,7 @@
 import { ASHTRAY_REGULATIONS, ASHTRAY_ROAD_MARKER } from './forest-service/ashtray.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle, bearAwareWindowId } from '../initiatives/bearAwareArtwork.js'
 import { POSTERS } from './catalogue.js'
+import { STICKERS } from '../stickers/catalogue.js'
 
 /** The overview's sections, in the order shown. */
 export const GROUPS = [
@@ -33,7 +34,12 @@ export const CERTAINTY = {
 
 const logo = (id) => ({ view: 'internal', internal: 'forests', 'internal-logo': id })
 const body = (node, year) => ({ view: 'government', year, node })
-const piece = (poster, part) => ({ view: 'posters', poster, ...(part ? { part } : {}) })
+export const piece = (id, part) => {
+  const place = STICKERS[id] ? { view: 'stickers', sticker: id } : { view: 'posters', poster: id }
+  return part ? { ...place, part } : place
+}
+
+export const pieceTitle = (id) => (STICKERS[id] ?? POSTERS[id]).title
 
 /**
  * A mark that is also a made object in the Patches or Badges view. Stored once: every piece that
@@ -101,7 +107,7 @@ const PREVENTION_BADGE = {
 const firePiece = (poster, note) => ({
   group: 'objects',
   rel: 'Related fire-prevention material',
-  label: POSTERS[poster].title,
+  label: pieceTitle(poster),
   note,
   to: piece(poster),
   certainty: 'thematic'
@@ -118,7 +124,7 @@ const BRANCH_NOTE = 'The Forest Practices Branch, a unit of the ministry, is the
 const companion = (poster, note) => ({
   group: 'objects',
   rel: 'Companion piece',
-  label: POSTERS[poster].title,
+  label: pieceTitle(poster),
   note,
   to: piece(poster),
   certainty: 'printed'
@@ -346,8 +352,8 @@ const BY_POSTER = {
     {
       group: 'objects',
       rel: 'Compare',
-      label: POSTERS['go-bc-ferries'].title,
-      note: 'Posters · the same coast sold as a destination rather than explained as a habitat',
+      label: STICKERS['go-bc-ferries'].title,
+      note: 'Stickers · the same coast promoted as a ferry destination',
       to: piece('go-bc-ferries'),
       certainty: 'thematic'
     }
@@ -382,12 +388,19 @@ const BY_POSTER = {
     firePiece('reward-living-forest', 'Posters · the same care asked for as a bargain: observe the campfire regulations'),
     FIRE_CONTROL_PATCH,
     PREVENTION_BADGE,
-    DEPARTMENT
+    {
+      group: 'context',
+      rel: 'Date evidence',
+      label: 'Protection Bulletin No. 3, 1960',
+      note: 'Page 5 shows the dice design among two new decals for vehicle windows and hard hats.',
+      href: 'https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21448#page=5',
+      certainty: 'documented'
+    }
   ],
   'be-careful': [
     { ...SERVICE_COLLECTION, label: 'BC Forest Service' },
     firePiece('dont-drop-it', 'Posters · the fire-prevention badge with a cigarette. No record ties the two together.'),
-    firePiece('dont-gamble-with-fire', 'Posters · the fire-prevention badge with the dice'),
+    { ...firePiece('dont-gamble-with-fire', 'Posters · announced alongside Be Careful in the 1960 Protection Bulletin'), certainty: 'documented' },
     {
       group: 'objects',
       rel: 'Related fire-prevention material',
@@ -411,7 +424,7 @@ const BY_POSTER = {
       rel: 'Date evidence',
       label: 'Protection Bulletin No. 3, 1960',
       note: 'The service’s bulletin pictures the same design on p. 5, as new decals for vehicle windows and hard hats',
-      href: 'https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21448',
+      href: 'https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21448#page=5',
       certainty: 'documented'
     }
   ],
@@ -678,7 +691,7 @@ const BY_POSTER = {
       to: { view: 'gallery', logos: 'bc-ferries' },
       certainty: 'printed'
     },
-    { ...companion('queen-of-sidney', 'Posters · one ship’s own sticker, from the same fleet'), rel: 'Also a decal', certainty: 'thematic' },
+    { ...companion('queen-of-sidney', 'Stickers · one ship’s own decal, from the same fleet'), rel: 'Also a decal', certainty: 'thematic' },
     {
       group: 'objects',
       rel: 'Compare',
@@ -713,7 +726,7 @@ const BY_POSTER = {
       record: 'queen-of-sidney-vessel',
       certainty: 'documented'
     },
-    { ...companion('go-bc-ferries', 'Posters · the Toll Authority’s sticker for the whole system'), rel: 'Also a decal', certainty: 'thematic' }
+    { ...companion('go-bc-ferries', 'Stickers · the Toll Authority’s decal for the whole system'), rel: 'Also a decal', certainty: 'thematic' }
   ],
   // Unlisted on the shelf (catalogue.js): the Expo 86 pieces point only to one another.
   'expo-86-davidson': [
@@ -788,7 +801,7 @@ export const connectedPosters = () => Object.keys(BY_POSTER)
 
 const backLink = (posterId, entry) => ({
   poster: posterId,
-  title: POSTERS[posterId].title,
+  title: pieceTitle(posterId),
   rel: entry.rel,
   certainty: entry.certainty,
   to: piece(posterId)

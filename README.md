@@ -1037,10 +1037,13 @@ kept in the address — `?view=posters&poster=dont-drop-it&part=credit` — so a
 |---|---|
 | Ministry of Environment | **Coastal Forest** (1979–86), with its live crest-lockup studio |
 | British Columbia Forest Service | **REWARD — A Living Forest**, **Enjoy & Protect our Forests** |
-| B. C. Forest Service fire-prevention badges | **DON’T DROP IT!**, **Don’t gamble with FIRE** (set in the first one’s green) |
+| B. C. Forest Service fire prevention | **DON’T DROP IT!**, **Don’t gamble with FIRE** and **Be Careful** (the two decals appear in Protection Bulletin No. 3, 1960) |
 | Ministry of Forests, Forest Practices Branch | **Wildlife Trees** (about 2001, from the artist’s mark), told as a story too |
 | Noxious Weeds, the same branch’s campaign | **Beware These Alien Invaders** (a five-screen leaflet, March 1999), **Shattering the Environment** and **Explosion in Slow Motion** (posters, March 2000), each told as a story |
-| British Columbia Ferries car decals | **GO B.C. FERRIES** (1960–64, from its Toll Authority wording), **Queen of Sidney** |
+
+**Stickers** (`?view=stickers`) uses the same viewer. It includes the B.C. Forest Service
+**Prevent Forest Fires** sticker, **I ♥ BC PARKS**, and both BC Ferries car decals.
+Old poster links for the ferry decals open their sticker pages and retain the selected part.
 
 The panels link on: the emblem on either Forest Service poster opens the evergreen emblem in
 Departmental Logos (which links back), a service credit opens the department the Forest Service sat in on
