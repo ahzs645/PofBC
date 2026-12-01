@@ -34,6 +34,18 @@ const PUBLIC_POST_SECONDARY = ['university-of-british-columbia', 'simon-fraser-u
 export const INITIATIVES = [
   ...FIRE_SMART_INITIATIVES,
   {
+    id: 'bc-21', title: 'BC 21', subtitle: 'Government of British Columbia · introduced in 1993',
+    summary: 'Building B.C. for the 21st Century coordinated public investment, economic development and job creation across ministries and Crown corporations.',
+    cover: {
+      file: 'initiatives/bc-21/period-punctuation.svg',
+      alt: 'White BC and yellow 21 in a blue square above the three-line Building B.C. for the 21st Century slogan',
+      caption: 'Reviewed vector reconstruction, not an original government master'
+    },
+    tags: ['Economic development', 'Infrastructure', 'Logos', 'Timeline'],
+    searchTerms: ['BC21', 'Building BC for the 21st Century', 'Build BC Act', 'BC 21 Community Projects', 'Nukko Lake Elementary', 'Prince George Law Courts', 'Power Smart'],
+    exploreLabel: 'Explore BC 21’s logo, funding programs and project history'
+  },
+  {
     id: 'power-smart', title: 'Power Smart', subtitle: 'BC Hydro · since 1989',
     summary: 'BC Hydro launched Power Smart in 1989 to help British Columbians use electricity more efficiently. The program’s own wordmark is documented separately from BC Hydro’s corporate signature.',
     cover: {
@@ -523,6 +535,10 @@ const LOADERS = {
   'pacific-gateway': async () => {
     const { pacificGatewayDetail } = await import('./pacificGateway.js')
     return pacificGatewayDetail(initiativeById('pacific-gateway'))
+  },
+  'bc-21': async () => {
+    const { bc21Detail } = await import('./bc21.js')
+    return bc21Detail(initiativeById('bc-21'))
   },
   'power-smart': async () => {
     const { powerSmartDetail } = await import('./powerSmart.js')
