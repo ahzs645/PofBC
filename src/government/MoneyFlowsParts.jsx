@@ -20,8 +20,8 @@ import { Disclosure } from '../site/Disclosure.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { CATEGORY_LABELS } from './MoneyParts.jsx'
 import {
-  FIGURE_KINDS, KIND_LABELS, TYPE_LABELS, coverageReading, edgeKey, figureKind, formatCompact, formatDollars, formatPerHundred,
-  formatThousands, fromJoinText, nameOf, periodText, perHundred, scopeLabel, sortRows, toJoinText
+  CONTROL_LABELS, FIGURE_KINDS, KIND_LABELS, RELATIONSHIP_LABELS, REVIEW_LABELS, RELATIONSHIP_TEXT, coverageReading, edgeKey, figureKind, formatCompact, formatDollars, formatPerHundred,
+  basisSource, decisionDates, decisionOf, formatThousands, fromJoinText, nameOf, periodText, perHundred, scopeLabel, sortRows, toJoinText, typeLabel
 } from './moneyFlows.js'
 import { barSizes, hubHeightFor, layoutRibbons, layoutStacks } from './moneyFlowsLayout.js'
 
@@ -103,7 +103,11 @@ export const KindMark = ({ type, other = false }) => {
   )
 }
 
-const kindWord = (row) => (row.other ? 'Matched rows not listed one by one' : row.id ? (TYPE_LABELS[row.type] ?? 'Organization') : 'Not joined to a site organization')
+// A row's counterpart by its type (an entity outside the atlas by its own legal form), and a row
+// that is not a payment for goods or services by what it is: "The Province · remittance".
+const kindWord = (row) => (row.other
+  ? 'Matched rows not listed one by one'
+  : `${row.id ? typeLabel(row.type, row.entityKind) : 'Not joined to a site organization'}${row.rel ? ` · ${(RELATIONSHIP_LABELS[row.rel] ?? row.rel).toLowerCase()}` : ''}`)
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
@@ -481,13 +485,27 @@ const EvidenceHead = ({ onClose, backLabel, name }) => {
     : <h2 className="gov-flows__sr" id="money-evidence-title" tabIndex={-1}>{title}</h2>
 }
 
-const Party = ({ label, printed, id, data, join, extra, place, focusId }) => (
+/** The hand decision a join rests on: its reason, its dates, its source, and where it is recorded. */
+const Decision = ({ decision }) => (
+  <span className="gov-flows__decision">
+    <span className="gov-flows__how">Decision: {decision.note}{decisionDates(decision) ? ` Holds ${decisionDates(decision)}.` : ''}</span>
+    <span className="gov-flows__how">
+      Recorded in <code>research/finance/{decision.file}</code>
+      {decision.source && <> · <a href={decision.source.url} target="_blank" rel="noreferrer">{decision.source.title}<span aria-hidden="true"> ↗</span></a></>}
+    </span>
+  </span>
+)
+
+const Party = ({ label, printed, id, data, join, extra, decision, place, focusId }) => (
   <>
     <dt>{label}</dt>
     <dd>
       <q>{printed || '(printed blank)'}</q> as printed
-      {id ? <> · <strong>{nameOf(id, data)}</strong> <span className="gov-muted">({TYPE_LABELS[data.nodes?.[id]?.type] ?? 'organization'}, <code>{id}</code>)</span></> : <> · <strong>not joined to a site organization</strong></>}
+      {id ? <> · <strong>{nameOf(id, data)}</strong> <span className="gov-muted">({typeLabel(data.nodes?.[id]?.type, data.nodes?.[id]?.kind).toLowerCase()}, <code>{id}</code>)</span></> : <> · <strong>not joined to a site organization</strong></>}
+      {/* An entity outside the atlas says how it stands to government: being paid public money makes nothing a provincial body. */}
+      {id && CONTROL_LABELS[data.nodes?.[id]?.control] && <span className="gov-flows__how">{CONTROL_LABELS[data.nodes[id].control]}</span>}
       <span className="gov-flows__how">{join}{extra ? ` ${extra}` : ''}</span>
+      {decision && <Decision decision={decision} />}
       {id && id !== focusId && place(id) && <SiteLink className="gov-flows__atlas" to={place(id)}>Atlas record and history →</SiteLink>}
     </dd>
   </>
@@ -510,7 +528,7 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
       <EvidenceHead onClose={onClose} backLabel={inSheet ? null : focusName} name={`${fromName || 'printed blank'} to ${toName}, ${formatDollars(edge.amount, schedule.cents)}`} />
       {/* The amount, what kind of figure it is, and the way on first: all three inside a phone's half-open sheet. */}
       <p className="gov-flows__evidence-amount">{formatDollars(edge.amount, schedule.cents)}</p>
-      <p className="gov-flows__evidence-figure"><span className="gov-chip">{figureKind(schedule)}</span> {KIND_LABELS[schedule.kind] ?? schedule.kind}, {schedule.period.label}, {schedule.status === 'actual' ? 'as first published' : schedule.status}</p>
+      <p className="gov-flows__evidence-figure"><span className="gov-chip">{figureKind(schedule)}</span>{edge.rel && <> <span className="gov-chip">{RELATIONSHIP_LABELS[edge.rel] ?? edge.rel}</span></>} {KIND_LABELS[schedule.kind] ?? schedule.kind}, {schedule.period.label}, {schedule.status === 'actual' ? 'as first published' : schedule.status}</p>
       {counterpart && counterpart !== focusId && (
         <button type="button" className="gov-button gov-button--primary gov-flows__explore" onClick={() => onSelectNode(counterpart)}>
           Explore {nameOf(counterpart, data)} <ArrowIcon />
@@ -528,9 +546,20 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
       </div>
       <dl className="gov-flows__facts">
         <dt>What it is</dt>
-        <dd>{WHAT_IT_IS[schedule.kind] ?? schedule.kind}</dd>
-        <Party label="Paid by" printed={edge.fromName} id={edge.from} data={data} join={fromJoinText(edge.fromJoin)} extra={payer?.note} place={place} focusId={focusId} />
-        <Party label="Paid to" printed={edge.toName} id={edge.to} data={data} join={toJoinText(edge.toJoin)} extra={schedule.kind !== 'transfer' ? 'The payee was checked to stand during the period.' : 'Transfer payees are matched by name without a check that the body stood in the year.'} place={place} focusId={focusId} />
+        <dd>{edge.rel ? RELATIONSHIP_TEXT[edge.rel] ?? edge.rel : WHAT_IT_IS[schedule.kind] ?? schedule.kind}</dd>
+        {basisSource(schedule) && <>
+          <dt>Measure</dt>
+          <dd>{figureKind(schedule)}. <span className="gov-flows__how">{basisSource(schedule)}</span></dd>
+        </>}
+        <Party label="Paid by" printed={edge.fromName} id={edge.from} data={data} join={fromJoinText(edge.fromJoin)} extra={edge.fromWhy ? null : payer?.note} decision={decisionOf(data, edge.fromWhy)} place={place} focusId={focusId} />
+        <Party label="Paid to" printed={edge.toName} id={edge.to} data={data} join={toJoinText(edge.toJoin)} decision={decisionOf(data, edge.toWhy)} extra={schedule.kind === 'transfer' ? 'Transfer payees are matched by name without a check that the body stood in the year.' : data.nodes?.[edge.to]?.type === 'entity' ? 'An organization outside the atlas: the site records no dates for it to be checked against.' : 'The payee was checked to stand during the period.'} place={place} focusId={focusId} />
+        {edge.review && <>
+          <dt>Dates</dt>
+          <dd>
+            <span className="gov-chip">{REVIEW_LABELS[edge.review.status] ?? edge.review.status}</span>
+            <span className="gov-flows__how">{edge.review.note} <a href={edge.review.source.url} target="_blank" rel="noreferrer">{edge.review.source.title}<span aria-hidden="true"> ↗</span></a></span>
+          </dd>
+        </>}
         <dt>Period</dt>
         <dd>{periodText(schedule.period)}{schedule.kind === 'transfer' ? ', the Province’s fiscal year' : ', the schedule’s own period and label'}</dd>
         <dt>Schedule</dt>
@@ -538,7 +567,7 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
         <dt>Threshold</dt>
         <dd>{thresholdText(schedule)}</dd>
         <dt>Read by</dt>
-        <dd>{schedule.method}{schedule.checked ? `, checked ${schedule.checked}` : ''}{data.checked ? ` · data built ${data.checked}` : ''}</dd>
+        <dd>{schedule.method}{schedule.checked ? `, checked ${schedule.checked}` : ''}{data.release ? ` · data release ${data.release}` : ''}{data.checked ? `, checked ${data.checked}` : ''}</dd>
         {schedule.source.version && <>
           <dt>File read</dt>
           <dd>

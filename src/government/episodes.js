@@ -30,14 +30,20 @@ const CLOSED = {
   'Ministry of Jobs, Economic Development and Innovation': 2025,
   'Ministry of Land, Water and Resource Stewardship': 2022,
   'Ministry of Post-Secondary Education': 1986,
-  // Merged with the Attorney General into Justice in 2012, and made again in 2017; the source runs
-  // the two periods together as one that never ended.
+  // Merged with the Attorney General into Justice in 2012, and made again in December 2015; the
+  // source runs the two periods together as one that never ended.
   'Ministry of Public Safety and Solicitor General': 2012
 }
 
 /** Episodes after the source's last revision. */
 const LATER = [
-  { name: 'Ministry of Public Safety and Solicitor General', from: 2017, to: null, date: '2017-07-18' },
+  // Made again out of Justice on 11 December 2015, when Mike Morris was sworn in as its minister and
+  // Suzanne Anton continued as Minister of Justice and Attorney General (Statement from Premier Christy
+  // Clark on cabinet responsibilities, https://news.gov.bc.ca/releases/2015PREM0097-002082). The
+  // Public Accounts print it as a paying ministry for 2015/16 and the 2016/17 estimates give it votes
+  // of its own. Its id keeps the year first published (2017), so links and the research that name it
+  // still find it: an id is a key, not a date.
+  { name: 'Ministry of Public Safety and Solicitor General', from: 2015, to: null, date: '2015-12-11', id: 'ministry-of-public-safety-and-solicitor-general-2017' },
   { name: 'Ministry of Jobs and Economic Growth', from: 2025, to: null, date: '2025-07-17' }
 ]
 
@@ -58,6 +64,9 @@ const LATER_RENAMES = [
   ['Ministry of Transportation and Infrastructure', 'Ministry of Infrastructure'],
   ['Ministry of Jobs, Economic Development and Innovation', 'Ministry of Jobs and Economic Growth']
 ]
+
+/** Splits by episode id: [the ministry split from, the ministry made of it]. */
+const LATER_SPLITS = [['ministry-of-justice-2012', 'ministry-of-public-safety-and-solicitor-general-2017']]
 
 /** Names the source spells otherwise than the Province does. */
 const SPELLING = {
@@ -112,7 +121,8 @@ const buildEpisodes = () => {
       name,
       from: episode.from,
       to: episode.to ?? closed ?? (REORGANIZED[`${slugify(name)}-${episode.from}`] ? 2026 : null),
-      date: episode.date ?? null
+      date: episode.date ?? null,
+      ...(episode.id ? { id: episode.id } : {})
     }
   })
 
@@ -132,7 +142,7 @@ const buildEpisodes = () => {
 
   // Ids are the name plus the year it began, since a name alone does not pick out a period.
   return base
-    .map((episode) => ({ ...episode, id: `${slugify(episode.name)}-${episode.from}` }))
+    .map((episode) => ({ ...episode, id: episode.id ?? `${slugify(episode.name)}-${episode.from}` }))
     .sort((a, b) => a.from - b.from || a.name.localeCompare(b.name))
 }
 
@@ -179,6 +189,9 @@ const buildLinks = () => {
       }
     }
   }
+  // Splits no rename describes, by episode: Public Safety and Solicitor General made again out of
+  // Justice in December 2015, while Justice went on until 2017.
+  for (const [from, to] of LATER_SPLITS) if (!links.some((link) => link.from === from && link.to === to)) links.push({ from, to })
   // Bind the 2026 order to specific episodes. Some names also belonged to earlier ministries.
   for (const [from, portfolios] of Object.entries(REORGANIZED)) {
     for (const portfolio of portfolios) {

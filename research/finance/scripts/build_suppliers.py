@@ -22,7 +22,8 @@ payments (finance_identity.py), in order:
 
   1. decision  suppliers/alias-decisions.csv, read by hand: a spelling and the body it is, or a blank
                body to keep it out. A decision with a blank payer_id holds for every payer; one with a
-               payer_id holds for that payer's schedules and wins over a blank one. Only a decision
+               payer_id holds for that payer's schedules and wins over a blank one; one with a payer_id
+               and a period_label holds for that one schedule and wins over both. Only a decision
                can name a ministry: its body_id is then an atlas ministry episode (from --episodes,
                dumped by dump_episodes.mjs), which must have stood in the schedule's period. Ministry
                names are never matched by rule, since one name runs through several episodes. A
@@ -62,14 +63,19 @@ import transfers_common as t  # noqa: E402
 from finance_identity import ENTITY_COLUMNS, Identities, stood  # noqa: E402
 
 INDEX_COLUMNS = ['payer_id', 'payer_as_printed', 'kind', 'period_label', 'period_start', 'period_end', 'document_title',
-                 'document_url', 'schedule_title', 'pdf_page_first', 'pdf_page_last', 'threshold', 'basis', 'unit',
+                 'document_url', 'schedule_title', 'pdf_page_first', 'pdf_page_last', 'threshold', 'basis', 'basis_stated',
+                 'basis_wording', 'unit',
                  'rows', 'listed_total_as_printed', 'under_threshold_total_as_printed', 'grand_total_as_printed',
                  'parsed_total', 'reconciled', 'matched_rows', 'matched_total', 'method', 'checked', 'note']
+# What a schedule's amounts are (`basis`), whether the document says so (`basis_stated` yes) or it is read
+# from the schedule's own words (no), and those words with their page (`basis_wording`). A schedule that
+# says nothing on whether its amounts were paid is `unspecified`, never cash by default.
+BASES = ('cash', 'accrual', 'payments-and-invoices', 'unspecified')
 # What a schedule is: payments to suppliers for goods and services, or grants and contributions. The two
 # are different relationships and never one schedule; a grants schedule's file key carries "-grants".
 KINDS = {'supplier-payment': '', 'grant': '-grants'}
 ROW_COLUMNS = ['supplier_as_printed', 'amount', 'pdf_page', 'source_row', 'body_id', 'match_rule']
-DECISION_COLUMNS = ['supplier_as_printed', 'payer_id', 'body_id', 'note']
+DECISION_COLUMNS = ['supplier_as_printed', 'payer_id', 'period_label', 'body_id', 'note']
 
 
 def money(value):
@@ -121,6 +127,8 @@ def main():
     index_path = os.path.join(out_dir, 'index.csv')
     index = read_csv(index_path, INDEX_COLUMNS)
     for r in index:
+        if r['basis'] not in BASES or r['basis_stated'] not in ('yes', 'no') or not r['basis_wording']:
+            raise SystemExit(f'index.csv: {r["payer_id"]} {r["period_label"]} basis {r["basis"]!r}, stated {r["basis_stated"]!r}, with its wording')
         if r['kind'] not in KINDS:
             raise SystemExit(f'index.csv: {r["payer_id"]} {r["period_label"]} has kind {r["kind"]!r}, not one of {", ".join(KINDS)}')
     entry = next((r for r in index if r['payer_id'] == payer and schedule_key(r) == period), None)
@@ -132,9 +140,15 @@ def main():
         raise SystemExit(f'{payer} is neither a site body nor in entities.csv')
 
     decisions = {}
+    # A decision holds for every payer (blank payer_id), for one payer's schedules, or for one of its
+    # schedules only (payer_id and period_label: a ministry printed under its old name after a rename
+    # is a different episode each year). The narrowest wins.
+    rank = lambda row: (2 if row['period_label'] else 1 if row['payer_id'] else 0)
     for row in read_csv(os.path.join(out_dir, 'alias-decisions.csv'), DECISION_COLUMNS):
-        if row['payer_id'] not in ('', payer):
+        if row['payer_id'] not in ('', payer) or row['period_label'] not in ('', entry['period_label']):
             continue
+        if row['period_label'] and not row['payer_id']:
+            raise SystemExit(f'alias-decisions.csv: {row["supplier_as_printed"]} names a period but no payer')
         body_id = row['body_id']
         if body_id in entities:
             pass  # a reporting entity the atlas does not hold (suppliers/entities.csv): no dates to check
@@ -148,7 +162,7 @@ def main():
         elif body_id and not stood(bodies[body_id], start, end):
             raise SystemExit(f'alias-decisions.csv: {body_id} did not stand in {start} to {end}')
         key = t.payee_key(row['supplier_as_printed'])
-        if key not in decisions or row['payer_id']:
+        if key not in decisions or rank(row) > rank(decisions[key]):
             decisions[key] = row
 
     def match(key):
