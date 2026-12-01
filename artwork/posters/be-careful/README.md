@@ -83,15 +83,17 @@ the vector PDF and EPS, and `Source/` (component SVGs, glyph masters and the con
 Left out: `Reference/Original_scan.png`, the preview, transparent and overlap PNGs, and the review
 HTML. `Source/main/build_review.py` reads the scan, so it will not run here without it.
 
-The Posters view (`?view=posters&poster=be-careful`) preserves the original silhouette
-and letter geometry. It adds a forest-green region cut against the silhouette, a red flame
-and base, cream lettering and a warm paper edge. The shape of the colour divide and the
-palette were estimated from the supplied colour photograph. The original ink specifications
-are unknown.
+The Posters view (`?view=posters&poster=be-careful`) combines the letter geometry
+from the bulletin illustration with a forest-green region, a red flame and base,
+cream lettering and a warm paper edge. Its display colours are sampled from the
+supplied window decal 479 JPEG. The original ink specifications are unknown.
 
-The viewer can switch to the bulletin palette and overlay the illustration on printed page 5
-of Protection Bulletin No. 3 (1960). The overlay is a crop of the government PDF rendered at
-300 dpi (1331 × 981 pixels, offset 1171, 834) and registered to the enlarged 1330 × 980 vector canvas.
+The viewer's Overlay uses the supplied colour scan in the colour edition. See the
+[colour overlay review](colour-overlap-review.md) for the blend, difference map and
+palette samples. In the bulletin edition, Overlay uses the illustration on printed
+page 5 of Protection Bulletin No. 3 (1960). That overlay is a crop of the government
+PDF rendered at 300 dpi (1331 × 981 pixels, offset 1171, 834) and registered to the
+enlarged 1330 × 980 vector canvas.
 
 The current site drawing has updated contours and lettering based on a fixed
 comparison with that bulletin overlay. See the [overlap review](overlap-review.md)

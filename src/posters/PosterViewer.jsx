@@ -61,12 +61,13 @@ const modelInAddress = () => new URLSearchParams(globalThis.location?.search ?? 
 const writeModel = writeFlag('3d')
 
 export function PosterViewer({ meta, series, module, part, onPart, onExit, previous, next, shelf, variants, onVariant, backLabel = 'Posters', noun = 'poster' }) {
-  const { parts, order, regions, spotlight, svgRaw, prepare, upgrade, variations, reference, pages, figures, model: Model } = module
+  const { parts, order, regions, spotlight, svgRaw, prepare, upgrade, variations, reference: referenceConfig, pages, figures, model: Model } = module
   const useExtras = module.useExtras ?? noExtras
   const [svg, setSvg] = useState(null)
   const [variationId, setVariationId] = useState(null)
   const selectedVariationId = variationId ?? variations?.defaultId
   const variation = variations?.options.find(({ id }) => id === selectedVariationId) ?? variations?.options[0] ?? null
+  const reference = referenceConfig?.editions?.[variation?.id] ?? referenceConfig
   const editionLoader = variation?.loadSvg
   const loadDrawing = editionLoader ?? upgrade
   const [loadedDrawing, setLoadedDrawing] = useState(null)

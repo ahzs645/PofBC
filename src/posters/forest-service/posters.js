@@ -629,12 +629,12 @@ export const BE_CAREFUL = {
       {
         id: 'colour', label: 'Colour reconstruction',
         show: '#bcc-paper-edge, #bcc-forest-ink',
-        note: 'Forest green, vermilion and warm paper, based on the supplied colour photograph.'
+        note: 'The four colours are sampled from the supplied window decal scan.'
       },
       {
         id: 'bulletin', label: 'Bulletin monochrome',
         changed: 'in the bulletin’s monochrome palette',
-        swap: [['#CF261F', '#525850'], ['#F5DDA7', '#FFFFFF']],
+        swap: [['#CF1A19', '#525850'], ['#F2DAAB', '#FFFFFF']],
         note: 'The grey-green and white palette matches the 1960 bulletin scan.'
       }
     ]
@@ -655,17 +655,18 @@ export const BE_CAREFUL = {
             ['Issued by', 'BC Forest Service, from the signature'],
             ['Date', '1960: the same design is pictured in Protection Bulletin No. 3 (1960), p. 5'],
             ['Made for', 'vehicle windows and hard hats, as the bulletin describes it'],
-            ['Rebuilt from', 'the 1960 bulletin illustration and a supplied colour photograph'],
+            ['Rebuilt from', 'the 1960 bulletin illustration, with colours from window decal scan 479'],
             ['Drawing', 'Editable vector artwork with outlined lettering']
           ] },
           { palette: [
-            { name: 'Forest green', value: '#17412D' },
-            { name: 'Vermilion', value: '#CF261F' },
-            { name: 'Cream lettering', value: '#F5DDA7' },
-            { name: 'Warm paper edge', value: '#DCB97C' }
+            { name: 'Forest green', value: '#173F2A' },
+            { name: 'Vermilion', value: '#CF1A19' },
+            { name: 'Cream lettering', value: '#F2DAAB' },
+            { name: 'Warm paper edge', value: '#EAC488' }
           ] },
-          { note: 'The colours are visual approximations from the photograph. The original ink specifications and printed size are unknown.' },
-          { sources: [PROTECTION_BULLETIN] }
+          { figure: 'colour-review', alt: 'Aligned colour scan, vector and 50 percent overlay with enlarged views of the lettering and four colour samples', caption: 'Colour overlay analysis. The silhouette overlaps by 98.25%. The scan’s slogan is narrower and its B. C. signature includes periods.' },
+          { note: 'The palette reflects this scan’s aged print and capture conditions. The original ink specifications and printed size are unknown.' },
+          { sources: [PROTECTION_BULLETIN, { label: 'Window decal 479, supplied colour scan' }, { label: 'Colour overlay measurements', href: 'https://github.com/ahzs645/PofBC/blob/main/artwork/posters/be-careful/colour-overlap-review.md' }] }
         ]
       }
     },
