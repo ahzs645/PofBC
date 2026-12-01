@@ -101,18 +101,20 @@ export const TIMELINES = {
       {
         id: 'bc-mark-flag',
         status: 'generator',
-        years: 'about 1983–2005',
+        years: 'documented by 1982–2005',
         label: 'The flag logo',
         note: 'Before the sun mark, the Province’s logo was a stylised provincial flag beside “BC”; the ' +
           'generator’s Flag identity draws it.',
         generator: { era: 'flag' },
         applicability: {
           kind: 'estimated_era',
-          years: 'about 1983–2005',
-          note: 'The start is a flag historian’s “around 1983”; licence-plate sources give 1963 instead, so ' +
-            'it is not settled. The end is the sun mark’s launch.'
+          years: 'documented by 1982–2005',
+          note: 'The September 1982 provincial guideline already permitted the flag wordmark on appropriate new ' +
+            'materials. This does not establish first use or universal adoption. The 2005 boundary is the sun mark’s launch.'
         },
         sources: [
+          source('B.C. Identity Program, 27 September 1982', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/b75b0006-a27b-4976-a4c3-f2a0492c019a/content#page=2',
+            'PDF p. 2: policy memo and gradual rollout; PDF p. 7: horizontal and stacked artwork.'),
           source('Flags of the World, British Columbia (Dean McGee, 8 Oct 2007)', 'https://www.crwflags.com/fotw/flags/ca-bc.html',
             '“Around 1983, the British Columbia Government began using a stylized flag as its main logo”')
         ]
