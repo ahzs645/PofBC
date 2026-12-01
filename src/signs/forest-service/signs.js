@@ -5,6 +5,7 @@
 
 import { FIRE_DAY } from './fireDay.js'
 import { SIGNS } from '../catalogue.js'
+import { FOREST_SERVICE_CENTENARY_PLACE } from '../../events/eventPlaces.js'
 
 const LOOKOUT_RELEASE = {
   label: 'B.C. news release, “Wildfire history preserved through lookout restorations”, 26 September 2012',
@@ -84,6 +85,7 @@ export const LOOKOUT = {
           ] },
           { h: 'What a lookout was' },
           'Forest fire lookouts stood on high points across the province and played an instrumental role in finding wildfires early. They were later replaced by new technology, better public reporting and detection from the air, and many have become places to visit: for the Forest Service’s centennial in 2012 the Province restored lookouts near Terrace, Houston, Enderby, Kaslo and Boston Bar.',
+          { links: [{ label: 'BC Forest Service Centenary', note: 'Events · the anniversary emblem and the 2012 lookout restorations', to: FOREST_SERVICE_CENTENARY_PLACE }] },
           { sources: [LOOKOUT_RELEASE] }
         ]
       }

@@ -1,5 +1,6 @@
 // Dates describe the evidence or an explicitly reported change, not the adoption of
 // a particular reconstructed artwork. See docs/forest-service-identity-story.md.
+import { FOREST_SERVICE_CENTENARY_PLACE } from '../events/eventPlaces.js'
 
 const earlyMasthead = new URL('./forest-history/root-and-branch-1922-masthead.webp', import.meta.url).href
 const rangerSign = new URL('./forest-history/forest-service-1959-ranger-sign.webp', import.meta.url).href
@@ -273,6 +274,7 @@ export const FOREST_STORY_CHAPTERS = [
     },
     sourceIds: ['foundation-2012', 'centenary-materials', 'oval-history-2011'],
     relatedLinks: [
+      { label: 'Explore the BC Forest Service Centenary event', to: FOREST_SERVICE_CENTENARY_PLACE },
       { label: 'Explore all forestry emblems', to: { view: 'internal', internal: 'forests' } }
     ]
   },

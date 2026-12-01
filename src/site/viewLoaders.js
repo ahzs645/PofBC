@@ -9,6 +9,7 @@ export const VIEW_LOADERS = {
   gallery: () => import('../gallery/GalleryView.jsx'),
   airports: () => import('../airports/AirportsView.jsx'),
   initiatives: () => import('../initiatives/InitiativesView.jsx'),
+  events: () => import('../events/EventsView.jsx'),
   'school-districts': () => import('../schools/SchoolDistrictsView.jsx'),
   parties: () => import('../parties/PartiesView.jsx'),
   // The government diagram carries a century and a half of ministries with it.
