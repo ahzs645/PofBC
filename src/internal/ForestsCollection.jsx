@@ -4,14 +4,15 @@
 //
 // The department's page has the trail, the head, what the designs are, the designs as tiles and an
 // account of them; a design's page has the trail, the design in the gallery's editor layout — the
-// preview, its versions and the download — then where it is seen, and its account. Forests has no
-// timeline: the designs' order is not a verified sequence of adoption, so it has no eras to show.
+// preview, its versions and the download — then where it is seen, and its account. The collection's
+// history follows documented events and sightings, independently of the order of its artwork.
 // Each version is a page of its own (internalPlaces.js), so Back returns to the one before.
 
 import { useEffect, useRef, useState } from 'react'
 import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
 import { ForestLogo, standaloneSvg } from './ForestArtwork.jsx'
-import { FORESTS_PLACE, forestPlace, forestVersions } from './internalPlaces.js'
+import { FORESTS_PLACE, forestPlace, forestVersions, forestStoryPlace } from './internalPlaces.js'
+import ForestStory, { ForestStoryModes } from './ForestStory.jsx'
 import { DEPARTMENTAL_ROOT } from '../gallery/movedGalleryPlaces.js'
 import { PreviewBackground } from '../gallery/PreviewBackground.jsx'
 import { HydroDownload, saveText } from '../hydro/HydroDownload.jsx'
@@ -35,9 +36,16 @@ const ForestsPage = ({ headingRef }) => (
     <div className="gallery__collection-head">
       <div>
         <h2 className="gallery__collection-heading" ref={headingRef} tabIndex={-1}>Forests</h2>
-        <p className="gallery__note">The Forest Service and the forests ministries · order of adoption unverified</p>
+        <p className="gallery__note">The Forest Service and the forests ministries · artwork and its history</p>
       </div>
     </div>
+    <ForestStoryModes mode="artwork" />
+    <p className="gallery__intro">
+      The oval was already in use decades before the tree-and-map symbol introduced in 1969. It survived its
+      official withdrawal and was approved again for internal and employee use by October 1981.{' '}
+      <SiteLink to={forestStoryPlace()}>Read the story <span aria-hidden="true">→</span></SiteLink>
+      {' · '}<SiteLink to={forestStoryPlace(null, 'timeline')}>Explore the dated evidence</SiteLink>
+    </p>
     <p className="gallery__intro">
       All are reconstructions. Three of the ovals are reconstructed in Forest Oval from supplied references; the Lands
       Department seal, the evergreen emblem and the yellow-sky, one-ink and green-and-gold Forest Service ovals are
@@ -57,7 +65,7 @@ const ForestsPage = ({ headingRef }) => (
       <dl className="gallery__facts">
         <div><dt>Provenance</dt><dd>Reconstructions, not original artwork. The three Forest Oval designs are drawn by its engine from supplied references; the others are separate vector reconstructions from supplied images.</dd></div>
         <div><dt>Fidelity</dt><dd>Each is a reconstruction: its colours are flat approximations of the references, not verified ink specifications, and small details are interpreted.</dd></div>
-        <div><dt>Dates</dt><dd>The designs are grouped by family. Apart from the seal and the emblem coming before the ovals, their order does not imply a verified sequence of adoption; each design’s dating is on its page.</dd></div>
+        <div><dt>Dates</dt><dd>The designs are grouped by family. Their order is not a sequence of adoption: the oval predates the 1969 tree-and-map emblem. The story and timeline distinguish documented changes, dated sightings and unresolved dates for individual variants.</dd></div>
         <div><dt>Versions</dt><dd>The colourways and studies offered on each design’s page are display variations. They do not establish historical adoption or official approval.</dd></div>
       </dl>
     </section>
@@ -223,6 +231,7 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
         </div>
       </div>
       <SeenOn logo={logo} />
+      <p className="gallery__intro"><SiteLink to={forestStoryPlace()}>Follow the Forest Service identity story <span aria-hidden="true">→</span></SiteLink></p>
       <AboutForestMark logo={logo} />
     </section>
   )
@@ -233,17 +242,31 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
  * @param {string|null} props.logoId The design open, if any.
  * @param {string|null} props.variantId Its version, if not its default.
  */
-export default function ForestsCollection({ logoId, variantId }) {
+export default function ForestsCollection({ logoId, variantId, mode = 'artwork', chapterId = null }) {
   const heading = useRef(null)
   const versions = useRef(null)
   const logo = FOREST_LOGOS.find(({ id }) => id === logoId)
   // A page opens at its name, so a screen reader starts there; a version chosen on a design's page
   // opens with its own button focused, where the choice was made.
   useEffect(() => {
+    if (!logo && ['story', 'timeline'].includes(mode)) return // The history view focuses its own heading.
     const chosen = variantId && versions.current?.querySelector('[aria-pressed="true"]')
     if (chosen) chosen.focus()
     else heading.current?.focus({ preventScroll: true })
-  }, [logoId, variantId])
+  }, [logoId, variantId, mode, chapterId])
+  if (!logo && ['story', 'timeline'].includes(mode)) return (
+    <section className="internal-logos gallery" aria-label="Forest Service identity history">
+      <Breadcrumbs label="Departmental Logos" steps={[DEPARTMENTAL_ROOT, { label: 'Forests', to: FORESTS_PLACE }, { label: mode === 'timeline' ? 'Timeline' : 'Story' }]} />
+      <div className="gallery__collection-head">
+        <div>
+          <h2 className="gallery__collection-heading" ref={heading} tabIndex={-1}>Forests</h2>
+          <p className="gallery__note">The Forest Service and the forests ministries · artwork and its history</p>
+        </div>
+      </div>
+      <ForestStoryModes mode={mode} chapterId={chapterId} />
+      <ForestStory mode={mode} chapterId={chapterId} />
+    </section>
+  )
   return logo
     ? <ForestMark logo={logo} variantId={variantId} currentRef={heading} versionsRef={versions} />
     : <ForestsPage headingRef={heading} />

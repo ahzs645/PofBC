@@ -1,0 +1,198 @@
+{
+  "status": "documented vector reconstruction",
+  "source_archive": "Summerland Museum and Archives",
+  "archive_url": "https://www.summerlandmuseum.org/past-summerland-review-issues",
+  "publication": "The Summerland Review",
+  "monthly_pdf_url": "https://static1.squarespace.com/static/5995f4e96b8f5b9ef7c7355f/t/61f9d1c3b53a1a2a3dd0402b/1643762131748/1946%2BAUG.pdf",
+  "monthly_pdf_sha256": "453ade664d9fdfbaa083c37e5e1dc79f91cb09a585d8f01a54f8a44952294c2d",
+  "notices": [
+    {
+      "id": "paul-bunyan",
+      "publication_date": "1946-08-08",
+      "printed_page": 6,
+      "pdf_page": 12,
+      "source_crop_size": [
+        2367,
+        4059
+      ],
+      "working_size": [
+        1000,
+        1810
+      ]
+    },
+    {
+      "id": "hold-that-match",
+      "publication_date": "1946-08-22",
+      "printed_page": 7,
+      "pdf_page": 27,
+      "source_crop_size": [
+        2262,
+        4096
+      ],
+      "working_size": [
+        1000,
+        1830
+      ]
+    }
+  ],
+  "date_basis": "Visually verified page headers and exact advertising/adjacent-content match. Publication sightings; no adoption, creation or first-release date asserted.",
+  "source_processing": "Composed segmented bitonal PDF pages at native 300 dpi, cropped without retouching; retained originals and separate projectively rectified comparison copies.",
+  "geometry": "Manually constructed headline glyphs; font outlines and source-measured words/letters; regularized frames and ornaments; related held arms. No automated contour tracing or embedded raster in either vector variant.",
+  "crest": {
+    "source": "components/related-historical-arms.svg",
+    "upstream_repository": "https://github.com/ahzs645/PofBC",
+    "upstream_commit": "bbc92b8e64bb67c206508a672323a0a666b869ea",
+    "upstream_path": "artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg",
+    "description": "PofBC manual interpretation of the 1960 museum report engraving, printed in 1961; not an authenticated match to these 1946 advertisements.",
+    "render_adjustment": "Black graphic stroke widths multiplied by 1.4 with minimum 0.45 component units; fills, white strokes and motto-letter groups preserved.",
+    "caption_status": "Editorial reading THE GOVERNMENT OF / THE PROVINCE OF BRITISH COLUMBIA from the native scan; individual damaged letters regularized."
+  },
+  "uncertainties": [
+    "exact original foundry/typeface identities",
+    "exact 1946 engraved arms block",
+    "first publication/creation date of either design",
+    "original physical print dimensions"
+  ],
+  "files": [
+    {
+      "path": "references/hold-that-match-crest-and-caption.png",
+      "bytes": 21314,
+      "sha256": "f0eb6e83ea408590cb0ed770f1a324a3db6435990531685fa4a8358fdd4be604"
+    },
+    {
+      "path": "references/hold-that-match-crest-embedded-original.png",
+      "bytes": 5347,
+      "sha256": "bef96e92e1bc4a0a09198e3189848806f0f0a81fb41b67d865468ee3148e2c3a"
+    },
+    {
+      "path": "references/hold-that-match-summerland-1946-page-header.png",
+      "bytes": 28588,
+      "sha256": "cc825d889d064ca2f4b3861208e9bde9f7e13f9c812f5b742fa29b953c837e64"
+    },
+    {
+      "path": "references/hold-that-match-summerland-1946-source.png",
+      "bytes": 322338,
+      "sha256": "e17ccb0ce32e3461508f7469394492634494adda826605dee3cdd44990a70f5b"
+    },
+    {
+      "path": "references/hold-that-match-supplied.webp",
+      "bytes": 94470,
+      "sha256": "148799eb2bfe6a465ad412e24ac058ec4a6b80128d9f23f03f4bd555c673bf8e"
+    },
+    {
+      "path": "references/newspaper-source-crops.json",
+      "bytes": 1436,
+      "sha256": "384c699c0328bd0260afe1cddf8f44fba8a7b84b69c4d871603c71424b1b8a3b"
+    },
+    {
+      "path": "references/paul-bunyan-crest-and-caption.png",
+      "bytes": 25673,
+      "sha256": "98391556c74abdd278b5166e4904bf4732cc3ffcaa95e681aed907b2c33ac2be"
+    },
+    {
+      "path": "references/paul-bunyan-crest-embedded-original.png",
+      "bytes": 6327,
+      "sha256": "6ce8d3cd033309b79eaf9b1acf54f1b9e16cf1f8bd285ffaf811fcdf40623070"
+    },
+    {
+      "path": "references/paul-bunyan-summerland-1946-page-header.png",
+      "bytes": 32235,
+      "sha256": "7a2bf91adf5190e0efb6ac80f14804c3e9ba4186590acbb92b21c7ca0a322773"
+    },
+    {
+      "path": "references/paul-bunyan-summerland-1946-source.png",
+      "bytes": 465079,
+      "sha256": "50395473b243e717a810b6cde54db79a0e03bd14e794073b7564690371e908b7"
+    },
+    {
+      "path": "references/paul-bunyan-supplied.webp",
+      "bytes": 114604,
+      "sha256": "76e50ae09a40cb3a81f0f3ba45860ed0e2c18bc3907b4f73427722c4b1d60a72"
+    },
+    {
+      "path": "fonts/C059-Bold.otf",
+      "bytes": 100692,
+      "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26"
+    },
+    {
+      "path": "fonts/NOTICE-display.txt",
+      "bytes": 602,
+      "sha256": "2a7392ee943b236480edeb3dc0374a1f26434e911cbdd29985768cfe7424568e"
+    },
+    {
+      "path": "fonts/NimbusRoman-BoldItalic.otf",
+      "bytes": 104772,
+      "sha256": "c84bcb17ab4ee54f16dadad6a3b0b2df37a24f9fc812897c4a59eeca785a5dec"
+    },
+    {
+      "path": "fonts/OFL-Besley.txt",
+      "bytes": 4392,
+      "sha256": "c3a987f51beb2ca0db3b317963bbe6dbafab92e6b25126e604c4e5713597bd15"
+    },
+    {
+      "path": "fonts/OFL-Libre-Franklin.txt",
+      "bytes": 4401,
+      "sha256": "365244a702782e2c11b874bd27197d7b647527c0e96643fefaf115f03da4583d"
+    },
+    {
+      "path": "fonts/OFL-Old-Standard.txt",
+      "bytes": 4372,
+      "sha256": "7c57c33330386d9526a77e43089a2831b95c353f52ab65af427d38c372a998ea"
+    },
+    {
+      "path": "fonts/PofBC-Forest-Display-Serif-Black.ttf",
+      "bytes": 12796,
+      "sha256": "c0f25477d639698bb7f69ce1ecc865c1cac76630c94bdea3c78c1c06c9c10e52"
+    },
+    {
+      "path": "fonts/PofBC-Forest-Display-Serif-Black.woff",
+      "bytes": 7696,
+      "sha256": "9df16a8c037daa3b1d6f6aa78d51e4d82d2dc61c8990845f4dddb108a19e985b"
+    },
+    {
+      "path": "fonts/PofBC-Forest-Newspaper-Caption.ttf",
+      "bytes": 39512,
+      "sha256": "55b6017ed0088c2e86dcd5b4aef10114da05008d1ae1b264688be69fd51328f7"
+    },
+    {
+      "path": "fonts/PofBC-Forest-Newspaper-Display.ttf",
+      "bytes": 3892,
+      "sha256": "b75c0a7a2c6be9858f8013be69e6029be3a60143dd65f48e6ac5665b44070f74"
+    },
+    {
+      "path": "fonts/PofBC-Forest-Newspaper-Display.woff",
+      "bytes": 2508,
+      "sha256": "be99ce1d0bb800d042f14d35b7f0a5df1a6f92f5601baa68b847afed58e3c409"
+    },
+    {
+      "path": "fonts/PofBC-Forest-Newspaper-Text.ttf",
+      "bytes": 107376,
+      "sha256": "6977124d5163a01250821bc5bf47fe3ef649600271a2053dd35f0f8857ef1533"
+    },
+    {
+      "path": "fonts/README.md",
+      "bytes": 2777,
+      "sha256": "301de3eb16b02138aaf9d268b7cdc5ca7a8dcb4a424e066f59c02b03b02390e3"
+    },
+    {
+      "path": "fonts/URW-base35-copyright.txt",
+      "bytes": 52517,
+      "sha256": "1315a62758a603a3e6e87a79b8389563789c59c1740b9db8bc2b20e2e2145458"
+    },
+    {
+      "path": "components/hold-that-match-headline.svg",
+      "bytes": 3911,
+      "sha256": "4847062335d30704f2b2d5dfdebc44c2cfe82d4cf760180a6393d1bb74c48f9d"
+    },
+    {
+      "path": "components/paul-bunyan-headline.svg",
+      "bytes": 2476,
+      "sha256": "2311e68c603acbc5c9c002ea864edd97d3c09874791f38793165945541e1278c"
+    },
+    {
+      "path": "components/related-historical-arms.svg",
+      "bytes": 67963,
+      "sha256": "f2fd605dd82c5e8c6968fb6110cd80c34fa642eb3e921860e1a69d90dab7cf41"
+    }
+  ]
+}

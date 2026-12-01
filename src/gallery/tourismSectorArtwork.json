@@ -1248,7 +1248,40 @@
       "specimenDate": "2022-03",
       "extraction": {
         "method": "Extracted the embedded PDF image at its native dimensions."
-      }
+      },
+      "preferredVector": "destination-castlegar-heart-kootenays-2026-vector"
+    },
+    {
+      "id": "destination-castlegar-heart-kootenays-2026-vector",
+      "label": "Heart of the Kootenays signature",
+      "file": "identity-collected/tourism-sectors/destination-castlegar-heart-kootenays-2026-vector.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "a0e745004efd6e1ca047b34a50e9dfc1897a5a6fbf8c86e57d6aa8f72a8a2682",
+      "observedDate": "2026-12-01",
+      "publisher": "Destination Castlegar",
+      "sourcePage": "https://825494c3-71cc-4e36-b14e-ffd6cda8e37c.filesusr.com/ugd/cefa01_6419b4125c7f4900b31954a7818844d0.pdf?index=true#page=13",
+      "sourceUrl": "https://825494c3-71cc-4e36-b14e-ffd6cda8e37c.filesusr.com/ugd/cefa01_6419b4125c7f4900b31954a7818844d0.pdf?index=true",
+      "sourceLocator": "2026 Castlegar visitor guide, PDF p. 13, footer",
+      "notes": "The visitor guide reproduces the script, distressed block lettering and line of type from the 2022 letter.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2026",
+      "designLabel": "Heart of the Kootenays signature",
+      "versionLabel": "Published PDF · native SVG",
+      "extraction": {
+        "method": "Isolated 42 native paths from PDF page 13 with MuPDF. Retained source fills and geometry.",
+        "page": 13,
+        "region": [
+          302,
+          586,
+          420,
+          629
+        ],
+        "nativePathCount": 42
+      },
+      "sourceGround": "light",
+      "variantOf": "destination-castlegar-heart-kootenays-2022",
+      "fidelityNote": "Compared with the 2022 PNG, including the script, three-line placement and distressed letterforms."
     }
   ],
   "lets-ride-bc": [

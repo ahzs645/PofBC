@@ -5,10 +5,11 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
 import {
-  DEPARTMENT_INDEX, departmentPlace, FORESTS, FORESTS_PLACE, forestPlace, forestVersions, INTERNAL_INDEX,
+  DEPARTMENT_INDEX, departmentPlace, FORESTS, FORESTS_PLACE, forestPlace, forestVersions, forestStoryPlace, INTERNAL_INDEX,
   internalPlaceUrl, resolveInternalPlace
 } from './internalPlaces.js'
 import { DEPARTMENTAL_COLLECTIONS, DEPARTMENTAL_MARKS, departmentalPlace, TRAVEL_COLLECTION, TRAVEL_LOGO, TRAVEL_PLACE } from '../gallery/movedGalleryPlaces.js'
+import { FOREST_STORY_CHAPTERS } from './forestStoryData.js'
 
 const BASE = 'https://example.test/PofBC/'
 // The query string SiteLink writes for a place (navigation.jsx's searchFor, which is JSX-bound).
@@ -18,6 +19,8 @@ const rewritten = (query) => internalPlaceUrl(`${BASE}${query}`)?.search ?? null
 /** Every page in the section: the index, each department, each mark and each Forests version. */
 const everyPage = () => [
   { page: 'index', place: INTERNAL_INDEX },
+  { page: 'Forests timeline', place: forestStoryPlace(null, 'timeline') },
+  ...FOREST_STORY_CHAPTERS.map(({ id }) => ({ page: `Forests story ${id}`, place: forestStoryPlace(id) })),
   ...DEPARTMENT_INDEX.map(({ id }) => ({ page: `department ${id}`, place: departmentPlace(id) })),
   ...FOREST_LOGOS.flatMap((logo) => [
     { page: `Forests design ${logo.id}`, place: forestPlace(logo.id) },
@@ -106,4 +109,37 @@ test('a rewrite keeps the rest of the address, and leaves other views alone', ()
   assert.equal(url.searchParams.get('internal'), 'forests')
   assert.equal(url.hash, '#top')
   assert.equal(internalPlaceUrl(`${BASE}?view=gallery&internal=forests`), null)
+})
+
+test('story chapters and timeline survive reload and normalize incomplete addresses', () => {
+  const first = FOREST_STORY_CHAPTERS[0].id
+  const last = FOREST_STORY_CHAPTERS.at(-1).id
+  for (const { id } of FOREST_STORY_CHAPTERS) {
+    const place = forestStoryPlace(id)
+    const resolved = resolveInternalPlace(place)
+    assert.equal(resolved.mode, 'story')
+    assert.equal(resolved.chapter, id)
+    assert.equal(resolved.mark, null)
+    assert.equal(internalPlaceUrl(`${BASE}${search(place)}`), null)
+  }
+  assert.deepEqual(forestStoryPlace(first), forestStoryPlace())
+  assert.deepEqual(forestStoryPlace('missing'), forestStoryPlace())
+  const invalid = resolveInternalPlace({ ...FORESTS_PLACE, mode: 'story', chapter: 'missing' })
+  assert.equal(invalid.chapter, first)
+  assert.equal(rewritten('?view=internal&internal=forests&mode=story&chapter=missing'), search(forestStoryPlace()))
+  assert.equal(rewritten(`?view=internal&internal=forests&mode=timeline&chapter=${last}`), search(forestStoryPlace(null, 'timeline')))
+  assert.equal(resolveInternalPlace(forestStoryPlace(null, 'timeline')).chapter, null)
+})
+
+test('artwork and other departments cannot retain a stale Forests story selection', () => {
+  const chapter = FOREST_STORY_CHAPTERS.at(-1).id
+  const mark = forestPlace('forest-service-emblem')
+  const markResolved = resolveInternalPlace({ ...mark, mode: 'story', chapter })
+  assert.deepEqual(markResolved.place, mark)
+  assert.equal(rewritten(`?view=internal&internal=forests&internal-logo=forest-service-emblem&mode=story&chapter=${chapter}`), search(mark))
+  assert.equal(rewritten('?view=internal&internal=forests&mode=unknown&chapter=missing'), search(FORESTS_PLACE))
+  assert.equal(rewritten('?view=internal&internal=travel-industry&mode=story&chapter=missing'), search(departmentPlace(TRAVEL_COLLECTION)))
+  const themed = internalPlaceUrl(`${BASE}?theme=dark&view=internal&internal=forests&mode=story&chapter=missing#evidence`)
+  assert.equal(themed.searchParams.get('theme'), 'dark')
+  assert.equal(themed.hash, '#evidence')
 })

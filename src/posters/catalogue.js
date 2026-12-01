@@ -26,8 +26,8 @@ export const SERIES = [
   {
     id: 'forest-service',
     title: 'British Columbia Forest Service',
-    kind: 'Campaign posters, signs and advertising',
-    posters: ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
+    kind: 'Public notices, campaign posters, signs and advertising',
+    posters: ['fire-notice', 'paul-bunyan', 'hold-that-match', 'reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
   },
   {
     id: 'fire-prevention',
@@ -162,6 +162,33 @@ export const POSTERS = {
     made: 'mixed',
     view: { x: 0, y: 0, w: 2400, h: 3600 },
     page: { w: 24, h: 36 }
+  },
+  'fire-notice': {
+    id: 'fire-notice', series: 'forest-service', issuer: 'BC Forest Service',
+    subject: 'Fire prevention', format: 'Public notice', made: 'vector',
+    title: 'FIRE NOTICE!', when: 'Undated',
+    blurb: 'A call to fight forest fires, with hourly wages and deductions for meals.',
+    view: { x: 0, y: 0, w: 1000, h: 1400 },
+    // The source says approximately 12 × 17 in. Export follows that width and the rectified aspect.
+    page: { w: 12, h: 16.8 }, prefetch: false
+  },
+  'paul-bunyan': {
+    id: 'paul-bunyan', series: 'forest-service', issuer: 'BC Forest Service',
+    subject: 'Fire prevention', format: 'Public notice', made: 'vector',
+    title: 'Paul Bunyan Should Have Written This', when: '8 August 1946, The Summerland Review',
+    blurb: 'A legendary lumberman introduces an appeal to protect timber, jobs and housing supplies.',
+    view: { x: 0, y: 0, w: 1000, h: 1810 },
+    // Working export dimensions follow the rectified clipping; the original print size is unknown.
+    page: { w: 10, h: 18.1 }, prefetch: false
+  },
+  'hold-that-match': {
+    id: 'hold-that-match', series: 'forest-service', issuer: 'BC Forest Service',
+    subject: 'Fire prevention', format: 'Public notice', made: 'vector',
+    title: 'Hold That Match!', when: '22 August 1946, The Summerland Review',
+    blurb: 'One carelessly discarded match puts timber, livelihoods and human lives at risk.',
+    view: { x: 0, y: 0, w: 1000, h: 1830 },
+    // Working export dimensions follow the rectified clipping; the original print size is unknown.
+    page: { w: 10, h: 18.3 }, prefetch: false
   },
   'reward-living-forest': {
     id: 'reward-living-forest',
@@ -328,8 +355,8 @@ export const POSTERS = {
     title: 'Be Careful: Prevent Forest Fires',
     when: '1960, from the Protection Bulletin',
     made: 'vector',
-    view: { x: 0, y: 0, w: 1234, h: 909 },
-    page: { w: 12.854, h: 9.469 }
+    view: { x: -45, y: -40, w: 1330, h: 980 },
+    page: { w: 1330 / 96, h: 980 / 96 }
   },
   'wildlife-trees': {
     id: 'wildlife-trees',

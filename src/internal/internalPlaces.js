@@ -13,11 +13,23 @@
 // address of the page it means (resolveInternalPlace), so a link written before stays good.
 
 import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
+import { FOREST_STORY_CHAPTERS } from './forestStoryData.js'
 import { departmentalPlace, departmentOfAddress, departmentOfMark, DEPARTMENTAL_MARKS, TRAVEL_COLLECTION } from '../gallery/movedGalleryPlaces.js'
 
 export const FORESTS = 'forests'
 export const INTERNAL_INDEX = { view: 'internal' }
 export const FORESTS_PLACE = { view: 'internal', internal: FORESTS }
+
+/** Evidence-led history belongs to the collection, independently of any artwork version. */
+export const forestStoryPlace = (chapterId = null, mode = 'story') => {
+  const chapter = FOREST_STORY_CHAPTERS.find(({ id }) => id === chapterId)
+  const timeline = mode === 'timeline'
+  return {
+    ...FORESTS_PLACE,
+    mode: timeline ? 'timeline' : 'story',
+    ...(!timeline && chapter && chapter !== FOREST_STORY_CHAPTERS[0] ? { chapter: chapter.id } : {})
+  }
+}
 
 /** All of a design's versions, in the order its page offers them; the first is its default. */
 export const forestVersions = (logo) => {
@@ -74,6 +86,13 @@ export const resolveInternalPlace = (params) => {
     : departmentOfMark.get(markAsked) ?? null
   if (department === FORESTS) {
     const mark = forest(markAsked) ? markAsked : null
+    if (!mark && ['story', 'timeline'].includes(params.mode)) {
+      const place = forestStoryPlace(params.chapter, params.mode)
+      return {
+        department, mark: null, variant: null, place, mode: place.mode,
+        chapter: place.mode === 'story' ? place.chapter ?? FOREST_STORY_CHAPTERS[0].id : null
+      }
+    }
     const place = forestPlace(mark, params['internal-variant'])
     return { department, mark, variant: place['internal-variant'] ?? null, place }
   }
@@ -84,7 +103,7 @@ export const resolveInternalPlace = (params) => {
   return { department: null, mark: null, variant: null, place: INTERNAL_INDEX }
 }
 
-const PLACE_KEYS = ['internal', 'internal-logo', 'internal-variant']
+const PLACE_KEYS = ['internal', 'internal-logo', 'internal-variant', 'mode', 'chapter']
 
 /**
  * The address of the page an address of this section means, when it names that page another way;

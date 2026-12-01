@@ -7,6 +7,42 @@
 // here says more than they do.
 
 export const STORIES = {
+  'paul-bunyan': {
+    overview: ['This Forest Service appeal appeared in The Summerland Review on 8 August 1946. It imagines what Paul Bunyan might say to readers about protecting forests, then turns that voice into a practical request.'],
+    headline: ['PAUL BUNYAN fills the first large line in dark, narrow capitals. There is no lumberman illustration: the name alone introduces the character.'],
+    subhead: ['Should Have Written This completes the headline in a different kind of lettering. The heavy serif line prepares the reader for words that the advertisement imagines Bunyan would have used.'],
+    opening: ['The paragraph begins with a large H and calls Paul Bunyan the legendary figure of wood-lore. It says that his language would have been unrestrained in asking British Columbians to guard against fires.'],
+    timber: ['The next paragraph gives the reasons: future timber yields, employment, markets for provincial products and lumber for housing. It describes its own moment as critical shortage days.'],
+    action: ['PREVENT FOREST FIRES interrupts the small copy in large capitals. It is the main instruction, placed between the argument and the practical precautions.'],
+    precautions: ['The last paragraph asks for more than an alarm when fire is discovered. It names camp fires, matches and cigarettes as moments when each person must take care.'],
+    issuer: ['The British Columbia Forest Service signs the advertisement above the Department of Lands and Forests. Three small five-point stars separate the appeal from this credit.'],
+    address: ['Parliament Buildings, Victoria, B.C. is the last line. The date comes from the newspaper page, rather than from an imprint in the advertisement.'],
+    crest: ['A small provincial government device stands over the headline. The clean vector uses related historical arms from an existing PofBC reconstruction; the exact engraving remains unverified.'],
+    frame: ['A border of repeated short strokes encloses the advertisement. The vector makes the frame regular while the comparison image retains the newspaper printing and the scan.']
+  },
+  'hold-that-match': {
+    overview: ['This Forest Service notice appeared in The Summerland Review on 22 August 1946. A lighted match introduces an appeal that connects personal care with the safety of forests, livelihoods and people.'],
+    headline: ['Hold That Match! gives the instruction before the explanation. Its heavy mixed-case letters and exclamation mark make the command the darkest element on the page.'],
+    warning: ['A large D begins DON’T. The opening paragraph says that one improperly extinguished match can destroy thousands of dollars worth of timber.'],
+    timber: ['Timber is described as everyone’s business, directly or indirectly. The argument moves from material damage to the human lives that fires threaten and take.'],
+    rangers: ['Forest Rangers patrol the land, but the paragraph says that personal carelessness can undo their efforts. It ends where the headline began: be careful with that match.'],
+    action: ['PREVENT FOREST FIRES appears again as a small line of widely spaced italic capitals. The space around the words gives the short appeal a pause of its own.'],
+    issuer: ['A black dot separates the appeal from the British Columbia Forest Service credit. The Department of Lands and Forests follows beneath it in larger, narrow serif lettering.'],
+    address: ['Parliament Buildings, Victoria, B.C. closes the advertisement. Its address locates the government credit without naming a printer or individual signatory.'],
+    crest: ['The provincial government’s small heraldic device sits above the headline. This rendering uses related historical arms already reconstructed in PofBC, with the exact source engraving still unverified.'],
+    frame: ['A thin rule sets the notice apart from the neighboring newspaper columns. The complete archive scan supplies the bottom edge missing from the supplied screenshot; the reconstruction straightens the frame and keeps the page clean.']
+  },
+  'fire-notice': {
+    overview: ['This undated Forest Service notice brings the call to fight fire and the terms of that work onto one sheet: an instruction, three hourly rates, and the cost of meals.'],
+    headline: ['FIRE NOTICE! fills the width in heavy, narrow capitals. Its long strokes and close-set letters make the heading much darker than the paragraphs beneath it.'],
+    duty: ['The opening paragraph says that everybody must help fight fire when called upon. It cites the Forest Act and prints a penalty for refusing or failing to assist; the smallest figures remain uncertain readings from the photograph.'],
+    authority: ['The next paragraph names the Lieutenant-Governor in Council as the authority for standard hourly rates throughout British Columbia. No date is readable beside that statement.'],
+    rates: ['The three pay lines grow much larger: 25 cents for fire-fighters, 30 for straw-bosses and 40 for foremen. Their broad lowercase lettering contrasts with the narrow capitals of the heading.'],
+    board: ['The last paragraph explains the deductions. Board costs a dollar a day, with different treatment for the first and last days and no allowance for other missed meals.'],
+    crest: ['Above all of the words sits a small heraldic device. This version uses related historical British Columbia arms already reconstructed in PofBC; the exact engraving cannot be authenticated from the photograph.'],
+    imprint: ['A tiny code sits at the lower right. The source catalogue transcribes it as F.B. 338 – 1500-531-5404; its meaning and relationship to the printing date have not been established.'],
+    frame: ['A rectangular border holds the sheet together. Two short rules divide the instruction, rates and deductions into the three stages of its message.']
+  },
   'use-your-ashtray': {
     overview: ['Hunters unfolding the 1961–62 game regulations found this reminder at the bottom of a page left open for notes. It sits immediately to the left of the cover naming the Fish and Game Branch.'],
     lettering: ['The first line asks the motorist to keep B.C. green. A long horizontal dash links that appeal to a specific action on the indented line below.'],

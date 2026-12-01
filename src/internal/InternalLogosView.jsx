@@ -62,9 +62,9 @@ const placeInAddress = () => {
 
 export const InternalLogosView = () => {
   // Read once: the App opens this view afresh for every page.
-  const [{ department, mark, variant }] = useState(placeInAddress)
+  const [{ department, mark, variant, mode, chapter }] = useState(placeInAddress)
   if (department === FORESTS) {
-    return <Suspense fallback={<p className="gallery__intro" role="status">Loading logos…</p>}><ForestsCollection logoId={mark} variantId={variant} /></Suspense>
+    return <Suspense fallback={<p className="gallery__intro" role="status">Loading forests…</p>}><ForestsCollection logoId={mark} variantId={variant} mode={mode} chapterId={chapter} /></Suspense>
   }
   if (department) {
     return <Suspense fallback={<p className="gallery__intro" role="status">Loading logos…</p>}><DepartmentCollection id={department} markId={mark} /></Suspense>

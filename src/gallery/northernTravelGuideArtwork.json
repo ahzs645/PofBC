@@ -509,6 +509,43 @@
       },
       "fidelityNote": "The source crop retains the artwork as printed, including any surrounding design needed for the specimen.",
       "sha256": "6273994f5b7463a7b771f4a84fd8bc818dedd3b4c6933b839c6a69b30c78bdd1"
+    },
+    {
+      "id": "nbcta-travel-guide-boxed-masthead-2017",
+      "label": "Northern British Columbia · boxed travel-guide masthead",
+      "file": "identity-collected/northern-bc-travel-guides/nbcta-travel-guide-boxed-masthead-2017.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Northern British Columbia Tourism Association",
+      "sha256": "23b2f72a03bb16582012bb137b82256cd511d5dcdbf70da9b4872c337a53a07a",
+      "bytes": 231494,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2017",
+      "role": "historical",
+      "sourceFile": "Northern British Columbia Travel Guide 2017",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7d338fbf-054e-4d2c-95e7-6b8103f54f16/content",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7d338fbf-054e-4d2c-95e7-6b8103f54f16/content#page=2",
+      "sourceLocator": "PDF page 2, cover, boxed masthead and regional map.",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "A boxed white Northern British Columbia wordmark beside the provincial outline with the north highlighted. The edition line below is separately typeset on the cover.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 2,
+        "pdfBounds": [
+          14,
+          4,
+          518,
+          126
+        ],
+        "nativePathCount": 4,
+        "sourceSha256": "c3e5c671a81c1d53d76c4e487aef80aee1ef10e744ef2e18bbbdd140f5a2059f",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py.",
+        "outlinedGlyphPlacements": 25
+      },
+      "markRole": "decorative"
     }
   ],
   "visitor-centre": [
@@ -1113,7 +1150,47 @@
       },
       "sourceGround": "light",
       "fidelityNote": "The source crop retains the artwork as printed, including any surrounding design needed for the specimen.",
-      "sha256": "6c0105b496f07bd9e31a4a0d65cc6c781f60ef94f11720b79848fe4811d64b25"
+      "sha256": "6c0105b496f07bd9e31a4a0d65cc6c781f60ef94f11720b79848fe4811d64b25",
+      "preferredVector": "canadian-signature-experiences-framed-2013-native-vector",
+      "designLabel": "Canadian Signature Experiences · framed bilingual endorsement",
+      "versionLabel": "Published image"
+    },
+    {
+      "id": "canadian-signature-experiences-framed-2013-native-vector",
+      "label": "Canadian Signature Experiences · framed bilingual endorsement · native vector",
+      "file": "identity-collected/northern-bc-travel-guides/canadian-signature-experiences-framed-2013-native-vector.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Northern British Columbia Tourism Association",
+      "sha256": "074561714292521ca871c9b8e00f7aac040b96dc4dbf20450bb980f9c0375e91",
+      "bytes": 27654,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2013",
+      "role": "historical",
+      "sourceFile": "Northern British Columbia Travel Guide 2013",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=80",
+      "sourceLocator": "PDF page 80, BC Ferries advertisement, endorsement at lower right.",
+      "sourceGround": "light",
+      "darkBackground": false,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "The white framed bilingual Canadian Signature Experiences mark with the red Canada signature.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 80,
+        "pdfBounds": [
+          479.232,
+          665.64,
+          546.624,
+          736.074
+        ],
+        "nativePathCount": 81,
+        "sourceSha256": "3cbb0d79f5d60e407c13fc8cb93addf7fc78d0968112d43ae7c1f24537304185",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py."
+      },
+      "variantOf": "canadian-signature-experiences-framed-2013",
+      "versionLabel": "Native vector · 2013 guide"
     }
   ],
   "bc-hydro": [
@@ -1962,7 +2039,47 @@
         "method": "Rendered the cited PDF page area to PNG at 144 dpi.",
         "width": 420,
         "height": 288
-      }
+      },
+      "preferredVector": "world-famous-alaska-highway-2015-native-vector",
+      "designLabel": "The World Famous Alaska Highway",
+      "versionLabel": "Published image"
+    },
+    {
+      "id": "world-famous-alaska-highway-2015-native-vector",
+      "label": "The World Famous Alaska Highway · native vector",
+      "file": "identity-collected/northern-bc-travel-guides/world-famous-alaska-highway-2015-native-vector.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Northern British Columbia Tourism Association",
+      "sha256": "933b3f0c17bef8c9ed7f6627309b8415243b213e9de75569b7021bf84e40d05f",
+      "bytes": 31739,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2015",
+      "role": "historical",
+      "sourceFile": "Northern British Columbia Travel Guide 2015",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=32",
+      "sourceLocator": "PDF page 32, 75th anniversary notice, upper-left corner.",
+      "sourceGround": "light",
+      "darkBackground": false,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "Black lettering inside a rounded rectangular border, printed as a sign in the anniversary notice.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 32,
+        "pdfBounds": [
+          57,
+          412,
+          267,
+          556
+        ],
+        "nativePathCount": 55,
+        "sourceSha256": "77df11e264bf262197dc03659fb9ce441ea8ac3ecd89696630ed8847adea759f",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py."
+      },
+      "variantOf": "world-famous-alaska-highway-2015",
+      "versionLabel": "Native vector · 2015 guide"
     },
     {
       "id": "alaska-highway-gateway-sign-photo-2013",
@@ -2379,7 +2496,45 @@
       "designLabel": "Regional District of Fraser–Fort George",
       "versionLabel": "Colour triangle · 2012 Golden Raven ad",
       "fidelityNote": "The source crop retains the artwork as printed, including any surrounding design needed for the specimen.",
-      "sha256": "3e80b76cfd81fea29963c7c6d50d20c8481e6773bf0c05636cb32f1b5dfbef4a"
+      "sha256": "3e80b76cfd81fea29963c7c6d50d20c8481e6773bf0c05636cb32f1b5dfbef4a",
+      "preferredVector": "rdffg-colour-sponsor-2012-native-vector"
+    },
+    {
+      "id": "rdffg-colour-sponsor-2012-native-vector",
+      "label": "Regional District of Fraser–Fort George · colour triangle and white wordmark · native vector",
+      "file": "identity-collected/northern-bc-travel-guides/rdffg-colour-sponsor-2012-native-vector.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Northern British Columbia Tourism Association",
+      "sha256": "1f6b66010aac93b813c88d5c12d0c237ffb6ab7c1b1631af9e4fea9f3b57fc3f",
+      "bytes": 10582,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2012",
+      "role": "historical",
+      "sourceFile": "Northern British Columbia Travel Guide 2012",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=19",
+      "sourceLocator": "PDF page 19, Golden Raven advertisement, sponsor row at the foot of the ad.",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "Colour triangle and white wordmark from the Golden Raven sponsor row. The native artwork restores the triangle edge clipped in the gallery PNG.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 19,
+        "pdfBounds": [
+          36,
+          719.1,
+          119,
+          738.2
+        ],
+        "nativePathCount": 40,
+        "sourceSha256": "c2570a16993c2e1623b622eb630fe0bd6d0c165c531f48a4ab90dc212ff549bf",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py."
+      },
+      "variantOf": "rdffg-colour-sponsor-2012",
+      "versionLabel": "Native vector · 2012 guide"
     },
     {
       "id": "rdffg-white-sponsor-2015",
@@ -4701,6 +4856,42 @@
       },
       "fidelityNote": "The source crop retains the artwork as printed, including any surrounding design needed for the specimen.",
       "sha256": "5e8f99b8c6b3dcb06105f9d78bb4df404129e3ab5e73e30802d865d056a2a9db"
+    },
+    {
+      "id": "kitimat-youre-invited-stamp-2017",
+      "label": "Kitimat · You’re Invited tourism stamp",
+      "file": "identity-collected/northern-bc-travel-guides/kitimat-youre-invited-stamp-2017.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Northern British Columbia Tourism Association, Kitimat advertisement",
+      "sha256": "94ca3f089b7118927942bc04795064e22581460c0eb22a9185edc52ead9b9cfb",
+      "bytes": 500516,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2017",
+      "role": "historical",
+      "sourceFile": "Northern British Columbia Travel Guide 2017",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7d338fbf-054e-4d2c-95e7-6b8103f54f16/content",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7d338fbf-054e-4d2c-95e7-6b8103f54f16/content#page=37",
+      "sourceLocator": "PDF page 37, right half of the spread, upper portion of the Kitimat advertisement.",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "A distressed circular stamp with “You’re Invited!”, Kitimat and British Columbia over the guide’s forest photograph. The photograph is a separate page object.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 37,
+        "pdfBounds": [
+          546,
+          -2,
+          942,
+          332
+        ],
+        "nativePathCount": 197,
+        "sourceSha256": "c3e5c671a81c1d53d76c4e487aef80aee1ef10e744ef2e18bbbdd140f5a2059f",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py."
+      },
+      "markRole": "campaign"
     }
   ],
   "kitimat-museum-archives": [
