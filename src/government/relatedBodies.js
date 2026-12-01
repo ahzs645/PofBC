@@ -9,6 +9,7 @@ import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { REGIONAL_DISTRICT_RELATED_BODIES } from '../gallery/regionalDistricts.js'
 import { PUBLIC_ACCOUNTS_RELATED_BODIES } from './publicAccountsBodies.js'
 import { POST_SECONDARY_RELATED_BODIES } from './postSecondaryBodies.js'
+import { withOrganizationLinks } from './organizationLinks.js'
 
 export const RELATED_BODIES_AS_OF = '2026-11-15'
 
@@ -232,7 +233,7 @@ export const RELATED_BODIES = [
     description: 'BCIT is a public post-secondary institute in British Columbia. Its institutional identity and disclosed employer records are connected here.',
     sources: [POSTSECONDARY], salaryEmployers: [employer('bcit', 'BCIT')], relationships: []
   }
-].map((body) => ({ ...body, relationships: [...(body.relationships ?? []), ...ruralConnectionsOf(body.id)], checked: body.checked ?? RELATED_BODIES_AS_OF, chronology: 'current-catalogue' }))
+].map((body) => ({ ...(body.historical ? body : withOrganizationLinks(body)), relationships: [...(body.relationships ?? []), ...ruralConnectionsOf(body.id)], checked: body.checked ?? RELATED_BODIES_AS_OF, chronology: 'current-catalogue' }))
 
 const BY_ID = new Map(RELATED_BODIES.map((body) => [body.id, body]))
 export const relatedBodyById = (id) => BY_ID.get(id) ?? null

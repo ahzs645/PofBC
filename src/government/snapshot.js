@@ -18,6 +18,7 @@ import { monarchOn } from './monarchs.js'
 import { BODY_LINKS, HISTORICAL_BODIES, HISTORY_SOURCES, MINISTERS, OFFICE_HOLDERS, SUB_AGENCIES as LEGACY_SUB_AGENCIES, LOCAL_BODIES } from './historyData.js'
 import { LINK_TYPES, PROVINCE, PROVINCE_NAME, PROVINCE_NODE, linkStands, linkYears } from './bodyLinks.js'
 import { JOINT_OWNERSHIP } from './jointOwnership.js'
+import { withOrganizationLinks } from './organizationLinks.js'
 
 const SUB_AGENCIES = LEGACY_SUB_AGENCIES.map((entry) => JOINT_OWNERSHIP[entry.id] ? { ...entry, ...JOINT_OWNERSHIP[entry.id] } : entry)
 
@@ -292,7 +293,11 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
 
   const nodes = []
   const edges = []
-  const add = (node) => { nodes.push(node); return node }
+  const add = (node) => {
+    const entry = present && !node.uncertain ? withOrganizationLinks(node) : node
+    nodes.push(entry)
+    return entry
+  }
   const link = (from, to, kind, extra = {}) => edges.push({ from, to, kind, ...extra })
 
   add({

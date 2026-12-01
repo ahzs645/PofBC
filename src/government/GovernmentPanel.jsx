@@ -2,6 +2,7 @@
 // it went into, generation by generation (bodyFamily.js) — and,
 // for a ministry, its mark as it would have been set in the year on screen.
 
+import { OrganizationLinks } from './OrganizationLinks.jsx'
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { bodyFamily, elsewhereLine, relationLabel } from './bodyFamily.js'
 import { CABINET_SOURCE, HANDOVER, mandateUrl } from './cabinet2026.js'
@@ -770,9 +771,7 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
             ministers from the Legislative Library’s Executive Council records.
           </p>
         )}
-        {node.officialUrl && (
-          <p className="gov-links"><a href={node.officialUrl} target="_blank" rel="noreferrer">Official website</a></p>
-        )}
+        <OrganizationLinks body={node} />
         {areaById(node.id) && (
           <p className="gov-links"><a href={healthMapLink(node.id)}>Explore this area in the historical health map →</a></p>
         )}
