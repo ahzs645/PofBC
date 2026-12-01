@@ -523,6 +523,8 @@ div.gov-flows__row-main { cursor: default; }
 .gov-flows__facts dt { margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gov-ink-4); }
 .gov-flows__facts dd { margin: 0; overflow-wrap: anywhere; }
 .gov-flows__how { display: block; margin-top: 2px; font-size: 12.5px; color: var(--gov-ink-3); }
+.gov-flows__decision { display: block; margin-top: 4px; padding-left: 8px; border-left: 2px solid var(--gov-mid); }
+.gov-flows__decision code { font-size: 11.5px; }
 .gov-flows__atlas { display: inline-block; margin-top: 4px; font-size: 12.5px; text-decoration: none; }
 .gov-flows__evidence-rows ul, .gov-flows__other-list { display: grid; gap: 4px; margin: 6px 0 0; padding-left: 18px; }
 .gov-flows__evidence-rows button[aria-current] { font-weight: 600; }

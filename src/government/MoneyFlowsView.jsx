@@ -36,7 +36,7 @@ import { writeHistory } from '../site/browserHistory.js'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { csvText, saveText } from '../salaries/exportCsv.js'
-import { MONEY_CHECKED } from './moneyIndex.js'
+import { MONEY_CHECKED, MONEY_RELEASE } from './moneyIndex.js'
 import { MONEY_SALARIES } from './moneyHoldings.js'
 import { FINANCE_INDEX } from './financeIndex.js'
 import { relatedBodyPlace } from './relatedBodies.js'
@@ -439,14 +439,14 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
 const About = () => (
   <Disclosure className="gov-flows__about" summary="About these figures">
     <ul className="gov-budget__about">
-      <li><strong>Transfers</strong> are cash ministries paid in the fiscal year, from the Province’s Government Transfers schedule; <strong>supplier payments</strong> are cash a body paid in its own schedule’s period. <strong>Grants and contributions</strong> a body prints as a schedule of their own are shown apart from its supplier payments. All are cash, not expense or revenue recognized.</li>
+      <li><strong>Transfers</strong> are cash ministries paid in the fiscal year, from the Province’s Government Transfers schedule; <strong>supplier payments</strong> are what a body lists in its own schedule for that schedule’s period: cash paid where the document says so or its words show it, and otherwise what the document says (one college lists “payments made and/or invoices received”; two grants lists do not say whether their amounts were paid). <strong>Grants and contributions</strong> a body prints as a schedule of their own are shown apart from its supplier payments. None is expense or revenue recognized; each figure line names its measure, and the evidence says where it comes from.</li>
       <li><strong>Organization accounts</strong> are accrual lines of one audited statement: revenue recognized and expense recorded. They are categories, not organizations.</li>
       <li>Nothing is added across schedules or organizations. A ministry pays a health authority, which pays BC Hydro: both are shown; their sum means nothing, and neither is traced into the other.</li>
       <li>Each schedule keeps its own period and label. A payer or payee is joined to the atlas identity standing in that period, and the printed names stay beside the site’s names.</li>
       <li>What is published but not matched, under the threshold, or not collected is stated with each perspective and never drawn as a recipient.</li>
       <li>Figures are as first published. A restatement would be a separate, labelled record.</li>
     </ul>
-    <p className="gov-muted">Research: <code>research/finance/README.md</code>, sections A, B, D and E. Data built {MONEY_CHECKED}.</p>
+    <p className="gov-muted">Research: <code>research/finance/README.md</code>, sections A, B, D and E. Data release <code>{MONEY_RELEASE}</code> (a fingerprint of the data, cited in shared links and exports), checked {MONEY_CHECKED}.</p>
   </Disclosure>
 )
 
@@ -1006,7 +1006,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
 
       {(place.stale || place.unknownNode || year.error || other.error) && (
         <div className="gov-flows__notices">
-          {place.stale && <p className="gov-notice" role="note">This link was made with the data of {place.data}. The data has been updated since ({MONEY_CHECKED}), so figures may differ from when it was shared.</p>}
+          {place.stale && <p className="gov-notice" role="note">This link was made with data {/^\d{4}-\d{2}-\d{2}$/.test(place.data) ? `checked ${place.data}` : `release ${place.data}`}. The data has changed since (release {MONEY_RELEASE}, checked {MONEY_CHECKED}), so figures may differ from when it was shared.</p>}
           {place.unknownNode && <p className="gov-notice" role="note">The link named an organization this view does not hold (“{place.unknownNode}”). Choose one from the toolbar.</p>}
           {year.error && <p className="gov-notice gov-money__warning" role="alert">The {fy} relationships could not be loaded. <button type="button" className="gov-link-button" onClick={year.retry}>Retry</button></p>}
           {other.error && <p className="gov-notice gov-money__warning" role="alert">The {vs} relationships could not be loaded for the comparison. <button type="button" className="gov-link-button" onClick={other.retry}>Retry</button></p>}

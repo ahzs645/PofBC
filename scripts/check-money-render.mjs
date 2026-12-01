@@ -196,9 +196,9 @@ try {
       await page.goto(urlFor({ fy: '2024-25', node: 'city-of-prince-george', measure: 'suppliers', dir: 'out' }))
       const group = page.locator('.gov-flows__group[data-kind="grant"]')
       await group.locator('.gov-flows__band').first().waitFor()
-      assert.equal(await group.locator('.gov-flows__group-title').innerText(), 'Grants and contributions paid · 2024')
+      assert.equal(await group.locator('.gov-flows__group-title').innerText(), 'Grants and contributions · 2024')
       assert.equal(await group.locator('.gov-flows__figure-line').innerText(), 'Grants paid, cash · 1 Jan 2024 – 31 Dec 2024')
-      assert.match(await group.locator('.gov-flows__total').innerText(), /^\$687,000\.00 to \d+ recipients? the site holds · its own grants schedule$/)
+      assert.match(await group.locator('.gov-flows__total').innerText(), /^\$5,037,082\.98 to \d+ recipients? the site holds · its own grants schedule$/)
       assert.equal(await page.locator('.gov-flows__group[data-kind="supplier-payment"] .gov-flows__figure-line').innerText(), 'Cash paid · 1 Jan 2024 – 31 Dec 2024')
       assert.doesNotMatch(await page.locator('.gov-flows__stage').innerText(), /2024-grants/)
       if (shots) {

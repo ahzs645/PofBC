@@ -9,7 +9,7 @@
 // as "paid nobody". The five data rules in the feature's contract are the brief; each function says
 // which one it serves.
 
-import { MONEY_CHECKED, MONEY_NODES, MONEY_YEARS } from './moneyIndex.js'
+import { MONEY_NODES, MONEY_RELEASE, MONEY_YEARS } from './moneyIndex.js'
 import { FINANCE_INDEX, FINANCE_TABLE_YEARS } from './financeIndex.js'
 import { episodeById, predecessorsOf, successorsOf } from './episodes.js'
 
@@ -80,7 +80,10 @@ export const RELATIONSHIP_TEXT = {
 /** What a figure is (rule A). A schedule's `basis` and the statement's accrual lines. */
 export const FIGURE_KINDS = {
   cash: 'Cash paid during the period',
+  'payments-and-invoices': 'Payments made and/or invoices received in the period, as the schedule says',
+  unspecified: 'Amount listed for the period: the schedule does not say whether paid',
   grant: 'Grant or contribution paid: cash during the period',
+  'grant-unspecified': 'Grant or contribution listed for the period: the schedule does not say whether paid',
   revenue: 'Revenue recognized (accrual)',
   expense: 'Expense recorded (accrual)',
   summary: 'Summary figure, $ millions as printed'
@@ -90,23 +93,51 @@ export const FIGURE_KINDS = {
 export const KIND_LABELS = {
   transfer: 'Government transfers',
   'supplier-payment': 'Supplier payments',
-  grant: 'Grants and contributions paid'
+  grant: 'Grants and contributions'
 }
 /** A schedule's figure in words: its basis, and for a grants schedule that it is a grant. */
-export const figureKind = (schedule) => (schedule.kind === 'grant' && schedule.basis === 'cash' ? FIGURE_KINDS.grant : FIGURE_KINDS[schedule.basis] ?? schedule.basis)
+export const figureKind = (schedule) => {
+  if (schedule.kind === 'grant' && schedule.basis === 'cash') return FIGURE_KINDS.grant
+  if (schedule.kind === 'grant' && schedule.basis === 'unspecified') return FIGURE_KINDS['grant-unspecified']
+  return FIGURE_KINDS[schedule.basis] ?? schedule.basis
+}
+/**
+ * Where a schedule's basis comes from, in words: the document's own statement, or what it was read
+ * from where the document states none. Null for the Province's schedules, which carry no such record.
+ */
+export const basisSource = (schedule) => (schedule.basisWording ? `${schedule.basisStated ? 'Stated by the document' : 'Not stated by the document; read from its words'}. ${schedule.basisWording}` : null)
 
 const FROM_JOINS = {
   'name-end': 'Joined by name: the one ministry of this name standing in the calendar year the fiscal year ends.',
   'name-start': 'Joined by name: the one ministry of this name standing in the calendar year the fiscal year starts.',
-  decision: 'Joined by a hand decision recorded in the research (transfers/payer-ids.csv).',
+  decision: 'Joined by a hand decision recorded in the research.',
   unjoined: 'Not joined to an atlas identity: the printed payer names no single ministry or office.',
   schedule: 'The schedule’s own payer: the organization that published it.'
 }
 const TO_JOINS = {
   name: 'Matched by name: the printed payee’s words equal one of the organization’s names.',
   'school-district': 'Matched by school district number.',
-  decision: 'Matched by a hand decision recorded in the research (alias-decisions.csv).'
+  decision: 'Matched by a hand decision recorded in the research.'
 }
+/**
+ * The hand decision a join rests on, from the year file's `decisions` (build-money): the file it is
+ * recorded in, its reason, its dates where it is dated, and its source where it cites one. Null when
+ * the join was made by a rule.
+ */
+export const decisionOf = (data, ref) => (ref && data?.decisions?.[ref]) || null
+/** A transfer kept outside its body's atlas dates, as reviewed by hand (transfers/date-review.csv). */
+export const REVIEW_LABELS = {
+  'same-organization': 'Outside the atlas dates: the same organization, which the atlas dates from a later event',
+  'winding-up': 'Outside the atlas dates: a payment after the body ended, settling its affairs'
+}
+/** The days a dated decision holds, in words: "from 2008-04-01", "until 2017-09-19", or both. */
+export const decisionDates = (decision) => (decision?.from && decision?.to
+  ? `from ${decision.from} to ${decision.to}`
+  : decision?.from ? `from ${decision.from}` : decision?.to ? `until ${decision.to}` : null)
+/** A decision in one line, for the CSV: "transfers/alias-decisions.csv: <reason>". */
+export const decisionLine = (decision) => (decision
+  ? `${decision.file}: ${decision.note}${decisionDates(decision) ? ` (holds ${decisionDates(decision)})` : ''}${decision.source ? ` Source: ${decision.source.title}, ${decision.source.url}` : ''}`
+  : '')
 export const fromJoinText = (join) => FROM_JOINS[join] ?? `Joined by rule “${join}”.`
 export const toJoinText = (join) => TO_JOINS[join] ?? `Matched by rule “${join}”.`
 
@@ -249,7 +280,7 @@ export const moneyAvailability = (id, { year = null, nodes = ORG_NODES, finance 
  * The mode's place from the address bar. Every value is checked against what exists; anything
  * unknown or stale falls back to a safe default rather than an empty view.
  */
-export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_YEARS, checked = MONEY_CHECKED, latest: opening = years === FISCAL_YEARS ? LATEST_FISCAL_YEAR : years.at(-1) } = {}) => {
+export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_YEARS, release = MONEY_RELEASE, latest: opening = years === FISCAL_YEARS ? LATEST_FISCAL_YEAR : years.at(-1) } = {}) => {
   const params = new URLSearchParams(search)
   const node = Object.hasOwn(nodes, params.get('node') ?? '') ? params.get('node') : null
   const requested = params.get('measure')
@@ -273,7 +304,9 @@ export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_
     edge: params.get('edge') || null,
     show: SHOW_AS.includes(params.get('show')) ? params.get('show') : 'flow',
     data,
-    stale: Boolean(data && data !== checked),
+    // A link names the release it was made from; another release (or a date, as links named before
+    // releases had fingerprints) means the figures may have changed since.
+    stale: Boolean(data && data !== release),
     // An unknown organization in the link is reported, not silently swapped for another.
     unknownNode: params.get('node') && !node ? params.get('node') : null,
     // A perspective the link names without an organization: kept for the organization chosen next.
@@ -282,7 +315,7 @@ export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_
 }
 
 /** The mode's parameters, for a link or the address bar; defaults are left out. */
-export const moneyParams = ({ fy, node, measure, dir, vs, per100, all, edge, show }, { withData = false, checked = MONEY_CHECKED } = {}) => {
+export const moneyParams = ({ fy, node, measure, dir, vs, per100, all, edge, show }, { withData = false, release = MONEY_RELEASE } = {}) => {
   const params = { view: 'government', mode: 'money', fy, node: node ?? null, measure: measure && measure !== 'overview' ? measure : null }
   if (node && (measure === 'transfers' || measure === 'suppliers')) params.dir = dir
   if (vs) params.vs = vs
@@ -290,7 +323,7 @@ export const moneyParams = ({ fy, node, measure, dir, vs, per100, all, edge, sho
   if (all) params.all = 1
   if (edge) params.edge = edge
   if (show === 'table') params.show = 'table'
-  if (withData) params.data = checked
+  if (withData) params.data = release
   return params
 }
 
@@ -574,7 +607,7 @@ export const figureLine = (group) => {
   const bases = [...new Set(group.schedules.map((schedule) => schedule.basis ?? 'cash'))]
   const what = bases.length === 1 && bases[0] === 'cash'
     ? (group.kind === 'grant' ? 'Grants paid, cash' : 'Cash paid')
-    : bases.map((basis) => FIGURE_KINDS[basis] ?? basis).join(' / ')
+    : [...new Set(group.schedules.map(figureKind))].join(' / ')
   return `${what} · ${periodRange(group.period)}`
 }
 /**
@@ -603,9 +636,11 @@ export const flowGroups = (data, id, measure, direction) => {
   // schedule". What it was paid is one group per period (its dates): schedules of several payers
   // over the same dates may share a diagram, each payer its own band, each schedule's label kept.
   // Grants and supplier payments are never one group: a grant is not a payment for goods or services.
+  // Nor are schedules of different measures (cash paid, payments and invoices, a basis not stated):
+  // their amounts are not one sum even over the same dates.
   const groupFor = (schedule) => {
     const { kind } = schedule
-    const key = direction === 'out' ? `${kind}:out:${schedule.id}` : `${kind}:in:${schedule.period.start}|${schedule.period.end}`
+    const key = direction === 'out' ? `${kind}:out:${schedule.id}` : `${kind}:in:${schedule.period.start}|${schedule.period.end}|${schedule.basis ?? 'cash'}`
     if (!groups.has(key)) groups.set(key, { key, kind, direction, period: { ...schedule.period }, schedules: [], rows: new Map(), cents: false })
     const group = groups.get(key)
     if (!group.schedules.includes(schedule)) {
@@ -763,7 +798,7 @@ const scheduleStates = (schedule) => {
   const threshold = schedule.threshold === null || schedule.threshold === undefined ? 'the threshold' : formatDollars(schedule.threshold)
   const payees = grant ? 'grant recipients' : 'suppliers'
   const states = [
-    { state: 'matched', scope, amount: coverage.matchedTotal, rows: coverage.matchedRows, text: grant ? 'Grants and contributions paid to organizations the site holds.' : 'Paid to suppliers the site holds.' },
+    { state: 'matched', scope, amount: coverage.matchedTotal, rows: coverage.matchedRows, text: grant ? 'Grants and contributions to organizations the site holds.' : 'Paid to suppliers the site holds.' },
     { state: 'unmatched', scope, amount: roundCents(coverage.total - coverage.matchedTotal - aggregate), rows: coverage.rows - coverage.matchedRows - (coverage.aggregateRows ?? 0), text: `Listed ${payees} the site does not hold, and individuals. Published, not drawn.` }
   ]
   if (aggregate) states.push({ state: 'aggregate', scope, amount: aggregate, rows: coverage.aggregateRows, text: 'Listed lines that are not one supplier (public debt servicing, revenue refunds, juror and witness payments and the like). Inside the listed total, never drawn.' })
@@ -1099,6 +1134,8 @@ export const comparisonGaps = ({ dataA, dataB, focusA, focusB = focusA, measure,
       if (ownA.length && ownB.length) {
         const [a, b] = [ownA[0].period, ownB[0].period]
         if (Math.abs(days(a) - days(b)) > 7) gaps.push({ state: 'period', kind, year: null, payer: focusA, text: `The two ${label} schedules cover periods of different lengths (${periodText(a)}; ${periodText(b)}), so their amounts are not like for like.` })
+        // Cash paid against payments and invoices, or against amounts whose basis is not stated: not like for like.
+        if (ownA[0].basis !== ownB[0].basis) gaps.push({ state: 'basis', kind, year: null, payer: focusA, text: `The two ${label} schedules report different measures (${yearA}: ${figureKind(ownA[0]).toLowerCase()}; ${yearB}: ${figureKind(ownB[0]).toLowerCase()}), so their amounts are not like for like.` })
       }
       continue
     }
@@ -1162,19 +1199,23 @@ export const edgesCsvRows = (groups, { focusId, data }) => groups.flatMap((group
     edge.from ?? '',
     edge.from ? nameOf(edge.from, data) : '',
     edge.fromJoin,
+    decisionLine(decisionOf(data, edge.fromWhy)),
     edge.toName,
     edge.to,
     nameOf(edge.to, data),
     edge.toJoin,
+    decisionLine(decisionOf(data, edge.toWhy)),
+    edge.review ? `${REVIEW_LABELS[edge.review.status] ?? edge.review.status}. ${edge.review.note} Source: ${edge.review.source.title}, ${edge.review.source.url}` : '',
     // As printed: a schedule printed in cents keeps two decimals ("50000.00"), which a number would drop.
     schedule.cents ? edge.amount.toFixed(2) : edge.amount,
     schedule.locator === 'page' ? edge.page : null,
     edge.row,
     schedule.source.url,
-    focusId
+    focusId,
+    data.release ?? ''
   ]
 })))
-export const EDGES_CSV_HEADER = ['Schedule', 'Period', 'Period start', 'Period end', 'Figure', 'Relationship', 'Payer as printed', 'Payer id', 'Payer (site name)', 'Payer joined by', 'Payee as printed', 'Payee id', 'Payee (site name)', 'Payee matched by', 'Amount (dollars)', 'PDF page', 'Row', 'Source URL', 'Selected organization']
+export const EDGES_CSV_HEADER = ['Schedule', 'Period', 'Period start', 'Period end', 'Figure', 'Relationship', 'Payer as printed', 'Payer id', 'Payer (site name)', 'Payer joined by', 'Payer decision', 'Payee as printed', 'Payee id', 'Payee (site name)', 'Payee matched by', 'Payee decision', 'Dates review', 'Amount (dollars)', 'PDF page', 'Row', 'Source URL', 'Selected organization', 'Data release']
 
 /** Finds an edge by its key among loaded year files. */
 export const findEdge = (key, ...files) => {

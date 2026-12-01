@@ -41,9 +41,19 @@ identities by the same rules, each after its own `alias-decisions.csv`. Dates ha
 atlas `ended` of "2013" is some day in 2013, read as its last day when asking whether a body stood
 during a period (`established` as its first). The supplier schedules keep out a body that did not stand
 in the period; the transfers keep such a row (a winding-up payment, or a legal name used after a
-rename, can be right) and list it on standard error for review: six rows in FYE 2007 to FYE 2012, $262.7
-million (Knowledge Network, the Open Learning Agency, the Vancouver Convention Centre Expansion Project,
-the Interim First Nations Health Authority).
+rename, can be right), and each must have a review in `transfers/date-review.csv` (status, note and
+source) or the build stops. Of the six rows once outside their dates ($262.7 million, FYE 2007 to
+2012), five were payees that are a different identity either side of a date, and dated
+`identity-decisions.csv` rows now join each to the identity standing in its period (1 December 2026):
+"KNOWLEDGE NETWORK" before 31 May 2007 is the Open Learning Agency, whose broadcaster it was, and "OPEN
+LEARNING AGENCY" from that day is the Knowledge Network Corporation, the same corporation continued
+(Knowledge Network Corporation Act, s. 2 (1); the Ministry of Advanced Education's yearly payment is
+printed to the old name through FYE 2009 and to the new from FYE 2010); "VANCOUVER CONVENTION CENTRE
+EXPANSION PROJECT" (and "LTD.") from 1 April 2008 is B.C. Pavilion Corporation, into which it
+amalgamated (PavCo's 2009/10 service plan, page 5). The sixth, the Interim First Nations Health
+Authority (FYE 2012, $4,000,000), is reviewed `same-organization`: the society later named the First
+Nations Health Authority, which the atlas dates from the 2013 transfer of services (the First Nations
+Health Council's 2012 consensus paper, pages 11 and 54). Money flows shows the review on the edge.
 
 Reproduce:
 
@@ -185,8 +195,8 @@ Supplement's voted operating expense equals the printed Estimates total exactly 
 updated in September 2017 and no catalogue file of that update's Supplement was found.
 
 **Joining.** A ministry is joined to its atlas episode by its name, the one standing at the fiscal year's
-end, else at its start. Every ministry row is joined except "Public Safety and Solicitor General" in
-2015-16, where the atlas has no episode. Not joined (no atlas node): the Merit Commissioner, the
+end, else at its start. Every ministry row is joined, "Public Safety and Solicitor General" in 2015-16
+too since the atlas dates that ministry from 11 December 2015 (section E). Not joined (no atlas node): the Merit Commissioner, the
 Environmental Appeal Board and Forest Appeals Commission, the Auditor General for Local Government, the
 Electoral Boundaries Commission, the combined "Officers of the Legislature" vote (2019-20, 2020-21), and
 the Province-wide votes (Management of Public Funds and Debt, Contingencies, Capital Funding, Tax
@@ -352,7 +362,19 @@ Hydro, both health authorities and the City.
 
 ### Basis, and what each document says about reconciling to its statements
 
-All are cash. Quoted in full, with the page, in each `index.csv` note.
+Each schedule's measure is in `index.csv` (1 December 2026): `basis` (`cash`, `accrual`,
+`payments-and-invoices` or `unspecified`), `basis_stated` (`yes` where the document says it, `no`
+where it is read from the schedule's own words) and `basis_wording` (those words with their page).
+Thirteen state cash (Northern Health, Interior Health, BC Hydro, ICBC, School District No. 57); six are
+read as cash from their headings or reconciliations (UNBC's suppliers, the City's two, the Regional
+District's suppliers, BC Housing, PHSA); the College of New Caledonia states "payments made and/or
+invoices received" (`payments-and-invoices`, its page 17 checked against the image); and the grants
+lists of UNBC and the Regional District say nothing on whether their amounts were paid
+(`unspecified`). Nothing defaults to cash: `build_suppliers.py` and `build-money` stop on a row
+without all three. Money flows names each schedule's measure, says in the evidence whether the
+document states it, never adds a payments-and-invoices or unspecified schedule into cash paid (what a
+body was paid is grouped by period and measure), and warns when two years' schedules of one payer
+differ in measure. Quoted in full, with the page, in each `index.csv` note.
 
 - **Northern Health** (every year, last page): "This schedule is not directly reconcilable to the
   Statement of Operations. 1. The financial statements are prepared on an accrual basis while the
@@ -550,9 +572,9 @@ overlapping dates; the file of a grants schedule is keyed `<period_label>-grants
 (`university-of-northern-bc/2024-25-grants.csv`, `city-of-prince-george/2024-grants.csv`), which is
 also the `<schedule_key>` `build_suppliers.py` takes and the cache folder's name. `build-money` gives
 them the schedule kind `grant` and the id `grants:<payer_id>:<period_label>` (section E); the Money
-flows view shows them as "Grants and contributions paid", a group of their own with its own total and
-coverage. Both carry `basis` `cash` in `index.csv`, as payments made in the period (the City's
-reconciliation on page 24 counts its grants among its payments). BC Hydro's
+flows view shows them as "Grants and contributions", a group of their own with its own total and
+coverage. The City's carries `basis` `cash` (its reconciliation on page 24 counts its grants among
+its payments); UNBC's and the Regional District's state no basis and are `unspecified`. BC Hydro's
 Statement of Grants and Contributions (page 189) prints only consolidated totals (contributions
 $740,246) and no payee, so it is not collected.
 
@@ -684,10 +706,14 @@ Petroleum Res", "Small Business, Tech & Econ Dev") → the episode they spell. *
 |---|---|---|
 | Officers of the Legislature | 2008 to 2026 | One line for the independent offices together; it names no single office. |
 | Other Appropriations | 2007, 2009 to 2011, 2013 to 2026 | Province-wide appropriations, not a ministry. FYE 2021: 983 rows. |
-| Public Safety and Solicitor General | 2016 | The atlas has no episode standing in 2015-16 (2001 episode ends 2012, the next begins 2017); the same gap as the estimates. 278 rows, 23 matched. |
 | (blank) | 2021 | One row prints no ministry. |
 
-Rows per year joined: every payer row except those above (253,221 of 254,807 rows over 20 years).
+Rows per year joined: every payer row except those above (253,499 of 254,807 rows over 20 years).
+"Public Safety and Solicitor General" in FYE 2016 (278 rows, 23 matched, $3,332,879) is joined by name
+since 1 December 2026: the atlas episode now begins on 11 December 2015, when Mike Morris was sworn in
+as Minister of Public Safety and Solicitor General and Justice went on under Suzanne Anton (Premier's
+statement, news.gov.bc.ca 2015PREM0097), not in 2017; its id, `…-2017`, is kept so the research and
+links that name it still find it (`src/government/episodes.js`, with the split from Justice).
 
 ### Generated files
 
@@ -699,10 +725,12 @@ of the fiscal year its period ends in, and keeps its own label and dates (a muni
 | Field | What it is |
 |---|---|
 | `year`, `period.start`, `period.end` | The provincial fiscal year. |
-| `checked` | When the build was last checked against the research (`MONEY_CHECKED`). |
+| `release` | The data release (`MONEY_RELEASE`): the first 12 hex digits of a SHA-256 of every generated year file and the index's data, so a link or export names the exact data. |
+| `checked` | When the build was last checked against the research (`MONEY_CHECKED`), a readable date beside the release. |
 | `schedules[]` | Each published schedule the year holds: the transfers, then the bodies' supplier schedules, then their grants schedules, then the Province's Other Supplier Payments (each group by id). |
 | `edges[]` | Every matched row of those schedules, sorted by schedule (in that order), printed payer (English collation, the same on every machine), amount (largest first), row. |
-| `nodes` | `id → { name, type, kind? }` for every id an edge or schedule names in the file. |
+| `nodes` | `id → { name, type, kind?, control? }` for every id an edge or schedule names in the file. |
+| `decisions` | `reference → { file, key, body, note, from?, to?, source?, payer?, fye? }`: each hand decision an edge or paying ministry of the year rests on, once (the file it is recorded in, the printed key, the identity, the reason, dates and source where it has them). |
 
 A **schedule**:
 
@@ -714,7 +742,7 @@ A **schedule**:
 | `title` | The schedule's own title. |
 | `source` | `{ title, url }` of the document: for transfers the year's catalogue CSV (`url`) and the dataset (`dataset`); for suppliers the PDF and `pages: [first, last]`. |
 | `period` | `{ label, start, end }`: the schedule's own label and real dates. |
-| `basis` | `cash` (every kind is cash paid in the period, not expense or revenue recognized). |
+| `basis` | `cash` for the Province's schedules; for a body's schedule its `index.csv` basis (`cash`, `accrual`, `payments-and-invoices`, `unspecified`), with `basisStated` and `basisWording`. None is expense or revenue recognized. |
 | `status` | `actual` (as first published; a restatement would be a separate schedule). |
 | `threshold`, `unit` | The disclosure threshold in dollars (25000) and `dollars`. |
 | `cents` | `true` only on a supplier or grants schedule printed in dollars and cents (a row amount or printed total with two decimals: UNBC's and Prince George's); the view then shows every amount of it with cents, whole ones too. Absent otherwise. |
@@ -746,6 +774,9 @@ An **edge**:
 | `fromJoin` | How the payer was joined: `name-end`, `name-start`, `decision`, `unjoined` (transfers), `schedule` (supplier, grants and CRF schedules: the schedule's own payer). |
 | `to`, `toName` | The payee id and the payee as printed. |
 | `toJoin` | How the payee was matched: `decision`, `school-district` or `name` (a ministry episode or office only by `decision`). |
+| `toWhy`, `fromWhy` | Where a join is a hand decision, its reference in the file's `decisions`: the build finds it as the importer did (the importer's own `alias-decisions.csv`, a payer's own decision first, then the dated `identity-decisions.csv`; a paying ministry's in `transfers/payer-ids.csv`) and stops if it is missing, names another identity or gives no reason. |
+| `review` | A transfer kept outside its body's atlas dates: `{ status, note, source }` from `transfers/date-review.csv`. |
+| `rel` | `remittance` where `suppliers/relationships.csv` types the row (section D). |
 | `amount` | Dollars as printed (whole dollars; two decimals only where a schedule prints cents, `"50000.00"` becoming `50000` in JSON, which is why the schedule carries `cents`). Negative or zero where printed so (transfers have negative adjustments; CRF FYE 2023 prints two rows of 0). |
 | `row`, `page` | The locator (see `locator`). |
 
@@ -800,7 +831,9 @@ Excerpt (`public/money/2024-25.json`, one payer, two edges and three nodes shown
 
 **`src/government/moneyIndex.js`** (generated, 74.0 KB, 13.2 KB gzipped), shipped with the page:
 
-- `MONEY_CHECKED`: the date above.
+- `MONEY_CHECKED`: the date above; `MONEY_RELEASE`: the release, which citation links carry as
+  `data=` (a link naming another release, or a date as links did before 1 December 2026, says the
+  data has changed since) and the CSV export as its last column.
 - `MONEY_YEARS`: one entry per year file, oldest first: `{ year, start, end, schedules, edges,
   transfer: { rows, total, matchedRows, matchedTotal, recipients, payers, edges }, supplierPayment: [{
   id, payer, label, start, end, rows, total, matchedRows, matchedTotal, reconciled }], grant?: [ the
@@ -924,11 +957,14 @@ and leaving the view.
 
 ### Open
 
-- "Public Safety and Solicitor General" in FYE 2016 waits for an atlas episode for 2015-16 (as the
-  estimates do); "Officers of the Legislature" could be split only from another source.
+- "Officers of the Legislature" could be split only from another source.
 - Transfer recipients are matched by name without checking that the body stood in the year (the
-  section A rule); supplier recipients are checked. Six transfer rows, $262.7 million, fall outside
-  their body's atlas dates and are listed for review by `build_transfers.py`.
+  section A rule); supplier recipients are checked. A transfer outside its body's atlas dates needs a
+  review in `transfers/date-review.csv` (one, the Interim First Nations Health Authority, section A).
+- The atlas dates the First Nations Health Authority from 2013, the transfer of services; the society
+  behind it is older (the First Nations Health Society, transitioned to the interim authority by 2012,
+  consensus paper page 11). An atlas date for the society, from its registration record, would make
+  the review unnecessary.
 - Payees the site does not hold are counted in coverage only, by class (section A, "What is not
   matched"). The bodies' schedules collected are section D's; most other health authorities, Crowns
   and universities are not collected yet.
@@ -1112,12 +1148,13 @@ rebates and suitors' deposits, and "MISCELLANEOUS UNDER 25K" (FYE 2008 $946,413,
 $12,537,431), which despite its name is inside the listed total, not the printed under-$25,000 total.
 
 **Out of the atlas's dates, kept out** (the name matched, the body had not begun or had ended):
-"B C BUILDINGS CORP" FYE 2007 ($1,109,147; BCBC ended 2006); "KNOWLEDGE NETWORK" FYE 2007 ($50,729;
-the corporation dates from May 2007); "BRITISH COLUMBIA TRANSMISSION CORPORATION" FYE 2011
+"B C BUILDINGS CORP" FYE 2007 ($1,109,147; BCBC ended 2006); "BRITISH COLUMBIA TRANSMISSION CORPORATION" FYE 2011
 ($430,671; the atlas ends BCTC in "2010", read as 1 January); "EMERGENCY HEALTH SERVICES COMMISSION"
 FYE 2014 ($289,498; ended "2013"); "PACIFIC CARBON TRUST INC." FYE 2014 and 2015 ($2,440,309 and
 $2,484,364; ended "2013"); "BRITISH COLUMBIA SAFETY AUTHORITY" FYE 2026 ($120,593; the atlas ends the
 BC Safety Authority in 2017 when it became Technical Safety BC, whose legal name it still is).
+"KNOWLEDGE NETWORK" FYE 2007 ($50,729), kept out here until 1 December 2026, is joined to the Open
+Learning Agency by the dated decision of section A: the network was the Agency's until 31 May 2007.
 
 Reproduce (the files are fetched into the gitignored cache):
 

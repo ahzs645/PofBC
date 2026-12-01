@@ -62,9 +62,14 @@ import transfers_common as t  # noqa: E402
 from finance_identity import ENTITY_COLUMNS, Identities, stood  # noqa: E402
 
 INDEX_COLUMNS = ['payer_id', 'payer_as_printed', 'kind', 'period_label', 'period_start', 'period_end', 'document_title',
-                 'document_url', 'schedule_title', 'pdf_page_first', 'pdf_page_last', 'threshold', 'basis', 'unit',
+                 'document_url', 'schedule_title', 'pdf_page_first', 'pdf_page_last', 'threshold', 'basis', 'basis_stated',
+                 'basis_wording', 'unit',
                  'rows', 'listed_total_as_printed', 'under_threshold_total_as_printed', 'grand_total_as_printed',
                  'parsed_total', 'reconciled', 'matched_rows', 'matched_total', 'method', 'checked', 'note']
+# What a schedule's amounts are (`basis`), whether the document says so (`basis_stated` yes) or it is read
+# from the schedule's own words (no), and those words with their page (`basis_wording`). A schedule that
+# says nothing on whether its amounts were paid is `unspecified`, never cash by default.
+BASES = ('cash', 'accrual', 'payments-and-invoices', 'unspecified')
 # What a schedule is: payments to suppliers for goods and services, or grants and contributions. The two
 # are different relationships and never one schedule; a grants schedule's file key carries "-grants".
 KINDS = {'supplier-payment': '', 'grant': '-grants'}
@@ -121,6 +126,8 @@ def main():
     index_path = os.path.join(out_dir, 'index.csv')
     index = read_csv(index_path, INDEX_COLUMNS)
     for r in index:
+        if r['basis'] not in BASES or r['basis_stated'] not in ('yes', 'no') or not r['basis_wording']:
+            raise SystemExit(f'index.csv: {r["payer_id"]} {r["period_label"]} basis {r["basis"]!r}, stated {r["basis_stated"]!r}, with its wording')
         if r['kind'] not in KINDS:
             raise SystemExit(f'index.csv: {r["payer_id"]} {r["period_label"]} has kind {r["kind"]!r}, not one of {", ".join(KINDS)}')
     entry = next((r for r in index if r['payer_id'] == payer and schedule_key(r) == period), None)
