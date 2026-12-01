@@ -3482,6 +3482,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bc-vqa-30th-colour": {
+  "light": {
+   "file": "identity-display/bc-vqa-30th-colour.light.svg",
+   "aspect": 2.1855,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-vqa-30th-colour.dark.svg",
+   "aspect": 2.1855,
+   "recoloured": true
+  }
+ },
+ "bc-vqa-30th-white": {
+  "light": {
+   "file": "identity-display/bc-vqa-30th-white.light.svg",
+   "aspect": 2.2705,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bc-vqa-30th-white.dark.svg",
+   "aspect": 2.2705,
+   "recoloured": false
+  }
+ },
  "vcm-stacked-colour-vector": {
   "light": {
    "file": "identity-display/vcm-stacked-colour-vector.light.svg",
@@ -4205,6 +4229,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "wines-of-british-columbia-savour-2016": {
+  "light": {
+   "file": "identity-display/wines-of-british-columbia-savour-2016.light.svg",
+   "aspect": 2.2173,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/wines-of-british-columbia-savour-2016.dark.svg",
+   "aspect": 2.2173,
+   "recoloured": false
+  }
+ },
  "tourism-richmond-pacific-authentic": {
   "light": {
    "file": "identity-display/tourism-richmond-pacific-authentic.light.svg",
@@ -4239,6 +4275,18 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/destination-castlegar-heart-kootenays-2026-vector.dark.svg",
    "aspect": 2.8721,
    "recoloured": true
+  }
+ },
+ "snbc-wineries-guide-masthead-2007": {
+  "light": {
+   "file": "identity-display/snbc-wineries-guide-masthead-2007.light.svg",
+   "aspect": 10.5098,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/snbc-wineries-guide-masthead-2007.light.svg",
+   "aspect": 10.5098,
+   "recoloured": false
   }
  },
  "snbc-canada-no-oval-2012": {

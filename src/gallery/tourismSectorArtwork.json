@@ -1074,7 +1074,15 @@
       "extraction": {
         "method": "Isolated 28 original filled PDF paths with PyMuPDF, preserving their outline geometry, fill rules and source colours converted to RGB."
       },
-      "sourceGround": "light"
+      "sourceGround": "light",
+      "specimenDate": "2020",
+      "alsoSeen": [
+        {
+          "date": "2013",
+          "label": "BC Wine Institute 2012–13 Annual Report, back cover, PDF p. 53",
+          "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2da7f5c4-9e4f-4b76-b0fe-fc04420930fa/content#page=53"
+        }
+      ]
     },
     {
       "id": "wines-of-british-columbia-stacked-white",
@@ -1099,6 +1107,54 @@
       },
       "sourceGround": "dark",
       "darkBackground": true
+    },
+    {
+      "id": "wines-of-british-columbia-savour-2016",
+      "label": "Grape cluster with “Savour this place”",
+      "file": "identity-collected/tourism-sectors/wines-of-british-columbia-savour-2016.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "eccbd6c307223c5014ea318048754de4b6c9ce19d98543554b2fd47eb346d8c9",
+      "observedDate": "2026-12-01",
+      "publisher": "British Columbia Wine Institute",
+      "sourcePage": "https://winebc.com/industry/wp-content/uploads/sites/2/2018/02/2016-Annual-Report.pdf#page=1",
+      "sourceUrl": "https://winebc.com/industry/wp-content/uploads/sites/2/2018/02/2016-Annual-Report.pdf",
+      "sourceLocator": "2016 Annual Report, cover lower right",
+      "specimenDate": "2016",
+      "role": "historical",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "notes": "The Institute paired the vertical grape-cluster signature with “Savour this place” and printed winebc.org beneath the name on its 2016 cover.",
+      "evidenceType": "native-pdf-vector-extraction",
+      "fidelityNote": "Isolated the 54 native white paths, including the slogan, divider and URL, from the original PDF.",
+      "extraction": {
+        "method": "Native PDF paths retained with their original fill and geometry.",
+        "pdfPage": 1,
+        "cropPoints": [
+          382,
+          486,
+          575,
+          575
+        ],
+        "nativePathCount": 54
+      },
+      "alsoSeen": [
+        {
+          "date": "2017",
+          "label": "BC Wine Institute 2017 Annual Report, front cover",
+          "source": "https://winebc.com/industry/wp-content/uploads/sites/2/2018/02/2017-Annual-Report.pdf#page=1"
+        },
+        {
+          "date": "2018",
+          "label": "BC Wine Institute 2018 Annual Report, front cover with winebc.com",
+          "source": "https://winebc.com/industry/wp-content/uploads/sites/2/2018/07/BCWI-Annual-Report-2018.pdf#page=1"
+        },
+        {
+          "date": "2019",
+          "label": "BC Wine Institute 2019 Annual Report, front cover with winebc.com",
+          "source": "https://winebc.com/industry/wp-content/uploads/sites/2/2019/07/BCWI-2019-Annual-Report-Spreads-ScreenRes.pdf#page=1"
+        }
+      ]
     }
   ],
   "tourism-richmond": [
@@ -1304,6 +1360,111 @@
       "fidelityNote": "Published image at its source resolution.",
       "sourceGround": "dark",
       "darkBackground": true
+    }
+  ],
+  "bc-wine-route": [
+    {
+      "id": "bc-wine-route-wr001",
+      "label": "Wine Route marker · WR-001",
+      "file": "identity-collected/tourism-sectors/bc-wine-route-wr001.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "b70a3d613d4732b37998de394fa437f1a60893eeb2baa253866fda90a2428124",
+      "observedDate": "2026-12-01",
+      "publisher": "British Columbia Provincial Sign Program",
+      "sourcePage": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/supplemental-traffic-signs/wine_route_signs.pdf#page=5",
+      "sourceUrl": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/supplemental-traffic-signs/wine_route_signs.pdf",
+      "sourceLocator": "Wine Route Signs, printed p. 1 upper sign",
+      "specimenDate": "2026-07",
+      "role": "current",
+      "sourceGround": "light",
+      "evidenceType": "published-raster",
+      "notes": "The red sign places the grape cluster between the words WINE and ROUTE.",
+      "fidelityNote": "Original embedded 441 × 551 PNG representation from the standards catalogue.",
+      "extraction": {
+        "method": "Embedded PDF bitmap retained at the original dimensions.",
+        "pdfPage": 5,
+        "imageObject": 31
+      },
+      "alsoSeen": [
+        {
+          "date": "2010-01",
+          "label": "Provincial Sign Program graphic index, PDF p. 6",
+          "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/field-guides/supplemental_graphic_index.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "bc-wine-route-wr002",
+      "label": "Winery marker · WR-002",
+      "file": "identity-collected/tourism-sectors/bc-wine-route-wr002.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "4e0159d5cb39f5e90d2f23f99fbca904b13345b52d53d1ce2822b27300ef8f57",
+      "observedDate": "2026-12-01",
+      "publisher": "British Columbia Provincial Sign Program",
+      "sourcePage": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/supplemental-traffic-signs/wine_route_signs.pdf#page=5",
+      "sourceUrl": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/supplemental-traffic-signs/wine_route_signs.pdf",
+      "sourceLocator": "Wine Route Signs, printed p. 1 lower sign",
+      "specimenDate": "2026-07",
+      "role": "current",
+      "sourceGround": "light",
+      "evidenceType": "published-raster",
+      "notes": "The companion red sign displays WINERY above the same cluster.",
+      "fidelityNote": "Original embedded 459 × 551 PNG representation from the standards catalogue.",
+      "extraction": {
+        "method": "Embedded PDF bitmap retained at the original dimensions.",
+        "pdfPage": 5,
+        "imageObject": 35
+      },
+      "alsoSeen": [
+        {
+          "date": "2010-01",
+          "label": "Provincial Sign Program graphic index, PDF p. 6",
+          "source": "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/standard-traffic-signs/field-guides/supplemental_graphic_index.pdf#page=6"
+        }
+      ]
+    }
+  ],
+  "destination-brand": [
+    {
+      "id": "snbc-wineries-guide-masthead-2007",
+      "label": "Super, Natural British Columbia oval masthead",
+      "file": "identity-collected/tourism-sectors/snbc-wineries-guide-masthead-2007.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "2cff2ff56683c4bae8ef4eb78033ddd6bb85c22c981c7cb049c3031441991984",
+      "observedDate": "2026-12-01",
+      "publisher": "Tourism British Columbia",
+      "sourcePage": "https://www.starkinsider.com/wp-content/uploads/2009/05/wine-guide.pdf#page=1",
+      "sourceUrl": "https://www.starkinsider.com/wp-content/uploads/2009/05/wine-guide.pdf",
+      "sourceLocator": "The Touring Guide to British Columbia’s Wineries, front cover. Printing date 05/07 on back cover.",
+      "specimenDate": "2007-05",
+      "notes": "The oval mountain-and-water symbol overlaps an ink-blue masthead between the two parts of the white name.",
+      "evidenceType": "native-pdf-vector-extraction",
+      "role": "historical",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "fidelityNote": "13 native PDF paths, including the printed field, with 48 native letter and symbol placements outlined. The viewport follows the printed page edges.",
+      "extraction": {
+        "method": "MuPDF paths and outlined native PDF glyphs; viewport clipped to the printed masthead.",
+        "pdfPage": 1,
+        "pdfBounds": [
+          0,
+          0,
+          612,
+          58
+        ],
+        "nativePathCount": 13,
+        "nativeGlyphCount": 48
+      },
+      "alsoSeen": [
+        {
+          "date": "2007-05",
+          "label": "Same masthead, guide back cover, PDF p. 16",
+          "source": "https://www.starkinsider.com/wp-content/uploads/2009/05/wine-guide.pdf#page=16"
+        }
+      ]
     }
   ]
 }

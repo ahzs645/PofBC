@@ -8,13 +8,15 @@ const records = [
     name: 'Super, Natural British Columbia',
     kind: 'tourism-initiative',
     aliases: ['HelloBC', 'Explore BC', 'British Columbia Canada sunrise'],
-    description: 'Provincial destination marketing as printed in the 2012–15 Northern British Columbia Travel Guides.',
-    history: 'The 2012 and 2013 guides carry the shaded provincial sunrise and the white Super, Natural lettering. The 2015 guide uses the newer stacked wordmark and maple leaf in two colourways.',
+    description: 'Provincial destination marketing as printed in BC travel guides.',
+    history: 'The 2007 winery touring guide sets the oval emblem between widely spaced white lettering. Northern British Columbia guides from 2012 and 2013 carry the shaded provincial sunrise and the white Super, Natural lettering. The 2015 northern guide uses the newer stacked wordmark and maple leaf in two colourways.',
     cover: 'snbc-canada-stacked-positive-2015',
     initiativeId: 'tourism',
     // destinationbc.ca: “promoting our Super, Natural British Columbia® brand”, a trade-mark of Destination BC Corp.
     relations: [{ subject: 'destination-bc', type: 'service-of', label: 'Destination BC’s trade-marked provincial brand' }],
-    extraSources: [{ title: 'Destination BC', url: 'https://www.destinationbc.ca/' }]
+    extraSources: [{ title: 'Destination BC', url: 'https://www.destinationbc.ca/' },
+      { title: 'Tourism British Columbia, 2007 Touring Guide to British Columbia’s Wineries, cover',
+        url: 'https://www.starkinsider.com/wp-content/uploads/2009/05/wine-guide.pdf#page=1' }]
   },
   {
     id: 'visitor-centre',

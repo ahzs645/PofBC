@@ -23,6 +23,13 @@ const oceanProject = source('Island Coastal Economic Trust ocean boating brand p
 const bikeAbout = source('Mountain Biking BC’s project history', 'https://mountainbikingbc.ca/about/')
 const wineRename = source('Wine Growers British Columbia’s name-change announcement',
   'https://winebc.com/industry/media_releases/british-columbia-wine-institute-excited-to-announce-new-name/')
+const wineAnnual2013 = 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2da7f5c4-9e4f-4b76-b0fe-fc04420930fa/content#page=53'
+const wineAnnual2016 = 'https://winebc.com/industry/wp-content/uploads/sites/2/2018/02/2016-Annual-Report.pdf#page=1'
+const wineTouring2012 = source('BC Wine Institute and Tourism BC, 2012 Winery Touring Guide launch',
+  'https://winebc.com/industry/media_releases/bc-wine-institute-and-tourism-bc-release-comprehensive-2012-british-columbia-winery-touring-guide/')
+const wineRouteStandards = 'https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/'
+const wineRouteCatalogue = wineRouteStandards + 'standard-traffic-signs/supplemental-traffic-signs/wine_route_signs.pdf#page=5'
+const wineRouteIndex = wineRouteStandards + 'standard-traffic-signs/field-guides/supplemental_graphic_index.pdf#page=6'
 
 const sectors = [
   {
@@ -163,9 +170,11 @@ const sectors = [
     id: 'wines-of-british-columbia', name: 'Wines of British Columbia', kind: program, page: 39,
     aliases: ['Wine BC', 'Wines of BC'], officialUrl: 'https://winebc.com/',
     description: 'A collective consumer brand for BC wine and wine tourism.',
-    history: 'The BC Wine Institute’s fiscal 2021 strategic plan carries the grape-cluster signature. The institute became Wine Growers British Columbia in February 2021 and retained Wines of British Columbia as the consumer brand.',
+    history: 'The BC Wine Institute’s 2012–13 annual report shows the stacked grape-cluster signature. Its 2016–2019 annual reports add “Savour this place” and a website address. The institute became Wine Growers British Columbia in February 2021 and retained Wines of British Columbia as the consumer brand.',
     relations: [operator('wine-growers-british-columbia', 'Consumer brand promoted by')],
-    sources: [source('BC Wine Institute fiscal 2021 strategic plan', 'https://winebc.com/industry/wp-content/uploads/sites/2/2020/05/F2021-Strategic-Plan-FINAL.pdf'),
+    sources: [source('Legislative Library, British Columbia Wine Institute 2012–13 Annual Report, back cover', wineAnnual2013),
+      source('BC Wine Institute 2016 Annual Report, front cover', wineAnnual2016), wineTouring2012,
+      source('BC Wine Institute fiscal 2021 strategic plan', 'https://winebc.com/industry/wp-content/uploads/sites/2/2020/05/F2021-Strategic-Plan-FINAL.pdf'),
       wineRename, source('Official Wines of British Columbia brand assets', 'https://winebc.com/industry/resources/image-brand-assets/')]
   }
 ]
@@ -242,8 +251,24 @@ const related = [
     id: 'wine-growers-british-columbia', name: 'Wine Growers British Columbia', kind: organization, from: 1990,
     aliases: ['WGBC', 'British Columbia Wine Institute', 'BC Wine Institute', 'BCWI'], officialUrl: 'https://winebc.com/industry/',
     description: 'The industry organization that promotes Wines of British Columbia.',
-    history: 'The British Columbia Wine Institute was established in 1990 alongside the BC VQA program. It adopted the Wine Growers British Columbia name in February 2021.',
-    sources: [source('Wine BC’s account of the 1990 founding', 'https://winebc.com/industry/media_releases/bc-vqa-founders-toast-25-years-of-building-an-industry/'), wineRename, appendix(39)]
+    history: 'The British Columbia Wine Institute was established in 1990 alongside BC VQA. The historical Wine Act continued the Institute as a corporation. It partnered with Tourism BC on the 2012 Winery Touring Guide. The September 2020 AGM discussed the new organizational name, which the Institute publicly announced on February 1, 2021.',
+    relations: [relation('bc-vqa', 'Established alongside BC VQA and promoted certified wines')],
+    sources: [source('Wine BC’s account of the 1990 founding', 'https://winebc.com/industry/media_releases/bc-vqa-founders-toast-25-years-of-building-an-industry/'),
+      source('British Columbia Wine Act, historical consolidation, s. 2', 'https://www.bclaws.gov.bc.ca/civix/document/id/consol2/consol2/96039_01'),
+      wineTouring2012, wineRename, appendix(39)],
+    nextAction: 'Check earlier letterhead and publications for a signature bearing the Institute’s own name.'
+  },
+  {
+    id: 'bc-wine-route', name: 'BC Wine Route', kind: program,
+    aliases: ['Wine Route Signs', 'WR-001', 'WR-002', 'I-174'], officialUrl: wineRouteCatalogue,
+    cover: 'bc-wine-route-wr001',
+    description: 'Provincial tourist wayfinding for designated wine routes and wineries.',
+    history: 'The December 2001 sign policy specifies a grape-cluster symbol for designated routes. It names Highway 3 between Keremeos and Osoyoos and Highway 97 between Osoyoos and Winfield. The January 2010 graphic index pictures the red Wine Route and Winery markers, both illustrated again in the July 2026 catalogue.',
+    relations: [relation('wine-growers-british-columbia', 'The former BC Wine Institute helped designate routes and plan sign locations')],
+    sources: [source('Ministry of Transportation, supplemental sign policy, December 2001 Wine Route section', wineRouteStandards + 'policy_supplemental_signs.pdf#page=66'),
+      source('Provincial Sign Program, graphic index, January 2010, PDF p. 6', wineRouteIndex),
+      source('Provincial Sign Program, Wine Route Signs, July 2026, PDF p. 5', wineRouteCatalogue)],
+    nextAction: 'Locate the Provincial Sign Program fabrication vectors and a dated early specimen of the I-174 marker.'
   },
   {
     id: 'lets-ride-bc', name: 'Let’s Ride BC', kind: program, aliases: ['LetsRideBC', "Let's Ride BC"],
