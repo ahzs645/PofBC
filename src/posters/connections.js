@@ -12,6 +12,7 @@
 // CERTAINTY's keys: what the relationship rests on, not how interesting it is.
 
 import { ASHTRAY_REGULATIONS, ASHTRAY_ROAD_MARKER } from './forest-service/ashtray.js'
+import { FIRE_NOTICE_ARMS_SOURCE, FIRE_NOTICE_SOURCE } from './forest-service/fire-notice.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle, bearAwareWindowId } from '../initiatives/bearAwareArtwork.js'
 import { POSTERS } from './catalogue.js'
 
@@ -183,6 +184,32 @@ const tourismCampaignConnections = (id) => [
 // ── The connections, by piece ───────────────────────────────────────────────────────────────────
 
 const BY_POSTER = {
+  'fire-notice': [
+    {
+      group: 'context', rel: 'Source photograph', label: 'BC Forest Service Centenary Society · item 487',
+      note: 'The gallery credits Daryl Crowley, calls the date unknown, and gives the sheet as approximately 12 × 17 inches. Its 1 January 2012 upload date does not date the printing.',
+      href: FIRE_NOTICE_SOURCE.href, certainty: 'documented'
+    },
+    {
+      ...SERVICE_COLLECTION,
+      rel: 'Service named in the notice',
+      note: 'The board-deduction paragraph names the Forest Service. The notice describes the wage rates as proclaimed by the Lieutenant-Governor in Council; the photograph does not establish its printing date.'
+    },
+    {
+      group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
+      note: 'The reconstruction reuses PofBC’s manually constructed Museum-1960 arms through the Rule of the Road adaptation. The notice’s exact engraving and the tiny captions below it remain unverified.',
+      href: FIRE_NOTICE_ARMS_SOURCE.href, certainty: 'documented'
+    },
+    {
+      group: 'objects', rel: 'Related public notice', label: 'Rule of the Road · 1920',
+      note: 'Another provincial notice arranged around a large heading, an authority paragraph and a small heraldic device. This is a comparison of format, not evidence of a shared printer or date.',
+      to: piece('rule-of-road-1920'), certainty: 'thematic'
+    },
+    {
+      ...FIRE_CONTROL_PATCH,
+      note: 'Patches · FO-fire-control, related to the service’s fire-fighting work. No record ties the patch to this notice or dates them together.'
+    }
+  ],
   'rule-of-road-1920': [
     {
       group: 'issuer', rel: 'Issued by', label: 'Department of Public Works',

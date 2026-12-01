@@ -26,8 +26,8 @@ export const SERIES = [
   {
     id: 'forest-service',
     title: 'British Columbia Forest Service',
-    kind: 'Campaign posters, signs and advertising',
-    posters: ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
+    kind: 'Public notices, campaign posters, signs and advertising',
+    posters: ['fire-notice', 'reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
   },
   {
     id: 'fire-prevention',
@@ -168,6 +168,15 @@ export const POSTERS = {
     made: 'mixed',
     view: { x: 0, y: 0, w: 2400, h: 3600 },
     page: { w: 24, h: 36 }
+  },
+  'fire-notice': {
+    id: 'fire-notice', series: 'forest-service', issuer: 'BC Forest Service',
+    subject: 'Fire prevention', format: 'Public notice', made: 'vector',
+    title: 'FIRE NOTICE!', when: 'Undated',
+    blurb: 'A call to fight forest fires, with hourly wages and deductions for meals.',
+    view: { x: 0, y: 0, w: 1000, h: 1400 },
+    // The source says approximately 12 × 17 in. Export follows that width and the rectified aspect.
+    page: { w: 12, h: 16.8 }, prefetch: false
   },
   'reward-living-forest': {
     id: 'reward-living-forest',

@@ -6,11 +6,17 @@ import rewardComparison from './reward-comparison.webp'
 import ashtrayReference from './use-your-ashtray.reference.png'
 import raccoon from './coons-age-raccoon.webp'
 import fireKillsReference from './fire-kills.reference.jpg'
+import fireNoticeReference from './fire-notice.reference.webp'
 
 // Proof sheets a panel shows, by the name the data gives them.
 const FIGURES = { 'reward-living-forest': { 'reward-comparison': rewardComparison } }
 
 const REFERENCES = {
+  'fire-notice': {
+    src: fireNoticeReference,
+    box: FOREST_SERVICE_POSTERS['fire-notice'].parts.overview.box,
+    caption: 'The supplied 285 × 380 pixel photograph, rectified to the reconstruction’s page. Enlargement does not recover the tiny imprint or the heraldic device’s fine engraving.'
+  },
   'use-your-ashtray': {
     src: ashtrayReference,
     box: FOREST_SERVICE_POSTERS['use-your-ashtray'].parts.overview.box,
@@ -38,7 +44,8 @@ const DRAWINGS = {
   'coons-age': () => import('./coons-age.svg?raw'),
   'prevent-forest-fires': () => import('./prevent-forest-fires.svg?raw'),
   'matches-not-for-children': () => import('./matches-not-for-children.svg?raw'),
-  'fire-kills': () => import('./fire-kills.svg?raw')
+  'fire-kills': () => import('./fire-kills.svg?raw'),
+  'fire-notice': () => import('./fire-notice.svg?raw')
 }
 
 export const loaderFor = (id) => async () => {

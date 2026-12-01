@@ -7,6 +7,17 @@
 // here says more than they do.
 
 export const STORIES = {
+  'fire-notice': {
+    overview: ['This undated Forest Service notice brings the call to fight fire and the terms of that work onto one sheet: an instruction, three hourly rates, and the cost of meals.'],
+    headline: ['FIRE NOTICE! fills the width in heavy, narrow capitals. Its long strokes and close-set letters make the heading much darker than the paragraphs beneath it.'],
+    duty: ['The opening paragraph says that everybody must help fight fire when called upon. It cites the Forest Act and prints a penalty for refusing or failing to assist; the smallest figures remain uncertain readings from the photograph.'],
+    authority: ['The next paragraph names the Lieutenant-Governor in Council as the authority for standard hourly rates throughout British Columbia. No date is readable beside that statement.'],
+    rates: ['The three pay lines grow much larger: 25 cents for fire-fighters, 30 for straw-bosses and 40 for foremen. Their broad lowercase lettering contrasts with the narrow capitals of the heading.'],
+    board: ['The last paragraph explains the deductions. Board costs a dollar a day, with different treatment for the first and last days and no allowance for other missed meals.'],
+    crest: ['Above all of the words sits a small heraldic device. This version uses related historical British Columbia arms already reconstructed in PofBC; the exact engraving cannot be authenticated from the photograph.'],
+    imprint: ['A tiny code sits at the lower right. The source catalogue transcribes it as F.B. 338 – 1500-531-5404; its meaning and relationship to the printing date have not been established.'],
+    frame: ['A rectangular border holds the sheet together. Two short rules divide the instruction, rates and deductions into the three stages of its message.']
+  },
   'use-your-ashtray': {
     overview: ['Hunters unfolding the 1961–62 game regulations found this reminder at the bottom of a page left open for notes. It sits immediately to the left of the cover naming the Fish and Game Branch.'],
     lettering: ['The first line asks the motorist to keep B.C. green. A long horizontal dash links that appeal to a specific action on the indented line below.'],

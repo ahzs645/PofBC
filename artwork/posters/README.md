@@ -2,8 +2,8 @@
 
 The reconstruction packages behind the **Posters** view (`?view=posters`), kept as supplied: each
 folder's own README says how the drawing was made, what was interpreted, and how to rebuild it. The
-reference photographs and raster exports were left out; the vector masters, rebuild scripts,
-palettes and validation records are here.
+older packages omit most reference photographs and raster exports; the vector masters, rebuild scripts,
+palettes and validation records are here. New packages identify any retained references and review images in their own READMEs.
 
 | Folder | Poster | Used by the site as |
 |---|---|---|
@@ -16,6 +16,7 @@ palettes and validation records are here.
 | `prevent-forest-fires/` | Prevent Forest Fires: Fire Destroys Timber and Payrolls, British Columbia Forest Service | `src/posters/forest-service/prevent-forest-fires.svg`, the master **minified, ids prefixed** (below) |
 | `matches-not-for-children/` | MATCHES ARE NOT FOR CHILDREN!! British Columbia Forest Service, F. P. 19 | `src/posters/forest-service/matches-not-for-children.svg`, a **lighter copy**, ids prefixed (below) |
 | `fire-kills/` | FIRE KILLS · BE CAREFUL, B.C. Forest Service | `src/posters/forest-service/fire-kills.svg`, the colour master with **ids prefixed** and editor markup removed; `fire-kills.reference.jpg` is the supplied photograph PDP05348 cropped to the drawing's square, for comparison |
+| `fire-notice/` | FIRE NOTICE! — undated Forest Service pay notice | `src/posters/forest-service/fire-notice.svg`, constructed headline and fitted body outlines; editable text, partial font, source record and overlays in the package |
 | `forest-service-emblem/` | The Forest Service evergreen emblem | `src/internal/forest-service-emblem.svg`, unchanged; also drawn into the two posters above |
 | `go-bc-ferries/` | GO B.C. FERRIES — car decal | `src/posters/bc-ferries/go-bc-ferries.svg`, unchanged |
 | `queen-of-sidney/` | Queen of Sidney — car decal | `src/posters/bc-ferries/queen-of-sidney.svg`, **layer ids renamed** (below) |
