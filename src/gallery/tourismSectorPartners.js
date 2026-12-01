@@ -226,9 +226,10 @@ const related = [
   {
     id: 'destination-castlegar', name: 'Destination Castlegar', kind: organization, officialUrl: 'https://www.destinationcastlegar.com/',
     description: 'The destination management organization for Castlegar and the lead named for paddling in the 2024–25 guidelines.',
-    history: 'Its marketing director launched Paddle BC in 2022. Destination BC identifies Destination Castlegar as a Paddle BC partner in 2023.',
+    history: 'The Heart of the Kootenays signature appears on a March 2022 letter of support for the BC Trail Fund and again in the 2026 visitor guide. Its marketing director launched Paddle BC in 2022. Destination BC identifies Destination Castlegar as a Paddle BC partner in 2023.',
     relations: [relation('kootenay-rockies-tourism', 'Community destination partner listed by Kootenay Rockies Tourism')],
-    sources: [source('Kootenay Rockies Tourism’s community partner listing', 'https://www.kootenayrockies.com/partner/destination-castlegar/'), paddleLaunch, appendix(39)]
+    sources: [source('Kootenay Rockies Tourism’s community partner listing', 'https://www.kootenayrockies.com/partner/destination-castlegar/'), paddleLaunch, appendix(39),
+      source('2026 Castlegar visitor guide, PDF p. 13', 'https://825494c3-71cc-4e36-b14e-ffd6cda8e37c.filesusr.com/ugd/cefa01_6419b4125c7f4900b31954a7818844d0.pdf?index=true#page=13')]
   },
   {
     id: 'bc-ocean-boating-tourism-association', name: 'BC Ocean Boating Tourism Association', kind: organization,

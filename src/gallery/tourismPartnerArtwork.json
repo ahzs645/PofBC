@@ -107,7 +107,30 @@
       "specimenDate": "2023",
       "extraction": {
         "method": "Extracted the embedded PDF image and applied its original soft mask."
-      }
+      },
+      "alsoSeen": [
+        {
+          "date": "2012",
+          "label": "2012 Travel & Touring Guide, contents page",
+          "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/9903ee5d-672a-4ca0-aefb-6c97351b0135/content#page=4"
+        },
+        {
+          "date": "2014",
+          "label": "2014 Travel & Touring Guide, contents page",
+          "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2ab8378b-22c1-4f29-bc58-6a15e542579e/content#page=4"
+        },
+        {
+          "date": "2015",
+          "label": "2015 Travel & Touring Guide, contents page",
+          "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/ae5b63a4-04d6-4d13-b97d-916aa8331856/content#page=4"
+        },
+        {
+          "date": "2016",
+          "label": "2016 Travel & Touring Guide, contents page",
+          "source": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/983b19eb-b8ab-48a4-88a9-8fcb1b0c2b4e/content#page=4"
+        }
+      ],
+      "dateNote": "The printed guides document this composition as early as 2012. The gallery file comes from the 2022–23 report."
     },
     {
       "id": "cccta-land-without-limits",
@@ -146,7 +169,20 @@
       "specimenDate": "2024-02",
       "extraction": {
         "method": "Extracted the embedded PDF image at its original dimensions."
-      }
+      },
+      "alsoSeen": [
+        {
+          "date": "2022",
+          "label": "Working with Travel Trade, PDF p. 33",
+          "source": "https://www.krtourism.ca/wp-content/uploads/2022/03/1-Working-with-Travel-Trade-only-PDF.pdf#page=33"
+        },
+        {
+          "date": "2023",
+          "label": "Visitor Spend Insights 2020/2021, published 2023",
+          "source": "https://www.krtourism.ca/wp-content/uploads/2023/06/Kootenay-Rockies-Visitor-Spend-Insights-2020-20211-002.pdf#page=1"
+        }
+      ],
+      "dateNote": "The cited 2022 presentation already shows this stacked version."
     },
     {
       "id": "krt-horizontal",
@@ -189,6 +225,70 @@
       "extraction": {
         "method": "Isolated 25 native filled paths from PDF page 2 with PyMuPDF. Retained PDF coordinates, fill rules and source RGB colours."
       }
+    },
+    {
+      "id": "krt-mountain-symbol-2015",
+      "label": "Mountain and river symbol",
+      "file": "identity-collected/tourism-partners/krt-mountain-symbol-2015.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "10d9cee41827f84b9e2d44990d4977562f4dd7e257bf6f506d8f280a3aa1b9bf",
+      "observedDate": "2026-12-01",
+      "publisher": "Kootenay Rockies Tourism",
+      "sourcePage": "https://www.krtourism.ca/wp-content/uploads/2015/10/Annual-Report-FY15.pdf#page=22",
+      "sourceUrl": "https://www.krtourism.ca/wp-content/uploads/2015/10/Annual-Report-FY15.pdf",
+      "sourceLocator": "2014–15 annual report, PDF p. 22, above the contact block",
+      "notes": "The annual report back page uses the black peaks and blue river as a standalone symbol.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2015",
+      "designLabel": "Mountain and river symbol",
+      "versionLabel": "Published PDF · native SVG",
+      "extraction": {
+        "method": "Isolated 3 native paths from PDF page 22 with MuPDF. Retained source fills and geometry.",
+        "page": 22,
+        "region": [
+          158,
+          168,
+          450.3,
+          315
+        ],
+        "nativePathCount": 3
+      },
+      "sourceGround": "light",
+      "fidelityNote": "Original PDF paths with the source fills intact."
+    },
+    {
+      "id": "krt-guide-map-2018",
+      "label": "Boxed Kootenay Rockies masthead with regional map",
+      "file": "identity-collected/tourism-partners/krt-guide-map-2018.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "0d72cdb727e65c9d224238791a5c332692e912edc360a2c6b958ee912a085bca",
+      "observedDate": "2026-12-01",
+      "publisher": "Kootenay Rockies Tourism",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/dfa0f4db-ab9c-48e9-9826-95ec51da93c0/content#page=2",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/dfa0f4db-ab9c-48e9-9826-95ec51da93c0/content",
+      "sourceLocator": "2018 Touring & Exploring Guide, PDF p. 2, cover masthead",
+      "notes": "A provincial outline highlights the Kootenay Rockies beside the boxed cover title.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2018",
+      "designLabel": "Boxed Kootenay Rockies masthead with regional map",
+      "versionLabel": "Published PDF · native SVG",
+      "extraction": {
+        "method": "Isolated 20 native paths from PDF page 2 with MuPDF. Retained source fills and geometry. Padded the viewport to retain the full border stroke.",
+        "page": 2,
+        "region": [
+          71,
+          24,
+          408,
+          127
+        ],
+        "nativePathCount": 20
+      },
+      "sourceGround": "dark",
+      "markRole": "decorative",
+      "markRoleEvidence": "Regional map and masthead printed together on the 2018 visitor-guide cover.",
+      "fidelityNote": "Original PDF paths with the source fills intact."
     }
   ],
   "northern-bc-tourism": [
@@ -924,6 +1024,170 @@
         "method": "Isolated the outlined cover signature with pikepdf and converted its PDF paths and original clip to SVG with Poppler/Cairo.",
         "page": 1
       }
+    }
+  ],
+  "nelson-kootenay-lake-tourism": [
+    {
+      "id": "nelson-kootenay-lake-tourism-far-out-2013",
+      "label": "Mountain and lake with Far Out. For Real.",
+      "file": "identity-collected/tourism-partners/nelson-kootenay-lake-tourism-far-out-2013.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "6474602ab269b1a707f7b01c0631fb3e740904993e30dfeb20cf433896c6e935",
+      "observedDate": "2026-12-01",
+      "publisher": "Nelson Kootenay Lake Tourism Society",
+      "sourcePage": "https://www.nelsonkootenaylake.com/sites/default/files/images/NKLT-Documents/NKLT_ED%20Annual%20Report%202012-13.pdf#page=10",
+      "sourceUrl": "https://www.nelsonkootenaylake.com/sites/default/files/images/NKLT-Documents/NKLT_ED%20Annual%20Report%202012-13.pdf",
+      "sourceLocator": "2012–13 executive director’s annual report, PDF p. 10, original logo specimen",
+      "notes": "The first signature places a mountain and lake illustration above the handwritten name and yellow slogan.",
+      "evidenceType": "published-raster",
+      "specimenDate": "2013",
+      "versionLabel": "Annual report · embedded PNG",
+      "dateNote": "Kootenay Rockies Tourism announced the launch of this design on May 4, 2011.",
+      "sourceGround": "light",
+      "alsoSeen": [
+        {
+          "date": "2015",
+          "label": "2014–15 executive director’s annual report cover",
+          "source": "https://www.nelsonkootenaylake.com/sites/default/files/images/NKLT-Documents/NKLT_ED%20Annual%20Report%202014-15.pdf#page=1"
+        }
+      ],
+      "extraction": {
+        "method": "Extracted the embedded 325 × 168 image and applied the original soft mask, where supplied."
+      },
+      "fidelityNote": "Published image extracted at its original dimensions."
+    },
+    {
+      "id": "nelson-kootenay-lake-tourism-2017",
+      "label": "Distressed Nelson and Kootenay Lake wordmark",
+      "file": "identity-collected/tourism-partners/nelson-kootenay-lake-tourism-2017.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "bca902a7b2b7c2e6fb16b8ba7d52bd6776f1814c7db303fb055e2bf000446a81",
+      "observedDate": "2026-12-01",
+      "publisher": "Kootenay Rockies Tourism",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/dbff8139-7e28-4869-bf33-2601050c8738/content#page=17",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/dbff8139-7e28-4869-bf33-2601050c8738/content",
+      "sourceLocator": "2017 Touring & Exploring Guide, PDF p. 17, Finding Awesome advertisement",
+      "notes": "The lower-right signature in the Finding Awesome advertisement uses distressed teal lettering.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2017",
+      "designLabel": "Distressed Nelson and Kootenay Lake wordmark",
+      "versionLabel": "Published PDF · native SVG",
+      "extraction": {
+        "method": "Isolated 21 native paths from PDF page 17 with MuPDF. Retained source fills and geometry.",
+        "page": 17,
+        "region": [
+          252,
+          303,
+          364,
+          353
+        ],
+        "nativePathCount": 21
+      },
+      "fidelityNote": "Original PDF paths with the source fills intact."
+    },
+    {
+      "id": "nelson-kootenay-lake-tourism-2020",
+      "label": "Framed tourism wordmark, reverse",
+      "file": "identity-collected/tourism-partners/nelson-kootenay-lake-tourism-2020.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "506c48fa1004e29e18f0e82dac094f096ee62546e6f83580deb585251a12989e",
+      "observedDate": "2026-12-01",
+      "publisher": "Nelson Kootenay Lake Tourism Society",
+      "sourcePage": "https://www.nelsonkootenaylake.com/sites/default/files/images/nklt_travel_book_2020_WEB.pdf#page=2",
+      "sourceUrl": "https://www.nelsonkootenaylake.com/sites/default/files/images/nklt_travel_book_2020_WEB.pdf",
+      "sourceLocator": "2020–21 Travel Book, PDF p. 2, lower left",
+      "notes": "A white distressed wordmark sits inside an open frame finished with the italic word Tourism.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2020",
+      "designLabel": "Framed tourism wordmark, reverse",
+      "versionLabel": "Published PDF · native SVG",
+      "extraction": {
+        "method": "Isolated 30 native paths from PDF page 2 with MuPDF. Retained source fills and geometry.",
+        "page": 2,
+        "region": [
+          308,
+          666,
+          382,
+          709
+        ],
+        "nativePathCount": 30
+      },
+      "sourceGround": "dark",
+      "alsoSeen": [
+        {
+          "date": "2022",
+          "label": "2022–23 Travel Book, PDF p. 2",
+          "source": "https://www.nelsonkootenaylake.com/sites/default/files/2022-01/nklt_travel_book_2022-23-PrinterFile.pdf#page=2"
+        }
+      ],
+      "fidelityNote": "Original PDF paths with the source fills intact."
+    }
+  ],
+  "gold-rush-trail-tourism": [
+    {
+      "id": "gold-rush-trail-2017",
+      "label": "Gold Rush Trail route signature",
+      "file": "identity-collected/tourism-partners/gold-rush-trail-2017.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "a7da6e12335b7e679c99e25e9102156ea7eaeb4a71b34944ddcd184e48342d34",
+      "observedDate": "2026-12-01",
+      "publisher": "Cariboo Chilcotin Coast Tourism Association",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/9e5c1fba-c119-40ed-ae2e-34db4ba97fd2/content#page=48",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/9e5c1fba-c119-40ed-ae2e-34db4ba97fd2/content",
+      "sourceLocator": "2017 travel guide, PDF p. 48, Play the Rush advertisement",
+      "notes": "A yellow route line runs beside the stacked Gold Rush Trail name.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2017",
+      "designLabel": "Gold Rush Trail route signature",
+      "versionLabel": "Published PDF · native SVG",
+      "extraction": {
+        "method": "Isolated 20 native paths from PDF page 48 with MuPDF. Retained source fills and geometry.",
+        "page": 48,
+        "region": [
+          29,
+          377,
+          118.4,
+          446
+        ],
+        "nativePathCount": 20
+      },
+      "sourceGround": "light",
+      "fidelityNote": "Original PDF paths with the source fills intact."
+    },
+    {
+      "id": "gold-rush-trail-bc-2018",
+      "label": "Gold Rush Trail with British Columbia endorsement",
+      "file": "identity-collected/tourism-partners/gold-rush-trail-bc-2018.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "2021e72eacdabec6dfb3a287ef4086404e7e7f0a9cd1ff6579f41ba4a324d988",
+      "observedDate": "2026-12-01",
+      "publisher": "Cariboo Chilcotin Coast Tourism Association",
+      "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/0b2d704a-f995-43a2-88b2-464a6988ef6d/content#page=124",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/0b2d704a-f995-43a2-88b2-464a6988ef6d/content",
+      "sourceLocator": "2018 travel guide, PDF p. 124, Play the Rush advertisement",
+      "notes": "The route signature adds the British Columbia name and a small maple leaf.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2018",
+      "designLabel": "Gold Rush Trail with British Columbia endorsement",
+      "versionLabel": "Published PDF · native SVG",
+      "extraction": {
+        "method": "Isolated 37 native paths from PDF page 124 with MuPDF. Retained source fills and geometry.",
+        "page": 124,
+        "region": [
+          258,
+          655,
+          348.3,
+          737.4
+        ],
+        "nativePathCount": 37
+      },
+      "sourceGround": "light",
+      "fidelityNote": "Original PDF paths with the source fills intact."
     }
   ]
 }

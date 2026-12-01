@@ -22,6 +22,17 @@ const regionalDirectory = source('Destination BC regional partner directory', db
 const province2003 = source('Province of BC regional tourism associations backgrounder, March 2003', 'https://archive.news.gov.bc.ca/releases/archive/2001-2005/2003CSE0028-000289-Attachment1.htm')
 const governance = source('Kootenay Rockies Tourism governance manual, regional partnership history', 'https://www.krtourism.ca/wp-content/uploads/2024/12/Governance-Manual-January-26-2024.pdf')
 const caribooReport = source('CCCTA and CCCTMA Annual Service Report 2022–2023', 'https://industry.landwithoutlimits.com/resources/uploads/2023/11/CCCT-CCCTMA-2023-Annual-Report-Low-Res_email_ver.pdf')
+const caribooGuide2012 = source('2012 Cariboo Chilcotin Coast Travel & Touring Guide, PDF p. 4', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/9903ee5d-672a-4ca0-aefb-6c97351b0135/content#page=4')
+const caribooGuide2017 = source('2017 Cariboo Chilcotin Coast travel guide, PDF p. 48', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/9e5c1fba-c119-40ed-ae2e-34db4ba97fd2/content#page=48')
+const caribooGuide2018 = source('2018 Cariboo Chilcotin Coast travel guide, PDF p. 124', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/0b2d704a-f995-43a2-88b2-464a6988ef6d/content#page=124')
+const rockiesGuide2014 = source('2014 Kootenay Rockies travel guide, PDF p. 2', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5bb077e9-167d-4861-a32a-38d84f711903/content#page=2')
+const rockiesGuide2017 = source('2017 Kootenay Rockies Touring & Exploring Guide, PDF p. 17', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/dbff8139-7e28-4869-bf33-2601050c8738/content#page=17')
+const rockiesGuide2018 = source('2018 Kootenay Rockies Touring & Exploring Guide, PDF p. 2', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/dfa0f4db-ab9c-48e9-9826-95ec51da93c0/content#page=2')
+const nelson = 'https://www.nelsonkootenaylake.com/'
+const nelsonLaunch = source('Kootenay Rockies Tourism, May 2011 logo and slogan announcement', 'https://www.krtourism.ca/new-logo-and-slogan-for-nelson-kootenay-lake/')
+const nelsonStatements = source('Nelson Kootenay Lake Tourism Society, 2025 financial statements, PDF p. 8', nelson + 'sites/default/files/2025-06/Nelson%20Kootenay%20Lake%20Tourism%20Society%2C%20March%2031%2C%202025%20-%20FINANCIAL%20STATEMENTS.pdf#page=8')
+const nelsonBook = source('Nelson & Kootenay Lake 2020–2021 Travel Book, PDF p. 2', nelson + 'sites/default/files/images/nklt_travel_book_2020_WEB.pdf#page=2')
+const goldRushAgreement = source('Destination BC, Gold Rush Trail agreement announcement, June 2019', dbc + 'news/thompson-okanagan-and-cariboo-chilcotin-coast-sign-memorandum-of-understanding-for-gold-rush-trail/')
 const vcmContract = source('Destination BC agreement and amendments with society No. 9836', dbc + 'content/uploads/2018/06/VCM-FY1415-Contracts_Combined.pdf')
 const vcmNewsletter = source('Destination BC VCM newsletter, February 2024', dbc + 'newsletters/2024/02/vcm-february-1-2024.html')
 const islandGroup = source('4VI Group social enterprise model', 'https://www.4vigroup.com/home')
@@ -65,8 +76,8 @@ const records = [
     aliases: ['CCCTA', 'Cariboo Tourist Association', 'Land Without Limits'],
     officialUrl: 'https://industry.landwithoutlimits.com/',
     description: 'This regional nonprofit works with Destination BC and represents rural tourism operators in the Cariboo, Chilcotin and Central Coast.',
-    history: 'The association dates its history to 1962. Its 2022–23 service report is issued jointly with the Cariboo Chilcotin Coast Tourism Marketing Association. The shared report uses a mountain-and-river mark, while the February 2024 guidelines also document use of the earlier maple-leaf design.',
-    relations: [regionalPartner], sources: [regionalDirectory, province2003, caribooReport, vcmNewsletter],
+    history: 'The association dates its history to 1962. The 2012 Travel & Touring Guide already uses the stacked mountain-and-river mark. The 2022–23 report with the Cariboo Chilcotin Coast Tourism Marketing Association uses it again. The February 2024 grant guidelines show the separate maple-leaf design.',
+    relations: [regionalPartner], sources: [regionalDirectory, province2003, caribooGuide2012, caribooReport, vcmNewsletter],
     cover: 'cccta-mountains'
   },
   {
@@ -82,10 +93,34 @@ const records = [
     id: kootenay, name: 'Kootenay Rockies Tourism Association', shortName: 'Kootenay Rockies Tourism', kind: organization, from: 1978,
     aliases: ['KRT', 'Tourism Rockies', 'BC Rockies'], officialUrl: 'https://www.krtourism.ca/company-profile/',
     description: 'The regional nonprofit provides development, marketing and industry support in southeastern BC.',
-    history: 'Kootenay Rockies Tourism dates its operation to 1978. The Province called the funding partner Tourism Rockies in 2003. From April 2015 its partner projects moved away from the integrated Kootenay Rockies and Super, Natural BC logo. Its separate mountain-and-river signature is documented in horizontal and stacked layouts.',
-    relations: [regionalPartner], sources: [source('Kootenay Rockies Tourism company profile', 'https://www.krtourism.ca/company-profile/'), province2003, governance,
+    history: 'Kootenay Rockies Tourism dates its operation to 1978. The Province called the funding partner Tourism Rockies in 2003. The 2014 cover pairs the regional name with the oval Super, Natural BC logo. Partner projects moved away from that integrated signature in April 2015. The 2014–15 annual report shows the mountain-and-river symbol on its own. The 2018 guide pairs a boxed regional masthead and map with the newer provincial signature elsewhere on the cover.',
+    relations: [regionalPartner], sources: [source('Kootenay Rockies Tourism company profile', 'https://www.krtourism.ca/company-profile/'), province2003, governance, rockiesGuide2014, rockiesGuide2018,
+      source('Kootenay Rockies Tourism 2014–15 annual report, PDF p. 22', 'https://www.krtourism.ca/wp-content/uploads/2015/10/Annual-Report-FY15.pdf#page=22'),
       source('Kootenay Rockies Tourism notice on the 2015 partner logo transition', 'https://www.krtourism.ca/february-2015-newsletter/')],
     cover: 'krt-horizontal'
+  },
+  {
+    id: 'nelson-kootenay-lake-tourism', name: 'Nelson Kootenay Lake Tourism Society', shortName: 'Nelson Kootenay Lake Tourism', kind: organization, from: 2009,
+    aliases: ['NKLT', 'Nelson and Kootenay Lake Tourism', 'Finding Awesome', 'Far Out. For Real.'],
+    officialUrl: nelson,
+    description: 'The nonprofit markets Nelson and Kootenay Lake communities as a four-season destination.',
+    history: 'Incorporated on October 2, 2009, the society launched its mountain-and-lake signature and “Far Out. For Real.” slogan in spring 2011. Finding Awesome began in October 2016. The 2017 regional guide shows the new distressed wordmark in its campaign ad. The 2020–21 Travel Book uses a framed version with “Tourism” below.',
+    relations: [partner(kootenay, 'Regional marketing partner identified in the 2011 launch')],
+    sources: [nelsonStatements, nelsonLaunch,
+      source('Kootenay Business, January 2017 interview with the executive director', 'https://kootenaybiz.com/10people/article/dianna_ducs'),
+      rockiesGuide2017, nelsonBook],
+    cover: 'nelson-kootenay-lake-tourism-2020',
+    nextAction: 'Locate a native vector of the original mountain-and-lake logo with the “Far Out. For Real.” slogan.'
+  },
+  {
+    id: 'gold-rush-trail-tourism', name: 'Gold Rush Trail', kind: program,
+    aliases: ['BC Gold Rush Trail', 'Play the Rush', 'Gold Rush Trail Quest'],
+    officialUrl: 'https://goldrushtrail.ca/',
+    description: 'A destination marketing and development initiative for the historic travel corridor from New Westminster to Barkerville.',
+    history: 'The 2017 Cariboo guide already promotes the route through Play the Rush. The 2018 guide shows a British Columbia endorsement added beneath the trail name. The two regional tourism associations signed a memorandum on May 28, 2019, to coordinate promotion and development of the route.',
+    relations: [partner(cariboo, 'Regional partner in the 2019 agreement'), partner(tota, 'Regional partner in the 2019 agreement')],
+    sources: [caribooGuide2017, caribooGuide2018, goldRushAgreement],
+    cover: 'gold-rush-trail-bc-2018'
   },
   {
     id: north, name: 'Northern British Columbia Tourism Association', shortName: 'Northern BC Tourism', kind: organization,

@@ -3531,6 +3531,78 @@ export const COLLECTED_DISPLAY = {
    "palette": true
   }
  },
+ "krt-mountain-symbol-2015": {
+  "light": {
+   "file": "identity-display/krt-mountain-symbol-2015.light.svg",
+   "aspect": 2.0396,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/krt-mountain-symbol-2015.dark.svg",
+   "aspect": 2.0396,
+   "recoloured": true
+  }
+ },
+ "krt-guide-map-2018": {
+  "light": {
+   "file": "identity-display/krt-guide-map-2018.light.svg",
+   "aspect": 3.5889,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/krt-guide-map-2018.dark.svg",
+   "aspect": 3.5889,
+   "recoloured": false
+  }
+ },
+ "nelson-kootenay-lake-tourism-2017": {
+  "light": {
+   "file": "identity-display/nelson-kootenay-lake-tourism-2017.light.svg",
+   "aspect": 2.398,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/nelson-kootenay-lake-tourism-2017.dark.svg",
+   "aspect": 2.398,
+   "recoloured": true
+  }
+ },
+ "nelson-kootenay-lake-tourism-2020": {
+  "light": {
+   "file": "identity-display/nelson-kootenay-lake-tourism-2020.light.svg",
+   "aspect": 1.7702,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/nelson-kootenay-lake-tourism-2020.dark.svg",
+   "aspect": 1.7702,
+   "recoloured": false
+  }
+ },
+ "gold-rush-trail-2017": {
+  "light": {
+   "file": "identity-display/gold-rush-trail-2017.light.svg",
+   "aspect": 1.3196,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/gold-rush-trail-2017.light.svg",
+   "aspect": 1.3196,
+   "recoloured": false
+  }
+ },
+ "gold-rush-trail-bc-2018": {
+  "light": {
+   "file": "identity-display/gold-rush-trail-bc-2018.light.svg",
+   "aspect": 1.1421,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/gold-rush-trail-bc-2018.light.svg",
+   "aspect": 1.1421,
+   "recoloured": false
+  }
+ },
  "nbcta-horizontal": {
   "light": {
    "file": "identity-display/nbcta-horizontal.light.svg",
@@ -4071,6 +4143,18 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/tourism-richmond-pacific-authentic-white.dark.svg",
    "aspect": 11.8883,
    "recoloured": false
+  }
+ },
+ "destination-castlegar-heart-kootenays-2026-vector": {
+  "light": {
+   "file": "identity-display/destination-castlegar-heart-kootenays-2026-vector.light.svg",
+   "aspect": 2.8721,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/destination-castlegar-heart-kootenays-2026-vector.dark.svg",
+   "aspect": 2.8721,
+   "recoloured": true
   }
  },
  "snbc-canada-no-oval-2012": {
