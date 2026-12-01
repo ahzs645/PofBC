@@ -57,7 +57,7 @@ All source records are now accounted for. Artwork acceptance remains open as lis
 
 ## Acceptance and validation
 
-The four outlined SVGs retain their previous geometry. Only #242’s material wording and #320’s title/description changed. Structural checks found no embedded raster, live text, script or external resource dependency, and no duplicate IDs within any file. The prior review rendered these studies and their registration proofs with Inkscape. Those earlier proofs are preserved here; they are not evidence of a fresh browser or site run.
+The four outlined SVGs retain their previous geometry. Metadata corrections clarify #242’s material wording, #320’s contributor and physical-object uncertainty, and the location of the study documentation. Structural checks found no embedded raster, live text, script or external resource dependency, and no duplicate IDs within any file. The prior review rendered these studies and their registration proofs with Inkscape. Those earlier proofs are preserved here; they are not evidence of a fresh browser or site run.
 
 Twenty-one focused assertions passed against the prepared archive/history modules evaluated in an isolated JavaScript runtime with the repository’s actual logo data. The checked-in Node tests cover source-byte integrity, date-event separation, shared publication/station identities, qualified badge-family links and the history regression. The full Node suite, React/Vite build and browser checks have not run in this continuation because the computer environment was unavailable.
 
@@ -78,4 +78,5 @@ No new artwork is made a default gallery asset by this intake. The remaining rec
 - [Root and Branch, May 1922 issue](https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21445).
 - [BC Forest Service Oval Tradition, 2011](https://bcfs100.for.gov.bc.ca/docs/pdf/6/406.pdf), including the earlier 1921 oval example and the 1922 masthead. Raster figures in a PDF do not establish that native vectors are available.
 - [BC Forest Service timeline](https://bcfs100.for.gov.bc.ca/bscripts/timeline.asp), used for institutional context rather than specimen date bounds.
+- [Pemberton Museum’s BCFS patches record](https://www.pembertonmuseum.org/objects/bcfs-patches/), item m, for the separate Superior Stamp maker comparison with #429.
 - [TranBC’s related Cranbrook sign photograph](https://www.flickr.com/photos/tranbc/52281153166/in/album-72157719052865757), dated 1966 in the original frame; useful for comparison with #282 without asserting identical artwork.

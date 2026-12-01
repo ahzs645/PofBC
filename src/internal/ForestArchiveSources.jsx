@@ -60,6 +60,11 @@ export function ForestArchiveSources({ logoId = null }) {
                     </p>
                     <ul>
                       {record.notes.map((line) => <li key={line}>{line}</li>)}
+                      {(record.supportingSources ?? []).map((source) => (
+                        <li key={source.url}>
+                          Supporting source: <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
+                        </li>
+                      ))}
                       {record.maker && <li>Maker: {record.maker}.</li>}
                       {record.material && <li>Material: {record.material}.</li>}
                       {record.photographer && <li>Photographer: {record.photographer}.</li>}

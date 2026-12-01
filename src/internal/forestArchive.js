@@ -38,7 +38,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 236,
@@ -67,7 +68,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 242,
@@ -97,7 +99,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 260,
@@ -136,7 +139,17 @@ export const FOREST_ARCHIVE = [
       "The repository already holds a larger masthead raster from the issue.",
       "This is a documented 1922 variant; the oval-history paper also documents a 1921 example."
     ],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": [
+      {
+        "title": "Root and Branch, vol. 1, no. 1 · May 1922 issue",
+        "url": "https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21445"
+      },
+      {
+        "title": "BC Forest Service Oval Tradition (2011) · 1921 and 1922 examples, pp. 2–3",
+        "url": "https://bcfs100.for.gov.bc.ca/docs/pdf/6/406.pdf"
+      }
+    ]
   },
   {
     "id": 261,
@@ -175,7 +188,13 @@ export const FOREST_ARCHIVE = [
       "Retain both source images while sharing the masthead design relationship.",
       "The cover’s caricature and fine text need the full issue scan for a faithful reconstruction."
     ],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": [
+      {
+        "title": "Root and Branch, vol. 1, no. 1 · May 1922 issue",
+        "url": "https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21445"
+      }
+    ]
   },
   {
     "id": 263,
@@ -196,7 +215,7 @@ export const FOREST_ARCHIVE = [
       "value": null,
       "certainty": "explicitly-uncertain",
       "label": "Manufacture date unknown",
-      "note": "The contributor reports finding it in an old barn near Golden and asks for dating information."
+      "note": "The contributor purchased it from a person in central BC who said it had been found in an old barn near Golden; dating remains uncertain."
     },
     "coverage": "not-held-as-complete-item",
     "maker": "British Columbia Stamp Works Ltd.; Chief Plastics mark, as reported by the contributor",
@@ -217,7 +236,8 @@ export const FOREST_ARCHIVE = [
       "The contributor explicitly identifies the front and reverse as the same badge.",
       "The wording and oval configuration differ from the other plastic badges."
     ],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": []
   },
   {
     "id": 264,
@@ -250,7 +270,8 @@ export const FOREST_ARCHIVE = [
       "Keep this metal Fire Warden shield distinct from the plastic Fire Warden badges and Prevention Officer wording."
     ],
     "relatedLogos": [],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": []
   },
   {
     "id": 265,
@@ -290,7 +311,8 @@ export const FOREST_ARCHIVE = [
       "The contributor reports no maker hallmark on the reverse.",
       "A contributor comparison with item 264 is not independent dating evidence."
     ],
-    "relatedLogos": []
+    "relatedLogos": [],
+    "supportingSources": []
   },
   {
     "id": 266,
@@ -325,7 +347,8 @@ export const FOREST_ARCHIVE = [
       "Keep its plastic construction and wording distinct from metal Prevention Officer shields."
     ],
     "relatedLogos": [],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": []
   },
   {
     "id": 281,
@@ -356,7 +379,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 282,
@@ -386,7 +410,13 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": [
+      {
+        "title": "TranBC · related Cranbrook sign photograph, 1966",
+        "url": "https://www.flickr.com/photos/tranbc/52281153166/in/album-72157719052865757"
+      }
+    ]
   },
   {
     "id": 318,
@@ -415,7 +445,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 320,
@@ -446,7 +477,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 375,
@@ -475,7 +507,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 410,
@@ -510,7 +543,8 @@ export const FOREST_ARCHIVE = [
       "Keep the station name and fire-danger display as application artwork; the small hazard-board text is not fully resolved."
     ],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 412,
@@ -549,7 +583,8 @@ export const FOREST_ARCHIVE = [
     "notes": [
       "Preserve the two photographs without counting them as two corporate logo designs."
     ],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": []
   },
   {
     "id": 417,
@@ -587,7 +622,8 @@ export const FOREST_ARCHIVE = [
     "notes": [
       "The fire-danger display is an application detail; illegible labels need another source."
     ],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": []
   },
   {
     "id": 429,
@@ -619,10 +655,16 @@ export const FOREST_ARCHIVE = [
     ],
     "notes": [
       "The British Columbia / Forest Service wording differs from the Lands Department badge.",
-      "A similar Pemberton Museum badge has a different reported maker; do not transfer that maker here."
+      "A similar plastic Fire Warden badge at Pemberton Museum is catalogued with a Superior Stamp Vancouver BC mark. It is a different specimen and does not change the maker reported for this item."
     ],
     "relatedLogos": [],
-    "relatedPatches": []
+    "relatedPatches": [],
+    "supportingSources": [
+      {
+        "title": "Pemberton Museum · BCFS patches, item m (Superior Stamp badge)",
+        "url": "https://www.pembertonmuseum.org/objects/bcfs-patches/"
+      }
+    ]
   },
   {
     "id": 430,
@@ -654,11 +696,12 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 431,
-    "title": "Metal FOREST FIRE PREVENTION OFFICER shield, second specimen",
+    "title": "FOREST FIRE PREVENTION OFFICER shield, gallery reference 431",
     "kind": "badge",
     "jurisdiction": "provincial",
     "credit": "Piet Broersen",
@@ -692,7 +735,8 @@ export const FOREST_ARCHIVE = [
       "The source’s possible-precursor question remains a hypothesis.",
       "Metallic appearance does not establish a material composition."
     ],
-    "relatedLogos": []
+    "relatedLogos": [],
+    "supportingSources": []
   },
   {
     "id": 529,
@@ -728,7 +772,8 @@ export const FOREST_ARCHIVE = [
       "The gallery title also says Hat Badge; the caption does not establish that as the definite object type."
     ],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 555,
@@ -758,7 +803,8 @@ export const FOREST_ARCHIVE = [
     ],
     "relatedLogos": [],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   },
   {
     "id": 589,
@@ -795,7 +841,8 @@ export const FOREST_ARCHIVE = [
       "The green shapes read as branches or fronds; an intended hand motif is not confirmed by the source."
     ],
     "relatedPatches": [],
-    "relatedGalleryItems": []
+    "relatedGalleryItems": [],
+    "supportingSources": []
   }
 ]
 

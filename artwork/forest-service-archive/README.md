@@ -20,6 +20,6 @@ The #242 blue/cream colors, repaired corners and fastener circles are interpreta
 
 The [#265/#431/S51 comparison](proofs/265-431-s51-comparison.jpg) documents a related badge family. It does not prove a shared die or justify a merge.
 
-The prior review rendered the studies and proofs with Inkscape. In this intake the drawings were recovered from its embedded downloads; geometry was preserved. Only #242’s material description and #320’s title/description were corrected. Fresh site rendering, light/dark previews and downloads remain to be checked before promotion.
+The prior review rendered the studies and proofs with Inkscape. In this intake the drawings were recovered from its embedded downloads; geometry was preserved. Metadata corrections clarify #242’s material description, #320’s contributor and physical-object uncertainty, and where the study documentation is held. Fresh site rendering, light/dark previews and downloads remain to be checked before promotion.
 
 The full saved review package also contains editable companions, font subsets, independent tag-face masters and build scripts. This repository intake includes the four outlined drawings recoverable from the review’s downloads; it does not claim to include all eleven SVGs in that package.

@@ -60,7 +60,7 @@ const NOTES = [
     id: 'airtanker',
     test: (label) => /Air\s*tanker/i.test(label),
     era: 'Airtanker conversions recorded in 1958',
-    text: 'The timeline records Stearman and Avenger aircraft converted for airtanker use in 1958. This operational event does not establish the introduction of the Airtanker Operations wording on this object.'
+    text: 'The timeline records Stearman conversions in 1958 and Avenger conversions around the same time. This operational event does not establish the introduction of the Airtanker Operations wording on this object.'
   },
   {
     id: 'wildfire',
