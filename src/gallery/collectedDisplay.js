@@ -3640,6 +3640,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "nbcta-travel-guide-boxed-masthead-2017": {
+  "light": {
+   "file": "identity-display/nbcta-travel-guide-boxed-masthead-2017.light.svg",
+   "aspect": 4.9524,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/nbcta-travel-guide-boxed-masthead-2017.dark.svg",
+   "aspect": 4.9524,
+   "recoloured": false
+  }
+ },
  "tota-initials": {
   "light": {
    "file": "identity-display/tota-initials.light.svg",
@@ -4218,6 +4230,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "canadian-signature-experiences-framed-2013-native-vector": {
+  "light": {
+   "file": "identity-display/canadian-signature-experiences-framed-2013-native-vector.light.svg",
+   "aspect": 1.0289,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/canadian-signature-experiences-framed-2013-native-vector.light.svg",
+   "aspect": 1.0289,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "small-town-love-heart-2015": {
   "light": {
    "file": "identity-display/small-town-love-heart-2015.light.svg",
@@ -4348,6 +4373,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/haida-gwaii-red-2014.dark.svg",
    "aspect": 6.4621,
    "recoloured": true
+  }
+ },
+ "world-famous-alaska-highway-2015-native-vector": {
+  "light": {
+   "file": "identity-display/world-famous-alaska-highway-2015-native-vector.light.svg",
+   "aspect": 1.4597,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/world-famous-alaska-highway-2015-native-vector.light.svg",
+   "aspect": 1.4597,
+   "recoloured": false,
+   "plate": true
   }
  },
  "canada-winter-games-pg-full-colour-2013": {
@@ -7615,6 +7653,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "rdffg-colour-sponsor-2012-native-vector": {
+  "light": {
+   "file": "identity-display/rdffg-colour-sponsor-2012-native-vector.light.svg",
+   "aspect": 4.5051,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/rdffg-colour-sponsor-2012-native-vector.dark.svg",
+   "aspect": 4.5051,
+   "recoloured": false
+  }
+ },
  "rd-kitimat-stikine-website": {
   "light": {
    "file": "identity-display/rd-kitimat-stikine-website.light.svg",
@@ -7925,6 +7975,54 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/rd-sunshine-coast-strategic-plan-rosette.light.svg",
    "aspect": 1.0016,
+   "recoloured": false
+  }
+ },
+ "rd-thompson-nicola-oval-colour-2014-report": {
+  "light": {
+   "file": "identity-display/rd-thompson-nicola-oval-colour-2014-report.light.svg",
+   "aspect": 1.6347,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/rd-thompson-nicola-oval-colour-2014-report.light.svg",
+   "aspect": 1.6347,
+   "recoloured": false
+  }
+ },
+ "rd-thompson-nicola-horizontal-reverse-2021-report": {
+  "light": {
+   "file": "identity-display/rd-thompson-nicola-horizontal-reverse-2021-report.light.svg",
+   "aspect": 4.9323,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/rd-thompson-nicola-horizontal-reverse-2021-report.dark.svg",
+   "aspect": 4.9323,
+   "recoloured": false
+  }
+ },
+ "rd-thompson-nicola-vertical-reverse-tagline-2021-report": {
+  "light": {
+   "file": "identity-display/rd-thompson-nicola-vertical-reverse-tagline-2021-report.light.svg",
+   "aspect": 1.6169,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/rd-thompson-nicola-vertical-reverse-tagline-2021-report.dark.svg",
+   "aspect": 1.6169,
+   "recoloured": false
+  }
+ },
+ "rd-thompson-nicola-vertical-reverse-2024-report": {
+  "light": {
+   "file": "identity-display/rd-thompson-nicola-vertical-reverse-2024-report.light.svg",
+   "aspect": 1.981,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/rd-thompson-nicola-vertical-reverse-2024-report.dark.svg",
+   "aspect": 1.981,
    "recoloured": false
   }
  },
@@ -10279,6 +10377,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/kitimat-tourism-script-2013.dark.svg",
    "aspect": 4.507,
+   "recoloured": false
+  }
+ },
+ "kitimat-youre-invited-stamp-2017": {
+  "light": {
+   "file": "identity-display/kitimat-youre-invited-stamp-2017.light.svg",
+   "aspect": 1.1124,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/kitimat-youre-invited-stamp-2017.dark.svg",
+   "aspect": 1.1124,
    "recoloured": false
   }
  },
