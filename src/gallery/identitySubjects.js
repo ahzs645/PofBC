@@ -1737,9 +1737,17 @@ const CURATED_SUBJECTS = [
         "title": "ETSI-BC logo downloads",
         "url": "https://www.etsi-bc.ca/logos/",
         "note": "The source links to a folder of full-name, short and stacked versions."
+      },
+      {
+        "title": "Southern Interior Development Initiative Trust annual report, 2012, back cover",
+        "url": "https://www.etsi-bc.ca/wp-content/uploads/2021/03/2012_SIDIT_Annual_Report.pdf#page=66"
+      },
+      {
+        "title": "Trust announcement of the ETSI-BC name, March 10, 2021",
+        "url": "https://www.etsi-bc.ca/introducing-etsibc/"
       }
     ],
-    "nextAction": "Inspect the downloadable variants and source the earlier SIDIT identity.",
+    "nextAction": "Look for a dated source for the first use of the Southern Interior Development Initiative Trust wordmark.",
     "note": "Former and current names require their own dated artwork; short and stacked variants are not new organizations.",
     "relations": []
   },
