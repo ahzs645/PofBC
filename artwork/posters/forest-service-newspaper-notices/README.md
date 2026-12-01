@@ -26,7 +26,7 @@ These dates establish **publication sightings**, not creation, first publication
 | [`review/hold-that-match-source-and-vector.png`](review/hold-that-match-source-and-vector.png) | Archived Hold clipping beside the clean vector. |
 | [`source/`](source/) | Rebuild scripts, measured layouts, glyph designs, registrations, provenance and validation. |
 
-Neither production SVG contains an image element, live lettering or a rasterized page. The artwork is constructed from paths, rectangles, circles, ellipses and three star polygons. The original scans remain separate references. Both editable SVGs also contain **zero image elements**.
+Neither production SVG contains an image element, live lettering or a rasterized page. The artwork is constructed from paths, rectangles, circles, ellipses and polygons. Paul's frame includes sixteen clipped terminal polygons at its four diagonal joins, alongside the three star ornaments. The original scans remain separate references. Both editable SVGs also contain **zero image elements**.
 
 Working canvases are **1000 × 1810** for Paul and **1000 × 1830** for Hold. These are rectified drawing coordinates, not measured paper sizes. The viewer's default export widths are 10 inches, with proportionate heights of 18.1 and 18.3 inches; these are selected output dimensions.
 
@@ -75,14 +75,22 @@ Native-scale comparisons changed the initial font selection and sizing:
 
 | Role | Final font | Treatment |
 | --- | --- | --- |
-| Ordinary paragraphs and drop capitals | **Old Standard TT Bold**, bundled as the renamed Latin subset **PofBC Forest Newspaper Text** | Paragraph capitals measure approximately 12.5 supplied-screenshot pixels; source line breaks and justification are retained. |
+| Ordinary paragraphs | **Nimbus Roman Bold** | Selected by controlled overlap with natural word metrics; local paragraph size and the documented horizontal fits follow the source. |
+| Large H and D drop capitals | **C059 Bold** | Tested separately inside the original measured footprints; the explicitly placed glyphs remain grouped with their opening paragraphs. |
+| Address lettering | **Old Standard TT Bold**, bundled as **PofBC Forest Newspaper Text** | The earlier address treatment is retained. |
 | Forest Service identification | **C059 Bold** | Measured word positions and letter spacing; title case in Paul, uppercase in Hold. |
 | Hold's italic slogan | **Nimbus Roman Bold Italic** | Reviewed individual ink boxes for PREVENT FOREST; more tightly set FIRES. |
 | Tiny government caption | **Libre Franklin Bold**, bundled as **PofBC Forest Newspaper Caption** | A practical substitute at the source's very small size. |
 
-The initial Caslon proof at 13.5-pixel body cap height was too large and crowded. Native-source capitals measured approximately 12.5 pixels, and Old Standard Bold better reproduced the narrower ordinary-letter rhythm. The correction restored the larger spaces between words. The service capitals use approximately 19 pixels for Paul and 20.5 for Hold.
+The first proof used Caslon at 13.5-pixel cap height, followed by Old Standard Bold at 12.5 pixels. A follow-up controlled test compared fonts at measured local cap heights while retaining natural word metrics, so individual word stretching could not conceal a mismatch. Nimbus Roman Bold improved the mean soft-Dice overlap across twelve Paul opening words from **0.742 to 0.841**, without horizontal compression. These are diagnostic sample scores, not whole-page accuracy or typeface authentication.
 
-`review/body-font-comparison.png`, `source/body-font-review.md`, `source/body-font-metrics.json` and `source/measured-cap-heights.json` document the comparison. Candidate words were normalized to observed ink boxes; overlap and ink ratios are selection aids, not typeface authentication. No exact original foundry face is asserted.
+The measured Paul opening uses an **11.8-pixel** cap height; its timber and precautions paragraphs use **12.5** and **12.6**. Hold uses **12.8**, **12.5** and **13.3** for its opening, timber and rangers paragraphs. These values are in the supplied screenshots' coordinate systems and are mapped into the working canvases. Hold's justified opening and rangers lines use consistent horizontal factors of **0.948** and **0.942**; the timber paragraph uses natural width. Final ragged lines retain their measured whole-line width fits. In a balanced sixteen-word Hold test, this calibrated Nimbus treatment scored **0.805**, compared with **0.708** for Old Standard at the matched local sizes.
+
+The large **H is explicitly positioned**, as a separate font glyph inside the opening paragraph layer. Its source-derived box is retained: x 105, baseline 383, width 28 and cap height 28 in supplied-image coordinates. The native scan supports that placement. C059 Bold gives a closer H shape in that fixed footprint than the previous Old Standard Bold. Hold's D also uses C059, and its previously oversized width is corrected to the measured working ink box **x 182.667, y 596.444, width 45.333, height 47.556**. Neither initial is an automatic text float.
+
+Paul's **AD has the same capital height as P and B** in the source; it is not reduced to a smaller cap size. Its narrower observed width is fitted separately to **37.333 working units**. The first line then uses observed word starts while the remaining words keep Nimbus's natural metrics. This brings Paul back to its observed x 240 instead of shifting H to compensate for lettering width.
+
+`source/font-refinement.md`, `source/paragraph-cap-heights.json`, `source/paul-opening-word-anchors.json` and the refinement review sheets document the current choices. `review/body-font-comparison.png` and `source/body-font-review.md` retain the earlier word-box-normalized study as history. No exact original foundry face is asserted. The service capitals remain approximately 19 supplied pixels for Paul and 20.5 for Hold.
 
 Old Standard and Libre Franklin derivatives retain their OFL notices. C059 and Nimbus Roman are supplied unmodified with the URW copyright, AGPL-3 and font-exception text. See [`fonts/README.md`](fonts/README.md) for individual files and source links.
 
@@ -101,7 +109,9 @@ THE PROVINCE OF BRITISH COLUMBIA
 
 Some source letters are degraded. They are regularized in the reconstruction. The crest caption and the motto inside the related engraving have separate provenance.
 
-Paul has **three five-point stars** and a frame made of short printer-rule marks. Hold has a **solid circular bullet** and a plain frame. Both carry their printed Department of Lands and Forests identification and Parliament Buildings/Victoria address.
+Paul has **three five-point stars** and a frame made of short printer-rule marks. At all four corners, shortened bars meet along a **45-degree white mitre seam**. The seam is 2.8 working units across, approximately 21% of the 13.4-unit band width, following the ratio in the clearer supplied corner detail. The output consists of full rectangles and geometrically clipped terminal polygons, with no masks, clipping paths or white overpainting. The source's damaged ink and individual mark phase are regularized. See `review/paul-bunyan-border-refinement.png`, `review/paul-bunyan-border-corners.png` and `source/border-geometry.json`.
+
+Hold has a **solid circular bullet** and a plain frame. Both carry their printed Department of Lands and Forests identification and Parliament Buildings/Victoria address.
 
 ## Rebuilding and editing
 
@@ -111,10 +121,14 @@ From the repository root:
 python artwork/posters/forest-service-newspaper-notices/source/build_headline.py
 python artwork/posters/forest-service-newspaper-notices/source/build_display_serif.py
 python artwork/posters/forest-service-newspaper-notices/source/build.py
+python artwork/posters/forest-service-newspaper-notices/source/validate_fonts.py
+python artwork/posters/forest-service-newspaper-notices/source/audit_drop_caps.py src/posters/forest-service/paul-bunyan.svg --json artwork/posters/forest-service-newspaper-notices/source/drop-cap-validation.json
+python artwork/posters/forest-service-newspaper-notices/source/audit_hold_drop_cap.py src/posters/forest-service/hold-that-match.svg --json artwork/posters/forest-service-newspaper-notices/source/hold-drop-cap-validation.json
+python artwork/posters/forest-service-newspaper-notices/source/validate_border.py
 node --test src/posters/catalogue.test.js
 ```
 
-The build uses Python, FontTools, NumPy, Pillow and PyMuPDF. Held upstream sources are read from `artwork/notices/rule-of-road/fonts/`. The two unmodified URW OTFs and the generated display fonts are supplied in this package. `prepare_layout.py` records the initial measured transcription and final cap-height adjustments; ordinary edits can be made directly in `source/*-layout.json`. More detailed word/letter positions are in `source/*-word-boxes.json`.
+The build uses Python, FontTools, NumPy, Pillow and PyMuPDF; the independent drop-cap bounds audit also uses Inkscape. Held upstream sources are read from `artwork/notices/rule-of-road/fonts/`. The three unmodified URW OTFs and the generated display fonts are supplied in this package. `prepare_layout.py` records the measured transcription, paragraph size/width calibrations and opening word anchors; ordinary edits can be made directly in `source/*-layout.json`. More detailed word/letter positions are in `source/*-word-boxes.json`.
 
 The production build creates both SVG forms, the rectified viewer references, source/vector sheets, ink overlays and structural validation. It reads source pixels only for reference preparation and review. Glyph geometry is built from manually authored paths, fonts and the held vector component.
 
@@ -129,6 +143,8 @@ Both objects are integrated into the Forest Service collection, source compariso
 - `?view=posters&poster=paul-bunyan`
 - `?view=posters&poster=hold-that-match`
 
-The existing catalogue suite passes **36 tests**. Structural verification checks unique IDs, named layers and the absence of image/live-text elements in the outlined masters. Browser validation covers all 19 selectable artwork parts, both source comparisons, SVG exports, fonts, gallery/viewer themes and mobile layouts. See `source/validation.json` and `source/browser-validation.json` for the recorded checks.
+The current catalogue suite passes **37 tests**, including the updated poster/sticker collection structure. Structural verification checks unique IDs, named layers and the absence of image/live-text elements in the outlined masters. The original browser verification covers all 19 selectable artwork parts, both source comparisons, SVG exports, fonts, gallery/viewer themes and mobile layouts. See `source/validation.json`, `source/browser-validation.json` and `source/refinement-catalogue-validation.json` for their respective scopes.
+
+The refinement was checked again in the actual viewer: both opening paragraphs, the four other revised body panels, source overlays, mobile layout and SVG downloads. All used embedded font families, weights and styles load and match the packaged font bytes; their character maps cover every used character. Outlined and editable contours agree within the small rasterization differences recorded in `source/refinement-browser-validation.json`. Independent rendered-bounds checks verify both drop caps; deliberately colliding or detached initials fail. The border check verifies all four white diagonal seams and rejects the previous square overlap. Reports and source/before/refined proofs are held with the artwork.
 
 These are documented reconstructions of historical advertisements, not original production files or current fire-safety notices.

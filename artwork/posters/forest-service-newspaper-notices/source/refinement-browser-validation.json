@@ -1,0 +1,427 @@
+{
+  "checked": "2026-12-01T17:00:33.551Z",
+  "browser": "158.0.8127.0",
+  "scope": "Focused refinement check: actual viewer opening blocks, source overlay, mobile layout, SVG export, editable font roles and load status, and outlined/editable rendering. The unchanged broad navigation/theme suite is recorded in browser-validation.json.",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_http_responses": [],
+  "notices": {
+    "paul-bunyan": {
+      "checks": {
+        "opening_part_link": true,
+        "opening_source_overlay": true,
+        "mobile_opening_no_horizontal_overflow": true
+      },
+      "artifacts": {
+        "outlined": {
+          "viewBox": "0 0 1000 1810",
+          "text_elements": 0,
+          "images": 0,
+          "fonts": [],
+          "used_fonts": [],
+          "roles": {
+            "dropcap": null,
+            "opening": null,
+            "address": null,
+            "issuer": null,
+            "action": null
+          },
+          "path": "src/posters/forest-service/paul-bunyan.svg",
+          "sha256": "ea1e2e3b9e619ba39b2c869cb4f0da3a3bc454b59220dc37b03fba943b9ddbc4",
+          "bytes": 454760
+        },
+        "editable": {
+          "viewBox": "0 0 1000 1810",
+          "text_elements": 241,
+          "images": 0,
+          "fonts": [
+            {
+              "family": "Nimbus Roman",
+              "weight": "700",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "Nimbus Roman",
+              "weight": "700",
+              "style": "italic",
+              "status": "unloaded"
+            },
+            {
+              "family": "PofBC Forest Display Serif",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "PofBC Forest Newspaper Caption",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "PofBC Forest Newspaper Text",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "PofBC Forest Newspaper Display",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            }
+          ],
+          "used_fonts": [
+            {
+              "family": "\"PofBC Forest Newspaper Caption\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": " ABCEFGHILMNOPRSTUV",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Display\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": "ABLNPUY",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Display Serif\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": "DEFHILNOPRSTVWadefhilmnoprstuv",
+              "available": true
+            },
+            {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal",
+              "characters": "BCFHSabcehilmorstuv",
+              "available": true
+            },
+            {
+              "family": "\"Nimbus Roman\"",
+              "weight": "700",
+              "style": "normal",
+              "characters": " ,-.ABCDEFIPabcdefghiklmnoprstuvwy\u2014",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Text\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": ",.ABCDEGILMNOPRSTUV",
+              "available": true
+            }
+          ],
+          "roles": {
+            "dropcap": {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal"
+            },
+            "opening": {
+              "family": "\"Nimbus Roman\"",
+              "weight": "700",
+              "style": "normal"
+            },
+            "address": {
+              "family": "\"PofBC Forest Newspaper Text\"",
+              "weight": "400",
+              "style": "normal"
+            },
+            "issuer": {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal"
+            },
+            "action": {
+              "family": "\"PofBC Forest Display Serif\"",
+              "weight": "400",
+              "style": "normal"
+            }
+          },
+          "path": "artwork/posters/forest-service-newspaper-notices/paul-bunyan-editable.svg",
+          "sha256": "64ea9673938a698012194bed2bb8b2d229e08a02cbf3af4b0f7016b9aadf2103",
+          "bytes": 831327
+        }
+      },
+      "download": {
+        "filename": "paul-bunyan.svg",
+        "bytes": 453225,
+        "images": 0,
+        "live_text": 0,
+        "overlay_removed": true,
+        "sha256": "c6946adf0c12806b81e0b4bb5e53c863ebebf051c49b7f85135f8002d2ed2239"
+      },
+      "outlined_editable_comparison": {
+        "comparison": "Chromium screenshots at 1000 SVG units = 1000 CSS pixels; binary ink threshold 128",
+        "whole_page_ink_dice": 0.965971,
+        "whole_page_mean_absolute_grayscale_difference": 1.848025,
+        "opening_ink_dice": 0.905341,
+        "opening_mean_absolute_grayscale_difference": 6.468056,
+        "opening_crop": [
+          128,
+          590,
+          865,
+          754
+        ],
+        "proof": "artwork/posters/forest-service-newspaper-notices/review/paul-bunyan-opening-refinement.png",
+        "whole_page_ink_within_1px_percent": 99.953158,
+        "whole_page_ink_max_distance_px": 3.162278,
+        "opening_ink_within_1px_percent": 99.810862,
+        "opening_ink_max_distance_px": 2.0
+      },
+      "visual_review": "Opening and changed body paragraph screenshots inspected: expected drop cap, readable word spacing, separated text lines and correct paragraph selection; no clipping in the selected paragraph."
+    },
+    "hold-that-match": {
+      "checks": {
+        "opening_part_link": true,
+        "opening_source_overlay": true,
+        "mobile_opening_no_horizontal_overflow": true
+      },
+      "artifacts": {
+        "outlined": {
+          "viewBox": "0 0 1000 1830",
+          "text_elements": 0,
+          "images": 0,
+          "fonts": [],
+          "used_fonts": [],
+          "roles": {
+            "dropcap": null,
+            "opening": null,
+            "address": null,
+            "issuer": null,
+            "action": null
+          },
+          "path": "src/posters/forest-service/hold-that-match.svg",
+          "sha256": "7b339b55e451e0e4d75e1df779c8160b34948597fbfd638a588f1b8134716cd8",
+          "bytes": 346970
+        },
+        "editable": {
+          "viewBox": "0 0 1000 1830",
+          "text_elements": 215,
+          "images": 0,
+          "fonts": [
+            {
+              "family": "Nimbus Roman",
+              "weight": "700",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "Nimbus Roman",
+              "weight": "700",
+              "style": "italic",
+              "status": "loaded"
+            },
+            {
+              "family": "PofBC Forest Display Serif",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "PofBC Forest Newspaper Caption",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "PofBC Forest Newspaper Text",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            },
+            {
+              "family": "PofBC Forest Newspaper Display",
+              "weight": "400",
+              "style": "normal",
+              "status": "loaded"
+            }
+          ],
+          "used_fonts": [
+            {
+              "family": "\"PofBC Forest Newspaper Caption\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": " ABCEFGHILMNOPRSTUV",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Display\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": "!HMTacdhlot",
+              "available": true
+            },
+            {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal",
+              "characters": "ABCDEFHILMORSTUV",
+              "available": true
+            },
+            {
+              "family": "\"Nimbus Roman\"",
+              "weight": "700",
+              "style": "normal",
+              "characters": " ,.BCDFINORSTabcdefghiklmnoprstuvwxyz\u2014\u2019",
+              "available": true
+            },
+            {
+              "family": "\"Nimbus Roman\"",
+              "weight": "700",
+              "style": "italic",
+              "characters": "EFINOPRSTV",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Display Serif\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": "DFLadefmnoprst",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Text\"",
+              "weight": "400",
+              "style": "normal",
+              "characters": ",.ABCDEGILMNOPRSTUV",
+              "available": true
+            }
+          ],
+          "roles": {
+            "dropcap": {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal"
+            },
+            "opening": {
+              "family": "\"Nimbus Roman\"",
+              "weight": "700",
+              "style": "normal"
+            },
+            "address": {
+              "family": "\"PofBC Forest Newspaper Text\"",
+              "weight": "400",
+              "style": "normal"
+            },
+            "issuer": {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal"
+            },
+            "action": {
+              "family": "\"Nimbus Roman\"",
+              "weight": "700",
+              "style": "italic"
+            }
+          },
+          "path": "artwork/posters/forest-service-newspaper-notices/hold-that-match-editable.svg",
+          "sha256": "ce3e41cbcf6471de7515c0d0f0b4a5155729dea99e8be6002b791602ea781282",
+          "bytes": 750942
+        }
+      },
+      "download": {
+        "filename": "hold-that-match.svg",
+        "bytes": 346322,
+        "images": 0,
+        "live_text": 0,
+        "overlay_removed": true,
+        "sha256": "63e2b5f491e85725dfb0c4aa1a12928987eed9b4ea1e89f0f35c7c5b681efe3a"
+      },
+      "outlined_editable_comparison": {
+        "comparison": "Chromium screenshots at 1000 SVG units = 1000 CSS pixels; binary ink threshold 128",
+        "whole_page_ink_dice": 0.966118,
+        "whole_page_mean_absolute_grayscale_difference": 1.39412,
+        "opening_ink_dice": 0.9525,
+        "opening_mean_absolute_grayscale_difference": 3.903954,
+        "opening_crop": [
+          169,
+          581,
+          845,
+          746
+        ],
+        "proof": "artwork/posters/forest-service-newspaper-notices/review/hold-that-match-opening-refinement.png",
+        "whole_page_ink_within_1px_percent": 99.91588,
+        "whole_page_ink_max_distance_px": 2.236068,
+        "opening_ink_within_1px_percent": 99.865854,
+        "opening_ink_max_distance_px": 2.236068
+      },
+      "visual_review": "Opening and changed body paragraph screenshots inspected: expected drop cap, readable word spacing, separated text lines and correct paragraph selection; no clipping in the selected paragraph."
+    }
+  },
+  "result": "passed",
+  "selected_paragraphs": [
+    {
+      "notice": "paul-bunyan",
+      "part": "timber",
+      "layer": "pb-timber",
+      "heading": "Timber, employment and housing",
+      "result": "passed"
+    },
+    {
+      "notice": "paul-bunyan",
+      "part": "precautions",
+      "layer": "pb-precautions",
+      "heading": "More than sounding the alarm",
+      "result": "passed"
+    },
+    {
+      "notice": "hold-that-match",
+      "part": "timber",
+      "layer": "hm-timber",
+      "heading": "\u201cYour business, and duty\u201d",
+      "result": "passed"
+    },
+    {
+      "notice": "hold-that-match",
+      "part": "rangers",
+      "layer": "hm-rangers",
+      "heading": "\u201cOne spark alone can do it\u201d",
+      "result": "passed"
+    }
+  ],
+  "font_integrity_report": "font-validation.json",
+  "geometry_reports": [
+    "drop-cap-validation.json",
+    "hold-drop-cap-validation.json"
+  ],
+  "negative_case_reports": [
+    "drop-cap-negative-checks.json",
+    "hold-drop-cap-negative-checks.json",
+    "font-negative-checks.json"
+  ],
+  "limits": "Chromium confirms each used family, weight and style loads from its embedded face; the independent font-byte/cmap check confirms full character coverage. Outlined and live-font rasterization is not pixel-identical. The opening comparison has over 99.8% of bidirectional black pixels within one pixel, with isolated contour/hinting differences up to about 2 pixels. No historical font identity is established by these checks.",
+  "paul_after_metadata_update": "The final Paul standalone outlined/editable assets were rendered again and hashes refreshed. The earlier viewer SVG export has identical drawing groups to the final production master; only non-drawing root/metadata content differs.",
+  "screen_sizes": {
+    "desktop_viewer": [
+      1440,
+      1050
+    ],
+    "mobile_viewer": [
+      390,
+      844
+    ],
+    "standalone_svg_css_width": 1000
+  },
+  "review_proofs": [
+    "../review/paul-bunyan-opening-refinement.png",
+    "../review/hold-that-match-opening-refinement.png"
+  ]
+}

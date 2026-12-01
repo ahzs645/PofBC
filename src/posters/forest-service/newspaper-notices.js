@@ -19,7 +19,7 @@ export const NEWSPAPER_NOTICE_ARMS_SOURCE = {
 }
 
 const OLD_STANDARD_SOURCE = {
-  label: 'Old Standard Project Authors · Old Standard TT, the fitted body-text substitute',
+  label: 'Old Standard Project Authors · Old Standard TT, the fitted address lettering',
   href: 'https://github.com/google/fonts/tree/main/ofl/oldstandardtt'
 }
 const BESLEY_SOURCE = {
@@ -27,7 +27,7 @@ const BESLEY_SOURCE = {
   href: 'https://github.com/indestructible-type/Besley'
 }
 const URW_SOURCE = {
-  label: 'Artifex Software · URW Base 35 fonts, including C059 Bold and Nimbus Roman Bold Italic',
+  label: 'Artifex Software · URW Base 35 fonts, including C059 Bold and Nimbus Roman Bold / Bold Italic',
   href: 'https://github.com/ArtifexSoftware/urw-base35-fonts'
 }
 const LIBRE_FRANKLIN_SOURCE = {
@@ -73,7 +73,7 @@ const addressPart = (id, prefix, box) => ({
     lede: 'A small line of capitals closes the advertisement with the government’s location.',
     blocks: [
       'The widely spaced address sits beneath the department name. It provides a location without adding an individual signatory, printer’s credit or publication date to the advertisement itself.',
-      'Like the body copy, this line uses fitted Old Standard TT Bold, supplied as PofBC Forest Newspaper Text. The source’s widths and spacing are set in the drawing.',
+      'The address uses fitted Old Standard TT Bold, supplied as PofBC Forest Newspaper Text. The source’s widths and spacing are set in the drawing.',
       { sources: [NEWSPAPER_NOTICE_SOURCES[id], OLD_STANDARD_SOURCE] }
     ]
   }
@@ -150,8 +150,9 @@ export const PAUL_BUNYAN_PANEL = {
         blocks: [
           'HAD Paul Bunyan, the legendary figure of wood-lore, written this he would have used unrestrained language in asking the people of British Columbia to guard against forest fires.',
           'The advertisement invokes the character through words alone. There is no lumberman illustration on this sheet.',
-          'The body copy and drop capital use Old Standard TT Bold, fitted to the source and supplied as PofBC Forest Newspaper Text. It was selected by comparing rendered letterforms with the scan, not by identifying the original foundry face.',
-          { sources: [NEWSPAPER_NOTICE_SOURCES['paul-bunyan'], OLD_STANDARD_SOURCE] }
+          'The body copy uses Nimbus Roman Bold, selected through controlled comparisons with the scan. The separate initial H uses C059 Bold within its measured original footprint. The first line follows the observed word positions, including the narrower AD after the initial.',
+          'These are fitted modern substitutes. The original foundry faces remain unidentified.',
+          { sources: [NEWSPAPER_NOTICE_SOURCES['paul-bunyan'], URW_SOURCE] }
         ]
       }
     },
@@ -208,6 +209,7 @@ export const PAUL_BUNYAN_PANEL = {
         lede: 'Repeated dark strokes make a strong perimeter around the advertisement.',
         blocks: [
           'The reconstruction straightens and regularizes the frame. The adjacent newspaper column, scan specks and irregular ink coverage remain in the reference image rather than becoming part of the clean vector.',
+          'At each corner, shortened strokes meet along a narrow diagonal gap. These mitred joins follow the construction visible in the source.',
           'The drawing’s dimensions describe a working canvas, not a measured size of the original newspaper advertisement.'
         ]
       }
@@ -271,8 +273,8 @@ export const HOLD_THAT_MATCH_PANEL = {
         blocks: [
           'DON’T throw away a lighted match, when you’re in a forest area. One single match improperly extinguished, can mean the loss of thousands of dollars worth of valuable timber.',
           'The punctuation and phrasing are preserved as historical copy, including the comma after “extinguished”.',
-          'Old Standard TT Bold supplies the body copy and drop capital as the fitted PofBC Forest Newspaper Text font. It is a modern substitute chosen through visual comparison; the original typeface remains unidentified.',
-          { sources: [NEWSPAPER_NOTICE_SOURCES['hold-that-match'], OLD_STANDARD_SOURCE] }
+          'Nimbus Roman Bold supplies the body copy, calibrated to the measured proportions of each paragraph. The separate initial D uses C059 Bold within its measured original footprint. Both are fitted modern substitutes; the original typefaces remain unidentified.',
+          { sources: [NEWSPAPER_NOTICE_SOURCES['hold-that-match'], URW_SOURCE] }
         ]
       }
     },

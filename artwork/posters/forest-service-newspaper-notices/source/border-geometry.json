@@ -1,0 +1,109 @@
+{
+  "centerline_inset": 15.0,
+  "band_width": 13.4,
+  "hatch_width": 3.3,
+  "horizontal_pitch": 6.689655172413793,
+  "vertical_pitch": 6.69172932330827,
+  "mitre_angle_degrees": 45,
+  "mitre_gap_perpendicular": 2.8,
+  "gap_as_fraction_of_band": 0.208955223880597,
+  "outer_bounds": [
+    8.3,
+    8.3,
+    991.7,
+    1801.7
+  ],
+  "inner_bounds": [
+    21.7,
+    21.7,
+    978.3,
+    1788.3
+  ],
+  "side_clip_polygons": {
+    "top": [
+      [
+        10.279898987322333,
+        8.3
+      ],
+      [
+        989.7201010126777,
+        8.3
+      ],
+      [
+        976.3201010126776,
+        21.7
+      ],
+      [
+        23.679898987322332,
+        21.7
+      ]
+    ],
+    "right": [
+      [
+        991.7,
+        10.279898987322333
+      ],
+      [
+        991.7,
+        1799.7201010126778
+      ],
+      [
+        978.3,
+        1786.3201010126777
+      ],
+      [
+        978.3,
+        23.679898987322332
+      ]
+    ],
+    "bottom": [
+      [
+        10.279898987322333,
+        1801.7
+      ],
+      [
+        23.679898987322332,
+        1788.3
+      ],
+      [
+        976.3201010126776,
+        1788.3
+      ],
+      [
+        989.7201010126777,
+        1801.7
+      ]
+    ],
+    "left": [
+      [
+        8.3,
+        10.279898987322333
+      ],
+      [
+        21.7,
+        23.679898987322332
+      ],
+      [
+        21.7,
+        1786.3201010126777
+      ],
+      [
+        8.3,
+        1799.7201010126778
+      ]
+    ]
+  },
+  "elements": {
+    "rectangles": 810,
+    "clipped_polygons": 16,
+    "omitted_marks": 0
+  },
+  "method": "Geometric clipping of designed bars; direct closed SVG polygons and rectangles. No live clip paths or masks.",
+  "status": "Regularized reconstruction of mitred printer-rule joins.",
+  "source_detail_measurement": "User detail: band approximately10 px, diagonal gap approximately2.1 px perpendicular; adopted ratio0.21 gives2.8 working units for13.4-unit band.",
+  "uncertainties": [
+    "The tiny detail is antialiased and its display scale is not known. Ratio is more reliable than absolute size.",
+    "Archival corners have ink damage, uneven shortening and small local offsets. No distress is recreated.",
+    "Original global border registration/pitch are retained; source-overlay differences include pre-existing scan warp and mark phase."
+  ]
+}

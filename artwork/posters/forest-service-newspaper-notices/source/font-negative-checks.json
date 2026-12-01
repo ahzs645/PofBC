@@ -1,0 +1,21 @@
+{
+  "method": "Intentional changes in disposable SVG copies; fonts and production artwork unchanged",
+  "checks": {
+    "unembedded_weight_request": {
+      "rejected": true,
+      "reason": "Live text requests a face absent from @font-face: ('Nimbus Roman', '999', 'normal')"
+    },
+    "character_absent_from_matching_cmap": {
+      "rejected": true,
+      "reason": "('Nimbus Roman', '700', 'normal'): missing glyphs [('\ud83d\ude42', 'U+1F642')]"
+    },
+    "italic_bytes_substituted_for_normal_bold": {
+      "rejected": true,
+      "reason": "('Nimbus Roman', '700', 'normal'): embedded bytes differ from the selected packaged font"
+    },
+    "duplicate_svg_id": {
+      "rejected": true,
+      "reason": "changed.svg: duplicate IDs: ['pb-paper']"
+    }
+  }
+}

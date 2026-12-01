@@ -1,0 +1,24 @@
+{
+  "method": "Deliberate mutations of disposable copies of the final outlined SVG; production unchanged",
+  "cases": [
+    {
+      "case": "shift_d_into_first_line",
+      "rejected": true,
+      "failures": [
+        "d_left: 189.6670 outside source interval [181.5, 184.5]",
+        "d_right: 235.0003 outside source interval [226.5, 229.5]",
+        "d_to_ont_gap: -2.3043 outside source interval [3.0, 9.0]",
+        "d_to_youre_gap: 3.6397 outside source interval [8.0, 16.0]",
+        "third_line_left_relative_to_d: -8.6190 outside source interval [-4.0, 1.0]"
+      ]
+    },
+    {
+      "case": "detach_d_from_paragraph",
+      "rejected": true,
+      "failures": [
+        "hold-that-match-drop-cap detached from the opening paragraph"
+      ]
+    }
+  ],
+  "result": "passed"
+}

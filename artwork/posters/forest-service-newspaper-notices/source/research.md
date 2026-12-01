@@ -68,6 +68,8 @@ The repository holds `artwork/notices/rule-of-road/components/coat-of-arms-held-
 
 ## Typography: evidence and practical choices
 
+The table below records the initial research leads. The current controlled font comparison and selected Nimbus Roman body/C059 drop capitals are documented in [`font-refinement.md`](font-refinement.md); the address retains the fitted Old Standard treatment.
+
 No original metal typeface identity has been verified. Classification below is visual analysis of the source, not a historical attribution.
 
 | Role | Source appearance | Practical reconstruction position |

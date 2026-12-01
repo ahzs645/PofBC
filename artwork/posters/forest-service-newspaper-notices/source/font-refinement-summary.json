@@ -1,0 +1,238 @@
+{
+  "candidate_instances": 24,
+  "families": 12,
+  "paul_opening_word_count": 12,
+  "hold_word_count": 16,
+  "metric": "Gaussian-smoothed soft Dice: 2*sum(source*candidate)/(sum(source^2)+sum(candidate^2)); sigma .35 native pixel. Values are similarity scores, not probabilities or percentages of historical accuracy.",
+  "registration": "Translation and rotation -1.5,0,+1.5 degrees. Full ink energies retained. Fixed independently measured cap heights; natural hmtx advances, no kerning, and no per-word width fitting for body comparison.",
+  "ink_gain_sensitivity_native_pixels": [
+    -0.75,
+    0,
+    0.75,
+    1.5
+  ],
+  "decision_ink_gain_native_pixels": 0,
+  "paul_natural_ranking": [
+    {
+      "font": "Nimbus Roman Bold",
+      "natural_zero_gain_dice": 0.8409872009188507,
+      "one_global_xscale": 0.9976,
+      "global_fit_best_gain_dice": 0.838968818901708,
+      "natural_width_rmse_native_px": 4.101662576019097
+    },
+    {
+      "font": "LibreBodoni 700",
+      "natural_zero_gain_dice": 0.8015204811806099,
+      "one_global_xscale": 0.99882,
+      "global_fit_best_gain_dice": 0.8136874513941211,
+      "natural_width_rmse_native_px": 4.223438897419756
+    },
+    {
+      "font": "Libre Caslon 600",
+      "natural_zero_gain_dice": 0.7932150689957752,
+      "one_global_xscale": 0.96335,
+      "global_fit_best_gain_dice": 0.8187813045298341,
+      "natural_width_rmse_native_px": 9.883804655577185
+    },
+    {
+      "font": "C059 Roman",
+      "natural_zero_gain_dice": 0.7801162788042143,
+      "one_global_xscale": 0.97984,
+      "global_fit_best_gain_dice": 0.8303582770241008,
+      "natural_width_rmse_native_px": 5.850512929625073
+    },
+    {
+      "font": "Gelasio 500",
+      "natural_zero_gain_dice": 0.7534503087412686,
+      "one_global_xscale": 0.96452,
+      "global_fit_best_gain_dice": 0.8146670700498371,
+      "natural_width_rmse_native_px": 8.973797996321712
+    },
+    {
+      "font": "Old Standard Bold",
+      "natural_zero_gain_dice": 0.7424699864711387,
+      "one_global_xscale": 1.0301,
+      "global_fit_best_gain_dice": 0.8000293202068991,
+      "natural_width_rmse_native_px": 7.736388189985677
+    },
+    {
+      "font": "Libre Caslon 700",
+      "natural_zero_gain_dice": 0.7027859732114793,
+      "one_global_xscale": 0.9332,
+      "global_fit_best_gain_dice": 0.8224912008697572,
+      "natural_width_rmse_native_px": 16.302866776347383
+    },
+    {
+      "font": "STIXTwoText 500",
+      "natural_zero_gain_dice": 0.7008644518707728,
+      "one_global_xscale": 0.95028,
+      "global_fit_best_gain_dice": 0.8005716118283851,
+      "natural_width_rmse_native_px": 12.171019214500916
+    },
+    {
+      "font": "LibreBaskerville 600",
+      "natural_zero_gain_dice": 0.6659330493011906,
+      "one_global_xscale": 0.93415,
+      "global_fit_best_gain_dice": 0.8180394960579406,
+      "natural_width_rmse_native_px": 15.820951801888706
+    },
+    {
+      "font": "PT Serif Bold",
+      "natural_zero_gain_dice": 0.6654061527199896,
+      "one_global_xscale": 0.92466,
+      "global_fit_best_gain_dice": 0.8132272584618984,
+      "natural_width_rmse_native_px": 17.85959311257166
+    },
+    {
+      "font": "LibreBaskerville 700",
+      "natural_zero_gain_dice": 0.6421573788950411,
+      "one_global_xscale": 0.9224,
+      "global_fit_best_gain_dice": 0.8203205982224007,
+      "natural_width_rmse_native_px": 18.571789948955782
+    },
+    {
+      "font": "STIXTwoText 600",
+      "natural_zero_gain_dice": 0.6184185730463457,
+      "one_global_xscale": 0.91562,
+      "global_fit_best_gain_dice": 0.8132507204651751,
+      "natural_width_rmse_native_px": 20.173641734010577
+    },
+    {
+      "font": "Besley 600",
+      "natural_zero_gain_dice": 0.5931462340117059,
+      "one_global_xscale": 0.89737,
+      "global_fit_best_gain_dice": 0.8264300014951109,
+      "natural_width_rmse_native_px": 24.71522820604228
+    },
+    {
+      "font": "C059 Bold",
+      "natural_zero_gain_dice": 0.5869123961334403,
+      "one_global_xscale": 0.8679,
+      "global_fit_best_gain_dice": 0.8463803077109087,
+      "natural_width_rmse_native_px": 32.63231044608212
+    },
+    {
+      "font": "STIXTwoText 700",
+      "natural_zero_gain_dice": 0.5847374139064402,
+      "one_global_xscale": 0.87818,
+      "global_fit_best_gain_dice": 0.8203334133667486,
+      "natural_width_rmse_native_px": 29.911542875581045
+    },
+    {
+      "font": "Besley 700",
+      "natural_zero_gain_dice": 0.5772840359434427,
+      "one_global_xscale": 0.86263,
+      "global_fit_best_gain_dice": 0.8296128186872904,
+      "natural_width_rmse_native_px": 34.17221599307454
+    },
+    {
+      "font": "Gelasio 600",
+      "natural_zero_gain_dice": 0.5733251550282835,
+      "one_global_xscale": 0.88611,
+      "global_fit_best_gain_dice": 0.8221167793313744,
+      "natural_width_rmse_native_px": 27.719299584274722
+    },
+    {
+      "font": "URW Bookman Demi",
+      "natural_zero_gain_dice": 0.571793369570217,
+      "one_global_xscale": 0.83915,
+      "global_fit_best_gain_dice": 0.7801834493044114,
+      "natural_width_rmse_native_px": 41.0429797986626
+    },
+    {
+      "font": "Old Standard Regular",
+      "natural_zero_gain_dice": 0.5618216133301032,
+      "one_global_xscale": 1.06617,
+      "global_fit_best_gain_dice": 0.794254116517788,
+      "natural_width_rmse_native_px": 14.142232657906293
+    },
+    {
+      "font": "Nimbus Roman Regular",
+      "natural_zero_gain_dice": 0.5581860661354258,
+      "one_global_xscale": 1.05901,
+      "global_fit_best_gain_dice": 0.7717667348480305,
+      "natural_width_rmse_native_px": 13.412946022220527
+    },
+    {
+      "font": "Source Serif4 600 opsz14",
+      "natural_zero_gain_dice": 0.5551639069292507,
+      "one_global_xscale": 0.86355,
+      "global_fit_best_gain_dice": 0.8060960056527473,
+      "natural_width_rmse_native_px": 33.89189412586823
+    },
+    {
+      "font": "Source Serif4 500 opsz14",
+      "natural_zero_gain_dice": 0.552225717028748,
+      "one_global_xscale": 0.87769,
+      "global_fit_best_gain_dice": 0.8020493038730804,
+      "natural_width_rmse_native_px": 29.956252777772015
+    },
+    {
+      "font": "Gelasio 700",
+      "natural_zero_gain_dice": 0.5511494688326845,
+      "one_global_xscale": 0.84493,
+      "global_fit_best_gain_dice": 0.8199441982866071,
+      "natural_width_rmse_native_px": 39.34376483516367
+    },
+    {
+      "font": "Source Serif4 700 opsz14",
+      "natural_zero_gain_dice": 0.5415618749284046,
+      "one_global_xscale": 0.8332,
+      "global_fit_best_gain_dice": 0.8117409098545189,
+      "natural_width_rmse_native_px": 42.82137648894044
+    }
+  ],
+  "hold_selected": [
+    {
+      "paragraph": "opening",
+      "samples": 6,
+      "cap_native_px": 46,
+      "production_xscale": 0.948,
+      "tested_xscale": 0.9483846545533448,
+      "selected_nimbus_dice": 0.7860302914939847,
+      "old_standard_natural_dice": 0.7611418265849634,
+      "old_standard_paragraph_fit_dice": 0.7865480652998822
+    },
+    {
+      "paragraph": "timber",
+      "samples": 5,
+      "cap_native_px": 45,
+      "production_xscale": 1,
+      "tested_xscale": 1,
+      "selected_nimbus_dice": 0.8314834705885537,
+      "old_standard_natural_dice": 0.6895547034713081,
+      "old_standard_paragraph_fit_dice": 0.7275890401232307
+    },
+    {
+      "paragraph": "rangers",
+      "samples": 5,
+      "cap_native_px": 48,
+      "production_xscale": 0.942,
+      "tested_xscale": 0.9424090715531231,
+      "selected_nimbus_dice": 0.8021985188753185,
+      "old_standard_natural_dice": 0.6637223553652627,
+      "old_standard_paragraph_fit_dice": 0.7724379723252749
+    }
+  ],
+  "hold_balanced_selected_dice": 0.8052869810177044,
+  "hold_old_standard_natural_dice": 0.7083272658557896,
+  "hold_old_standard_paragraph_fit_dice": 0.7637139658776138,
+  "h_ad_d_fixed_footprint_scores": {
+    "H": {
+      "C059 Bold": 0.954,
+      "Nimbus Roman Bold": 0.91,
+      "Old Standard Bold": 0.906
+    },
+    "AD": {
+      "Nimbus Roman Bold": 0.918,
+      "C059 Bold": 0.894,
+      "Old Standard Bold": 0.866
+    },
+    "D": {
+      "C059 Bold": 0.931,
+      "Nimbus Roman Bold": 0.923,
+      "Old Standard Bold": 0.889
+    }
+  },
+  "interpretation": "Nimbus is the strongest natural-width Paul candidate in this bounded set. Hold requires explicit paragraph-width fitting. The original typeface is still unidentified. Drop-cap and prefix fits are separate measured reconstruction choices."
+}
