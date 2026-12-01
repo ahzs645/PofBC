@@ -1,0 +1,144 @@
+{
+  "svg": "src/posters/forest-service/paul-bunyan.svg",
+  "svg_sha256": "ea1e2e3b9e619ba39b2c869cb4f0da3a3bc454b59220dc37b03fba943b9ddbc4",
+  "border_id": "pb-border",
+  "passed": true,
+  "checks": {
+    "document_ids_unique": true,
+    "border_has_direct_geometry_only": true,
+    "rectangles_have_positive_dimensions": true,
+    "terminal_polygons_valid": true,
+    "straight_marks_match_previous_frame": true,
+    "all_four_rendered_seams_clear_with_adjacent_ink": true,
+    "previous_square_overlap_is_rejected": true
+  },
+  "derived_geometry": {
+    "band_width": 13.4,
+    "outer": [
+      8.3,
+      8.3,
+      991.6999999999999,
+      1801.7
+    ],
+    "hatch_width": 3.3
+  },
+  "straight_mark_snapshot": {
+    "count": 794,
+    "sha256": "6b3e8ef799b68a3e231c6500e0a8b8e84d43dd4b15ad0efa0f7c74bde00f0b8c",
+    "matches_previous_frame": true
+  },
+  "terminal_polygons": {
+    "intrinsically_closed_svg_polygons": true,
+    "count": 16,
+    "per_corner": {
+      "TL": 4,
+      "TR": 4,
+      "BL": 4,
+      "BR": 4
+    },
+    "problems": [],
+    "passed": true
+  },
+  "rendered_corners": {
+    "TL": {
+      "sample_count": 1548,
+      "required_clear_corridor_width": 1.608,
+      "corridor_dark_fraction": 0.0,
+      "adjacent_ink_fractions": [
+        0.57365,
+        0.57365
+      ],
+      "rendered_clear_width_estimate": 2.814,
+      "passed": true
+    },
+    "TR": {
+      "sample_count": 1548,
+      "required_clear_corridor_width": 1.608,
+      "corridor_dark_fraction": 0.0,
+      "adjacent_ink_fractions": [
+        0.57365,
+        0.57365
+      ],
+      "rendered_clear_width_estimate": 2.814,
+      "passed": true
+    },
+    "BL": {
+      "sample_count": 1548,
+      "required_clear_corridor_width": 1.608,
+      "corridor_dark_fraction": 0.0,
+      "adjacent_ink_fractions": [
+        0.57365,
+        0.57365
+      ],
+      "rendered_clear_width_estimate": 2.814,
+      "passed": true
+    },
+    "BR": {
+      "sample_count": 1548,
+      "required_clear_corridor_width": 1.608,
+      "corridor_dark_fraction": 0.0,
+      "adjacent_ink_fractions": [
+        0.57365,
+        0.57365
+      ],
+      "rendered_clear_width_estimate": 2.814,
+      "passed": true
+    }
+  },
+  "unexpected_border_elements": [],
+  "unexpected_border_attributes": [],
+  "method": "Rendered at 8\u00d7. Sample a diagonal corridor of width 12% of inferred band width over the middle 76% of the join; require at most 2% dark samples and at least 10% ink in adjacent strips on both sides.",
+  "limits": "This validates the clean mitred construction and preservation of prior straight ruling. It does not assert pixel identity with damaged archival corners.",
+  "negative_reference": {
+    "fixture": "source/fixtures/paul-border-legacy-corners.svg",
+    "svg_sha256": "5014c52e57d63550b3ad7e09c8142c55a7fc778230e9eada19071e574ad5d0ee",
+    "purpose": "Frozen square-overlap corners from the previous frame; straight interior marks omitted.",
+    "all_four_legacy_seams_rejected": true,
+    "rendered_corners": {
+      "TL": {
+        "sample_count": 1548,
+        "required_clear_corridor_width": 1.608,
+        "corridor_dark_fraction": 0.381783,
+        "adjacent_ink_fractions": [
+          0.57365,
+          0.438625
+        ],
+        "rendered_clear_width_estimate": 0.0,
+        "passed": false
+      },
+      "TR": {
+        "sample_count": 1548,
+        "required_clear_corridor_width": 1.608,
+        "corridor_dark_fraction": 0.381783,
+        "adjacent_ink_fractions": [
+          0.438625,
+          0.57365
+        ],
+        "rendered_clear_width_estimate": 0.0,
+        "passed": false
+      },
+      "BL": {
+        "sample_count": 1548,
+        "required_clear_corridor_width": 1.608,
+        "corridor_dark_fraction": 0.381783,
+        "adjacent_ink_fractions": [
+          0.438625,
+          0.57365
+        ],
+        "rendered_clear_width_estimate": 0.0,
+        "passed": false
+      },
+      "BR": {
+        "sample_count": 1548,
+        "required_clear_corridor_width": 1.608,
+        "corridor_dark_fraction": 0.381783,
+        "adjacent_ink_fractions": [
+          0.57365,
+          0.438625
+        ],
+        "rendered_clear_width_estimate": 0.0,
+        "passed": false
+      }
+    }
+  }
+}

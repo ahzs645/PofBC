@@ -35,55 +35,63 @@
   },
   "paul-bunyan/drop-cap": {
     "mode": "fit",
-    "width_ratio": 0.9838
+    "width_ratio": 0.8654
   },
   "paul-bunyan/opening-1": {
-    "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 14.527
+    "mode": "source word starts; natural word metrics except documented AD width",
+    "width_ratios": [
+      0.896,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
   },
   "paul-bunyan/opening-2": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 8.486
+    "spacing": 11.156
   },
   "paul-bunyan/opening-3": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 13.133
+    "spacing": 14.6
   },
   "paul-bunyan/opening-4": {
     "mode": "fit",
-    "width_ratio": 1.0034
+    "width_ratio": 1.0534
   },
   "paul-bunyan/timber-1": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 9.593
+    "spacing": 6.983
   },
   "paul-bunyan/timber-2": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 17.329
+    "spacing": 14.763
   },
   "paul-bunyan/timber-3": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 20.047
+    "spacing": 16.399
   },
   "paul-bunyan/timber-4": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 19.118
+    "spacing": 15.108
   },
   "paul-bunyan/timber-5": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 18.017
+    "spacing": 14.62
   },
   "paul-bunyan/timber-6": {
     "mode": "fit",
-    "width_ratio": 1.1393
+    "width_ratio": 1.1286
   },
   "paul-bunyan/slogan": {
     "mode": "measured words and reviewed letter spacing",
@@ -110,27 +118,27 @@
   },
   "paul-bunyan/precautions-1": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 8.222
+    "width_ratio": 0.9738,
+    "spacing": 6.863
   },
   "paul-bunyan/precautions-2": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 14.526
+    "spacing": 11.416
   },
   "paul-bunyan/precautions-3": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 16.396
+    "spacing": 11.5
   },
   "paul-bunyan/precautions-4": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 8.574
+    "width_ratio": 0.979,
+    "spacing": 6.864
   },
   "paul-bunyan/precautions-5": {
     "mode": "fit",
-    "width_ratio": 0.9901
+    "width_ratio": 0.98
   },
   "paul-bunyan/service": {
     "mode": "measured words and reviewed letter spacing",
@@ -198,80 +206,85 @@
     "width_ratio": 0.9935
   },
   "hold-that-match/drop-cap": {
-    "mode": "fit",
-    "width_ratio": 1.14
+    "mode": "measured initial ink footprint",
+    "box": [
+      182.666667,
+      596.444444,
+      45.333333,
+      47.555556
+    ]
   },
   "hold-that-match/opening-1": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 25.882
+    "width_ratio": 0.948,
+    "spacing": 25.562
   },
   "hold-that-match/opening-2": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 23.987
+    "width_ratio": 0.948,
+    "spacing": 22.659
   },
   "hold-that-match/opening-3": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 24.292
+    "width_ratio": 0.948,
+    "spacing": 23.788
   },
   "hold-that-match/opening-4": {
     "mode": "fit",
-    "width_ratio": 1.1369
+    "width_ratio": 1.0868
   },
   "hold-that-match/timber-1": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 19.921
+    "spacing": 16.413
   },
   "hold-that-match/timber-2": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 13.135
+    "spacing": 10.661
   },
   "hold-that-match/timber-3": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 22.239
+    "spacing": 19.232
   },
   "hold-that-match/timber-4": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 12.349
+    "spacing": 9.387
   },
   "hold-that-match/timber-5": {
     "mode": "justify",
     "width_ratio": 1.0,
-    "spacing": 17.754
+    "spacing": 14.865
   },
   "hold-that-match/timber-6": {
     "mode": "fit",
-    "width_ratio": 1.0663
+    "width_ratio": 1.0434
   },
   "hold-that-match/rangers-1": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 15.762
+    "width_ratio": 0.942,
+    "spacing": 13.225
   },
   "hold-that-match/rangers-2": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 20.082
+    "width_ratio": 0.942,
+    "spacing": 17.899
   },
   "hold-that-match/rangers-3": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 19.907
+    "width_ratio": 0.942,
+    "spacing": 16.288
   },
   "hold-that-match/rangers-4": {
     "mode": "justify",
-    "width_ratio": 1.0,
-    "spacing": 18.421
+    "width_ratio": 0.942,
+    "spacing": 15.144
   },
   "hold-that-match/rangers-5": {
     "mode": "fit",
-    "width_ratio": 1.0895
+    "width_ratio": 1.0133
   },
   "hold-that-match/slogan-spaced": {
     "mode": "measured words and reviewed letter spacing",

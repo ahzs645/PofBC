@@ -22,6 +22,7 @@ from fontTools import subset
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
+from border_refinement import append_hatched_frame
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[2]
@@ -131,12 +132,34 @@ def mapped_line(line, H):
 
 
 def placements(line, H, slug):
+    if line.get('working_ink_box'):
+        # An independently measured initial is fitted to its actual ink box,
+        # including the glyph's own overshoot rather than the H cap metric.
+        x,top,width,height = line['working_ink_box']
+        d,bounds,_ = outline(line['text'],line['font'])
+        sx=width/(bounds[2]-bounds[0]); sy=height/(bounds[3]-bounds[1])
+        FIT_LOG[f'{slug}/{line["id"]}']={'mode':'measured initial ink footprint','box':line['working_ink_box']}
+        return [(line['text'],d,sx,sy,x-bounds[0]*sx,top+bounds[3]*sy)]
     x, baseline, width, cap_height = mapped_line(line, H)
     key = line['font']
     cap = outline('H', key)[1][3]
     sy = cap_height / cap
     mode = line['mode']
     result = []
+    if mode == 'positioned-words':
+        words = line['word_positions']
+        assert ' '.join(word['text'] for word in words) == ' '.join(line['text'].split())
+        ratios = []
+        for word in words:
+            d,bounds,_ = outline(word['text'],key)
+            sx = word['working_width']/(bounds[2]-bounds[0]) if 'working_width' in word else sy
+            result.append((word['text'],d,sx,sy,word['working_x']-bounds[0]*sx,baseline))
+            ratios.append(round(sx/sy,4))
+        FIT_LOG[f'{slug}/{line["id"]}'] = {
+            'mode':'source word starts; natural word metrics except documented AD width',
+            'width_ratios':ratios,
+        }
+        return result
     if line['id'] in WORD_BOXES[slug]:
         ratios = []
         for word in WORD_BOXES[slug][line['id']]:
@@ -190,7 +213,7 @@ def placements(line, H, slug):
         units = line['text'].split()
         shapes = [outline(word, key) for word in units]
         natural = sum(b[2]-b[0] for _,b,_ in shapes)
-        sx = sy
+        sx = sy*line.get('width_scale',1.0)
         gap = (width - natural*sx) / max(1,len(units)-1)
         minimum = 0.32*cap_height
         if gap < minimum:
@@ -227,6 +250,7 @@ def build_svg(layout, editable=False):
     prefix = layout['prefix']
     width, height = layout['viewbox'][2:]
     H = np.array(mapping(slug)['supplied_to_working_homography'])
+    drop_cap = next(line for line in layout['lines'] if line['id']=='drop-cap')
     page = element('svg', {'viewBox': f'0 0 {width} {height}', 'width': str(width), 'height': str(height),
                           'role': 'img', 'aria-labelledby': f'{prefix}-title {prefix}-description'})
     page.append(element('title', {'id': f'{prefix}-title'}, layout['title']))
@@ -243,6 +267,12 @@ def build_svg(layout, editable=False):
         'physical_size': 'Not measured; viewBox is a working canvas',
         'headline': 'PofBC Forest Newspaper Display: manually constructed partial alphabet',
         'body': CONFIG['body']['description'], 'display_serif': CONFIG['display-serif']['description'],
+        'drop_cap': {
+            'character':drop_cap['text'], 'family':CONFIG[drop_cap['font']]['family'],
+            'placement':'Separate font glyph explicitly placed within the opening paragraph layer; source footprint retained',
+            'source_screenshot_box':{key:drop_cap[key] for key in ['x','baseline','width','cap_height']},
+            'working_ink_box_override':drop_cap.get('working_ink_box'),
+        },
         'crest': 'Related PofBC reconstruction of 1960 museum-report arms; exact 1946 engraving unverified',
         'caption': 'Editorial reading of two small lines in the archived scan; damaged letters regularized',
         'source_processing': 'Complete 300 dpi composited PDF crop, with a recorded four-corner projective registration',
@@ -274,16 +304,8 @@ def build_svg(layout, editable=False):
     if layout['border']=='plain-rule':
         groups['border'].append(element('rect',{'x':'15','y':'15','width':str(width-30),'height':str(height-30),'fill':'none','stroke':'#000000','stroke-width':'2.4'}))
     else:
-        # Short parallel printer-rule marks, regularized from the observed frame.
-        count_x, count_y = 145, 266
-        for y in [15, height-15]:
-            for i in range(count_x+1):
-                x=15+i*(width-30)/count_x
-                groups['border'].append(element('rect',{'x':fmt(x-1.65),'y':fmt(y-6.7),'width':'3.3','height':'13.4'}))
-        for x in [15, width-15]:
-            for i in range(1,count_y):
-                y=15+i*(height-30)/count_y
-                groups['border'].append(element('rect',{'x':fmt(x-6.7),'y':fmt(y-1.65),'width':'13.4','height':'3.3'}))
+        # Direct polygons shorten the terminal marks at four white mitre seams.
+        append_hatched_frame(groups['border'], width, height, prefix=prefix)
     # Related held vector; do not promote it to a recovered exact 1946 engraving.
     cx,cy,cw,ch=layout['source_crest_box']
     left,top=point(H,cx,cy)

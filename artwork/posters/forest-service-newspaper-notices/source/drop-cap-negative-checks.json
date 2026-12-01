@@ -1,0 +1,20 @@
+{
+  "revision": "34b7df7",
+  "method": "Temporary copies of the outlined master, inspected by audit_drop_caps.py; production files unchanged",
+  "checks": {
+    "overlap_introduced_by_moving_h_right_5_units": {
+      "rejected": true,
+      "failures": [
+        "h_left: 144.7760 outside source interval [138.0, 142.0]",
+        "h_right: 192.1643 outside source interval [185.0, 190.0]",
+        "h_to_ad_gap: -2.3683 outside source interval [0.75, 6.0]",
+        "h_to_lore_gap: 9.0647 outside source interval [10.0, 20.0]",
+        "third_line_left_relative_to_h: -5.7120 outside source interval [-3.0, 3.0]"
+      ]
+    },
+    "h_detached_from_opening": {
+      "rejected": true,
+      "reason": "paul-bunyan-drop-cap detached from the opening paragraph"
+    }
+  }
+}

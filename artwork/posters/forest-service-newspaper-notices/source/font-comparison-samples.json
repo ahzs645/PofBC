@@ -1,0 +1,356 @@
+{
+  "native_rectified_scale": 2.25,
+  "source_formula": "Use each held archive_to_working_homography, then multiply working coordinates by 2.25. Apply inverse transform to source crop in Pillow with bicubic sampling. The primary source is the held 300dpi PDF composition, not the supplied screenshot.",
+  "paul": [
+    {
+      "key": "H",
+      "text": "H",
+      "cap": 108,
+      "group": "drop",
+      "native_rectified_box": [
+        315,
+        1362,
+        423,
+        1470
+      ]
+    },
+    {
+      "key": "AD",
+      "text": "AD",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        425,
+        1358,
+        509,
+        1403
+      ]
+    },
+    {
+      "key": "Paul",
+      "text": "Paul",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        540,
+        1356,
+        671,
+        1402
+      ]
+    },
+    {
+      "key": "Bunyan",
+      "text": "Bunyan,",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        714,
+        1354,
+        953,
+        1410
+      ]
+    },
+    {
+      "key": "written",
+      "text": "written",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        601,
+        1441,
+        804,
+        1488
+      ]
+    },
+    {
+      "key": "unrestrained",
+      "text": "unrestrained",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        1545,
+        1427,
+        1907,
+        1478
+      ]
+    },
+    {
+      "key": "language",
+      "text": "language",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        316,
+        1534,
+        571,
+        1590
+      ]
+    },
+    {
+      "key": "British",
+      "text": "British",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        1329,
+        1522,
+        1522,
+        1571
+      ]
+    },
+    {
+      "key": "Columbia",
+      "text": "Columbia",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        1555,
+        1517,
+        1827,
+        1567
+      ]
+    },
+    {
+      "key": "guard",
+      "text": "guard",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        318,
+        1620,
+        479,
+        1679
+      ]
+    },
+    {
+      "key": "against",
+      "text": "against",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        503,
+        1618,
+        706,
+        1677
+      ]
+    },
+    {
+      "key": "forest",
+      "text": "forest",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        734,
+        1617,
+        898,
+        1662
+      ]
+    },
+    {
+      "key": "fires",
+      "text": "fires.",
+      "cap": 45,
+      "group": "opening",
+      "native_rectified_box": [
+        927,
+        1615,
+        1069,
+        1663
+      ]
+    }
+  ],
+  "hold": [
+    {
+      "key": "ONT",
+      "text": "ON\u2019T",
+      "cap": 46,
+      "group": "opening",
+      "box": [
+        526,
+        1334,
+        674,
+        1381
+      ]
+    },
+    {
+      "key": "throw",
+      "text": "throw",
+      "cap": 46,
+      "group": "opening",
+      "box": [
+        720,
+        1333,
+        887,
+        1379
+      ]
+    },
+    {
+      "key": "away",
+      "text": "away",
+      "cap": 46,
+      "group": "opening",
+      "box": [
+        939,
+        1340,
+        1081,
+        1386
+      ]
+    },
+    {
+      "key": "lighted",
+      "text": "lighted",
+      "cap": 46,
+      "group": "opening",
+      "box": [
+        1228,
+        1328,
+        1420,
+        1385
+      ]
+    },
+    {
+      "key": "forest",
+      "text": "forest",
+      "cap": 46,
+      "group": "opening",
+      "box": [
+        933,
+        1417,
+        1090,
+        1462
+      ]
+    },
+    {
+      "key": "One",
+      "text": "One",
+      "cap": 46,
+      "group": "opening",
+      "box": [
+        1354,
+        1415,
+        1462,
+        1460
+      ]
+    },
+    {
+      "key": "Timber",
+      "text": "Timber",
+      "cap": 45,
+      "group": "timber",
+      "box": [
+        533,
+        1773,
+        742,
+        1821
+      ]
+    },
+    {
+      "key": "British",
+      "text": "British",
+      "cap": 45,
+      "group": "timber",
+      "box": [
+        1097,
+        1768,
+        1289,
+        1815
+      ]
+    },
+    {
+      "key": "Columbias",
+      "text": "Columbia\u2019s",
+      "cap": 45,
+      "group": "timber",
+      "box": [
+        1327,
+        1766,
+        1640,
+        1817
+      ]
+    },
+    {
+      "key": "biggest",
+      "text": "biggest",
+      "cap": 45,
+      "group": "timber",
+      "box": [
+        1676,
+        1765,
+        1869,
+        1823
+      ]
+    },
+    {
+      "key": "one",
+      "text": "one",
+      "cap": 45,
+      "group": "timber",
+      "box": [
+        864,
+        1785,
+        960,
+        1816
+      ]
+    },
+    {
+      "key": "Forest",
+      "text": "Forest",
+      "cap": 48,
+      "group": "rangers",
+      "box": [
+        528,
+        2388,
+        707,
+        2435
+      ]
+    },
+    {
+      "key": "Rangers",
+      "text": "Rangers,",
+      "cap": 48,
+      "group": "rangers",
+      "box": [
+        400,
+        2477,
+        648,
+        2535
+      ]
+    },
+    {
+      "key": "patrolled",
+      "text": "patrolled",
+      "cap": 48,
+      "group": "rangers",
+      "box": [
+        1021,
+        2384,
+        1276,
+        2444
+      ]
+    },
+    {
+      "key": "watchful",
+      "text": "watchful",
+      "cap": 48,
+      "group": "rangers",
+      "box": [
+        1401,
+        2383,
+        1653,
+        2431
+      ]
+    },
+    {
+      "key": "worthless",
+      "text": "worthless",
+      "cap": 48,
+      "group": "rangers",
+      "box": [
+        1339,
+        2471,
+        1608,
+        2526
+      ]
+    }
+  ]
+}

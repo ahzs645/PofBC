@@ -84,11 +84,41 @@ NOTICES = [
          address_dot=[380, 1085, 1.4], lines=HOLD),
 ]
 
+# Native-source capitals measured separately in each paragraph. See
+# paragraph-cap-heights.json: the Paul opening is smaller than its later copy.
+BODY_CAP_HEIGHTS = {
+    'paul-bunyan': {'opening': 11.8, 'timber': 12.5, 'precautions': 12.6},
+    'hold-that-match': {'opening': 12.8, 'timber': 12.5, 'rangers': 13.3},
+}
+BODY_WIDTH_SCALES = {
+    'hold-that-match': {'opening':0.948, 'timber':1.0, 'rangers':0.942},
+}
+
 if __name__ == '__main__':
+    opening_anchors=json.loads((ROOT/'source/paul-opening-word-anchors.json').read_text())
     for notice in NOTICES:
         for row in notice['lines']:
             if row['group'] in ['opening','timber','precautions','rangers'] and row['id']!='drop-cap':
-                row['cap_height']=12.5
+                row['cap_height']=BODY_CAP_HEIGHTS[notice['id']][row['group']]
+                if row['mode']=='justify' and notice['id'] in BODY_WIDTH_SCALES:
+                    row['width_scale']=BODY_WIDTH_SCALES[notice['id']][row['group']]
+            if row['group']=='address':
+                row['font']='address'
+            if row['id']=='drop-cap':
+                # C059 Bold best matches each drop capital inside its measured box.
+                row['font']='service'
+                if notice['id']=='hold-that-match':
+                    row.update(x=122.7,baseline=422.15,width=28.54,cap_height=29.79,
+                               working_ink_box=[182.666667,596.444444,45.333333,47.555556])
+            if notice['id']=='paul-bunyan' and row['id']=='opening-1':
+                row['mode']='positioned-words'
+                row['word_positions']=[]
+                for observed in opening_anchors['words']:
+                    word={'text':observed['word'],'working_x':observed['working_ink_left']}
+                    if word['text']=='AD':
+                        box=observed['native_ink_box']
+                        word['working_width']=(box[2]-box[0])/opening_anchors['native_scale']
+                    row['word_positions'].append(word)
             if row['id']=='service':
                 row['cap_height']=19 if notice['id']=='paul-bunyan' else 20.5
         (ROOT / 'source' / f'{notice["id"]}-layout.json').write_text(

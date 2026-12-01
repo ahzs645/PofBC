@@ -1,0 +1,73 @@
+{
+  "svg": "src/posters/forest-service/paul-bunyan.svg",
+  "units": "working SVG units, 1000 x 1810 canvas",
+  "method": "Actual SVG bounds queried by Inkscape; source intervals independent of builder/layout/font metrics",
+  "grouping_and_transcription": "passed",
+  "measurements": {
+    "h_left": 139.776,
+    "h_top": 605.509,
+    "h_right": 187.1643,
+    "h_bottom": 653.1448,
+    "h_to_ad_gap": 2.6317,
+    "h_to_lore_gap": 14.0647,
+    "h_top_below_ad_top": 3.813,
+    "h_bottom_to_second_baseline": 10.3701,
+    "h_bottom_to_third_line_ink": 28.0742,
+    "third_line_left_relative_to_h": -0.712,
+    "h_to_ad_height_ratio": 2.1847,
+    "line_1_to_2_ink_gap": 11.2805,
+    "line_2_to_3_ink_gap": 11.312,
+    "line_3_to_4_ink_gap": 10.4021
+  },
+  "source_intervals": {
+    "h_left": [
+      138.0,
+      142.0
+    ],
+    "h_top": [
+      603.0,
+      608.0
+    ],
+    "h_right": [
+      185.0,
+      190.0
+    ],
+    "h_bottom": [
+      651.0,
+      656.0
+    ],
+    "h_to_ad_gap": [
+      0.75,
+      6.0
+    ],
+    "h_to_lore_gap": [
+      10.0,
+      20.0
+    ],
+    "h_top_below_ad_top": [
+      -1.0,
+      6.0
+    ],
+    "h_bottom_to_second_baseline": [
+      7.0,
+      14.0
+    ],
+    "h_bottom_to_third_line_ink": [
+      22.0,
+      35.0
+    ],
+    "third_line_left_relative_to_h": [
+      -3.0,
+      3.0
+    ],
+    "h_to_ad_height_ratio": [
+      2.0,
+      2.7
+    ]
+  },
+  "second_line_baseline": 663.5149,
+  "result": "passed",
+  "failures": [],
+  "revision": "34b7df7",
+  "stage": "Before the font and border refinement"
+}

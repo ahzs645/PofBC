@@ -82,7 +82,7 @@
       "baseline": 383,
       "width": 28,
       "cap_height": 28,
-      "font": "body",
+      "font": "service",
       "mode": "fit"
     },
     {
@@ -92,9 +92,44 @@
       "x": 134,
       "baseline": 365.5,
       "width": 390,
-      "cap_height": 12.5,
+      "cap_height": 11.8,
       "font": "body",
-      "mode": "justify"
+      "mode": "positioned-words",
+      "word_positions": [
+        {
+          "text": "AD",
+          "working_x": 188.889,
+          "working_width": 37.333333333333336
+        },
+        {
+          "text": "Paul",
+          "working_x": 240.0
+        },
+        {
+          "text": "Bunyan,",
+          "working_x": 317.333
+        },
+        {
+          "text": "the",
+          "working_x": 439.556
+        },
+        {
+          "text": "legendary",
+          "working_x": 496.0
+        },
+        {
+          "text": "figure",
+          "working_x": 638.667
+        },
+        {
+          "text": "of",
+          "working_x": 731.556
+        },
+        {
+          "text": "wood-",
+          "working_x": 772.444
+        }
+      ]
     },
     {
       "id": "opening-2",
@@ -103,7 +138,7 @@
       "x": 141.5,
       "baseline": 389,
       "width": 385,
-      "cap_height": 12.5,
+      "cap_height": 11.8,
       "font": "body",
       "mode": "justify"
     },
@@ -114,7 +149,7 @@
       "x": 105.5,
       "baseline": 412,
       "width": 421.5,
-      "cap_height": 12.5,
+      "cap_height": 11.8,
       "font": "body",
       "mode": "justify"
     },
@@ -125,7 +160,7 @@
       "x": 106.5,
       "baseline": 435,
       "width": 201,
-      "cap_height": 12.5,
+      "cap_height": 11.8,
       "font": "body",
       "mode": "fit"
     },
@@ -213,7 +248,7 @@
       "x": 142.5,
       "baseline": 692.5,
       "width": 393.5,
-      "cap_height": 12.5,
+      "cap_height": 12.6,
       "font": "body",
       "mode": "justify"
     },
@@ -224,7 +259,7 @@
       "x": 117.5,
       "baseline": 715.5,
       "width": 420,
-      "cap_height": 12.5,
+      "cap_height": 12.6,
       "font": "body",
       "mode": "justify"
     },
@@ -235,7 +270,7 @@
       "x": 119,
       "baseline": 738,
       "width": 419.5,
-      "cap_height": 12.5,
+      "cap_height": 12.6,
       "font": "body",
       "mode": "justify"
     },
@@ -246,7 +281,7 @@
       "x": 120,
       "baseline": 760.5,
       "width": 420.5,
-      "cap_height": 12.5,
+      "cap_height": 12.6,
       "font": "body",
       "mode": "justify"
     },
@@ -257,7 +292,7 @@
       "x": 120.5,
       "baseline": 783,
       "width": 85.5,
-      "cap_height": 12.5,
+      "cap_height": 12.6,
       "font": "body",
       "mode": "fit"
     },
@@ -291,7 +326,7 @@
       "baseline": 1000,
       "width": 214,
       "cap_height": 13.5,
-      "font": "body",
+      "font": "address",
       "mode": "track"
     },
     {
@@ -302,7 +337,7 @@
       "baseline": 1000,
       "width": 128,
       "cap_height": 13.5,
-      "font": "body",
+      "font": "address",
       "mode": "track"
     }
   ]
