@@ -7,18 +7,32 @@ import ashtrayReference from './use-your-ashtray.reference.png'
 import raccoon from './coons-age-raccoon.webp'
 import fireKillsReference from './fire-kills.reference.jpg'
 import beCarefulBulletin from './be-careful.bulletin.webp'
+import beCarefulColour from './be-careful.colour-reference.webp'
+import beCarefulColourReview from './be-careful.colour-review.webp'
 import fireNoticeReference from './fire-notice.reference.webp'
 import paulBunyanReference from './paul-bunyan.reference.webp'
 import holdThatMatchReference from './hold-that-match.reference.webp'
 
 // Proof sheets a panel shows, by the name the data gives them.
-const FIGURES = { 'reward-living-forest': { 'reward-comparison': rewardComparison } }
+const FIGURES = {
+  'reward-living-forest': { 'reward-comparison': rewardComparison },
+  'be-careful': { 'colour-review': beCarefulColourReview }
+}
+
+const BE_CAREFUL_BOX = FOREST_SERVICE_POSTERS['be-careful'].parts.overview.box
 
 const REFERENCES = {
   'be-careful': {
-    src: beCarefulBulletin,
-    box: FOREST_SERVICE_POSTERS['be-careful'].parts.overview.box,
-    caption: 'Monochrome illustration in B.C. Forest Service Protection Bulletin No. 3 (1960), page 5, aligned to the vector artwork.'
+    src: beCarefulColour,
+    box: BE_CAREFUL_BOX,
+    caption: 'Colour scan of window decal 479, supplied at 365 × 285 pixels and aligned to the vector artwork.',
+    editions: {
+      bulletin: {
+        src: beCarefulBulletin,
+        box: BE_CAREFUL_BOX,
+        caption: 'Monochrome illustration in B.C. Forest Service Protection Bulletin No. 3 (1960), page 5, aligned to the vector artwork.'
+      }
+    }
   },
   'paul-bunyan': {
     src: paulBunyanReference,
