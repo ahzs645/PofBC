@@ -24,11 +24,14 @@ const records = [
     kind: 'tourism-initiative',
     aliases: ['Visitor Centre', 'Visitor Information Centre'],
     description: 'The Visitor Centre signs printed in the guides pair the yellow information symbol and blue panel with the Super, Natural oval.',
+    history: 'The 2016 BC Winery Touring Guide also shows an upright blue Visitor Centre sign with the yellow information symbol.',
     cover: 'visitor-centre-super-natural-oval-pdf',
     initiativeId: 'tourism',
     // The centres are community-owned; the network is Destination BC's Visitor Services Network Program.
     relations: [{ subject: 'destination-bc', type: 'service-of', label: 'Community-owned centres in Destination BC’s Visitor Services Network Program' }],
-    extraSources: [{ title: 'Destination BC, Visitor Services', url: 'https://www.destinationbc.ca/what-we-do/destination-management/visitor-services/' }]
+    extraSources: [{ title: 'Destination BC, Visitor Services', url: 'https://www.destinationbc.ca/what-we-do/destination-management/visitor-services/' },
+      { title: 'BC Wine Institute, 2016 BC Winery Touring Guide, PDF p. 22',
+        url: 'https://doczz.net/doc/2131043/2016-bc-winery-touring-guide---british-columbia-wine-inst...' }]
   },
   {
     id: 'chances-gaming',

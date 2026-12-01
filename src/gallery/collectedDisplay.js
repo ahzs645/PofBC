@@ -3482,6 +3482,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bc-vqa-dna-campaign-2016": {
+  "light": {
+   "file": "identity-display/bc-vqa-dna-campaign-2016.light.svg",
+   "aspect": 2.508,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bc-vqa-dna-campaign-2016.dark.svg",
+   "aspect": 2.508,
+   "recoloured": false
+  }
+ },
  "bc-vqa-30th-colour": {
   "light": {
    "file": "identity-display/bc-vqa-30th-colour.light.svg",
@@ -4277,6 +4289,55 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bc-wine-route-blue-i174-2000": {
+  "light": {
+   "file": "identity-display/bc-wine-route-blue-i174-2000.light.svg",
+   "aspect": 0.7458,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-wine-route-blue-i174-2000.light.svg",
+   "aspect": 0.7458,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "bc-wine-route-burgundy-winery-2016": {
+  "light": {
+   "file": "identity-display/bc-wine-route-burgundy-winery-2016.light.svg",
+   "aspect": 0.8017,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-wine-route-burgundy-winery-2016.light.svg",
+   "aspect": 0.8017,
+   "recoloured": false
+  }
+ },
+ "drivebc-web-colour": {
+  "light": {
+   "file": "identity-display/drivebc-web-colour.light.svg",
+   "aspect": 3.2306,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/drivebc-web-colour.dark.svg",
+   "aspect": 3.2306,
+   "recoloured": true
+  }
+ },
+ "drivebc-web-white": {
+  "light": {
+   "file": "identity-display/drivebc-web-white.light.svg",
+   "aspect": 3.2272,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/drivebc-web-white.dark.svg",
+   "aspect": 3.2272,
+   "recoloured": false
+  }
+ },
  "snbc-wineries-guide-masthead-2007": {
   "light": {
    "file": "identity-display/snbc-wineries-guide-masthead-2007.light.svg",
@@ -4348,6 +4409,18 @@ export const COLLECTED_DISPLAY = {
    "aspect": 0.9059,
    "recoloured": true,
    "palette": true
+  }
+ },
+ "visitor-centre-vertical-2016": {
+  "light": {
+   "file": "identity-display/visitor-centre-vertical-2016.light.svg",
+   "aspect": 0.7278,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/visitor-centre-vertical-2016.light.svg",
+   "aspect": 0.7278,
+   "recoloured": false
   }
  },
  "visitor-centre-colour-panel-pdf": {

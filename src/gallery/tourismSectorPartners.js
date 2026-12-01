@@ -25,11 +25,15 @@ const wineRename = source('Wine Growers British Columbia’s name-change announc
   'https://winebc.com/industry/media_releases/british-columbia-wine-institute-excited-to-announce-new-name/')
 const wineAnnual2013 = 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2da7f5c4-9e4f-4b76-b0fe-fc04420930fa/content#page=53'
 const wineAnnual2016 = 'https://winebc.com/industry/wp-content/uploads/sites/2/2018/02/2016-Annual-Report.pdf#page=1'
+const wineTrademark = 'https://ised-isde.canada.ca/cipo/trademark-search/1660115'
+const wineryGuide2016 = 'https://doczz.net/doc/2131043/2016-bc-winery-touring-guide---british-columbia-wine-inst...'
 const wineTouring2012 = source('BC Wine Institute and Tourism BC, 2012 Winery Touring Guide launch',
   'https://winebc.com/industry/media_releases/bc-wine-institute-and-tourism-bc-release-comprehensive-2012-british-columbia-winery-touring-guide/')
 const wineRouteStandards = 'https://www2.gov.bc.ca/assets/gov/driving-and-transportation/transportation-infrastructure/engineering-standards-and-guidelines/traffic-engineering-and-safety/traffic-engineering/traffic-signs-and-pavement-markings/'
 const wineRouteCatalogue = wineRouteStandards + 'standard-traffic-signs/supplemental-traffic-signs/wine_route_signs.pdf#page=5'
 const wineRouteIndex = wineRouteStandards + 'standard-traffic-signs/field-guides/supplemental_graphic_index.pdf#page=6'
+const wineRouteManual = wineRouteStandards + 'manual_signs_pavement_marking.pdf#page=160'
+const wineRouteExpansion = 'https://archive.news.gov.bc.ca/releases/archive/2001-2005/2004TRAN0040-000552.htm'
 
 const sectors = [
   {
@@ -170,9 +174,11 @@ const sectors = [
     id: 'wines-of-british-columbia', name: 'Wines of British Columbia', kind: program, page: 39,
     aliases: ['Wine BC', 'Wines of BC'], officialUrl: 'https://winebc.com/',
     description: 'A collective consumer brand for BC wine and wine tourism.',
-    history: 'The BC Wine Institute’s 2012–13 annual report shows the stacked grape-cluster signature. Its 2016–2019 annual reports add “Savour this place” and a website address. The institute became Wine Growers British Columbia in February 2021 and retained Wines of British Columbia as the consumer brand.',
+    history: 'BC Liquor Stores used the grape symbol inside its 2007 VQA Wines editorial badge. The trademark file for the parallel and stacked Wines of British Columbia signatures claims marketing use since at least July 2012. The BC Wine Institute’s 2012–13 annual report shows the stacked signature. The 2016–2019 annual reports add “Savour this place” and a website address. The institute kept the consumer brand when it renamed itself Wine Growers British Columbia in February 2021.',
     relations: [operator('wine-growers-british-columbia', 'Consumer brand promoted by')],
-    sources: [source('Legislative Library, British Columbia Wine Institute 2012–13 Annual Report, back cover', wineAnnual2013),
+    sources: [source('BC Liquor Stores, Spring 2007 TASTE, retail symbols and grape badge', 'https://www.bcldb.com/files/2007%20Spring%20Taste.pdf#page=3'),
+      source('Canadian Intellectual Property Office, application 1660115 and claimed marketing use', wineTrademark),
+      source('Legislative Library, British Columbia Wine Institute 2012–13 Annual Report, back cover', wineAnnual2013),
       source('BC Wine Institute 2016 Annual Report, front cover', wineAnnual2016), wineTouring2012,
       source('BC Wine Institute fiscal 2021 strategic plan', 'https://winebc.com/industry/wp-content/uploads/sites/2/2020/05/F2021-Strategic-Plan-FINAL.pdf'),
       wineRename, source('Official Wines of British Columbia brand assets', 'https://winebc.com/industry/resources/image-brand-assets/')]
@@ -251,11 +257,13 @@ const related = [
     id: 'wine-growers-british-columbia', name: 'Wine Growers British Columbia', kind: organization, from: 1990,
     aliases: ['WGBC', 'British Columbia Wine Institute', 'BC Wine Institute', 'BCWI'], officialUrl: 'https://winebc.com/industry/',
     description: 'The industry organization that promotes Wines of British Columbia.',
-    history: 'The British Columbia Wine Institute was established in 1990 alongside BC VQA. The historical Wine Act continued the Institute as a corporation. It partnered with Tourism BC on the 2012 Winery Touring Guide. The September 2020 AGM discussed the new organizational name, which the Institute publicly announced on February 1, 2021.',
+    history: 'The British Columbia Wine Institute was established in 1990 alongside BC VQA. The historical Wine Act continued the Institute as a corporation. Trademark records identify it as owner of the 2002 “It’s What You Bring to the Table” word filing and the 2014 grape-logo filing. It partnered with Tourism BC on the 2012 Winery Touring Guide and published another guide in 2016. The September 2020 AGM discussed the new organizational name, which the Institute publicly announced on February 1, 2021.',
     relations: [relation('bc-vqa', 'Established alongside BC VQA and promoted certified wines')],
     sources: [source('Wine BC’s account of the 1990 founding', 'https://winebc.com/industry/media_releases/bc-vqa-founders-toast-25-years-of-building-an-industry/'),
       source('British Columbia Wine Act, historical consolidation, s. 2', 'https://www.bclaws.gov.bc.ca/civix/document/id/consol2/consol2/96039_01'),
-      wineTouring2012, wineRename, appendix(39)],
+      source('Canadian Intellectual Property Office, 2002 slogan application 1128568', 'https://ised-isde.canada.ca/cipo/trademark-search/1128568'),
+      source('Canadian Intellectual Property Office, grape-logo application 1660115', wineTrademark),
+      wineTouring2012, source('BC Wine Institute, 2016 BC Winery Touring Guide', wineryGuide2016), wineRename, appendix(39)],
     nextAction: 'Check earlier letterhead and publications for a signature bearing the Institute’s own name.'
   },
   {
@@ -263,12 +271,27 @@ const related = [
     aliases: ['Wine Route Signs', 'WR-001', 'WR-002', 'I-174'], officialUrl: wineRouteCatalogue,
     cover: 'bc-wine-route-wr001',
     description: 'Provincial tourist wayfinding for designated wine routes and wineries.',
-    history: 'The December 2001 sign policy specifies a grape-cluster symbol for designated routes. It names Highway 3 between Keremeos and Osoyoos and Highway 97 between Osoyoos and Winfield. The January 2010 graphic index pictures the red Wine Route and Winery markers, both illustrated again in the July 2026 catalogue.',
+    history: 'The September 2000 sign manual depicts the blue I-174 Wine Route marker. December 2001 policy names routes on Highway 3 between Keremeos and Osoyoos and Highway 97 between Osoyoos and Winfield. The Province announced a revised signage program in July 2004. The 2010 graphic index and July 2026 catalogue depict the later round-grape design. The 2016 Winery Touring Guide preserves a burgundy Winery treatment between those two catalogues.',
     relations: [relation('wine-growers-british-columbia', 'The former BC Wine Institute helped designate routes and plan sign locations')],
-    sources: [source('Ministry of Transportation, supplemental sign policy, December 2001 Wine Route section', wineRouteStandards + 'policy_supplemental_signs.pdf#page=66'),
+    sources: [source('Ministry of Transportation and Highways, September 2000, I-174, PDF p. 160', wineRouteManual),
+      source('Ministry of Transportation, supplemental sign policy, December 2001 Wine Route section', wineRouteStandards + 'policy_supplemental_signs.pdf#page=66'),
+      source('Province of BC, revised wine signage program, July 9, 2004', wineRouteExpansion),
       source('Provincial Sign Program, graphic index, January 2010, PDF p. 6', wineRouteIndex),
+      source('BC Wine Institute, 2016 Winery Touring Guide, PDF p. 22', wineryGuide2016),
       source('Provincial Sign Program, Wine Route Signs, July 2026, PDF p. 5', wineRouteCatalogue)],
-    nextAction: 'Locate the Provincial Sign Program fabrication vectors and a dated early specimen of the I-174 marker.'
+    nextAction: 'Locate the fabrication files for the current red WR-001 and WR-002 and artwork issued with the 2004 program.'
+  },
+  {
+    id: 'drivebc', name: 'DriveBC', kind: 'service-brand', from: 2005,
+    aliases: ['Drive BC', 'DriveBC.ca', 'Know Before You Go'], officialUrl: 'https://www.drivebc.ca/', cover: 'drivebc-web-colour',
+    description: 'The Province’s traveller information service for provincial highway conditions, advisories and webcams.',
+    history: 'The Province launched DriveBC in 2005, added a mobile site in 2011 and introduced route planning in 2012. The 2016 Winery Touring Guide shows the provincial signature paired with DriveBC. The modern platform launched in June 2025 and the legacy site retired November 4, 2025.',
+    sources: [source('Province of BC, 2012 route-planning announcement and 2005 launch', 'https://archive.news.gov.bc.ca/releases/news_releases_2009-2013/2012TRAN0032-000494.htm'),
+      source('BC Wine Institute, 2016 Winery Touring Guide, PDF p. 22', wineryGuide2016),
+      source('Province of BC, June 2025 modern platform', 'https://news.gov.bc.ca/releases/2025TT0062-000576'),
+      source('DriveBC legacy retirement and service chronology', 'https://legacy.drivebc.ca/'),
+      source('Province of BC, DriveBC public source', 'https://github.com/bcgov/DriveBC.ca')],
+    nextAction: 'Find dated artwork from the original 2005 release, the 2011 mobile site and the 2015 refresh.'
   },
   {
     id: 'lets-ride-bc', name: 'Let’s Ride BC', kind: program, aliases: ['LetsRideBC', "Let's Ride BC"],

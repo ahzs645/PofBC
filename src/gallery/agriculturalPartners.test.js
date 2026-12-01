@@ -9,15 +9,15 @@ import { tileArt } from './tileArt.js'
 
 test('program delivery partners keep independent owners, and related organizations retain evidence leads', () => {
   const subjects = IDENTITY_COVERAGE.filter((subject) => subject.family === 'agricultural-partners')
-  assert.equal(subjects.length, 8)
+  assert.equal(subjects.length, 9)
   const holdings = subjects.filter((subject) => subject.hasArtwork)
-  assert.equal(holdings.length, 5)
+  assert.equal(holdings.length, 6)
   for (const subject of holdings) {
     assert.equal(subject.graphNode, null)
     assert.equal(subject.collections.length, 1)
     assert.ok(COLLECTIONS_ON_SHELF('partners').includes(subject.collections[0]))
     assert.ok(subject.entries.every((entry) => entry.owner === subject.id))
-    assert.ok(subject.entries.some((entry) => (entry.versions ?? [entry.asset]).some((version) => version.format === 'png')))
+    assert.ok(subject.entries.some((entry) => (entry.versions ?? [entry.asset]).some((version) => !version.isVector)))
   }
   for (const id of ['iaf-field-monogram', 'ardcorp-field-furrows']) {
     const cover = findGalleryEntry(id)
@@ -33,6 +33,7 @@ test('program delivery partners keep independent owners, and related organizatio
   assert.equal(INVERSE_RELATION_LABELS[handover.type], 'Received operations from')
   const bcVqa = holdings.find(({ id }) => id === 'bc-vqa')
   assert.equal(bcVqa.collections[0].cover, 'bc-vqa-glass')
+  assert.equal(findGalleryEntry('bc-vqa-glass-monochrome-2019').label, 'BC VQA wineglass and expanded name')
   assert.equal(relationsOf(bcVqa).outgoing.find(({ type }) => type === 'operated-by').target.id, 'british-columbia-wine-authority')
   const anniversary = findGalleryEntry('bc-vqa-30th-colour')
   assert.equal(anniversary.markRole, 'commemorative')
@@ -47,6 +48,8 @@ test('source artwork keeps its recorded digest and distinct raster and vector fo
     if (asset.isVector) {
       assert.equal(asset.format, 'svg')
       assert.doesNotMatch(bytes.toString(), /<(image|text)\b/i, asset.id)
+    } else if (asset.format === 'webp') {
+      assert.equal(bytes.subarray(8, 12).toString(), 'WEBP', asset.id)
     } else {
       assert.equal(asset.format, 'png')
       assert.equal(bytes.subarray(1, 4).toString(), 'PNG', asset.id)
