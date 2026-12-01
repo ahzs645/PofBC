@@ -10,6 +10,23 @@ const forestServiceTimeline = {
   url: 'https://bcfs100.for.gov.bc.ca/bscripts/timeline.asp'
 }
 
+const forestaff1981 = {
+  title: 'Forestaff, vol. 1, no. 1, October 1981 · oval return and permitted uses, pp. 1–2',
+  url: 'https://www.for.gov.bc.ca/hfd/library/FS_Newsletters/Forestaff_Vol1_1_October_1981.pdf#page=1'
+}
+const ovalTradition2011 = {
+  title: 'BC Forest Service Oval Tradition, 2011 · dated specimens and unresolved origins, pp. 1–8',
+  url: 'https://bcfs100.for.gov.bc.ca/docs/pdf/6/406.pdf'
+}
+const newSymbol1969 = {
+  title: 'Forest Service annual report, 1969 · new symbol adopted during 1969, printed p. 12 (PDF p. 9)',
+  url: 'https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1966-80/annual_1969.pdf#page=9'
+}
+const signs1977 = {
+  title: 'Ministry of Forests annual report, 1977 · Visual Identity Program sign redesign, p. Q11 (PDF p. 10)',
+  url: 'https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1966-80/annual_1977.pdf#page=10'
+}
+
 // Photographs in the BC Forestry Patch Atlas (the source of the Patches view), by its photo ids.
 const atlasPhoto = (id, title, file) => ({
   title: `BC Forestry Patch Atlas, photo ${id}: ${title}`,
@@ -27,16 +44,20 @@ export const FOREST_LOGOS = [
     padding: '2%',
     name: 'Forest Service, Lands Department',
     description: 'An engraved seal: a lone conifer through the lettering, with boughs and cones on either side.',
-    evidence: 'Lands Department wording (1912–1945) · dating unconfirmed',
+    evidence: 'Seal family seen in May 1922 · introduction date unverified',
     comments: [
       '“BRITISH COLUMBIA” arcs over a white oval and “LANDS DEPARTMENT” under it, with “FOREST SERVICE” across the middle. A single conifer stands up through the lettering on a narrow trunk with spreading roots, and engraved boughs and cones spread out on both sides of the oval.',
-      'Its wording is the best evidence of its age. The Forest Branch was created within the Department of Lands in February 1912, and the BC Forest Service timeline records it becoming the Forest Service in 1945, when forests became a department of their own under the Minister of Lands and Forests. A seal naming both the Forest Service and the Lands Department sits at that change, or shows the service’s name in use before the timeline’s date. Which of the two is not established.',
-      'A dated use: the same seal is on the cover of Root and Branch, vol. II, no. 12, catalogued as 1924.',
+      'The May 1922 cover of Root and Branch shows this seal family with both “FOREST SERVICE” and “LANDS DEPARTMENT”. The service name therefore appears on the seal well before 1945; administrative renaming dates cannot by themselves date a design.',
+      'The 2011 centenary history reproduces a related oval on a 1921 Forest Surveys and Working Plans publication, the May 1922 cover and a changed arrangement of the words in 1933. These are dated specimens, not a single verified adoption date or proof that every later rendering is identical.',
+      'Forestaff credited the oval to R. E. Benedict in October 1981, identifying the tree as Douglas fir on the authority of a memorandum. The 2011 history instead says the first version’s designer is unknown. Benedict’s 1912–1914 service dates do not establish a design date; the attribution remains unresolved.',
       'The artwork is a vector reconstruction from a supplied image: the engraving rebuilt as measured, variable-width strokes, the trunk, roots and 43 letters as separately fitted outlines, and the oval as a measured ellipse. The letters are reconstructed shapes, not an identified typeface. The site shows a lighter copy of the master, its coordinates rounded to a tenth of a unit.',
       'The BC Forestry Patch Atlas photographs the seal four times, on a card, a Fire Emergency Ration notice and printed matter, as its pine-bough seal (S10-O01). It is a printed seal, not a patch, so the Patches view leaves it out and it is kept here, as a logo.'
     ],
     sources: [
       forestServiceTimeline,
+      { title: 'Root and Branch, vol. 1, no. 1, May 1922 · cover', url: 'https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21445' },
+      ovalTradition2011,
+      forestaff1981,
       atlasPhoto('S08', 'Lands Department badge, card and campfire decal', '15JI44htPICcRkrgZc4gI2Mt3X3la3wQ0'),
       atlasPhoto('S10', 'pine-bough Lands Department / Forest Service seal', '1B5Vn00JKHVSN6sVozNnuriihbWPNv6nT'),
       atlasPhoto('S23', 'Fire Emergency Ration notice', '1xrjjiufOriYvletlkS_aZhNQVg1VFPJP'),
@@ -53,10 +74,11 @@ export const FOREST_LOGOS = [
     padding: '12%',
     name: 'Forest Service evergreen emblem',
     description: 'A dark evergreen over a white map of the province, on a rounded green badge.',
-    evidence: 'Before about 1973 · dating unconfirmed',
+    evidence: 'New symbol adopted during 1969 · superseded under the 1977 program',
     comments: [
-      'The British Columbia Forest Service’s mark before the oval designs: the mainland and its three largest islands in white, with a geometric evergreen standing over the mainland’s eastern edge, on a badge whose sides bow gently outward.',
-      'It is believed to have been in use until about 1973. No source in this collection yet confirms that date, or when the emblem was introduced; it is recorded here as the working date, to be replaced when a dated document turns up.',
+      'The tree-and-map symbol replaced an older oval in official use. The reconstruction shows the mainland and its three largest islands in white, with a geometric evergreen standing over the mainland’s eastern edge, on a badge whose sides bow gently outward.',
+      'The 1969 annual report explicitly records adoption of a new symbol during that year and credits its creation to the Information Division. It also describes a ranger-station sign prototype expected early in 1970, with replacements as time and money permitted. The adoption year is documented; an exact day and a date when all older signs disappeared are not.',
+      'The 1977 report records sign redesign under the provincial Visual Identity Program, with full-scale production expected in 1978. Forestaff’s October 1981 account says that the tree symbol had replaced the oval in 1969 and was in turn replaced by the 1977 program. Its “burnt Alberta pine tree” description is a nickname, not the official name or a botanical identification.',
       'In the emblem’s last years the Forest Service sat within the Department of Lands, Forests and Water Resources (1962–1975). The Department of Forests was separated from it in 1976, and the Ministry of Forests Act came into force on 1 January 1979.',
       'The artwork is a vector reconstruction from a supplied image: seven shapes (the badge, the mainland, three islands, the crown and the trunk) with flat colours chosen from the image, not verified ink specifications. The same drawing is used on two Forest Service posters in the Posters view, and in one ink on a 1971 newspaper advertisement there.',
       'The black-and-white print reconstructions use one fourfold-symmetric superellipse frame (exponent 3.25, constant stroke), a province-and-tree silhouette with an unpainted evergreen cutout, and two detached coastal island marks. Both prints show only two identifiable detached island components; the earlier coloured reconstruction has three. A separately labelled three-island variation is offered for comparing these distinct renderings, not as proof of a missing historical detail.',
@@ -71,7 +93,7 @@ export const FOREST_LOGOS = [
     },
     // How closely the print reconstructions match, said with the sources rather than in the history.
     measurements: ['The revised two-island geometry gives about 92.4% and 90.8% full-image pixel intersection-over-union against the two prints after size registration; those scores remain sensitive to scans and are not evidence of official construction.'],
-    sources: [forestServiceTimeline],
+    sources: [newSymbol1969, signs1977, forestaff1981, ovalTradition2011, forestServiceTimeline],
     seenOn: [
       onPoster('reward-living-forest', 'REWARD: A Living Forest', 'Campfire poster · bottom right, beside the service’s name'),
       onPoster('enjoy-protect-forests', 'Enjoy & Protect our Forests', 'Sign · bottom right, beside the service’s name'),
@@ -93,10 +115,11 @@ export const FOREST_LOGOS = [
     id: 'long-ministry',
     name: 'Long ministry name',
     description: 'Forests, Lands and Natural Resource Operations.',
-    evidence: 'Related uses documented in 2017–2022',
+    evidence: 'Seen on the 2017/18 plan and a plan dated 20 April 2021',
     comments: [
       'This version keeps the wildlife scene and wraps “Forests, Lands and Natural Resource Operations” around the lower oval. The ministry held that name from 2011 to 2017; its naming period does not establish the badge’s adoption date.',
-      'PofBC’s research records this oval family beside BCTS on business-plan covers for 2017/18 through 2021/22. A version with a Wildfire Service ribbon is also documented in June 2021. These are related uses, rather than a verified lifespan for this standalone badge.',
+      'The long-name wildlife oval appears beside BCTS on the 2017/18–2019/20 business-plan cover and again on the 2021/22–2023/24 plan, dated 20 April 2021 on page 2. The 2017 cover’s separate government signature includes “and Rural Development”, while the oval retains the earlier wording. These are dated sightings, not an adoption date or a continuous lifespan inferred from the plan periods.',
+      'A version with a Wildfire Service ribbon is also documented in June 2021. It is a related treatment, not evidence that every standalone oval or service variant changed together.',
       'The Forest Oval reconstruction of this standalone version was fitted to a small raster reference.'
     ],
     sources: [
@@ -105,12 +128,12 @@ export const FOREST_LOGOS = [
         url: 'https://bcarchives.ca/wp-content/uploads/sites/2/2026/01/BC-Government-Ministry-History-Diagram.pdf'
       },
       {
-        title: 'BCTS business plan 2017/18–2019/20 · cover',
-        url: 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/bc-timber-sales/business-plans-performance-reports/bp-201718-201920.pdf'
+        title: 'BCTS business plan 2017/18–2019/20 · cover, including the separate Rural Development signature',
+        url: 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/bc-timber-sales/business-plans-performance-reports/bp-201718-201920.pdf#page=1'
       },
       {
-        title: 'BCTS business plan 2021/22–2023/24 · cover',
-        url: 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/bc-timber-sales/business-plans-performance-reports/bcts-business-plan_2021-22-to-2023-24.pdf'
+        title: 'BCTS business plan 2021/22–2023/24 · cover; dated 20 April 2021 on page 2',
+        url: 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/bc-timber-sales/business-plans-performance-reports/bcts-business-plan_2021-22-to-2023-24.pdf#page=1'
       },
       {
         title: 'Wildfire Service ribbon version · June 2021',
@@ -123,9 +146,10 @@ export const FOREST_LOGOS = [
     id: 'forest-service',
     name: 'Forest Service',
     description: 'The tree oval with diamond separators.',
-    evidence: 'Adoption date unverified',
+    evidence: 'Exact version’s adoption date unverified',
     comments: [
       '“FOREST SERVICE” and “BRITISH COLUMBIA” frame a single conifer and mountain landscape. Diamond separators and heavier lettering distinguish this design from the two wildlife ovals.',
+      'The oval family predates the 1969 tree-and-map emblem. Forestaff reports official withdrawal in 1969, continued unofficial use and renewed approval by October 1981, restricted at that time to internal Ministry use and employees’ personal use. That policy history does not date the introduction of this exact reconstruction or its lettering.',
       'Forest Oval retains a supplied vector reference for this tree oval. PofBC’s BCTS research also records a related round Forest Service tree badge on archived sites from 2005 to 2017. That related badge does not establish the introduction or retirement of this exact oval.',
       'It is printed, in one green beside the Ministry of Forests’ arms signature, on the Forest Practices Branch’s Wildlife Trees poster, whose artist’s mark reads “d.g.01”. If that is a year, the oval was in use in about 2001; it is an inference, and it does not date when the oval was introduced.'
     ],
@@ -134,6 +158,8 @@ export const FOREST_LOGOS = [
     ],
     sources: [
       forestOval,
+      forestaff1981,
+      ovalTradition2011,
       {
         title: 'BC Timber Sales website · 12 May 2005',
         url: 'https://web.archive.org/web/20050512075023/http://www.for.gov.bc.ca/bcts/'
