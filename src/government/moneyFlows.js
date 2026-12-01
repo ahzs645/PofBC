@@ -484,7 +484,8 @@ export const ownScheduleText = (id, key, index = MONEY_YEARS) => {
  * (and how many years are transcribed), the Adjusted Net Income table, transfers received and paid,
  * its own supplier and grants schedules, its appearances in other bodies' schedules, estimates (a
  * ministry or office), and salaries. Each item: { key, label, value (text, or null when none is
- * collected), measure and dir to open it in, salaries (the employer key) }. A ministry lists what a
+ * collected), short (the years or labels alone, for a row), measure and dir to open it in, years
+ * (the Money years it is held in), salaries (the employer key) }. A ministry lists what a
  * ministry has; other organizations what they have. Each kind is its own measure: none is summed into
  * another.
  */
@@ -525,6 +526,18 @@ export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, sal
   if (!ministry) items.push({ key: 'suppliers-in', label: 'Listed in others’ schedules', value: years([...(node.sr ?? []), ...(node.gr ?? [])]), measure: 'suppliers', dir: 'in', years: held([...(node.sr ?? []), ...(node.gr ?? [])]) })
   const pay = salaries[id] ?? (node.l ? { l: node.l } : null)
   if (pay || !ministry) items.push({ key: 'salaries', label: 'Salaries', value: pay ? (pay.y ? `${pay.y[0] === pay.y[1] ? pay.y[0] : `${pay.y[0]} to ${pay.y[1]}`} (${pay.y[2]} ${pay.y[2] === 1 ? 'year' : 'years'})` : 'held in the Salaries view') : null, salaries: pay?.l ?? null })
+  // A short form for the panel's row: the years or labels alone, without the counts and notes (the
+  // full value stays, said in its tooltip and to a screen reader).
+  // More than two runs read as their first and last year, said to have gaps.
+  const brief = (text) => {
+    const parts = text.split(', ')
+    return parts.length > 2 ? `${parts[0].split(' to ')[0]} to ${parts.at(-1).split(' to ').at(-1)}, with gaps` : text
+  }
+  for (const item of items) {
+    if (!item.value) item.short = null
+    else if (item.key === 'statements') item.short = brief(span(record?.sl) ?? (record?.sy ? `${record.sy[0]} to ${record.sy[1]}` : item.value))
+    else item.short = brief(item.value.replace(/\s*\([^)]*\)$/, ''))
+  }
   return items
 }
 

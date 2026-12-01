@@ -344,6 +344,56 @@ export const FlowRows = ({ group, focusName, shown, other, per100, selected, onS
   )
 }
 
+/**
+ * One counterparty: a ribbon would only fill the width, so the relationship is drawn as itself —
+ * who paid, the amount, who was paid — with what share of the printed total it is. It is the same
+ * row as in the list: choosing it shows its evidence, and its arrow explores the counterparty.
+ */
+export const OneFlow = ({ group, row, focusName, per100, selected, onSelect, onHop }) => {
+  const into = group.direction === 'in'
+  const on = row.edges?.some((edge) => edgeKey(edge) === selected)
+  const money = formatDollars(row.amount, group.cents)
+  // Its share of the group's printed total: all of it, or a part, the rest published but not matched.
+  const share = group.total > 0 ? row.amount / group.total : null
+  const whole = share !== null && Math.abs(share - 1) < 0.0005
+  const percent = share === null ? null : `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`
+  const shareText = share === null ? null : whole ? 'all of the printed total' : `${percent} of the printed total; the rest is not matched to a site organization`
+  const counterpart = (
+    <span className="gov-flows__one-party" data-side={into ? 'from' : 'to'}>
+      <span className="gov-flows__one-name"><KindMark type={row.type} /> {row.name}</span>
+      <span className="gov-flows__one-kind">{kindWord(row)}</span>
+    </span>
+  )
+  const focus = (
+    <span className="gov-flows__one-party" data-side={into ? 'to' : 'from'} data-focus="">
+      <span className="gov-flows__one-name"><span className="gov-flows__one-focus" aria-hidden="true" /> {focusName}</span>
+      <span className="gov-flows__one-kind">This organization</span>
+    </span>
+  )
+  return (
+    <ol className="gov-flows__rows gov-flows__one-list" aria-label={`${focusName}: ${scopeLabel(group)}`}>
+      <li className="gov-flows__row gov-flows__one" data-row="" data-slot={row.key} data-type={row.type ?? 'unjoined'} data-selected={on ? '' : undefined}>
+        <button
+          type="button" className="gov-flows__row-main gov-flows__one-main" data-row-main={row.key} aria-pressed={on}
+          aria-label={`${into ? `${row.name} to ${focusName}` : `${focusName} to ${row.name}`}: ${money}${shareText ? `, ${shareText}` : ''}. ${kindWord(row)}. Show the evidence.`}
+          onClick={(event) => onSelect(row, { keyboard: byKeyboard(event) })}
+        >
+          {into ? counterpart : focus}
+          <span className="gov-flows__one-link" aria-hidden="true">
+            <strong className="gov-flows__num gov-flows__one-amount">{per100 ? '$100.00 per $100' : money}</strong>
+            <span className="gov-flows__one-arrow" />
+            {share !== null && <span className="gov-flows__one-share">{whole ? 'All of the total' : `${percent} of the total`}</span>}
+          </span>
+          {into ? focus : counterpart}
+        </button>
+        {row.id
+          ? <HopButton name={row.name} onHop={() => onHop(row.id)} tabIndex={0} />
+          : <span className="gov-flows__hop-space" aria-hidden="true" />}
+      </li>
+    </ol>
+  )
+}
+
 // ── Coverage (rule E) ───────────────────────────────────────────────────────────────────────────
 
 const STATE_LABELS = {

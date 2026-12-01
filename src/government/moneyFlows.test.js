@@ -798,3 +798,13 @@ test('estimates against actual expense: an office opens on a year of its votes, 
   // A statement year keeps its own state; the votes come beside it.
   assert.equal(accountsFor({ breakdowns: [{ year: '2024-25' }], estimates: [{ year: '2024-25', votes: [{ actual: 1 }] }] }, '2024-25').estimates.totals.actual, 1)
 })
+
+test('a holding has a short form for its row: years alone, many runs read first to last with gaps', () => {
+  const item = (id, key) => holdingsOf(id).find((each) => each.key === key)
+  assert.equal(item('bc-clinical-and-support-services-society', 'statements').short, '2010-11, 2016-17')
+  assert.equal(item('bc-clinical-and-support-services-society', 'transfers-in').short, '2016-17 to 2017-18, 2025-26')
+  assert.equal(item('bc-securities-commission', 'statements').short, '1999-00 to 2025-26, with gaps')
+  assert.equal(item('bc-securities-commission', 'transfers-in').short, null)
+  // The full value is kept for the tooltip.
+  assert.match(item('bc-clinical-and-support-services-society', 'statements').value, /2 published/)
+})
