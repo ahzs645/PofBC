@@ -54,6 +54,11 @@ const poster = (id, part, note) => ({
   to: { view: 'posters', poster: id, part }
 })
 
+const PROTECTION_BULLETIN = {
+  label: 'BC Forest Service, Protection Bulletin No. 3 (1960), p. 5, “New Protection Decals”',
+  href: 'https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21448#page=5'
+}
+
 const TIMELINE_SOURCE = {
   label: 'BC Forest Service Centenary Society, BC Forest Service timeline',
   href: 'https://bcfs100.for.gov.bc.ca/bscripts/timeline.asp'
@@ -190,18 +195,18 @@ export const DONT_GAMBLE = {
   regions: ['headline', 'dice', 'fire', 'caption'],
   parts: {
     overview: {
-      label: 'Whole badge',
+      label: 'Whole decal',
       box: box('dont-gamble-with-fire'),
       pad: 0.07,
       panel: {
-        eyebrow: 'B. C. Forest Service · fire-prevention badge',
+        eyebrow: 'B. C. Forest Service · fire-prevention decal',
         heading: 'Don’t gamble with FIRE',
         lede: 'A pair of thrown dice between a rounded “don’t gamble!” and a block “FIRE”, with the service’s name down the left side of the rim.',
         blocks: [
           'The joke is in the type: “don’t gamble!” is soft and lowercase, almost cheerful; “FIRE” is square capitals, and “with” is laid over the dice to tie the two together.',
           { facts: [
             ['Issued by', 'B. C. Forest Service, from the caption'],
-            ['Date', 'not established'],
+            ['Date', '1960. Protection Bulletin No. 3 pictures the design and announces its availability.'],
             ['Rebuilt from', 'one supplied photograph'],
             ['Drawing', '1233 × 1233 units; 43 paths, 10 circles, 12 ellipses']
           ] },
@@ -210,7 +215,7 @@ export const DONT_GAMBLE = {
             { name: 'Warm cream', value: '#F1D8AC' }
           ] },
           { note: 'Drawn in forest green, the green of DON’T DROP IT!. The one supplied photograph shows the badge a deep blue (#01375D); that is the photograph, not the badge: a colour cast from the camera, or a print faded by the sun. “As photographed” below shows that blue for comparison only.' },
-          'Where DON’T DROP IT! names the act, this badge makes carelessness a bet: the dice are already in the air.'
+          { sources: [PROTECTION_BULLETIN] }
         ]
       }
     },
@@ -613,11 +618,6 @@ const LOOKOUT_LINK = {
   note: 'Signs · the Forest Service’s fire-protection sign',
   to: { view: 'signs', sign: 'lookout' }
 }
-const PROTECTION_BULLETIN = {
-  label: 'BC Forest Service, Protection Bulletin No. 3 (1960), p. 5, “New Protection Decals”',
-  href: 'https://a100.gov.bc.ca/pub/eirs/finishDownloadDocument.do?subdocumentId=21448'
-}
-
 export const BE_CAREFUL = {
   id: 'be-careful',
   spotlight: { keep: ['bcc-forest-flame-silhouette'] },

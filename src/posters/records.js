@@ -17,9 +17,9 @@ export const RECORDS = {
       ['Not to be confused with', 'the Forest Practices Board, an independent watchdog created in 1995 under the Forest Practices Code. The Board has a record in the Government view; the Branch does not.']
     ],
     seenOn: [
-      { poster: 'wildlife-trees', part: 'ministry', note: 'In green, beside the Forest Service tree oval' },
-      { poster: 'shattering-the-environment', part: 'signature', note: 'In black, under the address' },
-      { poster: 'explosion-in-slow-motion', part: 'signature', note: 'In black, at the foot of the sheet' }
+      { id: 'wildlife-trees', part: 'ministry', note: 'In green, beside the Forest Service tree oval' },
+      { id: 'shattering-the-environment', part: 'signature', note: 'In black, under the address' },
+      { id: 'explosion-in-slow-motion', part: 'signature', note: 'In black, at the foot of the sheet' }
     ],
     limits: 'When the Branch was formed, renamed or wound up is not established here; this record rests on the three signatures alone. It is not yet a body in the Government view.',
     sources: [
@@ -36,15 +36,17 @@ export const RECORDS = {
       ['Launched', '6 October 1959'],
       ['Entered service', '15 June 1960, between Victoria and Vancouver, as Sidney'],
       ['Renamed', 'Queen of Sidney in 1963, when the fleet’s larger ships were given “Queen of” names'],
-      ['Retired', 'November 2000; sold in 2002']
+      ['Canadian registry closed', '24 November 2009']
     ],
     seenOn: [
-      { poster: 'queen-of-sidney', part: 'ferry', note: 'The ship, drawn bow-on inside the wheel' },
-      { poster: 'queen-of-sidney', part: 'ribbon', note: 'Her name, in white capitals' }
+      { id: 'queen-of-sidney', part: 'ferry', note: 'The ship, drawn bow-on inside the wheel' },
+      { id: 'queen-of-sidney', part: 'ribbon', note: 'Her name, in white capitals' }
     ],
-    limits: 'From a secondary source, which itself disagrees in places about her last years. If the 1963 renaming holds, a sticker with this name is no earlier than that; her livery and configuration in the drawing have not yet been compared with dated photographs, so the decal stays undated.',
+    limits: 'The ship’s name gives the decal an earliest possible year of 1963. Its issue date is unknown.',
     sources: [
-      { label: 'Wikipedia, Sidney-class ferry', href: 'https://en.wikipedia.org/wiki/Sidney-class_ferry' }
+      { label: 'Maritime Museum of BC, Nauticapedia vessel record for Queen of Sidney', href: 'https://nauticapedia.ca/vessel.php?id=21764' },
+      { label: '“Fast Ferries Bridge Gulf of Georgia,” The Digester (1963), PDF p. 15', href: 'https://qathetmuseum.ca/wp-content/uploads/2024/01/digester-1963-prhma__exoptmed_.pdf#page=15' },
+      { label: 'BC Ferries and B.C. Ferry Authority, annual reports 2009/10, 50th anniversary', href: 'https://www.bcferryauthority.com/wp-content/uploads/2021/04/BCFA-Annual-Report-2009-10.pdf#page=6' }
     ]
   },
   'noxious-weeds-credits': {
@@ -63,8 +65,8 @@ export const RECORDS = {
       ['Watermark Lithography', 'Compositing and film, on both posters']
     ],
     seenOn: [
-      { poster: 'shattering-the-environment', part: 'credits', note: 'Six lines under the address' },
-      { poster: 'explosion-in-slow-motion', part: 'action', note: 'In small capitals above the band at the foot of the sheet' }
+      { id: 'shattering-the-environment', part: 'credits', note: 'Six lines under the address' },
+      { id: 'explosion-in-slow-motion', part: 'action', note: 'In small capitals above the band at the foot of the sheet' }
     ],
     limits: 'Names and roles exactly as the posters print them. None has been identified independently, and the screen leaflet credits no one.',
     sources: []
@@ -79,7 +81,7 @@ export const RECORDS = {
       ['Credited elsewhere on the sheet', 'no one']
     ],
     seenOn: [
-      { poster: 'wildlife-trees', part: 'signature', note: 'In the grass, right of the roots' }
+      { id: 'wildlife-trees', part: 'signature', note: 'In the grass, right of the roots' }
     ],
     limits: 'Who d.g. was is not established. The year, if it is one, would date the drawing, not the printing.',
     sources: []

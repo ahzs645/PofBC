@@ -10,7 +10,10 @@ import { STORIES } from './stories.js'
 import { MAX_AREA, MAX_EDGE, maxWidthFor } from './export/exportSvg.js'
 import { FOREST_SERVICE_POSTERS } from './forest-service/posters.js'
 import { CAMPAIGN_POSTERS } from './forest-service/campaign-posters.js'
-import { BC_FERRIES_POSTERS } from './bc-ferries/posters.js'
+import { BC_FERRIES_DECALS } from '../stickers/bc-ferries/decals.js'
+import { FOREST_FIRE_STICKER_ID, STICKERS, STICKER_SERIES } from '../stickers/catalogue.js'
+import { forestFireSticker } from '../stickers/forest-service/prevent-forest-fires.js'
+import { movedStickerUrl } from '../stickers/stickerPlace.js'
 import { RULE_OF_ROAD_POSTERS } from './rule-of-road/posters.js'
 import { WILDLIFE_TREES } from './wildlife-trees/posters.js'
 import { NOXIOUS_WEEDS_POSTERS } from './noxious-weeds/posters.js'
@@ -33,7 +36,10 @@ import { LAKE_POSTER } from './super-natural-lake/poster.js'
 import { AIR_FACILITIES_POSTER } from './air-facilities-map-1977/poster.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
+const PIECES = { ...POSTERS, ...STICKERS }
 const DRAWINGS = {
+  'i-heart-bc-parks': read('../stickers/i-heart-bc-parks.svg'),
+  [FOREST_FIRE_STICKER_ID]: read('../stickers/forest-service/prevent-forest-fires.svg'),
   'rule-of-road-1920': read('./rule-of-road/rule-of-road-1920.svg'),
   'rule-of-road-1921': read('./rule-of-road/rule-of-road-1921.svg'),
   'bc-campers-code': read('./forest-service/bc-campers-code.svg'),
@@ -55,8 +61,8 @@ const DRAWINGS = {
   'prevent-forest-fires': read('./forest-service/prevent-forest-fires.svg'),
   'matches-not-for-children': read('./forest-service/matches-not-for-children.svg'),
   'fire-kills': read('./forest-service/fire-kills.svg'),
-  'go-bc-ferries': read('./bc-ferries/go-bc-ferries.svg'),
-  'queen-of-sidney': read('./bc-ferries/queen-of-sidney.svg'),
+  'go-bc-ferries': read('../stickers/bc-ferries/go-bc-ferries.svg'),
+  'queen-of-sidney': read('../stickers/bc-ferries/queen-of-sidney.svg'),
   'wildlife-trees': read('./wildlife-trees/wildlife-trees.svg'),
   'beware-these-alien-invaders': read('./noxious-weeds/beware-these-alien-invaders.svg'),
   'shattering-the-environment': read('./noxious-weeds/shattering-the-environment.svg'),
@@ -80,6 +86,9 @@ const assertPlace = (to, where) => {
   if (to.view === 'posters') {
     assert.ok(POSTERS[to.poster], `${where}: no poster ${to.poster}`)
     assert.ok(DEFINITIONS[to.poster].parts[to.part ?? 'overview'], `${where}: ${to.poster} has no part ${to.part}`)
+  } else if (to.view === 'stickers') {
+    assert.ok(STICKERS[to.sticker], `${where}: no sticker ${to.sticker}`)
+    assert.ok(DEFINITIONS[to.sticker]?.parts[to.part ?? 'overview'], `${where}: ${to.sticker} has no part ${to.part}`)
   } else if (to.view === 'internal') {
     assert.equal(to.internal, 'forests')
     if (to['internal-logo']) assert.ok(internal.has(to['internal-logo']), `${where}: no logo ${to['internal-logo']}`)
@@ -117,14 +126,14 @@ const DEFINITIONS = {
   'coastal-forest': { parts: COASTAL_PARTS, order: COASTAL_ORDER, regions: COASTAL_REGIONS.map(({ id }) => id) },
   ...FOREST_SERVICE_POSTERS,
   ...CAMPAIGN_POSTERS,
-  ...BC_FERRIES_POSTERS,
+  ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker,
   ...RULE_OF_ROAD_POSTERS,
   'wildlife-trees': WILDLIFE_TREES,
   ...NOXIOUS_WEEDS_POSTERS,
   ...EXPO_86_POSTERS
 }
 // The posters whose panels are data.
-const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_POSTERS, ...RULE_OF_ROAD_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
+const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker, ...RULE_OF_ROAD_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
 
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
 const partsIn = (selector) => [...selector.matchAll(/\[data-part="([\w-]+)"\]/g)].map((m) => m[1])
@@ -153,8 +162,22 @@ test('the shelf lists every poster in catalogue order', () => {
   assert.deepEqual(listedPosterIds(), posterIds())
 })
 
-test('every poster has a drawing whose viewBox is the catalogue’s', () => {
-  for (const [id, meta] of Object.entries(POSTERS)) {
+test('both old ferry poster addresses open the same sticker and part', () => {
+  const base = 'https://projects.ahmadjalil.com/PofBC/'
+  for (const [id, part] of [['go-bc-ferries', 'subtitle'], ['queen-of-sidney', 'ribbon']]) {
+    assert.equal(POSTERS[id], undefined)
+    const series = STICKER_SERIES.find(({ stickers }) => stickers.includes(id))
+    assert.equal(STICKERS[id].series, series.id)
+    const url = movedStickerUrl(`${base}?view=posters&poster=${id}&part=${part}&story=1#artwork`)
+    assert.equal(url.pathname, '/PofBC/')
+    assert.equal(url.hash, '#artwork')
+    assert.deepEqual(Object.fromEntries(url.searchParams), { view: 'stickers', sticker: id, part, story: '1' })
+  }
+  assert.equal(movedStickerUrl(`${base}?view=posters&poster=prevent-forest-fires`), null)
+})
+
+test('every poster and sticker has a drawing whose viewBox is the catalogue’s', () => {
+  for (const [id, meta] of Object.entries(PIECES)) {
     const svg = DRAWINGS[id]
     assert.ok(svg, `${id} has no drawing`)
     const { x, y, w, h } = meta.view
@@ -167,7 +190,7 @@ test('every poster has a drawing whose viewBox is the catalogue’s', () => {
 
 test('every part sits on its drawing, and names layers the drawing has', () => {
   for (const [id, { parts, order, regions }] of Object.entries(DEFINITIONS)) {
-    const { view } = POSTERS[id]
+    const { view } = PIECES[id]
     const svg = DRAWINGS[id]
     assert.equal(order[0], 'overview', `${id} does not start from the whole poster`)
     assert.deepEqual([...order].sort(), Object.keys(parts).sort(), `${id}: order and parts differ`)
@@ -292,7 +315,7 @@ test('the two fire-prevention badges share one green; the photograph’s blue is
 })
 
 test('every piece is worded for what it is made of, and its exports follow', () => {
-  for (const [id, meta] of Object.entries(POSTERS)) {
+  for (const [id, meta] of Object.entries(PIECES)) {
     assert.ok(['vector', 'mixed', 'photographic'].includes(meta.made), `${id}: made`)
     const pictures = /<image\b/.test(DRAWINGS[id])
     assert.equal(meta.made !== 'vector', pictures, `${id}: says ${meta.made}, but ${pictures ? 'holds' : 'holds no'} pictures`)
@@ -300,7 +323,7 @@ test('every piece is worded for what it is made of, and its exports follow', () 
 })
 
 test('every connection says what it is and what it rests on, and leads somewhere that exists', async () => {
-  assert.deepEqual(connectedPosters().sort(), Object.keys(POSTERS).sort(), 'a piece has no connections')
+  assert.deepEqual(connectedPosters().sort(), [...Object.keys(POSTERS), ...Object.keys(BC_FERRIES_DECALS)].sort(), 'a piece has no connections')
   const groups = new Set(GROUPS.map(({ id }) => id))
   for (const id of connectedPosters()) {
     const entries = connectionsOf(id)
@@ -321,7 +344,7 @@ test('every connection says what it is and what it rests on, and leads somewhere
       }
       if (entry.href) assert.match(entry.href, /^https:\/\//, `${where}: href`)
       if (entry.record) assert.ok(RECORDS[entry.record] && !entry.to && !entry.href, `${where}: no record ${entry.record}`)
-      if (entry.to?.view === 'posters') assert.notEqual(entry.to.poster === id && !entry.to.part, true, `${where}: leads to itself`)
+      if (entry.to) assert.notEqual((entry.to.poster ?? entry.to.sticker) === id && !entry.to.part, true, `${where}: leads to itself`)
     }
   }
 })
@@ -341,13 +364,17 @@ test('a mark, the pieces that use it and the object made of it name each other',
 })
 
 test('no card dates a piece more firmly than its evidence', () => {
-  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'fire-kills', 'wildlife-trees', 'beware-these-alien-invaders', 'shattering-the-environment', 'explosion-in-slow-motion', 'queen-of-sidney']) {
+  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'fire-kills', 'wildlife-trees', 'beware-these-alien-invaders', 'shattering-the-environment', 'explosion-in-slow-motion']) {
     assert.match(POSTERS[id].when, /^Undated/, `${id}: ${POSTERS[id].when}`)
   }
   assert.match(POSTERS['coastal-forest'].when, /1979–86 or 1988–91/)
   assert.match(POSTERS['matches-not-for-children'].when, /^About 1966–67, from its centenary captions$/)
+  assert.equal(STICKERS[FOREST_FIRE_STICKER_ID].when, 'Undated')
+  assert.match(STICKERS['queen-of-sidney'].when, /^Undated · 1963 or later/)
+  assert.match(STICKERS['go-bc-ferries'].when, /^Likely late 1961–64/)
   // Dated by a document, and saying which.
   assert.equal(POSTERS['be-careful'].when, '1960, from the Protection Bulletin')
+  assert.equal(POSTERS['dont-gamble-with-fire'].when, '1960, from the Protection Bulletin')
   assert.equal(POSTERS['coons-age'].when, '2 December 1971, Gulf Islands Driftwood')
   for (const id of ['super-natural-ferries', 'super-natural-lake']) {
     assert.match(POSTERS[id].when, /^Publication date unestablished/, `${id}: publication date inferred from its award`)
@@ -379,15 +406,16 @@ test('every record says what it rests on, and is printed where it says', () => {
     assert.ok(record.kind && record.title && record.summary && record.limits, `${id}: incomplete`)
     assert.ok(record.facts.length && record.facts.every(([k, v]) => k && v), `${id}: facts`)
     assert.ok(record.seenOn.length, `${id}: printed nowhere`)
-    for (const { poster, part, note } of record.seenOn) {
-      assert.ok(note && DEFINITIONS[poster]?.parts[part], `${id}: no part ${poster}/${part}`)
+    for (const { id: piece, part, note } of record.seenOn) {
+      assert.ok(note && DEFINITIONS[piece]?.parts[part], `${id}: no part ${piece}/${part}`)
     }
     for (const source of record.sources) assert.match(source.href, /^https:\/\//, `${id}: source`)
   }
 })
 
-test('every piece has a story, and the written ones tell exactly its parts', () => {
-  for (const [id, { parts, order }] of Object.entries(DEFINITIONS)) {
+test('every poster and ferry decal has a story, and the written ones tell exactly its parts', () => {
+  for (const id of [...Object.keys(POSTERS), ...Object.keys(BC_FERRIES_DECALS)]) {
+    const { parts, order } = DEFINITIONS[id]
     assert.ok(order.every((partId) => parts[partId].story?.length), `${id}: a part without a story`)
     assert.ok(order.every((partId) => parts[partId].panel?.heading), `${id}: a chapter without a heading`)
   }

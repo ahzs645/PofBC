@@ -1,11 +1,11 @@
 // The BC Ferries car decals: their parts, where each sits in its drawing, and what the panel says
 // about it. Data only — the drawings are attached in ./index.js — as for the Forest Service posters
-// (see ../forest-service/posters.js for the shape of a part and a panel).
+// (see ../../posters/forest-service/posters.js for the shape of a part and a panel).
 //
 // Boxes are in each drawing's own units, measured from its named layers in Chromium.
 
-import { POSTERS } from '../catalogue.js'
-import { withStories } from '../stories.js'
+import { STICKERS } from '../catalogue.js'
+import { withStories } from '../../posters/stories.js'
 
 // ── Shared context ──────────────────────────────────────────────────────────────────────────────
 
@@ -21,10 +21,22 @@ const TOLL_AUTHORITY_LINK = {
 }
 const FERRY_AUTHORITY_LINK = {
   label: 'British Columbia Ferry Authority',
-  note: 'Government · 1970: the ferries’ own authority, from 1 April 1964',
+  note: 'Government · 1970: the authority under its name from 1 April 1964',
   to: { view: 'government', year: 1970, node: 'bc-ferry-authority' }
 }
-const box = (id) => POSTERS[id].view
+const DIGESTER = {
+  label: '“Fast Ferries Bridge Gulf of Georgia,” The Digester (1963), PDF p. 15',
+  href: 'https://qathetmuseum.ca/wp-content/uploads/2024/01/digester-1963-prhma__exoptmed_.pdf#page=15'
+}
+const TOLL_ACT = {
+  label: 'Toll Removal Act, 1964, s. 2, effective date of the Ferry Authority name',
+  href: 'https://free.bcpublications.ca/civix/document/id/hstats/hstats/1531680440#page=1'
+}
+const SIDNEY_RECORD = {
+  label: 'Maritime Museum of BC, Nauticapedia vessel record for Queen of Sidney',
+  href: 'https://nauticapedia.ca/vessel.php?id=21764'
+}
+const box = (id) => STICKERS[id].view
 
 // ── GO B.C. FERRIES ─────────────────────────────────────────────────────────────────────────────
 
@@ -45,7 +57,7 @@ export const GO_BC_FERRIES = {
           'A window sticker for a car that had made the crossing. It sells the service the way a resort sticker sells a place: the routes are destinations, and the ferry is half hidden by the gull.',
           { facts: [
             ['Issued by', 'British Columbia Toll Authority Ferry Systems, from the subtitle'],
-            ['Date', 'not established; the Toll Authority wording belongs to 1960–64, which places the design, not this printing'],
+            ['Date', 'Likely late 1961 to early 1964. Exact issue date unknown.'],
             ['Rebuilt from', 'one supplied picture of the sticker, 1354 × 1161 pixels'],
             ['Drawing', '145 paths, 23 rectangles, 15 circles and 2 ellipses; all lettering outlined']
           ] },
@@ -57,7 +69,8 @@ export const GO_BC_FERRIES = {
             { name: 'Gold edge', value: '#EFB247' }
           ] },
           { note: 'The colours are flat approximations of the picture’s, not verified ink values. Its paper grain, tonal variation and fuzzy edge were left out, and the outline was regularised.' },
-          'The destinations round the rim do the selling: a transport service presented as an invitation to explore the coast.'
+          'The decal lists Nanaimo, the Sunshine Coast and the Gulf Islands under the Toll Authority name. A 1963 account documents the expanded routes after the 1961 takeovers. The British Columbia Ferry Authority name took effect on 1 April 1964.',
+          { sources: [DIGESTER, TOLL_ACT] }
         ]
       }
     },
@@ -167,11 +180,11 @@ export const GO_BC_FERRIES = {
       panel: {
         eyebrow: 'The signature',
         heading: 'British Columbia Toll Authority Ferry Systems',
-        lede: 'The small black line under the title, and the only one that dates the decal.',
+        lede: 'The small black line under the title gives the ferry system’s original name.',
         blocks: [
-          'From 1960 the ferries were run by the Toll Highways and Bridges Authority, under the name British Columbia Toll Authority Ferry System. On 1 April 1964 they passed to an authority of their own, the British Columbia Ferry Authority. A sticker that still names the Toll Authority belongs to the years before.',
+          'The British Columbia Toll Highways and Bridges Authority launched the ferry service in 1960. The routes around the rim point to the expanded system after the 1961 takeovers. The authority was renamed on 1 April 1964. Together these clues suggest late 1961 to early 1964 for the design.',
           'The letters are saved outlines of DejaVu Sans Bold, each placed from the picture: a substitute, not the original face.',
-          { h: 'The authority, and the one that followed' },
+          { sources: [DIGESTER, TOLL_ACT] },
           { links: [TOLL_AUTHORITY_LINK, FERRY_AUTHORITY_LINK, LOGOS_LINK] }
         ]
       }
@@ -217,7 +230,7 @@ export const QUEEN_OF_SIDNEY = {
           'Where GO B.C. FERRIES sells the system, this one is a souvenir of one ship. The wheel makes the picture a view from the bridge; the ribbon names the vessel.',
           { facts: [
             ['Issued by', 'British Columbia Ferries, from the lettering'],
-            ['Date', 'not established'],
+            ['Date', '1963 or later, from the ship’s name. Exact issue date unknown.'],
             ['Rebuilt from', 'one supplied picture of the sticker, 1305 × 1206 pixels'],
             ['Drawing', '254 paths, 55 rectangles, ellipses and circles, 47 groups; all lettering outlined']
           ] },
@@ -229,7 +242,7 @@ export const QUEEN_OF_SIDNEY = {
             { name: 'Warm white', value: '#FFFDF7' }
           ] },
           { note: 'The colours are clean approximations of the picture’s, not recovered ink specifications. Its paper grain, faded ink, wear and drop shadow were left out, and the wheel and the sticker’s edge were regularised.' },
-          'A particular ship has become the souvenir: the vessel stands for the fleet.'
+          { sources: [SIDNEY_RECORD, DIGESTER] }
         ]
       }
     },
@@ -245,10 +258,10 @@ export const QUEEN_OF_SIDNEY = {
         em: 'either side of the flag',
         lede: 'The system’s name in plain capitals across the top, split by the flagpole.',
         blocks: [
-          'The ship gives a firmer bound than the wording. She entered service in 1960 as Sidney and was renamed Queen of Sidney in 1963, so a sticker with this name should be no earlier than that; the ship’s record, under Connections on the overview, has the source.',
-          'It names British Columbia Ferries, not the Toll Authority. The ferries passed to an authority of their own on 1 April 1964, but the short name is a brand, used loosely; it does not say which body printed the sticker, or when. The decal stays undated until the ship’s naming, livery or a dated listing of the souvenir settles it.',
+          'Sidney entered service in 1960. Nauticapedia dates her renaming to 1963, and a 1963 article already calls her Queen of Sidney.',
+          'The short British Columbia Ferries name does not establish when the decal was issued.',
           'The letters are outlined Nimbus Sans Regular, fitted one by one to the picture: a substitute, not a claim about the original face.',
-          { h: 'The authority' },
+          { sources: [SIDNEY_RECORD, DIGESTER] },
           { links: [FERRY_AUTHORITY_LINK, TOLL_AUTHORITY_LINK] }
         ]
       }
@@ -365,5 +378,5 @@ export const QUEEN_OF_SIDNEY = {
 }
 
 // Each with its story (../stories.js) attached to its parts.
-export const BC_FERRIES_POSTERS = Object.fromEntries([GO_BC_FERRIES, QUEEN_OF_SIDNEY]
+export const BC_FERRIES_DECALS = Object.fromEntries([GO_BC_FERRIES, QUEEN_OF_SIDNEY]
   .map((poster) => [poster.id, { ...poster, parts: withStories(poster.id, poster.parts) }]))

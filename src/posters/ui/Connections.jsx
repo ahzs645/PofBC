@@ -4,8 +4,7 @@
 // the record in place.
 
 import { SiteLink } from '../../site/navigation.jsx'
-import { POSTERS } from '../catalogue.js'
-import { CERTAINTY, groupedConnections } from '../connections.js'
+import { CERTAINTY, groupedConnections, piece, pieceTitle } from '../connections.js'
 import { RECORDS } from '../records.js'
 import { Item } from './Reveal.jsx'
 
@@ -32,9 +31,9 @@ const Record = ({ entry, brief }) => {
         <div className="pv-note"><p>{record.limits}</p></div>
         <p className="pv-eyebrow">Where it is printed</p>
         <ul className="pv-record-seen">
-          {record.seenOn.map(({ poster, part, note }) => (
-            <li key={poster + part}>
-              <SiteLink to={{ view: 'posters', poster, part }}>{POSTERS[poster].title} <span aria-hidden="true">→</span></SiteLink>
+          {record.seenOn.map(({ id, part, note }) => (
+            <li key={id + part}>
+              <SiteLink to={piece(id, part)}>{pieceTitle(id)} <span aria-hidden="true">→</span></SiteLink>
               <span>{note}</span>
             </li>
           ))}
