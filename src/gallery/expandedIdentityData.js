@@ -2151,6 +2151,49 @@ export const EXPANDED_IDENTITY_BODIES = [
         "darkBackground": true
       },
       {
+        "id": "sidit-stacked-wordmark-2012",
+        "label": "Southern Interior Development Initiative Trust wordmark",
+        "file": "identity-expanded/etsi-bc/sidit-stacked-wordmark-2012.svg",
+        "format": "svg",
+        "isVector": true,
+        "sha256": "f606fd32880e32bede1e9ba9d860b524017110d59e64c304542f4053bc61e239",
+        "observedDate": "2026-12-01",
+        "publisher": "Southern Interior Development Initiative Trust",
+        "sourceUrl": "https://www.etsi-bc.ca/wp-content/uploads/2021/03/2012_SIDIT_Annual_Report.pdf",
+        "sourcePage": "https://www.etsi-bc.ca/wp-content/uploads/2021/03/2012_SIDIT_Annual_Report.pdf#page=66",
+        "sourceLocator": "2012 annual report, back cover, PDF p. 66",
+        "notes": "The original two-line wordmark combines upright blue capitals with a black Southern Interior script.",
+        "evidenceType": "original-source-vector",
+        "specimenDate": "2012",
+        "sourceGround": "light",
+        "fidelityNote": "Converted the PDF’s embedded lettering to glyph outlines. The source layout and colours are preserved.",
+        "extraction": {
+          "method": "Converted the PDF’s embedded lettering to glyph outlines.",
+          "page": 66,
+          "region": [
+            66,
+            289,
+            252,
+            338
+          ],
+          "nativePathCount": 0,
+          "outlinedGlyphInstances": 45
+        },
+        "role": "historical",
+        "versionLabel": "2012 annual report · outlined PDF lettering",
+        "alsoSeen": [
+          {
+            "date": "2013",
+            "label": "2013 annual report, back cover",
+            "source": "https://www.etsi-bc.ca/wp-content/uploads/2022/06/2013-Annual-Report-Final-shrink.pdf#page=68"
+          }
+        ],
+        "bytes": 53137,
+        "supplied": false,
+        "reconstruction": false,
+        "search": "docs/reviews/legislative-library-tourism-followup.md"
+      },
+      {
         "id": "source-expanded-etsi-bc-bylaws-2026-full-name-colour",
         "label": "Economic Trust of the Southern Interior — Full-name logo, colour",
         "designLabel": "Full-name horizontal logo",
@@ -2289,45 +2332,6 @@ export const EXPANDED_IDENTITY_BODIES = [
         },
         "contentType": "image/svg+xml",
         "search": "current-bodies-vector-2026-11-16"
-      },
-      {
-        "id": "sidit-stacked-wordmark-2012",
-        "label": "Southern Interior Development Initiative Trust wordmark",
-        "file": "identity-expanded/etsi-bc/sidit-stacked-wordmark-2012.svg",
-        "format": "svg",
-        "isVector": true,
-        "sha256": "f606fd32880e32bede1e9ba9d860b524017110d59e64c304542f4053bc61e239",
-        "observedDate": "2026-12-01",
-        "publisher": "Southern Interior Development Initiative Trust",
-        "sourceUrl": "https://www.etsi-bc.ca/wp-content/uploads/2021/03/2012_SIDIT_Annual_Report.pdf",
-        "sourcePage": "https://www.etsi-bc.ca/wp-content/uploads/2021/03/2012_SIDIT_Annual_Report.pdf#page=66",
-        "sourceLocator": "2012 annual report, back cover, PDF p. 66",
-        "notes": "The original two-line wordmark combines upright blue capitals with a black Southern Interior script.",
-        "evidenceType": "original-source-vector",
-        "specimenDate": "2012",
-        "sourceGround": "light",
-        "fidelityNote": "Converted the PDF’s embedded lettering to glyph outlines. The source layout and colours are preserved.",
-        "extraction": {
-          "method": "Converted the PDF’s embedded lettering to glyph outlines.",
-          "page": 66,
-          "region": [
-            66,
-            289,
-            252,
-            338
-          ],
-          "nativePathCount": 0,
-          "outlinedGlyphInstances": 45
-        },
-        "role": "historical",
-        "versionLabel": "2012 annual report · outlined PDF lettering",
-        "alsoSeen": [
-          {
-            "date": "2013",
-            "label": "2013 annual report, back cover",
-            "source": "https://www.etsi-bc.ca/wp-content/uploads/2022/06/2013-Annual-Report-Final-shrink.pdf#page=68"
-          }
-        ]
       }
     ]
   },

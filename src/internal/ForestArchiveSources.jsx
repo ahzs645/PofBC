@@ -4,6 +4,7 @@ import { FOREST_ARCHIVE, archiveSourcesForLogo } from './forestArchive.js'
 import { FOREST_LOGOS } from './forestLogos.js'
 import { forestPlace } from './internalPlaces.js'
 import { SiteLink } from '../site/navigation.jsx'
+import { Disclosure } from '../site/Disclosure.jsx'
 
 const GROUPS = [
   { kind: 'publication', title: 'Publications' },
@@ -36,8 +37,7 @@ export function ForestArchiveSources({ logoId = null }) {
         const group = entries.filter(({ record }) => record.kind === kind)
         if (!group.length) return null
         return (
-          <details key={kind}>
-            <summary>{title} · {group.length} {group.length === 1 ? 'source' : 'sources'}</summary>
+          <Disclosure key={kind} summary={`${title} · ${group.length} ${group.length === 1 ? 'source' : 'sources'}`}>
             <ul className="gallery__history-records">
               {group.map(({ record, note }) => (
                 <li key={record.id}>
@@ -52,8 +52,7 @@ export function ForestArchiveSources({ logoId = null }) {
                     {' · '}
                     <a href={record.source.imageUrl} target="_blank" rel="noreferrer">Source image</a>
                   </p>
-                  <details>
-                    <summary>Source notes and relationships</summary>
+                  <Disclosure summary="Source notes and relationships">
                     <p className="gallery__note">
                       Gallery date field: {record.rawDisplayedDate ?? 'not supplied'}.
                       {' '}The record does not define this field as an upload or manufacture date.
@@ -84,11 +83,11 @@ export function ForestArchiveSources({ logoId = null }) {
                         </li>
                       ))}
                     </ul>
-                  </details>
+                  </Disclosure>
                 </li>
               ))}
             </ul>
-          </details>
+          </Disclosure>
         )
       })}
     </section>

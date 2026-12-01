@@ -63,7 +63,8 @@ export const RELATED_BODY_KINDS = {
   'statutory-foundation': 'Statutory foundation',
   'project-authority': 'Project authority',
   'exhibition-corporation': 'Exhibition corporation',
-  'provincial-society': 'Provincially funded society'
+  'provincial-society': 'Provincially funded society',
+  'service-brand': 'Public service brand'
 }
 
 /**
@@ -74,7 +75,7 @@ export const RELATED_BODY_KINDS = {
 export const RELATED_BODY_GROUPS = [
   { id: 'school-districts', label: 'School districts', kinds: ['school-district', 'francophone-school-district'] },
   { id: 'transit', label: 'Transit in Metro Vancouver', kinds: ['regional-transportation-authority', 'transit-company', 'transit-police'] },
-  { id: 'services', label: 'Regional and public services', kinds: ['regional-federation', 'ferry-authority', 'emergency-communications', 'statutory-authority', 'independent-regulator', 'corporate-subsidiary', 'gaming-centre', 'statutory-foundation', 'project-authority', 'exhibition-corporation', 'provincial-society'] },
+  { id: 'services', label: 'Regional and public services', kinds: ['regional-federation', 'ferry-authority', 'emergency-communications', 'statutory-authority', 'independent-regulator', 'corporate-subsidiary', 'gaming-centre', 'statutory-foundation', 'project-authority', 'exhibition-corporation', 'provincial-society', 'service-brand'] },
   { id: 'health-societies', label: 'Hospitals and health sector societies', kinds: ['affiliated-health-society', 'health-sector-society', 'national-nonprofit'] },
   { id: 'tourism', label: 'Tourism and destination management', kinds: ['tourism-association', 'tourism-region', 'tourism-collaboration', 'tourism-enterprise', 'tourism-initiative'] },
   { id: 'development', label: 'Economic development', kinds: ['development-trust', 'development-society'] },

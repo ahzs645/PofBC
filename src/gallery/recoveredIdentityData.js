@@ -5007,7 +5007,11 @@ export const RECOVERED_IDENTITY_BODIES = [
         },
         "sourceGround": "light",
         "role": "historical",
-        "versionLabel": "2016 application cover · embedded image"
+        "versionLabel": "2016 application cover · embedded image",
+        "bytes": 127294,
+        "supplied": false,
+        "reconstruction": false,
+        "search": "docs/reviews/vancouver-island-north-travel-guides-artwork.md"
       },
       {
         "id": "municipal-port-hardy-script-tourism-2026",
@@ -5027,7 +5031,11 @@ export const RECOVERED_IDENTITY_BODIES = [
         "fidelityNote": "Published source file retained byte-for-byte.",
         "sourceGround": "light",
         "markRole": "campaign",
-        "dateNote": "January 2026 is the file upload date in the district’s media library."
+        "dateNote": "January 2026 is the file upload date in the district’s media library.",
+        "bytes": 56327,
+        "supplied": false,
+        "reconstruction": false,
+        "search": "docs/reviews/vancouver-island-north-travel-guides-artwork.md"
       },
       {
         "id": "municipal-port-hardy-60th-anniversary-2026",
@@ -5046,7 +5054,11 @@ export const RECOVERED_IDENTITY_BODIES = [
         "evidenceType": "official-website-raster",
         "fidelityNote": "Published source file retained byte-for-byte.",
         "sourceGround": "light",
-        "markRole": "commemorative"
+        "markRole": "commemorative",
+        "bytes": 607993,
+        "supplied": false,
+        "reconstruction": false,
+        "search": "docs/reviews/vancouver-island-north-travel-guides-artwork.md"
       }
     ]
   },
@@ -7146,7 +7158,11 @@ export const RECOVERED_IDENTITY_BODIES = [
             "label": "2026 Explorer Guide, back-cover visitor advertisement",
             "source": "https://vancouverislandnorth.ca/wp-content/uploads/2026/04/VIN-Explore-2026_web.pdf#page=40"
           }
-        ]
+        ],
+        "bytes": 199010,
+        "supplied": false,
+        "reconstruction": false,
+        "search": "docs/reviews/vancouver-island-north-travel-guides-artwork.md"
       }
     ]
   },
