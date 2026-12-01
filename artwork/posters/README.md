@@ -11,7 +11,7 @@ palettes and validation records are here. New packages identify any retained ref
 | `dont-gamble-with-fire/` | Don’t gamble with FIRE — B. C. Forest Service | `src/posters/forest-service/dont-gamble-with-fire.svg`, **recoloured** (below) |
 | `reward-living-forest/` | REWARD — A Living Forest | `src/posters/forest-service/reward-living-forest.svg`, unchanged |
 | `enjoy-protect-forests/` | Enjoy & Protect our Forests | `src/posters/forest-service/enjoy-protect-forests.svg` (the outlined master), unchanged |
-| `be-careful/` | Be Careful: Prevent Forest Fires (1960 decal) | `src/posters/forest-service/be-careful.svg`, the master with **ids prefixed** (below) |
+| `be-careful/` | Be Careful: Prevent Forest Fires (1960 decal) | `src/posters/forest-service/be-careful.svg`, the **colour reconstruction**, with a bulletin overlay (below) |
 | `coons-age/` | A Coon’s Age (1971 newspaper advertisement) | `src/posters/forest-service/coons-age.svg` and `coons-age-raccoon.webp`, the outlined master with **its photograph moved out** (below) |
 | `prevent-forest-fires/` | Prevent Forest Fires: Fire Destroys Timber and Payrolls, British Columbia Forest Service | `src/posters/forest-service/prevent-forest-fires.svg`, the master **minified, ids prefixed** (below) |
 | `matches-not-for-children/` | MATCHES ARE NOT FOR CHILDREN!! British Columbia Forest Service, F. P. 19 | `src/posters/forest-service/matches-not-for-children.svg`, a **lighter copy**, ids prefixed (below) |
@@ -56,9 +56,11 @@ as a file of its own, sets the copy in chosen free substitutes and outlines it, 
 its part, and gives the weeds inside the composite photographs a highlight for the spotlight:
 [`noxious-weeds/README.md`](noxious-weeds/README.md). The PDFs are not kept; their hashes are.
 
-**The 1960 decal and the 1971 advertisement are lightly adapted.** The Be Careful decal's site copy
-prefixes every id with `bcc-` and re-words its `<title>`; nothing else changes. The raccoon
-advertisement's site copy names its photograph by file (`coons-age-raccoon.webp`, WebP quality 82 at
+**Be Careful** opens in a colour reconstruction informed by the supplied colour photograph.
+The About panel switches to the bulletin palette and overlays the aligned scan from page 5.
+The source package has the original monochrome vector reconstruction.
+
+**The 1971 advertisement is lightly adapted.** The raccoon advertisement's site copy names its photograph by file (`coons-age-raccoon.webp`, WebP quality 82 at
 the supplied 1040 × 1513, about 450 KB in place of the 5.5 MB inline PNG), writes its nested emblem
 `<svg>` without the `ns0:` prefixes an HTML parser will not draw, prefixes its ids with `coon-` (the
 emblem layer keeps `forest-service-emblem`, as on REWARD and the sign), and replaces the em dash in

@@ -83,7 +83,12 @@ the vector PDF and EPS, and `Source/` (component SVGs, glyph masters and the con
 Left out: `Reference/Original_scan.png`, the preview, transparent and overlap PNGs, and the review
 HTML. `Source/main/build_review.py` reads the scan, so it will not run here without it.
 
-The Posters view (`?view=posters&poster=be-careful`) shows `src/posters/forest-service/be-careful.svg`:
-the master with every id prefixed `bcc-` and its `<title>` re-worded. The date rests on BC Forest
-Service, Protection Bulletin No. 3 (1960), p. 5, cited above.
+The Posters view (`?view=posters&poster=be-careful`) preserves the original silhouette
+and letter geometry. It adds a forest-green region cut against the silhouette, a red flame
+and base, cream lettering and a warm paper edge. The shape of the colour divide and the
+palette were estimated from the supplied colour photograph. The original ink specifications
+are unknown.
 
+The viewer can switch to the bulletin palette and overlay the illustration on printed page 5
+of Protection Bulletin No. 3 (1960). The overlay is a crop of the government PDF rendered at
+300 dpi (1331 × 981 pixels, offset 1171, 834) and registered to the enlarged 1330 × 980 vector canvas.

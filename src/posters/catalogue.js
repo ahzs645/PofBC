@@ -355,8 +355,8 @@ export const POSTERS = {
     title: 'Be Careful: Prevent Forest Fires',
     when: '1960, from the Protection Bulletin',
     made: 'vector',
-    view: { x: 0, y: 0, w: 1234, h: 909 },
-    page: { w: 12.854, h: 9.469 }
+    view: { x: -45, y: -40, w: 1330, h: 980 },
+    page: { w: 1330 / 96, h: 980 / 96 }
   },
   'wildlife-trees': {
     id: 'wildlife-trees',

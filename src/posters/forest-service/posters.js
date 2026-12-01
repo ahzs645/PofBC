@@ -622,7 +622,23 @@ const LOOKOUT_LINK = {
 }
 export const BE_CAREFUL = {
   id: 'be-careful',
-  spotlight: { keep: ['bcc-forest-flame-silhouette'] },
+  spotlight: { keep: ['bcc-paper-edge', 'bcc-forest-flame-silhouette'] },
+  variations: {
+    label: 'Artwork colour',
+    options: [
+      {
+        id: 'colour', label: 'Colour reconstruction',
+        show: '#bcc-paper-edge, #bcc-forest-ink',
+        note: 'Forest green, vermilion and warm paper, based on the supplied colour photograph.'
+      },
+      {
+        id: 'bulletin', label: 'Bulletin monochrome',
+        changed: 'in the bulletin’s monochrome palette',
+        swap: [['#CF261F', '#525850'], ['#F5DDA7', '#FFFFFF']],
+        note: 'The grey-green and white palette matches the 1960 bulletin scan.'
+      }
+    ]
+  },
   regions: ['forest', 'initials', 'careful', 'slogan', 'signature'],
   parts: {
     overview: {
@@ -639,14 +655,16 @@ export const BE_CAREFUL = {
             ['Issued by', 'BC Forest Service, from the signature'],
             ['Date', '1960: the same design is pictured in Protection Bulletin No. 3 (1960), p. 5'],
             ['Made for', 'vehicle windows and hard hats, as the bulletin describes it'],
-            ['Rebuilt from', 'one supplied scan'],
-            ['Drawing', '1234 × 909 units, 43 paths in five named layers, lettering outlined']
+            ['Rebuilt from', 'the 1960 bulletin illustration and a supplied colour photograph'],
+            ['Drawing', 'Editable vector artwork with outlined lettering']
           ] },
           { palette: [
-            { name: 'Grey-green ink', value: '#525850' },
-            { name: 'White', value: '#FFFFFF' }
+            { name: 'Forest green', value: '#17412D' },
+            { name: 'Vermilion', value: '#CF261F' },
+            { name: 'Cream lettering', value: '#F5DDA7' },
+            { name: 'Warm paper edge', value: '#DCB97C' }
           ] },
-          { note: 'The ink is sampled from the scan, not a specified colour, and the decal’s printed size is unknown.' },
+          { note: 'The colours are visual approximations from the photograph. The original ink specifications and printed size are unknown.' },
           { sources: [PROTECTION_BULLETIN] }
         ]
       }
@@ -661,10 +679,10 @@ export const BE_CAREFUL = {
       panel: {
         eyebrow: 'The silhouette',
         heading: 'A forest catching fire',
-        lede: 'One path carries the whole ground: ragged treetops along the top and left, rising into flame tongues on the right.',
+        lede: 'Dark conifers on the left meet a sweep of red flame that rises and breaks into tongues on the right.',
         blocks: [
           { facts: [
-            ['Layer', 'forest and flames, one compound path'],
+            ['Layers', 'separate forest, flame and paper shapes'],
             ['Left out', 'print grain, scratches and scan-edge defects']
           ] }
         ]

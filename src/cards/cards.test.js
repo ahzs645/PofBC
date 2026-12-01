@@ -100,7 +100,7 @@ test('the card and the Lands Department seal point at each other', () => {
   assert.ok(back && CARDS[back.to.card] && ALL_CARDS[back.to.card].parts[back.to.part], 'the seal does not lead to the card')
   const links = ALL_CARDS['england-expects'].parts.emblem.panel.blocks.flatMap((block) => block.links ?? [])
   assert.ok(links.some(({ to }) => to['internal-logo'] === seal.id), 'the card does not lead to the seal')
-  assert.ok(seal.comments.some((comment) => comment.includes('Root and Branch') && comment.includes('1924')))
+  assert.ok(seal.sources.some(({ title }) => title.includes('Root and Branch') && title.includes('May 1922')))
 })
 
 test('the card is the package’s drawing, its ids prefixed and its title plain', () => {
