@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
+import { withOrganizationLinks } from '../government/organizationLinks.js'
 import {
   COVERAGE_FAMILIES, COVERAGE_STATES, IDENTITY_COVERAGE, INVERSE_RELATION_LABELS, coverageSummary, familyById,
   filterIdentityCoverage, identitySubjectById, regionOf, relationsOf, subjectsForCollection
@@ -459,6 +461,10 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
           </p>
         )}
         <p className="identity-hero__note">{subject.note}</p>
+        {subject.current !== false && !subject.graphYear && <OrganizationLinks
+          body={withOrganizationLinks({ id: subject.id })}
+          className="identity-hero__note"
+        />}
         <div className="identity-actions">
           <Status subject={subject} />
           {initiativesForBody(subject.id).map((entry) => <SiteLink key={entry.id} className="identity-action" to={{ view: 'initiatives', initiative: entry.id }}>{entry.title} initiative</SiteLink>)}

@@ -1532,12 +1532,12 @@ o'clock, draws what it is connected to, and opens a panel with who leads it. The
 the model's warm stone; the branch colours are taken from the BC identity palette the generator
 already draws with, and the people are the sun.
 
-Current Government and Related bodies records link to official websites, profiles and careers.
-The Government **Sources and caveats** card offers a JSON download keyed by the atlas and directory
-record IDs. An organization can have a dedicated careers page, a role-specific recruiting page, or
-a named shared recruiter such as the BC Public Service or PHSA. The file records the review date
-and source URLs. A null link marks a page that could not be verified. Official profiles and
-documents are labelled with their source type.
+Current organization records link to official websites, profiles and careers in Government, Related
+bodies and the Gallery. The Government **Sources and caveats** card offers a JSON download keyed by
+the atlas, Related bodies and gallery record IDs. An organization can have a dedicated careers
+page, a role-specific recruiting page, or a named shared recruiter such as the BC Public Service
+or PHSA. The file records the review date and source URLs. A null link marks a page that could
+not be verified. Official profiles and documents are labelled with their source type.
 
 Beneath it, a **timeline** runs from Confederation in 1871 to today. Moving it carries every body
 from where it stood to where it stands in the new year, so a reorganisation can be watched rather

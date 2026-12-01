@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { COLLECTING } from '../gallery/collectingData.js'
+import { IDENTITY_SUBJECTS } from '../gallery/identitySubjects.js'
+import { withOrganizationLinks } from './organizationLinks.js'
 import directory from './organizationLinks.json' with { type: 'json' }
 import { governmentIn, PRESENT_YEAR } from './snapshot.js'
 import { RELATED_BODIES, relatedBodyById } from './relatedBodies.js'
@@ -37,4 +40,19 @@ test('organization link records have valid web destinations and shared recruiter
       assert.ok(['direct', 'specialized'].includes(record.careers.kind), id)
     }
   }
+})
+
+test('the current Crown and affiliated gallery records have organization links under their own IDs', () => {
+  const crowns = COLLECTING.filter((body) => body.current && body.kind === 'crown-corporation')
+  const affiliates = IDENTITY_SUBJECTS.filter((subject) => subject.family === 'affiliated-organizations' && subject.current !== false)
+  assert.ok(crowns.length && affiliates.length)
+  for (const subject of [...crowns, ...affiliates]) {
+    assert.ok(withOrganizationLinks({ id: subject.id }).officialUrl, subject.id)
+  }
+
+  const charity = withOrganizationLinks({ id: 'bc-cancer-foundation' })
+  const healthService = withOrganizationLinks({ id: 'sub-bc-cancer' })
+  assert.equal(new URL(charity.careers.url).hostname, 'bccancerfoundation.com')
+  assert.notEqual(charity.careers.url, healthService.careers.url)
+  assert.equal(withOrganizationLinks({ id: 'bc-ferry-corporation' }).careers, undefined)
 })

@@ -16,6 +16,8 @@ import { coverFirst } from './collectedCollections.js'
 import { PreviewBackground } from './PreviewBackground.jsx'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { formatEventDate } from '../government/events.js'
+import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
+import { withOrganizationLinks } from '../government/organizationLinks.js'
 import { ColourField } from '../site/ColourField.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -807,6 +809,10 @@ export const CollectionHead = ({ collection, onOpenGovernment, headingRef }) => 
     <div>
       <h2 className="gallery__collection-heading" ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{collection.label}</h2>
       <p className="gallery__note">{collection.body} · {collection.years}</p>
+      {!collection.graphYear && <OrganizationLinks
+        body={withOrganizationLinks({ id: collection.graphNode ?? collection.id.replace(/^collected-/, '') })}
+        className="gallery__note"
+      />}
     </div>
     <GraphLink node={collection.graphNode} year={collection.graphYear} onOpenGovernment={onOpenGovernment} />
   </div>
