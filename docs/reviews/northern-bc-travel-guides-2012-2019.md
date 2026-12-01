@@ -1,0 +1,51 @@
+# Northern B.C. travel-guide artwork and the Thompson–Nicola timeline
+
+Reviewed December 1, 2026. The Legislative Library title search returned eight annual issues from 2012 through 2019. Page numbers below count the library's added cover sheet. This review follows the [earlier placements audit](northern-bc-travel-guides-logo-gaps.md) and focuses on public, civic, destination and sponsor identities in the gallery.
+
+## Editions checked
+
+| Edition | PDF pages | Artwork in the archived copy |
+| --- | ---: | --- |
+| [2012](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71175) | 97 | Mixed artwork. The Fraser–Fort George sponsor signature has 40 native paths. |
+| [2013](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71173) | 97 | Mixed artwork. The framed Canadian Signature Experiences endorsement has 81 native paths. |
+| [2014](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71179) | 97 | Mixed artwork. The full page review located the reverse Tourism Prince George moose, the Bulkley–Nechako seal and Visit Terrace lettering in their contemporary ads. |
+| [2015](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71177) | 97 | Mixed artwork. The anniversary ad reproduces the black Alaska Highway sign in 55 native paths. |
+| [2016](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71174) | 97 | Issued guide artwork is in page-size images. The visible logo placements can date uses such as Love Northern BC on the back cover. |
+| [2017](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71172) | 50 | Mostly two-page spreads with independently drawn artwork. The boxed cover masthead and Kitimat tourism stamp are native vectors. |
+| [2018](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71178) | 97 | Issued guide artwork is in page-size images. The Love Northern BC ad on p. 14 and Kitimat ad on p. 72 supply later sightings. |
+| [2019](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/71176) | 96 | Issued guide artwork is in page-size images. The Love Northern BC ad on p. 12, Smithers “Good Natured” ad on p. 57 and Kitimat “Natural Opportunity” ad on p. 69 supply dated sightings. |
+
+The eight files total **728 PDF pages**. The pass ran a text and object screen across the entire run, visually reviewed the 2014 and 2016–19 issues, and rechecked the regions of 78 existing raster specimens in the four earlier issues against the source PDFs. [Placement screening log](northern-bc-travel-guides-raster-audit-2026-12-01.csv). The 52-page [North Thompson Valley Trail & Geo Caching Guide](https://lntcfs.org/wp-content/uploads/2014/07/ntv-trail-guide.pdf) and 28-page [Stewart Cassiar Visitor Guide](https://www.stewartcassiarhighway.com/images/uploads/documents/SCTC-VGuide-2014-web.pdf) were also visually checked. The former supplies North Thompson Valley tourism artwork, a separate identity. The 2012–19 Northern B.C. run and the North Thompson trail guide yielded no confirmed TNRD corporate mark.
+
+## Gallery additions from the guides
+
+| Design | Source |
+| --- | --- |
+| Fraser–Fort George colour sponsor logo. The source paths restore the left edge clipped in the held PNG. | [2012, p. 19](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=19) |
+| Canadian Signature Experiences framed bilingual endorsement, a separate placement from the BC Ferries paired signature. | [2013, p. 80](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=80) |
+| The World Famous Alaska Highway, black sign with a rounded border. | [2015, p. 32](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=32) |
+| Northern British Columbia boxed cover masthead beside the regional map, with the edition line omitted as separate type. | [2017, p. 2](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7d338fbf-054e-4d2c-95e7-6b8103f54f16/content#page=2) |
+| Kitimat “You’re Invited!” distressed tourism stamp. The forest photograph is a separate page object. | [2017, p. 37](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7d338fbf-054e-4d2c-95e7-6b8103f54f16/content#page=37) |
+
+The first three use the existing design IDs and prefer the matching source SVG. The original PNGs remain available in their version selectors. The last two are separate publishing and campaign treatments.
+
+### Cases still open
+
+- The Tourism Prince George moose-and-skyline designs in the [2012 guide, p. 17](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=17), [2013 guide, p. 17](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=17), and [2014 guide, p. 16](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7728d38c-3976-4052-9c12-becafffab1f3/content#page=16) use image fragments within the logo. The 2013 and 2014 placements expose native white outlines and lettering alongside their bitmap skyline components.
+- The [2015 Bulkley–Nechako seal, p. 52](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=52) preserves most of the badge as native geometry. The image-free isolation loses the orange disc behind the birds and portions of the coloured illustration. The [2014 ad, p. 52](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7728d38c-3976-4052-9c12-becafffab1f3/content#page=52) has the same issue.
+- The 2015 Northern Development sponsorship lockup has native script and lettering, with the star-and-path emblem still in image content. The 2015 Prince George centennial badge and 2012 Riverboat Days composition also lose essential artwork when image objects are removed. [Northern Development, p. 96](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=96) · [Centennial, p. 17](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=17) · [Riverboat Days, p. 68](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=68).
+- The 2017 Love Northern BC ad has outlined lettering over an illustrated heart with bitmap content. Visit Terrace’s 2014 bold lettering is rendered with separate image effects. The North Thompson Valley trail guide cover has native shapes and image components in its illustrated tourism emblem. [Love Northern BC, p. 50](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7d338fbf-054e-4d2c-95e7-6b8103f54f16/content#page=50) · [Visit Terrace, p. 67](https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7728d38c-3976-4052-9c12-becafffab1f3/content#page=67) · [North Thompson cover](https://lntcfs.org/wp-content/uploads/2014/07/ntv-trail-guide.pdf#page=1).
+
+## Thompson–Nicola Regional District
+
+| Sighting | Variant | Source and verification |
+| --- | --- | --- |
+| March 22, 2008 | Colour landscape oval | The final wildfire plan cover reproduces the oval with the TNRD initials over a landscape. The logo is part of the 1728 × 2160 scan. This dates its use to 2008. [Wildfire plan, p. 1](https://tnrd.civicweb.net/content/pdfstorage/D9A7BFACEA6C49AC922A4BB6F483FBB0-TNRD%20Wildfire%20Protection%20Plan.pdf#page=1) |
+| 2013 | Colour landscape oval | Confirmed on the Fringe Areas Policy Guidelines cover as an embedded 275 × 168 bitmap. [Policy guide, p. 1](https://tnrd.civicweb.net/document/71737/#page=1) |
+| 2015 | Standalone colour landscape oval | 272 drawing paths on the last page of the 2014 annual report, produced in 2015. The gallery displays the full native artwork and links the earlier 2008 and 2013 sightings. [Annual report, p. 40](https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133557/14-TNRD-13075-2014-Annual-ReportPR1.pdf#page=40) |
+| 2017 | 50th anniversary, 1967–2017 | The 2016 annual report, produced in 2017, uses the gold and black ribbon mark on both covers. The isolated 679 × 265 image is labelled as commemorative. [Annual report, p. 28](https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133559/2016-Corporate-Annual-Report.pdf#page=28) |
+| 2018 | Oval with tagline and approved colour horizontal artwork | The 2017 annual report reproduces the oval with tagline as a bitmap. The visual strategy prints the approved horizontal signatures with and without tagline as bitmaps on p. 5. The reversed word weights in p. 6 spacing examples differ from those on p. 5. [Annual report, p. 32](https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133600/TNRD-ANNUAL-REPORT-2017-002.pdf#page=32) · [Visual strategy, p. 5](https://wpcdn.tnrd.ca/wp-content/uploads/2023/05/17133043/TNRD_VisualStrategy_Sept2018_r2020_Online.pdf#page=5) |
+| 2022 | Horizontal reverse and white vertical with tagline | Both covers of the 2021 annual report produced in 2022 supply native artwork. The front uses the colour oval beside white text. The back places the white oval over the district name and tagline. [Front](https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133555/COR_22006_Annual-Report-2021_web_f.pdf#page=1) · [Back](https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133555/COR_22006_Annual-Report-2021_web_f.pdf#page=32) |
+| 2025 | White vertical without tagline | 45 native paths on the 2024 annual report back cover, produced in 2025. [Annual report, p. 36](https://wpcdn.tnrd.ca/wp-content/uploads/2025/04/07135150/COR_25012_Annual-Report-2024_f2_compressed-for-web.pdf#page=36) |
+
+An adoption date for the oval remains open. The 2005 building bylaw and 2012 zoning bylaw PDFs available from the meeting portal are later consolidations, so their cover art does not establish a sighting in the bylaw's original year. Native vectors for the approved colour horizontal signatures, oval-plus-tagline layout and 50th-anniversary ribbon remain open.

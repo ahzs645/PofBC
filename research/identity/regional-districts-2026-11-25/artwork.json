@@ -2386,6 +2386,199 @@
         "width": 1001,
         "height": 707
       }
+    },
+    {
+      "id": "rd-thompson-nicola-oval-colour-2014-report",
+      "label": "Thompson-Nicola Regional District · Standalone colour oval",
+      "file": "identity-regional-districts/thompson-nicola/rd-thompson-nicola-oval-colour-2014-report.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Thompson-Nicola Regional District",
+      "sha256": "ae8f980f29d4710d7f58e1b7e1682f2f0028fe561c10a064f8572cec199ab8c0",
+      "bytes": 102452,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2015",
+      "role": "historical",
+      "sourceFile": "2014 Annual Report",
+      "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133557/14-TNRD-13075-2014-Annual-ReportPR1.pdf",
+      "sourcePage": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133557/14-TNRD-13075-2014-Annual-ReportPR1.pdf#page=40",
+      "sourceLocator": "PDF page 40, back cover, lower right.",
+      "sourceGround": "light",
+      "darkBackground": false,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "The colour landscape oval is native vector artwork in the 2014 annual report produced in 2015. The same oval design is visible on the March 2008 wildfire plan cover.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 40,
+        "pdfBounds": [
+          480,
+          464,
+          635,
+          564
+        ],
+        "nativePathCount": 272,
+        "sourceSha256": "acd49a4acfd0dad903cc1fa31084fde202ccd7284f38d3434641b25673f861f2",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py."
+      },
+      "alsoSeen": [
+        {
+          "date": "2008-03-22",
+          "source": "https://tnrd.civicweb.net/content/pdfstorage/D9A7BFACEA6C49AC922A4BB6F483FBB0-TNRD%20Wildfire%20Protection%20Plan.pdf#page=1",
+          "label": "Community Wildfire Protection Plan, final report cover (print scan)"
+        },
+        {
+          "date": "2013",
+          "source": "https://tnrd.civicweb.net/document/71737/#page=1",
+          "label": "Fringe Areas Policy Guidelines cover (embedded bitmap)"
+        }
+      ]
+    },
+    {
+      "id": "rd-thompson-nicola-anniversary-2017",
+      "label": "Thompson-Nicola Regional District · 50th anniversary",
+      "file": "identity-regional-districts/thompson-nicola/anniversary-2017.png",
+      "format": "png",
+      "isVector": false,
+      "reconstruction": false,
+      "publisher": "Thompson-Nicola Regional District",
+      "sha256": "5cf73157bd8cebda889b5f5cc73263b5d14ebf8899fb70dc505b464ff4b53e8e",
+      "bytes": 191800,
+      "role": "historical",
+      "markRole": "commemorative",
+      "observedDate": "2026-12-01",
+      "specimenDate": "2017",
+      "sourceFile": "2016 Annual Report",
+      "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133559/2016-Corporate-Annual-Report.pdf",
+      "sourcePage": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133559/2016-Corporate-Annual-Report.pdf#page=28",
+      "sourceLocator": "PDF page 28, back cover, lower right.",
+      "sourceGround": "light",
+      "darkBackground": false,
+      "evidenceType": "printed-source-crop",
+      "notes": "The 50th anniversary badge places the colour oval against a black and gold 1967–2017 ribbon. It appears on both covers of the 2016 report produced in 2017.",
+      "fidelityNote": "Extracted the source’s 679 × 265 bitmap and converted its colour space to display RGB at the original dimensions.",
+      "dimensions": {
+        "width": 679,
+        "height": 265
+      },
+      "extraction": {
+        "pdfPage": 28,
+        "pdfBounds": [
+          490.3,
+          541.1,
+          653,
+          604.5
+        ],
+        "imageXref": 316,
+        "sourceSha256": "f3757b5094c3a42809f686d10f5ada2a906657cae4d88cdef439b150e7a4467c",
+        "method": "Extracted embedded image and converted to RGB using MuPDF."
+      }
+    },
+    {
+      "id": "rd-thompson-nicola-horizontal-reverse-2021-report",
+      "label": "Thompson-Nicola Regional District · Colour oval with white horizontal wordmark",
+      "file": "identity-regional-districts/thompson-nicola/rd-thompson-nicola-horizontal-reverse-2021-report.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Thompson-Nicola Regional District",
+      "sha256": "145b20edb4dc3c44a0e4b6a0a5442dd3c5835acebb24a5e51f2967999be96766",
+      "bytes": 94379,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2022",
+      "role": "historical",
+      "sourceFile": "2021 Annual Report",
+      "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133555/COR_22006_Annual-Report-2021_web_f.pdf",
+      "sourcePage": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133555/COR_22006_Annual-Report-2021_web_f.pdf#page=1",
+      "sourceLocator": "PDF page 1, front cover, top.",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "A colour oval beside a white district name appears on the cover of the 2021 annual report produced in 2022. The photograph is a separate page object.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 1,
+        "pdfBounds": [
+          80,
+          35,
+          513,
+          127
+        ],
+        "nativePathCount": 58,
+        "sourceSha256": "e10e15dac7d653a41e665b3b5f6c71ca023dd227801bd749b0f5b097d47c54a2",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py.",
+        "outlinedGlyphPlacements": 32
+      }
+    },
+    {
+      "id": "rd-thompson-nicola-vertical-reverse-tagline-2021-report",
+      "label": "Thompson-Nicola Regional District · White stacked signature with tagline",
+      "file": "identity-regional-districts/thompson-nicola/rd-thompson-nicola-vertical-reverse-tagline-2021-report.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Thompson-Nicola Regional District",
+      "sha256": "b59734b27da9d8b039cd9cf22da8298eb8304ed7ca0d60439300e27da7a69e7b",
+      "bytes": 63114,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2022",
+      "role": "historical",
+      "sourceFile": "2021 Annual Report",
+      "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133555/COR_22006_Annual-Report-2021_web_f.pdf",
+      "sourcePage": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/06/17133555/COR_22006_Annual-Report-2021_web_f.pdf#page=32",
+      "sourceLocator": "PDF page 32, back cover, centre-left.",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "The white oval, stacked district name and “The Region of BC’s Best” tagline are printed on the back cover of the 2021 annual report produced in 2022.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 32,
+        "pdfBounds": [
+          70,
+          350,
+          326,
+          512
+        ],
+        "nativePathCount": 64,
+        "sourceSha256": "e10e15dac7d653a41e665b3b5f6c71ca023dd227801bd749b0f5b097d47c54a2",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py."
+      }
+    },
+    {
+      "id": "rd-thompson-nicola-vertical-reverse-2024-report",
+      "label": "Thompson-Nicola Regional District · White stacked signature",
+      "file": "identity-regional-districts/thompson-nicola/rd-thompson-nicola-vertical-reverse-2024-report.svg",
+      "format": "svg",
+      "isVector": true,
+      "reconstruction": false,
+      "publisher": "Thompson-Nicola Regional District",
+      "sha256": "a0dbbbd5ffa1ffa4bf8400f020f34ab424e4698b149b22fe2734628b585a6caf",
+      "bytes": 43907,
+      "observedDate": "2026-12-01",
+      "specimenDate": "2025",
+      "role": "historical",
+      "sourceFile": "2024 Annual Report",
+      "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2025/04/07135150/COR_25012_Annual-Report-2024_f2_compressed-for-web.pdf",
+      "sourcePage": "https://wpcdn.tnrd.ca/wp-content/uploads/2025/04/07135150/COR_25012_Annual-Report-2024_f2_compressed-for-web.pdf#page=36",
+      "sourceLocator": "PDF page 36, back cover, centre-left.",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "evidenceType": "native-pdf-vector-extraction",
+      "notes": "The back of the 2024 annual report produced in 2025 shows the white oval and the stacked district name.",
+      "fidelityNote": "Native artwork isolated from the cited PDF with MuPDF. Lettering is vector geometry and surrounding page artwork is excluded.",
+      "extraction": {
+        "pdfPage": 36,
+        "pdfBounds": [
+          90,
+          425,
+          306,
+          554
+        ],
+        "nativePathCount": 45,
+        "sourceSha256": "7d495cbfd68a827cc2a8bc91fcc3d5bbf3223aba9f724c8ef24b30dae89fdf0d",
+        "method": "Kept native drawing shapes inside the source bounds with scripts/pdf_vector_region.py."
+      }
     }
   ]
 }
