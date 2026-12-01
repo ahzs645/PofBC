@@ -1539,6 +1539,11 @@ page, a role-specific recruiting page, or a named shared recruiter such as the B
 or PHSA. The file records the review date and source URLs. A null link marks a page that could
 not be verified. Official profiles and documents are labelled with their source type.
 
+The Gallery link review includes municipalities, regional districts, airports, agencies, service
+brands, and historical subjects. `galleryStatus` records whether the subject is current, historical,
+or unconfirmed. `reference` links the subject's published evidence. For a local government without
+a verified recruiting page, `careersSearch` opens CivicInfo BC with the employer filter applied.
+
 Beneath it, a **timeline** runs from Confederation in 1871 to today. Moving it carries every body
 from where it stood to where it stands in the new year, so a reorganisation can be watched rather
 than inferred. The strip shows the premiers by party, each election, how many ministries changed

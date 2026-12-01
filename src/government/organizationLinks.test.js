@@ -32,7 +32,9 @@ test('the related bodies directory has a recruiting route for each current schoo
 test('organization link records have valid web destinations and shared recruiters', () => {
   const isWebUrl = (value) => ['http:', 'https:'].includes(new URL(value).protocol)
   for (const [id, record] of Object.entries(directory.organizations)) {
-    if (record.website) assert.ok(isWebUrl(record.website.url), id)
+    for (const link of [record.website, record.reference, record.careersSearch]) {
+      if (link) assert.ok(isWebUrl(link.url), id)
+    }
     if (typeof record.careers === 'string') {
       assert.ok(isWebUrl(directory.recruitment[record.careers]?.url), id)
     } else if (record.careers) {
@@ -54,5 +56,23 @@ test('the current Crown and affiliated gallery records have organization links u
   const healthService = withOrganizationLinks({ id: 'sub-bc-cancer' })
   assert.equal(new URL(charity.careers.url).hostname, 'bccancerfoundation.com')
   assert.notEqual(charity.careers.url, healthService.careers.url)
-  assert.equal(withOrganizationLinks({ id: 'bc-ferry-corporation' }).careers, undefined)
+  const historicalFerry = withOrganizationLinks({ id: 'bc-ferry-corporation' })
+  assert.equal(historicalFerry.careers, null)
+  assert.equal(historicalFerry.galleryStatus, 'historical')
+  assert.ok(historicalFerry.reference?.url)
+})
+
+test('Gallery links distinguish employer careers, job searches, and historical sources', () => {
+  const princeGeorge = withOrganizationLinks({ id: 'municipality-prince-george' })
+  assert.match(princeGeorge.careers.url, /^https:\/\/www\.princegeorge\.ca\//)
+  assert.equal(princeGeorge.galleryStatus, 'current')
+
+  const alertBay = withOrganizationLinks({ id: 'municipality-alert-bay' })
+  const search = new URL(alertBay.careersSearch.url)
+  assert.equal(search.hostname, 'www.civicinfo.bc.ca')
+  assert.match(search.searchParams.get('company'), /Alert Bay/)
+
+  const route = withOrganizationLinks({ id: 'expo-line' })
+  assert.equal(route.careers.kind, 'shared')
+  assert.equal(route.careers.url, withOrganizationLinks({ id: 'british-columbia-rapid-transit-company' }).careers.url)
 })

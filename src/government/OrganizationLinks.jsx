@@ -1,16 +1,22 @@
-export const OrganizationLinks = ({ body, className = 'gov-links' }) => {
-  const { officialUrl, officialUrlLabel, careers } = body
-  if (!officialUrl && !careers?.url) return null
+export const OrganizationLinks = ({ body, className = 'gov-links', showCurrent = true, showReference = false }) => {
+  const { officialUrl, officialUrlLabel, careers, careersSearch, reference, galleryStatus } = body
+  const showWebsite = showCurrent && !(showReference && galleryStatus === 'historical')
+  const careersLabel = careers?.label ?? (careers?.kind === 'shared' ? `Careers via ${careers.employer}` : 'Careers')
+  const links = [
+    showWebsite && officialUrl && { url: officialUrl, label: officialUrlLabel ?? 'Official website' },
+    showWebsite && (careers?.url ? { url: careers.url, label: careersLabel } : careersSearch),
+    showReference && reference
+  ].filter(Boolean)
+  if (links.length === 0) return null
 
   return (
     <p className={className}>
-      {officialUrl && <a href={officialUrl} target="_blank" rel="noreferrer">{officialUrlLabel ?? 'Official website'}</a>}
-      {officialUrl && careers?.url && ' · '}
-      {careers?.url && (
-        <a href={careers.url} target="_blank" rel="noreferrer">
-          {careers.label ?? (careers.kind === 'shared' ? `Careers via ${careers.employer}` : 'Careers')}
-        </a>
-      )}
+      {links.map(({ url, label }, index) => (
+        <span key={label}>
+          {index > 0 && ' · '}
+          <a href={url} target="_blank" rel="noreferrer">{label}</a>
+        </span>
+      ))}
     </p>
   )
 }

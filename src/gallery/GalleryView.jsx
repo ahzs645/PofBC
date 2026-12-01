@@ -50,7 +50,7 @@ import { GALLERY_TYPE_OPTIONS, browseGallery, gallerySections, isSearchShortcut 
 import { CouncilTimeline } from './CouncilTimeline.jsx'
 import { COUNCIL_TIMELINE_OWNERS } from './scienceCouncilHistory.js'
 import { galleryHistoryOf, hasGalleryHistory } from './galleryHistory.js'
-import { identitySubjectById } from './identityCoverage.js'
+import { identitySubjectById, subjectsForCollection } from './identityCoverage.js'
 import { CNC_SUBJECT } from './cncIdentity.js'
 import { CncIdentityCard, IdentityCollectionLinks, IdentityCoverageBrowser, IdentityCoverageOverview, IdentitySearchResults, IdentitySubjectDetail, RegionalDistrictMembers, SubjectLink } from './IdentityCoverage.jsx'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
@@ -804,19 +804,23 @@ export const GraphLink = ({ node, year, onOpenGovernment }) => node && onOpenGov
 )
 
 /** A collection's page opens with its name, whose it is and its years, and a way to it in the atlas. */
-export const CollectionHead = ({ collection, onOpenGovernment, headingRef }) => (
-  <div className="gallery__collection-head">
-    <div>
-      <h2 className="gallery__collection-heading" ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{collection.label}</h2>
-      <p className="gallery__note">{collection.body} · {collection.years}</p>
-      {!collection.graphYear && <OrganizationLinks
-        body={withOrganizationLinks({ id: collection.graphNode ?? collection.id.replace(/^collected-/, '') })}
-        className="gallery__note"
-      />}
+export const CollectionHead = ({ collection, onOpenGovernment, headingRef }) => {
+  const subject = { id: collection.id.replace(/^collected-/, '') }
+  const ownLinks = withOrganizationLinks(subject)
+  const owners = ownLinks === subject ? subjectsForCollection(collection.id) : []
+  const linkedId = collection.graphNode ?? (owners.length === 1 ? owners[0].id : null)
+  const links = ownLinks === subject ? withOrganizationLinks({ id: linkedId }) : ownLinks
+  return (
+    <div className="gallery__collection-head">
+      <div>
+        <h2 className="gallery__collection-heading" ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{collection.label}</h2>
+        <p className="gallery__note">{collection.body} · {collection.years}</p>
+        <OrganizationLinks body={links} className="gallery__note" showCurrent={!collection.graphYear} showReference />
+      </div>
+      <GraphLink node={collection.graphNode} year={collection.graphYear} onOpenGovernment={onOpenGovernment} />
     </div>
-    <GraphLink node={collection.graphNode} year={collection.graphYear} onOpenGovernment={onOpenGovernment} />
-  </div>
-)
+  )
+}
 
 /**
  * A body whose mark has not been obtained. Deliberately unlike a mark's card: an outline with

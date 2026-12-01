@@ -1,6 +1,6 @@
 import directory from './organizationLinks.json' with { type: 'json' }
 
-/** Attach reviewed current links to an existing atlas or related-body record. */
+/** Attach reviewed links to an existing organization or Gallery record. */
 export const withOrganizationLinks = (body) => {
   const record = Object.hasOwn(directory.organizations, body.id) ? directory.organizations[body.id] : null
   if (!record) return body
@@ -11,7 +11,10 @@ export const withOrganizationLinks = (body) => {
     ...body,
     officialUrl: record.website?.url ?? body.officialUrl,
     officialUrlLabel: record.website?.label,
-    careers
+    careers,
+    careersSearch: record.careersSearch,
+    reference: record.reference,
+    galleryStatus: record.galleryStatus
   }
 }
 
