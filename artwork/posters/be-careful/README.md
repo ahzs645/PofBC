@@ -92,3 +92,7 @@ are unknown.
 The viewer can switch to the bulletin palette and overlay the illustration on printed page 5
 of Protection Bulletin No. 3 (1960). The overlay is a crop of the government PDF rendered at
 300 dpi (1331 × 981 pixels, offset 1171, 834) and registered to the enlarged 1330 × 980 vector canvas.
+
+The current site drawing has updated contours and lettering based on a fixed
+comparison with that bulletin overlay. See the [overlap review](overlap-review.md)
+for the before-and-after measurements and difference maps.
