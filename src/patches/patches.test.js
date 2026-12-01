@@ -110,14 +110,23 @@ test('atlas entries absorbed into a supplied design are gone, and the design say
   assert.ok(!manifest.orgs.some((org) => org.id === 'bc-wildfire-service'), 'every Wildfire Service oval is a Forest Oval variant now')
 })
 
-test('the BC Forest Service timeline dates the wording it names', async () => {
+test('Forest Service history identifies events and printed use without imposing object date bounds', async () => {
   const { historyOf } = await import('./patchHistory.js')
   const eras = (label, group) => historyOf({ label, group }).notes.map((n) => n.era)
-  assert.deepEqual(eras('British Columbia / Lands Department / Forest Service'), ['1912–1945'])
-  assert.deepEqual(eras('Forest Service / British Columbia / Parks — tree oval'), ['1945–1957'])
-  assert.deepEqual(eras('Forest Service / British Columbia — tree oval · Airtanker Operations'), ['From 1945', 'From 1958'])
+  assert.deepEqual(eras('British Columbia / Lands Department / Forest Service'), ['Branch established 1912 · wording seen May 1922'])
+  assert.deepEqual(eras('Forest Service / British Columbia / Parks — tree oval'), ['Parks administration · 1939, 1948 and 1957'])
+  assert.deepEqual(eras('Forest Service / British Columbia — tree oval · Airtanker Operations'), ['Wording seen by May 1922', 'Airtanker conversions recorded in 1958'])
   assert.deepEqual(eras('BC / Forests, Lands and Natural Resource Operations — wildlife oval · Full colour'), [])
-  assert.deepEqual(eras('British Columbia / Ministry of Forests — wildlife oval'), ['From 1976'])
+  assert.deepEqual(eras('British Columbia / Ministry of Forests — wildlife oval'), ['1976 reorganization · 1979 legislation'])
+  assert.deepEqual(eras('British Columbia / Wildfire Service'), ['Wildfire Act introduced in 2003'])
+  const notes = historyOf({ label: 'Forest Service / British Columbia — Airtanker Operations' }).notes
+  assert.ok(notes.find((note) => note.id === 'forest-service').sources.some((source) => source.url.includes('subdocumentId=21445')))
+  assert.ok(notes.find((note) => note.id === 'airtanker').sources.some((source) => source.url.endsWith('/timeline.asp')))
+  const lands = historyOf({ label: 'British Columbia / Lands Department / Forest Service' }).notes[0]
+  assert.equal(lands.sources.length, 2)
+  for (const label of ['Forest Service', 'Lands Department', 'Forest Service / Parks', 'Ministry of Forests', 'Wildfire Service']) {
+    for (const note of historyOf({ label }).notes) assert.ok(note.sources.length && note.sources.every((source) => source.title && source.url.startsWith('https://')))
+  }
   assert.equal(historyOf({ label: 'x', group: 'forests-oval' }).logo?.id, 'forests')
   for (const id of ['S45-O01', 'S48-O01']) {
     const history = historyOf({ id, label: 'x' })
@@ -126,6 +135,21 @@ test('the BC Forest Service timeline dates the wording it names', async () => {
   }
   assert.equal(historyOf({ id: 'unrelated-patch', label: 'map and tree' }).logo, null)
   assert.deepEqual(historyOf({ id: 'unrelated-patch', label: 'map and tree' }).specimens, [])
+  assert.deepEqual(historyOf({ id: 'unrelated-patch', label: 'map and tree' }).relatedSpecimens, [])
+})
+
+test('Centenary badge photographs remain qualified family links, independently of wording notes', async () => {
+  const { historyOf } = await import('./patchHistory.js')
+  const patch = { id: 'S51-O01', label: 'x', sightings: [{ id: 'S51-O01', sourceUrl: 'https://example.test/original' }] }
+  const before = structuredClone(patch)
+  const history = historyOf(patch)
+  assert.deepEqual(history.notes, [])
+  assert.deepEqual(history.specimens, [], 'undated family photographs are not listing-year specimens')
+  assert.deepEqual(history.relatedSpecimens.map((entry) => entry.galleryId), [265, 431])
+  assert.ok(history.relatedSpecimens.every((entry) => entry.relation === 'related-family'))
+  assert.match(history.relatedSpecimens[0].era, /Retrieved: March 2003/)
+  assert.match(history.relatedSpecimens[1].era, /Manufacture date unknown/)
+  assert.deepEqual(patch, before, 'related photographs must not alter sightings or merge identities')
 })
 
 test('the UBC Patrol shield is dated by its listing, as a specimen and not as an adoption', async () => {
