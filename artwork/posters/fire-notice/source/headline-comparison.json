@@ -1,0 +1,57 @@
+{
+  "scope": "Headline only. Technical alignment diagnostic against the 285 \u00d7 380 px supplied photograph, before whole-page rectification.",
+  "method": "Manually constructed paths, rendered at 8\u00d7 and antialiased to native source resolution. Source ink compared using three grayscale cutoffs. No autotracing or outline extraction.",
+  "limitations": "Thresholds depend on blurry edges, paper, glare and printing wear. Scores measure raster agreement, not historical authenticity, font identification or newly recovered detail. Geometry deliberately normalizes baseline and paper distortion.",
+  "changes": [
+    "F and E stems thickened from 140 to 150 cap-height units.",
+    "R moved 0.6 px right, narrowed 0.7 px, with a 150-unit stem and earlier bowl-to-leg transition.",
+    "T stem widened from 140 to 157 units and top bar from 165 to 175 units.",
+    "Second I moved 0.5 px right and widened 0.6 px.",
+    "O and C retained: their first-pass shapes already agreed closely.",
+    "N retained: proposed adjustment did not show clear improvement across thresholds."
+  ],
+  "results": [
+    {
+      "pass": "first_pass",
+      "source_gray_threshold": 80,
+      "intersection_over_union": 0.8826,
+      "mean_symmetric_edge_distance_px": 0.411,
+      "vector_ink_within_one_source_pixel": 0.9975
+    },
+    {
+      "pass": "first_pass",
+      "source_gray_threshold": 95,
+      "intersection_over_union": 0.8704,
+      "mean_symmetric_edge_distance_px": 0.473,
+      "vector_ink_within_one_source_pixel": 0.9986
+    },
+    {
+      "pass": "first_pass",
+      "source_gray_threshold": 110,
+      "intersection_over_union": 0.8449,
+      "mean_symmetric_edge_distance_px": 0.604,
+      "vector_ink_within_one_source_pixel": 0.9998
+    },
+    {
+      "pass": "second_pass",
+      "source_gray_threshold": 80,
+      "intersection_over_union": 0.9121,
+      "mean_symmetric_edge_distance_px": 0.307,
+      "vector_ink_within_one_source_pixel": 0.9991
+    },
+    {
+      "pass": "second_pass",
+      "source_gray_threshold": 95,
+      "intersection_over_union": 0.9116,
+      "mean_symmetric_edge_distance_px": 0.322,
+      "vector_ink_within_one_source_pixel": 0.9996
+    },
+    {
+      "pass": "second_pass",
+      "source_gray_threshold": 110,
+      "intersection_over_union": 0.8867,
+      "mean_symmetric_edge_distance_px": 0.444,
+      "vector_ink_within_one_source_pixel": 0.9998
+    }
+  ]
+}

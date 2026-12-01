@@ -12,6 +12,8 @@
 // CERTAINTY's keys: what the relationship rests on, not how interesting it is.
 
 import { ASHTRAY_REGULATIONS, ASHTRAY_ROAD_MARKER } from './forest-service/ashtray.js'
+import { FIRE_NOTICE_ARMS_SOURCE, FIRE_NOTICE_SOURCE } from './forest-service/fire-notice.js'
+import { NEWSPAPER_NOTICE_ARMS_SOURCE, NEWSPAPER_NOTICE_SOURCES } from './forest-service/newspaper-notices.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle, bearAwareWindowId } from '../initiatives/bearAwareArtwork.js'
 import { POSTERS } from './catalogue.js'
 import { STICKERS } from '../stickers/catalogue.js'
@@ -186,9 +188,69 @@ const tourismCampaignConnections = (id) => [
   }
 ]
 
+const newspaperNoticeConnections = (id, other) => [
+  {
+    ...SERVICE_COLLECTION,
+    note: 'The advertisement prints British Columbia Forest Service above Department of Lands and Forests. The linked collection holds the service’s patches and emblems.'
+  },
+  {
+    group: 'issuer', rel: 'Printed department', label: 'Department of Lands and Forests',
+    note: 'Government · 1946: the department named in the advertisement’s signature.',
+    to: body('department-of-lands-and-forests-1945', 1946), certainty: 'printed'
+  },
+  {
+    group: 'context', rel: 'Dated newspaper appearance', label: NEWSPAPER_NOTICE_SOURCES[id].label,
+    note: 'The museum’s scan verifies the issue date and printed page. This dates the advertisement’s appearance here, not its design’s first issue or adoption.',
+    href: NEWSPAPER_NOTICE_SOURCES[id].href, certainty: 'documented'
+  },
+  {
+    group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
+    note: 'The clean vector reuses a related PofBC reconstruction of historical arms. The advertisement’s exact engraved block is unverified; the reused component’s later source does not date this notice.',
+    href: NEWSPAPER_NOTICE_ARMS_SOURCE.href, certainty: 'documented'
+  },
+  {
+    group: 'objects', rel: 'Another August 1946 advertisement', label: POSTERS[other].title,
+    note: 'The same printed issuer and prevention appeal appear in another Summerland Review issue that month. The notices use different headline, border and slogan treatments.',
+    to: piece(other), certainty: 'documented'
+  },
+  {
+    group: 'objects', rel: 'Related Forest Service notice', label: POSTERS['fire-notice'].title,
+    note: 'A separate, undated notice calls people to fight fire and lists wages and meal deductions. It provides a comparison of the service’s printed instructions, without establishing a shared campaign or date.',
+    to: piece('fire-notice'), certainty: 'thematic'
+  }
+]
+
 // ── The connections, by piece ───────────────────────────────────────────────────────────────────
 
 const BY_POSTER = {
+  'paul-bunyan': newspaperNoticeConnections('paul-bunyan', 'hold-that-match'),
+  'hold-that-match': newspaperNoticeConnections('hold-that-match', 'paul-bunyan'),
+  'fire-notice': [
+    {
+      group: 'context', rel: 'Source photograph', label: 'BC Forest Service Centenary Society · item 487',
+      note: 'The gallery credits Daryl Crowley, calls the date unknown, and gives the sheet as approximately 12 × 17 inches. Its 1 January 2012 upload date does not date the printing.',
+      href: FIRE_NOTICE_SOURCE.href, certainty: 'documented'
+    },
+    {
+      ...SERVICE_COLLECTION,
+      rel: 'Service named in the notice',
+      note: 'The board-deduction paragraph names the Forest Service. The notice describes the wage rates as proclaimed by the Lieutenant-Governor in Council; the photograph does not establish its printing date.'
+    },
+    {
+      group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
+      note: 'The reconstruction reuses PofBC’s manually constructed Museum-1960 arms through the Rule of the Road adaptation. The notice’s exact engraving and the tiny captions below it remain unverified.',
+      href: FIRE_NOTICE_ARMS_SOURCE.href, certainty: 'documented'
+    },
+    {
+      group: 'objects', rel: 'Related public notice', label: 'Rule of the Road · 1920',
+      note: 'Another provincial notice arranged around a large heading, an authority paragraph and a small heraldic device. This is a comparison of format, not evidence of a shared printer or date.',
+      to: piece('rule-of-road-1920'), certainty: 'thematic'
+    },
+    {
+      ...FIRE_CONTROL_PATCH,
+      note: 'Patches · FO-fire-control, related to the service’s fire-fighting work. No record ties the patch to this notice or dates them together.'
+    }
+  ],
   'rule-of-road-1920': [
     {
       group: 'issuer', rel: 'Issued by', label: 'Department of Public Works',

@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-01",
+  "environment": {
+    "browser": "Chromium 158.0.8127.0",
+    "harness": "temporary focused Vite entry using actual PostersView/ShelfView, site CSS and existing export components; removed after verification",
+    "desktop_viewport": [
+      1440,
+      1050
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "font_comparison_viewport": [
+      1000,
+      1400
+    ]
+  },
+  "ui_checks": [
+    "Direct poster URL opens real viewer",
+    "Original and adjustable 65% overlay load correct reference",
+    "All eight art hotspots select correct URL/panel by keyboard",
+    "SVG download succeeds, 1000\u00d71400, no text/images/reference overlay",
+    "Public notice filter returns notice plus two road notices; thumbnail loads",
+    "Dark theme gallery/card/viewer readable",
+    "390\u00d7844 mobile rates panel fits viewport without horizontal overflow"
+  ],
+  "console_page_and_resource_errors": [],
+  "svg_download": {
+    "name": "fire-notice.svg",
+    "bytes": 727528,
+    "viewBox": "0 0 1000 1400",
+    "image_elements": 0,
+    "live_text_elements": 0,
+    "comparison_overlay_retained": false
+  },
+  "embedded_font_check": {
+    "errors": [],
+    "fontScreens": {
+      "outlined": {
+        "viewbox": "0 0 1000 1400",
+        "fonts": [],
+        "live_text_elements": 0,
+        "image_elements": 0,
+        "svg_size": {
+          "w": 1000,
+          "h": 1400
+        }
+      },
+      "editable": {
+        "viewbox": "0 0 1000 1400",
+        "fonts": [
+          {
+            "family": "PofBC Notice Text 650",
+            "status": "loaded",
+            "weight": "400"
+          },
+          {
+            "family": "PofBC Notice Text 700",
+            "status": "loaded",
+            "weight": "400"
+          },
+          {
+            "family": "PofBC Fire Notice Display",
+            "status": "loaded",
+            "weight": "400"
+          }
+        ],
+        "live_text_elements": 56,
+        "image_elements": 0,
+        "svg_size": {
+          "w": 1000,
+          "h": 1400
+        }
+      }
+    },
+    "all_three_faces_loaded_without_fallback": true
+  },
+  "outlined_vs_editable_browser_renders": {
+    "regions": {
+      "headline": {
+        "mean_absolute_channel_difference_0_255": 0.6745767790262173,
+        "fraction_pixels_any_channel_delta_gt20": 0.016331460674157302,
+        "thresholded_ink_iou": 0.9941060903732809
+      },
+      "duty": {
+        "mean_absolute_channel_difference_0_255": 1.322757267701088,
+        "fraction_pixels_any_channel_delta_gt20": 0.024430176565008024,
+        "thresholded_ink_iou": 0.9634818288393904
+      },
+      "authority": {
+        "mean_absolute_channel_difference_0_255": 1.9400118273211118,
+        "fraction_pixels_any_channel_delta_gt20": 0.045204021289178,
+        "thresholded_ink_iou": 0.943725782414307
+      },
+      "rates": {
+        "mean_absolute_channel_difference_0_255": 1.1102485529451822,
+        "fraction_pixels_any_channel_delta_gt20": 0.024341164453524005,
+        "thresholded_ink_iou": 0.9631838357432672
+      },
+      "board": {
+        "mean_absolute_channel_difference_0_255": 2.0736729088639203,
+        "fraction_pixels_any_channel_delta_gt20": 0.045104868913857676,
+        "thresholded_ink_iou": 0.9235930007571297
+      }
+    },
+    "note": "Residual edge and hinting differences remain between browser-rendered TTF text and SVG paths. These diagnostics check font loading and layout consistency, not source-photograph similarity or historical authenticity."
+  },
+  "artifact_sha256": {
+    "src/posters/forest-service/fire-notice.svg": "544ec7826ba90539eb7e45ac868b456cadc0cddc27e1a4d680cda3bafdf8949f",
+    "artwork/posters/fire-notice/fire-notice-editable.svg": "9628d6091b40c3c177504190d3ede25c799c18d6dab0b0e2e029e41022f59ed6"
+  },
+  "issues_resolved": [
+    "Quoted numeric body-font family names inside SVG font-family attributes so all embedded faces load.",
+    "Used explicit CSS to disable kerning and ligatures and request geometric text rendering; Chromium ignored the corresponding presentation attributes."
+  ],
+  "limits": [
+    "Focused poster integration reviewed; full site production build and unrelated views not exercised.",
+    "Editable SVG was checked in Chromium; other vector editors may require installing the supplied TTF fonts."
+  ]
+}

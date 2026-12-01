@@ -1,0 +1,190 @@
+{
+  "method": "Source luminance <128 vs manual SVG alpha >=0.5, rendered at 6\u00d7 and antialiased to native supplied-image resolution. No automatic tracing. Baselines/letter widths source-fitted; noisy source scan is not edited.",
+  "limitations": "Raster agreement includes scanning damage and threshold-sensitive edges; not an authenticity or recovered-font score.",
+  "notices": {
+    "paul-bunyan": {
+      "aggregate": {
+        "iou": 0.8968,
+        "mean_symmetric_edge_distance_px": 0.687
+      },
+      "letters": [
+        {
+          "i": 0,
+          "char": "P",
+          "iou": 0.9175,
+          "source_area": 1184,
+          "vector_area": 1211
+        },
+        {
+          "i": 1,
+          "char": "A",
+          "iou": 0.8875,
+          "source_area": 1422,
+          "vector_area": 1481
+        },
+        {
+          "i": 2,
+          "char": "U",
+          "iou": 0.8706,
+          "source_area": 1540,
+          "vector_area": 1481
+        },
+        {
+          "i": 3,
+          "char": "L",
+          "iou": 0.9021,
+          "source_area": 959,
+          "vector_area": 945
+        },
+        {
+          "i": 4,
+          "char": "B",
+          "iou": 0.917,
+          "source_area": 1515,
+          "vector_area": 1556
+        },
+        {
+          "i": 5,
+          "char": "U",
+          "iou": 0.9004,
+          "source_area": 1511,
+          "vector_area": 1446
+        },
+        {
+          "i": 6,
+          "char": "N",
+          "iou": 0.9325,
+          "source_area": 1546,
+          "vector_area": 1577
+        },
+        {
+          "i": 7,
+          "char": "Y",
+          "iou": 0.7808,
+          "source_area": 1048,
+          "vector_area": 1105
+        },
+        {
+          "i": 8,
+          "char": "A",
+          "iou": 0.9331,
+          "source_area": 1420,
+          "vector_area": 1441
+        },
+        {
+          "i": 9,
+          "char": "N",
+          "iou": 0.8923,
+          "source_area": 1556,
+          "vector_area": 1608
+        }
+      ]
+    },
+    "hold-that-match": {
+      "aggregate": {
+        "iou": 0.8806,
+        "mean_symmetric_edge_distance_px": 0.694
+      },
+      "letters": [
+        {
+          "i": 0,
+          "char": "H",
+          "iou": 0.9004,
+          "source_area": 1717,
+          "vector_area": 1717
+        },
+        {
+          "i": 1,
+          "char": "o",
+          "iou": 0.9364,
+          "source_area": 892,
+          "vector_area": 903
+        },
+        {
+          "i": 2,
+          "char": "l",
+          "iou": 0.9894,
+          "source_area": 655,
+          "vector_area": 662
+        },
+        {
+          "i": 3,
+          "char": "d",
+          "iou": 0.9028,
+          "source_area": 1185,
+          "vector_area": 1222
+        },
+        {
+          "i": 4,
+          "char": "T",
+          "iou": 0.8464,
+          "source_area": 1043,
+          "vector_area": 988
+        },
+        {
+          "i": 5,
+          "char": "h",
+          "iou": 0.9008,
+          "source_area": 1091,
+          "vector_area": 1074
+        },
+        {
+          "i": 6,
+          "char": "a",
+          "iou": 0.8325,
+          "source_area": 897,
+          "vector_area": 842
+        },
+        {
+          "i": 7,
+          "char": "t",
+          "iou": 0.7465,
+          "source_area": 690,
+          "vector_area": 702
+        },
+        {
+          "i": 8,
+          "char": "M",
+          "iou": 0.9268,
+          "source_area": 2553,
+          "vector_area": 2472
+        },
+        {
+          "i": 9,
+          "char": "a",
+          "iou": 0.847,
+          "source_area": 853,
+          "vector_area": 837
+        },
+        {
+          "i": 10,
+          "char": "t",
+          "iou": 0.7342,
+          "source_area": 663,
+          "vector_area": 766
+        },
+        {
+          "i": 11,
+          "char": "c",
+          "iou": 0.8241,
+          "source_area": 802,
+          "vector_area": 774
+        },
+        {
+          "i": 12,
+          "char": "h",
+          "iou": 0.9104,
+          "source_area": 1175,
+          "vector_area": 1213
+        },
+        {
+          "i": 13,
+          "char": "!",
+          "iou": 0.868,
+          "source_area": 598,
+          "vector_area": 562
+        }
+      ]
+    }
+  }
+}

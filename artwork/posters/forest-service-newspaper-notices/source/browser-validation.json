@@ -1,0 +1,552 @@
+{
+  "checked": "2026-12-01T16:02:06.078Z",
+  "environment": "Headless Chromium, focused Vite harness rendering the actual PostersView, ShelfView, PosterViewer, source comparison and export controls with site CSS.",
+  "desktop_viewport": {
+    "width": 1440,
+    "height": 1050
+  },
+  "tablet_viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "mobile_viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_http_responses": [],
+  "notices": {
+    "paul-bunyan": {
+      "selected_parts": [
+        "headline",
+        "subhead",
+        "opening",
+        "timber",
+        "action",
+        "precautions",
+        "issuer",
+        "address",
+        "crest",
+        "frame"
+      ],
+      "checks": {
+        "direct_link": true,
+        "source_metadata": true,
+        "original_reference": "src/posters/forest-service/paul-bunyan.reference.webp",
+        "overlay_slider": true,
+        "public_notice_filter_card": true,
+        "gallery_card_opens_notice": true,
+        "desktop_dark": true,
+        "mobile_part_link_no_horizontal_overflow": true,
+        "tablet_part_link_no_horizontal_overflow": true
+      },
+      "download": {
+        "filename": "paul-bunyan.svg",
+        "bytes": 500722,
+        "images": 0,
+        "text_elements": 0,
+        "sha256": "178af0d57f713d6a384f8d48457bc7f98e872e8c231f5f78b6385222210e3874",
+        "path_elements": 616
+      },
+      "svg_artifacts": {
+        "outlined": {
+          "viewBox": "0 0 1000 1810",
+          "fonts": [],
+          "used_fonts": [],
+          "text_elements": 0,
+          "image_elements": 0,
+          "text_style": null,
+          "path": "src/posters/forest-service/paul-bunyan.svg",
+          "sha256": "46ce2b2712ec5702ae68830f8dd41fe1a4afee732b68800a8b1521d10c45475f",
+          "bytes": 502219,
+          "path_elements": 616
+        },
+        "editable": {
+          "viewBox": "0 0 1000 1810",
+          "fonts": [
+            {
+              "family": "PofBC Forest Newspaper Text",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            },
+            {
+              "family": "C059",
+              "status": "loaded",
+              "weight": "700",
+              "style": "normal"
+            },
+            {
+              "family": "Nimbus Roman",
+              "status": "unloaded",
+              "weight": "700",
+              "style": "italic"
+            },
+            {
+              "family": "PofBC Forest Display Serif",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            },
+            {
+              "family": "PofBC Forest Newspaper Caption",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            },
+            {
+              "family": "PofBC Forest Newspaper Display",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            }
+          ],
+          "used_fonts": [
+            {
+              "family": "\"PofBC Forest Newspaper Caption\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Display\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Display Serif\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Text\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal",
+              "available": true
+            }
+          ],
+          "text_elements": 241,
+          "image_elements": 0,
+          "text_style": {
+            "fontFamily": "\"PofBC Forest Newspaper Caption\"",
+            "fontKerning": "none",
+            "fontVariantLigatures": "none",
+            "fontFeatureSettings": "\"clig\" 0, \"kern\" 0, \"liga\" 0"
+          },
+          "path": "artwork/posters/forest-service-newspaper-notices/paul-bunyan-editable.svg",
+          "sha256": "38cb86c7760ea5366ec565686e5ce533789c854ba403323a758b122c7605fbc1",
+          "bytes": 674173,
+          "path_elements": 375
+        }
+      },
+      "font_coverage": {
+        "PofBC Forest Newspaper Caption": {
+          "used_characters": 19,
+          "missing_characters": [],
+          "embedded_codepoints": 345
+        },
+        "PofBC Forest Newspaper Display": {
+          "used_characters": 7,
+          "missing_characters": [],
+          "embedded_codepoints": 19
+        },
+        "PofBC Forest Display Serif": {
+          "used_characters": 30,
+          "missing_characters": [],
+          "embedded_codepoints": 31
+        },
+        "PofBC Forest Newspaper Text": {
+          "used_characters": 46,
+          "missing_characters": [],
+          "embedded_codepoints": 342
+        },
+        "C059": {
+          "used_characters": 18,
+          "missing_characters": [],
+          "embedded_codepoints": 854
+        }
+      },
+      "used_fonts_loaded_and_all_characters_covered": true,
+      "outlined_editable_render_difference": {
+        "pb-crest": {
+          "ink_iou": 0.9273,
+          "mean_abs_channel_difference_255": 3.1029,
+          "crop": [
+            415,
+            97,
+            167,
+            156
+          ]
+        },
+        "pb-headline": {
+          "ink_iou": 0.9858,
+          "mean_abs_channel_difference_255": 1.9884,
+          "crop": [
+            143,
+            324,
+            698,
+            103
+          ]
+        },
+        "pb-subhead": {
+          "ink_iou": 0.9129,
+          "mean_abs_channel_difference_255": 5.167,
+          "crop": [
+            133,
+            473,
+            721,
+            67
+          ]
+        },
+        "pb-opening": {
+          "ink_iou": 0.8093,
+          "mean_abs_channel_difference_255": 7.2675,
+          "crop": [
+            137,
+            599,
+            719,
+            152
+          ]
+        },
+        "pb-timber": {
+          "ink_iou": 0.8432,
+          "mean_abs_channel_difference_255": 5.4485,
+          "crop": [
+            138,
+            796,
+            723,
+            229
+          ]
+        },
+        "pb-action": {
+          "ink_iou": 0.9475,
+          "mean_abs_channel_difference_255": 5.9334,
+          "crop": [
+            172,
+            1052,
+            650,
+            68
+          ]
+        },
+        "pb-precautions": {
+          "ink_iou": 0.8651,
+          "mean_abs_channel_difference_255": 4.4223,
+          "crop": [
+            141,
+            1156,
+            719,
+            188
+          ]
+        },
+        "pb-issuer": {
+          "ink_iou": 0.9394,
+          "mean_abs_channel_difference_255": 3.0963,
+          "crop": [
+            99,
+            1482,
+            797,
+            159
+          ]
+        },
+        "pb-address": {
+          "ink_iou": 0.8638,
+          "mean_abs_channel_difference_255": 6.8381,
+          "crop": [
+            164,
+            1678,
+            658,
+            36
+          ]
+        }
+      }
+    },
+    "hold-that-match": {
+      "selected_parts": [
+        "headline",
+        "warning",
+        "timber",
+        "rangers",
+        "action",
+        "issuer",
+        "address",
+        "crest",
+        "frame"
+      ],
+      "checks": {
+        "direct_link": true,
+        "source_metadata": true,
+        "original_reference": "src/posters/forest-service/hold-that-match.reference.webp",
+        "overlay_slider": true,
+        "public_notice_filter_card": true,
+        "gallery_card_opens_notice": true,
+        "desktop_dark": true,
+        "mobile_part_link_no_horizontal_overflow": true,
+        "tablet_part_link_no_horizontal_overflow": true
+      },
+      "download": {
+        "filename": "hold-that-match.svg",
+        "bytes": 412815,
+        "images": 0,
+        "text_elements": 0,
+        "sha256": "be22f03808e5e05c52766ca234eeb84eb29b8b59a53ff00ad09fd6b365c0eed3",
+        "path_elements": 590
+      },
+      "svg_artifacts": {
+        "outlined": {
+          "viewBox": "0 0 1000 1830",
+          "fonts": [],
+          "used_fonts": [],
+          "text_elements": 0,
+          "image_elements": 0,
+          "text_style": null,
+          "path": "src/posters/forest-service/hold-that-match.svg",
+          "sha256": "d5c83f61af43a2e2eb3dfc7ba7445a6f58b86cff0d018b4cc104122e7d51b4d5",
+          "bytes": 413463,
+          "path_elements": 590
+        },
+        "editable": {
+          "viewBox": "0 0 1000 1830",
+          "fonts": [
+            {
+              "family": "PofBC Forest Newspaper Text",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            },
+            {
+              "family": "C059",
+              "status": "loaded",
+              "weight": "700",
+              "style": "normal"
+            },
+            {
+              "family": "Nimbus Roman",
+              "status": "loaded",
+              "weight": "700",
+              "style": "italic"
+            },
+            {
+              "family": "PofBC Forest Display Serif",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            },
+            {
+              "family": "PofBC Forest Newspaper Caption",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            },
+            {
+              "family": "PofBC Forest Newspaper Display",
+              "status": "loaded",
+              "weight": "400",
+              "style": "normal"
+            }
+          ],
+          "used_fonts": [
+            {
+              "family": "\"PofBC Forest Newspaper Caption\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Display\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Newspaper Text\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "\"Nimbus Roman\"",
+              "weight": "700",
+              "style": "italic",
+              "available": true
+            },
+            {
+              "family": "C059",
+              "weight": "700",
+              "style": "normal",
+              "available": true
+            },
+            {
+              "family": "\"PofBC Forest Display Serif\"",
+              "weight": "400",
+              "style": "normal",
+              "available": true
+            }
+          ],
+          "text_elements": 215,
+          "image_elements": 0,
+          "text_style": {
+            "fontFamily": "\"PofBC Forest Newspaper Caption\"",
+            "fontKerning": "none",
+            "fontVariantLigatures": "none",
+            "fontFeatureSettings": "\"clig\" 0, \"kern\" 0, \"liga\" 0"
+          },
+          "path": "artwork/posters/forest-service-newspaper-notices/hold-that-match-editable.svg",
+          "sha256": "2f3806bdf95377422c8c6d95f1e071a671c1eae0e6b4c4eb94551f40444d089a",
+          "bytes": 617265,
+          "path_elements": 375
+        }
+      },
+      "font_coverage": {
+        "PofBC Forest Newspaper Caption": {
+          "used_characters": 19,
+          "missing_characters": [],
+          "embedded_codepoints": 345
+        },
+        "PofBC Forest Newspaper Display": {
+          "used_characters": 11,
+          "missing_characters": [],
+          "embedded_codepoints": 19
+        },
+        "PofBC Forest Newspaper Text": {
+          "used_characters": 47,
+          "missing_characters": [],
+          "embedded_codepoints": 342
+        },
+        "Nimbus Roman": {
+          "used_characters": 10,
+          "missing_characters": [],
+          "embedded_codepoints": 854
+        },
+        "C059": {
+          "used_characters": 15,
+          "missing_characters": [],
+          "embedded_codepoints": 854
+        },
+        "PofBC Forest Display Serif": {
+          "used_characters": 14,
+          "missing_characters": [],
+          "embedded_codepoints": 31
+        }
+      },
+      "used_fonts_loaded_and_all_characters_covered": true,
+      "outlined_editable_render_difference": {
+        "hm-crest": {
+          "ink_iou": 0.9475,
+          "mean_abs_channel_difference_255": 2.2773,
+          "crop": [
+            413,
+            119,
+            169,
+            155
+          ]
+        },
+        "hm-headline": {
+          "ink_iou": 0.9905,
+          "mean_abs_channel_difference_255": 2.0465,
+          "crop": [
+            113,
+            369,
+            782,
+            102
+          ]
+        },
+        "hm-opening": {
+          "ink_iou": 0.8756,
+          "mean_abs_channel_difference_255": 4.1171,
+          "crop": [
+            177,
+            591,
+            660,
+            144
+          ]
+        },
+        "hm-timber": {
+          "ink_iou": 0.8634,
+          "mean_abs_channel_difference_255": 3.8413,
+          "crop": [
+            177,
+            788,
+            661,
+            219
+          ]
+        },
+        "hm-action": {
+          "ink_iou": 0.8701,
+          "mean_abs_channel_difference_255": 3.7699,
+          "crop": [
+            259,
+            1312,
+            487,
+            30
+          ]
+        },
+        "hm-rangers": {
+          "ink_iou": 0.871,
+          "mean_abs_channel_difference_255": 3.8213,
+          "crop": [
+            174,
+            1062,
+            660,
+            180
+          ]
+        },
+        "hm-issuer": {
+          "ink_iou": 0.9232,
+          "mean_abs_channel_difference_255": 3.9018,
+          "crop": [
+            95,
+            1488,
+            799,
+            158
+          ]
+        },
+        "hm-address": {
+          "ink_iou": 0.8935,
+          "mean_abs_channel_difference_255": 6.6586,
+          "crop": [
+            167,
+            1684,
+            672,
+            33
+          ]
+        }
+      }
+    }
+  },
+  "browser": "158.0.8127.0",
+  "filtered_public_notices": 5,
+  "result": "passed",
+  "catalogue_tests": {
+    "command": "node --test src/posters/catalogue.test.js",
+    "tests": 36,
+    "passed": 36,
+    "failed": 0
+  },
+  "visual_review": {
+    "performed": true,
+    "reviewed": [
+      "both whole notices on desktop",
+      "Public notice filter cards in light and dark themes",
+      "both original and overlay comparisons",
+      "both selected timber paragraphs at 390 x 844",
+      "both selected headlines at 820 x 1180",
+      "both outlined and editable SVGs at native 1000-pixel working width"
+    ],
+    "result": "Both notices and their panels fit the tested viewports. Full visible type, border, crest, issuer and address were inspected. Outlined and editable layouts align, with small rendering differences between text and paths.",
+    "render_difference_method": "Grayscale screenshots at one device pixel per SVG unit; threshold <128 for ink intersection-over-union and mean absolute channel difference on a 0-255 scale. Crops include each measured layer plus a two-pixel margin. This compares two reconstructed files, not their historical accuracy."
+  },
+  "limits": [
+    "The harness renders the actual poster catalogue, viewer and export components with site CSS. It is not a build or review of the complete site.",
+    "The editable SVG font check covers Chromium 158.0.8127.0. Other SVG editors may require installing the included fonts.",
+    "No original typeface identity, exact original engraving, first publication or design adoption date is inferred from this browser verification."
+  ]
+}

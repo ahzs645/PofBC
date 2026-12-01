@@ -1,0 +1,103 @@
+{
+  "archive_source_size": [
+    2262,
+    4096
+  ],
+  "supplied_source_size": [
+    673,
+    1150
+  ],
+  "working_size": [
+    1000,
+    1830
+  ],
+  "archive_border_corners": [
+    [
+      18,
+      12
+    ],
+    [
+      2207,
+      28
+    ],
+    [
+      2252,
+      4080
+    ],
+    [
+      60,
+      4068
+    ]
+  ],
+  "working_border_corners": [
+    [
+      15,
+      15
+    ],
+    [
+      985,
+      15
+    ],
+    [
+      985,
+      1815
+    ],
+    [
+      15,
+      1815
+    ]
+  ],
+  "archive_to_working_homography": [
+    [
+      0.44271079455955525,
+      -0.004579139552979532,
+      7.086095113450183
+    ],
+    [
+      -0.0032553290978160052,
+      0.444441311002726,
+      9.725239932614398
+    ],
+    [
+      -4.5493683112900266e-07,
+      3.4763239349037373e-07,
+      1.0
+    ]
+  ],
+  "supplied_to_archive_transform": [
+    [
+      3.588216144367406,
+      0.0,
+      -28.742605172914278
+    ],
+    [
+      0.0,
+      3.595208766716177,
+      -86.70910290535659
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "supplied_to_working_homography": [
+    [
+      1.5885420203243181,
+      -0.016462962664888812,
+      -5.24151337764499
+    ],
+    [
+      -0.011680824424012373,
+      1.5978592976078314,
+      -28.718300799546135
+    ],
+    [
+      -1.6324116821244355e-06,
+      1.2498110286711193e-06,
+      0.9999829331767354
+    ]
+  ],
+  "screenshot_registration_mse": 9.205524143313732e-05,
+  "method": "Four visually selected border centreline corners from the composed PDF crop; projective rectification. Screenshot scale and translation fitted to the same scanned content. No source enhancement or automatic contour tracing used for artwork."
+}

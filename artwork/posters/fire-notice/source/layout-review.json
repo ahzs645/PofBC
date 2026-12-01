@@ -1,0 +1,36 @@
+{
+  "method": "Luminance < 95 on rectified 1000x1400 reference and same-size vector. Tolerant F1 uses 4 pixels (about one original-photo pixel). Comparison is diagnostic, not historical authenticity or font identification.",
+  "regions": {
+    "headline": {
+      "strict_iou": 0.8982365819039142,
+      "tolerant_precision": 0.999753173025709,
+      "tolerant_recall": 0.9971916715121674,
+      "tolerant_f1": 0.9984707794368834
+    },
+    "duty": {
+      "strict_iou": 0.27829015959579756,
+      "tolerant_precision": 0.8326185516480823,
+      "tolerant_recall": 0.9751864232450501,
+      "tolerant_f1": 0.8982808639047649
+    },
+    "authority": {
+      "strict_iou": 0.3929465944897794,
+      "tolerant_precision": 0.9546379044684129,
+      "tolerant_recall": 0.9682843996494304,
+      "tolerant_f1": 0.9614127291896444
+    },
+    "rates": {
+      "strict_iou": 0.5152210818736014,
+      "tolerant_precision": 0.9774676916221033,
+      "tolerant_recall": 0.9621942353244682,
+      "tolerant_f1": 0.9697708296777942
+    },
+    "board": {
+      "strict_iou": 0.31811510235612206,
+      "tolerant_precision": 0.9296142052995287,
+      "tolerant_recall": 0.8949814494514055,
+      "tolerant_f1": 0.9119691442027015
+    }
+  },
+  "limits": "Paper warp, glare, ink blur, substitute body face and straightened baselines prevent pixel equivalence. Crest, unreadable captions and imprint are excluded."
+}

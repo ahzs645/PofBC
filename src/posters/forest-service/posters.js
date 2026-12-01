@@ -18,6 +18,8 @@
 // plainly what it is.
 
 import { ASHTRAY_PANEL } from './ashtray.js'
+import { FIRE_NOTICE_PANEL } from './fire-notice.js'
+import { PAUL_BUNYAN_PANEL, HOLD_THAT_MATCH_PANEL } from './newspaper-notices.js'
 import { POSTERS } from '../catalogue.js'
 import { withStories } from '../stories.js'
 
@@ -1412,5 +1414,5 @@ export const FIRE_KILLS = {
 }
 
 // Each with its story (../stories.js) attached to its parts.
-export const FOREST_SERVICE_POSTERS = Object.fromEntries([DONT_DROP_IT, DONT_GAMBLE, REWARD, ENJOY_PROTECT, BE_CAREFUL, COONS_AGE, PREVENT_FOREST_FIRES, MATCHES_NOT_FOR_CHILDREN, FIRE_KILLS, ASHTRAY_PANEL]
+export const FOREST_SERVICE_POSTERS = Object.fromEntries([DONT_DROP_IT, DONT_GAMBLE, REWARD, ENJOY_PROTECT, BE_CAREFUL, COONS_AGE, PREVENT_FOREST_FIRES, MATCHES_NOT_FOR_CHILDREN, FIRE_KILLS, ASHTRAY_PANEL, FIRE_NOTICE_PANEL, PAUL_BUNYAN_PANEL, HOLD_THAT_MATCH_PANEL]
   .map((poster) => [poster.id, { ...poster, parts: withStories(poster.id, poster.parts) }]))
