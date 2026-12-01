@@ -1,5 +1,7 @@
 # Independent native-source lettering review
 
+**Historical first-pass study.** The current body and drop-cap choices are documented in [`font-refinement.md`](font-refinement.md). That follow-up tests natural word metrics at locally measured cap heights, selects Nimbus Roman Bold for paragraphs and C059 Bold for the initials, and retains Old Standard for the address. The measurements below describe the earlier word-box-normalized comparison; they are not the current recommendation.
+
 ## Recommended reconstruction settings
 
 | Role | Recommendation | Size in the supplied screenshot's pixels |

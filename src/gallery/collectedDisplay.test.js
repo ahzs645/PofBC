@@ -91,12 +91,12 @@ test('a matching transparent reconstruction can supply gallery previews without 
   assert.ok(tileArt(centennial, 'dark').includes(centennial.asset.file))
 })
 
-test('ETSI-BC leads with its full-name logo and has vectors for its stacked and anniversary designs', () => {
+test('ETSI-BC leads with its full-name logo and has vectors for its stacked, anniversary and earlier SIDIT designs', () => {
   const collection = collectionById('collected-etsi-bc')
   const entries = entriesOf(collection)
   assert.equal(collection.cover, 'source-expanded-etsi-bc-bylaws-2026-full-name-colour')
-  assert.deepEqual(entries.map((entry) => entry.label), ['Full-name horizontal logo', 'Stacked logo', '20th anniversary logo'])
-  const stacked = entries[1]
+  assert.deepEqual(entries.map((entry) => entry.label), ['Full-name horizontal logo', 'Southern Interior Development Initiative Trust wordmark', 'Stacked logo', '20th anniversary logo'])
+  const stacked = entries.find((entry) => entry.label === 'Stacked logo')
   assert.equal(stacked.asset.variantOf, stacked.id)
   assert.equal(stacked.versions.find((asset) => asset.id === stacked.id).format, 'png')
   for (const { asset } of entries) {

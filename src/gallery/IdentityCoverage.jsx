@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
+import { withOrganizationLinks } from '../government/organizationLinks.js'
 import {
   COVERAGE_FAMILIES, COVERAGE_STATES, IDENTITY_COVERAGE, INVERSE_RELATION_LABELS, coverageSummary, familyById,
   filterIdentityCoverage, identitySubjectById, regionOf, relationsOf, subjectsForCollection
@@ -437,6 +439,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
       .map((relation) => identitySubjectById(relation.subject)).filter((target) => target?.hasArtwork)
     : []
   const { municipal } = subject
+  const links = withOrganizationLinks({ id: subject.id })
   const kind = IDENTITY_KIND_LABELS[subject.kind] ?? subject.kind.replace(/-/g, ' ')
   const SHOWN = 16
   const story = useUnbcOriginsRequested()
@@ -459,6 +462,12 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
           </p>
         )}
         <p className="identity-hero__note">{subject.note}</p>
+        <OrganizationLinks
+          body={links}
+          className="identity-hero__note"
+          showCurrent={subject.current !== false && !subject.graphYear}
+          showReference
+        />
         <div className="identity-actions">
           <Status subject={subject} />
           {initiativesForBody(subject.id).map((entry) => <SiteLink key={entry.id} className="identity-action" to={{ view: 'initiatives', initiative: entry.id }}>{entry.title} initiative</SiteLink>)}
@@ -468,7 +477,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
           {subject.graphNode && onOpenGovernment && <button type="button" className="identity-action" onClick={() => onOpenGovernment(subject.graphNode, subject.graphYear)}>Organization and salaries <span aria-hidden="true">→</span></button>}
           {municipal?.councilMunicipality && <SiteLink className="identity-action" to={{ view: 'salaries', browse: 'council', 'council-municipality': municipal.councilMunicipality }}>Council pay <span aria-hidden="true">→</span></SiteLink>}
           {municipal && subject.salaryEmployers.map((slug) => <SiteLink key={slug} className="identity-action" to={{ view: 'salaries', employer: slug }}>Staff salaries <span aria-hidden="true">→</span></SiteLink>)}
-          {municipal?.website && <External className="identity-action" href={municipal.website}>{municipal.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</External>}
+          {municipal?.website && !links.officialUrl && <External className="identity-action" href={municipal.website}>{municipal.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</External>}
         </div>
       </header>
 

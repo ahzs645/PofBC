@@ -13,6 +13,7 @@ import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
 import { ForestLogo, standaloneSvg } from './ForestArtwork.jsx'
 import { FORESTS_PLACE, forestPlace, forestVersions, forestStoryPlace } from './internalPlaces.js'
 import ForestStory, { ForestStoryModes } from './ForestStory.jsx'
+import { ForestArchiveSources } from './ForestArchiveSources.jsx'
 import { DEPARTMENTAL_ROOT } from '../gallery/movedGalleryPlaces.js'
 import { PreviewBackground } from '../gallery/PreviewBackground.jsx'
 import { HydroDownload, saveText } from '../hydro/HydroDownload.jsx'
@@ -62,6 +63,7 @@ const ForestsPage = ({ headingRef }) => (
         </SiteLink>
       ))}
     </div>
+    <ForestArchiveSources />
     <section className="panel gallery__about" aria-labelledby="forests-about-title">
       <h2 id="forests-about-title">About these marks</h2>
       <dl className="gallery__facts">
@@ -248,6 +250,7 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
       )}
       <p className="gallery__intro"><SiteLink to={forestStoryPlace()}>Follow the Forest Service identity story <span aria-hidden="true">→</span></SiteLink></p>
       <AboutForestMark logo={logo} />
+      <ForestArchiveSources logoId={logo.id} />
     </section>
   )
 }

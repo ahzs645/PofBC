@@ -3482,6 +3482,42 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bc-vqa-dna-campaign-2016": {
+  "light": {
+   "file": "identity-display/bc-vqa-dna-campaign-2016.light.svg",
+   "aspect": 2.508,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bc-vqa-dna-campaign-2016.dark.svg",
+   "aspect": 2.508,
+   "recoloured": false
+  }
+ },
+ "bc-vqa-30th-colour": {
+  "light": {
+   "file": "identity-display/bc-vqa-30th-colour.light.svg",
+   "aspect": 2.1855,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-vqa-30th-colour.dark.svg",
+   "aspect": 2.1855,
+   "recoloured": true
+  }
+ },
+ "bc-vqa-30th-white": {
+  "light": {
+   "file": "identity-display/bc-vqa-30th-white.light.svg",
+   "aspect": 2.2705,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bc-vqa-30th-white.dark.svg",
+   "aspect": 2.2705,
+   "recoloured": false
+  }
+ },
  "vcm-stacked-colour-vector": {
   "light": {
    "file": "identity-display/vcm-stacked-colour-vector.light.svg",
@@ -3601,6 +3637,90 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/gold-rush-trail-bc-2018.light.svg",
    "aspect": 1.1421,
    "recoloured": false
+  }
+ },
+ "vancouver-island-north-primary-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-primary-2023.light.svg",
+   "aspect": 2.8167,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-primary-2023.dark.svg",
+   "aspect": 2.8167,
+   "recoloured": true
+  }
+ },
+ "vancouver-island-north-reverse-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-reverse-2023.light.svg",
+   "aspect": 2.8226,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-reverse-2023.dark.svg",
+   "aspect": 2.8226,
+   "recoloured": false
+  }
+ },
+ "vancouver-island-north-tourism-lockup-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-tourism-lockup-2023.light.svg",
+   "aspect": 2.8597,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-tourism-lockup-2023.dark.svg",
+   "aspect": 2.8597,
+   "recoloured": true
+  }
+ },
+ "vancouver-island-north-icon-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-icon-2023.light.svg",
+   "aspect": 0.964,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-icon-2023.dark.svg",
+   "aspect": 0.964,
+   "recoloured": true
+  }
+ },
+ "parksville-qualicum-beach-tourism-current": {
+  "light": {
+   "file": "identity-display/parksville-qualicum-beach-tourism-current.light.svg",
+   "aspect": 5.2855,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/parksville-qualicum-beach-tourism-current.dark.svg",
+   "aspect": 5.2855,
+   "recoloured": true
+  }
+ },
+ "oceanside-tourism-2012": {
+  "light": {
+   "file": "identity-display/oceanside-tourism-2012.light.svg",
+   "aspect": 5.2856,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/oceanside-tourism-2012.dark.svg",
+   "aspect": 5.2856,
+   "recoloured": true
+  }
+ },
+ "tourism-penticton-2012": {
+  "light": {
+   "file": "identity-display/tourism-penticton-2012.light.svg",
+   "aspect": 3.2604,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/tourism-penticton-2012.dark.svg",
+   "aspect": 3.2604,
+   "recoloured": true
   }
  },
  "nbcta-horizontal": {
@@ -4121,6 +4241,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "wines-of-british-columbia-savour-2016": {
+  "light": {
+   "file": "identity-display/wines-of-british-columbia-savour-2016.light.svg",
+   "aspect": 2.2173,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/wines-of-british-columbia-savour-2016.dark.svg",
+   "aspect": 2.2173,
+   "recoloured": false
+  }
+ },
  "tourism-richmond-pacific-authentic": {
   "light": {
    "file": "identity-display/tourism-richmond-pacific-authentic.light.svg",
@@ -4155,6 +4287,67 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/destination-castlegar-heart-kootenays-2026-vector.dark.svg",
    "aspect": 2.8721,
    "recoloured": true
+  }
+ },
+ "bc-wine-route-blue-i174-2000": {
+  "light": {
+   "file": "identity-display/bc-wine-route-blue-i174-2000.light.svg",
+   "aspect": 0.7458,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-wine-route-blue-i174-2000.light.svg",
+   "aspect": 0.7458,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "bc-wine-route-burgundy-winery-2016": {
+  "light": {
+   "file": "identity-display/bc-wine-route-burgundy-winery-2016.light.svg",
+   "aspect": 0.8017,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-wine-route-burgundy-winery-2016.light.svg",
+   "aspect": 0.8017,
+   "recoloured": false
+  }
+ },
+ "drivebc-web-colour": {
+  "light": {
+   "file": "identity-display/drivebc-web-colour.light.svg",
+   "aspect": 3.2306,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/drivebc-web-colour.dark.svg",
+   "aspect": 3.2306,
+   "recoloured": true
+  }
+ },
+ "drivebc-web-white": {
+  "light": {
+   "file": "identity-display/drivebc-web-white.light.svg",
+   "aspect": 3.2272,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/drivebc-web-white.dark.svg",
+   "aspect": 3.2272,
+   "recoloured": false
+  }
+ },
+ "snbc-wineries-guide-masthead-2007": {
+  "light": {
+   "file": "identity-display/snbc-wineries-guide-masthead-2007.light.svg",
+   "aspect": 10.5098,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/snbc-wineries-guide-masthead-2007.light.svg",
+   "aspect": 10.5098,
+   "recoloured": false
   }
  },
  "snbc-canada-no-oval-2012": {
@@ -4216,6 +4409,18 @@ export const COLLECTED_DISPLAY = {
    "aspect": 0.9059,
    "recoloured": true,
    "palette": true
+  }
+ },
+ "visitor-centre-vertical-2016": {
+  "light": {
+   "file": "identity-display/visitor-centre-vertical-2016.light.svg",
+   "aspect": 0.7278,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/visitor-centre-vertical-2016.light.svg",
+   "aspect": 0.7278,
+   "recoloured": false
   }
  },
  "visitor-centre-colour-panel-pdf": {
@@ -6988,6 +7193,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "sidit-stacked-wordmark-2012": {
+  "light": {
+   "file": "identity-display/sidit-stacked-wordmark-2012.light.svg",
+   "aspect": 4.7334,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sidit-stacked-wordmark-2012.dark.svg",
+   "aspect": 4.7334,
+   "recoloured": true
+  }
+ },
  "nechako-kitamaat-website-rebuilt": {
   "light": {
    "file": "identity-display/nechako-kitamaat-website-rebuilt.light.svg",
@@ -9678,6 +9895,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/source-recovered-municipal-port-hardy-website-monochrome-logo.dark.svg",
    "aspect": 1.4293,
+   "recoloured": true
+  }
+ },
+ "municipal-port-hardy-script-tourism-2026": {
+  "light": {
+   "file": "identity-display/municipal-port-hardy-script-tourism-2026.light.svg",
+   "aspect": 2.2845,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/municipal-port-hardy-script-tourism-2026.dark.svg",
+   "aspect": 2.2845,
    "recoloured": true
   }
  },

@@ -1,58 +1,266 @@
-[
-  {
-    "path": "fonts/C059-Bold.otf",
-    "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26",
-    "mapped_characters": 854,
-    "family": "C059",
-    "style": "Bold"
+{
+  "result": "passed",
+  "method": "Independent actual SVG/CSS, embedded font bytes and OpenType name/cmap tables; fixed reviewed identity manifest",
+  "packaged_fonts": [
+    {
+      "role": "body",
+      "file": "NimbusRoman-Bold.otf",
+      "family": "Nimbus Roman",
+      "weight": "700",
+      "style": "normal",
+      "full_name": "Nimbus Roman Bold",
+      "postscript_name": "NimbusRoman-Bold",
+      "sha256": "e0ad81923bc6d85d5426f796217c87963ca1ae3c65e22c87a25b6c6353de299e",
+      "cmap_codepoints": 854
+    },
+    {
+      "role": "service",
+      "file": "C059-Bold.otf",
+      "family": "C059",
+      "weight": "700",
+      "style": "normal",
+      "full_name": "C059 Bold",
+      "postscript_name": "C059-Bold",
+      "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26",
+      "cmap_codepoints": 854
+    },
+    {
+      "role": "italic",
+      "file": "NimbusRoman-BoldItalic.otf",
+      "family": "Nimbus Roman",
+      "weight": "700",
+      "style": "italic",
+      "full_name": "Nimbus Roman Bold Italic",
+      "postscript_name": "NimbusRoman-BoldItalic",
+      "sha256": "c84bcb17ab4ee54f16dadad6a3b0b2df37a24f9fc812897c4a59eeca785a5dec",
+      "cmap_codepoints": 854
+    },
+    {
+      "role": "display-serif",
+      "file": "PofBC-Forest-Display-Serif-Black.ttf",
+      "family": "PofBC Forest Display Serif",
+      "weight": "400",
+      "style": "normal",
+      "full_name": "PofBC Forest Display Serif Black",
+      "postscript_name": "PofBCForestDisplaySerif-Black",
+      "sha256": "c0f25477d639698bb7f69ce1ecc865c1cac76630c94bdea3c78c1c06c9c10e52",
+      "cmap_codepoints": 31
+    },
+    {
+      "role": "caption",
+      "file": "PofBC-Forest-Newspaper-Caption.ttf",
+      "family": "PofBC Forest Newspaper Caption",
+      "weight": "400",
+      "style": "normal",
+      "full_name": "PofBC Forest Newspaper Caption",
+      "postscript_name": "PofBCForestNewspaperCaption",
+      "sha256": "55b6017ed0088c2e86dcd5b4aef10114da05008d1ae1b264688be69fd51328f7",
+      "cmap_codepoints": 345
+    },
+    {
+      "role": "address",
+      "file": "PofBC-Forest-Newspaper-Text.ttf",
+      "family": "PofBC Forest Newspaper Text",
+      "weight": "400",
+      "style": "normal",
+      "full_name": "PofBC Forest Newspaper Text",
+      "postscript_name": "PofBCForestNewspaperText",
+      "sha256": "6977124d5163a01250821bc5bf47fe3ef649600271a2053dd35f0f8857ef1533",
+      "cmap_codepoints": 342
+    },
+    {
+      "role": "headline",
+      "file": "PofBC-Forest-Newspaper-Display.ttf",
+      "family": "PofBC Forest Newspaper Display",
+      "weight": "400",
+      "style": "normal",
+      "full_name": "PofBC Forest Newspaper Display",
+      "postscript_name": "PofBCForestNewspaperDisplay-Regular",
+      "sha256": "b75c0a7a2c6be9858f8013be69e6029be3a60143dd65f48e6ac5665b44070f74",
+      "cmap_codepoints": 19
+    }
+  ],
+  "notices": {
+    "paul-bunyan": {
+      "outlined": {
+        "sha256": "ea1e2e3b9e619ba39b2c869cb4f0da3a3bc454b59220dc37b03fba943b9ddbc4",
+        "bytes": 454760,
+        "text_elements": 0,
+        "image_elements": 0,
+        "path_elements": 616,
+        "ids_unique": true,
+        "id_count": 937
+      },
+      "editable": {
+        "sha256": "64ea9673938a698012194bed2bb8b2d229e08a02cbf3af4b0f7016b9aadf2103",
+        "bytes": 831327,
+        "text_elements": 241,
+        "image_elements": 0,
+        "path_elements": 375,
+        "ids_unique": true,
+        "id_count": 937
+      },
+      "embedded_faces": 7,
+      "used_faces": [
+        {
+          "family": "C059",
+          "weight": "700",
+          "style": "normal",
+          "runs": 29,
+          "used_characters": 19,
+          "missing_characters": [],
+          "full_name": "C059 Bold",
+          "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26"
+        },
+        {
+          "family": "Nimbus Roman",
+          "weight": "700",
+          "style": "normal",
+          "runs": 102,
+          "used_characters": 35,
+          "missing_characters": [],
+          "full_name": "Nimbus Roman Bold",
+          "sha256": "e0ad81923bc6d85d5426f796217c87963ca1ae3c65e22c87a25b6c6353de299e"
+        },
+        {
+          "family": "PofBC Forest Display Serif",
+          "weight": "400",
+          "style": "normal",
+          "runs": 66,
+          "used_characters": 30,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Display Serif Black",
+          "sha256": "c0f25477d639698bb7f69ce1ecc865c1cac76630c94bdea3c78c1c06c9c10e52"
+        },
+        {
+          "family": "PofBC Forest Newspaper Caption",
+          "weight": "400",
+          "style": "normal",
+          "runs": 2,
+          "used_characters": 19,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Newspaper Caption",
+          "sha256": "55b6017ed0088c2e86dcd5b4aef10114da05008d1ae1b264688be69fd51328f7"
+        },
+        {
+          "family": "PofBC Forest Newspaper Display",
+          "weight": "400",
+          "style": "normal",
+          "runs": 10,
+          "used_characters": 7,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Newspaper Display",
+          "sha256": "b75c0a7a2c6be9858f8013be69e6029be3a60143dd65f48e6ac5665b44070f74"
+        },
+        {
+          "family": "PofBC Forest Newspaper Text",
+          "weight": "400",
+          "style": "normal",
+          "runs": 32,
+          "used_characters": 19,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Newspaper Text",
+          "sha256": "6977124d5163a01250821bc5bf47fe3ef649600271a2053dd35f0f8857ef1533"
+        }
+      ],
+      "all_used_characters_covered": true,
+      "embedded_bytes_match_reviewed_font_files": true
+    },
+    "hold-that-match": {
+      "outlined": {
+        "sha256": "7b339b55e451e0e4d75e1df779c8160b34948597fbfd638a588f1b8134716cd8",
+        "bytes": 346970,
+        "text_elements": 0,
+        "image_elements": 0,
+        "path_elements": 590,
+        "ids_unique": true,
+        "id_count": 110
+      },
+      "editable": {
+        "sha256": "ce3e41cbcf6471de7515c0d0f0b4a5155729dea99e8be6002b791602ea781282",
+        "bytes": 750942,
+        "text_elements": 215,
+        "image_elements": 0,
+        "path_elements": 375,
+        "ids_unique": true,
+        "id_count": 110
+      },
+      "embedded_faces": 7,
+      "used_faces": [
+        {
+          "family": "C059",
+          "weight": "700",
+          "style": "normal",
+          "runs": 29,
+          "used_characters": 16,
+          "missing_characters": [],
+          "full_name": "C059 Bold",
+          "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26"
+        },
+        {
+          "family": "Nimbus Roman",
+          "weight": "700",
+          "style": "italic",
+          "runs": 18,
+          "used_characters": 10,
+          "missing_characters": [],
+          "full_name": "Nimbus Roman Bold Italic",
+          "sha256": "c84bcb17ab4ee54f16dadad6a3b0b2df37a24f9fc812897c4a59eeca785a5dec"
+        },
+        {
+          "family": "Nimbus Roman",
+          "weight": "700",
+          "style": "normal",
+          "runs": 93,
+          "used_characters": 39,
+          "missing_characters": [],
+          "full_name": "Nimbus Roman Bold",
+          "sha256": "e0ad81923bc6d85d5426f796217c87963ca1ae3c65e22c87a25b6c6353de299e"
+        },
+        {
+          "family": "PofBC Forest Display Serif",
+          "weight": "400",
+          "style": "normal",
+          "runs": 27,
+          "used_characters": 14,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Display Serif Black",
+          "sha256": "c0f25477d639698bb7f69ce1ecc865c1cac76630c94bdea3c78c1c06c9c10e52"
+        },
+        {
+          "family": "PofBC Forest Newspaper Caption",
+          "weight": "400",
+          "style": "normal",
+          "runs": 2,
+          "used_characters": 19,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Newspaper Caption",
+          "sha256": "55b6017ed0088c2e86dcd5b4aef10114da05008d1ae1b264688be69fd51328f7"
+        },
+        {
+          "family": "PofBC Forest Newspaper Display",
+          "weight": "400",
+          "style": "normal",
+          "runs": 14,
+          "used_characters": 11,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Newspaper Display",
+          "sha256": "b75c0a7a2c6be9858f8013be69e6029be3a60143dd65f48e6ac5665b44070f74"
+        },
+        {
+          "family": "PofBC Forest Newspaper Text",
+          "weight": "400",
+          "style": "normal",
+          "runs": 32,
+          "used_characters": 19,
+          "missing_characters": [],
+          "full_name": "PofBC Forest Newspaper Text",
+          "sha256": "6977124d5163a01250821bc5bf47fe3ef649600271a2053dd35f0f8857ef1533"
+        }
+      ],
+      "all_used_characters_covered": true,
+      "embedded_bytes_match_reviewed_font_files": true
+    }
   },
-  {
-    "path": "fonts/NimbusRoman-BoldItalic.otf",
-    "sha256": "c84bcb17ab4ee54f16dadad6a3b0b2df37a24f9fc812897c4a59eeca785a5dec",
-    "mapped_characters": 854,
-    "family": "Nimbus Roman",
-    "style": "Bold Italic"
-  },
-  {
-    "path": "fonts/PofBC-Forest-Display-Serif-Black.ttf",
-    "sha256": "c0f25477d639698bb7f69ce1ecc865c1cac76630c94bdea3c78c1c06c9c10e52",
-    "mapped_characters": 31,
-    "family": "PofBC Forest Display Serif",
-    "style": "Black"
-  },
-  {
-    "path": "fonts/PofBC-Forest-Display-Serif-Black.woff",
-    "sha256": "9df16a8c037daa3b1d6f6aa78d51e4d82d2dc61c8990845f4dddb108a19e985b",
-    "mapped_characters": 31,
-    "family": "PofBC Forest Display Serif",
-    "style": "Black"
-  },
-  {
-    "path": "fonts/PofBC-Forest-Newspaper-Caption.ttf",
-    "sha256": "55b6017ed0088c2e86dcd5b4aef10114da05008d1ae1b264688be69fd51328f7",
-    "mapped_characters": 345,
-    "family": "PofBC Forest Newspaper Caption",
-    "style": "Regular"
-  },
-  {
-    "path": "fonts/PofBC-Forest-Newspaper-Display.ttf",
-    "sha256": "b75c0a7a2c6be9858f8013be69e6029be3a60143dd65f48e6ac5665b44070f74",
-    "mapped_characters": 19,
-    "family": "PofBC Forest Newspaper Display",
-    "style": "Regular"
-  },
-  {
-    "path": "fonts/PofBC-Forest-Newspaper-Display.woff",
-    "sha256": "be99ce1d0bb800d042f14d35b7f0a5df1a6f92f5601baa68b847afed58e3c409",
-    "mapped_characters": 19,
-    "family": "PofBC Forest Newspaper Display",
-    "style": "Regular"
-  },
-  {
-    "path": "fonts/PofBC-Forest-Newspaper-Text.ttf",
-    "sha256": "6977124d5163a01250821bc5bf47fe3ef649600271a2053dd35f0f8857ef1533",
-    "mapped_characters": 342,
-    "family": "PofBC Forest Newspaper Text",
-    "style": "Regular"
-  }
-]
+  "limits": "Font integrity and coverage do not establish historical typeface identity. Actual browser loading and visual layout are verified separately."
+}

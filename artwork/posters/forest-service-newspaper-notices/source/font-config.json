@@ -1,10 +1,11 @@
 {
   "body": {
-    "source": "artwork/notices/rule-of-road/fonts/OldStandard-Bold.ttf",
-    "weight": null,
-    "family": "PofBC Forest Newspaper Text",
-    "file": "PofBC-Forest-Newspaper-Text.ttf",
-    "description": "Old Standard TT Bold, fitted modern serif substitute selected by native-scale scan comparison; original 1946 foundry face unidentified."
+    "source": "artwork/posters/forest-service-newspaper-notices/fonts/NimbusRoman-Bold.otf",
+    "ready": true,
+    "family": "Nimbus Roman",
+    "file": "NimbusRoman-Bold.otf",
+    "css_weight": 700,
+    "description": "Nimbus Roman Bold, selected by native-scale controlled overlap with natural word metrics and calibrated to local paragraph size. A fitted modern substitute, not an identified 1946 foundry face."
   },
   "service": {
     "source": "artwork/posters/forest-service-newspaper-notices/fonts/C059-Bold.otf",
@@ -12,7 +13,7 @@
     "family": "C059",
     "file": "C059-Bold.otf",
     "css_weight": 700,
-    "description": "C059 Bold, the URW Century Schoolbook-style face, fitted to measured word positions and letter spacing; a modern substitute, not an authenticated 1946 typeface."
+    "description": "C059 Bold, the URW Century Schoolbook-style face, fitted to measured service identification and drop-cap footprints. A modern substitute, not an authenticated 1946 typeface."
   },
   "italic": {
     "source": "artwork/posters/forest-service-newspaper-notices/fonts/NimbusRoman-BoldItalic.otf",
@@ -37,5 +38,12 @@
     "family": "PofBC Forest Newspaper Caption",
     "file": "PofBC-Forest-Newspaper-Caption.ttf",
     "description": "Libre Franklin Bold, a modern substitute for the tiny government caption."
+  },
+  "address": {
+    "source": "artwork/notices/rule-of-road/fonts/OldStandard-Bold.ttf",
+    "weight": null,
+    "family": "PofBC Forest Newspaper Text",
+    "file": "PofBC-Forest-Newspaper-Text.ttf",
+    "description": "Old Standard TT Bold Latin subset, retained for the fitted address lines; original 1946 foundry face unidentified."
   }
 }

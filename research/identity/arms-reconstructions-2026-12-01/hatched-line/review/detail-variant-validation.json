@@ -1,0 +1,38 @@
+{
+  "variant": "Historical right ribbon with continuous vertical engraving and original lion eyes",
+  "validation_basis": "Finishing pass compared against the archived delivered historical variant. Original baseline checks are preserved in previous-version/before-ribbon-hatch-refinement/validation.json.",
+  "only_changed_geometry_this_pass": "right-ribbon-tail-hatching",
+  "all_other_geometry_identical_to_previous_delivery": true,
+  "retained_groups_identical": {
+    "right-ribbon-tail": true,
+    "right-ribbon-fold": true,
+    "ram-supporter": true,
+    "lion-crest": true,
+    "shield": true,
+    "principal-crown": true,
+    "front-scroll": true,
+    "elk-supporter": true
+  },
+  "finishing_pass_report": "review/ribbon-hatch-validation.json",
+  "pdf": {
+    "pages": 1,
+    "raster_image_objects": 0
+  },
+  "pdf_visual_review": "Passed: refreshed full-page render shows the continuous ribbon engraving, original lion eyes and retained corrected leg.",
+  "failures": [],
+  "coat-of-arms-recreated.svg": {
+    "path_count": 429,
+    "duplicate_ids": [],
+    "embedded_images": 0,
+    "text_objects": 0,
+    "external_hrefs": []
+  },
+  "coat-of-arms-outlined.svg": {
+    "path_count": 573,
+    "duplicate_ids": [],
+    "embedded_images": 0,
+    "text_objects": 0,
+    "external_hrefs": []
+  },
+  "outlined_mean_channel_error_0_255": 0.1751604227906686
+}

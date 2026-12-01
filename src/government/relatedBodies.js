@@ -9,6 +9,7 @@ import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { REGIONAL_DISTRICT_RELATED_BODIES } from '../gallery/regionalDistricts.js'
 import { PUBLIC_ACCOUNTS_RELATED_BODIES } from './publicAccountsBodies.js'
 import { POST_SECONDARY_RELATED_BODIES } from './postSecondaryBodies.js'
+import { withOrganizationLinks } from './organizationLinks.js'
 
 export const RELATED_BODIES_AS_OF = '2026-11-15'
 
@@ -62,7 +63,8 @@ export const RELATED_BODY_KINDS = {
   'statutory-foundation': 'Statutory foundation',
   'project-authority': 'Project authority',
   'exhibition-corporation': 'Exhibition corporation',
-  'provincial-society': 'Provincially funded society'
+  'provincial-society': 'Provincially funded society',
+  'service-brand': 'Public service brand'
 }
 
 /**
@@ -73,7 +75,7 @@ export const RELATED_BODY_KINDS = {
 export const RELATED_BODY_GROUPS = [
   { id: 'school-districts', label: 'School districts', kinds: ['school-district', 'francophone-school-district'] },
   { id: 'transit', label: 'Transit in Metro Vancouver', kinds: ['regional-transportation-authority', 'transit-company', 'transit-police'] },
-  { id: 'services', label: 'Regional and public services', kinds: ['regional-federation', 'ferry-authority', 'emergency-communications', 'statutory-authority', 'independent-regulator', 'corporate-subsidiary', 'gaming-centre', 'statutory-foundation', 'project-authority', 'exhibition-corporation', 'provincial-society'] },
+  { id: 'services', label: 'Regional and public services', kinds: ['regional-federation', 'ferry-authority', 'emergency-communications', 'statutory-authority', 'independent-regulator', 'corporate-subsidiary', 'gaming-centre', 'statutory-foundation', 'project-authority', 'exhibition-corporation', 'provincial-society', 'service-brand'] },
   { id: 'health-societies', label: 'Hospitals and health sector societies', kinds: ['affiliated-health-society', 'health-sector-society', 'national-nonprofit'] },
   { id: 'tourism', label: 'Tourism and destination management', kinds: ['tourism-association', 'tourism-region', 'tourism-collaboration', 'tourism-enterprise', 'tourism-initiative'] },
   { id: 'development', label: 'Economic development', kinds: ['development-trust', 'development-society'] },
@@ -232,7 +234,7 @@ export const RELATED_BODIES = [
     description: 'BCIT is a public post-secondary institute in British Columbia. Its institutional identity and disclosed employer records are connected here.',
     sources: [POSTSECONDARY], salaryEmployers: [employer('bcit', 'BCIT')], relationships: []
   }
-].map((body) => ({ ...body, relationships: [...(body.relationships ?? []), ...ruralConnectionsOf(body.id)], checked: body.checked ?? RELATED_BODIES_AS_OF, chronology: 'current-catalogue' }))
+].map((body) => ({ ...(body.historical ? body : withOrganizationLinks(body)), relationships: [...(body.relationships ?? []), ...ruralConnectionsOf(body.id)], checked: body.checked ?? RELATED_BODIES_AS_OF, chronology: 'current-catalogue' }))
 
 const BY_ID = new Map(RELATED_BODIES.map((body) => [body.id, body]))
 export const relatedBodyById = (id) => BY_ID.get(id) ?? null

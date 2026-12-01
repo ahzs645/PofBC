@@ -1,0 +1,37 @@
+{
+  "source": "hold-that-match",
+  "native_rectified_box": [
+    411,
+    1342,
+    513,
+    1449
+  ],
+  "working_box": {
+    "x": 182.66666666666666,
+    "y": 596.4444444444445,
+    "width": 45.333333333333336,
+    "height": 47.55555555555556
+  },
+  "supplied_corners": {
+    "top_left": [
+      122.38622698,
+      392.24691184
+    ],
+    "top_right": [
+      150.92705754,
+      392.43825189
+    ],
+    "bottom_left": [
+      122.69915148,
+      422.03417651
+    ],
+    "bottom_right": [
+      151.24101515,
+      422.22414324
+    ]
+  },
+  "supplied_mean_ink_width": 28.541347115270582,
+  "supplied_mean_cap_height": 29.786578007898328,
+  "method": "Threshold128 component ink box on 2.25x rectified archive source. Inverted held supplied_to_working_homography. Source upper-left D serif is visibly worn; box includes the main surviving footprint.",
+  "estimated_native_edge_uncertainty_pixels": 1
+}

@@ -1,0 +1,161 @@
+{
+  "source": "Native-scale rectification of the held source crop at 2.25 analysis pixels per working unit",
+  "native_scale": 2.25,
+  "method": "Observed ink-word x starts, projected through inverse screenshot registration. Individual word ink extents do not define a baseline or natural font advance. Typical edge uncertainty 1 native pixel.",
+  "words": [
+    {
+      "word": "AD",
+      "native_ink_box": [
+        425,
+        1358,
+        509,
+        1403
+      ],
+      "working_ink_left": 188.889,
+      "supplied_ink_left_at_box_mid_y": 133.279,
+      "supplied_box_topleft": [
+        133.092,
+        353.779
+      ],
+      "supplied_box_bottomright": [
+        155.521,
+        365.477
+      ]
+    },
+    {
+      "word": "Paul",
+      "native_ink_box": [
+        540,
+        1356,
+        671,
+        1402
+      ],
+      "working_ink_left": 240.0,
+      "supplied_ink_left_at_box_mid_y": 163.462,
+      "supplied_box_topleft": [
+        163.272,
+        353.179
+      ],
+      "supplied_box_bottomright": [
+        198.048,
+        365.105
+      ]
+    },
+    {
+      "word": "Bunyan,",
+      "native_ink_box": [
+        714,
+        1354,
+        953,
+        1410
+      ],
+      "working_ink_left": 317.333,
+      "supplied_ink_left_at_box_mid_y": 209.172,
+      "supplied_box_topleft": [
+        208.941,
+        352.538
+      ],
+      "supplied_box_bottomright": [
+        272.149,
+        367.002
+      ]
+    },
+    {
+      "word": "the",
+      "native_ink_box": [
+        989,
+        1352,
+        1073,
+        1397
+      ],
+      "working_ink_left": 439.556,
+      "supplied_ink_left_at_box_mid_y": 281.306,
+      "supplied_box_topleft": [
+        281.121,
+        351.829
+      ],
+      "supplied_box_bottomright": [
+        303.543,
+        363.525
+      ]
+    },
+    {
+      "word": "legendary",
+      "native_ink_box": [
+        1116,
+        1349,
+        1400,
+        1408
+      ],
+      "working_ink_left": 496.0,
+      "supplied_ink_left_at_box_mid_y": 314.678,
+      "supplied_box_topleft": [
+        314.434,
+        350.96
+      ],
+      "supplied_box_bottomright": [
+        389.465,
+        366.175
+      ]
+    },
+    {
+      "word": "figure",
+      "native_ink_box": [
+        1437,
+        1346,
+        1612,
+        1401
+      ],
+      "working_ink_left": 638.667,
+      "supplied_ink_left_at_box_mid_y": 398.893,
+      "supplied_box_topleft": [
+        398.666,
+        349.958
+      ],
+      "supplied_box_bottomright": [
+        445.047,
+        364.203
+      ]
+    },
+    {
+      "word": "of",
+      "native_ink_box": [
+        1646,
+        1340,
+        1707,
+        1387
+      ],
+      "working_ink_left": 731.556,
+      "supplied_ink_left_at_box_mid_y": 453.662,
+      "supplied_box_topleft": [
+        453.469,
+        348.25
+      ],
+      "supplied_box_bottomright": [
+        469.863,
+        360.482
+      ]
+    },
+    {
+      "word": "wood-",
+      "native_ink_box": [
+        1738,
+        1337,
+        1907,
+        1385
+      ],
+      "working_ink_left": 772.444,
+      "supplied_ink_left_at_box_mid_y": 477.785,
+      "supplied_box_topleft": [
+        477.588,
+        347.404
+      ],
+      "supplied_box_bottomright": [
+        522.33,
+        359.824
+      ]
+    }
+  ],
+  "source_crop": "references/paul-bunyan-summerland-1946-source.png",
+  "registration": "source/paul-bunyan-registration.json"
+}

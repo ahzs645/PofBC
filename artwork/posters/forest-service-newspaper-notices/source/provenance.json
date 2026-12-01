@@ -37,7 +37,7 @@
   ],
   "date_basis": "Visually verified page headers and exact advertising/adjacent-content match. Publication sightings; no adoption, creation or first-release date asserted.",
   "source_processing": "Composed segmented bitonal PDF pages at native 300 dpi, cropped without retouching; retained originals and separate projectively rectified comparison copies.",
-  "geometry": "Manually constructed headline glyphs; font outlines and source-measured words/letters; regularized frames and ornaments; related held arms. No automated contour tracing or embedded raster in either vector variant.",
+  "geometry": "Manually constructed headline glyphs; font outlines with measured words/letters; geometrically mitred hatch frame and ornaments; related held arms. No automated contour tracing or embedded raster in either vector variant.",
   "crest": {
     "source": "components/related-historical-arms.svg",
     "upstream_repository": "https://github.com/ahzs645/PofBC",
@@ -95,6 +95,11 @@
       "sha256": "6ce8d3cd033309b79eaf9b1acf54f1b9e16cf1f8bd285ffaf811fcdf40623070"
     },
     {
+      "path": "references/paul-bunyan-opening-native-source.png",
+      "bytes": 48867,
+      "sha256": "08b0ee5664cc4ed59b64381763c8dc64254a816c2a6b74e57eeb11a568e77154"
+    },
+    {
       "path": "references/paul-bunyan-summerland-1946-page-header.png",
       "bytes": 32235,
       "sha256": "7a2bf91adf5190e0efb6ac80f14804c3e9ba4186590acbb92b21c7ca0a322773"
@@ -110,6 +115,16 @@
       "sha256": "76e50ae09a40cb3a81f0f3ba45860ed0e2c18bc3907b4f73427722c4b1d60a72"
     },
     {
+      "path": "references/user-border-corner-detail.webp",
+      "bytes": 928,
+      "sha256": "d5c3a55369b9d0eb54da9baa01e889257662ced8adf12f15bb085acb5c65610a"
+    },
+    {
+      "path": "references/user-opening-detail.webp",
+      "bytes": 7692,
+      "sha256": "36745672fb8fcc6eb530db23f3a36b11245a2c06b687578530faa739a20402ee"
+    },
+    {
       "path": "fonts/C059-Bold.otf",
       "bytes": 100692,
       "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26"
@@ -118,6 +133,11 @@
       "path": "fonts/NOTICE-display.txt",
       "bytes": 602,
       "sha256": "2a7392ee943b236480edeb3dc0374a1f26434e911cbdd29985768cfe7424568e"
+    },
+    {
+      "path": "fonts/NimbusRoman-Bold.otf",
+      "bytes": 100984,
+      "sha256": "e0ad81923bc6d85d5426f796217c87963ca1ae3c65e22c87a25b6c6353de299e"
     },
     {
       "path": "fonts/NimbusRoman-BoldItalic.otf",
@@ -171,8 +191,8 @@
     },
     {
       "path": "fonts/README.md",
-      "bytes": 2777,
-      "sha256": "301de3eb16b02138aaf9d268b7cdc5ca7a8dcb4a424e066f59c02b03b02390e3"
+      "bytes": 3430,
+      "sha256": "de18984cb1d5fe94b9c8fada27f21db10f2366a9510b5767859aa2999144920b"
     },
     {
       "path": "fonts/URW-base35-copyright.txt",
@@ -193,6 +213,34 @@
       "path": "components/related-historical-arms.svg",
       "bytes": 67963,
       "sha256": "f2fd605dd82c5e8c6968fb6110cd80c34fa642eb3e921860e1a69d90dab7cf41"
+    }
+  ],
+  "typography_refinement": {
+    "date": "2026-12-01",
+    "comparison": "24 font instances from 12 families; natural-metric Paul study and independent balanced Hold validation",
+    "body": "Unmodified Nimbus Roman Bold; measured local paragraph cap heights and documented Hold width calibration",
+    "drop_capitals": "Unmodified C059 Bold; H position retained, D corrected to measured ink footprint",
+    "paul_opening": "Observed first-line word starts; AD separately fitted to observed width at ordinary cap height",
+    "addresses": "Prior Old Standard Bold subset retained",
+    "font_upstream": "https://github.com/ArtifexSoftware/urw-base35-fonts",
+    "evidence": [
+      "source/font-refinement.md",
+      "source/font-refinement-summary.json",
+      "source/font-candidate-sources.json",
+      "source/paragraph-cap-heights.json",
+      "source/paul-opening-word-anchors.json",
+      "source/hold-dropcap-geometry.json"
+    ],
+    "limitations": "Similarity scores diagnose sampled shapes and fits, not historical identity or whole-page accuracy."
+  },
+  "user_detail_references": [
+    {
+      "path": "references/user-opening-detail.webp",
+      "role": "User supplied enlarged reconstruction detail prompting font and drop-cap audit"
+    },
+    {
+      "path": "references/user-border-corner-detail.webp",
+      "role": "User supplied corner detail showing the diagonal separation; antialiased scale unknown"
     }
   ]
 }

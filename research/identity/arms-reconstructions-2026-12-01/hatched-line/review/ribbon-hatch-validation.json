@@ -1,0 +1,36 @@
+{
+  "scope": "finishing-pass validation: continuous right-ribbon hatching",
+  "baseline": "previous-version/before-ribbon-hatch-refinement/coat-of-arms-recreated.svg",
+  "only_changed_geometry_group": "right-ribbon-tail-hatching",
+  "all_geometry_identical_outside_hatching": true,
+  "hatching_changed": true,
+  "retained_groups_identical": {
+    "right-ribbon-tail": true,
+    "right-ribbon-fold": true,
+    "ram-supporter": true,
+    "lion-crest": true,
+    "shield": true,
+    "principal-crown": true,
+    "front-scroll": true,
+    "elk-supporter": true
+  },
+  "visual_review": {
+    "image": "review/ribbon-leg-detail.png",
+    "passed": true,
+    "notes": "Continuous vertical strokes replace the former horizontal break and stray fragments. Shorter strokes on the two prongs follow the fork geometry. No stray strokes appear in the open V or outside the ribbon silhouette."
+  },
+  "svg": {
+    "coat-of-arms-recreated.svg": {
+      "duplicate_ids": [],
+      "raster_image_elements": 0
+    },
+    "coat-of-arms-outlined.svg": {
+      "duplicate_ids": [],
+      "raster_image_elements": 0
+    }
+  },
+  "pdf": {
+    "pages": 1,
+    "raster_image_objects": 0
+  }
+}

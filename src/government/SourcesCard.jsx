@@ -11,6 +11,8 @@ import { EVENT_SOURCES } from './events.js'
 import { HISTORY_SOURCES } from './historyData.js'
 import { HISTORICAL_CENSUSES } from './researchData.js'
 import { TIMELINE_SOURCES } from './timelineData.js'
+import { ORGANIZATION_LINKS_CHECKED } from './organizationLinks.js'
+import organizationLinksUrl from './organizationLinks.json?url'
 
 const MAIN_SOURCES = [...TIMELINE_SOURCES, ...CURRENT_SOURCES]
 const ROSTERS = HISTORICAL_CENSUSES.reduce((sum, census) => sum + census.rosters.length, 0)
@@ -24,6 +26,9 @@ export const SourcesCard = () => (
       <li><strong>Ministries and their lineage:</strong> the BC Archives’ ministry history diagram (to December 2024), corrected where it leaves ends open and extended since.</li>
       <li><strong>Ministers:</strong> the Legislative Library’s Executive Council Appointments 1871–1986 and its cabinet lists since. Cabinet appointments and portfolio transfers checked on {CURRENT_AS_OF}.</li>
       <li><strong>Other bodies and office-holders:</strong> former Crown corporations and agencies, and past Speakers, officers and chief justices, from BC Archives, the Library, Orders in Council and Wikipedia. Other agency leadership checked on {BODY_CHECKED}.</li>
+      <li><strong>Official websites and careers:</strong> organization links reviewed on {ORGANIZATION_LINKS_CHECKED}.{' '}
+        <a href={organizationLinksUrl} download="organization-links.json">Download the link directory (JSON)</a>.
+      </li>
       <li><strong>Staff:</strong> 2025/26 full-time equivalents from the Public Accounts.</li>
       <li><strong>Events</strong> (origins, name and logo changes, appointments, the 2026 election’s schedule): the BC government atlas research package of 25 September 2026 and the research that followed it ({EVENT_SOURCES.length.toLocaleString('en-CA')} sources).</li>
     </ul>
