@@ -173,15 +173,18 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
   if (existsSync(identityFile)) for (const row of csv(identityFile)) identityDecisions.set(row.payee_key, [...(identityDecisions.get(row.payee_key) ?? []), row])
   const firstDay = (day) => (day.length === 4 ? `${day}-01-01` : day.length === 7 ? `${day}-01` : day)
   const lastDay = (day) => (day.length === 4 ? `${day}-12-31` : day.length === 7 ? new Date(Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)), 0)).toISOString().slice(0, 10) : day)
-  const decisionFor = (importer, printed, { payer = null, first, last, body, at }) => {
+  const decisionFor = (importer, printed, { payer = null, period = null, first, last, body, at }) => {
     const key = payeeKey(printed)
     const own = ownDecisions[importer].get(key) ?? []
-    const mine = importer === 'suppliers' ? own.find((row) => row.payer_id === payer) ?? own.find((row) => !row.payer_id) : own[0]
+    // A body's decisions: for this schedule (payer and period), else for this payer, else for every payer.
+    const mine = importer === 'suppliers'
+      ? own.find((row) => row.payer_id === payer && row.period_label === period) ?? own.find((row) => row.payer_id === payer && !row.period_label) ?? own.find((row) => !row.payer_id)
+      : own[0]
     let ref
     let record
     if (mine) {
-      ref = `${decisionFiles[importer].file}#${key}${mine.payer_id ? `@${mine.payer_id}` : ''}`
-      record = { file: decisionFiles[importer].file, key, body: mine.body_id || null, note: mine.note, ...(mine.payer_id ? { payer: mine.payer_id } : {}) }
+      ref = `${decisionFiles[importer].file}#${key}${mine.payer_id ? `@${mine.payer_id}` : ''}${mine.period_label ? `/${mine.period_label}` : ''}`
+      record = { file: decisionFiles[importer].file, key, body: mine.body_id || null, note: mine.note, ...(mine.payer_id ? { payer: mine.payer_id } : {}), ...(mine.period_label ? { period: mine.period_label } : {}) }
     } else {
       const rows = identityDecisions.get(key) ?? []
       const holds = (row, day) => (!row.from || firstDay(row.from) <= day) && (!row.to || lastDay(row.to) >= day)
@@ -438,7 +441,7 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
         nodeOf(row.body_id)
         const typed = relationships.get(`${payer}|${entry.kind}|${entry.period_label}|${row.supplier_as_printed}`)
         if (typed) typed.used = true
-        const toWhy = row.match_rule === 'decision' ? decisionFor('suppliers', row.supplier_as_printed, { payer, first: entry.period_start, last: entry.period_end, body: row.body_id, at }) : null
+        const toWhy = row.match_rule === 'decision' ? decisionFor('suppliers', row.supplier_as_printed, { payer, period: entry.period_label, first: entry.period_start, last: entry.period_end, body: row.body_id, at }) : null
         return {
           schedule: id, from: payer, fromName: entry.payer_as_printed, fromJoin: 'schedule',
           to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, ...(toWhy ? { toWhy } : {}), amount: Number(row.amount),

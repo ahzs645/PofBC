@@ -231,44 +231,60 @@ the threshold in the period, with the amount, and the printed totals. These are 
 organization-to-organization payments collected downstream of the ministries, for the Money flows
 view (section E). Northern Health 2024-25 was the first schedule; the second collection added
 Northern Health's other years, Interior Health, BC Hydro, ICBC, the University of Northern British
-Columbia and the City of Prince George. Every figure is cash paid in the period, as printed.
+Columbia and the City of Prince George. Each schedule's figures are what it lists for its period, as
+printed: cash paid for most, and for each what the document says or what it is read from ("Basis",
+below).
 
 ### Collected schedules
 
-Twenty-one schedules: fourteen fetched 29 November 2026 and seven on 30 November (School District
-No. 57's two years, the Regional District of Fraser-Fort George's two, the College of New Caledonia,
-BC Housing and PHSA); eighteen of payments to suppliers (`kind` `supplier-payment`) and three of grants
-and contributions (`kind` `grant`, below). "Printed totals" are
+Fourteen schedules fetched 29 November 2026, seven on 30 November (School District No. 57's two
+years, the Regional District of Fraser-Fort George's 2024 two, the College of New Caledonia, BC
+Housing and PHSA) and seven on 1 December, each the next period of a payer already collected ("Adjacent
+years", below). "Printed totals" are
 the listed suppliers / the suppliers at or under the threshold / all suppliers, as the document prints
 them ("–" where it prints none). "Parsed" is the sum of every listed row read; "matched" are the rows
 whose supplier is a site body (or a ministry episode or registered entity), which are the only rows
 committed.
 
-| Payer (`payer_id`) | Period | Document | PDF pages | Rows | Printed totals | Parsed | Reconciled | Matched |
-|---|---|---|---|---:|---|---:|---|---|
-| Northern Health (`northern-health`) | 2019-20 (2019-04-01 to 2020-03-31) | [vendor payments 2019-20](https://web.archive.org/web/20250823131027/https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2019-20.pdf) (Internet Archive) | 1–28 | 1,163 | 488,447,273 / 14,052,319 / 502,499,592 | 488,447,272 | no: $1 under | 24 rows, $60,538,142, 23 bodies |
-| Northern Health | 2020-21 | [vendor payments 2020-21](https://web.archive.org/web/20260905165512/https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2020-21.pdf) (Internet Archive) | 1–30 | 1,239 | 538,023,404 / 13,205,667 / 551,229,071 | 538,023,411 | no: $7 over | 20 rows, $57,091,243, 20 bodies |
-| Northern Health | 2021-22 | [vendor payments 2021-22](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2021-22.pdf) | 1–34 | 1,380 | 731,173,749 / 14,981,825 / 746,155,574 | 731,173,754 | no: $5 over | 24 rows, $68,796,855, 23 bodies |
-| Northern Health | 2022-23 | [vendor payments 2022-23](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2022-23.pdf) | 1–35 | 1,429 | 894,670,143 / 15,779,199 / 910,449,341 | 894,670,152 | no: $9 over | 25 rows, $74,072,056, 22 bodies |
-| Northern Health | 2023-24 | [vendor payments 2023-24](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2023-24.pdf) | 1–40 | 1,665 | 1,065,256,977 / 15,547,347 / 1,080,804,324 | 1,065,257,007 | no: $30 over | 26 rows, $73,301,113, 25 bodies |
-| Northern Health | 2024-25 | [vendor payments 2024-25](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2024-25.pdf) | 1–45 | 1,805 | 1,216,581,498 / 16,531,650 / 1,233,113,148 | 1,216,581,497 | no: $1 under | 29 rows, $86,386,076, 28 bodies |
-| Northern Health | 2025-26 | [vendor payments 2025-26](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2025-26.pdf) | 1–45 | 1,811 | 1,195,532,351 / 15,354,856 / 1,210,887,207 | 1,195,532,344 | no: $7 under | 28 rows, $76,298,842, 26 bodies |
-| Interior Health (`interior-health`) | 2024-25 | [Schedule of Suppliers of Goods or Services 2025](https://www.interiorhealth.ca/sites/default/files/PDFS/schedule-of-suppliers-of-goods-or-services-2025.pdf) | 1–44 | 2,849 | 2,590,574,389 / 27,159,263 / 2,617,733,652 | 2,590,574,396 | no: $7 over | 32 rows, $137,472,511, 32 bodies |
-| BC Hydro (`bc-hydro`) | 2024-25 | [Financial Information Act Return F2025](https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/accountability-reports/financial-reports/annual-reports/f2025-financial-information-act-return.pdf) | 151–188 of 209 | 2,614 | – / 70,428,589 / 6,765,175,728 | 6,694,747,176 | no: no listed total printed; parsed + printed under-threshold is $37 over the printed total | 55 rows, $167,101,189, 55 bodies |
-| ICBC (`icbc`) | 2024-25 | [Statements and Schedules of Financial Information 2024/25](https://www.icbc.com/assets/en/10CXGK0oeSAq5ybfK0NgdC/financial-info-2024-2025.pdf.pdf) | 110–151 of 153 | 4,407 | 4,519,190,028 / 59,212,538 / 4,578,402,566 | 4,519,190,028 | **yes** | 17 rows, $57,429,003, 16 bodies |
-| UNBC (`university-of-northern-bc`) | 2024-25 | [Statement of Financial Information 2024/2025](https://www.unbc.ca/sites/default/files/sections/finance/unbc-sofi-2025-final-submission-be-uploaded-website.pdf) | 40–44 of 45 | 261 | 53,698,343.62 / 13,727,886.86 / 67,426,230.48 | 53,698,343.62 | **yes** | 12 rows, $6,143,231.76, 10 bodies |
-| UNBC, grants and contributions (`grant`) | 2024-25 (2024-04-01 to 2025-03-31) | the same SOFI | 45 | 9 | 1,542,488.42 / – / – | 1,542,488.42 | **yes** | 2 rows, $164,552.97, 2 bodies |
-| City of Prince George (`city-of-prince-george`, entity) | `2024` (2024-01-01 to 2024-12-31) | [2024 SOFI (Public Bodies Report)](https://www.princegeorge.ca/sites/default/files/2025-07/2024%20SOFI%20%28FIA%29%20Statement%20of%20Financial%20Information%20-%20Final.pdf) | 25–35 of 39 | 380 | 214,327,827.06 / 6,057,475.03 / 220,385,302.09 | 214,327,827.06 | **yes** (and the printed count, 380) | 16 rows, $51,026,441.89, 16 bodies |
-| City of Prince George, grants (`grant`) | 2024 (2024-01-01 to 2024-12-31) | the same SOFI | 36 | 12 | 5,575,786.98 / 350,783.63 / 5,926,570.61 | 5,575,786.98 | **yes** (count 12) | 3 rows, $687,000.00, 3 bodies |
-| School District No. 57 (`school-district-57`) | 2024-25 (**2024-07-01 to 2025-06-30**, the district's July–June year) | [2024-25 Statement of Financial Information](https://sd57.bc.ca/wp-content/uploads/2026/02/2024-25StatementofFinancialInformation.pdf) | 74–77 of 78 | 145 | 54,123,939.64 / 7,940,600.45 / 62,064,540.09 | 54,123,939.64 | **yes** | 10 rows, $4,562,456.46, 9 bodies |
-| School District No. 57 | 2025-26 (**2025-07-01 to 2026-06-30**; Money year 2026-27) | [2025-26 Statement of Financial Information](https://sd57.bc.ca/wp-content/uploads/2026/11/2025-26-Statement-of-Financial-Information.pdf) | 73–76 of 77 | 168 | 56,638,855.35 / 5,174,885.46 / 61,813,740.81 | 56,638,855.35 | **yes** | 9 rows, $4,911,318.62, 8 bodies |
-| Regional District of Fraser-Fort George (`regional-district-fraser-fort-george`) | `2024` (2024-01-01 to 2024-12-31) | [Statement of Financial Information 2024](https://www.rdffg.ca/media/file/statement-financial-information-2024pdf) | 69–71 of 74 | 132 | 39,756,097 / 3,438,804 / – | 39,756,098 | no ($1) | 5 rows, $8,806,708, 5 bodies |
-| Regional District of Fraser-Fort George, grants (`grant`) | 2024 | the same SOFI | 72 | 21 | 2,825,695 / – / – | 2,825,696 | no ($1) | none |
-| College of New Caledonia (`college-of-new-caledonia`) | 2024-25 | [SOFI Report 2024-2025](https://cnc.bc.ca/docs/public/governance/budgets---financial-statements/statement-of-financial-information/sofi-report-2024-2025.pdf) (a scan: OCR) | 13–16 of 19 | 190 | 36,813,500 / 8,911,409 / 45,724,909 | 36,813,510 | no ($10) | 10 rows, $2,292,185, 10 bodies |
-| BC Housing (`bc-housing`) | 2024-25 | [Statement of Financial Information 2025](https://www.bchousing.org/sites/default/files/media/documents/BC-Housing-Management-Commission-Statement-of-Financial-Information-2025.pdf) (page images: OCR) | 29–41 of 42 | 604 | 450,792,266 / 6,921,814 / 457,714,080 (**capital-inclusive**) | 450,792,287 | no ($21) | 3 rows, $4,679,920, 3 bodies |
-| PHSA (`provincial-health-services-authority`) | 2024-25 | [Supplier payments greater than $25,000, FY2025](https://www.phsa.ca/about-site/Documents/FY2025-Supplier-Payments-Exceeding-25000.pdf) (page images: OCR) | 1–74 of 74 | 3,167 | 5,687,113,211 / – / – | 5,687,113,211 | **yes** | 30 rows, $1,332,223,931, 30 bodies |
+<!-- collected-schedules:start -->
 
-Every "no" is a difference of $1 to $37 on schedules printed in whole dollars, and in each a second,
+28 schedules from 23 documents: 23 of payments to suppliers (`kind` `supplier-payment`) and 5 of grants and contributions (`kind` `grant`). Generated from `suppliers/index.csv` by `scripts/readme_schedules.py`.
+
+| Payer (`payer_id`) | Kind | Period | Document | PDF pages | Rows | Printed totals (listed / at or under / all) | Parsed | Reconciled | Matched | Measure |
+|---|---|---|---|---|---:|---|---:|---|---|---|
+| NORTHERN HEALTH AUTHORITY (`northern-health`) | supplier-payment | 2019-20 (2019-04-01 to 2020-03-31) | [Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2020: Schedule of Payments to Suppliers of Goods and Services](https://web.archive.org/web/20250823131027/https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2019-20.pdf) | 1–28 | 1,163 | 488,447,273 / 14,052,319 / 502,499,592 | 488,447,272 | no | 24 rows, $60,538,142 | cash (stated) |
+| NORTHERN HEALTH AUTHORITY (`northern-health`) | supplier-payment | 2020-21 (2020-04-01 to 2021-03-31) | [Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2021: Schedule of Payments to Suppliers of Goods and Services](https://web.archive.org/web/20260905165512/https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2020-21.pdf) | 1–30 | 1,239 | 538,023,404 / 13,205,667 / 551,229,071 | 538,023,411 | no | 20 rows, $57,091,243 | cash (stated) |
+| NORTHERN HEALTH AUTHORITY (`northern-health`) | supplier-payment | 2021-22 (2021-04-01 to 2022-03-31) | [Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2022: Schedule of Payments to Suppliers of Goods and Services](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2021-22.pdf) | 1–34 | 1,380 | 731,173,749 / 14,981,825 / 746,155,574 | 731,173,754 | no | 24 rows, $68,796,855 | cash (stated) |
+| NORTHERN HEALTH AUTHORITY (`northern-health`) | supplier-payment | 2022-23 (2022-04-01 to 2023-03-31) | [Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2023: Schedule of Payments to Suppliers of Goods and Services](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2022-23.pdf) | 1–35 | 1,429 | 894,670,143 / 15,779,199 / 910,449,341 | 894,670,152 | no | 26 rows, $74,104,042 | cash (stated) |
+| NORTHERN HEALTH AUTHORITY (`northern-health`) | supplier-payment | 2023-24 (2023-04-01 to 2024-03-31) | [Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2024: Schedule of Payments to Suppliers of Goods and Services](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2023-24.pdf) | 1–40 | 1,665 | 1,065,256,977 / 15,547,347 / 1,080,804,324 | 1,065,257,007 | no | 27 rows, $73,407,113 | cash (stated) |
+| NORTHERN HEALTH AUTHORITY (`northern-health`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2025: Schedule of Payments to Suppliers of Goods and Services](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2024-25.pdf) | 1–45 | 1,805 | 1,216,581,498 / 16,531,650 / 1,233,113,148 | 1,216,581,497 | no | 29 rows, $86,386,076 | cash (stated) |
+| NORTHERN HEALTH AUTHORITY (`northern-health`) | supplier-payment | 2025-26 (2025-04-01 to 2026-03-31) | [Northern Health Authority, Statement of Financial Information for the Fiscal Year Ended March 31, 2026: Schedule of Payments to Suppliers of Goods and Services](https://www.northernhealth.ca/sites/northern_health/files/about-us/reports/financial-accountability/documents/vendor-payments-2025-26.pdf) | 1–45 | 1,811 | 1,195,532,351 / 15,354,856 / 1,210,887,207 | 1,195,532,344 | no | 30 rows, $76,369,268 | cash (stated) |
+| Interior Health Authority (`interior-health`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [Interior Health Authority, Statement of Financial Information: Schedule of Suppliers of Goods or Services, For the Year Ending March 31, 2025](https://www.interiorhealth.ca/sites/default/files/PDFS/schedule-of-suppliers-of-goods-or-services-2025.pdf) | 1–44 | 2,849 | 2,590,574,389 / 27,159,263 / 2,617,733,652 | 2,590,574,396 | no | 32 rows, $137,472,511 | cash (stated) |
+| BRITISH COLUMBIA HYDRO AND POWER AUTHORITY (`bc-hydro`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [British Columbia Hydro and Power Authority, Financial Information Act Return for the Year Ended March 31, 2025](https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/accountability-reports/financial-reports/annual-reports/f2025-financial-information-act-return.pdf) | 151–188 | 2,614 | – / 70,428,589 / 6,765,175,728 | 6,694,747,176 | no | 57 rows, $167,795,197 | cash (stated) |
+| BRITISH COLUMBIA HYDRO AND POWER AUTHORITY (`bc-hydro`) | supplier-payment | 2025-26 (2025-04-01 to 2026-03-31) | [British Columbia Hydro and Power Authority, Financial Information Act Return for the Year Ended March 31, 2026](https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/accountability-reports/financial-reports/annual-reports/f2026-financial-information-act-return.pdf) | 156–211 | 2,446 | – / 57,400,973 / 7,047,381,339 | 6,989,980,392 | no | 65 rows, $211,816,865 | cash (read from its words) |
+| Insurance Corporation of British Columbia (`icbc`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [Insurance Corporation of British Columbia, Statements and Schedules of Financial Information, Year Ended March 31, 2025](https://www.icbc.com/assets/en/10CXGK0oeSAq5ybfK0NgdC/financial-info-2024-2025.pdf.pdf) | 110–151 | 4,407 | 4,519,190,028 / 59,212,538 / 4,578,402,566 | 4,519,190,028 | yes | 22 rows, $1,350,268,455 | cash (stated) |
+| UNIVERSITY OF NORTHERN BRITISH COLUMBIA (`university-of-northern-bc`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [University of Northern British Columbia, Statement of Financial Information, Year Ended March 31, 2025 (Published in Accordance with the Financial Information Act)](https://www.unbc.ca/sites/default/files/sections/finance/unbc-sofi-2025-final-submission-be-uploaded-website.pdf) | 40–44 | 261 | 53,698,343.62 / 13,727,886.86 / 67,426,230.48 | 53,698,343.62 | yes | 12 rows, $6,143,231.76 | cash (read from its words) |
+| UNIVERSITY OF NORTHERN BRITISH COLUMBIA (`university-of-northern-bc`) | grant | 2024-25 (2024-04-01 to 2025-03-31) | the same document | 45 | 9 | 1,542,488.42 / – / – | 1,542,488.42 | yes | 2 rows, $164,552.97 | not stated (read from its words) |
+| City of Prince George (`city-of-prince-george`) | supplier-payment | 2024 (2024-01-01 to 2024-12-31) | [City of Prince George, Public Bodies Report for the Year Ended December 31, 2024 (Statements of Financial Information: Financial Information Act)](https://www.princegeorge.ca/sites/default/files/2025-07/2024%20SOFI%20%28FIA%29%20Statement%20of%20Financial%20Information%20-%20Final.pdf) | 25–35 | 380 | 214,327,827.06 / 6,057,475.03 / 220,385,302.09 | 214,327,827.06 | yes | 17 rows, $53,789,268.58 | cash (read from its words) |
+| City of Prince George (`city-of-prince-george`) | grant | 2024 (2024-01-01 to 2024-12-31) | the same document | 36 | 12 | 5,575,786.98 / 350,783.63 / 5,926,570.61 | 5,575,786.98 | yes | 4 rows, $5,037,082.98 | cash (read from its words) |
+| City of Prince George (`city-of-prince-george`) | supplier-payment | 2025 (2025-01-01 to 2025-12-31) | [City of Prince George, Public Bodies Report for the Year Ended December 31, 2025 (Statements of Financial Information: Financial Information Act)](https://www.princegeorge.ca/sites/default/files/2026-06/2025_SOFI_(FIA)_Statement_of_Financial_Information_-Final_Signed.pdf) | 27–36 | 374 | 233,820,916.99 / 5,373,138.55 / 239,194,055.54 | 233,820,916.99 | yes | 16 rows, $57,302,084.69 | cash (read from its words) |
+| City of Prince George (`city-of-prince-george`) | grant | 2025 (2025-01-01 to 2025-12-31) | the same document | 37 | 17 | 6,487,686.95 / 453,972.62 / 6,941,659.57 | 6,487,686.95 | yes | 4 rows, $5,089,329.95 | cash (read from its words) |
+| School District No. 57 (Prince George) (`school-district-57`) | supplier-payment | 2024-25 (2024-07-01 to 2025-06-30) | [School District No. 57 (Prince George), Statement of Financial Information (SOFI), Fiscal Year Ended June 30, 2025](https://sd57.bc.ca/wp-content/uploads/2026/02/2024-25StatementofFinancialInformation.pdf) | 74–77 | 145 | 54,123,939.64 / 7,940,600.45 / 62,064,540.09 | 54,123,939.64 | yes | 12 rows, $4,615,515.73 | cash (stated) |
+| School District No. 57 (Prince George) (`school-district-57`) | supplier-payment | 2025-26 (2025-07-01 to 2026-06-30) | [School District No. 57 (Prince George), Statement of Financial Information (SOFI), Fiscal Year Ended June 30, 2026](https://sd57.bc.ca/wp-content/uploads/2026/11/2025-26-Statement-of-Financial-Information.pdf) | 73–76 | 168 | 56,638,855.35 / 5,174,885.46 / 61,813,740.81 | 56,638,855.35 | yes | 9 rows, $4,911,318.62 | cash (stated) |
+| Regional District of Fraser-Fort George (`regional-district-fraser-fort-george`) | supplier-payment | 2024 (2024-01-01 to 2024-12-31) | [Regional District of Fraser-Fort George, 2024 Statement of Financial Information (for the year ended December 31, 2024)](https://www.rdffg.ca/media/file/statement-financial-information-2024pdf) | 69–71 | 132 | 39,756,097 / 3,438,804 / – | 39,756,098 | no | 8 rows, $18,204,470 | cash (read from its words) |
+| Regional District of Fraser-Fort George (`regional-district-fraser-fort-george`) | grant | 2024 (2024-01-01 to 2024-12-31) | the same document | 72 | 21 | 2,825,695 / – / – | 2,825,696 | no | 3 rows, $390,126 | not stated (read from its words) |
+| Regional District of Fraser-Fort George (`regional-district-fraser-fort-george`) | supplier-payment | 2025 (2025-01-01 to 2025-12-31) | [Regional District of Fraser-Fort George, 2025 Statement of Financial Information (for the year ended December 31, 2025)](https://www.rdffg.ca/media/file/statement-financial-information-2025) | 75–77 | 121 | 38,593,971 / 3,429,908 / – | 38,593,973 | no | 7 rows, $13,668,570 | cash (read from its words) |
+| Regional District of Fraser-Fort George (`regional-district-fraser-fort-george`) | grant | 2025 (2025-01-01 to 2025-12-31) | the same document | 78 | 21 | 3,930,440 / – / – | 3,930,440 | yes | 4 rows, $1,475,621 | not stated (read from its words) |
+| COLLEGE OF NEW CALEDONIA (`college-of-new-caledonia`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [College of New Caledonia, Statement of Financial Information, April 1, 2024 - March 31, 2025](https://cnc.bc.ca/docs/public/governance/budgets---financial-statements/statement-of-financial-information/sofi-report-2024-2025.pdf) | 13–16 | 190 | 36,813,500 / 8,911,409 / 45,724,909 | 36,813,510 | no | 10 rows, $2,292,185 | payments and invoices (stated) |
+| COLLEGE OF NEW CALEDONIA (`college-of-new-caledonia`) | supplier-payment | 2025-26 (2025-04-01 to 2026-03-31) | [College of New Caledonia, Statement of Financial Information, April 1, 2025 - March 31, 2026](https://cnc.bc.ca/docs/public/governance/budgets---financial-statements/statement-of-financial-information/sofi-report-2025-26.pdf) | 13–16 | 153 | 39,180,560 / 6,913,827 / 46,094,387 | 39,180,562 | no | 10 rows, $2,326,630 | payments and invoices (stated) |
+| British Columbia Housing Management Commission (`bc-housing`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [British Columbia Housing Management Commission, Statement of Financial Information, Required under the Financial Information Act, March 31, 2025](https://www.bchousing.org/sites/default/files/media/documents/BC-Housing-Management-Commission-Statement-of-Financial-Information-2025.pdf) | 29–41 | 604 | 450,792,266 / 6,921,814 / 457,714,080 | 450,792,287 | no | 3 rows, $4,679,920 | cash (read from its words) |
+| Provincial Health Services Authority (`provincial-health-services-authority`) | supplier-payment | 2024-25 (2024-04-01 to 2025-03-31) | [Provincial Health Services Authority, 31 March 2025: Supplier payments greater than $25,000 (PHSA)](https://www.phsa.ca/about-site/Documents/FY2025-Supplier-Payments-Exceeding-25000.pdf) | 1–74 | 3,167 | 5,687,113,211 / – / – | 5,687,113,211 | yes | 30 rows, $1,332,223,931 | cash (read from its words) |
+| Provincial Health Services Authority (`provincial-health-services-authority`) | supplier-payment | 2025-26 (2025-04-01 to 2026-03-31) | [Provincial Health Services Authority, 31 March 2026: Supplier payments exceeding $25,000 (PHSA)](https://www.phsa.ca/about-site/Documents/FY2026-Supplier-Payments-Exceeding-25000.pdf) | 1–69 | 2,954 | 5,937,994,315 / – / – | 5,937,994,315 | yes | 29 rows, $1,356,765,948 | cash (read from its words) |
+
+<!-- collected-schedules:end -->
+
+Every "no" is a difference of $1 to $37 on schedules printed in whole dollars (BC Hydro, which prints
+no listed total, is compared through its printed grand total), and in each a second,
 independent reading (of the text layer, or for the scans of every amount by OCR at other settings and
 by eye) gives the same rows and sum. It is read as rounding (the printed
 total taken from unrounded amounts); it cannot be shown from the published figures. UNBC and Prince
@@ -356,9 +372,42 @@ Hydro, both health authorities and the City.
 |---|---|
 | `suppliers/index.csv` | One row per collected schedule: payer, `kind` (`supplier-payment` or `grant`), period label and its dates, document and URL, PDF pages, threshold, basis, unit, the row count and sum of the full parse, the printed totals, whether they reconcile, the matched count and sum, method, date checked, and a note giving where the document was linked, its size, date and sha256, the printed totals with their pages, the reconciliation, and what it says about its basis, quoted with the page. |
 | `suppliers/<payer_id>/<period_label>.csv` | The matched rows only (`<period_label>-grants.csv` for a schedule of kind `grant`), in printed order: supplier as printed, amount, PDF page, the row's ordinal in the schedule (`source_row`, from 1), body and rule. |
-| `suppliers/alias-decisions.csv` | Decisions made by hand: a supplier spelling and the body, ministry episode or entity it is, or a blank body to keep it out; a blank `payer_id` holds for every payer. |
+| `suppliers/alias-decisions.csv` | Decisions made by hand: a supplier spelling and the body, ministry episode or entity it is, or a blank body to keep it out; a blank `payer_id` holds for every payer, and a `period_label` with a `payer_id` for that one schedule. |
 | `suppliers/entities.csv` | Identities the atlas does not hold, for every importer: what each is (`kind`), how it stands to government (`control`), whether the name rule may find it by its name and `aliases` (`match` `name`) or only a hand decision (`match` `decision`), its year end where known, `link` its employer key in the salaries data, and a source for its legal form (`source_title`, `source_url`). The City of Prince George, the Consolidated Revenue Fund, and from 30 November 2026 the Municipal Finance Authority, the Province, three public libraries and two villages ("Financial counterparties outside the atlas", below). |
 | `suppliers/relationships.csv` | Rows of a body's schedule typed by hand as other than a payment for goods or services, each by payer, schedule kind and label and its name exactly as printed: `relationship` `remittance` (taxes, fees or fines paid over to a government), with a note. The build fails if one names no matched row. |
+
+### Adjacent years (1 December 2026)
+
+The next period of five payers, so each has two years to compare (the audit of 30 November 2026,
+batch 4). Every file's SHA-256 is in `source-versions.csv`.
+
+- **City of Prince George, 2025** (suppliers and grants): the 2024 report's layout two pages later;
+  native text, reconciled to the cent (374 rows, $233,820,916.99; 17 grants, $6,487,686.95). The
+  Municipal Finance Authority ($2,949,063.23), the Prince George Public Library's grant
+  ($4,401,235.95), and two ministries by decision: "Ministry of Transportation Infrastucture" printed
+  again with its 2024 misspelling, now the Ministry of Transportation and Transit, standing all 2025,
+  and the Ministry of Water, Land and Resource Stewardship.
+- **Regional District of Fraser-Fort George, 2025** (suppliers and grants): the 2024 layout six pages
+  later, vendor numbers taken off; 121 rows, $2 over the printed listed total (rounding), read the same
+  a second way (pdftotext -raw); 21 grants reconciled exactly. The Municipal Finance Authority
+  ($9,766,859), the City of Prince George ($2,404,784, and a separate $1,026,421 grant), McBride.
+- **BC Hydro, 2025-26**: 2,446 rows in one column (pages 156 to 211, two columns in 2024-25), $26 over
+  the printed "Total" with the under-threshold figure; read the same a second way. This return prints
+  no note on its basis (2024-25's did), so cash is read from the heading, `basis_stated` `no`.
+  65 bodies matched, among them the Liquor Distribution Branch ("BC Liquor Distribution Branch", a new
+  decision for every payer).
+- **PHSA, 2025-26**: the same scanned layout and the unchanged OCR script; 2,954 rows reconciled
+  exactly to the printed $5,937,994,315. Northern Health $51,725,382. The reporting entity is still
+  PHSA; BC Shared Health Services, established April 2026, begins after this year.
+- **College of New Caledonia, 2025-26**: a scan read as in 2024-25 (no skew this year); 153 rows, $2
+  over the printed listed total; every amount read a second time from the amount column at 600 dpi,
+  one disagreement resolved on the page image. Still "payments made and/or invoices received" (page
+  17). BCIT ("BCIT/BC Institute of Technology", a new decision).
+
+**A decision for one schedule.** `suppliers/alias-decisions.csv` has a `period_label` column (1
+December 2026): a decision with a payer and a period holds for that schedule only and wins over one
+for the payer, which wins over one for every payer. A ministry printed under its former name after a
+rename is a different episode each year, as the City's "Ministry of Transportation Infrastucture" is.
 
 ### Basis, and what each document says about reconciling to its statements
 
@@ -634,7 +683,12 @@ totals, note).
   Health 2019-20 and 2020-21 could not be fetched again to check.
 - **Not collected yet**: the Powerex Corp. and BCHPA Captive Insurance supplier schedules in BC Hydro's
   return (pages 194 to 197 and 205); Interior Health's other years (2018 to 2026 are linked from its
-  financial reporting page); UNBC's and Prince George's other years.
+  financial reporting page); UNBC's other years; Prince George's and the Regional District's years
+  before 2024; Northern Health's before 2019-20. From the 2025-26 BC Hydro return, the Powertech Labs
+  Inc. supplier schedule (page 227) as well.
+- **Not archived yet**: the five documents of 1 December 2026 have no Internet Archive capture
+  recorded (`archive_status` blank in `source-versions.csv`); the archive could not be reached from
+  the build environment.
 - Northern Health 2019-20 and 2020-21 are no longer linked by Northern Health and their URLs return 404;
   they are read from Internet Archive captures of those URLs (dates in `index.csv`).
 - The differences of $1 to $37 are put down to rounding but cannot be shown from the published figures;
@@ -850,7 +904,7 @@ Excerpt (`public/money/2024-25.json`, one payer, two edges and three nodes shown
   schedules, as runs of consecutive years `[first, last]`. Example:
   `"tourism-prince-george": {"n":"Tourism Prince George","t":"related","gr":[["2024-25","2024-25"]],"sr":[["2024-25","2024-25"]],"tr":[["2011-12","2011-12"],["2020-21","2022-23"],["2024-25","2024-25"]]}`.
   A ministry is a payer (`tp`) in every year the schedule prints it, even when none of its payees is
-  a site body (its file then shows its published total with no edge). 365 organizations.
+  a site body (its file then shows its published total with no edge). 366 organizations.
 
 **`src/government/moneyHoldings.js`** (generated with it): `MONEY_SALARIES`, per organization the
 employer key the Salaries view opens and its first and last reporting period with disclosure rows and
@@ -862,12 +916,13 @@ salaries, each a measure of its own and none summed into another; a kind with no
 "none collected".
 
 **Edges per year** (transfers + the bodies' supplier schedules + grants + CRF supplier payments):
-2006-07 587 + 94 (CRF), 2007-08 429 + 104, 2008-09 416 + 122, 2009-10 394 + 102, 2010-11 388 + 116,
+2006-07 587 + 95 (CRF), 2007-08 429 + 104, 2008-09 416 + 122, 2009-10 394 + 102, 2010-11 388 + 116,
 2011-12 388 + 121, 2012-13 378 + 114, 2013-14 362 + 112, 2014-15 378 + 99, 2015-16 371 + 101, 2016-17
 364 + 111, 2017-18 388 + 103, 2018-19 363 + 101, 2019-20 395 + 24 + 105, 2020-21 439 + 20 + 136, 2021-22
 419 + 24 + 102, 2022-23 440 + 26 + 77, 2023-24 430 + 27 + 72, 2024-25 460 + 220 + 9 grants + 75,
-2025-26 482 + 42 + 107, 2026-27 9 (School District No. 57 only). 10,746 in all: 8,271 transfers, 392
-supplier rows of bodies' schedules, 9 grants and 2,074 CRF supplier payments (30 November 2026).
+2025-26 482 + 169 + 8 grants + 107, 2026-27 9 (School District No. 57 only). 10,882 in all: 8,271
+transfers, 519 supplier rows of bodies' schedules, 17 grants and 2,075 CRF supplier payments (1 December
+2026).
 
 ### How supplier schedules are read
 
@@ -920,8 +975,9 @@ moved):
 
 With the CRF schedules `moneyIndex.js` grew from 51.7 KB to 70.0 KB; with the grants kind (`grant`,
 `gp`/`gr`, section D) it was 74.0 KB (13.2 KB gzipped); with the financial counterparties of 30
-November 2026 it is 88.5 KB (16.6 KB gzipped), 365 organizations, and `public/money/` 3.4 MB.
-Edges: 10,746 in all, of which 2,074 are CRF supplier payments (section E's count by year). The build fails if the entity is missing; a year's rows, total, bodies
+November 2026 it was 88.5 KB (16.6 KB gzipped); with the adjacent years of 1 December it is 93.4 KB
+(17.1 KB gzipped), 366 organizations, and `public/money/` 3.8 MB. Edges: 10,882 in all, of which
+2,075 are CRF supplier payments (section E's count by year). The build fails if the entity is missing; a year's rows, total, bodies
 or matched rows disagree with `totals.csv`; a `source_row` repeats or is under 2; an amount is not
 whole dollars; a body is not a site body or did not stand in the fiscal year; `reconciled` in
 `totals.csv` is not what the figures give; a non-reconciled year has no note; or the printed summary

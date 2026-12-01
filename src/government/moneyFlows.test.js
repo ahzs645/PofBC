@@ -483,7 +483,7 @@ test('the coverage line names an organization’s own schedules apart from its a
 test('the holdings panel says, kind by kind, what is held and what is not collected', () => {
   const salaries = { 'bc-hydro': { l: 'bc-hydro', y: ['2012-13', '2023-24', 12] } }
   const hydro = Object.fromEntries(holdingsOf('bc-hydro', { salaries }).map((item) => [item.key, item]))
-  assert.equal(hydro['suppliers-out'].value, '2024-25 (1 schedule)')
+  assert.equal(hydro['suppliers-out'].value, '2024-25, 2025-26 (2 schedules)')
   // A school district's own schedules by their labels, July to June, not the Money years they are filed in.
   const sd57 = Object.fromEntries(holdingsOf('school-district-57').map((item) => [item.key, item]))
   assert.equal(sd57['suppliers-out'].value, '2024-25, 2025-26 (2 schedules, each July to June)')
@@ -554,11 +554,16 @@ test('the overview compares paying ministries only when both years hold the Prov
 
 test('a holding names a period held: it opens that period when the year on screen does not hold it', () => {
   const item = (id, key) => holdingsOf(id).find((each) => each.key === key)
-  // BC Hydro's only own schedule is 2024-25: from 2025-26 the holding opens 2024-25 and says so.
-  assert.deepEqual(holdingTargets(item('bc-hydro', 'suppliers-out'), '2025-26'), [{ fy: '2024-25', text: 'Open 2024-25 supplier schedule', note: null }])
-  assert.deepEqual(holdingTargets(item('bc-hydro', 'suppliers-out'), '2024-25'), [])
-  // A calendar-year schedule by its own label, with the Money year it is filed under.
-  assert.deepEqual(holdingTargets(item('city-of-prince-george', 'grants-out'), '2025-26'), [{ fy: '2024-25', text: 'Open 2024 grants schedule', note: 'filed under 2024-25' }])
+  // ICBC's only own schedule is 2024-25: from 2025-26 the holding opens 2024-25 and says so.
+  assert.deepEqual(holdingTargets(item('icbc', 'suppliers-out'), '2025-26'), [{ fy: '2024-25', text: 'Open 2024-25 supplier schedule', note: null }])
+  assert.deepEqual(holdingTargets(item('icbc', 'suppliers-out'), '2024-25'), [])
+  // BC Hydro holds 2024-25 and 2025-26: either year on screen opens itself.
+  assert.deepEqual(holdingTargets(item('bc-hydro', 'suppliers-out'), '2025-26'), [])
+  // Calendar-year schedules by their own labels, newest first, with the Money year each is filed under.
+  assert.deepEqual(holdingTargets(item('city-of-prince-george', 'grants-out'), '2023-24'), [
+    { fy: '2025-26', text: 'Open 2025 grants schedule', note: 'filed under 2025-26' },
+    { fy: '2024-25', text: 'Open 2024 grants schedule', note: 'filed under 2024-25' }
+  ])
   // Several schedules: each one, newest first.
   assert.deepEqual(holdingTargets(item('school-district-57', 'suppliers-out'), '2024-25').map((target) => target.fy), [FISCAL_YEARS.at(-1), '2025-26'])
   // Nothing held: nothing to open.
@@ -695,4 +700,29 @@ test('the data names its release: a fingerprint every year file, citation link a
   const csv = edgesCsvRows([group], { focusId: 'icbc', data: y2425 })
   assert.ok(csv.every((row) => row[EDGES_CSV_HEADER.indexOf('Data release')] === MONEY_RELEASE))
   assert.equal(moneyParams({ fy: '2024-25', node: 'icbc', measure: 'suppliers', dir: 'out' }, { withData: true }).data, MONEY_RELEASE)
+})
+
+test('the adjacent years: each collected schedule has its next period, and the two compare like for like', () => {
+  const y2526 = year('2025-26')
+  const paid = (payer, kind, to) => y2526.edges.filter((edge) => edge.from === payer && edge.to === to && y2526.schedules.find((each) => each.id === edge.schedule).kind === kind).reduce((sum, edge) => sum + edge.amount, 0)
+  // The figures the audit of 30 November 2026 names from these documents.
+  assert.equal(paid('provincial-health-services-authority', 'supplier-payment', 'northern-health'), 51725382)
+  assert.equal(paid('regional-district-fraser-fort-george', 'supplier-payment', 'city-of-prince-george'), 2404784)
+  assert.equal(paid('regional-district-fraser-fort-george', 'grant', 'city-of-prince-george'), 1026421)
+  assert.equal(paid('regional-district-fraser-fort-george', 'supplier-payment', 'municipal-finance-authority-of-bc'), 9766859)
+  assert.equal(paid('city-of-prince-george', 'grant', 'prince-george-public-library'), 4401235.95)
+  // A ministry printed under its old name after the rename: the episode standing in the schedule's period.
+  const moti = y2526.edges.find((edge) => edge.from === 'city-of-prince-george' && edge.toName === 'Ministry of Transportation Infrastucture')
+  assert.equal(moti.to, 'ministry-of-transportation-and-transit-2024')
+  assert.equal(decisionOf(y2526, moti.toWhy).period, '2025')
+  // Each payer's two schedules compare: neither year reads as not collected, and the measures agree.
+  for (const payer of ['bc-hydro', 'provincial-health-services-authority', 'college-of-new-caledonia', 'city-of-prince-george', 'regional-district-fraser-fort-george']) {
+    const gaps = comparisonGaps({ dataA: y2526, dataB: y2425, focusA: payer, measure: 'suppliers', direction: 'out' })
+    assert.deepEqual(gaps.filter((gap) => gap.state === 'not-collected' || gap.state === 'basis'), [], payer)
+  }
+  // Every schedule of a payer with two years keeps its own measure and says where it comes from.
+  const hydro = y2526.schedules.find((each) => each.id === 'suppliers:bc-hydro:2025-26')
+  assert.deepEqual([hydro.basis, hydro.basisStated], ['cash', false])
+  const cnc = y2526.schedules.find((each) => each.id === 'suppliers:college-of-new-caledonia:2025-26')
+  assert.deepEqual([cnc.basis, cnc.basisStated], ['payments-and-invoices', true])
 })

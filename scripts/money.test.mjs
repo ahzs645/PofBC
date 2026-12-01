@@ -219,8 +219,9 @@ test('the index agrees with the year files', () => {
   assert.equal(MONEY_SOURCES.suppliers.length, allYears.flatMap((file) => file.schedules).filter((each) => each.kind !== 'transfer' && each.payer !== CRF_PAYER).length)
   assert.match(MONEY_SOURCES.crfSuppliers.url, /^https:\/\/catalogue\.data\.gov\.bc\.ca\/dataset\//)
   // MONEY_NODES carries each organization's other names for search (short names, aliases, legal names).
-  // 88,000 before the financial counterparties of 30 November 2026 (seven identities and their names).
-  assert.ok(readFileSync('src/government/moneyIndex.js').length < 92000, 'moneyIndex.js stays small')
+  // 88,000 before the financial counterparties of 30 November 2026 (seven identities and their names);
+  // 92,000 before the adjacent years of 1 December 2026 (seven schedules, and the runs of the bodies they pay).
+  assert.ok(readFileSync('src/government/moneyIndex.js').length < 96000, 'moneyIndex.js stays small')
 })
 
 // ── The raw catalogue files, when they are in the cache (they are not committed) ──────────────────
@@ -274,7 +275,7 @@ const fixture = ({ index, files, entities }) => {
   writeFileSync(join(dir, 'index.csv'), `${INDEX_HEAD}\n${index.join('\n')}\n`)
   writeFileSync(join(dir, 'entities.csv'), `${ENTITY_HEAD}\n${[...REAL_ENTITIES, ...(entities ?? [])].join('\n')}\n`)
   // The research's own decisions, and the fixture's: every row joined by decision must find its reason.
-  writeFileSync(join(dir, 'alias-decisions.csv'), `${readFileSync(`${FINANCE}/suppliers/alias-decisions.csv`, 'utf8').trimEnd()}\nTOWN OF FIXTURE,,fixture-town,Fixture: the town's name as printed.\nDepartment Of Lands,,department-of-lands-and-works-1871,Fixture.\nMinistry Of Nowhere,,ministry-of-nowhere-2099,Fixture.\nLegislative Assembly,northern-health,legislative-assembly,Fixture.\n`)
+  writeFileSync(join(dir, 'alias-decisions.csv'), `${readFileSync(`${FINANCE}/suppliers/alias-decisions.csv`, 'utf8').trimEnd()}\nTOWN OF FIXTURE,,,fixture-town,Fixture: the town's name as printed.\nDepartment Of Lands,,,department-of-lands-and-works-1871,Fixture.\nMinistry Of Nowhere,,,ministry-of-nowhere-2099,Fixture.\nLegislative Assembly,northern-health,,legislative-assembly,Fixture.\n`)
   for (const [path, rows] of Object.entries(files)) {
     mkdirSync(join(dir, path.split('/')[0]), { recursive: true })
     writeFileSync(join(dir, `${path}.csv`), `${ROWS_HEAD}\n${rows.join('\n')}\n`)
@@ -646,4 +647,9 @@ test('a supplier row may name a ministry episode or office standing in the perio
     const bad = fixture(spec)
     try { assert.throws(() => buildMoney({ suppliers: bad }), new RegExp(what), what) } finally { rmSync(bad, { recursive: true }) }
   }
+})
+
+test('the README\'s table of collected schedules is what suppliers/index.csv gives', () => {
+  const result = spawnSync('python3', ['-I', 'research/finance/scripts/readme_schedules.py', 'research/finance', '--check'], { encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
 })
