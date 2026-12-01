@@ -9,7 +9,7 @@ import { basename, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { MONEY_NODES, MONEY_SOURCES, MONEY_YEARS } from '../src/government/moneyIndex.js'
 import { EPISODES, OFFICE_IDS, episodeStandsIn, isSiteBody, parseCsv, standsDuring } from './lib/finance-ids.mjs'
-import { CRF_PAYER, buildMoney, fiscalYearOf } from './build-money.mjs'
+import { CRF_PAYER, SCHEDULE_BASES, buildMoney, fiscalYearOf } from './build-money.mjs'
 
 const FINANCE = 'research/finance'
 const table = (path) => parseCsv(readFileSync(`${FINANCE}/${path}`, 'utf8'))
@@ -22,7 +22,9 @@ const totals = table('transfers/totals.csv')
 const fyeOf = (year) => Number(year.slice(0, 4)) + 1
 const transferEdges = (file) => file.edges.filter((edge) => edge.schedule.startsWith('transfers:'))
 // An individual's name as the schedules print it: "SURNAME, GIVEN".
-const PERSON = /^[A-Z'-]+, (?!THE$)[A-Z'-]+( [A-Z'-]+)?$/
+// "SURNAME, GIVEN": an individual's name, never written. A municipality printed name-first
+// ("MCBRIDE, VILLAGE OF", the Regional District of Fraser-Fort George's form) is not one.
+const PERSON = /^[A-Z'-]+, (?!THE$)(?!(?:CITY|TOWN|VILLAGE|DISTRICT) OF$)[A-Z'-]+( [A-Z'-]+)?$/
 
 test('the outputs are what the generator makes from the research', () => {
   const result = spawnSync(process.execPath, ['scripts/build-money.mjs', '--check'], { encoding: 'utf8' })
@@ -42,7 +44,9 @@ test('one file per fiscal year of the transfers, each with its schedules, edges 
     assert.equal(transfer.length, years.includes(file) ? 1 : 0, file.year)
     for (const schedule of file.schedules) {
       assert.ok(['transfer', 'supplier-payment', 'grant'].includes(schedule.kind))
-      assert.equal(schedule.basis, 'cash')
+      // The Province's schedules are cash; a body's schedule says its own measure, with where it says so.
+      if (schedule.kind === 'transfer' || schedule.payer === CRF_PAYER) assert.equal(schedule.basis, 'cash')
+      else assert.ok(SCHEDULE_BASES.includes(schedule.basis) && typeof schedule.basisStated === 'boolean' && schedule.basisWording, schedule.id)
       assert.equal(schedule.status, 'actual')
       assert.match(schedule.source.url, /^https:\/\//)
       assert.equal(fiscalYearOf(schedule.period.end), file.year, `${schedule.id} ends in another fiscal year`)
@@ -150,9 +154,12 @@ test('every paying ministry is joined to an identity standing in the year, or le
   assert.deepEqual([...unjoined].sort(), [
     '2021 ',
     ...everyYear('Officers of the Legislature', 2008, 2026),
-    '2007 Other Appropriations', ...['2009', '2010', '2011', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'].map((fye) => `${fye} Other Appropriations`),
-    '2016 Public Safety and Solicitor General'
+    '2007 Other Appropriations', ...['2009', '2010', '2011', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'].map((fye) => `${fye} Other Appropriations`)
   ].sort())
+  // Public Safety and Solicitor General in FYE 2016: the ministry made again out of Justice on
+  // 11 December 2015, joined by name since the atlas dates its episode from then.
+  const pssg = years.find((each) => each.year === '2015-16').schedules[0].payers.find((payer) => payer.name === 'Public Safety and Solicitor General')
+  assert.deepEqual([pssg.id, pssg.join, pssg.matchedRows, pssg.matchedTotal], ['ministry-of-public-safety-and-solicitor-general-2017', 'name-end', 23, 3332879])
 })
 
 test('worked examples: Health to Northern Health in 2024-25, and a ministry renamed during 2019-20', () => {
@@ -212,7 +219,9 @@ test('the index agrees with the year files', () => {
   assert.equal(MONEY_SOURCES.suppliers.length, allYears.flatMap((file) => file.schedules).filter((each) => each.kind !== 'transfer' && each.payer !== CRF_PAYER).length)
   assert.match(MONEY_SOURCES.crfSuppliers.url, /^https:\/\/catalogue\.data\.gov\.bc\.ca\/dataset\//)
   // MONEY_NODES carries each organization's other names for search (short names, aliases, legal names).
-  assert.ok(readFileSync('src/government/moneyIndex.js').length < 88000, 'moneyIndex.js stays small')
+  // 88,000 before the financial counterparties of 30 November 2026 (seven identities and their names);
+  // 92,000 before the adjacent years of 1 December 2026 (seven schedules, and the runs of the bodies they pay).
+  assert.ok(readFileSync('src/government/moneyIndex.js').length < 96000, 'moneyIndex.js stays small')
 })
 
 // ── The raw catalogue files, when they are in the cache (they are not committed) ──────────────────
@@ -254,26 +263,30 @@ test('spot check: the catalogue CSV’s row holds the edge’s payee, ministry a
 
 // ── Supplier schedules, from a fixture (research/finance/suppliers/ is collected by hand) ─────────
 
-const INDEX_HEAD = 'payer_id,payer_as_printed,kind,period_label,period_start,period_end,document_title,document_url,schedule_title,pdf_page_first,pdf_page_last,threshold,basis,unit,rows,listed_total_as_printed,under_threshold_total_as_printed,grand_total_as_printed,parsed_total,reconciled,matched_rows,matched_total,method,checked,note'
+const INDEX_HEAD = 'payer_id,payer_as_printed,kind,period_label,period_start,period_end,document_title,document_url,schedule_title,pdf_page_first,pdf_page_last,threshold,basis,basis_stated,basis_wording,unit,rows,listed_total_as_printed,under_threshold_total_as_printed,grand_total_as_printed,parsed_total,reconciled,matched_rows,matched_total,method,checked,note'
 const ROWS_HEAD = 'supplier_as_printed,amount,pdf_page,source_row,body_id,match_rule'
 // The research's own entities, which every build needs: the Consolidated Revenue Fund pays
 // research/finance/crf-suppliers/, and an entity (the City of Prince George) is paid in the transfers.
-const REAL_ENTITIES = readFileSync(`${FINANCE}/suppliers/entities.csv`, 'utf8').trimEnd().split('\n').slice(1)
+const ENTITIES_FILE = readFileSync(`${FINANCE}/suppliers/entities.csv`, 'utf8').trimEnd().split('\n')
+const ENTITY_HEAD = ENTITIES_FILE[0]
+const REAL_ENTITIES = ENTITIES_FILE.slice(1)
 const fixture = ({ index, files, entities }) => {
   const dir = mkdtempSync(join(tmpdir(), 'money-suppliers-'))
   writeFileSync(join(dir, 'index.csv'), `${INDEX_HEAD}\n${index.join('\n')}\n`)
-  writeFileSync(join(dir, 'entities.csv'), `entity_id,name,kind,year_end,link,note\n${[...REAL_ENTITIES, ...(entities ?? [])].join('\n')}\n`)
+  writeFileSync(join(dir, 'entities.csv'), `${ENTITY_HEAD}\n${[...REAL_ENTITIES, ...(entities ?? [])].join('\n')}\n`)
+  // The research's own decisions, and the fixture's: every row joined by decision must find its reason.
+  writeFileSync(join(dir, 'alias-decisions.csv'), `${readFileSync(`${FINANCE}/suppliers/alias-decisions.csv`, 'utf8').trimEnd()}\nTOWN OF FIXTURE,,,fixture-town,Fixture: the town's name as printed.\nDepartment Of Lands,,,department-of-lands-and-works-1871,Fixture.\nMinistry Of Nowhere,,,ministry-of-nowhere-2099,Fixture.\nLegislative Assembly,northern-health,,legislative-assembly,Fixture.\n`)
   for (const [path, rows] of Object.entries(files)) {
     mkdirSync(join(dir, path.split('/')[0]), { recursive: true })
     writeFileSync(join(dir, `${path}.csv`), `${ROWS_HEAD}\n${rows.join('\n')}\n`)
   }
   return dir
 }
-const HEALTH = 'northern-health,NORTHERN HEALTH AUTHORITY,supplier-payment,2023-24,2023-04-01,2024-03-31,Fixture SOFI,https://example.org/sofi.pdf,Payments to suppliers,1,40,25000,cash,dollars,900,"$1,000,000",50000,"1,050,000",1000000,yes,2,150000.50,pdf text layer,2026-11-29,'
-const TOWN = 'fixture-town,TOWN OF FIXTURE,supplier-payment,2024,2024-01-01,2024-12-31,Fixture Town SOFI,https://example.org/town.pdf,Schedule of payments,3,9,25000,cash,dollars,120,,,,400000,no,1,30000,pdf text layer,2026-11-29,No listed total is printed.'
+const HEALTH = 'northern-health,NORTHERN HEALTH AUTHORITY,supplier-payment,2023-24,2023-04-01,2024-03-31,Fixture SOFI,https://example.org/sofi.pdf,Payments to suppliers,1,40,25000,cash,yes,Fixture: prepared on a cash basis,dollars,900,"$1,000,000",50000,"1,050,000",1000000,yes,2,150000.50,pdf text layer,2026-11-29,'
+const TOWN = 'fixture-town,TOWN OF FIXTURE,supplier-payment,2024,2024-01-01,2024-12-31,Fixture Town SOFI,https://example.org/town.pdf,Schedule of payments,3,9,25000,cash,yes,Fixture: prepared on a cash basis,dollars,120,,,,400000,no,1,30000,pdf text layer,2026-11-29,No listed total is printed.'
 const good = {
   index: [HEALTH, TOWN],
-  entities: ['fixture-town,Town of Fixture,municipality,12-31,https://example.org,'],
+  entities: ['fixture-town,Town of Fixture,,municipality,local-government,name,12-31,https://example.org,Fixture register,https://example.org/register,'],
   files: {
     'northern-health/2023-24': ['BC Hydro,100000,4,112,bc-hydro,name', 'TOWN OF FIXTURE,50000.50,30,800,fixture-town,decision'],
     'fixture-town/2024': ['BC HYDRO AND POWER AUTHORITY,30000,5,12,bc-hydro,name']
@@ -297,13 +310,13 @@ test('supplier schedules: placed in the fiscal year their period ends in, with t
       ['northern-health', 'bc-hydro', 100000, 4, 112, 'schedule', 'name'],
       ['northern-health', 'fixture-town', 50000.5, 30, 800, 'schedule', 'decision']
     ])
-    assert.deepEqual(y2324.nodes['fixture-town'], { name: 'Town of Fixture', type: 'entity', kind: 'municipality' })
+    assert.deepEqual(y2324.nodes['fixture-town'], { name: 'Town of Fixture', type: 'entity', kind: 'municipality', control: 'local-government' })
     // A calendar-year schedule ending 31 December 2024 is in the 2024-25 file and keeps its label.
     const town = y2425.schedules.find((each) => each.id === 'suppliers:fixture-town:2024')
     assert.deepEqual(town.period, { label: '2024', start: '2024-01-01', end: '2024-12-31' })
     assert.equal(town.coverage.reconciled, false)
     assert.equal(town.coverage.listedTotal, null)
-    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","l":"https:\/\/example\.org","sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
+    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","g":"local-government","l":"https:\/\/example\.org","sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
   } finally { rmSync(dir, { recursive: true }) }
 })
 
@@ -325,7 +338,7 @@ test('supplier schedules are validated hard', () => {
 })
 
 // A schedule of grants and contributions, printed beside the supplier schedule for the same period.
-const TOWN_GRANTS = 'fixture-town,TOWN OF FIXTURE,grant,2024,2024-01-01,2024-12-31,Fixture Town SOFI,https://example.org/town.pdf,Grants,10,10,25000,cash,dollars,4,"200,000.00",1000.00,"201,000.00",200000.00,yes,1,75000.00,pdf text layer,2026-11-29,'
+const TOWN_GRANTS = 'fixture-town,TOWN OF FIXTURE,grant,2024,2024-01-01,2024-12-31,Fixture Town SOFI,https://example.org/town.pdf,Grants,10,10,25000,cash,yes,Fixture: prepared on a cash basis,dollars,4,"200,000.00",1000.00,"201,000.00",200000.00,yes,1,75000.00,pdf text layer,2026-11-29,'
 
 test('a grants schedule is its own kind: its own id, its real label, its own index list and roles', () => {
   const dir = fixture({ ...good, index: [HEALTH, TOWN, TOWN_GRANTS], files: { ...good.files, 'fixture-town/2024-grants': ['BC HYDRO AND POWER AUTHORITY,75000.00,10,3,bc-hydro,name'] } })
@@ -342,7 +355,7 @@ test('a grants schedule is its own kind: its own id, its real label, its own ind
     assert.ok(ids.indexOf('suppliers:fixture-town:2024') < ids.indexOf('grants:fixture-town:2024'))
     assert.equal(y2425.schedules.find((each) => each.id === 'suppliers:fixture-town:2024').cents, undefined)
     assert.deepEqual(y2425.edges.filter((edge) => edge.schedule === grants.id).map((edge) => [edge.from, edge.to, edge.amount, edge.page, edge.row]), [['fixture-town', 'bc-hydro', 75000, 10, 3]])
-    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","l":"https:\/\/example\.org","gp":\[\["2024-25","2024-25"\]\],"sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
+    assert.match(indexSource, /"fixture-town":\{"n":"Town of Fixture","t":"entity","k":"municipality","g":"local-government","l":"https:\/\/example\.org","gp":\[\["2024-25","2024-25"\]\],"sp":\[\["2024-25","2024-25"\]\],"sr":\[\["2023-24","2023-24"\]\]\}/)
     assert.match(indexSource, /"grant":\[\{"id":"grants:fixture-town:2024","payer":"fixture-town","label":"2024"/)
   } finally { rmSync(dir, { recursive: true }) }
 })
@@ -376,9 +389,14 @@ test('the collected grants schedules are kind grant, with their real labels, nev
   assert.deepEqual(Object.fromEntries(grants.map((each) => [each.id, each.cents === true])), {
     'grants:city-of-prince-george:2024': true, 'grants:regional-district-fraser-fort-george:2024': false, 'grants:university-of-northern-bc:2024-25': true
   })
-  // Every edge of a grants schedule is a grant: no supplier-payment edge points to it.
+  // Every edge of a grants schedule is a grant: no supplier-payment edge points to it. Nine: the City's
+  // four (with the Prince George Public Library) and UNBC's two, and the Regional District's three to
+  // the two public library associations and the Village of Valemount, which were outside the site's
+  // identities before 30 November 2026.
   const ids = new Set(grants.map((each) => each.id))
-  assert.equal(file.edges.filter((edge) => ids.has(edge.schedule)).length, 5)
+  assert.equal(file.edges.filter((edge) => ids.has(edge.schedule)).length, 9)
+  assert.deepEqual(file.edges.filter((edge) => edge.schedule === 'grants:regional-district-fraser-fort-george:2024').map((edge) => edge.to).sort(),
+    ['mcbride-public-library-association', 'valemount-public-library', 'village-of-valemount'])
 })
 
 test('no suppliers folders: the transfers alone', () => {
@@ -395,12 +413,14 @@ test('the transfers are validated hard: repeated rows, totals that disagree, and
     const dir = mkdtempSync(join(tmpdir(), 'money-transfers-'))
     mkdirSync(join(dir, 'transfers'))
     for (const name of readdirSync(`${FINANCE}/transfers`)) writeFileSync(join(dir, 'transfers', name), readFileSync(`${FINANCE}/transfers/${name}`, 'utf8'))
+    // The shared decisions too: a transfer joined by one finds its reason there.
+    writeFileSync(join(dir, 'identity-decisions.csv'), readFileSync(`${FINANCE}/identity-decisions.csv`, 'utf8'))
     edit((name, change) => writeFileSync(join(dir, 'transfers', name), change(readFileSync(join(dir, 'transfers', name), 'utf8'))))
     return dir
   }
   const broken = {
     'a repeated source row': (edit) => edit('fye2025.csv', (text) => { const lines = text.split('\n'); const row = lines[2].split(',').at(-1); lines[1] = lines[1].replace(/,\d+$/, `,${row}`); return lines.join('\n') }),
-    'a matched total that is not totals.csv': (edit) => edit('totals.csv', (text) => text.replace(',47267352841,', ',47267352842,')),
+    'a matched total that is not totals.csv': (edit) => edit('totals.csv', (text) => text.replace(/^(2025,\d+,\d+,\d+,)(\d+)/m, (_, head, total) => `${head}${Number(total) + 1}`)),
     'payer totals that do not add to totals.csv': (edit) => edit('payer-totals.csv', (text) => text.replace(/^(2025,Health,\d+,)(\d+)/m, (_, head, total) => `${head}${Number(total) + 1}`)),
     'a payer with no decision': (edit) => edit('payer-ids.csv', (text) => text.split('\n').filter((line) => !line.startsWith('Other Appropriations')).join('\n')),
     'a decision that matches nothing': (edit) => edit('payer-ids.csv', (text) => `${text}Ministry of Nowhere,2025,,No such payer.\n`)
@@ -434,7 +454,7 @@ test('one Other Supplier Payments schedule a year, paid by the fund as a whole, 
     assert.equal(schedule.payers, undefined, 'no per-ministry payers: the files name none')
     assert.deepEqual(schedule.period, { label: file.year, ...file.period })
     assert.equal(schedule.locator, 'row')
-    assert.deepEqual(file.nodes[CRF_PAYER], { name: 'Consolidated Revenue Fund of British Columbia', type: 'entity', kind: 'provincial-fund' })
+    assert.deepEqual(file.nodes[CRF_PAYER], { name: 'Consolidated Revenue Fund of British Columbia', type: 'entity', kind: 'provincial-fund', control: 'province' })
     for (const edge of crfEdges(file)) {
       assert.equal(edge.from, CRF_PAYER)
       assert.equal(edge.fromJoin, 'schedule')
@@ -591,7 +611,7 @@ test('the CRF schedules are validated hard', () => {
       assert.doesNotThrow(() => buildMoney({ suppliers, crf: dir }))
       // Without the fund's entity the schedules have no payer.
       const bare = mkdtempSync(join(tmpdir(), 'money-bare-'))
-      writeFileSync(join(bare, 'entities.csv'), `entity_id,name,kind,year_end,link,note\n${REAL_ENTITIES.filter((line) => !line.startsWith(`${CRF_PAYER},`)).join('\n')}\n`)
+      writeFileSync(join(bare, 'entities.csv'), `${ENTITY_HEAD}\n${REAL_ENTITIES.filter((line) => !line.startsWith(`${CRF_PAYER},`)).join('\n')}\n`)
       try { assert.throws(() => buildMoney({ suppliers: bare, crf: dir }), /needs consolidated-revenue-fund/) } finally { rmSync(bare, { recursive: true }) }
     } finally { rmSync(dir, { recursive: true }) }
   } finally { rmSync(suppliers, { recursive: true }) }
@@ -627,4 +647,9 @@ test('a supplier row may name a ministry episode or office standing in the perio
     const bad = fixture(spec)
     try { assert.throws(() => buildMoney({ suppliers: bad }), new RegExp(what), what) } finally { rmSync(bad, { recursive: true }) }
   }
+})
+
+test('the README\'s table of collected schedules is what suppliers/index.csv gives', () => {
+  const result = spawnSync('python3', ['-I', 'research/finance/scripts/readme_schedules.py', 'research/finance', '--check'], { encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
 })

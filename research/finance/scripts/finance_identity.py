@@ -31,7 +31,20 @@ import transfers_common as t
 SUFFIX = re.compile(r' (LTD|INC|LIMITED|CORP|CORPORATION|SOCIETY)$')
 SCHOOL = re.compile(r'^(?:BOARD OF (?:EDUCATION|SCHOOL TRUSTEES) OF )?SCHOOL DISTRICT (?:NO )?0*(\d{1,2})\b(.*)$')
 NOT_A_BOARD = re.compile(r'\b(FOUNDATION|PARENT|PAC|DPAC|ASSOCIATION|SOCIETY|TEACHERS|UNION|CLUB|COUNCIL|STUDENTS|CUPE)\b')
-ENTITY_COLUMNS = ['entity_id', 'name', 'kind', 'year_end', 'link', 'note']
+ENTITY_COLUMNS = ['entity_id', 'name', 'aliases', 'kind', 'control', 'match', 'year_end', 'link', 'source_title', 'source_url', 'note']
+# How an entity stands to government (suppliers/entities.csv `control`), kept apart from what it is
+# (`kind`): a municipality, a library and a Crown corporation are not one class because each is paid
+# public money.
+CONTROLS = {
+    'province': 'the Province of British Columbia itself',
+    'local-government': 'a local government',
+    'local-government-members': 'a statutory corporation whose members local governments appoint',
+    'municipal-board': 'a board a municipal council appoints',
+    'association': 'a corporation of its members, publicly funded, not a government body',
+}
+# `match`: `name` lets the name rule find the entity by its name and aliases in every schedule;
+# `decision` joins it only where a hand decision names it (the Province, whose printed name covers
+# taxes, fees, fines and purchases alike).
 DECISION_COLUMNS = ['payee_key', 'body_id', 'from', 'to', 'note', 'source_title', 'source_url']
 ISO = re.compile(r'^\d{4}(-\d{2}(-\d{2})?)?$')
 
@@ -79,15 +92,22 @@ class Identities:
         self.bodies = {b['id']: b for b in json.load(open(bodies_path))}
         entity_path = os.path.join(finance_dir, 'suppliers', 'entities.csv')
         self.entities = {r['entity_id']: r for r in read_table(entity_path, ENTITY_COLUMNS)} if os.path.exists(entity_path) else {}
-        for entity_id in self.entities:
+        for entity_id, entity in self.entities.items():
             if entity_id in self.bodies:
                 raise SystemExit(f'suppliers/entities.csv: {entity_id} is already a site body')
+            if entity['control'] not in CONTROLS or entity['match'] not in ('name', 'decision'):
+                raise SystemExit(f'suppliers/entities.csv: {entity_id} control {entity["control"]!r} or match {entity["match"]!r}')
+            if not entity['source_title'] or not entity['source_url'].startswith('https://') or not entity['note']:
+                raise SystemExit(f'suppliers/entities.csv: {entity_id} needs a source and a note')
         self.by_name = defaultdict(set)
         for body in self.bodies.values():
             for name in body['names']:
                 self.by_name[strip(t.payee_key(name))].add(body['id'])
         for entity in self.entities.values():
-            self.by_name[strip(t.payee_key(entity['name']))].add(entity['entity_id'])
+            if entity['match'] != 'name':
+                continue  # joined only by a decision that names it
+            for name in [entity['name'], *filter(None, entity['aliases'].split('|'))]:
+                self.by_name[strip(t.payee_key(name))].add(entity['entity_id'])
         self.decisions = defaultdict(list)
         path = os.path.join(finance_dir, 'identity-decisions.csv')
         if os.path.exists(path):

@@ -20,8 +20,11 @@ such as the City of Prince George), by, in order:
 
 Rules 2 and 3 are finance_identity.py's, shared with build_crf_suppliers.py and build_suppliers.py.
 Unlike those, a transfer is not kept out because the atlas's dates say the body did not stand in the
-year (a winding-up payment, or a legal name kept after a rename, can be right): such rows are kept
-and listed on standard error for review.
+year (a winding-up payment, or a legal name kept after a rename, can be right): such rows are kept,
+and each must have its review in transfers/date-review.csv (status, note and source); the build stops
+on one that has none, and on a review that names no such row. Where a payee is a different identity on
+either side of a date (a continued or amalgamated corporation), a dated identity-decisions.csv row joins
+it to the identity standing in the period instead, and it is no exception.
 
 Everything else is kept out: unmatched organizations and every individual. The raw files stay in the
 cache, which is not committed; only matched rows are written.
@@ -59,6 +62,12 @@ ORGANIZATION_FORM = re.compile(
     r'UNIVERSITY|COLLEGE|SCHOOL|SCHOOLS|ACADEMY|INSTITUTE|HOSPITAL|CENTRE|CENTER|AUTHORITY|BOARD|COMMISSION|'
     r'AGENCY|SERVICES|COOPERATIVE|COOP|YMCA|YWCA|BANK|CREDIT UNION|ENTERPRISES|GROUP|HOLDINGS|INDUSTRIES|'
     r'CONSULTING|CONSULTANTS|ASSOC|SOC|INST)\b')
+
+
+# A transfer kept although its body's atlas dates do not place it in the year, as reviewed by hand:
+# same-organization (the payee is the body, and the atlas dates it from a later event), winding-up (a
+# payment after the body ended, to settle its affairs).
+REVIEW_STATUSES = ('same-organization', 'winding-up')
 
 
 def unmatched_class(key, rule):
@@ -191,8 +200,21 @@ def main():
         w.writerows(sorted(queue.values(), key=lambda e: -e['total']))
     for row in identities.unused():
         print(f'identity-decisions.csv: {row["payee_key"]} → {row["body_id"]} ({row["from"] or "…"} to {row["to"] or "…"}) matched no transfer', file=sys.stderr)
-    for fye, payee, ministry, amount, body in review:
-        print(f'review: FYE {fye} {payee!r} ({ministry}, ${amount:,}) → {body}, which the atlas dates do not place in the year', file=sys.stderr)
+    # Every row kept outside its body's atlas dates is reviewed, by hand, in transfers/date-review.csv.
+    reviewed = {}
+    with open(os.path.join(out_dir, 'transfers', 'date-review.csv'), newline='') as f:
+        for row in csv.DictReader(f):
+            if row['status'] not in REVIEW_STATUSES or not row['note'] or not row['source_url'].startswith('https://'):
+                raise SystemExit(f'date-review.csv: {row["fye"]} {row["payee_as_printed"]} needs a status ({", ".join(REVIEW_STATUSES)}), a note and a source')
+            reviewed[(int(row['fye']), row['payee_as_printed'], row['ministry_as_printed'], row['body_id'])] = row
+    missing = [entry for entry in review if (entry[0], entry[1], entry[2], entry[4]) not in reviewed]
+    for fye, payee, ministry, amount, body in missing:
+        print(f'not reviewed: FYE {fye} {payee!r} ({ministry}, ${amount:,}) → {body}, which the atlas dates do not place in the year', file=sys.stderr)
+    stale = set(reviewed) - {(entry[0], entry[1], entry[2], entry[4]) for entry in review}
+    for key in sorted(stale):
+        print(f'date-review.csv: {key} names no row outside its body\'s dates', file=sys.stderr)
+    if missing or stale:
+        raise SystemExit('transfers/date-review.csv: every row outside its body\'s atlas dates needs a review, and every review a row')
     with open(os.path.join(out_dir, 'aliases.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, ['payee_key', 'body_id', 'rule', 'first_fye', 'last_fye', 'rows', 'spellings', 'note'], lineterminator='\n')
         w.writeheader()

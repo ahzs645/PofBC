@@ -39,6 +39,18 @@ export const nameKey = (name) => String(name).toLowerCase().normalize('NFD').rep
   .replace(/ (ltd|inc|limited|corp|corporation|society)$/g, '').trim()
 
 /** The last day of a fiscal year written "2024-25". */
+/**
+ * A payee spelling reduced to its words, as research/finance/scripts/transfers_common.py payee_key
+ * reduces it, so a decision keyed there is found here: "B.C." and "BC", "&" and "AND" meet.
+ */
+export const payeeKey = (name) => {
+  let text = String(name).toUpperCase().replace(/’/g, "'").replace(/`/g, "'")
+  text = text.replace(/[.'"]/g, '').replace(/&/g, ' AND ')
+  text = text.replace(/\bBRITISH COLUMBIA\b/g, 'BC').replace(/\bB C\b/g, 'BC')
+  text = text.replace(/[^A-Z0-9]+/g, ' ').trim().replace(/^THE |\sTHE$/g, '')
+  return text.replace(/\s+/g, ' ').trim()
+}
+
 export const fyEnd = (year) => `${Number(year.slice(0, 4)) + 1}-03-31`
 
 // ── The site's bodies ────────────────────────────────────────────────────────────────────────────

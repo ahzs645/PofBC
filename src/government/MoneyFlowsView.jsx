@@ -36,17 +36,17 @@ import { writeHistory } from '../site/browserHistory.js'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { csvText, saveText } from '../salaries/exportCsv.js'
-import { MONEY_CHECKED } from './moneyIndex.js'
+import { MONEY_CHECKED, MONEY_RELEASE } from './moneyIndex.js'
 import { MONEY_SALARIES } from './moneyHoldings.js'
 import { FINANCE_INDEX } from './financeIndex.js'
 import { relatedBodyPlace } from './relatedBodies.js'
 import { PRESENT_YEAR } from './snapshot.js'
 import { Sheet } from './Sheet.jsx'
 import {
-  EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, ORG_NODES, TYPE_LABELS, clampYear, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
-  comparisonGaps, defaultDirection, formatPerHundred, holdingsOf, perHundred, unmatchedParts, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
-  measureFor, moneyParams, nameOf, overviewPayers, periodRange, readMoneyPlace, readTrail, scopeShort, searchMoneyNodes, startingPoints,
-  stepYear, trailAfter, typeOf, visibleRows, yearEntry, yearsFor, yearsWithData
+  CONTROL_LABELS, EDGES_CSV_HEADER, FISCAL_YEARS, KIND_LABELS, MEASURES, ORG_NODES, clampYear, accountsFor, alignYears, atlasPlace, coverageStates, coverageSummary,
+  comparisonGaps, defaultDirection, formatPerHundred, holdingTargets, holdingsOf, perHundred, unmatchedParts, edgeKey, edgesCsvRows, figureLine, findEdge, flowGroups, formatCompact, formatDate, formatDollars, holdsScheduleFor, identityInYear,
+  measureFor, moneyParams, nameOf, overviewComparison, overviewPayers, periodRange, readMoneyPlace, readTrail, scopeShort, searchMoneyNodes, startingPoints,
+  stepYear, trailAfter, typeLabel, typeOf, visibleRows, yearEntry, yearsFor, yearsWithData
 } from './moneyFlows.js'
 import {
   AccountsFlow, AccountsRows, AccountsTables, CompareRows, Coverage, EdgeEvidence, FlowRows, FlowTable, KindMark, LineEvidence,
@@ -127,7 +127,7 @@ const SearchGlyph = () => (
 
 // ── The toolbar ─────────────────────────────────────────────────────────────────────────────────
 
-const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'detailed figures', summary: 'summary row', statement: 'published statement, not transcribed', schedule: 'schedule' }
+const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'detailed figures', summary: 'summary row', statement: 'published statement, not transcribed', schedule: 'provincial transfer schedule', own: 'organization schedules only, no provincial transfer schedule' }
 
 /**
  * The year as a stepper: one year back or on, and the year itself opens every year, each marked
@@ -171,7 +171,7 @@ const YearControl = ({ value, years = FISCAL_YEARS, has, onChange, describe, tab
             {years.map((year) => (
               <button
                 key={year} type="button" data-year={year} aria-pressed={year === value} data-has={has.get(year) ? '' : undefined}
-                data-level={has.get(year)?.length === 1 && has.get(year)[0] === 'statement' ? 'statement' : undefined}
+                data-level={has.get(year)?.length === 1 && (has.get(year)[0] === 'statement' || has.get(year)[0] === 'own') ? 'statement' : undefined}
                 aria-label={`${year}: ${what(year)}`} title={`${year}: ${what(year)}`}
                 onClick={() => { onChange(year); setOpen(false); trigger.current?.focus() }}
               >
@@ -183,6 +183,9 @@ const YearControl = ({ value, years = FISCAL_YEARS, has, onChange, describe, tab
             <span className="gov-flows__year-key" data-has="" aria-hidden="true" /> data in this perspective
             {[...has.values()].some((what) => what.includes('statement') && !what.includes('lines') && !what.includes('summary')) && <>
               <span className="gov-flows__year-key" data-has="" data-level="statement" aria-hidden="true" /> statement only, not transcribed
+            </>}
+            {[...has.values()].some((what) => what.includes('own')) && <>
+              <span className="gov-flows__year-key" data-has="" data-level="statement" aria-hidden="true" /> organization schedules only
             </>}
             <span className="gov-flows__year-key" aria-hidden="true" /> nothing collected
           </p>
@@ -284,14 +287,14 @@ const SearchDialog = ({ onPick, onOverview, onClose, data, fy, trail, current, w
             ? (
               <ul className="gov-flows__picks" aria-label="Organizations found">
                 {results.length === 0 && <li className="gov-flows__picks-empty">No organization found under that name or its other recorded names. That is not evidence it was never paid: a payment may be printed under a name not yet matched. Try “Health”, “Hydro” or “School District”.</li>}
-                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${result.via ? `Found as “${result.via}” · ` : ''}${TYPE_LABELS[result.node.t] ?? result.node.t} · ${coverageSummary(result.node, result.id) || 'no years'}`} />)}
+                {results.map((result) => <Pick key={result.id} id={result.id} name={result.node.n} detail={`${result.via ? `Found as “${result.via}” · ` : ''}${typeLabel(result.node.t, result.node.k)} · ${coverageSummary(result.node, result.id) || 'no years'}`} />)}
               </ul>
               )
             : (
               <>
                 {recent.length > 0 && <>
                   <h2 className="gov-flows__picks-title">Where you have been</h2>
-                  <ul className="gov-flows__picks">{recent.map((entry) => <Pick key={entry.node} id={entry.node} name={entry.name} detail={TYPE_LABELS[ORG_NODES[entry.node]?.t] ?? ''} />)}</ul>
+                  <ul className="gov-flows__picks">{recent.map((entry) => <Pick key={entry.node} id={entry.node} name={entry.name} detail={ORG_NODES[entry.node] ? typeLabel(ORG_NODES[entry.node].t, ORG_NODES[entry.node].k) : ''} />)}</ul>
                 </>}
                 {starts.ministries.length > 0 && <>
                   <h2 className="gov-flows__picks-title">Ministries that paid the most, {fy}</h2>
@@ -352,11 +355,9 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
   const { schedules } = startingPoints(data)
   const coverage = schedule?.coverage
   const unmatched = unmatchedParts(coverage?.unmatched)
-  const compare = useMemo(() => {
-    if (!dataB) return null
-    const rows = (file) => overviewPayers(file).map((payer) => ({ id: payer.id, name: payer.siteName ?? payer.name, type: payer.id ? 'ministry' : null, printed: [payer.name], amount: payer.total, edges: [] }))
-    return alignYears(rows(data), rows(dataB), { aYear: fy, bYear: vs })
-  }, [data, dataB, fy, vs])
+  // Only two years that both hold the Province's schedule are compared: a missing schedule is not a
+  // ministry that stopped (or started) paying.
+  const compare = useMemo(() => overviewComparison(data, dataB), [data, dataB])
   return (
     <>
       <section className="gov-card gov-flows__group" aria-labelledby="money-overview-title">
@@ -419,8 +420,14 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
       {compare && (
         <section className="gov-card gov-flows__group" aria-labelledby="money-overview-compare">
           <h2 className="gov-flows__group-title" id="money-overview-compare">{fy} against {vs} <span className="gov-muted">· published totals by paying ministry</span></h2>
-          <CompareRows rows={compare} aYear={fy} bYear={vs} onSelectNode={(id) => onHop(id)} onPickEdge={() => {}} all={all} onToggleAll={() => setAll((value) => !value)}
-            per100={per100} bases={{ a: coverage?.total ?? 0, b: dataB.schedules.find((each) => each.kind === 'transfer')?.coverage.total ?? 0 }} />
+          {compare.state === 'compared'
+            ? <CompareRows rows={compare.rows} aYear={fy} bYear={vs} onSelectNode={(id) => onHop(id)} onPickEdge={() => {}} all={all} onToggleAll={() => setAll((value) => !value)}
+              per100={per100} bases={{ a: coverage?.total ?? 0, b: dataB.schedules.find((each) => each.kind === 'transfer')?.coverage.total ?? 0 }} />
+            : (
+              <div className="gov-flows__empty" data-state="not-collected">
+                <p><strong>Provincial transfer data are not available for this comparison.</strong> The Province’s Government Transfers schedule is not held for {compare.missing.join(' or ')}, so no paying ministry can be compared between {fy} and {vs}. This is a gap in the sources, not a change in payments.</p>
+              </div>
+              )}
         </section>
       )}
     </>
@@ -432,14 +439,14 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
 const About = () => (
   <Disclosure className="gov-flows__about" summary="About these figures">
     <ul className="gov-budget__about">
-      <li><strong>Transfers</strong> are cash ministries paid in the fiscal year, from the Province’s Government Transfers schedule; <strong>supplier payments</strong> are cash a body paid in its own schedule’s period. <strong>Grants and contributions</strong> a body prints as a schedule of their own are shown apart from its supplier payments. All are cash, not expense or revenue recognized.</li>
+      <li><strong>Transfers</strong> are cash ministries paid in the fiscal year, from the Province’s Government Transfers schedule; <strong>supplier payments</strong> are what a body lists in its own schedule for that schedule’s period: cash paid where the document says so or its words show it, and otherwise what the document says (one college lists “payments made and/or invoices received”; two grants lists do not say whether their amounts were paid). <strong>Grants and contributions</strong> a body prints as a schedule of their own are shown apart from its supplier payments. None is expense or revenue recognized; each figure line names its measure, and the evidence says where it comes from.</li>
       <li><strong>Organization accounts</strong> are accrual lines of one audited statement: revenue recognized and expense recorded. They are categories, not organizations.</li>
       <li>Nothing is added across schedules or organizations. A ministry pays a health authority, which pays BC Hydro: both are shown; their sum means nothing, and neither is traced into the other.</li>
       <li>Each schedule keeps its own period and label. A payer or payee is joined to the atlas identity standing in that period, and the printed names stay beside the site’s names.</li>
       <li>What is published but not matched, under the threshold, or not collected is stated with each perspective and never drawn as a recipient.</li>
       <li>Figures are as first published. A restatement would be a separate, labelled record.</li>
     </ul>
-    <p className="gov-muted">Research: <code>research/finance/README.md</code>, sections A, B, D and E. Data built {MONEY_CHECKED}.</p>
+    <p className="gov-muted">Research: <code>research/finance/README.md</code>, sections A, B, D and E. Data release <code>{MONEY_RELEASE}</code> (a fingerprint of the data, cited in shared links and exports), checked {MONEY_CHECKED}.</p>
   </Disclosure>
 )
 
@@ -476,17 +483,32 @@ const Trail = ({ trail, compact }) => {
  * its appearances in others', salaries. A held kind opens its perspective (or the Salaries view); a
  * kind with nothing reads "none collected", never a zero. Each kind is a different measure.
  */
-const Holdings = ({ node, onOpen, folded }) => {
+const Holdings = ({ node, fy, onOpen, folded }) => {
   const items = holdingsOf(node, { salaries: MONEY_SALARIES })
   if (!items.length) return null
   const list = (
     <dl className="gov-flows__holdings">
-      {items.map((item) => (
+      {items.map((item) => {
+        // A holding not held in the year on screen opens the period it names, and says so.
+        const targets = holdingTargets(item, fy)
+        return (
         <div key={item.key} className="gov-flows__holding" data-held={item.value ? '' : undefined}>
           <dt>{item.label}</dt>
           <dd>
             {!item.value
               ? <span className="gov-muted">none collected</span>
+              : item.measure && targets.length
+                ? <>
+                  {item.value}
+                  <span className="gov-flows__holding-open">
+                    <span className="gov-muted">Not held for {fy}.</span>
+                    {targets.map((target) => (
+                      <button key={`${target.fy}-${target.text}`} type="button" className="gov-link-button" onClick={() => onOpen(item.measure, item.dir, target.fy)}>
+                        {target.text}{target.note && <span className="gov-muted"> ({target.note})</span>} →
+                      </button>
+                    ))}
+                  </span>
+                </>
               : item.measure
                 ? <button type="button" className="gov-link-button" onClick={() => onOpen(item.measure, item.dir)}>{item.value}</button>
                 : item.salaries
@@ -494,7 +516,8 @@ const Holdings = ({ node, onOpen, folded }) => {
                   : item.value}
           </dd>
         </div>
-      ))}
+        )
+      })}
     </dl>
   )
   return folded
@@ -507,13 +530,18 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
   const atlas = atlasPlace(node, orgType, fy, { relatedPlace: relatedBodyPlace, presentYear: PRESENT_YEAR })
   const Heading = panel ? 'h2' : 'h1'
   const titleId = panel ? 'money-org-panel-title' : 'money-org-title'
-  const kind = `${TYPE_LABELS[orgType] ?? 'Organization'}${ORG_NODES[node]?.k ? ` · ${ORG_NODES[node].k.replace(/-/g, ' ')}` : ''}`
+  // An entity outside the atlas goes by its own legal form ("Public library association"), and says
+  // how it stands to government; its role in the schedules (payer, payee) is read from its rows.
+  const kind = typeLabel(orgType, ORG_NODES[node]?.k)
+  const control = CONTROL_LABELS[ORG_NODES[node]?.g]
   const salaries = ORG_NODES[node]?.l ? { view: 'salaries', employer: ORG_NODES[node].l } : null
+  const profile = ORG_NODES[node]?.p ? <> <SiteLink to={{ view: 'gallery', subject: ORG_NODES[node].p }}>Its profile in the register →</SiteLink></> : null
+  const outside = <><span className="gov-muted">Not an atlas organization: held as a financial counterparty the schedules name.{control ? ` ${control}` : ''}</span>{profile}</>
   const link = atlas
     ? <SiteLink to={atlas}>Atlas record and history →</SiteLink>
     : salaries
-      ? <><span className="gov-muted">A reporting entity the site lists for its schedules, not an atlas organization.</span> <SiteLink to={salaries}>Its salaries →</SiteLink></>
-      : <span className="gov-muted">A reporting entity the site lists for its schedule, not an atlas organization.</span>
+      ? <>{outside} <SiteLink to={salaries}>Its salaries →</SiteLink></>
+      : outside
   return (
     <section className="gov-card gov-flows__org" aria-labelledby={titleId} data-compact={compact ? '' : undefined} data-tight={tight ? '' : undefined}>
       <Trail trail={trail} compact={compact} />
@@ -535,7 +563,7 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
             : <p className="gov-flows__org-links">{link}</p>}
         </div>
       </div>
-      {onOpen && !tight && <Holdings node={node} onOpen={onOpen} folded={compact} />}
+      {onOpen && !tight && <Holdings node={node} fy={fy} onOpen={onOpen} folded={compact} />}
       {perspectiveNote}
       {coverage}
       {!compact && <About />}
@@ -653,9 +681,10 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
     const nextYear = clampYear(fy, next)
     update({ measure: next, fy: nextYear, vs: vs && yearsFor(next).includes(vs) && vs !== nextYear ? vs : null, dir: defaultDirection(node, next, nextYear), edge: null, all: false })
   }
-  // A kind in the holdings panel opens its perspective, from the side it names.
-  const openHolding = useCallback((next, nextDir) => {
-    const nextYear = clampYear(fy, next)
+  // A kind in the holdings panel opens its perspective, from the side it names: in the year on screen,
+  // or in the year of the schedule it names when the year on screen does not hold it.
+  const openHolding = useCallback((next, nextDir, wantedYear) => {
+    const nextYear = wantedYear ?? clampYear(fy, next)
     update({ measure: next, fy: nextYear, vs: vs && yearsFor(next).includes(vs) && vs !== nextYear ? vs : null, dir: nextDir ?? defaultDirection(node, next, nextYear), edge: null, all: false })
   }, [fy, vs, node, update])
   const setYear = (next) => { if (next) update({ fy: next, vs: vs === next ? null : vs, edge: null }) }
@@ -977,7 +1006,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
 
       {(place.stale || place.unknownNode || year.error || other.error) && (
         <div className="gov-flows__notices">
-          {place.stale && <p className="gov-notice" role="note">This link was made with the data of {place.data}. The data has been updated since ({MONEY_CHECKED}), so figures may differ from when it was shared.</p>}
+          {place.stale && <p className="gov-notice" role="note">This link was made with data {/^\d{4}-\d{2}-\d{2}$/.test(place.data) ? `checked ${place.data}` : `release ${place.data}`}. The data has changed since (release {MONEY_RELEASE}, checked {MONEY_CHECKED}), so figures may differ from when it was shared.</p>}
           {place.unknownNode && <p className="gov-notice" role="note">The link named an organization this view does not hold (“{place.unknownNode}”). Choose one from the toolbar.</p>}
           {year.error && <p className="gov-notice gov-money__warning" role="alert">The {fy} relationships could not be loaded. <button type="button" className="gov-link-button" onClick={year.retry}>Retry</button></p>}
           {other.error && <p className="gov-notice gov-money__warning" role="alert">The {vs} relationships could not be loaded for the comparison. <button type="button" className="gov-link-button" onClick={other.retry}>Retry</button></p>}

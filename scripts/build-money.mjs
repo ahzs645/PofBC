@@ -35,16 +35,18 @@
 //   node scripts/build-money.mjs --check  fail if any output differs from what is on disk
 //   node scripts/build-money.mjs --report also print the payer joins by year
 
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
-  EPISODES, OFFICE_IDS, bodyType, episodeStandsDuring, episodeStandsIn, isSiteBody, ministryJoiner, nameOf, parseCsv, searchNamesOf, standsDuring
+  EPISODES, OFFICE_IDS, bodyType, episodeStandsDuring, episodeStandsIn, isSiteBody, ministryJoiner, nameOf, parseCsv, payeeKey, searchNamesOf, standsDuring
 } from './lib/finance-ids.mjs'
 import { atlas, related } from './lib/finance-ids.mjs'
 import { SALARY_EMPLOYERS, SALARY_INDEX } from '../src/government/salaryIndex.js'
+import { MUNICIPAL_PROFILE_BY_EMPLOYER } from '../src/salaries/municipalProfiles.js'
 
-export const MONEY_CHECKED = '2026-11-29'
+export const MONEY_CHECKED = '2026-12-01'
 const TRANSFERS_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/903c41c4-09c7-4af9-a43c-af3b6ff5c705'
 const TRANSFERS_TITLE = 'CRF Detailed Schedules of Payments – Government Transfers (BC Data Catalogue, Open Government Licence – British Columbia)'
 const CRF_DATASET = 'https://catalogue.data.gov.bc.ca/dataset/f6bad1d5-d1dc-4fdd-a076-650f55cc3fbc'
@@ -65,6 +67,19 @@ export const SCHEDULE_KINDS = {
 // One named locale, not the machine's default, so --check gives the same order on every machine.
 const byText = new Intl.Collator('en').compare
 const MATCH_RULES = ['decision', 'school-district', 'name']
+/**
+ * What a body's schedule's amounts are (suppliers/index.csv `basis`): cash paid; accrual; payments made
+ * and/or invoices received, as a schedule may say it mixes them; or unspecified, where the document does
+ * not say whether its amounts were paid. `basis_stated` says whether the document states it.
+ */
+export const SCHEDULE_BASES = ['cash', 'accrual', 'payments-and-invoices', 'unspecified']
+/** How an entity stands to government (suppliers/entities.csv `control`; finance_identity.py CONTROLS). */
+export const ENTITY_CONTROLS = ['province', 'local-government', 'local-government-members', 'municipal-board', 'association']
+/**
+ * What a printed row of a body's schedule is, where it is not a payment for goods or services
+ * (suppliers/relationships.csv): `remittance`, taxes, fees or fines paid over to a government.
+ */
+export const RELATIONSHIPS = ['remittance']
 
 /** "2024-25" for the fiscal year ending 31 March 2025. */
 export const yearOfFye = (fye) => `${fye - 1}-${String(fye).slice(2)}`
@@ -112,6 +127,11 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       if (isSiteBody(row.entity_id) || EPISODES.has(row.entity_id) || OFFICE_IDS.has(row.entity_id)) fail(`suppliers/entities.csv: ${row.entity_id} is already a site id`)
       if (entities.has(row.entity_id)) fail(`suppliers/entities.csv: ${row.entity_id} twice`)
       if (!row.name) fail(`suppliers/entities.csv: ${row.entity_id} has no name`)
+      // What an entity is (kind) and how it stands to government (control) are separate facts, each
+      // stated: a library or a village paid public money is not thereby a provincial body.
+      if (!ENTITY_CONTROLS.includes(row.control)) fail(`suppliers/entities.csv: ${row.entity_id} control ${JSON.stringify(row.control)} is not one of ${ENTITY_CONTROLS.join(', ')}`)
+      if (!['name', 'decision'].includes(row.match)) fail(`suppliers/entities.csv: ${row.entity_id} match ${JSON.stringify(row.match)}`)
+      if (!row.kind || !row.source_title || !/^https:\/\//.test(row.source_url ?? '')) fail(`suppliers/entities.csv: ${row.entity_id} needs a kind and a source`)
       entities.set(row.entity_id, row)
     }
   }
@@ -119,10 +139,70 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
   // The node map: every id an edge or schedule names, with a display name and a type.
   const nodeOf = (id) => {
     if (EPISODES.has(id)) return { name: EPISODES.get(id).name, type: 'ministry' }
-    if (entities.has(id)) return { name: entities.get(id).name, type: 'entity', ...(entities.get(id).kind ? { kind: entities.get(id).kind } : {}) }
+    if (entities.has(id)) {
+      const entity = entities.get(id)
+      return { name: entity.name, type: 'entity', ...(entity.kind ? { kind: entity.kind } : {}), ...(entity.control ? { control: entity.control } : {}) }
+    }
     if (id === 'legislative-assembly') return { name: 'Legislative Assembly of British Columbia', type: 'office' }
     if (isSiteBody(id)) return { name: nameOf(id), type: bodyType(id) }
     return fail(`${id} is not a site body, ministry episode, office or entity`)
+  }
+
+  // The hand decision behind every row joined by one (match rule `decision`), found as the importer found
+  // it (research/finance/scripts/finance_identity.py): the importer's own alias-decisions.csv first (in a
+  // body's schedule, a decision made for that payer before one for every payer), then the shared, possibly
+  // dated identity-decisions.csv. Each is recorded once per year file under a reference, and the edge
+  // carries the reference (`toWhy`), so a reader sees why that printed name is that organization.
+  const decisionRefs = new Map()
+  const decisionFiles = {
+    transfers: { file: 'transfers/alias-decisions.csv', path: join(finance, 'transfers', 'alias-decisions.csv'), key: (row) => row.payee_key },
+    crf: { file: 'crf-suppliers/alias-decisions.csv', path: join(crf, 'alias-decisions.csv'), key: (row) => row.payee_key },
+    suppliers: { file: 'suppliers/alias-decisions.csv', path: join(suppliers, 'alias-decisions.csv'), key: (row) => row.supplier_as_printed }
+  }
+  const ownDecisions = {}
+  for (const [importer, table] of Object.entries(decisionFiles)) {
+    ownDecisions[importer] = new Map()
+    if (!existsSync(table.path)) continue
+    for (const row of csv(table.path)) {
+      const key = payeeKey(table.key(row))
+      ownDecisions[importer].set(key, [...(ownDecisions[importer].get(key) ?? []), row])
+    }
+  }
+  const identityFile = join(finance, 'identity-decisions.csv')
+  const identityDecisions = new Map()
+  if (existsSync(identityFile)) for (const row of csv(identityFile)) identityDecisions.set(row.payee_key, [...(identityDecisions.get(row.payee_key) ?? []), row])
+  const firstDay = (day) => (day.length === 4 ? `${day}-01-01` : day.length === 7 ? `${day}-01` : day)
+  const lastDay = (day) => (day.length === 4 ? `${day}-12-31` : day.length === 7 ? new Date(Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)), 0)).toISOString().slice(0, 10) : day)
+  const decisionFor = (importer, printed, { payer = null, period = null, first, last, body, at }) => {
+    const key = payeeKey(printed)
+    const own = ownDecisions[importer].get(key) ?? []
+    // A body's decisions: for this schedule (payer and period), else for this payer, else for every payer.
+    const mine = importer === 'suppliers'
+      ? own.find((row) => row.payer_id === payer && row.period_label === period) ?? own.find((row) => row.payer_id === payer && !row.period_label) ?? own.find((row) => !row.payer_id)
+      : own[0]
+    let ref
+    let record
+    if (mine) {
+      ref = `${decisionFiles[importer].file}#${key}${mine.payer_id ? `@${mine.payer_id}` : ''}${mine.period_label ? `/${mine.period_label}` : ''}`
+      record = { file: decisionFiles[importer].file, key, body: mine.body_id || null, note: mine.note, ...(mine.payer_id ? { payer: mine.payer_id } : {}), ...(mine.period_label ? { period: mine.period_label } : {}) }
+    } else {
+      const rows = identityDecisions.get(key) ?? []
+      const holds = (row, day) => (!row.from || firstDay(row.from) <= day) && (!row.to || lastDay(row.to) >= day)
+      const overlaps = (row) => (!row.from || firstDay(row.from) <= last) && (!row.to || lastDay(row.to) >= first)
+      const pick = rows.filter((row) => holds(row, last))
+      const found = (pick.length ? pick : rows.filter(overlaps))[0]
+      if (!found) fail(`${at}: joined by decision, but no decision names ${JSON.stringify(printed)}`)
+      ref = `identity-decisions.csv#${key}@${found.from || ''}..${found.to || ''}`
+      record = {
+        file: 'identity-decisions.csv', key, body: found.body_id || null, note: found.note,
+        ...(found.from ? { from: found.from } : {}), ...(found.to ? { to: found.to } : {}),
+        source: { title: found.source_title, url: found.source_url }
+      }
+    }
+    if (record.body !== body) fail(`${at}: the decision for ${JSON.stringify(printed)} names ${record.body}, the row ${body}`)
+    if (!record.note) fail(`${at}: the decision for ${JSON.stringify(printed)} gives no reason`)
+    decisionRefs.set(ref, record)
+    return ref
   }
 
   // The exact version of each official file read (source-versions.csv, record_source_versions.py):
@@ -158,6 +238,16 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
   }
   const { match } = ministryJoiner(payerIds.map((row) => ({ ...row, fiscal_year: row.fye ? yearOfFye(Number(row.fye)) : '' })), 'transfers/payer-ids.csv')
   const decisionUsed = new Set()
+  // A transfer kept although the atlas dates do not place its body in the year, with its review
+  // (transfers/date-review.csv): carried on the edge, so it never reads as an ordinary match.
+  const reviewFile = join(transferDir, 'date-review.csv')
+  const dateReviews = new Map()
+  if (existsSync(reviewFile)) {
+    for (const row of csv(reviewFile)) {
+      if (!row.status || !row.note || !/^https:\/\//.test(row.source_url ?? '')) fail(`transfers/date-review.csv: ${row.fye} ${row.payee_as_printed} needs a status, a note and a source`)
+      dateReviews.set(`${row.fye}|${row.payee_as_printed}|${row.ministry_as_printed}|${row.body_id}`, { status: row.status, note: row.note, source: { title: row.source_title, url: row.source_url }, used: false })
+    }
+  }
   const joins = []
 
   for (const file of totals) {
@@ -173,7 +263,13 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       if (payers.has(printed)) fail(`transfers/payer-totals.csv: ${printed} twice in FYE ${fye}`)
       const found = match(printed, year)
       if (!found) fail(`FYE ${fye}: no atlas identity for the payer ${JSON.stringify(printed)}; decide it in transfers/payer-ids.csv`)
-      if (found.how === 'decision') decisionUsed.add(payerIds.find((each) => each.as_printed === printed && (!each.fye || Number(each.fye) === fye)))
+      let why = null
+      if (found.how === 'decision') {
+        const decided = payerIds.find((each) => each.as_printed === printed && (!each.fye || Number(each.fye) === fye))
+        decisionUsed.add(decided)
+        why = `transfers/payer-ids.csv#${printed}${decided.fye ? `@${decided.fye}` : ''}`
+        decisionRefs.set(why, { file: 'transfers/payer-ids.csv', key: printed, body: decided.body_id || null, note: decided.note, ...(decided.fye ? { fye: Number(decided.fye) } : {}) })
+      }
       if (found.id) {
         const stands = EPISODES.has(found.id) ? episodeStandsIn(found.id, year) : standsDuring(found.id, start, end)
         if (!stands) fail(`FYE ${fye}: ${JSON.stringify(printed)} joins ${found.id} (${found.how}), which does not stand in ${year}; decide it in transfers/payer-ids.csv`)
@@ -182,7 +278,7 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       if (!PAYER_JOINS.includes(found.how)) fail(`FYE ${fye}: ${JSON.stringify(printed)} joins ${found.id} only by a name no episode bears in ${year}; decide it in transfers/payer-ids.csv`)
       const join = found.id ? found.how : 'unjoined'
       payers.set(printed, {
-        id: found.id, name: printed, join, ...(found.note ? { note: found.note } : {}),
+        id: found.id, name: printed, join, ...(found.note ? { note: found.note } : {}), ...(why && found.id ? { why } : {}),
         rows: Number(row.rows), total: Number(row.total), matchedRows: Number(row.matched_rows), matchedTotal: Number(row.matched_total)
       })
       joins.push({ fye, printed, id: found.id, join, note: found.note, rows: Number(row.rows), total: Number(row.total) })
@@ -236,9 +332,14 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       nodeOf(row.body_id)
       const by = matchedBy.get(payer.name) ?? { rows: 0, total: 0 }
       matchedBy.set(payer.name, { rows: by.rows + 1, total: by.total + amount })
+      const toWhy = row.match_rule === 'decision' ? decisionFor('transfers', row.payee_as_printed, { first: start, last: end, body: row.body_id, at: `transfers/fye${fye}.csv row ${sourceRow}` }) : null
+      const reviewed = dateReviews.get(`${fye}|${row.payee_as_printed}|${row.ministry_as_printed}|${row.body_id}`)
+      if (isSiteBody(row.body_id) && !standsDuring(row.body_id, start, end) && !reviewed) fail(`transfers/fye${fye}.csv row ${sourceRow}: ${row.body_id} does not stand in ${year}, and transfers/date-review.csv has no review of it`)
+      if (reviewed) reviewed.used = true
+      const review = reviewed ? { status: reviewed.status, note: reviewed.note, source: reviewed.source } : null
       edges.push({
-        schedule: id, from: payer.id, fromName: row.ministry_as_printed, fromJoin: payer.join,
-        to: row.body_id, toName: row.payee_as_printed, toJoin: row.match_rule, amount, row: sourceRow
+        schedule: id, from: payer.id, fromName: row.ministry_as_printed, fromJoin: payer.join, ...(payer.why ? { fromWhy: payer.why } : {}),
+        to: row.body_id, toName: row.payee_as_printed, toJoin: row.match_rule, ...(toWhy ? { toWhy } : {}), ...(review ? { review } : {}), amount, row: sourceRow
       })
     }
     if (edges.length !== coverage.matchedRows) fail(`transfers/fye${fye}.csv has ${edges.length} rows, totals.csv says ${coverage.matchedRows}`)
@@ -260,12 +361,26 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     })
     target.edges.push(...edges)
   }
+  for (const [key, reviewed] of dateReviews) if (!reviewed.used) fail(`transfers/date-review.csv: ${key} names no transfer row`)
   for (const row of payerIds) if (!decisionUsed.has(row)) fail(`transfers/payer-ids.csv: ${row.as_printed} ${row.fye} matches no printed payer`)
 
   // ── Supplier schedules ───────────────────────────────────────────────────────────────────────────
 
   const indexFile = join(suppliers, 'index.csv')
   const supplierSchedules = []
+  // Rows typed by hand as other than a payment for goods or services, each by its schedule and its
+  // name exactly as printed (suppliers/relationships.csv). Every one must name a matched row.
+  const relationships = new Map()
+  const relationshipFile = join(suppliers, 'relationships.csv')
+  if (existsSync(relationshipFile)) {
+    for (const row of csv(relationshipFile)) {
+      const key = `${row.payer_id}|${row.kind}|${row.period_label}|${row.supplier_as_printed}`
+      if (!RELATIONSHIPS.includes(row.relationship)) fail(`suppliers/relationships.csv: ${key} relationship ${JSON.stringify(row.relationship)}`)
+      if (!row.note) fail(`suppliers/relationships.csv: ${key} has no note`)
+      if (relationships.has(key)) fail(`suppliers/relationships.csv: ${key} twice`)
+      relationships.set(key, { relationship: row.relationship, used: false })
+    }
+  }
   if (existsSync(indexFile)) {
     const seen = new Map()
     for (const entry of csv(indexFile)) {
@@ -285,6 +400,8 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       if (isSiteBody(payer) && !standsDuring(payer, entry.period_start, entry.period_end)) fail(`${where}: ${payer} does not stand in the period`)
       if (!/^https?:\/\//.test(entry.document_url)) fail(`${where}: document_url`)
       if (!['yes', 'no'].includes(entry.reconciled)) fail(`${where}: reconciled is ${JSON.stringify(entry.reconciled)}`)
+      if (!SCHEDULE_BASES.includes(entry.basis)) fail(`${where}: basis is ${JSON.stringify(entry.basis)}, not one of ${SCHEDULE_BASES.join(', ')}`)
+      if (!['yes', 'no'].includes(entry.basis_stated) || !entry.basis_wording) fail(`${where}: basis_stated and basis_wording say whether and where the document states its basis`)
       const whole = (key) => {
         const value = Number(entry[key])
         if (entry[key] === '' || !Number.isInteger(value) || value < 0) fail(`${where}: ${key} is ${JSON.stringify(entry[key])}`)
@@ -322,10 +439,13 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
         if (!MATCH_RULES.includes(row.match_rule)) fail(`${at}: match rule ${row.match_rule}`)
         if (!row.supplier_as_printed) fail(`${at}: no supplier name`)
         nodeOf(row.body_id)
+        const typed = relationships.get(`${payer}|${entry.kind}|${entry.period_label}|${row.supplier_as_printed}`)
+        if (typed) typed.used = true
+        const toWhy = row.match_rule === 'decision' ? decisionFor('suppliers', row.supplier_as_printed, { payer, period: entry.period_label, first: entry.period_start, last: entry.period_end, body: row.body_id, at }) : null
         return {
           schedule: id, from: payer, fromName: entry.payer_as_printed, fromJoin: 'schedule',
-          to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, amount: Number(row.amount),
-          row: sourceRow, ...(row.pdf_page !== '' ? { page } : {})
+          to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, ...(toWhy ? { toWhy } : {}), amount: Number(row.amount),
+          row: sourceRow, ...(row.pdf_page !== '' ? { page } : {}), ...(typed ? { rel: typed.relationship } : {})
         }
       })
       const matchedRows = whole('matched_rows')
@@ -354,7 +474,8 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
           ...(versionOf('suppliers', `${payer}/${entry.period_label}`) ? { version: versionOf('suppliers', `${payer}/${entry.period_label}`) } : {})
         },
         period: { label: entry.period_label, start: entry.period_start, end: entry.period_end },
-        basis: entry.basis || 'cash', status: 'actual', threshold: entry.threshold === '' ? null : Number(entry.threshold), unit: entry.unit || 'dollars',
+        // What the amounts are, as the document says or as read from its own words; never cash by default.
+        basis: entry.basis, basisStated: entry.basis_stated === 'yes', basisWording: entry.basis_wording, status: 'actual', threshold: entry.threshold === '' ? null : Number(entry.threshold), unit: entry.unit || 'dollars',
         ...(printsCents ? { cents: true } : {}),
         method: entry.method, locator: 'page',
         coverage: {
@@ -373,6 +494,7 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       supplierSchedules.push({ year, schedule })
     }
   }
+  for (const [key, typed] of relationships) if (!typed.used) fail(`suppliers/relationships.csv: ${key} names no matched row`)
 
   // ── The Province's Other Supplier Payments ──────────────────────────────────────────────────────
   //
@@ -420,9 +542,10 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
         if (!MATCH_RULES.includes(row.match_rule)) fail(`${at}: match rule ${row.match_rule}`)
         if (!row.supplier_as_printed) fail(`${at}: no supplier name`)
         nodeOf(row.body_id)
+        const toWhy = row.match_rule === 'decision' ? decisionFor('crf', row.supplier_as_printed, { first: start, last: end, body: row.body_id, at }) : null
         return {
           schedule: id, from: CRF_PAYER, fromName: 'Consolidated Revenue Fund', fromJoin: 'schedule',
-          to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, amount: Number(row.amount), row: sourceRow
+          to: row.body_id, toName: row.supplier_as_printed, toJoin: row.match_rule, ...(toWhy ? { toWhy } : {}), amount: Number(row.amount), row: sourceRow
         }
       })
       const coverage = {
@@ -498,7 +621,10 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
       for (const payer of schedule.payers ?? []) if (payer.id) { ids.add(payer.id); role(payer.id, kindKey[schedule.kind][0], year) }
     }
     const yearNodes = Object.fromEntries([...ids].sort().map((id) => [id, nodeOf(id)]))
-    files.set(`${year}.json`, `${JSON.stringify({ year, period, checked: MONEY_CHECKED, schedules, edges, nodes: yearNodes })}\n`)
+    // Each hand decision an edge or paying ministry of the year rests on, once, under its reference.
+    const refs = new Set([...edges.flatMap((edge) => [edge.fromWhy, edge.toWhy]), ...schedules.flatMap((schedule) => (schedule.payers ?? []).map((payer) => payer.why))].filter(Boolean))
+    const decisions = Object.fromEntries([...refs].sort().map((ref) => [ref, decisionRefs.get(ref)]))
+    files.set(`${year}.json`, `${JSON.stringify({ year, period, checked: MONEY_CHECKED, schedules, edges, nodes: yearNodes, decisions })}\n`)
     const transfer = schedules.find((schedule) => schedule.kind === 'transfer')
     index.push({
       year, start: period.start, end: period.end, schedules: schedules.length, edges: edges.length,
@@ -523,14 +649,16 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     return out.map((run) => run.map((start) => yearOfFye(start + 1)))
   }
   const indexNodes = Object.fromEntries([...nodes.keys()].sort().map((id) => {
-    const { name, type, kind, roles } = nodes.get(id)
+    const { name, type, kind, control, roles } = nodes.get(id)
     const entity = entities.get(id)
     const also = searchNamesOf(id, name, entity?.aliases ? entity.aliases.split('|') : [])
     return [id, {
-      n: name, t: type, ...(kind ? { k: kind } : {}),
+      n: name, t: type, ...(kind ? { k: kind } : {}), ...(control ? { g: control } : {}),
       ...(also.length ? { a: also } : {}),
-      // An entity's key in the site's salaries data, so its card can go to its employer record.
+      // An entity's key in the site's salaries data, so its card can go to its employer record, and its
+      // profile in the gallery's register where that employer has one (a municipality's logo and arms).
       ...(entity?.link ? { l: entity.link } : {}),
+      ...(entity?.link && MUNICIPAL_PROFILE_BY_EMPLOYER[entity.link] ? { p: MUNICIPAL_PROFILE_BY_EMPLOYER[entity.link] } : {}),
       ...Object.fromEntries(Object.keys(roles).sort().map((key) => [key, runs(roles[key])]))
     }]
   }))
@@ -540,6 +668,14 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
     crfSuppliers: { title: CRF_TITLE, url: CRF_DATASET },
     suppliers: supplierSchedules.map(({ schedule }) => ({ id: schedule.id, payer: schedule.payer, title: schedule.source.title, url: schedule.source.url }))
   }
+  // The release: a fingerprint of everything generated (each year file, the index's years, sources and
+  // organizations), so a citation link or an export names the exact data it was made from. It changes
+  // with any change of content, two on one day included; MONEY_CHECKED stays the readable date.
+  const fingerprint = createHash('sha256')
+  for (const name of [...files.keys()].sort()) fingerprint.update(name).update('\0').update(files.get(name)).update('\0')
+  fingerprint.update(JSON.stringify([index, sources, indexNodes]))
+  const release = fingerprint.digest('hex').slice(0, 12)
+  for (const [name, text] of files) files.set(name, `{"release":${JSON.stringify(release)},${text.slice(1)}`)
   const indexSource = `// Generated by scripts/build-money.mjs from research/finance/ (transfers/, suppliers/,
 // crf-suppliers/). Do not edit.
 //
@@ -551,14 +687,18 @@ export const buildMoney = ({ finance = resolve('research/finance'), suppliers = 
 // with one, each schedule of grants and contributions (grant). Coverage is never summed across
 // schedules.
 // MONEY_NODES: per organization id, n its name, t its type (ministry, office, body, sub-agency,
-// local, related, entity; k an entity's kind, l its key in the salaries data), a the other names it
+// local, related, entity; k an entity's kind, g how it stands to government, l its key in the
+// salaries data, p its profile in the gallery's register), a the other names it
 // may be searched by (short name, aliases, recorded and legal names), and the fiscal years it pays (tp, sp, gp) or is paid
 // (tr, sr, gr) in government transfers (t…), supplier payments (s…) and grants and contributions
 // (g…), as runs of consecutive fiscal years, each [first, last]. A ministry is a payer (tp) in every year the schedule prints it, even
 // when none of its payees is a site body. The edges themselves are in
 // public/money/<fiscal-year>.json (research/finance/README.md, section E).
+// MONEY_CHECKED is the day the data was last checked; MONEY_RELEASE a fingerprint of its content
+// (SHA-256, first 12 hex digits), which every year file carries as "release" and links cite.
 
 export const MONEY_CHECKED = ${JSON.stringify(MONEY_CHECKED)}
+export const MONEY_RELEASE = ${JSON.stringify(release)}
 export const MONEY_YEARS = ${JSON.stringify(index)}
 export const MONEY_SOURCES = ${JSON.stringify(sources, null, 2)}
 export const MONEY_NODES = ${JSON.stringify(indexNodes)}
@@ -601,7 +741,8 @@ export const MONEY_SALARIES = ${JSON.stringify(Object.fromEntries(Object.entries
     grantSchedules: supplierSchedules.filter(({ schedule }) => schedule.kind === 'grant').length,
     crfSchedules: crfSchedules.length,
     nodes: nodes.size,
-    joins
+    joins,
+    release
   }
   return { files, indexSource, holdingsSource, stats }
 }
@@ -630,7 +771,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     for (const [name, text] of files) writeFileSync(join(PUBLIC_OUT, name), text)
   }
   const joined = stats.joins.filter((each) => each.id)
-  console.log(`${stats.years} years, ${stats.edges} edges, ${stats.supplierSchedules} supplier schedules, ${stats.grantSchedules} grants schedules, ${stats.crfSchedules} CRF supplier schedules, ${stats.nodes} organizations; transfer payers joined ${joined.length} of ${stats.joins.length} (by rows ${joined.reduce((sum, each) => sum + each.rows, 0)} of ${stats.joins.reduce((sum, each) => sum + each.rows, 0)})${CHECK ? ' — up to date' : ''}`)
+  console.log(`${stats.years} years, ${stats.edges} edges, ${stats.supplierSchedules} supplier schedules, ${stats.grantSchedules} grants schedules, ${stats.crfSchedules} CRF supplier schedules, ${stats.nodes} organizations; transfer payers joined ${joined.length} of ${stats.joins.length} (by rows ${joined.reduce((sum, each) => sum + each.rows, 0)} of ${stats.joins.reduce((sum, each) => sum + each.rows, 0)}); release ${stats.release}${CHECK ? ' — up to date' : ''}`)
   if (process.argv.includes('--report')) {
     for (const fye of [...new Set(stats.joins.map((each) => each.fye))]) {
       const all = stats.joins.filter((each) => each.fye === fye)
