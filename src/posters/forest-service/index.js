@@ -7,11 +7,23 @@ import ashtrayReference from './use-your-ashtray.reference.png'
 import raccoon from './coons-age-raccoon.webp'
 import fireKillsReference from './fire-kills.reference.jpg'
 import fireNoticeReference from './fire-notice.reference.webp'
+import paulBunyanReference from './paul-bunyan.reference.webp'
+import holdThatMatchReference from './hold-that-match.reference.webp'
 
 // Proof sheets a panel shows, by the name the data gives them.
 const FIGURES = { 'reward-living-forest': { 'reward-comparison': rewardComparison } }
 
 const REFERENCES = {
+  'paul-bunyan': {
+    src: paulBunyanReference,
+    box: FOREST_SERVICE_POSTERS['paul-bunyan'].parts.overview.box,
+    caption: 'The archived advertisement in The Summerland Review, 8 August 1946, page 6, composed from the museum’s 300 dpi PDF scan and rectified to the drawing’s 1000 × 1810 unit page. It matches the supplied clipping and retains the source’s uneven ink and scan damage.'
+  },
+  'hold-that-match': {
+    src: holdThatMatchReference,
+    box: FOREST_SERVICE_POSTERS['hold-that-match'].parts.overview.box,
+    caption: 'The archived advertisement in The Summerland Review, 22 August 1946, page 7, composed from the museum’s 300 dpi PDF scan and rectified to the drawing’s 1000 × 1830 unit page. This complete scan also supplies the bottom border cut off in the supplied clipping.'
+  },
   'fire-notice': {
     src: fireNoticeReference,
     box: FOREST_SERVICE_POSTERS['fire-notice'].parts.overview.box,
@@ -45,7 +57,9 @@ const DRAWINGS = {
   'prevent-forest-fires': () => import('./prevent-forest-fires.svg?raw'),
   'matches-not-for-children': () => import('./matches-not-for-children.svg?raw'),
   'fire-kills': () => import('./fire-kills.svg?raw'),
-  'fire-notice': () => import('./fire-notice.svg?raw')
+  'fire-notice': () => import('./fire-notice.svg?raw'),
+  'paul-bunyan': () => import('./paul-bunyan.svg?raw'),
+  'hold-that-match': () => import('./hold-that-match.svg?raw')
 }
 
 export const loaderFor = (id) => async () => {

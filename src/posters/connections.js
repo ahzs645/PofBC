@@ -13,6 +13,7 @@
 
 import { ASHTRAY_REGULATIONS, ASHTRAY_ROAD_MARKER } from './forest-service/ashtray.js'
 import { FIRE_NOTICE_ARMS_SOURCE, FIRE_NOTICE_SOURCE } from './forest-service/fire-notice.js'
+import { NEWSPAPER_NOTICE_ARMS_SOURCE, NEWSPAPER_NOTICE_SOURCES } from './forest-service/newspaper-notices.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle, bearAwareWindowId } from '../initiatives/bearAwareArtwork.js'
 import { POSTERS } from './catalogue.js'
 
@@ -181,9 +182,43 @@ const tourismCampaignConnections = (id) => [
   }
 ]
 
+const newspaperNoticeConnections = (id, other) => [
+  {
+    ...SERVICE_COLLECTION,
+    note: 'The advertisement prints British Columbia Forest Service above Department of Lands and Forests. The linked collection holds the service’s patches and emblems.'
+  },
+  {
+    group: 'issuer', rel: 'Printed department', label: 'Department of Lands and Forests',
+    note: 'Government · 1946: the department named in the advertisement’s signature.',
+    to: body('department-of-lands-and-forests-1945', 1946), certainty: 'printed'
+  },
+  {
+    group: 'context', rel: 'Dated newspaper appearance', label: NEWSPAPER_NOTICE_SOURCES[id].label,
+    note: 'The museum’s scan verifies the issue date and printed page. This dates the advertisement’s appearance here, not its design’s first issue or adoption.',
+    href: NEWSPAPER_NOTICE_SOURCES[id].href, certainty: 'documented'
+  },
+  {
+    group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
+    note: 'The clean vector reuses a related PofBC reconstruction of historical arms. The advertisement’s exact engraved block is unverified; the reused component’s later source does not date this notice.',
+    href: NEWSPAPER_NOTICE_ARMS_SOURCE.href, certainty: 'documented'
+  },
+  {
+    group: 'objects', rel: 'Another August 1946 advertisement', label: POSTERS[other].title,
+    note: 'The same printed issuer and prevention appeal appear in another Summerland Review issue that month. The notices use different headline, border and slogan treatments.',
+    to: piece(other), certainty: 'documented'
+  },
+  {
+    group: 'objects', rel: 'Related Forest Service notice', label: POSTERS['fire-notice'].title,
+    note: 'A separate, undated notice calls people to fight fire and lists wages and meal deductions. It provides a comparison of the service’s printed instructions, without establishing a shared campaign or date.',
+    to: piece('fire-notice'), certainty: 'thematic'
+  }
+]
+
 // ── The connections, by piece ───────────────────────────────────────────────────────────────────
 
 const BY_POSTER = {
+  'paul-bunyan': newspaperNoticeConnections('paul-bunyan', 'hold-that-match'),
+  'hold-that-match': newspaperNoticeConnections('hold-that-match', 'paul-bunyan'),
   'fire-notice': [
     {
       group: 'context', rel: 'Source photograph', label: 'BC Forest Service Centenary Society · item 487',

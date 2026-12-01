@@ -24,6 +24,8 @@ import preventFiresThumb from './forest-service/prevent-forest-fires.thumb.jpg'
 import matchesThumb from './forest-service/matches-not-for-children.thumb.jpg'
 import fireKillsThumb from './forest-service/fire-kills.svg?url'
 import fireNoticeThumb from './forest-service/fire-notice.svg?url'
+import paulBunyanThumb from './forest-service/paul-bunyan.svg?url'
+import holdThatMatchThumb from './forest-service/hold-that-match.svg?url'
 import goFerriesThumb from './bc-ferries/go-bc-ferries.svg?url'
 import queenThumb from './bc-ferries/queen-of-sidney.svg?url'
 import wildlifeThumb from './wildlife-trees/thumbnail.jpg'
@@ -63,6 +65,8 @@ const LOADERS = {
   'matches-not-for-children': forestService('matches-not-for-children'),
   'fire-kills': forestService('fire-kills'),
   'fire-notice': forestService('fire-notice'),
+  'paul-bunyan': forestService('paul-bunyan'),
+  'hold-that-match': forestService('hold-that-match'),
   'be-careful': forestService('be-careful'),
   'wildlife-trees': () => import('./wildlife-trees/index.js').then((module) => module.load()),
   'beware-these-alien-invaders': noxiousWeeds('beware-these-alien-invaders'),
@@ -97,6 +101,8 @@ const THUMBNAILS = {
   'matches-not-for-children': matchesThumb,
   'fire-kills': fireKillsThumb,
   'fire-notice': fireNoticeThumb,
+  'paul-bunyan': paulBunyanThumb,
+  'hold-that-match': holdThatMatchThumb,
   'be-careful': beCarefulThumb,
   'wildlife-trees': wildlifeThumb,
   'beware-these-alien-invaders': bewareThumb,

@@ -17,6 +17,7 @@ palettes and validation records are here. New packages identify any retained ref
 | `matches-not-for-children/` | MATCHES ARE NOT FOR CHILDREN!! British Columbia Forest Service, F. P. 19 | `src/posters/forest-service/matches-not-for-children.svg`, a **lighter copy**, ids prefixed (below) |
 | `fire-kills/` | FIRE KILLS · BE CAREFUL, B.C. Forest Service | `src/posters/forest-service/fire-kills.svg`, the colour master with **ids prefixed** and editor markup removed; `fire-kills.reference.jpg` is the supplied photograph PDP05348 cropped to the drawing's square, for comparison |
 | `fire-notice/` | FIRE NOTICE! — undated Forest Service pay notice | `src/posters/forest-service/fire-notice.svg`, constructed headline and fitted body outlines; editable text, partial font, source record and overlays in the package |
+| `forest-service-newspaper-notices/` | Paul Bunyan Should Have Written This; Hold That Match! — *The Summerland Review*, 8 and 22 August 1946 | `src/posters/forest-service/paul-bunyan.svg` and `hold-that-match.svg`; outlined masters, editable variants, reconstructed headline font, fitted serif fonts, archival crops and comparison sheets |
 | `forest-service-emblem/` | The Forest Service evergreen emblem | `src/internal/forest-service-emblem.svg`, unchanged; also drawn into the two posters above |
 | `go-bc-ferries/` | GO B.C. FERRIES — car decal | `src/posters/bc-ferries/go-bc-ferries.svg`, unchanged |
 | `queen-of-sidney/` | Queen of Sidney — car decal | `src/posters/bc-ferries/queen-of-sidney.svg`, **layer ids renamed** (below) |

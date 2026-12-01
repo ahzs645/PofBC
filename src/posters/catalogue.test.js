@@ -56,6 +56,8 @@ const DRAWINGS = {
   'matches-not-for-children': read('./forest-service/matches-not-for-children.svg'),
   'fire-kills': read('./forest-service/fire-kills.svg'),
   'fire-notice': read('./forest-service/fire-notice.svg'),
+  'paul-bunyan': read('./forest-service/paul-bunyan.svg'),
+  'hold-that-match': read('./forest-service/hold-that-match.svg'),
   'go-bc-ferries': read('./bc-ferries/go-bc-ferries.svg'),
   'queen-of-sidney': read('./bc-ferries/queen-of-sidney.svg'),
   'wildlife-trees': read('./wildlife-trees/wildlife-trees.svg'),
