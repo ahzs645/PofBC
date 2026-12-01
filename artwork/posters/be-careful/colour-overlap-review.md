@@ -3,27 +3,29 @@
 The reference is the supplied `479 - Window decal - Be Careful - Prevent Forest Fires.jpg`,
 a 365 × 285 pixel JPEG. The [Posters viewer](https://projects.ahmadjalil.com/PofBC/?view=posters&poster=be-careful)
 uses this registered image under **About → Overlay** with **Colour reconstruction**
-selected. **Bulletin monochrome** loads the separately registered 1960 bulletin image.
+selected. **Bulletin monochrome** loads the vector and reference for the 1960
+bulletin illustration.
 
-![Colour scan, current vector and 50 percent blend with lettering details, an ink difference map and colour samples](../../../src/posters/forest-service/be-careful.colour-review.webp)
+![Colour scan and before-and-after 50 percent blends, with enlarged lettering and ink difference maps](../../../src/posters/forest-service/be-careful.colour-review.webp)
 
-| Region measured | Overlap with colour scan |
-|---|---:|
-| Outer silhouette, with lettering filled | 98.25% |
-| Red and green ink combined | 85.28% |
-| Red ink | 80.19% |
-| Green ink | 86.50% |
-| Large B lettering | 80.06% |
-| PREVENT FOREST FIRES lettering | 30.75% |
-| B. C. Forest Service lettering | 6.68% |
+| Region measured | Earlier vector | Revised vector |
+|---|---:|---:|
+| Ink silhouette, with lettering filled | 98.25% | 99.57% |
+| Red and green ink combined | 85.28% | 97.99% |
+| Red ink | 80.19% | 98.26% |
+| Green ink | 86.50% | 97.11% |
+| All cream lettering | 54.75% | 95.85% |
+| PREVENT FOREST FIRES lettering | 30.75% | 93.19% |
+| B. C. Forest Service lettering | 6.65% | 79.71% |
 
-The slogan is 224 pixels wide in the scan and 243 pixels wide in the
-aligned vector. The ends of the service signature sit about five pixels farther
-right in the scan, and the print has periods after B and C. Several rows through
-the initials show the green ink ending five to nine pixels farther left in the
-scan. The gold rim is thinner at the left in the scan. The vector still uses
-the outline and lettering fitted to the bulletin, so these differences are visible
-when switching references.
+The colour scan’s slogan is 19 pixels narrower than the earlier vector.
+The revision fits each letter to the colour scan and places the service
+signature farther right, with periods after the B and C. It also reshapes
+the large initials, moves the green–red join left through the initials,
+and follows the print’s thinner paper rim and irregular tree and flame edges.
+The colour and bulletin drawings each have their own vector paths. The
+reconstruction uses flat fills, with the print’s creases and surface wear
+visible in the scan.
 
 ## Display colours
 
@@ -41,19 +43,23 @@ samples represent the aged specimen and its capture conditions.
 
 ## Measurement
 
-One affine fit registers the filled ink silhouettes. For SVG coordinates
+Both colour vectors use the same affine registration established for the
+earlier comparison. For SVG coordinates
 `(x, y)`, the corresponding source pixel centres are
 `(0.242739x + 0.005836y + 43.157960, −0.003424x + 0.239647y + 38.208245)`.
-Type and colour boundaries were measured after this fit, with no local warping.
-The outer contour’s symmetric 95th-percentile edge distance is 1.41 source pixels.
+The scan uses this single registration throughout. The ink silhouette’s
+symmetric 95th-percentile edge distance dropped from 1.41 to 1.00 source pixels.
+Changes to the vector used per-letter registration, bounded adjustments to
+Bézier curves, and a new green boundary fitted through visible colour edges.
 
 Overlap is intersection over union, measured at the JPEG’s native resolution.
 Red was classified with `R ≥ 103, R−G ≥ 50, R−B ≥ 49, G ≤ 132`. Green was
 classified with `G−R ≥ 7, G−B ≥ 5, R < 110, G < 139`. The cream mask uses
 enclosed pale regions in the ink silhouette, with `R ≥ 141, G ≥ 119, G−B ≥ 10`.
-Components smaller than four pixels were dropped from the source masks. Small
-shifts in the colour thresholds yielded 98.17–98.28% silhouette overlap and
-84.98–85.40% combined ink overlap. The smallest letters are sensitive to each
-pixel and the JPEG’s edge softness. The difference map shows the red and green
-ink together. The paper edge was assessed visually because its tone blends into
-the backing.
+Components smaller than four pixels were dropped from the source masks, with
+the two periods included in the lettering mask. Small shifts in the colour
+thresholds yielded 99.46–99.58% ink silhouette overlap and 97.62–98.10% combined
+ink overlap after the revision. The smallest letters occupy only a few
+pixels in the JPEG. The difference maps show the red and green ink together.
+The paper edge was checked visually against the scan because its tone blends
+into the backing.
