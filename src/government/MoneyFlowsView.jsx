@@ -127,7 +127,7 @@ const SearchGlyph = () => (
 
 // ── The toolbar ─────────────────────────────────────────────────────────────────────────────────
 
-const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'detailed figures', summary: 'summary row', statement: 'published statement, not transcribed', schedule: 'provincial transfer schedule', own: 'organization schedules only, no provincial transfer schedule' }
+const HAS_LABELS = { paid: 'pays', received: 'is paid', lines: 'detailed figures', summary: 'summary row', statement: 'published statement, not transcribed', estimates: 'estimates against actual expense', schedule: 'provincial transfer schedule', own: 'organization schedules only, no provincial transfer schedule' }
 
 /**
  * The year as a stepper: one year back or on, and the year itself opens every year, each marked
@@ -483,7 +483,7 @@ const Trail = ({ trail, compact }) => {
  * its appearances in others', salaries. A held kind opens its perspective (or the Salaries view); a
  * kind with nothing reads "none collected", never a zero. Each kind is a different measure.
  */
-const Holdings = ({ node, fy, onOpen, folded }) => {
+const Holdings = ({ node, fy, onOpen, folded, open = false }) => {
   const items = holdingsOf(node, { salaries: MONEY_SALARIES })
   if (!items.length) return null
   const list = (
@@ -521,7 +521,7 @@ const Holdings = ({ node, fy, onOpen, folded }) => {
     </dl>
   )
   return folded
-    ? <Disclosure className="gov-flows__holdings-fold" summary="What the site holds">{list}</Disclosure>
+    ? <Disclosure className="gov-flows__holdings-fold" summary="What the site holds" defaultOpen={open}>{list}</Disclosure>
     : <section className="gov-flows__holdings-block" aria-label="What the site holds"><h3 className="gov-flows__subheading">What the site holds</h3>{list}</section>
 }
 
@@ -558,6 +558,7 @@ const OrgContext = ({ node, data, fy, logo, trail, compact, tight, coverage, cov
                 {atlas && <> · <SiteLink to={atlas}>Atlas record →</SiteLink></>}
                 {!atlas && salaries && <> · <SiteLink to={salaries}>Salaries →</SiteLink></>}
                 {coverageBelow && <> · <a href="#money-coverage" onClick={(event) => { event.preventDefault(); document.getElementById('money-coverage')?.scrollIntoView({ block: 'start' }) }}>Coverage ↓</a></>}
+                {onOpen && <> · <a href="#money-holdings" onClick={(event) => { event.preventDefault(); const card = document.getElementById('money-holdings'); card?.querySelector('details')?.setAttribute('open', ''); card?.scrollIntoView({ block: 'start' }) }}>What the site holds ↓</a></>}
               </p>
               )
             : <p className="gov-flows__org-links">{link}</p>}
@@ -652,6 +653,10 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
   const dataB = other.data
   const finance = node ? FINANCE_INDEX[node] : null
   const record = useJson(measure === 'accounts' && finance ? `finance/${node}.json` : null)
+  // A ministry's or office's votes are their own record: estimates and the expense recorded against
+  // them, never a payment edge and never part of a statement of operations.
+  const accountNow = measure === 'accounts' && record.data ? accountsFor(record.data, fy) : null
+  const estimatesOnly = accountNow?.state === 'estimates'
   const logo = useLogo(node, themeName)
   const orgName = node ? nameOf(node, data) : null
   const orgType = node ? typeOf(node, data) : null
@@ -837,6 +842,13 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
   const org = node && !landing && (
     <OrgContext node={node} data={data} fy={fy} logo={logo} trail={trail} compact={!wide} tight={tight} panel={wide} coverage={tight ? null : coverage} coverageBelow={tight && Boolean(coverage)} onOpen={openHolding} />
   )
+  // On a tight screen the holdings follow the rows too, folded, so statements, other periods and
+  // salaries stay one tap away; a holding opened from there goes back to the top to show it.
+  const holdingsCard = tight && node && !landing && (
+    <section className="gov-card gov-flows__holdings-card" id="money-holdings" aria-label="What the site holds">
+      <Holdings node={node} fy={fy} folded onOpen={(...args) => { openHolding(...args); globalThis.scrollTo?.({ top: 0 }) }} />
+    </section>
+  )
   // On a tight screen the coverage follows the rows, in the page and one tap from the header (rule E).
   const coverageCard = tight && coverage && (
     <section className="gov-card gov-flows__coverage-card" id="money-coverage" aria-labelledby="money-coverage-title">
@@ -868,7 +880,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
           {per100 && <button type="button" className="gov-flows__chip" onClick={() => update({ per100: false })} aria-label="Show dollars, not per $100">Per $100 of each total <span aria-hidden="true">×</span></button>}
         </div>
       )}
-      {!vs && (
+      {!vs && !estimatesOnly && (
         <div className="segmented gov-segmented gov-flows__show" role="group" aria-label="Show as" onKeyDown={showGroup.onKeyDown} onFocus={showGroup.onFocus}>
           <button type="button" data-roving="flow" tabIndex={showGroup.tabIndexFor('flow')} aria-pressed={show === 'flow'} onClick={(event) => { holdScrollFrom(event); update({ show: 'flow' }) }}>{measure === 'accounts' ? (ribbons ? 'Chart' : 'List') : ribbons ? 'Flow' : 'List'}</button>
           <button type="button" data-roving="table" tabIndex={showGroup.tabIndexFor('table')} aria-pressed={show === 'table'} onClick={(event) => { holdScrollFrom(event); update({ show: 'table' }) }}>Table</button>
@@ -947,7 +959,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
         })
   )
 
-  const accounts = measure === 'accounts' && node && (
+  const accounts = measure === 'accounts' && node && !estimatesOnly && (
     <section className="gov-card gov-flows__group" aria-labelledby="money-accounts-title">
       <header className="gov-flows__group-head">
         <h2 className="gov-flows__group-title" id="money-accounts-title">Statement of operations <span className="gov-muted">· {fy}</span></h2>
@@ -957,6 +969,15 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
       {finance && record.loading && <p className="gov-muted" role="status">Loading its Public Accounts records…</p>}
       {finance && record.error && <p className="gov-money__warning" role="alert">Its records could not be loaded. <button type="button" className="gov-link-button" onClick={record.retry}>Retry</button></p>}
       {record.data && <Accounts record={record.data} fy={fy} vs={vs} selected={edge} onPick={pickEdge} orgType={orgType} show={show} wideChart={ribbons} per100={per100} />}
+    </section>
+  )
+  const estimatesCard = measure === 'accounts' && node && accountNow?.estimates && (
+    <section className="gov-card gov-flows__group" aria-labelledby="money-estimates-title">
+      <header className="gov-flows__group-head">
+        <h2 className="gov-flows__group-title" id="money-estimates-title">Estimates against actual expense <span className="gov-muted">· {fy}</span></h2>
+        <p className="gov-flows__figure-line">Voted appropriations, $ thousands as printed · authority to spend and the expense recorded against it, not payments to or from organizations</p>
+      </header>
+      <Estimates estimates={accountNow.estimates} other={vs ? accountsFor(record.data, vs).estimates : null} vs={vs} />
     </section>
   )
 
@@ -1026,6 +1047,8 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
           {!landing && flows}
           {!landing && coverageCard}
           {!landing && accounts}
+          {!landing && estimatesCard}
+          {holdingsCard}
           {!wide && <section className="gov-card gov-flows__about-card"><About /></section>}
         </main>
         {wide && (
@@ -1057,7 +1080,7 @@ const AccountsState = ({ state, orgType, statement }) => (
   <div className="gov-flows__empty" data-state={state === 'none' ? 'not-collected' : 'unmatched'}>
     <p><strong>{state === 'none' ? 'Not collected' : state === 'summary' ? 'Summary row only' : 'Published, not transcribed'}.</strong>{' '}
       {ACCOUNT_STATES[state]}
-      {orgType === 'ministry' && state === 'none' ? ' A ministry’s votes, estimates against actual, are on its Money card in the atlas.' : ''}
+      {(orgType === 'ministry' || orgType === 'office') && state === 'none' ? ' No estimates against actual expense are collected for this year either.' : ''}
       {statement && <> <a href={statement.url} target="_blank" rel="noreferrer">The {statement.year} statement<span aria-hidden="true"> ↗</span></a>.</>}
     </p>
   </div>
@@ -1104,6 +1127,64 @@ const Accounts = ({ record, fy, vs, selected, onPick, orgType, show, wideChart, 
             : <p className="gov-flows__foot">{vs}: {accountB.state === 'lines' ? 'statement lines are transcribed' : ACCOUNT_STATES[accountB.state]} The two years are not compared line by line unless both are transcribed.</p>}
         </>
       )}
+    </>
+  )
+}
+
+const thousands = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 0 })
+const inThousands = (value) => (value === null || value === undefined ? '' : value < 0 ? `(${thousands.format(Math.abs(value))})` : thousands.format(value))
+
+/**
+ * A ministry's or office's votes in a year, from the Public Accounts' Schedule of Voted
+ * Appropriations: one row per vote as printed, with the totals of the printed rows, and the year
+ * compared beside it by its totals only (votes are renumbered and reorganized between years).
+ */
+const Estimates = ({ estimates, other, vs }) => {
+  const pages = [...new Set(estimates.votes.map((vote) => vote.page?.pdf).filter(Boolean))]
+  const columns = [['estimates', 'Estimates'], ['appropriation', 'Appropriation'], ['actual', 'Actual'], ['variance', 'Variance']]
+  return (
+    <>
+      <p className="gov-flows__total"><strong className="gov-flows__num">${inThousands(estimates.totals.actual)} thousand</strong> <span>actual expense on {estimates.votes.length === 1 ? 'its vote' : `its ${estimates.votes.length} votes`}, against ${inThousands(estimates.totals.estimates)} thousand in the Estimates</span></p>
+      <div className="gov-money__scroll" tabIndex={0} role="region" aria-label={`Votes, ${estimates.year}, $ thousands`}>
+        <table className="gov-money__table gov-flows__table">
+          <caption className="gov-flows__caption-row">Votes, {estimates.year}, $ thousands as printed</caption>
+          <thead><tr><th scope="col">Vote</th>{columns.map(([key, label]) => <th key={key} scope="col">{label}</th>)}</tr></thead>
+          <tbody>
+            {estimates.votes.map((vote) => (
+              <tr key={`${vote.vote}-${vote.ministry}`}>
+                <th scope="row">
+                  <a href={`${estimates.url}#page=${vote.page?.pdf ?? 1}`} target="_blank" rel="noreferrer">{vote.vote}</a> {vote.description}
+                  {vote.shared && <span className="gov-money__tag">shared vote: this ministry’s part</span>}
+                </th>
+                {columns.map(([key]) => <td key={key}>{inThousands(vote[key])}</td>)}
+              </tr>
+            ))}
+            {estimates.votes.length > 1 && (
+              <tr className="gov-budget__total"><th scope="row">Total of the votes</th>{columns.map(([key]) => <td key={key}>{inThousands(estimates.totals[key])}</td>)}</tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      {vs && (
+        other
+          ? (
+            <table className="gov-money__table gov-flows__table">
+              <caption className="gov-flows__caption-row">{estimates.year} against {vs}, totals of the votes, $ thousands</caption>
+              <thead><tr><th scope="col">Year</th>{columns.map(([key, label]) => <th key={key} scope="col">{label}</th>)}</tr></thead>
+              <tbody>
+                {[estimates, other].map((each) => (
+                  <tr key={each.year}><th scope="row">{each.year}</th>{columns.map(([key]) => <td key={key}>{inThousands(each.totals[key])}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+            )
+          : <p className="gov-flows__foot">{vs}: no estimates against actual expense are collected.</p>
+      )}
+      <p className="gov-flows__foot">
+        From the Public Accounts’ <a href={`${estimates.url}#page=${pages[0] ?? 1}`} target="_blank" rel="noreferrer">Schedule of Voted Appropriations<span aria-hidden="true"> ↗</span></a>, PDF page{pages.length > 1 ? 's' : ''} {pages.join(', ')}.
+        {estimates.names?.length ? ` Printed as “${estimates.names.join('”, “')}”.` : ''}
+        {' '}Votes only: statutory appropriations and special accounts are not in this schedule. The appropriation includes other authorizations (contingencies, supplementary estimates). A negative variance is spending under the appropriation. Blank cells are blank in the schedule.
+      </p>
     </>
   )
 }

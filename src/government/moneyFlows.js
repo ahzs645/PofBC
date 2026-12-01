@@ -185,7 +185,8 @@ export const yearsOfRuns = (runs = []) => {
 /**
  * The fiscal years an organization has something for in a perspective, each with what it has:
  * `paid`/`received` for the schedules; for accounts `lines` (transcribed), `summary` (the Adjusted
- * Net Income table's row) and `statement` (a published statement, not transcribed). The picker
+ * Net Income table's row), `statement` (a published statement, not transcribed) and `estimates` (a
+ * ministry's or office's votes, estimates against actual expense). The picker
  * shows the rest as gaps, so a year with nothing collected is visibly a gap and not a zero.
  */
 export const yearsWithData = (id, measure, { nodes = ORG_NODES, finance = null, years = yearsFor(measure), index = MONEY_YEARS } = {}) => {
@@ -207,6 +208,8 @@ export const yearsWithData = (id, measure, { nodes = ORG_NODES, finance = null, 
     if (finance.ty) add(yearsOfRuns([finance.ty]), 'summary')
     // A published statement counts where its lines are not transcribed: the year is not empty.
     if (finance.sl) add([...yearsOfRuns(finance.sl)].filter((year) => !lines.has(year)), 'statement')
+    // A ministry's or office's votes: estimates against actual expense, its own kind of record.
+    if (finance.e) add(yearsOfRuns(finance.el ?? [finance.e]), 'estimates')
   }
   return out
 }
@@ -316,7 +319,9 @@ export const readMoneyPlace = (search = '', { nodes = ORG_NODES, years = FISCAL_
 
 /** The mode's parameters, for a link or the address bar; defaults are left out. */
 export const moneyParams = ({ fy, node, measure, dir, vs, per100, all, edge, show }, { withData = false, release = MONEY_RELEASE } = {}) => {
-  const params = { view: 'government', mode: 'money', fy, node: node ?? null, measure: measure && measure !== 'overview' ? measure : null }
+  // The overview is the default only without an organization: with one, a link that left it out
+  // would reopen that organization's own perspective, so it is named.
+  const params = { view: 'government', mode: 'money', fy, node: node ?? null, measure: measure && (measure !== 'overview' || node) ? measure : null }
   if (node && (measure === 'transfers' || measure === 'suppliers')) params.dir = dir
   if (vs) params.vs = vs
   if (per100) params.per100 = 1
@@ -496,10 +501,13 @@ export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, sal
   const years = (runs) => { const n = count(runs); return n ? `${span(runs)} (${n} ${n === 1 ? 'year' : 'years'})` : null }
   const items = []
   const ministry = node.t === 'ministry' || node.t === 'office'
+  // The years each accounts record is held in, so a holding opens a year that holds it rather than
+  // the year on screen (a statement from 2016-17 is not in 2025-26's accounts).
+  const accountYears = (set) => [...set].filter((year) => ACCOUNT_YEARS.includes(year)).sort()
   if (!ministry || record?.s) {
     const statements = record?.s ? `${record.s} published${record.sy ? `, ${record.sy[0] === record.sy[1] ? record.sy[0] : `${record.sy[0]} to ${record.sy[1]}`}` : ''}${record.b?.length ? `; detailed figures for ${record.b.length} ${record.b.length === 1 ? 'year' : 'years'}` : '; none transcribed'}` : null
-    items.push({ key: 'statements', label: 'Financial statements', value: statements, measure: 'accounts' })
-    if (record?.ty) items.push({ key: 'summary', label: 'Public Accounts summary row', value: years([record.ty]), measure: 'accounts' })
+    items.push({ key: 'statements', label: 'Financial statements', value: statements, measure: 'accounts', years: accountYears(new Set([...(record?.b ?? []), ...yearsOfRuns(record?.sl ?? [])])) })
+    if (record?.ty) items.push({ key: 'summary', label: 'Public Accounts summary row', value: years([record.ty]), measure: 'accounts', years: accountYears(yearsOfRuns([record.ty])) })
   }
   // The Money years each kind is held in (`years`), and an organization's own schedules one by one
   // with the year each is filed under (`schedules`), so a holding opens a year that has it.
@@ -507,7 +515,7 @@ export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, sal
   const filed = (key) => index.flatMap((entry) => (entry[key] ?? []).filter((schedule) => schedule.payer === id).map((schedule) => ({ fy: entry.year, label: schedule.label })))
   if (ministry) {
     items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out', years: held(node.tp) })
-    if (record?.e) items.push({ key: 'estimates', label: 'Estimates against actual', value: years([record.e]) })
+    if (record?.e) items.push({ key: 'estimates', label: 'Estimates against actual', value: years(record.el ?? [record.e]), measure: 'accounts', years: accountYears(yearsOfRuns(record.el ?? [record.e])) })
   } else {
     items.push({ key: 'transfers-in', label: 'Transfers received', value: years(node.tr), measure: 'transfers', dir: 'in', years: held(node.tr) })
     if (node.tp?.length) items.push({ key: 'transfers-out', label: 'Transfers paid', value: years(node.tp), measure: 'transfers', dir: 'out', years: held(node.tp) })
@@ -521,12 +529,14 @@ export const holdingsOf = (id, { nodes = ORG_NODES, finance = FINANCE_INDEX, sal
 }
 
 const SCHEDULE_WORDS = { 'suppliers-out': 'supplier schedule', 'grants-out': 'grants schedule' }
+const HOLDING_WORDS = { statements: 'statement', summary: 'summary row', estimates: 'estimates' }
 /**
  * Where a held kind in the holdings panel opens, when the year on screen does not hold it. Ordinary
  * switching keeps the year; a holding names what is held, so it opens a year that holds it, saying
  * which: [] when the year on screen holds it (or it has no years, as accounts reach every year);
  * each of an organization's own schedules, newest first, by its own label ("Open 2024 supplier
- * schedule"); else the nearest held year (the latest before the one on screen, or the earliest after).
+ * schedule"); else the nearest held year (the latest before the one on screen, or the earliest after),
+ * by what it holds there ("Open 2016-17 statement").
  */
 export const holdingTargets = (item, fy) => {
   if (!item?.value || !item.measure || !item.years?.length || item.years.includes(fy)) return []
@@ -537,7 +547,7 @@ export const holdingTargets = (item, fy) => {
   }
   const before = item.years.filter((year) => year < fy).at(-1)
   const target = before ?? item.years.find((year) => year > fy)
-  return target ? [{ fy: target, text: `Open ${target}`, note: null }] : []
+  return target ? [{ fy: target, text: `Open ${target}${HOLDING_WORDS[item.key] ? ` ${HOLDING_WORDS[item.key]}` : ''}`, note: null }] : []
 }
 
 const mergeRuns = (runs) => {
@@ -1159,17 +1169,33 @@ export const comparisonGaps = ({ dataA, dataB, focusA, focusB = focusA, measure,
 /**
  * What the accounts perspective has for an organization in a year: its transcribed statement of
  * operations (`lines`), only the Adjusted Net Income table's row (`summary`), only a published
- * statement not transcribed (`statement`), or nothing (`none`).
+ * statement not transcribed (`statement`), only a ministry's or office's votes (`estimates`), or
+ * nothing (`none`). `estimates` is that year's votes whatever the state, shown on their own.
  */
 export const accountsFor = (record, year) => {
-  if (!record) return { state: 'none' }
+  if (!record) return { state: 'none', estimates: null }
+  // A ministry's or office's votes are another record beside its statement, never part of it.
+  const estimates = estimatesFor(record, year)
   const breakdown = record.breakdowns?.find((each) => each.year === year)
-  if (breakdown) return { state: 'lines', breakdown }
+  if (breakdown) return { state: 'lines', breakdown, estimates }
   const summary = record.table?.filter((row) => row.year === year) ?? []
   const statement = record.statements?.find((each) => each.year === year) ?? null
-  if (summary.length) return { state: 'summary', summary, statement }
-  if (statement) return { state: 'statement', statement }
-  return { state: 'none' }
+  if (summary.length) return { state: 'summary', summary, statement, estimates }
+  if (statement) return { state: 'statement', statement, estimates }
+  return { state: estimates ? 'estimates' : 'none', estimates }
+}
+
+/**
+ * A ministry's or office's votes in a year, from the Public Accounts' Schedule of Voted
+ * Appropriations: the estimates voted, the appropriation after other authorizations, and the actual
+ * expense, in $ thousands as printed, with the totals of the printed vote rows. Authority to spend
+ * and expense recorded against it: not a payment to or from any organization. Null when not held.
+ */
+export const estimatesFor = (record, year) => {
+  const found = record?.estimates?.find((each) => each.year === year)
+  if (!found?.votes?.length) return null
+  const sum = (key) => (found.votes.some((vote) => Number.isFinite(vote[key])) ? found.votes.reduce((total, vote) => total + (vote[key] ?? 0), 0) : null)
+  return { ...found, totals: { estimates: sum('estimates'), other: sum('other'), appropriation: sum('appropriation'), actual: sum('actual'), variance: sum('variance') } }
 }
 
 // ── The table and its export ────────────────────────────────────────────────────────────────────

@@ -170,6 +170,25 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
   const selected = mode === 'related' ? relatedBodyById(selectedId) : government.nodes.find((node) => node.id === selectedId) ?? null
   // The chosen body's whole life, kept while the years move through ones it did not exist in.
   const life = useMemo(() => lifeOf(selectedId), [selectedId])
+  // The toolbar's Money flows link follows the Money card's rule (moneyAvailability): a chosen body
+  // the explorer holds anything for, payments or records only, opens in a perspective and year that
+  // hold it; anything else opens the province overview for the year on screen. The rule's module
+  // (with the finance index) is loaded with the body's Money card, not with the diagram: until it
+  // arrives, a body with reported payments is linked as before.
+  const fiscalYear = `${year - 1}-${String(year).slice(2)}`
+  const [moneyRule, setMoneyRule] = useState(null)
+  useEffect(() => {
+    if (!selected || moneyRule) return undefined
+    let live = true
+    import('./moneyFlows.js').then((module) => { if (live) setMoneyRule(() => module.moneyAvailability) }, () => {})
+    return () => { live = false }
+  }, [selected, moneyRule])
+  const moneyLink = useMemo(() => {
+    const overview = { view: 'government', mode: 'money', fy: fiscalYear }
+    if (!selected) return overview
+    if (moneyRule) return moneyRule(selectedId, { year: fiscalYear })?.to ?? overview
+    return MONEY_NODES[selectedId] ? { ...overview, node: selectedId } : overview
+  }, [selected, selectedId, fiscalYear, moneyRule])
 
   useEffect(() => {
     // The Money flows mode keeps its own place in the address bar.
@@ -334,7 +353,7 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
           <Search onPick={pick} />
           <div className="gov__tools">
             <SiteLink className="gov-button gov__related-link" to={{ view: 'government', mode: 'budget' }}>Budget</SiteLink>
-            <SiteLink className="gov-button gov__related-link" to={{ view: 'government', mode: 'money', fy: `${year - 1}-${String(year).slice(2)}`, ...(selected && MONEY_NODES[selectedId] ? { node: selectedId } : {}) }}>Money flows</SiteLink>
+            <SiteLink className="gov-button gov__related-link" to={moneyLink}>Money flows</SiteLink>
             <SiteLink className="gov-button gov__related-link" to={{ view: 'government', mode: 'related' }}>Related bodies</SiteLink>
             {!narrow && themeButton}
             {/* Narrow, a chosen body opens in the sheet, which carries these arrows itself. */}

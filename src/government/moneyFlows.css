@@ -671,6 +671,8 @@ div.gov-flows__row-main { cursor: default; }
   .gov-flows__group .gov-flows__figure { margin-top: 8px; }
   .gov-flows__total strong { font-size: 18px; }
   .gov-flows__coverage-card { display: grid; gap: 8px; scroll-margin-top: calc(var(--flows-bar, 52px) + 12px); }
+  .gov-flows__holdings-card { scroll-margin-top: calc(var(--flows-bar, 52px) + 12px); }
+  .gov-flows__holdings-card .gov-flows__holdings-fold { margin-top: 0; }
 }
 /* A phone on its side has the width for the toolbar in one row, and not the height for two. */
 @media (min-width: 760px) and (max-width: 1023px) and (max-height: 700px) {
