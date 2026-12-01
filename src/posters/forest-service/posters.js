@@ -624,18 +624,17 @@ export const BE_CAREFUL = {
   id: 'be-careful',
   spotlight: { keep: ['bcc-paper-edge', 'bcc-forest-flame-silhouette'] },
   variations: {
-    label: 'Artwork colour',
+    label: 'Artwork edition',
     options: [
       {
         id: 'colour', label: 'Colour reconstruction',
-        show: '#bcc-paper-edge, #bcc-forest-ink',
-        note: 'The four colours are sampled from the supplied window decal scan.'
+        note: 'The lettering, outline and four colours follow the supplied window decal scan.'
       },
       {
         id: 'bulletin', label: 'Bulletin monochrome',
-        changed: 'in the bulletin’s monochrome palette',
-        swap: [['#CF1A19', '#525850'], ['#F2DAAB', '#FFFFFF']],
-        note: 'The grey-green and white palette matches the 1960 bulletin scan.'
+        changed: 'as illustrated in the 1960 bulletin',
+        loadSvg: () => import('./be-careful-bulletin.svg?raw').then(({ default: svg }) => svg),
+        note: 'The grey-green and white artwork follows the illustration in the 1960 bulletin.'
       }
     ]
   },
@@ -655,7 +654,7 @@ export const BE_CAREFUL = {
             ['Issued by', 'BC Forest Service, from the signature'],
             ['Date', '1960: the same design is pictured in Protection Bulletin No. 3 (1960), p. 5'],
             ['Made for', 'vehicle windows and hard hats, as the bulletin describes it'],
-            ['Rebuilt from', 'the 1960 bulletin illustration, with colours from window decal scan 479'],
+            ['Rebuilt from', 'window decal scan 479 and the 1960 bulletin illustration'],
             ['Drawing', 'Editable vector artwork with outlined lettering']
           ] },
           { palette: [
@@ -664,7 +663,7 @@ export const BE_CAREFUL = {
             { name: 'Cream lettering', value: '#F2DAAB' },
             { name: 'Warm paper edge', value: '#EAC488' }
           ] },
-          { figure: 'colour-review', alt: 'Aligned colour scan, vector and 50 percent overlay with enlarged views of the lettering and four colour samples', caption: 'Colour overlay analysis. The silhouette overlaps by 98.25%. The scan’s slogan is narrower and its B. C. signature includes periods.' },
+          { figure: 'colour-review', alt: 'Colour scan and before-and-after 50 percent overlays, with enlarged views of the slogan and signature', caption: 'The revised colour artwork follows the scan’s narrower slogan, punctuated signature, green ink boundary and paper edge.' },
           { note: 'The palette reflects this scan’s aged print and capture conditions. The original ink specifications and printed size are unknown.' },
           { sources: [PROTECTION_BULLETIN, { label: 'Window decal 479, supplied colour scan' }, { label: 'Colour overlay measurements', href: 'https://github.com/ahzs645/PofBC/blob/main/artwork/posters/be-careful/colour-overlap-review.md' }] }
         ]
@@ -751,7 +750,7 @@ export const BE_CAREFUL = {
     signature: {
       label: 'Signature',
       hint: 'BC Forest Service',
-      box: { x: 200, y: 828, w: 680, h: 42 },
+      box: { x: 196, y: 820, w: 746, h: 58 },
       pad: 0.3,
       layer: '#bcc-service-signature',
       hit: 'letters',

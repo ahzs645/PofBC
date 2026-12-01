@@ -11,7 +11,7 @@ palettes and validation records are here. New packages identify any retained ref
 | `dont-gamble-with-fire/` | Don’t gamble with FIRE — B. C. Forest Service | `src/posters/forest-service/dont-gamble-with-fire.svg`, **recoloured** (below) |
 | `reward-living-forest/` | REWARD — A Living Forest | `src/posters/forest-service/reward-living-forest.svg`, unchanged |
 | `enjoy-protect-forests/` | Enjoy & Protect our Forests | `src/posters/forest-service/enjoy-protect-forests.svg` (the outlined master), unchanged |
-| `be-careful/` | Be Careful: Prevent Forest Fires (1960 decal) | `src/posters/forest-service/be-careful.svg`, the **colour reconstruction**, with a bulletin overlay (below) |
+| `be-careful/` | Be Careful: Prevent Forest Fires (1960 decal) | `src/posters/forest-service/be-careful.svg` and `be-careful-bulletin.svg`, with aligned colour and bulletin overlays |
 | `coons-age/` | A Coon’s Age (1971 newspaper advertisement) | `src/posters/forest-service/coons-age.svg` and `coons-age-raccoon.webp`, the outlined master with **its photograph moved out** (below) |
 | `prevent-forest-fires/` | Prevent Forest Fires: Fire Destroys Timber and Payrolls, British Columbia Forest Service | `src/posters/forest-service/prevent-forest-fires.svg`, the master **minified, ids prefixed** (below) |
 | `matches-not-for-children/` | MATCHES ARE NOT FOR CHILDREN!! British Columbia Forest Service, F. P. 19 | `src/posters/forest-service/matches-not-for-children.svg`, a **lighter copy**, ids prefixed (below) |
