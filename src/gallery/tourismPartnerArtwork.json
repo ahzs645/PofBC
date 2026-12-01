@@ -172,6 +172,11 @@
       },
       "alsoSeen": [
         {
+          "date": "2017-05",
+          "label": "May 24, 2017 Destination BC corporate newsletter, News & Briefs",
+          "source": "https://www.destinationbc.ca/content/uploads/2018/07/2990_Corporate_24May2017_Newsletter.pdf#page=1"
+        },
+        {
           "date": "2022",
           "label": "Working with Travel Trade, PDF p. 33",
           "source": "https://www.krtourism.ca/wp-content/uploads/2022/03/1-Working-with-Travel-Trade-only-PDF.pdf#page=33"
@@ -182,7 +187,7 @@
           "source": "https://www.krtourism.ca/wp-content/uploads/2023/06/Kootenay-Rockies-Visitor-Spend-Insights-2020-20211-002.pdf#page=1"
         }
       ],
-      "dateNote": "The cited 2022 presentation already shows this stacked version."
+      "dateNote": "The May 2017 Destination BC newsletter already shows the stacked signature."
     },
     {
       "id": "krt-horizontal",
@@ -440,6 +445,37 @@
       "extraction": {
         "method": "Isolated 4 native filled paths from PDF page 2 with PyMuPDF. Retained PDF coordinates, fill rules and source RGB colours."
       }
+    },
+    {
+      "id": "tota-multicolour-2017",
+      "label": "Four-colour TOTA signature",
+      "file": "identity-collected/tourism-partners/tota-multicolour-2017.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "8bf63d99b9784676ffbb17be3fcb42b9463c5333493d3621078acb994629490a",
+      "observedDate": "2026-12-01",
+      "publisher": "Destination BC",
+      "sourceUrl": "https://www.destinationbc.ca/content/uploads/2018/07/2990_Corporate_24May2017_Newsletter.pdf",
+      "sourcePage": "https://www.destinationbc.ca/content/uploads/2018/07/2990_Corporate_24May2017_Newsletter.pdf#page=1",
+      "sourceLocator": "May 24, 2017 corporate newsletter, News & Briefs, centre column",
+      "specimenDate": "2017-05",
+      "notes": "The cutaway TOTA initials use orange, grey, green and turquoise, with the full name below.",
+      "evidenceType": "published-raster",
+      "role": "historical",
+      "sourceGround": "light",
+      "fidelityNote": "Extracted the embedded 360 × 183 image and applied the original PDF placement’s vertical flip.",
+      "extraction": {
+        "method": "Embedded image at its original dimensions, oriented as printed.",
+        "page": 1,
+        "imageObject": 60
+      },
+      "alsoSeen": [
+        {
+          "date": "2012-02",
+          "label": "February 2012 regional tourism strategy draft, cover",
+          "source": "https://coldstream.civicweb.net/document/2370/#page=1"
+        }
+      ]
     }
   ],
   "tourism-vancouver-island": [
@@ -480,6 +516,30 @@
       "specimenDate": "2022-02",
       "extraction": {
         "method": "Extracted the embedded PDF image and applied its original soft mask at image dimensions."
+      }
+    },
+    {
+      "id": "tvi-wave-2017",
+      "label": "Blue wave beside the stacked Tourism Vancouver Island name",
+      "file": "identity-collected/tourism-partners/tvi-wave-2017.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "5d952a95339fd4f54295dd6ecafe6b6660adbda74fb8b70b789cdf5a9979aa45",
+      "observedDate": "2026-12-01",
+      "publisher": "Destination BC",
+      "sourceUrl": "https://www.destinationbc.ca/content/uploads/2018/07/2990_Corporate_24May2017_Newsletter.pdf",
+      "sourcePage": "https://www.destinationbc.ca/content/uploads/2018/07/2990_Corporate_24May2017_Newsletter.pdf#page=1",
+      "sourceLocator": "May 24, 2017 corporate newsletter, News & Briefs, left column",
+      "specimenDate": "2017-05",
+      "notes": "The blue-and-white wave sits inside a square beside three lines of blue lettering.",
+      "evidenceType": "published-raster",
+      "role": "historical",
+      "sourceGround": "light",
+      "fidelityNote": "Extracted the embedded 360 × 183 image and applied the original PDF placement’s vertical flip.",
+      "extraction": {
+        "method": "Embedded image at its original dimensions, oriented as printed.",
+        "page": 1,
+        "imageObject": 59
       }
     }
   ],
@@ -1188,6 +1248,216 @@
       },
       "sourceGround": "light",
       "fidelityNote": "Original PDF paths with the source fills intact."
+    }
+  ],
+  "vancouver-island-north-tourism": [
+    {
+      "id": "vancouver-island-north-fish-2016",
+      "label": "Fish-and-mountains signature",
+      "file": "identity-collected/tourism-partners/vancouver-island-north-fish-2016.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "1458132963add15d0ed6a0b2a867a20b07b8e78339dd3229467ff76e96a11f3a",
+      "observedDate": "2026-12-01",
+      "publisher": "Vancouver Island North Tourism",
+      "sourceUrl": "https://porthardy.ca/wp-content/uploads/2017/05/FINAL-MRDT-APPLICATION-Oct-27-2016.pdf",
+      "sourcePage": "https://porthardy.ca/wp-content/uploads/2017/05/FINAL-MRDT-APPLICATION-Oct-27-2016.pdf#page=59",
+      "sourceLocator": "October 2016 accommodation tax application, PDF p. 59, cover of the 2017–21 strategic business plan",
+      "specimenDate": "2016-10",
+      "notes": "The outlined fish crosses a set of mountain peaks above a handwritten regional name.",
+      "evidenceType": "published-raster",
+      "fidelityNote": "Extracted the 620 × 236 embedded PDF image.",
+      "extraction": {
+        "method": "Extracted the 620 × 236 embedded PDF image.",
+        "page": 59,
+        "imageObject": 168
+      },
+      "versionLabel": "2016 business plan · embedded image",
+      "role": "historical",
+      "sourceGround": "light"
+    },
+    {
+      "id": "vancouver-island-north-primary-2023",
+      "label": "Coast and surf with regional name",
+      "file": "identity-collected/tourism-partners/vancouver-island-north-primary-2023.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "075caa357db4e279591c3f89576b1992d20e293891311d46735c72d33438d890",
+      "observedDate": "2026-12-01",
+      "publisher": "Vancouver Island North Tourism",
+      "sourceUrl": "https://vancouverislandnorth.ca/wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf",
+      "sourcePage": "https://vancouverislandnorth.ca/wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf#page=9",
+      "sourceLocator": "February 2023 brand guidelines, PDF p. 9, primary logo exemplar",
+      "specimenDate": "2023-02",
+      "notes": "The textured emblem combines coastal rocks, a tree, birds and lines of surf beside the regional name.",
+      "evidenceType": "original-source-vector",
+      "fidelityNote": "78 native paths with the original fills and shape geometry.",
+      "extraction": {
+        "method": "Isolated original PDF drawing paths using MuPDF.",
+        "page": 9,
+        "region": [
+          320,
+          171,
+          635,
+          286
+        ],
+        "nativePathCount": 78
+      },
+      "versionLabel": "Full colour · February 2023 guidelines",
+      "sourceGround": "light",
+      "dateNote": "A February 10 report says the advisory committee approved the new logo at its January 2023 meeting. The day is unverified.",
+      "alsoSeen": [
+        {
+          "date": "2023-02",
+          "label": "February 2023 tourism report to the regional district",
+          "source": "https://www.rdmw.bc.ca/media/2023%2002%2021%20RDMW%20Agenda%20Package%281%29.pdf#page=13"
+        },
+        {
+          "date": "2023",
+          "label": "2023 recreation map, front panel",
+          "source": "https://vancouverislandnorth.ca/wp-content/uploads/2023/06/VINT-RecMap-2023-Online.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "id": "vancouver-island-north-reverse-2023",
+      "label": "Coast and surf with regional name",
+      "file": "identity-collected/tourism-partners/vancouver-island-north-reverse-2023.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "9ae8876e752487b111a0c07a12fdedef7095c41138c16bf14369ed9fc1738f73",
+      "observedDate": "2026-12-01",
+      "publisher": "Vancouver Island North Tourism and North Island Gazette",
+      "sourceUrl": "https://vancouverislandnorth.ca/wp-content/uploads/2023/06/Vancouver-Island-North-Explorer-Guide-2023.pdf",
+      "sourcePage": "https://vancouverislandnorth.ca/wp-content/uploads/2023/06/Vancouver-Island-North-Explorer-Guide-2023.pdf#page=1",
+      "sourceLocator": "2023 Explorer Guide, PDF p. 1, cover above the edition line",
+      "specimenDate": "2023",
+      "notes": "The cover prints the approved marks in white over a coastal photograph.",
+      "evidenceType": "original-source-vector",
+      "fidelityNote": "78 native paths with the original fills and shape geometry.",
+      "extraction": {
+        "method": "Isolated original PDF drawing paths using MuPDF.",
+        "page": 1,
+        "region": [
+          145,
+          78,
+          431,
+          184
+        ],
+        "nativePathCount": 78
+      },
+      "versionLabel": "White · 2023 Explorer Guide",
+      "sourceGround": "dark",
+      "variantOf": "vancouver-island-north-primary-2023",
+      "alsoSeen": [
+        {
+          "date": "2026",
+          "label": "2026 Explorer Guide, cover",
+          "source": "https://vancouverislandnorth.ca/wp-content/uploads/2026/04/VIN-Explore-2026_web.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "id": "vancouver-island-north-tourism-lockup-2023",
+      "label": "Coast and surf with Tourism descriptor",
+      "file": "identity-collected/tourism-partners/vancouver-island-north-tourism-lockup-2023.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "6c77168b97fde3c3471317efdca9e4e006936a8274b1768cec763a43a1a002b2",
+      "observedDate": "2026-12-01",
+      "publisher": "Vancouver Island North Tourism",
+      "sourceUrl": "https://vancouverislandnorth.ca/wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf",
+      "sourcePage": "https://vancouverislandnorth.ca/wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf#page=12",
+      "sourceLocator": "February 2023 brand guidelines, PDF p. 12, VIN + Tourism variation",
+      "specimenDate": "2023-02",
+      "notes": "The alternate signature adds a letterspaced Tourism line below the name.",
+      "evidenceType": "original-source-vector",
+      "fidelityNote": "86 native paths with the original fills and shape geometry.",
+      "extraction": {
+        "method": "Isolated original PDF drawing paths using MuPDF.",
+        "page": 12,
+        "region": [
+          46,
+          234,
+          283,
+          322
+        ],
+        "nativePathCount": 86
+      },
+      "versionLabel": "Full colour · February 2023 guidelines",
+      "sourceGround": "light"
+    },
+    {
+      "id": "vancouver-island-north-icon-2023",
+      "label": "Coast and surf emblem",
+      "file": "identity-collected/tourism-partners/vancouver-island-north-icon-2023.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "866e1c329beb1e40c0ed3cb66bbfbcb6fada108fba01e77cf52d65e18c389b16",
+      "observedDate": "2026-12-01",
+      "publisher": "Vancouver Island North Tourism",
+      "sourceUrl": "https://vancouverislandnorth.ca/wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf",
+      "sourcePage": "https://vancouverislandnorth.ca/wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf#page=12",
+      "sourceLocator": "February 2023 brand guidelines, PDF p. 12, icon-only exemplar",
+      "specimenDate": "2023-02",
+      "notes": "The standalone emblem combines coastal rocks, a tree, birds and lines of surf.",
+      "evidenceType": "original-source-vector",
+      "fidelityNote": "58 native paths with the original fills and shape geometry.",
+      "extraction": {
+        "method": "Isolated original PDF drawing paths using MuPDF.",
+        "page": 12,
+        "region": [
+          46,
+          408,
+          134,
+          500
+        ],
+        "nativePathCount": 58
+      },
+      "versionLabel": "Full colour · February 2023 guidelines",
+      "sourceGround": "light"
+    }
+  ],
+  "ss-moyie": [
+    {
+      "id": "ss-moyie-sternwheeler-emblem",
+      "label": "Sternwheeler emblem with service dates",
+      "file": "identity-collected/tourism-partners/ss-moyie-sternwheeler-emblem.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "522dbcee08b1d837cf56bccbb44c7a319663e962c3faabda0eef39bf597b1ce8",
+      "observedDate": "2026-12-01",
+      "publisher": "Kootenay Lake Historical Society",
+      "sourceUrl": "https://www.klhs.bc.ca/wrdprs/wp-content/uploads/2019/06/moyie-logo.png",
+      "sourcePage": "https://www.klhs.bc.ca/",
+      "sourceLocator": "Historical society website footer, original 400 × 398 image",
+      "specimenDate": "2019-06",
+      "notes": "An illustration of the Moyie sits over a ribbon with the ship’s name and the years 1898 and 1957.",
+      "evidenceType": "official-website-raster",
+      "fidelityNote": "Published source file retained byte-for-byte.",
+      "dateNote": "June 2019 is the upload date recorded in the society’s media library. The dates on the ribbon describe the ship’s career.",
+      "sourceGround": "light",
+      "versionLabel": "Society website · original PNG"
+    },
+    {
+      "id": "ss-moyie-125th-anniversary-2023",
+      "label": "S.S. Moyie 125th anniversary",
+      "file": "identity-collected/tourism-partners/ss-moyie-125th-anniversary-2023.jpg",
+      "format": "jpg",
+      "isVector": false,
+      "sha256": "d345b83a41b608c96c7b7e2e0a250eecedd4b0b7f030fa891739990cd39df108",
+      "observedDate": "2026-12-01",
+      "publisher": "Kootenay Lake Historical Society",
+      "sourceUrl": "https://www.klhs.bc.ca/wrdprs/wp-content/uploads/2022/11/Moyie-125-Logo-sm.jpg",
+      "sourcePage": "https://www.klhs.bc.ca/welcome-to-the-s-s-moyie/moyie-125-logo-sm/",
+      "sourceLocator": "Society media library, 125th-anniversary artwork",
+      "specimenDate": "2023",
+      "notes": "A gold anniversary inscription surrounds the ship emblem and national historic site ribbon.",
+      "evidenceType": "official-website-raster",
+      "fidelityNote": "Published source file retained byte-for-byte.",
+      "dateNote": "The artwork names the 2023 anniversary. The society’s media library records its upload in November 2022.",
+      "sourceGround": "light",
+      "markRole": "commemorative"
     }
   ]
 }

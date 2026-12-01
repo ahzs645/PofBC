@@ -3603,6 +3603,54 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "vancouver-island-north-primary-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-primary-2023.light.svg",
+   "aspect": 2.8167,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-primary-2023.dark.svg",
+   "aspect": 2.8167,
+   "recoloured": true
+  }
+ },
+ "vancouver-island-north-reverse-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-reverse-2023.light.svg",
+   "aspect": 2.8226,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-reverse-2023.dark.svg",
+   "aspect": 2.8226,
+   "recoloured": false
+  }
+ },
+ "vancouver-island-north-tourism-lockup-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-tourism-lockup-2023.light.svg",
+   "aspect": 2.8597,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-tourism-lockup-2023.dark.svg",
+   "aspect": 2.8597,
+   "recoloured": true
+  }
+ },
+ "vancouver-island-north-icon-2023": {
+  "light": {
+   "file": "identity-display/vancouver-island-north-icon-2023.light.svg",
+   "aspect": 0.964,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-island-north-icon-2023.dark.svg",
+   "aspect": 0.964,
+   "recoloured": true
+  }
+ },
  "nbcta-horizontal": {
   "light": {
    "file": "identity-display/nbcta-horizontal.light.svg",
@@ -9678,6 +9726,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/source-recovered-municipal-port-hardy-website-monochrome-logo.dark.svg",
    "aspect": 1.4293,
+   "recoloured": true
+  }
+ },
+ "municipal-port-hardy-script-tourism-2026": {
+  "light": {
+   "file": "identity-display/municipal-port-hardy-script-tourism-2026.light.svg",
+   "aspect": 2.2845,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/municipal-port-hardy-script-tourism-2026.dark.svg",
+   "aspect": 2.2845,
    "recoloured": true
   }
  },
