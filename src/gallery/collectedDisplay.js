@@ -3651,6 +3651,42 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "parksville-qualicum-beach-tourism-current": {
+  "light": {
+   "file": "identity-display/parksville-qualicum-beach-tourism-current.light.svg",
+   "aspect": 5.2855,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/parksville-qualicum-beach-tourism-current.dark.svg",
+   "aspect": 5.2855,
+   "recoloured": true
+  }
+ },
+ "oceanside-tourism-2012": {
+  "light": {
+   "file": "identity-display/oceanside-tourism-2012.light.svg",
+   "aspect": 5.2856,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/oceanside-tourism-2012.dark.svg",
+   "aspect": 5.2856,
+   "recoloured": true
+  }
+ },
+ "tourism-penticton-2012": {
+  "light": {
+   "file": "identity-display/tourism-penticton-2012.light.svg",
+   "aspect": 3.2604,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/tourism-penticton-2012.dark.svg",
+   "aspect": 3.2604,
+   "recoloured": true
+  }
+ },
  "nbcta-horizontal": {
   "light": {
    "file": "identity-display/nbcta-horizontal.light.svg",
@@ -7034,6 +7070,18 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-expanded-etsi-bc-annual-report-2026-20th-anniversary.light.svg",
    "aspect": 2.8739,
    "recoloured": false
+  }
+ },
+ "sidit-stacked-wordmark-2012": {
+  "light": {
+   "file": "identity-display/sidit-stacked-wordmark-2012.light.svg",
+   "aspect": 4.7334,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sidit-stacked-wordmark-2012.dark.svg",
+   "aspect": 4.7334,
+   "recoloured": true
   }
  },
  "nechako-kitamaat-website-rebuilt": {

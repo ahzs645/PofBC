@@ -34,6 +34,8 @@ const nelsonStatements = source('Nelson Kootenay Lake Tourism Society, 2025 fina
 const nelsonBook = source('Nelson & Kootenay Lake 2020–2021 Travel Book, PDF p. 2', nelson + 'sites/default/files/images/nklt_travel_book_2020_WEB.pdf#page=2')
 const goldRushAgreement = source('Destination BC, Gold Rush Trail agreement announcement, June 2019', dbc + 'news/thompson-okanagan-and-cariboo-chilcotin-coast-sign-memorandum-of-understanding-for-gold-rush-trail/')
 const islandNorth = 'https://vancouverislandnorth.ca/'
+const islandNorth2011 = source('Regional tourism plan update, July 2011, PDF p. 19', 'https://www.rdmw.bc.ca/media/NVI%20Tourism%20Plan%20Update%20July%202011.pdf#page=19')
+const islandNorth2020 = source('2020 North Island Explorer Guide, PDF p. 2', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/0008f563-2de0-4f26-9042-13c2b35434fd/content#page=2')
 const islandNorthPlan = source('Port Hardy accommodation tax application, including the 2017–21 North Island business plan', 'https://porthardy.ca/wp-content/uploads/2017/05/FINAL-MRDT-APPLICATION-Oct-27-2016.pdf#page=59')
 const islandNorthApproval = source('February 10, 2023 tourism report to the regional district, PDF p. 13', 'https://www.rdmw.bc.ca/media/2023%2002%2021%20RDMW%20Agenda%20Package%281%29.pdf#page=13')
 const islandNorthStandards = source('Vancouver Island North Tourism brand guidelines, February 8, 2023', islandNorth + 'wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf')
@@ -42,6 +44,10 @@ const moyieSociety = 'https://www.klhs.bc.ca/'
 const moyieHistory = source('Kootenay Lake Historical Society, Moyie history', moyieSociety + 'about-the-s-s-moyie/')
 const moyieFederal = source('Parks Canada, S.S. Moyie National Historic Site of Canada', 'https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=60')
 const partnerNews2017 = source('Destination BC corporate newsletter, May 24, 2017, News & Briefs', dbc + 'content/uploads/2018/07/2990_Corporate_24May2017_Newsletter.pdf#page=1')
+const explorerQuotient2012 = source('Canadian Tourism Commission case study, 2012, partner artwork on PDF p. 13', 'https://archives.destinationcanada.com/sites/default/files/archive/2012-01-01/Tools_ExplorerQuotient_CaseStudy_BCRegions_2012_EN.pdf#page=13')
+const pentictonCouncil2016 = source('City of Penticton, Travel Penticton Funding report, November 15, 2016, PDF p. 27', 'https://www.penticton.ca/sites/default/files/uploads/meetings/agendas/2016-11-15%20Regular%20Agenda%20Package.pdf#page=27')
+const pentictonSite = 'https://www.travelpenticton.com/'
+const parksvilleSite = 'https://www.visitparksvillequalicumbeach.com/'
 const vcmContract = source('Destination BC agreement and amendments with society No. 9836', dbc + 'content/uploads/2018/06/VCM-FY1415-Contracts_Combined.pdf')
 const vcmNewsletter = source('Destination BC VCM newsletter, February 2024', dbc + 'newsletters/2024/02/vcm-february-1-2024.html')
 const islandGroup = source('4VI Group social enterprise model', 'https://www.4vigroup.com/home')
@@ -135,11 +141,42 @@ const records = [
     id: 'vancouver-island-north-tourism', name: 'Vancouver Island North Tourism', kind: 'tourism-region', from: 2009,
     aliases: ['VINT', 'Vancouver Island North', 'Get Lost. Find Yourself.'], officialUrl: islandNorth,
     description: 'The Regional District of Mount Waddington’s destination marketing project is guided by a local tourism advisory committee and managed under contract by 4VI.',
-    history: 'The advisory committee dates its regional tourism work to 2009. The October 2016 application reproduces the earlier fish-and-mountains mark. In January 2023 the committee approved the new island-and-water design, documented in the February 8 brand guidelines and the 2023 Explorer Guide.',
+    history: 'The advisory committee dates its regional tourism work to 2009. The July 2011 regional plan and October 2016 application show the fish-and-mountains mark. The 2020 guide gives the fish a white outline and pairs it with “Escape into Nature.” In January 2023 the committee approved the new island-and-water design.',
     relations: [partner('regional-district-mount-waddington', 'Tourism project of the regional district', 'part-of'), partner(group, 'Destination marketing contractor', 'operated-by')],
-    sources: [source('Vancouver Island North Tourism, organization and activities', islandNorth + 'stakeholder-resources/about-our-organization/'), islandNorthPlan, islandNorthApproval, islandNorthStandards, islandNorthGuide],
+    sources: [source('Vancouver Island North Tourism, organization and activities', islandNorth + 'stakeholder-resources/about-our-organization/'), islandNorth2011, islandNorthPlan, islandNorth2020, islandNorthApproval, islandNorthStandards, islandNorthGuide],
     cover: 'vancouver-island-north-primary-2023',
-    nextAction: 'Locate native artwork for the fish-and-mountains signature and the January 2023 advisory committee minutes.'
+    nextAction: 'Find a publisher logo file for the 2020 cover treatment, a vector of the handwritten-name lockup, and the January 2023 advisory committee minutes.'
+  },
+  {
+    id: 'parksville-qualicum-beach-tourism-association', name: 'Parksville Qualicum Beach Tourism Association',
+    shortName: 'Parksville Qualicum Beach Tourism', kind: organization, from: 1997,
+    aliases: ['Oceanside Tourism Association', 'OTA', 'PQB Tourism'], officialUrl: parksvilleSite,
+    description: 'The nonprofit destination marketing association serves Parksville, Qualicum Beach and neighbouring Oceanside communities.',
+    history: 'The association’s 2009 letter dates its establishment to 1997 under the Parksville–Qualicum Beach name and describes a subsequent change to Oceanside Tourism Association. The Canadian Tourism Commission paired the Oceanside organization with the Parksville Qualicum Beach wordmark in 2012. In March 2013 the city considered consent for its proposed return to the Parksville Qualicum Beach Tourism Association name.',
+    relations: [partner(formerIsland, 'Regional collaborator in the Canadian Tourism Commission case study')],
+    sources: [source('Oceanside Tourism Association annual report cover letter, April 1, 2009, PDF p. 2', 'https://parksville.civicweb.net/document/331/#page=2'),
+      explorerQuotient2012, source('City of Parksville name request memo, March 12, 2013', 'https://parksville.civicweb.net/document/4767/#page=1'),
+      source('Current association contact information', parksvilleSite + 'contact-us/')],
+    cover: 'parksville-qualicum-beach-tourism-current'
+  },
+  {
+    id: 'tourism-penticton', name: 'Tourism Penticton', kind: organization, historical: true,
+    aliases: ['Penticton & Wine Country', 'Penticton and Wine Country', 'Time to breathe'],
+    description: 'The local destination organization delivered visitor information and tourism services under a city agreement from 2012.',
+    history: 'The Canadian Tourism Commission’s 2012 case study pairs Tourism Penticton with the “Penticton & Wine Country” signature. The November 2016 council report records its merger with the Penticton Hospitality Association to form Travel Penticton Society.',
+    relations: [partner('travel-penticton-society', 'One of the two organizations that formed Travel Penticton Society', 'predecessor-of')],
+    sources: [explorerQuotient2012, pentictonCouncil2016],
+    cover: 'tourism-penticton-2012'
+  },
+  {
+    id: 'travel-penticton-society', name: 'Travel Penticton Society', shortName: 'Travel Penticton', kind: organization, from: 2016,
+    aliases: ['Travel Penticton', 'TPS'], officialUrl: pentictonSite,
+    description: 'The nonprofit coordinates destination marketing and visitor services in Penticton.',
+    history: 'The city’s November 2016 funding report identifies the society as the new entity formed by Tourism Penticton and the Penticton Hospitality Association. Its 2017 year-end report uses the white Travel Penticton signature over a dark header.',
+    relations: [partner('tourism-penticton', 'One of the society’s two predecessor organizations'), partner(tota, 'Regional destination partner')],
+    sources: [pentictonCouncil2016, source('Travel Penticton Society 2017 year-end report', pentictonSite + 'wp-content/uploads/2018/04/2017-Year-End-Report.pdf'),
+      source('Travel Penticton visitor website', pentictonSite)],
+    cover: 'travel-penticton-website-reverse'
   },
   {
     id: 'kootenay-lake-historical-society', name: 'Kootenay Lake Historical Society', kind: 'nonprofit-society', from: 1958,
@@ -183,9 +220,9 @@ const records = [
     id: formerIsland, name: 'Tourism Association of Vancouver Island', shortName: 'Tourism Vancouver Island / 4VI', kind: organization, historical: true,
     aliases: ['Tourism Vancouver Island', 'TVI', 'TAVI', '4VI'],
     description: 'Tourism Vancouver Island was the former public-facing name of the regional tourism society. The society began doing business as 4VI in April 2022 as it shifted to a nonprofit social enterprise.',
-    history: 'The 2003 provincial backgrounder identifies Tourism Vancouver Island as the regional funding organization. The 2017 Destination BC newsletter shows the blue wave and stacked name. A 2021 society meeting notice records the legal name, and a February 2022 presentation uses the later linework TVI signature. The 4VI trading identity followed in April 2022.',
+    history: 'The 2003 provincial backgrounder identifies Tourism Vancouver Island as the regional funding organization. The 2012 Canadian Tourism Commission case study and 2017 Destination BC newsletter show the blue wave and stacked name. A 2021 society meeting notice records the legal name, and a February 2022 presentation uses the later linework TVI signature. The 4VI trading identity followed in April 2022.',
     relations: [partner(group, 'The group grew out of the 2022 social enterprise transition'), partner(island, 'Current regional stewardship operation')],
-    sources: [province2003, partnerNews2017, source('Tourism Association of Vancouver Island 2021 AGM notice', 'https://forvi.ca/notice-of-annual-general-meeting/'),
+    sources: [province2003, explorerQuotient2012, partnerNews2017, source('Tourism Association of Vancouver Island 2021 AGM notice', 'https://forvi.ca/notice-of-annual-general-meeting/'),
       source('Destination BC account of the April 2022 shift', dbc + 'newsletters/2022/07/destination-bc-directions-july-28-2022.html'), islandGroup],
     cover: '4vi-2022'
   },

@@ -540,7 +540,14 @@
         "method": "Embedded image at its original dimensions, oriented as printed.",
         "page": 1,
         "imageObject": 59
-      }
+      },
+      "alsoSeen": [
+        {
+          "date": "2012",
+          "label": "2012 Canadian Tourism Commission Explorer Quotient case study, PDF p. 13",
+          "source": "https://archives.destinationcanada.com/sites/default/files/archive/2012-01-01/Tools_ExplorerQuotient_CaseStudy_BCRegions_2012_EN.pdf#page=13"
+        }
+      ]
     }
   ],
   "4vi-group": [
@@ -1274,7 +1281,14 @@
       },
       "versionLabel": "2016 business plan · embedded image",
       "role": "historical",
-      "sourceGround": "light"
+      "sourceGround": "light",
+      "alsoSeen": [
+        {
+          "date": "2011-07",
+          "label": "July 2011 regional tourism plan update, PDF p. 19",
+          "source": "https://www.rdmw.bc.ca/media/NVI%20Tourism%20Plan%20Update%20July%202011.pdf#page=19"
+        }
+      ]
     },
     {
       "id": "vancouver-island-north-primary-2023",
@@ -1458,6 +1472,119 @@
       "dateNote": "The artwork names the 2023 anniversary. The society’s media library records its upload in November 2022.",
       "sourceGround": "light",
       "markRole": "commemorative"
+    }
+  ],
+  "parksville-qualicum-beach-tourism-association": [
+    {
+      "id": "parksville-qualicum-beach-tourism-current",
+      "label": "Parksville Qualicum Beach wordmark",
+      "file": "identity-collected/tourism-partners/parksville-qualicum-beach-tourism-current.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "209a90ddc4d7d898a5a500a5465d234e911331b6613870bab1b4a37fdc02ba2a",
+      "observedDate": "2026-12-01",
+      "publisher": "Parksville Qualicum Beach Tourism Association",
+      "sourceUrl": "https://parksville-2025.s3.amazonaws.com/images/logos/PARK_logo-clr.svg",
+      "sourcePage": "https://www.visitparksvillequalicumbeach.com/",
+      "sourceLocator": "Home page masthead",
+      "notes": "The current slate-colour signature uses the lettering arrangement printed in 2012.",
+      "evidenceType": "official-website-vector",
+      "sourceGround": "light",
+      "versionLabel": "Slate · official website",
+      "fidelityNote": "Published source file retained byte-for-byte. Compared with the 2012 printed lettering."
+    },
+    {
+      "id": "oceanside-tourism-2012",
+      "label": "Parksville Qualicum Beach wordmark",
+      "file": "identity-collected/tourism-partners/oceanside-tourism-2012.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "6f28ceecd4deca2a33d48bd5ecf235947e8149eac269df72dcf37ce2c690b99d",
+      "observedDate": "2026-12-01",
+      "publisher": "Canadian Tourism Commission",
+      "sourceUrl": "https://archives.destinationcanada.com/sites/default/files/archive/2012-01-01/Tools_ExplorerQuotient_CaseStudy_BCRegions_2012_EN.pdf",
+      "sourcePage": "https://archives.destinationcanada.com/sites/default/files/archive/2012-01-01/Tools_ExplorerQuotient_CaseStudy_BCRegions_2012_EN.pdf#page=13",
+      "sourceLocator": "2012 Explorer Quotient case study, PDF p. 13, partner artwork strip",
+      "notes": "The report credits Oceanside Tourism and prints the two-line Parksville Qualicum Beach name in black.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2012",
+      "sourceGround": "light",
+      "fidelityNote": "Isolated the native drawing paths. The source layout and colours are preserved.",
+      "extraction": {
+        "method": "Isolated the native drawing paths.",
+        "page": 13,
+        "region": [
+          272,
+          481,
+          374,
+          513
+        ],
+        "nativePathCount": 23,
+        "outlinedGlyphInstances": 0
+      },
+      "variantOf": "parksville-qualicum-beach-tourism-current",
+      "versionLabel": "Black · 2012 case study"
+    }
+  ],
+  "tourism-penticton": [
+    {
+      "id": "tourism-penticton-2012",
+      "label": "Penticton & Wine Country with Time to breathe",
+      "file": "identity-collected/tourism-partners/tourism-penticton-2012.svg",
+      "format": "svg",
+      "isVector": true,
+      "sha256": "94dff86e7dd1babde8b44223ebc6b361e2888771cc33941f9e7dbad2e8ff59e2",
+      "observedDate": "2026-12-01",
+      "publisher": "Canadian Tourism Commission",
+      "sourceUrl": "https://archives.destinationcanada.com/sites/default/files/archive/2012-01-01/Tools_ExplorerQuotient_CaseStudy_BCRegions_2012_EN.pdf",
+      "sourcePage": "https://archives.destinationcanada.com/sites/default/files/archive/2012-01-01/Tools_ExplorerQuotient_CaseStudy_BCRegions_2012_EN.pdf#page=13",
+      "sourceLocator": "2012 Explorer Quotient case study, PDF p. 13, partner artwork strip",
+      "notes": "A block of stylized vineyards, hills and sun sits beside the destination name and handwritten slogan.",
+      "evidenceType": "original-source-vector",
+      "specimenDate": "2012",
+      "sourceGround": "light",
+      "fidelityNote": "Isolated the native drawing paths. The source layout and colours are preserved.",
+      "extraction": {
+        "method": "Isolated the native drawing paths.",
+        "page": 13,
+        "region": [
+          379,
+          479,
+          475,
+          512
+        ],
+        "nativePathCount": 64,
+        "outlinedGlyphInstances": 0
+      },
+      "role": "historical",
+      "versionLabel": "2012 case study · original paths"
+    }
+  ],
+  "travel-penticton-society": [
+    {
+      "id": "travel-penticton-website-reverse",
+      "label": "Travel Penticton wordmark, reverse",
+      "file": "identity-collected/tourism-partners/travel-penticton-website-reverse.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "c28ae574febc741828adacaee6dcffac612559350d2ea55942ab516896b1836b",
+      "observedDate": "2026-12-01",
+      "publisher": "Travel Penticton Society",
+      "sourceUrl": "https://travelpenticton.com/wp-content/uploads/2017/06/img-logo-travel-penticton.png",
+      "sourcePage": "https://www.travelpenticton.com/",
+      "sourceLocator": "Official visitor website masthead",
+      "notes": "The current masthead uses two lines of white Travel Penticton lettering.",
+      "evidenceType": "official-website-raster",
+      "sourceGround": "dark",
+      "darkBackground": true,
+      "versionLabel": "White · official website",
+      "alsoSeen": [
+        {
+          "date": "2017",
+          "label": "Travel Penticton 2017 year-end report, cover",
+          "source": "https://www.travelpenticton.com/wp-content/uploads/2018/04/2017-Year-End-Report.pdf#page=1"
+        }
+      ]
     }
   ]
 }
