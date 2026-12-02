@@ -1591,5 +1591,86 @@
         }
       ]
     }
+  ],
+  "kitimat-bound": [
+    {
+      "id": "kitimat-bound-wordmark",
+      "file": "identity-collected/tourism-partners/kitimat-bound-wordmark.svg",
+      "format": "svg",
+      "isVector": true,
+      "containsRaster": false,
+      "sha256": "3976da3f13158c5c760b5c19774ab38108fb918d9e5e5d53356676f31808a4f1",
+      "observedDate": "2026-12-02",
+      "label": "Kitimat Bound wordmark",
+      "publisher": "BC Ale Trail",
+      "sourcePage": "https://bcaletrail.ca/?attachment_id=57117",
+      "sourceLocator": "BC Ale Trail media library, uploaded October 11, 2024.",
+      "specimenDate": "2024-10-11",
+      "darkVariant": "kitimat-bound-wordmark-reverse",
+      "sourceUrl": "https://bcaletrail.ca/app/uploads/2024/10/footer_logo-dark.svg",
+      "versionLabel": "Teal and orange · published SVG",
+      "sourceGround": "light",
+      "evidenceType": "published-vector",
+      "fidelityNote": "Retained the published SVG with its original paths and fills."
+    },
+    {
+      "id": "kitimat-bound-wordmark-reverse",
+      "file": "identity-collected/tourism-partners/kitimat-bound-wordmark-reverse.svg",
+      "format": "svg",
+      "isVector": true,
+      "containsRaster": false,
+      "sha256": "8f58fa22bc5e2fd226306edf7f241225cab2c060b33839b45c1c55d03b6ef5de",
+      "observedDate": "2026-12-02",
+      "label": "Kitimat Bound wordmark",
+      "publisher": "BC Ale Trail",
+      "sourcePage": "https://bcaletrail.ca/?attachment_id=57116",
+      "sourceLocator": "BC Ale Trail media library, uploaded October 11, 2024.",
+      "specimenDate": "2024-10-11",
+      "variantOf": "kitimat-bound-wordmark",
+      "sourceUrl": "https://bcaletrail.ca/app/uploads/2024/10/KitimatLogo-white.svg",
+      "versionLabel": "White and yellow · published SVG",
+      "sourceGround": "dark",
+      "evidenceType": "published-vector",
+      "fidelityNote": "Retained the published SVG with its original paths and fills."
+    }
+  ],
+  "tourism-langley": [
+    {
+      "id": "tourism-langley-header",
+      "file": "identity-collected/tourism-partners/tourism-langley-header.svg",
+      "format": "svg",
+      "isVector": true,
+      "containsRaster": false,
+      "sha256": "5072d194f8989ea3535210c589cb013efa7a46d57750ff6aba91b4381ecd92d1",
+      "observedDate": "2026-12-02",
+      "label": "Langley wordmark",
+      "publisher": "Tourism Langley",
+      "sourcePage": "https://www.tourism-langley.ca/",
+      "sourceLocator": "Header, .site-logo inline SVG (225 × 59).",
+      "sourceUrl": "https://www.tourism-langley.ca/",
+      "versionLabel": "Green · website header",
+      "sourceGround": "light",
+      "evidenceType": "official-inline-vector-extraction",
+      "fidelityNote": "Preserved the six original paths and applied their published CSS fill, RGB 75, 94, 35, to the standalone download.",
+      "notes": "The header spells Langley. The footer adds the word Tourism above it."
+    },
+    {
+      "id": "tourism-langley-wordmark-white",
+      "file": "identity-collected/tourism-partners/tourism-langley-wordmark-white.svg",
+      "format": "svg",
+      "isVector": true,
+      "containsRaster": false,
+      "sha256": "6ffb57b0a587acb413abacb658b2c68a06a9a41c0e2cc771734d638de30a7b3e",
+      "observedDate": "2026-12-02",
+      "label": "Tourism Langley wordmark",
+      "publisher": "Tourism Langley",
+      "sourcePage": "https://www.tourism-langley.ca/",
+      "sourceLocator": "Tourism Langley home page footer, image labelled Tourism Langley White Logo.",
+      "sourceUrl": "https://edgot97mkvx.exactdn.com/wp-content/uploads/2025/08/tourism-langley-white-logo.svg",
+      "versionLabel": "White · published SVG",
+      "sourceGround": "dark",
+      "evidenceType": "published-vector",
+      "fidelityNote": "Retained the published SVG with its original paths and fills."
+    }
   ]
 }

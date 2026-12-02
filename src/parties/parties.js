@@ -6,7 +6,6 @@
 // their gaps, so an absence reads as unresearched or unfound rather than as never having had a logo.
 
 import { PARTY_DATA } from './partyData.js'
-import { partyPlace } from './partyLinks.js'
 export { partyIdFor, partyPlace, partyPlaceFor } from './partyLinks.js'
 
 export const PARTIES_AS_OF = PARTY_DATA.asOf
@@ -19,6 +18,14 @@ const assetById = new Map(PARTY_DATA.assets.map((asset) => [asset.id, asset]))
 export const partyAsset = (id) => assetById.get(id) ?? null
 
 const sortKey = (value) => String(value ?? '9999')
+
+const designTitles = {
+  'bc-green-bc-greens': 'BC Greens wordmark',
+  'bc-green-emily-lowan-lockup': 'BC Greens and Emily Lowan',
+  'bc-ndp-sun-box-italic': 'BC NDP italic sun-box',
+  'bc-conservative-2022': 'Conservative Party of British Columbia wordmark and symbol',
+  'onebc-one-wordmark': 'OneBC wordmark and emblem'
+}
 
 /**
  * A party's designs, oldest first. A design is one arrangement; its colourways and formats are its
@@ -34,7 +41,8 @@ const designsOf = (partyId) => {
     const card = cards.get(id)
     const representative = (card && assetById.get(card.representative)) ?? assets[0]
     const sortDate = card?.sortDate ?? assets.map((asset) => asset.dateFrom).filter(Boolean).sort()[0] ?? null
-    return { id, representative, assets: [representative, ...assets.filter((asset) => asset !== representative)], sortDate }
+    const title = designTitles[id] ?? representative.title.replace(/ \((archival raster|Commons (?:archived )?vector|hybrid SVG)\)$/, '')
+    return { id, title, representative, assets: [representative, ...assets.filter((asset) => asset !== representative)], sortDate }
   }).sort((a, b) => sortKey(a.sortDate).localeCompare(sortKey(b.sortDate)))
 }
 
@@ -42,12 +50,12 @@ const groupOf = (partyId) => PARTY_GROUPS.find((group) => group.parties.includes
 
 export const PARTIES = PARTY_DATA.parties.map((record) => {
   const designs = designsOf(record.id)
+  const cover = designs.findLast(({ representative }) => ['party-logo', 'logo', 'party-logo-specimen'].includes(representative.kind)) ?? designs.at(-1)
   return {
     ...record,
     designs,
     files: designs.reduce((sum, design) => sum + design.assets.length, 0),
-    // The latest design stands for the party on its card; its earliest stands for where the record begins.
-    logo: designs.at(-1)?.representative ?? null,
+    logo: cover?.representative ?? null,
     group: groupOf(record.id)?.id ?? null
   }
 })
@@ -99,9 +107,10 @@ export const partySources = (party) => {
   const known = [...new Set(ids)].map((id) => ({ id, ...PARTY_SOURCES[id] })).filter((source) => source.url)
   const urls = new Set(known.map((source) => source.url))
   // A file whose source has no number in the bibliography still names its page.
-  const unnumbered = party.designs.flatMap((design) => design.assets)
-    .filter((asset) => !asset.source.id && asset.source.url && !urls.has(asset.source.url))
-    .map((asset) => ({ id: null, url: asset.source.url, title: asset.source.title }))
+  const unnumbered = party.designs.flatMap((design) => design.assets.flatMap((asset) => [
+    { url: asset.source.url, title: asset.source.title },
+    { url: asset.vector?.sourceUrl, title: asset.vector?.publisher }
+  ])).filter((source) => source.url && !urls.has(source.url))
   return [...known, ...new Map(unnumbered.map((source) => [source.url, source])).values()]
     .sort((a, b) => sortKey(a.id).localeCompare(sortKey(b.id)))
 }
@@ -141,21 +150,29 @@ const KINDS = {
 }
 export const kindLabel = (asset) => KINDS[asset.kind] ?? 'Logo'
 
-/** Browsers show these; EPS files are offered for download only. */
-export const isViewable = (asset) => ['PNG', 'JPG', 'SVG', 'WEBP'].includes(asset.format)
-
 const fold = (value) => String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase('en-CA').replace(/[^\p{L}\p{N}]+/gu, ' ')
 
-/** Parties matching a search, in the roster's order: those with artwork first, by how much. */
-export const searchParties = ({ query = '', scope = 'artwork' } = {}) => {
+/** Return the matching source file too, so a result for a colourway opens that specimen. */
+export const browseParties = ({ query = '', scope = 'artwork' } = {}) => {
   const words = fold(query).trim().split(/\s+/).filter(Boolean)
-  return PARTIES.filter((party) => {
-    if (scope === 'artwork' && !party.files) return false
-    if (scope === 'gaps' && party.files) return false
-    const text = fold([party.name, party.id, ...party.aliases].join(' '))
-    return words.every((word) => text.includes(word))
-  })
+  const matches = (text) => words.every((word) => text.includes(word))
+  const parties = []
+  const designs = []
+  for (const party of PARTIES) {
+    if ((scope === 'artwork' && !party.files) || (scope === 'gaps' && party.files)) continue
+    const name = fold([party.name, party.id, ...party.aliases].join(' '))
+    const matching = party.designs.flatMap((design) => {
+      const asset = design.assets.find((entry) => (scope !== 'vectors' || entry.vector) &&
+        matches(fold([name, design.title, entry.title, entry.dateLabel, design.sortDate, entry.variant, entry.vector?.provenance].join(' '))))
+      return asset ? [{ party, design, asset }] : []
+    })
+    if (matching.length || (scope !== 'vectors' && matches(name))) parties.push(party)
+    designs.push(...matching)
+  }
+  return { parties, designs }
 }
+
+export const searchParties = (filters) => browseParties(filters).parties
 
 export const PARTY_COUNTS = {
   parties: PARTIES.length,

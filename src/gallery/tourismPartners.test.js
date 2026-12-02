@@ -78,3 +78,19 @@ test('travel guide specimens resolve to their designs and retain their cited sou
     assert.match(tileArt(olderAssociation, theme), new RegExp(`atbc-hands-and-tagline-2012-vector\\.${theme}\\.svg`))
   }
 })
+
+test('Farmers’ Market Trail keeps both stacked reconstructions with the three sourced rasters', () => {
+  const entry = findGalleryEntry('bc-farmers-market-trail-appendix-2024')
+  assert.equal(entry.asset.id, 'bc-farmers-market-trail-stacked-green-gold')
+  assert.equal(entry.versions.filter((version) => version.reconstruction).length, 2)
+  assert.equal(entry.versions.filter((version) => version.format === 'png').length, 3)
+  assert.notEqual(findGalleryEntry('bc-farmers-market-trail-header-horizontal').id, entry.id)
+})
+
+test('Kitimat groups the two published inks and Langley keeps its distinct lettering arrangements', () => {
+  const kitimat = findGalleryEntry('kitimat-bound-wordmark')
+  assert.equal(defaultCollectedAsset(kitimat, 'dark').id, 'kitimat-bound-wordmark-reverse')
+  assert.equal(defaultCollectedAsset(kitimat, 'light').id, 'kitimat-bound-wordmark')
+  assert.deepEqual(new Set(identitySubjectById('tourism-langley').entries.map((entry) => entry.id)),
+    new Set(['tourism-langley-header', 'tourism-langley-wordmark-white']))
+})

@@ -330,7 +330,8 @@
       "specimenDate": "2023-10",
       "extraction": {
         "method": "Extracted the embedded image at its native dimensions from the supplied PDF with Poppler. Combined the original PDF image with its separately embedded opacity mask."
-      }
+      },
+      "preferredReconstruction": "bc-farmers-market-trail-stacked-green-gold"
     },
     {
       "id": "bc-farmers-market-trail-red-website",
@@ -344,7 +345,7 @@
       "sourcePage": "https://bcfarmersmarkettrail.com/",
       "sourceUrl": "https://bcfarmersmarkettrail.com/app/themes/bc-farmers-market-trail/dist/images/logo-footer..png",
       "sourceLocator": "Trail website footer art",
-      "notes": "The stacked wordmark uses green for Farmers’ Market and gold on the shorter lines.",
+      "notes": "The website footer shows the stacked wordmark in rust and red.",
       "evidenceType": "official-website-raster",
       "designLabel": "Stacked green and gold wordmark",
       "versionLabel": "Rust and red · website PNG",
@@ -387,8 +388,8 @@
       "sourcePage": "https://bcfarmersmarket.org/app/uploads/2020/01/2019-Annual-Report_Final-Optimized.pdf#page=16",
       "sourceUrl": "https://bcfarmersmarket.org/app/uploads/2020/01/2019-Annual-Report_Final-Optimized.pdf",
       "sourceLocator": "2019 Annual Report, PDF p. 16, right-hand logo",
-      "notes": "The stacked wordmark uses green for Farmers’ Market and gold on the shorter lines.",
-      "evidenceType": "official-website-vector",
+      "notes": "The annual report shows the stacked wordmark in grey on a dark field.",
+      "evidenceType": "published-raster",
       "designLabel": "Stacked green and gold wordmark",
       "versionLabel": "Grey · annual report raster",
       "fidelityNote": "Extracted the embedded grayscale logo image at its native dimensions.",
@@ -397,6 +398,68 @@
       "extraction": {
         "method": "Extracted the embedded grayscale logo image at its native dimensions."
       }
+    },
+    {
+      "id": "bc-farmers-market-trail-stacked-green-gold",
+      "file": "identity-collected/tourism-sectors/bc-farmers-market-trail-stacked-green-gold.svg",
+      "format": "svg",
+      "isVector": true,
+      "containsRaster": false,
+      "sha256": "acbcf275433cca4dc5d8eca6f01903da80af05c19aee69373d8b8b4b97e2bd56",
+      "observedDate": "2026-12-02",
+      "label": "Stacked Farmers’ Market Trail wordmark",
+      "designLabel": "Stacked Farmers’ Market Trail wordmark",
+      "versionLabel": "Green and gold · reconstructed SVG",
+      "reconstruction": true,
+      "variantOf": "bc-farmers-market-trail-appendix-2024",
+      "derivedFrom": "bc-farmers-market-trail-appendix-2024",
+      "publisher": "Destination BC",
+      "sourcePage": "https://www.destinationbc.ca/content/uploads/2023/11/DBC-CoOp-Application-Guidelines-2024-25-FINAL5.pdf#page=40",
+      "sourceUrl": "https://www.destinationbc.ca/content/uploads/2023/11/DBC-CoOp-Application-Guidelines-2024-25-FINAL5.pdf",
+      "sourceLocator": "Printed p. 38, row 5 (PDF p. 41 in the supplied copy and p. 40 in the published copy).",
+      "sourceGround": "light",
+      "fidelityNote": "Regrouped the five words from the published horizontal SVG. Each word retains its original glyph contours. Fitted word size and position to the stacked specimen. Ink-mask overlap at the original image size is 95.43%. Uses the green and gold from the publisher’s horizontal SVG.",
+      "evidenceType": "reconstruction-from-source-paths",
+      "extraction": {
+        "method": "Regrouped the five words from the published horizontal SVG. Each word retains its original glyph contours. Fitted word size and position to the stacked specimen."
+      },
+      "downloads": [
+        {
+          "label": "Download source lettering (horizontal SVG)",
+          "file": "identity-collected/tourism-sectors/bc-farmers-market-trail-header-horizontal.svg"
+        }
+      ]
+    },
+    {
+      "id": "bc-farmers-market-trail-stacked-rust-red",
+      "file": "identity-collected/tourism-sectors/bc-farmers-market-trail-stacked-rust-red.svg",
+      "format": "svg",
+      "isVector": true,
+      "containsRaster": false,
+      "sha256": "97f241da963f385cff94393d1a3d629ec0e511ee19c2687a39551ec7e5694798",
+      "observedDate": "2026-12-02",
+      "label": "Stacked Farmers’ Market Trail wordmark",
+      "designLabel": "Stacked Farmers’ Market Trail wordmark",
+      "versionLabel": "Rust and red · reconstructed SVG",
+      "reconstruction": true,
+      "variantOf": "bc-farmers-market-trail-appendix-2024",
+      "derivedFrom": "bc-farmers-market-trail-red-website",
+      "publisher": "BC Association of Farmers’ Markets",
+      "sourcePage": "https://bcfarmersmarkettrail.com/",
+      "sourceUrl": "https://bcfarmersmarkettrail.com/app/themes/bc-farmers-market-trail/dist/images/logo-footer..png",
+      "sourceLocator": "Trail website footer art",
+      "sourceGround": "dark",
+      "fidelityNote": "Regrouped the five words from the published horizontal SVG. Each word retains its original glyph contours. Fitted word size and position to the stacked specimen. Ink-mask overlap at the original image size is 99.66%. Uses the dominant opaque inks from the footer PNG.",
+      "evidenceType": "reconstruction-from-source-paths",
+      "extraction": {
+        "method": "Regrouped the five words from the published horizontal SVG. Each word retains its original glyph contours. Fitted word size and position to the stacked specimen."
+      },
+      "downloads": [
+        {
+          "label": "Download source lettering (horizontal SVG)",
+          "file": "identity-collected/tourism-sectors/bc-farmers-market-trail-header-horizontal.svg"
+        }
+      ]
     }
   ],
   "fishing-bc": [
