@@ -1,0 +1,9 @@
+# Citizens’ Assembly on Electoral Reform: July 2003 recruitment artwork
+
+The [original two-page voter-registration householder](https://citizensassembly.arts.ubc.ca/resources/20030715_final_householder.pdf#page=1) separates the Assembly and Elections BC identities from the checked-ballot-box **MAKE YOUR MARK.** recruitment device. The project already records the December 2004 primary signature; this is earlier evidence and a separate campaign mark, not a replacement for that logo.
+
+- **Campaign device:** [PDF p. 2](https://citizensassembly.arts.ubc.ca/resources/20030715_final_householder.pdf#page=2) contains 47 native filled records for the dark checkbox/checkmark in the upper-right panel, with no bitmap in that area. The red slogan underneath is embedded-font live text. The red strip and running header are newsletter layout, not part of the device. Keep the checkbox plus slogan together when identifying the printed specimen, and label the result as a recruitment mark.
+- **Primary signature:** PDF p. 1 shows the independent orange/blue arc and red/grey Assembly identity at two sizes. Both instances contain **38 filled drawing records** each (34 lettering shapes and four arc shapes). The overlapping bounds of the large image on this page belong to the separate photo collage, not the printed logo. These are source-native logo placements, not the campaign device.
+- The [Technical Report appendix, PDF p. 148](https://citizensassembly.arts.ubc.ca/resources/TechReport%28full%29.pdf#page=148) includes a reduced reproduction. Use the original mailer for artwork comparison. The August 22 voter-registration deadline shown in the 2003 mailer dates the campaign context, not the adoption of the institutional logo.
+
+Source links and object inspection only. No assets rehosted or gallery records changed.
