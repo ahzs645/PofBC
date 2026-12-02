@@ -287,3 +287,16 @@ test('a corroborating Transit Police source adds a sighting without duplicating 
   assert.ok(!additions.some(({ owner }) => owner === 'metro-vancouver-transit-police'), 'the existing source vector is reused')
   assert.equal(bodies.get('metro-vancouver-transit-police').assets.filter((asset) => asset.id === id).length, 1)
 })
+
+test('the Metchosin seal opens on the colour SVG and names the monochrome version by its appearance', () => {
+  const id = 'source-recovered-municipal-metchosin-website-logo'
+  const entry = findGalleryEntry(id)
+  assert.equal(collectionById('collected-municipality-metchosin').cover, id)
+  assert.equal(entry.asset.id, 'metchosin-district-seal-colour-reconstruction')
+  assert.equal(entry.asset.reconstruction, true)
+  assert.match(entry.asset.file, /metchosin-district-seal-colour\.svg$/)
+  const monochrome = entry.versions.find((asset) => asset.versionLabel === 'Black and white')
+  assert.equal(monochrome.id, 'metchosin-tax-brief-2026-monochrome')
+  assert.equal(monochrome.sourceFile, '2026 Tax Brief')
+  assert.ok(entry.versions.some((asset) => asset.id === id && asset.format === 'jpg'))
+})
