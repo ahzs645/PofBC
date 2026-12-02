@@ -57,7 +57,12 @@ const records = [
     name: 'BC Ferries Vacations',
     kind: 'tourism-initiative',
     description: 'The travel-package signature appeared in BC Ferries advertisements in all three northern guides. The 2015 example also shows the Canadian Signature Experiences endorsement.',
-    cover: 'bc-ferries-vacations-guide'
+    cover: 'bc-ferries-vacations-guide',
+    relations: [{ subject: 'bc-ferry-services-inc', type: 'service-of', label: 'BC Ferries operates the travel-package service' }],
+    extraSources: [
+      { title: 'BC Ferries corporate report, Vacations travel packages, p. 32', url: 'https://www.bcferries.com/web_image/h78/hef/8953999097886.pdf#page=32' },
+      { title: 'BC Ferries corporate report, Vacations, p. 15', url: 'https://www.bcferries.com/web_image/h1a/h0f/9020139798558.pdf#page=15' }
+    ]
   },
   {
     id: 'small-town-love',

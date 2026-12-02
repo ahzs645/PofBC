@@ -7,6 +7,7 @@
 // histories, which record when it began; the two are the same body under the same id, so the history
 // lends today's entry its years and is not listed again.
 
+import { TOURISM_ATLAS_ALIASES } from '../gallery/tourismPartners.js'
 import { MINISTRY_EPISODES } from './episodes.js'
 import { governmentIn, lifespanOf, lifeYears, PRESENT_YEAR } from './snapshot.js'
 import { RELATED_BODIES, RELATED_BODY_KINDS } from './relatedBodies.js'
@@ -19,7 +20,12 @@ export const buildSearchIndex = () => {
   const nodes = governmentIn(PRESENT_YEAR).nodes
   const today = nodes
     .filter((node) => node.kind !== 'ministry')
-    .map((node) => ({ id: node.id, name: node.name, alias: node.shortName, year: PRESENT_YEAR, detail: node.head?.person }))
+    .map((node) => {
+      const names = node.kind === 'sub' ? (node.names ?? []).map((row) => row.name) : []
+      const aliases = [node.shortName, ...(TOURISM_ATLAS_ALIASES[node.id] ?? []), ...names]
+      if (node.id === 'sub-liquor-and-cannabis-regulation-branch') aliases.push('LCLB')
+      return { id: node.id, name: node.name, alias: [...new Set(aliases.filter(Boolean))].join(' '), year: PRESENT_YEAR, detail: node.head?.person }
+    })
   const episodes = MINISTRY_EPISODES.map((episode) => ({
     id: episode.id,
     name: episode.name,

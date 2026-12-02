@@ -35,6 +35,16 @@
     }
   ],
   "recruitment": {
+    "abbotsford": {
+      "employer": "City of Abbotsford",
+      "url": "https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55227",
+      "label": "External job postings",
+      "internal": {
+        "url": "https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55231",
+        "label": "Internal postings for current City employees"
+      },
+      "source": "https://www.abbotsford.ca/city-hall/human-resources/career-opportunities"
+    },
     "bc-public-service": {
       "employer": "BC Public Service",
       "url": "https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers/current-job-postings",
@@ -223,7 +233,7 @@
     "airport-cyxj": {"name": "North Peace Regional Airport", "collection": "gallery", "website": {"url": "https://yxj.ca/?nocache=1", "source": "https://yxj.ca/"}, "careers": {"url": "https://yxj.ca/corporate/employment/", "kind": "direct", "source": "https://yxj.ca/"}, "galleryStatus": "current"},
     "airport-cyxs": {"name": "Prince George Airport", "collection": "gallery", "website": {"url": "https://www.pgairport.ca/"}, "careers": {"url": "https://www.pgairport.ca/airport-authority/job-opportunities/", "kind": "direct", "source": "https://www.pgairport.ca/"}, "galleryStatus": "current"},
     "airport-cyxt": {"name": "Northwest Regional Airport Terrace–Kitimat", "collection": "gallery", "website": {"url": "https://yxt.ca/"}, "careers": {"url": "https://yxt.ca/careers/", "kind": "direct", "source": "https://yxt.ca/"}, "galleryStatus": "current"},
-    "airport-cyxx": {"name": "Abbotsford International Airport", "collection": "gallery", "website": {"url": "https://www.abbotsfordairport.ca/"}, "careers": {"url": "https://www.abbotsfordairport.ca/career-opportunities", "kind": "direct", "source": "https://www.abbotsfordairport.ca/"}, "galleryStatus": "current"},
+    "airport-cyxx": {"name": "Abbotsford International Airport", "collection": "gallery", "website": {"url": "https://www.abbotsfordairport.ca/", "source": "https://www.abbotsfordairport.ca/career-opportunities"}, "careers": "abbotsford", "galleryStatus": "current"},
     "airport-cyyd": {"name": "Smithers Regional Airport", "collection": "gallery", "website": {"url": "https://www.smithers.ca/airport"}, "careers": "municipality-smithers", "galleryStatus": "current", "recruitmentEvidence": "https://www.smithers.ca/airport"},
     "airport-cyyf": {"name": "Penticton Airport", "collection": "gallery", "website": {"url": "https://yyf.penticton.ca/"}, "careers": "municipality-penticton", "galleryStatus": "current", "recruitmentEvidence": "https://yyf.penticton.ca/"},
     "airport-cyyj": {"name": "Victoria International Airport", "collection": "gallery", "website": {"url": "https://yyj.ca/en/"}, "careers": {"url": "https://yyj.ca/en/careers-employment/working-at-yyj/", "kind": "direct", "source": "https://yyj.ca/en/"}, "galleryStatus": "current"},
@@ -635,7 +645,7 @@
     "mountain-biking-bc": {"name": "Mountain Biking BC", "collection": "related", "website": {"url": "https://mountainbikingbc.ca/"}, "careers": null, "galleryStatus": "current"},
     "multicultural-advisory-council": {"name": "Multicultural Advisory Council", "collection": "gallery", "website": null, "careers": null, "galleryStatus": "unconfirmed", "reference": {"url": "https://www.bclaws.gov.bc.ca/civix/document/id/consol40/consol40/00_96321_01", "title": "Multiculturalism Act, sections 4–5, 2022 consolidation", "label": "Published source"}},
     "municipality-100-mile-house": {"name": "District of 100 Mile House", "collection": "gallery", "website": {"url": "http://www.100milehouse.com/", "source": "http://www.100milehouse.com"}, "careers": {"url": "http://www.100milehouse.com/city-hall/current-employment-opportunities", "kind": "direct", "source": "http://www.100milehouse.com"}, "galleryStatus": "current"},
-    "municipality-abbotsford": {"name": "City of Abbotsford", "collection": "gallery", "website": {"url": "https://www.abbotsford.ca/", "source": "http://www.abbotsford.ca"}, "careers": {"url": "https://www.abbotsford.ca/city-hall/human-resources/career-opportunities", "kind": "direct", "source": "http://www.abbotsford.ca"}, "galleryStatus": "current"},
+    "municipality-abbotsford": {"name": "City of Abbotsford", "collection": "gallery", "website": {"url": "https://www.abbotsford.ca/", "source": "http://www.abbotsford.ca"}, "careers": "abbotsford", "galleryStatus": "current"},
     "municipality-alert-bay": {"name": "The Corporation of the Village of Alert Bay", "collection": "gallery", "website": {"url": "http://www.alertbay.ca/", "source": "http://www.alertbay.ca"}, "careers": null, "galleryStatus": "current", "careersSearch": {"url": "https://www.civicinfo.bc.ca/careers?company=The+Corporation+of+the+Village+of+Alert+Bay&type=ss", "label": "Search CivicInfo BC postings", "source": "https://www.civicinfo.bc.ca/members/searchlocalgovernment"}},
     "municipality-anmore": {"name": "Village of Anmore", "collection": "gallery", "website": {"url": "https://anmore.com/", "source": "http://www.anmore.com"}, "careers": null, "galleryStatus": "current", "careersSearch": {"url": "https://www.civicinfo.bc.ca/careers?company=Village+of+Anmore&type=ss", "label": "Search CivicInfo BC postings", "source": "https://www.civicinfo.bc.ca/members/searchlocalgovernment"}},
     "municipality-armstrong": {"name": "City of Armstrong", "collection": "gallery", "website": {"url": "http://www.cityofarmstrong.bc.ca/", "source": "http://www.cityofarmstrong.bc.ca"}, "careers": {"url": "http://www.cityofarmstrong.bc.ca/employment-opportunities/", "kind": "direct", "source": "http://www.cityofarmstrong.bc.ca"}, "galleryStatus": "current"},

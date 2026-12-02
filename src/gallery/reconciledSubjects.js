@@ -134,7 +134,7 @@ export const RECONCILED_SUBJECTS = [
     nextAction: 'Locate the design standard or an earlier dated use of the signature.'
   }),
   subject({
-    id: 'bcpharmacare', label: 'BCPharmaCare', kind: 'service-brand',
+    id: 'bcpharmacare', graphNode: 'sub-bc-pharmacare', graphYear: 2003, label: 'BCPharmaCare', kind: 'service-brand',
     aliases: ['BC PharmaCare', 'Fair PharmaCare'], collectionIds: ['health-program-signatures'],
     sources: [
       { title: 'Your new Fair PharmaCare program, 2003', url: 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/301527' },

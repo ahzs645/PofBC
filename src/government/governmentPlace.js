@@ -12,9 +12,10 @@ export const readGovernmentPlace = (search = '') => {
   const compare = Number(params.get('compare'))
   const oldNode = params.get('node')
   const trust = oldNode === 'southern-interior-development-initiative-trust' || oldNode === 'etsi-bc'
-  const node = trust ? 'etsi-bc' : oldNode && canonicalId(oldNode)
-  // Bookmarks made when ETSI-BC was listed separately now open the same timeline.
-  const mode = trust && params.get('mode') === 'related' ? 'graph' : params.get('mode')
+  const drive = oldNode === 'drivebc'
+  const node = trust ? 'etsi-bc' : drive ? 'sub-drivebc' : oldNode && canonicalId(oldNode)
+  // Older related-body bookmarks open the organization’s timeline.
+  const mode = (trust || drive) && params.get('mode') === 'related' ? 'graph' : params.get('mode')
   // The Money flows mode (MoneyFlowsView.jsx) reads its own place (moneyFlows.js readMoneyPlace);
   // any organization it names, a related body among them, stays in that mode.
   const money = mode === 'money'

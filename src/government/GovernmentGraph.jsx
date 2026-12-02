@@ -295,6 +295,7 @@ export const RELATIONS = {
   appoints: { label: 'Appoints', marker: 'filled', dash: null, curve: false },
   confidence: { label: 'Holds the confidence of', legend: 'Confidence', marker: 'hollow', dash: null, curve: true },
   responsible: { label: 'Answers for', legend: 'Answers for', marker: 'chevrons', dash: null, curve: true },
+  portfolio: { label: 'Administrative portfolio includes', reverse: 'Administrative portfolio', legend: 'Administrative portfolio', marker: null, dash: '6 3 1 3', curve: false },
   part: { label: 'Includes', legend: 'Part of', marker: null, dash: '4 2', curve: false },
   // Working with a ministry without answering to it, as the First Nations Health Authority does.
   partner: { label: 'Partner of', legend: 'Partner of', marker: null, dash: '1.5 3', curve: true },
@@ -369,6 +370,7 @@ export const edgeTitle = (edge, from, to) => {
     case 'appoints': return to?.kind === 'ministry' ? `${a} chooses the minister of the ${b}` : `${a} appoints the ${b}`
     case 'confidence': return `${b} governs with the confidence of the ${a}`
     case 'responsible': return `${a} answers for ${b}`
+    case 'portfolio': return `${b} is in the administrative portfolio of the ${a}`
     case 'part': return `${b} is part of ${a}`
     case 'partner': return `${b} is a partner of the ${a}`
     case 'owned': return `${b} is a subsidiary of ${a}: owned, which is not answering to it`

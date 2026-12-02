@@ -11,9 +11,13 @@ export const LogoCard = ({ node, theme }) => {
     let live = true
     setRecord(null)
     Promise.all([import('../gallery/galleryLogos.js'), import('../gallery/identityCoverage.js')])
-      .then(([{ logosFor }, { identitySubjectById }]) => live && setRecord({ logos: logosFor(node.id, theme), subject: identitySubjectById(node.id) }), () => {})
+      .then(([{ logosFor }, { identitySubjectForNode }]) => {
+        if (!live) return
+        const subject = identitySubjectForNode({ id: node.id, name: node.name })
+        setRecord({ logos: logosFor(subject?.id ?? node.id, theme), subject })
+      }, () => {})
     return () => { live = false }
-  }, [node.id, theme])
+  }, [node.id, node.name, theme])
 
   const logos = record?.logos
   const subject = record?.subject

@@ -56,7 +56,8 @@ test('a period stands from its start to its exclusive end, an unclosed one to it
 test('BC Ferries is drawn outside government from its conversion, with the Authority holding its vote', () => {
   assert.equal(nodeIn(2002, 'bc-ferry-services-inc'), null)
   assert.ok(nodeIn(2002, 'bc-ferry-corporation'))
-  for (const year of [2003, 2010, 2026]) {
+  for (const [year, ministry] of [[2003, 'ministry-of-transportation-2001'], [2010, 'ministry-of-transportation-and-infrastructure-2008'],
+    [2024, 'ministry-of-transportation-and-transit-2024'], [2026, 'ministry-of-transportation-and-infrastructure-2026']]) {
     const company = nodeIn(year, 'bc-ferry-services-inc')
     const authority = nodeIn(year, 'bc-ferry-authority-2003')
     assert.equal(company?.lane, 'outside', `${year}: BC Ferries is not in the outside lane`)
@@ -65,7 +66,9 @@ test('BC Ferries is drawn outside government from its conversion, with the Autho
     assert.equal(company.group, null, 'no ministry answers for it')
     assert.ok(edgesOf(year).includes('bc-ferry-authority-2003 controls bc-ferry-services-inc'), `${year}: no voting-control line`)
     assert.ok(edgesOf(year).includes('sub-bc-ferry-commission regulates bc-ferry-services-inc'), `${year}: no regulator line`)
-    assert.ok(edgesOf(year).includes(`${PROVINCE_NODE} contract bc-ferry-services-inc`), `${year}: no contract line`)
+    assert.equal(company.links.find((link) => link.id === 'province-coastal-ferry-services-contract').other.id, ministry)
+    assert.ok(nodeIn(year, ministry).links.some((link) => link.other.id === company.id))
+    assert.ok(edgesOf(year).includes(`${ministry} contract bc-ferry-services-inc`), `${year}: no contract line`)
   }
   assert.equal(HISTORICAL_BODIES.find((body) => body.id === 'bc-ferry-corporation').became, 'bc-ferry-services-inc')
 })
@@ -111,4 +114,12 @@ test('no relationship between bodies is a step on the path to the people', () =>
     }
     assert.deepEqual(pathToPeople(government, 'bc-ferry-services-inc'), [], `${year}: BC Ferries answers to no minister`)
   }
+})
+
+test('the Commissioner has an administrative portfolio and an independent regulatory role', () => {
+  const government = governmentIn(2026)
+  const id = 'sub-bc-ferry-commission'
+  assert.ok(government.edges.some((e) => e.from === 'ministry-of-attorney-general-2017' && e.kind === 'portfolio' && e.to === id))
+  assert.ok(government.edges.some((e) => e.from === id && e.kind === 'regulates' && e.to === 'bc-ferry-services-inc'))
+  assert.deepEqual(pathToPeople(government, id), [])
 })

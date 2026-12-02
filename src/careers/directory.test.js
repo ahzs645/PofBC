@@ -26,3 +26,13 @@ test('services can find a shared recruiter and local job searches keep their own
   assert.match(matchingPages(JOB_SEARCHES, 'Alert Bay')[0].label, /CivicInfo/)
   assert.deepEqual(matchingPages(CAREER_PAGES, 'no-such-employer-xyz'), [])
 })
+
+test('Abbotsford city and airport open the same public and employee entry points', () => {
+  for (const query of ['City of Abbotsford', 'Abbotsford International Airport']) {
+    const [page] = matchingPages(CAREER_PAGES, query)
+    assert.equal(page.title, 'City of Abbotsford')
+    assert.equal(page.url, 'https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55227')
+    assert.equal(page.internal.url, 'https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55231')
+    assert.match(page.internal.label, /current City employees/)
+  }
+})

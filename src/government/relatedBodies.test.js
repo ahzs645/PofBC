@@ -9,6 +9,7 @@ import {
   RELATED_BODIES, RELATED_BODY_GROUPS, RELATED_BODY_KINDS, RELATED_SALARY_LINKS,
   connectRelatedSalaryBodies, groupRelatedBodies, relatedBodyById, relatedBodyPlace, searchRelatedBodies
 } from './relatedBodies.js'
+import { identitySubjectById } from '../gallery/identityCoverage.js'
 import { writeHistory } from '../site/browserHistory.js'
 
 const atlasBodies = [...MINISTRY_EPISODES, ...CURRENT_BODIES, ...HISTORICAL_BODIES, ...SUB_AGENCIES, ...LOCAL_BODIES]
@@ -37,6 +38,10 @@ test('related organizations have distinct sourced records and their own governan
       assert.equal(new URL(source.url).protocol, 'https:')
     }
     for (const connection of body.relationships) {
+      if (connection.register) {
+        assert.equal(connection.label, identitySubjectById(connection.id)?.name, connection.id)
+        continue
+      }
       assert.ok(relatedBodyById(connection.id) || atlasIds.has(connection.id), `${body.id}: unresolved connection ${connection.id}`)
       if (!relatedBodyById(connection.id)) {
         assert.ok(governmentIn(connection.year).nodes.some((node) => node.id === connection.id), `${connection.id} does not stand in the linked year`)

@@ -745,8 +745,12 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     const reconcile = entry.status === 'requires_reconciliation'
     const decided = (field) => (entry.decisions ?? []).find((decision) => decision.field === field)
     const decisionNote = (field) => decided(field) ? { note: `Decided ${decided(field).decided}: ${decided(field).reason}` } : {}
+    const commissioner = entry.id === 'sub-bc-ferry-commission'
+    const placementLabel = commissioner ? 'In the administrative portfolio of' : statedRow?.relation === 'subsidiary_of' ? 'A subsidiary of' : 'Part of'
     const evidence = [
       transfer?.evidence,
+      commissioner && present ? claim('The Attorney General’s service plan lists the independent BC Ferry Commission in its portfolio.',
+        { title: 'Ministry of Attorney General, 2026/27–2028/29 Service Plan, p. 11', url: 'https://bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf#page=11' }) : null,
       claimOf('Began', entry.establishedClaim, decisionNote('established')),
       !entry.establishedClaim && entry.established
         ? claim(`${entry.name}, from ${entry.established}`, joint?.from === entry.established ? { title: 'Columbia Power statement of financial information', url: joint.source } : historySource(entry.establishedSource ?? entry.source), reconcile ? { note: 'Collected, not confirmed: the review left this start unresolved.' } : {})
@@ -756,8 +760,8 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       claimOf('Ended', entry.endedClaim, decided('ended') ? decisionNote('ended') : { note: 'An exclusive end: it stood until that day.' }),
       nameRow && renamed ? claim(`Known as ${name}${nameRow.coverage === 'observation_only' ? ` in ${nameRow.observedOn}` : ` from ${nameRow.from ?? '?'}${nameRow.to ? ` to ${nameRow.to}` : ''}`}`, historySource(nameRow.source), nameRow.locator ? { note: nameRow.locator } : {}) : null,
       placement === 'stated'
-        ? claim(`${statedRow.relation === 'subsidiary_of' ? 'A subsidiary of' : 'Part of'} ${statedRow.name}${statedRow.coverage === 'observation_only' ? ` (observed ${statedRow.observedOn})` : statedRow.from ? ` from ${statedRow.from}` : ''}`, historySource(statedRow.source), statedRow.locator ? { note: statedRow.locator } : {})
-        : placement === 'today' && !joint ? claim(`${entry.name}, part of the ${parent.name}`, historySource(entry.source), { checked: BODY_CHECKED }) : null,
+        ? claim(`${placementLabel} ${statedRow.name}${statedRow.coverage === 'observation_only' ? ` (observed ${statedRow.observedOn})` : statedRow.from ? ` from ${statedRow.from}` : ''}`, historySource(statedRow.source), statedRow.locator ? { note: statedRow.locator } : {})
+        : placement === 'today' && !joint ? claim(commissioner ? `${entry.name}, in the administrative portfolio of the ${parent.name}` : `${entry.name}, part of the ${parent.name}`, historySource(entry.source), { checked: BODY_CHECKED }) : null,
       ownershipShown ? claim(`Joint ownership: ${joint.shares.map((row) => `${row.name} ${row.percent}%`).join('; ')}`, { title: 'Columbia Power statement of financial information', url: joint.source }, { note: `${joint.locator}; ${joint.from ? `effective ${joint.from}; ` : ''}observed ${joint.observedOn}. Equal board representation; decisions require unanimity.` }) : null,
       ...(ownershipShown ? joint.shares.filter((row) => row.directHolder && (present || !row.holderObservedOn || yearOf(row.holderObservedOn) === year)).map((row) => claim(`Direct shareholder for ${row.name}: ${row.directHolder}`, { title: 'Shareholder financial statements', url: row.holderSource }, { note: row.holderLocator })) : []),
       ownershipShown && (present || year === 2025) ? claim('Columbia Power manages the shared generating assets under shareholder agreements and contracts; management is separate from ownership.', { title: 'Columbia Power asset management policy', url: 'https://columbiapower.org/wp-content/uploads/2025/05/2025_Asset-Management-Policy_FINAL.pdf' }, { note: 'Policy dated March 10, 2025.' }) : null,
@@ -793,7 +797,8 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       const node = add({ ...common, kind: 'sub', ring: 'sub', branch: parent.branch, parent: parent.id, parentName: parent.shortName ?? parent.name })
       // A subsidiary is owned, which a source can show without showing who answers for it: drawn as
       // ownership, and not a step on the path to the people.
-      if (!joint) link(parent.id, node.id, placement === 'stated' && statedRow.relation === 'subsidiary_of' ? 'owned' : 'part')
+      if (commissioner) link(parent.id, node.id, 'portfolio')
+      else if (!joint) link(parent.id, node.id, placement === 'stated' && statedRow.relation === 'subsidiary_of' ? 'owned' : 'part')
       if (ownershipShown) {
         for (const row of joint.shares) {
           if (drawn.has(row.owner)) link(row.owner, node.id, 'owned', { percent: row.percent, indirect: Boolean(row.directHolder && row.directHolder !== row.name) })
@@ -874,11 +879,14 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     if (!type) continue
     const standing = linkStands(link, year, day)
     const ends = [link.from, link.to].map(nodeOfParty)
+    const ministry = standing ? link.representedBy?.find((id) => byNode.has(id)) : null
+    const forward = ministry ? 'Administers the Province’s contract with' : type.forward
+    const reverse = ministry ? 'Under contract to the Province through the' : type.reverse
     const shared = {
       id: link.id,
       type: link.type,
       standing,
-      years: linkYears(link),
+      years: ministry ? `contract since ${yearOf(link.start)}` : linkYears(link),
       start: link.start ?? null,
       startMeaning: link.startMeaning ?? null,
       end: link.end ?? null,
@@ -890,25 +898,31 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       drawnAs: type.edge,
       evidence: link.evidence.map((item) => ({ ...item, source: item.source === null ? null : { url: HISTORY_SOURCES[item.source], title: item.title } }))
     }
+    if (ministry) {
+      const province = byNode.get(ends[0])
+      ;(province.links ??= []).push({ ...shared, asProvince: true, label: type.forward,
+        other: { id: ends[1], name: partyName(link.to), drawn: byNode.has(ends[1]) } })
+      ends[0] = ministry
+    }
     ends.forEach((id, index) => {
       const node = id && byNode.get(id)
       if (!node) return
-      const other = index === 0 ? link.to : link.from
+      const other = index === 0 ? link.to : ministry ?? link.from
       const otherId = nodeOfParty(other)
       ;(node.links ??= []).push({
         ...shared,
-        label: index === 0 ? type.forward : type.reverse,
+        label: index === 0 ? forward : reverse,
         // The Province's own links are read as the Province's, not the Lieutenant Governor's.
-        asProvince: (index === 0 ? link.from : link.to) === PROVINCE,
+        asProvince: !ministry && (index === 0 ? link.from : link.to) === PROVINCE,
         other: { id: otherId, name: partyName(other), drawn: Boolean(otherId && byNode.has(otherId)) }
       })
     })
     if (!standing || !type.edge || !ends.every((id) => id && byNode.has(id))) continue
     const key = `${ends[0]}|${ends[1]}|${type.edge}`
-    const title = `${sentence(partyName(link.from))} ${type.forward.toLowerCase()} ${partyName(link.to)}`
+    const title = `${sentence(partyName(ministry ?? link.from))} ${forward.toLowerCase()} ${partyName(link.to)}`
     const line = lines.get(key)
     if (line) line.title = `${line.title}; ${title.charAt(0).toLowerCase()}${title.slice(1)}`
-    else lines.set(key, { from: ends[0], to: ends[1], kind: type.edge, link: link.id, title })
+    else lines.set(key, { from: ends[0], to: ends[1], kind: type.edge, link: link.id, title, ...(ministry ? { forward, reverse } : {}) })
   }
   for (const line of lines.values()) edges.push(line)
 
