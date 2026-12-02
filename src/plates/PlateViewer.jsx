@@ -181,7 +181,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
             decals, batches and the rest of its timeline.
           </p>
 
-          <SpecimenEvidence format={format} onUse={specimen => {
+          <SpecimenEvidence region={region} format={format} specimenId={specimenId} onUse={specimen => {
             setParts({...samplePlate(region, format).parts, ...specimen.parts})
             onSpecimen?.(specimen)
           }} />
