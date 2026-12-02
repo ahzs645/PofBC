@@ -794,7 +794,11 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     }
 
     if (parent && parent.branch) {
-      const node = add({ ...common, kind: 'sub', ring: 'sub', branch: parent.branch, parent: parent.id, parentName: parent.shortName ?? parent.name })
+      const node = add({
+        ...common, kind: 'sub', ring: 'sub', branch: parent.branch,
+        ...(entry.type === 'subsidiary' && !joint && parent.lane === 'outside' && { lane: parent.lane }),
+        parent: parent.id, parentName: parent.shortName ?? parent.name
+      })
       // A subsidiary is owned, which a source can show without showing who answers for it: drawn as
       // ownership, and not a step on the path to the people.
       if (commissioner) link(parent.id, node.id, 'portfolio')
@@ -922,7 +926,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     const title = `${sentence(partyName(ministry ?? link.from))} ${forward.toLowerCase()} ${partyName(link.to)}`
     const line = lines.get(key)
     if (line) line.title = `${line.title}; ${title.charAt(0).toLowerCase()}${title.slice(1)}`
-    else lines.set(key, { from: ends[0], to: ends[1], kind: type.edge, link: link.id, title, ...(ministry ? { forward, reverse } : {}) })
+    else lines.set(key, { from: ends[0], to: ends[1], kind: type.edge, link: link.id, title, forward, reverse })
   }
   for (const line of lines.values()) edges.push(line)
 

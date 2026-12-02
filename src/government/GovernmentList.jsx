@@ -19,10 +19,10 @@ const Item = ({ node, selected, onSelect, nested }) => (
       aria-current={selected ? 'true' : undefined}
       onClick={() => onSelect(node.id)}
     >
-      <span className="gov-kind-dot" data-branch={node.branch ?? 'people'} />
+      <span className="gov-kind-dot" data-branch={node.branch ?? 'people'} data-lane={node.lane} />
       <span className="gov-list__name">
         {node.shortName ?? node.name}
-        <span className="gov-list__meta">{node.crownCategory ? CROWN_CATEGORIES[node.crownCategory].label : KINDS[node.kind]?.one ?? ''}</span>
+        <span className="gov-list__meta">{node.subType === 'subsidiary' ? 'Subsidiary' : node.crownCategory ? CROWN_CATEGORIES[node.crownCategory].label : KINDS[node.kind]?.one ?? ''}</span>
       </span>
       {node.head?.person && <span className="gov-list__head">{node.head.person}</span>}
     </button>
@@ -48,9 +48,10 @@ export const GovernmentList = ({ government, selectedId, onSelect, hiddenKinds, 
           ...ministries.flatMap((node) => [{ node }, ...answering(node.id).map((child) => ({ node: child, nested: true }))])
         ]
       },
+      { title: 'Outside government', items: by((node) => node.lane === 'outside').map((node) => ({ node })) },
       {
         title: 'Answering to no ministry named in the sources',
-        items: by((node) => node.branch === 'executive' && node.ring === 'outer' && !grouped.has(node.group)).map((node) => ({ node }))
+        items: by((node) => node.branch === 'executive' && node.ring === 'outer' && node.lane !== 'outside' && !grouped.has(node.group)).map((node) => ({ node }))
       },
       { title: 'Judicial', items: by((node) => node.branch === 'judicial').map((node) => ({ node })) },
       // Every Crown corporation again, by what kind it is, where the Budget's list reaches the year.
