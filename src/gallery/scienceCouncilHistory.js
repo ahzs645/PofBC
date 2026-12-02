@@ -109,5 +109,9 @@ export const COUNCIL_TIMELINE = [
     source: { title: '2018/19 annual service plan report, published July 2019', url: 'https://www.bcbudget.gov.bc.ca/Annual_Reports/2018_2019/pdf/agency/ibc.pdf#page=1' } },
   { date: '2024/25', title: 'Innovate BC impact report', owner: innovate, marks: ['innovate-bc-2024-colour'],
     note: 'The collected colour version uses a star-trail photograph inside the disc.',
-    source: { title: '2024/25 impact report', url: 'https://www.innovatebc.ca/hubfs/Impact-Report_2024-2025_FINAL-PORTRAIT-1.pdf#page=1' } }
+    source: { title: '2024/25 impact report', url: 'https://www.innovatebc.ca/hubfs/Impact-Report_2024-2025_FINAL-PORTRAIT-1.pdf#page=1' } },
+  { date: 'October 2026', title: 'Horizontal wordmark in the Innovate BC media kit', owner: innovate,
+    marks: ['source-innovate-bc-innovate-bc-wordmark-png'],
+    note: 'The October collection records the standalone wordmark in kit and web sizes.',
+    source: { title: 'Innovate BC media kit', url: 'https://www.innovatebc.ca/media-kit' } }
 ]

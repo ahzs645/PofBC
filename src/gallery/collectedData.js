@@ -2000,8 +2000,73 @@ export const COLLECTED_BODIES = [
     "current": true,
     "status": "asset-collected",
     "observedDate": "2026-10-22",
-    "notes": "One logo, the disc with its i over “innovate BC”: in full colour from the 2024/2025 Impact Report (vector, with the report’s star-trail photograph in the disc), and in white as vector artwork from the official brand kit.",
+    "notes": "The stacked signature appears in the 2024/2025 Impact Report and the official white EPS. The separate horizontal wordmark has two published PNG sizes and a vector reconstruction.",
     "assets": [
+      {
+        "id": "source-innovate-bc-innovate-bc-logo-png",
+        "label": "Innovate BC — innovate bc logo",
+        "file": "identity-collected/innovate-bc/innovate-bc-logo.png",
+        "format": "png",
+        "isVector": false,
+        "supplied": false,
+        "reconstruction": false,
+        "publisher": "Innovate BC",
+        "sourcePage": "https://www.innovatebc.ca/media-kit",
+        "sourceUrl": "https://3044422.fs1.hubspotusercontent-na1.net/hub/3044422/hubfs/Logos/InnovateBC-Logo.png?width=154&height=22&name=InnovateBC-Logo.png",
+        "sourceLocator": null,
+        "sourceFile": null,
+        "sourceDate": null,
+        "observedDate": "2026-10-22",
+        "evidenceType": "official-download",
+        "notes": "Artwork retrieved from official public website/brand kit. Current observation is not an adoption-date claim.",
+        "fidelityNote": "Published file retained byte for byte and visually inspected. Its source is linked below.",
+        "sha256": "b674a8a1f9becd06d4c448d4c3b73b07c90cfcb0a3f21aa0534aacaa669f19c0",
+        "bytes": 3533,
+        "darkBackground": false,
+        "extraction": {
+          "vector_type": "raster"
+        },
+        "previewWidth": 154,
+        "previewHeight": 22,
+        "versionLabel": "Web PNG · 154 × 22",
+        "variantOf": "source-innovate-bc-innovate-bc-wordmark-png"
+      },
+      {
+        "id": "source-innovate-bc-innovate-bc-wordmark-png",
+        "designLabel": "Innovate BC horizontal wordmark",
+        "downloads": [
+          {
+            "label": "Download web PNG · 154 × 22",
+            "file": "identity-collected/innovate-bc/innovate-bc-logo.png",
+            "sha256": "b674a8a1f9becd06d4c448d4c3b73b07c90cfcb0a3f21aa0534aacaa669f19c0"
+          }
+        ],
+        "label": "Innovate BC horizontal wordmark",
+        "file": "identity-collected/innovate-bc/innovate-bc-wordmark.png",
+        "format": "png",
+        "isVector": false,
+        "supplied": false,
+        "reconstruction": false,
+        "publisher": "Innovate BC",
+        "sourcePage": "https://www.innovatebc.ca/media-kit",
+        "sourceUrl": "https://3044422.fs1.hubspotusercontent-na1.net/hubfs/3044422/Website%20Assets/Innovate%20BC%20Logos.zip",
+        "sourceLocator": null,
+        "sourceFile": null,
+        "sourceDate": null,
+        "observedDate": "2026-10-22",
+        "evidenceType": "official-archive-member",
+        "notes": "Original file extracted unchanged from official logo kit.",
+        "fidelityNote": "Original published drawing or image recovered from the cited source. Method: Original file extracted unchanged from official logo kit.",
+        "sha256": "8f8ee62457ea0f602c0afee0e448492e7882cb6d57deeb2807a6f535df9050e5",
+        "bytes": 11536,
+        "darkBackground": false,
+        "extraction": {
+          "vector_type": "raster"
+        },
+        "previewWidth": 1067,
+        "previewHeight": 152,
+        "versionLabel": "Kit PNG · 1067 × 152"
+      },
       {
         "id": "source-innovate-bc-innovate-bc-white-eps",
         "label": "Innovate BC: innovate bc white",
@@ -2056,6 +2121,29 @@ export const COLLECTED_BODIES = [
         "darkBackground": false,
         "search": "innovate-bc-vector-2026-11-12",
         "versionLabel": "Full colour"
+      },
+      {
+        "id": "innovate-bc-horizontal-reconstruction",
+        "variantOf": "source-innovate-bc-innovate-bc-wordmark-png",
+        "label": "Innovate BC horizontal wordmark",
+        "versionLabel": "Reconstructed SVG",
+        "sourceGround": "light",
+        "file": "identity-collected/innovate-bc/innovate-bc-horizontal-reconstruction.svg",
+        "bytes": 5688,
+        "sha256": "017ee9ace03a810f0b99e037e103a09ef1cf1d69b890306c6b2f32c7b4f767fa",
+        "format": "svg",
+        "isVector": true,
+        "reconstruction": true,
+        "supplied": false,
+        "observedDate": "2026-12-02",
+        "publisher": "Innovate BC (kit artwork)",
+        "sourcePage": "https://www.innovatebc.ca/media-kit",
+        "sourceUrl": "https://3044422.fs1.hubspotusercontent-na1.net/hubfs/3044422/Website%20Assets/Innovate%20BC%20Logos.zip",
+        "sourceLocator": "White stacked EPS and horizontal colour PNG in the media kit.",
+        "evidenceType": "adaptation-of-source-vector",
+        "notes": "The kit’s white EPS supplies the letter outlines. The horizontal colour PNG supplies the placement and inks.",
+        "fidelityNote": "Isolated the eleven wordmark paths and aligned the two ink groups to the 1067 × 152 kit specimen. Silhouette overlap was 97.5% at the source dimensions.",
+        "search": "presentation-review"
       }
     ]
   },
@@ -3978,7 +4066,9 @@ export const COLLECTED_BODIES = [
         "darkBackground": false,
         "dateNote": "A dated sighting is not a complete usage period.",
         "previewWidth": 465,
-        "previewHeight": 201
+        "previewHeight": 201,
+        "versionLabel": "View in context",
+        "variantOf": "bc-development-1985-bc-flag-rebuilt"
       },
       {
         "id": "bcdc-prism-1975",
@@ -6410,14 +6500,6 @@ export const COLLECTED_BODIES = [
             "source": "https://docs.openinfo.gov.bc.ca/Response_Package_HTH-2017-72113.pdf"
           },
           {
-            "date": "2000-01",
-            "source": "https://web.archive.org/web/20000925063118id_/http://www.caphealth.org:80/PhaseOneReport.pdf"
-          },
-          {
-            "date": "2000-09-01",
-            "source": "https://web.archive.org/web/20000925063021id_/http://www.caphealth.org:80/org.pdf"
-          },
-          {
             "date": "1999-01-27",
             "source": "https://saltspringarchives.com/driftwood/1999/v41n4Jan27-1999.pdf"
           },
@@ -6457,6 +6539,68 @@ export const COLLECTED_BODIES = [
         "previewNote": "Rendered crop of the original report page, including its orange background texture, so both the dark lettering and white bands remain visible. The SVG download contains only the unchanged original logo paths and no embedded background image.",
         "search": "historical-vector-followup-2026-10-30",
         "versionLabel": "Dark and white",
+        "variantOf": "historical-capital-health-region-2000-dark-grey"
+      },
+      {
+        "id": "historical-capital-health-region-2000-original-colour",
+        "label": "Capital Health Region Diabetes Initiative: Phase One — original embedded logo",
+        "file": "identity-collected/capital-health-region/capital-health-region-2000-original-colour.jpeg",
+        "format": "jpeg",
+        "isVector": false,
+        "supplied": false,
+        "reconstruction": false,
+        "publisher": "Capital Health Region",
+        "sourcePage": "https://web.archive.org/web/20000925063118id_/http://www.caphealth.org:80/PhaseOneReport.pdf",
+        "sourceUrl": "https://web.archive.org/web/20000925063118id_/http://www.caphealth.org:80/PhaseOneReport.pdf",
+        "sourceLocator": "PDF page 1",
+        "sourceFile": null,
+        "sourceDate": "2000-01",
+        "observedDate": "2026-10-30",
+        "dateNote": "Printed source date; a sighting, not an adoption date.",
+        "evidenceType": "original-raster-extraction",
+        "notes": "Capital Health Region Diabetes Initiative: Phase One — original embedded logo",
+        "fidelityNote": "Exact embedded image extraction; original pixel dimensions retained, no resampling, tracing or recolouring.",
+        "sha256": "572871e905c8d0d3e85b358f66e5ea80613ed94c512f52d0f5e75f33fee22697",
+        "bytes": 18116,
+        "darkBackground": false,
+        "preview": "identity-collected/capital-health-region/capital-health-region-2000-original-colour-upright.png",
+        "previewSha256": "fbcfc0796cba4b3813ec578a52b27351491b1a10277d53c37a91ccccbcbb0208",
+        "previewNote": "The preview flips the embedded image vertically for reading. The source download preserves the extracted pixels.",
+        "previewWidth": 237,
+        "previewHeight": 81,
+        "search": "historical-vector-followup-2026-10-30",
+        "versionLabel": "January report · colour",
+        "variantOf": "historical-capital-health-region-2000-dark-grey"
+      },
+      {
+        "id": "historical-capital-health-region-2000-original-greyscale",
+        "label": "Organization of the Capital Health Region — original embedded logo",
+        "file": "identity-collected/capital-health-region/capital-health-region-2000-original-greyscale.png",
+        "format": "png",
+        "isVector": false,
+        "supplied": false,
+        "reconstruction": false,
+        "publisher": "Capital Health Region",
+        "sourcePage": "https://web.archive.org/web/20000925063021id_/http://www.caphealth.org:80/org.pdf",
+        "sourceUrl": "https://web.archive.org/web/20000925063021id_/http://www.caphealth.org:80/org.pdf",
+        "sourceLocator": "PDF page 1",
+        "sourceFile": null,
+        "sourceDate": "2000-09-01",
+        "observedDate": "2026-10-30",
+        "dateNote": "Printed source date; a sighting, not an adoption date.",
+        "evidenceType": "original-raster-extraction",
+        "notes": "Organization of the Capital Health Region — original embedded logo",
+        "fidelityNote": "Exact embedded image extraction; original pixel dimensions retained, no resampling, tracing or recolouring.",
+        "sha256": "4260bf5e450c68b82c4649544a98624679f122d0d551158cf72a30cda2ee9f1a",
+        "bytes": 37002,
+        "darkBackground": false,
+        "preview": "identity-collected/capital-health-region/capital-health-region-2000-original-greyscale-upright.png",
+        "previewSha256": "73ca18ab8d0a14c097bf0342cd074f8c701ecfe161d2e6971b45417a47e5f071",
+        "previewNote": "The preview flips the embedded image vertically for reading. The source download preserves the extracted pixels.",
+        "previewWidth": 1751,
+        "previewHeight": 593,
+        "search": "historical-vector-followup-2026-10-30",
+        "versionLabel": "September report · greyscale",
         "variantOf": "historical-capital-health-region-2000-dark-grey"
       }
     ]

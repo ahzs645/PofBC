@@ -26,7 +26,7 @@ const bcCancerNow = read('research/identity/bc-cancer-current-2026-11-12/source-
 const PROGRAM_PACKAGES = ['health-program-signatures', 'provincial-emergency-program', 'bc-travel-industry-2026-11-12', 'justice-institute-2026-11-12', 'auditor-general-2026-11-12', 'bc-online-2026-11-12', 'bc-cancer-agency-2026-11-12', 'solutions-bc-vector-2026-11-12', 'healthlink-bc-2026-11-12', 'bc-cancer-modern-2026-11-12', 'bc-environment-vector-2026-11-22', 'tourism-recreation-culture-vector-2026-11-22', 'superhost-vector-2026-11-22', 'bcts', 'bc-150-years']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // Supplied packages that add a vector to a body, each read with the search it came from.
-const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25', 'phsa-agencies-vector-2026-11-29', 'providence-research-centres-vector-2026-11-29', 'missing-orgs-batch-2026-11-29']
+const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25', 'phsa-agencies-vector-2026-11-29', 'providence-research-centres-vector-2026-11-29', 'missing-orgs-batch-2026-11-29', 'presentation-review']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // A package may bring the body it is for, when the inventory never searched for that body.
 // One package may bring several (the PHSA agencies, 29 Nov 2026).
@@ -134,9 +134,6 @@ const SUPERSEDED = {
   'source-forest-enhancement-society-fesbc-horizontal-png': 'source-forest-enhancement-society-fesbc-horizontal-eps',
   'source-forest-enhancement-society-fesbc-vertical-png': 'source-forest-enhancement-society-fesbc-vertical-eps',
   'source-innovate-bc-innovate-bc-teal-png': 'innovate-bc-2024-colour',
-  // The wordmark alone, twice; the logo's vector carries it.
-  'source-innovate-bc-innovate-bc-logo-png': 'innovate-bc-2024-colour',
-  'source-innovate-bc-innovate-bc-wordmark-png': 'innovate-bc-2024-colour',
   'source-bc-family-maintenance-agency-bc-family-maintenance-agency-png': 'vector-bcfma-2021-source-vector',
   'source-inbc-inbc-print-png': 'source-inbc-inbc-svg',
   'source-bc-council-for-international-education-bccie-png': 'vector-bccie-2022-source-vector',
@@ -154,8 +151,6 @@ const SUPERSEDED = {
   'source-partnerships-bc-partnerships-bc-2006-logo-crop-png': 'vector-partnerships-bc-2012',
   'source-pacific-carbon-trust-pacific-carbon-trust-2013-png': 'source-pacific-carbon-trust-pacific-carbon-trust-2013-svg',
   'source-capital-health-region-capital-health-region-2000-letterhead-png': 'historical-capital-health-region-2000-dark-grey',
-  'historical-capital-health-region-2000-original-colour': 'historical-capital-health-region-2000-dark-grey',
-  'historical-capital-health-region-2000-original-greyscale': 'historical-capital-health-region-2000-dark-grey',
   'historical-capital-health-region-1999-january-newspaper-raster': 'historical-capital-health-region-2000-dark-grey',
   'historical-capital-health-region-1999-october-letterhead-raster': 'historical-capital-health-region-2000-dark-grey',
   'source-central-vancouver-island-health-region-central-vancouver-island-health-region-1999-png': 'source-central-vancouver-island-health-region-central-vancouver-island-health-region-1999-svg',
@@ -181,6 +176,10 @@ const SUPERSEDED = {
 // Another colourway of the same design: shown inside the design's entry as a version to switch
 // to, rather than as a separate mark.
 const VARIANT_OF = {
+  'source-innovate-bc-innovate-bc-logo-png': 'source-innovate-bc-innovate-bc-wordmark-png',
+  'source-bc-development-corporation-bc-development-1985-logo-context-png': 'bc-development-1985-bc-flag-rebuilt',
+  'historical-capital-health-region-2000-original-colour': 'historical-capital-health-region-2000-dark-grey',
+  'historical-capital-health-region-2000-original-greyscale': 'historical-capital-health-region-2000-dark-grey',
   'vector-bc-oil-gas-commission-2014': 'ogc-2009-service-plan',
   'pep-striped-blue': 'pep-striped-ink',
   // The April 2001 sighting of Vancouver/Richmond's colour logo, with the November 2000 one, under its original vector.
@@ -216,6 +215,11 @@ const VARIANT_OF = {
 
 // What each version is called inside its design's entry.
 const VERSION_LABELS = {
+  'source-innovate-bc-innovate-bc-wordmark-png': 'Kit PNG · 1067 × 152',
+  'source-innovate-bc-innovate-bc-logo-png': 'Web PNG · 154 × 22',
+  'source-bc-development-corporation-bc-development-1985-logo-context-png': 'View in context',
+  'historical-capital-health-region-2000-original-colour': 'January report · colour',
+  'historical-capital-health-region-2000-original-greyscale': 'September report · greyscale',
   'vector-bc-oil-gas-commission-2014': 'Black lettering, 2014 water-use report',
   'pep-striped-ink': 'Black reconstruction',
   'pep-striped-blue': 'Dark blue reconstruction',
@@ -301,7 +305,7 @@ const BODY_NOTES = {
   'knowledge-network': 'One design, in full colour and with white lettering, as vector artwork from the official brand kit.',
   'bc-pavilion-corporation': 'The former PavCo was incorporated on 3 May 1984, before it received certain BCEC assets and liabilities in 1989. The present corporation was formed on 1 April 2008 by amalgamating former PavCo and Vancouver Convention Centre Expansion Project Ltd. The held design appears in full colour and white in PavCo’s own publications.',
   'forest-enhancement-society': 'The horizontal and vertical logos from the official 2026 logo kit, as vector artwork, and the 10th-anniversary logo.',
-  'innovate-bc': 'One logo, the disc with its i over “innovate BC”: in full colour from the 2024/2025 Impact Report (vector, with the report’s star-trail photograph in the disc), and in white as vector artwork from the official brand kit.',
+  'innovate-bc': 'The stacked signature appears in the 2024/2025 Impact Report and the official white EPS. The separate horizontal wordmark has two published PNG sizes and a vector reconstruction.',
   'bc-family-maintenance-agency': 'The logo as original vector artwork from the 2020/21 annual report.',
   'inbc': 'The logo as vector artwork from the official website.',
   'bc-council-for-international-education': 'The logo as original vector artwork from the 2022–2025 strategic plan.',
@@ -318,6 +322,7 @@ const BODY_NOTES = {
 // Display labels for files whose inventory label says how they were made; that stays in the record
 // (reconstruction: true), not on the page.
 const ASSET_LABELS = {
+  'source-innovate-bc-innovate-bc-wordmark-png': 'Innovate BC horizontal wordmark',
   'source-urban-transit-authority-urban-transit-authority-png': 'Urban Transit Authority: signature',
   'source-expo-86-corporation-expo86-symbol-svg': 'Expo 86: symbol',
   'source-expo-86-corporation-expo86-wordmark-svg': 'Expo 86: wordmark',
