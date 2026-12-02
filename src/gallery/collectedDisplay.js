@@ -9836,6 +9836,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "oak-bay-annual-report-2024-colour": {
+  "light": {
+   "file": "identity-display/oak-bay-annual-report-2024-colour.light.svg",
+   "aspect": 4.6114,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/oak-bay-annual-report-2024-colour.dark.svg",
+   "aspect": 4.6114,
+   "recoloured": true
+  }
+ },
  "source-recovered-municipal-parksville-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-municipal-parksville-website-logo.light.svg",
@@ -15050,6 +15062,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true
+  }
+ },
+ "metchosin-tax-brief-2026-monochrome": {
+  "light": {
+   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
+   "aspect": 0.9999,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
+   "aspect": 0.9999,
+   "recoloured": false
   }
  }
 }

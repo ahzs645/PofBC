@@ -7,10 +7,11 @@ import recovery from './vectorRecoveryData.json' with { type: 'json' }
 import vancouver from './vancouverVisualStandards.json' with { type: 'json' }
 import nwcc from './nwccVectorLogos.json' with { type: 'json' }
 import readiness from './vectorReadinessBatch.json' with { type: 'json' }
+import municipalPublications from './municipalPublicationRecovery.json' with { type: 'json' }
 import { groupSpecimen } from './groupedSpecimens.js'
 
 /** Every package of recovered artwork, oldest first. */
-export const RECOVERY_PACKAGES = [recovery, vancouver, nwcc, readiness]
+export const RECOVERY_PACKAGES = [recovery, vancouver, nwcc, readiness, municipalPublications]
 
 export const withVectorRecovery = (bodies) => {
   const held = new Set(bodies.map(({ id }) => id))
