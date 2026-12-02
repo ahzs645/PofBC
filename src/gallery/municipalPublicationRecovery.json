@@ -49,7 +49,53 @@
         "evidenceType": "native-vector-paths-from-official-pdf",
         "fidelityNote": "Isolated 267 native filled paths from the publication. The original linework and inks are preserved.",
         "dateNote": "Publication date records a sighting of the artwork.",
-        "sourceGround": "light"
+        "sourceGround": "light",
+        "downloads": [
+          {
+            "file": "identity-recovered/municipalities/metchosin/metchosin-district-seal-monochrome.svg",
+            "label": "Download supplied seal SVG"
+          },
+          {
+            "file": "identity-recovered/municipalities/metchosin/metchosin-district-seal-monochrome.pdf",
+            "label": "Download vector PDF"
+          },
+          {
+            "file": "identity-recovered/municipalities/metchosin/metchosin-district-seal-monochrome.png",
+            "label": "Download PNG · 480 × 480"
+          }
+        ]
+      },
+      {
+        "id": "metchosin-district-seal-colour-reconstruction",
+        "label": "Metchosin · Reconstructed colour seal",
+        "file": "identity-recovered/municipalities/metchosin/metchosin-district-seal-colour.svg",
+        "bytes": 135824,
+        "sha256": "994a15debc95f1d560f09741cbd6569b4b3f2decf04e342d256dcdb7344767e9",
+        "format": "svg",
+        "isVector": true,
+        "supplied": true,
+        "reconstruction": true,
+        "publisher": "District of Metchosin (publication references)",
+        "sourceUrl": "https://www.metchosin.ca/sites/metchosin.ca/files/2026-06/2025%20%20SOFI_Final_signed%2026%206%201_0.pdf",
+        "sourcePage": "https://www.metchosin.ca/sites/metchosin.ca/files/2026-06/2025%20%20SOFI_Final_signed%2026%206%201_0.pdf#page=1",
+        "sourceLocator": "2025 Statements of Financial Information, cover. Geometry from page 1 of the 2026 Tax Brief.",
+        "observedDate": "2026-12-02",
+        "reconstructionDate": "2026",
+        "versionLabel": "Colour · reconstruction",
+        "variantOf": "source-recovered-municipal-metchosin-website-logo",
+        "sourceGround": "light",
+        "evidenceType": "publication-colours-on-source-vector",
+        "fidelityNote": "Supplied reconstruction. Colours approximate the SOFI cover. Small seams between adjacent paths in the monochrome Tax Brief seal were joined.",
+        "downloads": [
+          {
+            "file": "identity-recovered/municipalities/metchosin/metchosin-district-seal-colour.pdf",
+            "label": "Download vector PDF"
+          },
+          {
+            "file": "identity-recovered/municipalities/metchosin/metchosin-district-seal-colour.png",
+            "label": "Download PNG · 480 × 480"
+          }
+        ]
       }
     ],
     "municipality-midway": [
@@ -415,6 +461,44 @@
         "versionLabel": "Annual report title · white",
         "darkBackground": true
       }
+    ],
+    "municipality-golden": [
+      {
+        "id": "golden-annual-report-2017",
+        "label": "Golden · Kicking Horse Country signature",
+        "variantOf": "source-recovered-municipal-golden-website-logo",
+        "format": "svg",
+        "isVector": true,
+        "reconstruction": false,
+        "supplied": false,
+        "file": "identity-recovered/municipalities/golden/golden-annual-report-2017.svg",
+        "bytes": 32965,
+        "sha256": "2d0b393773515f6481347ac7847216df41978dd6283f65d554ed44b9d939b189",
+        "publisher": "Town of Golden",
+        "sourceUrl": "https://www.golden.ca/sites/default/files/2021-11/2017-Town-of-Golden-Annual-Report-full.pdf",
+        "sourcePage": "https://www.golden.ca/sites/default/files/2021-11/2017-Town-of-Golden-Annual-Report-full.pdf#page=1",
+        "sourceFile": "2017 Annual Report",
+        "sourceLocator": "Cover, PDF page 1. Bounds [226, 39.35, 386, 162.8] pt from top left.",
+        "sourceDate": "2017 report",
+        "specimenDate": "2017",
+        "observedDate": "2026-12-02",
+        "dateNote": "Report year identifies the specimen.",
+        "sourceGround": "light",
+        "versionLabel": "Annual report · colour vector",
+        "evidenceType": "native-vector-paths-from-official-pdf",
+        "fidelityNote": "Extracted the 25 original filled paths for the mountains, river, lettering and tagline. The cover photograph is excluded.",
+        "extraction": {
+          "method": "Isolated logo paths 2–26 (zero-based) in the cover’s MuPDF SVG export, preserving their transforms and fills.",
+          "sourceSha256": "b7fe3313f16c8898fdc26a6df7dad7597242cd078c04a04c6751ea6515b1c730"
+        },
+        "alsoSeen": [
+          {
+            "label": "2025 Annual Report, colour bitmap on page 2",
+            "source": "https://www.golden.ca/sites/default/files/2026-05/2025%20Annual%20Report_0.pdf#page=2",
+            "date": "2025"
+          }
+        ]
+      }
     ]
   },
   "assetPatches": {
@@ -444,6 +528,11 @@
       "preferredVector": "lantzville-love-life-here-2018-strategy",
       "versionLabel": "Website · colour",
       "designLabel": "Lantzville · Love Life Here"
+    },
+    "source-recovered-municipal-golden-website-logo": {
+      "preferredVector": "golden-annual-report-2017",
+      "versionLabel": "Website image",
+      "designLabel": "Golden · Kicking Horse Country signature"
     }
   }
 }

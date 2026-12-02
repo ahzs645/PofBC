@@ -748,6 +748,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "innovate-bc-horizontal-reconstruction": {
+  "light": {
+   "file": "identity-display/innovate-bc-horizontal-reconstruction.light.svg",
+   "aspect": 6.9964,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/innovate-bc-horizontal-reconstruction.dark.svg",
+   "aspect": 6.9964,
+   "recoloured": true
+  }
+ },
  "vector-bcfma-2021-source-vector": {
   "light": {
    "file": "identity-display/vector-bcfma-2021-source-vector.light.svg",
@@ -7145,6 +7157,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "sidit-stacked-wordmark-2012": {
+  "light": {
+   "file": "identity-display/sidit-stacked-wordmark-2012.light.svg",
+   "aspect": 4.7334,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sidit-stacked-wordmark-2012.dark.svg",
+   "aspect": 4.7334,
+   "recoloured": true
+  }
+ },
  "source-expanded-etsi-bc-bylaws-2026-full-name-colour": {
   "light": {
    "file": "identity-display/source-expanded-etsi-bc-bylaws-2026-full-name-colour.light.svg",
@@ -7191,18 +7215,6 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-expanded-etsi-bc-annual-report-2026-20th-anniversary.light.svg",
    "aspect": 2.8739,
    "recoloured": false
-  }
- },
- "sidit-stacked-wordmark-2012": {
-  "light": {
-   "file": "identity-display/sidit-stacked-wordmark-2012.light.svg",
-   "aspect": 4.7334,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/sidit-stacked-wordmark-2012.dark.svg",
-   "aspect": 4.7334,
-   "recoloured": true
   }
  },
  "nechako-kitamaat-website-rebuilt": {
@@ -9547,6 +9559,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "golden-annual-report-2017": {
+  "light": {
+   "file": "identity-display/golden-annual-report-2017.light.svg",
+   "aspect": 1.295,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/golden-annual-report-2017.dark.svg",
+   "aspect": 1.295,
+   "recoloured": true
+  }
+ },
  "source-recovered-municipal-hope-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-municipal-hope-website-logo.light.svg",
@@ -9761,6 +9785,30 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-merritt-website-logo.dark.svg",
    "aspect": 3.1954,
    "recoloured": true
+  }
+ },
+ "metchosin-tax-brief-2026-monochrome": {
+  "light": {
+   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
+   "aspect": 0.9999,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
+   "aspect": 0.9999,
+   "recoloured": false
+  }
+ },
+ "metchosin-district-seal-colour-reconstruction": {
+  "light": {
+   "file": "identity-display/metchosin-district-seal-colour-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/metchosin-district-seal-colour-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
   }
  },
  "municipal-mission-annual-report-signature": {
@@ -15158,18 +15206,6 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true
-  }
- },
- "metchosin-tax-brief-2026-monochrome": {
-  "light": {
-   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
-   "aspect": 0.9999,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
-   "aspect": 0.9999,
-   "recoloured": false
   }
  }
 }
