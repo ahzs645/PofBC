@@ -1,7 +1,7 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 1341,
+    "accepted": 1343,
     "corroborating_duplicate": 16,
     "unresolved_unmapped": 23
   },
@@ -14269,7 +14269,14 @@
       "input": {
         "id": "atlas:institutional-history-bcshs-2026",
         "subject_id": "bc-shared-health-services",
-        "related_subject_ids": [],
+        "related_subject_ids": [
+          "fraser-health",
+          "interior-health",
+          "island-health",
+          "northern-health",
+          "vancouver-coastal-health",
+          "provincial-health-services-authority"
+        ],
         "event_type": "legal_establishment",
         "title": "BC Shared Health Services incorporated as a society (S0085000)",
         "date": {
@@ -26568,6 +26575,73 @@
         ]
       },
       "output_id": "atlas:review-sso-transfer-2010"
+    },
+    {
+      "origin": "atlas/events-shared-health-2026-12-02.json#atlas:bcshs-announced-2025",
+      "disposition": "accepted",
+      "input": {
+        "id": "atlas:bcshs-announced-2025",
+        "subject_id": "ministry-of-health-2011",
+        "related_subject_ids": [
+          "bc-shared-health-services",
+          "fraser-health",
+          "interior-health",
+          "island-health",
+          "northern-health",
+          "vancouver-coastal-health",
+          "provincial-health-services-authority"
+        ],
+        "event_type": "policy_announced",
+        "title": "Province announces a shared services organization for six health authorities",
+        "date": {
+          "start": "2025-12-03",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "evidence": {
+          "source_url": "https://news.gov.bc.ca/releases/2025HLTH0103-001195",
+          "source_title": "Province takes action to reduce administration, prioritize front-line health care",
+          "locator": "Ministry of Health news release, December 3, 2025"
+        },
+        "interpretation_notes": "The five regional health authorities and the Provincial Health Services Authority continue to deliver care. The new organization will bring selected corporate and administrative functions together.",
+        "reviewed_on": "2026-12-02"
+      },
+      "output_id": "atlas:bcshs-announced-2025"
+    },
+    {
+      "origin": "atlas/events-shared-health-2026-12-02.json#atlas:bcshs-revised-schedule-2026",
+      "disposition": "accepted",
+      "input": {
+        "id": "atlas:bcshs-revised-schedule-2026",
+        "subject_id": "bc-shared-health-services",
+        "related_subject_ids": [
+          "fraser-health",
+          "interior-health",
+          "island-health",
+          "northern-health",
+          "vancouver-coastal-health",
+          "provincial-health-services-authority"
+        ],
+        "event_type": "policy_announced",
+        "title": "BC Shared Health Services schedules a transfer of IT staff for January 29, 2027",
+        "date": {
+          "start": "2026-06-26",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "evidence": {
+          "source_url": "https://www.heu.org/collective-agreements/facilities/timelines-shift-some-members-moving-new-agency",
+          "source_title": "Hospital Employees’ Union, Timelines shift for some members moving to new agency",
+          "locator": "June 26, 2026 notice to Facilities Bargaining Association members"
+        },
+        "interpretation_notes": "The revised schedule for affected Facilities Bargaining Association staff sets October 23, 2026 for accounts payable and receivable, November 20, 2026 for supply chain staff and January 29, 2027 for affected information management and IT staff.",
+        "reviewed_on": "2026-12-02"
+      },
+      "output_id": "atlas:bcshs-revised-schedule-2026"
     },
     {
       "origin": "atlas/events-shared-services-2026-11-13.json#atlas:ssbc-itsd-receives-bcsc-1996",

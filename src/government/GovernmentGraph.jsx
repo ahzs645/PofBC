@@ -260,10 +260,10 @@ export const GLYPHS = {
   hexagon: (size, props) => <polygon points={polygon(6, size * 0.9)} {...props} />,
   triangle: (size, props) => <polygon points={polygon(3, size)} {...props} />,
   // A body outside government: a ring round an open centre, since it is not one of the Crown's own.
-  ring: (size, props) => (
+  ring: (size, props, innerStroke = props.stroke) => (
     <g>
       <circle r={size * 0.85} {...props} />
-      <circle r={size * 0.38} {...props} fill="none" />
+      <circle r={size * 0.38} {...props} fill="none" stroke={innerStroke} />
     </g>
   ),
   // A sub-agency: a dot in its branch colour, without an outline, as the model draws its own.
@@ -651,7 +651,7 @@ export const GovernmentGraph = ({ government, selectedId, onSelect, hiddenKinds,
             {laneLabels.map(({ id, text, middle, span, radius }) => (
               <g key={id}>
                 <path id={id} d={arcPath(middle + r - span, middle + r + span, radius)} fill="none" />
-                <text className="gov-graph__ring-label gov-graph__ring-label--lane" fill={theme.inkMuted}>
+                <text className="gov-graph__ring-label gov-graph__ring-label--lane" fill={id === 'outside-label' ? theme.outside : theme.inkMuted}>
                   <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{text}</textPath>
                 </text>
               </g>
@@ -788,7 +788,7 @@ export const GovernmentGraph = ({ government, selectedId, onSelect, hiddenKinds,
                       stroke: colour,
                       strokeWidth: node.ring === 'inner' ? 2 : 1,
                       vectorEffect: 'non-scaling-stroke'
-                    })}
+                    }, (isSelected || hovered === node.id) ? theme.accentInk : colour)}
                   </g>
                   {/* How many sub-agencies are folded into it, until it is chosen. */}
                   {folded.has(node.id) && !hiddenKinds.has('sub') && (() => {

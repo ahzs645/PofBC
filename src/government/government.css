@@ -24,6 +24,7 @@
   --gov-link: #084ab4;
   --gov-legislative: #c23e1d;
   --gov-executive: #2f5f9e;
+  --gov-outside: #006e70;
   --gov-judicial: #8f6508;
   --gov-people: #e8a412;
   --gov-shadow: 0 4px 18px rgba(28, 25, 23, 0.12);
@@ -75,6 +76,7 @@
   --gov-link: #85a8ee;
   --gov-legislative: #e2603c;
   --gov-executive: #6d97e0;
+  --gov-outside: #6ed4ca;
   --gov-judicial: #d6a52a;
   --gov-people: #fcba19;
   --gov-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
@@ -349,6 +351,7 @@
 .gov-kind-dot[data-branch='executive'] { background: var(--gov-executive); }
 .gov-kind-dot[data-branch='judicial'] { background: var(--gov-judicial); }
 .gov-kind-dot[data-branch='people'] { background: var(--gov-people); border-radius: 50%; }
+.gov-kind-dot[data-lane='outside'] { background: var(--gov-outside); }
 .gov-link-card > span:nth-child(2) { flex: 1; }
 
 .gov-plain-list li { font-size: 14px; }

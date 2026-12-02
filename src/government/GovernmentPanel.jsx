@@ -224,11 +224,11 @@ const SubAgencies = ({ parent, nodes, onSelect }) => {
     .sort((a, b) => (SUB_ORDER.indexOf(a.subType) + 1 || 99) - (SUB_ORDER.indexOf(b.subType) + 1 || 99) || a.name.localeCompare(b.name))
   if (!subs.length) return null
   return (
-    <CardSection title="Sub-agencies" meta={subs.length}>
+    <CardSection title={subs.every((node) => node.subType === 'subsidiary') ? 'Subsidiaries' : 'Sub-agencies'} meta={subs.length}>
       {subs.map((node) => (
         <Card
           key={node.id}
-          icon={<KindIcon kind="sub" branch={node.branch} />}
+          icon={<KindIcon kind="sub" branch={node.branch} lane={node.lane} />}
           title={node.name}
           lines={[[SUB_TYPES[node.subType], node.shortName && node.shortName !== node.name ? node.shortName : null, node.inferredParent ? 'placed by inference' : null].filter(Boolean).join(' · ')]}
           onClick={() => onSelect(node.id)}
@@ -624,7 +624,7 @@ const Connections = ({ node, government, onSelect }) => {
             {others.map((other) => (
               <li key={other.id}>
                 <button type="button" className="gov-link-card" onClick={() => onSelect(other.id)}>
-                  <span className="gov-kind-dot" data-branch={other.branch ?? 'people'} />
+                  <span className="gov-kind-dot" data-branch={other.branch ?? 'people'} data-lane={other.lane} />
                   <span>{other.shortName ?? other.name}{other.connectionPercent == null ? '' : ` · ${other.connectionPercent}%`}</span>
                 </button>
               </li>
@@ -666,7 +666,7 @@ const PathToPeople = ({ node, government, onSelect }) => {
         ? 'The Crown acts on the advice of ministers who hold the Assembly’s confidence; it does not answer to the people through an election.'
         : node.local
           ? `A local corporation under provincial statute: it answers to its own board and electors, not to a ministry.${node.governance ? ` As its instrument of ${node.governance[0]} set it: ${node.governance[1]}` : ''}`
-        : node.lane === 'outside'
+        : node.lane === 'outside' && node.kind !== 'sub'
           ? 'This body sits outside the ministerial reporting structure. Its documented provincial connections appear below.'
         : government.edges.some((edge) => edge.kind === 'owned' && edge.to === node.id)
           ? 'Its owners are known, but ownership is not accountability, and no source names a body or ministry that answers for it.'
@@ -733,8 +733,8 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
   const cards = Object.values(CARDS).filter((card) => card.issuer?.node === node.id && card.issuer.year <= year)
   const family = useMemo(() => (isBody ? bodyFamily(node.id) : { formedFrom: [], wentTo: [] }), [isBody, node.id])
   // A local body is drawn in the executive's sector for room, but is not part of the executive.
-  const breadcrumb = node.local ? 'Local' : node.branch ? BRANCH_LABELS[node.branch] : 'Everyone'
-  const kindLabel = node.crownCategory ? CROWN_CATEGORIES[node.crownCategory].label : KINDS[node.kind]?.label
+  const breadcrumb = node.lane === 'outside' ? 'Outside government' : node.local ? 'Local' : node.branch ? BRANCH_LABELS[node.branch] : 'Everyone'
+  const kindLabel = node.subType === 'subsidiary' ? 'Subsidiary' : node.crownCategory ? CROWN_CATEGORIES[node.crownCategory].label : KINDS[node.kind]?.label
 
   return (
     <>
@@ -752,7 +752,7 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
                   <a href={CROWN_CATEGORY_SOURCES.definitions.url} target="_blank" rel="noreferrer">definitions</a>.
                 </span>
               </span></>
-            : kindLabel ? ` · ${kindLabel}` : ''}
+            : kindLabel && kindLabel !== breadcrumb ? ` · ${kindLabel}` : ''}
         </p>
         <h1 className="gov-title">{node.name}</h1>
         {isMinistry && (

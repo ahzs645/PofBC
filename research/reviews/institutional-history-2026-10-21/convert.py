@@ -689,7 +689,8 @@ institutional = [
          ['sub-bc-cancer', 'sub-bc-centre-for-disease-control']),
     more('bcshs-2026', 'bc-shared-health-services', 'legal_establishment', 'BC Shared Health Services incorporated as a society (S0085000)',
          '2026-04-01', 'day', 'PM29', 'BC Registries society filings, 1 April 2026 entry S0085000',
-         'A stand-alone society and a member of HEABC, not part of it. Functions move to it in waves after this date (HSA\'s published BCSHS answers).'),
+         'A stand-alone society and a member of HEABC, not part of it. Functions move to it in waves after this date (HSA\'s published BCSHS answers).',
+         ['fraser-health', 'interior-health', 'island-health', 'northern-health', 'vancouver-coastal-health', 'provincial-health-services-authority']),
     # Direct ministry programs.
     more('msc-1968', 'sub-medical-services-commission', 'legal_establishment', 'Medical Services Commission established under the Medical Service Act',
          '1968-07-01', 'day', 'PM46', 'MSC financial statements 2002 (Blue Book), printed p. 6, Note 1',

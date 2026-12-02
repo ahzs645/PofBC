@@ -48,6 +48,11 @@ export const LINK_TYPES = {
     forward: 'Leases property to',
     reverse: 'Leases property from'
   },
+  shared_services_mandate: {
+    edge: 'contract',
+    forward: 'Mandated to provide shared services to',
+    reverse: 'Shared services provider'
+  },
   buys_service_from: {
     edge: 'contract',
     forward: 'Buys service from',

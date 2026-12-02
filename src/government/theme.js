@@ -12,6 +12,7 @@ export const THEMES = {
     blendBase: '#ffffff',
     seam: '#c9c4ba',
     inkMuted: '#8f8a80',
+    outside: '#006e70',
     accentInk: '#ffffff',
     territoryAlpha: 0.08,
     pillAlpha: 0.14,
@@ -28,6 +29,7 @@ export const THEMES = {
     blendBase: '#221e1a',
     seam: '#3d362e',
     inkMuted: '#8a8378',
+    outside: '#6ed4ca',
     accentInk: '#1c1814',
     territoryAlpha: 0.14,
     pillAlpha: 0.2,
@@ -83,9 +85,8 @@ export const mix = (colour, base, t) => {
   return `#${a.map((channel, index) => Math.round(b[index] + (channel - b[index]) * t).toString(16).padStart(2, '0')).join('')}`
 }
 
-/** A node's colour: its branch's, or the sun's for the people. */
-// A body outside government is drawn in the muted ink, not its lane's branch colour: it is not part of the executive.
-export const colourOf = (node, theme) => (node.kind === 'people' ? theme.people : node.lane === 'outside' ? theme.inkMuted : theme.branch[node.branch] ?? theme.inkMuted)
+/** The people, each branch and bodies outside government have their own colours. */
+export const colourOf = (node, theme) => (node.kind === 'people' ? theme.people : node.lane === 'outside' ? theme.outside : theme.branch[node.branch] ?? theme.inkMuted)
 
 /** The fill for a node in each state — the selected one solid, its neighbours tinted, the rest quiet. */
 export const fillOf = (colour, theme, { selected, connected }) => {

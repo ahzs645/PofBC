@@ -7,6 +7,7 @@
 // legend reads as a key to shape and line alone.
 
 import { useEffect, useRef, useState } from 'react'
+import { THEMES } from './theme.js'
 import { holdScroll } from '../site/holdScroll.js'
 
 /** The rows, and which node kinds (or relations) each stands for. */
@@ -185,7 +186,7 @@ export const Legend = ({ hiddenKinds, hiddenRelations, onToggleKinds, onToggleRe
               shown={!row.kinds.every((kind) => hiddenKinds.has(kind))}
               onToggle={hold(() => onToggleKinds(row.kinds))}
             >
-              <EntitySwatch shape={row.swatch} ink={ink} fill={fill} />
+              <EntitySwatch shape={row.swatch} ink={row.id === 'independent' ? (THEMES[themeName] ?? THEMES.light).outside : ink} fill={fill} />
             </Row>
           ))}
           <p className="gov-legend__heading">Relationships</p>

@@ -5,6 +5,7 @@ import { CURRENT_BODIES } from './currentData.js'
 import { EVIDENCE_KINDS, LINK_TYPES, PROVINCE, PROVINCE_NODE, linkStands } from './bodyLinks.js'
 import { readFileSync } from 'node:fs'
 import { governmentIn, pathToPeople } from './snapshot.js'
+import { colourOf, THEMES } from './theme.js'
 
 // The graph's line styles and the legend's rows are in JSX, which the test runner does not load.
 const source = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
@@ -122,4 +123,35 @@ test('the Commissioner has an administrative portfolio and an independent regula
   assert.ok(government.edges.some((e) => e.from === 'ministry-of-attorney-general-2017' && e.kind === 'portfolio' && e.to === id))
   assert.ok(government.edges.some((e) => e.from === id && e.kind === 'regulates' && e.to === 'bc-ferry-services-inc'))
   assert.deepEqual(pathToPeople(government, id), [])
+})
+
+test('BC Ferries and its subsidiaries share the outside-government colour in both themes', () => {
+  const { nodes } = governmentIn(2026)
+  const companies = ['bc-ferry-authority-2003', 'bc-ferry-services-inc', 'sub-pacific-marine-leasing', 'sub-pacific-marine-holdings']
+  for (const theme of Object.values(THEMES)) {
+    assert.notEqual(theme.outside, theme.inkMuted)
+    assert.notEqual(theme.outside, theme.branch.executive)
+    for (const id of companies) assert.equal(colourOf(nodes.find((node) => node.id === id), theme), theme.outside, id)
+    assert.equal(colourOf(nodes.find((node) => node.id === 'sub-bc-ferry-commission'), theme), theme.branch.executive)
+  }
+})
+
+test('the shared health services mandate links six continuing authorities from incorporation', () => {
+  const society = 'bc-shared-health-services'
+  const authorities = ['fraser-health', 'interior-health', 'island-health', 'northern-health', 'provincial-health-services-authority', 'vancouver-coastal-health']
+  const previous = governmentIn(2025)
+  assert.ok(!previous.nodes.some((node) => node.id === society))
+  assert.ok(!previous.edges.some((edge) => edge.from === society))
+  const { nodes, edges } = governmentIn(2026)
+  const serviceEdges = edges.filter((edge) => edge.from === society && edge.kind === 'contract')
+  assert.deepEqual(serviceEdges.map((edge) => edge.to).sort(), authorities)
+  for (const id of [society, ...authorities]) {
+    const node = nodes.find((entry) => entry.id === id)
+    assert.equal(node.became, null)
+    assert.deepEqual(node.events.filter((event) => event.id.includes('bcshs')).map((event) => event.date.start), ['2025-12-03', '2026-04-01', '2026-06-26'])
+    if (id !== society) {
+      assert.ok(previous.nodes.some((entry) => entry.id === id))
+      assert.ok(node.links.some((link) => link.other.id === society && link.label === 'Shared services provider'))
+    }
+  }
 })

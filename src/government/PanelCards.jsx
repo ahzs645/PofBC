@@ -8,8 +8,8 @@ import { GLYPHS, KINDS } from './GovernmentGraph.jsx'
 const BRANCH_INK = { legislative: 'var(--gov-legislative)', executive: 'var(--gov-executive)', judicial: 'var(--gov-judicial)' }
 
 /** A body's glyph at text size, or a person's head and shoulders for `person`. */
-export const KindIcon = ({ kind, branch = 'executive', person = false }) => {
-  const ink = BRANCH_INK[branch] ?? BRANCH_INK.executive
+export const KindIcon = ({ kind, branch = 'executive', lane, person = false }) => {
+  const ink = lane === 'outside' ? 'var(--gov-outside)' : BRANCH_INK[branch] ?? BRANCH_INK.executive
   const layers = [
     { fill: 'var(--gov-surface)' },
     { fill: ink, fillOpacity: 0.5 },
