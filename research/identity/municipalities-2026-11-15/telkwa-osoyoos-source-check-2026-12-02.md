@@ -19,3 +19,10 @@ Design ID: `source-recovered-municipal-osoyoos-website-logo`.
 - [CIPO official-mark record 0920347](https://ised-isde.canada.ca/cipo/trademark-search/0920347?lang=eng) gives filing April 21, 2010, and advertisement December 22, 2010. It records the colour claim, but the online 750 × 255 specimen is greyscale raster. The filing/advertisement dates are not an adoption date or an artwork reuse licence.
 
 No artwork was rehosted. The higher-resolution Telkwa original is linked, not copied into the gallery.
+
+## Lettering comparison and additional source checks
+
+- **Telkwa:** The [2020 emergency-plan packet, PDF p. 27](https://telkwa.civicweb.net/document/6641/#page=27) embeds a 381 × 122 monochrome raster with no drawing records on its page. It does not replace the larger website original. A [published Friz Quadrata display specimen, PDF p. 11](https://static1.squarespace.com/static/5161024be4b080e511750768/t/62ae6cb7b127d67e4745bd09/1655598282603/Furioso-senior-project-fleishman-ocr.pdf#page=11) is a close lettering lead: independent fits of the e and a silhouettes to the original were about 92% intersection over union; T was substantially lower. These are approximate scores from a scanned type specimen, not confirmation of the original face or weight. The modified k and river strokes need separate treatment.
+- **Osoyoos:** The [actual December 22, 2010 Trade-marks Journal, PDF p. 394](https://www.ic.gc.ca/opic-cipo/tmj/fra/22Dec2010.pdf?edition=12-22&year=2010#page=394) has a 750 × 255 grayscale JPEG in official-mark notice 920,347; its descriptive text is separate. The mark matches the database specimen visually; decoded pixel hashes differ. The linked [2016 visitor guide](https://destinationosoyoos.com/wp-content/uploads/2016OsoyoosVisitorGuide.pdf#page=30) returned HTTP 429 from both hostnames and was not classified. Poppins Light was the closest of the checked fonts on the isolated plain s and o in the publisher PNG, a two-glyph comparison only (about 88% mean mask overlap). It is not a font identification or evidence for the tagline or interlocking oo.
+
+No fonts or type outlines were added to this repository.
