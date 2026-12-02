@@ -1,0 +1,12 @@
+# BC Farm Industry Review Board: distinct emblem and provincial signatures
+
+The [November catalogue triage](../missing-orgs-2026-11-29/triage-50plus.csv) records this board as an existing graph entry with an identity gap. The [Legislative Library catalogue](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/228051) and board publications are evidence sources. The 2003 consolidation precedes the available logo sightings and should not be taken as the emblem's introduction.
+
+| Observation | Verified artwork |
+| --- | --- |
+| July 15, 2016 provincial rising-sun signature | [Letterhead, PDF p. 1](https://bcfarmindustryreviewboard.ca/app/uploads/sites/996/documents/2016_jul_15_bcfirb_re_document_disclosure.pdf#page=1) uses a 298 × 264 raster of the stacked British Columbia mark. This is a provincial signature, not a board-owned emblem. |
+| December 2024 provincial arms and board name | [2023/24 annual report, PDF p. 1](https://bcfarmindustryreviewboard.ca/app/uploads/sites/996/documents/bcfirb_2023-24_annual_report.pdf#page=1) places the provincial arms and British Columbia typography above a rule and separately typeset board name. The page has no image placements; the arms are separate path artwork from the title. The [2024–27 strategic plan cover](https://bcfarmindustryreviewboard.ca/app/uploads/sites/996/documents/bcfirb_strategic_plan_2024-2027.pdf#page=1) instead displays the board name as report typography above photographs, with no four-part mark. |
+| December 2025 stacked board emblem | [2024/25 annual report, PDF p. 1](https://bcfarmindustryreviewboard.ca/app/uploads/sites/996/documents/BCFIRB-2024-25-Annual-Report.pdf#page=1) has two green forms, one gold and one brown on a stacked lockup. The complete signature is a single 1039 × 692 raster placement; the four other page drawing records do not supply its geometry. |
+| Horizontal board emblem | The [board's home page](https://bcfarmindustryreviewboard.ca/) uses an [861 × 249 PNG](https://bcfarmindustryreviewboard.ca/app/themes/design-system-wordpress-child-theme-firb/assets/images/BCFIRB-Logo-H-CMYK.png) with the emblem left of the name. This is a second published layout, not a vector source. |
+
+The annual covers establish observations in December 2024 and December 2025, not an exact adoption date. Neither board-specific specimen is a verified vector, so neither supports an original-path rearrangement yet. No artwork rehosted.
