@@ -5,6 +5,8 @@ export const OrganizationLinks = ({ body, className = 'gov-links', showCurrent =
   const links = [
     showWebsite && officialUrl && { url: officialUrl, label: officialUrlLabel ?? 'Official website' },
     showWebsite && (careers?.url ? { url: careers.url, label: careersLabel } : careersSearch),
+    showWebsite && careers?.internal,
+    showWebsite && careers?.internal && { url: careers.source, label: 'City careers information' },
     showReference && reference
   ].filter(Boolean)
   if (links.length === 0) return null

@@ -17,6 +17,10 @@ for (const [id, { name }] of Object.entries(directory.organizations)) {
   page.organizations.push(organization)
   if (careers.kind === 'shared') page.recruiter = careers.employer
   if (careers.kind === 'direct') page.directName ??= name
+  if (careers.internal) {
+    page.internal = careers.internal
+    page.source = careers.source
+  }
   if (careers.label) organization.label = careers.label
   pages.set(key, page)
 }

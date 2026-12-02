@@ -282,7 +282,7 @@ const related = [
     nextAction: 'Locate the fabrication files for the current red WR-001 and WR-002 and artwork issued with the 2004 program.'
   },
   {
-    id: 'drivebc', name: 'DriveBC', kind: 'service-brand', from: 2005,
+    id: 'drivebc', graphNode: 'sub-drivebc', name: 'DriveBC', kind: 'service-brand', from: 2005,
     aliases: ['Drive BC', 'DriveBC.ca', 'Know Before You Go'], officialUrl: 'https://www.drivebc.ca/', cover: 'drivebc-web-colour',
     description: 'The Province’s traveller information service for provincial highway conditions, advisories and webcams.',
     history: 'The Province launched DriveBC in 2005, added a mobile site in 2011 and introduced route planning in 2012. The 2016 Winery Touring Guide shows the provincial signature paired with DriveBC. The modern platform launched in June 2025 and the legacy site retired November 4, 2025.',

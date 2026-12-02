@@ -11,7 +11,14 @@ test('all eleven public colleges have source leads without assuming held artwork
   const candidates = registry.records.flatMap(r => r.artworkCandidates)
   assert.equal(new Set(candidates.map(a => a.id)).size, candidates.length)
   assert.ok(candidates.every(a => a.sourceUrl.startsWith('https://') && a.sourcePage.startsWith('https://')))
-  assert.ok(POSTSECONDARY_SUBJECTS.every(s => s.graphNode === null && s.collectionIds.length === 0))
+  assert.ok(POSTSECONDARY_SUBJECTS.every(s => s.collectionIds.length === 0))
+})
+
+test('the 19 institutions with government records link back to those records', () => {
+  const linked = POSTSECONDARY_SUBJECTS.filter((subject) => subject.graphNode)
+  assert.equal(linked.length, 19)
+  assert.ok(linked.every((subject) => subject.graphNode === subject.id))
+  assert.equal(POSTSECONDARY_SUBJECTS.find((subject) => subject.id === 'ubc-okanagan-campus').graphNode, null)
 })
 
 test('splits, amalgamations and operations transfers are not one-to-one renames', () => {

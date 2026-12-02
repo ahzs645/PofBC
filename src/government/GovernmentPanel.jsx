@@ -15,6 +15,7 @@ import { KINDS, RELATIONS } from './GovernmentGraph.jsx'
 import { CROWN_CATEGORIES, CROWN_CATEGORY_SOURCES } from './crownCategories.js'
 import { Card, CardSection, KindIcon } from './PanelCards.jsx'
 import { SupportProvided, RuralHealthConnections } from './FundingHistory.jsx'
+import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { LogoCard } from './LogoCard.jsx'
 import { StoryText } from './StoryText.jsx'
 import { lifespanOf, ministryAt, officeHoldersTo, pathToPeople, periodsOf, PRESENT_YEAR } from './snapshot.js'
@@ -608,7 +609,7 @@ const Connections = ({ node, government, onSelect }) => {
     const other = byId.get(outgoing ? edge.to : edge.from)
     if (!other) continue
     const relation = RELATIONS[edge.kind]
-    const label = outgoing ? relation.label : relation.reverse ?? { elects: 'Elected by', appoints: 'Appointed by', confidence: 'Needs the confidence of', responsible: 'Answers to', part: 'Part of', owned: 'Owned by', partner: 'Partners with' }[edge.kind]
+    const label = outgoing ? edge.forward ?? relation.label : edge.reverse ?? relation.reverse ?? { elects: 'Elected by', appoints: 'Appointed by', confidence: 'Needs the confidence of', responsible: 'Answers to', part: 'Part of', owned: 'Owned by', partner: 'Partners with' }[edge.kind]
     ;(groups[label] ??= []).push({ ...other, connectionPercent: edge.percent })
   }
   const entries = Object.entries(groups)
@@ -652,14 +653,21 @@ const PathToPeople = ({ node, government, onSelect }) => {
   const byId = new Map(government.nodes.map((entry) => [entry.id, entry]))
   if (node.kind === 'people') return null
   if (!steps.length) {
-    const why = node.kind === 'court'
+    const oversight = {
+      'bc-ferry-services-inc': ['BC Ferries answers to its board of directors. The BC Ferry Authority holds the voting share and elects the directors. The Province sets minimum service levels and pays service fees under the Coastal Ferry Services Contract.', 'https://www.bcferryauthority.com/about-us/'],
+      'bc-ferry-authority-2003': [`The Authority has a nine-member board and no share capital. The Province appoints ${government.year >= 2019 ? 'four' : 'two'} directors.`, 'https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_01'],
+      'sub-bc-ferry-commission': ['The BC Ferries Commissioner independently regulates coastal ferry services. Each year the Commissioner reports to the Lieutenant Governor in Council. The report and financial statements must be tabled in the Legislative Assembly.', 'https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03014_01#section53'],
+      'etsi-bc': ['The Trust is governed by its board of directors under the Southern Interior Development Initiative Trust Act.', 'https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/05039_01']
+    }[node.id]
+    const why = oversight ? oversight[0] : node.kind === 'court'
+
       ? 'Courts are independent of the government: judges are appointed, but do not answer to a minister for their decisions.'
       : node.kind === 'crown'
         ? 'The Crown acts on the advice of ministers who hold the Assembly’s confidence; it does not answer to the people through an election.'
         : node.local
           ? `A local corporation under provincial statute: it answers to its own board and electors, not to a ministry.${node.governance ? ` As its instrument of ${node.governance[0]} set it: ${node.governance[1]}` : ''}`
         : node.lane === 'outside'
-          ? 'Outside government: not an agent of the government, and no minister answers for it. It answers to its own board and voting shareholder. The levers the Province holds on it (shares, a contract, appointments, a regulator) are under Control and relationships.'
+          ? 'This body sits outside the ministerial reporting structure. Its documented provincial connections appear below.'
         : government.edges.some((edge) => edge.kind === 'owned' && edge.to === node.id)
           ? 'Its owners are known, but ownership is not accountability, and no source names a body or ministry that answers for it.'
           : node.unattached
@@ -670,7 +678,7 @@ const PathToPeople = ({ node, government, onSelect }) => {
     return why && (
       <section className="gov-card">
         <h2 className="gov-card__heading">How it answers to the people</h2>
-        <p className="gov-muted">{why}</p>
+        <p className="gov-muted">{why} {oversight && <a href={oversight[1]} target="_blank" rel="noreferrer">Governance source</a>}</p>
       </section>
     )
   }
@@ -718,6 +726,8 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
   const officeId = node.kind === 'assembly' ? 'speaker' : node.id
   const holders = ['officer', 'court', 'assembly'].includes(node.kind) ? officeHoldersTo(officeId, day) : []
   const isMinistry = node.kind === 'ministry'
+  const tourism = TOURISM_RELATED_BODIES.filter((record) =>
+    record.relationships.some((relation) => relation.id === node.id && relation.year === year))
   const initiatives = initiativesForBody(node.id)
   const artifacts = commissionById.get(node.id)?.artifacts ?? []
   const cards = Object.values(CARDS).filter((card) => card.issuer?.node === node.id && card.issuer.year <= year)
@@ -866,6 +876,13 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
         <h2 className="gov-card__heading">Cards</h2>
         <ul>{cards.map((card) => <li key={card.id}>
           <SiteLink to={{ view: 'cards', card: card.id }}>{card.title}</SiteLink>
+        </li>)}</ul>
+      </section>}
+      {tourism.length > 0 && <section className="gov-card">
+        <h2 className="gov-card__heading">Related tourism records</h2>
+        <ul>{tourism.map((record) => <li key={record.id}>
+          <SiteLink to={{ view: 'government', mode: 'related', node: record.id }}>{record.name}</SiteLink>
+          {' · '}{record.relationships.find((relation) => relation.id === node.id).description}
         </li>)}</ul>
       </section>}
       {initiatives.length > 0 && <section className="gov-card">

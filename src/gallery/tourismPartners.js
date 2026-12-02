@@ -364,7 +364,6 @@ const note = ({ description, history }) => history ? `${description} ${history}`
 const assetsOf = (id) => artwork[id] ?? sectorArtwork[id] ?? []
 const hasArtwork = (id) => Boolean(assetsOf(id).length || NORTHERN_TRAVEL_GUIDE_ARTWORK[id]?.length)
 const names = new Map(records.map(({ id, name }) => [id, name]))
-names.set('destination-bc', 'Destination BC')
 
 const partnerSubjects = records.map((record) => {
   const { id, name, kind, aliases = [], relations = [], sources, nextAction } = record
@@ -375,7 +374,7 @@ const partnerSubjects = records.map((record) => {
       : 'Locate the publisher’s matching vector artwork.'),
     family: TOURISM_PARTNER_FAMILY.id,
     scope: 'institution',
-    graphNode: id, priority: 3, salaryEmployers: [],
+    graphNode: record.graphNode ?? id, priority: 3, salaryEmployers: [],
     ...(record.identityStatus ? { identityStatus: record.identityStatus } : {}),
     collectionIds: hasArtwork(id) ? [`collected-${id}`] : [],
     note: note(record)
@@ -394,17 +393,36 @@ export const TOURISM_PARTNER_SUBJECTS = [{
 
 export const TOURISM_PARTNER_BODIES = records.filter(({ id }) => hasArtwork(id)).map((record) => ({
   id: record.id, name: record.name, shortName: record.shortName, kind: record.kind,
-  graphNode: null, shelf: 'tourism', current: !record.historical, from: record.from,
+  graphNode: record.graphNode ?? null, shelf: 'tourism', current: !record.historical, from: record.from,
   cover: record.cover, initiativeId: record.initiativeId, notes: note(record), status: 'asset-collected', assets: assetsOf(record.id)
 }))
 
-export const TOURISM_RELATED_BODIES = records.map((record) => ({
+export const TOURISM_ATLAS_ALIASES = Object.fromEntries(records.filter((record) => record.graphNode)
+  .map((record) => [record.graphNode, record.aliases ?? []]))
+
+const atlasTargets = {
+  'destination-bc': { label: 'Destination BC', year: 2026 },
+  'bclc': { label: 'British Columbia Lottery Corporation', year: 2026 },
+  'bc-ferry-services-inc': { label: 'BC Ferries', year: 2026 },
+  'northern-development-initiative-trust': { label: 'Northern Development Initiative Trust', year: 2015 }
+}
+const registerTargets = {
+  'regional-district-mount-waddington': 'Regional District of Mount Waddington',
+  'municipality-kaslo': 'Village of Kaslo',
+  'bc-vqa': 'BC VQA',
+  'municipality-terrace': 'City of Terrace',
+  'municipality-prince-george': 'City of Prince George',
+  'municipality-prince-rupert': 'City of Prince Rupert',
+  'municipality-northern-rockies': 'Northern Rockies Regional Municipality'
+}
+export const TOURISM_RELATED_BODIES = records.filter((record) => !record.graphNode).map((record) => ({
   id: record.id, name: record.name, shortName: record.shortName ?? record.name, aliases: record.aliases ?? [],
   kind: record.kind, officialUrl: record.officialUrl, historical: record.historical,
   description: record.description, historyNote: record.history, checked,
   sources: record.sources, salaryEmployers: [],
-  relationships: (record.relations ?? []).filter(({ subject }) => names.has(subject)).map(({ subject, label }) => ({
+  relationships: (record.relations ?? []).map(({ subject, label }) => ({
     id: subject, label: names.get(subject), description: label,
-    ...(subject === 'destination-bc' ? { year: 2026 } : {})
+    ...atlasTargets[subject],
+    ...(registerTargets[subject] ? { register: true, label: registerTargets[subject] } : {})
   }))
 }))

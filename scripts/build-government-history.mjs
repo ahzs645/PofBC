@@ -529,6 +529,7 @@ for (const name of linkFiles) {
       type: link.type,
       from: party(link.from),
       to: party(link.to),
+      ...(link.representedBy ? { representedBy: link.representedBy } : {}),
       ...(link.start ? { start: String(link.start) } : {}),
       ...(link.startMeaning ? { startMeaning: link.startMeaning } : {}),
       ...(link.end ? { end: String(link.end) } : {}),

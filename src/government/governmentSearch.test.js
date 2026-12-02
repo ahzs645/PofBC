@@ -49,3 +49,15 @@ test('the legal and operating names of ETSI-BC lead to one continuing trust', ()
   assert.equal(old.year, 2012)
   assert.equal(readGovernmentPlace('?node=etsi-bc&mode=related').mode, 'graph')
 })
+
+test('DriveBC bookmarks and historical branch names find the same timeline records', () => {
+  for (const query of ['Drive BC', 'DriveBC.ca', 'Know Before You Go']) {
+    assert.deepEqual(search(query).map((row) => row.id), ['sub-drivebc'])
+  }
+  const saved = readGovernmentPlace('?view=government&mode=related&node=drivebc')
+  assert.equal(saved.mode, 'graph')
+  assert.equal(saved.node, 'sub-drivebc')
+  for (const query of ['LCLB', 'LCRB', 'Liquor Control and Licensing Branch']) {
+    assert.equal(search(query)[0].id, 'sub-liquor-and-cannabis-regulation-branch')
+  }
+})

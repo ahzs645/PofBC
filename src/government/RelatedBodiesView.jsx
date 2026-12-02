@@ -130,7 +130,9 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
             <h2 className="gov-card__heading" id="related-connections">Connections</h2>
             <ul className="gov-related__connections">
               {selected.relationships.map((connection) => <li key={connection.id + (connection.period ?? '')}>
-                {relatedBodyById(connection.id)
+                {connection.register
+                  ? <SiteLink to={{ view: 'gallery', subject: connection.id }}>{connection.label} · Identity register</SiteLink>
+                  : relatedBodyById(connection.id)
                   ? <SiteLink to={relatedBodyPlace(connection.id)}>{connection.label}</SiteLink>
                   : <SiteLink to={{ view: 'government', node: connection.id, year: connection.year, mode: connection.mode }}>{connection.label}</SiteLink>}
                 <span className="gov-muted">{connection.period && connection.period + ' · '}{connection.description} {connection.source && <a href={connection.source.url} target="_blank" rel="noreferrer">{connection.source.title}</a>}</span>

@@ -121,6 +121,14 @@ export const IDENTITY_COVERAGE = buildIdentityCoverage([...registered, ...additi
     : subject)
 const byId = new Map(IDENTITY_COVERAGE.map((subject) => [subject.id, subject]))
 export const identitySubjectById = (id) => byId.get(id) ?? null
+// These display names and artwork owners differ from their timeline IDs.
+export const identitySubjectForNode = (node) => {
+  if (node.id === 'sub-liquor-and-cannabis-regulation-branch' && node.name === 'Liquor Control and Licensing Branch') {
+    return identitySubjectById('liquor-control-and-licensing-branch')
+  }
+  const owner = { 'sub-drivebc': 'drivebc', 'sub-bc-pharmacare': 'bcpharmacare' }[node.id]
+  return identitySubjectById(owner ?? node.id)
+}
 export const familyById = (id) => COVERAGE_FAMILIES.find((family) => family.id === id) ?? null
 export const subjectsForCollection = (id) => IDENTITY_COVERAGE.filter((subject) => subject.collections.some((collection) => collection.id === id))
 

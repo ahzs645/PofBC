@@ -43,7 +43,7 @@ const addition = (id, name, kind, details) => ({
 
 export const LIQUOR_SUBJECTS = [
   addition(licensing, 'Liquor Control and Licensing Branch', 'government-branch', {
-    aliases: ['LCLB'], identityStatus: 'shared-identity',
+    graphNode: regulator, graphYear: 2017, aliases: ['LCLB'], identityStatus: 'shared-identity',
     sources: [licensingAct, order(3490), hansard, rename, oldDirective],
     relations: [relation(board, 'received-operations-from', 'Regulatory succession'), relation(regulator, 'renamed-to', 'Name changed by July 5, 2018')],
     note: 'Section 2 of the 1975 Act created the licensing branch on December 31, 1976. It administered licences and enforcement, while the distribution branch ran the stores. A December 2018 directive still pairs the earlier branch heading with a provincial signature.',

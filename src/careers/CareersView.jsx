@@ -12,7 +12,11 @@ const CareerPage = ({ page }) => {
   const note = page.label ?? (first.label !== title ? first.label : null)
   return (
     <li className="careers__row">
-      <ExternalLink href={url}>{title}</ExternalLink>
+      <ExternalLink href={url}>{title}{page.internal && ` · ${first.label}`}</ExternalLink>
+      {page.internal && <small>
+        <ExternalLink href={page.internal.url}>{page.internal.label}</ExternalLink>
+        {' · '}<ExternalLink href={page.source}>City careers information</ExternalLink>
+      </small>}
       {organizations.length > 1 ? (
         <Disclosure summary={`${organizations.length} linked organizations`}>
           <ul>{organizations.map(({ id, name, label }) => (
