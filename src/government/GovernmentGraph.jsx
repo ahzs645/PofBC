@@ -7,7 +7,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  aroundCentre, arcPath, CENTRE, COMPACT_GEOMETRY, frameAround, GEOMETRY, lerpAngle, layoutGovernment, readsReversed, rimAt,
+  aroundCentre, arcPath, CENTRE, COMPACT_GEOMETRY, frameAround, GEOMETRY, lerpAngle, layoutGovernment, layoutLaneLabels, readsReversed, rimAt,
   rotationToBottom, SEAM, sealPath, territoryPath, toPoint, VIEWBOX
 } from './layout.js'
 import { nearestWithin } from './nearest.js'
@@ -497,36 +497,15 @@ export const GovernmentGraph = ({ government, selectedId, onSelect, hiddenKinds,
     geometry
   )
   const executiveSector = frame.sectors.find((sector) => sector.id === 'executive')
-  // The executive's family of bodies with no stated ministry, when it is wide enough to name.
-  const unattachedLane = frame.teeth.find((tooth) => tooth.sector === 'executive' && tooth.group === 'none' && tooth.end - tooth.start > 0.18) ?? null
-  // A lane's name, set along its tooth: the arc is lengthened past a narrow tooth (as on a phone's
-  // smaller disc) rather than the name being cut off where the arc ends.
-  // Where it would run into its branch's own name (a lane on the plain rim, as in 1900), it is set
-  // a line further out instead.
-  const laneArc = (lane, text) => {
-    let radius = Math.max(lane.top, geometry.rim) + 14
-    const middle = (lane.start + lane.end) / 2 + r
-    const length = text.length * 6.4 + 12
-    const sector = frame.sectors.find((entry) => entry.id === lane.sector)
-    if (sector) {
-      const named = (sector.start + sector.end) / 2 + r
-      const nameRadius = labelRadius(sector, named - r, Math.min((sector.end - sector.start) / 2, 0.5))
-      const nameLength = sector.label.length * 10.5
-      if (Math.abs(nameRadius - radius) < 14 && Math.abs(middle - named) * radius < (length + nameLength) / 2 + 8) radius = nameRadius + 14
-    }
-    const half = Math.max((lane.end - lane.start) / 2, length / 2 / radius)
-    return arcPath(middle - half, middle + half, radius)
-  }
-  // The local bodies' lane, when they are shown.
-  const localLane = frame.teeth.find((tooth) => tooth.group === 'local' && tooth.end - tooth.start > 0.12) ?? null
-  // Bodies outside government that the Province holds a stake in or a lever on (BC Ferries since 2003).
-  const outsideLane = frame.teeth.find((tooth) => tooth.group === 'outside') ?? null
-  // The branch label sits just beyond the highest part of the rim it spans.
-  const labelRadius = (sector, middle, span) => {
+  const sectorLabels = frame.sectors.map((sector) => {
+    const middle = (sector.start + sector.end) / 2
+    const span = Math.min((sector.end - sector.start) / 2, 0.5)
+    const teeth = teethOf(sector.id)
     let top = geometry.rim
-    for (let angle = middle - span; angle <= middle + span; angle += 0.02) top = Math.max(top, rimAt(angle, teethOf(sector.id), geometry.rim))
-    return top + 16
-  }
+    for (let angle = middle - span; angle <= middle + span; angle += 0.02) top = Math.max(top, rimAt(angle, teeth, geometry.rim))
+    return { ...sector, middle, span, radius: top + 16, length: sector.label.length * 10.5 + 12 }
+  })
+  const laneLabels = layoutLaneLabels(frame.teeth, geometry.rim, sectorLabels)
   // The Legislature's bean, drawn round the Assembly as the model draws Congress round its chambers.
   const assemblyPoint = at('legislative-assembly')
   const legislature = assemblyPoint ? { ...assemblyPoint } : null
@@ -621,14 +600,12 @@ export const GovernmentGraph = ({ government, selectedId, onSelect, hiddenKinds,
 
           {/* Labels on arcs: the branches outside the rim, the cabinet along its band. */}
           <g className="gov-graph__labels" aria-hidden="true">
-            {frame.sectors.map((sector) => {
-              const width = sector.end - sector.start
-              const middle = (sector.start + sector.end) / 2 + r
-              const span = Math.min(width / 2, 0.5)
+            {sectorLabels.map((sector) => {
+              const middle = sector.middle + r
               const id = `sector-label-${sector.id}`
               return (
                 <g key={sector.id}>
-                  <path id={id} d={arcPath(middle - span, middle + span, labelRadius(sector, middle - r, span))} fill="none" />
+                  <path id={id} d={arcPath(middle - sector.span, middle + sector.span, sector.radius)} fill="none" />
                   <text className="gov-graph__sector-label" fill={theme.branch[sector.id]}>
                     <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{sector.label}</textPath>
                   </text>
@@ -669,32 +646,14 @@ export const GovernmentGraph = ({ government, selectedId, onSelect, hiddenKinds,
                 </text>
               </g>
             ))}
-            {/* Bodies known to have stood with no ministry named for them in the sources: labelled as
-                such along their tooth, rather than attached to a plausible ministry. */}
-            {unattachedLane && (
-              <g>
-                <path id="unattached-label" d={laneArc(unattachedLane, 'NO MINISTRY ESTABLISHED')} fill="none" />
+            {laneLabels.map(({ id, text, middle, span, radius }) => (
+              <g key={id}>
+                <path id={id} d={arcPath(middle + r - span, middle + r + span, radius)} fill="none" />
                 <text className="gov-graph__ring-label gov-graph__ring-label--lane" fill={theme.inkMuted}>
-                  <textPath href="#unattached-label" startOffset="50%" textAnchor="middle">NO MINISTRY ESTABLISHED</textPath>
+                  <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{text}</textPath>
                 </text>
               </g>
-            )}
-            {outsideLane && (
-              <g>
-                <path id="outside-label" d={laneArc(outsideLane, 'OUTSIDE GOVERNMENT')} fill="none" />
-                <text className="gov-graph__ring-label gov-graph__ring-label--lane" fill={theme.inkMuted}>
-                  <textPath href="#outside-label" startOffset="50%" textAnchor="middle">OUTSIDE GOVERNMENT</textPath>
-                </text>
-              </g>
-            )}
-            {localLane && (
-              <g>
-                <path id="local-label" d={laneArc(localLane, 'LOCAL BODIES')} fill="none" />
-                <text className="gov-graph__ring-label gov-graph__ring-label--lane" fill={theme.inkMuted}>
-                  <textPath href="#local-label" startOffset="50%" textAnchor="middle">LOCAL BODIES</textPath>
-                </text>
-              </g>
-            )}
+            ))}
             {legislature && (
               <g>
                 <path id="legislature-label" d={arcPath(legislature.angle - 0.4, legislature.angle + 0.4, legislature.radius + legislature.size + 22)} fill="none" />

@@ -200,13 +200,6 @@ export const RELATED_BODIES = [
     sources: [source('Consumer Protection BC — About us', 'https://www.consumerprotectionbc.ca/about-us/'), source('Consumer Protection BC — Our authority and governance', 'https://www.consumerprotectionbc.ca/about-us/our-authority-governance/')], salaryEmployers: [], relationships: []
   },
   {
-    id: 'etsi-bc', name: 'Economic Trust of the Southern Interior', shortName: 'ETSI-BC', aliases: ['ETSI-BC', 'SIDIT', 'Southern Interior Development Initiative Trust'],
-    kind: 'development-trust', officialUrl: 'https://www.etsi-bc.ca/',
-    description: 'A not-for-profit economic development trust serving the Southern Interior. Regional advisory committees and the Province appoint its directors.',
-    historyNote: 'Established as SIDIT in 2006; the trust adopted the ETSI-BC name in March 2021. Those dates describe the organization and name, not adoption dates for particular logo files.',
-    sources: [source('ETSI-BC — Who we are', 'https://www.etsi-bc.ca/about/')], salaryEmployers: [], relationships: []
-  },
-  {
     id: 'nechako-kitamaat-development-fund', name: 'Nechako-Kitamaat Development Fund Society', shortName: 'NKDF', aliases: ['NKDF', 'Nechako Kitamaat Development Fund'],
     kind: 'development-society', officialUrl: 'https://nkdf.org/',
     description: 'An economic development society supporting northern communities affected by the Kitimat-Kemano project and Nechako Reservoir. Its fund originated in contributions from the Province and Alcan; the society was incorporated in 1999.',

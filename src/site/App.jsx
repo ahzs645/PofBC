@@ -37,6 +37,7 @@ const PaperModelsView = lazyView('paper-models', 'PaperModelsView')
 const ArmsView = lazyView('arms', 'ArmsView')
 const GuidesView = lazyView('guides', 'GuidesView')
 const StationeryView = lazyView('stationery', 'StationeryView')
+const CareersView = lazyView('careers', 'CareersView')
 const SalariesView = lazyView('salaries', 'SalariesView')
 const HealthStoryView = lazyView('health-map', 'HealthStoryView')
 import { generatorPatchFor } from '../government/generatorPatch.js'
@@ -447,6 +448,12 @@ export const App = () => {
       {view === 'health-map' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the historical health maps…</p>}>
           <HealthStoryView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'careers' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading career pages…</p>}>
+          <CareersView key={visit} />
         </Suspense>
       )}
 

@@ -10,12 +10,15 @@ export const readGovernmentPlace = (search = '') => {
   const params = new URLSearchParams(search)
   const year = Number(params.get('year'))
   const compare = Number(params.get('compare'))
-  const mode = params.get('mode')
+  const oldNode = params.get('node')
+  const trust = oldNode === 'southern-interior-development-initiative-trust' || oldNode === 'etsi-bc'
+  const node = trust ? 'etsi-bc' : oldNode && canonicalId(oldNode)
+  // Bookmarks made when ETSI-BC was listed separately now open the same timeline.
+  const mode = trust && params.get('mode') === 'related' ? 'graph' : params.get('mode')
   // The Money flows mode (MoneyFlowsView.jsx) reads its own place (moneyFlows.js readMoneyPlace);
   // any organization it names, a related body among them, stays in that mode.
   const money = mode === 'money'
   const related = !money && (mode === 'related' || Boolean(relatedBodyById(params.get('node'))))
-  const node = params.get('node') ? canonicalId(params.get('node')) : null
   const episode = episodeById(node)
   let selectedYear = validYear(year) ? year : PRESENT_YEAR
   // Saved links to a retired ministry open its last visible annual snapshot.

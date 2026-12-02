@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  allocateSectors, arcPath, bandPath, COMPACT_GEOMETRY, GEOMETRY, layoutGovernment, lerpAngle, normaliseAngle, RIM, rimAt,
+  allocateSectors, arcPath, bandPath, COMPACT_GEOMETRY, GEOMETRY, layoutGovernment, layoutLaneLabels, lerpAngle, normaliseAngle, RIM, rimAt,
   territoryPath, rotationToBottom, SEAM, SECTOR_GAP, SECTORS, spreadAngles
 } from './layout.js'
 import { FIRST_YEAR, governmentIn, PRESENT_YEAR } from './snapshot.js'
@@ -121,4 +121,20 @@ test('no body is drawn across a seam or past the rim, in any year, wide or on a 
       }
     }
   }
+})
+
+test('neighboring executive lane labels clear each other and the branch label', () => {
+  const teeth = ['none', 'outside', 'local'].map((group, i) => ({
+    sector: 'executive', group, start: 3 + i * .2, end: 3.2 + i * .2, top: RIM
+  }))
+  const sectors = [{ middle: 3.1, radius: RIM + 16, length: 100 }]
+  const labels = layoutLaneLabels(teeth, RIM, sectors)
+  assert.equal(labels.length, 3)
+  for (const [i, label] of labels.entries()) {
+    for (const other of [...sectors, ...labels.slice(0, i)]) {
+      const span = label.length / (2 * label.radius) + other.length / (2 * other.radius)
+      assert.ok(Math.abs(label.radius - other.radius) >= 16 || Math.abs(label.middle - other.middle) >= span)
+    }
+  }
+  assert.equal(layoutLaneLabels([teeth[0]], RIM, [])[0].radius, RIM + 14)
 })

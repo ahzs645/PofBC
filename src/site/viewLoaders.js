@@ -37,6 +37,7 @@ export const VIEW_LOADERS = {
   guides: () => import('../guides/GuidesView.jsx'),
   // The stationery brings brandkit's template engine and studio (vendor/brandkit).
   stationery: () => import('../stationery/StationeryView.jsx'),
+  careers: () => import('../careers/CareersView.jsx'),
   salaries: () => import('../salaries/SalariesView.jsx'),
   'health-map': () => import('../health/HealthStoryView.jsx')
 }

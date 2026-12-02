@@ -182,7 +182,7 @@ export const searchFold = (text) => String(text).toLocaleLowerCase('en-CA').norm
  */
 export const searchNamesOf = (id, display, extra = []) => {
   const body = atlas.get(id) ?? related.get(id)
-  const recorded = body ? [body.name, body.shortName, ...(body.aliases ?? []), ...(body.names ?? []).map((each) => (typeof each === 'string' ? each : each?.name))] : []
+  const recorded = body ? [body.name, body.shortName, ...(body.aliases ?? []), ...(body.names ?? []).flatMap((each) => Array.isArray(each) ? [each[5]?.shortName, each[0]] : [typeof each === 'string' ? each : each?.name])] : []
   // Left out as well, since the search finds them anyway: a name whose words are all words of the
   // display name or the id ("School District 42" beside "School District No. 42 (Maple Ridge)"), a
   // spacing of one already kept ("SD 42" beside "SD42": the search reads both), and a web address.
