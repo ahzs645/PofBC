@@ -14,8 +14,8 @@ export const NEWSPAPER_NOTICE_SOURCES = {
   }
 }
 export const NEWSPAPER_NOTICE_ARMS_SOURCE = {
-  label: 'PofBC · manually reconstructed arms from the 1960 Provincial Museum report',
-  href: 'https://github.com/ahzs645/PofBC/blob/bbc92b8e64bb67c206508a672323a0a666b869ea/artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg'
+  label: 'PofBC · hatched line reconstruction of the pre-1987 arms (no. 37, a supplied vector reconstruction)',
+  href: 'https://github.com/ahzs645/PofBC/blob/1dfae957ee7e8534b9651c85d864b28d94ead59c/research/identity/arms-variants-2026-11-14/reference/reconstruction-hatched-line.svg'
 }
 
 const OLD_STANDARD_SOURCE = {
@@ -39,13 +39,13 @@ const crestPart = (id, prefix, box) => ({
   label: 'Heraldic device', hint: 'the government mark above the headline',
   box, pad: 0.12, layer: `#${prefix}-crest`, hit: 'shape',
   panel: {
-    eyebrow: 'The government signature', heading: 'Related historical provincial arms',
+    eyebrow: 'The government signature', heading: 'A modern reconstruction of the arms',
     lede: 'A small heraldic device places the advertisement under the provincial government’s name.',
     blocks: [
-      'The reconstruction uses a related PofBC rendering of historical British Columbia arms, with a stag and ram supporting the shield beneath a crowned lion. Its source is a later Provincial Museum report; it is not a recovered vector of this advertisement’s engraved block.',
+      'The arms are PofBC’s hatched line reconstruction of the pre-1987 arms: a black-and-white vector redraw with a stag and ram supporting the 1906 shield beneath a crowned lion, and SPLENDOR SINE OCCASU on a forked scroll. Its paths are used unchanged, scaled evenly to the space the arms take in the clipping. It is not a recovered vector of this advertisement’s engraved block.',
       'The two-line caption reads THE GOVERNMENT OF / THE PROVINCE OF BRITISH COLUMBIA. The archival scan supports that reading, but damaged individual letters have been reconstructed.',
       'The tiny caption uses fitted Libre Franklin Bold, supplied as PofBC Forest Newspaper Caption. This is a modern substitute for the indistinct original lettering.',
-      { note: 'The position and overall arrangement follow the clipping. The detailed engraving remains an approximation, and the later source of the reused component does not date this advertisement.' },
+      { note: 'The position follows the clipping; the drawing does not. The reconstruction was drawn in 2026 against an AI-generated picture in the style of the mid-century printed arms, with its right scroll tail following an unidentified historical printing. It neither reproduces nor dates this advertisement’s engraving.' },
       { sources: [NEWSPAPER_NOTICE_SOURCES[id], NEWSPAPER_NOTICE_ARMS_SOURCE, LIBRE_FRANKLIN_SOURCE] }
     ]
   }
@@ -100,7 +100,7 @@ export const PAUL_BUNYAN_PANEL = {
             ['Original print size', 'Unknown']
           ] },
           'The reconstruction follows the clipping’s words, line breaks and typographic hierarchy, with a regularized border and clean paper. The source comparison uses the matching museum scan, composed at its native 300 dpi and rectified to this drawing’s page; it retains the newspaper’s uneven printing and damaged letterforms.',
-          { note: 'The dated newspaper establishes one appearance of this advertisement. It does not establish when the design was first issued. The small arms use a related historical reconstruction; their exact engraving remains unverified.' },
+          { note: 'The dated newspaper establishes one appearance of this advertisement. It does not establish when the design was first issued. The small arms are a modern reconstruction, PofBC’s hatched line drawing; the advertisement’s exact engraving remains unverified.' },
           { sources: [NEWSPAPER_NOTICE_SOURCES['paul-bunyan']] }
         ]
       }
@@ -199,7 +199,7 @@ export const PAUL_BUNYAN_PANEL = {
     },
     issuer: issuerPart('paul-bunyan', 'pb', { x: 101, y: 1484, w: 793, h: 155 }),
     address: addressPart('paul-bunyan', 'pb', { x: 166, y: 1680, w: 654, h: 32 }),
-    crest: crestPart('paul-bunyan', 'pb', { x: 417, y: 99, w: 163, h: 152 }),
+    crest: crestPart('paul-bunyan', 'pb', { x: 421, y: 99, w: 158, h: 152 }),
     frame: {
       label: 'Border', hint: 'the repeated short rules around the advertisement',
       box: { x: 8, y: 8, w: 984, h: 1794 }, pad: 0.03,
@@ -238,7 +238,7 @@ export const HOLD_THAT_MATCH_PANEL = {
             ['Original print size', 'Unknown']
           ] },
           'The reconstruction keeps the headline, three paragraphs, prevention line and government signature in the clipping’s order. The source comparison uses the matching museum scan, composed at its native 300 dpi and rectified to this drawing’s page. That complete archive scan also supplies the bottom border missing from the supplied screenshot.',
-          { note: 'The newspaper date establishes this appearance of the advertisement, not its first issue. The related historical arms are a documented substitute for an engraving that has not been recovered as a source vector.' },
+          { note: 'The newspaper date establishes this appearance of the advertisement, not its first issue. The arms are a modern reconstruction, PofBC’s hatched line drawing, standing in for an engraving that has not been recovered as a source vector.' },
           { sources: [NEWSPAPER_NOTICE_SOURCES['hold-that-match']] }
         ]
       }
@@ -322,7 +322,7 @@ export const HOLD_THAT_MATCH_PANEL = {
     },
     issuer: issuerPart('hold-that-match', 'hm', { x: 97, y: 1490, w: 795, h: 154 }),
     address: addressPart('hold-that-match', 'hm', { x: 169, y: 1686, w: 668, h: 29 }),
-    crest: crestPart('hold-that-match', 'hm', { x: 415, y: 121, w: 165, h: 151 }),
+    crest: crestPart('hold-that-match', 'hm', { x: 417, y: 121, w: 163, h: 151 }),
     frame: {
       label: 'Border', hint: 'the thin rectangular newspaper frame',
       box: { x: 13, y: 13, w: 974, h: 1804 }, pad: 0.03,

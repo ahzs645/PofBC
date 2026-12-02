@@ -14,6 +14,7 @@
 import { ASHTRAY_REGULATIONS, ASHTRAY_ROAD_MARKER } from './forest-service/ashtray.js'
 import { FIRE_NOTICE_ARMS_SOURCE, FIRE_NOTICE_SOURCE } from './forest-service/fire-notice.js'
 import { NEWSPAPER_NOTICE_ARMS_SOURCE, NEWSPAPER_NOTICE_SOURCES } from './forest-service/newspaper-notices.js'
+import { HATCHED_LINE_ARMS } from './rule-of-road/posters.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle, bearAwareWindowId } from '../initiatives/bearAwareArtwork.js'
 import { POSTERS } from './catalogue.js'
 import { STICKERS } from '../stickers/catalogue.js'
@@ -204,8 +205,8 @@ const newspaperNoticeConnections = (id, other) => [
     href: NEWSPAPER_NOTICE_SOURCES[id].href, certainty: 'documented'
   },
   {
-    group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
-    note: 'The clean vector reuses a related PofBC reconstruction of historical arms. The advertisement’s exact engraved block is unverified; the reused component’s later source does not date this notice.',
+    group: 'marks', rel: 'Reconstruction component', label: 'Hatched line reconstruction of the arms',
+    note: 'The clean vector uses PofBC’s hatched line reconstruction of the pre-1987 arms, a modern redraw. The advertisement’s exact engraved block is unverified; the reconstruction does not date this notice.',
     href: NEWSPAPER_NOTICE_ARMS_SOURCE.href, certainty: 'documented'
   },
   {
@@ -258,9 +259,9 @@ const BY_POSTER = {
       to: body('department-of-public-works-1908', 1920), certainty: 'printed'
     },
     {
-      group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
-      note: 'The vector reuses PofBC’s manually constructed Museum-1960 arms in black. Its horizontal tails and separate SINE scroll fit the composition; it is not the notice’s exact engraving.',
-      href: 'https://github.com/ahzs645/PofBC/blob/bbc92b8e64bb67c206508a672323a0a666b869ea/artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg',
+      group: 'marks', rel: 'Reconstruction component', label: 'Hatched line reconstruction of the arms',
+      note: 'The vector uses PofBC’s hatched line reconstruction of the pre-1987 arms, a modern black-and-white redraw scaled evenly to the notice. It is not the notice’s exact engraving.',
+      href: HATCHED_LINE_ARMS.href,
       certainty: 'documented'
     },
     {
@@ -281,9 +282,9 @@ const BY_POSTER = {
       to: body('department-of-public-works-1908', 1921), certainty: 'printed'
     },
     {
-      group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
-      note: 'The vector uses the same related Museum-1960 reconstruction as the 1920 notice. It does not establish the identity of the original 1921 printing block.',
-      href: 'https://github.com/ahzs645/PofBC/blob/bbc92b8e64bb67c206508a672323a0a666b869ea/artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg',
+      group: 'marks', rel: 'Reconstruction component', label: 'Hatched line reconstruction of the arms',
+      note: 'The vector uses the same hatched line reconstruction as the 1920 notice, a modern redraw. It does not establish the identity of the original 1921 printing block.',
+      href: HATCHED_LINE_ARMS.href,
       certainty: 'documented'
     },
     {

@@ -1,10 +1,10 @@
-// Historical wording and source-specific dates belong to each notice. The reused arms are a
-// related reconstruction, not a claim that the notices used the later Museum printing block.
+// Historical wording and source-specific dates belong to each notice. The arms are PofBC's hatched
+// line reconstruction, a modern redraw, not a claim about the block the notices were printed from.
 import { POSTERS } from '../catalogue.js'
 
-const MUSEUM_ARMS = {
-  label: 'PofBC · existing manually reconstructed Museum-report arms',
-  href: 'https://github.com/ahzs645/PofBC/blob/bbc92b8e64bb67c206508a672323a0a666b869ea/artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg'
+export const HATCHED_LINE_ARMS = {
+  label: 'PofBC · hatched line reconstruction of the pre-1987 arms (no. 37, a supplied vector reconstruction)',
+  href: 'https://github.com/ahzs645/PofBC/blob/1dfae957ee7e8534b9651c85d864b28d94ead59c/research/identity/arms-variants-2026-11-14/reference/reconstruction-hatched-line.svg'
 }
 const ROAD_1920_CONTEXT = {
   label: 'Lake Country Museum · The Rule of the Road in British Columbia',
@@ -17,12 +17,12 @@ const ROAD_1921_NEWSPAPER = {
 
 const armsPanel = {
   eyebrow: 'The provincial arms',
-  heading: 'A related historical reconstruction',
-  lede: 'A stag and ram support the shield beneath a crowned lion; the motto sits on three scroll faces with horizontal tails.',
+  heading: 'A modern reconstruction of the arms',
+  lede: 'A stag and ram support the shield beneath a crowned lion; SPLENDOR SINE OCCASU runs across a forked scroll beneath them.',
   blocks: [
-    'This reuses PofBC’s manually constructed arms following the 1960 Provincial Museum annual report, printed in 1961. The black adaptation preserves its paths and fits its proportions to the notice.',
-    { note: 'The arrangement is close to the notices, but it is a different engraving. The lion, crown, antlers and fine hatching remain interpretive. Reuse of this drawing does not establish that this particular engraving appeared in 1920 or 1921.' },
-    { sources: [MUSEUM_ARMS] }
+    'This is PofBC’s hatched line reconstruction of the pre-1987 arms: a black-and-white vector redraw of the 1906 shield with hatched Union Flag fields, the lion crest on a tall arched crown, the stag and ram, and the motto on a hatched scroll. Its paths are used unchanged, scaled evenly to the space the arms take on the notice.',
+    { note: 'It is a reconstruction drawn in 2026, not the notices’ engraving. Its main reference is an AI-generated picture in the style of the mid-century printed arms, and the slimmer right scroll tail follows an unidentified historical printing. Its use here does not establish how the arms printed in 1920 or 1921 were drawn.' },
+    { sources: [HATCHED_LINE_ARMS] }
   ]
 }
 
@@ -57,14 +57,14 @@ export const RULE_OF_ROAD_POSTERS = {
               ['Effective date', 'July 15, 1920'],
               ['Status', 'Vector reconstruction; original typefaces unverified']
             ] },
-            'The wording, line breaks and hierarchy follow the supplied scan. The lettering is rebuilt from font candidates and constructed shapes; the provincial arms reuse a related existing PofBC reconstruction.',
+            'The wording, line breaks and hierarchy follow the supplied scan. The lettering is rebuilt from font candidates and constructed shapes; the provincial arms are PofBC’s hatched line reconstruction, a modern redraw rather than the notice’s engraving.',
             { note: 'The linked museum article supplies historical context. It is not asserted to be the source of this particular uploaded scan. The working export size preserves the scan’s proportions; the original sheet dimensions are unknown.' },
             { sources: [ROAD_1920_CONTEXT] }
           ]
         }
       },
       arms: part('Provincial arms', 'the stag, ram, shield and motto',
-        { x: 569, y: 16, w: 351, h: 257 }, '#coat-of-arms', armsPanel),
+        { x: 597, y: 16, w: 295, h: 257 }, '#coat-of-arms', armsPanel),
       department: part('Department', 'the issuing department beneath the arms',
         { x: 304, y: 312, w: 888, h: 50 }, '#department-heading', headingPanel),
       title: part('Title', 'the tall serif RULE OF THE ROAD heading',
@@ -129,13 +129,13 @@ export const RULE_OF_ROAD_POSTERS = {
               ['Status', 'Vector reconstruction; original typefaces unverified']
             ] },
             'Heavy sans-serif lettering carries the instruction. The smaller paragraphs preserve the notice’s legal reference and overtaking exception.',
-            { note: 'A notice in the Victoria Daily Times of 23 December 1921, page 20, corroborates the announcement. The uploaded scan is the reconstruction reference; its precise original publication has not been established. The reused arms remain a related, interpreted drawing.' },
+            { note: 'A notice in the Victoria Daily Times of 23 December 1921, page 20, corroborates the announcement. The uploaded scan is the reconstruction reference; its precise original publication has not been established. The arms are a modern reconstruction, not the notice’s engraving.' },
             { sources: [ROAD_1921_NEWSPAPER] }
           ]
         }
       },
       arms: part('Provincial arms', 'the arms above the department name',
-        { x: 411, y: 17, w: 230, h: 172 }, '#coat-of-arms', armsPanel),
+        { x: 427, y: 17, w: 198, h: 172 }, '#coat-of-arms', armsPanel),
       department: part('Department', 'the issuing department in compact serif capitals',
         { x: 222, y: 202, w: 599, h: 43 }, '#department-heading', headingPanel),
       title: part('Title', 'the heavy condensed RULE OF THE ROAD heading',
