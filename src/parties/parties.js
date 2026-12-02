@@ -50,12 +50,12 @@ const groupOf = (partyId) => PARTY_GROUPS.find((group) => group.parties.includes
 
 export const PARTIES = PARTY_DATA.parties.map((record) => {
   const designs = designsOf(record.id)
+  const cover = designs.findLast(({ representative }) => ['party-logo', 'logo', 'party-logo-specimen'].includes(representative.kind)) ?? designs.at(-1)
   return {
     ...record,
     designs,
     files: designs.reduce((sum, design) => sum + design.assets.length, 0),
-    // The latest design stands for the party on its card; its earliest stands for where the record begins.
-    logo: designs.at(-1)?.representative ?? null,
+    logo: cover?.representative ?? null,
     group: groupOf(record.id)?.id ?? null
   }
 })

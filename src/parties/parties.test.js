@@ -59,6 +59,8 @@ test('designs run oldest first and group their colourways', () => {
     assert.deepEqual(dates, [...dates].sort(), party.id)
     for (const design of party.designs) assert.ok(design.assets.every((asset) => asset.design === design.id), design.id)
   }
+  assert.equal(partyById('bc-green').logo.design, 'bc-green-bc-greens')
+  assert.ok(partyById('bc-ccf').logo, 'a party with only campaign specimens still has a cover')
   const ndp = partyById('bc-ndp')
   assert.equal(ndp.designs.at(-1).id, 'bc-ndp-sun-box-italic')
   assert.ok(ndp.designs.at(-1).assets.length >= 5, 'the italic sun-box keeps its specimen and four official files together')
