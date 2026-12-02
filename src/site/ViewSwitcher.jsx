@@ -17,7 +17,7 @@ import { preloadView } from './viewLoaders.js'
 export const VIEW_GROUPS = [
   { id: 'identity', label: 'Logos and identity', column: 1 },
   { id: 'government', label: 'Government', column: 1 },
-  { id: 'pay', label: 'Pay', column: 1 },
+  { id: 'pay', label: 'Work and pay', column: 1 },
   { id: 'objects', label: 'Objects', column: 2 }
 ]
 
@@ -35,6 +35,7 @@ export const VIEWS = [
   { id: 'parties', label: 'Political Parties', group: 'government', description: 'Provincial parties’ logos over time, with their formations and renamings', badge: 'New' },
   { id: 'school-districts', label: 'School Districts', group: 'government', description: 'District histories, predecessor connections, original logos and salary records', badge: 'New' },
   { id: 'health-map', label: 'Health Maps', group: 'government', description: 'Historical health areas and their modern boundary comparisons' },
+  { id: 'careers', label: 'Careers', group: 'pay', description: 'Career pages, shared recruiters and local government job searches' },
   { id: 'salaries', label: 'Salaries', group: 'pay', description: 'Public-sector pay by name, followed across the years' },
   { id: 'posters', label: 'Posters', group: 'objects', description: 'Posters by series, every part clickable for its history' },
   { id: 'publications', label: 'Publications', group: 'objects', description: 'Books, handbooks and reports, turned over in 3D', badge: 'New' },

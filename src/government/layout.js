@@ -361,6 +361,36 @@ export const rimAt = (angle, teeth, rim = RIM) => {
   return radius
 }
 
+/** Place adjacent lane names on separate arcs when their lettering would intersect. */
+export const layoutLaneLabels = (teeth, rim, sectorLabels) => {
+  const occupied = [...sectorLabels]
+  const labels = []
+  const lanes = [
+    ['none', 'unattached-label', 'NO MINISTRY ESTABLISHED', 0.18],
+    ['outside', 'outside-label', 'OUTSIDE GOVERNMENT', 0],
+    ['local', 'local-label', 'LOCAL BODIES', 0.12]
+  ]
+  for (const [group, id, text, minWidth] of lanes) {
+    const tooth = teeth.find((entry) => entry.group === group && (group !== 'none' || entry.sector === 'executive'))
+    if (!tooth || tooth.end - tooth.start <= minWidth) continue
+    const middle = (tooth.start + tooth.end) / 2
+    const length = text.length * 7.2 + 12
+    let radius = Math.max(rim, tooth.top) + 14
+    // Visit inner arcs first. Moving beyond a conflict can then only meet a later arc.
+    for (const other of occupied.sort((a, b) => a.radius - b.radius)) {
+      const delta = middle - other.middle
+      const distance = Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta)))
+      if (Math.abs(radius - other.radius) < 16 && distance < length / (2 * radius) + other.length / (2 * other.radius)) {
+        radius = other.radius + 16
+      }
+    }
+    const label = { id, text, middle, radius, length, span: Math.max((tooth.end - tooth.start) / 2, length / (2 * radius)) }
+    labels.push(label)
+    occupied.push(label)
+  }
+  return labels
+}
+
 /**
  * The frame round a drawn cog: its rim and teeth as they stand, turned by `rotation`, with `margin`
  * beyond for the names set along them. On a phone the diagram is fitted to this, year by year, so

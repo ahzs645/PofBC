@@ -35,7 +35,7 @@ export const buildSearchIndex = () => {
       return {
         id: body.id,
         name: body.name,
-        alias: body.shortName,
+        alias: [body.shortName, ...(body.names ?? []).flatMap(([name, , , , , options]) => [name, options?.shortName])].filter(Boolean).join(' '),
         year: Number(String(life.from).slice(0, 4)),
         detail: `${lifeYears(life)}${LOCAL_KINDS.has(body.kind) ? ' · local' : ''}`,
         body,

@@ -490,6 +490,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     const group = partnerOnly || outside ? null : transfer?.id ?? stated ?? (present && currentById.has(body.id) ? inferredGroup(body) : inferredGroup(presentOf(record ?? body)))
     const family = lineage(body.id)
     const subjects = [body.id, ...family.cameFrom.map((entry) => entry.id), family.became?.id].filter(Boolean)
+    const foundingName = record?.names?.find(([, from]) => from && from === record.established)?.[0] ?? record?.name
     const operating = operatingNameIn(body.id, year)
     const node = add({
       ...body,
@@ -509,7 +510,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       ...family,
       evidence: [
         record?.source !== undefined && record?.source !== null
-          ? claim(`${record.name}${record.established ? `, from ${record.established}` : ''}${record.ended && record.establishedSource === undefined ? ` to ${record.ended}` : ''}`,
+          ? claim(`${foundingName}${record.established ? `, from ${record.established}` : ''}${record.ended && record.establishedSource === undefined ? ` to ${record.ended}` : ''}`,
             historySource(record.establishedSource ?? record.source),
             record.establishedSource !== undefined && record.establishedLocator ? { note: `${record.establishedLocator}. ${meaningNote({ establishedMeaning: record.establishedMeaning }).note ?? ''}`.trim() } : meaningNote(record.establishedSource !== undefined ? { establishedMeaning: record.establishedMeaning } : record))
           : null,
@@ -600,6 +601,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
         unconfirmed = true
       }
     } else if (!stands(life.from, record.ended)) continue
+    const datedName = nameOn(record)
     place({
       id: record.id,
       kind: KIND[record.kind] ?? 'agency',
@@ -610,10 +612,10 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
       // Not an agent of the government, though the Province holds a stake in it or a lever on it (BC
       // Ferries since 2003): drawn apart from the ministries, in a lane of its own.
       ...(record.kind === 'independent' ? { lane: 'outside' } : {}),
-      name: nameOn(record)?.[0] ?? record.name,
-      ...(nameOn(record) && nameOn(record)[0] !== record.name ? { laterName: record.name, nameSince: nameOn(record) } : {}),
+      name: datedName?.[0] ?? record.name,
+      ...(datedName && datedName[0] !== record.name ? { laterName: record.name, nameSince: datedName } : {}),
       ...(nameTransitionOn(record) ? { nameTransition: nameTransitionOn(record) } : {}),
-      shortName: record.shortName,
+      shortName: datedName?.[5]?.shortName ?? record.shortName,
       ...(record.identityFacetOf ? { identityFacetOf: record.identityFacetOf } : {}),
       ...(record.identityFacet ? { identityFacet: record.identityFacet } : {}),
       established: record.established,

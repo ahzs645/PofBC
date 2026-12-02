@@ -70,7 +70,7 @@ FII = 'forestry-innovation-investment'
 FESBC = 'forest-enhancement-society'
 BCFMA = 'bc-family-maintenance-agency'
 BCIB = 'bc-infrastructure-benefits'
-SIDIT = 'southern-interior-development-initiative-trust'
+SIDIT = 'etsi-bc'
 EXPO = 'expo-86-corporation'
 PARKS = 'sub-bc-parks'
 WILDFIRE = 'sub-bc-wildfire-service'
@@ -487,10 +487,17 @@ body(BCFMA, 'BC Family Maintenance Agency Ltd.', 'BCFMA', 'crown-corporation', '
 body(BCIB, 'BC Infrastructure Benefits Inc.', 'BCIB', 'crown-corporation', 'CROWN-019',
      'incorporated, as its audited statements record it',
      'The Crown corporation that employs the workforce on public infrastructure projects under Community Benefits Agreements. Its incorporation is distinct from each agreement\'s execution and operation.')
-body(SIDIT, 'Southern Interior Development Initiative Trust', 'SIDIT', 'independent', 'CROWN-022',
+body(SIDIT, 'Economic Trust of the Southern Interior', 'ETSI-BC', 'independent', 'CROWN-022',
      'its establishing statute came into force on deposit of the commencement regulation (approved 25 February 2006)',
-     'A regional economic development trust for the southern interior, established as a corporation by statute in 2006. The statute says it is not an agent of the government (s. 5(3)), so it is drawn outside government; whether it was ever in the government reporting entity is not traced.',
-     {'otherSources': [R['CROWN-021']['source_url']]})
+     'A regional economic development trust established in 2006. Its legal name is Southern Interior Development Initiative Trust (SIDIT). It began operating as Economic Trust of the Southern Interior (ETSI-BC) on March 10, 2021. Regional advisory committees and the Province appoint its directors. Section 5(3) of its Act places it outside government as an independent corporation.',
+     {'names': [
+         {'name': 'Southern Interior Development Initiative Trust', 'shortName': 'SIDIT',
+          'from': '2006-02-27', 'to': '2021-03-10', 'source': R['CROWN-021']['source_url'],
+          'locator': 'Section 5(1) gives the corporation its legal name.'},
+         {'name': 'Economic Trust of the Southern Interior', 'from': '2021-03-10',
+          'source': 'https://www.etsi-bc.ca/introducing-etsibc/',
+          'locator': 'The trust announced its new operating name on March 10, 2021. Its bylaws retain the statutory name.'}
+     ], 'otherSources': [R['CROWN-021']['source_url'], 'https://www.etsi-bc.ca/wp-content/uploads/2023/10/ETSI-BC-Bylaw-and-Board-Policy-Manual-last-updated-June-2023-Fully-Signed.pdf#page=7']})
 
 
 # ── Patches ───────────────────────────────────────────────────────────────────────────────────────

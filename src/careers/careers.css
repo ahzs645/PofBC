@@ -1,0 +1,17 @@
+.careers { max-width: 70rem; margin: clamp(24px, 4vw, 56px) auto; color: var(--ink); }
+.careers h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -.045em; margin: 0; }
+.careers header p { margin: .65rem 0 1.5rem; color: var(--ink-muted); }
+.careers__filters { display: flex; flex-wrap: wrap; gap: 1rem; }
+.careers__filters label { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; }
+.careers__filters label:first-child { flex: 1 1 17rem; }
+.careers__filters input, .careers__filters .ui-select { width: 100%; min-width: 0; min-height: 44px; padding: .6rem .8rem; font: inherit; font-size: 1rem; font-weight: 400; background: var(--surface); color: var(--ink); border: 1px solid var(--ink-faint); border-radius: var(--radius-sm); }
+.careers__status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: 1.5rem 0 .5rem; color: var(--ink-muted); font-size: .85rem; }
+.careers__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; list-style: none; margin: 0; padding: 0; }
+.careers__row { padding: .8rem 0; border-top: 1px solid var(--mid); overflow-wrap: anywhere; }
+.careers__row > a { font-weight: 600; }
+.careers__row small, .careers__row .disclosure { display: block; margin-top: .25rem; color: var(--ink-muted); font-size: .82rem; }
+.careers__row .disclosure ul { margin: .5rem 0; padding-inline-start: 1.2rem; }
+@media (max-width: 650px) {
+  .careers__list { grid-template-columns: minmax(0, 1fr); }
+  .careers__filters label { flex: 1 1 100%; }
+}
