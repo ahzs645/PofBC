@@ -1,31 +1,31 @@
 {
   "title": "British Columbia Political Party Logos, Names and Changes",
-  "as_of": "2026-11-22",
+  "as_of": "2026-12-02",
   "scope": "Governing, official-opposition and other historically MLA-represented BC provincial parties discussed in the PofBC audit, plus predecessor names, coalition and independent alignment records.",
   "stats": {
-    "source_artwork_records": 65,
+    "source_artwork_records": 66,
     "companion_files": 3,
     "identities_with_artwork": 12,
     "coverage_records": 27,
-    "sources": 86,
+    "sources": 87,
     "events": 85,
     "organizational_events": 27,
     "formats": {
       "PNG": 46,
       "JPG": 4,
-      "SVG": 8,
+      "SVG": 9,
       "EPS": 6,
       "WEBP": 1
     },
     "asset_classes": {
-      "source-extraction": 23,
+      "source-extraction": 24,
       "archival-raster": 12,
       "official-original": 25,
       "third-party-vector": 5
     },
     "specimen_types": {
       "campaign-wordmark-specimen": 1,
-      "party-logo": 35,
+      "party-logo": 36,
       "logo": 15,
       "leader-lockup": 5,
       "riding-campaign-lockup": 1,
@@ -33,7 +33,7 @@
       "name-specimen": 3,
       "campaign-wordmark": 2
     },
-    "as_of": "2026-11-22"
+    "as_of": "2026-12-02"
   },
   "assets": [
     {
@@ -289,7 +289,15 @@
       "preview_width_px": 303,
       "preview_height_px": 367,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S034"
+      "source_id": "S034",
+      "vector": {
+        "file": "vectors/bcp-2022-symbol-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Conservative Party of British Columbia",
+        "sourceUrl": "https://assets.nationbuilder.com/bcconservative/pages/657/attachments/original/1663095960/Branding_Guide_%283%29_compressed_%282%29.pdf?1663095960=",
+        "locator": "PDF p7 / printed p4, embedded image xref155",
+        "method": "Traced the flat-colour silhouettes in the catalogued raster, retaining its lettering, cutouts and sampled RGB palette."
+      }
     },
     {
       "asset_id": "bcp-2022-symbol-reverse",
@@ -326,7 +334,16 @@
       "preview_width_px": 303,
       "preview_height_px": 366,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S034"
+      "source_id": "S034",
+      "vector": {
+        "file": "vectors/bcp-2022-symbol-reverse-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Conservative Party of British Columbia",
+        "sourceUrl": "https://assets.nationbuilder.com/bcconservative/pages/657/attachments/original/1663095960/Branding_Guide_%283%29_compressed_%282%29.pdf?1663095960=",
+        "locator": "PDF p7 / printed p4, embedded image xref165",
+        "method": "Reused the corresponding colour reconstruction with the reverse specimen’s sampled RGB fills.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "bcp-2022-colour",
@@ -363,7 +380,15 @@
       "preview_width_px": 1162,
       "preview_height_px": 240,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S035"
+      "source_id": "S035",
+      "vector": {
+        "file": "vectors/bcp-2022-colour-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Conservative Party of British Columbia",
+        "sourceUrl": "https://conservativebc.ca/wp-content/uploads/2025/07/CPBC_1_March_2025_Constitution.pdf",
+        "locator": "PDF p1, embedded image xref17 with transparency mask19",
+        "method": "Traced the flat-colour silhouettes in the catalogued raster, retaining its lettering, cutouts and sampled RGB palette."
+      }
     },
     {
       "asset_id": "bcp-2022-reverse",
@@ -400,7 +425,16 @@
       "preview_width_px": 1162,
       "preview_height_px": 240,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S057"
+      "source_id": "S057",
+      "vector": {
+        "file": "vectors/bcp-2022-reverse-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Conservative Party of British Columbia",
+        "sourceUrl": "https://conservativebc.ca/wp-content/uploads/2025/06/white_full_2.png",
+        "locator": "Image referenced in the current homepage",
+        "method": "Reused the corresponding colour reconstruction with the reverse specimen’s sampled RGB fills.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "bcp-2020-guide-specimen",
@@ -535,7 +569,15 @@
       "source_preview_path": "previews/bc-green/bc-green-commons-greens-of-bc-2019.png",
       "preview_width_px": 1224,
       "preview_height_px": 369,
-      "source_id": "S073"
+      "source_id": "S073",
+      "vector": {
+        "file": "assets/bc-green/bc-greens-commons-2019.svg",
+        "provenance": "third-party",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BCGreenslogo.svg",
+        "locator": "File date October 2019; uploaded 2019-10-26, optimized 2019-10-27; creator cites official bcgreens.ca/media_kit",
+        "method": "Vector artwork from the cited file revision."
+      }
     },
     {
       "asset_id": "bc-greens-logo-black-eps",
@@ -570,7 +612,15 @@
       "source_preview_path": "previews/bc-green/bc-greens-logo-black-eps.png",
       "preview_width_px": 1032,
       "preview_height_px": 238,
-      "source_id": "S014"
+      "source_id": "S014",
+      "vector": {
+        "file": "vectors/bc-greens-logo-black.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1rInL84EqGWyFoXw7aeWikKljS-zco9DF/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_black.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG."
+      }
     },
     {
       "asset_id": "bc-greens-logo-black-jpg",
@@ -640,7 +690,15 @@
       "source_preview_path": "previews/bc-green/bc-greens-logo-black-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 278,
-      "source_id": "S009"
+      "source_id": "S009",
+      "vector": {
+        "file": "vectors/bc-greens-logo-black.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1rInL84EqGWyFoXw7aeWikKljS-zco9DF/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_black.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG."
+      }
     },
     {
       "asset_id": "bc-greens-logo-green-eps",
@@ -675,7 +733,15 @@
       "source_preview_path": "previews/bc-green/bc-greens-logo-green-eps.png",
       "preview_width_px": 1032,
       "preview_height_px": 238,
-      "source_id": "S004"
+      "source_id": "S004",
+      "vector": {
+        "file": "vectors/bc-greens-logo-green.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1HFY9pWEPyO4bxQy1c1qZltt8xaaxoo_h/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_green.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG."
+      }
     },
     {
       "asset_id": "bc-greens-logo-green-jpg",
@@ -745,7 +811,15 @@
       "source_preview_path": "previews/bc-green/bc-greens-logo-green-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 278,
-      "source_id": "S010"
+      "source_id": "S010",
+      "vector": {
+        "file": "vectors/bc-greens-logo-green.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1HFY9pWEPyO4bxQy1c1qZltt8xaaxoo_h/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_green.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG."
+      }
     },
     {
       "asset_id": "bc-greens-logo-white-eps",
@@ -780,7 +854,16 @@
       "source_preview_path": "previews/bc-green/bc-greens-logo-white-eps.png",
       "preview_width_px": 1032,
       "preview_height_px": 238,
-      "source_id": "S002"
+      "source_id": "S002",
+      "vector": {
+        "file": "vectors/bc-greens-logo-white.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/19nXWYiPlsRdHGwZKs4oefuH1MHkfBEeR/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_white.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "bc-greens-logo-white-png",
@@ -815,7 +898,16 @@
       "source_preview_path": "previews/bc-green/bc-greens-logo-white-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 278,
-      "source_id": "S013"
+      "source_id": "S013",
+      "vector": {
+        "file": "vectors/bc-greens-logo-white.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/19nXWYiPlsRdHGwZKs4oefuH1MHkfBEeR/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_white.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "bcgreens-emilylowan-black-png",
@@ -850,7 +942,15 @@
       "source_preview_path": "previews/bc-green/bcgreens-emilylowan-black-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 377,
-      "source_id": "S006"
+      "source_id": "S006",
+      "vector": {
+        "file": "vectors/bcgreens-emilylowan-black.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1dCxBHNy05l1fFSStQe6iIxZCGU74fSms/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BCGreens_EmilyLowan.eps",
+        "method": "Isolated the black lettering and rule from the party’s four-treatment EPS sheet. The matching transparent PNG supplies the RGB fills."
+      }
     },
     {
       "asset_id": "bcgreens-emilylowan-eps",
@@ -885,7 +985,15 @@
       "source_preview_path": "previews/bc-green/bcgreens-emilylowan-eps.png",
       "preview_width_px": 683,
       "preview_height_px": 1048,
-      "source_id": "S011"
+      "source_id": "S011",
+      "vector": {
+        "file": "vectors/bcgreens-emilylowan-source-sheet.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1dCxBHNy05l1fFSStQe6iIxZCGU74fSms/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BCGreens_EmilyLowan.eps",
+        "method": "Converted the complete party EPS sheet to SVG, retaining the arrangement and proof backgrounds."
+      }
     },
     {
       "asset_id": "bcgreens-emilylowan-green-png",
@@ -920,7 +1028,15 @@
       "source_preview_path": "previews/bc-green/bcgreens-emilylowan-green-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 377,
-      "source_id": "S003"
+      "source_id": "S003",
+      "vector": {
+        "file": "vectors/bcgreens-emilylowan-green.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1dCxBHNy05l1fFSStQe6iIxZCGU74fSms/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BCGreens_EmilyLowan.eps",
+        "method": "Isolated the green lettering and rule from the party’s four-treatment EPS sheet. The matching transparent PNG supplies the RGB fills."
+      }
     },
     {
       "asset_id": "bcgreens-emilylowan-png",
@@ -955,7 +1071,16 @@
       "source_preview_path": "previews/bc-green/bcgreens-emilylowan-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 377,
-      "source_id": "S012"
+      "source_id": "S012",
+      "vector": {
+        "file": "vectors/bcgreens-emilylowan-white-yellow.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1dCxBHNy05l1fFSStQe6iIxZCGU74fSms/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BCGreens_EmilyLowan.eps",
+        "method": "Isolated the white-yellow lettering and rule from the party’s four-treatment EPS sheet. The matching transparent PNG supplies the RGB fills.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "bcgreens-emilylowan-white-png",
@@ -990,7 +1115,16 @@
       "source_preview_path": "previews/bc-green/bcgreens-emilylowan-white-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 377,
-      "source_id": "S007"
+      "source_id": "S007",
+      "vector": {
+        "file": "vectors/bcgreens-emilylowan-white.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1dCxBHNy05l1fFSStQe6iIxZCGU74fSms/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BCGreens_EmilyLowan.eps",
+        "method": "Isolated the white lettering and rule from the party’s four-treatment EPS sheet. The matching transparent PNG supplies the RGB fills.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "bc-green-current-media-green-png",
@@ -1024,7 +1158,15 @@
       "source_preview_path": "previews/bc-green/bc-green-current-media-green-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 278,
-      "source_id": "S017"
+      "source_id": "S017",
+      "vector": {
+        "file": "vectors/bc-greens-media-green.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1HFY9pWEPyO4bxQy1c1qZltt8xaaxoo_h/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_green.eps",
+        "method": "Party EPS outlines with the RGB fill from the green PNG on the party’s media page."
+      }
     },
     {
       "asset_id": "bcl-1996-striped-badge",
@@ -1096,7 +1238,15 @@
       "preview_width_px": 1400,
       "preview_height_px": 630,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S018"
+      "source_id": "S018",
+      "vector": {
+        "file": "assets/bc-liberal/2001-bcl-monogram-source.svg",
+        "provenance": "published",
+        "publisher": "BC Liberal Party",
+        "sourceUrl": "https://web.archive.org/web/20240702235641id_/http://poltext.org/sites/poltext.org/files/plateformesV2/Colombie-Britannique/BC_PL_2001_LIB_en.pdf",
+        "locator": "PDF p3; source vector crop [29, 70, 169, 133]",
+        "method": "Original paths isolated from the party’s election platform."
+      }
     },
     {
       "asset_id": "2001-map-wordmark-source",
@@ -1131,7 +1281,15 @@
       "preview_width_px": 1400,
       "preview_height_px": 252,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S018"
+      "source_id": "S018",
+      "vector": {
+        "file": "assets/bc-liberal/2001-map-wordmark-source.svg",
+        "provenance": "published",
+        "publisher": "BC Liberal Party",
+        "sourceUrl": "https://web.archive.org/web/20240702235641id_/http://poltext.org/sites/poltext.org/files/plateformesV2/Colombie-Britannique/BC_PL_2001_LIB_en.pdf",
+        "locator": "PDF p1; source vector crop [121.5, 688.5, 484, 753.5]",
+        "method": "Original paths isolated from the party’s election platform."
+      }
     },
     {
       "asset_id": "bcl-2009-sun-hybrid",
@@ -1164,7 +1322,8 @@
       "preview_width_px": 1000,
       "preview_height_px": 326,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S074"
+      "source_id": "S074",
+      "vector_content": "mixed"
     },
     {
       "asset_id": "bcl-2013-todays-stacked",
@@ -1236,7 +1395,8 @@
       "preview_width_px": 1400,
       "preview_height_px": 256,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S019"
+      "source_id": "S019",
+      "vector_content": "mixed"
     },
     {
       "asset_id": "bcl-2018-opportunity",
@@ -1372,7 +1532,15 @@
       "source_preview_path": "previews/bc-ndp/bc-ndp-commons-flag-serif-2011.png",
       "preview_width_px": 1237,
       "preview_height_px": 263,
-      "source_id": "S071"
+      "source_id": "S071",
+      "vector": {
+        "file": "assets/bc-ndp/bc-ndp-commons-original-upload-2011.svg",
+        "provenance": "third-party",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Columbia_New_Democratic_Party_Logo.svg",
+        "locator": "Archived file /archive/3/31/20170827112732!British_Columbia_New_Democratic_Party_Logo.svg; original de.wikipedia upload 2011-06-10",
+        "method": "Vector artwork from the cited file revision."
+      }
     },
     {
       "asset_id": "bc-ndp-bc-flag-specimen-2005",
@@ -1438,7 +1606,15 @@
       "source_preview_path": "previews/bc-ndp/bc-ndp-commons-upright-2017.png",
       "preview_width_px": 1248,
       "preview_height_px": 370,
-      "source_id": "S071"
+      "source_id": "S071",
+      "vector": {
+        "file": "assets/bc-ndp/bc-ndp-commons-2017.svg",
+        "provenance": "third-party",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Columbia_New_Democratic_Party_Logo.svg",
+        "locator": "Current file; file history records de.wikipedia update 2017-07-27 and Commons transfer 2017-08-27",
+        "method": "Vector artwork from the cited file revision."
+      }
     },
     {
       "asset_id": "bc-ndp-italic-specimen-2017",
@@ -1505,7 +1681,15 @@
       "source_preview_path": "previews/bc-ndp/bc-ndp-official-orange-eps.png",
       "preview_width_px": 1248,
       "preview_height_px": 337,
-      "source_id": "S022"
+      "source_id": "S022",
+      "vector": {
+        "file": "vectors/bc-ndp-official-orange-source-sheet.svg",
+        "provenance": "published",
+        "publisher": "BC NDP",
+        "sourceUrl": "https://www.bcndp.ca/logos-photos",
+        "locator": "Official download link: 2023_BCNDP_logo_orange.eps",
+        "method": "Converted the complete party EPS sheet to SVG, retaining the arrangement and proof backgrounds."
+      }
     },
     {
       "asset_id": "bc-ndp-official-orange-png",
@@ -1539,7 +1723,15 @@
       "source_preview_path": "previews/bc-ndp/bc-ndp-official-orange-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 337,
-      "source_id": "S022"
+      "source_id": "S022",
+      "vector": {
+        "file": "vectors/bc-ndp-official-orange.svg",
+        "provenance": "published",
+        "publisher": "BC NDP",
+        "sourceUrl": "https://www.bcndp.ca/logos-photos",
+        "locator": "Official download link: 2023_BCNDP_logo_orange.eps",
+        "method": "Isolated the party EPS lettering and emblem from its proof background, using the transparent kit PNG’s RGB fill."
+      }
     },
     {
       "asset_id": "bc-ndp-official-white-eps",
@@ -1573,7 +1765,15 @@
       "source_preview_path": "previews/bc-ndp/bc-ndp-official-white-eps.png",
       "preview_width_px": 1248,
       "preview_height_px": 338,
-      "source_id": "S022"
+      "source_id": "S022",
+      "vector": {
+        "file": "vectors/bc-ndp-official-white-source-sheet.svg",
+        "provenance": "published",
+        "publisher": "BC NDP",
+        "sourceUrl": "https://www.bcndp.ca/logos-photos",
+        "locator": "Official download link: 2023_BCNDP_logo_white.eps",
+        "method": "Converted the complete party EPS sheet to SVG, retaining the arrangement and proof backgrounds."
+      }
     },
     {
       "asset_id": "bc-ndp-official-white-png",
@@ -1607,7 +1807,16 @@
       "source_preview_path": "previews/bc-ndp/bc-ndp-official-white-png.png",
       "preview_width_px": 1248,
       "preview_height_px": 338,
-      "source_id": "S022"
+      "source_id": "S022",
+      "vector": {
+        "file": "vectors/bc-ndp-official-white.svg",
+        "provenance": "published",
+        "publisher": "BC NDP",
+        "sourceUrl": "https://www.bcndp.ca/logos-photos",
+        "locator": "Official download link: 2023_BCNDP_logo_white.eps",
+        "method": "Isolated the party EPS lettering and emblem from its proof background, using the transparent kit PNG’s RGB fill.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "reform-bc-web-logo",
@@ -1676,7 +1885,15 @@
       "preview_width_px": 700,
       "preview_height_px": 115,
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S067"
+      "source_id": "S067",
+      "vector": {
+        "file": "vectors/bcu-2023-bridge-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BC_United_Logo.png",
+        "locator": "Source on file page: https://www.votebcunited.ca/",
+        "method": "Traced the flat-colour silhouettes in the catalogued raster, retaining its lettering, cutouts and sampled RGB palette."
+      }
     },
     {
       "asset_id": "centrebc-2025-stacked-earlier-upload",
@@ -1740,7 +1957,15 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "assets/centrebc/centrebc-2025-stacked.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S069"
+      "source_id": "S069",
+      "vector": {
+        "file": "vectors/centrebc-2025-stacked-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "CentreBC",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CentreBC_Logo.png",
+        "locator": "Image file",
+        "method": "Traced the flat-colour silhouettes in the catalogued raster, retaining its lettering, cutouts and sampled RGB palette."
+      }
     },
     {
       "asset_id": "centrebc-2026-letterhead",
@@ -1804,7 +2029,15 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "assets/centrebc/centrebc-2026-horizontal.webp",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S031"
+      "source_id": "S031",
+      "vector": {
+        "file": "vectors/centrebc-2026-horizontal-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "CentreBC",
+        "sourceUrl": "https://www.centrebc.ca/",
+        "locator": "Image file",
+        "method": "Traced the flat-colour silhouettes in the catalogued raster, retaining its lettering, cutouts and sampled RGB palette."
+      }
     },
     {
       "asset_id": "centrebc-2026-white-horizontal",
@@ -1836,7 +2069,16 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "assets/centrebc/centrebc-2026-white-horizontal.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S031"
+      "source_id": "S031",
+      "vector": {
+        "file": "vectors/centrebc-2026-white-horizontal-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "CentreBC",
+        "sourceUrl": "https://www.centrebc.ca/",
+        "locator": "Image file",
+        "method": "Traced the flat-colour silhouettes in the catalogued raster, retaining its lettering, cutouts and sampled RGB palette.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "onebc-2025-commons-svg",
@@ -1868,7 +2110,15 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "previews/onebc-2025-commons-svg.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S070"
+      "source_id": "S070",
+      "vector": {
+        "file": "assets/onebc/onebc-2025-commons.svg",
+        "provenance": "third-party",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:OneBC_Party_Logo_(2025-present).svg",
+        "locator": "Image file",
+        "method": "Vector artwork from the cited file revision."
+      }
     },
     {
       "asset_id": "onebc-campaign-reversed-2026",
@@ -1903,7 +2153,16 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "assets/onebc/onebc-campaign-reversed-2026.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S066"
+      "source_id": "S066",
+      "vector": {
+        "file": "vectors/onebc-campaign-reversed-2026.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:OneBC_Party_Logo_(2025-present).svg",
+        "locator": "Image file",
+        "method": "Reused the ONEBC outlines from the catalogued Commons SVG, with the colour treatment of the party or campaign PNG.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "onebc-footer-web-2026",
@@ -1938,7 +2197,15 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "assets/onebc/onebc-footer-web-2026.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S058"
+      "source_id": "S058",
+      "vector": {
+        "file": "vectors/onebc-footer-web-2026.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:OneBC_Party_Logo_(2025-present).svg",
+        "locator": "Image file",
+        "method": "Reused the ONEBC outlines from the catalogued Commons SVG, with the colour treatment of the party or campaign PNG."
+      }
     },
     {
       "asset_id": "onebc-icon-web-2026",
@@ -1973,7 +2240,15 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "assets/onebc/onebc-icon-web-2026.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S058"
+      "source_id": "S058",
+      "vector": {
+        "file": "vectors/onebc-icon-web-2026.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:OneBC_Party_Logo_(2025-present).svg",
+        "locator": "Image file",
+        "method": "Isolated the O/1 emblem from the catalogued Commons SVG, with the colour treatment of the party or campaign PNG."
+      }
     },
     {
       "asset_id": "onebc-official-web-2026",
@@ -2008,7 +2283,16 @@
       "retrieved_on": "2026-11-22",
       "source_preview_path": "assets/onebc/onebc-official-web-2026.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
-      "source_id": "S058"
+      "source_id": "S058",
+      "vector": {
+        "file": "vectors/onebc-official-web-2026.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:OneBC_Party_Logo_(2025-present).svg",
+        "locator": "Image file",
+        "method": "Reused the ONEBC outlines from the catalogued Commons SVG, with the colour treatment of the party or campaign PNG.",
+        "ground": "dark"
+      }
     },
     {
       "asset_id": "provincial-1923-name",
@@ -2257,6 +2541,45 @@
       "source_preview_path": "assets/social-credit/1986-10-15-social-credit-86.png",
       "preview_transform": "Display rendering from source or supplied faithful preview; blank outer margins trimmed, proportional resize, and white/dark canvas added. Original artwork file is unchanged.",
       "source_id": "S054"
+    },
+    {
+      "asset_id": "bcl-2020-stacked-platform",
+      "party_id": "bc-liberal",
+      "party_name": "BC Liberal Party",
+      "design_id": "bc-liberal-2020-stacked",
+      "title": "BC Liberals — stacked mountains and sun",
+      "variant": "White reverse",
+      "relative_path": "assets/bc-liberal/bcl-2020-stacked-platform.svg",
+      "format": "SVG",
+      "asset_class": "source-extraction",
+      "source_id": "S087",
+      "source_url": "https://thetyee.ca/Documents/2020/10/16/BCLiberalPlatform2020.pdf#page=1",
+      "source_title": "BC Liberal Party, Restore Confidence. Rebuild BC. (2020 platform), preserved by The Tyee",
+      "source_locator": "2020 election platform, front cover, lower-right corner",
+      "date_label": "2020 provincial election platform",
+      "date_from": "2020",
+      "date_basis": "The party printed this arrangement on its 2020 election platform cover.",
+      "confidence": "high",
+      "notes": "The white symbol is stacked above the party name. This layout omits the 2018 horizontal mark’s tagline.",
+      "rights_note": "Party logo/trademark; ownership remains with the party/rightsholder. Included as a historical identification specimen; no general open licence has been verified.",
+      "specimen_type": "party-logo",
+      "companion_files": [],
+      "sha256": "ed362f113d687308fac48f3df06d422aa723eae9d357873143ff10bd3aa964d9",
+      "retrieved_on": "2026-12-02",
+      "file_size_bytes": 14007,
+      "preview_path": "previews/bcl-2020-stacked-platform.png",
+      "preview_width_px": 540,
+      "preview_height_px": 500,
+      "preview_transform": "White source paths on a blue field sampled from the cover.",
+      "vector": {
+        "file": "assets/bc-liberal/bcl-2020-stacked-platform.svg",
+        "provenance": "published",
+        "publisher": "BC Liberal Party",
+        "sourceUrl": "https://thetyee.ca/Documents/2020/10/16/BCLiberalPlatform2020.pdf#page=1",
+        "locator": "2020 election platform, front cover, lower-right corner",
+        "method": "Original paths isolated from the party’s election platform.",
+        "ground": "dark"
+      }
     }
   ],
   "events": [
@@ -4585,7 +4908,7 @@
       "gaps": [
         "No pre-1996 party-specific logo specimen recovered in this pass. The 1996 badge is a dated campaign-ad specimen; exact start/end remain unverified.",
         "2001, 2009 and 2013 are dated specimens, not verified launch dates. No complete inventory of every interim election lockup, slogan or local candidate variation is asserted.",
-        "Original official vector for the 2018 identity was not located. Archived PNG retained; no tracing."
+        "The 2018 horizontal lockup with its tagline remains a raster specimen. The white stacked mark is documented separately on the 2020 election platform."
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:British_Columbia_Liberal_Party_2009.svg",
@@ -4593,17 +4916,19 @@
         "https://en.wikipedia.org/wiki/File:British_Columbia_Liberal_Party_logo_2018.png",
         "https://saltspringarchives.com/driftwood/1996/v37n21May22-1996.pdf",
         "https://web.archive.org/web/20240702230746id_/http://poltext.org/sites/poltext.org/files/plateformesV2/Colombie-Britannique/BC_PL_2013_LIB_en.pdf",
-        "https://web.archive.org/web/20240702235641id_/http://poltext.org/sites/poltext.org/files/plateformesV2/Colombie-Britannique/BC_PL_2001_LIB_en.pdf"
+        "https://web.archive.org/web/20240702235641id_/http://poltext.org/sites/poltext.org/files/plateformesV2/Colombie-Britannique/BC_PL_2001_LIB_en.pdf",
+        "https://thetyee.ca/Documents/2020/10/16/BCLiberalPlatform2020.pdf#page=1"
       ],
-      "asset_count": 7,
-      "design_count": 5,
+      "asset_count": 8,
+      "design_count": 6,
       "source_ids": [
         "S074",
         "S075",
         "S076",
         "S051",
         "S019",
-        "S018"
+        "S018",
+        "S087"
       ]
     },
     {
@@ -5933,6 +6258,12 @@
       "url": "https://www.saltspringarchives.com/driftwood/1991/v32n41Oct9-1991A.pdf",
       "title": "www.saltspringarchives.com",
       "retrieved_on": "2026-11-22"
+    },
+    {
+      "source_id": "S087",
+      "url": "https://thetyee.ca/Documents/2020/10/16/BCLiberalPlatform2020.pdf#page=1",
+      "title": "BC Liberal Party, Restore Confidence. Rebuild BC. (2020 platform), preserved by The Tyee",
+      "retrieved_on": "2026-12-02"
     }
   ],
   "groups": [
@@ -5988,6 +6319,14 @@
           "sort_date": "2018-11-03"
         },
         {
+          "design_id": "bc-liberal-2020-stacked",
+          "representative_asset_id": "bcl-2020-stacked-platform",
+          "asset_ids": [
+            "bcl-2020-stacked-platform"
+          ],
+          "sort_date": "2020"
+        },
+        {
           "design_id": "bc-united-bridge",
           "representative_asset_id": "bcu-2023-bridge",
           "asset_ids": [
@@ -6007,7 +6346,7 @@
         "bc-liberal",
         "bc-united"
       ],
-      "asset_count": 8
+      "asset_count": 9
     },
     {
       "id": "conservative",

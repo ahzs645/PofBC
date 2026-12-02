@@ -4037,6 +4037,54 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "kitimat-bound-wordmark": {
+  "light": {
+   "file": "identity-display/kitimat-bound-wordmark.light.svg",
+   "aspect": 2.3501,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/kitimat-bound-wordmark.dark.svg",
+   "aspect": 2.3501,
+   "recoloured": true
+  }
+ },
+ "kitimat-bound-wordmark-reverse": {
+  "light": {
+   "file": "identity-display/kitimat-bound-wordmark-reverse.light.svg",
+   "aspect": 2.355,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/kitimat-bound-wordmark-reverse.dark.svg",
+   "aspect": 2.355,
+   "recoloured": false
+  }
+ },
+ "tourism-langley-header": {
+  "light": {
+   "file": "identity-display/tourism-langley-header.light.svg",
+   "aspect": 3.8721,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/tourism-langley-header.dark.svg",
+   "aspect": 3.8721,
+   "recoloured": true
+  }
+ },
+ "tourism-langley-wordmark-white": {
+  "light": {
+   "file": "identity-display/tourism-langley-wordmark-white.light.svg",
+   "aspect": 3.8717,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/tourism-langley-wordmark-white.dark.svg",
+   "aspect": 3.8717,
+   "recoloured": false
+  }
+ },
  "backcountry-lodges-of-bc-colour-vector": {
   "light": {
    "file": "identity-display/backcountry-lodges-of-bc-colour-vector.light.svg",
@@ -4118,6 +4166,30 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/bc-farmers-market-trail-header-horizontal.light.svg",
    "aspect": 5.3065,
+   "recoloured": false
+  }
+ },
+ "bc-farmers-market-trail-stacked-green-gold": {
+  "light": {
+   "file": "identity-display/bc-farmers-market-trail-stacked-green-gold.light.svg",
+   "aspect": 1.2336,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-farmers-market-trail-stacked-green-gold.light.svg",
+   "aspect": 1.2336,
+   "recoloured": false
+  }
+ },
+ "bc-farmers-market-trail-stacked-rust-red": {
+  "light": {
+   "file": "identity-display/bc-farmers-market-trail-stacked-rust-red.light.svg",
+   "aspect": 1.2417,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-farmers-market-trail-stacked-rust-red.light.svg",
+   "aspect": 1.2417,
    "recoloured": false
   }
  },

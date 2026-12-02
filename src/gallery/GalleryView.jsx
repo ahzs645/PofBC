@@ -1349,6 +1349,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
                       ? <GallerySources sections={sections} theme={theme} onOpenMark={openFound} />
                       : (
             <>
+              {!organizationType && <p className="gallery__intro"><SiteLink to={{ view: 'parties' }}>Browse political party logos →</SiteLink></p>}
               {!organizationType && <IdentityCoverageOverview onOpenRegister={openRegister} />}
               {sections.map((section) => (
                 <GalleryCategory

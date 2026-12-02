@@ -356,6 +356,23 @@ const records = [
     nextAction: 'Seek the original artwork for the illustrated oval badge.',
     cover: 'discover-naramata-website-wordmark'
   },
+  {
+    id: 'kitimat-bound', checked: '2026-12-02', name: 'Kitimat Bound', kind: program, aliases: ['Tourism Kitimat'], officialUrl: 'https://kitimatbound.ca/',
+    description: 'Kitimat’s community campaign promotes the district to visitors and prospective residents.',
+    history: 'The District of Kitimat and Kitimat Chamber of Commerce developed the campaign together. The BC Ale Trail published two colourways of the wordmark in October 2024.',
+    relations: [partner('municipality-kitimat', 'Community marketing partnership with the District of Kitimat')],
+    sources: [source('District of Kitimat and Chamber campaign, council agenda, June 2022, p. 158', 'https://www.kitimat.ca/en/municipal-hall/resources/Documents/Council-Meetings-and-Agendas/Agendas/2022_06_20_REG-Agenda.pdf#page=158'),
+      source('Kimbo Design, Kitimat community brand and brand book', 'https://www.kimbodesign.ca/casestudy/district-of-kitimat-community/')],
+    cover: 'kitimat-bound-wordmark'
+  },
+  {
+    id: 'tourism-langley', checked: '2026-12-02', name: 'Tourism Langley', kind: organization, officialUrl: 'https://www.tourism-langley.ca/',
+    description: 'Tourism Langley promotes the Township of Langley as a visitor destination.',
+    relations: [partner('municipality-langley-township', 'Promotes travel in the Township of Langley')],
+    sources: [source('Tourism Langley, About Us', 'https://www.tourism-langley.ca/about/'),
+      source('BC Ale Trail partner directory', 'https://bcaletrail.ca/')],
+    cover: 'tourism-langley-header'
+  },
   ...TOURISM_SECTOR_RECORDS,
   ...NORTHERN_TRAVEL_GUIDE_RECORDS
 ]
@@ -407,6 +424,8 @@ const atlasTargets = {
   'northern-development-initiative-trust': { label: 'Northern Development Initiative Trust', year: 2015 }
 }
 const registerTargets = {
+  'municipality-kitimat': 'District of Kitimat',
+  'municipality-langley-township': 'The Corporation of the Township of Langley',
   'regional-district-mount-waddington': 'Regional District of Mount Waddington',
   'municipality-kaslo': 'Village of Kaslo',
   'bc-vqa': 'BC VQA',
@@ -418,7 +437,7 @@ const registerTargets = {
 export const TOURISM_RELATED_BODIES = records.filter((record) => !record.graphNode).map((record) => ({
   id: record.id, name: record.name, shortName: record.shortName ?? record.name, aliases: record.aliases ?? [],
   kind: record.kind, officialUrl: record.officialUrl, historical: record.historical,
-  description: record.description, historyNote: record.history, checked,
+  description: record.description, historyNote: record.history, checked: record.checked ?? checked,
   sources: record.sources, salaryEmployers: [],
   relationships: (record.relations ?? []).map(({ subject, label }) => ({
     id: subject, label: names.get(subject), description: label,
