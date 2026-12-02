@@ -280,11 +280,16 @@
     ]
   },
   "assetPatches": {
+    "asi-letterhead": {
+      "preferredReconstruction": "asi-letterhead-component-reconstruction"
+    },
     "asi-press-square": {
+      "preferredReconstruction": "asi-press-square-component-reconstruction",
       "versionLabel": "Published raster · 2003"
     },
     "4vi-2022": {
       "designLabel": "4VI four waves signature",
+      "darkVariant": "4vi-2023-native-reverse",
       "versionLabel": "Colour · published raster"
     }
   }

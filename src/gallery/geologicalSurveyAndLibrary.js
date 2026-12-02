@@ -101,7 +101,7 @@ const surveyAndLibrary = [
         fidelityNote: 'The 174 × 290 transparent PNG served by the Assembly’s history page.'
       },
       {
-        ...raster, ...digitalSource, id: digitalMark, label: 'Digital Collections header logo', versionLabel: 'Published image',
+        ...raster, ...digitalSource, id: digitalMark, preferredReconstruction: `${digitalMark}-rebuilt`, label: 'Digital Collections header logo', versionLabel: 'Published image',
         file: 'identity-collected/legislative-library-bc/digital-collections-header.png', darkBackground: true,
         sha256: 'd0776ecf1d0f6517e5dc5d03b09af8bf34fa84bedcb69ded637a978a95437088',
         notes: 'The Digital Collections header pairs a white dome and crown with the Library and Legislative Assembly names.',

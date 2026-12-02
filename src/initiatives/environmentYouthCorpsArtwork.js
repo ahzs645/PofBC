@@ -41,6 +41,7 @@ const source = {
 
 export const environmentYouthCorpsScan = {
   ...source,
+  preferredReconstruction: 'environment-youth-corps-reconstruction',
   id: 'environment-youth-corps-lockup', designLabel: markLabel, versionLabel: 'Newspaper scan',
   file: `${directory}driftwood-1990-06-13.png`, format: 'png', isVector: false,
   width: 328, height: 319, evidenceType: 'printed-source-crop',

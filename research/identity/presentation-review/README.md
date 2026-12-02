@@ -1,5 +1,7 @@
 # PofBC presentation and logo review
 
+[Gallery vector defaults and the 20 designs reviewed](vector-defaults.md)
+
 Snapshot of checkout `7399fde1`. The counts and interface measurements below describe that revision. Current main includes an expanded catalogue, gallery search, category filters, and separate browsing modes.
 
 The Logos page works well when someone recognizes a mark by sight. Finding a specific organization, comparing its designs, and choosing the best download take more work. The biggest improvement would be to let people search the shelf and open one entry per design, with its versions and source sightings together.

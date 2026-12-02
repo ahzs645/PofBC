@@ -82,15 +82,16 @@ test('all six acquired files agree with the independent acquisition manifest and
   }
 })
 
-test('the 4VI reverse and ASI reconstructions preserve existing raster links, bytes and default selections', () => {
+test('4VI uses its published reverse on dark and both ASI layouts open on their matched reconstructions', () => {
   const priorBodies = [ASI_COLLECTION, ...TOURISM_PARTNER_BODIES]
   for (const id of ['4vi-2022', 'asi-letterhead', 'asi-press-square']) {
     const original = priorBodies.flatMap(body => body.assets ?? []).find(asset => asset.id === id)
     assert.ok(original, `${id}: original fixture`)
     const entry = findGalleryEntry(id)
     assert.equal(entry.id, id)
-    assert.equal(entry.asset.id, id, `${id}: adding a reverse or reconstruction must not silently promote it`)
-    for (const theme of ['light', 'dark']) assert.equal(defaultCollectedAsset(entry, theme).id, id, `${id}: ${theme} default remains the published raster`)
+    const asiVector = `${id}-component-reconstruction`
+    assert.equal(defaultCollectedAsset(entry, 'light').id, id === '4vi-2022' ? id : asiVector)
+    assert.equal(defaultCollectedAsset(entry, 'dark').id, id === '4vi-2022' ? '4vi-2023-native-reverse' : asiVector)
     const retained = versionsOf(entry).find(asset => asset.id === id)
     assert.equal(retained.file, original.file, id)
     assert.equal(retained.sha256, original.sha256, id)

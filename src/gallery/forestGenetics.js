@@ -68,7 +68,7 @@ export const FOREST_GENETICS_BODIES = [
     ] },
   { id: company, name: companyName, shortName: 'SelectSeed', from: 1999, current: true, kind: 'nonprofit-company', graphNode: null, status: 'asset-collected', notes: companyNote,
     assets: [
-      { ...shared, id: companyMark, label: 'SelectSeed pine-cone wordmark', designLabel: 'SelectSeed pine-cone wordmark', versionLabel: 'Published transparent PNG',
+      { ...shared, id: companyMark, preferredReconstruction: `${companyMark}-rebuilt`, label: 'SelectSeed pine-cone wordmark', designLabel: 'SelectSeed pine-cone wordmark', versionLabel: 'Published transparent PNG',
         file: companyArtwork + 'website.png', format: 'png', isVector: false, publisher: companyName, sourcePage: companySite, sourceUrl: companyLogo,
         evidenceType: 'published-raster', notes: 'The company’s blue wordmark ends in a stylized pine cone.', fidelityNote: 'Original 600 × 158 pixel transparent PNG served by the company.' },
       { ...shared, id: 'selectseed-2019-print', label: 'SelectSeed on the 2019 governance paper', versionLabel: 'December 2019 letterhead', variantOf: companyMark,

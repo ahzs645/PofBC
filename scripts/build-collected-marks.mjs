@@ -522,7 +522,7 @@ const kept = (assets) => assets.filter((asset) => !SUPERSEDED[asset.id])
   })
 // A later register can point an existing design at a version it adds (its preferred reconstruction),
 // so the design keeps its ID and the file it was first held as.
-const DESIGN_UPDATES = Object.assign({}, ...HISTORIES.map(({ register: history }) => history.designUpdates))
+const DESIGN_UPDATES = Object.assign({}, ...[...PACKAGES, ...HISTORIES].map(({ register }) => register.designUpdates))
 const finished = (asset) => ({
   ...asset,
   ...DESIGN_UPDATES[asset.id],

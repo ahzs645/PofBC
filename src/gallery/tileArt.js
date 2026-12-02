@@ -79,7 +79,7 @@ export const tileArt = (entry, theme = 'light', { cover = false } = {}) => {
     const display = collectedDisplay(asset, theme)
     if (display) {
       return `<img class="gallery__collected-image gallery__collected-image--clean" src="${escape(assetUrl(display.file))}" alt="${escape(entry.label)}" loading="lazy"` +
-        (asset !== entry.asset && asset.reconstruction ? ' title="Vector reconstruction"' : '') +
+        (asset.reconstruction ? ' title="Vector reconstruction"' : '') +
         ` style="--logo-scale: ${logoScale(display.aspect)}"${display.plate ? ' data-plate="true"' : ''} />`
     }
     return `<img class="gallery__collected-image" src="${escape(assetUrl(collectedPreviewFile(asset)))}" alt="${escape(entry.label)}" loading="lazy" data-dark="${asset.darkBackground ? 'true' : 'false'}" />`
