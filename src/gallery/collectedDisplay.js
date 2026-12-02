@@ -9703,6 +9703,42 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "lantzville-love-life-here-2018-strategy": {
+  "light": {
+   "file": "identity-display/lantzville-love-life-here-2018-strategy.light.svg",
+   "aspect": 1.5825,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/lantzville-love-life-here-2018-strategy.dark.svg",
+   "aspect": 1.5825,
+   "recoloured": true
+  }
+ },
+ "lantzville-love-life-here-2025-guidelines": {
+  "light": {
+   "file": "identity-display/lantzville-love-life-here-2025-guidelines.light.svg",
+   "aspect": 1.5818,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/lantzville-love-life-here-2025-guidelines.dark.svg",
+   "aspect": 1.5818,
+   "recoloured": true
+  }
+ },
+ "lantzville-lovable-livable-pridemark": {
+  "light": {
+   "file": "identity-display/lantzville-lovable-livable-pridemark.light.svg",
+   "aspect": 2.7082,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/lantzville-lovable-livable-pridemark.dark.svg",
+   "aspect": 2.7082,
+   "recoloured": true
+  }
+ },
  "municipal-maple-ridge-annual-report-colour": {
   "light": {
    "file": "identity-display/municipal-maple-ridge-annual-report-colour.light.svg",
@@ -9836,6 +9872,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "oak-bay-annual-report-2024-colour": {
+  "light": {
+   "file": "identity-display/oak-bay-annual-report-2024-colour.light.svg",
+   "aspect": 4.6114,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/oak-bay-annual-report-2024-colour.dark.svg",
+   "aspect": 4.6114,
+   "recoloured": true
+  }
+ },
  "source-recovered-municipal-parksville-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-municipal-parksville-website-logo.light.svg",
@@ -9884,6 +9932,42 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-port-alice-website-logo.dark.svg",
    "aspect": 2.264,
    "recoloured": true
+  }
+ },
+ "port-coquitlam-annual-report-serif-colour": {
+  "light": {
+   "file": "identity-display/port-coquitlam-annual-report-serif-colour.light.svg",
+   "aspect": 1.5343,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/port-coquitlam-annual-report-serif-colour.dark.svg",
+   "aspect": 1.5343,
+   "recoloured": true
+  }
+ },
+ "port-coquitlam-annual-report-serif-blue": {
+  "light": {
+   "file": "identity-display/port-coquitlam-annual-report-serif-blue.light.svg",
+   "aspect": 1.6431,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/port-coquitlam-annual-report-serif-blue.dark.svg",
+   "aspect": 1.6431,
+   "recoloured": true
+  }
+ },
+ "port-coquitlam-annual-report-serif-white": {
+  "light": {
+   "file": "identity-display/port-coquitlam-annual-report-serif-white.light.svg",
+   "aspect": 1.6431,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/port-coquitlam-annual-report-serif-white.dark.svg",
+   "aspect": 1.6431,
+   "recoloured": false
   }
  },
  "source-recovered-municipal-port-hardy-website-monochrome-logo": {
@@ -10618,6 +10702,30 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/municipal-gibsons-annual-report-salmon-seal.light.svg",
    "aspect": 0.9799,
+   "recoloured": false
+  }
+ },
+ "clearwater-adventure-starts-here-profile": {
+  "light": {
+   "file": "identity-display/clearwater-adventure-starts-here-profile.light.svg",
+   "aspect": 2.5135,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/clearwater-adventure-starts-here-profile.dark.svg",
+   "aspect": 2.5135,
+   "recoloured": true
+  }
+ },
+ "clearwater-love-where-u-live-profile": {
+  "light": {
+   "file": "identity-display/clearwater-love-where-u-live-profile.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/clearwater-love-where-u-live-profile.light.svg",
+   "aspect": 1.0,
    "recoloured": false
   }
  },
@@ -15050,6 +15158,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true
+  }
+ },
+ "metchosin-tax-brief-2026-monochrome": {
+  "light": {
+   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
+   "aspect": 0.9999,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/metchosin-tax-brief-2026-monochrome.light.svg",
+   "aspect": 0.9999,
+   "recoloured": false
   }
  }
 }
