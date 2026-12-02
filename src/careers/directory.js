@@ -1,5 +1,8 @@
 import directory from '../government/organizationLinks.json' with { type: 'json' }
 import { withOrganizationLinks } from '../government/organizationLinks.js'
+import { postingLinks } from './postingLinks.js'
+
+export const CAREERS_CHECKED = directory.careersChecked
 
 const compare = (a, b) => a.localeCompare(b, 'en-CA', { numeric: true, sensitivity: 'base' })
 const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
@@ -13,21 +16,17 @@ for (const [id, { name }] of Object.entries(directory.organizations)) {
   if (!careers) continue
 
   const key = careers.url.replace(/\/$/, '')
-  const page = pages.get(key) ?? { url: careers.url, organizations: [] }
+  const page = pages.get(key) ?? { url: careers.url, links: postingLinks(careers), organizations: [] }
   page.organizations.push(organization)
   if (careers.kind === 'shared') page.recruiter = careers.employer
   if (careers.kind === 'direct') page.directName ??= name
-  if (careers.internal) {
-    page.internal = careers.internal
-    page.source = careers.source
-  }
   if (careers.label) organization.label = careers.label
   pages.set(key, page)
 }
 
 const prepare = (entries) => entries.map((entry) => ({
   ...entry,
-  terms: fold([entry.title, entry.label, ...entry.organizations.flatMap(({ name, id, label }) => [name, id, label])].filter(Boolean).join(' '))
+  terms: fold([entry.title, entry.label, ...(entry.links ?? []).map((link) => link.label), ...entry.organizations.flatMap(({ name, id, label }) => [name, id, label])].filter(Boolean).join(' '))
 })).sort((a, b) => compare(a.title, b.title))
 
 export const CAREER_PAGES = prepare([...pages.values()].map((page) => {

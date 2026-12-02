@@ -8,6 +8,7 @@
 .careers__status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: 1.5rem 0 .5rem; color: var(--ink-muted); font-size: .85rem; }
 .careers__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; list-style: none; margin: 0; padding: 0; }
 .careers__row { padding: .8rem 0; border-top: 1px solid var(--mid); overflow-wrap: anywhere; }
+.careers__destinations { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; margin: .35rem 0; font-size: .9rem; }
 .careers__row > a { font-weight: 600; }
 .careers__row small, .careers__row .disclosure { display: block; margin-top: .25rem; color: var(--ink-muted); font-size: .82rem; }
 .careers__row .disclosure ul { margin: .5rem 0; padding-inline-start: 1.2rem; }
