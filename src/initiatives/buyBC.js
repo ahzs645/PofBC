@@ -43,7 +43,6 @@ export const buyBCDetail = (entry) => ({
   ],
   relatedLinks: [
     { label: 'Buy BC', to: { view: 'government', node: 'sub-buy-bc' } },
-    { label: 'Buy BC logos', to: { view: 'gallery', logos: 'specimens-buy-bc' } },
     { label: 'BC Agriculture Council', to: { view: 'gallery', subject: 'bc-agriculture-council' } },
     { label: 'Investment Agriculture Foundation of British Columbia', to: { view: 'gallery', subject: 'investment-agriculture-foundation' } }
   ]

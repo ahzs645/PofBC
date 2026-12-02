@@ -14,7 +14,7 @@
 
 import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
 import { FOREST_STORY_CHAPTERS } from './forestStoryData.js'
-import { departmentalPlace, departmentOfAddress, departmentOfMark, DEPARTMENTAL_MARKS, TRAVEL_COLLECTION } from '../gallery/movedGalleryPlaces.js'
+import { departmentalPlace, departmentOfAddress, departmentOfMark, DEPARTMENTAL_MARKS, FOREST_SERVICE_COLLECTION, isProgramCollection, TRAVEL_COLLECTION } from '../gallery/movedGalleryPlaces.js'
 
 export const FORESTS = 'forests'
 export const INTERNAL_INDEX = { view: 'internal' }
@@ -54,19 +54,32 @@ export const forestPlace = (logoId, variantId) => {
  * cover is drawn by its department (InternalLogosView.jsx).
  */
 export const DEPARTMENT_INDEX = [
-  { id: FORESTS, title: 'Forests', note: 'A seal, an emblem and six oval designs' },
-  { id: 'collected-bc-public-health-service', title: 'BC Public Health Service', note: 'A public health nursing badge, 1961' },
-  { id: TRAVEL_COLLECTION, title: 'Department of Travel Industry', note: 'Map and dogwood, about 1970' },
+  { id: FORESTS, title: 'Forests', note: 'A seal, an emblem and six oval designs, with three Forest Service marks as published' },
+  { id: 'collected-bc-public-health-service', title: 'BC Public Health Service', note: 'A public health nursing badge, seen 1961' },
+  { id: TRAVEL_COLLECTION, title: 'Department of Travel Industry', note: 'Map and dogwood, seen about 1970' },
   { id: 'recreation-conservation', title: 'Department of Recreation and Conservation', note: 'A dogwood oval, five square symbols and two branch emblems, 1970–1973' },
   { id: 'fish-wildlife-branch', title: 'Fish and Wildlife Branch', note: 'Its square, its F&W oval and the emblem with its name, 1971–1977' },
-  { id: 'tourism-recreation-culture', title: 'Ministry of Tourism, Recreation and Culture', note: 'The flag run out as three bands, 1986–1988' },
+  { id: 'tourism-recreation-culture', title: 'Ministry of Tourism, Recreation and Culture', note: 'The flag run out as three bands, seen 1986–1988' },
   { id: 'bc-lands', title: 'BC Lands', note: 'The flag-years badge, seen 1986–88 and 1994' },
   { id: 'bc-environment', title: 'Ministry of Environment', note: 'The flag-years mark, undated; the ministry of 1988–1991' },
   { id: 'collected-shared-services-bc', title: 'Solutions BC and Shared Services BC', note: 'Four marks, 2003–2015' }
 ]
 
+/**
+ * The second group on the index: the Province's own programs and services, and the one-offs it
+ * set beside the BC mark. Each is a gallery collection, opened here (movedGalleryPlaces.js).
+ */
+export const PROGRAM_INDEX = [
+  { id: 'bc-mark', title: 'On the BC mark', note: 'The Province’s one-off signatures for its programs, offices and campaigns, 2005–present' },
+  { id: 'collected-sub-actnow-bc', title: 'ActNow BC', note: 'The cross-government health campaign, seen 2008' },
+  { id: 'collected-sub-bc-online', title: 'BC OnLine', note: 'The online registry access service: its hand-and-screen emblem, 2005, and its 2011 logo' },
+  { id: 'collected-drivebc', title: 'DriveBC', note: 'The highway traveller information service beside the provincial signature, seen 2016' },
+  { id: 'collected-sub-cleanbc', title: 'CleanBC', note: 'The climate program’s endorsed marks and wordmarks, from its April 2024 guide' }
+]
+
 /** A department's page, by its index id. */
 export const departmentPlace = (id) => id === FORESTS ? FORESTS_PLACE : departmentalPlace(id)
+export { PROGRAM_COLLECTIONS } from '../gallery/movedGalleryPlaces.js'
 
 /**
  * What an address shows, and the one address for it.
@@ -80,10 +93,16 @@ export const resolveInternalPlace = (params) => {
   const markAsked = params['internal-logo'] || null
   const forest = (id) => FOREST_LOGOS.some((logo) => logo.id === id)
   // A mark named without its department (an older link) belongs to the department that holds it.
-  const department = asked === FORESTS ? FORESTS
+  let department = asked === FORESTS ? FORESTS
     : asked ? departmentOfAddress(asked) ?? null
     : forest(markAsked) ? FORESTS
     : departmentOfMark.get(markAsked) ?? null
+  // The Forest Service's published marks are part of Forests: one of them opens as a gallery mark at
+  // Forests' address, and their collection without a mark is Forests' own page.
+  if (department === FORESTS || department === FOREST_SERVICE_COLLECTION) {
+    const held = DEPARTMENTAL_MARKS[FOREST_SERVICE_COLLECTION].includes(markAsked)
+    department = held ? FOREST_SERVICE_COLLECTION : FORESTS
+  }
   if (department === FORESTS) {
     const mark = forest(markAsked) ? markAsked : null
     if (!mark && ['story', 'timeline'].includes(params.mode)) {
@@ -95,6 +114,9 @@ export const resolveInternalPlace = (params) => {
     }
     const place = forestPlace(mark, params['internal-variant'])
     return { department, mark, variant: place['internal-variant'] ?? null, place }
+  }
+  if (department && isProgramCollection(department)) {
+    return { department, mark: markAsked, variant: null, place: departmentalPlace(department, markAsked) }
   }
   if (department) {
     const mark = DEPARTMENTAL_MARKS[department].includes(markAsked) ? markAsked : null

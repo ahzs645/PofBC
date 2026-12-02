@@ -69,6 +69,14 @@ export const INITIATIVES = [
     relatedBodyIds: ['sub-buy-bc', 'bc-agriculture-council', 'investment-agriculture-foundation']
   },
   {
+    id: 'ecosystems-at-risk', title: 'Ecosystems at Risk', subtitle: 'B.C. Conservation Data Centre · brochures seen 1993 and 2006',
+    summary: 'The B.C. Conservation Data Centre’s public brochures about threatened habitats carry a tilted “Ecosystems in British Columbia at Risk” badge. It is held from Garry Oak Ecosystems (October 1993) and Estuaries in British Columbia (March 2006).',
+    cover: { file: 'identity-display/ecosystems-at-risk-badge.light.svg', alt: 'Tilted badge with the series name above tall orange-red AT RISK lettering', caption: 'Badge from Estuaries in British Columbia, March 2006' },
+    exploreLabel: 'Explore the series badge and its brochures',
+    tags: ['Conservation', 'Brochure series', 'Logos'],
+    searchTerms: ['Ecosystems in British Columbia at Risk', 'Conservation Data Centre', 'Garry Oak Ecosystems', 'Estuaries in British Columbia']
+  },
+  {
     id: 'jepp', title: 'Joint Emergency Preparedness Program', subtitle: 'Governments of Canada and British Columbia · 1980–2013',
     summary: 'JEPP helped provinces, territories and local governments fund emergency planning, training and equipment. British Columbia’s Provincial Emergency Program handled applications and claims.',
     cover: { file: 'initiatives/jepp/jepp-1993-cover.png', alt: 'Blue JEPP initials inside a screened square frame', caption: 'Cover of British Columbia’s revised July 1993 guidelines' },
@@ -511,6 +519,10 @@ const LOADERS = {
   'buy-bc': async () => {
     const { buyBCDetail } = await import('./buyBC.js')
     return buyBCDetail(initiativeById('buy-bc'))
+  },
+  'ecosystems-at-risk': async () => {
+    const { ecosystemsAtRiskDetail } = await import('./ecosystemsAtRisk.js')
+    return ecosystemsAtRiskDetail(initiativeById('ecosystems-at-risk'))
   },
   jepp: async () => {
     const { jeppDetail } = await import('./jepp.js')

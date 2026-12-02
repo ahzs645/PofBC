@@ -51,16 +51,17 @@ test('moved gallery links open the corresponding department, initiative record, 
   }
   const gcpe = 'collected-government-communications-and-public-engagement'
   const published = 'source-recovered-followup-government-communications-and-public-engagement-estimate-notes-2024'
-  assert.equal(moved('logos=' + gcpe).search, '?view=gallery&logos=bc-mark&mark=gcpe-estimate-notes-2024-rebuilt')
-  assert.equal(moved('logos=' + gcpe + '&mark=' + published).searchParams.get('mark'), published)
+  assert.equal(moved('logos=' + gcpe).search, '?view=internal&internal=bc-mark&internal-logo=gcpe-estimate-notes-2024-rebuilt')
+  assert.equal(moved('logos=' + gcpe + '&mark=' + published).searchParams.get('internal-logo'), published)
   const publicService = 'vector-bc-public-service-where-ideas-work-2023-reverse'
   for (const search of ['logos=specimens-public-service', 'logos=specimens-public-service&mark=' + publicService]) {
-    assert.equal(moved(search).search, '?view=gallery&logos=bc-mark&mark=' + publicService)
+    assert.equal(moved(search).search, '?view=internal&internal=bc-mark&internal-logo=' + publicService)
   }
-  assert.equal(moved('logos=bc-mark&mark=' + publicService), null)
+  // The BC mark's one-offs open in Departmental Logos, among the Province's programs and services.
+  assert.equal(moved('logos=bc-mark&mark=' + publicService).search, '?view=internal&internal=bc-mark&internal-logo=' + publicService)
   for (const [program, specimen] of [['welcome-bc', 'vector-welcomebc-2016'], ['work-bc', 'vector-workbc-2016'], ['stronger-bc', 'vector-BCID_StrongerBC_RGB_rev']]) {
-    assert.equal(moved('logos=specimens-' + program).search, `?view=gallery&logos=bc-mark&mark=${program}`)
-    assert.equal(moved(`logos=specimens-${program}&mark=${specimen}`).search, `?view=gallery&logos=bc-mark&mark=${specimen}`)
+    assert.equal(moved('logos=specimens-' + program).search, `?view=internal&internal=bc-mark&internal-logo=${program}`)
+    assert.equal(moved(`logos=specimens-${program}&mark=${specimen}`).search, `?view=internal&internal=bc-mark&internal-logo=${specimen}`)
   }
   assert.equal(moved('logos=specimens-pacific-gateway').search, '?view=initiatives&initiative=pacific-gateway&section=marks')
   const jobsPlan = 'vector-canada-starts-here-bc-jobs-plan-2012'
@@ -72,7 +73,7 @@ test('moved gallery links open the corresponding department, initiative record, 
     '?view=initiatives&initiative=bc-the-education-province&section=marks&record=education-province-wordmark')
   assert.equal(moved('logos=collected-bcgs-minfile&mark=minfile-early-web'), null)
   assert.equal(moved('logos=collected-bcgs-mapplace'), null)
-  assert.equal(moved('logos=bc-mark&mark=welcome-bc'), null)
+  assert.equal(moved('logos=bc-mark&mark=welcome-bc').search, '?view=internal&internal=bc-mark&internal-logo=welcome-bc')
   assert.equal(moved('subject=bc-youth'), null)
 })
 
@@ -82,9 +83,9 @@ test('an era fragment closes when moving to another gallery page', () => {
   assert.equal(url.hash, '')
 })
 
-test('2019 endorsed guide links open BC Mark and preserve explicit source versions', () => {
+test('2019 endorsed guide links open the BC mark in Departmental Logos and preserve explicit source versions', () => {
   const old = 'https://example.test/PofBC/?view=gallery&logos=collected-endorsed-marks-2019'
-  assert.equal(movedGalleryUrl(old).search, '?view=gallery&logos=bc-mark')
+  assert.equal(movedGalleryUrl(old).search, '?view=internal&internal=bc-mark')
   assert.equal(movedGalleryUrl(old + '&mark=endorsed-2019-province-grey-reverse').search,
-    '?view=gallery&logos=bc-mark&mark=endorsed-2019-province-grey-reverse')
+    '?view=internal&internal=bc-mark&internal-logo=endorsed-2019-province-grey-reverse')
 })

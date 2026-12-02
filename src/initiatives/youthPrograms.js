@@ -1,6 +1,6 @@
 import { ADVANCED_EDUCATION_1986, EDUCATION_1979, ENVIRONMENT_1988, SOCIAL_SERVICES_1986 } from './youthProgramsIndex.js'
 import {
-  environmentYouthCorpsAd, environmentYouthCorpsGalleryId, environmentYouthCorpsId,
+  environmentYouthCorpsAd, environmentYouthCorpsId,
   environmentYouthCorpsReprint, environmentYouthCorpsScan, environmentYouthCorpsVector
 } from './environmentYouthCorpsArtwork.js'
 
@@ -67,8 +67,7 @@ const evidence = {
     sources: [budgetDebate, youthDebate, ombudsmanReport, environmentYouthCorpsAd, environmentYouthCorpsReprint],
     relatedLinks: [
       government('Ministry of Environment', ENVIRONMENT_1988, 1989),
-      government('Ministry of Social Services and Housing', SOCIAL_SERVICES_1986, 1990),
-      { label: 'Environment Youth Corps recruitment logo', to: { view: 'gallery', logos: environmentYouthCorpsGalleryId, mark: environmentYouthCorpsScan.id } }
+      government('Ministry of Social Services and Housing', SOCIAL_SERVICES_1986, 1990)
     ],
     timeline: [
       { id: 'corps-budget', date: '1989-03-30', dateRole: 'budget announcement', title: 'Environmental youth employment enters the provincial budget', description: 'The budget speech assigned an environmental youth services program to the minister responsible for Environment. The Ombudsman subsequently dated the establishment of the Environment Youth Corps to 1989.', sourceRefs: [{ sourceId: budgetDebate.id }, ombudsmanRef] },

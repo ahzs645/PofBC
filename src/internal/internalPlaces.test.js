@@ -5,10 +5,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
 import {
-  DEPARTMENT_INDEX, departmentPlace, FORESTS, FORESTS_PLACE, forestPlace, forestVersions, forestStoryPlace, INTERNAL_INDEX,
+  DEPARTMENT_INDEX, departmentPlace, PROGRAM_INDEX, FORESTS, FORESTS_PLACE, forestPlace, forestVersions, forestStoryPlace, INTERNAL_INDEX,
   internalPlaceUrl, resolveInternalPlace
 } from './internalPlaces.js'
-import { DEPARTMENTAL_COLLECTIONS, DEPARTMENTAL_MARKS, departmentalPlace, TRAVEL_COLLECTION, TRAVEL_LOGO, TRAVEL_PLACE } from '../gallery/movedGalleryPlaces.js'
+import { DEPARTMENTAL_COLLECTIONS, DEPARTMENTAL_MARKS, departmentalPlace, FOREST_SERVICE_COLLECTION, TRAVEL_COLLECTION, TRAVEL_LOGO, TRAVEL_PLACE } from '../gallery/movedGalleryPlaces.js'
 import { FOREST_STORY_CHAPTERS } from './forestStoryData.js'
 
 const BASE = 'https://example.test/PofBC/'
@@ -22,6 +22,7 @@ const everyPage = () => [
   { page: 'Forests timeline', place: forestStoryPlace(null, 'timeline') },
   ...FOREST_STORY_CHAPTERS.map(({ id }) => ({ page: `Forests story ${id}`, place: forestStoryPlace(id) })),
   ...DEPARTMENT_INDEX.map(({ id }) => ({ page: `department ${id}`, place: departmentPlace(id) })),
+  ...PROGRAM_INDEX.map(({ id }) => ({ page: `program ${id}`, place: departmentPlace(id) })),
   ...FOREST_LOGOS.flatMap((logo) => [
     { page: `Forests design ${logo.id}`, place: forestPlace(logo.id) },
     ...forestVersions(logo).slice(1).map((version) => ({ page: `Forests ${logo.id} as ${version.id}`, place: forestPlace(logo.id, version.id) }))
@@ -32,7 +33,8 @@ const everyPage = () => [
 test('the index lists every department once, Forests first', () => {
   const ids = DEPARTMENT_INDEX.map(({ id }) => id)
   assert.equal(new Set(ids).size, ids.length)
-  assert.deepEqual(new Set(ids), new Set([FORESTS, ...DEPARTMENTAL_COLLECTIONS]))
+  // The Forest Service's published marks are shown on Forests' page, not as a department of their own.
+  assert.deepEqual(new Set(ids), new Set([FORESTS, ...DEPARTMENTAL_COLLECTIONS.filter((id) => id !== FOREST_SERVICE_COLLECTION)]))
   assert.equal(ids[0], FORESTS)
   for (const { title, note } of DEPARTMENT_INDEX) assert.ok(title && note && !note.includes('\n'), title)
   // The Forests card counts its designs: a seal, an emblem and the ovals.
@@ -142,4 +144,24 @@ test('artwork and other departments cannot retain a stale Forests story selectio
   const themed = internalPlaceUrl(`${BASE}?theme=dark&view=internal&internal=forests&mode=story&chapter=missing#evidence`)
   assert.equal(themed.searchParams.get('theme'), 'dark')
   assert.equal(themed.hash, '#evidence')
+})
+
+test('the Forest Service’s published marks open on Forests, at Forests’ address', () => {
+  assert.deepEqual(departmentalPlace(FOREST_SERVICE_COLLECTION), FORESTS_PLACE)
+  for (const mark of DEPARTMENTAL_MARKS[FOREST_SERVICE_COLLECTION]) {
+    const place = { ...FORESTS_PLACE, 'internal-logo': mark }
+    assert.deepEqual(departmentalPlace(FOREST_SERVICE_COLLECTION, mark), place)
+    assert.deepEqual(resolveInternalPlace(place), { department: FOREST_SERVICE_COLLECTION, mark, variant: null, place })
+    // A bare mark, and the collection's own id, both come to the same page.
+    assert.equal(rewritten(`?view=internal&internal-logo=${mark}`), search(place))
+    assert.equal(rewritten(`?view=internal&internal=${FOREST_SERVICE_COLLECTION}&internal-logo=${mark}`), search(place))
+  }
+  assert.equal(rewritten(`?view=internal&internal=${FOREST_SERVICE_COLLECTION}`), search(FORESTS_PLACE))
+  assert.equal(resolveInternalPlace(FORESTS_PLACE).department, FORESTS)
+})
+
+test('the index’s programs and services are exactly the collections that open here', async () => {
+  const { PROGRAM_COLLECTIONS } = await import('./internalPlaces.js')
+  assert.deepEqual(new Set(PROGRAM_INDEX.map(({ id }) => id)), new Set(PROGRAM_COLLECTIONS))
+  for (const { title, note } of PROGRAM_INDEX) assert.ok(title && note, title)
 })

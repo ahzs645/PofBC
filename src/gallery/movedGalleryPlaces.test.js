@@ -70,3 +70,51 @@ test('every department’s gallery links open its page in Departmental Logos', (
     }
   }
 })
+
+test('campaigns and programs open in Initiatives, at their logo’s record, and leave the gallery’s index', async () => {
+  const { INITIATIVE_MARKS, initiativeCollectionPlace } = await import('./movedGalleryPlaces.js')
+  const { loadInitiative } = await import('../initiatives/initiatives.js')
+  const listed = new Set(gallerySections('').flatMap(({ collections }) => collections.map(({ id }) => id)))
+  for (const [id, { initiative, marks }] of Object.entries(INITIATIVE_MARKS)) {
+    const collection = collectionById(id)
+    assert.ok(!listed.has(id), id)
+    assert.equal(collection.initiativeId, initiative, id)
+    assert.deepEqual(new Set(entriesOf(collection).map(({ id: mark }) => mark)), new Set(marks), id)
+    const records = new Set((await loadInitiative(initiative)).sections.find((section) => section.id === 'marks').records.map((record) => record.id))
+    assert.deepEqual(movedGalleryPlace({ view: 'gallery', logos: id }), { view: 'initiatives', initiative })
+    for (const mark of marks) {
+      assert.ok(records.has(mark), `${initiative} has no record ${mark}`)
+      const place = { view: 'initiatives', initiative, section: 'marks', record: mark }
+      assert.deepEqual(initiativeCollectionPlace(id, mark), place)
+      assert.deepEqual(movedGalleryPlace({ view: 'gallery', logos: id, mark }), place)
+      assert.deepEqual(movedGalleryPlace({ view: 'gallery', mark }), place)
+    }
+  }
+  assert.equal(movedGalleryUrl('https://example.test/PofBC/?view=gallery&logos=specimens-buy-bc&mark=buy-bc-icon-colour').search,
+    '?view=initiatives&initiative=buy-bc&section=marks&record=buy-bc-icon-colour')
+})
+
+test('Emergency Management BC’s signature opens among the one-offs on the BC mark', () => {
+  assert.deepEqual(movedGalleryPlace({ view: 'gallery', logos: 'collected-sub-emergency-management-bc', mark: 'emergency-management-bc' }),
+    departmentalPlace('bc-mark', 'emergency-management-bc'))
+  assert.ok(entriesOf(collectionById('bc-mark')).some(({ id }) => id === 'emergency-management-bc'))
+  assert.equal(collectionById('collected-sub-emergency-management-bc').id, 'bc-mark')
+})
+
+test('the Province’s programs and services open in Departmental Logos and leave the gallery’s index', async () => {
+  const { PROGRAM_COLLECTIONS } = await import('./movedGalleryPlaces.js')
+  const listed = new Set(gallerySections('').flatMap(({ collections }) => collections.map(({ id }) => id)))
+  for (const id of PROGRAM_COLLECTIONS) {
+    assert.equal(collectionById(id)?.id, id)
+    assert.ok(!listed.has(id), id)
+    assert.deepEqual(movedGalleryPlace({ view: 'gallery', logos: id }), { view: 'internal', internal: id })
+    const mark = entriesOf(collectionById(id))[0].id
+    assert.deepEqual(movedGalleryPlace({ view: 'gallery', logos: id, mark }), { view: 'internal', internal: id, 'internal-logo': mark })
+  }
+  // The BC mark's former collections, by their own ids, still open there.
+  for (const alias of collectionById('bc-mark').aliases) {
+    assert.equal(movedGalleryPlace({ view: 'gallery', logos: alias })?.internal, 'bc-mark', alias)
+  }
+  assert.equal(movedGalleryUrl('https://example.test/PofBC/?view=gallery&logos=collected-sub-cleanbc&mark=cleanbc-base-endorsed#placement').href,
+    'https://example.test/PofBC/?view=internal&internal=collected-sub-cleanbc&internal-logo=cleanbc-base-endorsed#placement')
+})

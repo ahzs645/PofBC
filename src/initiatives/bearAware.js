@@ -1,6 +1,6 @@
 import specimens from './bearAwareSpecimens.json' with { type: 'json' }
 import {
-  bearAwareArchive, bearAwareFolder, bearAwareGalleryId, bearAwareMarkId, bearAwareReport,
+  bearAwareArchive, bearAwareFolder, bearAwareMarkId, bearAwareReport,
   bearAwareWindowId, bearAwareWindowTitle
 } from './bearAwareArtwork.js'
 
@@ -113,8 +113,7 @@ export const bearAwareDetail = (entry) => ({
   hero: { title: entry.title, eyebrow: entry.subtitle, description: entry.summary, image: entry.cover, caption: entry.cover.caption },
   relatedLinks: [
     { label: 'We Are Bear Aware window sign', to: { view: 'signs', sign: bearAwareWindowId } },
-    { label: 'We Are Bear Aware window sign', to: { view: 'posters', poster: bearAwareWindowId } },
-    { label: 'Be Bear Aware paw lockup', to: { view: 'gallery', logos: bearAwareGalleryId, mark: bearAwareMarkId } }
+    { label: 'We Are Bear Aware window sign', to: { view: 'posters', poster: bearAwareWindowId } }
   ],
   sections: [
     { id: 'sign-and-checklists', label: 'Sign & checklists', type: 'records',

@@ -4,6 +4,10 @@
 // A body that is in the government graph keeps its graph id; the others have no node yet.
 import records from '../../research/identity/missing-orgs-batch-2026-11-29/records.json' with { type: 'json' }
 
+// A body whose one mark is held in another collection: Emergency Management BC's signature is among
+// the one-offs on the BC mark (collections.js).
+const HELD_IN = { 'sub-emergency-management-bc': 'bc-mark' }
+
 export const MISSING_ORGS_BATCH_SUBJECTS = records.bodies.map((body) => ({
   id: body.id,
   label: body.name,
@@ -17,7 +21,7 @@ export const MISSING_ORGS_BATCH_SUBJECTS = records.bodies.map((body) => ({
   ...(body.graphYear ? { graphYear: body.graphYear } : {}),
   current: body.current ?? true,
   priority: 2,
-  collectionIds: body.assets.length ? ['collected-' + body.id] : [],
+  collectionIds: body.assets.length ? [HELD_IN[body.id] ?? 'collected-' + body.id] : [],
   salaryEmployers: [],
   relations: body.relations ?? [],
   sources: body.sources,

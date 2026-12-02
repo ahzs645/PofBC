@@ -24,7 +24,7 @@ export const VIEW_GROUPS = [
 export const VIEWS = [
   { id: 'generator', label: 'Generator', group: 'identity', description: 'A ministry lockup in any of the four identities' },
   { id: 'gallery', label: 'Logos', group: 'identity', description: 'BC Hydro, BC Timber Sales, BC Parks, and the Province’s one-off marks' },
-  { id: 'internal', label: 'Departmental Logos', group: 'identity', description: 'Logos of provincial departments and services, including Forests and Travel Industry' },
+  { id: 'internal', label: 'Departmental Logos', group: 'identity', description: 'Logos of the Province’s departments, branches, programs and services, and its one-offs on the BC mark' },
   { id: 'initiatives', label: 'Initiatives', group: 'identity', description: 'Programs, campaigns and their websites, identities and publications', badge: 'New' },
   { id: 'events', label: 'Events', group: 'identity', description: 'Commemorations and the artwork made for them' },
   { id: 'airports', label: 'Airports', group: 'identity', description: 'British Columbia’s airports, aviation facilities and their published artwork' },

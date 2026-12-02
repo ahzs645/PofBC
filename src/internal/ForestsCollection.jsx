@@ -8,13 +8,13 @@
 // history follows documented events and sightings, independently of the order of its artwork.
 // Each version is a page of its own (internalPlaces.js), so Back returns to the one before.
 
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
 import { ForestLogo, standaloneSvg } from './ForestArtwork.jsx'
 import { FORESTS_PLACE, forestPlace, forestVersions, forestStoryPlace } from './internalPlaces.js'
 import ForestStory, { ForestStoryModes } from './ForestStory.jsx'
 import { ForestArchiveSources } from './ForestArchiveSources.jsx'
-import { DEPARTMENTAL_ROOT } from '../gallery/movedGalleryPlaces.js'
+import { DEPARTMENTAL_ROOT, FOREST_SERVICE_COLLECTION } from '../gallery/movedGalleryPlaces.js'
 import { PreviewBackground } from '../gallery/PreviewBackground.jsx'
 import { HydroDownload, saveText } from '../hydro/HydroDownload.jsx'
 import { downloadBlob } from '../export/exportLogo.js'
@@ -23,6 +23,9 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { FOREST_SERVICE_CENTENARY_PLACE } from '../events/eventPlaces.js'
+
+// The Forest Service's marks held as published are the gallery's own records, so they load with it.
+const DepartmentTiles = lazy(() => import('./DepartmentCollection.jsx').then((module) => ({ default: module.DepartmentTiles })))
 
 const FOREST_OVAL = { title: 'Forest Oval reference collection', url: 'https://projects.ahmadjalil.com/forestoval/' }
 
@@ -50,7 +53,7 @@ const ForestsPage = ({ headingRef }) => (
       {' · '}<SiteLink to={FOREST_SERVICE_CENTENARY_PLACE}>See the 2012 centenary</SiteLink>
     </p>
     <p className="gallery__intro">
-      All are reconstructions. Three of the ovals are reconstructed in Forest Oval from supplied references; the Lands
+      The designs below are reconstructions. Three of the ovals are reconstructed in Forest Oval from supplied references; the Lands
       Department seal, the evergreen emblem and the yellow-sky, one-ink and green-and-gold Forest Service ovals are
       separate vector reconstructions from supplied images. Each design’s history, dating and sources are on its own page.
     </p>
@@ -63,6 +66,16 @@ const ForestsPage = ({ headingRef }) => (
         </SiteLink>
       ))}
     </div>
+    <section className="gallery__shelf" aria-labelledby="forests-published">
+      <h2 id="forests-published" className="gallery__shelf-title">As published</h2>
+      <p className="gallery__intro gallery__shelf-intro">
+        Three Forest Service marks held as they were printed, from publications in the Legislative Library’s
+        collection: the evergreen emblem on a publication reprinted in 1973, the emblem over the government’s name
+        on an undated leaflet of late 1971 or after, and the tree oval on a 2002 burn plan. Each date is a sighting.
+        These are archival images, not reconstructions.
+      </p>
+      <Suspense fallback={<p className="gallery__intro" role="status">Loading logos…</p>}><DepartmentTiles id={FOREST_SERVICE_COLLECTION} /></Suspense>
+    </section>
     <ForestArchiveSources />
     <section className="panel gallery__about" aria-labelledby="forests-about-title">
       <h2 id="forests-about-title">About these marks</h2>

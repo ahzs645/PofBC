@@ -1050,6 +1050,12 @@ const GalleryCategory = ({ section, theme, onChooseCollection, onOpenRegister, o
           }}>municipal register</a> lists official sources and artwork still wanted.
         </p>
       )}
+      {value === 'provincial' && (
+        <p className="gallery__intro gallery__shelf-intro">
+          The Province’s own departments, programs and services, and its one-offs on the BC mark, are
+          in <SiteLink to={{ view: 'internal' }}>Departmental Logos</SiteLink>.
+        </p>
+      )}
       {value === 'regional-districts' && (
         <p className="gallery__intro gallery__shelf-intro">
           Explore district logos, historical artwork and member municipalities in the <a href="?view=gallery&coverage=1&identity-family=regional-districts" onClick={(event) => {

@@ -1,4 +1,5 @@
-// A former department, ministry or government branch, in Departmental Logos.
+// A former department, ministry or government branch, or one of the Province's own programs and
+// services (the BC mark's one-offs among them), in Departmental Logos.
 //
 // The marks are the gallery's own records (collections.js), drawn and opened by the gallery's own
 // components, so a mark here and the same mark anywhere else in the gallery cannot drift apart. The
@@ -15,7 +16,7 @@ import { IdentityCollectionLinks } from '../gallery/IdentityCoverage.jsx'
 import { collectionById, entriesOf, findGalleryEntry } from '../gallery/collections.js'
 import { galleryHistoryOf } from '../gallery/galleryHistory.js'
 import { tileArt } from '../gallery/tileArt.js'
-import { DEPARTMENTAL_ROOT, departmentalPlace } from '../gallery/movedGalleryPlaces.js'
+import { DEPARTMENTAL_ROOT, departmentalPlace, FOREST_SERVICE_COLLECTION } from '../gallery/movedGalleryPlaces.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { searchFor, SiteLink, useNavigate } from '../site/navigation.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
@@ -44,6 +45,25 @@ const SHARED_HERE = {
   'fish-wildlife-branch': [['recreation-conservation', 'Department of Recreation and Conservation']]
 }
 
+// A collection whose marks open under another department's page: the Forest Service's published
+// marks are shown on Forests' page, so their trail leads back to Forests.
+const TRAIL_LABEL = { [FOREST_SERVICE_COLLECTION]: 'Forests' }
+
+/** A department's marks as the gallery's tiles, each opening its page in Departmental Logos. */
+export function DepartmentTiles({ id }) {
+  const { name: theme } = useSiteTheme()
+  const navigate = useNavigate()
+  const collection = collectionById(id)
+  return (
+    <div className="gallery__tiles">
+      {entriesOf(collection).map((entry) => (
+        <Tile key={entry.id} entry={entry} theme={theme} href={searchFor(departmentalPlace(collection.id, entry.id))}
+          onOpen={() => navigate(departmentalPlace(collection.id, entry.id))} />
+      ))}
+    </div>
+  )
+}
+
 export default function DepartmentCollection({ id, markId }) {
   const { name: theme } = useSiteTheme()
   const navigate = useNavigate()
@@ -57,6 +77,21 @@ export default function DepartmentCollection({ id, markId }) {
   const openMark = (mark) => navigate(departmentalPlace(collection.id, mark))
   const markHref = (mark) => searchFor(departmentalPlace(collection.id, mark))
   const historyId = collection.historyId ?? collection.graphNode
+  // Marks grouped as the gallery groups them: a guide's set, a family of lockups, secondary marks.
+  const sections = (collection.artworkSections ?? []).filter((section) => section.entries.length)
+  const grouped = new Set(sections.flatMap((section) => section.entries))
+  const ungrouped = entries.filter((entry) => !grouped.has(entry))
+  const tiles = (list) => (
+    <div className="gallery__tiles">
+      {list.map((entry) => <Tile key={entry.id} entry={entry} theme={theme} href={markHref(entry.id)} onOpen={() => openMark(entry.id)} />)}
+    </div>
+  )
+  const sectionList = (list) => list.map(({ id: section, label, entries: marks }) => (
+    <section key={section} className="gallery__shelf" aria-labelledby={`${section}-heading`}>
+      <h2 id={`${section}-heading`} className="gallery__shelf-title">{label}</h2>
+      {tiles(marks)}
+    </section>
+  ))
   const history = galleryHistoryOf(historyId)
   const openCollection = (other) => navigate({ view: 'gallery', logos: other })
   const openSubject = (subject) => navigate({ view: 'gallery', subject })
@@ -91,7 +126,7 @@ export default function DepartmentCollection({ id, markId }) {
           // A department's one mark under the department's own name is named once, as the gallery does.
           steps={open.label === collection.label
             ? [DEPARTMENTAL_ROOT, { label: collection.label }]
-            : [DEPARTMENTAL_ROOT, { label: collection.label, to: place }, { label: open.label }]} />
+            : [DEPARTMENTAL_ROOT, { label: TRAIL_LABEL[collection.id] ?? collection.label, to: place }, { label: open.label }]} />
         {timeline}
         <OpenMark entry={open} openId={markId} onChooseVersion={openMark} />
         {links}
@@ -128,9 +163,12 @@ export default function DepartmentCollection({ id, markId }) {
       {collection.eras
         ? collection.eras.map((era) => <EraSection key={era.id} era={era} theme={theme} onOpen={openMark} hrefFor={markHref} />)
         : (
-          <div className="gallery__tiles">
-            {entries.map((entry) => <Tile key={entry.id} entry={entry} theme={theme} href={markHref(entry.id)} onOpen={() => openMark(entry.id)} />)}
-          </div>
+          <>
+            {sectionList(sections.filter(({ secondary }) => !secondary))}
+            {ungrouped.length > 0 && tiles(ungrouped)}
+            {/* Anniversary, campaign, event and decorative marks follow the identity (markRoles.js). */}
+            {sectionList(sections.filter(({ secondary }) => secondary))}
+          </>
           )}
       <AboutCollection collection={collection} />
     </section>

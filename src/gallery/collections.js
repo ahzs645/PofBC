@@ -26,7 +26,7 @@ import { ENDORSED_2019 } from './endorsed2019.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle } from '../initiatives/bearAwareArtwork.js'
 import { environmentYouthCorpsGalleryId, environmentYouthCorpsId, environmentYouthCorpsScan } from '../initiatives/environmentYouthCorpsArtwork.js'
 import { resWestBadgeEra } from './resWest.js'
-import { DEPARTMENTAL_COLLECTIONS } from './movedGalleryPlaces.js'
+import { DEPARTMENTAL_COLLECTIONS, INITIATIVE_MARKS, PROGRAM_COLLECTIONS } from './movedGalleryPlaces.js'
 
 // ── The identity record ──────────────────────────────────────────────────────────────────────────
 
@@ -966,6 +966,9 @@ const BC_MARK_GUIDE_SECTION = {
 const BC_MARK_COLLECTED_ALIASES = [
   'collected-office-of-the-premier',
   'collected-government-communications-and-public-engagement',
+  // Emergency Management BC's one mark is the BC signature with its name, so it sits with the other
+  // one-offs; the old collection's links open it here (movedGalleryPlaces.js).
+  'collected-sub-emergency-management-bc',
   `collected-${ENDORSED_2019.id}`
 ]
 
@@ -1473,7 +1476,9 @@ export const GALLERY_COLLECTIONS = [
       ...specimenEntriesOf('healthlink-bc').map(withNode),
       // An office's signature from before the BC mark: the arms in a rounded frame over its name, on
       // its 1991 letterhead, drawn once for it and held as found.
-      ...collectedEntriesOf('office-of-the-premier')
+      ...collectedEntriesOf('office-of-the-premier'),
+      // A division's signature on the BC mark, from its 2012 and 2015 publications.
+      ...collectedEntriesOf('sub-emergency-management-bc')
     ]
   }
 ]
@@ -1489,7 +1494,7 @@ GALLERY_COLLECTIONS.push(...COLLECTED_COLLECTIONS.filter((candidate) => !BC_MARK
 GALLERY_COLLECTIONS.push(...SPECIMEN_COLLECTIONS.filter((collection) => !['specimens-health-program-signatures', 'specimens-worksafebc', 'specimens-bcts', 'specimens-travel-industry', 'specimens-justice-institute', 'specimens-auditor-general', 'specimens-sub-bc-online', 'specimens-bceid', 'specimens-shared-services-bc', 'specimens-sub-bc-cancer', 'specimens-healthlink-bc', 'specimens-bc-environment', 'specimens-tourism-recreation-culture', 'specimens-reswest', 'specimens-superhost', 'specimens-bc-150-years', ...BC_MARK_SPECIMEN_PROGRAMS.values()].includes(collection.id))
   .map((collection) => {
     if (collection.id === 'specimens-ecosystems-at-risk') {
-      return { ...collection, label: 'Ecosystems at Risk', shelf: 'provincial-programs',
+      return { ...collection, label: 'Ecosystems at Risk', shelf: 'initiatives', initiativeId: 'ecosystems-at-risk',
         body: 'B.C. Conservation Data Centre brochure series',
         cover: 'ecosystems-at-risk-badge', years: 'Seen in 1993 and 2006',
         intro: 'The B.C. Conservation Data Centre used this tilted badge on public brochures about threatened habitats. The brochures explained where each ecosystem occurs, what lives there, why it is vulnerable and how people can help protect it. The badge appears on Garry Oak Ecosystems in October 1993 and Estuaries in British Columbia in March 2006.' }
@@ -1618,6 +1623,23 @@ for (const id of DEPARTMENTAL_COLLECTIONS) {
   const collection = GALLERY_COLLECTIONS.find((each) => each.id === id)
   if (!collection) throw new Error(`Unknown departmental collection: ${id}`)
   Object.assign(collection, { shelf: 'departmental', showInGalleryIndex: false })
+}
+
+// The Province's own programs and services, and its one-offs on the BC mark, open in Departmental
+// Logos beside the departments; they keep their shelves, so search still groups them as before.
+for (const id of PROGRAM_COLLECTIONS) {
+  const collection = GALLERY_COLLECTIONS.find((each) => each.id === id)
+  if (!collection) throw new Error(`Unknown program collection: ${id}`)
+  Object.assign(collection, { showInGalleryIndex: false })
+}
+
+// Campaigns, programs and brochure series open in Initiatives (movedGalleryPlaces.js): the gallery's
+// index lists organizations' logos. They stay here, unlisted, so search and the register still find
+// their marks; their links redirect.
+for (const [id, { initiative }] of Object.entries(INITIATIVE_MARKS)) {
+  const collection = GALLERY_COLLECTIONS.find((each) => each.id === id)
+  if (!collection) throw new Error(`Unknown initiative collection: ${id}`)
+  Object.assign(collection, { shelf: 'initiatives', initiativeId: initiative, showInGalleryIndex: false })
 }
 
 // Every collection leads with its body's identity: anniversary, campaign, event, partner and
