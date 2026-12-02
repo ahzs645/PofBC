@@ -68,15 +68,15 @@ test('raster files have no display copy and keep their plate', () => {
   assert.equal(collectedDisplay(raster, 'dark'), null)
 })
 
-test('a matching transparent reconstruction can supply gallery previews without replacing the original', () => {
+test('matched reconstructions open on the design page and its tile with the published PNG still selectable', () => {
   for (const [id, vectorId] of [
     ['selectseed-pinecone', 'selectseed-pinecone-rebuilt'],
     ['legislative-library-digital-collections', 'legislative-library-digital-collections-rebuilt'],
     ['legislative-assembly-website-signature', 'legislative-assembly-website-signature-rebuilt']
   ]) {
     const entry = findGalleryEntry(id)
-    assert.equal(entry.asset.id, id)
-    assert.equal(entry.asset.format, 'png')
+    assert.equal(entry.asset.id, vectorId)
+    assert.equal(entry.versions.find((version) => version.id === id).format, 'png')
     assert.equal(onPage(entry), true)
     for (const theme of ['light', 'dark']) {
       const image = tileArt(entry, theme, { cover: true })

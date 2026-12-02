@@ -10394,12 +10394,12 @@ export const COLLECTED_DISPLAY = {
  "tahsis-website-wordmark-rebuilt": {
   "light": {
    "file": "identity-display/tahsis-website-wordmark-rebuilt.light.svg",
-   "aspect": 1.6462,
+   "aspect": 1.657,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/tahsis-website-wordmark-rebuilt.dark.svg",
-   "aspect": 1.6462,
+   "aspect": 1.657,
    "recoloured": true
   }
  },

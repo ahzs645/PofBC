@@ -33,7 +33,7 @@ export const LEGISLATIVE_ASSEMBLY_BODY = {
       fidelityNote: 'The native cover paths for the emblem and both lines of lettering were isolated in SVG with their original colours, clipping and positions.'
     },
     {
-      ...webSource, id: webMark, label: 'Assembly website header logo', versionLabel: 'Published image',
+      ...webSource, id: webMark, preferredReconstruction: `${webMark}-rebuilt`, label: 'Assembly website header logo', versionLabel: 'Published image',
       format: 'png', isVector: false, darkBackground: true, evidenceType: 'official-website-raster',
       file: `${folder}website-signature.png`, sha256: 'd21e7a1bb0b69a692e7da761838da8fb6a98544e8788a3deed131cfe3f06f599',
       notes: 'The Assembly’s white website header signature has two lines of lettering beside the dome and crown.',

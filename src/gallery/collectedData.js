@@ -2065,6 +2065,7 @@ export const COLLECTED_BODIES = [
         },
         "previewWidth": 1067,
         "previewHeight": 152,
+        "preferredReconstruction": "innovate-bc-horizontal-reconstruction",
         "versionLabel": "Kit PNG · 1067 × 152"
       },
       {
