@@ -1,0 +1,478 @@
+{
+  "additions": {
+    "municipality-midway": [
+      {
+        "id": "midway-council-agenda-dark-vector",
+        "label": "Midway · Landscape signature with dark lettering",
+        "versionLabel": "Dark lettering · published vector",
+        "file": "identity-recovered/municipalities/midway/midway-dark.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Village of Midway",
+        "sourceUrl": "https://midwaybc.ca/wp-content/uploads/2025/08/16-Agenda-AUG-11-2025.pdf",
+        "sourcePage": "https://midwaybc.ca/wp-content/uploads/2025/08/16-Agenda-AUG-11-2025.pdf#page=1",
+        "sourceLocator": "August 11, 2025 agenda, page header, PDF Form 21",
+        "sourceDate": "2025-08-11",
+        "specimenDate": "2025-08-11",
+        "observedDate": "2026-12-03",
+        "evidenceType": "native-pdf-vector-extraction",
+        "notes": "The Village’s landscape signature, in the document colourway. The decorative hills and waves remain the publisher’s colours.",
+        "fidelityNote": "Isolated native Form 21, 3,485 PDF drawing records, no image or live text. Converted to SVG and deduplicated identical clipping definitions without changing paths.",
+        "extraction": {
+          "page": 1,
+          "sourceSha256": "8c72ae891b6ca2daf2ed39b6264fe751dc30fd9d8d1492e4f1a451e336a55fcb",
+          "method": "Isolated native Form 21, 3,485 PDF drawing records, no image or live text. Converted to SVG and deduplicated identical clipping definitions without changing paths."
+        },
+        "bytes": 952508,
+        "sha256": "5180d41a303c9c8a0d1f74c6c3af8dbe06e7446eca6f3d96d4afd20b816aa552",
+        "variantOf": "source-recovered-municipal-midway-website-logo",
+        "alsoSeen": [
+          {
+            "label": "Identical vector in the June 17, 2024 council agenda",
+            "date": "2024-06-17",
+            "source": "https://midwaybc.ca/wp-content/uploads/2024/06/15-Agenda-JUN-17-2024a.pdf#page=1"
+          }
+        ]
+      },
+      {
+        "id": "midway-council-agenda-white-reconstruction",
+        "label": "Midway · White-lettered colour reconstruction",
+        "versionLabel": "White lettering · colour reconstruction",
+        "file": "identity-recovered/municipalities/midway/midway-white-recoloured.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": true,
+        "sourceGround": "dark",
+        "publisher": "Village of Midway",
+        "sourceUrl": "https://midwaybc.ca/wp-content/uploads/2025/08/16-Agenda-AUG-11-2025.pdf",
+        "sourcePage": "https://midwaybc.ca/wp-content/uploads/2025/08/16-Agenda-AUG-11-2025.pdf#page=1",
+        "sourceLocator": "Outline source: August 11, 2025 agenda, page header",
+        "sourceDate": "2025-08-11",
+        "specimenDate": "2025-08-11",
+        "observedDate": "2026-12-03",
+        "evidenceType": "publication-colours-on-source-vector",
+        "notes": "An optional reconstruction combining the agenda vector outlines with white lettering sampled from the current municipal raster. The original white website PNG is still selectable.",
+        "fidelityNote": "Changed 18 lettering fills from #111112 to #FFFFFF based on the colour comparison of the published PNG, without replacing any shape. Hills and waves retain the agenda colours, not an exact lift of the website palette.",
+        "extraction": {
+          "page": 1,
+          "sourceSha256": "8c72ae891b6ca2daf2ed39b6264fe751dc30fd9d8d1492e4f1a451e336a55fcb",
+          "method": "Changed 18 lettering fills from #111112 to #FFFFFF based on the colour comparison of the published PNG, without replacing any shape. Hills and waves retain the agenda colours, not an exact lift of the website palette."
+        },
+        "bytes": 952508,
+        "sha256": "b1b22628b3b451e7c775d72905d69b8df05f7489da5f3c6f388cda5ad9db0b3c",
+        "variantOf": "source-recovered-municipal-midway-website-logo",
+        "derivedFrom": "midway-council-agenda-dark-vector",
+        "colourReferenceUrl": "https://midwaybc.ca/wp-content/uploads/2021/06/Midway-Landscape-Transparent-background-White-font-coloured-hills@3x.png",
+        "alsoSeen": [
+          {
+            "label": "Published white lettering colour reference",
+            "source": "https://midwaybc.ca/wp-content/uploads/2021/06/Midway-Landscape-Transparent-background-White-font-coloured-hills@3x.png"
+          }
+        ]
+      }
+    ],
+    "municipality-telkwa": [
+      {
+        "id": "telkwa-2014-profile-black-vector",
+        "label": "Telkwa · River wordmark in black",
+        "versionLabel": "Black · published vector",
+        "file": "identity-recovered/municipalities/telkwa/telkwa-black.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "Regional District of Bulkley-Nechako",
+        "sourceUrl": "https://www.rdbn.bc.ca/application/files/4915/4526/1393/RDBN_Telkwa_WEB.pdf",
+        "sourcePage": "https://www.rdbn.bc.ca/application/files/4915/4526/1393/RDBN_Telkwa_WEB.pdf#page=18",
+        "sourceLocator": "Telkwa community profile, lower-left footer",
+        "sourceDate": "2014",
+        "specimenDate": "2014",
+        "observedDate": "2026-12-03",
+        "evidenceType": "native-pdf-vector-extraction",
+        "notes": "Black wordmark and river strokes as printed in the Regional District community profile.",
+        "fidelityNote": "Seven original PDF paths, no images or live text. No redraw or font substitution.",
+        "extraction": {
+          "page": 18,
+          "sourceSha256": "bbebbe19283931b6a69ddf135d12a4734b72092338a61505957d71d8fac59a67",
+          "method": "Seven original PDF paths, no images or live text. No redraw or font substitution."
+        },
+        "bytes": 3833,
+        "sha256": "c7b7642940254b33b17a468cbb5e457f96eba2bc56def6a4027d93a6686bb55f",
+        "variantOf": "source-recovered-municipal-telkwa-website-logo",
+        "darkVariant": "telkwa-2022-guide-white-vector"
+      },
+      {
+        "id": "telkwa-2022-guide-white-vector",
+        "label": "Telkwa · River wordmark in white",
+        "versionLabel": "White · published vector",
+        "file": "identity-recovered/municipalities/telkwa/telkwa-white.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "dark",
+        "publisher": "Regional District of Bulkley-Nechako",
+        "sourceUrl": "https://www.rdbn.bc.ca/application/files/5016/7347/1330/TelkwaVisitorGuide-2022-web3.pdf",
+        "sourcePage": "https://www.rdbn.bc.ca/application/files/5016/7347/1330/TelkwaVisitorGuide-2022-web3.pdf#page=1",
+        "sourceLocator": "2022 visitor guide cover; separate motto omitted",
+        "sourceDate": "2022",
+        "specimenDate": "2022",
+        "observedDate": "2026-12-03",
+        "evidenceType": "native-pdf-vector-extraction",
+        "notes": "Published reverse of the Telkwa river wordmark. The guide prints a motto beneath it as separate live text.",
+        "fidelityNote": "Seven original white PDF paths isolated above the motto. No images or live text.",
+        "extraction": {
+          "page": 1,
+          "sourceSha256": "2395f045a2657bd4f108a916f761fdf788b3ccbfb854a75544567a90f79bffe5",
+          "method": "Seven original white PDF paths isolated above the motto. No images or live text."
+        },
+        "bytes": 4174,
+        "sha256": "78613fdca7bf3f58ba115a5034b52bd6991daa7ac2a10eca3e6fdba112796660",
+        "variantOf": "source-recovered-municipal-telkwa-website-logo"
+      }
+    ],
+    "bc-infrastructure-benefits": [
+      {
+        "id": "bcib-2025-tagline-colour-source-vector",
+        "label": "BC Infrastructure Benefits · Building Opportunity Here",
+        "versionLabel": "Colour · published vector",
+        "file": "identity-collected/bc-infrastructure-benefits/bcib-tagline.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "sourceGround": "light",
+        "publisher": "BC Infrastructure Benefits",
+        "sourceUrl": "https://bcib.ca/wp-content/uploads/BCIB_Building-Opportunity-Here-report-F24-25.pdf",
+        "sourcePage": "https://bcib.ca/wp-content/uploads/BCIB_Building-Opportunity-Here-report-F24-25.pdf#page=14",
+        "sourceLocator": "2024/25 report, page 14, bottom-left",
+        "sourceDate": "2024/25",
+        "specimenDate": "2024/25",
+        "observedDate": "2026-12-03",
+        "evidenceType": "native-pdf-vector-extraction",
+        "notes": "Positive version of the wide BCIB and Building Opportunity Here signature. Not the stacked or reversed website artwork.",
+        "fidelityNote": "53 native filled paths, including the outlined full name and tagline, with no image or live text.",
+        "extraction": {
+          "page": 14,
+          "sourceSha256": "c0bf37cc9ed9e1e8367fffb230fbca977d53ce1038ceec470b9cf572311ff66f",
+          "method": "53 native filled paths, including the outlined full name and tagline, with no image or live text."
+        },
+        "bytes": 37617,
+        "sha256": "06f2e9e612fcc67cfc1b786e98b281bf938caa7150e682ad0dbcf73a5cd0a902",
+        "variantOf": "vector-bcib-2025-tagline-reversed-source-vector"
+      }
+    ],
+    "municipality-osoyoos": [
+      {
+        "id": "osoyoos-2008-report-original-raster",
+        "label": "Osoyoos · 2008 printed wordmark",
+        "versionLabel": "2008 annual report · high-resolution raster",
+        "file": "identity-recovered/municipalities/osoyoos/osoyoos-2008-original.png",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "bytes": 41670,
+        "sha256": "5d3bfd406ea05d05261f9e107e033f60c87f40cfe701b000bf84e2fc5959039b",
+        "dimensions": {
+          "width": 1800,
+          "height": 531
+        },
+        "sourceUrl": "https://osoyoos.civicweb.net/document/15023/",
+        "sourcePage": "https://osoyoos.civicweb.net/document/15023/#page=1",
+        "publisher": "Town of Osoyoos",
+        "evidenceType": "published-raster-extraction",
+        "notes": "Early published version of the wordmark. The 2008 version does not show the tiny registration detail in the current website artwork; the current file remains the default.",
+        "observedDate": "2026-12-03",
+        "sourceGround": "light",
+        "reconstruction": false,
+        "variantOf": "source-recovered-municipal-osoyoos-website-logo",
+        "sourceDate": "2008",
+        "specimenDate": "2008",
+        "sourceLocator": "2008 Annual Report, cover, image object 15",
+        "fidelityNote": "The 1,800 × 531 image was extracted as embedded, with its original white background and no upscaling."
+      }
+    ]
+  },
+  "assetPatches": {
+    "source-recovered-municipal-telkwa-website-logo": {
+      "preferredVector": "telkwa-2014-profile-black-vector",
+      "versionLabel": "Website · black PNG",
+      "designLabel": "Telkwa · River wordmark"
+    },
+    "source-recovered-municipal-osoyoos-website-logo": {
+      "versionLabel": "Website · colour PNG",
+      "alsoSeen": [
+        {
+          "label": "Town of Osoyoos 2025 Annual Report, PDF page 1: colour logo, raster",
+          "source": "https://www.osoyoos.ca/sites/5/files/2026-06/2025%20DRAFT%20Annual%20Report%20Compressed.pdf#page=1"
+        },
+        {
+          "label": "2008 annual report cover · earlier high-resolution 1,800 × 531 raster of the wordmark",
+          "source": "https://osoyoos.civicweb.net/document/15023/#page=1",
+          "date": "2008"
+        }
+      ]
+    },
+    "vector-bcib-2025-tagline-reversed-source-vector": {
+      "versionLabel": "Reversed · published vector"
+    },
+    "source-recovered-bc-ombudsman-2007-dogwood": {
+      "alsoSeen": [
+        {
+          "label": "Earlier Ombudsman cover, 2000 · colour bitmap of the earlier layout",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/284366"
+        }
+      ]
+    }
+  },
+  "bodyPatches": {
+    "municipality-telkwa": {
+      "from": 1952,
+      "notes": "Incorporated as the Corporation of the Village of Telkwa on July 18, 1952 by Order in Council 1799/1952. The gallery keeps the native black and white publication specimens and the original website logo; those sightings do not establish adoption."
+    }
+  },
+  "newBodies": [
+    {
+      "id": "habitat-conservation-trust-fund",
+      "name": "Habitat Conservation Trust Fund",
+      "shortName": "Habitat Conservation Trust Fund",
+      "kind": "provincial-fund",
+      "from": 1981,
+      "to": 2007,
+      "current": false,
+      "notes": "The Foundation traces the Fund’s predecessor to 1981; the full Trust Fund imprint is documented by March 1995. In 2007 the statutory Trust replaced the Fund framework. The separate Foundation acts as trustee and is not this collection.",
+      "assets": [
+        {
+          "id": "hctf-fund-1995-colour",
+          "label": "Habitat Conservation Trust Fund · Landscape emblem",
+          "versionLabel": "Colour · March 1995",
+          "file": "identity-collected/habitat-conservation-trust-fund/hctf-fund-1995.svg",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "reconstruction": false,
+          "sourceGround": "light",
+          "publisher": "BC Environment, Wildlife Branch",
+          "sourceUrl": "https://www.env.gov.bc.ca/van-island/wildweb/pdf/brochure_shrew.pdf",
+          "sourcePage": "https://www.env.gov.bc.ca/van-island/wildweb/pdf/brochure_shrew.pdf#page=6",
+          "sourceLocator": "Pacific Water Shrew brochure, March 1995, PDF page 6",
+          "sourceDate": "1995-03",
+          "specimenDate": "1995-03",
+          "observedDate": "2026-12-03",
+          "evidenceType": "native-pdf-vector-extraction",
+          "notes": "Dated Fund imprint. Not artwork of the later statutory Trust or its trustee Foundation.",
+          "fidelityNote": "33 native PDF drawing records converted to 37 SVG path elements, including the landscape and name, no bitmap or live text. The neighbouring Nature Trust logo is not included.",
+          "extraction": {
+            "page": 6,
+            "sourceSha256": "d6454957a9e4f1f342ce09542f7c619d1541cb851e2b52bb168f233dd8228fad",
+            "method": "33 native PDF drawing records converted to 37 SVG path elements, including the landscape and name, no bitmap or live text. The neighbouring Nature Trust logo is not included."
+          },
+          "bytes": 47844,
+          "sha256": "5a639550905c94014cc348f453cfaee18ed8cb5354dc519c94ea57729a5766d3",
+          "role": "historical"
+        }
+      ]
+    },
+    {
+      "id": "passenger-transportation-board",
+      "name": "Passenger Transportation Board",
+      "kind": "agency",
+      "current": true,
+      "assets": [
+        {
+          "id": "ptb-current-colour-vector",
+          "label": "Passenger Transportation Board · Driving forward, together",
+          "versionLabel": "2023 strategic plan · original colour vector",
+          "file": "identity-collected/passenger-transportation-board/ptb-current-colour.svg",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "bytes": 31022,
+          "sha256": "b6f1532b04acc1cbf53fd9629a22b5f338505e73a7de3999ef98bc077262ece3",
+          "sourceUrl": "https://www.ptboard.bc.ca/sites/default/files/2023-07/2023_2026_Strategic_Plan_4.pdf",
+          "sourcePage": "https://www.ptboard.bc.ca/sites/default/files/2023-07/2023_2026_Strategic_Plan_4.pdf#page=1",
+          "publisher": "Passenger Transportation Board",
+          "evidenceType": "native-pdf-vector-extraction",
+          "sourceLocator": "2023–26 strategic plan cover, logo at [180.53, 128.69, 414.74, 192.13] points.",
+          "notes": "The plan uses the yellow, teal and green symbol with the tagline. The issuer attributed the identity to the summer 2023 redesign; the July 19 notice is a sighting, not an exact adoption date.",
+          "alsoSeen": [
+            {
+              "label": "July 19, 2023 strategic plan notice",
+              "source": "https://www.ptboard.bc.ca/news/2023-07/new-strategic-plan-2023-2026",
+              "date": "2023-07-19"
+            },
+            {
+              "label": "Board website · inline header under site styles",
+              "source": "https://www.ptboard.bc.ca/"
+            }
+          ],
+          "observedDate": "2026-12-03",
+          "sourceGround": "light",
+          "reconstruction": false,
+          "sourceDate": "2023-07-19",
+          "specimenDate": "2023-07-19",
+          "role": "current",
+          "fidelityNote": "56 native filled paths with no bitmap or live text. The cover photo and separate title banner are omitted.",
+          "extraction": {
+            "page": 1,
+            "sourceSha256": "9a5388eb3a9afe0a32506205bf4fbf88d08eca5754d7a7bf8e8b4df1549461c7",
+            "pdfBounds": [
+              180.533,
+              128.694,
+              234.204,
+              63.437
+            ],
+            "method": "PyMuPDF and pdf_vector_region.py, original native paths and source inks."
+          }
+        },
+        {
+          "id": "ptb-passenger-2014-15-vector",
+          "label": "Passenger Transportation Board · Former passenger wordmark",
+          "versionLabel": "2014/15 report · native colour",
+          "file": "identity-collected/passenger-transportation-board/ptb-2014-15.svg",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "reconstruction": false,
+          "sourceGround": "light",
+          "publisher": "Passenger Transportation Board",
+          "sourceUrl": "https://www.ptboard.bc.ca/sites/default/files/2023-04/2014_15_annual_report.pdf",
+          "sourcePage": "https://www.ptboard.bc.ca/sites/default/files/2023-04/2014_15_annual_report.pdf#page=1",
+          "sourceLocator": "2014/15 annual report, cover",
+          "sourceDate": "2014/15",
+          "specimenDate": "2014/15",
+          "observedDate": "2026-12-03",
+          "evidenceType": "native-pdf-vector-extraction",
+          "notes": "The wordmark uses two passenger silhouettes in the lettering. This is a distinct prior design.",
+          "fidelityNote": "32 native paths; no bitmap or live text. The cover graphics surrounding the wordmark are excluded.",
+          "extraction": {
+            "page": 1,
+            "sourceSha256": "7708dbd053bb3feba79d67d8e85e2c3fe995f6461b010880dc4fd4907de301c9",
+            "method": "32 native paths; no bitmap or live text. The cover graphics surrounding the wordmark are excluded."
+          },
+          "bytes": 13575,
+          "sha256": "bf5c6a3843d3e9e63a6bd370a1cd094616aa597d31a3ee488c2717d1bd175f74",
+          "role": "historical"
+        }
+      ],
+      "graphNode": "sub-passenger-transportation-board"
+    },
+    {
+      "id": "bc-farm-industry-review-board",
+      "name": "BC Farm Industry Review Board",
+      "graphNode": "sub-bc-farm-industry-review-board",
+      "kind": "agency",
+      "current": true,
+      "assets": [
+        {
+          "id": "bcfirb-current-horizontal-raster",
+          "label": "BC Farm Industry Review Board · Horizontal emblem",
+          "versionLabel": "Website · original PNG",
+          "file": "identity-collected/bc-farm-industry-review-board/firb.png",
+          "format": "png",
+          "isVector": false,
+          "containsRaster": true,
+          "bytes": 19890,
+          "sha256": "374ace35213d76c1a5f6625bf56575b0941737a44d230eb358792a47532153b7",
+          "dimensions": {
+            "width": 861,
+            "height": 249
+          },
+          "sourceUrl": "https://bcfarmindustryreviewboard.ca/app/themes/design-system-wordpress-child-theme-firb/assets/images/BCFIRB-Logo-H-CMYK.png",
+          "sourcePage": "https://bcfarmindustryreviewboard.ca/",
+          "publisher": "BC Farm Industry Review Board",
+          "evidenceType": "official-website-raster",
+          "notes": "The four-part emblem and board name are distinct from the Province’s signature on older board stationery.",
+          "observedDate": "2026-12-03",
+          "sourceGround": "light",
+          "reconstruction": false,
+          "alsoSeen": [
+            {
+              "label": "2024/25 annual report · different stacked bitmap treatment",
+              "source": "https://bcfarmindustryreviewboard.ca/app/uploads/sites/996/documents/BCFIRB-2024-25-Annual-Report.pdf#page=1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "municipal-finance-authority",
+      "name": "Municipal Finance Authority of British Columbia",
+      "kind": "agency",
+      "current": true,
+      "assets": [
+        {
+          "id": "mfabc-current-ribbon-raster",
+          "label": "Municipal Finance Authority · Ribbon signature",
+          "versionLabel": "Website · original PNG",
+          "file": "identity-collected/municipal-finance-authority/mfa.png",
+          "format": "png",
+          "isVector": false,
+          "containsRaster": true,
+          "bytes": 13004,
+          "sha256": "72466956daedf8791f09d9e0fa1abb04eab903a0f4e9cbfbda5afa857f9f8930",
+          "dimensions": {
+            "width": 387,
+            "height": 109
+          },
+          "sourceUrl": "https://mfa.bc.ca/sites/all/themes/trapeze/css/images/logo.png",
+          "sourcePage": "https://mfa.bc.ca/",
+          "publisher": "Municipal Finance Authority of British Columbia",
+          "evidenceType": "official-website-raster",
+          "notes": "Horizontal orange/red folded ribbon and name. A complete current source vector has not been verified.",
+          "observedDate": "2026-12-03",
+          "sourceGround": "dark",
+          "reconstruction": false,
+          "alsoSeen": [
+            {
+              "label": "2019 webinar · stacked colour variant, raster",
+              "source": "https://mfa.bc.ca/sites/default/files/september_17_investment_webinar.pdf#page=1",
+              "date": "2019-09-17"
+            },
+            {
+              "label": "2022 presentation · reversed horizontal ribbon, raster",
+              "source": "https://www.assetmanagementbc.ca/wp-content/uploads/14_Peter-Urbanc_MFA_FINAL-1.pdf#page=15",
+              "date": "2022-11"
+            }
+          ],
+          "darkBackground": true
+        },
+        {
+          "id": "mfabc-2010-script-vector",
+          "label": "Municipal Finance Authority · Earlier script initials and name",
+          "versionLabel": "2010 annual report · monochrome vector",
+          "file": "identity-collected/municipal-finance-authority/mfa-2010-script.svg",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "reconstruction": false,
+          "sourceGround": "light",
+          "publisher": "Municipal Finance Authority of British Columbia",
+          "sourceUrl": "https://mfa.bc.ca/sites/default/files/Investors/Annual%20Report/2010_annual_report.pdf",
+          "sourcePage": "https://mfa.bc.ca/sites/default/files/Investors/Annual%20Report/2010_annual_report.pdf#page=72",
+          "sourceLocator": "2010 annual report, back cover signature above the address",
+          "sourceDate": "2010",
+          "specimenDate": "2010",
+          "observedDate": "2026-12-03",
+          "evidenceType": "native-pdf-vector-extraction",
+          "notes": "Distinct former MFA script signature. The current ribbon is not a recolouring of this artwork.",
+          "fidelityNote": "46 PDF drawing records converted to 49 SVG paths. The separate address and website typesetting are omitted.",
+          "extraction": {
+            "page": 72,
+            "sourceSha256": "2205164ba19ab9d12ad25a2d96eb7d03a562d8ff435a6c59d9a1a68334ac6e1e",
+            "method": "46 PDF drawing records converted to 49 SVG paths. The separate address and website typesetting are omitted."
+          },
+          "bytes": 33244,
+          "sha256": "0be73143eb22a2887663e10014c08e895d4265f10d3700145828ecc30c7fe65a",
+          "role": "historical"
+        }
+      ],
+      "from": 1970
+    }
+  ]
+}

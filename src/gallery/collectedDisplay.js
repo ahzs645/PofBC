@@ -724,6 +724,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "bcib-2025-tagline-colour-source-vector": {
+  "light": {
+   "file": "identity-display/bcib-2025-tagline-colour-source-vector.light.svg",
+   "aspect": 5.8415,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcib-2025-tagline-colour-source-vector.dark.svg",
+   "aspect": 5.8415,
+   "recoloured": true
+  }
+ },
  "source-innovate-bc-innovate-bc-white-eps": {
   "light": {
    "file": "identity-display/source-innovate-bc-innovate-bc-white-eps.light.svg",
@@ -9883,6 +9895,31 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "midway-council-agenda-dark-vector": {
+  "light": {
+   "file": "identity-display/midway-council-agenda-dark-vector.light.svg",
+   "aspect": 2.9109,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/midway-council-agenda-dark-vector.light.svg",
+   "aspect": 2.9109,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "midway-council-agenda-white-reconstruction": {
+  "light": {
+   "file": "identity-display/midway-council-agenda-white-reconstruction.light.svg",
+   "aspect": 2.9109,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/midway-council-agenda-white-reconstruction.dark.svg",
+   "aspect": 2.9109,
+   "recoloured": false
+  }
+ },
  "municipal-mission-annual-report-signature": {
   "light": {
    "file": "identity-display/municipal-mission-annual-report-signature.light.svg",
@@ -10425,6 +10462,30 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/taylor-district-script-2015.dark.svg",
    "aspect": 1.7966,
    "recoloured": true
+  }
+ },
+ "telkwa-2014-profile-black-vector": {
+  "light": {
+   "file": "identity-display/telkwa-2014-profile-black-vector.light.svg",
+   "aspect": 3.1122,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/telkwa-2014-profile-black-vector.dark.svg",
+   "aspect": 3.1122,
+   "recoloured": true
+  }
+ },
+ "telkwa-2022-guide-white-vector": {
+  "light": {
+   "file": "identity-display/telkwa-2022-guide-white-vector.light.svg",
+   "aspect": 3.1122,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/telkwa-2022-guide-white-vector.dark.svg",
+   "aspect": 3.1122,
+   "recoloured": false
   }
  },
  "source-recovered-municipal-ucluelet-website-logo": {
@@ -13983,6 +14044,54 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/pphf-mosaic-white-official.dark.svg",
    "aspect": 1.8586,
    "recoloured": false
+  }
+ },
+ "hctf-fund-1995-colour": {
+  "light": {
+   "file": "identity-display/hctf-fund-1995-colour.light.svg",
+   "aspect": 0.7855,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/hctf-fund-1995-colour.dark.svg",
+   "aspect": 0.7855,
+   "recoloured": true
+  }
+ },
+ "ptb-current-colour-vector": {
+  "light": {
+   "file": "identity-display/ptb-current-colour-vector.light.svg",
+   "aspect": 3.6863,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/ptb-current-colour-vector.dark.svg",
+   "aspect": 3.6863,
+   "recoloured": true
+  }
+ },
+ "ptb-passenger-2014-15-vector": {
+  "light": {
+   "file": "identity-display/ptb-passenger-2014-15-vector.light.svg",
+   "aspect": 3.9299,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/ptb-passenger-2014-15-vector.dark.svg",
+   "aspect": 3.9299,
+   "recoloured": true
+  }
+ },
+ "mfabc-2010-script-vector": {
+  "light": {
+   "file": "identity-display/mfabc-2010-script-vector.light.svg",
+   "aspect": 3.5577,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/mfabc-2010-script-vector.dark.svg",
+   "aspect": 3.5577,
+   "recoloured": true
   }
  },
  "vector-bc-public-service-where-ideas-work-2023-reverse": {
