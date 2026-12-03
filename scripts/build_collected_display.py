@@ -388,6 +388,27 @@ def build_vector(asset, settings, work):
     trimmed = text.replace(root_tag, trimmed_tag, 1)
     aspect = box[2] / box[3]
 
+    if settings.get("preserve-ink"):
+        # Tessellated PDF shading can exceed the per-drawing colour index.
+        # Keep all original inks; optionally provide a contrasting preview field.
+        entry, copied = {}, {}
+        for theme in ("light", "dark"):
+            field = settings.get(f"{theme}-preview-background")
+            content = trimmed
+            if field:
+                if not re.fullmatch(r"#[0-9a-fA-F]{6}", field):
+                    raise ValueError(f"{asset['id']}: invalid preview background")
+                x, y, width, height = box
+                content = trimmed.replace(trimmed_tag, trimmed_tag +
+                    f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="{field}"/>', 1)
+            name = copied.get(content, f"{asset['id']}.{theme}.svg")
+            if content not in copied:
+                (PUBLIC / OUT_DIR / name).write_text(content, encoding="utf-8")
+                copied[content] = name
+            entry[theme] = {"file": f"{OUT_DIR}/{name}", "aspect": round(aspect, 4),
+                            "recoloured": False, **({"plate": True} if settings.get(theme) == "plate" else {})}
+        return entry
+
     # Each place the file sets a colour is decided on its own, since one colour can be both the
     # lettering beside an emblem and the emblem's outline. To see what each one paints, the file is
     # drawn once more, without anti-aliasing, with every such colour swapped for a code of its own.

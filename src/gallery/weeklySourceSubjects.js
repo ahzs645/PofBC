@@ -1,0 +1,58 @@
+// Searchable records for the audited collection. A source lead does not count as artwork.
+const subject = (id, name, family, note, sources, extra = {}) => ({
+  id, name, label: name, family, note, aliases: [], collectionIds: [], relations: [], salaryEmployers: [],
+  scope: 'core', priority: 3, sources: sources.map(([title, url]) => ({ title, url })), ...extra,
+})
+
+export const WEEKLY_SOURCE_SUBJECTS = [
+  subject('habitat-conservation-trust-fund', 'Habitat Conservation Trust Fund', 'regulators-administration',
+    'The historic Fund’s landscape imprint is documented by March 1995. The later statutory Trust and the independent trustee Foundation are distinct.',
+    [['March 1995 brochure, page 6', 'https://www.env.gov.bc.ca/van-island/wildweb/pdf/brochure_shrew.pdf#page=6']], { current: false }),
+  subject('habitat-conservation-trust-foundation', 'Habitat Conservation Trust Foundation', 'regulators-administration',
+    'The Foundation acts as trustee. The linked media page has the refreshed standalone PNG suite and a separate older Education suite; neither is the historic Fund imprint.',
+    [['Issuer media and grant-acknowledgement artwork', 'https://hctf.ca/media/']], { aliases: ['HCTF Foundation'] }),
+  subject('health-quality-bc', 'Health Quality BC', 'specialist-health',
+    'The BC Patient Safety & Quality Council continued under the Health Quality BC name in 2023. The stacked cover vector and the website’s horizontal square-icon logo are different layouts.',
+    [
+      ['Issuer explains the name change', 'https://healthqualitybc.ca/blog/why-change-our-name/'],
+      ['2023–26 strategic plan, cover · native stacked white artwork', 'https://healthqualitybc.ca/wp-content/uploads/Health-Quality-BC-Strategic-Plan-2023-2026.pdf#page=1'],
+      ['Former council’s 2017–20 plan · olive/grey emblem and typeset name', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2fcdf775-68be-41f1-9c74-df91b922ce79/content#page=2'],
+    ], { aliases: ['BC Patient Safety & Quality Council', 'BC Patient Safety and Quality Council'] }),
+  subject('passenger-transportation-board', 'Passenger Transportation Board', 'regulators-administration',
+    'The current coloured header and former passenger wordmark are separate designs.',
+    [['2023 strategic plan, cover', 'https://www.ptboard.bc.ca/sites/default/files/2023-07/2023_2026_Strategic_Plan_4.pdf#page=1']],
+    { graphNode: 'sub-passenger-transportation-board', aliases: ['PTB'] }),
+  subject('bc-farm-industry-review-board', 'BC Farm Industry Review Board', 'regulators-administration',
+    'The board’s independent four-part emblem is documented separately from older letterhead using the provincial signature.',
+    [['2024/25 annual report, stacked bitmap on cover', 'https://bcfarmindustryreviewboard.ca/app/uploads/sites/996/documents/BCFIRB-2024-25-Annual-Report.pdf#page=1']],
+    { graphNode: 'sub-bc-farm-industry-review-board', aliases: ['BCFIRB'] }),
+  subject('municipal-finance-authority', 'Municipal Finance Authority of British Columbia', 'regional-government',
+    'The early script, the later green-square monogram and the current ribbon are distinct designs. The current complete ribbon signature remains raster.',
+    [
+      ['2010 report, back cover · script logo', 'https://mfa.bc.ca/sites/default/files/Investors/Annual%20Report/2010_annual_report.pdf#page=72'],
+      ['2011 report, cover · green-square signature', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/d22b10d6-f73b-431c-b5dc-ba36e08845b7/content#page=2'],
+    ], { aliases: ['MFABC', 'MFA'] }),
+  subject('merit-commissioner', 'Office of the Merit Commissioner', 'regulators-administration',
+    'The historical independent office’s teal/navy and white versions were verified in annual reports. The statutory function transferred in 2026; this does not establish a successor logo.',
+    [
+      ['2024/25 report · colour tagline signature', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/1e9f9cc9-5af9-4670-83da-5639cc86d463/content#page=4'],
+      ['B.C. Reg. 94/2026 · transition', 'https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v69n11_94-2026'],
+    ], { current: false }),
+  subject('bc-council-on-admissions-and-transfer', 'BC Council on Admissions and Transfer', 'regulators-administration',
+    'The earlier ribbon and later blue/orange initials are separate designs. The Legislative Library catalogue anchors the dated report series.',
+    [['Legislative Library report record', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/284860']], { aliases: ['BCCAT'] }),
+  subject('bc-progress-board', 'BC Progress Board', 'regulators-administration',
+    'The two-tone historical wordmark is documented in the board’s dated publications. The successor announcement is not proof of legal dissolution.',
+    [
+      ['Archived publication · original wordmark', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/623d18b5-701e-492b-ae95-69765eeaf265/content#page=4'],
+      ['Provincial December 2011 announcement', 'https://news.gov.bc.ca/releases/2011PREM0164-001622'],
+    ], { current: false }),
+  subject('private-career-training-institutions-agency', 'Private Career Training Institutions Agency', 'regulators-administration',
+    'The historical green roundel and the accredited-provider badge are different. No artwork from the restricted archive was rehosted.',
+    [['Archived issuer report · roundel on cover', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/8ad8e1f0-81bc-4379-813b-c7d6ab875e03/content#page=2']],
+    { aliases: ['PCTIA'], current: false }),
+  subject('workers-compensation-appeal-tribunal', 'Workers’ Compensation Appeal Tribunal', 'regulators-administration',
+    'The former italic and upright wordmarks are documented separately from the later overlapping-W design.',
+    [['2003 issuer report · letterhead and signature', 'https://www.wcat.bc.ca/app/uploads/sites/638/2020/11/03_annual_report.pdf#page=6']],
+    { aliases: ['WCAT'], graphNode: 'sub-workers-compensation-appeal-tribunal' }),
+]
