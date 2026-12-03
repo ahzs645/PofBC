@@ -81,6 +81,8 @@ export const IDENTITY_KIND_LABELS = {
   "regional-district": "Regional district",
   "government-branch": "Government branch",
   "agency": "Agency",
+  "provincial-fund": "Provincial fund",
+  "administrative-tribunal": "Administrative tribunal",
   "nonprofit-agency": "Nonprofit agency",
   "public-safety-organization": "Public-safety organization",
   "statutory-corporation": "Statutory corporation",
