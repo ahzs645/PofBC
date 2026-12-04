@@ -3,8 +3,8 @@
 // only, no three.js, so a recipe can be checked without a browser. A pin opts in to the 3D view by
 // having one; printedButton.js builds the model from it.
 //
-// A recipe:
-//   kind            'printed-button' (the only kind so far)
+// A printed button's recipe:
+//   kind            'printed-button'
 //   shape           'round' (the default) or 'oval'
 //   diameterMm      the size the model is built at: a round button's diameter, an oval's height
 //   aspect          an oval's width over its height, 1 to 2 (an oval only)
@@ -21,8 +21,27 @@
 //                   the drawing's units (a round face fills its square drawing)
 //   evidence        short strings: what the recipe rests on
 //   note            optional: the one line shown under the 3D view, in place of the usual one
+//
+// An enamel pin's recipe (enamelPin.js builds it): a die-struck metal blank cut to the drawing's
+// outline, its metal lines standing above coloured enamel, with a post and clutch behind.
+//   kind            'enamel-pin'
+//   widthMm         the size the model is built at, across the drawing's width
+//   sizeStatus      'measured' or 'illustrative'
+//   thicknessMm     the blank's thickness, 0.6 to 3
+//   enamel          'soft' (the enamel sits below the metal lines) or 'hard' (polished flush)
+//   back            'clutch'
+//   fitting         'post'
+//   fittingStatus   'seen' or 'generic'
+//   face            { svg, background, metal, view, outline }: the drawing on the face; the metal's
+//                   colour as the drawing paints it (the pixels of that colour are the raised metal);
+//                   the drawing's size as { w, h }; and its outline as { d, x, y }, an SVG path in
+//                   the drawing's units offset by (x, y), which the blank is cut to
+//   evidence, note  as for a printed button
 
-export const KINDS = ['printed-button']
+export const KINDS = ['printed-button', 'enamel-pin']
+export const ENAMELS = ['soft', 'hard']
+export const THICKNESS_RANGE = [0.6, 3]
+const HEX = /^#[0-9a-f]{6}$/i
 export const SHAPES = ['round', 'oval']
 export const FINISHES = ['printed', 'celluloid']
 export const DOME_MAX = 0.15
@@ -35,6 +54,12 @@ export const FACE_SHAPES = [
   { value: 'domed', label: 'Domed', dome: 0.06, title: 'A rise of 6% of the diameter' }
 ]
 
+/** The enamel finishes offered in an enamel pin's 3D view. */
+export const ENAMEL_STYLES = [
+  { value: 'soft', label: 'Soft enamel', title: 'The enamel sits below the metal lines, which stand up from it' },
+  { value: 'hard', label: 'Hard enamel', title: 'The enamel is polished flush with the metal lines' }
+]
+
 /** The face shape nearest a recipe's dome. */
 export const faceShapeFor = (dome) => FACE_SHAPES.reduce((best, shape) => (Math.abs(shape.dome - dome) < Math.abs(best.dome - dome) ? shape : best))
 
@@ -43,6 +68,7 @@ export function constructionProblems (recipe) {
   const problems = []
   if (!recipe || typeof recipe !== 'object') return ['no recipe']
   if (!KINDS.includes(recipe.kind)) problems.push(`unknown kind ${recipe.kind}`)
+  if (recipe.kind === 'enamel-pin') return [...problems, ...enamelPinProblems(recipe)]
   if (!SHAPES.includes(recipe.shape ?? 'round')) problems.push(`unknown shape ${recipe.shape}`)
   if (!(recipe.diameterMm > 0 && recipe.diameterMm < 200)) problems.push('diameterMm out of range')
   if (recipe.shape === 'oval') {
@@ -66,6 +92,24 @@ export function constructionProblems (recipe) {
   return problems
 }
 
+function enamelPinProblems (recipe) {
+  const problems = []
+  if (!(recipe.widthMm > 0 && recipe.widthMm < 200)) problems.push('widthMm out of range')
+  if (!['measured', 'illustrative'].includes(recipe.sizeStatus)) problems.push('sizeStatus')
+  if (!(recipe.thicknessMm >= THICKNESS_RANGE[0] && recipe.thicknessMm <= THICKNESS_RANGE[1])) problems.push('thicknessMm out of range')
+  if (!ENAMELS.includes(recipe.enamel)) problems.push(`unknown enamel ${recipe.enamel}`)
+  if (recipe.back !== 'clutch') problems.push('back')
+  if (recipe.fitting !== 'post') problems.push('fitting')
+  if (!['seen', 'generic'].includes(recipe.fittingStatus)) problems.push('fittingStatus')
+  const { svg, background, metal, view, outline } = recipe.face ?? {}
+  if (!svg || !HEX.test(background ?? '') || !HEX.test(metal ?? '')) problems.push('face')
+  if (!(view?.w > 0 && view?.h > 0)) problems.push('face view')
+  if (!/^M[\d\s.,MLHVCSQTAZmlhvcsqtaz-]+$/.test(outline?.d ?? '') || !Number.isFinite(outline?.x) || !Number.isFinite(outline?.y)) problems.push('face outline')
+  if (!Array.isArray(recipe.evidence) || !recipe.evidence.length || recipe.evidence.some((line) => typeof line !== 'string' || !line.trim())) problems.push('evidence')
+  if (recipe.note !== undefined && (typeof recipe.note !== 'string' || !recipe.note.trim())) problems.push('note')
+  return problems
+}
+
 const inchWords = (mm) => {
   const eighths = Math.round((mm / 25.4) * 8)
   const whole = Math.floor(eighths / 8)
@@ -73,14 +117,23 @@ const inchWords = (mm) => {
   return `${whole || ''}${fraction || (whole ? '' : '0')}`
 }
 
+/** An enamel pin's height, in whole millimetres, from its width and its drawing's proportions. */
+export const heightMm = ({ widthMm, face }) => Math.round(widthMm * (face.view.h / face.view.w))
+
 /** An oval's width in whole millimetres; a round button's diameter. */
 export const widthMm = ({ shape, diameterMm, aspect }) => (shape === 'oval' ? Math.round(diameterMm * aspect) : diameterMm)
 
 /**
- * A recipe's size, worded for the page: "38 mm (1½ in), illustrative", or for an oval, width by
- * height: "70 × 42 mm (2¾ × 1⅝ in), illustrative".
+ * A recipe's size, worded for the page: "38 mm (1½ in), illustrative", or for an oval or an
+ * enamel pin, width by height: "70 × 42 mm (2¾ × 1⅝ in), illustrative".
  */
 export const diameterWords = (recipe) => {
+  if (recipe.kind === 'enamel-pin') {
+    const width = Math.round(recipe.widthMm)
+    const height = heightMm(recipe)
+    const tail = recipe.sizeStatus === 'illustrative' ? ', illustrative' : ''
+    return `${width} × ${height} mm (${inchWords(width)} × ${inchWords(height)} in)${tail}`
+  }
   const { diameterMm, diameterStatus } = recipe
   const tail = diameterStatus === 'illustrative' ? ', illustrative' : ''
   if (recipe.shape === 'oval') {

@@ -8,6 +8,7 @@
 // (research/identity/unbc-origins/assets.json); none is an original master.
 
 import { PINS } from '../catalogue.js'
+import { diameterWords } from '../construction.js'
 
 // ── Sources ─────────────────────────────────────────────────────────────────────────────────────
 // As the UNBC origins collection cites them (src/gallery/unbcHistoryData.js).
@@ -43,8 +44,37 @@ const RECONSTRUCTED = 'reconstruction from a photograph'
 
 // ── The society's enamel pin ────────────────────────────────────────────────────────────────────
 
+// How the 3D view builds it (see ../construction.js and ../enamelPin.js). One photograph of the
+// front is all there is: the size, the thickness, the enamel and the whole back are modelling
+// choices. The blank is cut to the drawing's own outline, the metal body's path.
+const ENAMEL_PIN_CONSTRUCTION = {
+  kind: 'enamel-pin',
+  widthMm: 25.4,
+  sizeStatus: 'illustrative',
+  thicknessMm: 1.4,
+  enamel: 'soft',
+  back: 'clutch',
+  fitting: 'post',
+  fittingStatus: 'generic',
+  face: {
+    svg: 'ius-enamel-pin.svg',
+    background: '#D8D4C8',
+    metal: '#D8D4C8',
+    view: { w: 1008, h: 748 },
+    outline: { d: 'M20 0H980Q1000 0 1000 20V720Q1000 740 980 740H398Q390 740 384 734L8 254Q0 244 0 232V20Q0 0 20 0Z', x: 4, y: 4 }
+  },
+  evidence: [
+    'One photograph of the front; the back is not shown.',
+    'Pale metal lines round the edge, the letters and the bars, between areas of flat colour: read as an enamel pin.',
+    'Whether the enamel is soft (below the lines) or hard (polished flush) is not known from the photograph.',
+    'The outline is the reconstruction’s, estimated from the photograph; 1 in across is an illustrative lapel-pin size.'
+  ],
+  note: 'Illustrative: size, thickness, enamel and the back are not known from the photograph; the face is the reconstruction.'
+}
+
 const ENAMEL_PIN = {
   id: 'ius-enamel-pin',
+  construction: ENAMEL_PIN_CONSTRUCTION,
   file: 'ius-enamel-pin.svg',
   prefix: 'iusp-',
   spotlight: {},
@@ -64,7 +94,9 @@ const ENAMEL_PIN = {
             ['Society', 'incorporated 1 December 1987'],
             ['Date', 'undated'],
             ['Status', RECONSTRUCTED],
-            ['Drawing', '1008 × 748 units, flat colour']
+            ['Drawing', '1008 × 748 units, flat colour'],
+            ['Size in 3D', diameterWords(ENAMEL_PIN_CONSTRUCTION)],
+            ['Back in 3D', 'generic: a post and butterfly clutch, since the back is not shown']
           ] },
           { note: 'A flat reconstruction, not a manufacturing drawing: the size, finish, colours and lettering weight are approximate.' },
           { h: 'The campaign' },
@@ -146,8 +178,31 @@ const ENAMEL_PIN = {
 
 // ── Northern U ──────────────────────────────────────────────────────────────────────────────────
 
+// How the 3D view builds the two campaign buttons (see ../construction.js). One photograph of each
+// front is all there is: the size, the dome and the whole back are modelling choices. 2¼ in is a
+// common campaign-button size; the face's ground carries round the rolled edge.
+const campaignButton = (svg, background) => ({
+  kind: 'printed-button',
+  diameterMm: 57,
+  diameterStatus: 'illustrative',
+  dome: 0.02,
+  edge: 'rolled',
+  back: 'tin-back',
+  fitting: 'safety-pin',
+  fittingStatus: 'generic',
+  face: { svg, background },
+  evidence: [
+    'One photograph of the front; the back is not shown.',
+    'A round face printed edge to edge: read as a pin-back button with a rolled edge.',
+    'The diameter is unconfirmed; 2¼ in is a common campaign-button size.'
+  ]
+})
+const NORTHERN_U_CONSTRUCTION = campaignButton('northern-u-button.svg', '#DE8D3F')
+const SAY_YES_CONSTRUCTION = campaignButton('say-yes-button.svg', '#1D1D1B')
+
 const NORTHERN_U = {
   id: 'northern-u-button',
+  construction: NORTHERN_U_CONSTRUCTION,
   file: 'northern-u-button.svg',
   prefix: 'nub-',
   spotlight: {},
@@ -166,7 +221,9 @@ const NORTHERN_U = {
             ['Campaign', 'Interior University Society'],
             ['Date', 'undated'],
             ['Status', RECONSTRUCTED],
-            ['Drawing', '1000 × 1000 units, flat colour, no glare or dome']
+            ['Drawing', '1000 × 1000 units, flat colour, no glare or dome'],
+            ['Size in 3D', diameterWords(NORTHERN_U_CONSTRUCTION)],
+            ['Back in 3D', 'generic: a plain tin back and safety pin, since the back is not shown']
           ] },
           { note: 'Version 1.2 of the reconstruction. The original typeface, the orange and the diameter are unconfirmed.' },
           { h: 'The campaign' },
@@ -237,6 +294,7 @@ const NORTHERN_U = {
 
 const SAY_YES = {
   id: 'say-yes-button',
+  construction: SAY_YES_CONSTRUCTION,
   file: 'say-yes-button.svg',
   prefix: 'syb-',
   spotlight: {},
@@ -256,7 +314,9 @@ const SAY_YES = {
             ['Campaign', 'Interior University Society'],
             ['Date', 'undated'],
             ['Status', RECONSTRUCTED],
-            ['Drawing', '1000 × 1000 units, the circle rebuilt without the photograph’s perspective']
+            ['Drawing', '1000 × 1000 units, the circle rebuilt without the photograph’s perspective'],
+            ['Size in 3D', diameterWords(SAY_YES_CONSTRUCTION)],
+            ['Back in 3D', 'generic: a plain tin back and safety pin, since the back is not shown']
           ] },
           { note: 'The typefaces, the paper tint and the size are approximate. Interior University was campaign wording, not an adopted name for a university.' },
           { h: 'The campaign' },

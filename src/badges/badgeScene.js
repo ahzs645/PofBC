@@ -25,7 +25,9 @@ const LIGHTING = {
   copper: { exposure: 0.85, environment: 0.85, lights: 1 },
   leather: { exposure: 0.72, environment: 0.85, lights: 0.55 },
   // Ink on a pale matte face, with the steel back and pin still reading as metal.
-  printed: { exposure: 0.85, environment: 0.55, lights: 0.55 }
+  printed: { exposure: 0.85, environment: 0.55, lights: 0.55 },
+  // Glossy enamel between plated lines: the metal needs the room to shine, the enamel less light.
+  enamel: { exposure: 0.8, environment: 0.6, lights: 0.45 }
 }
 
 export class BadgeScene {
@@ -81,7 +83,7 @@ export class BadgeScene {
   }
 
   /**
-   * Show a built badge (medalBadge.js), or a printed pin (src/pins/printedButton.js). The scene
+   * Show a built badge (medalBadge.js), or a pin (src/pins/printedButton.js, enamelPin.js). The scene
    * owns it from here and disposes of it. Leather and a printed face take softer light: lit for
    * polished metal, a diffuse surface washes out. A model that is not `bendable` skips the
    * curvature's preparation, and `bend` leaves it as it is.
@@ -144,7 +146,8 @@ export class BadgeScene {
     this.curvature?.dispose()
     this.curvature = null
     this.scene.remove(this.model)
-    this.model.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose() } })
+    // A mesh can carry several materials (an enamel pin's face and its edge).
+    this.model.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); [o.material].flat().forEach((m) => m.dispose()) } })
     this.modelTextures.forEach((map) => map.dispose())
     this.modelTextures = []
     this.model = null

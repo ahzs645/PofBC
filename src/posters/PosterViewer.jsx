@@ -13,7 +13,8 @@
 // view of the object (`model`, a lazy component given the piece and its module) gets a Drawing / 3D
 // switch in the top bar, and the model takes the drawing's place on the stage until it is switched
 // back. It is a mode of the same viewer, not a window of its own: the open part, the story and the
-// tour carry on in it, and the model is told the open part and how to open another.
+// tour carry on in it, and the model is told the open part and how to open another. A piece with a
+// model tells its story on the model: starting the story switches to it.
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
@@ -98,17 +99,20 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
   const canTell = chapters.length > 1
   const [telling, setTelling] = useState(() => canTell && storyInAddress())
   // The 3D view, for a piece that has one: it stands in for the drawing, and the parts, the story
-  // and the tour go on in it.
-  const [modelled, setModelled] = useState(() => Boolean(Model) && modelInAddress())
+  // and the tour go on in it. Its story is told on the object: starting the story (or opening a
+  // link to it) shows the 3D view, and the drawing stays a switch away.
+  const [modelled, setModelled] = useState(() => Boolean(Model) && (modelInAddress() || (canTell && storyInAddress())))
   const look = useCallback((on) => {
     setModelled(on)
     writeModel(on)
   }, [])
+  useEffect(() => { if (modelled) writeModel(true) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const tell = useCallback((on) => {
     setTelling(on)
     writeStory(on)
     setAboutOpen(false)
-  }, [])
+    if (on && Model) look(true)
+  }, [Model, look])
 
   // The page under the viewer stays where it was and does not scroll behind it.
   useEffect(() => {

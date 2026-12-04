@@ -10,7 +10,8 @@ import { INTERIOR_UNIVERSITY_PINS } from './interior-university/pins.js'
 import { NOVELTY_PINS } from './novelty/pins.js'
 import { FOREST_BRANCH_PINS } from './forest-branch/pins.js'
 import { prefixIds } from './prefixIds.js'
-import { FACE_SHAPES, constructionProblems, diameterWords } from './construction.js'
+import { ENAMEL_STYLES, FACE_SHAPES, constructionProblems, diameterWords } from './construction.js'
+import { blankGeometry, centroid, enamelFacePoint, outlineMm, outlinePoints } from './enamelPin.js'
 import { buttonProfile, ovalPlacer, profileNormals } from './buttonProfile.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { SIGNS } from '../signs/catalogue.js'
@@ -276,4 +277,91 @@ test('an oval button keeps its aspect, an even rim and an unfolded face', () => 
     }
   }
   assert.throws(() => ovalPlacer({ radius: 21, aspect: 2.5 }), RangeError)
+})
+
+test('every pin has a 3D view, so every story can be told on the object', () => {
+  for (const id of pinIds()) assert.ok(ALL_PINS[id].construction, `${id}: no construction`)
+})
+
+test('the society’s buttons have printed-button recipes whose edge carries their drawn ground', () => {
+  for (const id of ['northern-u-button', 'say-yes-button']) {
+    const recipe = INTERIOR_UNIVERSITY_PINS[id].construction
+    assert.deepEqual(constructionProblems(recipe), [], id)
+    assert.equal(recipe.kind, 'printed-button')
+    assert.equal(recipe.diameterStatus, 'illustrative')
+    assert.equal(recipe.face.svg, INTERIOR_UNIVERSITY_PINS[id].file)
+    // The outermost circle of the drawing is painted in the recipe's ground colour.
+    assert.match(DRAWINGS[id], new RegExp(`fill="${recipe.face.background}" d="M10 500a490 490`), id)
+    const facts = Object.fromEntries(INTERIOR_UNIVERSITY_PINS[id].parts.overview.panel.blocks.find((block) => block.facts).facts)
+    assert.equal(facts['Size in 3D'], '57 mm (2¼ in), illustrative')
+    assert.match(facts['Back in 3D'], /generic/)
+  }
+})
+
+test('the society’s enamel pin is cut to its drawing’s own outline, with its metal colour', () => {
+  const recipe = INTERIOR_UNIVERSITY_PINS['ius-enamel-pin'].construction
+  assert.deepEqual(constructionProblems(recipe), [])
+  assert.equal(recipe.kind, 'enamel-pin')
+  assert.equal(recipe.sizeStatus, 'illustrative')
+  assert.ok(ENAMEL_STYLES.some(({ value }) => value === recipe.enamel))
+  const drawing = DRAWINGS['ius-enamel-pin']
+  // The outline is the metal body's path, inside the artwork group's offset, painted the metal colour.
+  assert.ok(drawing.includes(`<path id="iusp-metal-body" d="${recipe.face.outline.d}" fill="${recipe.face.metal}"/>`))
+  assert.ok(drawing.includes(`<g id="iusp-artwork" transform="translate(${recipe.face.outline.x} ${recipe.face.outline.y})"`))
+  assert.deepEqual([recipe.face.view.w, recipe.face.view.h], [PINS['ius-enamel-pin'].view.w, PINS['ius-enamel-pin'].view.h])
+  // The metal lines are that colour: the letters' surrounds and the bars' outlines.
+  assert.ok(drawing.includes(`stroke="${recipe.face.metal}" stroke-width="15"`))
+  assert.ok(drawing.includes(`stroke="${recipe.face.metal}" stroke-width="9"`))
+  const facts = Object.fromEntries(INTERIOR_UNIVERSITY_PINS['ius-enamel-pin'].parts.overview.panel.blocks.find((block) => block.facts).facts)
+  assert.equal(facts['Size in 3D'], '25 × 19 mm (1 × ¾ in), illustrative')
+  assert.match(facts['Back in 3D'], /generic.*clutch/)
+  for (const line of [...recipe.evidence, recipe.note]) assert.ok(!line.includes('—') && !line.includes(' - '), line)
+  // An enamel pin's recipe is checked as one.
+  assert.deepEqual(constructionProblems({ ...recipe, enamel: 'cloisonne' }), ['unknown enamel cloisonne'])
+  assert.deepEqual(constructionProblems({ ...recipe, thicknessMm: 5 }), ['thicknessMm out of range'])
+  assert.deepEqual(constructionProblems({ ...recipe, face: { ...recipe.face, outline: { d: 'nonsense', x: 0, y: 0 } } }), ['face outline'])
+})
+
+test('an outline is read from its path, curves sampled, and closes on itself', () => {
+  assert.deepEqual(outlinePoints('M0 0H10V10H0Z'), [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }, { x: 0, y: 10 }])
+  assert.deepEqual(outlinePoints('m1 1l9 0v9h-9z'), [{ x: 1, y: 1 }, { x: 10, y: 1 }, { x: 10, y: 10 }, { x: 1, y: 10 }])
+  const curved = outlinePoints('M0 0Q10 0 10 10L0 10Z', { steps: 4 })
+  assert.equal(curved.length, 6)
+  assert.deepEqual(curved[4], { x: 10, y: 10 })
+  assert.throws(() => outlinePoints('M0 0H1V1ZM5 5H6V6Z'), /more than one contour/)
+})
+
+test('the enamel pin’s blank is its size, faces forward, and its face maps back onto the drawing', () => {
+  const recipe = INTERIOR_UNIVERSITY_PINS['ius-enamel-pin'].construction
+  const { view } = recipe.face
+  const outline = outlineMm(recipe)
+  const xs = outline.map(({ x }) => x)
+  const ys = outline.map(({ y }) => y)
+  const s = recipe.widthMm / view.w
+  // The body is the drawing less its 4-unit margin all round.
+  assert.ok(Math.abs(Math.max(...xs) - Math.min(...xs) - 1000 * s) < 1e-9)
+  assert.ok(Math.abs(Math.max(...ys) - Math.min(...ys) - 740 * s) < 1e-9)
+  // The cut corner pulls the centre of area up and to the right.
+  const { x, y } = centroid(outline)
+  assert.ok(x > 0 && y > 0)
+  const geometry = blankGeometry(recipe)
+  geometry.computeBoundingBox()
+  const box = geometry.boundingBox
+  assert.ok(Math.abs(box.max.z) < 1e-6 && Math.abs(box.min.z + recipe.thicknessMm) < 1e-6, 'face at 0, back at the thickness')
+  assert.ok(Math.abs(box.max.x - Math.max(...xs)) < 1e-4 && Math.abs(box.min.y - Math.min(...ys)) < 1e-4, 'the edge is the outline')
+  // Group 0 (the face) faces forward; together the groups are the whole blank.
+  const [front, rest] = geometry.groups
+  assert.equal(front.materialIndex, 0)
+  assert.equal(front.count + rest.count, geometry.getAttribute('position').count)
+  const normal = geometry.getAttribute('normal')
+  for (let i = front.start; i < front.start + front.count; i++) assert.ok(normal.getZ(i) > -1e-6)
+  // A face vertex's texture coordinate is where its point is in the drawing.
+  const position = geometry.getAttribute('position')
+  const uv = geometry.getAttribute('uv')
+  for (let i = 0; i < front.count; i += 97) {
+    const px = view.w * uv.getX(i)
+    const py = view.h * (1 - uv.getY(i))
+    const back = enamelFacePoint(recipe, { x: 0, y: 0, ...view }, px, py)
+    assert.ok(Math.abs(back.x - position.getX(i)) < 1e-4 && Math.abs(back.y - position.getY(i)) < 1e-4)
+  }
 })
