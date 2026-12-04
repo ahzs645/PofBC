@@ -1,9 +1,11 @@
 export const PARKS_STICKER_ID = 'i-heart-bc-parks'
 export const FOREST_FIRE_STICKER_ID = 'bc-forest-fire-prevention'
+export const AIRTANKER_STICKER_ID = 'forest-service-airtanker-operations'
+export const WILDFIRE_STICKER_ID = 'forest-service-wildfire-management'
 
 export const STICKER_SERIES = [
   { id: 'bc-parks', title: 'BC Parks', kind: 'Outreach', stickers: [PARKS_STICKER_ID] },
-  { id: 'forest-service', title: 'British Columbia Forest Service', kind: 'Fire prevention', stickers: [FOREST_FIRE_STICKER_ID] },
+  { id: 'forest-service', title: 'British Columbia Forest Service', kind: 'Fire prevention', stickers: [FOREST_FIRE_STICKER_ID, AIRTANKER_STICKER_ID, WILDFIRE_STICKER_ID] },
   { id: 'bc-ferries', title: 'British Columbia Ferries', kind: 'Car decals', stickers: ['go-bc-ferries', 'queen-of-sidney'] }
 ]
 
@@ -18,6 +20,18 @@ export const STICKERS = {
     when: 'Undated',
     blurb: 'A warning in yellow and cream lettering over flames, firs and a stand of charred trees.',
     made: 'vector', view: { x: 0, y: 0, w: 1448, h: 1086 }, page: { w: 14.48, h: 10.86 }
+  },
+  [AIRTANKER_STICKER_ID]: {
+    id: AIRTANKER_STICKER_ID, series: 'forest-service', title: 'Airtanker Operations', format: 'Aircraft decal',
+    when: 'Undated',
+    blurb: 'The tree oval in gold on navy, with cream wings and a red AIRTANKER OPERATIONS band.',
+    made: 'vector', view: { x: -10, y: 3.348, w: 1468, h: 1063.652 }, page: { w: 14.68, h: 10.64 }
+  },
+  [WILDFIRE_STICKER_ID]: {
+    id: WILDFIRE_STICKER_ID, series: 'forest-service', title: 'Wildfire Management', format: 'Emblem, one colour',
+    when: 'Undated',
+    blurb: 'The tree oval in black with a WILDFIRE MANAGEMENT ribbon, from a digital image.',
+    made: 'vector', view: { x: -34.18067, y: -102.73, w: 745.04065, h: 956.73 }, page: { w: 7.45, h: 9.57 }
   },
   'go-bc-ferries': {
     id: 'go-bc-ferries',

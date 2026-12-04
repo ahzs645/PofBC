@@ -2,7 +2,7 @@
 // family. Related templates retain separate designs, variants, source records and stable links.
 
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { TEMPLATE_FAMILIES, cardLabel, cardOf, findPatch, isCard, orgsBySector, templateFamilyOf, variantsOf } from 'patcher/library'
+import { TEMPLATE_FAMILIES, cardLabel, cardOf, findPatch, isCard, orgsBySector, templateFamilyOf, variantsOf } from './library.js'
 import { searchFor } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {

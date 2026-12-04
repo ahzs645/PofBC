@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { FOREST_LOGOS } from '../internal/forestLogos.js'
-import { RETIRED_PATCHES, retiredPatchUrl } from './retiredPatches.js'
+import { STICKERS } from '../stickers/catalogue.js'
+import { GENERATED_COLOURWAYS, RETIRED_PATCHES, retiredPatchUrl } from './retiredPatches.js'
 
 const MANIFEST = new URL('../../vendor/patcher/library/manifest.json', import.meta.url)
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : null
@@ -24,12 +25,27 @@ test('a dropped green-and-gold recolour opens the full-colour patch', () => {
   assert.equal(retiredPatchUrl('https://example.test/?view=patches&patch=FO-green-gold-light-band'), null)
 })
 
-test('each redirect leads somewhere that exists, and no retired id is still in the library', { skip: !manifest }, () => {
+test('a generated Forest Oval recolour opens its full-colour patch', () => {
+  for (const [base, names] of Object.entries(GENERATED_COLOURWAYS)) {
+    for (const name of names) assert.equal(retiredPatchUrl(`https://example.test/?view=patches&patch=${base}-${name}`)?.search, `?view=patches&patch=${base}`)
+  }
+  // The black-and-white tree oval has a source image (R12-O01), and stays.
+  assert.equal(retiredPatchUrl('https://example.test/?view=patches&patch=FO-forest-service-black'), null)
+})
+
+test('the airtanker decal and the one-colour Wildfire Management emblem open as stickers', () => {
+  for (const [id, sticker] of [['FO-airtanker', 'forest-service-airtanker-operations'], ['R01-O01', 'forest-service-airtanker-operations'], ['FO-wildfire-management-black', 'forest-service-wildfire-management']]) {
+    assert.equal(retiredPatchUrl(`https://example.test/?view=patches&patch=${id}&org=bc-forest-service`)?.search, `?view=stickers&sticker=${sticker}`)
+  }
+  assert.equal(retiredPatchUrl('https://example.test/?view=patches&patch=FO-wildfire-management'), null)
+})
+
+test('each redirect leads somewhere that exists, and no redirect leads to a retired id', { skip: !manifest }, () => {
+  // Patcher's library may still carry a retired id; src/patches/library.js hides every one.
   const patches = new Set(manifest.orgs.flatMap((org) => org.patches.map(({ id }) => id)))
-  const moved = new Set([...manifest.merged, ...(manifest.absorbed ?? [])].map(({ id }) => id))
-  for (const [id, to] of Object.entries(RETIRED_PATCHES)) {
-    assert.ok(!patches.has(id) && !moved.has(id), `${id} is still in the library`)
+  for (const to of Object.values(RETIRED_PATCHES)) {
     if (to.view === 'internal') assert.ok(FOREST_LOGOS.some((logo) => logo.id === to['internal-logo']), to['internal-logo'])
-    else assert.ok(patches.has(to.patch), to.patch)
+    else if (to.view === 'stickers') assert.ok(STICKERS[to.sticker], to.sticker)
+    else assert.ok(patches.has(to.patch) && !RETIRED_PATCHES[to.patch], to.patch)
   }
 })

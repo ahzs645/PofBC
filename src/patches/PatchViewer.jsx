@@ -4,7 +4,7 @@
 
 import { useDeferredValue, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createDigitizer, profileOf, renderTextured, threadColor, threadColors, writeDst, writeExp } from 'patcher'
-import { LIBRARY, cardLabel, loadPatchSvg, variantsOf } from 'patcher/library'
+import { LIBRARY, cardLabel, loadPatchSvg, variantsOf } from './library.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { PatchHistory, photosOf } from './PatchDetails.jsx'

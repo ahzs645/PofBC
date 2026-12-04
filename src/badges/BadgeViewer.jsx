@@ -11,7 +11,7 @@
 // lettering. Size, relief, finish and curvature are illustrative choices, not measurements.
 
 import { useEffect, useRef, useState } from 'react'
-import { cardLabel, loadPatchSvg, variantsOf } from 'patcher/library'
+import { cardLabel, loadPatchSvg, variantsOf } from '../patches/library.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { holdScroll } from '../site/holdScroll.js'

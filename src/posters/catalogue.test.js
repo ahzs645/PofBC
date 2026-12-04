@@ -11,7 +11,8 @@ import { MAX_AREA, MAX_EDGE, maxWidthFor } from './export/exportSvg.js'
 import { FOREST_SERVICE_POSTERS } from './forest-service/posters.js'
 import { CAMPAIGN_POSTERS } from './forest-service/campaign-posters.js'
 import { BC_FERRIES_DECALS } from '../stickers/bc-ferries/decals.js'
-import { FOREST_FIRE_STICKER_ID, STICKERS, STICKER_SERIES } from '../stickers/catalogue.js'
+import { AIRTANKER_STICKER_ID, FOREST_FIRE_STICKER_ID, STICKERS, STICKER_SERIES, WILDFIRE_STICKER_ID } from '../stickers/catalogue.js'
+import { airtankerSticker, wildfireSticker } from '../stickers/forest-service/forest-ovals.js'
 import { forestFireSticker } from '../stickers/forest-service/prevent-forest-fires.js'
 import { movedStickerUrl } from '../stickers/stickerPlace.js'
 import { RULE_OF_ROAD_POSTERS } from './rule-of-road/posters.js'
@@ -40,6 +41,8 @@ const PIECES = { ...POSTERS, ...STICKERS }
 const DRAWINGS = {
   'i-heart-bc-parks': read('../stickers/i-heart-bc-parks.svg'),
   [FOREST_FIRE_STICKER_ID]: read('../stickers/forest-service/prevent-forest-fires.svg'),
+  [AIRTANKER_STICKER_ID]: read('../stickers/forest-service/airtanker-operations.svg'),
+  [WILDFIRE_STICKER_ID]: read('../stickers/forest-service/wildfire-management.svg'),
   'rule-of-road-1920': read('./rule-of-road/rule-of-road-1920.svg'),
   'rule-of-road-1921': read('./rule-of-road/rule-of-road-1921.svg'),
   'bc-campers-code': read('./forest-service/bc-campers-code.svg'),
@@ -129,14 +132,14 @@ const DEFINITIONS = {
   'coastal-forest': { parts: COASTAL_PARTS, order: COASTAL_ORDER, regions: COASTAL_REGIONS.map(({ id }) => id) },
   ...FOREST_SERVICE_POSTERS,
   ...CAMPAIGN_POSTERS,
-  ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker,
+  ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker, [AIRTANKER_STICKER_ID]: airtankerSticker, [WILDFIRE_STICKER_ID]: wildfireSticker,
   ...RULE_OF_ROAD_POSTERS,
   'wildlife-trees': WILDLIFE_TREES,
   ...NOXIOUS_WEEDS_POSTERS,
   ...EXPO_86_POSTERS
 }
 // The posters whose panels are data.
-const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker, ...RULE_OF_ROAD_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
+const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker, [AIRTANKER_STICKER_ID]: airtankerSticker, [WILDFIRE_STICKER_ID]: wildfireSticker, ...RULE_OF_ROAD_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
 
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
 const partsIn = (selector) => [...selector.matchAll(/\[data-part="([\w-]+)"\]/g)].map((m) => m[1])

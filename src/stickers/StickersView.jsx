@@ -1,5 +1,7 @@
 import { ShelfView } from '../posters/ShelfView.jsx'
-import { FOREST_FIRE_STICKER_ID, PARKS_STICKER_ID, STICKERS, STICKER_SERIES } from './catalogue.js'
+import { AIRTANKER_STICKER_ID, FOREST_FIRE_STICKER_ID, PARKS_STICKER_ID, STICKERS, STICKER_SERIES, WILDFIRE_STICKER_ID } from './catalogue.js'
+import airtankerThumb from './forest-service/airtanker-operations.svg?url'
+import wildfireThumb from './forest-service/wildfire-management.svg?url'
 import forestFireThumb from './forest-service/prevent-forest-fires.svg?url'
 import goFerriesThumb from './bc-ferries/go-bc-ferries.svg?url'
 import queenThumb from './bc-ferries/queen-of-sidney.svg?url'
@@ -12,6 +14,8 @@ const { view } = STICKERS[PARKS_STICKER_ID]
 const thumbnails = {
   [PARKS_STICKER_ID]: thumbnail,
   [FOREST_FIRE_STICKER_ID]: forestFireThumb,
+  [AIRTANKER_STICKER_ID]: airtankerThumb,
+  [WILDFIRE_STICKER_ID]: wildfireThumb,
   'go-bc-ferries': goFerriesThumb,
   'queen-of-sidney': queenThumb
 }
@@ -62,7 +66,15 @@ const parts = {
 }
 
 const bcFerries = (id) => () => import('./bc-ferries/index.js').then(({ loaderFor }) => loaderFor(id)())
+const forestOval = (key, drawing, reference, boxKey, caption) => async () => {
+  const [module, { default: svgRaw }, { default: src }] = await Promise.all([import('./forest-service/forest-ovals.js'), drawing(), reference()])
+  return { ...module[key], svgRaw, reference: { src, box: module[boxKey], caption } }
+}
 const loaders = {
+  [AIRTANKER_STICKER_ID]: forestOval('airtankerSticker', () => import('./forest-service/airtanker-operations.svg?raw'), () => import('./forest-service/airtanker-operations-reference.webp'), 'AIRTANKER_REFERENCE_BOX',
+    'The reference photograph of the decal on the aircraft, aligned by the emblem’s outer edges.'),
+  [WILDFIRE_STICKER_ID]: forestOval('wildfireSticker', () => import('./forest-service/wildfire-management.svg?raw'), () => import('./forest-service/wildfire-management-reference.webp'), 'WILDFIRE_REFERENCE_BOX',
+    'The greyscale reference image, aligned by the emblem’s outer edges.'),
   'go-bc-ferries': bcFerries('go-bc-ferries'),
   'queen-of-sidney': bcFerries('queen-of-sidney'),
   [FOREST_FIRE_STICKER_ID]: async () => {
