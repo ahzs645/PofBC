@@ -1,12 +1,15 @@
 // A small "i" that explains a figure without spelling the explanation out on the page: shown on
 // hover with a mouse, on keyboard focus, and toggled by a tap on a touch screen (where there is no
 // hover). Escape or a press elsewhere closes it. The bubble is placed in the viewport (fixed), kept
-// inside it with a gutter, and drawn above the button when there is no room below.
+// inside it with a gutter, and drawn above the button when there is no room below. It is rendered
+// into the view's root (.gov, for its colours), not beside the button: a size container (container-
+// type) between the two would otherwise become the fixed bubble's frame and clip it.
 //
 // The text is the button's description (aria-describedby), so a screen reader hears it with the
 // button; nothing it says is lost to a reader who never opens it, since it only explains.
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 const GUTTER = 12
 
@@ -18,6 +21,8 @@ export const InfoTip = ({ label, children, className }) => {
   const [focused, setFocused] = useState(false)
   const [pinned, setPinned] = useState(false)
   const [place, setPlace] = useState(null)
+  const [host, setHost] = useState(null)
+  useLayoutEffect(() => { setHost(button.current?.closest('.gov') ?? document.body) }, [])
   const open = hovered || focused || pinned
 
   const measure = useCallback(() => {
@@ -66,12 +71,15 @@ export const InfoTip = ({ label, children, className }) => {
           <circle cx="8" cy="4.9" r="0.95" fill="currentColor" />
         </svg>
       </button>
-      <span
-        ref={bubble} id={id} role="tooltip" className="gov-tip__bubble" data-open={open ? '' : undefined}
-        style={place ? { left: `${place.left}px`, top: `${place.top}px` } : undefined}
-      >
-        {children}
-      </span>
+      {host && createPortal(
+        <span
+          ref={bubble} id={id} role="tooltip" className="gov-tip__bubble" data-open={open ? '' : undefined}
+          style={place ? { left: `${place.left}px`, top: `${place.top}px` } : undefined}
+        >
+          {children}
+        </span>,
+        host
+      )}
     </span>
   )
 }
