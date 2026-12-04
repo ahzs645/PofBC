@@ -4,10 +4,11 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { CARDS, CARD_SERIES, cardIds } from './catalogue.js'
 import { CARECARDS } from './carecard/cards.js'
 import { FOREST_SERVICE_CARDS } from './forest-service/cards.js'
+import { IDENTIFICATION_CARDS } from '../identification/catalogue.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { SIGNS } from '../signs/catalogue.js'
 import { FOREST_LOGOS } from '../internal/forestLogos.js'
@@ -18,7 +19,7 @@ const DRAWINGS = {
   'standard-carecard': read('../../public/cards/carecard/standard-card.svg'),
   'gold-carecard': read('../../public/cards/carecard/gold-card.svg')
 }
-const ALL_CARDS = { ...FOREST_SERVICE_CARDS, ...CARECARDS }
+const PART_CARD_DEFINITIONS = { ...FOREST_SERVICE_CARDS, ...CARECARDS }
 const GOVERNMENT = read('../government/historyData.js')
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
 // A sentence ends at a stop after a lowercase letter or a figure, so initials (H. R.) and
@@ -30,12 +31,16 @@ test('every series lists cards that exist, each in the series it names', () => {
   assert.equal(new Set(listed).size, listed.length)
   assert.deepEqual([...listed].sort(), Object.keys(CARDS).sort())
   for (const series of CARD_SERIES) for (const id of series.cards) assert.equal(CARDS[id].series, series.id)
-  assert.deepEqual(Object.keys(ALL_CARDS).sort(), cardIds().sort())
-  assert.deepEqual(Object.keys(DRAWINGS).sort(), cardIds().sort())
+  assert.deepEqual(Object.keys(DRAWINGS).sort(), Object.keys(PART_CARD_DEFINITIONS).sort())
+  assert.deepEqual([...Object.keys(DRAWINGS), ...IDENTIFICATION_CARDS.map(({ id }) => id)].sort(), [...listed].sort())
+  for (const { id, frontPath, reference } of IDENTIFICATION_CARDS) {
+    assert.ok(existsSync(new URL(`../../public/${frontPath}`, import.meta.url)), `${id}: missing front`)
+    assert.ok(existsSync(new URL(`../../public/${reference.path}`, import.meta.url)), `${id}: missing reference`)
+  }
 })
 
 test('every part sits on its drawing and names layers the drawing has', () => {
-  for (const [id, { parts, order, regions }] of Object.entries(ALL_CARDS)) {
+  for (const [id, { parts, order, regions }] of Object.entries(PART_CARD_DEFINITIONS)) {
     const { view } = CARDS[id]
     const viewBox = /viewBox="([^"]+)"/.exec(DRAWINGS[id])[1].split(/[\s,]+/).map(Number)
     assert.deepEqual(viewBox, [view.x, view.y, view.w, view.h], `${id}: viewBox`)
@@ -53,7 +58,7 @@ test('every part sits on its drawing and names layers the drawing has', () => {
 })
 
 test('every part tells the story in a few sentences, and its sources are named', () => {
-  for (const [id, { parts, order }] of Object.entries(ALL_CARDS)) {
+  for (const [id, { parts, order }] of Object.entries(PART_CARD_DEFINITIONS)) {
     for (const partId of order) {
       const { story, storySources = [] } = parts[partId]
       assert.ok(Array.isArray(story) && story.length, `${id}/${partId}: no story`)
@@ -68,7 +73,7 @@ test('every part tells the story in a few sentences, and its sources are named',
 })
 
 test('every link lands somewhere that exists, and no text has an em dash', () => {
-  for (const [id, { parts, variations }] of Object.entries(ALL_CARDS)) {
+  for (const [id, { parts, variations }] of Object.entries(PART_CARD_DEFINITIONS)) {
     for (const option of variations?.options ?? []) assert.ok(!`${option.label} ${option.note}`.includes('—'), `${id}: ${option.label}`)
     for (const [partId, { panel, story, storySources, label, hint }] of Object.entries(parts)) {
       const words = [label, hint, panel.eyebrow, panel.heading, panel.em, panel.lede, ...story, ...(storySources ?? []).map((s) => s.label)]
@@ -97,8 +102,8 @@ test('every link lands somewhere that exists, and no text has an em dash', () =>
 test('the card and the Lands Department seal point at each other', () => {
   const seal = FOREST_LOGOS.find(({ id }) => id === 'forest-service-lands-department')
   const back = seal.seenOn.find(({ to }) => to.view === 'cards')
-  assert.ok(back && CARDS[back.to.card] && ALL_CARDS[back.to.card].parts[back.to.part], 'the seal does not lead to the card')
-  const links = ALL_CARDS['england-expects'].parts.emblem.panel.blocks.flatMap((block) => block.links ?? [])
+  assert.ok(back && CARDS[back.to.card] && PART_CARD_DEFINITIONS[back.to.card].parts[back.to.part], 'the seal does not lead to the card')
+  const links = PART_CARD_DEFINITIONS['england-expects'].parts.emblem.panel.blocks.flatMap((block) => block.links ?? [])
   assert.ok(links.some(({ to }) => to['internal-logo'] === seal.id), 'the card does not lead to the seal')
   assert.ok(seal.sources.some(({ title }) => title.includes('Root and Branch') && title.includes('May 1922')))
 })
@@ -114,7 +119,7 @@ test('the card is the package’s drawing, its ids prefixed and its title plain'
   assert.ok(!/<title[^>]*>[^<]*(—| - )/.test(drawing))
   // Its black-on-white switch swaps exactly the two colours the drawing uses.
   const colours = new Set([...drawing.matchAll(/(?:fill|stroke)="(#[0-9A-Fa-f]{6})"/g)].map(([, c]) => c.toUpperCase()))
-  const { options } = ALL_CARDS['england-expects'].variations
+  const { options } = PART_CARD_DEFINITIONS['england-expects'].variations
   assert.deepEqual([...colours].sort(), options[1].swap.map(([from]) => from).sort())
   assert.equal(CARDS['england-expects'].prefetch, false)
 })
