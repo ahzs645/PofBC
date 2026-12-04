@@ -410,8 +410,11 @@ try {
     assert.ok(link.includes('identification-editor/index.html?url='))
     await editor.goto(new URL(link, base).href, { waitUntil: 'networkidle' })
     await editor.getByRole('button', { name: 'Laminated card', exact: true }).waitFor()
-    const inputs = await editor.locator('input').evaluateAll(nodes => nodes.map(node => node.value))
-    for (const field of card.fields.filter(field => field.kind === 'text')) assert.ok(inputs.includes(field.value), `${card.id}: editor did not import ${field.key}`)
+    const expectedValues = card.fields.filter(field => field.kind === 'text').map(field => field.value)
+    await editor.waitForFunction((values) => {
+      const inputs = [...document.querySelectorAll('input')].map(input => input.value)
+      return values.every(value => inputs.includes(value))
+    }, expectedValues)
     if (card.id === 'leighton') await capture(editor, 'nested-editor-leighton.png', { fullPage: true })
     if (card.id === 'lenfesty') {
       await editor.getByRole('button', { name: 'Laminated card', exact: true }).click()
