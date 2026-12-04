@@ -37,12 +37,12 @@ const REFERENCES = {
   'paul-bunyan': {
     src: paulBunyanReference,
     box: FOREST_SERVICE_POSTERS['paul-bunyan'].parts.overview.box,
-    caption: 'The archived advertisement in The Summerland Review, 8 August 1946, page 6, composed from the museum’s 300 dpi PDF scan and rectified to the drawing’s 1000 × 1810 unit page. It matches the supplied clipping and retains the source’s uneven ink and scan damage.'
+    caption: 'The archived advertisement in The Summerland Review, 8 August 1946, page 6, composed from the museum’s 300 dpi PDF scan and rectified to the drawing’s 1000 × 1810 unit page, with a smooth correction for the newspaper page’s warp so its lines run straight under the drawing. It matches the supplied clipping and retains the source’s uneven ink and scan damage.'
   },
   'hold-that-match': {
     src: holdThatMatchReference,
     box: FOREST_SERVICE_POSTERS['hold-that-match'].parts.overview.box,
-    caption: 'The archived advertisement in The Summerland Review, 22 August 1946, page 7, composed from the museum’s 300 dpi PDF scan and rectified to the drawing’s 1000 × 1830 unit page. This complete scan also supplies the bottom border cut off in the supplied clipping.'
+    caption: 'The archived advertisement in The Summerland Review, 22 August 1946, page 7, composed from the museum’s 300 dpi PDF scan and rectified to the drawing’s 1000 × 1830 unit page, with a smooth correction for the newspaper page’s warp so its lines run straight under the drawing. This complete scan also supplies the bottom border cut off in the supplied clipping.'
   },
   'fire-notice': {
     src: fireNoticeReference,

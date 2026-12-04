@@ -22,11 +22,13 @@ SOURCE_INTERVALS = {
     'd_left': (181.5, 184.5), 'd_top': (595.0, 598.0),
     'd_right': (226.5, 229.5), 'd_bottom': (642.5, 645.5),
     'd_width': (43.0, 47.5),
-    'd_to_ont_gap': (3.0, 9.0), 'd_to_youre_gap': (8.0, 16.0),
+    # Remeasured on the native archive: the y of you’re starts at 245.75 (17.9 from the D; the
+    # stray dot before it is not a letter), and improperly at 189.75, 6.85 right of the D.
+    'd_to_ont_gap': (3.0, 9.0), 'd_to_youre_gap': (15.0, 21.0),
     'd_top_below_ont_top': (1.0, 6.0),
     'd_bottom_to_second_baseline': (7.0, 12.0),
     'd_bottom_to_third_line_ink': (24.0, 32.0),
-    'third_line_left_relative_to_d': (-4.0, 1.0),
+    'third_line_left_relative_to_d': (4.0, 10.0),
 }
 
 

@@ -150,7 +150,7 @@ export const PAUL_BUNYAN_PANEL = {
         blocks: [
           'HAD Paul Bunyan, the legendary figure of wood-lore, written this he would have used unrestrained language in asking the people of British Columbia to guard against forest fires.',
           'The advertisement invokes the character through words alone. There is no lumberman illustration on this sheet.',
-          'The body copy uses Nimbus Roman Bold, selected through controlled comparisons with the scan. The separate initial H uses C059 Bold within its measured original footprint. The first line follows the observed word positions, including the narrower AD after the initial.',
+          'The body copy uses Nimbus Roman Bold, selected through controlled comparisons with the scan. Every paragraph is one size, measured from the scan’s x-height and ascenders. Each word sits where it was registered on the scan, at close to the font’s natural width. The separate initial H uses C059 Bold within its measured original footprint, and the narrower AD after it keeps its measured width.',
           'These are fitted modern substitutes. The original foundry faces remain unidentified.',
           { sources: [NEWSPAPER_NOTICE_SOURCES['paul-bunyan'], URW_SOURCE] }
         ]
@@ -273,7 +273,7 @@ export const HOLD_THAT_MATCH_PANEL = {
         blocks: [
           'DON’T throw away a lighted match, when you’re in a forest area. One single match improperly extinguished, can mean the loss of thousands of dollars worth of valuable timber.',
           'The punctuation and phrasing are preserved as historical copy, including the comma after “extinguished”.',
-          'Nimbus Roman Bold supplies the body copy, calibrated to the measured proportions of each paragraph. The separate initial D uses C059 Bold within its measured original footprint. Both are fitted modern substitutes; the original typefaces remain unidentified.',
+          'Nimbus Roman Bold supplies the body copy. Each paragraph is sized from the scan’s x-height and ascenders, and each word sits at its registered position, close to the font’s natural width. The separate initial D uses C059 Bold within its measured original footprint. Both are fitted modern substitutes; the original typefaces remain unidentified.',
           { sources: [NEWSPAPER_NOTICE_SOURCES['hold-that-match'], URW_SOURCE] }
         ]
       }

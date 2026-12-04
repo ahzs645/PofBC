@@ -1,0 +1,944 @@
+{
+  "id": "paul-bunyan",
+  "method": "Per paragraph, the type height is measured from row-ink profiles averaged over its lines (x-height and ascender edges, which do not depend on stroke weight) against the same profiles of the drawing; height_scale multiplies the layout cap height. Each body word, set at its natural width times one paragraph scale, was registered on the refined archive by its Dice-maximising shift, left to right, each search starting from the previous word’s shift, the plain setting and a normal space after the previous word (a word below Dice 0.5 keeps the previous shift). A first word with a measured first_word_x in the layout (beside a drop capital) is anchored there instead. Lines start plainly justified across their measured extent, a double space after a sentence counting twice. The paragraph scale is the one of largest mean word Dice between 0.90 and 1.06, and the words are registered again at that scale. working_x is the ink start; baseline_shift is the median vertical shift of the line's words, so each line keeps one straight baseline. Measured by refine_registration.py; not a traced outline.",
+  "offsets_method": "Display lines and the headline keep their measured setting and move by one registered shift each, in working units.",
+  "paragraphs": {
+    "opening": {
+      "height_scale": 0.992,
+      "width_scale": 1.015,
+      "previous_width_scale": 1.0,
+      "profile_before": {
+        "x_height": [
+          13.82,
+          14.0
+        ],
+        "ascender": [
+          20.2,
+          20.27
+        ],
+        "ratio": 0.9918
+      },
+      "profile_after": {
+        "x_height": [
+          13.81,
+          13.85
+        ],
+        "ascender": [
+          20.13,
+          20.27
+        ],
+        "ratio": 0.9951
+      },
+      "mean_word_dice_by_width_scale": {
+        "0.9": 0.6114,
+        "0.91": 0.6236,
+        "0.92": 0.6341,
+        "0.93": 0.6469,
+        "0.94": 0.6656,
+        "0.95": 0.6872,
+        "0.96": 0.7117,
+        "0.97": 0.7349,
+        "0.98": 0.7607,
+        "0.99": 0.7809,
+        "1.0": 0.7988,
+        "1.01": 0.8076,
+        "1.02": 0.8077,
+        "1.03": 0.7945,
+        "1.04": 0.7762,
+        "1.05": 0.7522,
+        "1.06": 0.7285
+      },
+      "words": 29,
+      "registered_words": 29
+    },
+    "timber": {
+      "height_scale": 0.927,
+      "width_scale": 1.02,
+      "previous_width_scale": 1.0,
+      "profile_before": {
+        "x_height": [
+          13.69,
+          14.84
+        ],
+        "ascender": [
+          19.99,
+          21.49
+        ],
+        "ratio": 0.9266
+      },
+      "profile_after": {
+        "x_height": [
+          13.74,
+          13.75
+        ],
+        "ascender": [
+          20.06,
+          19.98
+        ],
+        "ratio": 1.0015
+      },
+      "mean_word_dice_by_width_scale": {
+        "0.9": 0.5615,
+        "0.91": 0.5744,
+        "0.92": 0.5905,
+        "0.93": 0.611,
+        "0.94": 0.635,
+        "0.95": 0.6587,
+        "0.96": 0.6845,
+        "0.97": 0.7121,
+        "0.98": 0.7383,
+        "0.99": 0.7619,
+        "1.0": 0.7803,
+        "1.01": 0.7944,
+        "1.02": 0.7993,
+        "1.03": 0.7962,
+        "1.04": 0.7871,
+        "1.05": 0.7682,
+        "1.06": 0.7455
+      },
+      "words": 43,
+      "registered_words": 43
+    },
+    "precautions": {
+      "height_scale": 0.919,
+      "width_scale": 1.02,
+      "previous_width_scale": 1.0,
+      "profile_before": {
+        "x_height": [
+          13.76,
+          14.99
+        ],
+        "ascender": [
+          20.04,
+          21.79
+        ],
+        "ratio": 0.919
+      },
+      "profile_after": {
+        "x_height": [
+          13.84,
+          13.76
+        ],
+        "ascender": [
+          20.22,
+          20.02
+        ],
+        "ratio": 1.0078
+      },
+      "mean_word_dice_by_width_scale": {
+        "0.9": 0.5998,
+        "0.91": 0.6076,
+        "0.92": 0.6153,
+        "0.93": 0.6291,
+        "0.94": 0.6472,
+        "0.95": 0.6654,
+        "0.96": 0.6854,
+        "0.97": 0.7092,
+        "0.98": 0.736,
+        "0.99": 0.7615,
+        "1.0": 0.7869,
+        "1.01": 0.8042,
+        "1.02": 0.8128,
+        "1.03": 0.809,
+        "1.04": 0.7942,
+        "1.05": 0.7732,
+        "1.06": 0.7482
+      },
+      "words": 36,
+      "registered_words": 36
+    }
+  },
+  "line_offsets": {
+    "subheading": {
+      "shift": [
+        1.0,
+        0.0
+      ],
+      "dice": 0.764
+    },
+    "slogan": {
+      "shift": [
+        0.5,
+        4.0
+      ],
+      "dice": 0.787
+    },
+    "service": {
+      "shift": [
+        0.5,
+        -1.0
+      ],
+      "dice": 0.831
+    },
+    "department": {
+      "shift": [
+        0.0,
+        1.5
+      ],
+      "dice": 0.808
+    },
+    "address-left": {
+      "shift": [
+        -0.5,
+        1.5
+      ],
+      "dice": 0.665
+    }
+  },
+  "lines": {
+    "opening-1": {
+      "height_scale": 0.992,
+      "width_scale": 1.015,
+      "baseline_shift": -0.75,
+      "words": [
+        {
+          "text": "AD",
+          "working_x": 189.89,
+          "working_width": 37.333,
+          "registered": true,
+          "dice": 0.88
+        },
+        {
+          "text": "Paul",
+          "working_x": 241.5,
+          "registered": true,
+          "dice": 0.837
+        },
+        {
+          "text": "Bunyan,",
+          "working_x": 317.33,
+          "registered": true,
+          "dice": 0.847
+        },
+        {
+          "text": "the",
+          "working_x": 437.56,
+          "registered": true,
+          "dice": 0.839
+        },
+        {
+          "text": "legendary",
+          "working_x": 495.5,
+          "registered": true,
+          "dice": 0.808
+        },
+        {
+          "text": "figure",
+          "working_x": 640.17,
+          "registered": true,
+          "dice": 0.734
+        },
+        {
+          "text": "of",
+          "working_x": 732.06,
+          "registered": true,
+          "dice": 0.78
+        },
+        {
+          "text": "wood-",
+          "working_x": 773.94,
+          "registered": true,
+          "dice": 0.785
+        }
+      ]
+    },
+    "opening-2": {
+      "height_scale": 0.992,
+      "width_scale": 1.015,
+      "baseline_shift": -1.5,
+      "words": [
+        {
+          "text": "lore,",
+          "working_x": 202.73,
+          "registered": true,
+          "dice": 0.809
+        },
+        {
+          "text": "written",
+          "working_x": 266.83,
+          "registered": true,
+          "dice": 0.799
+        },
+        {
+          "text": "this",
+          "working_x": 366.22,
+          "registered": true,
+          "dice": 0.806
+        },
+        {
+          "text": "he",
+          "working_x": 421.41,
+          "registered": true,
+          "dice": 0.84
+        },
+        {
+          "text": "would",
+          "working_x": 459.39,
+          "registered": true,
+          "dice": 0.844
+        },
+        {
+          "text": "have",
+          "working_x": 546.24,
+          "registered": true,
+          "dice": 0.82
+        },
+        {
+          "text": "used",
+          "working_x": 617.12,
+          "registered": true,
+          "dice": 0.842
+        },
+        {
+          "text": "unrestrained",
+          "working_x": 685.24,
+          "registered": true,
+          "dice": 0.826
+        }
+      ]
+    },
+    "opening-3": {
+      "height_scale": 0.992,
+      "width_scale": 1.015,
+      "baseline_shift": -1.0,
+      "words": [
+        {
+          "text": "language",
+          "working_x": 142.56,
+          "registered": true,
+          "dice": 0.744
+        },
+        {
+          "text": "in",
+          "working_x": 270.28,
+          "registered": true,
+          "dice": 0.849
+        },
+        {
+          "text": "asking",
+          "working_x": 306.32,
+          "registered": true,
+          "dice": 0.801
+        },
+        {
+          "text": "the",
+          "working_x": 399.25,
+          "registered": true,
+          "dice": 0.816
+        },
+        {
+          "text": "people",
+          "working_x": 449.57,
+          "registered": true,
+          "dice": 0.842
+        },
+        {
+          "text": "of",
+          "working_x": 546.48,
+          "registered": true,
+          "dice": 0.818
+        },
+        {
+          "text": "British",
+          "working_x": 588.4,
+          "registered": true,
+          "dice": 0.803
+        },
+        {
+          "text": "Columbia",
+          "working_x": 688.92,
+          "registered": true,
+          "dice": 0.781
+        },
+        {
+          "text": "to",
+          "working_x": 829.82,
+          "registered": true,
+          "dice": 0.826
+        }
+      ]
+    },
+    "opening-4": {
+      "height_scale": 0.992,
+      "width_scale": 1.015,
+      "baseline_shift": -1.0,
+      "words": [
+        {
+          "text": "guard",
+          "working_x": 142.52,
+          "registered": true,
+          "dice": 0.717
+        },
+        {
+          "text": "against",
+          "working_x": 224.72,
+          "registered": true,
+          "dice": 0.785
+        },
+        {
+          "text": "forest",
+          "working_x": 327.58,
+          "registered": true,
+          "dice": 0.81
+        },
+        {
+          "text": "fires.",
+          "working_x": 412.95,
+          "registered": true,
+          "dice": 0.797
+        }
+      ]
+    },
+    "timber-1": {
+      "height_scale": 0.927,
+      "width_scale": 1.02,
+      "baseline_shift": 0.0,
+      "words": [
+        {
+          "text": "Forest",
+          "working_x": 199.48,
+          "registered": true,
+          "dice": 0.806
+        },
+        {
+          "text": "fires",
+          "working_x": 291.0,
+          "registered": true,
+          "dice": 0.81
+        },
+        {
+          "text": "are",
+          "working_x": 354.99,
+          "registered": true,
+          "dice": 0.818
+        },
+        {
+          "text": "not",
+          "working_x": 406.08,
+          "registered": true,
+          "dice": 0.817
+        },
+        {
+          "text": "only",
+          "working_x": 456.82,
+          "registered": true,
+          "dice": 0.764
+        },
+        {
+          "text": "dangerous",
+          "working_x": 521.11,
+          "registered": true,
+          "dice": 0.786
+        },
+        {
+          "text": "and",
+          "working_x": 663.35,
+          "registered": true,
+          "dice": 0.864
+        },
+        {
+          "text": "costly,",
+          "working_x": 720.48,
+          "registered": true,
+          "dice": 0.786
+        },
+        {
+          "text": "but",
+          "working_x": 812.65,
+          "registered": true,
+          "dice": 0.882
+        }
+      ]
+    },
+    "timber-2": {
+      "height_scale": 0.927,
+      "width_scale": 1.02,
+      "baseline_shift": 0.5,
+      "words": [
+        {
+          "text": "they",
+          "working_x": 142.89,
+          "registered": true,
+          "dice": 0.784
+        },
+        {
+          "text": "deprive",
+          "working_x": 214.07,
+          "registered": true,
+          "dice": 0.794
+        },
+        {
+          "text": "great",
+          "working_x": 325.99,
+          "registered": true,
+          "dice": 0.722
+        },
+        {
+          "text": "areas",
+          "working_x": 407.54,
+          "registered": true,
+          "dice": 0.816
+        },
+        {
+          "text": "of",
+          "working_x": 489.04,
+          "registered": true,
+          "dice": 0.837
+        },
+        {
+          "text": "future",
+          "working_x": 537.08,
+          "registered": true,
+          "dice": 0.807
+        },
+        {
+          "text": "yields",
+          "working_x": 637.28,
+          "registered": true,
+          "dice": 0.792
+        },
+        {
+          "text": "of",
+          "working_x": 730.05,
+          "registered": true,
+          "dice": 0.774
+        },
+        {
+          "text": "timber",
+          "working_x": 770.09,
+          "registered": true,
+          "dice": 0.848
+        }
+      ]
+    },
+    "timber-3": {
+      "height_scale": 0.927,
+      "width_scale": 1.02,
+      "baseline_shift": 0.0,
+      "words": [
+        {
+          "text": "—timber",
+          "working_x": 136.85,
+          "registered": true,
+          "dice": 0.811
+        },
+        {
+          "text": "which",
+          "working_x": 273.74,
+          "registered": true,
+          "dice": 0.814
+        },
+        {
+          "text": "gives",
+          "working_x": 366.95,
+          "registered": true,
+          "dice": 0.769
+        },
+        {
+          "text": "employment",
+          "working_x": 453.6,
+          "registered": true,
+          "dice": 0.647
+        },
+        {
+          "text": "to",
+          "working_x": 630.34,
+          "registered": true,
+          "dice": 0.862
+        },
+        {
+          "text": "thousands",
+          "working_x": 678.82,
+          "registered": true,
+          "dice": 0.773
+        },
+        {
+          "text": "of",
+          "working_x": 827.88,
+          "registered": true,
+          "dice": 0.786
+        }
+      ]
+    },
+    "timber-4": {
+      "height_scale": 0.927,
+      "width_scale": 1.02,
+      "baseline_shift": 0.0,
+      "words": [
+        {
+          "text": "workers,",
+          "working_x": 143.31,
+          "registered": true,
+          "dice": 0.767
+        },
+        {
+          "text": "makes",
+          "working_x": 270.2,
+          "registered": true,
+          "dice": 0.845
+        },
+        {
+          "text": "vast",
+          "working_x": 370.16,
+          "registered": true,
+          "dice": 0.845
+        },
+        {
+          "text": "markets",
+          "working_x": 437.52,
+          "registered": true,
+          "dice": 0.82
+        },
+        {
+          "text": "for",
+          "working_x": 563.6,
+          "registered": true,
+          "dice": 0.775
+        },
+        {
+          "text": "British",
+          "working_x": 622.21,
+          "registered": true,
+          "dice": 0.816
+        },
+        {
+          "text": "Columbia",
+          "working_x": 730.88,
+          "registered": true,
+          "dice": 0.813
+        }
+      ]
+    },
+    "timber-5": {
+      "height_scale": 0.927,
+      "width_scale": 1.02,
+      "baseline_shift": -0.75,
+      "words": [
+        {
+          "text": "products,",
+          "working_x": 142.76,
+          "registered": true,
+          "dice": 0.728
+        },
+        {
+          "text": "and",
+          "working_x": 274.08,
+          "registered": true,
+          "dice": 0.824
+        },
+        {
+          "text": "supplies",
+          "working_x": 341.04,
+          "registered": true,
+          "dice": 0.828
+        },
+        {
+          "text": "lumber",
+          "working_x": 463.4,
+          "registered": true,
+          "dice": 0.847
+        },
+        {
+          "text": "for",
+          "working_x": 576.59,
+          "registered": true,
+          "dice": 0.781
+        },
+        {
+          "text": "housing",
+          "working_x": 635.27,
+          "registered": true,
+          "dice": 0.702
+        },
+        {
+          "text": "in",
+          "working_x": 751.92,
+          "registered": true,
+          "dice": 0.846
+        },
+        {
+          "text": "these",
+          "working_x": 791.65,
+          "registered": true,
+          "dice": 0.822
+        }
+      ]
+    },
+    "timber-6": {
+      "height_scale": 0.927,
+      "width_scale": 1.02,
+      "baseline_shift": -0.5,
+      "words": [
+        {
+          "text": "critical",
+          "working_x": 142.22,
+          "registered": true,
+          "dice": 0.773
+        },
+        {
+          "text": "shortage",
+          "working_x": 240.86,
+          "registered": true,
+          "dice": 0.708
+        },
+        {
+          "text": "days.",
+          "working_x": 358.0,
+          "registered": true,
+          "dice": 0.826
+        }
+      ]
+    },
+    "precautions-1": {
+      "height_scale": 0.919,
+      "width_scale": 1.02,
+      "baseline_shift": -1.5,
+      "words": [
+        {
+          "text": "It",
+          "working_x": 186.63,
+          "registered": true,
+          "dice": 0.81
+        },
+        {
+          "text": "is",
+          "working_x": 214.7,
+          "registered": true,
+          "dice": 0.785
+        },
+        {
+          "text": "not",
+          "working_x": 244.45,
+          "registered": true,
+          "dice": 0.807
+        },
+        {
+          "text": "enough",
+          "working_x": 293.32,
+          "registered": true,
+          "dice": 0.783
+        },
+        {
+          "text": "that",
+          "working_x": 392.2,
+          "registered": true,
+          "dice": 0.824
+        },
+        {
+          "text": "each",
+          "working_x": 451.51,
+          "registered": true,
+          "dice": 0.847
+        },
+        {
+          "text": "individual",
+          "working_x": 519.65,
+          "registered": true,
+          "dice": 0.812
+        },
+        {
+          "text": "give",
+          "working_x": 660.67,
+          "registered": true,
+          "dice": 0.75
+        },
+        {
+          "text": "immediate",
+          "working_x": 723.23,
+          "registered": true,
+          "dice": 0.805
+        }
+      ]
+    },
+    "precautions-2": {
+      "height_scale": 0.919,
+      "width_scale": 1.02,
+      "baseline_shift": -2.5,
+      "words": [
+        {
+          "text": "warning",
+          "working_x": 145.57,
+          "registered": true,
+          "dice": 0.763
+        },
+        {
+          "text": "when",
+          "working_x": 266.21,
+          "registered": true,
+          "dice": 0.83
+        },
+        {
+          "text": "discovering",
+          "working_x": 344.83,
+          "registered": true,
+          "dice": 0.796
+        },
+        {
+          "text": "fire",
+          "working_x": 506.55,
+          "registered": true,
+          "dice": 0.786
+        },
+        {
+          "text": "in",
+          "working_x": 566.25,
+          "registered": true,
+          "dice": 0.875
+        },
+        {
+          "text": "forest",
+          "working_x": 609.13,
+          "registered": true,
+          "dice": 0.762
+        },
+        {
+          "text": "lands.",
+          "working_x": 697.41,
+          "registered": true,
+          "dice": 0.854
+        },
+        {
+          "text": "Each",
+          "working_x": 793.02,
+          "registered": true,
+          "dice": 0.812
+        }
+      ]
+    },
+    "precautions-3": {
+      "height_scale": 0.919,
+      "width_scale": 1.02,
+      "baseline_shift": -3.0,
+      "words": [
+        {
+          "text": "person",
+          "working_x": 144.9,
+          "registered": true,
+          "dice": 0.803
+        },
+        {
+          "text": "should",
+          "working_x": 250.45,
+          "registered": true,
+          "dice": 0.828
+        },
+        {
+          "text": "ensure",
+          "working_x": 354.07,
+          "registered": true,
+          "dice": 0.828
+        },
+        {
+          "text": "that",
+          "working_x": 457.24,
+          "registered": true,
+          "dice": 0.813
+        },
+        {
+          "text": "precautions",
+          "working_x": 523.03,
+          "registered": true,
+          "dice": 0.794
+        },
+        {
+          "text": "are",
+          "working_x": 687.54,
+          "registered": true,
+          "dice": 0.853
+        },
+        {
+          "text": "observed",
+          "working_x": 744.24,
+          "registered": true,
+          "dice": 0.832
+        }
+      ]
+    },
+    "precautions-4": {
+      "height_scale": 0.919,
+      "width_scale": 1.02,
+      "baseline_shift": -3.5,
+      "words": [
+        {
+          "text": "when",
+          "working_x": 145.89,
+          "registered": true,
+          "dice": 0.821
+        },
+        {
+          "text": "making",
+          "working_x": 222.39,
+          "registered": true,
+          "dice": 0.797
+        },
+        {
+          "text": "a",
+          "working_x": 324.71,
+          "registered": true,
+          "dice": 0.857
+        },
+        {
+          "text": "camp",
+          "working_x": 346.42,
+          "registered": true,
+          "dice": 0.858
+        },
+        {
+          "text": "fire,",
+          "working_x": 424.55,
+          "registered": true,
+          "dice": 0.771
+        },
+        {
+          "text": "lighting",
+          "working_x": 486.29,
+          "registered": true,
+          "dice": 0.779
+        },
+        {
+          "text": "a",
+          "working_x": 593.78,
+          "registered": true,
+          "dice": 0.774
+        },
+        {
+          "text": "match,",
+          "working_x": 617.98,
+          "registered": true,
+          "dice": 0.829
+        },
+        {
+          "text": "or",
+          "working_x": 713.87,
+          "registered": true,
+          "dice": 0.836
+        },
+        {
+          "text": "smoking",
+          "working_x": 749.85,
+          "registered": true,
+          "dice": 0.799
+        }
+      ]
+    },
+    "precautions-5": {
+      "height_scale": 0.919,
+      "width_scale": 1.02,
+      "baseline_shift": -3.25,
+      "words": [
+        {
+          "text": "a",
+          "working_x": 145.02,
+          "registered": true,
+          "dice": 0.886
+        },
+        {
+          "text": "cigarette.",
+          "working_x": 172.13,
+          "registered": true,
+          "dice": 0.755
+        }
+      ]
+    }
+  }
+}

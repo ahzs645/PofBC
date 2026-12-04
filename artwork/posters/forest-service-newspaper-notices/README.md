@@ -75,7 +75,7 @@ Native-scale comparisons changed the initial font selection and sizing:
 
 | Role | Final font | Treatment |
 | --- | --- | --- |
-| Ordinary paragraphs | **Nimbus Roman Bold** | Selected by controlled overlap with natural word metrics; local paragraph size and the documented horizontal fits follow the source. |
+| Ordinary paragraphs | **Nimbus Roman Bold** | Selected by controlled overlap with natural word metrics. Each paragraph's size comes from measured x-height and ascender profiles; words sit at their registered positions at near-natural width (see below). |
 | Large H and D drop capitals | **C059 Bold** | Tested separately inside the original measured footprints; the explicitly placed glyphs remain grouped with their opening paragraphs. |
 | Address lettering | **Old Standard TT Bold**, bundled as **PofBC Forest Newspaper Text** | The earlier address treatment is retained. |
 | Forest Service identification | **C059 Bold** | Measured word positions and letter spacing; title case in Paul, uppercase in Hold. |
@@ -84,13 +84,19 @@ Native-scale comparisons changed the initial font selection and sizing:
 
 The first proof used Caslon at 13.5-pixel cap height, followed by Old Standard Bold at 12.5 pixels. A follow-up controlled test compared fonts at measured local cap heights while retaining natural word metrics, so individual word stretching could not conceal a mismatch. Nimbus Roman Bold improved the mean soft-Dice overlap across twelve Paul opening words from **0.742 to 0.841**, without horizontal compression. These are diagnostic sample scores, not whole-page accuracy or typeface authentication.
 
-The measured Paul opening uses an **11.8-pixel** cap height; its timber and precautions paragraphs use **12.5** and **12.6**. Hold uses **12.8**, **12.5** and **13.3** for its opening, timber and rangers paragraphs. These values are in the supplied screenshots' coordinate systems and are mapped into the working canvases. Hold's justified opening and rangers lines use consistent horizontal factors of **0.948** and **0.942**; the timber paragraph uses natural width. Final ragged lines retain their measured whole-line width fits. In a balanced sixteen-word Hold test, this calibrated Nimbus treatment scored **0.805**, compared with **0.708** for Old Standard at the matched local sizes.
+The single-letter measurements first gave Paul's opening an **11.8-pixel** cap height, and its timber and precautions paragraphs **12.5** and **12.6**. Hold's opening, timber and rangers paragraphs had **12.8**, **12.5** and **13.3**. In a balanced sixteen-word Hold test, the calibrated Nimbus treatment scored **0.805**, compared with **0.708** for Old Standard at the matched local sizes.
+
+A later whole-page overlay analysis (`source/registration-refinement.md`) replaced those sizes. It measures each paragraph from x-height and ascender row profiles, which stroke weight does not bias.
+- **Paul:** all three paragraphs come out at one size, about **11.6** supplied pixels.
+- **Hold:** **12.3**, **12.4** and **12.7**.
+- **Width:** each paragraph then takes one horizontal scale between **0.99** and **1.02**, near Nimbus's natural width.
+- **Placement:** every body word sits at its registered position on one straight baseline per line, so justification no longer drifts and short last lines are not stretched.
 
 The large **H is explicitly positioned**, as a separate font glyph inside the opening paragraph layer. Its source-derived box is retained: x 105, baseline 383, width 28 and cap height 28 in supplied-image coordinates. The native scan supports that placement. C059 Bold gives a closer H shape in that fixed footprint than the previous Old Standard Bold. Hold's D also uses C059, and its previously oversized width is corrected to the measured working ink box **x 182.667, y 596.444, width 45.333, height 47.556**. Neither initial is an automatic text float.
 
 Paul's **AD has the same capital height as P and B** in the source; it is not reduced to a smaller cap size. Its narrower observed width is fitted separately to **37.333 working units**. The first line then uses observed word starts while the remaining words keep Nimbus's natural metrics. This brings Paul back to its observed x 240 instead of shifting H to compensate for lettering width.
 
-`source/font-refinement.md`, `source/paragraph-cap-heights.json`, `source/paul-opening-word-anchors.json` and the refinement review sheets document the current choices. `review/body-font-comparison.png` and `source/body-font-review.md` retain the earlier word-box-normalized study as history. No exact original foundry face is asserted. The service capitals remain approximately 19 supplied pixels for Paul and 20.5 for Hold.
+`source/font-refinement.md`, `source/registration-refinement.md`, `source/*-word-registration.json`, `source/paragraph-cap-heights.json`, `source/paul-opening-word-anchors.json` and the refinement review sheets document the current choices. `review/body-font-comparison.png` and `source/body-font-review.md` retain the earlier word-box-normalized study as history. No exact original foundry face is asserted. The service capitals remain approximately 19 supplied pixels for Paul and 20.5 for Hold.
 
 Old Standard and Libre Franklin derivatives retain their OFL notices. C059 and Nimbus Roman are supplied unmodified with the URW copyright, AGPL-3 and font-exception text. See [`fonts/README.md`](fonts/README.md) for individual files and source links.
 
@@ -120,6 +126,7 @@ From the repository root:
 ```bash
 python artwork/posters/forest-service-newspaper-notices/source/build_headline.py
 python artwork/posters/forest-service-newspaper-notices/source/build_display_serif.py
+python artwork/posters/forest-service-newspaper-notices/source/refine_registration.py
 python artwork/posters/forest-service-newspaper-notices/source/build.py
 python artwork/posters/forest-service-newspaper-notices/source/validate_fonts.py
 python artwork/posters/forest-service-newspaper-notices/source/audit_drop_caps.py src/posters/forest-service/paul-bunyan.svg --json artwork/posters/forest-service-newspaper-notices/source/drop-cap-validation.json
@@ -130,7 +137,11 @@ node --test src/posters/catalogue.test.js
 
 The build uses Python, FontTools, NumPy, Pillow and PyMuPDF; the independent drop-cap bounds audit also uses Inkscape. Held upstream sources are read from `artwork/notices/rule-of-road/fonts/`. The three unmodified URW OTFs and the generated display fonts are supplied in this package. `prepare_layout.py` records the measured transcription, paragraph size/width calibrations and opening word anchors; ordinary edits can be made directly in `source/*-layout.json`. More detailed word/letter positions are in `source/*-word-boxes.json`.
 
-The production build creates both SVG forms, the rectified viewer references, source/vector sheets, ink overlays and structural validation. It reads source pixels only for reference preparation and review. Glyph geometry is built from manually authored paths, fonts and the held vector component.
+`refine_registration.py` refits two things against a plainly justified build, so rerunning it reproduces its output:
+- the smooth page-warp correction stored as `working_refinement` in `source/*-registration.json`;
+- the body word positions, paragraph sizes and display-line shifts in `source/*-word-registration.json`.
+
+Run it again after changing a layout, and then rebuild. The production build creates both SVG forms, the rectified viewer references, source/vector sheets, ink overlays and structural validation. It reads source pixels only for reference preparation and review. Glyph geometry is built from manually authored paths, fonts and the held vector component.
 
 For desktop text editing, install the supplied TTF/OTF files before opening an editable SVG. Embedded fonts support compatible SVG viewers; desktop editors vary in their treatment of embedded font data. Display text is positioned by word or letter to retain the source spacing, so substantial wording changes require reflow. Use the outlined masters for consistent appearance without font installation.
 

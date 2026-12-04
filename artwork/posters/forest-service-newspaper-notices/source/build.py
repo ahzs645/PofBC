@@ -38,6 +38,22 @@ GLYPHS = json.loads((SOURCE / 'headline-glyphs.json').read_text())
 FIT_LOG = {}
 WORD_BOXES = {slug: json.loads((SOURCE / f'{slug}-word-boxes.json').read_text())
               for slug in ['paul-bunyan', 'hold-that-match']}
+# Registered body-word positions from refine_registration.py. That script turns this off to
+# measure the plainly justified setting, so its measurements do not feed back on themselves.
+USE_WORD_REGISTRATION = True
+
+
+def registration_record(slug):
+    path = SOURCE / f'{slug}-word-registration.json'
+    return json.loads(path.read_text()) if path.exists() and USE_WORD_REGISTRATION else {}
+
+
+def word_registration(slug):
+    return registration_record(slug).get('lines', {})
+
+
+def line_offset(slug, key):
+    return registration_record(slug).get('line_offsets', {}).get(key, {}).get('shift', [0.0, 0.0])
 
 
 def element(tag, attributes=None, text=None):
@@ -124,6 +140,45 @@ def point(H, x, y):
     return result[:2] / result[2]
 
 
+def refinement_field(refinement, x, y):
+    """The smooth residual displacement, in working units, of the archive after the four-corner
+    homography: the scan's content for working point p lies at p + field(p)."""
+    u = 2*np.asarray(x, float)/refinement['working_size'][0] - 1
+    v = 2*np.asarray(y, float)/refinement['working_size'][1] - 1
+    result = []
+    for component in ['dx', 'dy']:
+        terms = refinement[component]
+        result.append(sum(c*u**i*v**j for (i, j), c in zip(terms['terms'], terms['coefficients'])))
+    return result
+
+
+def rectified(slug, scale=1, refine=True, step=16):
+    """The archival scan in working space at `scale` pixels per unit: the recorded four-corner
+    homography, then, when the registration records one, its smooth residual refinement."""
+    reg = mapping(slug)
+    w, h = reg['working_size']
+    W, Hh = round(w*scale), round(h*scale)
+    source = Image.open(ROOT/'references'/f'{slug}-summerland-1946-source.png').convert('L')
+    inverse = np.linalg.inv(reg['archive_to_working_homography'])
+    refinement = reg.get('working_refinement') if refine else None
+
+    def archive(u, v):
+        x, y = u/scale, v/scale
+        if refinement:
+            dx, dy = refinement_field(refinement, x, y)
+            x, y = x+dx, y+dy
+        q = inverse @ np.array([x, y, 1.0])
+        return float(q[0]/q[2]), float(q[1]/q[2])
+
+    mesh = []
+    for y0 in range(0, Hh, step):
+        for x0 in range(0, W, step):
+            x1, y1 = min(W, x0+step), min(Hh, y0+step)
+            quad = (*archive(x0, y0), *archive(x0, y1), *archive(x1, y1), *archive(x1, y0))
+            mesh.append(((x0, y0, x1, y1), quad))
+    return source.transform((W, Hh), Image.Transform.MESH, mesh, Image.Resampling.BICUBIC, fillcolor=255)
+
+
 def mapped_line(line, H):
     x, baseline = point(H, line['x'], line['baseline'])
     x2, _ = point(H, line['x'] + line['width'], line['baseline'])
@@ -146,6 +201,23 @@ def placements(line, H, slug):
     sy = cap_height / cap
     mode = line['mode']
     result = []
+    registered = word_registration(slug).get(line['id']) if USE_WORD_REGISTRATION else None
+    if registered:
+        # Body words at their registered positions on the refined archive, each at the font's
+        # natural width (with the paragraph's documented horizontal scale) on one straight baseline.
+        # The paragraph's type height, measured from row profiles, scales the layout cap height.
+        words = registered['words']
+        assert [word['text'] for word in words] == line['text'].split()
+        sy *= registered['height_scale']
+        baseline += registered['baseline_shift']
+        for word in words:
+            d,bounds,_ = outline(word['text'],key)
+            sx = word['working_width']/(bounds[2]-bounds[0]) if 'working_width' in word else sy*registered['width_scale']
+            result.append((word['text'],d,sx,sy,word['working_x']-bounds[0]*sx,baseline))
+        FIT_LOG[f'{slug}/{line["id"]}'] = {'mode':'registered body words; natural word metrics',
+                                            'cap_height':round(cap_height*registered['height_scale'],3),
+                                            'width_ratio':registered['width_scale'],'baseline_shift':registered['baseline_shift']}
+        return result
     if mode == 'positioned-words':
         words = line['word_positions']
         assert ' '.join(word['text'] for word in words) == ' '.join(line['text'].split())
@@ -231,7 +303,9 @@ def add_type(parent, line, H, slug, editable):
     group = element('g', {'id': f'{slug}-{line["id"]}', 'aria-label': line['text']})
     parent.append(group)
     key = line['font']
+    ox, oy = line_offset(slug, line['id'])
     for text, d, sx, sy, tx, baseline in placements(line, H, slug):
+        tx, baseline = tx+ox, baseline+oy
         if editable:
             group.append(element('text', {
                 'transform': f'matrix({scale_fmt(sx)} 0 0 {scale_fmt(sy)} {fmt(tx)} {fmt(baseline)})',
@@ -275,7 +349,7 @@ def build_svg(layout, editable=False):
         },
         'crest': 'Related PofBC reconstruction of 1960 museum-report arms; exact 1946 engraving unverified',
         'caption': 'Editorial reading of two small lines in the archived scan; damaged letters regularized',
-        'source_processing': 'Complete 300 dpi composited PDF crop, with a recorded four-corner projective registration',
+        'source_processing': 'Complete 300 dpi composited PDF crop, with a recorded four-corner projective registration and a smooth page-warp refinement; body words registered on the refined scan',
         'uncertainties': ['original foundry faces', 'exact engraved heraldic block', 'first publication/creation dates', 'original physical dimensions'],
     }, ensure_ascii=False)))
     if editable:
@@ -333,11 +407,12 @@ def build_svg(layout, editable=False):
     baselines=[point(H,p['x'],p['y']+p['height'])[1] for p in headline]
     # The clean sheet straightens local scan warp to one baseline/cap height.
     top=float(np.mean(tops)); baseline=float(np.mean(baselines)); sy=(baseline-top)/1000
+    ox,oy=line_offset(slug,'headline'); top+=oy; baseline+=oy
     groups['headline'].set('fill-rule','evenodd')
     for i,p in enumerate(headline):
         glyph=GLYPHS['glyphs'][p['char']]
-        x=point(H,p['x'],p['y']+p['height'])[0]
-        x2=point(H,p['x']+p['width'],p['y']+p['height'])[0]
+        x=point(H,p['x'],p['y']+p['height'])[0]+ox
+        x2=point(H,p['x']+p['width'],p['y']+p['height'])[0]+ox
         sx=(x2-x)/glyph['width']
         if editable:
             groups['headline'].append(element('text',{'id':f'{prefix}-headline-letter-{i+1}',
@@ -379,10 +454,7 @@ def render(path):
 
 def review(layout):
     slug=layout['id']; w,h=layout['viewbox'][2:]
-    reg=mapping(slug)
-    source=Image.open(ROOT/'references'/f'{slug}-summerland-1946-source.png').convert('L')
-    inverse=np.linalg.inv(reg['archive_to_working_homography']);inverse/=inverse[2,2]
-    reference=source.transform((w,h),Image.Transform.PERSPECTIVE,tuple(inverse.ravel()[:8]),Image.Resampling.BICUBIC,fillcolor=255)
+    reference=rectified(slug)
     reference.save(APP/f'{slug}.reference.webp',quality=94)
     reference.save(ROOT/'review'/f'{slug}-rectified-source.png')
     vector=render(APP/f'{slug}.svg')
