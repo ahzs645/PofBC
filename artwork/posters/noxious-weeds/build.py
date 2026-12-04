@@ -1,6 +1,6 @@
-"""Build the site's drawings of the three Noxious Weeds pieces from their supplied PDFs.
+"""Build the site's drawings of the two Noxious Weeds posters from their supplied PDFs.
 
-The PDFs (Ministry of Forests, Forest Practices Branch; made in 1999 and 2000) are photographs and
+The PDFs (Ministry of Forests, Forest Practices Branch; made in 2000) are photographs and
 illustrations placed as JPEG images, with the copy as live text in fonts the files do not carry:
 Univers and Eurostile. So any viewer of the PDFs sets the copy in whatever it has. This build sets
 it deliberately, in free faces that are close in width and spirit, and outlines it:
@@ -11,8 +11,7 @@ it deliberately, in free faces that are close in width and spirit, and outlines 
     Eurostile Bold Extended       Michroma
 
 Each glyph keeps the position the PDF gives it, so lines keep their length and breaks; only the
-letter shapes are the substitute's. The fonts embedded in the PDFs (the leaflet's Mekanik headings,
-Trebuchet and its bullets) are their own.
+letter shapes are the substitute's.
 
 For each piece:
 
@@ -30,7 +29,7 @@ For each piece:
 Needs poppler-utils (pdftocairo) and lxml, and the substitute faces, which are fetched into `fonts/`
 (left out of git) on the first run:
 
-    python3 build.py P071.pdf P072.pdf P073.pdf
+    python3 build.py P072.pdf P073.pdf
 """
 import base64
 import hashlib
@@ -126,29 +125,7 @@ EXPLOSION = {
     },
 }
 
-BEWARE = {
-    'slug': 'beware-these-alien-invaders',
-    'prefix': 'btai',
-    'title': 'Beware These Alien Invaders',
-    'pages': [1, 2, 3, 4, 5],
-    'gap': 36,  # points between the screens as they are stacked
-    'photos': [],
-    'parts': {
-        # Regions on the stacked sheet: screen n starts at (n - 1) × (468 + gap).
-        'headline': {'regions': [(285, 85, 660, 112)]},  # before the photograph it is printed across
-        'intro': {'regions': [(0, 0, 440, 345)]},
-        'invaders': {'regions': [(280, 112, 670, 345)]},
-        'start': {'regions': [(240, 365, 440, 450)]},
-        'thistle': {'regions': [(60, 504 + 60, 600, 504 + 330)]},
-        'gorse': {'regions': [(60, 1008 + 60, 600, 1008 + 330)]},
-        'toadflax': {'regions': [(60, 1512 + 60, 600, 1512 + 330)]},
-        'houndstongue': {'regions': [(60, 2016 + 60, 600, 2016 + 330)]},
-        'navigation': {'regions': [(200, 504 + 360, 480, 504 + 460), (200, 1008 + 360, 480, 1008 + 460),
-                                   (200, 1512 + 360, 480, 1512 + 460), (200, 2016 + 360, 480, 2016 + 460)]},
-    },
-}
-
-PIECES = {'P071': BEWARE, 'P072': SHATTERING, 'P073': EXPLOSION}
+PIECES = {'P072': SHATTERING, 'P073': EXPLOSION}
 
 
 # ── Fonts ───────────────────────────────────────────────────────────────────────────────────────

@@ -51,6 +51,7 @@ const report = {
 }
 for (const path of [
   'scripts/check-identification-browser.mjs', 'scripts/build-template-printer.mjs',
+  'src/cards/CardsView.jsx', 'src/cards/catalogue.js', 'src/cards/cardPlace.js',
   'src/identification/artwork.js', 'src/identification/IdentificationView.jsx',
   'src/identification/IdentificationStage.jsx', 'src/identification/identification.css',
   'src/identification/catalogue.js', ...IDENTIFICATION_CARDS.flatMap(card => [`public/${card.frontPath}`, `public/${card.packagePath}`]),
@@ -144,7 +145,7 @@ try {
   const defaultsPage = await context.newPage()
   watch(defaultsPage)
   for (const card of IDENTIFICATION_CARDS) {
-    await defaultsPage.goto(`${base}/?view=identification&identification=${card.id}`, { waitUntil: 'networkidle' })
+    await defaultsPage.goto(`${base}/?view=cards&card=${card.id}`, { waitUntil: 'networkidle' })
     await defaultsPage.waitForFunction(() => {
       const image = document.querySelector('.identification-editor__flat img')
       return image?.complete && image.naturalWidth > 0
@@ -195,6 +196,10 @@ try {
     return [...doc.querySelectorAll('*')].map(node => node.localName)
   }, svg)
 
+  assert.equal(new URL(page.url()).search, '?view=cards')
+  const shelf = page.locator('#series-conservation-officer').locator('..')
+  assert.equal(await shelf.locator('..').locator('.posters__card').count(), 4)
+  await page.locator('.posters__card[href="?view=cards&card=leighton"]').click()
   await waitForArt()
   assert.equal(await page.locator('.identification__catalogue a').count(), 4)
   record('Four catalogue entries load with the initial vector artwork')
@@ -203,6 +208,7 @@ try {
   for (const card of IDENTIFICATION_CARDS) {
     const { id, holder } = card
     await page.locator('.identification__catalogue a').filter({ hasText: holder }).click()
+    await page.getByRole('dialog', { name: card.title, exact: true }).waitFor()
     await page.getByRole('button', { name: 'Flat artwork', exact: true }).click()
     await waitForArt()
     await page.getByRole('button', { name: 'Restore source values', exact: true }).click()
@@ -344,10 +350,13 @@ try {
     record(`${id}: WebGL assembled, exploded, keyboard rotation, reset, flip and disposal work`)
   }
 
+  await page.getByRole('button', { name: '‹ All cards', exact: true }).click()
   await page.getByRole('button', { name: /Switch to dark mode/ }).click()
+  await page.locator('.posters__card[href="?view=cards&card=fowkes"]').click()
+  await waitForArt()
   await capture(page, 'fowkes-dark.png', { fullPage: true })
   await page.setViewportSize({ width: 390, height: 844 })
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+  assert.ok(await page.locator('.identification-dialog').evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1))
   await capture(page, 'fowkes-mobile.png', { fullPage: true })
   record('Dark theme and 390 px layout remain usable without horizontal overflow')
 
@@ -398,12 +407,16 @@ try {
     await editor.setViewportSize({ width: 1440, height: 1100 })
     await page.setViewportSize({ width: 1440, height: 1100 })
     await page.locator('.identification__catalogue a').filter({ hasText: card.holder }).click()
-    const link = await page.getByRole('link', { name: 'Open original in Template Printer', exact: true }).getAttribute('href')
+    const detail = page.getByRole('dialog', { name: card.title, exact: true })
+    const link = await detail.getByRole('link', { name: 'Open original in Template Printer', exact: true }).getAttribute('href')
     assert.ok(link.includes('identification-editor/index.html?url='))
     await editor.goto(new URL(link, base).href, { waitUntil: 'networkidle' })
     await editor.getByRole('button', { name: 'Laminated card', exact: true }).waitFor()
-    const inputs = await editor.locator('input').evaluateAll(nodes => nodes.map(node => node.value))
-    for (const field of card.fields.filter(field => field.kind === 'text')) assert.ok(inputs.includes(field.value), `${card.id}: editor did not import ${field.key}`)
+    const expectedValues = card.fields.filter(field => field.kind === 'text').map(field => field.value)
+    await editor.waitForFunction((values) => {
+      const inputs = [...document.querySelectorAll('input')].map(input => input.value)
+      return values.every(value => inputs.includes(value))
+    }, expectedValues)
     if (card.id === 'leighton') await capture(editor, 'nested-editor-leighton.png', { fullPage: true })
     if (card.id === 'lenfesty') {
       await editor.getByRole('button', { name: 'Laminated card', exact: true }).click()

@@ -45,7 +45,7 @@ export const SERIES = [
     id: 'noxious-weeds',
     title: 'Noxious Weeds',
     kind: 'Ministry of Forests campaign · PDFs made in 1999 and 2000',
-    posters: ['beware-these-alien-invaders', 'shattering-the-environment', 'explosion-in-slow-motion']
+    posters: ['shattering-the-environment', 'explosion-in-slow-motion']
   },
   {
     id: 'health', title: 'Ministry of Health', kind: 'Public health advertising',
@@ -371,19 +371,6 @@ export const POSTERS = {
     view: { x: 0, y: 0, w: 1000, h: 2997.159090909091 },
     page: { w: 11.44, h: 34.288 },
     prefetch: false
-  },
-  'beware-these-alien-invaders': {
-    id: 'beware-these-alien-invaders',
-    issuer: 'Ministry of Forests',
-    subject: 'Invasive plants',
-    format: 'Screen leaflet',
-    blurb: 'Four weeds to know on sight, as a five-page linked PDF.',
-    series: 'noxious-weeds',
-    title: 'Beware These Alien Invaders',
-    when: 'Undated · PDF made March 1999',
-    made: 'mixed',
-    view: { x: 0, y: 0, w: 684, h: 2483 },
-    page: { w: 9.5, h: 34.486 }
   },
   'shattering-the-environment': {
     id: 'shattering-the-environment',

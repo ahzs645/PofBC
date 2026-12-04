@@ -22,7 +22,7 @@ palettes and validation records are here. New packages identify any retained ref
 | `go-bc-ferries/` | GO B.C. FERRIES — car decal | `src/stickers/bc-ferries/go-bc-ferries.svg`, unchanged |
 | `queen-of-sidney/` | Queen of Sidney — car decal | `src/stickers/bc-ferries/queen-of-sidney.svg`, **layer ids renamed** (below) |
 | `wildlife-trees/` | Wildlife Trees — Ministry of Forests, Forest Practices Branch | `src/posters/wildlife-trees/wildlife-trees.svg`, a **lighter copy** (below) |
-| `noxious-weeds/` | Beware These Alien Invaders, Shattering the Environment, Explosion in Slow Motion — the Noxious Weeds campaign | `src/posters/noxious-weeds/`, **rebuilt from the PDFs** by `noxious-weeds/build.py` (below) |
+| `noxious-weeds/` | Shattering the Environment, Explosion in Slow Motion — the Noxious Weeds campaign | `src/posters/noxious-weeds/`, **rebuilt from the PDFs** by `noxious-weeds/build.py` (below) |
 | `expo-86-fiorucci/` | Expo 86, art poster by Vittorio Fiorucci | `src/posters/expo-86/expo-86-fiorucci.svg`, the master with **ids prefixed** (below) |
 | `our-british-columbia/` | Our British Columbia, the British Columbia Pavilion's film poster for Expo 86 | `src/posters/expo-86/our-british-columbia.svg`, the master with **ids prefixed and two layers split** (below) |
 

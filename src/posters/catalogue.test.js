@@ -70,7 +70,6 @@ const DRAWINGS = {
   'go-bc-ferries': read('../stickers/bc-ferries/go-bc-ferries.svg'),
   'queen-of-sidney': read('../stickers/bc-ferries/queen-of-sidney.svg'),
   'wildlife-trees': read('./wildlife-trees/wildlife-trees.svg'),
-  'beware-these-alien-invaders': read('./noxious-weeds/beware-these-alien-invaders.svg'),
   'shattering-the-environment': read('./noxious-weeds/shattering-the-environment.svg'),
   'explosion-in-slow-motion': read('./noxious-weeds/explosion-in-slow-motion.svg'),
   'expo-86-davidson': read('./expo-86/expo-86-davidson.svg'),
@@ -292,7 +291,7 @@ test('the Noxious Weeds drawings name their pictures by files that exist, and ar
     assert.ok(files.length, `${id}: no pictures`)
     for (const file of files) assert.ok(readFileSync(new URL(`./noxious-weeds/${file}`, import.meta.url)).length > 0, `${id}: ${file}`)
     // Poppler numbers ids the same way in every file: each drawing's are its own.
-    const prefix = { 'beware-these-alien-invaders': 'btai-', 'shattering-the-environment': 'ste-', 'explosion-in-slow-motion': 'eis-' }[id]
+    const prefix = { 'shattering-the-environment': 'ste-', 'explosion-in-slow-motion': 'eis-' }[id]
     for (const m of svg.matchAll(/ id="([^"]+)"/g)) assert.ok(m[1].startsWith(prefix), `${id}: the id ${m[1]} is not its own`)
   }
 })
@@ -370,7 +369,7 @@ test('a mark, the pieces that use it and the object made of it name each other',
 })
 
 test('no card dates a piece more firmly than its evidence', () => {
-  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'fire-kills', 'wildlife-trees', 'beware-these-alien-invaders', 'shattering-the-environment', 'explosion-in-slow-motion']) {
+  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'fire-kills', 'wildlife-trees', 'shattering-the-environment', 'explosion-in-slow-motion']) {
     assert.match(POSTERS[id].when, /^Undated/, `${id}: ${POSTERS[id].when}`)
   }
   assert.match(POSTERS['coastal-forest'].when, /1979–86 or 1988–91/)
@@ -428,16 +427,6 @@ test('every poster and ferry decal has a story, and the written ones tell exactl
   for (const [id, story] of Object.entries(STORIES)) {
     assert.deepEqual(Object.keys(story).sort(), [...DEFINITIONS[id].order].sort(), `${id}: the story and the parts differ`)
   }
-})
-
-test('the leaflet’s pages are the papers the build laid down', () => {
-  const { pages } = NOXIOUS_WEEDS_POSTERS['beware-these-alien-invaders']
-  const svg = DRAWINGS['beware-these-alien-invaders']
-  const papers = [...svg.matchAll(/<g(?: transform="translate\(0 (\d+)\)")?><rect id="btai-paper-\d" width="(\d+)" height="(\d+)"/g)]
-    .map((m) => ({ x: 0, y: Number(m[1] ?? 0), w: Number(m[2]), h: Number(m[3]) }))
-  assert.equal(papers.length, 5)
-  assert.deepEqual(pages.map(({ box }) => box), papers)
-  assert.ok(pages.every(({ label }) => label))
 })
 
 test('the shelf can be filtered: every card names its issuer, subject and format, and says what it is', () => {

@@ -11,7 +11,7 @@ export const clampNumber = (value, fallback, min, max) => Number.isFinite(Number
 
 export function readCardPlace(search, cards) {
   const params = new URLSearchParams(search)
-  const id = params.get('identification')
+  const id = params.get('card') ?? params.get('identification')
   const mode = params.get('mode')
   return {
     id: cards.some((card) => card.id === id) ? id : cards[0].id,

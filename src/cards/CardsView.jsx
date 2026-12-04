@@ -2,6 +2,7 @@
 // same stage as a poster or a sign, with the same hotspots, panels, story and export.
 
 import { ShelfView } from '../posters/ShelfView.jsx'
+import { IDENTIFICATION_CARDS } from '../identification/catalogue.js'
 import { CARECARDS } from './carecard/cards.js'
 import { CARDS, CARD_SERIES } from './catalogue.js'
 import { FOREST_SERVICE_CARDS } from './forest-service/cards.js'
@@ -23,19 +24,27 @@ const loadCareCard = (variant) => async () => {
   return { ...CARECARDS[`${variant}-carecard`], svgRaw, editorHref: careCardUrl(`editor.html#${variant}`) }
 }
 
+const loadIdentification = async () => {
+  const { IdentificationView } = await import('../identification/IdentificationView.jsx')
+  return { DetailView: IdentificationView }
+}
+
 const LOADERS = {
+  ...Object.fromEntries(IDENTIFICATION_CARDS.map(({ id }) => [id, loadIdentification])),
   'standard-carecard': loadCareCard('standard'),
   'gold-carecard': loadCareCard('gold'),
   'england-expects': forestService('england-expects', () => import('./forest-service/england-expects.svg?raw'))
 }
 
 const THUMBNAILS = {
+  ...Object.fromEntries(IDENTIFICATION_CARDS.map(({ id, reference }) => [id, import.meta.env.BASE_URL + reference.path])),
   'england-expects': englandExpectsThumb,
   'standard-carecard': careCardUrl('standard-card.svg'),
   'gold-carecard': careCardUrl('gold-card.svg')
 }
 
 const cardsOf = (series) => series.cards
+const detailParams = ['mode']
 
 export const CardsView = () => (
   <ShelfView
@@ -48,5 +57,6 @@ export const CardsView = () => (
     items={CARDS}
     loaders={LOADERS}
     thumbnails={THUMBNAILS}
+    detailParams={detailParams}
   />
 )
