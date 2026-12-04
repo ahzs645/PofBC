@@ -9,6 +9,7 @@ import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { REGIONAL_DISTRICT_RELATED_BODIES } from '../gallery/regionalDistricts.js'
 import { PUBLIC_ACCOUNTS_RELATED_BODIES } from './publicAccountsBodies.js'
 import { POST_SECONDARY_RELATED_BODIES } from './postSecondaryBodies.js'
+import { FUNDED_RELATED_BODIES } from './fundedBodies.js'
 import { withOrganizationLinks } from './organizationLinks.js'
 
 export const RELATED_BODIES_AS_OF = '2026-11-15'
@@ -64,7 +65,13 @@ export const RELATED_BODY_KINDS = {
   'project-authority': 'Project authority',
   'exhibition-corporation': 'Exhibition corporation',
   'provincial-society': 'Provincially funded society',
-  'service-brand': 'Public service brand'
+  'service-brand': 'Public service brand',
+  'research-funder': 'Research funder',
+  'research-institute': 'Research institute',
+  'grant-making-society': 'Grant-making society',
+  'program-delivery-society': 'Society delivering provincial programs',
+  'statutory-trust': 'Trust created by statute',
+  'charitable-foundation': 'Charitable foundation'
 }
 
 /**
@@ -80,6 +87,7 @@ export const RELATED_BODY_GROUPS = [
   { id: 'tourism', label: 'Tourism and destination management', kinds: ['tourism-association', 'tourism-region', 'tourism-collaboration', 'tourism-enterprise', 'tourism-initiative'] },
   { id: 'development', label: 'Economic development', kinds: ['development-trust', 'development-society'] },
   { id: 'rural-health', label: 'Rural health and medical practice', kinds: ['nonprofit-society', 'joint-committee', 'professional-association', 'medical-division', 'clinical-network', 'health-research-network'] },
+  { id: 'funded', label: 'Provincially funded research and grant-makers', kinds: ['research-funder', 'research-institute', 'grant-making-society', 'program-delivery-society', 'statutory-trust', 'charitable-foundation'] },
   { id: 'learning', label: 'Education and science', kinds: ['public-university', 'public-college', 'public-institute', 'charitable-society', 'members-society'] }
 ]
 
@@ -108,6 +116,7 @@ export const RELATED_BODIES = [
   ...RURAL_HEALTH_BODIES,
   ...PUBLIC_ACCOUNTS_RELATED_BODIES,
   ...POST_SECONDARY_RELATED_BODIES,
+  ...FUNDED_RELATED_BODIES,
   {
     id: 'translink', name: 'South Coast British Columbia Transportation Authority', shortName: 'TransLink',
     aliases: ['TransLink', 'Greater Vancouver Transportation Authority', 'GVTA', 'SCBCTA'],

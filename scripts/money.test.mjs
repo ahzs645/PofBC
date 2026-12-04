@@ -220,8 +220,9 @@ test('the index agrees with the year files', () => {
   assert.match(MONEY_SOURCES.crfSuppliers.url, /^https:\/\/catalogue\.data\.gov\.bc\.ca\/dataset\//)
   // MONEY_NODES carries each organization's other names for search (short names, aliases, legal names).
   // 88,000 before the financial counterparties of 30 November 2026 (seven identities and their names);
-  // 92,000 before the adjacent years of 1 December 2026 (seven schedules, and the runs of the bodies they pay).
-  assert.ok(readFileSync('src/government/moneyIndex.js').length < 96000, 'moneyIndex.js stays small')
+  // 92,000 before the adjacent years of 1 December 2026 (seven schedules, and the runs of the bodies they pay);
+  // 96,000 before the provincially funded grant-makers of 4 December 2026 (ten organizations and their names).
+  assert.ok(readFileSync('src/government/moneyIndex.js').length < 100000, 'moneyIndex.js stays small')
 })
 
 // ── The raw catalogue files, when they are in the cache (they are not committed) ──────────────────

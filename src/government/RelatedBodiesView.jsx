@@ -5,6 +5,7 @@ import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
 import { FundingHistory, SupportProvided } from './FundingHistory.jsx'
 import { LogoCard } from './LogoCard.jsx'
+import { PayTotals } from './PayTotals.jsx'
 import { initiativesForBody } from '../initiatives/initiatives.js'
 import {
   RELATED_BODIES, RELATED_BODIES_AS_OF, RELATED_BODY_KINDS, groupRelatedBodies, relatedBodyById, relatedBodyPlace, searchRelatedBodies
@@ -162,6 +163,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
           </section>}
 
           <Suspense fallback={null}><Money key={selected.id} node={selected} /></Suspense>
+          <PayTotals id={selected.id} />
 
           {selected.salaryEmployers.length > 0 && <section className="gov-card" aria-labelledby="related-salaries">
             <h2 className="gov-card__heading" id="related-salaries">Salary disclosures</h2>

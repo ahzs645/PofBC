@@ -1432,4 +1432,8 @@
 .gov-pay-totals__table th, .gov-pay-totals__table td { padding: 7px 8px 7px 0; border-top: 1px solid var(--gov-outline); text-align: left; vertical-align: top; }
 .gov-pay-totals__table thead th { border-top: 0; font: 500 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gov-ink-4); }
 .gov-pay-totals__table tbody th { font-weight: 600; white-space: nowrap; }
-@media (max-width: 480px) { .gov-pay-totals__table thead th:last-child, .gov-pay-totals__table td:last-child { display: none; } }
+@media (max-width: 480px) { .gov-pay-totals__table { font-size: 12px; } .gov-pay-totals__table tbody th { white-space: normal; } }
+.gov-pay-totals__subhead { margin: 18px 0 4px; font-size: 14px; font-weight: 600; }
+.gov-pay-totals__split { display: block; font-size: 12px; }
+.gov-pay-totals__sources { font-size: 12px; }
+.gov-pay-totals > p { max-width: 72ch; }

@@ -16,6 +16,7 @@ import { CROWN_CATEGORIES, CROWN_CATEGORY_SOURCES } from './crownCategories.js'
 import { Card, CardSection, KindIcon } from './PanelCards.jsx'
 import { SupportProvided, RuralHealthConnections } from './FundingHistory.jsx'
 import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
+import { PayTotals } from './PayTotals.jsx'
 import { LogoCard } from './LogoCard.jsx'
 import { StoryText } from './StoryText.jsx'
 import { lifespanOf, ministryAt, officeHoldersTo, pathToPeople, periodsOf, PRESENT_YEAR } from './snapshot.js'
@@ -901,6 +902,7 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
       <RuralHealthConnections id={node.id} />
       {(isBody || node.kind === 'ministry') && <LogoCard node={node} theme={theme} />}
       <Suspense fallback={null}><Salaries key={node.id} node={node} year={year} /></Suspense>
+      <PayTotals id={node.id} />
       <Suspense fallback={null}><Money key={node.id} node={node} year={year} /></Suspense>
       <EventsCard events={node.events} day={day} />
       {onOpenInstrument && <LegislationCard node={node} onOpen={onOpenInstrument} />}
