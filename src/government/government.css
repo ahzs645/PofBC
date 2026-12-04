@@ -1421,3 +1421,15 @@
 /* A run of short links, such as the instruments a body's history only cites. */
 .gov-list-inline { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
 .gov-events__title .gov-link-button, .gov-events__sources .gov-link-button { text-align: left; }
+
+/* Pay disclosed only as a total (PayTotals.jsx): the latest year as tiles, every year as a table. */
+.gov-pay-totals .gov-card__heading { margin-bottom: 6px; }
+.gov-pay-totals__year { margin: 14px 0 0; font-size: 13px; color: var(--gov-ink-3); }
+.gov-pay-totals .gov-tiles { margin-top: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 480px) { .gov-pay-totals .gov-tiles dd { font-size: 17px; } }
+.gov-pay-totals__table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gov-pay-totals__table caption { caption-side: bottom; padding-top: 8px; text-align: left; font-size: 12px; }
+.gov-pay-totals__table th, .gov-pay-totals__table td { padding: 7px 8px 7px 0; border-top: 1px solid var(--gov-outline); text-align: left; vertical-align: top; }
+.gov-pay-totals__table thead th { border-top: 0; font: 500 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gov-ink-4); }
+.gov-pay-totals__table tbody th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 480px) { .gov-pay-totals__table thead th:last-child, .gov-pay-totals__table td:last-child { display: none; } }
