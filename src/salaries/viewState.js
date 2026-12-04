@@ -1,10 +1,11 @@
 // Where the salaries are lives in the address bar — the search typed, its year and sector filters, the
 // person (and the employer it was opened from), employer, title or employer's position open, how an employer's records are set out, and the
 // year on that page — so a link opens there, and a body's salary panel links into it. URLs use year
-// labels, not positions in an index that can grow when older sources arrive. `employerYear` is the
+// labels, not positions in an index that can grow when older sources arrive. `personTrack` is which of
+// the people a shared name is split into (personTracks.js) is shown, counted from 1. `employerYear` is the
 // year on an employer's or a title's page, also retained as the return year for a scoped person.
 const PARAMETERS = {
-  q: 'q', person: 'person', personAt: 'person-at', employer: 'employer', role: 'role', title: 'title', show: 'show', browse: 'browse', layout: 'layout',
+  q: 'q', person: 'person', personAt: 'person-at', personTrack: 'person-track', employer: 'employer', role: 'role', title: 'title', show: 'show', browse: 'browse', layout: 'layout',
   year: 'salary-year', sector: 'salary-sector', employerYear: 'employer-year'
 }
 
@@ -30,7 +31,7 @@ export const salaryPlaceUrl = (href, place) => {
   const url = new URL(href)
   for (const [key, param] of Object.entries(PARAMETERS)) {
     const value = place[key]
-    if (value && value !== 'all' && (key !== 'employerYear' || place.employer || place.title || place.personAt)) url.searchParams.set(param, value)
+    if (value && value !== 'all' && (key !== 'employerYear' || place.employer || place.title || place.personAt) && (key !== 'personTrack' || place.person)) url.searchParams.set(param, value)
     else url.searchParams.delete(param)
   }
   for (const [key, param] of Object.entries(COUNCIL_PARAMETERS)) {

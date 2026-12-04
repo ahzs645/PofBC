@@ -376,14 +376,14 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   // place.
   const go = (next, settle = toTop) => {
     goPlace(
-      { ...place, person: null, personAt: null, employer: null, role: null, title: null, show: null, ...next },
+      { ...place, person: null, personAt: null, personTrack: null, employer: null, role: null, title: null, show: null, ...next },
       place.person || place.employer || place.title ? heading.current ?? rootLabel : rootLabel
     )
     settle()
   }
   const goBack = (parentEmployer) => {
     backPlace({
-      ...place, person: null, personAt: null, employer: parentEmployer ?? null, role: null, title: null,
+      ...place, person: null, personAt: null, personTrack: null, employer: parentEmployer ?? null, role: null, title: null,
       show: parentEmployer ? 'people' : null,
       q: parentEmployer ? '' : place.q
     })
@@ -535,7 +535,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   if (chosen) {
     return withSearch(
       <div className="salaries">
-        <PersonPage chosen={chosen} joins={joins} joinedElsewhere={joinedElsewhere} onPerson={openPersonKey} all={scoped ? personRows.filter((row) => index.employers[row[4]][3] === place.personAt) : personRows} scope={scope} index={index} back={backButton(personEmployerForBack(place.personAt, personList, index.employers))} onEmployer={openEmployer} onRole={openRole} onOpenGovernment={onOpenGovernment} remember={remember} />
+        <PersonPage chosen={chosen} track={place.personTrack} onTrack={(personTrack) => setPlace((current) => ({ ...current, personTrack }))} joins={joins} joinedElsewhere={joinedElsewhere} onPerson={openPersonKey} all={scoped ? personRows.filter((row) => index.employers[row[4]][3] === place.personAt) : personRows} scope={scope} index={index} back={backButton(personEmployerForBack(place.personAt, personList, index.employers))} onEmployer={openEmployer} onRole={openRole} onOpenGovernment={onOpenGovernment} remember={remember} />
       </div>
     )
   }

@@ -4,6 +4,7 @@
 
 import { useState } from 'react'
 import { displayName, nameMatch, nameOnly, personKey, withoutCompiledRepeats } from './people.js'
+import { personTracks, sharedYears } from './personTracks.js'
 import { displayTitle, titleKey } from './positions.js'
 import { expenseLabel, GAP_LABELS, gapReason, gapRuns, missingYearMessage, recordPeriodLabel, samePeriodKinds, sourceHref } from './coverage.js'
 import { SourceLink, SourceNotes } from './DisclosureEvidence.jsx'
@@ -25,7 +26,15 @@ export const percentChange = (from, to) => {
 }
 
 /** A position in a record opens that position's page at its employer, in the record's year. */
-export const PersonPage = ({ chosen, joins = [], joinedElsewhere = [], all, scope, index, back, onEmployer, onRole, onPerson, onOpenGovernment, remember }) => {
+// One of the people a shared name is split into, described as a name group is (SalariesView's describeNameGroup).
+const asPerson = (named, rows) => ({
+  ...named,
+  rows,
+  years: [...new Set(rows.map((row) => row[5]))].sort((a, b) => a - b),
+  latest: rows.reduce((best, row) => (row[5] > best[5] || (row[5] === best[5] && row[2] > best[2]) ? row : best))
+})
+
+export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], joinedElsewhere = [], all, scope, index, back, onEmployer, onRole, onPerson, onOpenGovernment, remember }) => {
   // Paid then, or in the latest published year's dollars by the B.C. CPI (inflation.js).
   const [dollars, setDollars] = useState('nominal')
   const real = dollars === 'real'
@@ -34,6 +43,15 @@ export const PersonPage = ({ chosen, joins = [], joinedElsewhere = [], all, scop
   const sureness = (status) => (status === 'verified' ? 'verified' : 'likely the same person')
   const employerOf = (row) => index.employers[row[4]]
   const slugOf = (row) => employerOf(row)[3]
+  // Where a year holds more than one record, the name is more than one person: it is split into the
+  // fewest people that can hold every record, by job continuity (personTracks.js), and one of them can
+  // be shown on its own. `track` counts from 1; anything else shows every record.
+  const everyRecord = withoutCompiledRepeats(named.rows, index.sources, (row) => personCurrency(row, index))
+  const tracks = personTracks(everyRecord)
+  const trackAt = tracks && Number(track) >= 1 && Number(track) <= tracks.length ? Number(track) - 1 : null
+  const chosen = trackAt === null ? named : asPerson(named, tracks[trackAt].rows)
+  const personOf = tracks && trackAt === null ? new Map(tracks.flatMap((each, at) => each.rows.map((row) => [row, at + 1]))) : null
+  const overlaps = tracks ? sharedYears(everyRecord).map((at) => index.years[at]) : []
   // A compiled edition's copy of a record already shown is left out, so a payment is listed once.
   const rows = withoutCompiledRepeats(chosen.rows, index.sources, (row) => personCurrency(row, index))
   const cadRows = rows.filter((row) => isCadPerson(row, index))
@@ -134,6 +152,7 @@ export const PersonPage = ({ chosen, joins = [], joinedElsewhere = [], all, scop
             </span>
           )}
           {as && <span className="salaries__line">As “{nameOnly(as)}”</span>}
+          {personOf?.has(row) && <span className="salaries-record__person">Person {personOf.get(row)}</span>}
           <RecordAnnotation annotation={annotation} />
         </span>
         <span className="salaries-row__pay">
@@ -181,6 +200,31 @@ export const PersonPage = ({ chosen, joins = [], joinedElsewhere = [], all, scop
           {' '}({sureness(join.status)}), whose page holds every spelling.
         </p>
       ))}
+
+      {tracks && (
+        <div className="salaries-people" role="group" aria-label="The people under this name">
+          <p className="salaries__hint salaries__hint--small">
+            More than one record in {overlaps.length > 1 ? `${overlaps.slice(0, -1).join(', ')} and ${overlaps.at(-1)}` : overlaps[0]}: this name is at least {tracks.length} people.
+            {' '}Their records are grouped by employer and job title from year to year. The grouping is inferred, not disclosed: two records in a year can also be one person’s change of job.
+          </p>
+          <div className="salaries-people__choices">
+            <button type="button" className="salaries-people__choice" aria-pressed={trackAt === null} onClick={() => onTrack?.(null)}>
+              <b>All records</b><span>{everyRecord.length} under this name</span>
+            </button>
+            {tracks.map((each, at) => {
+              const latest = asPerson(named, each.rows).latest
+              const labels = [...new Set(each.rows.map((row) => row[5]))].sort((a, b) => a - b).map((year) => index.years[year])
+              return (
+                <button key={at} type="button" className="salaries-people__choice" aria-pressed={trackAt === at} onClick={() => onTrack?.(String(at + 1))}>
+                  <b>Person {at + 1}</b>
+                  <span>{[latest[1] && displayTitle(latest[1]), index.employers[latest[4]][0]].filter(Boolean).join(' · ')}</span>
+                  <span>{yearSpan(labels)} · {count(each.rows.length, 'record', 'records')}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       <dl className="salaries__tiles salaries__tiles--three salaries__tiles--person">
         <div><dt>{periodOf(chosen.latest).kind === 'verified' ? 'Latest' : 'Latest label'}</dt><dd>{money(chosen.latest[2], '—', personCurrency(chosen.latest, index))}</dd><dd className="salaries__line">{periodOf(chosen.latest).label}</dd></div>

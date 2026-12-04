@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { filterPositionGroups, hasExpenseAmount, matchesRecordQuery, personEmployerForBack, readSalaryPlace, salaryPlaceUrl, salaryYearIndex } from './viewState.js'
 
 test('shared salary filters and employer year survive reload and catalog expansion', () => {
-  const place = { q: 'Smith, J', person: 'smith|j', personAt: 'city-of-vancouver', employer: 'northern-health', role: 'nurse', title: null, show: 'positions', browse: 'people', layout: 'table', year: '2020/21', sector: 'Health authorities', employerYear: '2023/24' }
+  const place = { q: 'Smith, J', person: 'smith|j', personAt: 'city-of-vancouver', personTrack: '2', employer: 'northern-health', role: 'nurse', title: null, show: 'positions', browse: 'people', layout: 'table', year: '2020/21', sector: 'Health authorities', employerYear: '2023/24' }
   const url = salaryPlaceUrl('https://example.org/PofBC/?view=salaries&year=1950', place)
   assert.deepEqual(readSalaryPlace(url.search), place)
   assert.equal(url.searchParams.get('year'), '1950')
@@ -13,6 +13,9 @@ test('shared salary filters and employer year survive reload and catalog expansi
   assert.equal(salaryPlaceUrl(url.href, { ...place, employer: null }).searchParams.get('employer-year'), '2023/24')
   assert.equal(salaryPlaceUrl(url.href, { ...place, employer: null, personAt: null }).searchParams.has('employer-year'), false)
   assert.equal(salaryPlaceUrl(url.href, { ...place, employer: null, title: 'nurse' }).searchParams.get('employer-year'), '2023/24')
+  // Which of a shared name's people is shown belongs to the name's page only.
+  assert.equal(url.searchParams.get('person-track'), '2')
+  assert.equal(salaryPlaceUrl(url.href, { ...place, person: null }).searchParams.has('person-track'), false)
 })
 
 test('shared person Back retains the originating employer, with a unique-employer fallback for old links', () => {
