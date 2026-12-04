@@ -1,11 +1,10 @@
 # Noxious Weeds — from the supplied PDFs
 
-The Ministry of Forests, Forest Practices Branch's campaign against invasive plants, as three supplied
+The Ministry of Forests, Forest Practices Branch's campaign against invasive plants, as two supplied
 PDFs, rebuilt for the **Posters** view (`?view=posters`, series *Noxious Weeds*):
 
 | Supplied | Piece | Made (from the file) | Size | SHA-256 |
 |---|---|---|---|---|
-| `P071.pdf` | **Beware These Alien Invaders**, a five-screen leaflet with links, for the screen | 25 March 1999 | 152,208 bytes | `eb8747ee3bff4f0e98f62487496949deb6d9027a0900cb751c4604ccfbbaf77f` |
 | `P072.pdf` | **Shattering the Environment**, a 36 × 27 in poster | 31 March 2000 | 3,006,669 bytes | `64d67d167729389c3077fef01bca41ce297805addf13c7c4127f9e88f6d38f97` |
 | `P073.pdf` | **Explosion in Slow Motion**, a 22 × 36 in poster | 31 March 2000 | 1,619,023 bytes | `3f47c3aec5a300e2fdd7075ac01b8fafce6bdcc7336bff63efcc80bc0bb7bf14` |
 
@@ -25,7 +24,7 @@ the hashes above.
 (`images/`), its measured parts (`<piece>.parts.js`) and its shelf card (`<piece>.thumb.jpg`):
 
 ```sh
-python3 build.py P071.pdf P072.pdf P073.pdf
+python3 build.py P072.pdf P073.pdf
 ```
 
 It needs poppler-utils, lxml and Pillow, and fetches the substitute faces into `fonts/` (not kept in
@@ -41,8 +40,7 @@ git) on its first run.
   positions the PDF gives each letter, and outlines it: Univers in TeX Gyre Heros, Univers Condensed
   in TeX Gyre Heros Cn, Eurostile Condensed in Saira Condensed, Eurostile Bold Extended in Michroma.
   The full TeX Gyre Heros is used, not the site's trimmed stand-in, which has no fi and fl ligatures:
-  the copy asks for them, and without them “flowers” prints as “ owers”. The faces the leaflet embeds
-  (its Mekanik weed headings, Trebuchet) are its own. Letter widths follow the original, so a few
+  the copy asks for them, and without them “flowers” prints as “ owers”. Letter widths follow the original, so a few
   spaces, after a W in Eurostile's place for one, look a little open.
 - **Parts.** Poppler writes a page as a flat list of paths, text runs and images. `svg_bounds.py`
   measures each one; the build gives each the part whose region (in `build.py`, in points) holds its
@@ -53,8 +51,6 @@ git) on its first run.
   photograph masked to a soft ellipse over it. The viewer shows the copy only while the spotlight is
   on that part, so the weed stays bright as the photograph around it settles back. It is the same
   image, so it costs nothing to download, and it is left out of exports.
-- **The leaflet** is five screens of 684 × 468 points, laid out one under another with a gap, and its
-  links (the cover's button, the arrows and HOME under each weed) are kept as drawn.
 
 The rebuilt pieces are not original production files, and imply no affiliation with, or rights in,
 the campaign or its photographs.

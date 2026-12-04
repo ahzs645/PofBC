@@ -31,11 +31,12 @@ import { holdScroll } from '../site/holdScroll.js'
  * @param {Function} props.itemsOf   A series' piece ids, in order.
  * @param {object} props.items       Each piece's catalogue card, by id. `variantOf` points to a card in the same series.
  *                                   Members of that group have a `variantLabel` for the viewer's picker.
- * @param {object} props.loaders     Each piece's loader: resolves to its drawing and parts.
+ * @param {object} props.loaders     Each piece's loader: resolves to its drawing and parts or a DetailView component.
  * @param {object} props.thumbnails  Each piece's card image URL.
  * @param {Array}  [props.facets]    [{ key, label }]: card fields the shelf can be filtered by.
+ * @param {Array}  [props.detailParams] URL keys to clear when changing pieces.
  */
-export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, facets }) => {
+export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, facets, detailParams }) => {
   const read = () => {
     const params = new URLSearchParams(globalThis.location?.search ?? '')
     const id = items[params.get(param)] ? params.get(param) : null
@@ -68,6 +69,9 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     setPlace({ id, part })
     const url = new URL(globalThis.location.href)
     url.searchParams.set('view', view)
+    if (detailParams && url.searchParams.get(param) !== id) {
+      for (const key of detailParams) url.searchParams.delete(key)
+    }
     if (id) url.searchParams.set(param, id)
     else url.searchParams.delete(param)
     if (id && part && part !== 'overview') url.searchParams.set('part', part)
@@ -75,7 +79,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     if (!id) { url.searchParams.delete('story'); url.searchParams.delete('3d') }
     if (entering) openCard(url, cardIdOf(id), { layout, filters })
     else writeHistory(url, { replace: true })
-  }, [openCard, cardIdOf, view, param, layout, filters])
+  }, [openCard, cardIdOf, view, param, layout, filters, detailParams])
 
   // Load the open piece's drawing; keep it while only the part changes. Moving from one piece to
   // another keeps the last one on screen until the next is ready, so the switch doesn't flash a
@@ -114,6 +118,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   // What's on screen: the piece asked for once it has loaded, until then the one before it.
   const shown = meta && module ? items[module.id] : null
   const switching = Boolean(shown && shown.id !== meta.id)
+  const DetailView = module?.DetailView
   const run = shown ? runOf(shown.id) : order
   const shownSeries = shown ? seriesOf(shown.id) : null
   const cardId = shown ? cardIdOf(shown.id) : null
@@ -218,22 +223,24 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
 
       {shown && (
         <div className={switching ? 'pv-switching' : undefined} aria-busy={switching}>
-          <PosterViewer
-            key={shown.id}
-            meta={shown}
-            series={shownSeries}
-            module={module}
-            part={switching ? 'overview' : place.part}
-            onPart={(part) => go({ id: shown.id, part })}
-            onExit={exit}
-            backLabel={title}
-            noun={noun}
-            previous={index < 0 ? null : step(run[index - 1])}
-            next={index < 0 ? null : step(run[index + 1])}
-            shelf={shelf}
-            variants={variants.length > 1 ? variants : undefined}
-            onVariant={(id) => go({ id, part: 'overview' })}
-          />
+          {DetailView ? <DetailView key={shown.id} meta={shown} onExit={exit} /> : (
+            <PosterViewer
+              key={shown.id}
+              meta={shown}
+              series={shownSeries}
+              module={module}
+              part={switching ? 'overview' : place.part}
+              onPart={(part) => go({ id: shown.id, part })}
+              onExit={exit}
+              backLabel={title}
+              noun={noun}
+              previous={index < 0 ? null : step(run[index - 1])}
+              next={index < 0 ? null : step(run[index + 1])}
+              shelf={shelf}
+              variants={variants.length > 1 ? variants : undefined}
+              onVariant={(id) => go({ id, part: 'overview' })}
+            />
+          )}
         </div>
       )}
       {meta && (!module || (failed && switching)) && (

@@ -1,6 +1,7 @@
 // Reconstructed from the supplied photograph. Historical wording is a transcription of the
 // object, not a claim about current law. No exact printing date or original typeface is established.
 import { POSTERS } from '../catalogue.js'
+import { HATCHED_LINE_ARMS } from '../rule-of-road/posters.js'
 
 export const FIRE_NOTICE_SOURCE = {
   label: 'BC Forest Service Centenary Society · Historical Image Gallery, item 487, supplied by Daryl Crowley',
@@ -11,10 +12,7 @@ const BODY_FONT_SOURCE = {
   label: 'Impallari Type · Libre Franklin, the reconstruction’s body-text substitute',
   href: 'https://github.com/impallari/Libre-Franklin'
 }
-export const FIRE_NOTICE_ARMS_SOURCE = {
-  label: 'PofBC · manually reconstructed arms from the 1960 Provincial Museum report',
-  href: 'https://github.com/ahzs645/PofBC/blob/bbc92b8e64bb67c206508a672323a0a666b869ea/artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg'
-}
+export const FIRE_NOTICE_ARMS_SOURCE = HATCHED_LINE_ARMS
 
 const ORDER = ['overview', 'headline', 'duty', 'authority', 'rates', 'board', 'crest', 'imprint', 'frame']
 
@@ -142,9 +140,9 @@ export const FIRE_NOTICE_PANEL = {
         eyebrow: 'The head of the notice', heading: 'A provisional heraldic component',
         lede: 'The reconstruction places related historical British Columbia arms over the heading: a stag and ram support a shield beneath a crowned lion.',
         blocks: [
-          'This component reuses PofBC’s manually constructed arms following the 1960 Provincial Museum annual report, printed in 1961, through the existing Rule of the Road adaptation. Its use here is a compositional approximation.',
+          'This component reuses PofBC’s hatched line reconstruction of the pre-1987 arms, scaled uniformly to fit the space above the headline.',
           'The photograph establishes the mark’s position and broad silhouette. It does not resolve the supporters, crown, shield charges or inscriptions well enough to authenticate the exact engraved block. The two tiny captions beneath it remain unresolved and are omitted.',
-          { note: 'This related reconstruction is not the notice’s recovered source vector and does not date the notice to 1960 or 1961.' },
+          { note: 'The supplied vector is a modern reconstruction. The notice’s printing date remains unknown.' },
           { sources: [FIRE_NOTICE_SOURCE, FIRE_NOTICE_ARMS_SOURCE] }
         ]
       }

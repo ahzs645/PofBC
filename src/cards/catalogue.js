@@ -6,6 +6,10 @@
 // `view` is the drawing's own viewBox; `page` is the export page in inches; `made` words the
 // exports. A drawing too large to fetch on spec says `prefetch: false`.
 
+import { IDENTIFICATION_CARDS } from '../identification/catalogue.js'
+
+const IDENTIFICATION_SERIES = 'conservation-officer'
+
 export const CARECARD_ISSUER = { view: 'government', year: 1989, node: 'ministry-of-health-1976' }
 const careCardFormat = {
   series: 'carecard',
@@ -29,10 +33,22 @@ export const CARD_SERIES = [
     title: 'Ministry of Health',
     kind: 'Medical Services Plan',
     cards: ['standard-carecard', 'gold-carecard']
+  },
+  {
+    id: IDENTIFICATION_SERIES,
+    title: 'Conservation Officer identification',
+    kind: 'Identification cards',
+    cards: IDENTIFICATION_CARDS.map(({ id }) => id)
   }
 ]
 
 export const CARDS = {
+  ...Object.fromEntries(IDENTIFICATION_CARDS.map(({ id, title, holder, number }) => [id, {
+    id, title, series: IDENTIFICATION_SERIES,
+    blurb: holder,
+    format: 'Identification card',
+    when: `Card ${number}`
+  }])),
   'standard-carecard': {
     ...careCardFormat,
     id: 'standard-carecard',

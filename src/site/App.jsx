@@ -27,7 +27,6 @@ const PostersView = lazyView('posters', 'PostersView')
 const SignsView = lazyView('signs', 'SignsView')
 const PublicationsView = lazyView('publications', 'PublicationsView')
 const CardsView = lazyView('cards', 'CardsView')
-const IdentificationView = lazyView('identification', 'IdentificationView')
 const CertificatesView = lazyView('certificates', 'CertificatesView')
 const StickersView = lazyView('stickers', 'StickersView')
 const PinsView = lazyView('pins', 'PinsView')
@@ -75,6 +74,7 @@ import { movedGalleryPlace, movedGalleryUrl } from '../gallery/movedGalleryPlace
 import { GALLERY_PLACE_KEYS } from '../gallery/galleryPlace.js'
 import { retiredPatchUrl } from '../patches/retiredPatches.js'
 import { movedStickerPlace, movedStickerUrl } from '../stickers/stickerPlace.js'
+import { movedIdentificationUrl } from '../cards/cardPlace.js'
 import { SunGlyph, ThemeIcon } from './icons.jsx'
 import { useSiteTheme } from './useTheme.js'
 import { useAgentTools } from './useAgentTools.js'
@@ -175,7 +175,7 @@ const initialView = () => {
   // history entry is needed, and the entry's return/focus metadata remains attached to it.
   // A link to a design no longer offered as a patch opens the place that holds it now.
   const href = globalThis.location?.href
-  const migrated = href ? movedGalleryUrl(href) ?? legacyInitiativeUrl(href) ?? retiredPatchUrl(href) ?? movedStickerUrl(href) : null
+  const migrated = href ? movedGalleryUrl(href) ?? legacyInitiativeUrl(href) ?? retiredPatchUrl(href) ?? movedStickerUrl(href) ?? movedIdentificationUrl(href) : null
   if (migrated) globalThis.history?.replaceState(globalThis.history.state, '', migrated)
   const view = new URLSearchParams(migrated?.search ?? globalThis.location?.search ?? '').get('view')
   return VIEW_IDS.includes(view) ? view : 'generator'
@@ -376,12 +376,6 @@ export const App = () => {
       {view === 'cards' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the cards…</p>}>
           <CardsView key={visit} />
-        </Suspense>
-      )}
-
-      {view === 'identification' && (
-        <Suspense fallback={<p className="gallery__intro" role="status">Loading identification cards…</p>}>
-          <IdentificationView key={visit} />
         </Suspense>
       )}
 

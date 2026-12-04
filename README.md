@@ -873,8 +873,8 @@ put both under `public/paper-models/<series>/`, and add it to `src/paper-models/
 
 ## Identification cards
 
-**Identification** in the Objects menu (`?view=identification`) holds four supplied historical
-Conservation Officer card studies: Leighton, Sinclair, Lenfesty and Fowkes. Each retains its
+**Cards** in the Objects menu (`?view=cards`) includes four historical Conservation Officer card
+studies: Leighton, Sinclair, Lenfesty and Fowkes. Each retains its
 original scan, a reproducible authored SVG layout, an outlined export, an editable Template
 Printer package and explicit source/uncertainty notes. The Leighton drawing contains no raster
 images; the other three retain photographic portrait crops within their vector layouts.
@@ -1039,7 +1039,7 @@ kept in the address — `?view=posters&poster=dont-drop-it&part=credit` — so a
 | British Columbia Forest Service | **REWARD — A Living Forest**, **Enjoy & Protect our Forests** |
 | B. C. Forest Service fire prevention | **DON’T DROP IT!**, **Don’t gamble with FIRE** and **Be Careful** (the two decals appear in Protection Bulletin No. 3, 1960) |
 | Ministry of Forests, Forest Practices Branch | **Wildlife Trees** (about 2001, from the artist’s mark), told as a story too |
-| Noxious Weeds, the same branch’s campaign | **Beware These Alien Invaders** (a five-screen leaflet, March 1999), **Shattering the Environment** and **Explosion in Slow Motion** (posters, March 2000), each told as a story |
+| Noxious Weeds, the same branch’s campaign | **Shattering the Environment** and **Explosion in Slow Motion** (posters, March 2000), each told as a story |
 
 **Stickers** (`?view=stickers`) uses the same viewer. It includes the B.C. Forest Service
 **Prevent Forest Fires** sticker, **I ♥ BC PARKS**, and both BC Ferries car decals.

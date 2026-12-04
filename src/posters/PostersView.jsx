@@ -27,7 +27,6 @@ import fireNoticeThumb from './forest-service/fire-notice.svg?url'
 import paulBunyanThumb from './forest-service/paul-bunyan.svg?url'
 import holdThatMatchThumb from './forest-service/hold-that-match.svg?url'
 import wildlifeThumb from './wildlife-trees/thumbnail.jpg'
-import bewareThumb from './noxious-weeds/beware-these-alien-invaders.thumb.jpg'
 import shatteringThumb from './noxious-weeds/shattering-the-environment.thumb.jpg'
 import explosionThumb from './noxious-weeds/explosion-in-slow-motion.thumb.jpg'
 import expoDavidsonThumb from './expo-86/thumbnail.jpg'
@@ -66,7 +65,6 @@ const LOADERS = {
   'hold-that-match': forestService('hold-that-match'),
   'be-careful': forestService('be-careful'),
   'wildlife-trees': () => import('./wildlife-trees/index.js').then((module) => module.load()),
-  'beware-these-alien-invaders': noxiousWeeds('beware-these-alien-invaders'),
   'shattering-the-environment': noxiousWeeds('shattering-the-environment'),
   'explosion-in-slow-motion': noxiousWeeds('explosion-in-slow-motion'),
   'expo-86-davidson': expo86('expo-86-davidson'),
@@ -100,7 +98,6 @@ const THUMBNAILS = {
   'hold-that-match': holdThatMatchThumb,
   'be-careful': beCarefulThumb,
   'wildlife-trees': wildlifeThumb,
-  'beware-these-alien-invaders': bewareThumb,
   'shattering-the-environment': shatteringThumb,
   'explosion-in-slow-motion': explosionThumb,
   'expo-86-davidson': expoDavidsonThumb,

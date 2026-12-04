@@ -8,6 +8,8 @@ import { writeHistory } from '../site/browserHistory.js'
 import { downloadBlob, renderPdf } from '../export/exportLogo.js'
 import './identification.css'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { SiteLink } from '../site/navigation.jsx'
+import { Modal } from '../posters/ui/Modal.jsx'
 
 const MODES = [
   { value: 'flat', label: 'Flat artwork' }, { value: 'overlay', label: 'Compare' },
@@ -219,27 +221,33 @@ function CardEditor({ card, mode, onModeChange }) {
   </section>
 }
 
-export function IdentificationView() {
-  const [place, setPlace] = useState(() => readCardPlace(globalThis.location?.search ?? '', IDENTIFICATION_CARDS))
-  const card = IDENTIFICATION_CARDS.find((entry) => entry.id === place.id) ?? IDENTIFICATION_CARDS[0]
-  function navigate(patch, replace = false) {
-    const next = { ...place, ...patch }
+export function IdentificationView({ meta, onExit }) {
+  const card = IDENTIFICATION_CARDS.find((entry) => entry.id === meta.id)
+  const [mode, setMode] = useState(() => readCardPlace(globalThis.location.search, IDENTIFICATION_CARDS).mode)
+
+  const changeMode = (next) => {
     const url = new URL(globalThis.location.href)
-    url.searchParams.set('view', 'identification')
-    url.searchParams.set('identification', next.id)
-    if (next.mode === 'flat') url.searchParams.delete('mode')
-    else url.searchParams.set('mode', next.mode)
-    writeHistory(url, { replace })
-    setPlace(next)
+    if (next === 'flat') url.searchParams.delete('mode')
+    else url.searchParams.set('mode', next)
+    writeHistory(url, { replace: true })
+    setMode(next)
   }
-  return <main className="identification">
-    <header className="identification__intro"><div><span className="identification__eyebrow">The collection / identification</span><h1>Cards, paper and clear film.</h1></div><p>Four historical Conservation Officer cards, reconstructed from the supplied scans. Explore the artwork, compare the printing and turn the laminated object in three dimensions.</p></header>
-    <nav className="identification__catalogue" aria-label="Identification cards">
-      {IDENTIFICATION_CARDS.map((entry) => <a key={entry.id} href={`?view=identification&identification=${entry.id}`} aria-current={entry.id === card.id ? 'page' : undefined} onClick={(event) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-        event.preventDefault(); navigate({ id: entry.id })
-      }}><img src={assetUrl(entry.reference.path)} alt="" /><span><strong>{entry.holder}</strong><small>Card {entry.number} · {entry.id === 'leighton' ? 'No portrait' : 'Photographic'}</small></span></a>)}
-    </nav>
-    <CardEditor key={card.id} card={card} mode={place.mode} onModeChange={(mode) => navigate({ mode }, true)} />
-  </main>
+
+  return (
+    <Modal className="identification-dialog" aria-label={card.title} onDismiss={onExit}>
+      <div className="identification">
+        <button type="button" className="identification__back" data-initial-focus onClick={onExit}>‹ All cards</button>
+        <h1 className="identification__title">Conservation Officer identification cards</h1>
+        <nav className="identification__catalogue" aria-label="Identification cards">
+          {IDENTIFICATION_CARDS.map((entry) => (
+            <SiteLink key={entry.id} to={{ view: 'cards', card: entry.id }} aria-current={entry.id === card.id ? 'page' : undefined}>
+              <img src={assetUrl(entry.reference.path)} alt="" />
+              <span><strong>{entry.holder}</strong><small>Card {entry.number} · {entry.id === 'leighton' ? 'No portrait' : 'Photographic'}</small></span>
+            </SiteLink>
+          ))}
+        </nav>
+        <CardEditor card={card} mode={mode} onModeChange={changeMode} />
+      </div>
+    </Modal>
+  )
 }

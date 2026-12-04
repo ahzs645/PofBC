@@ -7,7 +7,6 @@ const IMAGES = import.meta.glob('./images/*', { eager: true, query: '?url', impo
 const prepare = (raw) => raw.replace(/href="images\/([^"]+)"/g, (whole, name) => `href="${IMAGES[`./images/${name}`] ?? `images/${name}`}"`)
 
 const DRAWINGS = {
-  'beware-these-alien-invaders': () => import('./beware-these-alien-invaders.svg?raw'),
   'shattering-the-environment': () => import('./shattering-the-environment.svg?raw'),
   'explosion-in-slow-motion': () => import('./explosion-in-slow-motion.svg?raw')
 }

@@ -238,8 +238,8 @@ const BY_POSTER = {
       note: 'The board-deduction paragraph names the Forest Service. The notice describes the wage rates as proclaimed by the Lieutenant-Governor in Council; the photograph does not establish its printing date.'
     },
     {
-      group: 'marks', rel: 'Reconstruction component', label: 'Related historical provincial arms',
-      note: 'The reconstruction reuses PofBC’s manually constructed Museum-1960 arms through the Rule of the Road adaptation. The notice’s exact engraving and the tiny captions below it remain unverified.',
+      group: 'marks', rel: 'Reconstruction component', label: 'Hatched line reconstruction of the arms',
+      note: 'The reconstruction reuses PofBC’s hatched line arms. The notice’s exact engraving and the tiny captions below it remain unverified.',
       href: FIRE_NOTICE_ARMS_SOURCE.href, certainty: 'documented'
     },
     {
@@ -668,25 +668,6 @@ const BY_POSTER = {
       certainty: 'documented'
     }
   ],
-  'beware-these-alien-invaders': [
-    {
-      group: 'issuer',
-      rel: 'Issued by',
-      label: 'Ministry of Forests',
-      note: 'Government · 1999: named on the cover; the file gives its author as MOF',
-      to: body('ministry-of-forests-1988', 1999),
-      certainty: 'printed'
-    },
-    companion('shattering-the-environment', 'Posters · the landscape poster, under the same Noxious Weeds wordmark'),
-    companion('explosion-in-slow-motion', 'Posters · the specimen poster: ten weeds, under the same wordmark'),
-    {
-      group: 'context',
-      rel: 'Date evidence',
-      label: 'A PDF made on 25 March 1999',
-      note: 'The date the supplied file was created. It does not establish when the leaflet was first published.',
-      certainty: 'documented'
-    }
-  ],
   'shattering-the-environment': [
     {
       group: 'issuer',
@@ -697,7 +678,6 @@ const BY_POSTER = {
       certainty: 'printed'
     },
     BRANCH,
-    companion('beware-these-alien-invaders', 'Posters · the screen leaflet, four weeds under the same wordmark'),
     companion('explosion-in-slow-motion', 'Posters · the specimen poster, credited to the same writers, art directors and photographer'),
     {
       group: 'objects',
@@ -726,7 +706,6 @@ const BY_POSTER = {
       certainty: 'printed'
     },
     BRANCH,
-    companion('beware-these-alien-invaders', 'Posters · the screen leaflet, four weeds under the same wordmark'),
     companion('shattering-the-environment', 'Posters · the landscape poster, credited to the same writers, art directors and photographer'),
     CREDITS,
     {

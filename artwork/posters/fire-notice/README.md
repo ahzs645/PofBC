@@ -8,14 +8,13 @@ The clean drawing uses manually designed headline letters, newly typeset body co
 
 | File | Use |
 | --- | --- |
-| [`../../../src/posters/forest-service/fire-notice.svg`](../../../src/posters/forest-service/fire-notice.svg) | Portable master: all lettering outlined, 431 paths, no live text or images. |
+| [`../../../src/posters/forest-service/fire-notice.svg`](../../../src/posters/forest-service/fire-notice.svg) | Portable master with outlined lettering and 485 paths. |
 | [`fire-notice-editable.svg`](fire-notice-editable.svg) | Live headline characters and body text, with embedded reconstruction fonts. |
 | [`fonts/`](fonts/) | Installable custom headline TTF/WOFF, Latin subsets of the selected body fonts, and font notices. |
 | [`review/source-and-vector.png`](review/source-and-vector.png) | Rectified source beside the finished drawing. |
 | [`review/headline-overlay.png`](review/headline-overlay.png) | Source, second-pass headline and coloured ink comparison. |
 | [`review/full-ink-overlay.png`](review/full-ink-overlay.png) | Full-page ink comparison: cyan source, magenta vector, charcoal shared pixels. |
 | [`review/body-font-comparison.png`](review/body-font-comparison.png) | Rendered candidates for the “Fire-fighters” lettering. |
-| [`review/crest-comparison.png`](review/crest-comparison.png) | Small source device beside the related held engraving. |
 | [`source/layout.json`](source/layout.json) | Wording, positions, font weights, colours and measurements. |
 | [`source/headline-glyphs.json`](source/headline-glyphs.json) | Editable, manually authored headline geometry. |
 | [`source/provenance.json`](source/provenance.json) | Source URLs, credit, checksums and uncertainty record. |
@@ -65,11 +64,7 @@ The authority paragraph uses consistent letter proportions and adjusted word spa
 
 ## Crest and small-print limits
 
-The top device uses the existing component:
-
-`artwork/notices/rule-of-road/components/coat-of-arms-reused.svg`
-
-Its underlying artwork is PofBC's manually reconstructed **1960 Provincial Museum report engraving, printed in 1961**, held at `artwork/recreation-conservation/supporting_arms/BC_Arms_1960_Museum_Refined.svg`. The same 375 path definitions and 17 ellipses are retained, recoloured and fitted into the observed device's footprint.
+The top device uses PofBC’s hatched line reconstruction of the pre-1987 arms. The build keeps the supplied vector geometry, scales it uniformly into the observed device’s footprint and uses the notice’s ink and paper colours. [Hatched line arms SVG](https://github.com/ahzs645/PofBC/blob/1dfae957ee7e8534b9651c85d864b28d94ead59c/research/identity/arms-variants-2026-11-14/reference/reconstruction-hatched-line.svg)
 
 The stag, ram, shield and crowned-lion arrangement is a related provincial composition. **The photograph is too small to authenticate the exact engraved block.** This component does not establish the poster's date, and it is explicitly labelled provisional in the viewer. The two tiny captions beneath the device are unresolved and omitted. They are not replaced with invented wording.
 
@@ -116,4 +111,4 @@ node --test src/posters/catalogue.test.js
 
 The build uses Python with FontTools, PyMuPDF, Pillow, NumPy and SciPy. It regenerates the font derivatives, both SVG variants, app comparison image, full-page visual review and structural validation. Production geometry is built from the JSON, font files and held vector component; only the review stage reads source-image pixels. Font outline numbers are rounded to 0.001 font units, well below visible output precision.
 
-The viewer integration includes the collection card, lazy-loaded artwork, reference comparison, nine selectable panels, story text, related-object links and the existing export controls. The existing catalogue/integration suite passed **36 tests**. `source/validation.json` records the 431 paths, absence of bitmap elements/live text in the production SVG, unique IDs, named layers and font hashes.
+The viewer integration includes the collection card, lazy-loaded artwork, reference comparison, nine selectable panels, story text, related-object links and export controls. `source/validation.json` records the path counts, image and live-text counts, unique IDs, named layers and font hashes.

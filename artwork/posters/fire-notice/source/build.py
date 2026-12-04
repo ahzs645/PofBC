@@ -30,6 +30,7 @@ SOURCE = ROOT / 'source'
 LAYOUT = json.loads((SOURCE / 'layout.json').read_text())
 GLYPHS = json.loads((SOURCE / 'headline-glyphs.json').read_text())
 REGISTRATION = json.loads((SOURCE / 'registration.json').read_text())
+ARMS_PATH = REPO / 'research/identity/arms-variants-2026-11-14/reference/reconstruction-hatched-line.svg'
 FONT_SOURCE = REPO / 'artwork/notices/rule-of-road/fonts/LibreFranklin-VF.ttf'
 FONT_LICENSE = FONT_SOURCE.with_name('librefranklin-OFL.txt')
 SVG = 'http://www.w3.org/2000/svg'
@@ -147,7 +148,7 @@ def build_svg(editable=False):
         'working_viewbox': [0, 0, 1000, 1400], 'body_typeface': 'Libre Franklin, fitted weights 650 and 700, modern substitute',
         'headline_typeface': 'PofBC Fire Notice Display, manual partial reconstruction',
         'unresolved': ['exact printing date', 'exact historical foundry faces', 'exact engraved arms', 'two tiny crest captions', 'photographed upper penalty reading $300'],
-        'crest_source': 'PofBC Museum 1960 reconstruction via Rule-of-Road component, not the exact printed block',
+        'crest_source': 'PofBC hatched line reconstruction of the pre-1987 arms, used provisionally',
         'imprint_source': 'catalogue caption, not independently legible photograph',
         'editable_text': editable,
     }, ensure_ascii=False)))
@@ -166,22 +167,28 @@ def build_svg(editable=False):
     border = layer(page, 'border', 'Printed frame — regularized')
     x, y, w, h = LAYOUT['border']
     border.append(element('rect', {'x': str(x), 'y': str(y), 'width': str(w), 'height': str(h), 'fill': 'none', 'stroke': LAYOUT['ink'], 'stroke-width': str(LAYOUT['border_width'])}))
-    crest = layer(page, 'crest', 'Related historical arms — provisional engraving')
-    source = ET.parse(ROOT / 'components/related-historical-arms.svg').getroot()
+    crest = layer(page, 'crest', 'Hatched line arms — provisional engraving')
+    source = ET.parse(ARMS_PATH).getroot()
+    x, y, width, height = map(float, source.get('viewBox').split())
     cx, cy, cw, ch = LAYOUT['crest']
-    nested = element('g', {'transform': f'translate({cx} {cy}) scale({cw/206.75:.8f} {ch/175.081:.8f})'})
+    scale = min(cw / width, ch / height)
+    tx = cx + (cw - width * scale) / 2 - x * scale
+    ty = cy + (ch - height * scale) / 2 - y * scale
+    nested = element('g', {'transform': f'translate({tx:.8f} {ty:.8f}) scale({scale:.8f})'})
+    palette = {'white': LAYOUT['paper'], 'black': LAYOUT['ink']}
+    ids = {node.get('id'): f"fn-arms-{node.get('id')}" for node in source.iter() if node.get('id')}
     for child in source:
-        if child.tag.split('}')[-1] in ['title', 'desc', 'metadata']:
+        if child.tag in {f'{{{SVG}}}{name}' for name in ('title', 'desc', 'metadata')}:
             continue
         node = deepcopy(child)
         for sub in node.iter():
-            if 'id' in sub.attrib:
-                sub.set('id', 'fn-arms-' + sub.get('id'))
-            for name in ['fill', 'stroke']:
-                if sub.get(name) == '#ffffff':
-                    sub.set(name, LAYOUT['paper'])
-                elif sub.get(name) == '#000000':
-                    sub.set(name, LAYOUT['ink'])
+            if sub.get('id'):
+                sub.set('id', ids[sub.get('id')])
+            for name, value in sub.attrib.items():
+                if name in ('fill', 'stroke') and value in palette:
+                    sub.set(name, palette[value])
+                elif value.startswith('url(#') and value.endswith(')'):
+                    sub.set(name, f'url(#{ids[value[5:-1]]})')
         nested.append(node)
     crest.append(nested)
     head = layer(page, 'headline', 'FIRE NOTICE! — custom glyph outlines')

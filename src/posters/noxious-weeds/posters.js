@@ -1,6 +1,5 @@
 // The Noxious Weeds pieces: the Ministry of Forests' Forest Practices Branch campaign against
-// invasive plants, as three supplied PDFs — a screen leaflet (its file made in 1999) and two posters
-// (theirs in 2000). Those are the files' creation dates, not publication dates. Their
+// invasive plants, represented here by two posters whose PDF files were created in 2000. Their
 // parts, what the panels say, and the stories. Data only; the drawings are attached in ./index.js.
 //
 // The drawings are built from the PDFs by artwork/posters/noxious-weeds/build.py, which also
@@ -12,11 +11,9 @@
 // Panels are blocks, as in ../forest-service/posters.js; `story` is what the part says in story mode.
 
 import { POSTERS } from '../catalogue.js'
-import BEWARE_FOUND from './beware-these-alien-invaders.parts.js'
 import SHATTERING_FOUND from './shattering-the-environment.parts.js'
 import EXPLOSION_FOUND from './explosion-in-slow-motion.parts.js'
 
-const BEWARE = 'beware-these-alien-invaders'
 const SHATTERING = 'shattering-the-environment'
 const EXPLOSION = 'explosion-in-slow-motion'
 
@@ -45,178 +42,6 @@ const parts = (found, defs) => Object.fromEntries(Object.entries(defs).map(([id,
   return [id, { pad: 0.08, ...def, box: measured.box, boxes: measured.boxes, layer: `[data-part="${id}"]` }]
 }))
 
-// ── Beware These Alien Invaders: the screen leaflet ─────────────────────────────────────────────
-
-const BEWARE_PARTS = {
-  overview: {
-    label: 'Whole leaflet',
-    pad: 0.02,
-    panel: {
-      eyebrow: 'Ministry of Forests · Noxious Weeds',
-      heading: 'Beware These Alien Invaders',
-      lede: 'A five-screen leaflet made to be read on a computer: a cover, and one screen each for four weeds, joined by buttons. Here its screens are laid out one under another.',
-      blocks: [
-        'It is a PDF with links in it, a file made in March 1999, a year before the posters’ files: the cover’s red button opens the first weed, and the arrows and HOME under each weed step on or go back.',
-        { facts: [
-          ['Issued by', 'Ministry of Forests, from the cover; the file names its author as MOF'],
-          ['File made', '25 March 1999 (QuarkXPress, Acrobat Distiller 3.01)'],
-          ['Published', 'not established; the file’s date is not a publication date'],
-          ['Screens', 'five, each 684 × 468 points'],
-          ['Its subject', 'Vegetation Management, from the file']
-        ] },
-        { note: `${SOURCE_NOTE} ${SUBSTITUTE_TYPE} The weed headings and the cover’s text use the faces embedded in the file, and are their own.` },
-        'Its strongest story is its format: an early interactive PDF, a cover and four pages joined by buttons, read on a screen years before that was ordinary for a government leaflet.'
-      ]
-    },
-    story: [
-      'The Ministry of Forests made a leaflet for the screen about weeds: five pages of a PDF, linked like a small website. Its file is dated March 1999, the earliest of the three pieces here under the name Noxious Weeds.',
-      'Read it as it was meant to be clicked through: the cover, then four weeds.'
-    ]
-  },
-  headline: {
-    label: 'Headline',
-    hint: 'BEWARE THESE ALIEN INVADERS',
-    pad: 0.6,
-    panel: {
-      eyebrow: 'The cover · its headline',
-      heading: 'Beware these alien invaders',
-      lede: 'One line of widely spaced capitals, half of it in white across the photograph and half in black on the paper beside it.',
-      blocks: [
-        'The campaign’s word for the weeds is invaders, and it calls them alien: plants from elsewhere. Both posters a year later open the same way, “These Alien Invaders are destroying our natural ecosystems” and “Alien Invaders are threatening to shatter our precious resources”.',
-        { facts: [['Face', 'Eurostile Bold Extended in the PDF; Michroma here']] }
-      ]
-    },
-    story: ['Its headline names the enemy: alien invaders, plants that came from somewhere else.']
-  },
-  intro: {
-    label: 'Cover photograph',
-    hint: 'a mossy creek, and the wordmark',
-    pad: 0.06,
-    panel: {
-      eyebrow: 'The cover · its picture',
-      heading: 'A creek under moss',
-      lede: 'A photograph of a stream running through moss-hung trees, fading out at its edges, with the BRITISH COLUMBIA mark, “Ministry of Forests” and the green NOXIOUS WEEDS wordmark laid over it.',
-      blocks: [
-        'The marks are part of the picture here, not separate drawings: the whole cover image is one 431 × 301 pixel photograph.',
-        { facts: [['Image', 'one JPEG, 431 × 301 pixels, as in the PDF']] },
-        { h: 'The wordmark on the posters' },
-        { links: [on(SHATTERING, 'wordmark', 'NOXIOUS WEEDS under the landscape'), on(EXPLOSION, 'wordmark', 'NOXIOUS WEEDS among the specimens')] }
-      ]
-    },
-    story: ['On the cover, a forest creek, the government’s mark, and the campaign’s green wordmark, NOXIOUS WEEDS, its O and X run together.']
-  },
-  invaders: {
-    label: 'The warning',
-    hint: 'beautiful but deadly',
-    pad: 0.1,
-    panel: {
-      eyebrow: 'The cover · its copy',
-      heading: 'Beautiful but deadly',
-      lede: 'One paragraph, opening with a large green B: what the weeds do, how they spread, and how many there are.',
-      blocks: [
-        '“Capable of producing thousands of seeds per plant which may lie dormant for many years, they pose a very real threat to the continued existence and biodiversity of our environment.”',
-        'It blames people first: weeds are carried “mainly by humans carrying seeds, burs or root pieces on machinery and vehicles, but also on footwear or clothing”, and then by water, wind and wildlife. And it counts them: “more than 20 species of weeds presently threatening B.C.’s plant communities.”',
-        { facts: [['Text', 'as printed, including “of of weeds” across a line break']] }
-      ]
-    },
-    story: [
-      'Beautiful but deadly, it says. They make thick stands, they can make a site impossible to get into, and their seeds wait in the ground for years.',
-      'And it is mostly us who move them: on machinery, vehicles, boots and clothes.'
-    ]
-  },
-  start: {
-    label: 'Click here',
-    hint: 'the way in',
-    pad: 0.4,
-    panel: {
-      eyebrow: 'The cover · its button',
-      heading: 'Click here',
-      lede: 'A small red glass button and, under it, “click here to learn about four noxious weeds”, in a typewriter face.',
-      blocks: [
-        'In the PDF this is a link to the first weed. Here the leaflet is laid out flat, so the next screen is simply below it; the button is kept as it was drawn.',
-        { facts: [['Face', 'Courier, as the file names it']] }
-      ]
-    },
-    story: ['A red button says click here. Below, the four weeds.']
-  },
-  thistle: {
-    label: 'Bull thistle',
-    hint: 'screen 2',
-    pad: 0.06,
-    panel: {
-      eyebrow: 'Screen 2 of 5',
-      heading: 'Bull Thistle',
-      lede: 'A thistle in flower on black, and four facts: a biennial up to 1.5 metres, spiny-winged, its seeds alive for up to 36 years.',
-      blocks: [
-        '“Can be spread long distances by wind-borne seeds, of which it can produce up to 4000 per plant.”',
-        'Bull thistle is the one weed of these four that neither poster shows; the landscape poster has a different thistle, marsh plume thistle.',
-        { links: [on(SHATTERING, 'thistle', 'Marsh plume thistle, in the landscape')] }
-      ]
-    },
-    story: ['First, bull thistle: spiny, up to a metre and a half, and up to 4,000 seeds a plant that can stay alive in the ground for 36 years.']
-  },
-  gorse: {
-    label: 'Gorse',
-    hint: 'screen 3',
-    pad: 0.06,
-    panel: {
-      eyebrow: 'Screen 3 of 5',
-      heading: 'Gorse',
-      lede: 'A spiny evergreen shrub with yellow flowers, over two metres; up to 8,000 seeds a year, dormant for up to 40.',
-      blocks: [
-        '“Fairly flammable, creating potential fire hazard in drier areas.” The specimen poster says the same, and adds that it was then limited to coastal areas.',
-        { links: [on(EXPLOSION, 'gorse', 'Gorse, among the specimens')] }
-      ]
-    },
-    story: ['Then gorse, a thorny shrub that seeds for decades, and burns.']
-  },
-  toadflax: {
-    label: 'Dalmatian toadflax',
-    hint: 'screen 4',
-    pad: 0.06,
-    panel: {
-      eyebrow: 'Screen 4 of 5',
-      heading: 'Dalmatian Toadflax',
-      lede: 'Snapdragon-like yellow flowers on waxy, heart-shaped leaves; roots that run deep and wide.',
-      blocks: [
-        'Its roots win by “intense competition for limited soil and water”, and it “contains toxic alkaloids that can cause liver damage in grazing animals”.',
-        'It is the one weed on all three pieces of the campaign.',
-        { links: [on(SHATTERING, 'toadflax', 'In the landscape, as “Dalmation Toadflax”'), on(EXPLOSION, 'toadflax', 'Among the specimens')] }
-      ]
-    },
-    story: ['Dalmatian toadflax: pretty, yellow, and poisonous to the animals that graze it. It is the one weed on every piece of this campaign.']
-  },
-  houndstongue: {
-    label: 'Hound’s tongue',
-    hint: 'screen 5',
-    pad: 0.06,
-    panel: {
-      eyebrow: 'Screen 5 of 5',
-      heading: 'Hound’s Tongue',
-      lede: 'Soft, hairy leaves shaped like a dog’s tongue, dull purple flowers, and burs: 4,000 to 6,000 seeds covered with hooked prickles.',
-      blocks: [
-        'It travels by “burs attachment to clothing, cattle and wildlife”, and, like toadflax, carries alkaloids that damage the livers of grazing animals.',
-        { links: [on(EXPLOSION, 'houndstongue', 'Hound’s-tongue, its seeds and the weevil that eats it')] }
-      ]
-    },
-    story: ['Last, hound’s tongue, whose burs catch on anything that passes: socks, cattle, deer.']
-  },
-  navigation: {
-    label: 'Buttons',
-    hint: 'back, home, next',
-    pad: 0.04,
-    panel: {
-      eyebrow: 'The leaflet · its links',
-      heading: 'Back, home, next',
-      lede: 'Under every weed, the same three red glass buttons between two copper arrows, and HOME in red.',
-      blocks: [
-        'They were the leaflet’s links: step back, go to the cover, step on. Laid out flat they lead nowhere, and are kept as they were drawn, a reminder that this was made for a screen.'
-      ]
-    },
-    story: ['Under each weed, the same buttons: back, home, next. It was made to be clicked through on a screen, like a small website.']
-  }
-}
-
 // ── Shattering the Environment: the landscape poster ────────────────────────────────────────────
 
 const SHATTERING_PARTS = {
@@ -241,7 +66,7 @@ const SHATTERING_PARTS = {
       ]
     },
     story: [
-      'The posters’ files are dated a year after the leaflet’s. This one puts four weeds into a mountain valley and breaks the picture like glass.',
+      'This poster puts four weeds into a mountain valley and breaks the picture like glass.',
       'Read it left to right, the way the weeds stand in it.'
     ]
   },
@@ -287,7 +112,7 @@ const SHATTERING_PARTS = {
       blocks: [
         '“A biennial that may reach 1.5 metres in height, whose stem, leaves, and flowerhead are covered with large spines. It spreads by seed through disturbed and undisturbed areas.”',
         'The specimen poster gives it more height, 1.2 to 2.4 metres.',
-        { links: [on(EXPLOSION, 'marsh', 'Marsh plume thistle, among the specimens'), on(BEWARE, 'thistle', 'Bull thistle, on the leaflet')] }
+        { links: [on(EXPLOSION, 'marsh', 'Marsh plume thistle, among the specimens')] }
       ]
     },
     story: ['On the left, marsh plume thistle, spines on every part of it, taller here than the spruce behind.']
@@ -336,8 +161,8 @@ const SHATTERING_PARTS = {
       lede: 'Yellow snapdragon flowers on long stems, so big they break out of the right edge of the picture.',
       blocks: [
         '“A perennial that spreads by seed from its snapdragon-like flowers and by its creeping roots. Its deeply penetrating taproot and lateral roots suppress other vegetation by intense competition for limited soil and water.”',
-        'The caption spells it “Dalmation”, as printed; the leaflet and the other poster have Dalmatian.',
-        { links: [on(BEWARE, 'toadflax', 'On the leaflet'), on(EXPLOSION, 'toadflax', 'Among the specimens')] }
+        'The caption spells it “Dalmation”, as printed. The specimen poster has Dalmatian.',
+        { links: [on(EXPLOSION, 'toadflax', 'Among the specimens')] }
       ]
     },
     story: ['And on the right, Dalmatian toadflax, too big for the frame.']
@@ -367,7 +192,7 @@ const SHATTERING_PARTS = {
       heading: 'For more information',
       lede: '“For more information on noxious weeds, you can check our website at: http://www.for.gov.bc.ca/hfp/noxweeds”, the address in green.',
       blocks: [
-        'The address is the Forest Practices Branch’s part of the Ministry of Forests website (hfp). The screen leaflet may well have lived there; that is not established.',
+        'The address is the Forest Practices Branch’s section of the Ministry of Forests website (hfp).',
         { sources: [{ label: 'The address, in the Wayback Machine', href: 'https://web.archive.org/web/*/www.for.gov.bc.ca/hfp/noxweeds*' }] }
       ]
     },
@@ -420,8 +245,8 @@ const SHATTERING_PARTS = {
       heading: 'NOXIOUS WEEDS',
       lede: 'The campaign’s mark in yellow-green: NOXIOUS in thin, tall letters with the O and X crossed into one another, and WEEDS in bold italic capitals underneath.',
       blocks: [
-        'The same mark is on all three pieces.',
-        { links: [on(BEWARE, 'intro', 'On the leaflet’s cover, laid over the photograph'), on(EXPLOSION, 'wordmark', 'Among the specimens')] }
+        'The same mark appears on the specimen poster.',
+        { links: [on(EXPLOSION, 'wordmark', 'Among the specimens')] }
       ]
     },
     story: ['And by the campaign: NOXIOUS WEEDS, in green.']
@@ -550,7 +375,7 @@ const EXPLOSION_PARTS = {
       heading: 'Dalmatian toadflax',
       em: 'Linaria dalmatica',
       lede: '“Pale green stem and waxy, heart-shaped leaves with a snapdragon-like yellow flower; outcompetes other vegetation for water with its creeping root system.”',
-      blocks: [{ links: [on(BEWARE, 'toadflax', 'On the leaflet'), on(SHATTERING, 'toadflax', 'In the landscape')] }]
+      blocks: [{ links: [on(SHATTERING, 'toadflax', 'In the landscape')] }]
     },
     story: ['Dalmatian toadflax again, the campaign’s constant.']
   },
@@ -576,7 +401,7 @@ const EXPLOSION_PARTS = {
       lede: '“Large, dark green leaf shaped like a dog’s tongue with fuschia-coloured, bell-shaped flowers developing into clinging burs.”',
       blocks: [
         'Its seeds are pictured beside it: “Four burred seeds within a nutlet disperse by clinging to unsuspecting passers-by.”',
-        { links: [on(BEWARE, 'houndstongue', 'On the leaflet'), on(EXPLOSION, 'biocontrol', 'The weevil that eats its roots')] }
+        { links: [on(EXPLOSION, 'biocontrol', 'The weevil that eats its roots')] }
       ]
     },
     story: ['Hound’s-tongue, and its burred seeds, made to hitch a ride.']
@@ -617,8 +442,7 @@ const EXPLOSION_PARTS = {
       eyebrow: 'Specimen',
       heading: 'Gorse',
       em: 'Ulex europaeus',
-      lede: '“Tall (2 m), evergreen shrub with yellow, pea-like flowers giving rise to large pods, large rigid thorns hazardous to move around, and potential fire hazard; presently limited to coastal areas.”',
-      blocks: [{ links: [on(BEWARE, 'gorse', 'On the leaflet')] }]
+      lede: '“Tall (2 m), evergreen shrub with yellow, pea-like flowers giving rise to large pods, large rigid thorns hazardous to move around, and potential fire hazard; presently limited to coastal areas.”'
     },
     story: ['Gorse, thorny and flammable, and in 2000 still only on the coast.']
   },
@@ -688,8 +512,8 @@ const EXPLOSION_PARTS = {
     panel: {
       eyebrow: 'The campaign',
       heading: 'NOXIOUS WEEDS',
-      lede: 'The campaign’s yellow-green mark, as on the other two pieces.',
-      blocks: [{ links: [on(BEWARE, 'intro', 'On the leaflet’s cover'), on(SHATTERING, 'wordmark', 'Under the landscape')] }]
+      lede: 'The campaign’s yellow-green mark also appears on the landscape poster.',
+      blocks: [{ links: [on(SHATTERING, 'wordmark', 'Under the landscape')] }]
     },
     story: ['With the campaign’s green mark.']
   },
@@ -721,22 +545,6 @@ const EXPLOSION_PARTS = {
 }
 
 export const NOXIOUS_WEEDS_POSTERS = {
-  [BEWARE]: {
-    id: BEWARE,
-    spotlight: { keep: BEWARE_FOUND.papers },
-    regions: ['intro', 'headline', 'invaders', 'start', 'thistle', 'gorse', 'toadflax', 'houndstongue', 'navigation'],
-    parts: parts(BEWARE_FOUND, BEWARE_PARTS),
-    order: ['overview', 'headline', 'intro', 'invaders', 'start', 'thistle', 'gorse', 'toadflax', 'houndstongue', 'navigation'],
-    // The leaflet's five screens, where the build laid them one under another: read a page at a time,
-    // as the PDF was, with its own Home, Back and Next.
-    pages: [
-      { label: 'Cover', box: { x: 0, y: 0, w: 684, h: 467 } },
-      { label: 'Bull thistle', box: { x: 0, y: 503, w: 684, h: 468 } },
-      { label: 'Gorse', box: { x: 0, y: 1007, w: 684, h: 468 } },
-      { label: 'Dalmatian toadflax', box: { x: 0, y: 1511, w: 684, h: 468 } },
-      { label: 'Hound’s tongue', box: { x: 0, y: 2015, w: 684, h: 468 } }
-    ]
-  },
   [SHATTERING]: {
     id: SHATTERING,
     spotlight: { keep: SHATTERING_FOUND.papers },

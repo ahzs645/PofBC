@@ -51,6 +51,7 @@ const report = {
 }
 for (const path of [
   'scripts/check-identification-browser.mjs', 'scripts/build-template-printer.mjs',
+  'src/cards/CardsView.jsx', 'src/cards/catalogue.js', 'src/cards/cardPlace.js',
   'src/identification/artwork.js', 'src/identification/IdentificationView.jsx',
   'src/identification/IdentificationStage.jsx', 'src/identification/identification.css',
   'src/identification/catalogue.js', ...IDENTIFICATION_CARDS.flatMap(card => [`public/${card.frontPath}`, `public/${card.packagePath}`]),
@@ -144,7 +145,7 @@ try {
   const defaultsPage = await context.newPage()
   watch(defaultsPage)
   for (const card of IDENTIFICATION_CARDS) {
-    await defaultsPage.goto(`${base}/?view=identification&identification=${card.id}`, { waitUntil: 'networkidle' })
+    await defaultsPage.goto(`${base}/?view=cards&card=${card.id}`, { waitUntil: 'networkidle' })
     await defaultsPage.waitForFunction(() => {
       const image = document.querySelector('.identification-editor__flat img')
       return image?.complete && image.naturalWidth > 0
@@ -195,6 +196,10 @@ try {
     return [...doc.querySelectorAll('*')].map(node => node.localName)
   }, svg)
 
+  assert.equal(new URL(page.url()).search, '?view=cards')
+  const shelf = page.locator('#series-conservation-officer').locator('..')
+  assert.equal(await shelf.locator('..').locator('.posters__card').count(), 4)
+  await page.locator('.posters__card[href="?view=cards&card=leighton"]').click()
   await waitForArt()
   assert.equal(await page.locator('.identification__catalogue a').count(), 4)
   record('Four catalogue entries load with the initial vector artwork')
@@ -344,10 +349,13 @@ try {
     record(`${id}: WebGL assembled, exploded, keyboard rotation, reset, flip and disposal work`)
   }
 
+  await page.getByRole('button', { name: '‹ All cards', exact: true }).click()
   await page.getByRole('button', { name: /Switch to dark mode/ }).click()
+  await page.locator('.posters__card[href="?view=cards&card=fowkes"]').click()
+  await waitForArt()
   await capture(page, 'fowkes-dark.png', { fullPage: true })
   await page.setViewportSize({ width: 390, height: 844 })
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+  assert.ok(await page.locator('.identification-dialog').evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1))
   await capture(page, 'fowkes-mobile.png', { fullPage: true })
   record('Dark theme and 390 px layout remain usable without horizontal overflow')
 
