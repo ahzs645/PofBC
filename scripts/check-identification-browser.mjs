@@ -208,6 +208,7 @@ try {
   for (const card of IDENTIFICATION_CARDS) {
     const { id, holder } = card
     await page.locator('.identification__catalogue a').filter({ hasText: holder }).click()
+    await page.getByRole('dialog', { name: card.title, exact: true }).waitFor()
     await page.getByRole('button', { name: 'Flat artwork', exact: true }).click()
     await waitForArt()
     await page.getByRole('button', { name: 'Restore source values', exact: true }).click()
@@ -406,7 +407,8 @@ try {
     await editor.setViewportSize({ width: 1440, height: 1100 })
     await page.setViewportSize({ width: 1440, height: 1100 })
     await page.locator('.identification__catalogue a').filter({ hasText: card.holder }).click()
-    const link = await page.getByRole('link', { name: 'Open original in Template Printer', exact: true }).getAttribute('href')
+    const detail = page.getByRole('dialog', { name: card.title, exact: true })
+    const link = await detail.getByRole('link', { name: 'Open original in Template Printer', exact: true }).getAttribute('href')
     assert.ok(link.includes('identification-editor/index.html?url='))
     await editor.goto(new URL(link, base).href, { waitUntil: 'networkidle' })
     await editor.getByRole('button', { name: 'Laminated card', exact: true }).waitFor()
