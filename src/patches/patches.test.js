@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
+import { RETIRED_PATCHES } from './retiredPatches.js'
 
 const LIBRARY = new URL('../../vendor/patcher/library/', import.meta.url)
 const MANIFEST = new URL('manifest.json', LIBRARY)
@@ -169,7 +170,8 @@ test('each available source crop belongs to its design and retains its own mediu
     const record = crops[patch.id]
     const sources = record?.sources ?? []
     const ids = [...sources.map((s) => s.id), ...(record?.unavailable ?? [])]
-    for (const sighting of patch.sightings) assert.ok(ids.includes(sighting.id), sighting.id)
+    // A sighting PofBC files elsewhere (retiredPatches.js: the Airtanker decal is a sticker) needs no crop here.
+    for (const sighting of patch.sightings) assert.ok(ids.includes(sighting.id) || RETIRED_PATCHES[sighting.id], sighting.id)
     if (record) assert.ok(sources.length, patch.id)
     for (const source of sources) {
       assert.ok(existsSync(new URL(source.crop, publicRoot)), source.crop)

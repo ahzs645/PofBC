@@ -1,6 +1,6 @@
-// Two Forest Service tree-oval emblems that were catalogued as patches although neither source is a
-// sewn patch: the Airtanker Operations decal painted on an aircraft, and the one-colour Wildfire
-// Management emblem known only as a digital image. Their drawings are the Forest Oval engine's
+// Two Forest Service tree-oval emblems whose sources are not sewn patches: the Airtanker Operations
+// decal on an aircraft (the same design was also sewn, and that patch stays among the patches), and
+// the one-colour Wildfire Management emblem known only as a digital image. Their drawings are the Forest Oval engine's
 // (vendor/patcher/library/supplied/pofbc-forest-ovals/forest-service), unchanged.
 
 import { AIRTANKER_STICKER_ID, STICKERS, WILDFIRE_STICKER_ID } from '../catalogue.js'
@@ -28,11 +28,11 @@ export const airtankerSticker = {
             ['Source', 'A photograph of the emblem painted or applied on an aircraft’s fuselage'],
             ['Date', 'Unknown. No photograph date or aircraft is recorded.'],
             ['Artwork', 'Forest Oval engine package: shared tree oval, wings and band, with fitted lettering'],
-            ['Was', 'Listed among the patches as FO-airtanker. The source is an aircraft marking, not a sewn patch.']
+            ['Also', 'Sewn as a cloth patch, on a navy wing-shaped backing with gold wings. The patch is among the patches.']
           ] },
           { note: 'The overlay is aligned by the emblem’s outer edges. The drawing’s wings and lower band sit a little higher against the oval than on the aircraft, so the red lettering does not coincide.' },
           { sources: [{ label: 'Forest Oval, Airtanker reference photograph', href: `${FOREST_OVAL}/shared-primitives/references/airtanker.jpg` }, { label: 'Forest Oval, Airtanker reconstruction notes', href: `${FOREST_OVAL}/airtanker-operations` }] },
-          { links: ovalLinks }
+          { links: [{ label: 'The Airtanker Operations patch', to: { view: 'patches', patch: 'FO-airtanker' } }, ...ovalLinks] }
         ]
       }
     },

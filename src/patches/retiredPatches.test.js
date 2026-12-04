@@ -34,10 +34,11 @@ test('a generated Forest Oval recolour opens its full-colour patch', () => {
 })
 
 test('the airtanker decal and the one-colour Wildfire Management emblem open as stickers', () => {
-  for (const [id, sticker] of [['FO-airtanker', 'forest-service-airtanker-operations'], ['R01-O01', 'forest-service-airtanker-operations'], ['FO-wildfire-management-black', 'forest-service-wildfire-management']]) {
+  for (const [id, sticker] of [['R01-O01', 'forest-service-airtanker-operations'], ['FO-wildfire-management-black', 'forest-service-wildfire-management']]) {
     assert.equal(retiredPatchUrl(`https://example.test/?view=patches&patch=${id}&org=bc-forest-service`)?.search, `?view=stickers&sticker=${sticker}`)
   }
-  assert.equal(retiredPatchUrl('https://example.test/?view=patches&patch=FO-wildfire-management'), null)
+  // The sewn patches stay.
+  for (const id of ['FO-airtanker', 'FO-wildfire-management']) assert.equal(retiredPatchUrl(`https://example.test/?view=patches&patch=${id}`), null)
 })
 
 test('each redirect leads somewhere that exists, and no redirect leads to a retired id', { skip: !manifest }, () => {

@@ -13,9 +13,11 @@ export const GENERATED_COLOURWAYS = {
   'FO-long-ministry': ['black', 'green', 'reversed']
 }
 
-/** Forest Oval designs whose sources are not sewn patches, and the sticker each now is. */
+/**
+ * Forest Oval sources that are not sewn patches, and the sticker each now is. R01-O01 is the
+ * Airtanker Operations decal on an aircraft; the sewn Airtanker patch (FO-airtanker) stays.
+ */
 export const PATCHES_MOVED_TO_STICKERS = {
-  'FO-airtanker': 'forest-service-airtanker-operations',
   'R01-O01': 'forest-service-airtanker-operations',
   'FO-wildfire-management-black': 'forest-service-wildfire-management',
   'R20-O01': 'forest-service-wildfire-management'
@@ -25,8 +27,8 @@ export const PATCHES_MOVED_TO_STICKERS = {
  * Retired ids, by their own id or an atlas id once absorbed into them. The yellow-sky oval was
  * printed on Forest Service posters, not sewn, so it lives in Departmental Logos; the generated
  * recolours of the green-and-gold, tree and wildlife ovals were dropped, and lead to their
- * full-colour patch. The airtanker emblem (a decal on an aircraft) and the one-colour Wildfire
- * Management emblem (a digital image) were never patches, and open as stickers. Patcher's library
+ * full-colour patch. The airtanker decal on an aircraft (R01) and the one-colour Wildfire
+ * Management emblem (a digital image) are not patches, and open as stickers. Patcher's library
  * still carries some of these: src/patches/library.js hides every id listed here.
  */
 export const RETIRED_PATCHES = {

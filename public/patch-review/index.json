@@ -41,57 +41,58 @@
     {
       "id": "FO-airtanker",
       "status": "refine",
-      "priority": "medium",
+      "priority": "low",
       "findings": [
-        "The source winged emblem has a wider, shallower visual balance; the current centre oval and lower band are taller relative to the wings.",
-        "AIRTANKER OPERATIONS is heavier and more tightly packed in the reconstruction. The photographed print supports a separate lettering/wing-layout pass."
+        "The patch matches the decal's layout closely once registered by its oval: wings, band and lettering fall on the drawing within a few units.",
+        "The sewn lettering is narrower and lighter than the drawing's outlined substitute, and the yellow ring around the oval is finer.",
+        "The photograph is small (about 430 pixels across), so stitch direction and exact thread colours are not established."
       ],
-      "proposedFix": "Refit the wing tiers, lower band and red caption together against R01, keeping the photographed perspective separate from the clean master.",
-      "evidenceLimitations": "Visual comparison preserves the source reference proportions. Perspective, cloth deformation, exact stitch structure and calibrated thread colours are not established by these references.",
+      "proposedFix": "Refine the oval ring weight and the lettering only if a larger photograph of the patch is found.",
+      "evidenceLimitations": "One small photograph in room light; registered to the drawing by the oval's outer ring and checked against the wing tips.",
       "inspectedOccurrences": [
-        "R01-O01"
+        "PofBC-airtanker-cloth"
       ],
       "baselineSvgSha256": "d48eb9a654d3d8ff07845b67a02e684ca3cfa798ff2458dca4f27b219f803529",
-      "reviewedSvgSha256": "d48eb9a654d3d8ff07845b67a02e684ca3cfa798ff2458dca4f27b219f803529",
+      "reviewedSvgSha256": "cf804cbefdbad7cf75a424eac3490f29a76a897c5c23768355513f1ae31670ce",
       "candidateChanges": [],
       "orgId": "bc-forest-service",
       "orgName": "BC Forest Service",
       "label": "Forest Service / British Columbia — tree oval · Airtanker Operations",
       "variant": "Airtanker Operations",
       "group": "forest-service-oval",
-      "medium": "Photographed emblem",
-      "svgSha256": "d48eb9a654d3d8ff07845b67a02e684ca3cfa798ff2458dca4f27b219f803529",
-      "currentSvgSha256": "d48eb9a654d3d8ff07845b67a02e684ca3cfa798ff2458dca4f27b219f803529",
+      "medium": "Cloth patch",
+      "svgSha256": "cf804cbefdbad7cf75a424eac3490f29a76a897c5c23768355513f1ae31670ce",
+      "currentSvgSha256": "cf804cbefdbad7cf75a424eac3490f29a76a897c5c23768355513f1ae31670ce",
       "preview": "bc-forest-service/previews/FO-airtanker.webp",
-      "limitations": "Rendered from PofBC's Forest Oval artwork (Internal Logos → Forests) by capture.mjs: the vendored Forest Oval engine's own recipe, theme and colours, laid out in a browser and with every letter outlined from the font the page used, so no font is needed. Forest Oval is itself a reference-based reconstruction, not authenticated issue artwork; typeface, thread colours and fine detail are interpreted. The Airtanker package's wings and band around the shared tree oval; its adoption date is unverified.",
+      "limitations": "Redrawn in PofBC from a photograph of the sewn patch on a cork board. The Forest Oval package's drawing (shared tree oval, wings and band, outlined lettering) is unchanged in shape and recoloured to the threads: metallic gold wings and band, yellow oval, red lettering and yellow dots for the diamonds. The navy backing and its merrowed edge are traced from the photograph and made symmetric. The photograph is small and taken in room light, so thread colours are approximate; the drawing's wings and band follow the aircraft decal's layout, which the patch matches closely. The decal itself is in Stickers. Built by artwork/patches/forest-oval-cloth/build.py.",
       "sources": [
         {
-          "occurrenceId": "R01-O01",
-          "sourceId": "R01",
-          "url": "https://github.com/ahzs645/forestoval/blob/44ec88fc53cd2e4eb45e1f15ab094a98582a0fc2/shared-primitives/references/airtanker.jpg",
-          "cropUrl": "patch-review/crops/R01-O01.webp",
-          "width": 969,
-          "height": 622,
+          "occurrenceId": "PofBC-airtanker-cloth",
+          "sourceId": "PofBC-airtanker-cloth",
+          "url": null,
+          "cropUrl": "patch-review/crops/airtanker-cloth.webp",
+          "width": 443,
+          "height": 345,
           "displayPixels": [
-            969,
-            622
+            443,
+            345
           ],
           "sourceKind": "photo",
-          "medium": "Photographed emblem",
+          "medium": "Cloth patch",
           "page": null,
           "bbox": [
-            29,
-            31,
-            998,
-            653
+            0,
+            310,
+            443,
+            655
           ],
           "sourceDimensions": [
-            1024,
-            732
+            443,
+            960
           ],
-          "sourceFileSha256": "5de4b946c57a24a99fef405b9786421eadd183b1d523dc06575af6936e851a1c",
-          "cropSha256": "17b1055d4df40d88b9cce859e335c12b794659b32f3464fb6996f65a43328805",
-          "note": "Painted/printed marking on riveted aircraft skin, not a cloth patch. Navy/gold oval, red diamonds and red lower caption. Source outline is much wider than the generic v5 crest."
+          "sourceFileSha256": "87da643c6c4586ece68fe59db8fa5a54baa3994d524b1f139975ba12094161c6",
+          "cropSha256": "761343dcacaa4de27fb868e9c803aec14fc11aab4f79b5dbc960e4d5a3d202a1",
+          "note": "Sewn patch photographed on a cork board, supplied to PofBC in December 2026. Navy twill on a wing-shaped backing with a navy merrowed edge; metallic gold wings and band, yellow oval and lettering, yellow dots, red AIRTANKER OPERATIONS. The aircraft decal (R01) is the Stickers entry."
         }
       ],
       "unavailableSources": []

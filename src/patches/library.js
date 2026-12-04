@@ -3,8 +3,9 @@
 // - Designs that are retired or moved elsewhere (see retiredPatches.js) are hidden everywhere the
 //   catalogue lists, finds or groups designs. Their old links are redirected by App.
 // - Wildfire Management and Fire Control are drawn on the base Forest Service oval, recoloured to
-//   their sewn patches (artwork/patches/forest-oval-cloth/build.py). The library's drawings carry a
-//   narrow historic conifer that the patches do not.
+//   their sewn patches, and Airtanker Operations on the sewn patch's backing and threads
+//   (artwork/patches/forest-oval-cloth/build.py). The library draws the first two with a narrow
+//   historic conifer the patches do not have, and the third as the aircraft decal.
 // Everything else passes through unchanged.
 
 import * as library from 'patcher/library'
@@ -28,8 +29,8 @@ const OVERRIDES = new Map(Object.entries(OVERRIDE_RECORDS).map(([id, record]) =>
 const resolve = (patch) => {
   const override = patch && OVERRIDES.get(patch.id)
   if (!override) return patch
-  const { fileUrl, previewUrl, sha256, bytes, limitations } = override
-  return { ...patch, fileUrl, previewUrl, sha256, bytes, limitations, redrawn: true }
+  const { fileUrl, previewUrl, sha256, bytes, limitations, medium = patch.medium } = override
+  return { ...patch, fileUrl, previewUrl, sha256, bytes, limitations, medium, redrawn: true }
 }
 
 export const LIBRARY = {
