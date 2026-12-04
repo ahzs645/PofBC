@@ -6,6 +6,7 @@
 import { bearAwareId, bearAwareTitle, bearAwareWindowId, bearAwareWindowMeta } from '../initiatives/bearAwareArtwork.js'
 import { ENTRY_CARDS } from './entering-bc/signs.js'
 import { INFORMATION_CARDS } from './information-signs/signs.js'
+import { FIRE_DANGER_CARDS, FIRE_DANGER_IDS } from './fire-danger/signs.js'
 
 export const SIGN_SERIES = [
   { id: bearAwareId, title: bearAwareTitle, kind: 'Window sign · 1997', signs: [bearAwareWindowId] },
@@ -14,6 +15,12 @@ export const SIGN_SERIES = [
     title: 'British Columbia Forest Service',
     kind: 'Fire protection',
     signs: ['fire-day', 'lookout', 'forest-closure']
+  },
+  {
+    id: 'fire-danger',
+    title: 'Fire danger rating signs',
+    kind: 'Ratings boards, 1960s to 2025 · in 2D and 3D',
+    signs: FIRE_DANGER_IDS
   },
   {
     id: 'entering-bc',
@@ -54,6 +61,7 @@ export const SIGN_SERIES = [
 export const SIGNS = {
   ...ENTRY_CARDS,
   ...INFORMATION_CARDS,
+  ...FIRE_DANGER_CARDS,
   [bearAwareWindowId]: { ...bearAwareWindowMeta, id: bearAwareWindowId, series: bearAwareId },
   'fire-day': {
     id: 'fire-day', series: 'forest-service', title: 'TO-DAY IS A FIRE DAY',

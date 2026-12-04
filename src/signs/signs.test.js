@@ -13,6 +13,8 @@ import { ENTRY_SIGNS } from './entering-bc/signs.js'
 import { INFORMATION_SIGNS, informationEditionFile } from './information-signs/signs.js'
 import { TOURISM_SIGNS } from './tourism/signs.js'
 import { PARKS_SIGNS } from './parks/signs.js'
+import { FIRE_DANGER_IDS, FIRE_DANGER_SIGNS, fireDangerSpec } from './fire-danger/signs.js'
+import { CONFIGS, markerTransform, transitionPose } from './fire-danger/installations.js'
 import { loadInitiative } from '../initiatives/initiatives.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { FOREST_SERVICE_POSTERS } from '../posters/forest-service/posters.js'
@@ -30,9 +32,10 @@ const DRAWINGS = {
   'forest-closure': read('./forest-service/forest-closure.svg'),
   'super-natural-bordered': read('./tourism/super-natural-bordered.svg'),
   'super-natural': read('./tourism/super-natural.svg'),
-  'proposed-park-symbols': read('./parks/proposed-park-symbols.svg')
+  'proposed-park-symbols': read('./parks/proposed-park-symbols.svg'),
+  ...Object.fromEntries(FIRE_DANGER_IDS.map((id) => [id, read(`./fire-danger/${id}.svg`)]))
 }
-const ALL_SIGNS = { [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...INFORMATION_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS }
+const ALL_SIGNS = { [bearAwareWindowId]: bearAwareWindow, ...ENTRY_SIGNS, ...INFORMATION_SIGNS, ...FOREST_SERVICE_SIGNS, ...TOURISM_SIGNS, ...FISH_WILDLIFE_SIGNS, ...PARKS_SIGNS, ...FIRE_DANGER_SIGNS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
@@ -242,4 +245,69 @@ test('the park symbols are the package’s 22 drawings, in the report’s order,
   for (const [, id] of drawing.matchAll(/ id="([^"]+)"/g)) assert.match(id, /^pps-[a-z-]+$/)
   for (const key of sign.order.slice(1)) assert.match(sign.parts[key].panel.em, /proposed/)
   assert.match(sign.parts.overview.panel.blocks[0], /proposals/)
+})
+
+test('every fire-danger sign draws its marker once for each rating, moved as its mechanism moves it', () => {
+  const catalogue = JSON.parse(read('../../artwork/signs/fire-danger/data/catalogue.json'))
+  assert.deepEqual([...FIRE_DANGER_IDS].sort(), catalogue.map(({ id }) => id).filter((id) => id !== 'fire-day-1938').sort())
+  assert.deepEqual(CONFIGS.map(({ id }) => id).sort(), catalogue.map(({ id }) => id).sort())
+  for (const id of FIRE_DANGER_IDS) {
+    const drawing = DRAWINGS[id]
+    const entry = catalogue.find((record) => record.id === id)
+    const spec = fireDangerSpec(id)
+    const { variations, parts, spotlight } = FIRE_DANGER_SIGNS[id]
+    // The rating in the top bar: one option for each of the catalogue's classes, the documented one first shown.
+    assert.deepEqual(variations.options.map(({ id: level }) => level), entry.labels.map(({ id: level }) => level), id)
+    assert.equal(variations.defaultId, entry.defaultLevel, id)
+    assert.equal(entry.labels[spec.reference].id, entry.defaultLevel, id)
+    entry.labels.forEach(({ id: level }, i) => {
+      const tag = new RegExp(`<g id="${id}-marker-${level}"[^>]*>`).exec(drawing)?.[0]
+      assert.ok(tag, `${id}: no marker at ${level}`)
+      assert.ok(tag.includes(`data-at="${level}"`) && tag.includes('data-piece="marker"'), `${id}/${level}`)
+      assert.equal(tag.includes('display="none"'), i !== spec.reference, `${id}/${level}: shown`)
+      const transform = markerTransform(spec, i)
+      assert.equal(/ transform="([^"]*)"/.exec(tag)?.[1] ?? '', transform, `${id}/${level}: transform`)
+    })
+    // The face is one piece, every id is the sign's own, and every reference finds its target.
+    assert.equal((drawing.match(/data-piece="face"/g) ?? []).length, 1, id)
+    for (const [, name] of drawing.matchAll(/ id="([^"]+)"/g)) assert.ok(name.startsWith(`${id}-`), `${id}: #${name}`)
+    for (const [, name] of drawing.matchAll(/url\(#([^)]+)\)/g)) assert.ok(drawing.includes(`id="${name}"`), `${id}: url(#${name})`)
+    assert.doesNotMatch(drawing, /<(image|text|script|foreignObject)\b/, id)
+    assert.doesNotMatch(drawing, /Set historical demonstration/, id)
+    // Each part is what the build named, and the grounds kept lit in a spotlight are in the drawing.
+    for (const [partId, { layer }] of Object.entries(parts)) {
+      if (partId === 'overview') continue
+      assert.equal(layer, `[data-part="${partId}"]`)
+      assert.ok(drawing.includes(`data-part="${partId}"`), `${id}/${partId}`)
+    }
+    for (const name of spotlight.keep) assert.ok(drawing.includes(`id="${name}"`), `${id}: keep #${name}`)
+    // Dates are the evidence's (a sighting), word for word, never an adoption.
+    assert.equal(SIGNS[id].when, entry.dateLabel.replace(/\s+—\s+/g, ', '), id)
+  }
+})
+
+test('the bans and closures that stand apart from the face are drawn for the 3D view alone', () => {
+  for (const config of CONFIGS.filter(({ banRect }) => banRect)) {
+    const onFace = DRAWINGS[config.id].includes('data-piece="ban"')
+    const lone = existsSync(new URL(`./fire-danger/${config.id}.ban.svg`, import.meta.url))
+    assert.ok(onFace !== lone, config.id)
+    const [x, y, w, h] = config.banRect
+    const { svgWidth, svgHeight } = fireDangerSpec(config.id)
+    assert.equal(onFace, x >= 0 && y >= 0 && x + w <= svgWidth && y + h <= svgHeight, config.id)
+  }
+})
+
+test('a marker’s move releases it, moves it and secures it again, ending where it was sent', () => {
+  for (const kind of ['reposition', 'bolted', 'pivot', 'slider']) {
+    assert.deepEqual(transitionPose(kind, 1, 3, 0), { ...transitionPose(kind, 1, 3, 0), q: 1, release: 0, lift: 0 })
+    const end = transitionPose(kind, 1, 3, 1)
+    assert.equal(end.q, 3)
+    assert.equal(end.release, 0)
+    assert.equal(end.lift, 0)
+    assert.equal(end.phase, 'Secured')
+    const middle = transitionPose(kind, 1, 3, 0.5)
+    assert.equal(middle.release, 1)
+    // Only a plate seated on a fastener is lifted clear; a dial or a slider is captive.
+    assert.equal(middle.lift, kind === 'pivot' || kind === 'slider' ? 0 : 1, kind)
+  }
 })

@@ -27,7 +27,10 @@ const LIGHTING = {
   // Ink on a pale matte face, with the steel back and pin still reading as metal.
   printed: { exposure: 0.85, environment: 0.55, lights: 0.55 },
   // Glossy enamel between plated lines: the metal needs the room to shine, the enamel less light.
-  enamel: { exposure: 0.8, environment: 0.6, lights: 0.45 }
+  enamel: { exposure: 0.8, environment: 0.6, lights: 0.45 },
+  // Painted boards and timber outdoors (src/signs/fire-danger/SignModel.jsx): brighter than a
+  // printed button, so a sign's colours read at a distance, without the room's reflections.
+  sign: { exposure: 0.75, environment: 0.7, lights: 0.75 }
 }
 
 export class BadgeScene {

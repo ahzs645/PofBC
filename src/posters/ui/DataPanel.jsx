@@ -115,7 +115,7 @@ export function DataPanel({ partId, parts, order, onSelect, tour, story, poster,
   const { panel } = part
   const steps = order.filter((id) => id !== 'overview')
   const index = steps.indexOf(partId)
-  const eyebrow = index >= 0 ? `Part ${index + 1} of ${steps.length} · ${panel.eyebrow}` : panel.eyebrow
+  const eyebrow = index >= 0 ? [`Part ${index + 1} of ${steps.length}`, panel.eyebrow].filter(Boolean).join(' · ') : panel.eyebrow
   const [open, setOpen] = useState(full)
   const toggle = () => { keepFull(!open); setOpen(!open) }
   const all = panel.blocks ?? []

@@ -1,0 +1,23 @@
+B.C. FIRE DANGER — REVIEWED 3D INSTALLATIONS
+
+Open dist/BC_Fire_Danger_3D_Installations.html in a browser with WebGL.
+Choose Source overlay to fade between the aligned reference and corrected vector.
+Return to 3D to operate the separate markers, axles, guide and notices.
+
+Open dist/BC_Fire_Danger_Source_Comparison.html for the full-resolution
+before/after comparison of all 15 signs. Both applications work offline.
+
+The 15 individual models are in dist/models/. Fourteen contain a rating-operation
+animation; the 1938 notice has no rating scale. Play the clip in a GLB viewer.
+
+README.3D.md: controls, rebuilding and verified software checks.
+OVERLAP_REVIEW.md: source alignment, corrections, measurements and uncertainty.
+MECHANICAL_EVIDENCE.md: documented construction and model assumptions.
+overlay-review/: original-before/current-after evidence and registration data.
+source-artwork/: updated SVGs, generators, references and original production files.
+Redundant intermediate image montages are omitted; both final renders, full
+aligned sources, reference originals and numeric registration data are retained.
+
+The models show constrained kinematics, not force/structural simulation or
+fabrication drawings. The ratings are illustrative historical states.
+Migration Design © 2021: original supplied design is shared free; not for sale.

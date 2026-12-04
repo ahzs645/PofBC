@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "preparedDate": "2026-12-02",
+  "scope": [
+    "migration-2022",
+    "queen-charlotte-2008",
+    "metro-vancouver-2016",
+    "vernon-2025",
+    "firesmart-dial-2022"
+  ],
+  "evidencePolicy": "Only the Migration original production notes state physical dimensions. Other numbers here are explicitly marked existing SVG geometry, not field measurements. Thicknesses, bolt lengths, post dimensions and hidden fixings are not verified for any photographed installation.",
+  "sources": [
+    {
+      "id": "migration-printer-notes",
+      "kind": "Original designer production instructions",
+      "archive": "restored/BC_Fire_Danger_Vector_Collection/original-community-artwork/Migration_Design_Original_Files.zip",
+      "archiveMember": "Specifications Project Description Notes for Printers/migration_design_fire_danger_rating_sign_project_description_for_printers.rtf",
+      "extractedLocalPath": "/workspace/scratch/65209d868cab/mechanical-research/migration-originals/Specifications Project Description Notes for Printers/migration_design_fire_danger_rating_sign_project_description_for_printers.rtf",
+      "publicFilesUrl": "https://www.dropbox.com/scl/fo/ibdly0cllj0ml5ftnex3n/AHlgz2vtq6702J71Ns95maw?rlkey=nufcbzda2u5dr148of71r094v&dl=1"
+    },
+    {
+      "id": "migration-editable-notes",
+      "kind": "Original designer editable-file and sharing instructions",
+      "archiveMember": "Working Editable File Notes/migration_design_fire_danger_rating_sign_editable-version_notes.rtf",
+      "extractedLocalPath": "/workspace/scratch/65209d868cab/mechanical-research/migration-originals/Working Editable File Notes/migration_design_fire_danger_rating_sign_editable-version_notes.rtf"
+    },
+    {
+      "id": "migration-native-vector",
+      "kind": "Original print PDF and PDF-compatible Illustrator source; both inspected",
+      "signPdf": "/workspace/scratch/65209d868cab/mechanical-research/migration-originals/Print Files PDF/migration_design_fire_danger_rating_sign_print_v1.pdf",
+      "pointerPdf": "/workspace/scratch/65209d868cab/mechanical-research/migration-originals/Print Files PDF/migration_design_fire_danger_rating_sign_triangle_pointer_print_v1.pdf",
+      "signAi": "/workspace/scratch/65209d868cab/mechanical-research/migration-originals/Print Files Illustrator 2022/migration_design_fire_danger_rating_sign_v1.ai",
+      "pointerAi": "/workspace/scratch/65209d868cab/mechanical-research/migration-originals/Print Files Illustrator 2022/migration_design_fire_danger_rating_sign_triangle_pointer_v1.ai",
+      "exportDate": "2022-03-24",
+      "signSha256": "1fb3b350e0cb8d0f6537e8cfff064c534a5da05bc115b89529c56f24986c547d",
+      "pointerSha256": "65293957b9f3437782cf5ee92051ad4c49c1931dbb3546f9cf2753e35c0e3702"
+    },
+    {
+      "id": "migration-photo",
+      "kind": "Port Renfrew installation photograph; capture date not established",
+      "localPath": "restored/BC_Fire_Danger_Vector_Collection/reference/migration-2022.jpg"
+    },
+    {
+      "id": "queen-charlotte-photo",
+      "kind": "Haida Laas, April 2008, p.8; grayscale primary newsletter photo",
+      "localPath": "restored/BC_Fire_Danger_Vector_Collection/reference/queen-charlotte-2008.png",
+      "url": "https://static1.squarespace.com/static/66a42eb6e157224ea438eb79/t/67c80f6ab3e00960dfbde2fc/1741164400105/apr.08.pdf"
+    },
+    {
+      "id": "metro-photo",
+      "kind": "Metro Vancouver Chair Update, July 2016, issue 47; archived PDF p.15",
+      "localPath": "restored/BC_Fire_Danger_Vector_Collection/reference/metro-vancouver-2016.png",
+      "url": "https://bowenisland.civicweb.net/document/108547/"
+    },
+    {
+      "id": "vernon-photo",
+      "kind": "Liam Verster / Vernon Matters photograph, June 5, 2025",
+      "localPath": "restored/BC_Fire_Danger_Vector_Collection/reference/vernon-2025.jpg",
+      "url": "https://vernonmatters.ca/2025/06/05/vernons-fire-danger-rating-increases/"
+    },
+    {
+      "id": "firesmart-photo",
+      "kind": "FireSmart BC 2022 explanatory campaign image",
+      "localPath": "restored/BC_Fire_Danger_Vector_Collection/reference/firesmart-dial-2022.jpg",
+      "url": "https://firesmartbc.ca/what-we-talk-about-when-we-talk-about-the-fire-danger-rating-sign/"
+    }
+  ],
+  "variants": [
+    {
+      "id": "migration-2022",
+      "mechanismKind": "discrete-bolt-remount",
+      "evidenceLevel": "production-note-plus-authored-vector",
+      "sourceIds": [
+        "migration-printer-notes",
+        "migration-editable-notes",
+        "migration-native-vector",
+        "migration-photo"
+      ],
+      "documentedHardwareQuote": "*To be attached to the Sign with bolt and nylon nut with washer",
+      "installationFlexibilityQuote": "Drill Hole size and location may differ and need to be changed depending on installation choices.",
+      "documentedDimensions": {
+        "mainPanel": {
+          "widthIn": 48,
+          "heightIn": 36,
+          "widthM": 1.2192,
+          "heightM": 0.9144,
+          "drillHoleCount": 10,
+          "drillHoleDiameterIn": 0.25,
+          "drillHoleDiameterM": 0.00635
+        },
+        "pointer": {
+          "widthIn": 6,
+          "nominalHeightIn": 4.73,
+          "widthM": 0.1524,
+          "nominalHeightM": 0.120142,
+          "cornerRadiusIn": 0.25,
+          "cornerRadiusM": 0.00635,
+          "drillHoleCount": 1,
+          "drillHoleDiameterIn": 0.25,
+          "drillHoleDiameterM": 0.00635
+        },
+        "source": "migration-printer-notes",
+        "precisionNote": "These are authored nominal dimensions, not surveyed dimensions of the photographed installation or manufacturing tolerances."
+      },
+      "documentedMaterials": {
+        "mainPanel": "Reflective vinyl on aluminum, with anti-graffiti and UV permanent laminate; full-colour CMYK, full bleed.",
+        "pointer": "Reflective vinyl on aluminum, with anti-graffiti and UV permanent laminate; black only, full bleed."
+      },
+      "authoredAttachmentGeometry": {
+        "source": "migration-native-vector",
+        "provenance": "Hole centres read from the magenta FPO drill-hole layer. Main PDF and print Illustrator file both have ten such holes; pointer PDF and AI both have a cut path and one hole.",
+        "coordinateConvention": "Front face: x increases right, y increases down from the trimmed panel upper-left. World coordinates use panel centre with x right, y up; outward z depends on chosen panel thickness.",
+        "pdfTrimBoxPt": [
+          9.0,
+          9.0,
+          3465.0,
+          2601.0
+        ],
+        "pdfToPhysical": "72 PDF points per inch; subtract trimbox offset (9,9) before mapping to the 48-by-36-inch panel.",
+        "classAttachmentCentres": [
+          {
+            "classId": "low",
+            "classLabel": "Low",
+            "from_trim_top_left_pt": [
+              382.5,
+              2294.418457031
+            ],
+            "from_trim_top_left_in": [
+              5.3125,
+              31.866923014
+            ],
+            "from_trim_top_left_m": [
+              0.1349375,
+              0.809419845
+            ],
+            "panel_center_world_m": [
+              -0.4746625,
+              -0.352219845
+            ],
+            "svg_960x720": [
+              106.25,
+              637.338460286
+            ]
+          },
+          {
+            "classId": "moderate",
+            "classLabel": "Moderate",
+            "from_trim_top_left_pt": [
+              1271.937133789,
+              2294.418457031
+            ],
+            "from_trim_top_left_in": [
+              17.665793525,
+              31.866923014
+            ],
+            "from_trim_top_left_m": [
+              0.448711156,
+              0.809419845
+            ],
+            "panel_center_world_m": [
+              -0.160888844,
+              -0.352219845
+            ],
+            "svg_960x720": [
+              353.315870497,
+              637.338460286
+            ]
+          },
+          {
+            "classId": "high",
+            "classLabel": "High",
+            "from_trim_top_left_pt": [
+              2164.054443359,
+              2294.418457031
+            ],
+            "from_trim_top_left_in": [
+              30.056311713,
+              31.866923014
+            ],
+            "from_trim_top_left_m": [
+              0.763430318,
+              0.809419845
+            ],
+            "panel_center_world_m": [
+              0.153830318,
+              -0.352219845
+            ],
+            "svg_960x720": [
+              601.126234266,
+              637.338460286
+            ]
+          },
+          {
+            "classId": "extreme",
+            "classLabel": "Extreme",
+            "from_trim_top_left_pt": [
+              3059.229492188,
+              2294.418457031
+            ],
+            "from_trim_top_left_in": [
+              42.489298503,
+              31.866923014
+            ],
+            "from_trim_top_left_m": [
+              1.079228182,
+              0.809419845
+            ],
+            "panel_center_world_m": [
+              0.469628182,
+              -0.352219845
+            ],
+            "svg_960x720": [
+              849.785970052,
+              637.338460286
+            ]
+          }
+        ],
+        "edgeMountingCentres": [
+          {
+            "id": "upper-left",
+            "roleStatus": "Inferred panel-to-support mounting role from edge placement",
+            "from_trim_top_left_pt": [
+              76.685699463,
+              72.192626953
+            ],
+            "from_trim_top_left_in": [
+              1.065079159,
+              1.002675374
+            ],
+            "from_trim_top_left_m": [
+              0.027053011,
+              0.025467955
+            ],
+            "panel_center_world_m": [
+              -0.582546989,
+              0.431732045
+            ],
+            "svg_960x720": [
+              21.301583184,
+              20.053507487
+            ]
+          },
+          {
+            "id": "upper-right",
+            "roleStatus": "Inferred panel-to-support mounting role from edge placement",
+            "from_trim_top_left_pt": [
+              3383.805908203,
+              72.192626953
+            ],
+            "from_trim_top_left_in": [
+              46.997304281,
+              1.002675374
+            ],
+            "from_trim_top_left_m": [
+              1.193731529,
+              0.025467955
+            ],
+            "panel_center_world_m": [
+              0.584131529,
+              0.431732045
+            ],
+            "svg_960x720": [
+              939.946085612,
+              20.053507487
+            ]
+          },
+          {
+            "id": "middle-left",
+            "roleStatus": "Inferred panel-to-support mounting role from edge placement",
+            "from_trim_top_left_pt": [
+              76.685699463,
+              1323.192626953
+            ],
+            "from_trim_top_left_in": [
+              1.065079159,
+              18.377675374
+            ],
+            "from_trim_top_left_m": [
+              0.027053011,
+              0.466792955
+            ],
+            "panel_center_world_m": [
+              -0.582546989,
+              -0.009592955
+            ],
+            "svg_960x720": [
+              21.301583184,
+              367.553507487
+            ]
+          },
+          {
+            "id": "middle-right",
+            "roleStatus": "Inferred panel-to-support mounting role from edge placement",
+            "from_trim_top_left_pt": [
+              3383.805908203,
+              1323.192626953
+            ],
+            "from_trim_top_left_in": [
+              46.997304281,
+              18.377675374
+            ],
+            "from_trim_top_left_m": [
+              1.193731529,
+              0.466792955
+            ],
+            "panel_center_world_m": [
+              0.584131529,
+              -0.009592955
+            ],
+            "svg_960x720": [
+              939.946085612,
+              367.553507487
+            ]
+          },
+          {
+            "id": "lower-left",
+            "roleStatus": "Inferred panel-to-support mounting role from edge placement",
+            "from_trim_top_left_pt": [
+              76.685699463,
+              2517.921386719
+            ],
+            "from_trim_top_left_in": [
+              1.065079159,
+              34.971130371
+            ],
+            "from_trim_top_left_m": [
+              0.027053011,
+              0.888266711
+            ],
+            "panel_center_world_m": [
+              -0.582546989,
+              -0.431066711
+            ],
+            "svg_960x720": [
+              21.301583184,
+              699.422607422
+            ]
+          },
+          {
+            "id": "lower-right",
+            "roleStatus": "Inferred panel-to-support mounting role from edge placement",
+            "from_trim_top_left_pt": [
+              3383.805908203,
+              2517.921386719
+            ],
+            "from_trim_top_left_in": [
+              46.997304281,
+              34.971130371
+            ],
+            "from_trim_top_left_m": [
+              1.193731529,
+              0.888266711
+            ],
+            "panel_center_world_m": [
+              0.584131529,
+              -0.431066711
+            ],
+            "svg_960x720": [
+              939.946085612,
+              699.422607422
+            ]
+          }
+        ],
+        "pointerPhysicalCutBoundsInOriginalPdfPt": [
+          153.000115053,
+          198.78603363,
+          584.999867459,
+          539.213806152
+        ],
+        "pointerActualCutWidthHeightPt": [
+          431.999752405,
+          340.427772522
+        ],
+        "pointerActualCutWidthHeightM": [
+          0.152399913,
+          0.120095353
+        ],
+        "pointerHoleCentreFromCutTopLeftPt": [
+          215.999884947,
+          188.999977112
+        ],
+        "pointerHoleCentreFromCutTopLeftIn": [
+          2.999998402,
+          2.624999682
+        ],
+        "pointerHoleCentreFromCutTopLeftM": [
+          0.076199959,
+          0.066674992
+        ],
+        "pointerContourNote": "Use the existing native rounded cut contour, not the printer bleed shape or the Bezier control-point bounding box. Its measured height is about 4.72816 in, consistent with the rounded nominal 4.73 in instruction.",
+        "movement": "The same upright pointer moves between four separate fastener holes. A closed round hole does not slide along a rail; no rail is specified or visible."
+      },
+      "observedInstallation": {
+        "supports": "Two substantial square timber uprights flank the rectangular fire-danger plate in the Port Renfrew photograph. Exact timber section, embedment, back brackets and fastener lengths are not documented.",
+        "otherPanels": "A road-direction board is above and an independent yellow CAMPFIRE BAN IN EFFECT board is below. The latter is a separate physical panel; dimensions and mounting hardware are not in the sign production notes."
+      },
+      "simulationInference": {
+        "sequence": [
+          "Release/unscrew the threaded fastening",
+          "Withdraw fastener and separate pointer from front face",
+          "Transfer the upright pointer to the chosen class hole",
+          "Align pointer hole and panel hole; reseat hardware",
+          "Tighten the fastener"
+        ],
+        "status": "A physically plausible animation inferred from the documented bolt, nylon nut and washer, plus four authored class holes. The notes do not prescribe the disassembly sequence or identify which side is loosened. Do not represent the closed-hole pointer as a lift-off hook while its bolt remains installed.",
+        "hardwareUnspecified": [
+          "Plate thickness",
+          "Bolt nominal/thread size",
+          "Bolt length",
+          "Nylon nut subtype or geometry beyond that wording",
+          "Washer dimensions",
+          "Panel-to-post hardware",
+          "Post cross-section and installation depth",
+          "Rear reinforcement",
+          "Ban-board size and attachment"
+        ],
+        "hardwareAssemblyNote": "The documented nut and washer must also move to the newly selected attachment point when simulating one bolt assembly. Captive nuts or captive washers at every position would be an additional, undocumented construction choice."
+      },
+      "sharingNotice": "Migration Design copyright 2021. Shared for free; design is not to be sold. Preserve original editable-version notes and printer specifications."
+    },
+    {
+      "id": "queen-charlotte-2008",
+      "mechanismKind": "detachable-marker-demonstration",
+      "evidenceLevel": "photograph-observation; hidden hardware unresolved",
+      "sourceIds": [
+        "queen-charlotte-photo"
+      ],
+      "observed": {
+        "pointer": "Separate-looking upright black triangular marker at Low. Dark small marks appear near the bottoms of other class boxes, but the scan does not resolve their construction.",
+        "mounting": "A white four-box rating topper stands above a dark wooden district board. Two tall round timber uprights flank the stacked panels; two shorter outer timber uprights are also visible. Rear connections and the function of the outer uprights are not resolved."
+      },
+      "physicalDimensions": null,
+      "dimensionsStatus": "No stated dimensions located in the supplied primary source. Do not turn photo pixels into claimed real dimensions.",
+      "reconstructionHandle": {
+        "status": "Existing atlas SVG coordinates only; these are not physical measurements",
+        "viewBox": [
+          0,
+          0,
+          1000,
+          680
+        ],
+        "pointerBaselineY": 249,
+        "pointerHoleIllustration": [
+          202,
+          236
+        ],
+        "classX": [
+          202,
+          402,
+          602,
+          802
+        ],
+        "note": "The small hole/dot in the reconstructed vector is interpretive, not a documented hardware diameter or pivot."
+      },
+      "simulationInference": {
+        "action": "Lift the upright marker away from the face, transfer between four class positions and reseat it.",
+        "hardware": "Any peg, clip, bolt or magnetic attachment is an explicitly inferred demonstration choice. No continuous rail is verified by the reference.",
+        "supports": "Round timber forms and stacked panels are observed; their thicknesses, lengths, joints and foundations remain inferred."
+      }
+    },
+    {
+      "id": "metro-vancouver-2016",
+      "mechanismKind": "detachable-marker-demonstration",
+      "evidenceLevel": "photograph-observation; hidden hardware unresolved",
+      "sourceIds": [
+        "metro-photo"
+      ],
+      "observed": {
+        "pointer": "Orange upright triangle in front of the Moderate column, with a visible edge/shadow. Five short vertical marks occur across the colour band. No continuous track or connector is clearly resolved.",
+        "mounting": "Two round gray uprights extend above and below the rectangular sign. Dark face fasteners are visible near the corners; rear brackets and post material specification are not documented."
+      },
+      "physicalDimensions": null,
+      "dimensionsStatus": "The primary newsletter supplies no fabrication dimensions.",
+      "reconstructionHandle": {
+        "status": "Existing SVG geometry only",
+        "viewBox": [
+          0,
+          0,
+          1000,
+          500
+        ],
+        "classX": [
+          100,
+          300,
+          500,
+          700,
+          900
+        ],
+        "pointerTipY": 338,
+        "pointerBaseY": 416,
+        "pointerHalfWidth": 30,
+        "note": "These describe the illustrative triangle, not a documented attachment-hole location."
+      },
+      "simulationInference": {
+        "action": "Use a removable front marker with five reseating locations, or label any proposed track as an inferred mechanism.",
+        "hardware": "Do not claim a measured or historically documented slider rail, magnet, clip or bolt. Plate/post thickness and all fastener dimensions are inferred.",
+        "independentContent": "The printed 2016 local restrictions are historical wording; changing the marker should not imply a current operational rule."
+      }
+    },
+    {
+      "id": "vernon-2025",
+      "mechanismKind": "single-axis-rotating-needle",
+      "evidenceLevel": "photograph supports rotation geometry; axle internals inferred",
+      "sourceIds": [
+        "vernon-photo"
+      ],
+      "observed": {
+        "pointer": "A long white needle converges at the common semicircle base centre; a small central fastener/pivot detail is visible. The needle is separate from the printed sectors.",
+        "mounting": "A rounded rectangular panel is carried on two perforated metal uprights. Repeated post holes are visible. The reverse face, connection brackets and below-ground installation are not shown."
+      },
+      "physicalDimensions": null,
+      "dimensionsStatus": "No dimensions or manufacturer drawing accompanies the source photograph.",
+      "reconstructionHandle": {
+        "status": "Existing SVG geometry, estimated from the photo; not a documented fabrication pivot measurement",
+        "viewBox": [
+          0,
+          0,
+          1000,
+          660
+        ],
+        "pivotSvg": [
+          490,
+          518
+        ],
+        "pivotNormalized": [
+          0.49,
+          0.7848484848484848
+        ],
+        "nativeNeedleAxis": "Points upward before rotation",
+        "svgClassAnglesDeg": {
+          "low": -67.5,
+          "moderate": -22.5,
+          "high": 22.5,
+          "extreme": 67.5
+        }
+      },
+      "simulationInference": {
+        "action": "Rotate the separate pointer in the plane of the sign around one fixed front-to-back axle.",
+        "hardware": "A bolt/washer pivot or friction joint is plausible; exact axle assembly, depth, clearance, thickness, locks and physical stops are undocumented. Category snapping is a UI behaviour, not proof of detents."
+      }
+    },
+    {
+      "id": "firesmart-dial-2022",
+      "mechanismKind": "single-axis-rotating-pointer",
+      "evidenceLevel": "photograph supports rotation geometry; fastener hidden",
+      "sourceIds": [
+        "firesmart-photo"
+      ],
+      "observed": {
+        "pointer": "A separate pale arrow with dark border and shadow lies in front of the white centre hub. Its rounded inner end sits near the common centre of the four annular sectors. No distinct nut or axle head is resolved.",
+        "mounting": "A single central white rectangular support extends below the placard; a person stands beside and holds the display. The picture is an explanatory campaign setup, not evidence for a permanent roadside foundation."
+      },
+      "physicalDimensions": null,
+      "dimensionsStatus": "No scale, material specification, thickness or support dimensions are stated in the supplied campaign source.",
+      "reconstructionHandle": {
+        "status": "Existing atlas SVG geometry, estimated from the photo",
+        "viewBox": [
+          0,
+          0,
+          900,
+          600
+        ],
+        "pivotSvg": [
+          450,
+          520
+        ],
+        "pivotNormalized": [
+          0.5,
+          0.8666666666666667
+        ],
+        "nativePointerAxis": "Points right before rotation",
+        "svgClassAnglesDeg": {
+          "low": -157.5,
+          "moderate": -112.5,
+          "high": -67.5,
+          "extreme": -22.5
+        }
+      },
+      "simulationInference": {
+        "action": "Rotate the separate pointer about the centre hub with one axis normal to the face.",
+        "hardware": "A hidden pivot spindle and friction retention are mechanically plausible reconstructions, not specified hardware. Do not claim detents, a locking bolt or post embedment as observed. Board/support material and all thicknesses are inferred."
+      }
+    }
+  ],
+  "verification": {
+    "nativeSourceConsistency": [
+      {
+        "pdf": "Print Files PDF/migration_design_fire_danger_rating_sign_print_v1.pdf",
+        "ai": "Print Files Illustrator 2022/migration_design_fire_danger_rating_sign_v1.ai",
+        "fpoBoundsMatchExactly": true,
+        "fpoPathCount": 10
+      },
+      {
+        "pdf": "Print Files PDF/migration_design_fire_danger_rating_sign_triangle_pointer_print_v1.pdf",
+        "ai": "Print Files Illustrator 2022/migration_design_fire_danger_rating_sign_triangle_pointer_v1.ai",
+        "fpoBoundsMatchExactly": true,
+        "fpoPathCount": 2
+      }
+    ],
+    "svgLoaderProbeFile": "mechanical-research/migration-svgloader-probe.json",
+    "svgLoaderVersion": "Three.js r180 installed with this project",
+    "svgLoaderResult": "Both ordinary and text-outlined exported Migration SVGs preserve the pointer compound path as one Shape with one hole under SVGLoader.createShapes. The hole diameter is 5 SVG units, corresponding to the documented 6.35mm.",
+    "implementationNote": "Preserve Shape.holes when extruding. The display sign omits FPO hole graphics, so the board and printed-face geometry both need matching physical drill holes.",
+    "configurationAudit": "Migration width1.2192m, class x[106.25,353.31587,601.12623,849.78597] and mountY637.33846 match authored coordinates to numeric rounding; largest observed conversion difference is below0.000006mm, not a manufacturing-tolerance claim."
+  }
+}

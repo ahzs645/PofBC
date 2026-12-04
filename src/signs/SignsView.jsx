@@ -1,6 +1,7 @@
 // The signs: a shelf (see src/posters/ShelfView.jsx) over the sign catalogue, so a sign opens on the
 // same stage as a poster, with the same hotspots, panels and export.
 
+import { lazy } from 'react'
 import { bearAwareWindowId, bearAwareWindowScan } from '../initiatives/bearAwareArtwork.js'
 import { ShelfView } from '../posters/ShelfView.jsx'
 import { SIGNS, SIGN_SERIES } from './catalogue.js'
@@ -22,6 +23,8 @@ import borderedPhoto from '../../artwork/signs/super-natural-bordered/source.png
 import borderedReference from './tourism/super-natural-bordered.reference.png?url'
 import borderedOverlap from './tourism/super-natural-bordered.overlap.png?url'
 import parkSymbolsThumb from './parks/proposed-park-symbols.svg?url'
+import { FIRE_DANGER_IDS, FIRE_DANGER_SIGNS, fireDangerReferenceCaption, fireDangerSpec } from './fire-danger/signs.js'
+import { CONFIG_BY_ID, installationSpec } from './fire-danger/installations.js'
 
 const fromData = (signs) => (id, drawing, reference, figures) => async () => {
   const { default: svgRaw } = await drawing()
@@ -32,6 +35,35 @@ const forestService = fromData(FOREST_SERVICE_SIGNS)
 const fishWildlife = fromData(FISH_WILDLIFE_SIGNS)
 const tourism = fromData(TOURISM_SIGNS)
 const parks = fromData(PARKS_SIGNS)
+
+// The fire-danger rating signs, and the 1938 fire-day notice, have a 3D view of the installation:
+// three.js is loaded only when it is opened.
+const SignModel = lazy(() => import('./fire-danger/SignModel.jsx'))
+const fireDangerRaw = import.meta.glob('./fire-danger/*.svg', { query: '?raw', import: 'default' })
+const fireDangerUrls = import.meta.glob(['./fire-danger/*.svg', '!./fire-danger/*.ban.svg'], { query: '?url', import: 'default', eager: true })
+const fireDangerReferences = import.meta.glob('./fire-danger/*.reference.webp', { query: '?url', import: 'default', eager: true })
+const fireDanger = (id) => async () => {
+  const svgRaw = await fireDangerRaw[`./fire-danger/${id}.svg`]()
+  const ban = fireDangerRaw[`./fire-danger/${id}.ban.svg`]
+  const { parts, order, regions, spotlight, variations } = FIRE_DANGER_SIGNS[id]
+  return {
+    svgRaw,
+    parts,
+    order,
+    regions,
+    spotlight,
+    variations,
+    reference: {
+      src: fireDangerReferences[`./fire-danger/${id}.reference.webp`],
+      box: SIGNS[id].view,
+      caption: `The collection’s registered photograph, flattened to the face. ${fireDangerReferenceCaption(id)}`
+    },
+    model: SignModel,
+    installation: { spec: fireDangerSpec(id), loadBan: ban ? () => ban().then((text) => ({ default: text })) : null }
+  }
+}
+const FIRE_DAY_SPEC = installationSpec(CONFIG_BY_ID['fire-day-1938'], { labels: [], viewBox: '0 0 550 424' })
+const withFireDayModel = (load) => async () => ({ ...(await load()), model: SignModel, installation: { spec: FIRE_DAY_SPEC, loadBan: null } })
 
 const entryDrawing = fromData(ENTRY_SIGNS)
 const entryRaw = import.meta.glob('./entering-bc/*.svg', { query: '?raw' })
@@ -50,11 +82,12 @@ const LOADERS = {
     ...informationReference(id),
     src: informationReferences[`./information-signs/${id}.reference.png`]
   })])),
-  'fire-day': forestService('fire-day', () => import('./forest-service/fire-day.svg?raw'), {
+  ...Object.fromEntries(FIRE_DANGER_IDS.map((id) => [id, fireDanger(id)])),
+  'fire-day': withFireDayModel(forestService('fire-day', () => import('./forest-service/fire-day.svg?raw'), {
     src: fireDayReference,
     box: SIGNS['fire-day'].view,
     caption: 'Powell River Digester, July 1938. The four corners of the photographed panel are aligned to the drawing.'
-  }),
+  })),
   lookout: forestService('lookout', () => import('./forest-service/lookout.svg?raw')),
   'forest-closure': forestService('forest-closure', () => import('./forest-service/forest-closure.svg?raw')),
   'cheakamus-notice-to-anglers': fishWildlife('cheakamus-notice-to-anglers', () => import('./fish-wildlife/cheakamus.svg?raw'), {
@@ -75,6 +108,7 @@ const THUMBNAILS = {
   [bearAwareWindowId]: import.meta.env.BASE_URL + bearAwareWindowScan,
   ...Object.fromEntries(entryFiles.map(([id]) => [id, `${import.meta.env.BASE_URL}${entryReconstructionFile(id)}`])),
   ...Object.fromEntries(informationIds.map((id) => [id, informationUrls[`./information-signs/${id}.svg`]])),
+  ...Object.fromEntries(FIRE_DANGER_IDS.map((id) => [id, fireDangerUrls[`./fire-danger/${id}.svg`]])),
   'fire-day': fireDayThumb,
   lookout: lookoutThumb,
   'forest-closure': forestClosureThumb,

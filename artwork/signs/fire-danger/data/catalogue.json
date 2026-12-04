@@ -1,0 +1,1201 @@
+[
+  {
+    "id": "fire-day-1938",
+    "title": "TO-DAY IS A FIRE DAY",
+    "year": 1938,
+    "dateLabel": "July 1938 publication",
+    "dateKind": "publication",
+    "issuer": "British Columbia Forest Service; photographed in the Powell River Digester",
+    "labels": [],
+    "sourceUrl": "https://qathetmuseum.ca/wp-content/uploads/2024/01/digester-1938-prhma__exoptmed_.pdf",
+    "sourceFile": "02_fire_day_Powell_River_1938.jpg",
+    "sourceImageSize": [
+      827,
+      1241
+    ],
+    "frontPanelCrop": {
+      "x": 142,
+      "y": 551,
+      "width": 549,
+      "height": 426
+    },
+    "frontPanelQuad": [
+      [
+        143,
+        552
+      ],
+      [
+        691,
+        557
+      ],
+      [
+        686,
+        971
+      ],
+      [
+        145,
+        976
+      ]
+    ],
+    "summary": "A conditional extreme-danger notice. Its visible/hidden state is binary; it has no movable danger scale.",
+    "limitations": [
+      "Existing PofBC constructed vector recreation, reused with its fitted lettering and tree artwork. It remains a reconstruction from a monochrome photograph.",
+      "The photograph does not establish the original paint colours.",
+      "The notice was displayed on extreme-danger days; the display toggle is independent of the modern class selector."
+    ],
+    "confidence": "photo-reconstruction",
+    "viewBox": "0 0 550 424",
+    "aspectRatio": 1.2971698113207548,
+    "defaultLevel": "extreme",
+    "capabilities": {
+      "notice": true,
+      "levels": false
+    },
+    "assetFidelity": {
+      "panel": "Existing source-registered PofBC vector recreation, all lettering outlined.",
+      "emblem": "Existing PofBC constructed tree silhouette; not autotraced.",
+      "colour": "Monochrome interpretation; original paint colours unknown."
+    }
+  },
+  {
+    "id": "archival-five-class",
+    "title": "Forest Fire Hazard Rating / Ranger Station",
+    "year": null,
+    "dateLabel": "Undated photograph · BC Archives I-19233",
+    "dateKind": "undated-photograph",
+    "issuer": "British Columbia Forest Service",
+    "labels": [
+      {
+        "id": "very-low",
+        "label": "NIL",
+        "color": "#286d58"
+      },
+      {
+        "id": "low",
+        "label": "LOW",
+        "color": "#25a695"
+      },
+      {
+        "id": "moderate",
+        "label": "MODERATE",
+        "color": "#d7cf9d"
+      },
+      {
+        "id": "high",
+        "label": "HIGH",
+        "color": "#c98543"
+      },
+      {
+        "id": "extreme",
+        "label": "EXTREME",
+        "color": "#c53019"
+      }
+    ],
+    "sourceUrl": "https://www.delta.ca/sites/default/files/2023-09/2023%20Summer_AABC%20newsletter.pdf",
+    "sourceFile": "01_archival_five_class_I-19233.jpg",
+    "sourceImageSize": [
+      900,
+      708
+    ],
+    "frontPanelCrop": {
+      "x": 164,
+      "y": 96,
+      "width": 370,
+      "height": 295
+    },
+    "frontPanelQuad": [
+      [
+        168,
+        95
+      ],
+      [
+        530,
+        132
+      ],
+      [
+        532,
+        390
+      ],
+      [
+        164,
+        383
+      ]
+    ],
+    "sourcePanels": [
+      {
+        "name": "rating",
+        "quad": [
+          [
+            215,
+            98
+          ],
+          [
+            480,
+            128
+          ],
+          [
+            481,
+            210
+          ],
+          [
+            213,
+            185
+          ]
+        ],
+        "target": [
+          165,
+          20,
+          770,
+          250
+        ]
+      },
+      {
+        "name": "station",
+        "quad": [
+          [
+            171,
+            188
+          ],
+          [
+            527,
+            214
+          ],
+          [
+            531,
+            389
+          ],
+          [
+            165,
+            383
+          ]
+        ],
+        "target": [
+          20,
+          265,
+          1060,
+          535
+        ]
+      }
+    ],
+    "summary": "Five unequal-width colour boxes, a downward orange pointer and a separate ranger-station board. The first category actually reads NIL.",
+    "limitations": [
+      "The original photograph date and station location remain unresolved. The 2023 newsletter date is not the sign date.",
+      "Box widths, station-board proportions and colours are interpreted from the oblique reproduction.",
+      "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master."
+    ],
+    "confidence": "photo-reconstruction",
+    "viewBox": "0 0 1100 820",
+    "aspectRatio": 1.3414634146341464,
+    "defaultLevel": "high",
+    "capabilities": {
+      "station": true,
+      "emblem": true,
+      "levels": true
+    },
+    "assetFidelity": {
+      "rating": "Constructed from the five unequal-width source boxes; labels preserved.",
+      "station": "Constructed frame and fitted text.",
+      "emblem": "The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master.",
+      "colour": "Photographic shades; not archival paint specifications."
+    }
+  },
+  {
+    "id": "bcfs-flame",
+    "title": "BC Forest Service · flame header",
+    "year": 2017,
+    "dateLabel": "Published February 2017 · McKinley Landing",
+    "dateKind": "publication",
+    "issuer": "BC Forest Service sign, documented by City of Kelowna",
+    "labels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#075443"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#e4bc13"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#cc9553"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#bc2223"
+      }
+    ],
+    "sourceUrl": "https://www.kelowna.ca/sites/files/1/docs/related/kelowna_cwppupdate_2016_final_1.pdf",
+    "sourceFile": "03_bcfs_flame_McKinley_Landing.png",
+    "sourceImageSize": [
+      597,
+      508
+    ],
+    "frontPanelCrop": {
+      "x": 59,
+      "y": 90,
+      "width": 477,
+      "height": 376
+    },
+    "frontPanelQuad": [
+      [
+        60,
+        95
+      ],
+      [
+        520,
+        89
+      ],
+      [
+        534,
+        466
+      ],
+      [
+        68,
+        464
+      ]
+    ],
+    "sourcePanels": [
+      {
+        "name": "header",
+        "quad": [
+          [
+            60,
+            95
+          ],
+          [
+            520,
+            89
+          ],
+          [
+            521,
+            323
+          ],
+          [
+            61,
+            327
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          1100,
+          560
+        ]
+      },
+      {
+        "name": "rating",
+        "quad": [
+          [
+            70,
+            350
+          ],
+          [
+            533,
+            349
+          ],
+          [
+            533,
+            466
+          ],
+          [
+            69,
+            464
+          ]
+        ],
+        "target": [
+          0,
+          600,
+          1100,
+          275
+        ]
+      }
+    ],
+    "summary": "Red reporting header with yellow flame; a separate four-box Forest Fire Danger board and an upward triangular pointer.",
+    "limitations": [
+      "The report publication date is verified; photo capture and sign installation dates are not.",
+      "This source has four categories. It cannot display a separate Very Low category. A requested very-low value is shown at Low and disclosed in the SVG description.",
+      "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "The yellow flame is a manually constructed visual approximation.",
+      "The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master."
+    ],
+    "confidence": "photo-reconstruction",
+    "viewBox": "0 0 1100 875",
+    "aspectRatio": 1.2571428571428571,
+    "defaultLevel": "moderate",
+    "capabilities": {
+      "emblem": true,
+      "levels": true
+    },
+    "assetFidelity": {
+      "rating": "Constructed box layout and triangular pointer.",
+      "flame": "Hand-constructed approximation of the pictured yellow flame.",
+      "emblem": "The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master.",
+      "type": "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "colour": "Observed photographic shades."
+    }
+  },
+  {
+    "id": "bcfs-smokey",
+    "title": "BC Forest Service · Smokey Bear header",
+    "year": 2017,
+    "dateLabel": "Published in 2017 · capture date unknown",
+    "dateKind": "publication",
+    "issuer": "BC Forest Service sign, documented in Leonard E. Sielecki’s UVic thesis",
+    "labels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#19734b"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#e1b72e"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#d4813c"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#ac272b"
+      }
+    ],
+    "sourceUrl": "https://dspace.library.uvic.ca/items/16f6792d-e55b-4723-860d-bcd72bde381d",
+    "sourceFile": "04_bcfs_smokey_published_2017.jpg",
+    "sourceImageSize": [
+      542,
+      409
+    ],
+    "frontPanelCrop": {
+      "x": 173,
+      "y": 83,
+      "width": 220,
+      "height": 170
+    },
+    "frontPanelQuad": [
+      [
+        177,
+        84
+      ],
+      [
+        392,
+        86
+      ],
+      [
+        386,
+        251
+      ],
+      [
+        173,
+        248
+      ]
+    ],
+    "summary": "Smokey Bear prevention message above a four-box rating strip. The bear, shovel and blue trousers are rendered as a simplified vector illustration.",
+    "limitations": [
+      "The 2017 thesis identifies the photograph as British Columbia; its capture date and exact location are unknown.",
+      "This source has four categories. It cannot display a separate Very Low category. A requested very-low value is shown at Low and disclosed in the SVG description.",
+      "Smokey is a new simplified illustration based on the pose, not an exact recreation of the copyrighted mascot master.",
+      "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master."
+    ],
+    "confidence": "photo-reconstruction",
+    "viewBox": "0 0 1100 830",
+    "aspectRatio": 1.3253012048192772,
+    "defaultLevel": "moderate",
+    "capabilities": {
+      "mascot": true,
+      "emblem": true,
+      "levels": true
+    },
+    "assetFidelity": {
+      "rating": "Constructed from the photographed strip.",
+      "mascot": "Simplified original vector drawing; pose and blue trousers follow the source, detailed anatomy does not.",
+      "emblem": "The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master.",
+      "type": "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface."
+    }
+  },
+  {
+    "id": "lake-cowichan-2019",
+    "title": "Lake Cowichan Fire Department · five-box proof",
+    "year": 2019,
+    "dateLabel": "24 September 2019 production proof",
+    "dateKind": "production-proof",
+    "issuer": "South Side Signs / Lake Cowichan Fire Department",
+    "labels": [
+      {
+        "id": "very-low",
+        "label": "VERY LOW",
+        "color": "#202d72"
+      },
+      {
+        "id": "low",
+        "label": "LOW",
+        "color": "#075439"
+      },
+      {
+        "id": "moderate",
+        "label": "MODERATE",
+        "color": "#f2cf18"
+      },
+      {
+        "id": "high",
+        "label": "HIGH",
+        "color": "#e44d13"
+      },
+      {
+        "id": "extreme",
+        "label": "EXTREME",
+        "color": "#e72134"
+      }
+    ],
+    "sourceUrl": "https://town.lakecowichan.bc.ca/dl/REG19-11-26.pdf",
+    "sourceFile": "05_lake_cowichan_proof_2019_detail.png",
+    "sourceImageSize": [
+      916,
+      492
+    ],
+    "frontPanelCrop": {
+      "x": 15,
+      "y": 11,
+      "width": 884,
+      "height": 462
+    },
+    "frontPanelQuad": [
+      [
+        17,
+        19
+      ],
+      [
+        898,
+        11
+      ],
+      [
+        896,
+        464
+      ],
+      [
+        15,
+        473
+      ]
+    ],
+    "summary": "A proposed 4 × 8 ft local sign with five boxes beginning VERY LOW, reporting instructions, three graphic marks and an exchangeable arrow.",
+    "limitations": [
+      "This is a production proposal; it does not prove that this exact sign was installed.",
+      "The three logos are deliberately simplified constructions. The low-resolution proof is insufficient to certify their fine artwork.",
+      "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "Production dimensions are documented; flat layout is inferred from the slightly skewed proof."
+    ],
+    "confidence": "proof-reconstruction",
+    "viewBox": "0 0 1600 800",
+    "aspectRatio": 2,
+    "defaultLevel": "low",
+    "capabilities": {
+      "emblem": true,
+      "levels": true
+    },
+    "assetFidelity": {
+      "rating": "Constructed from the proof, including five boxes and exchangeable arrow.",
+      "logos": "Simplified Lake Cowichan badge, FireSmart wordmark and prevention badge; not original logo artwork.",
+      "type": "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "dimensions": "4 × 8 ft face documented in production proof."
+    }
+  },
+  {
+    "id": "firesmart-dial-2022",
+    "title": "FireSmart BC · four-sector dial",
+    "year": 2022,
+    "dateLabel": "2022 explanatory campaign image",
+    "dateKind": "campaign",
+    "issuer": "FireSmart BC",
+    "labels": [
+      {
+        "id": "low",
+        "label": "LOW",
+        "color": "#57a65e"
+      },
+      {
+        "id": "moderate",
+        "label": "MODERATE",
+        "color": "#c6ae3e"
+      },
+      {
+        "id": "high",
+        "label": "HIGH",
+        "color": "#d89c30"
+      },
+      {
+        "id": "extreme",
+        "label": "EXTREME",
+        "color": "#dc4e31"
+      }
+    ],
+    "sourceUrl": "https://firesmartbc.ca/what-we-talk-about-when-we-talk-about-the-fire-danger-rating-sign/",
+    "sourceFile": "06_firesmart_explainer_2022.jpg",
+    "sourceImageSize": [
+      850,
+      478
+    ],
+    "frontPanelCrop": {
+      "x": 213,
+      "y": 57,
+      "width": 447,
+      "height": 299
+    },
+    "frontPanelQuad": [
+      [
+        214,
+        57
+      ],
+      [
+        659,
+        58
+      ],
+      [
+        655,
+        353
+      ],
+      [
+        215,
+        354
+      ]
+    ],
+    "summary": "A white educational placard with a four-sector semicircular scale, dark outlines and a pivoting white pointer.",
+    "limitations": [
+      "The campaign context and image date are evidence for this particular depiction, not a province-wide rollout date.",
+      "This source has four categories. It cannot display a separate Very Low category. A requested very-low value is shown at Low and disclosed in the SVG description.",
+      "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "Sector geometry is constructed; colours are estimates from a shaded outdoor photograph."
+    ],
+    "confidence": "photo-reconstruction",
+    "viewBox": "0 0 900 600",
+    "aspectRatio": 1.5,
+    "defaultLevel": "low",
+    "capabilities": {
+      "levels": true
+    },
+    "assetFidelity": {
+      "dial": "Analytical annular sectors and a constructed pivoting pointer.",
+      "type": "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "colour": "Photographic estimates, not official colour specifications."
+    }
+  },
+  {
+    "id": "kamloops-2023",
+    "title": "Kamloops · reporting header and four boxes",
+    "year": 2023,
+    "dateLabel": "Published 6 July 2023",
+    "dateKind": "publication",
+    "issuer": "Photographed at Kamloops Fire Centre; published by CFJC Today",
+    "labels": [
+      {
+        "id": "low",
+        "label": "LOW",
+        "color": "#0b8060"
+      },
+      {
+        "id": "moderate",
+        "label": "MODERATE",
+        "color": "#f2b42c"
+      },
+      {
+        "id": "high",
+        "label": "HIGH",
+        "color": "#dc633c"
+      },
+      {
+        "id": "extreme",
+        "label": "EXTREME",
+        "color": "#a93438"
+      }
+    ],
+    "sourceUrl": "https://cfjctoday.com/2023/07/06/high-fire-danger-throughout-kamloops-fire-centre-as-campfire-ban-begins/",
+    "sourceFile": "08_kamloops_published_2023.jpg",
+    "sourceImageSize": [
+      800,
+      450
+    ],
+    "frontPanelCrop": {
+      "x": 197,
+      "y": 20,
+      "width": 425,
+      "height": 258
+    },
+    "frontPanelQuad": [
+      [
+        199,
+        74
+      ],
+      [
+        618,
+        21
+      ],
+      [
+        621,
+        272
+      ],
+      [
+        198,
+        276
+      ]
+    ],
+    "summary": "A large red reporting message, uppercase WILDFIRE DANGER RATING and four rectangular colour cells with a sliding triangular marker.",
+    "limitations": [
+      "The article publication date is known; capture and installation dates are unstated.",
+      "This source has four categories. It cannot display a separate Very Low category. A requested very-low value is shown at Low and disclosed in the SVG description.",
+      "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "The photographed panel is oblique; its flattened proportions are an estimate. The cropped timber site-name frame is outside the recreation."
+    ],
+    "confidence": "photo-reconstruction",
+    "viewBox": "0 0 1100 620",
+    "aspectRatio": 1.7741935483870968,
+    "defaultLevel": "high",
+    "capabilities": {
+      "levels": true
+    },
+    "assetFidelity": {
+      "panel": "Constructed panel only; timber frame and partially hidden site-name board omitted.",
+      "type": "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "colour": "Observed photographic shades."
+    }
+  },
+  {
+    "id": "golden-ears-2024",
+    "title": "Golden Ears · rating and separate closure panel",
+    "year": 2024,
+    "dateLabel": "Photographed 12 July 2024",
+    "dateKind": "photograph",
+    "issuer": "Golden Ears Park; CityNews photograph",
+    "labels": [
+      {
+        "id": "low",
+        "label": "LOW",
+        "color": "#58a04d"
+      },
+      {
+        "id": "moderate",
+        "label": "MODERATE",
+        "color": "#ddc54a"
+      },
+      {
+        "id": "high",
+        "label": "HIGH",
+        "color": "#b55f47"
+      },
+      {
+        "id": "extreme",
+        "label": "EXTREME",
+        "color": "#ad3b41"
+      }
+    ],
+    "sourceUrl": "https://vancouver.citynews.ca/2024/07/12/bc-open-fire-ban-begins/",
+    "sourceFile": "09_golden_ears_2024-07-12.jpg",
+    "sourceImageSize": [
+      1024,
+      576
+    ],
+    "frontPanelCrop": {
+      "x": 0,
+      "y": 115,
+      "width": 912,
+      "height": 340
+    },
+    "frontPanelQuad": [
+      [
+        0,
+        115
+      ],
+      [
+        908,
+        153
+      ],
+      [
+        908,
+        454
+      ],
+      [
+        0,
+        432
+      ]
+    ],
+    "summary": "A four-box FOREST FIRE DANGER board. The optional FIRE CLOSURE / NO CAMPFIRES board is a separate state and does not follow the pointer.",
+    "limitations": [
+      "The source crops most of the Low cell. Its width and label placement are reconstructed from the repeated grid.",
+      "The lower closure panel is partly outside the supplied photograph; NO CAMPFIRES is recorded in the earlier source catalogue, and its placement is illustrative.",
+      "A closure/campfire panel does not itself establish that the entire park is closed to access.",
+      "This source has four categories. It cannot display a separate Very Low category. A requested very-low value is shown at Low and disclosed in the SVG description.",
+      "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface."
+    ],
+    "confidence": "photo-reconstruction",
+    "viewBox": "0 0 1200 430",
+    "aspectRatio": 2.7906976744186047,
+    "defaultLevel": "extreme",
+    "capabilities": {
+      "banPanel": true,
+      "levels": true
+    },
+    "assetFidelity": {
+      "rating": "Visible Moderate/High/Extreme cells reconstructed; cropped Low geometry inferred.",
+      "closure": "Partly observed source panel; lower line placement approximate.",
+      "type": "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+      "colour": "Photographic estimates."
+    }
+  },
+  {
+    "id": "deer-lake-1960s",
+    "title": "Deer Lake ranger station",
+    "year": 1960,
+    "dateLabel": "1960s",
+    "dateKind": "decade",
+    "issuer": "British Columbia Forest Service",
+    "labels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#929292"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#c4c4c4"
+      },
+      {
+        "id": "average",
+        "label": "Average",
+        "color": "#f3f3f3"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#b8b8b8"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#a2a2a2"
+      }
+    ],
+    "sourceUrl": "https://localhistory.vpl.ca/link/photos22574",
+    "sourceFile": "research/historical/vpl41758-deerlake-1960s.jpg",
+    "summary": "The archive photograph shows LOW / MODERATE / AVERAGE / HIGH / EXTREME above a ranger-station panel. AVERAGE is a documented label in this specimen.",
+    "limitations": [
+      "Archive date is 196-, meaning the decade, not specifically 1960.",
+      "Original colours are unknown: the photograph and this recreation are grayscale.",
+      "The relation of these five labels to present-day danger classes is unestablished.",
+      "Lettering and the reused Forest Service oval are interpretive vector reconstructions; timber posts are omitted."
+    ],
+    "confidence": "High for labels and decade; moderate for reconstructed geometry; colours unknown.",
+    "viewBox": "0 0 1000 750",
+    "defaultLevel": "extreme",
+    "capabilities": {
+      "level": true,
+      "levels": true,
+      "indicator": true,
+      "station": true,
+      "monochrome": true,
+      "ban": false,
+      "waterStage": false
+    }
+  },
+  {
+    "id": "surrey-1962",
+    "title": "Surrey Hall 13 / Smokey display",
+    "year": 1962,
+    "dateLabel": "Documented September 1962",
+    "dateKind": "publication",
+    "issuer": "Sunnyside / South Surrey Fire Brigade",
+    "labels": [
+      {
+        "id": "nil",
+        "label": "Nil",
+        "color": "#bdbdbd"
+      },
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#fafafa"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#eeeeee"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#b9b9b9"
+      },
+      {
+        "id": "unresolved",
+        "label": "Unresolved",
+        "color": "#303030"
+      }
+    ],
+    "sourceUrl": "https://foresthistory.org/wp-content/uploads/2017/01/SBC_26_Sept_1962.pdf#page=8",
+    "sourceFile": "research/historical/surrey-1962-page8.png",
+    "summary": "A five-compartment municipal hazard board appeared with a Smokey Bear and woodland-animal display in a September 1962 publication. The first four labels are legible; the fifth is unresolved.",
+    "limitations": [
+      "September 1962 is a publication date, not a construction date.",
+      "The fifth panel likely read EXTREME, but the scan does not verify the lettering. It remains blank in this recreation.",
+      "The monochrome source does not establish original colours.",
+      "Surrounding mascot cutouts, hut, unreadable telephone text and the detail inside the municipal crest are omitted; the circular crest position is retained.",
+      "Outlined type approximates hand-painted lettering."
+    ],
+    "confidence": "High for five compartments and first four labels; fifth label and original colours unresolved.",
+    "viewBox": "0 0 1000 720",
+    "defaultLevel": "low",
+    "capabilities": {
+      "level": true,
+      "levels": true,
+      "indicator": true,
+      "monochrome": true,
+      "unresolvedLabel": true,
+      "ban": false,
+      "waterStage": false
+    }
+  },
+  {
+    "id": "lantzville-2010",
+    "title": "Lantzville fire and water noticeboard",
+    "year": 2010,
+    "dateLabel": "Documented November 2010",
+    "dateKind": "publication",
+    "issuer": "Lantzville Fire Department / District of Lantzville",
+    "labels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#154e43"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#dbc655"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#d64024"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#ca232b"
+      }
+    ],
+    "sourceUrl": "https://www.lantzville.ca/cms/wpattachments/wpID813atID5174.pdf#page=83",
+    "sourceFile": "research/historical/lantzville-2010-photo.png",
+    "summary": "Four fire-danger blocks share a board with separate fire-ban messages and an independent four-stage water-restrictions display.",
+    "limitations": [
+      "The photograph was published in the November 2010 CWPP, reproduced inside a June 2020 tender. The manufacturing date is unknown.",
+      "Colours and typography are approximations from a small photograph; the dark LOW label is difficult to read.",
+      "Ban and water displays show a historical specimen or independent demo settings, not current restrictions. Fire danger does not automatically impose a ban.",
+      "Roof, timber posts and mounting fasteners are omitted from the vector panel."
+    ],
+    "confidence": "High for layout and publication date; moderate for reconstructed details and colours.",
+    "viewBox": "0 0 1000 900",
+    "defaultLevel": "extreme",
+    "capabilities": {
+      "level": true,
+      "levels": true,
+      "indicator": true,
+      "ban": true,
+      "banPanel": true,
+      "banVisible": true,
+      "water": true,
+      "waterStage": true
+    }
+  },
+  {
+    "id": "queen-charlotte-2008",
+    "title": "Queen Charlotte Forest District",
+    "year": 2008,
+    "dateLabel": "Published April 2008",
+    "dateKind": "publication",
+    "issuer": "B.C. Forest Service — Queen Charlotte Forest District",
+    "labels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#606164"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#939497"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#68696b"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#555557"
+      }
+    ],
+    "sourceUrl": "https://static1.squarespace.com/static/66a42eb6e157224ea438eb79/t/67c80f6ab3e00960dfbde2fc/1741164400105/apr.08.pdf",
+    "sourceFile": "research/modern/haida_laas_april_2008_img1533.png",
+    "sourceDocument": "research/modern/haida_laas_april_2008.pdf",
+    "sourcePage": 8,
+    "summary": "A four-box fire-danger topper sits above a wooden Forest District identification board. The Haida Laas newsletter documents the district’s March 26, 2008 name change to Haida Gwaii Forest District.",
+    "limitations": "The published photograph is grayscale, so original category colours are unknown. Type, wood grain and the Forest Service oval are interpretive reconstructions; the oval reuses a separately documented historical reconstruction, not an original insignia master. Publication does not establish installation date.",
+    "confidence": "High for wording and arrangement; medium for shapes; original colours unknown.",
+    "viewBox": "0 0 1000 680",
+    "defaultLevel": "low",
+    "referenceLevel": "low",
+    "capabilities": {
+      "adjustableDanger": true,
+      "showDistrictBoard": true,
+      "originalVectors": false
+    },
+    "sourceImageSize": {
+      "width": 317,
+      "height": 351
+    },
+    "panelCalibration": {
+      "sourceRatingQuad": [
+        [
+          76,
+          29
+        ],
+        [
+          250,
+          29
+        ],
+        [
+          253,
+          75
+        ],
+        [
+          73,
+          75
+        ]
+      ],
+      "renderedRatingRect": [
+        90,
+        50,
+        850,
+        210
+      ],
+      "note": "Full default SVG includes a reconstructed wooden district board and supports; calibrate the rating topper separately."
+    },
+    "sourceCredit": "Council of the Haida Nation, Haida Laas, April 2008, p. 8."
+  },
+  {
+    "id": "metro-vancouver-2016",
+    "title": "Lower Seymour Conservation Reserve",
+    "year": 2016,
+    "dateLabel": "Published July 2016",
+    "dateKind": "publication",
+    "issuer": "Metro Vancouver",
+    "labels": [
+      {
+        "id": "very-low",
+        "label": "Very Low",
+        "color": "#2468a2"
+      },
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#7b9b48"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#dbbe56"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#dc7c42"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#c73a37"
+      }
+    ],
+    "sourceUrl": "https://bowenisland.civicweb.net/document/108547/",
+    "sourceFile": "research/modern/metro_vancouver_2016_sign_reference.png",
+    "sourceDocument": "research/modern/metro_vancouver_2016_council.pdf",
+    "sourcePage": 15,
+    "summary": "Five instruction columns sit above a continuous colour gradient. The photographed pointer is at Moderate. The regional agency’s July 2016 newsletter documents the sign at Lower Seymour Conservation Reserve.",
+    "limitations": "This reconstruction preserves the historical local wording, including “No Restrictions”, “Stay on Path / No Smoking” and “Possible Closures”. These are not current provincial rules. Typography, production colours and the small Metro Vancouver logo are approximations from the photograph. Installation date is unknown.",
+    "confidence": "High for wording, class order and layout; medium for colour and fine logo detail.",
+    "viewBox": "0 0 1000 500",
+    "defaultLevel": "moderate",
+    "referenceLevel": "moderate",
+    "capabilities": {
+      "adjustableDanger": true,
+      "originalVectors": false
+    },
+    "sourceImageSize": {
+      "width": 641,
+      "height": 422
+    },
+    "frontPanelQuad": [
+      [
+        35,
+        81
+      ],
+      [
+        599,
+        81
+      ],
+      [
+        607,
+        367
+      ],
+      [
+        29,
+        363
+      ]
+    ],
+    "sourceCredit": "Metro Vancouver Chair Update, issue 47, July 2016; Bowen Island municipal archive."
+  },
+  {
+    "id": "migration-2022",
+    "title": "Port Renfrew — Migration Design",
+    "year": 2022,
+    "dateLabel": "© 2021; source files exported March 2022",
+    "dateKind": "design-file",
+    "issuer": "Migration Design — independent community design",
+    "labels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#14b792"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#f6d626"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#f47a2a"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#e23735"
+      }
+    ],
+    "sourceUrl": "https://www.dropbox.com/scl/fo/ibdly0cllj0ml5ftnex3n/AHlgz2vtq6702J71Ns95maw?rlkey=nufcbzda2u5dr148of71r094v&dl=1",
+    "sourceFile": "../output/images/07_port_renfrew_Migration_Design.jpg",
+    "sourceDocument": "research/modern/migration_originals/Print Files PDF/migration_design_fire_danger_rating_sign_print_v1.pdf",
+    "summary": "The actual Migration Design print-master paths and original removable pointer are preserved. This independently created community sign is photographed in Port Renfrew. The optional yellow campfire-ban panel is a separate sign with independent status.",
+    "limitations": "This is not a Ministry of Forests master. Main artwork and physical pointer contour come from the supplied original vectors; the optional campfire-ban board is reconstructed from the installation photograph. The source photo date is not established. © 2021 Migration Design: shared for free; the design is not to be sold.",
+    "confidence": "Original vector paths for the main sign and pointer; approximate optional ban-board lettering and dimensions.",
+    "viewBox": "0 0 960 720",
+    "defaultLevel": "extreme",
+    "referenceLevel": "extreme",
+    "capabilities": {
+      "adjustableDanger": true,
+      "showBanPanel": true,
+      "originalVectors": true,
+      "banPanelIndependent": true
+    },
+    "sourceImageSize": {
+      "width": 1000,
+      "height": 750
+    },
+    "frontPanelQuad": [
+      [
+        412,
+        262.228265611
+      ],
+      [
+        681.02189781,
+        261.540145985
+      ],
+      [
+        684.274009402,
+        460.56937542
+      ],
+      [
+        412,
+        467.72002181
+      ]
+    ],
+    "sourceCredit": "Migration Design © 2021; original print PDF exported March 24, 2022. Free sharing; not for sale.",
+    "licenseNotice": "Shared for free; design is not to be sold. Keep the original editable-version notes and printer specifications.",
+    "vectorMetadataFile": "research/modern/migration-vector-metadata.json"
+  },
+  {
+    "id": "vernon-2025",
+    "title": "Vernon municipal roadside dial",
+    "year": 2025,
+    "dateLabel": "Photographed June 5, 2025; design also documented in 2024",
+    "dateKind": "photograph",
+    "issuer": "Vernon Fire Rescue / City of Vernon",
+    "labels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "color": "#087765"
+      },
+      {
+        "id": "moderate",
+        "label": "Moderate",
+        "color": "#d2be65"
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "color": "#b76161"
+      },
+      {
+        "id": "extreme",
+        "label": "Extreme",
+        "color": "#a13d51"
+      }
+    ],
+    "sourceUrl": "https://vernonmatters.ca/2025/06/05/vernons-fire-danger-rating-increases/",
+    "sourceFile": "research/modern/vernon_2025_roadside_dial.jpg",
+    "summary": "An installed municipal sign uses a four-sector semicircle, curved class labels, a white needle and the heading “Fire Hazard Rating”. The photographed needle points to Moderate.",
+    "limitations": "The faded photograph does not establish exact production colours. Lettering is reconstructed and footer logos are simplified vector approximations, not official logo masters. Vernon’s municipal numbering must not be equated to the provincial operational Danger Class scale. The 2025 date documents the photograph, not adoption of this design.",
+    "confidence": "High for sector count, wording and pointer mechanics; medium for geometry and faded colours; simplified footer logos.",
+    "viewBox": "0 0 1000 660",
+    "defaultLevel": "moderate",
+    "referenceLevel": "moderate",
+    "capabilities": {
+      "adjustableDanger": true,
+      "originalVectors": false
+    },
+    "sourceImageSize": {
+      "width": 800,
+      "height": 450
+    },
+    "frontPanelQuad": [
+      [
+        283,
+        64
+      ],
+      [
+        648,
+        62
+      ],
+      [
+        645,
+        309
+      ],
+      [
+        281,
+        299
+      ]
+    ],
+    "sourceCredit": "Liam Verster / Vernon Matters, June 5, 2025.",
+    "earlierSourceUrl": "https://www.castanet.net/news/Vernon/496466/Fire-danger-rating-moved-up-to-Extreme-rating-in-City-of-Vernon"
+  }
+]

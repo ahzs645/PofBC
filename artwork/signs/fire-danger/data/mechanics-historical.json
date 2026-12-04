@@ -1,0 +1,437 @@
+{
+  "reviewDate": "2026-12-02",
+  "scope": "Mechanical evidence audit for all 15 reference specimens, with particular attention to historical signs. No artwork or renderer changes.",
+  "globalCautions": [
+    "Observed describes visible photographic or documentary evidence. Recommended mechanisms are working 3D interpretations, not engineering drawings of the original installation.",
+    "A marker in one photographed position does not itself establish whether it slid, lifted off, pivoted, folded, or used magnets.",
+    "No measured construction dimensions, timber species, sign substrates, rear bracing layouts or exact joint tolerances are established unless explicitly stated in a record.",
+    "Dates are photograph/publication evidence dates, not manufacturing or introduction dates.",
+    "Ban notices, closure boards and water restrictions must remain independently operable; choosing a danger category does not imply a legal prohibition.",
+    "Use visible material appearance for the front and supports; label reconstructed backs, brackets and concealed mechanisms as interpretive."
+  ],
+  "strongestMechanismEvidence": {
+    "kamloops-2023": "Observed continuous bottom guide supports a horizontal slider; carriage and stops remain inferred.",
+    "golden-ears-2024": "Observed chains/hooks support a suspended, separately removable closure board.",
+    "migration-2022": "Observed central marker fastener and alternative field attachment marks support discrete repositioning.",
+    "firesmart-dial-2022": "Radial pointer geometry supports a central pivot; fastener internals are unshown.",
+    "vernon-2025": "Radial pointer and central fastening point support a central pivot.",
+    "fire-day-1938": "The notice itself documents display only on extreme-danger days; no moving pointer exists."
+  },
+  "variants": {
+    "fire-day-1938": {
+      "sourceIdentifier": "Powell River Digester, July 1938; photographed B.C. Forest Service fire-day notice",
+      "observed": [
+        "A framed rectangular notice with no rating pointer or scale.",
+        "The printed notice says it is displayed only when fire danger is extreme."
+      ],
+      "mountingObserved": "Only the sign face/frame is preserved in this reference crop; its installation support and rear are not established.",
+      "materialsObserved": "Light painted or printed face and raised-looking perimeter frame; substrate, thickness and colour are unestablished in this monochrome reproduction.",
+      "recommendedMechanism": {
+        "type": "removable-panel",
+        "part": "entire notice",
+        "action": "Lift the notice off an interpretive carrier and place it back. Treat installed/removed as the two states.",
+        "evidence": "Displaying/removing the notice is supported by its wording; the attachment hardware and carrier are reconstruction choices."
+      },
+      "inferred": [
+        "Any hooks, slots, carrier posts, panel thickness, backside finish and removal path.",
+        "A hinged flipboard or reversible message is not documented."
+      ],
+      "confidence": "High for display-only-on-extreme-days behaviour; low for physical attachment.",
+      "id": "fire-day-1938",
+      "sourceUrl": "https://qathetmuseum.ca/wp-content/uploads/2024/01/digester-1938-prhma__exoptmed_.pdf",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/fire-day-1938.png",
+      "photoIdentifier": "reference/fire-day-1938.png",
+      "evidenceDate": "July 1938 publication",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "archival-five-class": {
+      "sourceIdentifier": "BC Archives I-19233, GR-3265; undated colour photograph, republished AABC Summer 2023 cover",
+      "sourceCitationRefs": [
+        "turn314833364view1"
+      ],
+      "observed": [
+        "One orange-red downward triangular marker sits at the top of HIGH. It appears physically in front of the rating face.",
+        "A narrow rating panel sits above a larger framed RANGER STATION board.",
+        "Two tall light-painted rectangular posts support the installation; the main lettering appears raised."
+      ],
+      "mountingObserved": "Two rectangular posts and a raised perimeter frame are visible. The upper panel has its own slim framing/support; rear details are hidden.",
+      "materialsObserved": "Painted light-coloured support members and sign surfaces. Timber is a plausible modelling material, but species and board substrate are not documented by the photograph.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "downward triangular marker",
+        "action": "Lift slightly away from the board, move laterally, and reseat at one of five upper-edge positions.",
+        "evidence": "Marker shape and selected location are visible; its relocation and fastening method are not shown."
+      },
+      "inferred": [
+        "Rear pegs, a clamp, magnetic seating, travel constraints or any continuous rail.",
+        "No pivot, rear carriage or sliding channel is established by this photo."
+      ],
+      "confidence": "High for shape, colour, location and support layout; attachment mechanism unresolved.",
+      "id": "archival-five-class",
+      "sourceUrl": "https://www.delta.ca/sites/default/files/2023-09/2023%20Summer_AABC%20newsletter.pdf",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/archival-five-class.jpg",
+      "photoIdentifier": "reference/archival-five-class.jpg",
+      "evidenceDate": "Undated photograph · BC Archives I-19233",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "deer-lake-1960s": {
+      "sourceIdentifier": "Vancouver Public Library photos22574; accession 41758; Province Newspaper Collection; archive date 196-",
+      "sourceCitationRefs": [
+        "turn314833364view0"
+      ],
+      "observed": [
+        "A pale downward triangle with darker edge is positioned above EXTREME.",
+        "A small framed rating strip is mounted above a larger framed RANGER STATION panel on two rectangular posts.",
+        "The historical labels include AVERAGE between MODERATE and HIGH."
+      ],
+      "mountingObserved": "Two straight rectangular posts, prominent main-panel perimeter frame, and separate upper scale panel.",
+      "materialsObserved": "Light-painted structure; timber supports and a painted rigid face are plausible, not laboratory-identified. The monochrome photograph does not establish original colours.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "downward triangular marker",
+        "action": "Lift away, move horizontally to one of five upper-edge seats, then reseat.",
+        "evidence": "The marker itself is visible; the proposed discrete seating mechanism is interpretive."
+      },
+      "inferred": [
+        "Hidden rail, marker pivot, rear clip, peg spacing hardware, fasteners and panel thickness.",
+        "The archive date denotes the 1960s, not an exact 1960 construction date."
+      ],
+      "confidence": "High for photographed geometry and five labels; attachment method unknown.",
+      "id": "deer-lake-1960s",
+      "sourceUrl": "https://localhistory.vpl.ca/link/photos22574",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/deer-lake-1960s.jpg",
+      "photoIdentifier": "reference/deer-lake-1960s.jpg",
+      "evidenceDate": "1960s",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "surrey-1962": {
+      "sourceIdentifier": "Smokey Bear Press Clippings no.26, September 1962, page 8; photograph credited Surrey Leader, Cloverdale, B.C.",
+      "observed": [
+        "A downward triangular outline or light-filled marker is at LOW near the top of the rating strip.",
+        "The lower municipal board stands on two uprights.",
+        "Smokey stands in a separate hut to the left, and flat animal silhouettes decorate the installation.",
+        "Five compartments are visible, but the fifth label is not securely legible."
+      ],
+      "mountingObserved": "Broad framed Hall 13 noticeboard, thin upper rating strip, and two narrow uprights; decorative cutouts are separate pieces.",
+      "materialsObserved": "Monochrome reproduction; painted wood or plywood is plausible for the noticeboard and cutouts but not verified. No original colours or rear construction are established.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "downward triangular marker",
+        "action": "Lift off and reseat at one of five positions; preserve the unresolved fifth panel without lettering.",
+        "evidence": "The active triangular form is visible; the retaining hardware is not."
+      },
+      "inferred": [
+        "Pins, clips, a rail, a pivot, panel thickness and any rear braces.",
+        "Decorative animals and Smokey should be fixed scenery if modelled; no articulation is documented."
+      ],
+      "confidence": "High for five physical compartments and visible pointer location; low for marker hardware and substrate.",
+      "id": "surrey-1962",
+      "sourceUrl": "https://foresthistory.org/wp-content/uploads/2017/01/SBC_26_Sept_1962.pdf#page=8",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/surrey-1962.png",
+      "photoIdentifier": "reference/surrey-1962.png",
+      "evidenceDate": "Documented September 1962",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "queen-charlotte-2008": {
+      "sourceIdentifier": "Haida Laas, April 2008 photograph of Queen Charlotte Forest District installation",
+      "observed": [
+        "An upward black triangular marker appears at LOW.",
+        "The upper white rating board is above a dark district-identification board.",
+        "Two tall round posts and shorter neighbouring round support members are visible."
+      ],
+      "mountingObserved": "Large round-log style uprights with a separate lower district board. The exact joints and ground foundations are hidden.",
+      "materialsObserved": "Round timber/log supports and a dark wood-like lower board are visually evident; exact species, treatment and white board substrate are not established.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "upward triangular marker",
+        "action": "Move a shallow solid triangle between four lower-field attachment positions.",
+        "evidence": "The marker and its position are visible; the attachment method is unresolved."
+      },
+      "inferred": [
+        "Rear bracket design, marker retaining bolt or hinge, and whether the small lower lines/fittings are a guide or attachment detail."
+      ],
+      "confidence": "Moderate to high for support form and pointer; low for hardware.",
+      "id": "queen-charlotte-2008",
+      "sourceUrl": "https://static1.squarespace.com/static/66a42eb6e157224ea438eb79/t/67c80f6ab3e00960dfbde2fc/1741164400105/apr.08.pdf",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/queen-charlotte-2008.png",
+      "photoIdentifier": "reference/queen-charlotte-2008.png",
+      "evidenceDate": "Published April 2008",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "lantzville-2010": {
+      "sourceIdentifier": "Lantzville, Nanoose Bay and Nanoose First Nation CWPP, November 2010, printed page 52; reproduced at combined PDF page 83 in June 2020 tender",
+      "sourceCitationRefs": [
+        "turn859680113search32"
+      ],
+      "observed": [
+        "An upward black triangle is at EXTREME. Small dark fittings or marks appear near the lower centres of other fire-danger blocks.",
+        "A separate blue droplet points to water-restriction STAGE 3.",
+        "The fire-ban message and water-restrictions display are distinct from the fire-danger scale.",
+        "The board stands between two timber posts under a shallow pitched roof with visible roof battens/rafters and light roofing sheets."
+      ],
+      "mountingObserved": "Two substantial timber posts, a roof frame, and a tall rigid noticeboard composed visually of several horizontal sections.",
+      "materialsObserved": "Timber framing is visible. The white/blue panel substrate and marker material cannot be identified from the small photograph; roofing looks like sheet material but composition is unverified.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "fire triangle and independent water droplet",
+        "action": "Reposition the triangle among four fire blocks; independently reposition the droplet among four water stages. Use a separate lift-off/removable ban-message insert.",
+        "evidence": "All three visual messages are observed. Neither a fire-marker rail nor a hinge is resolved; the ban-message removal method is not shown."
+      },
+      "inferred": [
+        "The small dark marks might be fittings, but do not prove hinged flags or a particular fastener.",
+        "Water-marker attachments, ban-panel hinge/clip method, roof dimensions, panel thickness and rear supports."
+      ],
+      "confidence": "High for three independent displayed states and roofed support form; low for concealed adjustment hardware.",
+      "id": "lantzville-2010",
+      "sourceUrl": "https://www.lantzville.ca/cms/wpattachments/wpID813atID5174.pdf#page=83",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/lantzville-2010.png",
+      "photoIdentifier": "reference/lantzville-2010.png",
+      "evidenceDate": "Documented November 2010",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "metro-vancouver-2016": {
+      "sourceIdentifier": "Lower Seymour Conservation Reserve board photographed in 2016 municipal report; supplied source in Bowen Island CivicWeb document 108547",
+      "observed": [
+        "An upward orange triangle sits at MODERATE.",
+        "Narrow vertical pin/slot-like details appear at the class positions. There is no visibly continuous horizontal guide rail in this photo.",
+        "A broad single board is attached to two cylindrical metal-looking posts, with corner fasteners visible."
+      ],
+      "mountingObserved": "Two round posts behind a thin rectangular sign panel; face fixings visible.",
+      "materialsObserved": "Metal-looking round posts and a rigid smooth sign panel; the exact panel laminate, paint and indicator material are not established.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "upward orange triangle",
+        "action": "Lift off and reseat at one of five discrete indexed locations.",
+        "evidence": "Discrete position details and the marker are visible; their exact connection is unclear."
+      },
+      "inferred": [
+        "Interpretive hooks or pegs may use the observed slot locations. Do not label a continuous slider rail as documented."
+      ],
+      "confidence": "High for triangle, five positions and metal-looking posts; moderate for discrete attachment inference.",
+      "id": "metro-vancouver-2016",
+      "sourceUrl": "https://bowenisland.civicweb.net/document/108547/",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/metro-vancouver-2016.png",
+      "photoIdentifier": "reference/metro-vancouver-2016.png",
+      "evidenceDate": "Published July 2016",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "bcfs-flame": {
+      "sourceIdentifier": "Kelowna CWPP update photograph, 2017 publication; McKinley sign with red flame/reporting header",
+      "observed": [
+        "A black upward triangle with pale border is at MODERATE.",
+        "Small dark details appear near the lower centres of inactive coloured blocks, with slim pale horizontal details near their lower edges.",
+        "The orange-red reporting header and white rating panel are separate boards in a brown timber frame. Face bolts and lower-board corner fixings are visible."
+      ],
+      "mountingObserved": "Brown timber rectangular frame with separate upper and lower boards attached within it; a chain-link fence is background scenery.",
+      "materialsObserved": "Timber frame and smooth painted/printed boards are visible. Marker substrate and the nature of the slim lower fittings are unresolved.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "bordered upward triangle",
+        "action": "Use four discrete attachment seats and lift/reposition the marker.",
+        "evidence": "Individual position details are visible; whether any are hinges, folded flaps or another attachment is not resolved."
+      },
+      "inferred": [
+        "A bottom-hinged flag construction is possible but should not be described as proved.",
+        "Any rail, hidden carriage, peg or retaining-knob design."
+      ],
+      "confidence": "High for separate boards and frame; moderate for individual attachment locations; mechanism unresolved.",
+      "id": "bcfs-flame",
+      "sourceUrl": "https://www.kelowna.ca/sites/files/1/docs/related/kelowna_cwppupdate_2016_final_1.pdf",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/bcfs-flame.png",
+      "photoIdentifier": "reference/bcfs-flame.png",
+      "evidenceDate": "Published February 2017 · McKinley Landing",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "bcfs-smokey": {
+      "sourceIdentifier": "UVic-hosted 2017 publication photograph of a Smokey Bear BC Forest Service installation",
+      "observed": [
+        "An upward marker is visible at MODERATE in the lower rating band.",
+        "A large illustrated rectangular panel is mounted on two vertical supports.",
+        "The photographic Smokey is printed artwork on the board, not a freestanding animated figure."
+      ],
+      "mountingObserved": "Two straight supports behind a broad thin sign; attachment details are small in the source.",
+      "materialsObserved": "Rigid white face and dark support members; wood, metal or composite substrate cannot be reliably distinguished at this resolution.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "upward triangle",
+        "action": "Reposition among four lower-field seats. Keep the mascot as fixed face artwork.",
+        "evidence": "Pointer and artwork layout are visible; mechanism is not."
+      },
+      "inferred": [
+        "Any marker hinge, sliding rail, retaining knob, rear structure and structural material."
+      ],
+      "confidence": "Moderate for visible pointer geometry; low for hardware.",
+      "id": "bcfs-smokey",
+      "sourceUrl": "https://dspace.library.uvic.ca/items/16f6792d-e55b-4723-860d-bcd72bde381d",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/bcfs-smokey.jpg",
+      "photoIdentifier": "reference/bcfs-smokey.jpg",
+      "evidenceDate": "Published in 2017 · capture date unknown",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "lake-cowichan-2019": {
+      "sourceIdentifier": "Town of Lake Cowichan council agenda, 26 November 2019, production proof/drawing",
+      "observed": [
+        "The proof draws an upward black triangle at LOW.",
+        "A small rectangular attachment-like detail is drawn below each of five coloured fields.",
+        "This reference is a flat design proof, not a photograph of installed hardware."
+      ],
+      "mountingObserved": "No physical post installation or rear assembly is documented by the proof.",
+      "materialsObserved": "No physical materials can be identified from the proof.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "upward triangular marker",
+        "action": "Reposition between five discrete seats suggested by the drawn rectangular details.",
+        "evidence": "Locations are part of the drawing, but their mechanical specification is absent."
+      },
+      "inferred": [
+        "Interpretive supports, dimensions, board thickness, material and marker attachment. Rectangles must not be asserted to be confirmed hinges or magnets."
+      ],
+      "confidence": "High for drawn front geometry; low for all physical construction.",
+      "id": "lake-cowichan-2019",
+      "sourceUrl": "https://town.lakecowichan.bc.ca/dl/REG19-11-26.pdf",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/lake-cowichan-2019.png",
+      "photoIdentifier": "reference/lake-cowichan-2019.png",
+      "evidenceDate": "24 September 2019 production proof",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "migration-2022": {
+      "sourceIdentifier": "Port Renfrew installation photograph supplied with Migration Design source materials, 2021/2022",
+      "observed": [
+        "An upward black triangle is at EXTREME and has a visible central fastening point.",
+        "Comparable small attachment marks appear in the other danger fields.",
+        "The main panel is between two timber posts.",
+        "A separate yellow CAMPFIRE BAN IN EFFECT plank spans the posts below the rating board; the larger road-direction sign above is a separate sign."
+      ],
+      "mountingObserved": "Two timber posts with main danger panel and a separate wider yellow ban plank attached across them.",
+      "materialsObserved": "Timber posts are visible; the yellow plank and main sign have smooth finished faces. Their exact substrate and thickness are not specified.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "triangle with central fastening point",
+        "action": "Release a small interpretive captive knob, lift the triangle, move it to another of four seats, and retighten. Make the ban plank separately removable.",
+        "evidence": "The selected fastener and alternative attachment marks support discrete repositioning; the release procedure and knob construction are not documented."
+      },
+      "inferred": [
+        "Thread size, captive bolt arrangement, rear backing plates and ban-plank retaining hardware.",
+        "Do not model the triangle on a long continuous rail as an observed fact."
+      ],
+      "confidence": "High for visible fastening point and post layout; moderate for indexable-marker interpretation.",
+      "id": "migration-2022",
+      "sourceUrl": "https://www.dropbox.com/scl/fo/ibdly0cllj0ml5ftnex3n/AHlgz2vtq6702J71Ns95maw?rlkey=nufcbzda2u5dr148of71r094v&dl=1",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/migration-2022.jpg",
+      "photoIdentifier": "reference/migration-2022.jpg",
+      "evidenceDate": "© 2021; source files exported March 2022",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "firesmart-dial-2022": {
+      "sourceIdentifier": "FireSmart BC article photograph, 2022: What we talk about when we talk about the fire danger rating sign",
+      "observed": [
+        "A single pointer lies over a four-sector semicircle.",
+        "The pointer has a rounded inner end at the centre of the semicircle and casts a small shadow, supporting a separate raised part.",
+        "The rectangular panel is on one white square-section post in the demonstration photograph."
+      ],
+      "mountingObserved": "Single white square-section post with a rectangular board; the rear joint is not shown.",
+      "materialsObserved": "Smooth white board/post and light pointer face; material and actual thickness are not identifiable from colour alone.",
+      "recommendedMechanism": {
+        "type": "pivot",
+        "part": "radial pointer",
+        "action": "Rotate the pointer in the face plane about the centre of the semicircle, with four selectable detents.",
+        "evidence": "Radial geometry supports the pivot location; exact axle and detent hardware are inferred."
+      },
+      "inferred": [
+        "Pivot bolt details, washers, bearing, rotation stops, detents and panel substrate."
+      ],
+      "confidence": "High for radial-pointer operating geometry; moderate for hidden pivot construction.",
+      "id": "firesmart-dial-2022",
+      "sourceUrl": "https://firesmartbc.ca/what-we-talk-about-when-we-talk-about-the-fire-danger-rating-sign/",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/firesmart-dial-2022.jpg",
+      "photoIdentifier": "reference/firesmart-dial-2022.jpg",
+      "evidenceDate": "2022 explanatory campaign image",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "kamloops-2023": {
+      "sourceIdentifier": "CFJC Today original news photograph, 6 July 2023, Kamloops Fire Centre danger board",
+      "observed": [
+        "A black upward triangle is aligned with HIGH.",
+        "A visibly continuous shallow channel/track runs horizontally immediately below the four coloured danger fields.",
+        "The panel is within a heavy dark-brown timber installation with two large square posts."
+      ],
+      "mountingObserved": "Two substantial square timber posts and upper structure; white main panel within the frame.",
+      "materialsObserved": "Timber frame is visible. The guide has a light smooth channel-like appearance; exact alloy or profile is not identifiable.",
+      "recommendedMechanism": {
+        "type": "slider",
+        "part": "upward triangle on bottom guide",
+        "action": "Translate the triangular marker horizontally along the observed guide; snap to four class centres, with travel limited at both ends.",
+        "evidence": "Continuous guide and aligned triangle are visible. The photograph does not show the hidden carriage or lock."
+      },
+      "inferred": [
+        "Hidden carriage, rollers, friction clamp, detents, end stops and exact channel section."
+      ],
+      "confidence": "High for a continuous guide and lateral path; construction details inferred.",
+      "id": "kamloops-2023",
+      "sourceUrl": "https://cfjctoday.com/2023/07/06/high-fire-danger-throughout-kamloops-fire-centre-as-campfire-ban-begins/",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/kamloops-2023.jpg",
+      "photoIdentifier": "reference/kamloops-2023.jpg",
+      "evidenceDate": "Published 6 July 2023",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "golden-ears-2024": {
+      "sourceIdentifier": "CityNews original news photograph, 12 July 2024, Golden Ears forest-danger board",
+      "observed": [
+        "A black upward triangle is at EXTREME.",
+        "Small round holes or fasteners are visible in other colour fields.",
+        "A separate FIRE CLOSURE board hangs beneath the main sign on two clearly visible short chain-and-hook connections.",
+        "The main board has visible perimeter fasteners and a white-painted upright behind the right edge."
+      ],
+      "mountingObserved": "Rigid main face on light-painted support; lower closure panel suspended at two points using short chains/hooks.",
+      "materialsObserved": "Smooth thin sign faces, metal-looking chain links/hooks and light-painted upright. The sign-face substrate and upright material are not conclusively identified.",
+      "recommendedMechanism": {
+        "type": "removable-marker",
+        "part": "upward triangle",
+        "action": "Lift and reseat the marker at one of four discrete attachment locations.",
+        "evidence": "Other field holes support discrete positions; exact attachment remains unresolved."
+      },
+      "secondaryMechanism": {
+        "type": "chain-hung-panel",
+        "part": "closure/no-campfires board",
+        "action": "Swing as a rigid board suspended by two short chains; allow unhook/removal independently of danger level.",
+        "evidence": "Chains and hooks are directly visible. Motion limits, connection tolerances and gravity parameters are simulation choices."
+      },
+      "inferred": [
+        "Marker retaining method, hidden back plates, chain-link dimensions, joint constraints and exact closure-board thickness."
+      ],
+      "confidence": "High for chain suspension and visible hole positions; moderate for marker relocation model.",
+      "id": "golden-ears-2024",
+      "sourceUrl": "https://vancouver.citynews.ca/2024/07/12/bc-open-fire-ban-begins/",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/golden-ears-2024.jpg",
+      "photoIdentifier": "reference/golden-ears-2024.jpg",
+      "evidenceDate": "Photographed 12 July 2024",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    },
+    "vernon-2025": {
+      "sourceIdentifier": "Vernon Matters original news photograph, 5 June 2025, municipal fire-hazard dial",
+      "observed": [
+        "A white radial pointer sits over a four-sector semicircle, pointing into MODERATE.",
+        "The pointer meets the centre at the semicircle baseline; a small central fastening detail is visible.",
+        "The board is carried by two perforated metal posts."
+      ],
+      "mountingObserved": "Two perforated metal uprights behind a rounded-corner rectangular sign.",
+      "materialsObserved": "Metal posts and smooth sign face; actual board laminate and pointer material are not established.",
+      "recommendedMechanism": {
+        "type": "pivot",
+        "part": "radial arrow",
+        "action": "Rotate about the visible central point in the plane of the sign, with four target positions.",
+        "evidence": "Pointer, centre and radial layout are visible; axle construction and detents are inferred."
+      },
+      "inferred": [
+        "Axle length, washer stack, bearing, detents, stops, exact sheet thickness and substrate."
+      ],
+      "confidence": "High for pivot geometry and metal-post mounting; construction details inferred.",
+      "id": "vernon-2025",
+      "sourceUrl": "https://vernonmatters.ca/2025/06/05/vernons-fire-danger-rating-increases/",
+      "photoFile": "/workspace/scratch/65209d868cab/restored/BC_Fire_Danger_Vector_Collection/reference/vernon-2025.jpg",
+      "photoIdentifier": "reference/vernon-2025.jpg",
+      "evidenceDate": "Photographed June 5, 2025; design also documented in 2024",
+      "evidenceBasis": "Direct visual inspection of the restored source reference, not of the vector reconstruction."
+    }
+  }
+}
