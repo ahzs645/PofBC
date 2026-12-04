@@ -7,7 +7,7 @@ import {
   edgesCsvRows, EDGES_CSV_HEADER, findEdge, fiscalLabel, flowGroups, formatCompact, formatDollars, identityInYear,
   lineageMatches, moneyParams, overviewPayers, perHundred, readMoneyPlace, searchMoneyNodes, sortRows, visibleRows,
   yearsOfRuns, yearsWithData, KIND_LABELS, figureKind, groupTitle, coverageReading, figureLine, periodRange, readTrail,
-  scopeShort, startingPoints, stepYear, trailAfter, measureFor
+  scopeShort, startingPoints, stepYear, trailAfter, measureFor, estimatesFor
 } from './moneyFlows.js'
 import { readGovernmentPlace } from './governmentPlace.js'
 import { FINANCE_INDEX } from './financeIndex.js'
@@ -725,4 +725,86 @@ test('the adjacent years: each collected schedule has its next period, and the t
   assert.deepEqual([hydro.basis, hydro.basisStated], ['cash', false])
   const cnc = y2526.schedules.find((each) => each.id === 'suppliers:college-of-new-caledonia:2025-26')
   assert.deepEqual([cnc.basis, cnc.basisStated], ['payments-and-invoices', true])
+})
+
+const query = (params) => new URLSearchParams(Object.entries(params).filter(([, value]) => value !== null && value !== undefined).map(([key, value]) => [key, String(value)])).toString()
+
+test('the overview keeps its place in the address when an organization is still chosen', () => {
+  // Northern Health chosen, then the overview: the link reopens the overview, not its transfers.
+  const params = moneyParams({ fy: '2025-26', node: 'northern-health', measure: 'overview', dir: 'in' })
+  assert.equal(params.measure, 'overview')
+  const back = readMoneyPlace(query(params))
+  assert.equal(back.measure, 'overview')
+  assert.equal(back.node, 'northern-health')
+  // With no organization the overview is the default and is still left out.
+  assert.equal(moneyParams({ fy: '2025-26', node: null, measure: 'overview' }).measure, null)
+})
+
+test('a statement or summary holding opens a year that holds it, named in the link', () => {
+  const item = (id, key) => holdingsOf(id).find((each) => each.key === key)
+  // BC Clinical and Support Services Society: statements for 2010-11 and 2016-17 only.
+  const statements = item('bc-clinical-and-support-services-society', 'statements')
+  assert.deepEqual(statements.years, ['2010-11', '2016-17'])
+  assert.deepEqual(holdingTargets(statements, '2025-26'), [{ fy: '2016-17', text: 'Open 2016-17 statement', note: null }])
+  assert.deepEqual(holdingTargets(statements, '2016-17'), [])
+  const summary = item('bc-clinical-and-support-services-society', 'summary')
+  assert.deepEqual(holdingTargets(summary, '2025-26'), [{ fy: '2010-11', text: 'Open 2010-11 summary row', note: null }])
+  // The year opened is one whose accounts hold something.
+  const has = yearsWithData('bc-clinical-and-support-services-society', 'accounts', { finance: FINANCE_INDEX['bc-clinical-and-support-services-society'] })
+  assert.ok(has.has('2016-17'))
+  // Every statement holding's years are accounts years with something in them.
+  for (const id of Object.keys(FINANCE_INDEX)) {
+    const held = holdingsOf(id).find((each) => each.key === 'statements')
+    const withData = yearsWithData(id, 'accounts', { finance: FINANCE_INDEX[id] })
+    for (const fy of held?.years ?? []) assert.ok(ACCOUNT_YEARS.includes(fy) && withData.has(fy), `${id} ${fy}`)
+  }
+})
+
+test('estimates against actual expense: an office opens on a year of its votes, shown as their own record', () => {
+  const auditor = FINANCE_INDEX['auditor-general']
+  assert.ok(auditor?.e)
+  const found = moneyAvailability('auditor-general')
+  assert.equal(found.measure, 'accounts')
+  assert.ok(found.measures.accounts.includes(found.fy), found.fy)
+  assert.equal(found.fy, LATEST_FISCAL_YEAR)
+  assert.deepEqual(yearsWithData('auditor-general', 'accounts', { finance: auditor }).get(LATEST_FISCAL_YEAR), ['estimates'])
+  // The holding opens the accounts perspective; from a year without votes, the nearest year with them.
+  const holding = holdingsOf('auditor-general').find((each) => each.key === 'estimates')
+  assert.equal(holding.measure, 'accounts')
+  assert.deepEqual(holdingTargets(holding, '2006-07'), [{ fy: auditor.e[0], text: `Open ${auditor.e[0]} estimates`, note: null }])
+  // Every body with estimates opens on a year that holds them or something else in its accounts.
+  for (const [id, record] of Object.entries(FINANCE_INDEX)) {
+    if (!record.e || !ORG_NODES[id]?.f) continue
+    const each = moneyAvailability(id)
+    assert.equal(each.measure, 'accounts', id)
+    assert.ok(each.measures.accounts.includes(each.fy), `${id} ${each.fy}`)
+  }
+  // Every year marked as holding votes has them in the body's record (a gap is not filled in).
+  for (const [id, record] of Object.entries(FINANCE_INDEX)) {
+    if (!record.e) continue
+    const file = JSON.parse(readFileSync(new URL(`../../public/finance/${id}.json`, import.meta.url)))
+    for (const [fy, what] of yearsWithData(id, 'accounts', { finance: record })) if (what.includes('estimates')) assert.ok(estimatesFor(file, fy), `${id} ${fy}`)
+  }
+  assert.match(holdingsOf('representative-for-children-and-youth').find((each) => each.key === 'estimates').value, /2010-11 to 2018-19, 2021-22 to 2025-26 \(14 years\)/)
+  // The record: the votes are their own state, never part of a statement, and their totals are of the printed rows.
+  const record = JSON.parse(readFileSync(new URL('../../public/finance/auditor-general.json', import.meta.url)))
+  const account = accountsFor(record, LATEST_FISCAL_YEAR)
+  assert.equal(account.state, 'estimates')
+  const votes = record.estimates.find((each) => each.year === LATEST_FISCAL_YEAR).votes
+  assert.equal(account.estimates.totals.actual, sum(votes.map((vote) => vote.actual)))
+  assert.equal(account.estimates.totals.estimates, sum(votes.map((vote) => vote.estimates)))
+  assert.equal(accountsFor(record, '1999-00').state, 'none')
+  assert.equal(estimatesFor(record, '1999-00'), null)
+  // A statement year keeps its own state; the votes come beside it.
+  assert.equal(accountsFor({ breakdowns: [{ year: '2024-25' }], estimates: [{ year: '2024-25', votes: [{ actual: 1 }] }] }, '2024-25').estimates.totals.actual, 1)
+})
+
+test('a holding has a short form for its row: years alone, many runs read first to last with gaps', () => {
+  const item = (id, key) => holdingsOf(id).find((each) => each.key === key)
+  assert.equal(item('bc-clinical-and-support-services-society', 'statements').short, '2010-11, 2016-17')
+  assert.equal(item('bc-clinical-and-support-services-society', 'transfers-in').short, '2016-17 to 2017-18, 2025-26')
+  assert.equal(item('bc-securities-commission', 'statements').short, '1999-00 to 2025-26, with gaps')
+  assert.equal(item('bc-securities-commission', 'transfers-in').short, null)
+  // The full value is kept for the tooltip.
+  assert.match(item('bc-clinical-and-support-services-society', 'statements').value, /2 published/)
 })
