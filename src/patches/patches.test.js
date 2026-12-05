@@ -210,3 +210,47 @@ test('Police College preserves the four intentional artwork colours through its 
   const drawing = read('justice-institute/S56-O47.svg').toLowerCase();
   for (const colour of palette) assert.ok(drawing.includes(colour), `Missing artwork colour ${colour}`);
 });
+
+test('PofBC’s redrawn and added designs match their recorded hashes, and every added sighting has its crop', { skip: !manifest }, () => {
+  const here = (path) => new URL(path, import.meta.url)
+  const hash = (text) => createHash('sha256').update(text).digest('hex')
+  const overrides = JSON.parse(readFileSync(here('./overrides/overrides.json'), 'utf8'))
+  const inLibrary = new Map(manifest.orgs.flatMap((org) => org.patches.map((p) => [p.id, org.id])))
+  for (const [id, record] of Object.entries(overrides)) {
+    assert.ok(inLibrary.has(id), `${id}: an override needs a library design`)
+    const svg = readFileSync(here(`./overrides/${id}.svg`), 'utf8')
+    assert.equal(hash(svg), record.sha256, `${id}: sha256`)
+    assert.equal(Buffer.byteLength(svg), record.bytes, `${id}: bytes`)
+    assert.ok(existsSync(here(`./overrides/${id}.webp`)), `${id}: preview`)
+  }
+  const additions = JSON.parse(readFileSync(here('./additions/additions.json'), 'utf8'))
+  const crops = JSON.parse(readFileSync(here('./sourceCrops.json'), 'utf8'))
+  const publicRoot = new URL('../../public/', import.meta.url)
+  const added = new Map()
+  for (const [orgId, patches] of Object.entries(additions.orgs)) {
+    assert.ok(manifest.orgs.some((org) => org.id === orgId), `${orgId}: unknown organization`)
+    for (const patch of patches) {
+      assert.ok(!inLibrary.has(patch.id) && !added.has(patch.id), `${patch.id}: id already used`)
+      added.set(patch.id, patch)
+      const svg = readFileSync(here(`./additions/${patch.id}.svg`), 'utf8')
+      assert.equal(hash(svg), patch.sha256, `${patch.id}: sha256`)
+      assert.equal(Buffer.byteLength(svg), patch.bytes, `${patch.id}: bytes`)
+      assert.ok(existsSync(here(`./additions/${patch.id}.webp`)), `${patch.id}: preview`)
+      assert.ok(manifest.collections.some((c) => c.id === patch.collection), `${patch.id}: collection`)
+      assert.ok(patch.label && patch.medium && patch.limitations, `${patch.id}: label, medium and limitations`)
+      const sources = crops[patch.id]?.sources ?? []
+      for (const sighting of patch.sightings) assert.ok(sources.some((s) => s.id === sighting.id), `${patch.id}: no crop for ${sighting.id}`)
+      for (const source of sources) assert.ok(existsSync(new URL(source.crop, publicRoot)), source.crop)
+    }
+  }
+  for (const group of additions.variants) {
+    assert.ok(!manifest.variants.some((g) => g.id === group.id), `${group.id}: group id already used`)
+    for (const member of group.members) assert.equal(added.get(member.id)?.group, group.id, `${member.id}: not in ${group.id}`)
+  }
+  const families = JSON.parse(read('template-families.json')).families
+  for (const [familyId, members] of Object.entries(additions.families ?? {})) {
+    const family = families.find((f) => f.id === familyId)
+    assert.ok(family, `${familyId}: unknown template family`)
+    for (const id of members) assert.equal(added.get(id)?.collection, manifest.orgs.flatMap((org) => org.patches).find((p) => p.id === family.members[0])?.collection, id)
+  }
+})
