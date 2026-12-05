@@ -6,11 +6,12 @@
   "dateKind": "undated-photograph",
   "issuer": "British Columbia Forest Service",
   "sourceUrl": "https://www.delta.ca/sites/default/files/2023-09/2023%20Summer_AABC%20newsletter.pdf",
-  "summary": "Five unequal-width colour boxes, a downward orange pointer and a separate ranger-station board. The first category actually reads NIL.",
+  "summary": "Five colour boxes, NIL to EXTREME, and a downward orange pointer above a separate ranger-station board. The same board is photographed at Deer Lake in the 1960s, there with LOW, MODERATE, AVERAGE, HIGH and EXTREME.",
   "limitations": [
    "The original photograph date and station location remain unresolved. The 2023 newsletter date is not the sign date.",
-   "Box widths, station-board proportions and colours are interpreted from the oblique reproduction.",
-   "Lettering uses editable sans-serif type fitted to the reference. It is not an identified original typeface.",
+   "The drawing is the Deer Lake board’s (VPL 41758, 1960s): its box positions, lettering, raised RANGER STATION and frame. The BC Archives photograph is oblique and its boxes unequal, MODERATE widest; here they keep Deer Lake’s widths.",
+   "The colours are the BC Archives photograph’s, read from an oblique reproduction: photographic shades, not paint specifications. Deer Lake’s photograph is greyscale.",
+   "NIL is put together from the Deer Lake board’s own lettering (its N, I and L); the board’s typeface is not identified.",
    "The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master."
   ],
   "confidence": "photo-reconstruction",
@@ -42,55 +43,89 @@
    }
   ],
   "defaultLevel": "high",
-  "overlayNote": "Manual perspective alignment: the photographed boards are aligned separately to their corresponding vector panels. Fine lettering and emblem details remain reconstructed.",
+  "overlayNote": "The BC Archives photograph (I-19233), registered to its own reconstruction and then moved board by board onto this drawing’s frame. Its boxes are unequal and this drawing’s are Deer Lake’s, so the class boundaries do not coincide.",
+  "alsoSeen": {
+   "title": "Deer Lake ranger station",
+   "dateLabel": "1960s",
+   "issuer": "British Columbia Forest Service",
+   "sourceUrl": "https://localhistory.vpl.ca/link/photos22574",
+   "labels": [
+    {
+     "id": "low",
+     "label": "Low",
+     "color": "#929292"
+    },
+    {
+     "id": "moderate",
+     "label": "Moderate",
+     "color": "#c4c4c4"
+    },
+    {
+     "id": "average",
+     "label": "Average",
+     "color": "#f3f3f3"
+    },
+    {
+     "id": "high",
+     "label": "High",
+     "color": "#b8b8b8"
+    },
+    {
+     "id": "extreme",
+     "label": "Extreme",
+     "color": "#a2a2a2"
+    }
+   ]
+  },
   "viewBox": [
    0,
    0,
-   1100,
-   820
+   1000,
+   750
   ],
   "keep": [
-   "archival-five-class-rect1"
+   "archival-five-class-ground-0",
+   "archival-five-class-ground-1"
   ],
   "parts": {
    "heading": {
     "box": {
-     "x": 199.1,
-     "y": 44.5,
-     "w": 699,
-     "h": 41.1
+     "x": 173.7,
+     "y": 21.3,
+     "w": 658.5,
+     "h": 44.3
     }
    },
    "scale": {
     "box": {
-     "x": 171,
-     "y": 113,
-     "w": 751,
-     "h": 149
+     "x": 155,
+     "y": 90,
+     "w": 695,
+     "h": 144
     }
    },
    "marker": {
     "box": {
-     "x": 203,
-     "y": 106,
-     "w": 675.5,
-     "h": 57
+     "x": 193,
+     "y": 90,
+     "w": 616,
+     "h": 43
+    }
+   },
+   "emblem": {
+    "box": {
+     "x": 95.2,
+     "y": 317.6,
+     "w": 194.7,
+     "h": 255.8
     }
    },
    "station": {
     "box": {
      "x": 20,
-     "y": 265,
-     "w": 1060,
-     "h": 535
-    }
-   },
-   "emblem": {
-    "box": {
-     "x": 80.3,
-     "y": 330.3,
-     "w": 224.6,
-     "h": 295.2
+     "y": 248,
+     "w": 960,
+     "h": 472
     }
    }
   }
@@ -164,9 +199,9 @@
    },
    "service": {
     "box": {
-     "x": 71.6,
+     "x": 73.1,
      "y": 451.5,
-     "w": 430.1,
+     "w": 428.6,
      "h": 81.3
     }
    },
@@ -642,95 +677,6 @@
    }
   }
  },
- "deer-lake-1960s": {
-  "id": "deer-lake-1960s",
-  "title": "Deer Lake ranger station",
-  "dateLabel": "1960s",
-  "dateKind": "decade",
-  "issuer": "British Columbia Forest Service",
-  "sourceUrl": "https://localhistory.vpl.ca/link/photos22574",
-  "summary": "The archive photograph shows LOW / MODERATE / AVERAGE / HIGH / EXTREME above a ranger-station panel. AVERAGE is a documented label in this specimen.",
-  "limitations": [
-   "Archive date is 196-, meaning the decade, not specifically 1960.",
-   "Original colours are unknown: the photograph and this recreation are grayscale.",
-   "The relation of these five labels to present-day danger classes is unestablished.",
-   "Lettering and the reused Forest Service oval are interpretive vector reconstructions; timber posts are omitted."
-  ],
-  "confidence": "High for labels and decade; moderate for reconstructed geometry; colours unknown.",
-  "labels": [
-   {
-    "id": "low",
-    "label": "Low",
-    "color": "#929292"
-   },
-   {
-    "id": "moderate",
-    "label": "Moderate",
-    "color": "#c4c4c4"
-   },
-   {
-    "id": "average",
-    "label": "Average",
-    "color": "#f3f3f3"
-   },
-   {
-    "id": "high",
-    "label": "High",
-    "color": "#b8b8b8"
-   },
-   {
-    "id": "extreme",
-    "label": "Extreme",
-    "color": "#a2a2a2"
-   }
-  ],
-  "defaultLevel": "extreme",
-  "overlayNote": "Outer edges are estimated to approximately 1–2 source pixels. The upper panel is extrapolated from the lower panel plane. The photographs do not establish original metric aspect ratio or physical dimensions.",
-  "viewBox": [
-   0,
-   0,
-   1000,
-   750
-  ],
-  "keep": [
-   "deer-lake-1960s-ground-0",
-   "deer-lake-1960s-ground-1"
-  ],
-  "parts": {
-   "heading": {
-    "box": {
-     "x": 173.7,
-     "y": 21.3,
-     "w": 658.5,
-     "h": 44.3
-    }
-   },
-   "scale": {
-    "box": {
-     "x": 155,
-     "y": 90,
-     "w": 695,
-     "h": 144
-    }
-   },
-   "marker": {
-    "box": {
-     "x": 193,
-     "y": 90,
-     "w": 616,
-     "h": 43
-    }
-   },
-   "station": {
-    "box": {
-     "x": 20,
-     "y": 248,
-     "w": 960,
-     "h": 472
-    }
-   }
-  }
- },
  "surrey-1962": {
   "id": "surrey-1962",
   "title": "Surrey Hall 13 / Smokey display",
@@ -1025,9 +971,9 @@
    },
    "emblem": {
     "box": {
-     "x": 131.6,
+     "x": 128.6,
      "y": 350.6,
-     "w": 194.8,
+     "w": 200.7,
      "h": 256
     }
    },

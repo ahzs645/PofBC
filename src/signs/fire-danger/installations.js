@@ -39,7 +39,6 @@
 
 export const CONFIGS = [
   { id: 'fire-day-1938', short: 'Fire-day notice', width: 0.76, clearance: 0.88, material: 'painted timber', posts: 'timber', postX: [55, 495], panels: [[0, 0, 550, 424]], mechanism: 'notice', reference: 0 },
-  { id: 'deer-lake-1960s', short: 'Deer Lake', width: 1.55, clearance: 0.72, material: 'painted timber', posts: 'white-timber', postX: [50, 930], postTopY: 248, postWidthSvg: 58, panels: [[145, 3, 710, 240], [20, 248, 960, 472]], mechanism: 'reposition', centres: [220, 361.5, 513, 651, 782], mountY: 98, reference: 4 },
   { id: 'surrey-1962', short: 'Surrey Hall 13', width: 1.55, clearance: 0.74, material: 'painted timber', posts: 'timber', postX: [20, 975], postTopY: 282, postWidthSvg: 24, panels: [[150, 60, 710, 216], [20, 282, 960, 405]], mechanism: 'reposition', centres: [232, 365, 498, 636, 776], mountY: 156, reference: 1 },
   { id: 'queen-charlotte-2008', short: 'Queen Charlotte', width: 1.6, clearance: 0.66, material: 'timber / sign sheet', posts: 'round-timber', postX: [40, 988], postTopY: 0, postWidthSvg: 80, panels: [[90, 50, 850, 210], [48, 293, 904, 346], [85, 260, 860, 30]], mechanism: 'reposition', centres: [200, 406, 612, 818], mountY: 212, reference: 0 },
   { id: 'lantzville-2010', short: 'Lantzville', width: 1.2, clearance: 0.38, material: 'sign sheet', posts: 'timber', postX: [-35, 1035], roof: 'sheet', panels: [[10, 10, 980, 880]], mechanism: 'reposition', centres: [144, 373, 610, 849], mountY: 218, reference: 3, banRect: [20, 300, 960, 230], banType: 'insert', water: { centres: [121, 368.5, 627, 885], mountY: 858, reference: 2 } },
@@ -52,7 +51,9 @@ export const CONFIGS = [
   { id: 'kamloops-2023', short: 'Kamloops', width: 1.25, clearance: 0.52, material: 'sign sheet', posts: 'brown-timber', postX: [-59, 1136], postWidthSvg: 85, postTopY: -200, nameBoard: [-16, -168, 1109, 150], panels: [[0, 0, 1100, 620]], mechanism: 'slider', centres: [156, 415, 677, 944], mountY: 586, reference: 2, railY: 601 },
   { id: 'golden-ears-2024', short: 'Golden Ears', width: 1.5, clearance: 1.16, material: 'sign sheet', posts: 'white-timber', postX: [100, 1100], panels: [[0, 0, 1200, 430]], mechanism: 'reposition', centres: [150.875, 451.125, 751.375, 1051.625], mountY: 265, reference: 3, banRect: [110, 485, 980, 263], banType: 'chains' },
   { id: 'vernon-2025', short: 'Vernon dial', width: 1.25, clearance: 1.0, material: 'sign sheet', posts: 'perforated-steel', postX: [254, 716], postWidthSvg: 24, postTopY: 20, panelRadiusSvg: 17, panels: [[5, 5, 990, 650]], mechanism: 'pivot', pivot: [498, 528], reference: 1 },
-  { id: 'archival-five-class', short: 'Ranger station', width: 1.75, clearance: 0.68, material: 'painted timber', posts: 'white-timber', postX: [0, 1107], postTopY: 265, postWidthSvg: 60, panels: [[165, 20, 770, 250], [20, 265, 1060, 535]], mechanism: 'reposition', centres: [235, 372, 540, 703, 846.5], mountY: 118, reference: 3 }
+  // The ranger-station board, drawn on the Deer Lake board's drawing (src/signs/fire-danger/merged.js):
+  // Deer Lake's geometry, showing HIGH as the BC Archives photograph does.
+  { id: 'archival-five-class', short: 'Ranger station', width: 1.55, clearance: 0.72, material: 'painted timber', posts: 'white-timber', postX: [50, 930], postTopY: 248, postWidthSvg: 58, panels: [[145, 3, 710, 240], [20, 248, 960, 472]], mechanism: 'reposition', centres: [220, 361.5, 513, 651, 782], mountY: 98, reference: 3 }
 ]
 
 export const MECHANISMS = {

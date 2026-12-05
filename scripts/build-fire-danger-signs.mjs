@@ -25,6 +25,7 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { CONFIG_BY_ID, installationSpec, markerTransform } from '../src/signs/fire-danger/installations.js'
+import { MERGED_INTO } from '../src/signs/fire-danger/merged.js'
 
 // Required rather than imported, so a globally installed Playwright is found too.
 const { chromium } = createRequire(import.meta.url)('playwright')
@@ -39,17 +40,12 @@ const out = resolve(root, 'src/signs/fire-danger')
 // that takes every shape lying wholly inside it (for a face drawn as one group, or lettering without
 // ids). The marker's copies, and the ban and water pieces, are named by the build as well.
 const PICKS = {
+  // Drawn on the Deer Lake board's drawing (rangerStation, below), so named in its ids.
   'archival-five-class': {
-    heading: ['#text1'],
-    scale: ['[data-level]'],
-    marker: [],
-    station: ['#rect7', '#rect8', '#rect9', '#text13', '#text14'],
-    emblem: ['[data-role="reconstructed-emblem"]']
-  },
-  'deer-lake-1960s': {
     heading: ['g[aria-label="FOREST FIRE HAZARD RATING"]'],
     scale: ['[data-level]'],
     marker: [],
+    emblem: ['[data-role="reconstructed-emblem"]'],
     station: ['[data-role="station-panel"]']
   },
   'surrey-1962': {
@@ -143,6 +139,95 @@ const PICKS = {
 // Bans and closures on the face are drawn; one that hangs or stands apart is the 3D view's alone.
 const BAN_ON_FACE = new Set(['lantzville-2010'])
 
+// ── Where PofBC departs from the collection ────────────────────────────────────────────────────
+//
+// The Deer Lake photograph (1960s) and the BC Archives one (I-19233) show the same ranger-station
+// board. They are one sign here (MERGED_INTO, in merged.js): the BC Archives entry, in its colours
+// and with its five classes (NIL to EXTREME), drawn on the Deer Lake drawing, whose geometry,
+// condensed lettering, raised RANGER STATION and frame are the more fully reconstructed. Deer Lake's
+// own entry is not built. See rangerStation() below.
+//
+// Some marks are swapped for artwork PofBC holds elsewhere (ADAPTATIONS): the Forest Service tree
+// oval of Departmental Logos, outlined by scripts/build-forest-service-tree-oval.mjs, and Metro
+// Vancouver's 2011 symbol and wordmark from the gallery, as extracted from its brand book.
+const TREE_OVAL = readFileSync(resolve(root, 'artwork/signs/adaptations/forest-service-tree-oval.svg'), 'utf8')
+const METRO_2011 = readFileSync(resolve(root, 'public/identity-regional-districts/metro-vancouver/metro-2011.svg'), 'utf8')
+  .replace(/<\?xml[^>]*>\s*/, '')
+  .replace(/id="clip-/g, 'id="mv-clip-').replace(/url\(#clip-/g, 'url(#mv-clip-')
+
+/** The tree oval in one sign's colours: its paper, the field in its inner ring, the flecks in the
+ *  tree, the ink of its rings, separators and lettering, and the ink of its tree and landscape. */
+const treeOval = ({ paper, field, fleck, ink, scene = ink }) => TREE_OVAL.replace(/<(?:path|g)\b[^>]*data-tone[^>]*>/g, (tag) => {
+  const colour = { paper, field, fleck, ink, scene }[/data-tone="(\w+)"/.exec(tag)?.[1]]
+  return colour == null ? tag : tag.replace(/ (fill|stroke)="(?!none)[^"]*"/g, ` $1="${colour}"`)
+})
+
+// Each adaptation puts new artwork where the collection drew something: `svg`, cut to the shapes
+// lying wholly inside `pick` (its own units) if given, recoloured by `recolour`, is fitted into the
+// box of `fit` (the face's own selector), centred, by height (`by: 'height'`) or to fit within it,
+// and takes the place of `replace`, keeping its id and data-role so the parts still find it.
+const ADAPTATIONS = {
+  'queen-charlotte-2008': [{
+    replace: '[data-role="interpretive-forest-service-oval"]',
+    fit: '[data-role="interpretive-forest-service-oval"]',
+    by: 'height',
+    // The photographed oval: light lettering and rings on the board's dark paint, a light field, a dark tree.
+    svg: TREE_OVAL,
+    tones: { paper: '#292929', field: '#e4e4e4', fleck: '#e4e4e4', ink: '#ececec', scene: '#232323' }
+  }],
+  'bcfs-flame': [{
+    replace: '[data-role="reconstructed-emblem"]',
+    fit: '[data-role="reconstructed-emblem"]',
+    by: 'height',
+    // One dark ink on the red header, as in the photograph; the paper is the header's own red.
+    svg: TREE_OVAL,
+    tones: { paper: 'none', field: 'none', fleck: 'none', ink: '#1c2219', scene: '#1c2219' }
+  }],
+  'metro-vancouver-2016': [{
+    replace: '#g6 > circle, #g6 > path:not([aria-label])',
+    fit: '#g6 > circle',
+    svg: METRO_2011,
+    pick: { x: 8, y: 4.5, w: 25, h: 25.5 },
+    role: 'metro-vancouver-symbol'
+  }, {
+    replace: '#g6 > path[aria-label="metrovancouver"]',
+    fit: '#g6 > path[aria-label="metrovancouver"]',
+    by: 'height',
+    svg: METRO_2011,
+    pick: { x: 35, y: 6, w: 121, h: 12.5 },
+    // The wordmark reversed out of the band, as the photograph shows it: white for the brand blue.
+    recolour: { 'rgb(0%, 33.332825%, 72.157288%)': '#ffffff' },
+    role: 'metro-vancouver-wordmark'
+  }]
+}
+for (const list of Object.values(ADAPTATIONS)) for (const a of list) if (a.tones) a.svg = treeOval(a.tones)
+
+// The ranger-station board's colours, from the BC Archives drawing: its cream rating board and
+// light-green station board, dark-green lettering, green oval and orange pointer. The raised
+// letters' shadow is a darker tone of the board, as Deer Lake's grey shadow is of its grey board.
+const RANGER_STATION = {
+  from: 'deer-lake-1960s',
+  board: '#eeead7',
+  boardEdge: '#bfc7ae',
+  line: '#f6f0db',
+  heading: '#075d4c',
+  label: '#075747',
+  station: '#e5e7d5',
+  stationEdge: '#bfc7ae',
+  stationLine: '#f3eed6',
+  rule: '#bfc7ae',
+  emblem: '#43896a',
+  lettering: '#075c49',
+  shadow: '#aab59d',
+  pointer: '#e66c26',
+  // The BC Archives photograph, registered to its own drawing's boards, is moved onto Deer Lake's:
+  // each board's rectangle in the one drawing is mapped onto the same board's in the other.
+  boards: [
+    { from: [165, 20, 770, 250], to: [145, 3, 710, 240] },
+    { from: [20, 265, 1060, 535], to: [20, 248, 960, 472] }
+  ]
+}
+
 // The catalogue's own words, with its dashes made commas: the panels have none.
 const words = (text) => (typeof text === 'string' ? text.replace(/\s+—\s+/g, ', ') : text)
 const record = (entry) => Object.fromEntries(Object.entries({
@@ -161,7 +246,7 @@ const record = (entry) => Object.fromEntries(Object.entries({
 }).map(([key, value]) => [key, Array.isArray(value) && key === 'limitations' ? value.map(words) : words(value)]))
 
 // In the page: parse the pieces, name the parts, prefix the ids, compose and measure.
-function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace }) {
+function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace, adaptations = [] }) {
   const NS = 'http://www.w3.org/2000/svg'
   const [vx, vy, vw, vh] = viewBox
   const body = (text) => {
@@ -215,6 +300,50 @@ function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace }) {
   // The face, its parts named in the package's own ids, then prefixed.
   const face = group({ id: `${id}-face`, 'data-piece': 'face' }, body(pieces.staticSvg))
   svg.appendChild(face)
+  // New artwork where the collection drew a mark (ADAPTATIONS): cut, recoloured, fitted, swapped in.
+  for (const [n, { replace, fit, by, svg: art, pick, recolour = {}, role }] of adaptations.entries()) {
+    const box = [...face.querySelectorAll(fit)].map(boxOf).filter(Boolean)
+    const olds = [...face.querySelectorAll(replace)]
+    if (!box.length || !olds.length) throw new Error(`${id}: adaptation ${n} finds nothing at ${fit} or ${replace}`)
+    const target = { x: Math.min(...box.map((b) => b.x)), y: Math.min(...box.map((b) => b.y)), x2: Math.max(...box.map((b) => b.x2)), y2: Math.max(...box.map((b) => b.y2)) }
+    const source = body(art)
+    const holder = document.createElementNS(NS, 'g')
+    for (const child of [...source.childNodes]) holder.appendChild(document.importNode(child, true))
+    olds[0].before(holder)
+    for (const el of [holder, ...holder.querySelectorAll('*')]) {
+      for (const name of ['fill', 'stroke']) {
+        const value = el.getAttribute(name)
+        if (value && recolour[value]) el.setAttribute(name, recolour[value])
+      }
+      el.removeAttribute('data-tone')
+    }
+    // Keep only the shapes lying wholly inside `pick`, in the artwork's own units.
+    if (pick) {
+      const own = (el) => { const b = el.getBBox(); const m = holder.getScreenCTM().inverse().multiply(el.getScreenCTM()); const p = [[b.x, b.y], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m)); return { x: p[0].x, y: p[0].y, x2: p[1].x, y2: p[1].y } }
+      const inside = (b) => b.x >= pick.x && b.y >= pick.y && b.x2 <= pick.x + pick.w && b.y2 <= pick.y + pick.h
+      for (const el of [...holder.querySelectorAll(LEAVES)]) if (!el.closest('defs, clipPath') && !inside(own(el))) el.remove()
+      for (const g of [...holder.querySelectorAll('g')].reverse()) if (!g.querySelector(LEAVES)) g.remove()
+    }
+    // Definitions nothing left refers to go with what used them.
+    for (const defs of [...holder.querySelectorAll('defs')]) {
+      const used = [...defs.querySelectorAll('[id]')].some((el) => holder.innerHTML.includes(`url(#${el.id})`))
+      if (!used) defs.remove()
+    }
+    // The artwork's box in its own units, before it is placed.
+    const own = holder.getBBox()
+    const placed = { x: own.x, y: own.y, x2: own.x + own.width, y2: own.y + own.height }
+    const [tw, th, pw, ph] = [target.x2 - target.x, target.y2 - target.y, placed.x2 - placed.x, placed.y2 - placed.y]
+    const k = by === 'height' ? th / ph : Math.min(tw / pw, th / ph)
+    const tx = (target.x + target.x2) / 2 - ((placed.x + placed.x2) / 2) * k
+    const ty = (target.y + target.y2) / 2 - ((placed.y + placed.y2) / 2) * k
+    // The placement is in the face's units; the holder sits in the replaced shape's parent.
+    const m = DOMMatrix.fromMatrix(toRoot(holder.parentNode)).inverse().multiply(new DOMMatrix([k, 0, 0, k, tx, ty]))
+    holder.setAttribute('transform', `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f].map((v) => Math.round(v * 1e6) / 1e6).join(' ')})`)
+    for (const name of ['id', 'data-role']) if (olds[0].hasAttribute(name)) holder.setAttribute(name, olds[0].getAttribute(name))
+    if (role) holder.setAttribute('data-role', role)
+    holder.setAttribute('data-adapted', 'true')
+    olds.forEach((old) => old.remove())
+  }
   for (const [part, list] of Object.entries(picks)) {
     for (const pick of list) {
       const found = typeof pick === 'string'
@@ -294,25 +423,181 @@ function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace }) {
   return { markup, parts, ban, keep }
 }
 
+// In the page: the ranger-station board, from Deer Lake's drawing, in the BC Archives colours and
+// classes. The boxes keep Deer Lake's positions; each class's word is set in Deer Lake's lettering
+// (an outlined condensed sans) and centred in its box. NIL, which Deer Lake does not have, is put
+// together from that lettering's own N (from RATING), I (from HIGH) and L (from LOW), spaced as I
+// and N are in RATING. The pointer is moved to the documented class, HIGH. The BC Archives
+// photograph is moved onto Deer Lake's boards, for the reference overlay.
+async function rangerStation ({ pieces, labels, palette, reference, centres, photo }) {
+  const NS = 'http://www.w3.org/2000/svg'
+  const parse = (text) => new DOMParser().parseFromString(text, 'image/svg+xml').documentElement
+  const svg = document.importNode(parse(pieces.staticSvg), true)
+  document.body.replaceChildren(svg)
+  const set = (el, attrs) => { for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v) }
+
+  // A word's outline, in font units, split into glyphs: an outer contour with the counters inside it.
+  const contours = (d) => d.match(/M[^M]*/g).map((part) => {
+    const p = document.createElementNS(NS, 'path')
+    p.setAttribute('d', part)
+    svg.appendChild(p)
+    const b = p.getBBox()
+    p.remove()
+    return { d: part, x: b.x, x2: b.x + b.width }
+  })
+  const glyphs = (d) => {
+    const all = contours(d).sort((a, b) => a.x - b.x)
+    const out = []
+    for (const c of all) {
+      const host = out.find((g) => c.x >= g.x - 1 && c.x2 <= g.x2 + 1)
+      if (host) host.d += c.d
+      else out.push({ ...c })
+    }
+    return out
+  }
+  // Moves an absolute path (M, L, H, V, Q, C, Z) across by dx.
+  const shift = (d, dx) => d.replace(/([MLHVQCZ])([^MLHVQCZ]*)/g, (m, cmd, args) => {
+    const n = args.trim() ? args.trim().split(/[\s,]+/).map(Number) : []
+    const out = cmd === 'V' ? n : cmd === 'H' ? n.map((x) => x + dx) : n.map((v, i) => (i % 2 === 0 ? v + dx : v))
+    return cmd + out.map((v) => Math.round(v * 1000) / 1000).join(' ')
+  })
+  const wordPath = (label) => svg.querySelector(`g[aria-label="${label}"] > path`)
+  const heading = wordPath('FOREST FIRE HAZARD RATING')
+  const headingGlyphs = glyphs(heading.getAttribute('d'))
+  if (headingGlyphs.length !== 'FORESTFIREHAZARDRATING'.length) throw new Error(`ranger station: the heading has ${headingGlyphs.length} glyphs`)
+  const N = headingGlyphs[20]
+  const gap = N.x - headingGlyphs[19].x2
+  const I = glyphs(wordPath('HIGH').getAttribute('d'))[1]
+  const L = glyphs(wordPath('LOW').getAttribute('d'))[0]
+  let x = 0
+  const nil = [N, I, L].map((g) => { const d = shift(g.d, x - g.x); x += g.x2 - g.x + gap; return d }).join('')
+
+  // The rating board and its heading.
+  const [board, inner] = svg.querySelectorAll(':scope > rect')
+  set(board, { fill: palette.board, stroke: palette.boardEdge })
+  set(inner, { stroke: palette.line })
+  heading.parentNode.setAttribute('fill', palette.heading)
+
+  // The classes: each box takes its class's colour, and its word, centred.
+  const levels = [...svg.querySelectorAll('[data-level]')]
+  if (levels.length !== labels.length) throw new Error('ranger station: the boards have different numbers of classes')
+  const sources = Object.fromEntries(levels.map((g) => { const p = g.querySelector('g[aria-label] > path'); return [g.querySelector('g[aria-label]').getAttribute('aria-label'), { d: p.getAttribute('d'), transform: p.getAttribute('transform') }] }))
+  levels.forEach((g, i) => {
+    const { id: level, label, color } = labels[i]
+    const rect = g.querySelector('rect')
+    set(rect, { fill: color, stroke: palette.board })
+    set(g, { 'data-level': level, 'aria-label': label })
+    const word = g.querySelector('g[aria-label]')
+    set(word, { 'aria-label': label, fill: palette.label })
+    const path = word.querySelector('path')
+    const from = sources[label] ?? { d: nil, transform: sources.LOW.transform }
+    const [, , baseline, sx, sy] = /translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+) ([-\d.]+)\)/.exec(from.transform).map(Number)
+    path.setAttribute('d', from.d)
+    path.removeAttribute('transform')
+    const b = path.getBBox()
+    const room = Number(rect.getAttribute('width')) - 14
+    const kx = Math.min(sx, room / b.width)
+    const cx = Number(rect.getAttribute('x')) + Number(rect.getAttribute('width')) / 2
+    path.setAttribute('transform', `translate(${Math.round((cx - (b.x + b.width / 2) * kx) * 1000) / 1000} ${baseline}) scale(${kx} ${sy})`)
+  })
+
+  // The station board, its frame, the oval and the raised letters with their shadow.
+  const station = svg.querySelector('[data-role="station-panel"]')
+  const [ground, white, rule, white2] = station.querySelectorAll(':scope > rect')
+  set(ground, { fill: palette.station, stroke: palette.stationEdge })
+  set(white, { stroke: palette.stationLine })
+  set(rule, { stroke: palette.rule })
+  set(white2, { stroke: palette.stationLine })
+  const oval = station.querySelector('svg')
+  oval.setAttribute('color', palette.emblem)
+  oval.setAttribute('data-role', 'reconstructed-emblem')
+  for (const el of oval.querySelectorAll('[fill]:not([fill="none"]), [stroke]')) {
+    if (el.getAttribute('fill') && el.getAttribute('fill') !== 'none') el.setAttribute('fill', palette.emblem)
+    if (el.getAttribute('stroke')) el.setAttribute('stroke', palette.emblem)
+  }
+  for (const g of station.querySelectorAll('g[data-lettering]')) g.setAttribute('fill', g.closest('[aria-hidden]') ? palette.shadow : palette.lettering)
+  svg.setAttribute('data-variant', 'archival-five-class')
+
+  // The pointer, at the documented class, in the orange of the BC Archives photograph.
+  const pointer = document.importNode(parse(pieces.pointerSvg), true)
+  const indicator = pointer.querySelector('[data-role="indicator"]')
+  indicator.setAttribute('transform', indicator.getAttribute('transform').replace(/translate\([-\d.]+ /, `translate(${centres[reference]} `))
+  indicator.setAttribute('aria-label', `Indicator at ${labels[reference].id}`)
+  set(indicator.querySelector('path'), { fill: palette.pointer, stroke: 'none' })
+  pointer.setAttribute('data-variant', 'archival-five-class')
+
+  // The photograph, each board's rectangle mapped onto the same board's in Deer Lake's frame.
+  const image = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = photo.src })
+  const canvas = document.createElement('canvas')
+  canvas.width = photo.size[0]
+  canvas.height = photo.size[1]
+  const ctx = canvas.getContext('2d')
+  const [fw, fh] = photo.fromSize
+  const sxImg = image.width / fw
+  const syImg = image.height / fh
+  const kOut = canvas.width / photo.toSize[0]
+  for (const { from: [ax, ay, aw, ah], to: [bx, by, bw, bh] } of photo.boards) {
+    ctx.drawImage(image, ax * sxImg, ay * syImg, aw * sxImg, ah * syImg, bx * kOut, by * kOut, bw * kOut, bh * kOut)
+  }
+  const serial = (el) => new XMLSerializer().serializeToString(el)
+  return { staticSvg: serial(svg), pointerSvg: serial(pointer), viewBox: pieces.viewBox, overlay: canvas.toDataURL('image/webp', 0.86) }
+}
+
 const browser = await chromium.launch()
 const page = await browser.newPage()
 await page.setContent('<!doctype html><html><body style="margin:0"></body></html>')
 const records = {}
-for (const entry of CATALOGUE) {
-  if (entry.id === 'fire-day-1938') continue
+// The merged board's entry: the BC Archives one, on Deer Lake's frame, with both photographs' story.
+const MERGED_ENTRY = {
+  'archival-five-class': (entry, from) => ({
+    ...entry,
+    viewBox: from.viewBox,
+    summary: 'Five colour boxes, NIL to EXTREME, and a downward orange pointer above a separate ranger-station board. The same board is photographed at Deer Lake in the 1960s, there with LOW, MODERATE, AVERAGE, HIGH and EXTREME.',
+    limitations: [
+      'The original photograph date and station location remain unresolved. The 2023 newsletter date is not the sign date.',
+      'The drawing is the Deer Lake board’s (VPL 41758, 1960s): its box positions, lettering, raised RANGER STATION and frame. The BC Archives photograph is oblique and its boxes unequal, MODERATE widest; here they keep Deer Lake’s widths.',
+      'The colours are the BC Archives photograph’s, read from an oblique reproduction: photographic shades, not paint specifications. Deer Lake’s photograph is greyscale.',
+      'NIL is put together from the Deer Lake board’s own lettering (its N, I and L); the board’s typeface is not identified.',
+      'The oval reuses the existing PofBC interpretation of a small 1960 Forest Service sign emblem. Its fine tree forms and micro-lettering are approximate; it is not an original insignia master.'
+    ]
+  })
+}
+const MERGED_OVERLAY_NOTE = 'The BC Archives photograph (I-19233), registered to its own reconstruction and then moved board by board onto this drawing’s frame. Its boxes are unequal and this drawing’s are Deer Lake’s, so the class boundaries do not coincide.'
+
+for (const original of CATALOGUE) {
+  if (original.id === 'fire-day-1938' || MERGED_INTO[original.id]) continue
+  const mergedFrom = Object.entries(MERGED_INTO).find(([, into]) => into === original.id)?.[0]
+  const fromEntry = mergedFrom && CATALOGUE.find(({ id }) => id === mergedFrom)
+  const entry = mergedFrom ? MERGED_ENTRY[original.id](original, fromEntry) : original
   const config = CONFIG_BY_ID[entry.id]
   const spec = installationSpec(config, entry)
   if (entry.labels[spec.reference]?.id !== entry.defaultLevel) throw new Error(`${entry.id}: the drawing's rating is not the catalogue's`)
   const viewBox = String(entry.viewBox).split(/[\s,]+/).map(Number)
   const markers = entry.labels.map(({ id: at }, i) => ({ at, transform: markerTransform(spec, i), shown: i === spec.reference }))
+  let pieces = ART[entry.id]
+  let overlay = OVERLAYS[entry.id]?.sourceData
+  if (mergedFrom) {
+    const derived = await page.evaluate(rangerStation, {
+      pieces: ART[mergedFrom],
+      labels: entry.labels,
+      palette: RANGER_STATION,
+      reference: spec.reference,
+      centres: config.centres,
+      photo: { src: overlay, boards: RANGER_STATION.boards, fromSize: String(original.viewBox).split(/[\s,]+/).map(Number).slice(2), toSize: viewBox.slice(2), size: [400, 300] }
+    })
+    pieces = { ...derived }
+    overlay = derived.overlay
+    await page.setContent('<!doctype html><html><body style="margin:0"></body></html>')
+  }
   const { markup, parts, ban, keep } = await page.evaluate(compose, {
     id: entry.id,
-    title: `${entry.title}: a reconstruction from the B.C. Fire Danger 3D collection`,
+    title: `${entry.title}: a reconstruction from the B.C. Fire Danger 3D collection${mergedFrom ? ', on the Deer Lake board’s drawing' : ''}`,
     viewBox,
     picks: PICKS[entry.id],
-    pieces: ART[entry.id],
+    pieces,
     markers,
-    banOnFace: BAN_ON_FACE.has(entry.id)
+    banOnFace: BAN_ON_FACE.has(entry.id),
+    adaptations: ADAPTATIONS[entry.id] ?? []
   })
   for (const banned of ['image', 'text', 'script', 'foreignObject', 'use']) {
     if (new RegExp(`<${banned}\\b`).test(markup)) throw new Error(`${entry.id}: has a <${banned}>`)
@@ -320,13 +605,12 @@ for (const entry of CATALOGUE) {
   mkdirSync(out, { recursive: true })
   writeFileSync(resolve(out, `${entry.id}.svg`), `${markup}\n`)
   if (ban) writeFileSync(resolve(out, `${entry.id}.ban.svg`), `${ban}\n`)
-  const overlay = OVERLAYS[entry.id]?.sourceData
   if (overlay) {
     const [, type, base64] = /^data:image\/(\w+);base64,(.*)$/.exec(overlay)
     if (type !== 'webp') throw new Error(`${entry.id}: the overlay is ${type}`)
     writeFileSync(resolve(out, `${entry.id}.reference.webp`), Buffer.from(base64, 'base64'))
   }
-  records[entry.id] = { ...record(entry), viewBox, keep, parts }
+  records[entry.id] = { ...record(entry), ...(mergedFrom ? { overlayNote: MERGED_OVERLAY_NOTE, alsoSeen: (({ title, dateLabel, issuer, sourceUrl, labels }) => ({ title, dateLabel, issuer, sourceUrl, labels }))(record(fromEntry)) } : {}), viewBox, keep, parts }
   console.log(`${entry.id}: ${Math.round(markup.length / 1024)} KB, parts ${Object.keys(parts).join(', ')}; grounds ${keep.join(', ')}`)
 }
 await browser.close()

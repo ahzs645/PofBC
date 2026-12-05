@@ -1,5 +1,6 @@
-// The fire-danger rating signs: fourteen boards from the 1960s to 2025, rebuilt by the B.C. Fire
-// Danger 3D collection (artwork/signs/fire-danger). Data only, in the posters' format (see
+// The fire-danger rating signs: thirteen boards from the 1960s to 2025, rebuilt by the B.C. Fire
+// Danger 3D collection (artwork/signs/fire-danger). The collection's Deer Lake board is not a sign of
+// its own here: it and the BC Archives photograph show the same ranger-station board (merged.js). Data only, in the posters' format (see
 // src/posters/forest-service/posters.js): a string block is a paragraph; { h }, { facts }, { note },
 // { palette }, { links } and { sources } are what they say.
 //
@@ -14,8 +15,10 @@
 import RECORDS from './records.json' with { type: 'json' }
 import { CONFIG_BY_ID, MECHANISMS, installationSpec } from './installations.js'
 
+export { MERGED_INTO } from './merged.js'
+
 export const FIRE_DANGER_IDS = [
-  'deer-lake-1960s', 'surrey-1962', 'archival-five-class', 'queen-charlotte-2008', 'lantzville-2010',
+  'archival-five-class', 'surrey-1962', 'queen-charlotte-2008', 'lantzville-2010',
   'metro-vancouver-2016', 'bcfs-flame', 'bcfs-smokey', 'lake-cowichan-2019', 'migration-2022',
   'firesmart-dial-2022', 'kamloops-2023', 'golden-ears-2024', 'vernon-2025'
 ]
@@ -38,16 +41,6 @@ const CONFIDENCE = {
 // What each sign's parts are. `label` names the hotspot; `heading` and `lede` open its panel;
 // `story` (a sentence or two) is what the part says in story mode.
 const SIGNS_TEXT = {
-  'deer-lake-1960s': {
-    short: 'Deer Lake ranger station',
-    lede: 'A Forest Service rating board over a ranger station’s name board, photographed in the 1960s. Its five classes read LOW, MODERATE, AVERAGE, HIGH and EXTREME.',
-    story: 'In the 1960s the Forest Service’s station at Deer Lake showed the day’s hazard on a board above its own name, in five classes.',
-    parts: {
-      heading: { label: 'Heading', heading: 'FOREST FIRE HAZARD RATING', lede: 'Hazard, not danger: the word the Forest Service boards of the 1960s use.' },
-      scale: { label: 'Five classes', heading: 'Low to Extreme, with Average', lede: 'AVERAGE sits between MODERATE and HIGH. It is a documented label on this board; how these five relate to today’s classes is not established.', story: 'Five classes, with AVERAGE in the middle: a word that later scales drop.' },
-      station: { label: 'Station board', heading: 'RANGER STATION', lede: 'The station’s own board, with the Forest Service oval at the left. The oval reuses an interpretation of a 1960 Forest Service emblem; it is not an original master.' }
-    }
-  },
   'surrey-1962': {
     short: 'Surrey Hall 13',
     lede: 'A municipal hazard board in five compartments, over a fire hall’s board with a Smokey Bear message and the burning-permit season.',
@@ -62,13 +55,13 @@ const SIGNS_TEXT = {
   },
   'archival-five-class': {
     short: 'Ranger station, five classes',
-    lede: 'Five unequal colour boxes and a downward orange pointer above a ranger station’s board. The first class reads NIL.',
-    story: 'An undated BC Archives photograph shows a Forest Service station with a five-class hazard board above its name.',
+    lede: 'A Forest Service rating board in five colour classes, NIL to EXTREME, with an orange pointer, over a ranger station’s name board. Two photographs show it: one in colour from BC Archives, one in greyscale at Deer Lake in the 1960s.',
+    story: 'The Forest Service stood the day’s hazard over its ranger stations’ names: a board photographed in colour by BC Archives and, with a different scale, at Deer Lake in the 1960s.',
     parts: {
-      heading: { label: 'Heading', heading: 'FOREST FIRE HAZARD RATING', lede: 'Set in an editable sans-serif fitted to the photograph, not an identified original typeface.' },
-      scale: { label: 'Five classes', heading: 'NIL to EXTREME', lede: 'The boxes are not equal: MODERATE is widest. Their widths and colours are read from an oblique reproduction.' },
-      station: { label: 'Station board', heading: 'RANGER STATION', lede: 'A framed board under the rating. Its proportions are interpreted from the photograph.' },
-      emblem: { label: 'Forest Service oval', heading: 'The oval', lede: 'An interpretation of a small 1960 Forest Service emblem, reused here; its fine trees and lettering are approximate.' }
+      heading: { label: 'Heading', heading: 'FOREST FIRE HAZARD RATING', lede: 'Hazard, not danger: the word the Forest Service boards of the 1960s use. Set in the Deer Lake board’s condensed lettering, outlined.' },
+      scale: { label: 'Five classes', heading: 'NIL to EXTREME', lede: 'The BC Archives board’s classes and colours. At Deer Lake the same board reads LOW, MODERATE, AVERAGE, HIGH and EXTREME: no NIL, and AVERAGE between MODERATE and HIGH. How either scale relates to today’s classes is not established.', story: 'Five classes beginning at NIL. At Deer Lake the same board began at LOW and had AVERAGE in the middle.' },
+      station: { label: 'Station board', heading: 'RANGER STATION', lede: 'A framed board under the rating, its letters raised and shadowed. Drawn as the Deer Lake board, coloured as the BC Archives one: dark green on a pale green ground.' },
+      emblem: { label: 'Forest Service oval', heading: 'The oval', lede: 'An interpretation of a small 1960 Forest Service emblem, reused here in the board’s green; its fine trees and lettering are approximate.' }
     }
   },
   'queen-charlotte-2008': {
@@ -79,7 +72,7 @@ const SIGNS_TEXT = {
       heading: { label: 'Heading', heading: 'Forest Fire Danger', lede: 'The topper’s heading, over four boxes.' },
       scale: { label: 'Four classes', heading: 'Low to Extreme', lede: 'The photograph is greyscale, so the boxes are drawn in greys: their colours are not known.' },
       district: { label: 'District board', heading: 'Queen Charlotte Forest District', lede: 'A wooden board under the topper. The newsletter documents the change of the district’s name to Haida Gwaii Forest District on 26 March 2008.', story: 'The district board carries the name the district was just giving up.' },
-      emblem: { label: 'Forest Service oval', heading: 'The oval', lede: 'Reused from a separately documented historical reconstruction; not an original insignia master.' },
+      emblem: { label: 'Forest Service oval', heading: 'The tree oval', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering, light on the board’s dark paint around a light field, as photographed. A reconstruction, not an original insignia master.' },
       supports: { label: 'Posts', heading: 'Round timber posts', lede: 'Two round posts carry both boards. In the 3D view they are modelled; on the drawing they show where the boards sit.' }
     }
   },
@@ -101,7 +94,7 @@ const SIGNS_TEXT = {
     lede: 'Five instruction columns over a continuous colour bar, with a pointer at Moderate. Metro Vancouver’s July 2016 newsletter documents it at Lower Seymour Conservation Reserve.',
     story: 'At Lower Seymour, Metro Vancouver’s board said what each class meant for visitors.',
     parts: {
-      reserve: { label: 'Reserve', heading: 'LOWER SEYMOUR CONSERVATION RESERVE', lede: 'The regional agency’s band and the reserve’s name. The small logo is an approximation from the photograph.' },
+      reserve: { label: 'Reserve', heading: 'LOWER SEYMOUR CONSERVATION RESERVE', lede: 'The regional agency’s band and the reserve’s name. Its symbol and metrovancouver wordmark are Metro Vancouver’s 2011 horizontal signature, from the artwork extracted from its brand book (page 22), the wordmark reversed to white on the band as photographed; the tagline is left off, as on the sign.' },
       heading: { label: 'Heading', heading: 'Fire Danger Rating', lede: 'The heading over five columns.' },
       scale: { label: 'Instructions', heading: 'What each class meant', lede: 'No Restrictions, No Restrictions, No Restrictions, Stay on Path / No Smoking, Possible Closures: the local wording of the time, not current provincial rules.', story: 'Each column says what the class means on the trails, in the reserve’s own words of 2016.' },
       bar: { label: 'Colour bar', heading: 'A gradient, not boxes', lede: 'The colours run continuously from blue to red under the columns, with a tick at each class.' }
@@ -114,7 +107,7 @@ const SIGNS_TEXT = {
     parts: {
       flame: { label: 'Flame', heading: 'The yellow flame', lede: 'Constructed by hand as a visual approximation of the pictured flame.' },
       report: { label: 'Reporting line', heading: 'Observe, Record, Report Wildfires', lede: 'The number to call, 1-800-663-5555, set large.' },
-      service: { label: 'BC Forest Service', heading: 'BC Forest Service', lede: 'The oval reuses an interpretation of a 1960 Forest Service emblem; it is not an original master.' },
+      service: { label: 'BC Forest Service', heading: 'BC Forest Service', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering and printed in the header’s one dark ink. A reconstruction, not an original master.' },
       heading: { label: 'Heading', heading: 'Forest Fire Danger', lede: 'The rating board is a separate board below the header.' },
       scale: { label: 'Four classes', heading: 'Low to Extreme', lede: 'Four boxes, so this sign cannot show a separate Very Low.' }
     }
@@ -225,7 +218,8 @@ function signData (id) {
     ['Classes', `${levels.length}: ${levels.map(({ label }) => label).join(', ')}`],
     ['Marker', MECHANISMS[config.mechanism]],
     ['Drawn at', drawn.label],
-    ['Reconstruction', CONFIDENCE[record.confidence] ?? record.confidence]
+    ['Reconstruction', CONFIDENCE[record.confidence] ?? record.confidence],
+    ...(record.alsoSeen ? [['Also photographed', `${record.alsoSeen.title}, ${record.alsoSeen.dateLabel}: ${record.alsoSeen.labels.map(({ label }) => label.toUpperCase()).join(', ')}`]] : [])
   ]
   const overview = {
     label: 'Whole sign',
@@ -245,7 +239,7 @@ function signData (id) {
         { note: `${installationSpec(config, { labels: levels, viewBox: record.viewBox.join(' ') }).scaleNote} Dates are the evidence’s: they say when the sign was seen, not when it was made or put up.` },
         ...(id === 'migration-2022' ? [{ note: '© 2021 Migration Design: shared free; the design is not to be sold. The designer’s editable-version notes and printer specification are kept with the source files.' }] : []),
         { links: [FIRE_DAY_LINK, ...(id === 'golden-ears-2024' ? [CLOSURE_LINK] : [])] },
-        { sources: [source] }
+        { sources: [source, ...(record.alsoSeen ? [sourceOf(record.alsoSeen)] : [])] }
       ]
     },
     story: [text.story]

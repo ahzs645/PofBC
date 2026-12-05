@@ -13,7 +13,7 @@ import { ENTRY_SIGNS } from './entering-bc/signs.js'
 import { INFORMATION_SIGNS, informationEditionFile } from './information-signs/signs.js'
 import { TOURISM_SIGNS } from './tourism/signs.js'
 import { PARKS_SIGNS } from './parks/signs.js'
-import { FIRE_DANGER_IDS, FIRE_DANGER_SIGNS, fireDangerSpec } from './fire-danger/signs.js'
+import { FIRE_DANGER_IDS, FIRE_DANGER_SIGNS, MERGED_INTO, fireDangerSpec } from './fire-danger/signs.js'
 import { CONFIGS, markerTransform, transitionPose } from './fire-danger/installations.js'
 import { loadInitiative } from '../initiatives/initiatives.js'
 import { POSTERS } from '../posters/catalogue.js'
@@ -249,8 +249,14 @@ test('the park symbols are the package’s 22 drawings, in the report’s order,
 
 test('every fire-danger sign draws its marker once for each rating, moved as its mechanism moves it', () => {
   const catalogue = JSON.parse(read('../../artwork/signs/fire-danger/data/catalogue.json'))
-  assert.deepEqual([...FIRE_DANGER_IDS].sort(), catalogue.map(({ id }) => id).filter((id) => id !== 'fire-day-1938').sort())
-  assert.deepEqual(CONFIGS.map(({ id }) => id).sort(), catalogue.map(({ id }) => id).sort())
+  // Every catalogued board is a sign, but for one merged into another (merged.js), which is not.
+  const own = catalogue.map(({ id }) => id).filter((id) => !MERGED_INTO[id])
+  assert.deepEqual([...FIRE_DANGER_IDS].sort(), own.filter((id) => id !== 'fire-day-1938').sort())
+  assert.deepEqual(CONFIGS.map(({ id }) => id).sort(), own.sort())
+  for (const [from, into] of Object.entries(MERGED_INTO)) {
+    assert.ok(FIRE_DANGER_IDS.includes(into), `${from} is merged into ${into}, which is not a sign`)
+    assert.ok(!existsSync(new URL(`./fire-danger/${from}.svg`, import.meta.url)), `${from} still has a drawing`)
+  }
   for (const id of FIRE_DANGER_IDS) {
     const drawing = DRAWINGS[id]
     const entry = catalogue.find((record) => record.id === id)

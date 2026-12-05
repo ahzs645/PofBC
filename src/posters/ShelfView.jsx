@@ -35,11 +35,14 @@ import { holdScroll } from '../site/holdScroll.js'
  * @param {object} props.thumbnails  Each piece's card image URL.
  * @param {Array}  [props.facets]    [{ key, label }]: card fields the shelf can be filtered by.
  * @param {Array}  [props.detailParams] URL keys to clear when changing pieces.
+ * @param {object} [props.aliases]   Old ids of pieces that were merged into another, by the id they
+ *                                   now open: an address with an old id opens the piece it became.
  */
-export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, facets, detailParams }) => {
+export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, facets, detailParams, aliases = {} }) => {
+  const known = (id) => (items[id] ? id : items[aliases[id]] ? aliases[id] : null)
   const read = () => {
     const params = new URLSearchParams(globalThis.location?.search ?? '')
-    const id = items[params.get(param)] ? params.get(param) : null
+    const id = known(params.get(param))
     return { id, part: id ? params.get('part') || 'overview' : 'overview' }
   }
   const [place, setPlace] = useState(read)
@@ -104,11 +107,11 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   // Links to this shelf land here without leaving it; links elsewhere go to the App.
   const navigate = useCallback((params) => {
     if (params.view === view) {
-      const id = items[params[param]] ? params[param] : null
+      const id = known(params[param])
       go({ id, part: params.part || 'overview' }, Boolean(id && !place.id))
       if (!params[param]) globalThis.scrollTo?.({ top: 0 })
     } else parentNavigate?.(params)
-  }, [go, parentNavigate, view, param, items, place.id])
+  }, [go, parentNavigate, view, param, items, aliases, place.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const exit = useCallback(() => {
     closeCard(cardIdOf(place.id), () => go({ id: null, part: 'overview' }))

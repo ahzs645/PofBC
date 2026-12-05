@@ -23,7 +23,7 @@ import borderedPhoto from '../../artwork/signs/super-natural-bordered/source.png
 import borderedReference from './tourism/super-natural-bordered.reference.png?url'
 import borderedOverlap from './tourism/super-natural-bordered.overlap.png?url'
 import parkSymbolsThumb from './parks/proposed-park-symbols.svg?url'
-import { FIRE_DANGER_IDS, FIRE_DANGER_SIGNS, fireDangerReferenceCaption, fireDangerSpec } from './fire-danger/signs.js'
+import { FIRE_DANGER_IDS, FIRE_DANGER_SIGNS, MERGED_INTO, fireDangerReferenceCaption, fireDangerSpec } from './fire-danger/signs.js'
 import { CONFIG_BY_ID, installationSpec } from './fire-danger/installations.js'
 
 const fromData = (signs) => (id, drawing, reference, figures) => async () => {
@@ -131,5 +131,6 @@ export const SignsView = () => (
     items={SIGNS}
     loaders={LOADERS}
     thumbnails={THUMBNAILS}
+    aliases={MERGED_INTO}
   />
 )
