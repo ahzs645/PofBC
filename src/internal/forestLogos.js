@@ -188,7 +188,7 @@ export const FOREST_LOGOS = [
     artwork: 'forest-service-yellow-sky.svg',
     name: 'Forest Service, yellow-sky oval',
     drawnOnSigns: [
-      onSign('archival-five-class', 'Forest Fire Hazard Rating / Ranger Station', 'Fire danger sign, undated BC Archives and 1960s Deer Lake photographs · on the station board', 'emblem')
+      onSign('archival-five-class', 'Forest Fire Hazard Rating / Ranger Station', 'Fire danger sign, undated BC Archives and 1960s Deer Lake photographs · on the station board, in the board’s one green ink', 'emblem')
     ],
     description: 'A lone conifer before mountains and a lake under a yellow sky, ringed by FOREST SERVICE and BRITISH COLUMBIA.',
     evidence: 'Seen in two photographs · adoption date unverified',

@@ -178,14 +178,25 @@ const treeOval = ({ paper, field, fleck, ink, scene = ink }) => TREE_OVAL.replac
 // Each adaptation puts new artwork where the collection drew something: `svg`, cut to the shapes
 // lying wholly inside `pick` (its own units) if given, recoloured by `recolour`, is fitted into the
 // box of `fit` (the face's own selector), centred, by height (`by: 'height'`) or to fit within it,
+// then optionally scaled about that box's centre and moved (`adjust: { scale, dx, dy }`, face units),
 // and takes the place of `replace`, keeping its id and data-role so the parts still find it.
 const ADAPTATIONS = {
   'archival-five-class': [{
     replace: '[data-role="reconstructed-emblem"]',
     fit: '[data-role="reconstructed-emblem"]',
     by: 'height',
-    // The station board's oval: the yellow-sky oval of Departmental Logos, olive and cream.
-    svg: YELLOW_SKY
+    // The station board's oval: the yellow-sky oval of Departmental Logos in the board's colours, as
+    // the BC Archives photograph shows it: one green ink (the palette's emblem, read from the
+    // photographed lettering) on the station board's pale ground. Its sky, olive band, snow, rock and
+    // lake take the ground; its rings, lettering, tree and foreground take the ink. Fitted to the old
+    // emblem's height, then moved and scaled to where the photograph's oval lies (edge correlation
+    // over scale and shift, 2× the flattened photograph).
+    svg: YELLOW_SKY,
+    adjust: { scale: 0.94, dx: -12.5, dy: -22.5 },
+    recolour: {
+      ...Object.fromEntries(['#30312d', '#303833', '#203f34', '#659451', '#6e9c51'].map((c) => [c, '#43896a'])),
+      ...Object.fromEntries(['#e6dfc9', '#cecf8f', '#f2df83', '#f7f1de', '#c6c8b8', '#899486', '#cbd7c7', '#a9c39a'].map((c) => [c, '#e5e7d5']))
+    }
   }],
   'queen-charlotte-2008': [{
     replace: '[data-role="interpretive-forest-service-oval"]',
@@ -345,7 +356,7 @@ function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace, adapt
   const face = group({ id: `${id}-face`, 'data-piece': 'face' }, body(pieces.staticSvg))
   svg.appendChild(face)
   // New artwork where the collection drew a mark (ADAPTATIONS): cut, recoloured, fitted, swapped in.
-  for (const [n, { replace, fit, by, svg: art, pick, drop = [], underlay = [], place, clip, recolour = {}, role }] of adaptations.entries()) {
+  for (const [n, { replace, fit, by, svg: art, pick, drop = [], underlay = [], place, adjust, clip, recolour = {}, role }] of adaptations.entries()) {
     const box = place ? [] : [...face.querySelectorAll(fit)].map(boxOf).filter(Boolean)
     const olds = [...face.querySelectorAll(replace)]
     if ((!place && !box.length) || !olds.length) throw new Error(`${id}: adaptation ${n} finds nothing at ${fit} or ${replace}`)
@@ -385,8 +396,9 @@ function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace, adapt
     const placed = { x: own.x, y: own.y, x2: own.x + own.width, y2: own.y + own.height }
     const [tw, th, pw, ph] = place ? [] : [target.x2 - target.x, target.y2 - target.y, placed.x2 - placed.x, placed.y2 - placed.y]
     const [k, tx, ty] = place ?? (() => {
-      const k = by === 'height' ? th / ph : Math.min(tw / pw, th / ph)
-      return [k, (target.x + target.x2) / 2 - ((placed.x + placed.x2) / 2) * k, (target.y + target.y2) / 2 - ((placed.y + placed.y2) / 2) * k]
+      const { scale = 1, dx = 0, dy = 0 } = adjust ?? {}
+      const k = (by === 'height' ? th / ph : Math.min(tw / pw, th / ph)) * scale
+      return [k, (target.x + target.x2) / 2 - ((placed.x + placed.x2) / 2) * k + dx, (target.y + target.y2) / 2 - ((placed.y + placed.y2) / 2) * k + dy]
     })()
     // The placement is in the face's units; the holder sits in the replaced shape's parent.
     const m = DOMMatrix.fromMatrix(toRoot(holder.parentNode)).inverse().multiply(new DOMMatrix([k, 0, 0, k, tx, ty]))
