@@ -33,6 +33,10 @@ const CLOSURE_LINK = {
   note: 'Signs · an earlier Forest Service closure board, from the Protection Bulletin',
   to: { view: 'signs', sign: 'forest-closure' }
 }
+// The Forest Service ovals of Departmental Logos that the signs carry.
+const ovalLink = (logo, label, note) => ({ label, note: `Departmental Logos · Forests: ${note}`, to: { view: 'internal', internal: 'forests', 'internal-logo': logo } })
+const TREE_OVAL_LINK = ovalLink('forest-service', 'The Forest Service tree oval', 'the oval drawn here, its colourways and history')
+const YELLOW_SKY_LINK = ovalLink('forest-service-yellow-sky', 'The Forest Service yellow-sky oval', 'the oval drawn here, its two photographed colourways and history')
 const CONFIDENCE = {
   'photo-reconstruction': 'Reconstructed from a photograph',
   'proof-reconstruction': 'Reconstructed from a production proof'
@@ -61,7 +65,7 @@ const SIGNS_TEXT = {
       heading: { label: 'Heading', heading: 'FOREST FIRE HAZARD RATING', lede: 'Hazard, not danger: the word the Forest Service boards of the 1960s use. Set in the Deer Lake board’s condensed lettering, outlined.' },
       scale: { label: 'Five classes', heading: 'NIL to EXTREME', lede: 'The BC Archives board’s classes and colours. At Deer Lake the same board reads LOW, MODERATE, AVERAGE, HIGH and EXTREME: no NIL, and AVERAGE between MODERATE and HIGH. How either scale relates to today’s classes is not established.', story: 'Five classes beginning at NIL. At Deer Lake the same board began at LOW and had AVERAGE in the middle.' },
       station: { label: 'Station board', heading: 'RANGER STATION', lede: 'A framed board under the rating, its letters raised and shadowed. Drawn as the Deer Lake board, coloured as the BC Archives one: dark green on a pale green ground.' },
-      emblem: { label: 'Forest Service oval', heading: 'The oval', lede: 'An interpretation of a small 1960 Forest Service emblem, reused here in the board’s green; its fine trees and lettering are approximate.' }
+      emblem: { label: 'Forest Service oval', heading: 'The yellow-sky oval', lede: 'The Forest Service’s yellow-sky oval from Departmental Logos, in its olive and cream: a lone conifer before mountains and a lake under a yellow sky. The photographs show a pale oval with a tree here, too small to identify the design; the drawing follows a generated restoration image of the emblem, not these photographs.', links: [YELLOW_SKY_LINK] }
     }
   },
   'queen-charlotte-2008': {
@@ -72,7 +76,7 @@ const SIGNS_TEXT = {
       heading: { label: 'Heading', heading: 'Forest Fire Danger', lede: 'The topper’s heading, over four boxes.' },
       scale: { label: 'Four classes', heading: 'Low to Extreme', lede: 'The photograph is greyscale, so the boxes are drawn in greys: their colours are not known.' },
       district: { label: 'District board', heading: 'Queen Charlotte Forest District', lede: 'A wooden board under the topper. The newsletter documents the change of the district’s name to Haida Gwaii Forest District on 26 March 2008.', story: 'The district board carries the name the district was just giving up.' },
-      emblem: { label: 'Forest Service oval', heading: 'The tree oval', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering, light on the board’s dark paint around a light field, as photographed. A reconstruction, not an original insignia master.' },
+      emblem: { label: 'Forest Service oval', heading: 'The tree oval', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering, light on the board’s dark paint around a light field, as photographed. A reconstruction, not an original insignia master.', links: [TREE_OVAL_LINK] },
       supports: { label: 'Posts', heading: 'Round timber posts', lede: 'Two round posts carry both boards. In the 3D view they are modelled; on the drawing they show where the boards sit.' }
     }
   },
@@ -107,7 +111,7 @@ const SIGNS_TEXT = {
     parts: {
       flame: { label: 'Flame', heading: 'The yellow flame', lede: 'Constructed by hand as a visual approximation of the pictured flame.' },
       report: { label: 'Reporting line', heading: 'Observe, Record, Report Wildfires', lede: 'The number to call, 1-800-663-5555, set large.' },
-      service: { label: 'BC Forest Service', heading: 'BC Forest Service', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering and printed in the header’s one dark ink. A reconstruction, not an original master.' },
+      service: { label: 'BC Forest Service', heading: 'BC Forest Service', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering and printed in the header’s one dark ink. A reconstruction, not an original master.', links: [TREE_OVAL_LINK] },
       heading: { label: 'Heading', heading: 'Forest Fire Danger', lede: 'The rating board is a separate board below the header.' },
       scale: { label: 'Four classes', heading: 'Low to Extreme', lede: 'Four boxes, so this sign cannot show a separate Very Low.' }
     }
@@ -117,7 +121,7 @@ const SIGNS_TEXT = {
     lede: 'Smokey Bear and his message above a four-box rating strip, published in a 2017 thesis as a British Columbia sign.',
     story: 'A Forest Service sign beside a trail: Smokey over the rating, on dark posts with a low rail.',
     parts: {
-      mascot: { label: 'Smokey Bear', heading: 'Smokey', lede: 'A new, simplified illustration that follows the photographed pose and blue trousers; not a recreation of the mascot’s master artwork.' },
+      mascot: { label: 'Smokey Bear', heading: 'Smokey', lede: 'The drawing on the sign: Smokey with a raised paw and a shovel, signed and dated ’93 at its foot. Drawn here from a vector reconstruction of that line drawing, in one dark ink and cropped at the board’s edge as on the sign; its tree, plants and signature fall outside the board or are not on it. The photograph shows the trousers painted blue, so a flat blue sampled from it is laid under the trousers’ line work, up to the belt.' },
       message: { label: 'Message', heading: 'Only YOU Can PREVENT WILDFIRES', lede: 'The slogan as it has read since 2001, “wildfires” for “forest fires”.' },
       service: { label: 'BC Forest Service', heading: 'B.C. Forest Service', lede: 'The oval reuses an interpretation of a 1960 Forest Service emblem.' },
       report: { label: 'Reporting', heading: 'Report wildfires', lede: '1-800-663-5555, and *5555 from a cell phone.' },
@@ -278,6 +282,7 @@ function signData (id) {
         lede: written.lede,
         blocks: [
           ...(partId === 'scale' ? [{ palette: levels.map(({ label, color }) => ({ name: label, value: color })) }] : []),
+          ...(written.links ? [{ links: written.links }] : []),
           { sources: [source] }
         ]
       },

@@ -37,6 +37,9 @@ const atlasPhoto = (id, title, file) => ({
 
 // The posters that carry a design, as places in the Posters view: each opens at the design.
 const onPoster = (poster, title, note, part = 'emblem') => ({ title, note, to: { view: 'posters', poster, part } })
+// A reconstructed sign that PofBC draws with this oval (`drawnOnSigns`, kept apart from `seenOn`). Its photograph shows a Forest Service oval
+// there but does not identify which, so it is not evidence of this design's use.
+const onSign = (sign, title, note, part) => ({ title, note: `${note} · drawn with this oval; the photograph does not identify the design`, to: { view: 'signs', sign, part } })
 
 export const FOREST_LOGOS = [
   {
@@ -158,6 +161,10 @@ export const FOREST_LOGOS = [
     seenOn: [
       onPoster('wildlife-trees', 'Wildlife Trees', 'Forest Practices Branch poster, undated (its artist’s mark suggests 2001) · bottom right, beside the ministry’s signature', 'oval')
     ],
+    drawnOnSigns: [
+      onSign('queen-charlotte-2008', 'Queen Charlotte Forest District', 'Fire danger sign, published April 2008 · on the district board', 'emblem'),
+      onSign('bcfs-flame', 'Flame header, McKinley Landing', 'Fire danger sign, published 2017 · beside BC Forest Service', 'service')
+    ],
     events: [
       { title: 'BC Forest Service Centenary', note: 'The anniversary emblem pairs the tree oval with a ribbon marking 1912–2012.', to: FOREST_SERVICE_CENTENARY_PLACE }
     ],
@@ -180,6 +187,9 @@ export const FOREST_LOGOS = [
     kind: 'drawing',
     artwork: 'forest-service-yellow-sky.svg',
     name: 'Forest Service, yellow-sky oval',
+    drawnOnSigns: [
+      onSign('archival-five-class', 'Forest Fire Hazard Rating / Ranger Station', 'Fire danger sign, undated BC Archives and 1960s Deer Lake photographs · on the station board', 'emblem')
+    ],
     description: 'A lone conifer before mountains and a lake under a yellow sky, ringed by FOREST SERVICE and BRITISH COLUMBIA.',
     evidence: 'Seen in two photographs · adoption date unverified',
     comments: [

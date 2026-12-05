@@ -31,3 +31,22 @@ The Lower Seymour sign's symbol and wordmark are cut from
 that Metro Vancouver's brand book places at 2011 (PDF page 22), extracted from its native vectors.
 The tagline is left off, as on the sign, and the wordmark's brand blue is reversed to white on the
 sign's dark band, as photographed. The symbol keeps its own colours.
+
+## smokey/
+
+Smokey Bear for the `bcfs-smokey` sign, from a supplied vector reconstruction of a black-and-white
+line drawing signed and dated ’93 (`smokey/reconstruction-notes.md`). The master is all paths: no
+embedded images, live text or scripts. Its lettering, buckle, hat contour and shovel were rebuilt;
+the fur, folds and plants are source-fitted Bézier contours. The notes report 90.78% exact ink
+agreement with the supplied reference and 99.81% of its ink within one pixel. The reference image
+itself is not kept here, nor are the package's previews, PDF and review page.
+
+On the sign the bear is drawn alone: the tree, plants, fallen wood, ground, finishing specks and
+signature layers are left out, since the photograph shows none of them inside the board. It is
+scaled uniformly (0.73) from the photographed paw and shovel, recoloured from black to the sign's
+dark ink, and clipped at the header board's lower edge.
+
+The trousers are painted on the sign. The build lays one flat blue (#304670, the median of the
+trouser area in the reference photograph) under the line work, as a separate `trousers-paint`
+path drawn in the master's units: the outer edges of the trouser ink at the sides and the belt
+strap's lower edge at the top. The reconstruction itself is unchanged.

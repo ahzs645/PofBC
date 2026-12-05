@@ -89,7 +89,7 @@ const PICKS = {
     marker: ['#rect18', '#line18', '#rect19', '#line19', '#rect20', '#line20', '#rect21', '#line21']
   },
   'bcfs-smokey': {
-    mascot: ['[data-role="simplified-mascot"]'],
+    mascot: ['[data-role="smokey-line-drawing"]'],
     message: ['#text36', '#text37', '#text38'],
     service: ['[data-role="reconstructed-emblem"]', '#text42'],
     report: ['#text43', '#text44', '#text45'],
@@ -148,9 +148,22 @@ const BAN_ON_FACE = new Set(['lantzville-2010'])
 // own entry is not built. See rangerStation() below.
 //
 // Some marks are swapped for artwork PofBC holds elsewhere (ADAPTATIONS): the Forest Service tree
-// oval of Departmental Logos, outlined by scripts/build-forest-service-tree-oval.mjs, and Metro
-// Vancouver's 2011 symbol and wordmark from the gallery, as extracted from its brand book.
+// oval of Departmental Logos, outlined by scripts/build-forest-service-tree-oval.mjs; its
+// yellow-sky oval, on the ranger-station board; and Metro Vancouver's 2011 symbol and wordmark from
+// the gallery, as extracted from its brand book.
 const TREE_OVAL = readFileSync(resolve(root, 'artwork/signs/adaptations/forest-service-tree-oval.svg'), 'utf8')
+// The yellow-sky oval as Departmental Logos shows it, in its own colours, without its title, its
+// description or the editor's layer names.
+const YELLOW_SKY = readFileSync(resolve(root, 'src/internal/forest-service-yellow-sky.svg'), 'utf8')
+  .replace(/<\?xml[^>]*>\s*/, '')
+  .replace(/<title[^>]*>[\s\S]*?<\/title>|<desc[^>]*>[\s\S]*?<\/desc>/g, '')
+  .replace(/ (xmlns:)?inkscape(:\w+)?="[^"]*"/g, '')
+// Smokey Bear, from the supplied vector reconstruction of a signed line drawing
+// (artwork/signs/adaptations/smokey): all paths, no images or fonts.
+const SMOKEY = readFileSync(resolve(root, 'artwork/signs/adaptations/smokey/smokey-reconstructed.svg'), 'utf8')
+  .replace(/<\?xml[^>]*>\s*/, '')
+  .replace(/<title[^>]*>[\s\S]*?<\/title>|<desc[^>]*>[\s\S]*?<\/desc>/g, '')
+  .replace(/ (xmlns:)?inkscape(:\w+)?="[^"]*"/g, '')
 const METRO_2011 = readFileSync(resolve(root, 'public/identity-regional-districts/metro-vancouver/metro-2011.svg'), 'utf8')
   .replace(/<\?xml[^>]*>\s*/, '')
   .replace(/id="clip-/g, 'id="mv-clip-').replace(/url\(#clip-/g, 'url(#mv-clip-')
@@ -167,6 +180,13 @@ const treeOval = ({ paper, field, fleck, ink, scene = ink }) => TREE_OVAL.replac
 // box of `fit` (the face's own selector), centred, by height (`by: 'height'`) or to fit within it,
 // and takes the place of `replace`, keeping its id and data-role so the parts still find it.
 const ADAPTATIONS = {
+  'archival-five-class': [{
+    replace: '[data-role="reconstructed-emblem"]',
+    fit: '[data-role="reconstructed-emblem"]',
+    by: 'height',
+    // The station board's oval: the yellow-sky oval of Departmental Logos, olive and cream.
+    svg: YELLOW_SKY
+  }],
   'queen-charlotte-2008': [{
     replace: '[data-role="interpretive-forest-service-oval"]',
     fit: '[data-role="interpretive-forest-service-oval"]',
@@ -182,6 +202,30 @@ const ADAPTATIONS = {
     // One dark ink on the red header, as in the photograph; the paper is the header's own red.
     svg: TREE_OVAL,
     tones: { paper: 'none', field: 'none', fleck: 'none', ink: '#1c2219', scene: '#1c2219' }
+  }],
+  'bcfs-smokey': [{
+    replace: '[data-role="simplified-mascot"]',
+    svg: SMOKEY,
+    // The bear alone: the photograph shows no tree, plants or ground beside him, and the board's
+    // lower edge crops him at the trousers, so the feet, the signature and the date fall below it.
+    drop: ['#forest-background', '#foreground-plants', '#fallen-wood', '#ground', '#signature', '#remaining-ink'],
+    // One scale for the whole figure, set by the photograph's raised paw (its top at y 52, its left
+    // at x 42) and its span to the shovel's blade. The flattened photograph is squeezed a little
+    // upright (it would give 0.69 down, 0.77 across), so the scale is between, not a stretch.
+    // The photograph shows the trousers painted blue (#304670, the median of its trouser pixels);
+    // the drawing is line only, so a flat blue is laid under it. Its outline follows the drawing's
+    // own ink: the trousers' outer edges, measured row by row from the trousers layer, and the
+    // belt strap's lower edge, read from the drawing, so the waistband and its loops are blue too
+    // and the buckle's cut-out letters are not. Below y 716 the board's edge cuts it.
+    underlay: [{
+      name: 'trousers-paint',
+      fill: '#304670',
+      d: 'M204 605 L278 605 L319 606 L319 620 L401 620 L404 617 L429 620 L461 631 L458 660 L459 680 L461 700 L462 715 L463 730 L464 760 L207 760 L207 740 L212 720 L206 700 L205 680 L204 660 L203 645 Z'
+    }],
+    place: [0.73, -54, 23],
+    clip: [0, 0, 1100, 546],
+    recolour: { '#000': '#26282a' },
+    role: 'smokey-line-drawing'
   }],
   'metro-vancouver-2016': [{
     replace: '#g6 > circle, #g6 > path:not([aria-label])',
@@ -301,15 +345,22 @@ function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace, adapt
   const face = group({ id: `${id}-face`, 'data-piece': 'face' }, body(pieces.staticSvg))
   svg.appendChild(face)
   // New artwork where the collection drew a mark (ADAPTATIONS): cut, recoloured, fitted, swapped in.
-  for (const [n, { replace, fit, by, svg: art, pick, recolour = {}, role }] of adaptations.entries()) {
-    const box = [...face.querySelectorAll(fit)].map(boxOf).filter(Boolean)
+  for (const [n, { replace, fit, by, svg: art, pick, drop = [], underlay = [], place, clip, recolour = {}, role }] of adaptations.entries()) {
+    const box = place ? [] : [...face.querySelectorAll(fit)].map(boxOf).filter(Boolean)
     const olds = [...face.querySelectorAll(replace)]
-    if (!box.length || !olds.length) throw new Error(`${id}: adaptation ${n} finds nothing at ${fit} or ${replace}`)
-    const target = { x: Math.min(...box.map((b) => b.x)), y: Math.min(...box.map((b) => b.y)), x2: Math.max(...box.map((b) => b.x2)), y2: Math.max(...box.map((b) => b.y2)) }
+    if ((!place && !box.length) || !olds.length) throw new Error(`${id}: adaptation ${n} finds nothing at ${fit} or ${replace}`)
+    const target = place ? null : { x: Math.min(...box.map((b) => b.x)), y: Math.min(...box.map((b) => b.y)), x2: Math.max(...box.map((b) => b.x2)), y2: Math.max(...box.map((b) => b.y2)) }
     const source = body(art)
     const holder = document.createElementNS(NS, 'g')
     for (const child of [...source.childNodes]) holder.appendChild(document.importNode(child, true))
     olds[0].before(holder)
+    for (const el of [...holder.querySelectorAll(drop.join(', ') || ':not(*)')]) el.remove()
+    // Paint laid under the artwork, in its own units: a colour the line drawing does not carry.
+    for (const { d, fill, name } of [...underlay].reverse()) {
+      const paint = document.createElementNS(NS, 'path')
+      for (const [k2, v] of Object.entries({ d, fill, 'data-underlay': name })) paint.setAttribute(k2, v)
+      holder.insertBefore(paint, holder.firstChild)
+    }
     for (const el of [holder, ...holder.querySelectorAll('*')]) {
       for (const name of ['fill', 'stroke']) {
         const value = el.getAttribute(name)
@@ -332,16 +383,33 @@ function compose ({ id, title, viewBox, picks, pieces, markers, banOnFace, adapt
     // The artwork's box in its own units, before it is placed.
     const own = holder.getBBox()
     const placed = { x: own.x, y: own.y, x2: own.x + own.width, y2: own.y + own.height }
-    const [tw, th, pw, ph] = [target.x2 - target.x, target.y2 - target.y, placed.x2 - placed.x, placed.y2 - placed.y]
-    const k = by === 'height' ? th / ph : Math.min(tw / pw, th / ph)
-    const tx = (target.x + target.x2) / 2 - ((placed.x + placed.x2) / 2) * k
-    const ty = (target.y + target.y2) / 2 - ((placed.y + placed.y2) / 2) * k
+    const [tw, th, pw, ph] = place ? [] : [target.x2 - target.x, target.y2 - target.y, placed.x2 - placed.x, placed.y2 - placed.y]
+    const [k, tx, ty] = place ?? (() => {
+      const k = by === 'height' ? th / ph : Math.min(tw / pw, th / ph)
+      return [k, (target.x + target.x2) / 2 - ((placed.x + placed.x2) / 2) * k, (target.y + target.y2) / 2 - ((placed.y + placed.y2) / 2) * k]
+    })()
     // The placement is in the face's units; the holder sits in the replaced shape's parent.
     const m = DOMMatrix.fromMatrix(toRoot(holder.parentNode)).inverse().multiply(new DOMMatrix([k, 0, 0, k, tx, ty]))
     holder.setAttribute('transform', `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f].map((v) => Math.round(v * 1e6) / 1e6).join(' ')})`)
     for (const name of ['id', 'data-role']) if (olds[0].hasAttribute(name)) holder.setAttribute(name, olds[0].getAttribute(name))
     if (role) holder.setAttribute('data-role', role)
     holder.setAttribute('data-adapted', 'true')
+    // Cut off at an edge of the face, [x, y, w, h] in its units, as a board's edge crops a figure.
+    if (clip) {
+      const m = DOMMatrix.fromMatrix(toRoot(holder.parentNode)).inverse()
+      const [a, b] = [new DOMPoint(clip[0], clip[1]).matrixTransform(m), new DOMPoint(clip[0] + clip[2], clip[1] + clip[3]).matrixTransform(m)]
+      const clipPath = document.createElementNS(NS, 'clipPath')
+      clipPath.id = `adaptation-${n}-clip`
+      const rect = document.createElementNS(NS, 'rect')
+      for (const [k2, v] of Object.entries({ x: a.x, y: a.y, width: b.x - a.x, height: b.y - a.y })) rect.setAttribute(k2, Math.round(v * 1000) / 1000)
+      clipPath.appendChild(rect)
+      const defs = document.createElementNS(NS, 'defs')
+      defs.appendChild(clipPath)
+      const wrap = document.createElementNS(NS, 'g')
+      wrap.setAttribute('clip-path', `url(#${clipPath.id})`)
+      holder.before(defs, wrap)
+      wrap.appendChild(holder)
+    }
     olds.forEach((old) => old.remove())
   }
   for (const [part, list] of Object.entries(picks)) {

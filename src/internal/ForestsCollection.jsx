@@ -99,15 +99,15 @@ const versionGroups = (logo) => {
   ].filter(({ versions }) => versions.length > 0)
 }
 
-/** Where a design is seen: the posters that carry it, and the patches and badges made of it. */
+/** Where a design is seen: the posters and signs that carry it, and the patches and badges made of it. */
 const SeenOn = ({ logo }) => {
   const rows = [
-    ...(logo.seenOn ?? []).map((entry) => ({ key: entry.to.poster ?? entry.to.card ?? entry.title, to: entry.to, title: entry.title, note: entry.note })),
+    ...[...(logo.seenOn ?? []), ...(logo.drawnOnSigns ?? [])].map((entry) => ({ key: entry.to.poster ?? entry.to.card ?? entry.to.sign ?? entry.title, to: entry.to, title: entry.title, note: entry.note })),
     ...objectsForLogo(logo.id).map((entry) => ({ key: entry.to.patch, to: entry.to, title: entry.label, note: entry.note }))
   ]
   return rows.length > 0 && (
     <section className="gallery__history" aria-labelledby="forest-seen-on">
-      <h2 id="forest-seen-on" className="gallery__shelf-title">On the posters, and as an object</h2>
+      <h2 id="forest-seen-on" className="gallery__shelf-title">{logo.drawnOnSigns?.length ? 'On the posters and signs, and as an object' : 'On the posters, and as an object'}</h2>
       <ul className="gallery__history-records">
         {rows.map(({ key, to, title, note }) => (
           <li key={key}>

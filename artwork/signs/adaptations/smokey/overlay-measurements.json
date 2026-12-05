@@ -1,0 +1,96 @@
+{
+  "ink_iou": 0.9078288496736541,
+  "ink_precision": 0.9500885467490694,
+  "ink_recall": 0.9532927183057731,
+  "reference_ink_pixels": 165456,
+  "vector_ink_pixels": 166014,
+  "reference_ink_within_1px": 0.9980599071656513,
+  "vector_ink_within_1px": 0.9992651222186081,
+  "reference_ink_within_2px": 0.9996011024078909,
+  "vector_ink_within_2px": 0.9999036225860469,
+  "symmetric_mean_distance_px": 0.054401406655204584,
+  "regions": {
+    "raised-paw": {
+      "ink_iou": 0.9257236482796286,
+      "reference_ink_within_1px": 0.9992404101785036,
+      "vector_ink_within_1px": 1.0,
+      "reference_ink_within_2px": 0.9998101025446259,
+      "vector_ink_within_2px": 1.0
+    },
+    "hat-face": {
+      "ink_iou": 0.8997659906396256,
+      "reference_ink_within_1px": 0.9970812637615853,
+      "vector_ink_within_1px": 0.9991769123926127,
+      "reference_ink_within_2px": 0.9995903528086435,
+      "vector_ink_within_2px": 1.0
+    },
+    "fur-torso": {
+      "ink_iou": 0.9211278443442893,
+      "reference_ink_within_1px": 0.9993073693020302,
+      "vector_ink_within_1px": 0.9998865425252798,
+      "reference_ink_within_2px": 0.9998701317441306,
+      "vector_ink_within_2px": 0.99998581781566
+    },
+    "belt": {
+      "ink_iou": 0.8726585738403408,
+      "reference_ink_within_1px": 0.9934856249457136,
+      "vector_ink_within_1px": 0.991426873779815,
+      "reference_ink_within_2px": 0.9992182749934856,
+      "vector_ink_within_2px": 0.9986418809948222
+    },
+    "trousers-cuffs": {
+      "ink_iou": 0.9062110411405556,
+      "reference_ink_within_1px": 0.9984232949780267,
+      "vector_ink_within_1px": 0.9999329376655601,
+      "reference_ink_within_2px": 0.9995974370156664,
+      "vector_ink_within_2px": 1.0
+    },
+    "shovel-hand": {
+      "ink_iou": 0.8686259458273934,
+      "reference_ink_within_1px": 0.9943522360534809,
+      "vector_ink_within_1px": 0.9996413199426112,
+      "reference_ink_within_2px": 0.9991355463347165,
+      "vector_ink_within_2px": 1.0
+    },
+    "shovel-shaft": {
+      "ink_iou": 0.9262277951933124,
+      "reference_ink_within_1px": 0.9987018606663782,
+      "vector_ink_within_1px": 0.9997823721436344,
+      "reference_ink_within_2px": 1.0,
+      "vector_ink_within_2px": 1.0
+    },
+    "feet-signature": {
+      "ink_iou": 0.9081327349381205,
+      "reference_ink_within_1px": 0.9986455660108354,
+      "vector_ink_within_1px": 1.0,
+      "reference_ink_within_2px": 0.9995722840034217,
+      "vector_ink_within_2px": 1.0
+    },
+    "vegetation": {
+      "ink_iou": 0.9255254703992657,
+      "reference_ink_within_1px": 0.9996167407634524,
+      "vector_ink_within_1px": 1.0,
+      "reference_ink_within_2px": 0.9999616740763453,
+      "vector_ink_within_2px": 1.0
+    }
+  },
+  "source_dimensions": [
+    683,
+    1076
+  ],
+  "path_elements_including_glyph_guides": 507,
+  "top_level_layers": 24,
+  "method": "Hybrid structural reconstruction and source-fitted organic ink",
+  "comparison_reference": "Unmodified supplied image, threshold <128; includes removed margin specks",
+  "final_version": "v5",
+  "pdf_verification": {
+    "pages": 1,
+    "page_size_points": [
+      612.0,
+      792.0
+    ],
+    "image_objects": 0,
+    "font_objects": 0,
+    "vector_drawing_objects": 501
+  }
+}
