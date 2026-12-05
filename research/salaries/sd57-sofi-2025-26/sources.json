@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "rowSchema": [
+    "employerSlug",
+    "name",
+    "position",
+    "remuneration",
+    "expenses",
+    "pdfPage"
+  ],
+  "coverageNotes": [
+    "District-issued final SOFI only; no individual data from the unsigned draft."
+  ],
+  "sources": [
+    {
+      "id": "sd57-2025-26-trustees",
+      "employerSlug": "school-district-57",
+      "employerName": "School District No. 57 (Prince George)",
+      "sector": "School districts",
+      "year": "2025/26",
+      "slug": "2025-26",
+      "periodType": "fiscal",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "title": "School District No. 57 Statement of Financial Information 2025/26: trustees",
+      "sourceUrl": "https://sd57.bc.ca/wp-content/uploads/2026/11/2025-26-Statement-of-Financial-Information.pdf",
+      "sha256": "2ec7514c120ebcdbadb6e415ff87f07988cb2cc7094f8d8874a6c20488533564",
+      "file": "sd57-2025-26-trustees.json.gzip",
+      "dataSha256": "2dd69f84dbec6f7cddeb1a60944a590a4f51d390792c139b3e5a3632aea34ad2",
+      "normalizedSha256": "757cbfdaf63222a0bbb884bcbba506f0a684071e24bc0274fc79e578db33688d",
+      "category": "school-trustees",
+      "scope": "school-trustees",
+      "scopeDescription": "Complete published elected-official schedule",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "cents",
+      "nameDisclosure": "published-name-as-disclosed",
+      "positionDisclosure": "published-visible-source-text-only",
+      "rowCount": 7,
+      "totalRemuneration": 175255.92,
+      "totalExpenses": 30639.59,
+      "pages": [
+        57
+      ],
+      "status": "verified",
+      "sourceKind": "official",
+      "verifiedOn": "2026-12-05",
+      "completeEmployeeSchedule": false,
+      "retainCompiledPartition": true,
+      "publicWarning": "No equivalence with any compiled-edition records is assumed.",
+      "notes": [
+        "Official fiscal-year remuneration as published, not annualized base salary or a roster.",
+        "Published names and positions only; no inferred links across reporting years.",
+        "Printed dash expense cells are null; explicit numerical values are preserved.",
+        "Below-threshold totals, contributions, suppliers and other reconciliation items are not individual observations."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "independentReaders": [
+          "Poppler physical layout",
+          "MuPDF painted word positions"
+        ],
+        "rowsIndependentlyChecked": 7,
+        "allFieldsOrderAndMultiplicityAgree": true,
+        "rowCountsByPdfPage": {
+          "57": 7
+        },
+        "printedControlTotals": [
+          "175255.92",
+          "30639.59"
+        ],
+        "computedComponentTotals": [
+          "175255.92",
+          "30639.59"
+        ],
+        "controlResiduals": [
+          "0.00",
+          "0.00"
+        ],
+        "nullExpenseRows": 0,
+        "zeroExpenseRows": 0,
+        "summaryReconciles": true,
+        "completeEmployeeSchedule": false,
+        "compiledPartitionRetained": true,
+        "compiledPartitionRetentionReason": "No official-versus-compiled partition equivalence has been established.",
+        "approvalEvidence": {
+          "status": "published declaration marked original signed; signatures not authenticated",
+          "sourceUrl": "https://sd57.bc.ca/wp-content/uploads/2026/11/2025-26-Statement-of-Financial-Information.pdf#page=3",
+          "boardChairDate": "2026-11-19",
+          "otherSignatoryDate": "2026-11-13"
+        }
+      }
+    },
+    {
+      "id": "sd57-2025-26-employees",
+      "employerSlug": "school-district-57",
+      "employerName": "School District No. 57 (Prince George)",
+      "sector": "School districts",
+      "year": "2025/26",
+      "slug": "2025-26",
+      "periodType": "fiscal",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "title": "School District No. 57 Statement of Financial Information 2025/26: employees",
+      "sourceUrl": "https://sd57.bc.ca/wp-content/uploads/2026/11/2025-26-Statement-of-Financial-Information.pdf",
+      "sha256": "2ec7514c120ebcdbadb6e415ff87f07988cb2cc7094f8d8874a6c20488533564",
+      "file": "sd57-2025-26-employees.json.gzip",
+      "dataSha256": "802744199ed554a6837e63355770a8e8203ac71aca7c88eb632896dd674c10cf",
+      "normalizedSha256": "4f425d21c45f62d3a37f9c25116033e671047f69c04cb105ab7c3176a4ee639a",
+      "category": "employee-remuneration",
+      "scope": "employee-remuneration",
+      "scopeDescription": "Complete published named employee schedule over $75,000",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "cents",
+      "nameDisclosure": "published-name-as-disclosed",
+      "positionDisclosure": "published-visible-source-text-only",
+      "rowCount": 862,
+      "totalRemuneration": 92268461.47,
+      "totalExpenses": 899207.61,
+      "pages": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "status": "verified",
+      "sourceKind": "official",
+      "verifiedOn": "2026-12-05",
+      "completeEmployeeSchedule": true,
+      "retainCompiledPartition": true,
+      "publicWarning": "No equivalence with any compiled-edition records is assumed.",
+      "notes": [
+        "Official fiscal-year remuneration as published, not annualized base salary or a roster.",
+        "Published names and positions only; no inferred links across reporting years.",
+        "Printed dash expense cells are null; explicit numerical values are preserved.",
+        "Below-threshold totals, contributions, suppliers and other reconciliation items are not individual observations."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "independentReaders": [
+          "Poppler physical layout",
+          "MuPDF painted word positions"
+        ],
+        "rowsIndependentlyChecked": 862,
+        "allFieldsOrderAndMultiplicityAgree": true,
+        "rowCountsByPdfPage": {
+          "57": 44,
+          "58": 55,
+          "59": 55,
+          "60": 55,
+          "61": 55,
+          "62": 55,
+          "63": 55,
+          "64": 55,
+          "65": 55,
+          "66": 55,
+          "67": 55,
+          "68": 55,
+          "69": 55,
+          "70": 55,
+          "71": 55,
+          "72": 48
+        },
+        "printedControlTotals": [
+          "92268461.47",
+          "899207.61"
+        ],
+        "computedComponentTotals": [
+          "92268461.47",
+          "899207.61"
+        ],
+        "controlResiduals": [
+          "0.00",
+          "0.00"
+        ],
+        "nullExpenseRows": 51,
+        "zeroExpenseRows": 0,
+        "summaryReconciles": true,
+        "completeEmployeeSchedule": true,
+        "compiledPartitionRetained": true,
+        "compiledPartitionRetentionReason": "No official-versus-compiled partition equivalence has been established.",
+        "approvalEvidence": {
+          "status": "published declaration marked original signed; signatures not authenticated",
+          "sourceUrl": "https://sd57.bc.ca/wp-content/uploads/2026/11/2025-26-Statement-of-Financial-Information.pdf#page=3",
+          "boardChairDate": "2026-11-19",
+          "otherSignatoryDate": "2026-11-13"
+        }
+      },
+      "threshold": 75000,
+      "thresholdComparison": ">"
+    }
+  ]
+}
