@@ -76,7 +76,7 @@ const SIGNS_TEXT = {
       heading: { label: 'Heading', heading: 'Forest Fire Danger', lede: 'The topper’s heading, over four boxes.' },
       scale: { label: 'Four classes', heading: 'Low to Extreme', lede: 'The photograph is greyscale, so the boxes are drawn in greys: their colours are not known.' },
       district: { label: 'District board', heading: 'Queen Charlotte Forest District', lede: 'A wooden board under the topper. The newsletter documents the change of the district’s name to Haida Gwaii Forest District on 26 March 2008.', story: 'The district board carries the name the district was just giving up.' },
-      emblem: { label: 'Forest Service oval', heading: 'The tree oval', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering, light on the board’s dark paint around a light field, as photographed. A reconstruction, not an original insignia master.', links: [TREE_OVAL_LINK] },
+      emblem: { label: 'Forest Service oval', heading: 'The tree oval', lede: 'The Forest Service tree oval of Departmental Logos, outlined from its Kabel Black lettering, light on the board’s dark paint around a light field, as photographed, and placed and sized to the photographed oval. A reconstruction, not an original insignia master.', links: [TREE_OVAL_LINK] },
       supports: { label: 'Posts', heading: 'Round timber posts', lede: 'Two round posts carry both boards. In the 3D view they are modelled; on the drawing they show where the boards sit.' }
     }
   },
@@ -123,7 +123,7 @@ const SIGNS_TEXT = {
     parts: {
       mascot: { label: 'Smokey Bear', heading: 'Smokey', lede: 'The drawing on the sign: Smokey with a raised paw and a shovel, signed and dated ’93 at its foot. Drawn here from a vector reconstruction of that line drawing, in one dark ink and cropped at the board’s edge as on the sign; its tree, plants and signature fall outside the board or are not on it. The photograph shows the trousers painted blue, so a flat blue sampled from it is laid under the trousers’ line work, up to the belt.' },
       message: { label: 'Message', heading: 'Only YOU Can PREVENT WILDFIRES', lede: 'The slogan as it has read since 2001, “wildfires” for “forest fires”.' },
-      service: { label: 'BC Forest Service', heading: 'B.C. Forest Service', lede: 'The oval reuses an interpretation of a 1960 Forest Service emblem.' },
+      service: { label: 'BC Forest Service', heading: 'BC Forest Service', lede: 'BC, without points, as the photograph reads it: the line’s own letters with the points taken out, set to the photographed line’s ends and cap height. The oval reuses an interpretation of a 1960 Forest Service emblem.' },
       report: { label: 'Reporting', heading: 'Report wildfires', lede: '1-800-663-5555, and *5555 from a cell phone.' },
       heading: { label: 'Heading', heading: 'Forest Fire Danger', lede: 'Over four boxes.' },
       scale: { label: 'Four classes', heading: 'Low to Extreme', lede: 'Each box has a stud for the marker beneath its word.' }

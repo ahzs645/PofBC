@@ -168,6 +168,67 @@ const METRO_2011 = readFileSync(resolve(root, 'public/identity-regional-district
   .replace(/<\?xml[^>]*>\s*/, '')
   .replace(/id="clip-/g, 'id="mv-clip-').replace(/url\(#clip-/g, 'url(#mv-clip-')
 
+/** An SVG path's contours in absolute M, L, C, Q and Z commands (no arcs). */
+function absoluteContours (d) {
+  const tokens = d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g)
+  const contours = []
+  let x = 0, y = 0, sx = 0, sy = 0, cmd = null, i = 0, current = null
+  const num = () => Number(tokens[i++])
+  while (i < tokens.length) {
+    if (/[a-zA-Z]/.test(tokens[i])) cmd = tokens[i++]
+    const rel = cmd === cmd.toLowerCase()
+    const C = cmd.toUpperCase()
+    if (C === 'Z') { current.push(['Z']); x = sx; y = sy; continue }
+    if (C === 'M') {
+      x = num() + (rel ? x : 0); y = num() + (rel ? y : 0); sx = x; sy = y
+      current = [['M', x, y]]; contours.push(current); cmd = rel ? 'l' : 'L'; continue
+    }
+    if (C === 'H') { x = num() + (rel ? x : 0); current.push(['L', x, y]); continue }
+    if (C === 'V') { y = num() + (rel ? y : 0); current.push(['L', x, y]); continue }
+    const n = { L: 1, Q: 2, C: 3 }[C]
+    if (!n) throw new Error(`path command ${cmd} is not handled`)
+    const pts = []
+    for (let k = 0; k < n; k++) pts.push(num() + (rel ? x : 0), num() + (rel ? y : 0))
+    ;[x, y] = pts.slice(-2)
+    current.push([C, ...pts])
+  }
+  return contours
+}
+const boxOfContour = (c) => {
+  const xs = c.flatMap(([, ...v]) => v.filter((_, j) => j % 2 === 0))
+  const ys = c.flatMap(([, ...v]) => v.filter((_, j) => j % 2 === 1))
+  return { x: Math.min(...xs), y: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) }
+}
+const unionBox = (a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), x2: Math.max(a.x2, b.x2), y2: Math.max(a.y2, b.y2) })
+
+// The Smokey sign's service line without the points after B and C, as its photograph reads it: its
+// own outlined letters (#text42, one path of 24 contours: B in three, the points, C, then Forest
+// Service), the two points removed and what follows each moved left by the room it took, so the
+// spacing is the face's own. Then set to the photographed line's box: its left end and cap height
+// (measured on the flattened photograph, x 586.4 to 867.6, caps 299.1 to 329.3).
+const SMOKEY_SERVICE = (() => {
+  const d = /<path\b[^>]*\bd="([^"]*)"[^>]*\bid="text42"/.exec(ART['bcfs-smokey'].staticSvg)?.[1]
+  if (!d) throw new Error('bcfs-smokey: no service lettering (#text42)')
+  const contours = absoluteContours(d)
+  if (contours.length !== 24) throw new Error(`bcfs-smokey: #text42 has ${contours.length} contours, not 24`)
+  const boxes = contours.map(boxOfContour)
+  const [B, point1, C, point2] = [[0, 1, 2], [3], [4], [5]].map((i) => i.map((k) => boxes[k]).reduce(unionBox))
+  // A point's room: from the end of what precedes it to the start of what follows, less the gap
+  // the face leaves between those two letters without a point between them (the next gap along).
+  const room1 = C.x - B.x2 - (C.x - point1.x2)
+  const room2 = boxes[6].x - C.x2 - (boxes[6].x - point2.x2)
+  const kept = contours.map((c, i) => [c, i < 3 ? 0 : i === 4 ? -room1 : i >= 6 ? -(room1 + room2) : null])
+    .filter(([, dx]) => dx !== null)
+  const moved = kept.map(([c, dx]) => c.map(([cmd, ...xy]) => [cmd, ...xy.map((v, j) => (j % 2 ? v : v + dx))]))
+  const box = moved.map((c) => boxOfContour(c)).reduce(unionBox)
+  // Its cap height and both ends: the photographed line is about 3% narrower for its height.
+  const k = (329.3 - 299.1) / (box.y2 - box.y)
+  const kx = (867.6 - 586.4) / (box.x2 - box.x)
+  const at = (x, y) => [586.4 + (x - box.x) * kx, 299.1 + (y - box.y) * k]
+  const path = moved.map((c) => c.map(([cmd, ...xy]) => cmd + (xy.length ? ' ' + xy.reduce((out, v, j) => j % 2 ? [...out, ...at(xy[j - 1], v)] : out, []).map((v) => Math.round(v * 1000) / 1000).join(' ') : '')).join(' ')).join(' ')
+  return `<svg xmlns="http://www.w3.org/2000/svg"><path d="${path}" fill="#191b1a" aria-label="BC Forest Service"/></svg>`
+})()
+
 /** The tree oval in one sign's colours: its paper, the field in its inner ring, the flecks in the
  *  tree, the ink of its rings, separators and lettering, and the ink of its tree and landscape. */
 const treeOval = ({ paper, field, fleck, ink, scene = ink }) => TREE_OVAL.replace(/<(?:path|g)\b[^>]*data-tone[^>]*>/g, (tag) => {
@@ -203,7 +264,9 @@ const ADAPTATIONS = {
     fit: '[data-role="interpretive-forest-service-oval"]',
     by: 'height',
     // The photographed oval: light lettering and rings on the board's dark paint, a light field, a dark tree.
+    // Moved and scaled to where the photograph's oval lies (scripts/measure-fire-danger-overlap.py).
     svg: TREE_OVAL,
+    adjust: { scale: 1.02, dx: 6, dy: -2.5 },
     tones: { paper: '#292929', field: '#e4e4e4', fleck: '#e4e4e4', ink: '#ececec', scene: '#232323' }
   }],
   'bcfs-flame': [{
@@ -215,6 +278,11 @@ const ADAPTATIONS = {
     tones: { paper: 'none', field: 'none', fleck: 'none', ink: '#1c2219', scene: '#1c2219' }
   }],
   'bcfs-smokey': [{
+    // The photograph reads BC Forest Service, not B.C. (SMOKEY_SERVICE), already in face units.
+    replace: '#text42',
+    svg: SMOKEY_SERVICE,
+    place: [1, 0, 0]
+  }, {
     replace: '[data-role="simplified-mascot"]',
     svg: SMOKEY,
     // The bear alone: the photograph shows no tree, plants or ground beside him, and the board's
