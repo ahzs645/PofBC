@@ -44,9 +44,9 @@
   },
   "S56-O37": {
     "label": "British Columbia / Ferries — black arch",
-    "quality": "Constructed low arch, measured from the collector-board crop",
-    "sha256": "267d2a6d99b58fcf9881eedd527165bc64543e64834f7f6dd793de00fe4c0404",
-    "bytes": 23429,
-    "limitations": "Redrawn in PofBC over the library’s semicircle, after registering the drawing to the collector-board crop (artwork/patches/bc-ferries/measure.py). The crop, 72 × 33 pixels, shows a low arch about 2.4 times as wide as it is tall (round patches on the same board come out round, so the photograph is not squashed), a black merrowed edge with a thin gold keyline inside it, BRITISH COLUMBIA round an ellipse over about ±72° and FERRIES raised well above the base. The shape, keyline and places and sizes of the words are measured from it; the letterforms are not: the lettering is outlined Poppins SemiBold, a geometric stand-in for the embroidered alphabet, and the gold is the library’s, the crop being too small to sample. Built by artwork/patches/bc-ferries/build.mjs."
+    "quality": "Constructed semicircle, wording measured from the collector-board crop",
+    "sha256": "ba466cfa9114154281958d6efd1961e221e4b96ea9706d2ee3dbf12e5952d30f",
+    "bytes": 10984,
+    "limitations": "Redrawn in PofBC on Patcher’s standard semicircle, after registering the drawing to the collector-board crop by its base (artwork/patches/bc-ferries/measure.py). The crop, 72 × 33 pixels, shows a black merrowed edge with a thin gold keyline inside it, BRITISH COLUMBIA over about ±72° and FERRIES raised well above the base; the sizes and places of the words are measured from it. Its arch is flatter than a semicircle, about 2.4 times as wide as it is tall (round patches on the same board come out round, so the photograph is not squashed); the standard shape is kept. The lettering is outlined Jost Medium, the Ferry Corporation arch’s face (artwork/patches/bc-ferries/fonts.py): at this size the crop cannot tell faces apart. The gold is the library’s, the crop being too small to sample. Built by artwork/patches/bc-ferries/build.mjs."
   }
 }

@@ -47,10 +47,10 @@ process.stdout.write(JSON.stringify(jobs.map(({ file, width }) =>
 ARCH = (480, 240)
 ROUND = (500, 500)
 CASES = [
-    # S56-O37 is a low arch, 96 × 40 units (viewBox 480 × 200); the library's drawing is a semicircle
-    # in a 480 × 240 viewBox, anchored at its base's middle too.
+    # S56-O37's crop shows an arch flatter than the semicircle: it is registered by its base, the
+    # middle of the base and its width (65 px).
     {'id': 'S56-O37', 'source': 'S56-O37', 'drawing': 'src/patches/overrides/S56-O37.svg', 'before': 'vendor/patcher/library/bc-ferries/S56-O37.svg',
-     'size': (480, 200), 'height': 40, 'beforeSize': ARCH, 'photo': 'public/patch-review/crops/S56-O37.webp', 'anchor': (240, 200), 'beforeAnchor': (240, 240),
+     'size': ARCH, 'photo': 'public/patch-review/crops/S56-O37.webp', 'anchor': (240, 240),
      'at': (35.4, 27.3), 'scale': 65 / 480, 'turn': 1, 'board': True},
     {'id': 'BCF-corporation-arch', 'source': 'PofBC-bcf-corporation-arch', 'drawing': 'src/patches/additions/BCF-corporation-arch.svg',
      'size': ARCH, 'photo': 'artwork/patches/bc-ferries/source/patch-pile.jpg', 'anchor': (240, 240), 'at': (281.5, 377), 'scale': 161.5 / 240, 'turn': 0},
@@ -111,10 +111,8 @@ def field_mask(case, size, params, inset):
     t = math.radians(turn)
     u = (math.cos(t) * (xx - x) + math.sin(t) * (yy - y)) / s / 5
     v = (-math.sin(t) * (xx - x) + math.cos(t) * (yy - y)) / s / 5
-    if case['size'][0] == 480:
-        # the superellipse arch of build.mjs, P = 2.55, 96 wide and `height` tall
-        a, b = 48 - inset, case.get('height', 48) - 2 * inset
-        return ((np.abs(u) / a) ** 2.55 + (np.abs(v + inset) / b) ** 2.55 < 1) & (v < -inset)
+    if case['size'] == ARCH:
+        return (np.hypot(u, v) < 48 - inset) & (v < -inset)
     return np.hypot(u, v) < 50 - inset
 
 
@@ -179,7 +177,7 @@ def main():
     for case in CASES:
         files.append((case['drawing'], case['size'][0] * Q))
         if case.get('before'):
-            files.append((case['before'], case.get('beforeSize', case['size'])[0] * Q))
+            files.append((case['before'], case['size'][0] * Q))
     renders = iter(render(files))
     metrics = {}
     crops = json.loads(SOURCE_CROPS.read_text())
@@ -201,7 +199,7 @@ def main():
                  'edges': round(edges, 3), 'thread': round(thread, 3)}
         if before is not None:
             # Scored over the same region, the new drawing's outline.
-            b_edges, b_thread = score(case, before, photo, params, case.get('beforeAnchor'))
+            b_edges, b_thread = score(case, before, photo, params)
             entry['before'] = {'edges': round(b_edges, 3), 'thread': round(b_thread, 3)}
         if case.get('board'):
             # The overlay contains the drawing in the crop's frame; the fit moves it onto the registered place.
