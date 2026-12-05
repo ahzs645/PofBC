@@ -27,7 +27,7 @@
   "fingerprints": {
     "snapshotSha256": "5955544e5deef4dcc72fcb201137dd943053ef78deeca303026c4a4bc19124f1",
     "aliasesSha256": "f8fbabcea76dfaab15fcfcea12aac2eee5ba2e56203b89d7cb890ec4eec81b4d",
-    "repositoryInputsSha256": "ff681959d1e95ef4092b5337bb429ddd3d7ef8f5883720ccf8fd150c9620b67f"
+    "repositoryInputsSha256": "18c38de4e1b02b29271ee5bb13b4109c5e10b0fab5edb40eeb18e559c53aa097"
   },
   "summary": {
     "referenceEmployers": 3,
@@ -42,12 +42,12 @@
     "recordLevelParityChecked": false,
     "repository": {
       "employers": 281,
-      "rows": 1461693,
-      "namedRows": 1454246,
-      "officialRows": 1233329,
+      "rows": 1462562,
+      "namedRows": 1455115,
+      "officialRows": 1234198,
       "compiledRows": 228364,
-      "employeeRows": 1199217,
-      "availableEmployerYears": 1282
+      "employeeRows": 1200079,
+      "availableEmployerYears": 1283
     },
     "repositoryEmployersWithOfficial": 239,
     "repositoryCompiledOnlyEmployers": 42,
@@ -7064,25 +7064,29 @@
         "School District No. 57 (Prince George)"
       ],
       "sector": "School districts",
-      "rows": 1677,
-      "namedRows": 1677,
-      "officialRows": 1677,
+      "rows": 2546,
+      "namedRows": 2546,
+      "officialRows": 2546,
       "compiledRows": 0,
-      "employeeRows": 1663,
+      "employeeRows": 2525,
       "officialPeriods": [
         "2023/24",
-        "2024/25"
+        "2024/25",
+        "2025/26"
       ],
       "officialEmployeePeriods": [
         "2023/24",
-        "2024/25"
+        "2024/25",
+        "2025/26"
       ],
       "compiledEditionLabels": [],
-      "acceptedPeriodCount": 2,
+      "acceptedPeriodCount": 3,
       "sourceLeadCount": 1,
       "partialSources": [
         "gap-fill-school-native-sd57-2025-employees",
         "gap-fill-school-native-sd57-2025-trustees",
+        "sd57-2025-26-employees",
+        "sd57-2025-26-trustees",
         "sd57-sofi-2023-24-trustees"
       ]
     },
@@ -9676,9 +9680,9 @@
       "employers": 60,
       "employersWithOfficial": 60,
       "compiledOnlyEmployers": 0,
-      "officialRows": 65927,
+      "officialRows": 66796,
       "compiledRows": 45385,
-      "rows": 111312
+      "rows": 112181
     },
     {
       "sector": "Universities and colleges",
@@ -13384,8 +13388,8 @@
   "inputs": [
     {
       "path": "public/salaries/coverage.json",
-      "bytes": 7739335,
-      "sha256": "ef70700295a09747cacc330d7b68b9f1aefc2e85d11d50a7bbe6df806c3f25f3"
+      "bytes": 7742272,
+      "sha256": "0e8d4e1540c692b5d9f15e5548ab0775167249cdbe8f3e4717c78dd3cf461d48"
     },
     {
       "path": "public/salaries/employers/abbotsford-police.json.gzip",
@@ -14369,8 +14373,8 @@
     },
     {
       "path": "public/salaries/employers/school-district-57.json.gzip",
-      "bytes": 32246,
-      "sha256": "96cbecddc7b6525855cd1c55274d06a347bea71ea28f7abaa79a3d8277c2188b"
+      "bytes": 48932,
+      "sha256": "cdeb3df45c8e8fc5fda9ea09365f92c44c40da08d463e94d39eed0f9a25794e3"
     },
     {
       "path": "public/salaries/employers/school-district-58.json.gzip",
@@ -14794,8 +14798,8 @@
     },
     {
       "path": "public/salaries/index.json",
-      "bytes": 11858093,
-      "sha256": "20182cf892337146fc64f09bddab5c0b84f5d9b4197d98e74713e92ac5ecfdc6"
+      "bytes": 11862893,
+      "sha256": "ef60e267a594c16e187c210dd3b8e883d9ebc7817831c04eee9380797f2721df"
     }
   ]
 }
