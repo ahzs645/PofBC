@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto'
 import { initiativeById, initiativeParts, loadInitiative } from './initiatives.js'
 import { resolveInitiativeSelection } from './initiativeModel.js'
 import { environmentYouthTeamSpecimens, eTeamPinPhoto, eTeamFlatVector, eTeamPeriodRaster } from './environmentYouthTeamArtwork.js'
-import { collectionById, findGalleryEntry } from '../gallery/collections.js'
+import { collectionById, findGalleryEntry, timelineOf } from '../gallery/collections.js'
+import { identitySubjectById } from '../gallery/identityCoverage.js'
 import { initiativeCollectionPlace } from '../gallery/movedGalleryPlaces.js'
 import { constructionProblems } from '../pins/construction.js'
 import { E_TEAM_CONSTRUCTION } from '../pins/environment-youth-team/pins.js'
@@ -124,4 +125,18 @@ test('the rendered E-Team page links to source evidence, vectors and model files
   } finally {
     await server.close()
   }
+})
+
+
+test('E-Team’s two gallery specimens share an owner but do not share an issue date', () => {
+  const owner = identitySubjectById('environment-youth-team')
+  const marks = [eTeamPeriodRaster.id, eTeamPinPhoto.id]
+  assert.deepEqual(owner.entries.map(({ id }) => id).sort(), marks.sort())
+  const eras = marks.map((id) => {
+    const entry = findGalleryEntry(id)
+    return timelineOf(entry).eras.find(({ entries }) => entries.includes(entry))
+  })
+  assert.equal(new Set(eras.map(({ id }) => id)).size, 2)
+  assert.equal(eras.find(({ id }) => id === 'bc-e-team-pin-undated').applicability.kind, 'unknown')
+  assert.equal(eras.find(({ id }) => id === 'bc-e-team-period-print').applicability.kind, 'dated_specimen')
 })

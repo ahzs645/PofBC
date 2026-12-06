@@ -1,5 +1,6 @@
 import { bearAwareId, bearAwareMarkId, bearAwareReport, bearAwareTitle } from '../initiatives/bearAwareArtwork.js'
 import { environmentYouthCorpsAd, environmentYouthCorpsId, environmentYouthCorpsScan } from '../initiatives/environmentYouthCorpsArtwork.js'
+import { environmentYouthTeamId, eTeamPinPhoto, eTeamPeriodRaster } from '../initiatives/environmentYouthTeamArtwork.js'
 import { fireSmartGuide, fireSmartDesigns } from './fireSmart.js'
 import { strongerBCGuide, strongerBCMatrix } from './strongerBC.js'
 import { buyBCStandards } from './buyBC.js'
@@ -501,6 +502,24 @@ export const TIMELINES = {
       note: 'The checklist pairs a five-clawed paw with the stacked words Be Bear Aware. The paw appears inside the oval on the window sign.',
       applicability: { kind: 'dated_specimen', years: '1997', note: 'The final report documents these uses during the 1997 campaign.' },
       sources: [source('Revelstoke Bear Awareness Program, 1997 Final Report', bearAwareReport + '#page=28', 'PDF pages 27–28')]
+    }]
+  },
+
+  [environmentYouthTeamId]: {
+    label: 'Environment Youth Team (BC E-Team)', initiativeId: environmentYouthTeamId,
+    eras: [{
+      id: 'bc-e-team-period-print', status: 'held', years: 'Seen in 1999/2000 and Spring 2001',
+      label: 'Square emblem in print', marks: [eTeamPeriodRaster.id],
+      note: 'The reports show the square BC E-Team emblem. The gallery holds the Spring 2001 printed specimen.',
+      applicability: { kind: 'dated_specimen', years: '1999/2000 and Spring 2001', note: 'The report period and newsletter date document sightings, not adoption.' },
+      sources: [source('Landmark, Spring 2001', eTeamPeriodRaster.sourcePage, eTeamPeriodRaster.sourceLocator),
+        ...eTeamPeriodRaster.alsoSeen.map(({ label, source: url }) => source(label, url))]
+    }, {
+      id: 'bc-e-team-pin-undated', status: 'held', years: 'Undated',
+      label: 'Enamel pin and modern reconstructions', marks: [eTeamPinPhoto.id],
+      note: 'The pin photograph documents the object independently from the dated print specimen. The SVG versions are modern reconstructions.',
+      applicability: { kind: 'unknown', years: 'Undated', note: eTeamPinPhoto.dateNote },
+      sources: [source('BC E-Team pin listing, object reference', eTeamPinPhoto.sourcePage, eTeamPinPhoto.sourceLocator)]
     }]
   },
 
