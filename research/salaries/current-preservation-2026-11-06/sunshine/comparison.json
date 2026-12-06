@@ -27,7 +27,7 @@
   "fingerprints": {
     "snapshotSha256": "5955544e5deef4dcc72fcb201137dd943053ef78deeca303026c4a4bc19124f1",
     "aliasesSha256": "f8fbabcea76dfaab15fcfcea12aac2eee5ba2e56203b89d7cb890ec4eec81b4d",
-    "repositoryInputsSha256": "18c38de4e1b02b29271ee5bb13b4109c5e10b0fab5edb40eeb18e559c53aa097"
+    "repositoryInputsSha256": "b0f892ef0c1a0fb941ae9e425d76d6a901515a1a65c24fc640ee5ffcdd4fd6c8"
   },
   "summary": {
     "referenceEmployers": 3,
@@ -42,12 +42,12 @@
     "recordLevelParityChecked": false,
     "repository": {
       "employers": 281,
-      "rows": 1462562,
-      "namedRows": 1455115,
-      "officialRows": 1234198,
+      "rows": 1465947,
+      "namedRows": 1458500,
+      "officialRows": 1237583,
       "compiledRows": 228364,
-      "employeeRows": 1200079,
-      "availableEmployerYears": 1283
+      "employeeRows": 1203453,
+      "availableEmployerYears": 1284
     },
     "repositoryEmployersWithOfficial": 239,
     "repositoryCompiledOnlyEmployers": 42,
@@ -8761,35 +8761,39 @@
         "Vancouver school district"
       ],
       "sector": "School districts",
-      "rows": 22390,
-      "namedRows": 22390,
-      "officialRows": 14262,
+      "rows": 25775,
+      "namedRows": 25775,
+      "officialRows": 17647,
       "compiledRows": 8128,
-      "employeeRows": 14251,
+      "employeeRows": 17625,
       "officialPeriods": [
         "2017/18",
         "2019/20",
         "2022/23",
         "2023/24",
-        "2024/25"
+        "2024/25",
+        "2025/26"
       ],
       "officialEmployeePeriods": [
         "2017/18",
         "2019/20",
         "2022/23",
         "2023/24",
-        "2024/25"
+        "2024/25",
+        "2025/26"
       ],
       "compiledEditionLabels": [
         "2017/18",
         "2020/21",
         "2023/24"
       ],
-      "acceptedPeriodCount": 5,
+      "acceptedPeriodCount": 6,
       "sourceLeadCount": 3,
       "partialSources": [
         "gap-fill-school-south-sd39-2025-employees",
         "gap-fill-school-south-sd39-2025-trustees",
+        "sd39-2025-26-employees",
+        "sd39-2025-26-trustees",
         "vsb-history-sd39-2018-employees",
         "vsb-history-sd39-2020-employees",
         "vsb-history-sd39-2023-employees",
@@ -9680,9 +9684,9 @@
       "employers": 60,
       "employersWithOfficial": 60,
       "compiledOnlyEmployers": 0,
-      "officialRows": 66796,
+      "officialRows": 70181,
       "compiledRows": 45385,
-      "rows": 112181
+      "rows": 115566
     },
     {
       "sector": "Universities and colleges",
@@ -13388,8 +13392,8 @@
   "inputs": [
     {
       "path": "public/salaries/coverage.json",
-      "bytes": 7742272,
-      "sha256": "0e8d4e1540c692b5d9f15e5548ab0775167249cdbe8f3e4717c78dd3cf461d48"
+      "bytes": 7745066,
+      "sha256": "852acdf6861edcf9b09f0b8d710a2a64fbc1503e7ac288680149091762b93711"
     },
     {
       "path": "public/salaries/employers/abbotsford-police.json.gzip",
@@ -14648,8 +14652,8 @@
     },
     {
       "path": "public/salaries/employers/vancouver-school-district.json.gzip",
-      "bytes": 297193,
-      "sha256": "3a06ddee4b97d111688d502d4e29625391d37f0ae45760f634ae040fef085ab8"
+      "bytes": 351637,
+      "sha256": "65ba3042fada88441c66e1f48d78328ac1ee7a422369471f6bb92eca011d38bd"
     },
     {
       "path": "public/salaries/employers/victoria-police.json.gzip",
@@ -14798,8 +14802,8 @@
     },
     {
       "path": "public/salaries/index.json",
-      "bytes": 11862893,
-      "sha256": "ef60e267a594c16e187c210dd3b8e883d9ebc7817831c04eee9380797f2721df"
+      "bytes": 11867893,
+      "sha256": "fe646ada34dbdab08f50ff97dea187816ebc2d8cd8ad6f4753ce76d57af6cb11"
     }
   ]
 }
