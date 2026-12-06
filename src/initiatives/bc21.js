@@ -2,6 +2,7 @@ const source = (id, title, url, date) => ({ id, title, url, date })
 const ref = (sourceId, page, locator) => ({ sourceId, ...(page ? { page } : {}), ...(locator ? { locator } : {}) })
 
 const sources = [
+  source('e-team-stewardship', 'Community Stewardship: A Guide to Establishing Your Own Group, Environment Youth Team entry headed June 1994', 'https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/189954.pdf'),
   source('act', 'Build BC Act, S.B.C. 1993, c. 3', 'https://www.bclaws.gov.bc.ca/civix/document/id/94consol18/94consol18/93003', '1993-05-26'),
   source('audit', 'Auditor General of British Columbia · Report on the 1994/95 Public Accounts', 'https://www.oag.bc.ca/app/uploads/sites/963/2024/08/OAGBC-19951001-observations-on-financial-reporting.pdf', '1995'),
   source('hansard', 'B.C. Hansard · Ministry of Employment and Investment estimates', 'https://lims.leg.bc.ca/hdms/file/Debates/35th3rd/19940630am-Hansard-v17n4.htm', '1994-06-30'),
@@ -38,7 +39,8 @@ export const bc21Detail = (entry) => ({
   relatedLinks: [
     { label: 'BC Transportation Financing Authority', to: { view: 'government', node: 'bc-transportation-financing-authority', year: 1994 } },
     { label: 'Ministry of Employment and Investment', to: { view: 'government', node: 'ministry-of-employment-and-investment-1993', year: 1994 } },
-    { label: 'Power Smart initiative', to: { view: 'initiatives', initiative: 'power-smart' } }
+    { label: 'Power Smart initiative', to: { view: 'initiatives', initiative: 'power-smart' } },
+    { label: 'Environment Youth Team: BC 21-funded youth employment', to: { view: 'initiatives', initiative: 'environment-youth-team' } }
   ],
   sections: [
     { id: 'marks', label: 'Logos', type: 'records', layout: 'marks', title: 'BC 21 and its printed variants',
@@ -58,7 +60,9 @@ export const bc21Detail = (entry) => ({
     { id: 'program', label: 'Program', type: 'records', title: 'Four kinds of investment',
       description: 'The Auditor General identified four components. The Ministry of Employment and Investment coordinated the overall initiative.',
       records: [
-        { id: 'economic-development', title: 'Economic development', description: 'Community projects, resource and environmental work, science and technology, and community enhancement.', sourceRefs: [ref('audit', 132, 'Printed page 131, Exhibit 8.1')] },
+        { id: 'economic-development', title: 'Economic development', description: 'Community projects, resource and environmental work, science and technology, and community enhancement. An Environment Youth Team entry headed June 1994 explicitly identifies that youth employment program as BC 21-funded.',
+          sourceRefs: [ref('audit', 132, 'Printed page 131, Exhibit 8.1'), ref('e-team-stewardship', 68, 'Printed pp. 62–63; PDF pp. 68–69')],
+          links: [{ label: 'BC E-Team program and pin', url: '?view=initiatives&initiative=environment-youth-team' }] },
         { id: 'social-capital', title: 'Social capital', description: 'Capital spending on public infrastructure, including education, health and justice facilities.', sourceRefs: [ref('audit', 132)] },
         { id: 'transportation', title: 'Transportation', description: 'The BC Transportation Financing Authority planned and financed transportation infrastructure.', sourceRefs: [ref('act'), ref('audit', 132)] },
         { id: 'crown-investment', title: 'Crown corporation investment', description: 'The initiative coordinated Crown corporations’ investment with regional development, local purchasing and skills development.', sourceRefs: [ref('audit', 132)] }

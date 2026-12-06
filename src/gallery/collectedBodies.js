@@ -8,6 +8,7 @@ import { ecosystemsAtRiskSpecimens } from './ecosystemsAtRisk.js'
 import { resWestSpecimens } from './resWest.js'
 import { educationProvinceWordmark } from '../initiatives/educationProvinceArtwork.js'
 import { environmentYouthCorpsSpecimens } from '../initiatives/environmentYouthCorpsArtwork.js'
+import { environmentYouthTeamSpecimens } from '../initiatives/environmentYouthTeamArtwork.js'
 import { COLLECTED_BODIES, COLLECTED_SPECIMENS } from './collectedData.js'
 import { EXPANDED_IDENTITY_BODIES } from './expandedIdentityData.js'
 import { MUNICIPAL_IDENTITY_BODIES } from './municipalIdentityData.js'
@@ -100,7 +101,7 @@ const bodiesWithVersions = [...COLLECTED_BODIES, ...additionalBodies].map((recor
   return withArtworkVersions(guideArtwork ? { ...record, assets: [...record.assets, ...guideArtwork] } : record)
 })
 export const ALL_COLLECTED_BODIES = withVerifiedSourceColours(withVectorRecovery(bodiesWithVersions).map(withArchivalReportArtwork).map(withPrimaryLogoVersions))
-export const ALL_COLLECTED_SPECIMENS = [...COLLECTED_SPECIMENS, buyBCSpecimens, fireSmartSpecimens, ecosystemsAtRiskSpecimens, resWestSpecimens, bearAwareSpecimens, environmentYouthCorpsSpecimens]
+export const ALL_COLLECTED_SPECIMENS = [...COLLECTED_SPECIMENS, buyBCSpecimens, fireSmartSpecimens, ecosystemsAtRiskSpecimens, resWestSpecimens, bearAwareSpecimens, environmentYouthCorpsSpecimens, environmentYouthTeamSpecimens]
   .map((record) => withArtworkVersions(record.program === 'stronger-bc' ? withStrongerBCGuide(record) : record))
 
 // Individual program specimens are shelved separately from bodies but share the display pipeline.

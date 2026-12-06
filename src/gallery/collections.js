@@ -25,6 +25,7 @@ import { LIQUOR_DISTRIBUTION_COLLECTION } from './liquorHistory.js'
 import { ENDORSED_2019 } from './endorsed2019.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle } from '../initiatives/bearAwareArtwork.js'
 import { environmentYouthCorpsGalleryId, environmentYouthCorpsId, environmentYouthCorpsScan } from '../initiatives/environmentYouthCorpsArtwork.js'
+import { environmentYouthTeamGalleryId, environmentYouthTeamId, eTeamPinPhoto } from '../initiatives/environmentYouthTeamArtwork.js'
 import { resWestBadgeEra } from './resWest.js'
 import { DEPARTMENTAL_COLLECTIONS, INITIATIVE_MARKS, PROGRAM_COLLECTIONS } from './movedGalleryPlaces.js'
 
@@ -1512,6 +1513,13 @@ GALLERY_COLLECTIONS.push(...SPECIMEN_COLLECTIONS.filter((collection) => !['speci
         entries: collection.entries.map((entry) => ({ ...entry, owner: environmentYouthCorpsId })),
         body: 'Provincial youth employment and training program',
         intro: 'The Corps used this mark in its June 1990 recruitment campaign. The newspaper scan and a vector reconstruction are available.' }
+    }
+    if (collection.id === environmentYouthTeamGalleryId) {
+      return { ...collection, label: 'BC E-Team', fileCollection: false, shelf: 'initiatives',
+        initiativeId: environmentYouthTeamId, cover: eTeamPinPhoto.id, years: 'Pin undated; square emblem documented in 1999/2000',
+        entries: collection.entries.map((entry) => ({ ...entry, owner: environmentYouthTeamId })),
+        body: 'Environment Youth Team',
+        intro: 'The BC E-Team square emblem on a gold-tone, blue and green enamel pin. The supplied photograph is retained as the object evidence, with clearly labelled modern vector reconstructions.' }
     }
     if (collection.id === 'specimens-firesmart-bc') {
       return { ...collection, label: 'FireSmart BC', fileCollection: false, shelf: 'initiatives', initiativeId: 'firesmart-bc',

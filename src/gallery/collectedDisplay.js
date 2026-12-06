@@ -15330,6 +15330,42 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bc-e-team-flat-reconstruction": {
+  "light": {
+   "file": "identity-display/bc-e-team-flat-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-e-team-flat-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  }
+ },
+ "bc-e-team-pin-reconstruction": {
+  "light": {
+   "file": "identity-display/bc-e-team-pin-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-e-team-pin-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  }
+ },
+ "bc-e-team-monochrome-reconstruction": {
+  "light": {
+   "file": "identity-display/bc-e-team-monochrome-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-e-team-monochrome-reconstruction.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  }
+ },
  "education-province-wordmark": {
   "light": {
    "file": "identity-display/education-province-wordmark.light.svg",
