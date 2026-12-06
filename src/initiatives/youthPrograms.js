@@ -67,7 +67,8 @@ const evidence = {
     sources: [budgetDebate, youthDebate, ombudsmanReport, environmentYouthCorpsAd, environmentYouthCorpsReprint],
     relatedLinks: [
       government('Ministry of Environment', ENVIRONMENT_1988, 1989),
-      government('Ministry of Social Services and Housing', SOCIAL_SERVICES_1986, 1990)
+      government('Ministry of Social Services and Housing', SOCIAL_SERVICES_1986, 1990),
+      { label: 'BC E-Team: later related program; succession unconfirmed', to: { view: 'initiatives', initiative: 'environment-youth-team' } }
     ],
     timeline: [
       { id: 'corps-budget', date: '1989-03-30', dateRole: 'budget announcement', title: 'Environmental youth employment enters the provincial budget', description: 'The budget speech assigned an environmental youth services program to the minister responsible for Environment. The Ombudsman subsequently dated the establishment of the Environment Youth Corps to 1989.', sourceRefs: [{ sourceId: budgetDebate.id }, ombudsmanRef] },

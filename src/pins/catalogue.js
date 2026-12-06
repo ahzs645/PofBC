@@ -8,6 +8,12 @@
 
 export const PIN_SERIES = [
   {
+    id: 'environment-youth-team',
+    title: 'BC E-Team',
+    kind: 'Environmental youth program',
+    pins: ['bc-e-team']
+  },
+  {
     id: 'interior-university',
     title: 'Interior University Society',
     kind: 'Campaign pins and buttons',
@@ -28,6 +34,12 @@ export const PIN_SERIES = [
 ]
 
 export const PINS = {
+  'bc-e-team': {
+    id: 'bc-e-team', series: 'environment-youth-team', title: 'BC E-Team',
+    blurb: 'Two green mountain peaks and gold-tone lettering for the Environment Youth Team.',
+    format: 'Enamel pin', when: 'Undated pin; program documented 1993/94–2001', made: 'vector',
+    view: { x: 0, y: 0, w: 1000, h: 1000 }, page: { w: 10, h: 10 }
+  },
   'ius-enamel-pin': {
     id: 'ius-enamel-pin',
     series: 'interior-university',

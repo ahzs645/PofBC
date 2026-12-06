@@ -37,6 +37,7 @@ const Sources = ({ references = [], className = '', label = 'Sources' }) => {
   )
 }
 const SPECIMEN_TYPES = {
+  'photographed-object': 'Photographed object',
   'vector-reconstruction': 'Vector reconstruction',
   'native-pdf-vector-extraction': 'Native vector from publication',
   'derived-vector-presentation': 'Derived colour presentation',
@@ -85,9 +86,10 @@ const Visual = ({ item, image = imagesOf(item)[0], large = false }) => {
 const placeOf = (url) => url.startsWith('?') ? Object.fromEntries(new URLSearchParams(url)) : null
 const Links = ({ links = [] }) => links.length > 0 && <ul className="initiative__links">{links.map((link, index) => {
   const place = placeOf(link.url)
+  const href = !place && !/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(link.url) ? assetUrl(link.url) : link.url
   return <li key={`${link.url}-${index}`}>{place
     ? <a href={link.url}>{link.label}</a>
-    : <a href={link.url} target={link.url.startsWith('#') ? undefined : '_blank'} rel="noreferrer">{link.label}<Arrow /></a>}
+    : <a href={href} target={link.url.startsWith('#') ? undefined : '_blank'} rel="noreferrer">{link.label}<Arrow /></a>}
     {place && <small>{openLabel(place)} <span aria-hidden="true">→</span></small>}
     {link.note && <small>{link.note}</small>}</li>
 })}</ul>
