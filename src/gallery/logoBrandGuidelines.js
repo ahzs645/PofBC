@@ -4,7 +4,38 @@ const fernie = {
   url: 'https://fernie.civicweb.net/document/15225/#page=4'
 }
 
+const squamish = {
+  title: 'Squamish Community Partner Brand Standards Guide, February 2015 · PDF pages 10–12',
+  url: 'https://squamish.ca/assets/Brand-and-logo/f8a78984af/Squamish-Branding-Guidelines-COMMUNITY-PARTNERS.pdf#page=10'
+}
+
+const hydro = {
+  title: 'BC Hydro Logo Standards and Brand Guidelines',
+  url: 'https://www.bchydro.com/siteinfo/standards/brandkit.html'
+}
+
 export const LOGO_BRAND_GUIDELINES = {
+  'bc-hydro-current-colour': hydro,
+  'bc-hydro-current-signage': hydro,
+  'bc-hydro-current-symbol': hydro,
+  'source-bc-games-society-bc-games-svg': {
+    title: 'BC Games Graphic Standards Guide · primary logo on PDF page 6',
+    url: 'https://bcgames.org/wp-content/uploads/2025/12/BC-Games_GraphicStandards_Final.pdf#page=6'
+  },
+  'source-recovered-municipal-bowen-island-website-logo': {
+    title: 'Bowen Island Community Brand Guidelines, October 2017 · horizontal on PDF page 17, vertical on page 16',
+    url: 'https://bowenislandmunicipality.ca/wp-content/uploads/2022/04/Bowen-Island-Community-Brand-Standards.pdf#page=17'
+  },
+  'rd-comox-valley-website': {
+    title: 'Comox Valley Regional District Corporate Identity Guide · PDF pages 17–19',
+    url: 'https://www.comoxvalleyrd.ca/sites/default/files/docs/About/cvrd_corporateidentityguide_final.pdf#page=17'
+  },
+  'source-recovered-municipal-greenwood-website-logo': {
+    title: 'City of Greenwood Branding Standards · PDF pages 5–7',
+    url: 'https://media-002-ca.cdn.govstack.com/greenwoodcity-013-ca/media/5qoinuth/cog-branding-standard_mastercopy.pdf#page=5'
+  },
+  'source-recovered-municipal-squamish-website-logo': squamish,
+  'municipal-squamish-bear-smart-tagline': squamish,
   'source-recovered-municipal-cumberland-website-logo': {
     title: 'Village of Cumberland Visual Identity Guide',
     url: 'https://cumberland.ca/wp-content/uploads/2024/04/Agenda-Package-RC_Apr08_2024.pdf#page=79'

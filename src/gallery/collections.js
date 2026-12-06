@@ -17,6 +17,7 @@
 
 import { BCTS_ENTRIES, ONE_OFFS } from './oneOffs.js'
 import { COLLECTION_ERAS, TIMELINES, timelineKeyOf } from './timelines.js'
+import { LOGO_BRAND_GUIDELINES } from './logoBrandGuidelines.js'
 import { CURRENT_VARIANTS } from '../hydro/hydroMarks.js'
 import { PROGRAM_ENTRY_OWNERS } from './reconciledSubjects.js'
 import { COLLECTED_COLLECTIONS, SPECIMEN_COLLECTIONS, collectedEntriesOf, specimenEntriesOf, coverFirst, nodesOf } from './collectedCollections.js'
@@ -1146,6 +1147,7 @@ export const GALLERY_COLLECTIONS = [
           label,
           years: '2016–present',
           note: CURRENT_VARIANTS[variants[0]].hint,
+          brandGuidelines: LOGO_BRAND_GUIDELINES[`bc-hydro-current-${variants[0]}`],
           editorVersions: variants.map((variant) => ({
             id: `bc-hydro-current-${variant}`, variant, label: CURRENT_VARIANTS[variant].label
           }))
