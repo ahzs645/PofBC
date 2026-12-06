@@ -30,6 +30,7 @@ const CardsView = lazyView('cards', 'CardsView')
 const CertificatesView = lazyView('certificates', 'CertificatesView')
 const StickersView = lazyView('stickers', 'StickersView')
 const PinsView = lazyView('pins', 'PinsView')
+const FlagsView = lazyView('flags', 'FlagsView')
 const PatchesView = lazyView('patches', 'PatchesView')
 const PlatesView = lazyView('plates', 'PlatesView')
 const PaperModelsView = lazyView('paper-models', 'PaperModelsView')
@@ -72,6 +73,7 @@ import { salaryPlaceUrl } from '../salaries/viewState.js'
 import { legacyInitiativeUrl } from '../initiatives/initiativePlace.js'
 import { movedGalleryPlace, movedGalleryUrl } from '../gallery/movedGalleryPlaces.js'
 import { GALLERY_PLACE_KEYS } from '../gallery/galleryPlace.js'
+import { FLAG_PLACE_KEYS } from '../flags/flagPlace.js'
 import { retiredPatchUrl } from '../patches/retiredPatches.js'
 import { movedStickerPlace, movedStickerUrl } from '../stickers/stickerPlace.js'
 import { movedIdentificationUrl } from '../cards/cardPlace.js'
@@ -188,6 +190,7 @@ const initialView = () => {
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
   for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file']) url.searchParams.delete(key)
+  for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash)) url.hash = ''
   if (view !== 'generator') url.searchParams.set('view', view)
   writeHistory(url)
@@ -214,7 +217,7 @@ export const App = () => {
   }, [])
   // Detail views that own their metadata also name the selected page in the tab.
   useEffect(() => {
-    if (view === 'salaries' || view === 'initiatives' || view === 'events' || view === 'school-districts' || view === 'parties' || view === 'publications') return
+    if (view === 'salaries' || view === 'initiatives' || view === 'events' || view === 'school-districts' || view === 'parties' || view === 'publications' || view === 'flags') return
     const entry = [...VIEWS, ...HIDDEN_VIEWS].find(({ id }) => id === view)
     setDocumentMeta({
       title: view === 'generator' || !entry ? DEFAULT_TITLE : documentTitle(entry.label),
@@ -394,6 +397,12 @@ export const App = () => {
       {view === 'pins' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the pins…</p>}>
           <PinsView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'flags' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the flags…</p>}>
+          <FlagsView key={visit} />
         </Suspense>
       )}
 

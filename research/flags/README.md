@@ -1,0 +1,200 @@
+# Flags of British Columbia
+
+The Flags collection brings together documented flags, their best held artwork,
+and reusable vector pieces. Open it at [`?view=flags`](https://projects.ahmadjalil.com/PofBC/?view=flags)
+or open the separate [artwork pieces tab](https://projects.ahmadjalil.com/PofBC/?view=flags&flag-tab=pieces).
+The first collection snapshot was prepared on **6 December 2026**.
+
+## Coverage and artwork
+
+| Collection measure | Count | Meaning |
+| --- | ---: | --- |
+| Flag records | 106 | Distinct catalogue records after reviewed matches; historical and documented variants remain separate. |
+| Complete SVG drawings | 31 | One source vector, 27 community vectors and three reconstructions. |
+| Raster references used as primary artwork | 75 | The best held depiction where a complete matching vector has not been verified. |
+| Reusable SVG pieces | 20 | Separately catalogued symbols, heraldic artwork and isolated charges. |
+| Flag records linked to pieces | 11 | Records with relevant held artwork to support further work. |
+
+The 75 raster-primary records are not a count of every raster file. Original
+official illustrations, photographs and scans also remain attached to records
+whose preferred artwork is now SVG. This is an initial collection, not a claim
+to have recovered every B.C. flag or every vector master.
+
+Artwork format and flag evidence are separate fields:
+
+- **Source vector** retains native geometry from a publisher's own artwork.
+  The complete example here is the Franco-Columbian Pride flag, converted from
+  the federation's flag-only PDF with its original PDF retained.
+- **Community vector** is a published contributor rendition with its author,
+  source and terms. The 27 drawings include Commons artwork and existing
+  holdings; they are not described as official manufacturing masters.
+- **Reconstructed vector** identifies a new composition or interpretation. The
+  three complete reconstructions are the Simon Fraser University banner and
+  the two BC Ferries dogwood house-flag treatments.
+- **Raster reference** preserves a source illustration or photograph. A file
+  without a verified matching vector remains raster. An SVG containing an
+  image does not qualify as a complete vector.
+
+Official records, documented depictions, reported use and proposals also retain
+their own evidence labels. A contributor's SVG can illustrate an officially
+granted flag without becoming an official source file. Credits, source links,
+reuse statements and available hashes stay with each file, including inside
+downloads. Collection inclusion does not change those terms.
+
+## Travel InfoCentre, BC150 and reconstruction pieces
+
+The supplied Mr. PG photograph shows the **Travel InfoCentre** identity on the
+building and the flag. The matching official mark is retained from the
+government's 2002 *Trade-marks Journal*: it is a native **649 × 234 raster**, not
+vector artwork. The existing **Spirit of BC waving provincial flag** SVG is a
+verified useful motif. The complete Travel InfoCentre lettering, extended
+bands, layout and colours still need further reference. The flag is therefore
+listed with raster artwork and a component link. See the [tourism research](tourism.md)
+for the original PDF page, extraction method and limits on dating the photograph.
+
+The **BC150** flag likewise has a photographed reference and a matching native
+anniversary-mark component. Its held mark has blue lettering, whereas the
+photographed flag has light lettering on blue. The collection does not promote
+that different colourway to a completed flag. The components tab also keeps
+flag-shaped logos distinct from evidence that a physical flag was flown.
+
+The **SFU banner** demonstrates a documented reconstruction using existing
+geometry. Three books, a strawberry flower and an antique crown are isolated
+from the university's native heraldic artwork. Their paths, fills, outlines,
+internal transforms and paint order are preserved. The flat field, border and
+charge placement are composed against the official flag illustration. The
+result is explicitly a reconstruction; its measured layout is not a recovered
+manufacturing specification. The original raster remains available alongside
+the [composition manifest](sfu-source-composition.json) and
+[source comparison](sfu-source-comparison.png).
+
+## Records, sources and reviewed matches
+
+The input sets contain 119 accession records: 76 from existing holdings, 38
+imported records and five tourism or commemorative records. The public
+catalogue joins **seven reviewed vector/official pairs** and **six successive
+register confirmations**, producing 106 flag records. Raw accessions remain in
+their source files.
+
+| File | Purpose |
+| --- | --- |
+| [`src/flags/data/existing.json`](../../src/flags/data/existing.json) | Existing CHA flag illustrations, held complete vectors and reconstructions. Generated from existing artwork and research. |
+| [`src/flags/data/imported.json`](../../src/flags/data/imported.json) | Imported complete flag drawings and raster references. |
+| [`src/flags/data/tourism.json`](../../src/flags/data/tourism.json) | Travel InfoCentre, BC150, 1971 centennial and Olympic-era Spirit of BC records. |
+| [`src/flags/data/components.json`](../../src/flags/data/components.json) | The separate reusable-piece catalogue. Generated alongside existing records. |
+| [`src/flags/data/matches.json`](../../src/flags/data/matches.json) | Explicit reviewed primary/alternate pairs and their reasons. |
+| [`public/flags/catalogue.json`](../../public/flags/catalogue.json) | Generated merged catalogue, provenance and complete component register. |
+| [`src/flags/assets.js`](../../src/flags/assets.js) | Generated asset imports; existing artwork is reused without duplicate copies. |
+
+Matches require the same design, not merely a matching municipality name or
+heraldic project number. The [vector comparison sheet](vector-match-comparison.png)
+contains eight candidates: seven accepted pairs and the **rejected Lions Bay
+pair**. The village's lion/gull/waves flag and the heraldic mountain-and-two-lions
+banner remain distinct records. The six register confirmations have separate
+[review evidence](same-design-registers.json), including source-event dates and
+image comparisons. Distinct Abbotsford designs and Fernie's civic and ceremonial
+flags also remain separate.
+
+A reviewed match retains the primary stable ID, makes the alternate ID a working
+alias, keeps source records and dates, and retains the original illustration as
+a reference. A verified complete SVG becomes preferred artwork when the primary
+record held only a raster. Neither the source event nor the original evidence is
+discarded by this choice.
+
+### Dates describe their evidence
+
+Use **Granted**, **Confirmed**, **Registered**, **Published**, **First raised** or
+**Seen** according to what the source actually establishes. Heraldic grants,
+later confirmations, publication dates, upload dates and photographed sightings
+do not establish adoption. An **Adopted** claim requires a cited record that
+explicitly records adoption on an exact day, following the root
+[`AGENTS.md`](../../AGENTS.md) date discipline. Preserve an unresolved year or
+range as a qualified date note; do not infer an adoption date from it.
+
+## Adding or improving a flag
+
+1. Establish the flag and the particular design with a primary record or a
+   clearly attributed depiction. Record the organization, historical treatment,
+   evidence level, source URL and page or object locator. Look for a matching
+   existing flag and component before introducing another accession.
+2. Prefer verified native source geometry. Check the actual symbol, lettering,
+   layout and colourway against the flag reference. Inspect SVGs for embedded
+   raster content and active or external content. Preserve original files and
+   record any conversion or removal of unused content with input/output hashes.
+3. If a complete vector is unavailable, retain the best documented raster.
+   Record useful native pieces separately with their own provenance. List the
+   missing elements in the flag's reconstruction notes. A completed reconstruction
+   needs a reference, a reproducible method and an explicit reconstruction label.
+4. Update the relevant accession data and receipts. For generated existing
+   records or pieces, edit `scripts/build-existing-flags.py`; for the SFU native
+   charge extraction, edit `scripts/build-reconstructed-flags.py`. Add source
+   evidence to the corresponding research note rather than hand-editing generated
+   output alone.
+5. Propose a match only after comparing complete designs and their source
+   records. Add the primary and alternate IDs and the specific reason to
+   `src/flags/data/matches.json`. Keep a comparison or equivalent documented
+   basis. Similar names, shared charges and successive grants are not sufficient
+   on their own.
+6. Rebuild the generated files, run the checks below, and review the resulting
+   card, detail, references, component links and downloads in the interface.
+   Preserve source colours; improve contrast with the preview background.
+
+Further acquisition notes are in [existing artwork](existing-artwork.md),
+[imported sources](IMPORTED.md) and [tourism](tourism.md). Their JSON receipts
+record source URLs, credits, terms, retained file hashes and conversion methods.
+
+## Rebuild and validate
+
+Run these commands from the repository root. Python checks use the standard
+library and the retained files; they do not refetch source websites.
+
+```bash
+# Rebuild source-derived artwork and records in dependency order.
+python3 scripts/build-reconstructed-flags.py
+python3 scripts/build-existing-flags.py
+npm run build:flags
+
+# Check the frozen source imports and all generated output without rewriting it.
+python3 scripts/import-flag-sources.py --check
+python3 scripts/build-reconstructed-flags.py --check
+python3 scripts/build-existing-flags.py --check
+npm run check:flags
+```
+
+`npm run check:flags` verifies generated assets and catalogue output, runs the
+flag catalogue and URL-state unit tests, renders the collection and detail
+routes through Vite SSR under `/PofBC/`, and exercises the actual JSON and ZIP
+export functions. The download check verifies artwork bytes, attribution,
+selected records, component bundles and failure handling. It mocks the local
+HTTP/file-save boundary, so it does not test a browser's save dialog.
+
+The [Flags CI workflow](../../.github/workflows/flags.yml) runs the three Python
+checks and `npm run check:flags` on a scoped checkout. It fetches only the pinned
+`vendor/json-url` submodule required by `npm ci`; it does not deploy the site.
+The checks require Node 22 and Python 3.12 in CI. A missing imported source can
+be recovered deliberately with `python3 scripts/import-flag-sources.py --restore-missing`;
+see [recovery details](IMPORTED.md#verification-and-recovery) for the hash gate and
+conversion requirements.
+
+The implementation pass verified source-artwork comparisons and automated
+render/export behavior. **Interactive browser and responsive-layout review was
+not completed**: the local browser executable could not be installed and the
+available cloud browser could not reach localhost. SSR coverage is not a visual
+browser pass. Perform that review when a reachable preview is available.
+
+## Downloads and stable links
+
+The interface provides an individual artwork download, a JSON catalogue for the
+current flag selection, a complete-flag SVG ZIP for that selection, and a separate
+SVG-piece ZIP. ZIPs include attribution and machine-readable metadata; the flag
+bundle contains complete flag drawings, while the piece bundle contains the
+selected reusable artwork. Raster sources remain available from the detail
+records. The static `flags/catalogue.json` also includes all 20 reusable pieces.
+
+Links use `?view=flags&flag=<id>` for a flag and
+`?view=flags&flag-component=<id>` for a piece. For example, the
+[SFU banner](https://projects.ahmadjalil.com/PofBC/?view=flags&flag=cha-1393-flag-2)
+and its [native strawberry flower](https://projects.ahmadjalil.com/PofBC/?view=flags&flag-component=piece-sfu-strawberry-flower)
+have separate detail pages. Category, artwork-format and text filters are also
+stored in the URL. Reviewed alternate IDs continue to resolve to the retained
+record.
