@@ -51,6 +51,7 @@ export const tourismBriefSources = [
   source('vanoc-windup', 'Vancouver 2010 Games officially wrap up', 'Canadian Olympic Committee', 'https://olympic.ca/press/release-vancouver-2010-games-officially-wrap-up/', '2014'),
   source('tourism-2010-resource-citation', 'Demand Analysis Study for Cultural Performance/Events Spaces', 'City of Vancouver', 'https://vancouver.ca/files/cov/demand-analysis-study-cultural-performance-event-spaces-northeast-false-creek-hastings-park.pdf', 'December 2010'),
   source('tourism-2010-resource-archive', 'Archived Tourism 2010 Resource Centre', 'Tourism British Columbia · Internet Archive', 'https://web.archive.org/web/20090402233315/http://www.tourism2010.com:80/CMS/', 'April 2, 2009'),
+  source('tota-gazette-incorporation', 'B.C. Gazette, p. 1305: incorporation of society S-37345', 'B.C. Registrar of Companies', 'https://free.bcpublications.ca/civix/document/id/bcgaz1/hbcgaz1/1576251014#page=17', 'October 2, 1997'),
   source('tota-history', 'About TOTA', 'Thompson Okanagan Tourism Association', 'https://www.totabc.org/about'),
   source('destination-osoyoos-plan', 'Five Year Business Plan 2024–2029', 'Destination Osoyoos', 'https://www.destinationosoyoos.com/wp-content/uploads/2023/10/5-Year-Strategy-2024-2029.pdf'),
   source('itbc-history', 'Who We Are', 'Indigenous Tourism BC', 'https://www.indigenousbc.com/corporate/who-we-are/')
@@ -209,9 +210,9 @@ export const tourismProgramsSection = {
     {
       id: 'thompson-okanagan-tourism', title: 'Thompson Okanagan Tourism Association', kind: 'regional nonprofit society', statusLabel: 'Active',
       searchTerms: ['TOTA', 'Okanagan Valley Tourist Association', 'Okanagan Similkameen Tourist Association', 'Glenn Mandziuk'],
-      description: 'Founded in 1957 and incorporated in 1963, the association adopted its current name in 1997. The May 2009 issue reports that it appointed Glenn Mandziuk, previously CEO of Destination Osoyoos.',
+      description: 'TOTA traces its roots to 1957. The B.C. Gazette records incorporation of the present society on September 15, 1997; the legal transition from the earlier association is not verified. The May 2009 issue reports that it appointed Glenn Mandziuk, previously CEO of Destination Osoyoos.',
       current: 'TOTA is an industry-led nonprofit and one of Destination BC’s six regional destination management organizations. It lists Symphony Tourism Services and the Thompson Okanagan Tourism Foundation as subsidiaries.',
-      sourceRefs: [brief(12), cite('tota-history')],
+      sourceRefs: [brief(12), cite('tota-gazette-incorporation', 'Printed p. 1305, society S-37345'), cite('tota-history')],
       links: [link('TOTA history and subsidiaries', 'https://www.totabc.org/about'), gallery('TOTA in the logo gallery', 'collected-thompson-okanagan-tourism'), tourismRecord('Destination Osoyoos', 'destination-osoyoos')]
     },
     {
