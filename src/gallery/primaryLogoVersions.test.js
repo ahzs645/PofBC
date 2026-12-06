@@ -6,6 +6,7 @@ import { findGalleryEntry } from './collections.js'
 import { COLLECTED_DISPLAY } from './collectedDisplay.js'
 import reviewed from './primaryLogoVersions.json' with { type: 'json' }
 import { RECOVERY_PACKAGES } from './vectorRecovery.js'
+import { RECOVERED_IDENTITY_BODIES } from './recoveredIdentityData.js'
 
 const readPublic = (file) => readFileSync(new URL(`../../public/${file}`, import.meta.url))
 
@@ -26,7 +27,12 @@ test('primary-logo variants preserve the gallery design IDs, published sources, 
     }
     if (!variant) {
       assert.equal(entry.asset.id, id)
-      assert.equal(entry.identity.provenance, 'published_raster')
+      // A citation-only record can describe an existing publisher SVG (e.g. Ashcroft).
+      // Compare with the published source asset, not the citation or the displayed result.
+      const original = RECOVERED_IDENTITY_BODIES.flatMap((body) => body.assets).find((asset) => asset.id === id)
+      const expected = original?.isVector ? 'published_vector' : 'published_raster'
+      assert.equal(entry.identity.provenance, expected, id)
+      if (original) assert.equal(entry.asset.file, original.file, id)
       assert.equal(entry.versions, undefined)
       for (const source of record.alsoSeen) assert.ok(entry.asset.alsoSeen.includes(source))
       continue
