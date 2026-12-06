@@ -14,7 +14,18 @@ const hydro = {
   url: 'https://www.bchydro.com/siteinfo/standards/brandkit.html'
 }
 
+const rdos = {
+  title: 'Regional District of Okanagan-Similkameen Corporate Identity Guide, April 2, 2026 · PDF pages 5–6',
+  url: 'https://www.rdos.bc.ca/assets/Uploads/Corporate-Identity-Guide-2026.pdf#page=5'
+}
+
 export const LOGO_BRAND_GUIDELINES = {
+  'rd-okanagan-similkameen-website': rdos,
+  'rd-okanagan-similkameen-horizontal': rdos,
+  'source-recovered-municipal-salmon-arm-website-logo': {
+    title: 'Salmon Arm Place Brand Book, 2019 · Small City, Big Ideas lockup on PDF page 43',
+    url: 'https://www.saeds.ca/userfiles/file/brand/SalmonArm-BrandGuideline-2019.pdf#page=43'
+  },
   'bc-hydro-current-colour': hydro,
   'bc-hydro-current-signage': hydro,
   'bc-hydro-current-symbol': hydro,
