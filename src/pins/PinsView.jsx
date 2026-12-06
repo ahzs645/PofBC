@@ -13,6 +13,7 @@ import { PINS, PIN_SERIES } from './catalogue.js'
 import { INTERIOR_UNIVERSITY_PINS } from './interior-university/pins.js'
 import { NOVELTY_PINS } from './novelty/pins.js'
 import { FOREST_BRANCH_PINS } from './forest-branch/pins.js'
+import { ENVIRONMENT_YOUTH_TEAM_PINS } from './environment-youth-team/pins.js'
 import { prefixIds } from './prefixIds.js'
 import welcomeThumb from './novelty/welcome-bc-pattison.svg?url'
 import campfiresThumb from './forest-branch/forest-branch-campfires.svg?url'
@@ -38,8 +39,15 @@ const society = (id) => {
 }
 const novelty = fromData(NOVELTY_PINS)
 const forestBranch = fromData(FOREST_BRANCH_PINS)
+const environmentYouthTeam = fromData(ENVIRONMENT_YOUTH_TEAM_PINS)
+const eTeamFile = `${BASE}${ENVIRONMENT_YOUTH_TEAM_PINS['bc-e-team'].file}`
 
 const LOADERS = {
+  'bc-e-team': environmentYouthTeam('bc-e-team', async () => {
+    const response = await fetch(eTeamFile)
+    if (!response.ok) throw new Error(`BC E-Team artwork: ${response.status}`)
+    return response.text()
+  }),
   'ius-enamel-pin': society('ius-enamel-pin'),
   'northern-u-button': society('northern-u-button'),
   'say-yes-button': society('say-yes-button'),
@@ -48,6 +56,7 @@ const LOADERS = {
 }
 
 const THUMBNAILS = {
+  'bc-e-team': eTeamFile,
   ...Object.fromEntries(Object.entries(INTERIOR_UNIVERSITY_PINS).map(([id, { file }]) => [id, served(file)])),
   'welcome-bc-pattison': welcomeThumb,
   'forest-branch-campfires': campfiresThumb

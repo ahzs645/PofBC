@@ -68,6 +68,7 @@ export const RECREATION_MARKS = new Set(DEPARTMENTAL_MARKS[RECREATION_COLLECTION
 export const INITIATIVE_MARKS = {
   'specimens-bear-aware-1997': { initiative: 'bear-aware-1997', marks: ['be-bear-aware-paw-lockup'] },
   'specimens-environment-youth-corps': { initiative: 'environment-youth-corps', marks: ['environment-youth-corps-lockup'] },
+  'specimens-environment-youth-team': { initiative: 'environment-youth-team', marks: ['bc-e-team-pin-photograph', 'bc-e-team-period-print-2001'] },
   'specimens-firesmart-bc': {
     initiative: 'firesmart-bc',
     marks: ['firesmart-bc-signature', 'firesmart-bc-wildfire-mitigation', 'firesmart-bc-local-collective', 'firesmart-bc-plant-program',

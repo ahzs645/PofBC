@@ -9,6 +9,8 @@ import { PINS, PIN_SERIES, pinIds } from './catalogue.js'
 import { INTERIOR_UNIVERSITY_PINS } from './interior-university/pins.js'
 import { NOVELTY_PINS } from './novelty/pins.js'
 import { FOREST_BRANCH_PINS } from './forest-branch/pins.js'
+import { ENVIRONMENT_YOUTH_TEAM_PINS } from './environment-youth-team/pins.js'
+import { initiativeById } from '../initiatives/initiatives.js'
 import { prefixIds } from './prefixIds.js'
 import { ENAMEL_STYLES, FACE_SHAPES, constructionProblems, diameterWords } from './construction.js'
 import { blankGeometry, centroid, enamelFacePoint, outlineMm, outlinePoints } from './enamelPin.js'
@@ -23,12 +25,13 @@ import { IDENTITY_SUBJECTS } from '../gallery/identitySubjects.js'
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const RECORDS = JSON.parse(read('../../public/unbc-origins/assets.json'))
 const DRAWINGS = {
+  'bc-e-team': read('../../public/initiatives/environment-youth-team/bc-e-team-flat.svg'),
   ...Object.fromEntries(Object.entries(INTERIOR_UNIVERSITY_PINS).map(([id, { file, prefix }]) => [id, prefixIds(read(`../../public/unbc-origins/svg/${file}`), prefix)])),
   'welcome-bc-pattison': read('./novelty/welcome-bc-pattison.svg'),
   'forest-branch-campfires': read('./forest-branch/forest-branch-campfires.svg')
 }
-const PREFIXES = { 'welcome-bc-pattison': 'wbc-', 'forest-branch-campfires': 'fbc-' }
-const ALL_PINS = { ...INTERIOR_UNIVERSITY_PINS, ...NOVELTY_PINS, ...FOREST_BRANCH_PINS }
+const PREFIXES = { 'welcome-bc-pattison': 'wbc-', 'forest-branch-campfires': 'fbc-', 'bc-e-team': 'ect-' }
+const ALL_PINS = { ...INTERIOR_UNIVERSITY_PINS, ...NOVELTY_PINS, ...FOREST_BRANCH_PINS, ...ENVIRONMENT_YOUTH_TEAM_PINS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))
 const SUBJECTS = new Set(IDENTITY_SUBJECTS.map(({ id }) => id))
@@ -115,7 +118,8 @@ test('every link lands somewhere that exists, and no text has an em dash', () =>
       for (const text of words.filter(Boolean)) assert.ok(!text.includes('—') && !text.includes(' - '), `${id}/${partId}: ${text}`)
       for (const block of panel.blocks ?? []) {
         for (const { to } of block.links ?? []) {
-          if (to.view === 'posters') assert.ok(POSTERS[to.poster], `${id}/${partId}: no poster ${to.poster}`)
+          if (to.view === 'initiatives') assert.ok(initiativeById(to.initiative), `${id}/${partId}: no initiative ${to.initiative}`)
+          else if (to.view === 'posters') assert.ok(POSTERS[to.poster], `${id}/${partId}: no poster ${to.poster}`)
           else if (to.view === 'signs') assert.ok(SIGNS[to.sign], `${id}/${partId}: no sign ${to.sign}`)
           else if (to.view === 'cards') assert.ok(CARDS[to.card], `${id}/${partId}: no card ${to.card}`)
           else if (to.view === 'internal') assert.ok(to.internal === 'forests' && FOREST_LOGOS.some(({ id: logo }) => logo === to['internal-logo']), `${id}/${partId}: no logo ${to['internal-logo']}`)

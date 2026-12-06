@@ -1,5 +1,6 @@
 import { bearAwareGalleryId, bearAwareId, bearAwareReport, bearAwareTitle } from '../initiatives/bearAwareArtwork.js'
 import { environmentYouthCorpsAd, environmentYouthCorpsGalleryId, environmentYouthCorpsId, environmentYouthCorpsReprint } from '../initiatives/environmentYouthCorpsArtwork.js'
+import { environmentYouthTeamGalleryId, environmentYouthTeamId, eTeamPeriodRaster } from '../initiatives/environmentYouthTeamArtwork.js'
 import { fireSmartGuide } from './fireSmart.js'
 import { strongerBCGuide, strongerBCMatrix } from './strongerBC.js'
 import { buyBCStandards } from './buyBC.js'
@@ -95,6 +96,13 @@ export const RECONCILED_SUBJECTS = [
     sources: [environmentYouthCorpsAd, environmentYouthCorpsReprint],
     note: 'The provincial youth employment and training program used this mark in its June 1990 recruitment advertisements.',
     nextAction: 'Locate original production artwork or printed program material with the same mark.'
+  }),
+  subject({
+    id: environmentYouthTeamId, label: 'Environment Youth Team', kind: 'service-brand',
+    collectionIds: [environmentYouthTeamGalleryId], aliases: ['BC E-Team', 'E-Team', 'EYT'],
+    sources: [{ title: 'Landmark, Spring 2001, BC E-Team emblem', url: eTeamPeriodRaster.sourcePage }],
+    note: 'The Environment Youth Team is documented separately from the earlier Environment Youth Corps. Its printed emblem is dated; the pin’s manufacture date is unverified.',
+    nextAction: 'Locate an original artwork master or a dated pin issue record.'
   }),
   subject({
     id: 'firesmart-bc', label: 'FireSmart BC', kind: 'service-brand',

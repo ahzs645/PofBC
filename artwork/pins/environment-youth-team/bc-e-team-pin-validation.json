@@ -1,0 +1,137 @@
+{
+  "result": "pass",
+  "scope": "Targeted headless GLB structure, geometry, material, embedded PNG texture and scale validation; no WebGL rendering or manufacturing validation.",
+  "artifact": "bc-e-team-pin.glb",
+  "byteLength": 205316,
+  "sha256": "1b8fa15ab7527f3e78145923faf80142592fd69767eb4617c781f337974670fe",
+  "engine": "PofBC src/pins/enamelPin.js buildEnamelPin",
+  "exportPath": "PofBC src/badges/badgeScene.js BadgeScene.prototype.glb",
+  "threeVersion": "184",
+  "recipe": {
+    "widthMm": 19.05,
+    "thicknessMm": 1.4,
+    "sizeStatus": "illustrative",
+    "fittingStatus": "seen",
+    "enamel": "soft"
+  },
+  "physicalMeasurements": false,
+  "units": "metres",
+  "wrapperScale": [
+    0.001,
+    0.001,
+    0.001
+  ],
+  "sizeMetres": [
+    0.019049999237060546,
+    0.019049999237060546,
+    0.009700000034570694
+  ],
+  "sizeMm": [
+    19.049999237060547,
+    19.049999237060547,
+    9.700000034570694
+  ],
+  "sourceMeshes": [
+    {
+      "name": "pin blank",
+      "vertices": 3084,
+      "indexed": false
+    },
+    {
+      "name": "pad",
+      "vertices": 196,
+      "indexed": true
+    },
+    {
+      "name": "post",
+      "vertices": 124,
+      "indexed": true
+    },
+    {
+      "name": "post tip",
+      "vertices": 83,
+      "indexed": true
+    },
+    {
+      "name": "clutch plate",
+      "vertices": 2304,
+      "indexed": false
+    },
+    {
+      "name": "clutch wing left",
+      "vertices": 58,
+      "indexed": true
+    },
+    {
+      "name": "clutch wing right",
+      "vertices": 58,
+      "indexed": true
+    }
+  ],
+  "exported": {
+    "meshes": 7,
+    "primitives": 8,
+    "vertices": 7602,
+    "triangles": 2156,
+    "materials": [
+      "enamel face",
+      "plated metal",
+      "clutch"
+    ],
+    "images": [
+      {
+        "index": 0,
+        "width": 1024,
+        "height": 1024,
+        "byteLength": 4176,
+        "sha256": "0612662d51439cf09640deee31e0200f8b88e09ea3dfaa817b59ae6df5364d1d"
+      },
+      {
+        "index": 1,
+        "width": 2048,
+        "height": 2048,
+        "byteLength": 16416,
+        "sha256": "b22aad9b1d9266ebe3949566bfefe6c13f3e44fbb741bde5b4018243d30d34f9"
+      },
+      {
+        "index": 2,
+        "width": 1024,
+        "height": 1024,
+        "byteLength": 4176,
+        "sha256": "0612662d51439cf09640deee31e0200f8b88e09ea3dfaa817b59ae6df5364d1d"
+      }
+    ],
+    "extensionsUsed": [
+      "KHR_materials_specular",
+      "EXT_materials_bump"
+    ]
+  },
+  "checks": {
+    "validGlbV2": true,
+    "finitePositionNormalAndUvData": true,
+    "nonzeroNormals": true,
+    "embeddedPngTexturesDecoded": true,
+    "colourAndMetalnessAndBumpMaps": true,
+    "noExternalTextureDependencies": true,
+    "metreScale": true,
+    "provenanceRetained": true,
+    "physicalMeasurementsFalse": true
+  },
+  "sourceHashes": {
+    "source": "PofBC enamelPin.js and BadgeScene.glb; headless export of the application construction recipe",
+    "artworkSha256": "cca61029e873b5877c1bae9c562cc68dec5b3cc5fe3cbd48f9ea9715bef0e60c",
+    "recipeModuleSha256": "10530207debb4ef3022f2181d2c204b47aaa78ffbce353caa632d75cda8f839f",
+    "engineSha256": "676d362a2d711f5478a0341d557333be0a8d2de6947891fb369e33f66c7bf672",
+    "exporterSha256": "40f790680a066d31f4c6186c7528dca3b90a4bad825752158aa064b617fddb41",
+    "units": "metres; application geometry in millimetres under a 0.001 wrapper scale"
+  },
+  "caveats": [
+    "Modern reconstruction from photographs; not an original manufacturer model or measured scan.",
+    "Width is nominal and illustrative; a dealer describes an approximately three-quarter-inch specimen.",
+    "Thickness and post dimensions are illustrative. The application engine uses generic post and butterfly-clutch geometry; it does not reproduce the photographed round gold clutch exactly.",
+    "Colours and enamel/metal finishes are photographic estimates, not an official material specification.",
+    "The outline is extruded geometry; lettering and enamel boundaries are texture/bump shading, not separate raised manufacturing solids.",
+    "The GLB uses EXT_materials_bump. Viewers without that optional extension may display the colour and metalness textures with reduced surface relief.",
+    "This validation checks generated geometry, textures, materials and GLB structure without WebGL; it is not a browser-rendering or fabrication test."
+  ]
+}

@@ -1,6 +1,7 @@
 import { bearAwareId, bearAwareIndex } from './bearAwareArtwork.js'
 import { FIRE_SMART_INITIATIVES } from './fireSmartIndex.js'
 import { YOUTH_PROGRAMS } from './youthProgramsIndex.js'
+import { environmentYouthTeamId, environmentYouthTeamIndex } from './environmentYouthTeamArtwork.js'
 import { ancestorsOf, partsOf, templateInitiative } from './initiativeModel.js'
 import { educationProvinceId, educationProvinceTitle, educationProvinceWordmark } from './educationProvinceArtwork.js'
 
@@ -106,6 +107,7 @@ export const INITIATIVES = [
     }
   },
   ...YOUTH_PROGRAMS,
+  environmentYouthTeamIndex,
   {
     id: 'spirit-of-2010', title: 'Spirit of 2010', subtitle: 'Government of British Columbia',
     summary: 'British Columbia promoted tourism, trade and investment ahead of the Vancouver 2010 Olympic and Paralympic Winter Games. A framed Spirit of 2010 emblem appears in provincial and federal publications.',
@@ -508,6 +510,10 @@ const gamesenseDetail = () => ({
 
 // Literal imports let the bundler keep each initiative's data in its own deferred chunk.
 const LOADERS = {
+  [environmentYouthTeamId]: async () => {
+    const { environmentYouthTeamDetail } = await import('./environmentYouthTeam.js')
+    return environmentYouthTeamDetail(environmentYouthTeamIndex)
+  },
   [bearAwareId]: async () => {
     const { bearAwareDetail } = await import('./bearAware.js')
     return bearAwareDetail(bearAwareIndex)
