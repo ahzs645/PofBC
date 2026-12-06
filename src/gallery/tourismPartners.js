@@ -206,12 +206,14 @@ const records = [
     cover: 'nbcta-horizontal'
   },
   {
-    id: tota, name: 'Thompson Okanagan Tourism Association', kind: organization, from: 1957,
+    id: tota, name: 'Thompson Okanagan Tourism Association', kind: organization, from: 1997,
     aliases: ['TOTA', 'Okanagan Valley Tourist Association', 'Okanagan Similkameen Tourist Association'], officialUrl: 'https://www.totabc.org/about',
     description: 'The industry-led nonprofit society coordinates destination development, stewardship and marketing in the Thompson Okanagan region.',
-    history: 'Founded in 1957 and incorporated in 1963, the association began as the Okanagan Valley Tourist Association, later became the Okanagan Similkameen Tourist Association, and adopted its current name in 1997. It moved to a no-fee stakeholder model in 2009. The 2012 regional strategy draft and 2017 Destination BC newsletter both show the four-colour TOTA signature.',
+    history: 'The B.C. Gazette records incorporation of the present society, S-37345, on September 15, 1997. TOTA traces its roots to 1957 and reports an earlier incorporation in 1963; the legal transition from the earlier Okanagan Valley and Okanagan Similkameen tourism associations is not verified. It moved to a no-fee stakeholder model in 2009. The 2012 regional strategy draft and 2017 Destination BC newsletter both show the four-colour TOTA signature.',
     relations: [regionalPartner],
-    sources: [source('TOTA association history and governance', 'https://www.totabc.org/about'), source('TOTA stakeholder model', 'https://www.totabc.org/join-tota'),
+    sources: [source('B.C. Gazette, October 2, 1997, p. 1305: incorporation of society S-37345', 'https://free.bcpublications.ca/civix/document/id/bcgaz1/hbcgaz1/1576251014#page=17'),
+      source('Provincial tourism agreement, May 2012, PDF p. 2: certificate No. 37345', dbc + 'content/uploads/2018/06/FY14-Regional-Contract-Thompson-Okanagan-1.pdf#page=2'),
+      source('TOTA association history and governance', 'https://www.totabc.org/about'), source('TOTA stakeholder model', 'https://www.totabc.org/join-tota'),
       source('TOTA Sustainable Tourism Observatory annual reports', 'https://www.totabc.org/legacy-stewardship-projects/insto-member'),
       source('February 2012 Thompson Okanagan regional tourism strategy draft, cover', 'https://coldstream.civicweb.net/document/2370/#page=1'), partnerNews2017],
     cover: 'tota-stacked-current'
