@@ -20,6 +20,10 @@ const rdos = {
 }
 
 export const LOGO_BRAND_GUIDELINES = {
+  'municipal-richmond-strategic-plan-highlights': {
+    title: 'City of Richmond Community Wayfinding Strategy · reverse logo on PDF page 68',
+    url: 'https://citycouncil.richmond.ca/agendafiles/Revised_Open_GP_7-7-2025.pdf#page=68'
+  },
   'rd-okanagan-similkameen-website': rdos,
   'rd-okanagan-similkameen-horizontal': rdos,
   'source-recovered-municipal-salmon-arm-website-logo': {

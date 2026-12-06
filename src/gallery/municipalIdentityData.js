@@ -1340,7 +1340,7 @@ export const MUNICIPAL_IDENTITY_BODIES = [
     "current": true,
     "status": "asset-collected",
     "observedDate": "2026-11-16",
-    "notes": "The City of Richmond’s logo, as served by its website. Its adoption date and earlier versions are not established.",
+    "notes": "City Council adopted the heron identity on June 9, 2008, without the proposed Soar Beyond slogan, and discontinued Better in Every Way.",
     "assets": [
       {
         "id": "source-municipal-richmond-website-logo",
@@ -1397,6 +1397,14 @@ export const MUNICIPAL_IDENTITY_BODIES = [
         "dateNote": "Publication date, not an adoption date.",
         "observedDate": "2026-11-16",
         "evidenceType": "native-pdf-vector-extraction",
+        "adoption": {
+          "date": "2008-06-09",
+          "note": "Council adopted the new corporate identity and logo, excluding the proposed Soar Beyond slogan. Council separately discontinued Better in Every Way.",
+          "source": {
+            "title": "City of Richmond regular Council minutes, June 9, 2008, item 7 (PDF page 4)",
+            "url": "https://citycouncil.richmond.ca/__shared/assets/DOC06100820518.pdf#page=4"
+          }
+        },
         "notes": "The heron logo; the same design and colours as the website logo.",
         "fidelityNote": "Every shape is a path the PDF itself draws, kept in the PDF’s own colours (as MuPDF converts them to RGB) and the PDF’s own geometry. Only the logo’s paths are kept. No tracing, redrawing or recolouring.",
         "darkBackground": false,
