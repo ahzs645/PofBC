@@ -683,6 +683,27 @@ loading and viewer, given a catalogue. A sign is added as a poster is: its drawi
 
 ---
 
+## Survey markers
+
+**Survey markers** in the Objects menu (`?view=survey-markers`) collects British Columbia survey caps
+and control tablets. Nine specimen and base-face reconstructions cover seven face configurations;
+dated examples of a shared face are selectable variants. Open a marker to inspect its crown,
+inscriptions, field stamps, evidence and organization links on the same stage as Signs and Pins.
+Each full face has bronze and monochrome SVG downloads, with additional modern crown/lettering
+components: 24 self-contained vector files altogether.
+
+The markers link to their historically appropriate departments and, separately, present
+administrators or records custodians. Those historical departments and LTSA link back to the
+collection from their organization pages. Dates are specimen inscriptions, not asserted design
+adoptions; uncertain stamps and incomplete references stay explicit.
+
+Artwork, reproducible generators, font notices and source records are documented in
+[`artwork/survey-markers/`](artwork/survey-markers/README.md). The collection lives in
+`src/survey-markers/`; `node --test src/survey-markers/surveyMarkers.test.js` checks vector integrity,
+viewer parts and historical/current organization destinations. `node scripts/build-survey-markers.mjs --check` verifies byte-identical reconstruction from the bundled font inputs.
+
+---
+
 ## Patches
 
 **Patches** in the title menu (`?view=patches`) is the patch library of

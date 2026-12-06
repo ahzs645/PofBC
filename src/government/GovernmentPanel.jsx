@@ -18,6 +18,7 @@ import { SupportProvided, RuralHealthConnections } from './FundingHistory.jsx'
 import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { PayTotals } from './PayTotals.jsx'
 import { LogoCard } from './LogoCard.jsx'
+import { SurveyMarkersCard } from '../survey-markers/SurveyMarkersCard.jsx'
 import { StoryText } from './StoryText.jsx'
 import { lifespanOf, ministryAt, officeHoldersTo, pathToPeople, periodsOf, PRESENT_YEAR } from './snapshot.js'
 import { ElectionStages, EventsCard, EvidenceCard, ParliamentCard, RelationsCard, StaffingCard } from './AtlasCards.jsx'
@@ -901,6 +902,7 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
       <SupportProvided id={node.id} />
       <RuralHealthConnections id={node.id} />
       {(isBody || node.kind === 'ministry') && <LogoCard node={node} theme={theme} />}
+      <SurveyMarkersCard node={node} />
       <Suspense fallback={null}><Salaries key={node.id} node={node} year={year} /></Suspense>
       <PayTotals id={node.id} />
       <Suspense fallback={null}><Money key={node.id} node={node} year={year} /></Suspense>

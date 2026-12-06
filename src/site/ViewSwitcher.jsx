@@ -44,6 +44,7 @@ export const VIEWS = [
   { id: 'certificates', label: 'Certificates', group: 'objects', description: 'Historical certificates and a guilloché border generator' },
   { id: 'stickers', label: 'Stickers', group: 'objects', description: 'BC Parks outreach artwork and the stickers that carried it' },
   { id: 'pins', label: 'Pins', group: 'objects', description: 'Pins and buttons by series, every part clickable for its history' },
+  { id: 'survey-markers', label: 'Survey markers', group: 'objects', description: 'British Columbia survey caps, reconstructed as vectors with their dates, sources and organizations', badge: 'New' },
   { id: 'patches', label: 'Patches', group: 'objects', description: 'Patches by organization, sewn as embroidery' },
   { id: 'badges', label: 'Badges', group: 'objects', description: 'Metal badges by organization' },
   { id: 'paper-models', label: 'Paper Models', group: 'objects', description: 'Fold-up models to print, folded step by step in PackCAD', badge: 'New' },

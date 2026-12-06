@@ -5,6 +5,7 @@ import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
 import { FundingHistory, SupportProvided } from './FundingHistory.jsx'
 import { LogoCard } from './LogoCard.jsx'
+import { SurveyMarkersCard } from '../survey-markers/SurveyMarkersCard.jsx'
 import { PayTotals } from './PayTotals.jsx'
 import { initiativesForBody } from '../initiatives/initiatives.js'
 import {
@@ -126,6 +127,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
           <SupportProvided id={selected.id} />
           {selected.fundingHistory && <FundingHistory rows={selected.fundingHistory} />}
           <LogoCard node={selected} theme={themeName} />
+          <SurveyMarkersCard node={selected} />
 
           {selected.relationships.length > 0 && <section className="gov-card" aria-labelledby="related-connections">
             <h2 className="gov-card__heading" id="related-connections">Connections</h2>
