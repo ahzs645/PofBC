@@ -8,7 +8,7 @@ Generated from accepted source manifests and the source backlog by `npm run buil
 | employee-schedule-not-yet-located | 1 |
 | held-for-review | 126 |
 | held-unparsed | 23 |
-| imported | 1524 |
+| imported | 1526 |
 | official-archive-found-awaiting-document-selection | 1 |
 | official-archive-found-awaiting-extraction | 1 |
 | official-source-indexed-awaiting-validation | 2 |
@@ -1628,6 +1628,8 @@ Generated from accepted source manifests and the source backlog by `npm run buil
 | Vancouver school district | 2023/24 | imported | 3,187 | [School District No. 39 (Vancouver), fiscal year ended June 30, 2024: employees](https://media.vsb.bc.ca/media/Default/medialib/2023-2024-statement-of-financial-information.784fac77630.pdf) | Accepted normalized records are included in the build; see the source manifest for validation and reporting scope. |
 | Vancouver school district | 2024/25 | imported | 3,360 | [School District No. 39 (Vancouver), fiscal year ended June 30, 2025: employees](https://media.vsb.bc.ca/media/Default/medialib/2024-2025-statement-of-financial-information.300e3385920.pdf) | Accepted normalized records are included in the build; see the source manifest for validation and reporting scope. |
 | Vancouver school district | 2024/25 | imported | 11 | [School District No. 39 (Vancouver), fiscal year ended June 30, 2025: trustees](https://media.vsb.bc.ca/media/Default/medialib/2024-2025-statement-of-financial-information.300e3385920.pdf) | Accepted normalized records are included in the build; see the source manifest for validation and reporting scope. |
+| Vancouver school district | 2025/26 | imported | 3,374 | [School District No. 39 Statement of Financial Information 2025/26: employees](https://media.vsb.bc.ca/media/Default/medialib/2025-2026-statement-of-financial-information.7838be94596.pdf) | Accepted normalized records are included in the build; see the source manifest for validation and reporting scope. |
+| Vancouver school district | 2025/26 | imported | 11 | [School District No. 39 Statement of Financial Information 2025/26: trustees](https://media.vsb.bc.ca/media/Default/medialib/2025-2026-statement-of-financial-information.7838be94596.pdf) | Accepted normalized records are included in the build; see the source manifest for validation and reporting scope. |
 | Village of Anmore | 2023 | imported | 3 | [Village of Anmore 2023 Statement of Financial Information: employees](https://anmore.com/wp-content/uploads/2024/06/2023-SOFI.pdf) | Accepted normalized records are included in the build; see the source manifest for validation and reporting scope. |
 | Village of Belcarra | 2010 | imported | 2 | [Village of Belcarra 2010 SOFI: employee-remuneration](https://belcarra.ca/assets/media/2019/05/2010_SOFI_Report.pdf) | Accepted normalized records are included in the build; see the source manifest for validation and reporting scope. |
 | Village of Belcarra | 2011 | held-unparsed | — | [Village of Belcarra 2011 disclosure](https://belcarra.ca/assets/media/2019/05/2011_SOFI_Report.pdf) | Official report located; employee extraction remains unreviewed. |
