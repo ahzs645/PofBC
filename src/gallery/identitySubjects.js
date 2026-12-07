@@ -2530,9 +2530,21 @@ const CURATED_SUBJECTS = [
       {
         "title": "BCLC GameSense",
         "url": "https://corporate.bclc.com/player-health/gamesense.html"
+      },
+      {
+        "title": "GameSense Graphic Standards Manual · early open wordmark, filed December 2014 · PDF page 118",
+        "url": "https://massgaming.com/wp-content/uploads/Commissioners-Packet-12-18-14.pdf#page=118"
+      },
+      {
+        "title": "GameSense 2.0 Interim Style Guide · November 2017 capsule branding",
+        "url": "https://massgaming.com/wp-content/uploads/GameSense-2.0-Interim-Style-Guide-11-7-17.pdf#page=1"
+      },
+      {
+        "title": "CIPO registration 1959347 · BCLC white-on-green GameSense mark",
+        "url": "https://ised-isde.canada.ca/cipo/trademark-search/1959347"
       }
     ],
-    "nextAction": "Collect the program identity and distinguish BCLC originals from other licensed applications.",
+    "nextAction": "Keep BCLC’s early open wordmark and later capsule separate from licensed adaptations.",
     "note": "GameSense is a program identity; licensed use elsewhere does not create another BC organization.",
     "relations": [
       {
