@@ -1,0 +1,555 @@
+{
+  "version": 4,
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "status": "reconstruction",
+  "artworkLicenseNote": "Original historic marks remain attributed to their issuing body; font outlines use Liberation Sans under SIL OFL 1.1. No source photographs are embedded.",
+  "fonts": [
+    {
+      "name": "Liberation Sans Regular",
+      "file": "LiberationSans-Regular.ttf",
+      "sha256": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+      "license": "SIL OFL 1.1",
+      "source": "https://github.com/liberationfonts/liberation-fonts"
+    },
+    {
+      "name": "Liberation Sans Bold",
+      "file": "LiberationSans-Bold.ttf",
+      "sha256": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+      "license": "SIL OFL 1.1",
+      "source": "https://github.com/liberationfonts/liberation-fonts"
+    }
+  ],
+  "specimens": [
+    {
+      "prefix": "flora-1948",
+      "stem": "bc-survey-branch-flora-1948",
+      "year": "1948",
+      "title": "British Columbia Survey Branch — Flora Peak specimen marked 1948",
+      "crown": "flora",
+      "centre": "543",
+      "lower": "272",
+      "sources": [
+        {
+          "title": "UBC Library Research Commons — Understanding Map Projections: Datums",
+          "url": "https://ubc-library-rc.github.io/map-projections/content/datum.html",
+          "image": "https://ubc-library-rc.github.io/map-projections/images/surveyMon.jpg",
+          "credit": "Photograph by Maya Daurio; Flora Peak, Chilliwack Lake Provincial Park"
+        }
+      ],
+      "limitations": [
+        "1948 is the photographed specimen marking, not a proven design-adoption date.",
+        "The source is a small oblique photograph; tiny crown details, field-stamp forms, and the circular face are approximated.",
+        "Central 543 and lower 272 are visual transcriptions; no survey record identification is asserted.",
+        "A precise position mark is not added because it is not clearly visible in the photograph."
+      ],
+      "seen": "1948",
+      "dateNote": "Year stamped on the photographed specimen; not an adoption record.",
+      "assets": {
+        "mono": {
+          "file": "bc-survey-branch-flora-1948-mono.svg",
+          "sha256": "aaa007f70181e0731f523db5520cd3523e579a78948913de5b52f0b02c86c0b6"
+        },
+        "bronze": {
+          "file": "bc-survey-branch-flora-1948-bronze.svg",
+          "sha256": "d74146874d12530356693822f38000149c2d9f68e39dfd735c17d8f742812501"
+        }
+      },
+      "parts": [
+        {
+          "id": "flora-1948-body",
+          "label": "Circular cap face",
+          "bounds": [
+            39,
+            39,
+            922,
+            922
+          ]
+        },
+        {
+          "id": "flora-1948-crown",
+          "label": "Observed crown artwork",
+          "bounds": [
+            413,
+            89,
+            174,
+            97
+          ]
+        },
+        {
+          "id": "flora-1948-outer-name",
+          "label": "BRITISH COLUMBIA lettering",
+          "bounds": [
+            48,
+            94,
+            904,
+            510
+          ]
+        },
+        {
+          "id": "flora-1948-outer-service",
+          "label": "SURVEY BRANCH",
+          "bounds": [
+            61,
+            511,
+            869,
+            435
+          ]
+        },
+        {
+          "id": "flora-1948-penalty-ring",
+          "label": "Historical removal-warning lettering",
+          "bounds": [
+            150,
+            195,
+            700,
+            650
+          ]
+        },
+        {
+          "id": "flora-1948-year",
+          "label": "Specimen year 1948",
+          "bounds": [
+            390,
+            205,
+            218,
+            75
+          ]
+        },
+        {
+          "id": "flora-1948-centre-stamp",
+          "label": "Observed central stamp 543",
+          "bounds": [
+            411,
+            450,
+            170,
+            85
+          ]
+        },
+        {
+          "id": "flora-1948-lower-stamp",
+          "label": "Observed lower stamp 272",
+          "bounds": [
+            354,
+            821,
+            184,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "legal-1951",
+      "stem": "bc-legal-survey-1951",
+      "year": "1951",
+      "title": "British Columbia Legal Survey — elaborate-crown specimen marked 1951",
+      "crown": "ornate",
+      "centre": "2301",
+      "lower": null,
+      "sources": [
+        {
+          "title": "User-supplied photograph of the 1951 cap",
+          "file": "857984854_10166051621546882_592787025068481056_n.jpg",
+          "credit": "User-supplied reference; original photographer and location not established"
+        }
+      ],
+      "limitations": [
+        "1951 is a specimen marking, not a proven date of adoption for this crown or cap.",
+        "The smaller number at the lower rim is obscured by pine needles and shadows and is deliberately omitted.",
+        "Thin needle shadows and surface scratches are not reproduced as surveyed boundary lines.",
+        "The detailed crown is manually reconstructed from an oblique, weathered casting; fine ornament remains interpretive."
+      ],
+      "seen": "1951",
+      "dateNote": "Year stamped on the photographed specimen; not an adoption record.",
+      "assets": {
+        "mono": {
+          "file": "bc-legal-survey-1951-mono.svg",
+          "sha256": "e055edf7a324cabfcca3c7f966f9db848dc8fdf6d1ec451c21dc971c93cff06a"
+        },
+        "bronze": {
+          "file": "bc-legal-survey-1951-bronze.svg",
+          "sha256": "cce944153bd5e04a844fe4c67ee4cfc6d0c0602f89f51e08f9de2477421d7934"
+        }
+      },
+      "parts": [
+        {
+          "id": "legal-1951-body",
+          "label": "Circular cap face",
+          "bounds": [
+            39,
+            39,
+            922,
+            922
+          ]
+        },
+        {
+          "id": "legal-1951-crown",
+          "label": "Observed crown artwork",
+          "bounds": [
+            382,
+            63,
+            236,
+            160
+          ]
+        },
+        {
+          "id": "legal-1951-outer-name",
+          "label": "BRITISH COLUMBIA lettering",
+          "bounds": [
+            48,
+            94,
+            904,
+            510
+          ]
+        },
+        {
+          "id": "legal-1951-outer-service",
+          "label": "LEGAL SURVEY",
+          "bounds": [
+            61,
+            577,
+            869,
+            369
+          ]
+        },
+        {
+          "id": "legal-1951-penalty-ring",
+          "label": "Historical removal-warning lettering",
+          "bounds": [
+            150,
+            195,
+            700,
+            650
+          ]
+        },
+        {
+          "id": "legal-1951-year",
+          "label": "Specimen year 1951",
+          "bounds": [
+            390,
+            228,
+            218,
+            75
+          ]
+        },
+        {
+          "id": "legal-1951-centre-stamp",
+          "label": "Observed central stamp 2301",
+          "bounds": [
+            335,
+            413,
+            330,
+            93
+          ]
+        },
+        {
+          "id": "legal-1951-position-mark",
+          "label": "Observed precise-position mark",
+          "bounds": [
+            486,
+            490,
+            25,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "angular-1963",
+      "stem": "bc-legal-survey-angular-1963",
+      "year": "1963",
+      "title": "British Columbia Legal Survey — angular-crown Chuwhels Mountain specimen marked 1963",
+      "crown": "angular",
+      "centre": "1",
+      "lower": "407",
+      "sources": [
+        {
+          "title": "Peakbagger — Chuwhels Mountain, British Columbia",
+          "url": "https://www.peakbagger.com/peak.aspx?pid=30333",
+          "image": "https://peakbaggerblobs.blob.core.windows.net/pbphoto/p21269L.jpg",
+          "credit": "Photograph by Andy Martin, 30 July 2022"
+        }
+      ],
+      "limitations": [
+        "1963 is a specimen date; the angular crown and warning design are not assigned an adoption date.",
+        "The marked 407 and 1 are transcribed without asserting their administrative meaning.",
+        "Raised casting, punch depth, weathering and machining marks are represented as flat vector artwork."
+      ],
+      "seen": "1963",
+      "dateNote": "Year stamped on the photographed specimen; not an adoption record.",
+      "assets": {
+        "mono": {
+          "file": "bc-legal-survey-angular-1963-mono.svg",
+          "sha256": "687a16c3f305a98adfaed90832a802c61e7a79231bed2ffe9ed67d45516d2b1e"
+        },
+        "bronze": {
+          "file": "bc-legal-survey-angular-1963-bronze.svg",
+          "sha256": "66445d8c786128c61713b945af562c6ace02007a49088b7d4bc21db759cd6c65"
+        }
+      },
+      "parts": [
+        {
+          "id": "angular-1963-body",
+          "label": "Circular cap face",
+          "bounds": [
+            39,
+            39,
+            922,
+            922
+          ]
+        },
+        {
+          "id": "angular-1963-crown",
+          "label": "Observed crown artwork",
+          "bounds": [
+            388,
+            70,
+            224,
+            164
+          ]
+        },
+        {
+          "id": "angular-1963-outer-name",
+          "label": "BRITISH COLUMBIA lettering",
+          "bounds": [
+            48,
+            94,
+            904,
+            510
+          ]
+        },
+        {
+          "id": "angular-1963-outer-service",
+          "label": "LEGAL SURVEY",
+          "bounds": [
+            61,
+            577,
+            869,
+            369
+          ]
+        },
+        {
+          "id": "angular-1963-penalty-ring",
+          "label": "Historical removal-warning lettering",
+          "bounds": [
+            150,
+            195,
+            700,
+            650
+          ]
+        },
+        {
+          "id": "angular-1963-year",
+          "label": "Specimen year 1963",
+          "bounds": [
+            390,
+            228,
+            218,
+            75
+          ]
+        },
+        {
+          "id": "angular-1963-centre-stamp",
+          "label": "Observed central stamp 1",
+          "bounds": [
+            475,
+            590,
+            45,
+            69
+          ]
+        },
+        {
+          "id": "angular-1963-lower-stamp",
+          "label": "Observed lower stamp 407",
+          "bounds": [
+            344,
+            770,
+            184,
+            82
+          ]
+        },
+        {
+          "id": "angular-1963-position-mark",
+          "label": "Observed precise-position mark",
+          "bounds": [
+            486,
+            490,
+            25,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "angular-1971",
+      "stem": "bc-legal-survey-angular-1971",
+      "year": "1971",
+      "title": "British Columbia Legal Survey — angular-crown Grand Forks Airport specimen marked 1971",
+      "crown": "angular",
+      "centre": null,
+      "lower": "272",
+      "sources": [
+        {
+          "title": "Waymarking — British Columbia Legal Survey Marker 272, Grand Forks, BC",
+          "url": "https://www.waymarking.com/waymarks/WM12KA5_British_Columbia_Legal_Survey_Marker_272_Grand_Forks_BC",
+          "image": "https://s3.amazonaws.com/gs-waymarking-images/4511dc74-00a5-4faa-97a5-64be8b926f1e_d.jpg",
+          "credit": "Photographs and field transcription by ScroogieII; published 9 June 2020"
+        }
+      ],
+      "limitations": [
+        "1971 is a specimen marking, not a design-adoption date.",
+        "Uses the same reconstructed angular crown and fixed wording as the 1963 specimen, with distinct field stamps.",
+        "Boundary strokes and stamps are approximate visual transcriptions; they are not usable survey evidence.",
+        "No identity or location is inferred from any isolated number beyond the cited field record."
+      ],
+      "seen": "1971",
+      "dateNote": "Year stamped on the photographed specimen; not an adoption record.",
+      "assets": {
+        "mono": {
+          "file": "bc-legal-survey-angular-1971-mono.svg",
+          "sha256": "9fcc477a19c385ab944769b36617d25e4f8e92fe6d58aab0d2c79361b6953198"
+        },
+        "bronze": {
+          "file": "bc-legal-survey-angular-1971-bronze.svg",
+          "sha256": "69eb59f326ded67a3dc52b9ad7e3ca54208043a71a881a502a487fa37a342a1a"
+        }
+      },
+      "parts": [
+        {
+          "id": "angular-1971-body",
+          "label": "Circular cap face",
+          "bounds": [
+            39,
+            39,
+            922,
+            922
+          ]
+        },
+        {
+          "id": "angular-1971-crown",
+          "label": "Observed crown artwork",
+          "bounds": [
+            388,
+            70,
+            224,
+            164
+          ]
+        },
+        {
+          "id": "angular-1971-outer-name",
+          "label": "BRITISH COLUMBIA lettering",
+          "bounds": [
+            48,
+            94,
+            904,
+            510
+          ]
+        },
+        {
+          "id": "angular-1971-outer-service",
+          "label": "LEGAL SURVEY",
+          "bounds": [
+            61,
+            577,
+            869,
+            369
+          ]
+        },
+        {
+          "id": "angular-1971-penalty-ring",
+          "label": "Historical removal-warning lettering",
+          "bounds": [
+            150,
+            195,
+            700,
+            650
+          ]
+        },
+        {
+          "id": "angular-1971-year",
+          "label": "Specimen year 1971",
+          "bounds": [
+            390,
+            228,
+            218,
+            75
+          ]
+        },
+        {
+          "id": "angular-1971-boundary-lines",
+          "label": "Observed boundary-direction strokes",
+          "bounds": [
+            493,
+            323,
+            223,
+            184
+          ]
+        },
+        {
+          "id": "angular-1971-stamp-534",
+          "label": "Observed field stamp 534",
+          "bounds": [
+            561,
+            307,
+            179,
+            79
+          ]
+        },
+        {
+          "id": "angular-1971-stamp-l1",
+          "label": "Observed field stamp L.1",
+          "bounds": [
+            559,
+            394,
+            160,
+            83
+          ]
+        },
+        {
+          "id": "angular-1971-stamp-r-west",
+          "label": "Observed field stamp R.",
+          "bounds": [
+            346,
+            347,
+            67,
+            78
+          ]
+        },
+        {
+          "id": "angular-1971-stamp-r-south",
+          "label": "Observed field stamp R.",
+          "bounds": [
+            573,
+            566,
+            67,
+            78
+          ]
+        },
+        {
+          "id": "angular-1971-lower-stamp",
+          "label": "Observed lower stamp 272",
+          "bounds": [
+            344,
+            770,
+            184,
+            82
+          ]
+        },
+        {
+          "id": "angular-1971-position-mark",
+          "label": "Observed precise-position mark",
+          "bounds": [
+            486,
+            490,
+            25,
+            30
+          ]
+        }
+      ]
+    }
+  ]
+}

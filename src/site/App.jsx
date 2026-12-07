@@ -30,6 +30,7 @@ const CardsView = lazyView('cards', 'CardsView')
 const CertificatesView = lazyView('certificates', 'CertificatesView')
 const StickersView = lazyView('stickers', 'StickersView')
 const PinsView = lazyView('pins', 'PinsView')
+const SurveyMarkersView = lazyView('survey-markers', 'SurveyMarkersView')
 const FlagsView = lazyView('flags', 'FlagsView')
 const PatchesView = lazyView('patches', 'PatchesView')
 const PlatesView = lazyView('plates', 'PlatesView')
@@ -189,7 +190,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash)) url.hash = ''
   if (view !== 'generator') url.searchParams.set('view', view)
@@ -397,6 +398,12 @@ export const App = () => {
       {view === 'pins' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the pins…</p>}>
           <PinsView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'survey-markers' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the survey markers…</p>}>
+          <SurveyMarkersView key={visit} />
         </Suspense>
       )}
 

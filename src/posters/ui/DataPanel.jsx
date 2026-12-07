@@ -13,10 +13,13 @@ const Links = ({ links, brief }) => (
   <Item as="ul" className="pv-links">
     {links.map((link) => (
       <li key={link.label + (link.note ?? '')}>
-        <SiteLink to={link.to} className="pv-link-card">
+        {link.href ? <a href={link.href} className="pv-link-card" target="_blank" rel="noopener noreferrer">
+          <b>{link.label} <span aria-hidden="true">↗</span></b>
+          {link.note && !brief && <span>{link.note}</span>}
+        </a> : <SiteLink to={link.to} className="pv-link-card">
           <b>{link.label} <span aria-hidden="true">→</span></b>
           {link.note && !brief && <span>{link.note}</span>}
-        </SiteLink>
+        </SiteLink>}
       </li>
     ))}
   </Item>

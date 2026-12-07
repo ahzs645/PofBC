@@ -25,6 +25,7 @@ export const VIEW_LOADERS = {
   certificates: () => import('../certificates/CertificatesView.jsx'),
   stickers: () => import('../stickers/StickersView.jsx'),
   pins: () => import('../pins/PinsView.jsx'),
+  'survey-markers': () => import('../survey-markers/SurveyMarkersView.jsx'),
   // The patch library and digitizer come from the Patcher submodule (vendor/patcher).
   patches: () => import('../patches/PatchesView.jsx'),
   badges: () => import('../patches/PatchesView.jsx'),

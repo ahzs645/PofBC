@@ -1,0 +1,18 @@
+.survey-notes {
+  max-width: 76rem;
+  margin: 2rem auto 4rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--mid);
+  border-radius: 12px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.survey-notes h2 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.survey-notes p { max-width: 84ch; margin: .6rem 0; }
+.survey-notes dl { margin-bottom: 0; }
+.survey-notes dl > div + div { margin-top: 1rem; }
+.survey-notes dt { font-weight: 650; }
+.survey-notes dd { margin: .2rem 0 0; max-width: 84ch; }
+.survey-notes a { color: inherit; text-underline-offset: 3px; }
+.survey-notes a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 600px) { .survey-notes { padding: 1rem; } }

@@ -1,0 +1,1279 @@
+{
+  "status": "reconstructions",
+  "created": "2026-12-06",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "boundsFormat": "[x, y, width, height] in SVG viewBox units; deliberately padded selection bounds",
+  "dependencies": {
+    "python": ">=3.10",
+    "fontTools": "4.61.1"
+  },
+  "fonts": [
+    {
+      "family": "Liberation Sans",
+      "style": "Regular",
+      "version": "Version 2.1.5",
+      "file": "LiberationSans-Regular.ttf",
+      "sha256": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+      "license": "SIL Open Font License 1.1",
+      "source": "https://github.com/liberationfonts/liberation-fonts",
+      "use": "Outlined, condensed and spaced approximation; not a font identification."
+    },
+    {
+      "family": "Liberation Sans",
+      "style": "Bold",
+      "version": "Version 2.1.5",
+      "file": "LiberationSans-Bold.ttf",
+      "sha256": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939",
+      "license": "SIL Open Font License 1.1",
+      "source": "https://github.com/liberationfonts/liberation-fonts",
+      "use": "Outlined, condensed and spaced approximation; not a font identification."
+    }
+  ],
+  "artworks": [
+    {
+      "id": "legal-2000-srw",
+      "title": "Modern BC legal survey cap — 2000 / SRW / 586",
+      "designFamily": "modern-circular-legal",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "crownVariant": "modern-legal-loop",
+      "variants": {
+        "material": {
+          "file": "bc-legal-survey-modern-2000-srw-reconstruction.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "legal-2000-srw-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "legal-2000-srw-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "legal-2000-srw-crown",
+              "label": "Loop crown",
+              "bounds": [
+                358,
+                48,
+                204,
+                154
+              ]
+            },
+            {
+              "id": "separators",
+              "svgId": "legal-2000-srw-separators",
+              "label": "Legend separator dots",
+              "bounds": [
+                66,
+                493,
+                868,
+                36
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "legal-2000-srw-center",
+              "label": "Open centre and collar",
+              "bounds": [
+                385,
+                385,
+                230,
+                230
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "legal-2000-srw-date",
+              "label": "Date stamp: 2000",
+              "bounds": [
+                377.0,
+                211,
+                246,
+                87
+              ]
+            },
+            {
+              "id": "boundary-lines",
+              "svgId": "legal-2000-srw-boundary-lines",
+              "label": "Boundary-direction marks",
+              "bounds": [
+                284,
+                548,
+                535,
+                215
+              ]
+            },
+            {
+              "id": "stamp-srw",
+              "svgId": "legal-2000-srw-stamp-srw",
+              "label": "SRW stamp",
+              "bounds": [
+                434,
+                665,
+                232,
+                93
+              ]
+            },
+            {
+              "id": "stamp-commission",
+              "svgId": "legal-2000-srw-stamp-commission",
+              "label": "586 stamp",
+              "bounds": [
+                413,
+                790,
+                264,
+                103
+              ]
+            }
+          ]
+        },
+        "monochrome": {
+          "file": "bc-legal-survey-modern-2000-srw-reconstruction-monochrome.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "legal-2000-srw-monochrome-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "legal-2000-srw-monochrome-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "legal-2000-srw-monochrome-crown",
+              "label": "Loop crown",
+              "bounds": [
+                358,
+                48,
+                204,
+                154
+              ]
+            },
+            {
+              "id": "separators",
+              "svgId": "legal-2000-srw-monochrome-separators",
+              "label": "Legend separator dots",
+              "bounds": [
+                66,
+                493,
+                868,
+                36
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "legal-2000-srw-monochrome-center",
+              "label": "Open centre and collar",
+              "bounds": [
+                385,
+                385,
+                230,
+                230
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "legal-2000-srw-monochrome-date",
+              "label": "Date stamp: 2000",
+              "bounds": [
+                377.0,
+                211,
+                246,
+                87
+              ]
+            },
+            {
+              "id": "boundary-lines",
+              "svgId": "legal-2000-srw-monochrome-boundary-lines",
+              "label": "Boundary-direction marks",
+              "bounds": [
+                284,
+                548,
+                535,
+                215
+              ]
+            },
+            {
+              "id": "stamp-srw",
+              "svgId": "legal-2000-srw-monochrome-stamp-srw",
+              "label": "SRW stamp",
+              "bounds": [
+                434,
+                665,
+                232,
+                93
+              ]
+            },
+            {
+              "id": "stamp-commission",
+              "svgId": "legal-2000-srw-monochrome-stamp-commission",
+              "label": "586 stamp",
+              "bounds": [
+                413,
+                790,
+                264,
+                103
+              ]
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "The number is transcribed as 586 from the rotated supplied photograph; confirm against the survey plan before assigning a surveyor.",
+        "Crown contours, letterforms, ray lengths and cap dimensions are reconstructed from a perspective photograph.",
+        "The material palette is an interpretation of the photograph, not a specified official colour.",
+        "The mounting shank is unseen. This face reconstruction does not establish the physical post type."
+      ],
+      "sources": [
+        {
+          "title": "User-supplied photograph of modern legal cap, marked 2000 / SRW / 586",
+          "localReference": "486150976_10233260182959826_6737217627393475211_n.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "2000 is the visible specimen date, not a design-adoption date."
+        }
+      ]
+    },
+    {
+      "id": "legal-modern-solid",
+      "title": "Modern BC legal survey cap — solid-face master",
+      "designFamily": "modern-circular-legal",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "crownVariant": "modern-legal-loop",
+      "variants": {
+        "material": {
+          "file": "bc-legal-survey-modern-solid-reconstruction.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "legal-modern-solid-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "legal-modern-solid-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "legal-modern-solid-crown",
+              "label": "Loop crown",
+              "bounds": [
+                358,
+                48,
+                204,
+                154
+              ]
+            },
+            {
+              "id": "separators",
+              "svgId": "legal-modern-solid-separators",
+              "label": "Legend separator dots",
+              "bounds": [
+                66,
+                493,
+                868,
+                36
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "legal-modern-solid-date",
+              "label": "Year prefix 20",
+              "bounds": [
+                376.0,
+                211,
+                128,
+                87
+              ]
+            }
+          ]
+        },
+        "monochrome": {
+          "file": "bc-legal-survey-modern-solid-reconstruction-monochrome.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "legal-modern-solid-monochrome-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "legal-modern-solid-monochrome-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "legal-modern-solid-monochrome-crown",
+              "label": "Loop crown",
+              "bounds": [
+                358,
+                48,
+                204,
+                154
+              ]
+            },
+            {
+              "id": "separators",
+              "svgId": "legal-modern-solid-monochrome-separators",
+              "label": "Legend separator dots",
+              "bounds": [
+                66,
+                493,
+                868,
+                36
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "legal-modern-solid-monochrome-date",
+              "label": "Year prefix 20",
+              "bounds": [
+                376.0,
+                211,
+                128,
+                87
+              ]
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Clean master reconstructed from the manufacturer's low-resolution product image; the prefix 20 is visible, and no complete year is invented.",
+        "The larger user photograph supplies the approximate modern loop-crown treatment; exact correspondence of the manufacturer's crown die remains unverified.",
+        "The obscured lower part of the manufacturer's solid cap is inferred from its circular face family."
+      ],
+      "sources": [
+        {
+          "title": "Harrington Industries, survey products; circular legal caps and square control tablet",
+          "url": "https://harringtonindustries.com/survey.php",
+          "imageUrl": "https://harringtonindustries.com/images/brasscaps2.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "Undated manufacturer illustration, consulted 2026-12-06."
+        },
+        {
+          "title": "User-supplied photograph of modern legal cap, marked 2000 / SRW / 586",
+          "localReference": "486150976_10233260182959826_6737217627393475211_n.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "2000 is the visible specimen date, not a design-adoption date."
+        }
+      ]
+    },
+    {
+      "id": "control-round-2001",
+      "title": "Round BC control survey cap — 92H0888 / separate 2001 stamp",
+      "designFamily": "circular-provincial-control",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "crownVariant": "round-control-angular",
+      "variants": {
+        "material": {
+          "file": "bc-control-survey-round-2001-92h0888-reconstruction.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "control-round-2001-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "control-round-2001-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "control-round-2001-crown",
+              "label": "Angular control crown",
+              "bounds": [
+                358,
+                48,
+                214,
+                161
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "control-round-2001-center",
+              "label": "Punched survey point",
+              "bounds": [
+                480,
+                480,
+                40,
+                40
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "control-round-2001-date",
+              "label": "Date stamp: 2001",
+              "bounds": [
+                377.0,
+                211,
+                246,
+                87
+              ]
+            },
+            {
+              "id": "stamp-identifier",
+              "svgId": "control-round-2001-stamp-identifier",
+              "label": "Station identifier: 92H0888",
+              "bounds": [
+                235,
+                528,
+                530,
+                102
+              ]
+            }
+          ]
+        },
+        "monochrome": {
+          "file": "bc-control-survey-round-2001-92h0888-reconstruction-monochrome.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "control-round-2001-monochrome-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "control-round-2001-monochrome-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "control-round-2001-monochrome-crown",
+              "label": "Angular control crown",
+              "bounds": [
+                358,
+                48,
+                214,
+                161
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "control-round-2001-monochrome-center",
+              "label": "Punched survey point",
+              "bounds": [
+                480,
+                480,
+                40,
+                40
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "control-round-2001-monochrome-date",
+              "label": "Date stamp: 2001",
+              "bounds": [
+                377.0,
+                211,
+                246,
+                87
+              ]
+            },
+            {
+              "id": "stamp-identifier",
+              "svgId": "control-round-2001-monochrome-stamp-identifier",
+              "label": "Station identifier: 92H0888",
+              "bounds": [
+                235,
+                528,
+                530,
+                102
+              ]
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "The angular crown is drawn separately from the modern legal-cap crown; its small internal contours remain approximate.",
+        "92H0888 is the observed station identifier and 2001 is a separate stamp. The normal identifier pattern would indicate 1992, but its relationship to 2001 is unresolved; no installation date is assigned without the station record.",
+        "The circle and lettering are normalized from the angled photograph; small die and hand-stamp irregularities are not exact."
+      ],
+      "sources": [
+        {
+          "title": "Round British Columbia Control Survey specimen, 92H0888 / 2001",
+          "url": "https://commons.wikimedia.org/wiki/File:British_Columbia_Control_Survey_marker.jpg",
+          "imageUrl": "https://live.staticflickr.com/6177/6179647348_4048b8f73b_o.jpg",
+          "credit": "waferboard",
+          "photoDate": "2011-09-01",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "localReference": "control-commons.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "92H0888 is the identifier and 2001 is a separate visible stamp. An installation date is not assigned without the station record."
+        }
+      ]
+    },
+    {
+      "id": "control-square",
+      "title": "Rounded-square BC control survey tablet — blank master",
+      "designFamily": "rounded-square-provincial-control",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "crownVariant": "square-control-linear",
+      "variants": {
+        "material": {
+          "file": "bc-control-survey-square-reconstruction.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "control-square-body",
+              "label": "Tablet body",
+              "bounds": [
+                65,
+                65,
+                870,
+                870
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "control-square-crown",
+              "label": "Linear crown",
+              "bounds": [
+                330,
+                150,
+                340,
+                220
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "control-square-outer-name",
+              "label": "BC CONTROL SURVEY lettering",
+              "bounds": [
+                126,
+                695,
+                748,
+                184
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "control-square-center",
+              "label": "Survey point",
+              "bounds": [
+                489,
+                519,
+                22,
+                22
+              ]
+            }
+          ]
+        },
+        "monochrome": {
+          "file": "bc-control-survey-square-reconstruction-monochrome.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "control-square-monochrome-body",
+              "label": "Tablet body",
+              "bounds": [
+                65,
+                65,
+                870,
+                870
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "control-square-monochrome-crown",
+              "label": "Linear crown",
+              "bounds": [
+                330,
+                150,
+                340,
+                220
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "control-square-monochrome-outer-name",
+              "label": "BC CONTROL SURVEY lettering",
+              "bounds": [
+                126,
+                695,
+                748,
+                184
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "control-square-monochrome-center",
+              "label": "Survey point",
+              "bounds": [
+                489,
+                519,
+                22,
+                22
+              ]
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "The rounded-square profile and simplified linear crown are reconstructed from a small manufacturer photograph.",
+        "No year or station identifier is added to this blank master.",
+        "Corner radius, crown strokes and lettering proportions are approximate, not factory dimensions."
+      ],
+      "sources": [
+        {
+          "title": "Harrington Industries, survey products; circular legal caps and square control tablet",
+          "url": "https://harringtonindustries.com/survey.php",
+          "imageUrl": "https://harringtonindustries.com/images/brasscaps2.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "Undated manufacturer illustration, consulted 2026-12-06."
+        }
+      ]
+    },
+    {
+      "id": "legal-2016-blue-river",
+      "title": "Modern BC legal survey cap — Blue River, 2016",
+      "designFamily": "modern-circular-legal",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "crownVariant": "modern-legal-loop",
+      "variants": {
+        "material": {
+          "file": "bc-legal-survey-modern-2016-blue-river-reconstruction.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "legal-2016-blue-river-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "legal-2016-blue-river-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "legal-2016-blue-river-crown",
+              "label": "Loop crown",
+              "bounds": [
+                358,
+                48,
+                204,
+                154
+              ]
+            },
+            {
+              "id": "separators",
+              "svgId": "legal-2016-blue-river-separators",
+              "label": "Legend separator dots",
+              "bounds": [
+                66,
+                493,
+                868,
+                36
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "legal-2016-blue-river-center",
+              "label": "Open centre and collar",
+              "bounds": [
+                385,
+                385,
+                230,
+                230
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "legal-2016-blue-river-date",
+              "label": "Date stamp: 2016",
+              "bounds": [
+                377.0,
+                211,
+                246,
+                87
+              ]
+            },
+            {
+              "id": "boundary-lines",
+              "svgId": "legal-2016-blue-river-boundary-lines",
+              "label": "Boundary-direction marks",
+              "bounds": [
+                148,
+                246,
+                690,
+                260
+              ]
+            },
+            {
+              "id": "stamp-one",
+              "svgId": "legal-2016-blue-river-stamp-one",
+              "label": "1 stamp",
+              "bounds": [
+                280,
+                366,
+                48,
+                72
+              ]
+            },
+            {
+              "id": "stamp-block",
+              "svgId": "legal-2016-blue-river-stamp-block",
+              "label": "BLK B stamp",
+              "bounds": [
+                566,
+                335,
+                260,
+                64
+              ]
+            },
+            {
+              "id": "stamp-parcel",
+              "svgId": "legal-2016-blue-river-stamp-parcel",
+              "label": "3279 stamp",
+              "bounds": [
+                620,
+                412,
+                250,
+                75
+              ]
+            },
+            {
+              "id": "stamp-r",
+              "svgId": "legal-2016-blue-river-stamp-r",
+              "label": "R stamp",
+              "bounds": [
+                506,
+                716,
+                59,
+                65
+              ]
+            },
+            {
+              "id": "stamp-commission",
+              "svgId": "legal-2016-blue-river-stamp-commission",
+              "label": "878 stamp",
+              "bounds": [
+                388,
+                842,
+                232,
+                84
+              ]
+            }
+          ]
+        },
+        "monochrome": {
+          "file": "bc-legal-survey-modern-2016-blue-river-reconstruction-monochrome.svg",
+          "parts": [
+            {
+              "id": "body",
+              "svgId": "legal-2016-blue-river-monochrome-body",
+              "label": "Circular cap body",
+              "bounds": [
+                10,
+                10,
+                980,
+                980
+              ]
+            },
+            {
+              "id": "outer-name",
+              "svgId": "legal-2016-blue-river-monochrome-outer-name",
+              "label": "Provincial and survey lettering",
+              "bounds": [
+                32,
+                40,
+                936,
+                925
+              ]
+            },
+            {
+              "id": "crown",
+              "svgId": "legal-2016-blue-river-monochrome-crown",
+              "label": "Loop crown",
+              "bounds": [
+                358,
+                48,
+                204,
+                154
+              ]
+            },
+            {
+              "id": "separators",
+              "svgId": "legal-2016-blue-river-monochrome-separators",
+              "label": "Legend separator dots",
+              "bounds": [
+                66,
+                493,
+                868,
+                36
+              ]
+            },
+            {
+              "id": "center",
+              "svgId": "legal-2016-blue-river-monochrome-center",
+              "label": "Open centre and collar",
+              "bounds": [
+                385,
+                385,
+                230,
+                230
+              ]
+            },
+            {
+              "id": "date",
+              "svgId": "legal-2016-blue-river-monochrome-date",
+              "label": "Date stamp: 2016",
+              "bounds": [
+                377.0,
+                211,
+                246,
+                87
+              ]
+            },
+            {
+              "id": "boundary-lines",
+              "svgId": "legal-2016-blue-river-monochrome-boundary-lines",
+              "label": "Boundary-direction marks",
+              "bounds": [
+                148,
+                246,
+                690,
+                260
+              ]
+            },
+            {
+              "id": "stamp-one",
+              "svgId": "legal-2016-blue-river-monochrome-stamp-one",
+              "label": "1 stamp",
+              "bounds": [
+                280,
+                366,
+                48,
+                72
+              ]
+            },
+            {
+              "id": "stamp-block",
+              "svgId": "legal-2016-blue-river-monochrome-stamp-block",
+              "label": "BLK B stamp",
+              "bounds": [
+                566,
+                335,
+                260,
+                64
+              ]
+            },
+            {
+              "id": "stamp-parcel",
+              "svgId": "legal-2016-blue-river-monochrome-stamp-parcel",
+              "label": "3279 stamp",
+              "bounds": [
+                620,
+                412,
+                250,
+                75
+              ]
+            },
+            {
+              "id": "stamp-r",
+              "svgId": "legal-2016-blue-river-monochrome-stamp-r",
+              "label": "R stamp",
+              "bounds": [
+                506,
+                716,
+                59,
+                65
+              ]
+            },
+            {
+              "id": "stamp-commission",
+              "svgId": "legal-2016-blue-river-monochrome-stamp-commission",
+              "label": "878 stamp",
+              "bounds": [
+                388,
+                842,
+                232,
+                84
+              ]
+            }
+          ]
+        }
+      },
+      "limitations": [
+        "Visible stamps 1, BLK B, 3279, R and 878 are retained; their legal significance is not inferred beyond the source.",
+        "Ray geometry and the faint hand-stamp contours are approximations of the photograph.",
+        "2016 records this specimen's stamp, not the adoption of the shared face design."
+      ],
+      "sources": [
+        {
+          "title": "Blue River legal cap photograph, marked 2016 / BLK B / 3279 / 878",
+          "url": "https://www.waymarking.com/waymarks/wm12K6A_British_Columbia_Legal_Survey_Marker_878_Blue_River_BC",
+          "imageUrl": "https://s3.amazonaws.com/gs-waymarking-images/004d8e51-e483-4a80-830d-4241c110a932_d.jpg",
+          "credit": "ScroogieII",
+          "postedDate": "2020-06-08",
+          "localReference": "blueriver2016.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "2016 is the visible specimen date, not a design-adoption date."
+        }
+      ]
+    },
+    {
+      "id": "legal-modern-solid-identity",
+      "title": "Modern BC legal survey cap — solid-face master — reusable identity-only master",
+      "designFamily": "modern-circular-legal",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "file": "bc-survey-modern-circular-legal-identity-reconstruction.svg",
+      "parts": [
+        {
+          "id": "outer-name",
+          "svgId": "legal-modern-solid-monochrome-identity-outer-name",
+          "label": "Provincial and survey lettering",
+          "bounds": [
+            32,
+            40,
+            936,
+            925
+          ]
+        },
+        {
+          "id": "crown",
+          "svgId": "legal-modern-solid-monochrome-identity-crown",
+          "label": "Loop crown",
+          "bounds": [
+            358,
+            48,
+            204,
+            154
+          ]
+        },
+        {
+          "id": "separators",
+          "svgId": "legal-modern-solid-monochrome-identity-separators",
+          "label": "Legend separator dots",
+          "bounds": [
+            66,
+            493,
+            868,
+            36
+          ]
+        }
+      ],
+      "derivative": true
+    },
+    {
+      "id": "control-round-2001-identity",
+      "title": "Round BC control survey cap — 92H0888 / separate 2001 stamp — reusable identity-only master",
+      "designFamily": "circular-provincial-control",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "file": "bc-survey-circular-provincial-control-identity-reconstruction.svg",
+      "parts": [
+        {
+          "id": "outer-name",
+          "svgId": "control-round-2001-monochrome-identity-outer-name",
+          "label": "Provincial and survey lettering",
+          "bounds": [
+            32,
+            40,
+            936,
+            925
+          ]
+        },
+        {
+          "id": "crown",
+          "svgId": "control-round-2001-monochrome-identity-crown",
+          "label": "Angular control crown",
+          "bounds": [
+            358,
+            48,
+            214,
+            161
+          ]
+        }
+      ],
+      "derivative": true
+    },
+    {
+      "id": "control-square-identity",
+      "title": "Rounded-square BC control survey tablet — blank master — reusable identity-only master",
+      "designFamily": "rounded-square-provincial-control",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "file": "bc-survey-rounded-square-provincial-control-identity-reconstruction.svg",
+      "parts": [
+        {
+          "id": "crown",
+          "svgId": "control-square-monochrome-identity-crown",
+          "label": "Linear crown",
+          "bounds": [
+            330,
+            150,
+            340,
+            220
+          ]
+        },
+        {
+          "id": "outer-name",
+          "svgId": "control-square-monochrome-identity-outer-name",
+          "label": "BC CONTROL SURVEY lettering",
+          "bounds": [
+            126,
+            695,
+            748,
+            184
+          ]
+        }
+      ],
+      "derivative": true
+    },
+    {
+      "id": "modern-legal-loop-crown",
+      "file": "bc-survey-modern-legal-loop-crown-reconstruction.svg",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "parts": [
+        {
+          "id": "crown",
+          "svgId": "modern-legal-loop-crown",
+          "label": "Reconstructed crown",
+          "bounds": [
+            10,
+            5,
+            222,
+            170
+          ]
+        }
+      ],
+      "derivative": true,
+      "limitations": [
+        "Manually reconstructed crown from a photographed British Columbia survey marker; contours approximate, not a verified original vector."
+      ],
+      "sources": [
+        {
+          "title": "User-supplied photograph of modern legal cap, marked 2000 / SRW / 586",
+          "localReference": "486150976_10233260182959826_6737217627393475211_n.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "2000 is the visible specimen date, not a design-adoption date."
+        },
+        {
+          "title": "Blue River legal cap photograph, marked 2016 / BLK B / 3279 / 878",
+          "url": "https://www.waymarking.com/waymarks/wm12K6A_British_Columbia_Legal_Survey_Marker_878_Blue_River_BC",
+          "imageUrl": "https://s3.amazonaws.com/gs-waymarking-images/004d8e51-e483-4a80-830d-4241c110a932_d.jpg",
+          "credit": "ScroogieII",
+          "postedDate": "2020-06-08",
+          "localReference": "blueriver2016.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "2016 is the visible specimen date, not a design-adoption date."
+        }
+      ]
+    },
+    {
+      "id": "round-control-angular-crown",
+      "file": "bc-survey-round-control-angular-crown-reconstruction.svg",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "parts": [
+        {
+          "id": "crown",
+          "svgId": "round-control-angular-crown",
+          "label": "Reconstructed crown",
+          "bounds": [
+            10,
+            5,
+            222,
+            170
+          ]
+        }
+      ],
+      "derivative": true,
+      "limitations": [
+        "Manually reconstructed crown from a photographed British Columbia survey marker; contours approximate, not a verified original vector."
+      ],
+      "sources": [
+        {
+          "title": "Round British Columbia Control Survey specimen, 92H0888 / 2001",
+          "url": "https://commons.wikimedia.org/wiki/File:British_Columbia_Control_Survey_marker.jpg",
+          "imageUrl": "https://live.staticflickr.com/6177/6179647348_4048b8f73b_o.jpg",
+          "credit": "waferboard",
+          "photoDate": "2011-09-01",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "localReference": "control-commons.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "92H0888 is the identifier and 2001 is a separate visible stamp. An installation date is not assigned without the station record."
+        }
+      ]
+    },
+    {
+      "id": "square-control-linear-crown",
+      "file": "bc-survey-square-control-linear-crown-reconstruction.svg",
+      "viewBox": [
+        0,
+        0,
+        240,
+        180
+      ],
+      "parts": [
+        {
+          "id": "crown",
+          "svgId": "square-control-linear-crown",
+          "label": "Reconstructed crown",
+          "bounds": [
+            10,
+            5,
+            222,
+            170
+          ]
+        }
+      ],
+      "derivative": true,
+      "limitations": [
+        "Manually reconstructed crown from a photographed British Columbia survey marker; contours approximate, not a verified original vector."
+      ],
+      "sources": [
+        {
+          "title": "Harrington Industries, survey products; circular legal caps and square control tablet",
+          "url": "https://harringtonindustries.com/survey.php",
+          "imageUrl": "https://harringtonindustries.com/images/brasscaps2.jpg",
+          "referenceOnly": true,
+          "dateMeaning": "Undated manufacturer illustration, consulted 2026-12-06."
+        }
+      ]
+    }
+  ]
+}
