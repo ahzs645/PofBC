@@ -34,7 +34,7 @@
     "preview": "vite preview",
     "test": "npm run build:cleanbc-artwork --silent && node --test \"src/**/*.test.js\" \"scripts/**/*.test.mjs\"",
     "check:segmented": "node scripts/check-segmented-controls.mjs",
-    "build:assets": "npm run build:cleanbc-artwork --silent && npm run vendor:build --silent && node scripts/build-geo-toolkit.mjs && node scripts/build-packcad.mjs && node scripts/build-template-printer.mjs && node scripts/build-mark.mjs && node scripts/build-fonts.mjs && node scripts/build-current-extras.mjs && node scripts/build-capabilities.mjs && npm run build:salary-search --silent && node scripts/build-salary-browse-index.mjs",
+    "build:assets": "npm run build:flags --silent && npm run build:cleanbc-artwork --silent && npm run vendor:build --silent && node scripts/build-geo-toolkit.mjs && node scripts/build-packcad.mjs && node scripts/build-template-printer.mjs && node scripts/build-mark.mjs && node scripts/build-fonts.mjs && node scripts/build-current-extras.mjs && node scripts/build-capabilities.mjs && npm run build:salary-search --silent && node scripts/build-salary-browse-index.mjs",
     "build:mark": "node scripts/build-mark.mjs",
     "build:geo-toolkit": "node scripts/build-geo-toolkit.mjs",
     "build:packcad": "node scripts/build-packcad.mjs",
@@ -128,7 +128,9 @@
     "check:money": "node scripts/build-money.mjs --check && node --test scripts/money.test.mjs src/government/moneyFlows.test.js src/government/moneyFlowsLayout.test.js",
     "check:money-render": "node scripts/check-money-render.mjs",
     "build:budget": "node scripts/build-budget.mjs",
-    "check:budget": "node scripts/build-budget.mjs --check && node --test scripts/budget.test.mjs src/government/budgetLayout.test.js"
+    "check:budget": "node scripts/build-budget.mjs --check && node --test scripts/budget.test.mjs src/government/budgetLayout.test.js",
+    "build:flags": "node scripts/build-flags.mjs",
+    "check:flags": "node scripts/build-flags.mjs --check && node --test src/flags/*.test.js && node scripts/check-flags-render.mjs && node scripts/check-flags-downloads.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

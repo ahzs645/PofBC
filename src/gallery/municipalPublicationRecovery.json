@@ -501,6 +501,52 @@
           }
         ]
       }
+    ],
+    "municipality-fraser-lake": [
+      {
+        "id": "fraser-lake-letterhead-2026-horizontal-vector",
+        "label": "Fraser Lake · Horizontal letterhead signature",
+        "versionLabel": "Letterhead · published vector",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "file": "identity-recovered/municipalities/fraser-lake/horizontal-letterhead-vector.svg",
+        "bytes": 8598,
+        "sha256": "ff212d21ec9891dcea0beaa320188e47d3ae646511fcf8c17189efcf64125fea",
+        "sourceUrl": "https://www.fraserlake.ca/media/620",
+        "sourcePage": "https://www.fraserlake.ca/media/620#page=1",
+        "sourceLocator": "Public update, PDF page 1, upper-left letterhead; region [36, 42, 293, 70] pt.",
+        "sourceDate": "2026-11-27",
+        "specimenDate": "2026-11-27",
+        "observedDate": "2026-12-07",
+        "publisher": "Village of Fraser Lake",
+        "variantOf": "source-recovered-municipal-fraser-lake-website-logo",
+        "sourceGround": "light",
+        "evidenceType": "native-pdf-vector-extraction",
+        "fidelityNote": "Isolated 13 native filled PDF drawing records; no bitmap or live lettering. Kept the original straight-segment contours and published colours.",
+        "dateNote": "The newsletter proves the design was printed by Q1 2025; neither publication establishes adoption.",
+        "extraction": {
+          "page": 1,
+          "sourceSha256": "bc5cc228d9d48089a000867f01ace27c5e9900b6496837f8f6bd1e49d4065d5a",
+          "method": "Isolated 13 native filled PDF drawing records; no bitmap or live lettering. Kept the original straight-segment contours and published colours."
+        },
+        "alsoSeen": [
+          {
+            "label": "2025 Q1 newsletter, page 1: matching native horizontal design",
+            "source": "https://www.fraserlake.ca/media/422#page=1"
+          },
+          {
+            "label": "RDBN business forum: different two-line beside treatment (PNG)",
+            "source": "https://www.rdbn.bc.ca/application/files/7617/6782/9020/VFL_Logo_Beside_Colour_Transparent.png"
+          },
+          {
+            "label": "RDBN business forum: different stacked treatment (PNG)",
+            "source": "https://www.rdbn.bc.ca/application/files/7217/6782/8958/VFL_Logo_Stacked_Colour_Transparent.png"
+          }
+        ]
+      }
     ]
   },
   "assetPatches": {
@@ -536,6 +582,11 @@
       "preferredVector": "golden-annual-report-2017",
       "versionLabel": "Website image",
       "designLabel": "Golden · Kicking Horse Country signature"
+    },
+    "source-recovered-municipal-fraser-lake-website-logo": {
+      "preferredVector": "fraser-lake-letterhead-2026-horizontal-vector",
+      "versionLabel": "Website image",
+      "designLabel": "Fraser Lake · Horizontal municipal signature"
     }
   }
 }

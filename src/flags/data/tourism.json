@@ -1,0 +1,307 @@
+[
+  {
+    "id": "travel-infocentre-mr-pg",
+    "title": "Travel InfoCentre",
+    "category": "tourism",
+    "organization": "Province of British Columbia · Travel InfoCentre network",
+    "dateLabel": "Undated photograph; mark notice cited as 1989",
+    "evidence": "documented",
+    "summary": "A flag held by Mr. PG and a sign on the visitor centre carry the same Travel InfoCentre identity. The photograph documents a physical flag; the government journal independently documents the matching mark. The date of the photograph and the full flag specifications remain open.",
+    "artwork": {
+      "file": "flags/tourism/mr-pg-travel-infocentre-photo.webp",
+      "format": "webp",
+      "kind": "raster",
+      "credit": "Photograph supplied by Ahmad Jalil; original photographer and publisher unconfirmed.",
+      "license": "User-supplied research reference; original photographer/publisher and reuse rights unconfirmed. No open license asserted.",
+      "sourceUrl": "https://projects.ahmadjalil.com/PofBC/flags/tourism/mr-pg-source.webp",
+      "sha256": "79ba0a374b2c3a08578b715e52a01fe6f5e50dcd1360c18cd1baf53c2b569c06",
+      "method": "Cropped the photographic area [0,465,706,1072] from the supplied 706×1536 screenshot. No colour correction, enlargement, redrawing or synthetic detail. The original screenshot is retained as a reference."
+    },
+    "sources": [
+      {
+        "title": "Supplied Mr. PG photograph",
+        "url": "https://projects.ahmadjalil.com/PofBC/flags/tourism/mr-pg-source.webp",
+        "locator": "Visitor centre building sign and flag in Mr. PG’s raised hand; original screenshot retained. Photograph date unknown.",
+        "type": "primary"
+      },
+      {
+        "title": "Canadian Trade-marks Journal, 8 May 2002, Vol. 49 No. 2480",
+        "url": "https://publications.gc.ca/collections/Collection/RG42-2-49-2480.pdf#page=75",
+        "locator": "Printed page 72 / PDF page 75, official mark 903,709; withdrawal notice cites the original public notice of 5 July 1989.",
+        "type": "primary"
+      },
+      {
+        "title": "Alistair B. Fraser, The Flags of Canada: British Columbia",
+        "url": "https://www.fraser.cc/FlagsCan/Provinces/BC.html",
+        "locator": "Two Governmental Flags: reports a Ministry of Tourism flag carrying the provincial flag logotype in 1986. This does not establish the exact adoption date of the photographed layout.",
+        "type": "secondary"
+      }
+    ],
+    "components": [
+      {
+        "id": "piece-spirit-of-bc-waving-flag",
+        "label": "Existing Spirit of BC flag geometry",
+        "file": "artwork/flag/spirit-of-bc-flag.svg",
+        "sourceUrl": "https://github.com/ahzs645/PofBC/blob/main/artwork/flag/spirit-of-bc-flag.svg",
+        "notes": "The existing 12-path PofBC master, referenced without duplicating its geometry. The tourism mark uses this motif with extended horizontal bands and a white sun in the monochrome source. Component match is visual; it is not the complete tourism logo or a recovered tourism master."
+      },
+      {
+        "label": "Travel InfoCentre mark in the 2002 journal",
+        "file": "flags/tourism/travel-infocentre-mark-raster.png",
+        "sourceUrl": "https://publications.gc.ca/collections/Collection/RG42-2-49-2480.pdf#page=75",
+        "notes": "Native 649×234 one-bit raster stencil extracted from PDF image object 300. PDF paint polarity and vertical orientation applied; original pixel geometry preserved. The logo is a bitmap even though the containing document is a PDF."
+      }
+    ],
+    "reconstruction": {
+      "status": "partial",
+      "notes": "The existing provincial flag paths supply a useful starting component, and the journal supplies a legible monochrome layout. A complete colour flag has not been reconstructed. The motif is a stylized waving provincial flag, not a separate Canadian maple leaf.",
+      "missing": [
+        "Verified colour specification for the tourism mark and flag",
+        "Original lettering or a documented outline reconstruction",
+        "Measured flag proportions and placement margins",
+        "Dated photograph or original postcard/print identification"
+      ]
+    },
+    "references": [
+      {
+        "label": "Original supplied screenshot",
+        "file": "flags/tourism/mr-pg-source.webp",
+        "sourceUrl": "https://projects.ahmadjalil.com/PofBC/flags/tourism/mr-pg-source.webp",
+        "notes": "Original bytes retained; no photo date or publisher inferred."
+      },
+      {
+        "label": "Monochrome mark from official journal",
+        "file": "flags/tourism/travel-infocentre-mark-raster.png",
+        "sourceUrl": "https://publications.gc.ca/collections/Collection/RG42-2-49-2480.pdf#page=75",
+        "notes": "Logo source only, not a flat flag design."
+      },
+      {
+        "label": "Journal source page",
+        "file": "flags/tourism/travel-infocentre-journal-p72.pdf",
+        "sourceUrl": "https://publications.gc.ca/collections/Collection/RG42-2-49-2480.pdf#page=75",
+        "notes": "Single-page excerpt retaining the original PDF objects. Withdrawal date is not treated as a flag retirement date."
+      }
+    ]
+  },
+  {
+    "id": "bc150-anniversary-flag",
+    "title": "BC150 anniversary flag",
+    "category": "commemorative",
+    "organization": "Province of British Columbia · BC150",
+    "dateLabel": "Photograph contributed in 2008",
+    "evidence": "documented",
+    "summary": "A blue commemorative flag with the BC150 anniversary identity photographed at Canada Place in Vancouver. The matching anniversary mark is already held as native vector artwork; the complete flag layout and colourway remain to be verified.",
+    "artwork": {
+      "file": "flags/tourism/bc150-flag-photograph.jpg",
+      "format": "jpg",
+      "kind": "raster",
+      "credit": "Dean McGee, contributed 3 November 2008; FOTW Flags Of The World website at https://www.fotw.info/",
+      "license": "FOTW contributor terms: credit author and FOTW; noncommercial and nonpolitical use; preserve image unchanged; total use no more than 5% of the site. Not covered by the repository code license.",
+      "sourceUrl": "https://www.crwflags.com/fotw/flags/ca_bc150.html",
+      "sha256": "cef5e1a347cb49b12d58afbfd0e9ae131fc683d2d75b891353fb05194a0056ef",
+      "method": "Retained the published raster file byte-for-byte. This is not a native vector or an official drawing.",
+      "licenseUrl": "https://www.crwflags.com/fotw/flags/disclaim.html",
+      "originalUrl": "https://www.crwflags.com/fotw/images/c/ca_bc150.jpg"
+    },
+    "sources": [
+      {
+        "title": "FOTW: British Columbia 150th Anniversary Flag",
+        "url": "https://www.crwflags.com/fotw/flags/ca_bc150.html",
+        "locator": "Dean McGee photograph, contributed 3 November 2008; stated location Canada Place. This record uses the photographed flag, not the page’s erroneous Confederation chronology.",
+        "type": "secondary"
+      },
+      {
+        "title": "Energy Efficient Buildings Strategy: More Action, Less Energy",
+        "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/electricity-alternative-energy/energy-efficiency/eebs-2008-web.pdf#page=28",
+        "locator": "2008, back cover, PDF page 28; source of the existing 102-path anniversary logo.",
+        "type": "primary"
+      },
+      {
+        "title": "PofBC BC 150 Years source register",
+        "url": "https://github.com/ahzs645/PofBC/blob/main/research/identity/bc-150-years/source-register.json",
+        "type": "collection"
+      }
+    ],
+    "components": [
+      {
+        "id": "piece-bc150-anniversary-mark",
+        "label": "BC150 anniversary mark · native vector",
+        "file": "identity-collected/bc-150-years/bc-150-years.svg",
+        "sourceUrl": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/electricity-alternative-energy/energy-efficiency/eebs-2008-web.pdf#page=28",
+        "notes": "Existing 102-path blue-and-gold source vector from the 2008 ministry report. The flag photo uses light lettering on a blue field; keep that colourway difference explicit. No new geometry or complete flag master is claimed."
+      }
+    ],
+    "reconstruction": {
+      "status": "partial",
+      "notes": "The exact anniversary mark is available as source vector. A complete flat flag would need the flag-specific colourway, proportions and positioning confirmed from a clearer original reference.",
+      "missing": [
+        "Flag colourway specification",
+        "Unfurled flag reference with proportions and margins"
+      ]
+    },
+    "related": [
+      {
+        "label": "BC 150 Years logo and provenance",
+        "url": "?view=gallery&logos=bc-mark&mark=bc-150-years"
+      }
+    ]
+  },
+  {
+    "id": "bc-confederation-centennial-1971",
+    "title": "British Columbia centennial · 1971",
+    "category": "commemorative",
+    "organization": "British Columbia Centennial Committee",
+    "dateLabel": "1971 centennial; published illustration 2005",
+    "evidence": "reported",
+    "summary": "A reported centennial flag with a dogwood flower and three gold C forms on blue. The available flat image is a later FOTW illustration. Museum collections corroborate the three-C centennial emblem but do not establish this drawing as an original manufacturing master.",
+    "artwork": {
+      "file": "flags/tourism/bc-centennial-1971.gif",
+      "format": "gif",
+      "kind": "raster",
+      "credit": "Dean McGee, contributed 17 November 2005; FOTW Flags Of The World website at https://www.fotw.info/",
+      "license": "FOTW contributor terms: credit author and FOTW; noncommercial and nonpolitical use; preserve image unchanged; total use no more than 5% of the site. Not covered by the repository code license.",
+      "sourceUrl": "https://www.crwflags.com/fotw/flags/ca_bc100.html",
+      "sha256": "4470908c81b31786a6cf14c64d28600d3c473b29803a845c73d7b99905d3f0cd",
+      "method": "Retained the published raster file byte-for-byte. This is not a native vector or an official drawing.",
+      "licenseUrl": "https://www.crwflags.com/fotw/flags/disclaim.html",
+      "originalUrl": "https://www.crwflags.com/fotw/images/c/ca_bc100.gif"
+    },
+    "sources": [
+      {
+        "title": "FOTW: British Columbia Centennial Flags",
+        "url": "https://www.crwflags.com/fotw/flags/ca_bc100.html",
+        "locator": "1971 Centennial flag; illustration contributed by Dean McGee, 17 November 2005.",
+        "type": "secondary"
+      },
+      {
+        "title": "Langley Centennial Museum: British Columbia Centennial ’71 pioneer medal",
+        "url": "https://collections.tol.ca/museum/ViewRecord.aspx?record=19762d52-8242-43f6-ac99-bef5bae7be3d&template=Object",
+        "locator": "Object 1998.011.016, dated 1971; describes three Cs and dogwood emblem, not a flag specification.",
+        "type": "primary"
+      },
+      {
+        "title": "UNBC Archives: Tourism special events",
+        "url": "https://libguides.unbc.ca/archives/tourism/events",
+        "locator": "Identifies 1971 as the centennial of British Columbia joining Confederation.",
+        "type": "collection"
+      }
+    ],
+    "components": [],
+    "reconstruction": {
+      "status": "needs-reference",
+      "notes": "No matching source vector was recovered. Retain the published raster while seeking an original flag, committee artwork or an official print showing the precise dogwood and C geometry. A generic dogwood from another organization is not assumed to match.",
+      "missing": [
+        "Primary flag image or period artwork",
+        "Original emblem geometry and colours"
+      ]
+    }
+  },
+  {
+    "id": "spirit-of-bc-campaign-flag",
+    "title": "Spirit of BC campaign flag",
+    "category": "commemorative",
+    "organization": "2010 Legacies Now · Province of British Columbia",
+    "dateLabel": "Documented by 2009; FOTW drawing 2007",
+    "evidence": "documented",
+    "summary": "The Olympic-era Spirit of BC programme used a white flag with a multicoloured people motif and black lettering. A 2009 presentation by 2010 Legacies Now shows an actual flying example. This is a different identity from the earlier provincial government’s waving-flag logo.",
+    "artwork": {
+      "file": "flags/tourism/spirit-of-bc-campaign.gif",
+      "format": "gif",
+      "kind": "raster",
+      "credit": "António Martins-Tuválkin, 6 July 2007; FOTW Flags Of The World website at https://www.fotw.info/",
+      "license": "FOTW contributor terms: credit author and FOTW; noncommercial and nonpolitical use; preserve image unchanged; total use no more than 5% of the site. Not covered by the repository code license.",
+      "sourceUrl": "https://www.crwflags.com/fotw/flags/ca_bc-sp.html",
+      "sha256": "91eb765cc1fe38bccb4e247e67e51cf6e452c473179c5af076bb2e3dae9106f3",
+      "method": "Retained the published raster file byte-for-byte. This is not a native vector or an official drawing.",
+      "licenseUrl": "https://www.crwflags.com/fotw/flags/disclaim.html",
+      "originalUrl": "https://www.crwflags.com/fotw/images/c/ca_bc-spirit2.gif"
+    },
+    "sources": [
+      {
+        "title": "2010 Legacies Now: Bruce Dewar, Human Legacies presentation, October 2009",
+        "url": "https://www.gcph.co.uk/assets/000/002/990/Bruce_Dewar_Presentation_1_Human_Legacies_October_2009_original.pdf?1710324661=#page=10",
+        "locator": "PDF page 10, Spirit of BC slide: photograph of flying flag.",
+        "type": "primary"
+      },
+      {
+        "title": "FOTW: Spirit of British Columbia flags",
+        "url": "https://www.crwflags.com/fotw/flags/ca_bc-sp.html",
+        "locator": "General flag drawing by António Martins-Tuválkin, 6 July 2007; white field, described as 1:2.",
+        "type": "secondary"
+      },
+      {
+        "title": "Province funds BC2008 community celebrations",
+        "url": "https://archive.news.gov.bc.ca/releases/news_releases_2005-2009/2007OTP0062-000612.htm",
+        "locator": "Provincial release documenting the Spirit of BC community network; not a flag adoption notice.",
+        "type": "primary"
+      }
+    ],
+    "components": [],
+    "reconstruction": {
+      "status": "needs-reference",
+      "notes": "Primary programme PDFs checked so far contain photographs or raster logos. The general flag is documented, but native paths for the people motif and lettering have not been recovered. FOTW artwork is retained unchanged under its contributor terms.",
+      "missing": [
+        "Native campaign-logo vector or period reproduction artwork",
+        "Confirmed flag layout specifications"
+      ]
+    },
+    "references": [
+      {
+        "label": "Flying flag in 2009 programme presentation",
+        "file": "flags/tourism/spirit-of-bc-2009-slide.png",
+        "sourceUrl": "https://www.gcph.co.uk/assets/000/002/990/Bruce_Dewar_Presentation_1_Human_Legacies_October_2009_original.pdf?1710324661=#page=10",
+        "notes": "Source slide rendered at 1.5× for evidence; photo and slide rights remain with their original holders. No open license asserted."
+      }
+    ]
+  },
+  {
+    "id": "spirit-of-bc-community-committees-flag",
+    "title": "Spirit of BC · Community Committees",
+    "category": "commemorative",
+    "organization": "Spirit of BC Community Committees",
+    "dateLabel": "Reported use 2005; published drawing 2007",
+    "evidence": "reported",
+    "summary": "A variant of the Olympic-era campaign flag adds a rule and the words Community Committees beneath the name. FOTW reports its use in Surrey and other communities; an original manufacturing file has not been recovered.",
+    "artwork": {
+      "file": "flags/tourism/spirit-of-bc-community-committees.gif",
+      "format": "gif",
+      "kind": "raster",
+      "credit": "António Martins-Tuválkin, 6 July 2007; FOTW Flags Of The World website at https://www.fotw.info/",
+      "license": "FOTW contributor terms: credit author and FOTW; noncommercial and nonpolitical use; preserve image unchanged; total use no more than 5% of the site. Not covered by the repository code license.",
+      "sourceUrl": "https://www.crwflags.com/fotw/flags/ca_bc-sp.html",
+      "sha256": "e7dd0fde2d16481dd268b7593c0dc2f88adf5772195ea8864c8dc3641ca451ca",
+      "method": "Retained the published raster file byte-for-byte. This is not a native vector or an official drawing.",
+      "licenseUrl": "https://www.crwflags.com/fotw/flags/disclaim.html",
+      "originalUrl": "https://www.crwflags.com/fotw/images/c/ca_bc-spirit1.gif"
+    },
+    "sources": [
+      {
+        "title": "FOTW: Spirit of British Columbia flags",
+        "url": "https://www.crwflags.com/fotw/flags/ca_bc-sp.html",
+        "locator": "Community Committees drawing by António Martins-Tuválkin, 6 July 2007; Dean McGee reports flag use in February 2005. The record does not treat this report as an official adoption date.",
+        "type": "secondary"
+      },
+      {
+        "title": "2010 Legacies Now programme report",
+        "url": "https://delta.civicweb.net/document/48289/#page=11",
+        "locator": "Printed pages 18–19 / PDF page 11: community programme and photographs of flags/banners, including Community Committees wording.",
+        "type": "primary"
+      }
+    ],
+    "components": [],
+    "reconstruction": {
+      "status": "needs-reference",
+      "notes": "Keep this layout separate from the general Spirit of BC flag. The later provincial government waving-flag master is unrelated and is not a usable substitute for this programme emblem.",
+      "missing": [
+        "Native programme emblem and lettering",
+        "Primary unfurled flag reference for this exact subtitle layout"
+      ]
+    },
+    "related": [
+      {
+        "label": "General Spirit of BC flag",
+        "url": "?view=flags&flag=spirit-of-bc-campaign-flag"
+      }
+    ]
+  }
+]

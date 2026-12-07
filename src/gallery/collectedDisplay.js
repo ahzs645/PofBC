@@ -9643,6 +9643,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "fraser-lake-letterhead-2026-horizontal-vector": {
+  "light": {
+   "file": "identity-display/fraser-lake-letterhead-2026-horizontal-vector.light.svg",
+   "aspect": 9.6784,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/fraser-lake-letterhead-2026-horizontal-vector.dark.svg",
+   "aspect": 9.6784,
+   "recoloured": true
+  }
+ },
  "golden-annual-report-2017": {
   "light": {
    "file": "identity-display/golden-annual-report-2017.light.svg",

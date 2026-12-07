@@ -80,7 +80,7 @@ const Frame = ({ years, title, note, onClose, svg, label, transparent, lightInk,
 }
 
 /** The current logo: its variations, and where it is put. */
-const CurrentView = ({ initialVariant = 'colour', options = CURRENT_VARIANT_ORDER, onClose }) => {
+const CurrentView = ({ initialVariant = 'colour', options = CURRENT_VARIANT_ORDER, brandGuidelines, onClose }) => {
   const [variant, setVariant] = useState(CURRENT_VARIANTS[initialVariant] ? initialVariant : 'colour')
   const [background, setBackground] = useState(CURRENT_VARIANTS[variant].background)
   const [clearSpace, setClearSpace] = useState('symbol')
@@ -143,6 +143,7 @@ const CurrentView = ({ initialVariant = 'colour', options = CURRENT_VARIANT_ORDE
           ))}
         </div>
         <p className="field__note">{spec.hint}</p>
+        {brandGuidelines && <p className="field__note"><a href={brandGuidelines.url} target="_blank" rel="noreferrer">{brandGuidelines.title}</a></p>}
       </section>
 
       <section className="panel">
@@ -226,8 +227,9 @@ const View1990 = ({ onClose }) => {
  * @param {object} props
  * @param {'1990'|'current'} props.mark
  * @param {string} [props.variant]  For the current logo: the variation to open on.
+ * @param {{title: string, url: string}} [props.brandGuidelines] Issuer guidance for the current identity.
  * @param {() => void} props.onClose
  */
-export const HydroMarkView = ({ mark, variant, options, onClose }) => mark === '1990'
+export const HydroMarkView = ({ mark, variant, options, brandGuidelines, onClose }) => mark === '1990'
   ? <View1990 onClose={onClose} />
-  : <CurrentView initialVariant={variant} options={options} onClose={onClose} />
+  : <CurrentView initialVariant={variant} options={options} brandGuidelines={brandGuidelines} onClose={onClose} />

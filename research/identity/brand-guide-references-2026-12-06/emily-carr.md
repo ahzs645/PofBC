@@ -1,0 +1,9 @@
+# Emily Carr University of Art + Design
+
+The university’s [ECU Brand page](https://ecuad.ca/ecu-brand/) links the 42-page [Brand Guidelines, July 2024, version 3.6](https://ecuad.ca/wp-content/uploads/2025/12/ECU-Brand-Guidelines-UPDATE_V3.6_7_18_24.pdf#page=5). The Gallery already holds the original primary colour and reversed vectors from this edition. The guide now has its own link on that design, not on the university’s predecessors. Physical PDF pages:
+
+- [4–6](https://ecuad.ca/wp-content/uploads/2025/12/ECU-Brand-Guidelines-UPDATE_V3.6_7_18_24.pdf#page=4): brand family overview, colour primary signature, and black and white primary variants.
+- [8](https://ecuad.ca/wp-content/uploads/2025/12/ECU-Brand-Guidelines-UPDATE_V3.6_7_18_24.pdf#page=8): the distinct wordmark-only option.
+- [24](https://ecuad.ca/wp-content/uploads/2025/12/ECU-Brand-Guidelines-UPDATE_V3.6_7_18_24.pdf#page=24): specifies F37 Jagger as the brand typeface, not proof that the outlined wordmark is unmodified F37 Jagger.
+
+The [ECU 100 centennial campaign](https://ecuad.ca/ecu100/) is separate. The university [credits Paprika for the campaign identity](https://ecuad.ca/news/paprika-develops-100-years-in-the-making-a-living-legacy-for-emily-carr-university-of-art-designs-next-century/). The [September 24, 2026 board packet, PDF page 74](https://ecuad.ca/wp-content/uploads/2026/09/ECU-Board_Open-Session_Agenda_2026-09-24.pdf#page=74) and [December 3, 2026 board packet, PDF page 23](https://ecuad.ca/wp-content/uploads/2026/11/Board-of-Governors-Meeting_Open-Session_December-3-2027_FINAL.pdf#page=23) show the campaign composition. The December packet’s filename says 2027, but the internal meeting date is 2026. These are campaign references, not changes to the primary design. The campaign artwork’s object type and reuse terms have not been verified; no artwork or full PDFs were added.
