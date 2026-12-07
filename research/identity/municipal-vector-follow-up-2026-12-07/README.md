@@ -1,0 +1,25 @@
+# Municipal vector follow-up, December 7, 2026
+
+## Sidney: native Bevan Fishing Pier symbol, hybrid report lockup
+
+The [Town of Sidney's redesign record](https://www.sidney.ca/services/projects-initiatives/town-of-sidney-logo-redesign/) says Council approved the new corporate logo September 11, 2023, with communications rollout in fall 2023, after community surveys. It credits local designer FOE Creative and shows three approved raster variants; the depicted features include Bevan Fishing Pier, the Salish Sea and Gulf Islands, Mount Baker and the rising sun. The older script logo and welcome signs are separate. This verifies the design date, not the native format of the website file.
+
+The [Town's 2024 annual report cover](https://www.sidney.ca/wp-content/uploads/Sidney-2024-Annual-Report.-Approved-by-Council-June-23-2025.pdf#page=1) gives an original *white symbol*, but not a complete native horizontal lockup. SHA-256 `ef93dd03a7cee1f75b5ef28f966acb3287147318fc473971d506904db4bec47d`. At physical PDF p. 1, a top-left-coordinate crop `(170,55,289,145)` contains 33 native filled drawing records with 439 drawing items, no live text and no overlapping image object. Exact union bounds `(180.73,58.59,277.43,136.97)`. The adjoining white “Sidney” lettering is a separate 189 × 58 bitmap (soft mask) at `(295.15,72.45)–(430.97,113.59)`. Keep the horizontal primary entry open; the icon-only result does not close it.
+
+Other structurally checked Sidney sources: the illustrated logos in the [2025 budget cover](https://www.sidney.ca/wp-content/uploads/Presentation-1-2025.pdf#page=1) and the [2025 capital projects sheets pp. 1 and 7](https://www.sidney.ca/wp-content/uploads/2025-Capital-Projects.pdf#page=7) were bitmap placements. The latter has a separate 221 × 294 vertical logo image on p. 1. The redesigned horizontal full-lockup native source is still needed.
+
+## Additional negative checks
+
+- [Summerland 2026 candidate information session pp. 1 and 8](https://www.summerland.ca/docs/default-source/your-city-hall/elections---voting/2026-06-17-candidate-information-session-presentation.pdf#page=8) uses the same 529 × 183 header raster both times. [Summerland draft OCP cover](https://www.summerland.ca/docs/default-source/your-city-hall/bylaws---policies/district-bylaws/official-community-plan---schedule-a.pdf#page=1) uses a 421 × 217 raster logo. Neither closes the vector search.
+- [Oliver subdivision standards cover](https://www.oliver.ca/sites/oliver.ca/files/2022-03/Subdivision-and-Development-Standards-Design-Manual-r-Oliver.pdf#page=1) uses a single 1429 × 876 bitmap of the logo and its tagline.
+- The Granisle iCompass document ID 3822 produced a one-page link/redirect sheet, not the requested annual report; don’t count as a logo inspection.
+- Hazelton’s 2015 marketing-strategy PDF and the 2026 Slocan procurement addendum timed out; still open, not classified raster.
+
+## Repeatable queue
+
+The repository's [December 2 follow-up CSV](../municipal-vector-follow-up-2026-12-02/gallery-queue-follow-up.csv) contains **450 baseline design rows**, of which **429 are identity-role rows** (404 raster-only, 11 hybrid or bitmap SVG, 9 source-vector-held, 3 unchecked vector containers, 2 not inspectable). A municipality-only pass over gallery slugs yields **102 identity design rows across 85 municipalities**, of which 101 were raster-only at that checkpoint. There are 75 names ending with website-logo, website-emblem or publication-logo IDs; these are a useful prioritization hint, not an independently verified current-era count. These are not current unresolved totals: changes after December 2, including open source PRs, must be reconciled by design ID.
+
+1. Generate the live raster/hybrid primary queue from current main; skip special marks and accepted reconstructions; separate the older and current artwork for each identity. Join the Dec. 2 input, point to relevant open/merged PRs and find candidate sources from previous chats by title/design ID before duplicating searches.
+2. Group unchecked designs into district/municipal batches. Check issuer brand pages, newsroom letters, newsletters, council correspondences, development/tender appendices, and annual plans; search the publisher's own archive before using web-cached thumbnails. Save official guide links whether or not vector files are recovered.
+3. Record one receipt per design × source × physical PDF page: URL, retrieval date and SHA-256, candidate bounds, render-match context, counts of native paths, images, and live text in the logo; distinguish exact vector, partial vector, nonmatching variant, raster and access issue. A native page border never clears raster lettering.
+4. Mark a design resolved only after verifying the exact lockup (or an already-accepted reconstruction under the user’s criteria), not an era cousin or a native icon next to raster lettering. Preserve source-only links when permission is unavailable. Commit reviewable batches with a durable ledger and keep the remaining queue open.
