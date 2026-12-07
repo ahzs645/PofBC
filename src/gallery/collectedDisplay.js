@@ -9859,6 +9859,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "lytton-communications-white-on-blue": {
+  "light": {
+   "file": "identity-display/lytton-communications-white-on-blue.light.svg",
+   "aspect": 1.3656,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/lytton-communications-white-on-blue.light.svg",
+   "aspect": 1.3656,
+   "recoloured": false
+  }
+ },
+ "lytton-communications-blue-and-brown": {
+  "light": {
+   "file": "identity-display/lytton-communications-blue-and-brown.light.svg",
+   "aspect": 1.9268,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/lytton-communications-blue-and-brown.dark.svg",
+   "aspect": 1.9268,
+   "recoloured": true
+  }
+ },
  "municipal-maple-ridge-annual-report-colour": {
   "light": {
    "file": "identity-display/municipal-maple-ridge-annual-report-colour.light.svg",

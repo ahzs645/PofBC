@@ -547,6 +547,96 @@
           }
         ]
       }
+    ],
+    "municipality-lytton": [
+      {
+        "id": "lytton-communications-white-on-blue",
+        "label": "Lytton · White lettering on blue",
+        "versionLabel": "White on blue · published PDF vector",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "file": "identity-recovered/municipalities/lytton/white-on-blue-vector.svg",
+        "bytes": 26978,
+        "sha256": "71850ca580a48da868745f479fc20c6cfecc375b2a6fc9c5d72c9a677517c95e",
+        "sourceUrl": "https://www.lytton.ca/media/2122",
+        "sourcePage": "https://www.lytton.ca/media/2122#page=1",
+        "sourceLocator": "2025 Communications and Engagement Overview, PDF page 1, upper-right panel [696, 0, 972.72, 202.53] pt.",
+        "sourceDate": "2026-02-03",
+        "specimenDate": "2026-02-03",
+        "observedDate": "2026-12-07",
+        "publisher": "Village of Lytton",
+        "variantOf": "source-recovered-municipal-lytton-website-logo",
+        "evidenceType": "native-pdf-vector-extraction",
+        "notes": "The Village’s communications presentation prints the white lockup on a rounded blue panel.",
+        "fidelityNote": "Isolated native PDF paths 4–19: one blue panel and 15 white lettering paths.",
+        "dateNote": "Presentation date establishes a dated use, not adoption.",
+        "extraction": {
+          "page": 1,
+          "sourceSha256": "53904c75625a66343e9c81ceca74894e8f13ae5254ec0ca8aa1727dae3091ca8",
+          "method": "Isolated native PDF paths 4–19: one blue panel and 15 white lettering paths."
+        },
+        "alsoSeen": [
+          {
+            "label": "June 25, 2024 annual report presentation, p. 1: the same white-on-blue treatment in native paths",
+            "source": "https://www.lytton.ca/sites/23/files/2024-08/Annual-Report-June-2024_Revised.pdf#page=1",
+            "date": "2024-06-25"
+          }
+        ]
+      },
+      {
+        "id": "lytton-communications-blue-and-brown",
+        "label": "Lytton · Blue and brown colour adaptation",
+        "versionLabel": "Blue and brown · colour adaptation",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "supplied": false,
+        "file": "identity-recovered/municipalities/lytton/blue-and-brown-adaptation.svg",
+        "bytes": 25293,
+        "sha256": "1aea8896a27a8f4e5eee0a5d6dabc0f80359483985749b02eb312d14817fb2e7",
+        "sourceUrl": "https://www.lytton.ca/media/2122",
+        "sourcePage": "https://www.lytton.ca/media/2122#page=1",
+        "sourceLocator": "2025 Communications and Engagement Overview, PDF page 1, upper-right panel [696, 0, 972.72, 202.53] pt.",
+        "sourceDate": "2026-02-03",
+        "specimenDate": "2026-02-03",
+        "observedDate": "2026-12-07",
+        "publisher": "Village of Lytton",
+        "variantOf": "source-recovered-municipal-lytton-website-logo",
+        "evidenceType": "publication-colours-on-source-vector",
+        "notes": "Colour adaptation from the native white paths and a dated municipal raster. The published website image remains separate.",
+        "fidelityNote": "Reused the 15 native lettering paths from the 2026 reverse logo, removed the panel and applied the colours from the 2023 raster reference; this is not a publisher-issued colour SVG.",
+        "dateNote": "2023 dates the colour reference and 2026 dates the published outlines, not adoption.",
+        "extraction": {
+          "page": 1,
+          "sourceSha256": "53904c75625a66343e9c81ceca74894e8f13ae5254ec0ca8aa1727dae3091ca8",
+          "method": "Reused the 15 native lettering paths from the 2026 reverse logo, removed the panel and applied the colours from the 2023 raster reference; this is not a publisher-issued colour SVG."
+        },
+        "alsoSeen": [
+          {
+            "label": "September 8, 2021 council agenda, p. 1: blue-and-brown raster",
+            "source": "https://www.lytton.ca/sites/23/files/2024-08/2021-09-08-Regular-Council-Agenda-Amended.pdf#page=1",
+            "date": "2021-09-08"
+          },
+          {
+            "label": "April 25, 2023 recovery work plan, PDF p. 93: blue-and-brown raster, not a colour vector",
+            "source": "https://www.lytton.ca/media/300#page=93",
+            "date": "2023-04-25"
+          },
+          {
+            "label": "September 2023 Rebuilding Guidance, p. 15: blue-and-brown raster colour reference",
+            "source": "https://www.lytton.ca/sites/23/files/2024-08/VillageOfLyttonRebuildingGuidance-September-13-2023.pdf#page=15"
+          },
+          {
+            "label": "June 21, 2026 joint TNRD–Village notice, p. 2: blue-and-brown raster",
+            "source": "https://wpcdn.tnrd.ca/wp-content/uploads/2026/06/21175010/JO-041-Evac-Order-Amendment-June-21-2026-1900-hrs.pdf#page=2",
+            "date": "2026-06-21"
+          }
+        ]
+      }
     ]
   },
   "assetPatches": {
@@ -587,6 +677,10 @@
       "preferredVector": "fraser-lake-letterhead-2026-horizontal-vector",
       "versionLabel": "Website image",
       "designLabel": "Fraser Lake · Horizontal municipal signature"
+    },
+    "source-recovered-municipal-lytton-website-logo": {
+      "versionLabel": "Website · original PNG",
+      "designLabel": "Lytton · Municipal signature"
     }
   }
 }
