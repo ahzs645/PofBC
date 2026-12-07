@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import { findGalleryEntry } from './collections.js'
 import records from './documentedLogoSources.json' with { type: 'json' }
 
@@ -19,6 +20,13 @@ test('historical and alternate PDF links attach at design level without changing
   }
   assert.equal(findGalleryEntry('tota-stacked-white'), findGalleryEntry('tota-stacked-current'))
   const bowen = findGalleryEntry('source-recovered-municipal-bowen-island-website-logo')
+  const held = bowen.documentedLogoSources.filter((source) => source.downloadFile)
+  assert.equal(held.length, 1)
+  assert.equal(held[0].relation, 'Historical colour variant')
+  assert.equal(held[0].format, 'Native PDF vector')
+  const svg = readFileSync(new URL(`../../public/${held[0].downloadFile}`, import.meta.url), 'utf8')
+  assert.equal([...svg.matchAll(/<path\b/g)].length, 26)
+  assert.doesNotMatch(svg, /<(?:image|text|script|foreignObject)\b/i)
   assert.equal(bowen.asset.id, 'municipal-bowen-island-brand-standards-2017-horizontal')
   assert.ok(findGalleryEntry('source-recovered-municipal-kent-website-logo').asset.file.endsWith('.png'))
 })
