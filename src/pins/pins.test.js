@@ -10,6 +10,7 @@ import { INTERIOR_UNIVERSITY_PINS } from './interior-university/pins.js'
 import { NOVELTY_PINS } from './novelty/pins.js'
 import { FOREST_BRANCH_PINS } from './forest-branch/pins.js'
 import { ENVIRONMENT_YOUTH_TEAM_PINS } from './environment-youth-team/pins.js'
+import { FOREST_SERVICE_PINS } from './forest-service/pins.js'
 import { initiativeById } from '../initiatives/initiatives.js'
 import { prefixIds } from './prefixIds.js'
 import { ENAMEL_STYLES, FACE_SHAPES, constructionProblems, diameterWords } from './construction.js'
@@ -25,13 +26,14 @@ import { IDENTITY_SUBJECTS } from '../gallery/identitySubjects.js'
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const RECORDS = JSON.parse(read('../../public/unbc-origins/assets.json'))
 const DRAWINGS = {
+  'three-billionth-tree-1993': read('./forest-service/three-billionth-tree-1993.svg'),
   'bc-e-team': read('../../public/initiatives/environment-youth-team/bc-e-team-flat.svg'),
   ...Object.fromEntries(Object.entries(INTERIOR_UNIVERSITY_PINS).map(([id, { file, prefix }]) => [id, prefixIds(read(`../../public/unbc-origins/svg/${file}`), prefix)])),
   'welcome-bc-pattison': read('./novelty/welcome-bc-pattison.svg'),
   'forest-branch-campfires': read('./forest-branch/forest-branch-campfires.svg')
 }
-const PREFIXES = { 'welcome-bc-pattison': 'wbc-', 'forest-branch-campfires': 'fbc-', 'bc-e-team': 'ect-' }
-const ALL_PINS = { ...INTERIOR_UNIVERSITY_PINS, ...NOVELTY_PINS, ...FOREST_BRANCH_PINS, ...ENVIRONMENT_YOUTH_TEAM_PINS }
+const PREFIXES = { 'welcome-bc-pattison': 'wbc-', 'forest-branch-campfires': 'fbc-', 'bc-e-team': 'ect-', 'three-billionth-tree-1993': 'tbt-' }
+const ALL_PINS = { ...INTERIOR_UNIVERSITY_PINS, ...NOVELTY_PINS, ...FOREST_BRANCH_PINS, ...ENVIRONMENT_YOUTH_TEAM_PINS, ...FOREST_SERVICE_PINS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))
 const SUBJECTS = new Set(IDENTITY_SUBJECTS.map(({ id }) => id))

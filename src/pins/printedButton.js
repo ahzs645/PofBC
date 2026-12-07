@@ -9,7 +9,7 @@
 // exactly as before.
 
 import * as THREE from 'three'
-import { buttonProfile, ovalPlacer, profileNormals } from './buttonProfile.js'
+import { buttonBackProfile, buttonProfile, ovalPlacer, profileNormals, stampedWireLayout } from './buttonProfile.js'
 
 export const FACE_TEXTURE_SIZE = 2048
 const SEGMENTS = 192
@@ -181,25 +181,33 @@ function ovalShellGeometry (profile, place, { aspect, rim, view }) {
     : toUv(0.995 * a * Math.cos(t), 0.995 * b * Math.sin(t))))
 }
 
-/** The tin back's profile, from its rim (turned up, hidden behind the lip) in to the centre. */
-function backPoints ({ plateZ, plateRadius }) {
-  const points = [{ r: plateRadius, z: plateZ + 0.9 }]
-  for (let i = 1; i <= 6; i++) {
-    const angle = (i / 6) * (Math.PI / 2)
-    points.push({ r: plateRadius - 0.6 + 0.6 * Math.cos(angle), z: plateZ + 0.9 * (1 - Math.sin(angle)) })
+/** The recessed sheet, with genuine openings under the two pressed mounting tabs. */
+function recessedBack (profile, material, punched) {
+  const { points, wellRadius, wellZ } = buttonBackProfile(profile, 'recessed-well')
+  const group = new THREE.Group()
+  group.name = 'tin back'
+  const shoulder = new THREE.Mesh(revolve(points.slice(0, -2), null), material)
+  shoulder.name = 'recessed back shoulder'
+  group.add(shoulder)
+  const floor = new THREE.Shape()
+  floor.absarc(0, 0, wellRadius, 0, Math.PI * 2, false)
+  if (punched) {
+    const { anchors, holeRadius } = stampedWireLayout(profile)
+    for (const { x, y } of anchors) {
+      const hole = new THREE.Path()
+      hole.absarc(x, y, holeRadius, 0, Math.PI * 2, true)
+      floor.holes.push(hole)
+    }
   }
-  // A shallow stamped ring, the one feature of a plain back, then flat to the centre.
-  const ring = plateRadius * 0.62
-  for (let i = 0; i <= 8; i++) {
-    const t = i / 8
-    points.push({ r: ring + 0.9 - 1.8 * t, z: plateZ - 0.12 * Math.sin(Math.PI * t) })
-  }
-  points.push({ r: ring * 0.5, z: plateZ }, { r: 0, z: plateZ })
-  return points
+  // ShapeGeometry faces +z; turning it round faces the back. The pair of holes is symmetric.
+  const geometry = new THREE.ShapeGeometry(floor, SEGMENTS / 2)
+  geometry.rotateY(Math.PI)
+  geometry.translate(0, 0, wellZ)
+  const sheet = new THREE.Mesh(geometry, material)
+  sheet.name = 'recessed back floor'
+  group.add(sheet)
+  return group
 }
-
-/** The tin back, turned round. */
-const backGeometry = (profile) => revolve(backPoints(profile), null)
 
 const helix = ({ x, zAxis, radius, pitch, turns, steps = 28 }) => Array.from({ length: Math.round(turns * steps) + 1 }, (_, i) => {
   const angle = (i / steps) * Math.PI * 2
@@ -265,6 +273,72 @@ function safetyPin ({ plateZ, lipRadius }, steel, reach = lipRadius) {
 }
 
 /**
+ * The photographed fitting is one upper wire held by pressed tabs, without the generic pin's
+ * exposed multi-turn coil. The mounting holes are in the back sheet itself. Small dark surfaces
+ * set inside them stand for the unlit cavity between the face shell and the back.
+ */
+function stampedWirePin (profile, steel, tin) {
+  const { anchors, holeRadius: r, wireRadius: wire, wireZ, wellZ, half, y } = stampedWireLayout(profile)
+  const group = new THREE.Group()
+  group.name = 'stamped wire safety pin'
+  const add = (geometry, material, name) => {
+    const mesh = new THREE.Mesh(geometry, material)
+    mesh.name = name
+    group.add(mesh)
+    return mesh
+  }
+  const shadow = new THREE.MeshStandardMaterial({ name: 'mounting cavity', color: '#343738', metalness: 0.65, roughness: 0.9 })
+  for (const [i, { x, y: ay }] of anchors.entries()) {
+    const interior = new THREE.CircleGeometry(r * 1.03, 32)
+    interior.rotateY(Math.PI)
+    const recess = add(interior, shadow, `mounting cavity ${i + 1}`)
+    recess.position.set(x, ay, wellZ + 0.45 * wire)
+
+    // A tongue starts on the sheet below each opening and bends out toward the wire.
+    const tab = new THREE.Shape()
+    tab.moveTo(-0.85 * r, -1.02 * r)
+    tab.lineTo(0.85 * r, -1.02 * r)
+    tab.lineTo(0.85 * r, 0.12 * r)
+    tab.quadraticCurveTo(0.85 * r, 0.44 * r, 0.48 * r, 0.44 * r)
+    tab.lineTo(-0.48 * r, 0.44 * r)
+    tab.quadraticCurveTo(-0.85 * r, 0.44 * r, -0.85 * r, 0.12 * r)
+    tab.closePath()
+    const pressed = new THREE.ExtrudeGeometry(tab, { depth: 0.45 * wire, bevelEnabled: false, curveSegments: 12 })
+    const p = pressed.getAttribute('position')
+    for (let j = 0; j < p.count; j++) {
+      const t = Math.max(0, Math.min(1, (p.getY(j) + r) / (1.44 * r)))
+      p.setZ(j, p.getZ(j) - 2.2 * wire * t * t)
+    }
+    pressed.computeVertexNormals()
+    add(pressed, tin, `pressed mounting tab ${i + 1}`).position.set(x, ay, wellZ - 0.45 * wire)
+  }
+
+  // Specify left and right as seen from the back; model +x appears left from that camera.
+  const backPoint = (x, py, z) => new THREE.Vector3(-x, py, z)
+  const bar = [
+    backPoint(-half - 0.10 * r, y, wireZ),
+    backPoint(half - 0.2 * r, y, wireZ),
+    backPoint(half + 0.42 * r, y + 0.04 * r, wireZ + 0.18 * r),
+    backPoint(half + 0.36 * r, y + 0.48 * r, wireZ + 0.20 * r),
+    backPoint(half - 0.58 * r, y + 0.46 * r, wellZ - wire)
+  ]
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bar, false, 'centripetal'), 160, wire, 12, false), steel, 'upper pin wire')
+  const point = add(new THREE.ConeGeometry(wire, 3.1 * wire, 16), steel, 'pin point')
+  point.rotation.z = -Math.PI / 2
+  point.position.copy(bar[0]).add(new THREE.Vector3(1.55 * wire, 0, 0))
+
+  const catchPoints = [
+    backPoint(-half - 0.32 * r, y + 0.25 * r, wellZ - wire),
+    backPoint(-half - 0.38 * r, y - 0.65 * r, wireZ),
+    backPoint(-half, y - 0.83 * r, wireZ - 0.35 * wire),
+    backPoint(-half + 0.40 * r, y - 0.60 * r, wireZ - 0.5 * wire),
+    backPoint(-half + 0.40 * r, y + 0.30 * r, wireZ - 0.5 * wire)
+  ]
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(catchPoints, false, 'centripetal'), 64, wire, 12, false), steel, 'wire catch')
+  return group
+}
+
+/**
  * Where a point of the drawing sits on the face, in the model's millimetres: the inverse of the
  * straight-on projection the face shells print with. `view` is the drawing's viewBox ({ x, y, w,
  * h }); `dome` the face's current dome, which sets the printed radius.
@@ -288,7 +362,7 @@ export const drawingPoint = (view, uv) => ({ x: view.x + uv.x * view.w, y: view.
  * @returns {{ group: THREE.Group, shell: THREE.Mesh, setMap: (map: THREE.Texture) => void, setDome: (dome: number) => void }}
  */
 export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
-  let profile = buttonProfile({ diameterMm: recipe.diameterMm, dome })
+  let profile = buttonProfile({ diameterMm: recipe.diameterMm, dome, backStyle: recipe.backStyle })
   const oval = recipe.shape === 'oval'
   // A celluloid face is a clear, glossy film over the print; a printed one is matte ink.
   const face = recipe.finish === 'celluloid'
@@ -304,10 +378,14 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
   group.name = oval ? 'printed oval button' : 'printed button'
   const shell = new THREE.Mesh(shellOf(profile), face)
   shell.name = 'face shell'
-  const back = new THREE.Mesh(oval ? revolveOval(backPoints(profile), place, null) : backGeometry(profile), tin)
+  const stamped = recipe.fittingStyle === 'stamped-wire'
+  const backPoints = buttonBackProfile(profile).points
+  const back = recipe.backStyle === 'recessed-well'
+    ? recessedBack(profile, tin, stamped)
+    : new THREE.Mesh(oval ? revolveOval(backPoints, place, null) : revolve(backPoints, null), tin)
   back.name = 'tin back'
   const reach = oval ? place(profile.lipRadius, 0)[0] : profile.lipRadius
-  group.add(shell, back, safetyPin(profile, steel, reach))
+  group.add(shell, back, stamped ? stampedWirePin(profile, steel, tin) : safetyPin(profile, steel, reach))
 
   return {
     group,
@@ -320,7 +398,7 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
     },
     /** Reshape the face (the back and the pin stay where they are). */
     setDome (next) {
-      profile = buttonProfile({ diameterMm: recipe.diameterMm, dome: next })
+      profile = buttonProfile({ diameterMm: recipe.diameterMm, dome: next, backStyle: recipe.backStyle })
       const before = shell.geometry
       shell.geometry = shellOf(profile)
       before.dispose()

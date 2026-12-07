@@ -40,6 +40,7 @@ export const VIEWS = [
   { id: 'posters', label: 'Posters', group: 'objects', description: 'Posters by series, every part clickable for its history' },
   { id: 'publications', label: 'Publications', group: 'objects', description: 'Books, handbooks and reports, turned over in 3D', badge: 'New' },
   { id: 'signs', label: 'Signs', group: 'objects', description: 'Signs by series, every part clickable for its history' },
+  { id: 'flags', label: 'Flags', group: 'objects', description: 'British Columbia flags, source vectors, reference images and reusable artwork', badge: 'New' },
   { id: 'cards', label: 'Cards', group: 'objects', description: 'Printed cards, including editable identification cards and laminated 3D studies' },
   { id: 'certificates', label: 'Certificates', group: 'objects', description: 'Historical certificates and a guilloché border generator' },
   { id: 'stickers', label: 'Stickers', group: 'objects', description: 'BC Parks outreach artwork and the stickers that carried it' },

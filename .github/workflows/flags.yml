@@ -1,0 +1,86 @@
+name: Check flags collection
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/flags.yml'
+      - '.github/scripts/fetch-submodule.sh'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'src/flags/**'
+      - 'src/arms/**'
+      - 'src/site/**'
+      - 'scripts/**'
+      - 'artwork/**'
+      - 'public/flags/**'
+      - 'public/identity-collected/**'
+      - 'research/flags/**'
+      - 'research/identity/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.gitmodules'
+      - 'vendor/json-url'
+  pull_request:
+    paths:
+      - '.github/workflows/flags.yml'
+      - '.github/scripts/fetch-submodule.sh'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'src/flags/**'
+      - 'src/arms/**'
+      - 'src/site/**'
+      - 'scripts/**'
+      - 'artwork/**'
+      - 'public/flags/**'
+      - 'public/identity-collected/**'
+      - 'research/flags/**'
+      - 'research/identity/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.gitmodules'
+      - 'vendor/json-url'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flags-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-collection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+          sparse-checkout: |
+            src
+            scripts
+            artwork
+            public/flags
+            public/identity-collected
+            research/flags
+            research/identity
+            .github
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch the pinned JSON URL dependency
+        run: bash .github/scripts/fetch-submodule.sh vendor/json-url
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check imported source files
+        run: python3 scripts/import-flag-sources.py --check
+      - name: Check native charge reconstruction
+        run: python3 scripts/build-reconstructed-flags.py --check
+      - name: Check existing artwork and component records
+        run: python3 scripts/build-existing-flags.py --check
+      - name: Check catalogue, routes and downloads
+        run: npm run check:flags

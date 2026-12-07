@@ -13,7 +13,9 @@
 //   finish          'printed' (matte ink, the default) or 'celluloid' (a glossy clear face)
 //   edge            'rolled'
 //   back            'tin-back'
+//   backStyle       'plain' (the default) or 'recessed-well' (round buttons only)
 //   fitting         'safety-pin'
+//   fittingStyle    'coil' (the default) or 'stamped-wire', on a recessed-well back
 //   fittingStatus   'seen' or 'generic'
 //   face            { svg, background, view?, rim? }: the drawing printed on the face, the face's
 //                   ground colour, which the rolled edge carries round to the back, and for an oval
@@ -44,6 +46,8 @@ export const THICKNESS_RANGE = [0.6, 3]
 const HEX = /^#[0-9a-f]{6}$/i
 export const SHAPES = ['round', 'oval']
 export const FINISHES = ['printed', 'celluloid']
+export const BACK_STYLES = ['plain', 'recessed-well']
+export const FITTING_STYLES = ['coil', 'stamped-wire']
 export const DOME_MAX = 0.15
 export const ASPECT_MAX = 2
 
@@ -84,7 +88,11 @@ export function constructionProblems (recipe) {
   if (!(recipe.dome >= 0 && recipe.dome <= DOME_MAX)) problems.push('dome out of range')
   if (recipe.edge !== 'rolled') problems.push('edge')
   if (recipe.back !== 'tin-back') problems.push('back')
+  if (!BACK_STYLES.includes(recipe.backStyle ?? 'plain')) problems.push(`unknown backStyle ${recipe.backStyle}`)
+  if (recipe.backStyle === 'recessed-well' && recipe.shape === 'oval') problems.push('recessed-well back requires a round button')
   if (recipe.fitting !== 'safety-pin') problems.push('fitting')
+  if (!FITTING_STYLES.includes(recipe.fittingStyle ?? 'coil')) problems.push(`unknown fittingStyle ${recipe.fittingStyle}`)
+  if (recipe.fittingStyle === 'stamped-wire' && recipe.backStyle !== 'recessed-well') problems.push('stamped-wire fitting requires a recessed-well back')
   if (!['seen', 'generic'].includes(recipe.fittingStatus)) problems.push('fittingStatus')
   if (!recipe.face?.svg || !/^#[0-9a-f]{6}$/i.test(recipe.face.background ?? '')) problems.push('face')
   if (!Array.isArray(recipe.evidence) || !recipe.evidence.length || recipe.evidence.some((line) => typeof line !== 'string' || !line.trim())) problems.push('evidence')
