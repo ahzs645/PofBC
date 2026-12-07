@@ -1,0 +1,78 @@
+{
+  "artifact": "three-billionth-tree-1993",
+  "method": "Colour-separated source ink masks, affine normalization, noise cleanup and fitted cubic Bezier paths; shared Forest Service vector composited separately.",
+  "referenceSha256": "5072c741606907219a186f7dca12b7a72db479cb3a6eae010ff0594c7a524328",
+  "artworkSha256": "c2504cf341bcc7dc39768232ed57bfb0d467b6e3586b28c9437713fbbd9707e7",
+  "referenceTransform": {
+    "centre": [
+      692.0,
+      679.0
+    ],
+    "sourceDiameter": [
+      1188.0,
+      1180.0
+    ],
+    "clockwiseCorrectionDegrees": 3.5,
+    "outputSize": [
+      1000,
+      1000
+    ]
+  },
+  "sharedOval": {
+    "source": "https://projects.ahmadjalil.com/PofBC/?view=internal&internal=forests&internal-logo=forest-service",
+    "variant": "Black & white",
+    "font": "Kabel Black",
+    "outlineSnapshotSha256": "c206613ff667e834c8f3cb3548de8846117aa6905ee7e6dc23ec49ee49a7c42b",
+    "excludedFromPixelMatch": true
+  },
+  "paths": {
+    "seedling": {
+      "contours": 2,
+      "cubicCurves": 385,
+      "intersectionOverUnion": 0.96073,
+      "referenceInkPixels": 70402,
+      "renderedInkPixels": 71100
+    },
+    "the": {
+      "contours": 2,
+      "cubicCurves": 79,
+      "intersectionOverUnion": 0.95047,
+      "referenceInkPixels": 10038,
+      "renderedInkPixels": 10202
+    },
+    "three": {
+      "contours": 3,
+      "cubicCurves": 138,
+      "intersectionOverUnion": 0.94882,
+      "referenceInkPixels": 17611,
+      "renderedInkPixels": 17918
+    },
+    "billionth": {
+      "contours": 5,
+      "cubicCurves": 177,
+      "intersectionOverUnion": 0.95613,
+      "referenceInkPixels": 26349,
+      "renderedInkPixels": 26846
+    },
+    "tree": {
+      "contours": 2,
+      "cubicCurves": 101,
+      "intersectionOverUnion": 0.9499,
+      "referenceInkPixels": 14029,
+      "renderedInkPixels": 14303
+    },
+    "planted": {
+      "contours": 14,
+      "cubicCurves": 358,
+      "intersectionOverUnion": 0.92385,
+      "referenceInkPixels": 27735,
+      "renderedInkPixels": 27849
+    }
+  },
+  "limitations": [
+    "The photograph has dome and perspective distortion; the affine registration is an estimate.",
+    "Colour is not calibrated.",
+    "Pixel agreement is against masks used to derive the reconstruction, not an independent validation.",
+    "The requested shared oval intentionally differs from the printed specimen and is excluded from headline/seedling comparison."
+  ]
+}

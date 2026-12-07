@@ -257,7 +257,7 @@ export default function PinModel ({ meta, module, swap, variation, current = 'ov
         label={`${meta.title}, 3D model of the ${kind.noun}`}
         camera={camera}
         onCamera={setCamera}
-        cameras={kind.cameras}
+        cameras={recipe.backStyle === 'recessed-well' ? cameras('a recessed metal centre and upper wire fitting, reconstructed from the back photograph') : kind.cameras}
         unavailable="This browser can’t show 3D (WebGL is off or unavailable). The drawing is a switch away."
       />
       <div className="pin-model__foot">
