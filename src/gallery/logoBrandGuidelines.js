@@ -20,6 +20,18 @@ const rdos = {
 }
 
 export const LOGO_BRAND_GUIDELINES = {
+  'source-island-health-island-health-svg': {
+    title: 'Island Health Logos and Brand Resources · current stacked and horizontal signatures',
+    url: 'https://www.islandhealth.ca/about-us/partners-and-media/logos-and-brand-resources'
+  },
+  'source-fraser-health-fraser-health-svg': {
+    title: 'Fraser Health Corporate Identity and Brand Standards · logo configurations',
+    url: 'https://www.fraserhealth.ca/about-us/corporate-identity-and-brand-standards/logo/logos'
+  },
+  'source-expanded-university-of-northern-bc-website-logo': {
+    title: 'UNBC Graphic Standards Manual · university signature, alumni, athletics and heraldry',
+    url: 'https://www.unbc.ca/communications-and-marketing/logos-and-graphic-standards'
+  },
   'municipal-richmond-strategic-plan-highlights': {
     title: 'City of Richmond Community Wayfinding Strategy · reverse logo on PDF page 68',
     url: 'https://citycouncil.richmond.ca/agendafiles/Revised_Open_GP_7-7-2025.pdf#page=68'
