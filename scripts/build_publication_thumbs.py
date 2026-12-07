@@ -2,7 +2,8 @@
 """Small copies of the publications' photographed and scanned covers, for the index and the shelf.
 
 A cover scan can be several megabytes; the index shows dozens at a time. For every raster surface
-of every book in src/publications/books/<id>/book.json this writes `<surface>.thumb.webp` beside it:
+of every book in src/publications/books/<id>/book.json this writes `<surface>.thumb.webp` beside it
+(or `<surface>.<variant-id>.thumb.webp` for a separately documented alternative):
 cut to the surface (its `crop`, or its slice of a flattened `wrap`), a spine turned upright where it
 was photographed lying down, and scaled to 480 px tall. Vector surfaces need no small copy and get
 none. The site falls back to the full file while a small copy is missing, and the tests fail.
@@ -28,9 +29,9 @@ RASTER = ('.webp', '.png', '.jpg', '.jpeg')
 HEIGHT = 480
 
 
-def source_of(record, name):
+def source_of(record, name, variant=None):
     """The surface's file and how to cut it, as catalogue.js surfacesOf reads it, or None."""
-    own = (record.get('surfaces') or {}).get(name) or {}
+    own = variant if variant is not None else (record.get('surfaces') or {}).get(name) or {}
     if own.get('file'):
         return {'file': own['file'], 'crop': own.get('crop'), 'orientation': own.get('orientation'), 'wrap': False}
     wrap = record.get('wrap') or {}
@@ -81,9 +82,13 @@ def main(argv):
         series_file = BOOKS.parent / 'series' / f'{series_id}.json'
         if 'size' not in record and series_id and series_file.exists():
             record['size'] = (json.loads(series_file.read_text()).get('defaults') or {}).get('size')
-        for name in SURFACES:
-            thumb = folder / f'{name}.thumb.webp'
-            source = source_of(record, name)
+        surfaces = record.get('surfaces') or {}
+        versions = [(name, variant) for name in SURFACES
+                    for variant in [None, *(surfaces.get(name) or {}).get('variants', [])]]
+        for name, variant in versions:
+            label = f'{name}.{variant["id"]}' if variant is not None else name
+            thumb = folder / f'{label}.thumb.webp'
+            source = source_of(record, name, variant)
             if not source or not source['file'].lower().endswith(RASTER):
                 if thumb.exists():
                     problems.append(f'{folder.name}: {thumb.name} is left over from a raster that is gone')

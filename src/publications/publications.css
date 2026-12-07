@@ -225,6 +225,8 @@
 .pub__surface-thumb--none { background: none; box-shadow: none; border: 1px dashed var(--mid); box-sizing: border-box; }
 .pub__surface-text { display: grid; gap: 2px; min-width: 0; }
 .pub__surface-name { font-weight: 600; font-size: 14.5px; }
+.pub__artwork-choice { display: block; margin: 5px 0 3px; min-width: 0; }
+.pub__artwork-choice .ui-select { max-width: 100%; }
 .pub-evidence {
   display: inline-block;
   margin-left: 4px;

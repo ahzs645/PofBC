@@ -4,7 +4,7 @@
 
 import { RASTER, isShared, thumbFileOf } from './catalogue.js'
 
-const FILES = import.meta.glob('./books/*/*.{svg,webp,png,jpg,jpeg}', { eager: true, query: '?url', import: 'default' })
+const FILES = import.meta.glob('./books/*/*.{svg,webp,png,jpg,jpeg,pdf,md}', { eager: true, query: '?url', import: 'default' })
 // Artwork kept elsewhere in the repository and named by its path from the root ("/artwork/…"). The
 // same folders as catalogue.js SHARED_ARTWORK: a folder added there is added here too.
 const SHARED = import.meta.glob('../../artwork/recreation-conservation/handbook_templates/*.svg', { eager: true, query: '?url', import: 'default' })
@@ -24,8 +24,10 @@ export const assetUrl = (record, file) => {
  */
 export const previewOf = (record, name, surface) => {
   if (!surface?.file) return null
+  // Each version has its own thumbnail. A selected alternative must never silently display the
+  // source photo while its label and download describe different artwork.
   if (RASTER.test(surface.file)) {
-    const thumb = FILES[`./books/${record.id}/${thumbFileOf(name)}`]
+    const thumb = FILES[`./books/${record.id}/${thumbFileOf(name, surface.variantId)}`]
     if (thumb) return { url: thumb, cropped: true }
   }
   const url = assetUrl(record, surface.file)

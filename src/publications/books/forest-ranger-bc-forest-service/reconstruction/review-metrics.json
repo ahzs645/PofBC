@@ -1,0 +1,385 @@
+{
+  "method": "560x875 reference pixels; all six lines recomputed against the same locally estimated ink coverage masks; v1 and v2 transparent vectors both rendered at 4x then downsampled. IoU is intersection / union of foreground ink. Edge metrics use binary boundaries at source resolution.",
+  "limitations": [
+    "Same-source reconstruction diagnostic, not an independent font-identification test.",
+    "Photographic blur, ink spread, paper curvature, lighting and the coverage threshold limit precision.",
+    "Clean curves may score below a noisy direct trace while looking more faithful to the type design.",
+    "These scores replace v1 scores calculated with different RGB masks; do not compare the two measurement methods."
+  ],
+  "lines": [
+    {
+      "id": "the",
+      "text": "The",
+      "box": [
+        181,
+        208,
+        273,
+        242
+      ],
+      "v1": {
+        "iou": 0.8801498127340824,
+        "precision": 0.8958068614993647,
+        "recall": 0.980528511821975,
+        "mean_edge_distance_source_px": 0.28646337003278183,
+        "p95_edge_distance_source_px": 1.0
+      },
+      "v2": {
+        "iou": 0.9059602649006623,
+        "precision": 0.95,
+        "recall": 0.9513212795549374,
+        "mean_edge_distance_source_px": 0.2113095238095238,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "id": "forest",
+      "text": "FOREST",
+      "box": [
+        180,
+        248,
+        521,
+        315
+      ],
+      "v1": {
+        "iou": 0.8668265039232781,
+        "precision": 0.9180517082179132,
+        "recall": 0.9395227970706355,
+        "mean_edge_distance_source_px": 0.60454501059092,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.968612462358119,
+        "precision": 0.9803071152268198,
+        "recall": 0.9878336876919442,
+        "mean_edge_distance_source_px": 0.1346749226006192,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "id": "ranger",
+      "text": "RANGER",
+      "box": [
+        180,
+        324,
+        546,
+        390
+      ],
+      "v1": {
+        "iou": 0.8538492788949827,
+        "precision": 0.9165939816833842,
+        "recall": 0.9257790992181478,
+        "mean_edge_distance_source_px": 0.677875715247498,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.9652164548783114,
+        "precision": 0.9776396160558464,
+        "recall": 0.9870058363616342,
+        "mean_edge_distance_source_px": 0.1556307394876752,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "id": "in-the",
+      "text": "in the",
+      "box": [
+        167,
+        662,
+        299,
+        701
+      ],
+      "v1": {
+        "iou": 0.6457528957528957,
+        "precision": 0.8218673218673219,
+        "recall": 0.7508417508417509,
+        "mean_edge_distance_source_px": 0.7537804871890125,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.9213362068965517,
+        "precision": 0.9585201793721974,
+        "recall": 0.9595959595959596,
+        "mean_edge_distance_source_px": 0.16144018583042974,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "id": "british-columbia",
+      "text": "British Columbia",
+      "box": [
+        166,
+        711,
+        540,
+        752
+      ],
+      "v1": {
+        "iou": 0.7905727923627685,
+        "precision": 0.8386075949367089,
+        "recall": 0.932441942294159,
+        "mean_edge_distance_source_px": 0.49512201373096076,
+        "p95_edge_distance_source_px": 1.0
+      },
+      "v2": {
+        "iou": 0.9505833905284832,
+        "precision": 0.9746657283603096,
+        "recall": 0.9746657283603096,
+        "mean_edge_distance_source_px": 0.0988929889298893,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "id": "forest-service",
+      "text": "Forest Service",
+      "box": [
+        165,
+        761,
+        488,
+        800
+      ],
+      "v1": {
+        "iou": 0.7505782575173477,
+        "precision": 0.836340206185567,
+        "recall": 0.8798011748757343,
+        "mean_edge_distance_source_px": 0.5524257401572559,
+        "p95_edge_distance_source_px": 1.0
+      },
+      "v2": {
+        "iou": 0.9299167761717039,
+        "precision": 0.9680802553579572,
+        "recall": 0.9593312245820154,
+        "mean_edge_distance_source_px": 0.13794663048394393,
+        "p95_edge_distance_source_px": 1.0
+      }
+    }
+  ],
+  "headline_glyphs": [
+    {
+      "line": "forest",
+      "index": 1,
+      "char": "F",
+      "v1": {
+        "iou": 0.8588738417676408,
+        "precision": 0.924079754601227,
+        "recall": 0.924079754601227,
+        "mean_edge_distance_source_px": 0.5926869376216677,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.961395694135115,
+        "precision": 0.9678624813153961,
+        "recall": 0.9930981595092024,
+        "mean_edge_distance_source_px": 0.16118935837245696,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "forest",
+      "index": 2,
+      "char": "O",
+      "v1": {
+        "iou": 0.9371621621621622,
+        "precision": 0.9428959891230455,
+        "recall": 0.9935530085959885,
+        "mean_edge_distance_source_px": 0.3393382234946653,
+        "p95_edge_distance_source_px": 1.0
+      },
+      "v2": {
+        "iou": 0.9801277501774308,
+        "precision": 0.990674318507891,
+        "recall": 0.9892550143266475,
+        "mean_edge_distance_source_px": 0.10204081632653061,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "forest",
+      "index": 3,
+      "char": "R",
+      "v1": {
+        "iou": 0.8550057537399309,
+        "precision": 0.8995157384987893,
+        "recall": 0.94529262086514,
+        "mean_edge_distance_source_px": 0.7039085534229701,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.955719557195572,
+        "precision": 0.9664179104477612,
+        "recall": 0.9885496183206107,
+        "mean_edge_distance_source_px": 0.18424753867791843,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "forest",
+      "index": 4,
+      "char": "E",
+      "v1": {
+        "iou": 0.8496807893209518,
+        "precision": 0.9093167701863354,
+        "recall": 0.9283449587824985,
+        "mean_edge_distance_source_px": 0.6259022689663313,
+        "p95_edge_distance_source_px": 1.4142135623730951
+      },
+      "v2": {
+        "iou": 0.9512646514497224,
+        "precision": 0.9722572509457755,
+        "recall": 0.9778059606848446,
+        "mean_edge_distance_source_px": 0.19391634980988592,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "forest",
+      "index": 5,
+      "char": "S",
+      "v1": {
+        "iou": 0.8164160401002506,
+        "precision": 0.8973829201101928,
+        "recall": 0.9004837595024188,
+        "mean_edge_distance_source_px": 0.8583274959037736,
+        "p95_edge_distance_source_px": 2.23606797749979
+      },
+      "v2": {
+        "iou": 0.9876373626373627,
+        "precision": 0.9937802349689012,
+        "recall": 0.9937802349689012,
+        "mean_edge_distance_source_px": 0.057902973395931145,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "forest",
+      "index": 6,
+      "char": "T",
+      "v1": {
+        "iou": 0.8972491909385113,
+        "precision": 0.9438297872340425,
+        "recall": 0.9478632478632478,
+        "mean_edge_distance_source_px": 0.4390153454273784,
+        "p95_edge_distance_source_px": 1.0
+      },
+      "v2": {
+        "iou": 0.9812765957446808,
+        "precision": 0.9956822107081175,
+        "recall": 0.9854700854700855,
+        "mean_edge_distance_source_px": 0.07692307692307693,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "ranger",
+      "index": 1,
+      "char": "R",
+      "v1": {
+        "iou": 0.877039627039627,
+        "precision": 0.9233128834355828,
+        "recall": 0.9459459459459459,
+        "mean_edge_distance_source_px": 0.6017161126196418,
+        "p95_edge_distance_source_px": 1.4142135623730951
+      },
+      "v2": {
+        "iou": 0.9422843256379101,
+        "precision": 0.9657534246575342,
+        "recall": 0.9748585795097423,
+        "mean_edge_distance_source_px": 0.2650771388499299,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "ranger",
+      "index": 2,
+      "char": "A",
+      "v1": {
+        "iou": 0.8375451263537906,
+        "precision": 0.9213661636219221,
+        "recall": 0.9020217729393468,
+        "mean_edge_distance_source_px": 0.7374656910325841,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.9801375095492743,
+        "precision": 0.9823889739663093,
+        "recall": 0.9976671850699844,
+        "mean_edge_distance_source_px": 0.0905982905982906,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "ranger",
+      "index": 3,
+      "char": "N",
+      "v1": {
+        "iou": 0.869180907483795,
+        "precision": 0.9653141361256544,
+        "recall": 0.8972019464720195,
+        "mean_edge_distance_source_px": 0.5890318988541677,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.9807460890493381,
+        "precision": 0.9890776699029126,
+        "recall": 0.9914841849148418,
+        "mean_edge_distance_source_px": 0.0898716119828816,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "ranger",
+      "index": 4,
+      "char": "G",
+      "v1": {
+        "iou": 0.8436080467229072,
+        "precision": 0.9232954545454546,
+        "recall": 0.9071877180739707,
+        "mean_edge_distance_source_px": 0.7234429750274951,
+        "p95_edge_distance_source_px": 1.4142135623730951
+      },
+      "v2": {
+        "iou": 0.963773069036227,
+        "precision": 0.9791666666666666,
+        "recall": 0.9839497557571528,
+        "mean_edge_distance_source_px": 0.1640378548895899,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "ranger",
+      "index": 5,
+      "char": "E",
+      "v1": {
+        "iou": 0.8381171067738232,
+        "precision": 0.8779314491882141,
+        "recall": 0.9486679662118258,
+        "mean_edge_distance_source_px": 0.6998682278262329,
+        "p95_edge_distance_source_px": 1.4142135623730951
+      },
+      "v2": {
+        "iou": 0.9670886075949368,
+        "precision": 0.9738687061822817,
+        "recall": 0.9928525016244314,
+        "mean_edge_distance_source_px": 0.12899106002554278,
+        "p95_edge_distance_source_px": 1.0
+      }
+    },
+    {
+      "line": "ranger",
+      "index": 6,
+      "char": "R",
+      "v1": {
+        "iou": 0.8543083900226758,
+        "precision": 0.8948931116389549,
+        "recall": 0.9495904221802143,
+        "mean_edge_distance_source_px": 0.7255944967900431,
+        "p95_edge_distance_source_px": 2.0
+      },
+      "v2": {
+        "iou": 0.9606153846153846,
+        "precision": 0.9762351469668543,
+        "recall": 0.9836168872085697,
+        "mean_edge_distance_source_px": 0.18169209431345354,
+        "p95_edge_distance_source_px": 1.0
+      }
+    }
+  ]
+}

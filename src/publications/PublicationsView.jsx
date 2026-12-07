@@ -22,7 +22,7 @@ import { holdScroll } from '../site/holdScroll.js'
 import { Select } from '../site/ui/Select.jsx'
 import {
   BINDINGS, EVIDENCE, GROUPINGS, MEASURE, RELATIONSHIPS, SORTS, SURFACES, SURFACE_LABELS,
-  facetOptions, groupRecords, matchesFilters, matchesQuery, proportionsOf, seriesMembers, surfacesOf, wrapRegions
+  facetOptions, groupRecords, matchesFilters, matchesQuery, proportionsOf, seriesMembers, surfaceChoicesOf, surfacesOf, wrapRegions
 } from './catalogue.js'
 import { LISTED, PUBLICATIONS } from './records.js'
 import { assetUrl, previewOf } from './assets.js'
@@ -292,7 +292,8 @@ const extensionOf = (file) => file.split('.').at(-1).toUpperCase()
 
 const PublicationPage = ({ record }) => {
   const theme = useSiteTheme()
-  const surfaces = useMemo(() => surfacesOf(record), [record])
+  const [selectedArtwork, setSelectedArtwork] = useState({})
+  const surfaces = useMemo(() => surfacesOf(record, selectedArtwork), [record, selectedArtwork])
   const p = proportionsOf(record)
   const wrap = assetUrl(record, record.wrap?.file)
   const at = LISTED.indexOf(record)
@@ -322,7 +323,9 @@ const PublicationPage = ({ record }) => {
             <BookStage record={record} surfaces={surfaces} theme={theme.name} />
           </Suspense>
           {binding && !binding.built && (
-            <p className="pub__model-note">The 3D view does not build a {binding.label.toLowerCase()} yet; it shows the covers on a plain block.</p>
+            <p className="pub__model-note">{record.binding === 'unknown'
+              ? 'The binding is not recorded; the 3D preview uses a plain block.'
+              : `The 3D view does not build a ${binding.label.toLowerCase()} yet; it shows the covers on a plain block.`}</p>
           )}
         </div>
         <div className="pub__info">
@@ -400,6 +403,7 @@ const PublicationPage = ({ record }) => {
             <ul className="pub__surfaces">
               {SURFACES.map((name) => {
                 const surface = surfaces[name]
+                const choices = surfaceChoicesOf(record, name)
                 const preview = previewOf(record, name, surface)
                 const original = surface.from === 'file' ? assetUrl(record, surface.file) : null
                 // A spine drawn lying down is shown lying down, where it can be read.
@@ -420,8 +424,23 @@ const PublicationPage = ({ record }) => {
                     </span>
                     <span className="pub__surface-text">
                       <span className="pub__surface-name">{SURFACE_LABELS[name]} <Evidence value={surface.evidence} /></span>
+                      {choices.length > 1 && (
+                        <span className="pub__artwork-choice">
+                          <Select
+                            aria-label={`${SURFACE_LABELS[name]} artwork`}
+                            value={surface.variantId ?? 'default'}
+                            onChange={(value) => setSelectedArtwork((before) => ({ ...before, [name]: value }))}
+                            options={choices.map(({ id, label }) => ({ value: id, label }))}
+                            keepPlace
+                          />
+                        </span>
+                      )}
                       {surface.note && <span className="pub__small">{surface.note}</span>}
                       {original && <a className="pub__download" href={original} download={`${record.id}-${name}.${surface.file.split('.').at(-1)}`}>Download {extensionOf(surface.file)}</a>}
+                      {(surface.downloads ?? []).map((item) => {
+                        const url = assetUrl(record, item.file)
+                        return url ? <a key={item.file} className="pub__download" href={url} download={`${record.id}-${item.file}`}>{item.label}</a> : null
+                      })}
                     </span>
                   </li>
                 )
