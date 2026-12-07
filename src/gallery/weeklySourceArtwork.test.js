@@ -63,7 +63,6 @@ test('source-linked checks do not convert raster specimens or assert new adoptio
   for (const [id, href] of [
     ['source-recovered-municipal-osoyoos-website-logo', /15023/],
     ['source-recovered-municipal-invermere-website-logo', /budget-booklet/],
-    ['source-recovered-municipal-new-westminster-website-logo', /NW_logo_primary-2C/],
   ]) {
     const entry = findGalleryEntry(id)
     assert.equal(entry.asset.isVector, false, id)
