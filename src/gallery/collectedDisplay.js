@@ -4013,6 +4013,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "sunshine-coast-tourism-white": {
+  "light": {
+   "file": "identity-display/sunshine-coast-tourism-white.light.svg",
+   "aspect": 1.5725,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/sunshine-coast-tourism-white.dark.svg",
+   "aspect": 1.5725,
+   "recoloured": false
+  }
+ },
  "tourism-chilliwack-website": {
   "light": {
    "file": "identity-display/tourism-chilliwack-website.light.svg",
@@ -4203,6 +4215,30 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bc-farmers-market-trail-stacked-rust-red.light.svg",
    "aspect": 1.2417,
    "recoloured": false
+  }
+ },
+ "fishing-bc-2024-process-black": {
+  "light": {
+   "file": "identity-display/fishing-bc-2024-process-black.light.svg",
+   "aspect": 3.9862,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/fishing-bc-2024-process-black.dark.svg",
+   "aspect": 3.9862,
+   "recoloured": true
+  }
+ },
+ "fishing-bc-2019-black": {
+  "light": {
+   "file": "identity-display/fishing-bc-2019-black.light.svg",
+   "aspect": 3.9862,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/fishing-bc-2019-black.dark.svg",
+   "aspect": 3.9862,
+   "recoloured": true
   }
  },
  "gardens-bc-black-website-vector": {
@@ -8254,6 +8290,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "north-okanagan-round-crest": {
+  "light": {
+   "file": "identity-display/north-okanagan-round-crest.light.svg",
+   "aspect": 1.0019,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/north-okanagan-round-crest.dark.svg",
+   "aspect": 1.0019,
+   "recoloured": true
+  }
+ },
  "rd-okanagan-similkameen-stacked": {
   "light": {
    "file": "identity-display/rd-okanagan-similkameen-stacked.light.svg",
@@ -10004,6 +10052,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "new-westminster-tugboat": {
+  "light": {
+   "file": "identity-display/new-westminster-tugboat.light.svg",
+   "aspect": 4.4173,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/new-westminster-tugboat.dark.svg",
+   "aspect": 4.4173,
+   "recoloured": true
+  }
+ },
  "recovered-north-cowichan-colour": {
   "light": {
    "file": "identity-display/recovered-north-cowichan-colour.light.svg",
@@ -10198,6 +10258,18 @@ export const COLLECTED_DISPLAY = {
    "aspect": 4.44,
    "recoloured": true,
    "palette": true
+  }
+ },
+ "qualicum-beach-earlier-two-line": {
+  "light": {
+   "file": "identity-display/qualicum-beach-earlier-two-line.light.svg",
+   "aspect": 4.3105,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/qualicum-beach-earlier-two-line.light.svg",
+   "aspect": 4.3105,
+   "recoloured": false
   }
  },
  "recovered-radium-wonderland-colour-2012": {
