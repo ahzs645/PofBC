@@ -1,0 +1,200 @@
+{
+  "productionBuild": "passed, actual PublicationsView entry",
+  "checks": [
+    {
+      "name": "desktop-light",
+      "sourceToVectorToSource": true,
+      "webgl": true,
+      "layout": {
+        "viewport": 1440,
+        "scroll": 1425,
+        "theme": "light"
+      },
+      "downloads": [
+        {
+          "file": "forest-ranger-bc-forest-service-front.svg",
+          "status": 200,
+          "bytes": 2350890
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-front.pdf",
+          "status": 200,
+          "bytes": 876802
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-comparison.png",
+          "status": 200,
+          "bytes": 1854613
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-notes.md",
+          "status": 200,
+          "bytes": 8368
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-review.pdf",
+          "status": 200,
+          "bytes": 2957624
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "name": "desktop-dark",
+      "sourceToVectorToSource": true,
+      "webgl": true,
+      "layout": {
+        "viewport": 1440,
+        "scroll": 1425,
+        "theme": "dark"
+      },
+      "downloads": [
+        {
+          "file": "forest-ranger-bc-forest-service-front.svg",
+          "status": 200,
+          "bytes": 2350890
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-front.pdf",
+          "status": 200,
+          "bytes": 876802
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-comparison.png",
+          "status": 200,
+          "bytes": 1854613
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-notes.md",
+          "status": 200,
+          "bytes": 8368
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-review.pdf",
+          "status": 200,
+          "bytes": 2957624
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "name": "mobile-light",
+      "sourceToVectorToSource": true,
+      "webgl": true,
+      "layout": {
+        "viewport": 390,
+        "scroll": 390,
+        "theme": "light"
+      },
+      "downloads": [
+        {
+          "file": "forest-ranger-bc-forest-service-front.svg",
+          "status": 200,
+          "bytes": 2350890
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-front.pdf",
+          "status": 200,
+          "bytes": 876802
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-comparison.png",
+          "status": 200,
+          "bytes": 1854613
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-notes.md",
+          "status": 200,
+          "bytes": 8368
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-review.pdf",
+          "status": 200,
+          "bytes": 2957624
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "name": "mobile-dark",
+      "sourceToVectorToSource": true,
+      "webgl": true,
+      "layout": {
+        "viewport": 390,
+        "scroll": 390,
+        "theme": "dark"
+      },
+      "downloads": [
+        {
+          "file": "forest-ranger-bc-forest-service-front.svg",
+          "status": 200,
+          "bytes": 2350890
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-front.pdf",
+          "status": 200,
+          "bytes": 876802
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-comparison.png",
+          "status": 200,
+          "bytes": 1854613
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-notes.md",
+          "status": 200,
+          "bytes": 8368
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-review.pdf",
+          "status": 200,
+          "bytes": 2957624
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "name": "fallback-light",
+      "sourceToVectorToSource": true,
+      "webgl": false,
+      "layout": {
+        "viewport": 1100,
+        "scroll": 1085,
+        "theme": "light"
+      },
+      "downloads": [
+        {
+          "file": "forest-ranger-bc-forest-service-front.svg",
+          "status": 200,
+          "bytes": 2350890
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-front.pdf",
+          "status": 200,
+          "bytes": 876802
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-comparison.png",
+          "status": 200,
+          "bytes": 1854613
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-notes.md",
+          "status": 200,
+          "bytes": 8368
+        },
+        {
+          "file": "forest-ranger-bc-forest-service-reconstruction-review.pdf",
+          "status": 200,
+          "bytes": 2957624
+        }
+      ],
+      "errors": [],
+      "failed": []
+    }
+  ]
+}

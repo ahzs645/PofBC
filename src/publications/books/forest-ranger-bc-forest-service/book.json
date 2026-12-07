@@ -1,0 +1,100 @@
+{
+  "title": "The Forest Ranger",
+  "subtitle": "in the British Columbia Forest Service",
+  "kind": "Brochure",
+  "binding": "unknown",
+  "when": "Undated",
+  "dateNote": "No publication date or imprint is visible on the supplied front-cover photograph. Its edition, printer and publication year have not been established.",
+  "issuers": [
+    {
+      "name": "British Columbia Forest Service",
+      "relationship": "about",
+      "evidence": "Named in the cover text. The photograph does not show an imprint, so the publisher is not independently confirmed."
+    }
+  ],
+  "blurb": "A brochure cover headed The Forest Ranger, with a red-and-black bark illustration beside a cream-to-green field. The supplied photograph and a separately labelled vector reconstruction are available for comparison.",
+  "stock": "#D6D4AD",
+  "pages": "#EAE4CF",
+  "size": {
+    "width": 560,
+    "height": 875,
+    "thickness": 8,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "The 560:875 cover proportions come from perspective correction of the photograph. The 8-unit thickness is a display placeholder, not a measurement. Original trim dimensions and thickness are unknown."
+  },
+  "surfaces": {
+    "front": {
+      "file": "front-reference.png",
+      "label": "Source photograph (rectified)",
+      "evidence": "photograph",
+      "note": "The supplied photograph, cropped to the cover and corrected for perspective. It remains photographic evidence, including wear and lighting. Download the original photograph below to inspect the unchanged source.",
+      "downloads": [
+        {
+          "file": "source.jpg",
+          "label": "Download the original photograph (JPG)"
+        },
+        {
+          "file": "comparison.png",
+          "label": "Download the overlay comparison (PNG)"
+        }
+      ],
+      "variants": [
+        {
+          "id": "reconstruction",
+          "label": "Vector reconstruction",
+          "file": "front.svg",
+          "evidence": "reconstruction",
+          "note": "A revised vector reconstruction with custom source-derived lettering, compared with the aligned photograph through glyph-level and line-level overlays. Colours and fine details are photographic estimates. The historical typeface remains unverified; this is not an original publisher's vector master.",
+          "downloads": [
+            {
+              "file": "front.pdf",
+              "label": "Download the vector cover (PDF)"
+            },
+            {
+              "file": "comparison.png",
+              "label": "Download the overlay comparison (PNG)"
+            },
+            {
+              "file": "reconstruction-notes.md",
+              "label": "Download reconstruction and review notes"
+            },
+            {
+              "file": "reconstruction-review.pdf",
+              "label": "Download the reconstruction review (PDF)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Only the front cover was supplied. No back cover, inside pages, binding or folded layout has been reconstructed as historical artwork.",
+    "The 3D view uses a thin display block. Its lettered spine, page edges and plain back are generated presentation surfaces; they are not evidence of the original brochure.",
+    "The source photograph is retained separately from the reconstruction. Perspective correction aligns the photographed cover with the vector canvas; stains, creases, paper texture and shadows are not a specification for the original printed design.",
+    "The reconstruction uses editable vector curves, including custom letterforms inferred from the supplied photograph. Repeated letters share masters. The exact historical typeface and original ink values remain unverified."
+  ],
+  "sources": [
+    {
+      "label": "User-supplied front-cover photograph, received 6 December 2026; original file retained with this record. Photographer and original publication metadata not identified.",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/src/publications/books/forest-ranger-bc-forest-service/source.jpg"
+    }
+  ],
+  "related": [
+    {
+      "label": "British Columbia Forest Service identities",
+      "to": {
+        "view": "internal",
+        "internal": "forests",
+        "internal-logo": "forest-service"
+      }
+    },
+    {
+      "label": "Wilderness Survival, another Forest Service publication",
+      "to": {
+        "view": "publications",
+        "publication": "wilderness-survival"
+      }
+    }
+  ]
+}

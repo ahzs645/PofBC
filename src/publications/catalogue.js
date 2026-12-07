@@ -59,8 +59,10 @@ export const UNITS = ['mm', 'proportional']
 export const SURFACES = ['front', 'spine', 'back']
 export const SURFACE_LABELS = { front: 'Front cover', spine: 'Spine', back: 'Back cover' }
 export const RASTER = /\.(webp|png|jpe?g)$/i
+const SURFACE_FILE = /\.(svg|webp|png|jpe?g)$/i
+const DOWNLOAD_FILE = /\.(svg|webp|png|jpe?g|pdf|md)$/i
 /** A raster surface's small copy, beside it in the book's folder (scripts/build_publication_thumbs.py). */
-export const thumbFileOf = (surface) => `${surface}.thumb.webp`
+export const thumbFileOf = (surface, variantId) => `${surface}${variantId ? `.${variantId}` : ''}.thumb.webp`
 
 /**
  * Artwork kept elsewhere in the repository that a record may name instead of copying it into its
@@ -219,14 +221,35 @@ export const modelBindingOf = (record) => (BINDINGS[record.binding]?.built ? rec
  * cut from the flattened wrap when there is one; otherwise the views generate one (the spine, from
  * the title) or leave it plain, and say so. Files are named relative to the book's folder.
  */
-export const surfacesOf = (record) => Object.fromEntries(SURFACES.map((name) => {
+export const surfacesOf = (record, selected = {}) => Object.fromEntries(SURFACES.map((name) => {
   const own = record.surfaces?.[name]
+  const variant = own?.variants?.find((item) => item.id === selected[name])
+  // A variant is a complete description of its artwork. Do not carry a photograph's crop or
+  // evidence onto a replacement vector; the displayed file, its note and downloads change together.
+  if (variant?.file) return [name, { ...variant, variantId: variant.id, from: 'file' }]
   if (own?.file) return [name, { ...own, from: 'file' }]
   if (record.wrap?.file) return [name, { file: record.wrap.file, crop: record.wrap.crop, evidence: record.wrap.evidence, from: 'wrap', note: `Cut from the flattened cover. ${record.wrap.note ?? ''}`.trim() }]
   if (name === 'spine') return [name, { evidence: 'generated', from: 'title', note: 'Lettered from the record’s title so the book can be found on the shelf. Not the real spine.' }]
   if (name === 'front') return [name, { evidence: 'missing', from: 'placeholder', note: 'No cover artwork recorded yet.' }]
   return [name, { evidence: 'missing', from: 'plain', note: 'Not recorded; shown in the paper colour.' }]
 }))
+
+/** A surface's source artwork and separately documented alternatives, in display order. */
+export const surfaceChoicesOf = (record, name) => {
+  const own = record.surfaces?.[name]
+  if (!own?.file) return []
+  return [
+    { id: 'default', label: own.label ?? EVIDENCE[own.evidence] },
+    ...(own.variants ?? []).map(({ id, label }) => ({ id, label }))
+  ]
+}
+
+/** Every file the record exposes, including alternatives and their supporting downloads. */
+export const filesOf = (record) => [...new Set([
+  ...Object.values(record.surfaces ?? {}).flatMap((surface) => [surface, ...(surface.variants ?? [])])
+    .flatMap((surface) => [surface.file, ...(surface.downloads ?? []).map((item) => item.file)]),
+  record.wrap?.file
+].filter(Boolean))]
 
 /**
  * The parts of a flattened wrap, as fractions of its width (after any crop): back, then spine, then
@@ -269,11 +292,39 @@ export const recordProblems = (record) => {
   }
   for (const [name, surface] of Object.entries(record.surfaces ?? {})) {
     if (!SURFACES.includes(name)) problems.push(`unknown surface ${name}`)
-    if (!EVIDENCE[surface.evidence]) problems.push(`${name}: unknown evidence ${surface.evidence}`)
-    if (surface.orientation && !['upright', 'horizontal'].includes(surface.orientation)) problems.push(`${name}: orientation is upright or horizontal`)
-    if (surface.crop && !['x', 'y', 'w', 'h'].every((key) => Number.isFinite(surface.crop[key]))) problems.push(`${name}: a crop needs x, y, w and h`)
+    if (surface.variants != null && !Array.isArray(surface.variants)) {
+      problems.push(`${name}: variants must be a list`)
+      continue
+    }
+    const ids = new Set(['default'])
+    for (const version of [surface, ...(surface.variants ?? [])]) {
+      if (!version || typeof version !== 'object' || Array.isArray(version)) {
+        problems.push(`${name}: a variant must be an artwork object`)
+        continue
+      }
+      const label = version === surface ? name : `${name} variant ${version.id ?? '(unnamed)'}`
+      if (version !== surface) {
+        if (typeof version.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(version.id) || ids.has(version.id)) problems.push(`${label}: needs a unique lowercase id other than default`)
+        ids.add(version.id)
+        if (!version.label) problems.push(`${label}: needs a label`)
+        if (!version.file || !SURFACE_FILE.test(version.file)) problems.push(`${label}: needs an SVG or raster image file`)
+        if (!surface.file) problems.push(`${label}: needs a primary surface file`)
+      }
+      if (!EVIDENCE[version.evidence]) problems.push(`${label}: unknown evidence ${version.evidence}`)
+      if (version.orientation && !['upright', 'horizontal'].includes(version.orientation)) problems.push(`${label}: orientation is upright or horizontal`)
+      if (version.crop && (!['x', 'y', 'w', 'h'].every((key) => Number.isFinite(version.crop[key])) || version.crop.w <= 0 || version.crop.h <= 0)) problems.push(`${label}: a crop needs finite x, y, w and h, with positive width and height`)
+      if (version.downloads != null && !Array.isArray(version.downloads)) problems.push(`${label}: downloads must be a list`)
+      else for (const item of version.downloads ?? []) {
+        if (!item?.label || !DOWNLOAD_FILE.test(item?.file ?? '')) problems.push(`${label}: a download needs a label and an image, PDF or Markdown file`)
+      }
+    }
   }
-  for (const file of [...Object.values(record.surfaces ?? {}).map((surface) => surface.file), record.wrap?.file]) {
+  // Invalid lists have already been reported above; avoid hiding those messages behind a TypeError.
+  const validLists = Object.values(record.surfaces ?? {}).every((surface) =>
+    (surface.variants == null || Array.isArray(surface.variants)) &&
+    [surface, ...(Array.isArray(surface.variants) ? surface.variants : [])].every((version) => version && typeof version === 'object' &&
+      (version.downloads == null || (Array.isArray(version.downloads) && version.downloads.every((item) => item && typeof item === 'object')))))
+  for (const file of validLists ? filesOf(record) : []) {
     if (isShared(file) && !SHARED_ARTWORK.test(file)) problems.push(`${file} is outside the shared artwork folders (catalogue.js SHARED_ARTWORK)`)
   }
   for (const link of record.related ?? []) if (!link.label || !link.to?.view) problems.push('a related link needs a label and a view')

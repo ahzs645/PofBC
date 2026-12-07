@@ -54,6 +54,44 @@ Books, handbooks and reports at `?view=publications`. Each publication is one fo
 - **crop**: in the image's own pixels. Use it to cut a cover out of a photograph without editing the file. The thumbnail script warns if the cut shape is more than 3% off `size`.
 - **orientation**: `horizontal` for a spine drawn or photographed lying down. It is turned to read top to bottom on the book.
 
+## Source artwork and reconstructions
+
+Keep a photographed or scanned source as the surface's primary `file`. A reconstruction can be
+offered as a separate `variants` entry. The publication page lets the reader select the version;
+the 3D view, cover preview, evidence label, note and downloads all follow that choice. The index
+and shelf continue to show the primary source. Each variant describes its own crop, orientation
+and evidence; it does not inherit those fields from the primary photograph.
+
+```json
+{
+  "front": {
+    "file": "front-reference.png",
+    "label": "Source photograph (rectified)",
+    "evidence": "photograph",
+    "downloads": [{ "file": "source.jpg", "label": "Download the original photograph" }],
+    "variants": [{
+      "id": "reconstruction",
+      "label": "Vector reconstruction",
+      "file": "front.svg",
+      "evidence": "reconstruction",
+      "note": "Reconstructed from the photograph; not a publisher's vector master.",
+      "downloads": [{ "file": "front.pdf", "label": "Download the vector PDF" }]
+    }]
+  }
+}
+```
+
+Variant ids are unique lowercase words joined by hyphens; `default` is reserved for the primary
+artwork. A variant's `file` must be a browser image (SVG, PNG, WebP or JPEG), while supporting
+`downloads` may also be PDF or Markdown. All files go beside `book.json`. The catalogue tests
+check their existence, verify that SVGs contain no embedded bitmaps, and compare the proportions
+of each cover variant. The thumbnail script creates a separate `<surface>.<variant-id>.thumb.webp`
+for each raster alternative, applying that version's crop.
+
+If only a front cover is known, leave the other surfaces absent. Use `binding: "unknown"` and
+proportional size with an explicit display-thickness note. Do not infer an inside, back, edition,
+publication date or physical trim size from the display model.
+
 ## Series: what the members share
 
 A numbered series or a run of annual reports keeps what its members share in one file,
@@ -93,6 +131,10 @@ folders; add a folder to both. The test checks every such file exists and holds 
   (`recreation-conservation-annual-report-*`): front and back covers from the Royal BC Museum's
   public scans. The package's reconstructed cover blocks and back-cover stacks stay in
   `artwork/recreation-conservation/`.
+- **The Forest Ranger in the British Columbia Forest Service**
+  (`forest-ranger-bc-forest-service`): user-supplied front-cover photograph and a separately
+  selectable vector reconstruction, with SVG/PDF downloads and overlay review. The photographed
+  edition, publication date, binding and original dimensions remain unknown.
 
 Photographs taken by booksellers or other people stay out of the repository unless their use is cleared. The repository is public.
 

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import {
   RASTER, SURFACES, compareRecords, facetOptions, groupRecords, matchesFilters, matchesQuery, modelBindingOf,
   normaliseRecord, proportionsOf, recordProblems, seriesMembers, seriesProblems, surfacesOf, thumbFileOf, withSeries,
-  wrapRegions, yearIn, isShared, SHARED_ARTWORK
+  wrapRegions, yearIn, isShared, SHARED_ARTWORK, filesOf, surfaceChoicesOf
 } from './catalogue.js'
 
 const BOOKS = fileURLToPath(new URL('./books/', import.meta.url))
@@ -40,8 +40,7 @@ test('every record can be shown', () => {
 
 test('every file a record names is in its folder; vector artwork holds no bitmap', () => {
   for (const record of records) {
-    const files = [...Object.values(record.surfaces).map((surface) => surface.file), record.wrap?.file].filter(Boolean)
-    for (const file of files) {
+    for (const file of filesOf(record)) {
       assert.ok(existsSync(inBook(record.id, file)), `books/${record.id}: ${file} is missing`)
       if (file.endsWith('.svg')) assert.doesNotMatch(readFileSync(inBook(record.id, file), 'utf8'), /<image\b/, `books/${record.id}/${file} embeds a bitmap`)
     }
@@ -52,8 +51,11 @@ test('every photographed or scanned surface has its small copy (npm run build:pu
   for (const record of records) {
     const surfaces = surfacesOf(record)
     for (const name of SURFACES) {
-      const file = surfaces[name].file
-      if (file && RASTER.test(file)) assert.ok(existsSync(inBook(record.id, thumbFileOf(name))), `books/${record.id}: ${thumbFileOf(name)} has not been made`)
+      for (const surface of [surfaces[name], ...(record.surfaces[name]?.variants ?? []).map((variant) => ({ ...variant, variantId: variant.id }))]) {
+        const file = surface.file
+        const thumb = thumbFileOf(name, surface.variantId)
+        if (file && RASTER.test(file)) assert.ok(existsSync(inBook(record.id, thumb)), `books/${record.id}: ${thumb} has not been made`)
+      }
     }
   }
 })
@@ -64,11 +66,15 @@ test('vector artwork matches its record’s proportions', () => {
   for (const record of records) {
     const { width, height, thickness } = record.size
     for (const [name, surface] of Object.entries(record.surfaces)) {
-      if (!surface.file?.endsWith('.svg') || surface.crop) continue
-      const [w, h] = box(record.id, surface.file)
-      const [across, along] = name === 'spine' ? [thickness, height] : [width, height]
-      const ratio = surface.orientation === 'horizontal' ? h / w : w / h
-      assert.ok(near(ratio, across / along), `books/${record.id}/${surface.file} is ${ratio.toFixed(3)} wide for its height; the record says ${(across / along).toFixed(3)}`)
+      for (const version of [surface, ...(surface.variants ?? [])]) {
+        if (!version.file?.endsWith('.svg') || version.crop) continue
+        const dimensions = box(record.id, version.file)
+        assert.ok(dimensions, `books/${record.id}/${version.file} needs a numeric viewBox`)
+        const [w, h] = dimensions
+        const [across, along] = name === 'spine' ? [thickness, height] : [width, height]
+        const ratio = version.orientation === 'horizontal' ? h / w : w / h
+        assert.ok(near(ratio, across / along), `books/${record.id}/${version.file} is ${ratio.toFixed(3)} wide for its height; the record says ${(across / along).toFixed(3)}`)
+      }
     }
     if (record.wrap?.file?.endsWith('.svg') && !record.wrap.crop) {
       const [w, h] = box(record.id, record.wrap.file)
@@ -122,6 +128,54 @@ test('a binding the 3D view cannot build yet is shown as a paperback block', () 
   assert.equal(modelBindingOf(binder), 'paperback')
   assert.deepEqual(recordProblems(binder), [])
   assert.ok(recordProblems(made('b', { binding: 'scroll' })).some((problem) => problem.includes('scroll')))
+})
+
+test('a reconstruction changes artwork and evidence together without inheriting a photograph crop', () => {
+  const record = made('cover-only', {
+    surfaces: {
+      front: {
+        file: 'source.jpg', label: 'Source photograph', evidence: 'photograph',
+        crop: { x: 10, y: 20, w: 100, h: 200 }, note: 'Photographed cover',
+        downloads: [{ file: 'source.jpg', label: 'Original photo' }],
+        variants: [{ id: 'vector', label: 'Vector reconstruction', file: 'front.svg', evidence: 'reconstruction', note: 'Reconstructed cover', downloads: [{ file: 'front.pdf', label: 'PDF cover' }] }]
+      }
+    }
+  })
+  const before = surfacesOf(record)
+  const selected = surfacesOf(record, { front: 'vector' })
+  assert.equal(before.front.file, 'source.jpg')
+  assert.equal(before.front.evidence, 'photograph')
+  assert.equal(selected.front.file, 'front.svg')
+  assert.equal(selected.front.evidence, 'reconstruction')
+  assert.equal(selected.front.note, 'Reconstructed cover')
+  assert.equal(selected.front.crop, undefined)
+  assert.deepEqual(selected.front.downloads, [{ file: 'front.pdf', label: 'PDF cover' }])
+  assert.equal(selected.spine.evidence, 'generated')
+  assert.equal(selected.back.evidence, 'missing')
+  assert.equal(modelBindingOf(record), 'paperback')
+  assert.equal(surfacesOf(record, { front: 'unknown' }).front.file, 'source.jpg')
+  assert.equal(surfacesOf(record, { front: 'default' }).front.file, 'source.jpg')
+  assert.equal(record.surfaces.front.file, 'source.jpg')
+  assert.deepEqual(surfaceChoicesOf(record, 'front'), [{ id: 'default', label: 'Source photograph' }, { id: 'vector', label: 'Vector reconstruction' }])
+  assert.deepEqual(surfaceChoicesOf(record, 'back'), [])
+  assert.deepEqual(filesOf(record), ['source.jpg', 'front.svg', 'front.pdf'])
+  assert.equal(thumbFileOf('front'), 'front.thumb.webp')
+  assert.equal(thumbFileOf('front', 'vector'), 'front.vector.thumb.webp')
+  assert.deepEqual(recordProblems(record), [])
+})
+
+test('alternative artwork must have distinct identities, evidence and usable downloads', () => {
+  const variant = { id: 'vector', label: 'Vector reconstruction', file: 'front.svg', evidence: 'reconstruction' }
+  const withVariants = (variants, extra = {}) => made('a', { surfaces: { front: { file: 'source.jpg', evidence: 'photograph', variants, ...extra } } })
+  assert.ok(recordProblems(withVariants([variant, variant])).some((problem) => problem.includes('unique lowercase id')))
+  assert.ok(recordProblems(withVariants([{ ...variant, id: 'default' }])).some((problem) => problem.includes('unique lowercase id')))
+  assert.ok(recordProblems(withVariants([{ ...variant, evidence: undefined }])).some((problem) => problem.includes('unknown evidence')))
+  assert.ok(recordProblems(withVariants([{ ...variant, file: 'front.pdf' }])).some((problem) => problem.includes('image file')))
+  assert.ok(recordProblems(withVariants([{ ...variant, downloads: [{ file: 'front.exe', label: 'Download' }] }])).some((problem) => problem.includes('download needs')))
+  assert.ok(recordProblems(withVariants('vector')).some((problem) => problem.includes('variants must be a list')))
+  assert.ok(recordProblems(withVariants([null])).some((problem) => problem.includes('artwork object')))
+  assert.ok(recordProblems(withVariants([{ ...variant, downloads: [null] }])).some((problem) => problem.includes('download needs')))
+  assert.ok(recordProblems(withVariants([variant], { file: undefined })).some((problem) => problem.includes('primary surface file')))
 })
 
 test('a misspelt field is reported rather than ignored', () => {

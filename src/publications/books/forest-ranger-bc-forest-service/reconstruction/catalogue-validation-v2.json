@@ -1,0 +1,38 @@
+{
+  "revision": 2,
+  "checked_at_utc": "2026-12-07T03:54:52.827176+00:00",
+  "base_commit": "16f7a4da78f8d24ca399fc23bd612ecf3fa18b46",
+  "catalogue": {
+    "command": "node --test src/publications/catalogue.test.js",
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checks": [
+    "Every publication record validates",
+    "Every referenced source, vector and supporting download exists",
+    "All catalogue SVG artwork contains no embedded bitmap elements",
+    "Every photographed surface has a thumbnail",
+    "All vector cover variants match their recorded proportions",
+    "Selecting the reconstruction switches file, evidence, note and downloads together without inheriting the photograph crop",
+    "Unknown bindings and missing surfaces retain labelled display fallbacks",
+    "git diff --check passes"
+  ],
+  "integration_code_changed_since_v1": false,
+  "ui_browser": {
+    "rerun": false,
+    "previous_record": "ui-validation-v1.json",
+    "scope": "Previous desktop/mobile light/dark/fallback browser checks remain explicitly recorded as v1. This run checks the final v2 catalogue, artwork and download references."
+  },
+  "files_sha256": {
+    "book.json": "6ad19556ead16c8052e9c52767c22f813699ae1fad69f13382e44f2c59553f53",
+    "front.svg": "2d73b4df574566e81101ae0c1f6e63ff6327795644e6c56cde037691806ff812",
+    "front.pdf": "4c27e5b02aefc7cb0fa994edeed4be7b13eec3d369327ce56156b0ab8ceba729",
+    "source.jpg": "ae6df51973c4c98e70492e19778c4e35acaebb510c40e3a622cb3461dc91fca7",
+    "front-reference.png": "27c7dfec54992b6483589413eaeb5233233ded92aed6812559720ea0b65557ad",
+    "comparison.png": "7fcefd2b27038657fe1e832c07073a0a64c9c787aa60f8d241cefa7ffcb2fbce",
+    "reconstruction-review.pdf": "5edb0ffcbb6e8e01dcf39bf165c66f7bb074f3bab7172752322410166b8502ea"
+  },
+  "publication_status": "Prepared locally only; no push, pull request or public upload was performed."
+}
