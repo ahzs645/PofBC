@@ -25,6 +25,10 @@ const rdco = {
 }
 
 export const LOGO_BRAND_GUIDELINES = {
+  'source-recovered-municipal-fort-st-james-website-logo': {
+    title: 'District of Fort St. James Visual Identity Policy, July 2026 · corporate logo on PDF pages 8–10',
+    url: 'https://fortstjames.civicweb.net/document/131166/#page=8'
+  },
   'rd-central-okanagan-website': rdco,
   'rd-central-okanagan-stacked': rdco,
   'rd-fraser-valley-website': {
