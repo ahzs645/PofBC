@@ -81,3 +81,12 @@ test('official PDF leads link to their verified page without upgrading a raster'
   assert.match(findGalleryEntry('rd-thompson-nicola-horizontal').brandGuidelines.url, /#page=5$/)
   assert.match(findGalleryEntry('sd79-full-colour-landscape-2022').brandGuidelines.url, /#page=11$/)
 })
+
+test('Richmond’s held heron design uses the 2008 council vote and current wayfinding reference', () => {
+  const richmond = findGalleryEntry('municipal-richmond-strategic-plan-highlights')
+  assert.equal(richmond.identity.applicability.kind, 'documented_adoption')
+  assert.equal(richmond.years, 'Adopted 9 June 2008')
+  assert.match(richmond.identity.applicability.note, /excluding the proposed Soar Beyond slogan/)
+  assert.match(richmond.brandGuidelines.url, /#page=68$/)
+  assert.equal(findGalleryEntry('source-municipal-richmond-website-logo'), richmond)
+})

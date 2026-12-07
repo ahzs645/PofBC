@@ -419,7 +419,7 @@ export const OpenMark = ({ entry, openId, onChooseVersion }) => {
   const editorVersion = entry.editorVersions?.find((version) => version.id === openId) ?? entry.editorVersions?.[0]
   if (entry.kind === 'hydro') return <HydroStudio initialPreset={entry.preset} />
   if (entry.kind === 'hydro-mark') {
-    return <HydroMarkView key={openId} mark={entry.mark} variant={editorVersion?.variant ?? entry.variant} options={entry.editorVersions?.map((version) => version.variant)} />
+    return <HydroMarkView key={openId} mark={entry.mark} variant={editorVersion?.variant ?? entry.variant} options={entry.editorVersions?.map((version) => version.variant)} brandGuidelines={entry.brandGuidelines} />
   }
   if (entry.kind === 'supplied') return <SuppliedMarkView key={entry.id} entry={editorVersion ?? entry} family={entry} onChooseVersion={onChooseVersion} />
   if (entry.kind === 'collected') return <CollectedMarkView key={openId} entry={entry} />

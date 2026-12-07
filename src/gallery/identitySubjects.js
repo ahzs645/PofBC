@@ -1359,7 +1359,12 @@ const CURATED_SUBJECTS = [
       {
         "title": "Creative BC logos and brand",
         "url": "https://creativebc.com/about/logos-and-brand/",
-        "note": "The page offers joint-logo JPG/EPS downloads; linked packs do not imply that every master has been inspected."
+        "note": "Creative BC identifies November 2026 as the month of its logo update. The current kit is separate from the March 2022 joint-logo kit and the earlier standalone website specimen."
+      },
+      {
+        "title": "Creative BC November 2026 joint-logo source kit",
+        "url": "https://creativebc.com/wp-content/uploads/2026/11/Creative-BC-Logos-2026.zip",
+        "note": "Four native corporate co-brand SVGs plus EPS and PNG counterparts. This source link does not add the new logo files to the gallery."
       },
       {
         "title": "Creative BC media room and history",
@@ -1367,7 +1372,7 @@ const CURATED_SUBJECTS = [
         "note": "Describes the Film Commission and BC Film and Media merger."
       }
     ],
-    "nextAction": "Compare the corporate artwork with approved joint-logo originals and date earlier variants, keeping funding lockups explicit.",
+    "nextAction": "Seek a standalone master of the refreshed Creative BC mark; keep the March 2022 and November 2026 joint-logo kits distinct.",
     "note": "The Film Commission and BC Film and Media merger informs the history; predecessor artwork needs its own evidence.",
     "relations": []
   },
@@ -2525,9 +2530,21 @@ const CURATED_SUBJECTS = [
       {
         "title": "BCLC GameSense",
         "url": "https://corporate.bclc.com/player-health/gamesense.html"
+      },
+      {
+        "title": "GameSense Graphic Standards Manual · early open wordmark, filed December 2014 · PDF page 118",
+        "url": "https://massgaming.com/wp-content/uploads/Commissioners-Packet-12-18-14.pdf#page=118"
+      },
+      {
+        "title": "GameSense 2.0 Interim Style Guide · November 2017 capsule branding",
+        "url": "https://massgaming.com/wp-content/uploads/GameSense-2.0-Interim-Style-Guide-11-7-17.pdf#page=1"
+      },
+      {
+        "title": "CIPO registration 1959347 · BCLC white-on-green GameSense mark",
+        "url": "https://ised-isde.canada.ca/cipo/trademark-search/1959347"
       }
     ],
-    "nextAction": "Collect the program identity and distinguish BCLC originals from other licensed applications.",
+    "nextAction": "Keep BCLC’s early open wordmark and later capsule separate from licensed adaptations.",
     "note": "GameSense is a program identity; licensed use elsewhere does not create another BC organization.",
     "relations": [
       {
