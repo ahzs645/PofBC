@@ -19,7 +19,22 @@ const rdos = {
   url: 'https://www.rdos.bc.ca/assets/Uploads/Corporate-Identity-Guide-2026.pdf#page=5'
 }
 
+const rdco = {
+  title: 'Regional District of Central Okanagan Visual Identity Guidelines, July 2019 · PDF pages 7–9',
+  url: 'https://pub-rdco.escribemeetings.com/filestream.ashx?DocumentId=1416#page=7'
+}
+
 export const LOGO_BRAND_GUIDELINES = {
+  'rd-central-okanagan-website': rdco,
+  'rd-central-okanagan-stacked': rdco,
+  'rd-fraser-valley-website': {
+    title: 'Fraser Valley Regional District Brand Standards Manual, January 2024 v2.3 · PDF pages 5–9',
+    url: 'https://cloud.fvrd.ca/index.php/s/n9Uq9LrqUm6PEGw/download#page=6'
+  },
+  'recovered-official-university-of-the-fraser-valley-vector': {
+    title: 'University of the Fraser Valley Brand Guidelines, September 2026 v1 · PDF pages 21–23',
+    url: 'https://www.ufv.ca/media/marketing/brand/UFV-Brand-Guidelines.pdf#page=21'
+  },
   'recovered-ecuad-2024-guide-primary': {
     title: 'Emily Carr University Brand Guidelines, July 2024 v3.6 · logos on PDF pages 5–8',
     url: 'https://ecuad.ca/wp-content/uploads/2025/12/ECU-Brand-Guidelines-UPDATE_V3.6_7_18_24.pdf#page=5'
@@ -94,8 +109,8 @@ export const LOGO_BRAND_GUIDELINES = {
     url: 'https://www.grandforks.ca/wp-content/uploads/SCHED-D-GF_Brand-Book_Information.pdf#page=12'
   },
   'source-recovered-municipal-kelowna-website-logo': {
-    title: 'City of Kelowna Brand & Visual Identity Guidelines',
-    url: 'https://www.kelowna.ca/city-hall/contact-us/visual-identity-and-logo-request'
+    title: 'City of Kelowna Visual Identity Guide v6.3 · corporate and department logos on PDF pages 10–12',
+    url: 'https://www.kelowna.ca/sites/files/1/docs/city-hall/brand/city_of_kelowna_visual_identity_guide_v6.3.pdf#page=10'
   },
   'source-recovered-municipal-kitimat-website-logo': {
     title: 'District of Kitimat Brand Guidelines · TW Century MT and Pantone 7687 C',
