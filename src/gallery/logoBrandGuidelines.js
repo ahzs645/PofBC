@@ -20,6 +20,10 @@ const rdos = {
 }
 
 export const LOGO_BRAND_GUIDELINES = {
+  'recovered-ecuad-2024-guide-primary': {
+    title: 'Emily Carr University Brand Guidelines, July 2024 v3.6 · logos on PDF pages 5–8',
+    url: 'https://ecuad.ca/wp-content/uploads/2025/12/ECU-Brand-Guidelines-UPDATE_V3.6_7_18_24.pdf#page=5'
+  },
   'source-expanded-creative-bc-provincial-lockup': {
     title: 'Creative BC and BC ID Joint Logo Graphic Standards · March 2022 kit',
     url: 'https://creativebc.com/wp-content/uploads/2022/03/CreativeBC-BCID_Guidelines_2022.pdf#page=1'
