@@ -107,6 +107,20 @@ const SourceMarkView = ({ entry }) => {
         )}
       </div>
       <ProgramPlacement asset={asset} />
+      {entry.documentedLogoSources?.length > 0 && (
+        <section aria-label="Logo history and alternate layouts">
+          <h3>Logo history and alternate layouts</h3>
+          <p>These links open published specimens. Dates describe the sources, not when a logo was adopted.</p>
+          <dl className="gallery__asset-source">
+            {entry.documentedLogoSources.map(({ label, relation, date, format, note, url, downloadFile }) => (
+              <div key={url}>
+                <dt>{relation}{date && ` · ${date}`}</dt>
+                <dd><a href={url} target="_blank" rel="noreferrer">{label}</a> · {format}<br />{note}{downloadFile && <><br /><a href={assetUrl(downloadFile)} download>Download existing SVG</a></>}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       <dl className="gallery__asset-source">
         <div><dt>Source</dt><dd>{asset.publisher}{asset.sourceFile ? ` · ${asset.sourceFile}` : ''}</dd></div>
         <div><dt>Collected</dt><dd>{asset.observedDate}</dd></div>

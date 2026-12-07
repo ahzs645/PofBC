@@ -7,6 +7,7 @@ import { withLiquorHistory } from './liquorHistory.js'
 import { RAILWAY_HISTORY } from './railwayHistoryData.js'
 import { COLLECTED_PALETTES } from './collectedPalettes.js'
 import { LOGO_BRAND_GUIDELINES } from './logoBrandGuidelines.js'
+import documentedLogoSources from './documentedLogoSources.json' with { type: 'json' }
 import { withVersionLabel } from './collectedVersionLabels.js'
 import { coverCandidates, identityFirst, markRoleOf } from './markRoles.js'
 
@@ -227,6 +228,7 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
     // A design can retain an EPS source ID while using its original SVG for the web viewer.
     // Palette choices share this geometry; the other source files remain available as evidence.
     asset: preferred ?? paletteMaster(design, versions),
+    ...(documentedLogoSources[design.id] ? { documentedLogoSources: documentedLogoSources[design.id] } : {}),
     ...(LOGO_BRAND_GUIDELINES[design.id] ? { brandGuidelines: LOGO_BRAND_GUIDELINES[design.id] } : {}),
     ...(COLLECTED_PALETTES[design.id] ? { paletteGroup: COLLECTED_PALETTES[design.id] } : {}),
     ...(versions.length > 1 ? { versions: orderedVersions } : {}),
