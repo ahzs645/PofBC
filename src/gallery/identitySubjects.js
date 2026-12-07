@@ -1359,7 +1359,12 @@ const CURATED_SUBJECTS = [
       {
         "title": "Creative BC logos and brand",
         "url": "https://creativebc.com/about/logos-and-brand/",
-        "note": "The page offers joint-logo JPG/EPS downloads; linked packs do not imply that every master has been inspected."
+        "note": "Creative BC identifies November 2026 as the month of its logo update. The current kit is separate from the March 2022 joint-logo kit and the earlier standalone website specimen."
+      },
+      {
+        "title": "Creative BC November 2026 joint-logo source kit",
+        "url": "https://creativebc.com/wp-content/uploads/2026/11/Creative-BC-Logos-2026.zip",
+        "note": "Four native corporate co-brand SVGs plus EPS and PNG counterparts. This source link does not add the new logo files to the gallery."
       },
       {
         "title": "Creative BC media room and history",
@@ -1367,7 +1372,7 @@ const CURATED_SUBJECTS = [
         "note": "Describes the Film Commission and BC Film and Media merger."
       }
     ],
-    "nextAction": "Compare the corporate artwork with approved joint-logo originals and date earlier variants, keeping funding lockups explicit.",
+    "nextAction": "Seek a standalone master of the refreshed Creative BC mark; keep the March 2022 and November 2026 joint-logo kits distinct.",
     "note": "The Film Commission and BC Film and Media merger informs the history; predecessor artwork needs its own evidence.",
     "relations": []
   },

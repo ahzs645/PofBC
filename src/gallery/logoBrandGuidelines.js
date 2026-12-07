@@ -20,6 +20,10 @@ const rdos = {
 }
 
 export const LOGO_BRAND_GUIDELINES = {
+  'source-expanded-creative-bc-provincial-lockup': {
+    title: 'Creative BC and BC ID Joint Logo Graphic Standards · March 2022 kit',
+    url: 'https://creativebc.com/wp-content/uploads/2022/03/CreativeBC-BCID_Guidelines_2022.pdf#page=1'
+  },
   'source-island-health-island-health-svg': {
     title: 'Island Health Logos and Brand Resources · current stacked and horizontal signatures',
     url: 'https://www.islandhealth.ca/about-us/partners-and-media/logos-and-brand-resources'
@@ -90,8 +94,8 @@ export const LOGO_BRAND_GUIDELINES = {
     url: 'https://www.kelowna.ca/city-hall/contact-us/visual-identity-and-logo-request'
   },
   'source-recovered-municipal-kitimat-website-logo': {
-    title: 'Kitimat Communications Procedures, Language and Brand Guide · May 4, 2026 agenda',
-    url: 'https://docs.kitimat.ca/docs/2026-05-04-reg.pdf'
+    title: 'District of Kitimat Brand Guidelines · TW Century MT and Pantone 7687 C',
+    url: 'https://docs.kitimat.ca/docs/2026-05-04-reg.pdf#page=187'
   },
   'municipal-mackenzie-brand-book-2018': {
     title: 'District of Mackenzie Brand Book, version 2',
