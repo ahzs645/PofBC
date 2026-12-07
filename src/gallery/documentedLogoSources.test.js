@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { findGalleryEntry } from './collections.js'
+import records from './documentedLogoSources.json' with { type: 'json' }
+
+test('historical and alternate PDF links attach at design level without changing default artwork', () => {
+  for (const [id, sources] of Object.entries(records)) {
+    const entry = findGalleryEntry(id)
+    assert.equal(entry.id, id)
+    assert.deepEqual(entry.documentedLogoSources, sources)
+    assert.ok(!sources.some((source) => source.file || source.adoption))
+    assert.equal(new Set(sources.map((source) => source.url)).size, sources.length)
+    for (const { label, format, note, url } of sources) {
+      assert.ok(label && note)
+      assert.match(format, /^(Native PDF vectors?|PDF bitmap)$/)
+      assert.equal(new URL(url).protocol, 'https:')
+      assert.match(new URL(url).hash, /^#page=[1-9]\d*$/)
+    }
+  }
+  assert.equal(findGalleryEntry('tota-stacked-white'), findGalleryEntry('tota-stacked-current'))
+  const bowen = findGalleryEntry('source-recovered-municipal-bowen-island-website-logo')
+  assert.equal(bowen.asset.id, 'municipal-bowen-island-brand-standards-2017-horizontal')
+  assert.ok(findGalleryEntry('source-recovered-municipal-kent-website-logo').asset.file.endsWith('.png'))
+})
