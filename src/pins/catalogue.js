@@ -8,6 +8,12 @@
 
 export const PIN_SERIES = [
   {
+    id: 'forest-service',
+    title: 'British Columbia Forest Service',
+    kind: 'Commemorative buttons',
+    pins: ['three-billionth-tree-1993']
+  },
+  {
     id: 'environment-youth-team',
     title: 'BC E-Team',
     kind: 'Environmental youth program',
@@ -34,6 +40,13 @@ export const PIN_SERIES = [
 ]
 
 export const PINS = {
+  'three-billionth-tree-1993': {
+    id: 'three-billionth-tree-1993', series: 'forest-service',
+    title: 'The Three Billionth Tree',
+    blurb: 'Planted in ’93: a green seedling, brush lettering and the Forest Service oval.',
+    format: 'Pin-back button', when: '1993, from its printed inscription', made: 'vector',
+    view: { x: 0, y: 0, w: 1000, h: 1000 }, page: { w: 10, h: 10 }
+  },
   'bc-e-team': {
     id: 'bc-e-team', series: 'environment-youth-team', title: 'BC E-Team',
     blurb: 'Two green mountain peaks and gold-tone lettering for the Environment Youth Team.',

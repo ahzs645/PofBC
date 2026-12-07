@@ -15,13 +15,17 @@ export const PROPORTIONS = {
   recess: 0.35 // mm the tin back sits in behind the lip
 }
 
+// The 1993 back photograph shows a narrow rolled wrapper outside the exposed metal sheet.
+// These affect only that recipe; earlier illustrative buttons keep PROPORTIONS unchanged.
+export const RECESSED_EDGE = { curl: 0.007, lip: 0.006 }
+
 const arc = (centre, radius, from, to, steps) => Array.from({ length: steps + 1 }, (_, i) => {
   const angle = from + (to - from) * (i / steps)
   return { r: centre.r + radius * Math.sin(angle), z: centre.z + radius * Math.cos(angle) }
 })
 
 /**
- * @param {{ diameterMm: number, dome?: number, rings?: number }} options
+ * @param {{ diameterMm: number, dome?: number, rings?: number, backStyle?: string }} options
  *   dome: the face's rise at its centre, as a fraction of the diameter (0 is flat).
  * @returns {{ points: Array<{ r: number, z: number, printed: boolean }>, radius: number,
  *   faceRadius: number, rise: number, shoulder: number, backZ: number, lipRadius: number,
@@ -29,12 +33,14 @@ const arc = (centre, radius, from, to, steps) => Array.from({ length: steps + 1 
  *   `printed` marks the points seen from the front, which take the artwork straight on; the rest
  *   (the side, the curl and the lip) take the face's background colour.
  */
-export function buttonProfile ({ diameterMm, dome = 0, rings = 40 }) {
+export function buttonProfile ({ diameterMm, dome = 0, rings = 40, backStyle = 'plain' }) {
   if (!(diameterMm > 0)) throw new RangeError('diameterMm must be positive')
   if (!(dome >= 0 && dome <= 0.15)) throw new RangeError('dome must be between 0 and 0.15')
+  if (!['plain', 'recessed-well'].includes(backStyle)) throw new RangeError('unknown back style')
   const radius = diameterMm / 2
   const shoulder = PROPORTIONS.shoulder * diameterMm
-  const curl = PROPORTIONS.curl * diameterMm
+  const edge = backStyle === 'recessed-well' ? RECESSED_EDGE : PROPORTIONS
+  const curl = edge.curl * diameterMm
   const rise = dome * diameterMm
   const backZ = -PROPORTIONS.depth * diameterMm
 
@@ -70,7 +76,7 @@ export function buttonProfile ({ diameterMm, dome = 0, rings = 40 }) {
   for (let i = 1; i <= 3; i++) points.push({ r: radius, z: sideTop + (sideBottom - sideTop) * (i / 3), printed: false })
   // The curl under, to the back, and the lip inward along it.
   for (const point of arc({ r: radius - curl, z: backZ + curl }, curl, Math.PI / 2, Math.PI, 10).slice(1)) points.push({ ...point, printed: false })
-  const lipRadius = radius - curl - PROPORTIONS.lip * diameterMm
+  const lipRadius = radius - curl - edge.lip * diameterMm
   for (let i = 1; i <= 3; i++) points.push({ r: radius - curl - (radius - curl - lipRadius) * (i / 3), z: backZ, printed: false })
 
   return {
@@ -84,6 +90,61 @@ export function buttonProfile ({ diameterMm, dome = 0, rings = 40 }) {
     // The tin back: recessed a little behind the lip, and reaching under it so no gap shows.
     plateZ: backZ + PROPORTIONS.recess,
     plateRadius: lipRadius + 0.5 * (radius - curl - lipRadius)
+  }
+}
+
+/**
+ * The back sheet, from its tucked outer edge inward. A recessed well moves towards the face
+ * (+z), away from somebody looking at the back. Its rounded shoulder and flat central floor
+ * follow the supplied 1993 button photograph; the depth and all dimensions are illustrative.
+ * The default retains the earlier plain sheet and shallow stamped ring exactly.
+ */
+export function buttonBackProfile ({ plateZ, plateRadius, radius }, style = 'plain') {
+  if (!['plain', 'recessed-well'].includes(style)) throw new RangeError('unknown back style')
+  const points = [{ r: plateRadius, z: plateZ + 0.9 }]
+  for (let i = 1; i <= 6; i++) {
+    const angle = (i / 6) * (Math.PI / 2)
+    points.push({ r: plateRadius - 0.6 + 0.6 * Math.cos(angle), z: plateZ + 0.9 * (1 - Math.sin(angle)) })
+  }
+  if (style === 'plain') {
+    const ring = plateRadius * 0.62
+    for (let i = 0; i <= 8; i++) {
+      const t = i / 8
+      points.push({ r: ring + 0.9 - 1.8 * t, z: plateZ - 0.12 * Math.sin(Math.PI * t) })
+    }
+    points.push({ r: ring * 0.5, z: plateZ }, { r: 0, z: plateZ })
+    return { points, wellRadius: 0, wellZ: plateZ, depth: 0 }
+  }
+  const wellRadius = 0.67 * radius
+  const depth = 0.10 * radius
+  const wellZ = plateZ + depth
+  const outer = plateRadius - 0.6
+  for (let i = 1; i <= 24; i++) {
+    const t = i / 24
+    // Horizontal tangents at both ends, without a sharp crease at the floor.
+    const ease = t * t * (3 - 2 * t)
+    points.push({ r: outer + (wellRadius - outer) * t, z: plateZ + depth * ease })
+  }
+  points.push({ r: wellRadius * 0.5, z: wellZ }, { r: 0, z: wellZ })
+  return { points, wellRadius, wellZ, depth }
+}
+
+/** The upper wire and its two punched mountings, in illustrative millimetres. */
+export function stampedWireLayout (profile) {
+  const { wellRadius, wellZ } = buttonBackProfile(profile, 'recessed-well')
+  const half = 0.46 * profile.radius
+  const y = 0.395 * profile.radius
+  const holeRadius = 0.055 * profile.radius
+  const wireRadius = 0.012 * profile.radius
+  return {
+    wellRadius,
+    wellZ,
+    half,
+    y,
+    holeRadius,
+    wireRadius,
+    wireZ: wellZ - 2.9 * wireRadius,
+    anchors: [{ x: -half, y }, { x: half, y }]
   }
 }
 

@@ -1,0 +1,95 @@
+{
+  "result": "pass",
+  "artifact": "three-billionth-tree-1993.glb",
+  "scope": "Headless exported geometry, materials, texture, metre-scale and provenance validation. No browser rendering or fabrication certification.",
+  "byteLength": 1333800,
+  "sha256": "1d89a509c4253be319b94ad83baf95331504ef300dc515721d4e388067654ff7",
+  "threeRevision": "184",
+  "physicalMeasurements": false,
+  "units": "metres",
+  "wrapperScale": [
+    0.001,
+    0.001,
+    0.001
+  ],
+  "sizeMm": [
+    57,
+    57,
+    9.690000057220459
+  ],
+  "construction": {
+    "kind": "printed-button",
+    "shape": "round",
+    "diameterMm": 57,
+    "diameterStatus": "illustrative",
+    "dome": 0.06,
+    "finish": "celluloid",
+    "edge": "rolled",
+    "back": "tin-back",
+    "backStyle": "recessed-well",
+    "fitting": "safety-pin",
+    "fittingStyle": "stamped-wire",
+    "fittingStatus": "seen",
+    "face": {
+      "svg": "three-billionth-tree-1993.svg",
+      "background": "#F3EFD9"
+    },
+    "evidence": [
+      "The supplied front photograph shows printed green and dark ink under a glossy domed face.",
+      "The reverse photograph shows a rolled rim, a broad metal shoulder, a recessed central well and an upper horizontal wire held by stamped tabs.",
+      "No scale, manufacturer stamp or physical measurement is supplied. Diameter, dome, recess depth, thickness and fitting dimensions are illustrative.",
+      "The lower emblem reuses the requested PofBC Forest Service vector; its heavier lettering and diamond separators differ from the photographed impression."
+    ],
+    "note": "Reconstructed from front and back photographs at an illustrative 57 mm diameter. The recessed centre and upper wire follow the observed construction; their depth, thickness and dimensions are estimates."
+  },
+  "exported": {
+    "meshes": 10,
+    "vertices": 24370,
+    "triangles": 45435,
+    "images": [
+      {
+        "width": 2048,
+        "height": 2048,
+        "byteLength": 268596,
+        "sha256": "82300841b4d5664798a6b72b2658284258b52327ba4a6c33b10e3e0a536a5589",
+        "comparedPixels": 441,
+        "sampledColours": 10
+      }
+    ],
+    "materials": [
+      "celluloid face",
+      "tin back",
+      "mounting cavity",
+      "steel"
+    ],
+    "extensionsUsed": [
+      "KHR_materials_clearcoat"
+    ]
+  },
+  "checks": {
+    "glbV2": true,
+    "finiteGeometry": true,
+    "backwardFacingWell": true,
+    "embeddedPng": true,
+    "embeddedPixelsMatchSource": true,
+    "noExternalImages": true,
+    "metreScale": true,
+    "provenance": true,
+    "printedFaceWithoutRelief": true
+  },
+  "sourceHashes": {
+    "artworkSha256": "c2504cf341bcc7dc39768232ed57bfb0d467b6e3586b28c9437713fbbd9707e7",
+    "recipeModuleSha256": "65648083ff9d57c0c9be01878b70df2a71cafadacd2f1ac5da8bc0533e5266f2",
+    "engineSha256": "bc6d4a430cbf0893204a1ea791dcb21552241aaa23de8ac9c79c6b5f510b4552",
+    "profileSha256": "00dba445a60ad095c0e7e175c9ce2489e0bf328963d7c7422ac77bdfedb422a1",
+    "exporterSha256": "92c0a8dce0689d396a56e654c3f65d5e7eec90ae099008efe95e6bfaa361b300"
+  },
+  "caveats": [
+    "Reconstructed from front and back photographs; not an original manufacturing model.",
+    "Diameter, dome, recess depth, sheet thickness and wire dimensions are illustrative, not measured.",
+    "The recessed metal centre and upper wire arrangement follow the back photograph; fine mounting details are approximate.",
+    "The front is a smooth printed dome with an embedded PNG face texture derived from the separate editable SVG. Lettering is not raised geometry.",
+    "Colours and material finishes are interpreted from photographs, not measured material specifications.",
+    "Validation checks exported geometry, textures, materials, units and provenance without WebGL; it does not certify fabrication."
+  ]
+}
