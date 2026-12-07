@@ -55,6 +55,24 @@ cropped PDF companions) and 65 display previews are served from `public/parties/
 check that the generated data is current, every file is served, designs are in order, and the
 directory and all 27 party pages render.
 
+## Flags
+
+The **Flags** view (`?view=flags`) starts a sourced collection of **106 flag records**:
+31 complete SVG drawings and 75 raster references, with a separate collection of
+20 reusable SVG pieces. The complete vectors comprise one source vector, 27 community
+drawings and three labelled reconstructions. Original illustrations, source dates,
+credits and reuse terms stay with each record; 11 flag records link to relevant pieces.
+The Travel InfoCentre and BC150 records combine documented raster references with
+matching native components. The SFU banner demonstrates a reconstruction using native
+heraldic charges. Reviewed matches retain original sources and working alternate IDs.
+
+Open a flag with `?view=flags&flag=cha-1393-flag-2`, or browse pieces with
+`?view=flags&flag-tab=pieces`. Download individual artwork, the selected catalogue,
+complete-flag SVG bundles or separate piece bundles with attribution. See the
+[flags research and contribution guide](research/flags/README.md) for coverage,
+source distinctions, matching rules and the full check sequence. Rebuild the catalogue
+with `npm run build:flags`; validate its data, routes and exports with `npm run check:flags`.
+
 ## Salary data and coverage
 
 The [consolidated recovery and preservation checks](research/salaries/consolidation-2026-11-06.md) keep original salary evidence and reviewed name decisions intact while adding official elected, Assembly staff and police records. The Workforce view also provides all 30 archived official Workforce Profile CSV tables, separately from employee payment records.
