@@ -13,7 +13,7 @@ test('historical and alternate PDF links attach at design level without changing
     assert.equal(new Set(sources.map((source) => source.url)).size, sources.length)
     for (const { label, format, note, url } of sources) {
       assert.ok(label && note)
-      assert.match(format, /^(Native PDF vectors?|PDF bitmap)$/)
+      assert.match(format, /^(Native PDF vectors?|PDF bitmap|Mixed PDF artwork)$/)
       assert.equal(new URL(url).protocol, 'https:')
       assert.match(new URL(url).hash, /^#page=[1-9]\d*$/)
     }
@@ -29,4 +29,15 @@ test('historical and alternate PDF links attach at design level without changing
   assert.doesNotMatch(svg, /<(?:image|text|script|foreignObject)\b/i)
   assert.equal(bowen.asset.id, 'municipal-bowen-island-brand-standards-2017-horizontal')
   assert.ok(findGalleryEntry('source-recovered-municipal-kent-website-logo').asset.file.endsWith('.png'))
+})
+
+test('Lake Country connects source comparisons without calling mixed artwork a vector', () => {
+  const entry = findGalleryEntry('source-recovered-municipal-lake-country-website-logo')
+  assert.equal(entry.asset.format, 'png')
+  assert.equal(entry.asset.isVector, false)
+  assert.deepEqual(entry.documentedLogoSources.map(({ format }) => format), [
+    'Mixed PDF artwork', 'Mixed PDF artwork', 'PDF bitmap', 'PDF bitmap',
+  ])
+  assert.ok(entry.documentedLogoSources.some(({ note, url }) =>
+    note.includes('1,585 × 762') && url.endsWith('#page=238')))
 })
