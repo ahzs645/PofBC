@@ -11,6 +11,7 @@ export const VIEW_LOADERS = {
   initiatives: () => import('../initiatives/InitiativesView.jsx'),
   events: () => import('../events/EventsView.jsx'),
   'school-districts': () => import('../schools/SchoolDistrictsView.jsx'),
+  police: () => import('../police/PoliceView.jsx'),
   parties: () => import('../parties/PartiesView.jsx'),
   // The government diagram carries a century and a half of ministries with it.
   government: () => import('../government/GovernmentView.jsx'),

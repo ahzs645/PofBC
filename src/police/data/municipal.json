@@ -1,0 +1,708 @@
+{
+  "asOf": "2026-12-08",
+  "scope": "Complete current independent municipal police departments and self-administered Indigenous police service in British Columbia. RCMP detachments, specialized services and historical departments are separate inventories.",
+  "counts": {
+    "municipalDepartments": 12,
+    "servedMunicipalities": 13,
+    "selfAdministeredIndigenousServices": 1
+  },
+  "modelNotes": [
+    "Store primary service responsibility separately from the legal territorial powers of individual constables; municipal constables exercise powers throughout B.C. under Police Act section 38.",
+    "Community policing offices, divisions, integrated units, police boards and departments are distinct entity types.",
+    "Land acknowledgements and traditional territory descriptions do not establish police-service boundaries.",
+    "No certified service-area polygons have been collected in this file."
+  ],
+  "sources": [
+    {
+      "id": "bc-municipal-roster-2026",
+      "title": "BC Crown Agencies and Board Resourcing Office — 2026 police-board recruitment: all 12 municipal departments",
+      "url": "https://www.bcpublicsectorboardapplications.gov.bc.ca/s/noticeofpositionDetail?nop=J-0514",
+      "date": "2026-06-12",
+      "supports": "Current 12 municipal departments and the 13 served municipalities; police-board governance.",
+      "retrievalNote": "Search index exposes substantive page; direct fetch only renders CSS error."
+    },
+    {
+      "id": "opcc-jurisdiction",
+      "title": "OPCC — Jurisdiction",
+      "url": "https://opcc.bc.ca/about/jurisdiction-and-legislation/",
+      "supports": "Full 15-agency oversight roster: 12 municipal, Stl’atl’imx, Transit Police and CFSEU-BC/OCABC; official agency links."
+    },
+    {
+      "id": "bc-police-board-directory",
+      "title": "BC public sector directory of agencies",
+      "url": "https://www.bcpublicsectorboardapplications.gov.bc.ca/s/directoryofagencies",
+      "supports": "Names of all 12 municipal police boards and website links.",
+      "retrievalNote": "Search index exposes the directory; direct fetch only renders CSS error."
+    },
+    {
+      "id": "police-act-38",
+      "title": "Police Act, current consolidation to November 24, 2026",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96367_01",
+      "supports": "Municipal constables have province-wide legal powers while carrying out duties; a municipal service area is not the outer legal limit of an officer’s powers."
+    },
+    {
+      "id": "abbotsford-home",
+      "title": "Abbotsford Police Department",
+      "url": "https://www.abbypd.ca/",
+      "supports": "Official name, website and Abbotsford community role."
+    },
+    {
+      "id": "central-saanich-about",
+      "title": "Central Saanich Police Service — Who We Are",
+      "url": "https://www.cspolice.ca/who-we-are",
+      "supports": "Central Saanich community-policing role, police board, partnerships with Tsartlip and Tsawout."
+    },
+    {
+      "id": "sidney-rcmp-about",
+      "title": "Sidney North Saanich RCMP — About",
+      "url": "https://rcmp.ca/en/bc/sidney-north-saanich/about",
+      "supports": "RCMP policing area explicitly includes Tsawout, Tsartlip, Tseycum and Pauquachin."
+    },
+    {
+      "id": "delta-tfn",
+      "title": "Delta Police — Tsawwassen First Nation Service Team",
+      "url": "https://www.deltapolice.ca/communityprograms/tfnst",
+      "supports": "Police services on TFN Lands including Tsawwassen Mills and Commons under agreement with TFN Executive Council."
+    },
+    {
+      "id": "delta-contact",
+      "title": "Delta Police — Contact Us",
+      "url": "https://www.deltapolice.ca/contact-us",
+      "supports": "Online reports for City of Delta or TFN; North Delta, Ladner, Tsawwassen and TFN offices."
+    },
+    {
+      "id": "nelson-home",
+      "title": "Nelson Police Department",
+      "url": "https://www.nelsonpolice.ca/3138/Police",
+      "supports": "Official website and department name."
+    },
+    {
+      "id": "nelson-board",
+      "title": "Nelson Police Board",
+      "url": "https://www.nelsonpolice.ca/701/Police-Board",
+      "supports": "Civilian governance of Nelson Police Department."
+    },
+    {
+      "id": "nw-home",
+      "title": "New Westminster Police Department",
+      "url": "https://www.nwpolice.org/",
+      "supports": "Official current name and website; governance links."
+    },
+    {
+      "id": "oak-bay-about",
+      "title": "Oak Bay Police — About",
+      "url": "https://oakbaypolice.org/about/",
+      "supports": "Oak Bay service since 1906."
+    },
+    {
+      "id": "port-moody-about",
+      "title": "Port Moody Police — About",
+      "url": "https://www.portmoodypolice.com/about/",
+      "supports": "Current official website; department founded 1913."
+    },
+    {
+      "id": "port-moody-board",
+      "title": "Port Moody Police Board",
+      "url": "https://www.portmoodypolice.com/about/police-board/",
+      "supports": "Board identity and 2026 governance information."
+    },
+    {
+      "id": "saanich-home",
+      "title": "Saanich Police Department",
+      "url": "https://saanichpolice.ca/",
+      "supports": "Official department name, District of Saanich service, governance links."
+    },
+    {
+      "id": "saanich-crest",
+      "title": "Saanich Police — Our Crest",
+      "url": "https://saanichpolice.ca/our-organization/our-crest/",
+      "supports": "New crest approved in 2024 with Canadian Heraldic Authority oversight; first-party art and heraldic description."
+    },
+    {
+      "id": "surrey-transition",
+      "title": "Surrey Police — Policing Transition",
+      "url": "https://surreypolice.ca/hello-sps",
+      "supports": "SPS became police of jurisdiction 2024-11-29; latest introduction says District 2 operations began 2026-11-29 and completion due 2027-03-31.",
+      "retrievalNote": "Some lower FAQ paragraphs retain older District 2 descriptions; use dated 2026-11-25 news for current operational detail."
+    },
+    {
+      "id": "surrey-final-phase-2026",
+      "title": "Surrey Police Service Begins Final Phase of Police Transition",
+      "url": "https://www.surreypolice.ca/news-events/news/surrey-police-service-begins-final-phase-of-police-transition",
+      "date": "2026-11-25",
+      "supports": "From 2026-11-29, RCMP frontline support remains in District 2 east of 152 Street, including Fleetwood and Fraser Heights; SPS provides other services across Surrey; planned completion 2027-03-31."
+    },
+    {
+      "id": "surrey-sposu-conclusion",
+      "title": "RCMP — SPOSU marks conclusion of service in Surrey",
+      "url": "https://www.rcmp.ca/en/bc/surrey/news/2026/11/4358967",
+      "date": "2026-11",
+      "supports": "Named SPOSU arrangement ends 2026-11-29; RCMP federal/provincial and integrated presence continues."
+    },
+    {
+      "id": "vpd-about",
+      "title": "Vancouver Police Department — About",
+      "url": "https://vpd.ca/about-the-vpd/",
+      "supports": "City of Vancouver service, police-board governance and official website."
+    },
+    {
+      "id": "vpd-jurisdiction-manual",
+      "title": "Vancouver Police — Regulations & Procedures Manual, section 1.1.1",
+      "url": "https://vpd.ca/wp-content/uploads/2026/02/regulations-and-procedures-manual.pdf",
+      "date": "2026-02",
+      "supports": "City of Vancouver primary jurisdiction; Musqueam servicing agreement; province-wide constable powers."
+    },
+    {
+      "id": "vicpd-home",
+      "title": "Victoria Police Department",
+      "url": "https://www.vicpd.ca/",
+      "supports": "One department serves City of Victoria and Township of Esquimalt."
+    },
+    {
+      "id": "esquimalt-policing",
+      "title": "Township of Esquimalt — Policing in Esquimalt",
+      "url": "https://www.esquimalt.ca/public-safety/policing-esquimalt",
+      "supports": "Esquimalt Division is within VicPD, not a separate present-day department."
+    },
+    {
+      "id": "west-shore-rcmp-about",
+      "title": "West Shore RCMP — About",
+      "url": "https://rcmp.ca/en/bc/west-shore/about",
+      "supports": "RCMP policing of Songhees Nation and Esquimalt Nation, distinct from Township of Esquimalt."
+    },
+    {
+      "id": "west-vancouver-city",
+      "title": "District of West Vancouver — Police Services",
+      "url": "https://westvancouver.ca/services/emergency-services/police-services",
+      "supports": "West Vancouver Police provide local police services and participate in integrated teams."
+    },
+    {
+      "id": "west-vancouver-jurisdiction",
+      "title": "WVPD — AA0020 Jurisdiction: Territorial",
+      "url": "https://westvanpolice.ca/wp-content/uploads/2023/09/AA0020-Adopted-Jurisdiction-Territorial-2014-01-28.pdf",
+      "date": "2014-01-28",
+      "supports": "District service territory; International Plaza split with North Vancouver RCMP; wider province-wide officer authority.",
+      "retrievalNote": "Older official policy useful as a documented boundary caveat, not a 2026 geospatial boundary certification."
+    },
+    {
+      "id": "ubcm-policing",
+      "title": "UBCM / BC Ministry — Local Government Policing Communications Portal",
+      "url": "https://www.ubcm.ca/policy-areas/local-government-policing-communications-portal",
+      "supports": "Stl’atl’imx sole self-administered First Nations police service; Integrated First Nations Unit; distinction between general and supplemental policing."
+    },
+    {
+      "id": "stlatlimx-about",
+      "title": "Stl’atl’imx Tribal Police Service — About",
+      "url": "https://stlatlimxpolice.ca/?page_id=315",
+      "supports": "Ten participating St’at’imc communities; 1999 designated-force status; traditional territory not itself a definitive service boundary."
+    },
+    {
+      "id": "stlatlimx-regulation",
+      "title": "Stl’atl’imx Tribal Police Service Regulation, B.C. Reg. 389/99",
+      "url": "https://free.bcpublications.ca/civix/document/id/complete/statreg/389_99",
+      "date": "1999-12-01",
+      "consolidationDate": "2026-12-01",
+      "supports": "Legally designated geographic area defined by reserve numbers in Schedule."
+    },
+    {
+      "id": "stlatlimx-board",
+      "title": "Stl’atl’imx Tribal Police — Board Governance",
+      "url": "https://stlatlimxpolice.ca/?page_id=263",
+      "supports": "Each participating community appoints a board representative; current governance and annual reports."
+    },
+    {
+      "id": "stlatlimx-liaisons",
+      "title": "Stl’atl’imx Tribal Police — Community liaisons and current names",
+      "url": "https://stlatlimxpolice.ca/?page_id=447"
+    }
+  ],
+  "departments": [
+    {
+      "id": "abbotsford-police",
+      "name": "Abbotsford Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Abbotsford"
+      ],
+      "website": "https://www.abbypd.ca/",
+      "boardName": "Abbotsford Police Board",
+      "jurisdictionSummary": "Primary municipal police service for Abbotsford.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "abbotsford-home"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "central-saanich-police",
+      "name": "Central Saanich Police Service",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Central Saanich"
+      ],
+      "website": "https://www.cspolice.ca/",
+      "boardName": "Central Saanich Police Board",
+      "jurisdictionSummary": "Primary municipal police service for Central Saanich.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "central-saanich-about",
+        "sidney-rcmp-about"
+      ],
+      "checkedAt": "2026-12-08",
+      "jurisdictionNotes": [
+        "Community partnerships with Tsartlip and Tsawout must not be converted into primary policing claims; Sidney/North Saanich RCMP explicitly lists both Nations within its policing area."
+      ]
+    },
+    {
+      "id": "delta-police",
+      "name": "Delta Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Delta"
+      ],
+      "website": "https://www.deltapolice.ca/",
+      "boardName": "Delta Police Board",
+      "jurisdictionSummary": "Primary policing for the City of Delta and Tsawwassen First Nation Lands under a separate service agreement.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "delta-contact",
+        "delta-tfn"
+      ],
+      "checkedAt": "2026-12-08",
+      "additionalServedAreas": [
+        {
+          "name": "Tsawwassen First Nation Lands",
+          "type": "treaty-lands",
+          "relationship": "policing-service-agreement",
+          "source": "delta-tfn"
+        }
+      ],
+      "jurisdictionNotes": [
+        "TFN land is a separate service area; do not treat it as a neighbourhood within Delta’s municipal jurisdiction. Includes Tsawwassen Mills and Tsawwassen Commons."
+      ]
+    },
+    {
+      "id": "nelson-police",
+      "name": "Nelson Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Nelson"
+      ],
+      "website": "https://www.nelsonpolice.ca/3138/Police",
+      "boardName": "Nelson Police Board",
+      "jurisdictionSummary": "Primary municipal police service for Nelson.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "nelson-home",
+        "nelson-board"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "new-westminster-police",
+      "name": "New Westminster Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "New Westminster"
+      ],
+      "website": "https://www.nwpolice.org/",
+      "boardName": "New Westminster Police Board",
+      "jurisdictionSummary": "Primary municipal police service for New Westminster.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "nw-home"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "oak-bay-police",
+      "name": "Oak Bay Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Oak Bay"
+      ],
+      "website": "https://oakbaypolice.org/",
+      "boardName": "Oak Bay Police Board",
+      "jurisdictionSummary": "Primary municipal police service for Oak Bay.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "oak-bay-about"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "port-moody-police",
+      "name": "Port Moody Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Port Moody"
+      ],
+      "website": "https://www.portmoodypolice.com/",
+      "boardName": "Port Moody Police Board",
+      "jurisdictionSummary": "Primary municipal police service for Port Moody.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "port-moody-about",
+        "port-moody-board"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "saanich-police",
+      "name": "Saanich Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Saanich"
+      ],
+      "website": "https://saanichpolice.ca/",
+      "boardName": "Saanich Police Board",
+      "jurisdictionSummary": "Primary municipal police service for Saanich.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "saanich-home",
+        "saanich-crest"
+      ],
+      "checkedAt": "2026-12-08",
+      "artworkResearch": [
+        {
+          "source": "saanich-crest",
+          "status": "first-party-artwork-and-history-located",
+          "note": "Current crest approved in 2024; previous seal/coat-of-arms history also described. Do not substitute a historical crest as the current primary image."
+        }
+      ]
+    },
+    {
+      "id": "surrey-police",
+      "name": "Surrey Police Service",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Surrey"
+      ],
+      "website": "https://www.surreypolice.ca/",
+      "boardName": "Surrey Police Board",
+      "jurisdictionSummary": "Surrey’s primary municipal police service since November 29, 2024; RCMP supplies temporary frontline support during the remaining transition.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "surrey-transition",
+        "surrey-final-phase-2026",
+        "surrey-sposu-conclusion"
+      ],
+      "checkedAt": "2026-12-08",
+      "effectiveFrom": "2024-11-29",
+      "transition": {
+        "status": "in-progress",
+        "latestChange": "2026-11-29",
+        "expectedCompletion": "2027-03-31",
+        "temporarySupportProvider": "Royal Canadian Mounted Police",
+        "temporarySupportArea": "District 2 east of 152 Street, including Fleetwood and Fraser Heights",
+        "source": "surrey-final-phase-2026"
+      },
+      "jurisdictionNotes": [
+        "The former RCMP SPOSU arrangement concluded November 29, 2026, while newer SPS guidance describes temporary RCMP frontline support to March 31, 2027. Record the supporting provider without assuming the SPOSU unit continues under its former structure.",
+        "SPS’s central transition page contains some stale FAQ text about District 2; prefer the dated November 25, 2026 release for the current support area."
+      ]
+    },
+    {
+      "id": "vancouver-police",
+      "name": "Vancouver Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Vancouver"
+      ],
+      "website": "https://vpd.ca/",
+      "boardName": "Vancouver Police Board",
+      "jurisdictionSummary": "Primary municipal police service for Vancouver.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "vpd-about",
+        "vpd-jurisdiction-manual"
+      ],
+      "checkedAt": "2026-12-08",
+      "jurisdictionNotes": [
+        "VPD manual section 1.1.1 identifies the Musqueam Servicing Agreement as a basis for VPD policing on covered Musqueam lands. This does not justify mapping the entire Musqueam traditional territory as Vancouver’s primary service area.",
+        "VPD’s land acknowledgement also names Squamish and Tsleil-Waututh; acknowledgement alone is not evidence of general service coverage for every reserve or territory."
+      ]
+    },
+    {
+      "id": "victoria-police",
+      "name": "Victoria Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "Victoria",
+        "Esquimalt"
+      ],
+      "website": "https://www.vicpd.ca/",
+      "boardName": "Victoria and Esquimalt Police Board",
+      "jurisdictionSummary": "A single police department serving the City of Victoria and the Township of Esquimalt.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "vicpd-home",
+        "esquimalt-policing",
+        "west-shore-rcmp-about"
+      ],
+      "checkedAt": "2026-12-08",
+      "jurisdictionNotes": [
+        "Esquimalt Division is a division of VicPD, not an additional independent police department.",
+        "Songhees Nation and Esquimalt/Xwsepsum Nation are listed in West Shore RCMP’s policing area. Distinguish the Nation from the Township of Esquimalt."
+      ]
+    },
+    {
+      "id": "west-vancouver-police",
+      "name": "West Vancouver Police Department",
+      "type": "independent-municipal",
+      "status": "current",
+      "municipalities": [
+        "West Vancouver"
+      ],
+      "website": "https://westvanpolice.ca/",
+      "boardName": "West Vancouver Police Board",
+      "jurisdictionSummary": "Primary municipal police service for West Vancouver.",
+      "jurisdictionKind": "primary-service-area",
+      "sources": [
+        "bc-municipal-roster-2026",
+        "opcc-jurisdiction",
+        "bc-police-board-directory",
+        "west-vancouver-city",
+        "west-vancouver-jurisdiction",
+        "ubcm-policing"
+      ],
+      "checkedAt": "2026-12-08",
+      "jurisdictionNotes": [
+        "Participates with North Vancouver/Squamish RCMP in the Integrated First Nations Unit for Squamish and Tsleil-Waututh reserve lands; this is a shared enhanced-policing arrangement, not proof that WVPD is primary police for all those lands.",
+        "An older official territorial policy records special allocation at International Plaza with North Vancouver RCMP. A municipality polygon alone is not a certified police-service boundary."
+      ]
+    },
+    {
+      "id": "stlatlimx-tribal-police",
+      "name": "Stl’atl’imx Tribal Police Service",
+      "type": "indigenous-self-administered",
+      "status": "current",
+      "website": "https://stlatlimxpolice.ca/",
+      "boardName": "Stl’atl’imx Tribal Police Board",
+      "jurisdictionKind": "designated-reserve-service-area",
+      "jurisdictionSummary": "Full-service policing for ten participating St’at’imc communities; the regulatory service area is defined by reserve numbers in B.C. Reg. 389/99.",
+      "communities": [
+        "Lil’wat",
+        "N’Quatqua",
+        "Samahquam",
+        "Skatin",
+        "Xa’xtsa",
+        "Sekw’el’was",
+        "T’it’q’et",
+        "Tsal’alh",
+        "Ts’kw’aylaxw",
+        "Xaxli’p"
+      ],
+      "effectiveFrom": "1999-12-01",
+      "sources": [
+        "opcc-jurisdiction",
+        "ubcm-policing",
+        "stlatlimx-about",
+        "stlatlimx-regulation",
+        "stlatlimx-board",
+        "stlatlimx-liaisons"
+      ],
+      "jurisdictionNotes": [
+        "Do not use the entire St’at’imc traditional territory as a substitute for the police-service boundary.",
+        "Regulatory band names use historical spellings. Preserve them as source labels while using the Nations’ current names for display.",
+        "The regulation repeats reserve numbers 08117–08119 in the Cayoose Creek and T’it’kit rows. Preserve the source mapping and avoid counting the repeated IDs as separate geographic areas."
+      ],
+      "checkedAt": "2026-12-08",
+      "reserveSchedule": [
+        {
+          "currentName": "Sekw’el’was",
+          "regulatoryName": "Cayoose Creek Indian Band",
+          "bandNumber": "591",
+          "reserveNumbers": [
+            "08117",
+            "08118",
+            "08119"
+          ]
+        },
+        {
+          "currentName": "Xa’xtsa",
+          "regulatoryName": "Douglas Indian Band",
+          "bandNumber": "561",
+          "reserveNumbers": [
+            "08011",
+            "08012",
+            "08013"
+          ]
+        },
+        {
+          "currentName": "Xaxli’p",
+          "regulatoryName": "Fountain Indian Band",
+          "bandNumber": "592",
+          "reserveNumbers": [
+            "08120",
+            "08121",
+            "08122",
+            "08123",
+            "08124",
+            "08125",
+            "08126",
+            "08127",
+            "08128",
+            "08129",
+            "08130",
+            "08131",
+            "08132",
+            "08133",
+            "08134",
+            "08135",
+            "08136"
+          ]
+        },
+        {
+          "currentName": "Lil’wat",
+          "regulatoryName": "Mount Currie Indian Band",
+          "bandNumber": "557",
+          "reserveNumbers": [
+            "07996",
+            "07997",
+            "07998",
+            "07999",
+            "08000",
+            "08001",
+            "08002",
+            "08003",
+            "08004",
+            "08005"
+          ]
+        },
+        {
+          "currentName": "N’Quatqua",
+          "regulatoryName": "N’Quatqua Indian Band",
+          "bandNumber": "556",
+          "reserveNumbers": [
+            "07991",
+            "07992",
+            "07993",
+            "07994",
+            "07995",
+            "08367"
+          ]
+        },
+        {
+          "currentName": "Ts’kw’aylaxw",
+          "regulatoryName": "Pavilion Indian Band",
+          "bandNumber": "594",
+          "reserveNumbers": [
+            "08144",
+            "08145",
+            "08146",
+            "08147",
+            "08148",
+            "08149",
+            "08150",
+            "09143"
+          ]
+        },
+        {
+          "currentName": "Tsal’alh",
+          "regulatoryName": "Seton Lake Indian Band",
+          "bandNumber": "595",
+          "reserveNumbers": [
+            "08151",
+            "08152",
+            "08153",
+            "08154",
+            "08155",
+            "08156",
+            "09266"
+          ]
+        },
+        {
+          "currentName": "Skatin",
+          "regulatoryName": "Skookumchuck Indian Band",
+          "bandNumber": "562",
+          "reserveNumbers": [
+            "08014",
+            "08015",
+            "08016",
+            "08017",
+            "08018",
+            "08019",
+            "08020",
+            "08021",
+            "08022",
+            "08023"
+          ]
+        },
+        {
+          "currentName": "Samahquam",
+          "regulatoryName": "Samahquam Indian Band",
+          "bandNumber": "567",
+          "reserveNumbers": [
+            "08039",
+            "08040",
+            "08041",
+            "08042",
+            "08043"
+          ]
+        },
+        {
+          "currentName": "T’it’q’et",
+          "regulatoryName": "T’it’kit Indian Band",
+          "bandNumber": "593",
+          "reserveNumbers": [
+            "00017",
+            "08138",
+            "08139",
+            "08140",
+            "08141",
+            "08142",
+            "08143",
+            "08117",
+            "08118",
+            "08119"
+          ]
+        }
+      ]
+    }
+  ]
+}
