@@ -34,6 +34,7 @@ export const VIEWS = [
   { id: 'government', label: 'Government', group: 'government', description: 'The Province’s structure, back to 1871' },
   { id: 'parties', label: 'Political Parties', group: 'government', description: 'Provincial parties’ logos over time, with their formations and renamings', badge: 'New' },
   { id: 'school-districts', label: 'School Districts', group: 'government', description: 'District histories, predecessor connections, original logos and salary records', badge: 'New' },
+  { id: 'police', label: 'Police Services', group: 'government', description: 'Police departments, RCMP service areas, specialized mandates and documented predecessors', badge: 'New' },
   { id: 'health-map', label: 'Health Maps', group: 'government', description: 'Historical health areas and their modern boundary comparisons' },
   { id: 'careers', label: 'Careers', group: 'pay', description: 'Career pages, shared recruiters and local government job searches' },
   { id: 'salaries', label: 'Salaries', group: 'pay', description: 'Public-sector pay by name, followed across the years' },
