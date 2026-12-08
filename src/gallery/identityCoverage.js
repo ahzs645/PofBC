@@ -163,6 +163,7 @@ export const filterIdentityCoverage = (subjects, { query = '', family = '', stat
 // A relation is recorded once, on the subject it describes. Its other end shows the inverse, so a
 // parent lists what points to it. Membership of a family is browsing context, not a relation.
 export const INVERSE_RELATION_LABELS = {
+  'integrated-with': 'Integrated operationally with',
   'co-publisher-with': 'Co-publisher with',
   'renamed-to': 'Renamed from',
   'amalgamated-into': 'Amalgamated with',

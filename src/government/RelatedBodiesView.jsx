@@ -122,6 +122,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
             {selected.historyNote && <p className="gov-muted">{selected.historyNote}</p>}
             {selected.schoolDistrict && <p className="gov-links"><SiteLink to={{ view: 'school-districts', district: selected.schoolDistrict }}>Open in School Districts →</SiteLink></p>}
             {selected.policeService && <p className="gov-links"><SiteLink to={{ view: 'police', police: selected.policeService }}>Police service and jurisdiction →</SiteLink></p>}
+            {selected.policeHistoryFamily && <p className="gov-links"><SiteLink to={{ view: 'police', 'police-mode': 'history', 'police-family': selected.policeHistoryFamily }}>Connected police history →</SiteLink></p>}
             <OrganizationLinks body={selected} />
           </section>
 

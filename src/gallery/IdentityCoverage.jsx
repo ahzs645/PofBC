@@ -475,6 +475,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
           {hasUnbcOrigins(subject.id) && <UnbcOriginsLink local />}
           {subject.schoolDistrict && <SiteLink className="identity-action" to={{ view: 'school-districts', district: subject.schoolDistrict }}>Connected district history <span aria-hidden="true">→</span></SiteLink>}
           {subject.policeService && <SiteLink className="identity-action" to={{ view: 'police', police: subject.policeService }}>Police service and jurisdiction <span aria-hidden="true">→</span></SiteLink>}
+          {subject.policeHistoryFamily && <SiteLink className="identity-action" to={{ view: 'police', 'police-mode': 'history', 'police-family': subject.policeHistoryFamily }}>Connected police history <span aria-hidden="true">→</span></SiteLink>}
           {subject.armsHolder && <SiteLink className="identity-action" to={{ view: 'arms', holder: subject.armsHolder }}>Heraldic artwork <span aria-hidden="true">→</span></SiteLink>}
           {subject.graphNode && onOpenGovernment && <button type="button" className="identity-action" onClick={() => onOpenGovernment(subject.graphNode, subject.graphYear)}>Organization and salaries <span aria-hidden="true">→</span></button>}
           {municipal?.councilMunicipality && <SiteLink className="identity-action" to={{ view: 'salaries', browse: 'council', 'council-municipality': municipal.councilMunicipality }}>Council pay <span aria-hidden="true">→</span></SiteLink>}

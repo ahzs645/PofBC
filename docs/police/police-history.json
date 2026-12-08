@@ -1,0 +1,4516 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-08",
+  "scope": "Selected sourced histories of BC police organizations, earlier security programs and local service arrangements. This is not an exhaustive census of historical forces. Local service transfers do not establish the creation of provincial or federal providers; proposals and planned changes remain distinct from recorded changes.",
+  "events": [
+    {
+      "id": "bc-colonial-police-origins-1858",
+      "type": "establishment",
+      "date": "1858",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Separate colonial police origins",
+      "summary": "Mainland British Columbia and Vancouver Island established separate colonial police forces.",
+      "reason": "",
+      "area": "Provincial policing",
+      "participants": [
+        {
+          "id": "police-colonial-bc-mainland",
+          "role": "established"
+        },
+        {
+          "id": "police-colonial-vancouver-island",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "lineage-bcpp-aglg",
+        "lineage-bcpp-legal"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "victoria-colonial-origin-1858",
+      "type": "establishment",
+      "date": "1858-07",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Colonial origins of Victoria Police",
+      "summary": "Governor James Douglas appointed Augustus Pemberton Commissioner of Police in July 1858. VicPD identifies the resulting Victoria Metropolitan Police as its colonial forerunner. This is a lineage origin, not a claim that municipal control already existed.",
+      "reason": null,
+      "area": "Colonial Victoria",
+      "participants": [
+        {
+          "id": "victoria-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-victoria"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "bc-colonial-police-amalgamation-1866",
+      "type": "amalgamation",
+      "date": "1866",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Colonial forces amalgamate",
+      "summary": "The colonial police forces combined when the colonies united.",
+      "reason": "Union of the colonies.",
+      "area": "Provincial policing",
+      "participants": [
+        {
+          "id": "police-colonial-bc-mainland",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-colonial-vancouver-island",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-united-colony-bc",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-bcpp-aglg",
+        "lineage-bcpp-legal"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "bc-provincial-constabulary-1871",
+      "type": "service-transfer",
+      "date": "1871",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Provincial constabulary succeeds colonial policing",
+      "summary": "After Confederation, the force became the BC Constabulary under the Attorney General.",
+      "reason": "British Columbia became a province.",
+      "area": "Provincial policing",
+      "participants": [
+        {
+          "id": "police-united-colony-bc",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-bcpp-aglg",
+        "lineage-bcpp-legal"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "new-westminster-first-constable-1873",
+      "type": "establishment",
+      "date": "1873",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "New Westminster hires its first constable",
+      "summary": "The City's reconciliation history dates the first constable appointment, Jonathan Morey, to 1873. The department's annual report also identifies 1873 as its service origin.",
+      "reason": "The City's 2023 reconciliation account describes the appointment as serving colonial displacement of Indigenous residents; this is the City's attributed historical interpretation.",
+      "area": "New Westminster",
+      "participants": [
+        {
+          "id": "new-westminster-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-new-west-report",
+        "mun-hist-new-west-truth",
+        "mun-hist-new-west-publisher"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "vancouver-first-chief-1886",
+      "type": "establishment",
+      "date": "1886-05-10",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Vancouver swears in its first Chief Constable",
+      "summary": "VPD's timeline dates John Stewart's appointment as its first chief and sole officer to May 10, 1886. This is an appointment milestone, not an inferred municipal-incorporation date.",
+      "reason": null,
+      "area": "City of Vancouver",
+      "participants": [
+        {
+          "id": "vancouver-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "police-point-grey-historical-source-2"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-original-force-established-1887",
+      "type": "establishment",
+      "date": "1887",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Original Surrey Police Department established",
+      "summary": "Surrey’s institutional history dates the original municipal force to 1887; its first officer arrived March 18 of that year.",
+      "reason": null,
+      "area": "Historical municipality of Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "police-surrey-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "lineage-surrey-about"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "delta-police-established-1888",
+      "type": "establishment",
+      "date": "1888",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Delta appoints its first full-time constable",
+      "summary": "The Police Board dates department formation to Joseph Jordan's 1888 full-time appointment. Municipal clerk William McKee had already been designated a constable in 1887.",
+      "reason": null,
+      "area": "Municipality of Delta",
+      "participants": [
+        {
+          "id": "delta-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-delta"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "bc-provincial-police-name-1895",
+      "type": "rename",
+      "date": "1895",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "British Columbia Provincial Police name adopted",
+      "summary": "The BC Constabulary was renamed British Columbia Provincial Police under 1895 legislation.",
+      "reason": "",
+      "area": "Provincial policing",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "lineage-bcpp-aglg"
+      ],
+      "previousName": "British Columbia Constabulary",
+      "newName": "British Columbia Provincial Police",
+      "organizationalContinuity": true,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "nelson-first-constable-1897",
+      "type": "establishment",
+      "date": "1897-04",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Nelson appoints its first police officer",
+      "summary": "Department publications place the first appointment in April 1897 but disagree on the day: the anniversary letter gives April 17 and the annual report gives April 22. Month precision preserves the shared evidence.",
+      "reason": null,
+      "area": "City of Nelson",
+      "participants": [
+        {
+          "id": "nelson-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-nelson-anniversary",
+        "mun-hist-nelson-report"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "matsqui-first-municipal-force-1905",
+      "type": "establishment",
+      "date": "1905",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "First Matsqui municipal force",
+      "summary": "Council hired Thomas Henry Lehman as its constable.",
+      "reason": null,
+      "area": "Matsqui",
+      "participants": [
+        {
+          "id": "police-matsqui-early-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "police-matsqui-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "oak-bay-police-origin-1906",
+      "type": "establishment",
+      "date": "1906",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Oak Bay begins with one constable",
+      "summary": "The department traces its beginnings to Constable Steele in 1906. Its history gives July 2 as the municipality's incorporation date; it does not independently date Steele's appointment to that day.",
+      "reason": null,
+      "area": "Oak Bay",
+      "participants": [
+        {
+          "id": "oak-bay-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-oak-bay"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "saanich-police-established-1906",
+      "type": "establishment",
+      "date": "1906",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Saanich begins municipal policing",
+      "summary": "The department formed after municipal incorporation with John Jabez Russell appointed constable and sanitary inspector. The year is supported; May 12 is the first recorded complaint, not a verified establishment day.",
+      "reason": null,
+      "area": "District of Saanich",
+      "participants": [
+        {
+          "id": "saanich-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-saanich",
+        "mun-hist-saanich-archives"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "north-vancouver-first-chief-1907",
+      "type": "establishment",
+      "date": "1907",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "City of North Vancouver appoints its first police chief",
+      "summary": "The RCMP’s local history records Arthur Davies as the City’s first Chief of Police. Earlier local constable appointments preceded the separate City force.",
+      "area": "City of North Vancouver",
+      "participants": [
+        {
+          "id": "police-north-vancouver-city-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "police-north-vancouver-city-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "point-grey-police-origin-1908",
+      "type": "establishment",
+      "date": "1908-01",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Point Grey police origin documented",
+      "summary": "The Museum of Vancouver's police-epaulette catalogue explicitly dates the Point Grey police organization to January 1908. It does not establish a transfer of personnel from South Vancouver.",
+      "reason": null,
+      "area": "Former Municipality of Point Grey",
+      "participants": [
+        {
+          "id": "police-point-grey-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-point-grey-museum"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "coquitlam-first-professional-constable-1911",
+      "type": "establishment",
+      "date": "1911-09-18",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Coquitlam appoints its first professional constable",
+      "summary": "The City Archives’ account of council minutes identifies the selection of J.R. Edwards at the September 18 meeting. The date establishes a constable appointment.",
+      "reason": null,
+      "area": "District of Coquitlam before the 1913 municipal separation",
+      "group": "coquitlam-port-coquitlam",
+      "participants": [
+        {
+          "id": "police-coquitlam-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "lineage-coquitlam-archives"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-municipal-police-origin-1912",
+      "type": "establishment",
+      "date": "1912",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Esquimalt establishes municipal policing",
+      "summary": "The Township's commissioned policing review dates Esquimalt Police Department to 1912. The month or day of police establishment has not been independently established.",
+      "reason": null,
+      "area": "Township of Esquimalt",
+      "participants": [
+        {
+          "id": "police-esquimalt-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "police-esquimalt-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "west-vancouver-first-chief-1912",
+      "type": "establishment",
+      "date": "1912-05-07",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "West Vancouver hires its first Chief Constable",
+      "summary": "The department's centennial account dates its origin to council hiring the first Chief Constable on May 7, 1912. This dates the appointment, not an independently located police-establishment bylaw.",
+      "reason": null,
+      "area": "District of West Vancouver",
+      "participants": [
+        {
+          "id": "west-vancouver-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-west-vancouver"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "port-coquitlam-municipal-policing-1913",
+      "type": "operational-change",
+      "date": "1913",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Port Coquitlam gains separate municipal policing",
+      "summary": "When Port Coquitlam separated as a city, most of the larger district’s police staff moved to the new city, according to its heritage archive.",
+      "reason": "The new municipality took over local administration and staffing.",
+      "area": "Coquitlam and newly incorporated Port Coquitlam",
+      "group": "coquitlam-port-coquitlam",
+      "participants": [
+        {
+          "id": "police-coquitlam-historical",
+          "role": "continuing"
+        },
+        {
+          "id": "police-port-coquitlam-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "lineage-poco-heritage"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "port-moody-police-established-1913",
+      "type": "establishment",
+      "date": "1913",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Port Moody chooses its own department",
+      "summary": "Following incorporation, council established a one-person department headed by Chief Constable Mills. Its history describes requesting BCPP assistance from New Westminster when needed.",
+      "reason": "Council chose a local police department; the source does not give a fuller comparative rationale.",
+      "area": "City of Port Moody",
+      "participants": [
+        {
+          "id": "port-moody-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-port-moody"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "prince-george-municipal-force-1915",
+      "type": "establishment",
+      "date": "1915",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Prince George municipal policing begins",
+      "summary": "UNBC’s report of original archival research identifies the municipal force as operating from 1915. An exact founding day is not established.",
+      "reason": null,
+      "area": "Prince George",
+      "group": "prince-george",
+      "participants": [
+        {
+          "id": "police-prince-george-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "lineage-prince-george-research"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "matsqui-bcpp-contract-1925",
+      "type": "service-transfer",
+      "date": "1925",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Matsqui contracts with BCPP",
+      "summary": "Provincial policing replaced Matsqui’s own force.",
+      "reason": "APD’s history attributes the decision to lower cost: $500 annually versus an $827 municipal budget.",
+      "area": "Matsqui",
+      "participants": [
+        {
+          "id": "police-matsqui-early-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-matsqui-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "prince-george-municipal-period-ends-1925",
+      "type": "operational-change",
+      "date": "1925",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Documented Prince George municipal-force period ends",
+      "summary": "The same institutional research account dates the municipal force’s period to 1915–1925. The handover instrument and precise successor date remain to be verified.",
+      "reason": null,
+      "area": "Prince George",
+      "group": "prince-george",
+      "participants": [
+        {
+          "id": "police-prince-george-historical",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "lineage-prince-george-research"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "nanaimo-bcpp-transfer-1926",
+      "type": "service-transfer",
+      "date": "1926",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Nanaimo municipal force replaced by BCPP",
+      "summary": "Nanaimo Museum’s local timeline records BCPP replacing the municipal force in 1926.",
+      "reason": null,
+      "area": "City of Nanaimo",
+      "group": "nanaimo",
+      "participants": [
+        {
+          "id": "police-nanaimo-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-nanaimo-museum"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "port-coquitlam-bcpp-transfer-1926",
+      "type": "service-transfer",
+      "date": "1926",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Port Coquitlam contracts BCPP",
+      "summary": "Port Coquitlam ended its municipal police force and contracted provincial policing.",
+      "reason": null,
+      "area": "Port Coquitlam",
+      "group": "coquitlam-port-coquitlam",
+      "participants": [
+        {
+          "id": "police-port-coquitlam-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-poco-heritage"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "coquitlam-bcpp-transfer-1927",
+      "type": "service-transfer",
+      "date": "1927",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Coquitlam contracts BCPP",
+      "summary": "The District contracted its policing to BCPP; former chief Emeri Paré continued serving before a later transfer.",
+      "reason": null,
+      "area": "District of Coquitlam",
+      "group": "coquitlam-port-coquitlam",
+      "participants": [
+        {
+          "id": "police-coquitlam-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-coquitlam-archives"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "vancouver-three-force-amalgamation-1929",
+      "type": "amalgamation",
+      "date": "1929",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Point Grey and South Vancouver police join Vancouver",
+      "summary": "VPD records the two departments joining Vancouver Police in 1929. City archives date the municipal union to January 1, 1929; the police event retains the year precision directly given by VPD.",
+      "reason": "Police consolidation accompanied the municipal amalgamation; these sources do not independently establish all political or financial motives.",
+      "area": "Former Point Grey and South Vancouver municipalities, added to Vancouver",
+      "participants": [
+        {
+          "id": "police-point-grey-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-south-vancouver-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "vancouver-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "police-point-grey-historical-source-1",
+        "police-point-grey-historical-source-2",
+        "mun-hist-south-vancouver-archives"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "north-vancouver-bcpp-transfer-1934",
+      "type": "service-transfer",
+      "date": "1934-10-15",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "BCPP takes over North Vancouver local policing",
+      "summary": "BCPP assumed policing in both the City and District. The named predecessor here is the existing City force; this does not conflate City and District organizations.",
+      "reason": null,
+      "area": "City and District of North Vancouver",
+      "group": "north-vancouver",
+      "participants": [
+        {
+          "id": "police-north-vancouver-city-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-north-vancouver-city-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "burnaby-bcpp-transfer-1935",
+      "type": "service-transfer",
+      "date": "1935",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Burnaby municipal force replaced by BCPP",
+      "summary": "Burnaby’s municipal museum records the replacement of the municipal police force by provincial police in 1935.",
+      "reason": "The municipal museum attributes the change to cost reduction and suppression of unemployed protesters.",
+      "area": "Historical District of Burnaby",
+      "group": "burnaby",
+      "participants": [
+        {
+          "id": "police-burnaby-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-burnaby-museum"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "richmond-bcpp-decision-1940",
+      "type": "agreement-change",
+      "date": "1940-11",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Richmond Council chooses provincial policing",
+      "summary": "City Archives dates the council decision to transfer local policing to BCPP to November 1940; provincial service records begin in 1941.",
+      "reason": null,
+      "area": "Historical municipality of Richmond",
+      "group": "richmond",
+      "participants": [
+        {
+          "id": "police-richmond-historical",
+          "role": "affected"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "lineage-richmond-archives"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "richmond-bcpp-transfer-1941",
+      "type": "service-transfer",
+      "date": "1941",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Richmond policing transfers to BCPP",
+      "summary": "BCPP service followed Richmond’s November 1940 council decision; City Archives identifies provincial detachment records from 1941.",
+      "reason": null,
+      "area": "Richmond",
+      "group": "richmond",
+      "participants": [
+        {
+          "id": "police-richmond-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-provincial-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-richmond-archives"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-police-fire-duties-1943",
+      "type": "operational-change",
+      "date": "1943-09",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Esquimalt police receive formal firefighting duties",
+      "summary": "Council made police officers the municipality's official firefighters. The later Police-Fire form is retained within the same policing lineage; this is not evidence of dissolution and creation of a new police department.",
+      "reason": null,
+      "area": "Township of Esquimalt",
+      "participants": [
+        {
+          "id": "police-esquimalt-historical",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "police-esquimalt-historical-source-2"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-security-officer-1949",
+      "type": "establishment",
+      "date": "1949",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "BC Electric begins dedicated security staffing",
+      "summary": "The first security officer was hired as watchman duties shifted toward security work.",
+      "reason": "Property protection.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "police-bc-electric-security",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "metro-vancouver-transit-police-source-3"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "burnaby-rcmp-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "RCMP begins Burnaby contract policing",
+      "summary": "RCMP dates its Burnaby service to 1950, following the BCPP period. This records the local provider change, not the RCMP’s national establishment.",
+      "reason": null,
+      "area": "Burnaby",
+      "group": "burnaby",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-burnaby",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-burnaby-rcmp",
+        "lineage-burnaby-museum",
+        "lineage-rcmp-report-1951"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "coquitlam-poco-rcmp-service-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "RCMP succeeds BCPP in the Coquitlam area",
+      "summary": "RCMP assumed provincial and municipal contract duties. Coquitlam District and Port Coquitlam appear in the 1951 municipal inventory; this does not date creation of today’s shared Coquitlam detachment.",
+      "reason": null,
+      "area": "Coquitlam District and Port Coquitlam",
+      "group": "coquitlam-port-coquitlam",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "successor"
+        },
+        {
+          "id": "rcmp-coquitlam",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "lineage-poco-heritage",
+        "lineage-rcmp-report-1951"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "kelowna-rcmp-service-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "RCMP replaces BCPP policing in Kelowna",
+      "summary": "Kelowna’s municipal heritage record describes BCPP policing being taken over by RCMP in 1950; the federal report confirms municipal service by March 1951.",
+      "reason": null,
+      "area": "Kelowna",
+      "group": "kelowna",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-kelowna",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-kelowna-gurr",
+        "lineage-rcmp-report-1951"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "matsqui-rcmp-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "RCMP takes over Matsqui",
+      "summary": "RCMP replaced BCPP as Matsqui’s provider.",
+      "reason": null,
+      "area": "Matsqui",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-matsqui-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "north-vancouver-rcmp-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "RCMP assumes North Vancouver contract policing",
+      "summary": "North Vancouver’s BCPP service passed to RCMP during the provincial contract takeover. The contemporary federal report confirms both municipalities under RCMP by March 1951.",
+      "reason": "Replacement of the provincial police service under the federal-provincial agreement.",
+      "area": "City and District of North Vancouver",
+      "group": "north-vancouver",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-north-vancouver",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-north-vancouver-city-historical-source-1",
+        "lineage-rcmp-report-1951"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "richmond-rcmp-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950-08",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "RCMP takes over municipal policing in Richmond",
+      "summary": "City Archives expressly dates RCMP’s takeover of Richmond municipal policing to August 1950.",
+      "reason": null,
+      "area": "Richmond",
+      "group": "richmond",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-richmond",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-richmond-archives"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "bc-provincial-police-disbandment-1950",
+      "type": "dissolution",
+      "date": "1950-08-15",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "British Columbia Provincial Police disbanded",
+      "summary": "Order in Council 179/1954 explicitly confirms this disbandment date.",
+      "reason": "",
+      "area": "Provincial policing",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "bc-provincial-police-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "bc-provincial-rcmp-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950-08-15",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Provincial policing passes to the RCMP",
+      "summary": "BCPP’s provincial responsibilities passed to the existing RCMP under the BC contract, with many BCPP members transferring. The RCMP and E Division were not founded by this transfer.",
+      "reason": "The Province entered a federal policing contract.",
+      "area": "Provincial policing",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-bcpp-rcmp-proclamation",
+        "bc-provincial-police-source-1",
+        "lineage-rcmp-origins",
+        "lineage-rcmp-divisions"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "nanaimo-rcmp-service-transfer-1950",
+      "type": "service-transfer",
+      "date": "1950-08-15",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "RCMP takes over Nanaimo city policing",
+      "summary": "The museum timeline gives August 15, 1950 for RCMP taking over city policing from BCPP. An earlier RCMP presence is not treated as continuous.",
+      "reason": null,
+      "area": "City of Nanaimo",
+      "group": "nanaimo",
+      "participants": [
+        {
+          "id": "bc-provincial-police",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-nanaimo",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-nanaimo-museum",
+        "lineage-rcmp-report-1951"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "central-saanich-police-established-1951",
+      "type": "establishment",
+      "date": "1951",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Central Saanich establishes its police service",
+      "summary": "The new district added a police department in 1951, initially staffed by one Chief Constable. Municipal incorporation occurred separately on December 12, 1950.",
+      "reason": null,
+      "area": "District of Central Saanich",
+      "participants": [
+        {
+          "id": "central-saanich-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-central-saanich",
+        "mun-hist-central-saanich-plan"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-rcmp-service-transfer-1951",
+      "type": "service-transfer",
+      "date": "1951-05-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Surrey municipal policing transfers to RCMP",
+      "summary": "RCMP took over municipal policing duties from the original Surrey Police Department. This is a local service takeover, not the creation of the RCMP.",
+      "reason": "Surrey contracted RCMP for municipal policing.",
+      "area": "Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "police-surrey-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-surrey-historical",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-surrey-historical-source-3"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "matsqui-reestablishment-1955",
+      "type": "reestablishment",
+      "date": "1955-01-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Matsqui re-establishes its department",
+      "summary": "A chief and three constables began municipal service.",
+      "reason": "According to APD, council objected that its four funded RCMP officers were frequently assigned in Abbotsford and Sumas.",
+      "area": "Matsqui",
+      "participants": [
+        {
+          "id": "bc-rcmp",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-matsqui-historical",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "police-matsqui-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-security-bc-hydro-1962",
+      "type": "service-transfer",
+      "date": "1962",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Security continues within BC Hydro",
+      "summary": "BC Electric’s security section continued under BC Hydro.",
+      "reason": "Utility reorganization.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "police-bc-electric-security",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-bc-hydro-transit-security",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "metro-vancouver-transit-police-source-3"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-security-metro-transfer-1979",
+      "type": "service-transfer",
+      "date": "1979",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Transit security moves to Metro Transit",
+      "summary": "The transit security function transferred from BC Hydro to Metro Transit, retaining most staff.",
+      "reason": "Transit operations changed operator.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "police-bc-hydro-transit-security",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-metro-transit-security-historical",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "metro-vancouver-transit-police-source-3"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-special-constables-1985",
+      "type": "establishment",
+      "date": "1985-12",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Special provincial constables appointed",
+      "summary": "Fifteen unarmed special provincial constables were appointed for BC Transit as SkyTrain began operating.",
+      "reason": "SkyTrain began operations.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "police-metro-transit-security-historical",
+          "role": "continuing"
+        },
+        {
+          "id": "police-bc-transit-special-constables",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "lineage-transit-history-summary"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "stlat-security-program-1986",
+      "type": "establishment",
+      "date": "1986",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Community security program begins",
+      "summary": "Lillooet Band Council established a reserve security program.",
+      "reason": "",
+      "area": "Stl’atl’imx policing",
+      "participants": [
+        {
+          "id": "police-lillooet-band-security-program",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "stlatlimx-about"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "stlat-peacekeeping-program-1988",
+      "type": "establishment",
+      "date": "1988",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Peacekeeping program expands the approach",
+      "summary": "Lillooet Tribal Council created a peacekeeping program with eight peacekeepers.",
+      "reason": "Expand community peacekeeping.",
+      "area": "Stl’atl’imx policing",
+      "participants": [
+        {
+          "id": "police-lillooet-band-security-program",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-stlatlimx-peacekeeping-program",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "stlatlimx-about"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "stlat-pilot-project-1992",
+      "type": "establishment",
+      "date": "1992",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Tripartite memorandum creates policing pilot",
+      "summary": "Seven communities and federal/provincial governments established the pilot; RCMP retained jurisdiction.",
+      "reason": "",
+      "area": "Stl’atl’imx policing",
+      "participants": [
+        {
+          "id": "police-stlatlimx-peacekeeping-program",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-stlatlimx-pilot-project",
+          "role": "established"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "partner"
+        }
+      ],
+      "sourceIds": [
+        "stlatlimx-about"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "langley-capital-agreement-1993",
+      "type": "agreement-change",
+      "date": "1993",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Langley capital and operations sharing agreement begins",
+      "summary": "City and Township established their agreement for the shared detachment building and municipal support staff. This date does not establish the first shared RCMP policing operation.",
+      "reason": null,
+      "area": "City and Township of Langley",
+      "group": "langley",
+      "participants": [
+        {
+          "id": "rcmp-langley",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "rcmp-langley-source-5"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "abbotsford-police-name-1995",
+      "type": "rename",
+      "date": "1995-01-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Matsqui police becomes Abbotsford Police",
+      "summary": "Following municipal amalgamation, the department continued under the Abbotsford name.",
+      "reason": "Municipal consolidation.",
+      "area": "Former Matsqui and Abbotsford municipalities",
+      "participants": [
+        {
+          "id": "police-matsqui-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "abbotsford-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-matsqui-historical-source-1",
+        "mun-hist-abbotsford-patent"
+      ],
+      "previousName": "Matsqui Police Department",
+      "newName": "Abbotsford Police Department",
+      "organizationalContinuity": true,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "abbotsford-rcmp-area-transfer-1995",
+      "type": "service-transfer",
+      "date": "1995-01-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Abbotsford coverage transfers from RCMP",
+      "summary": "The renamed department also assumed the former Abbotsford RCMP area.",
+      "reason": "Policing the enlarged municipality.",
+      "area": "Former District of Abbotsford",
+      "participants": [
+        {
+          "id": "bc-rcmp",
+          "role": "predecessor"
+        },
+        {
+          "id": "abbotsford-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-matsqui-historical-source-1",
+        "mun-hist-abbotsford-patent"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "stlat-independent-designation-1999",
+      "type": "designation",
+      "date": "1999",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Pilot develops into designated police service",
+      "summary": "STPS received designated police-force status and full jurisdictional authority.",
+      "reason": "",
+      "area": "Stl’atl’imx policing",
+      "participants": [
+        {
+          "id": "police-stlatlimx-pilot-project",
+          "role": "predecessor"
+        },
+        {
+          "id": "stlatlimx-tribal-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "stlatlimx-about"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-special-constables-employer-1999",
+      "type": "operational-change",
+      "date": "1999",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "TransLink becomes the special constables’ employer",
+      "summary": "The existing special constables moved under the Greater Vancouver Transportation Authority as employer.",
+      "reason": "",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "police-bc-transit-special-constables",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "metro-vancouver-transit-police-source-3"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "ocabc-incorporation-1999",
+      "type": "establishment",
+      "date": "1999-03",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "OCABC incorporated to replace CLEU",
+      "summary": "The Organized Crime Agency of BC was incorporated as CLEU’s intended replacement.",
+      "reason": "The 1998 Owen Report found CLEU insufficiently equipped for increasingly complex organized crime.",
+      "area": "Organized crime enforcement",
+      "participants": [
+        {
+          "id": "police-cleu-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-organized-crime-agency-bc",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "police-organized-crime-agency-bc-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "stlat-service-area-regulation-1999",
+      "type": "designation",
+      "date": "1999-12-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Designated reserve-area regulation takes effect",
+      "summary": "BC Reg 389/99 defined the designated unit’s reserve service area and board powers. This is the regulation’s effective date, not a separately verified date of the original creation order.",
+      "reason": "",
+      "area": "Stl’atl’imx policing",
+      "participants": [
+        {
+          "id": "stlatlimx-tribal-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "stlatlimx-regulation"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "ocabc-full-operations-2000",
+      "type": "operational-change",
+      "date": "2000-02",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "OCABC becomes fully operational",
+      "summary": "The agency reached full operations as CLEU’s replacement. This does not independently establish CLEU’s exact legal dissolution date.",
+      "reason": "",
+      "area": "Organized crime enforcement",
+      "participants": [
+        {
+          "id": "police-cleu-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "police-organized-crime-agency-bc",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "police-organized-crime-agency-bc-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "victoria-esquimalt-amalgamation-2003",
+      "type": "amalgamation",
+      "date": "2003-01-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Victoria and Esquimalt policing amalgamate",
+      "summary": "Ministerial Order 365/2002, approved by OIC 1137/2002, combined the departments and transferred their staff to the amalgamated service for both municipalities. The municipalities themselves remained distinct.",
+      "reason": "The Province stated aims of reducing duplication and operating costs while improving specialist resources, training and service; these are the announced expectations.",
+      "area": "City of Victoria and Township of Esquimalt",
+      "participants": [
+        {
+          "id": "police-esquimalt-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "victoria-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-victoria-esquimalt-order",
+        "mun-hist-victoria-esquimalt-oic",
+        "mun-hist-victoria-esquimalt-announcement"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "south-island-integration-planning-2003",
+      "type": "proposal",
+      "date": "2003-07-24",
+      "datePrecision": "day",
+      "status": "proposed",
+      "title": "Province orders specialized-service integration planning",
+      "summary": "OIC 767/2003 created a committee to design integrated specialized services alongside dedicated local patrols and school liaison. The subsequent report went to public consultation; these records do not establish that the departments merged.",
+      "reason": "Develop a coordinated model for specialized services while retaining community-level service functions.",
+      "area": "Central Saanich, Oak Bay, Saanich, Victoria and Esquimalt",
+      "participants": [
+        {
+          "id": "central-saanich-police",
+          "role": "affected"
+        },
+        {
+          "id": "oak-bay-police",
+          "role": "affected"
+        },
+        {
+          "id": "saanich-police",
+          "role": "affected"
+        },
+        {
+          "id": "victoria-police",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-island-planning-2003",
+        "mun-hist-island-consultation-2003"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "oak-bay-saanich-dispatch-integration-2004",
+      "type": "integration",
+      "date": "2004",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Oak Bay dispatch integrates with Saanich",
+      "summary": "Oak Bay's dispatch and out-of-hours telephone complaints and inquiries moved into Saanich Police Telecoms Centre. The departments remained separate; the change concerned communications service delivery.",
+      "reason": null,
+      "area": "Oak Bay and Saanich",
+      "participants": [
+        {
+          "id": "oak-bay-police",
+          "role": "partner"
+        },
+        {
+          "id": "saanich-police",
+          "role": "partner"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-saanich-dispatch-2004"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "ocabc-cfseu-integration-2004",
+      "type": "integration",
+      "date": "2004",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "OCABC integrates operationally within CFSEU-BC",
+      "summary": "OCABC, RCMP and municipal partners combined organized-crime operations under CFSEU-BC. OCABC remained a designated agency; partner departments retained their identities.",
+      "reason": "Reduce duplication and coordinate organized-crime enforcement.",
+      "area": "Organized crime enforcement",
+      "participants": [
+        {
+          "id": "police-organized-crime-agency-bc",
+          "role": "continuing"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "partner"
+        },
+        {
+          "id": "police-cfseu-bc",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "police-organized-crime-agency-bc-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-police-legal-establishment-2004",
+      "type": "establishment",
+      "date": "2004-10-20",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Greater Vancouver Transportation Authority Police Service legally established",
+      "summary": "Ministerial Order M 373 established the designated policing unit and board. This precedes operational rollout.",
+      "reason": "TransLink sought broader powers to address limitations of special-constable enforcement.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "police-bc-transit-special-constables",
+          "role": "affected"
+        },
+        {
+          "id": "metro-vancouver-transit-police",
+          "role": "established"
+        }
+      ],
+      "sourceIds": [
+        "lineage-transit-legal-framework",
+        "lineage-transit-m373-resume",
+        "lineage-transit-history-summary"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-police-operational-transfer-2005",
+      "type": "service-transfer",
+      "date": "2005-12-04",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Transit Police begins operations",
+      "summary": "The designated police service became operational. Many former special constables qualified as police officers after academy training.",
+      "reason": "Implement the expanded policing mandate.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "police-bc-transit-special-constables",
+          "role": "predecessor"
+        },
+        {
+          "id": "metro-vancouver-transit-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "metro-vancouver-transit-police-source-4",
+        "lineage-transit-history-summary"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "tfn-delta-policing-agreement-2007",
+      "type": "service-transfer",
+      "date": "2007-09-04",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Delta policing agreement for Tsawwassen First Nation begins",
+      "summary": "The agreement's term began September 4, 2007. TFN's annual report confirms that policing transferred from RCMP to Delta; the day here is the contract commencement, not a separately documented operational cutover.",
+      "reason": "TFN requested Delta policing of the scheduled lands. TFN later reported more timely responses.",
+      "area": "TFN lands specified in the 2007 agreement",
+      "participants": [
+        {
+          "id": "bc-rcmp",
+          "role": "predecessor"
+        },
+        {
+          "id": "delta-police",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-delta-tfn-agreement",
+        "mun-hist-tfn-report"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-police-statutory-rename-2007",
+      "type": "rename",
+      "date": "2007-11-30",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Police service continued under the South Coast name",
+      "summary": "Section 2(1.1) continued the Greater Vancouver Transportation Authority Police Service as the South Coast British Columbia Transportation Authority Police Service, preserving organizational continuity.",
+      "reason": "The authority’s governance legislation changed.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "metro-vancouver-transit-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "lineage-transit-act",
+        "lineage-transit-pit"
+      ],
+      "previousName": "Greater Vancouver Transportation Authority Police Service",
+      "newName": "South Coast British Columbia Transportation Authority Police Service",
+      "organizationalContinuity": true,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-police-working-name-2008",
+      "type": "rename",
+      "date": "2008",
+      "datePrecision": "year",
+      "status": "completed",
+      "title": "Transit Police working name adopted",
+      "summary": "The operational review records adoption of Transit Police as the public working name. This is separate from the statutory name.",
+      "reason": "",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "metro-vancouver-transit-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "lineage-transit-review"
+      ],
+      "newName": "Transit Police",
+      "nameKind": "public-working-name",
+      "organizationalContinuity": true,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "tfn-delta-treaty-amendment-2009",
+      "type": "operational-change",
+      "date": "2009-04-03",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "TFN policing agreement adapts to treaty government",
+      "summary": "The amending agreement updates the policing arrangement for the TFN Final Agreement, including enforcement of specified TFN laws, regulations and bylaws. Delta remains the provider.",
+      "reason": "The agreement expressly identifies changes arising from the TFN Final Agreement.",
+      "area": "TFN lands covered by the amended agreement",
+      "participants": [
+        {
+          "id": "delta-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-delta-tfn-agreement",
+        "delta-tfn"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-alternative-provider-review-2011",
+      "type": "proposal",
+      "date": "2011-06-29",
+      "datePrecision": "day",
+      "status": "not-adopted",
+      "outcome": "not-adopted",
+      "resolvedBy": "esquimalt-amalgamation-retained-2012",
+      "outcomeNote": "On June 27, 2012, the Province accepted continued Victoria–Esquimalt amalgamation with governance and funding changes; the RCMP alternative did not proceed.",
+      "title": "Esquimalt submits alternative policing review",
+      "summary": "The review received proposals from VicPD and the RCMP; its panel report was submitted June 29, 2011. The Province retained amalgamation in June 2012, so this alternative did not produce a transfer.",
+      "reason": "A provincial audit had recommended governance and service-delivery changes and considered it appropriate to explore alternatives.",
+      "area": "Township of Esquimalt",
+      "participants": [
+        {
+          "id": "victoria-police",
+          "role": "affected"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-esquimalt-2012"
+      ],
+      "resolutionDate": "2012-06-27",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-amalgamation-retained-2012",
+      "type": "operational-change",
+      "date": "2012-06-27",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Province retains the amalgamated service",
+      "summary": "The Province accepted the mediator's recommendation to retain amalgamated policing and pursue a new framework for governance, funding and conflict resolution. No RCMP transfer occurred through this decision.",
+      "reason": "The mediator and provincial audit supported continuing amalgamation with changes intended to make the relationship fairer and more effective.",
+      "area": "Victoria and Esquimalt",
+      "participants": [
+        {
+          "id": "victoria-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-esquimalt-2012"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "victoria-esquimalt-framework-2014",
+      "type": "operational-change",
+      "date": "2014-04",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Policing Framework Agreement adopted",
+      "summary": "The Township, City and Police Board entered a framework governing their existing amalgamated service; this did not create a new police department.",
+      "reason": "Clarify shared resources, cost allocation, budgeting and governance.",
+      "area": "Victoria and Esquimalt",
+      "participants": [
+        {
+          "id": "victoria-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "esquimalt-policing",
+        "police-esquimalt-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "south-island-dispatch-consolidated-2019",
+      "type": "integration",
+      "date": "2019-02-05",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "South Island police dispatch consolidation completed",
+      "summary": "Four municipal departments and eleven RCMP detachments moved from three dispatch centres into a CRD-owned, E-Comm-operated centre between January 22 and February 5, 2019. The March 6 ceremony followed operational cutovers. This combined dispatch functions, not police departments.",
+      "reason": "Partners cited better cross-border coordination, surge capacity, efficiency and disaster resilience.",
+      "area": "Central and southern Vancouver Island",
+      "participants": [
+        {
+          "id": "central-saanich-police",
+          "role": "partner"
+        },
+        {
+          "id": "oak-bay-police",
+          "role": "partner"
+        },
+        {
+          "id": "saanich-police",
+          "role": "partner"
+        },
+        {
+          "id": "victoria-police",
+          "role": "partner"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "partner"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-island-dispatch-2019",
+        "mun-hist-island-dispatch-opening"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-sps-established-2020",
+      "type": "establishment",
+      "date": "2020-08-06",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Surrey Police Service established",
+      "summary": "SPS was established as a new municipal police service. Surrey RCMP continued as police of jurisdiction while SPS built capacity.",
+      "reason": "The City sought a return to municipal policing and obtained provincial approval.",
+      "area": "Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "surrey-police",
+          "role": "established"
+        },
+        {
+          "id": "rcmp-surrey-historical",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "lineage-sps-establishment",
+        "lineage-sps-first-deployment"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-sps-first-deployment-2021",
+      "type": "integration",
+      "date": "2021-11-29",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "First SPS officers enter operational policing",
+      "summary": "SPS began deploying officers into integrated operations alongside Surrey RCMP. RCMP retained police-of-jurisdiction responsibility during this phase.",
+      "reason": "Phased implementation maintained local policing while the new service developed.",
+      "area": "Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "surrey-police",
+          "role": "partner"
+        },
+        {
+          "id": "rcmp-surrey-historical",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "lineage-sps-first-deployment"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "barnston-unit-operates-from-langley-2022",
+      "type": "operational-change",
+      "date": "2022-03",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Barnston provincial unit operates from Langley",
+      "summary": "Provincial reporting records the Barnston Island unit operating from Langley by March 2022, while calls still passed through Surrey dispatch.",
+      "reason": "Preparation for Surrey’s change to municipal policing.",
+      "area": "Barnston Island",
+      "group": "surrey-langley-barnston",
+      "participants": [
+        {
+          "id": "rcmp-langley",
+          "role": "continuing"
+        },
+        {
+          "id": "rcmp-surrey-historical",
+          "role": "partner"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "police-cn-source-3"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-framework-nonrenewal-2022",
+      "type": "operational-change",
+      "date": "2022-08",
+      "datePrecision": "month",
+      "status": "completed",
+      "title": "Esquimalt opts out of automatic framework renewal",
+      "summary": "Council resolved not to renew the framework on its existing terms. That decision did not end the legal police amalgamation; interim extensions maintained the arrangement.",
+      "reason": "The Township records community concerns about cost equity, governance and service delivery.",
+      "area": "Township of Esquimalt",
+      "participants": [
+        {
+          "id": "victoria-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "esquimalt-policing",
+        "police-esquimalt-historical-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "langley-separate-detachments-proposed-2023",
+      "type": "proposal",
+      "date": "2023-05-10",
+      "datePrecision": "day",
+      "status": "proposed",
+      "title": "Township seeks separate Langley detachments",
+      "summary": "Township served the two-year agreement termination notice and pursued separate RCMP detachments. The exact notice date is documented; an operational split is not verified here.",
+      "reason": "Township cited population growth, municipal priorities and dedicated policing resources.",
+      "area": "City and Township of Langley",
+      "group": "langley",
+      "participants": [
+        {
+          "id": "rcmp-langley",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "lineage-langley-notice",
+        "lineage-langley-township-proposal"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-supported-department-proposal-2024",
+      "type": "proposal",
+      "date": "2024-02-27",
+      "datePrecision": "day",
+      "status": "proposed",
+      "title": "Esquimalt explores a department with contracted support",
+      "summary": "Council directed further study of an Esquimalt department supported by specialized services from neighbouring agencies. This was exploration, not authorization to establish or separate a department.",
+      "reason": "Explore lower costs and changes to governance and service delivery.",
+      "area": "Township of Esquimalt",
+      "participants": [
+        {
+          "id": "victoria-police",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "esquimalt-policing",
+        "mun-hist-esquimalt-2026"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "barnston-public-service-transfer-2024",
+      "type": "service-transfer",
+      "date": "2024-11-05",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Barnston Island service transfers to Langley RCMP",
+      "summary": "RCMP announced the public service transition from Surrey to Langley effective November 5. Barnston, including the Katzie community on the island, remained under provincial jurisdiction.",
+      "reason": "Surrey’s municipal policing transition required a continuing provincial RCMP service arrangement for the island.",
+      "area": "Barnston Island and its Katzie First Nation community",
+      "group": "surrey-langley-barnston",
+      "participants": [
+        {
+          "id": "rcmp-surrey-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-langley",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-barnston-transfer-2024",
+        "police-cn-source-3"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-police-of-jurisdiction-transfer-2024",
+      "type": "service-transfer",
+      "date": "2024-11-29",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "SPS becomes Surrey’s police of jurisdiction",
+      "summary": "SPS assumed overarching responsibility for local policing at midnight. RCMP assistance continued under a temporary provincial arrangement.",
+      "reason": null,
+      "area": "Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "rcmp-surrey-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "surrey-police",
+          "role": "successor"
+        },
+        {
+          "id": "rcmp-surrey-sposu-historical",
+          "role": "partner"
+        }
+      ],
+      "sourceIds": [
+        "lineage-sps-poj-2024",
+        "lineage-sposu-creation"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-rcmp-converts-to-sposu-2024",
+      "type": "operational-change",
+      "date": "2024-11-29",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Former Surrey RCMP becomes SPOSU",
+      "summary": "The municipal RCMP detachment closed and became the Surrey Provincial Operations Support Unit, tasked with temporary assistance to SPS.",
+      "reason": "SPS assumed the municipal policing mandate while provincial RCMP resources supported the transition.",
+      "area": "Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "rcmp-surrey-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-surrey-sposu-historical",
+          "role": "successor"
+        },
+        {
+          "id": "surrey-police",
+          "role": "partner"
+        }
+      ],
+      "sourceIds": [
+        "lineage-sposu-creation"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "langley-capital-agreement-ends-2025",
+      "type": "agreement-change",
+      "date": "2025-05-10",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Langley shared facility agreement ends",
+      "summary": "The capital and operations cost-sharing agreement ended and Township took sole facility ownership. The City distinguished this from a provincially approved policing split; RCMP services continued.",
+      "reason": "Expiry of the Township’s two-year termination notice.",
+      "area": "City and Township of Langley",
+      "group": "langley",
+      "participants": [
+        {
+          "id": "rcmp-langley",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "rcmp-langley-source-5",
+        "rcmp-langley-source-4"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "ridge-meadows-split-2026",
+      "type": "split",
+      "date": "2026-04-01",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "Ridge Meadows separates into two RCMP detachments",
+      "summary": "The former shared Ridge Meadows unit separated into Maple Ridge and Pitt Meadows detachments. Pitt Meadows also serves q̓ic̓əy̓ (Katzie) First Nation. Both remain part of the RCMP.",
+      "reason": "Municipal partners sought dedicated local resources and oversight; provincial approval preceded the transition in 2021.",
+      "area": "Maple Ridge, Pitt Meadows and q̓ic̓əy̓ (Katzie) First Nation",
+      "group": "ridge-meadows",
+      "participants": [
+        {
+          "id": "rcmp-ridge-meadows-historical",
+          "role": "predecessor"
+        },
+        {
+          "id": "rcmp-maple-ridge",
+          "role": "successor"
+        },
+        {
+          "id": "rcmp-pitt-meadows",
+          "role": "successor"
+        }
+      ],
+      "sourceIds": [
+        "lineage-ridge-meadows-split-2026",
+        "rcmp-pitt-meadows-source-2"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "transit-policing-regulation-2026",
+      "type": "designation",
+      "date": "2026-05-11",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "New transit policing regulation deposited",
+      "summary": "B.C. Regulation 80/2026 was deposited, replacing the earlier regulatory framework for transit policing, law-enforcement units and their board. This does not establish the original founding or operational start of Transit Police.",
+      "area": "Transit policing",
+      "participants": [
+        {
+          "id": "metro-vancouver-transit-police",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "metro-vancouver-transit-police-source-1"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-policing-review-direction-2026",
+      "type": "proposal",
+      "date": "2026-07-20",
+      "datePrecision": "day",
+      "status": "proposed",
+      "title": "Esquimalt continues policing-model review",
+      "summary": "Council directed orientation and strategic discussion for the 2026–2030 term. The report favoured improving the existing framework while considering regionalization; it did not establish a separate department.",
+      "reason": "Staff identified substantial operational, governance and financial obstacles to creating a department and opportunities to improve the current relationship.",
+      "area": "Township of Esquimalt",
+      "participants": [
+        {
+          "id": "victoria-police",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "mun-hist-esquimalt-2026"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-district-two-final-phase-2026",
+      "type": "operational-change",
+      "date": "2026-11-29",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "SPS begins final operational transition phase",
+      "summary": "SPS expands into District 2. Temporary RCMP frontline support remains east of 152 Street, including Fleetwood and Fraser Heights.",
+      "reason": "Additional SPS officers require training and deployment before the remaining assistance ends.",
+      "area": "Surrey District 2",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "surrey-police",
+          "role": "continuing"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "partner"
+        }
+      ],
+      "sourceIds": [
+        "surrey-final-phase-2026",
+        "surrey-transition"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-sposu-role-concludes-2026",
+      "type": "operational-change",
+      "date": "2026-11-29",
+      "datePrecision": "day",
+      "status": "completed",
+      "title": "SPOSU’s named temporary arrangement concludes",
+      "summary": "RCMP’s published notice ends the SPOSU role and its two-year memorandum. Continuing provincial and integrated policing functions remain separate.",
+      "reason": null,
+      "area": "Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "rcmp-surrey-sposu-historical",
+          "role": "affected"
+        },
+        {
+          "id": "surrey-police",
+          "role": "continuing"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "continuing"
+        }
+      ],
+      "sourceIds": [
+        "lineage-sposu-conclusion"
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-transition-completion-planned-2027",
+      "type": "operational-change",
+      "date": "2027-03-31",
+      "datePrecision": "day",
+      "status": "planned",
+      "title": "Planned completion of Surrey’s transition",
+      "summary": "SPS’s November 2026 release targets this date for completing the transition and ending the remaining temporary RCMP frontline assistance.",
+      "reason": null,
+      "area": "Surrey",
+      "group": "surrey",
+      "participants": [
+        {
+          "id": "surrey-police",
+          "role": "continuing"
+        },
+        {
+          "id": "bc-rcmp",
+          "role": "affected"
+        }
+      ],
+      "sourceIds": [
+        "surrey-final-phase-2026"
+      ],
+      "checkedAt": "2026-12-08"
+    }
+  ],
+  "contextEvents": [],
+  "services": [
+    {
+      "id": "abbotsford-police",
+      "name": "Abbotsford Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "central-saanich-police",
+      "name": "Central Saanich Police Service",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "central-saanich-police"
+      }
+    },
+    {
+      "id": "delta-police",
+      "name": "Delta Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "delta-police"
+      }
+    },
+    {
+      "id": "nelson-police",
+      "name": "Nelson Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "nelson-police"
+      }
+    },
+    {
+      "id": "new-westminster-police",
+      "name": "New Westminster Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "new-westminster-police"
+      }
+    },
+    {
+      "id": "oak-bay-police",
+      "name": "Oak Bay Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "port-moody-police",
+      "name": "Port Moody Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "port-moody-police"
+      }
+    },
+    {
+      "id": "saanich-police",
+      "name": "Saanich Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "saanich-police",
+        "url": "https://saanichpolice.ca/our-organization/our-crest/"
+      }
+    },
+    {
+      "id": "surrey-police",
+      "name": "Surrey Police Service",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "surrey-police"
+      }
+    },
+    {
+      "id": "vancouver-police",
+      "name": "Vancouver Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "vancouver-police"
+      }
+    },
+    {
+      "id": "victoria-police",
+      "name": "Victoria Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "victoria-police"
+      }
+    },
+    {
+      "id": "west-vancouver-police",
+      "name": "West Vancouver Police Department",
+      "aliases": [],
+      "category": "municipal",
+      "status": "current",
+      "type": "independent-municipal",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "west-vancouver-police"
+      }
+    },
+    {
+      "id": "stlatlimx-tribal-police",
+      "name": "Stl’atl’imx Tribal Police Service",
+      "aliases": [],
+      "category": "indigenous",
+      "status": "current",
+      "type": "indigenous-self-administered",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "bc-rcmp",
+      "name": "Royal Canadian Mounted Police — British Columbia",
+      "aliases": [
+        "E Division",
+        "BC RCMP",
+        "Royal Canadian Mounted Police"
+      ],
+      "category": "provincial",
+      "status": "current",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-burnaby",
+      "name": "Burnaby RCMP",
+      "aliases": [
+        "Burnaby"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-coquitlam",
+      "name": "Coquitlam RCMP",
+      "aliases": [
+        "Coquitlam"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-kamloops",
+      "name": "Kamloops RCMP",
+      "aliases": [
+        "Kamloops (Tk’emlúps Rural)"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-kelowna",
+      "name": "Kelowna RCMP",
+      "aliases": [
+        "Kelowna"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-langley",
+      "name": "Langley RCMP",
+      "aliases": [
+        "Langley"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-maple-ridge",
+      "name": "Maple Ridge RCMP",
+      "aliases": [
+        "Maple Ridge",
+        "Ridge Meadows RCMP"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-nanaimo",
+      "name": "Nanaimo RCMP",
+      "aliases": [
+        "Nanaimo"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-north-vancouver",
+      "name": "North Vancouver RCMP",
+      "aliases": [
+        "North Vancouver"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-pitt-meadows",
+      "name": "Pitt Meadows RCMP",
+      "aliases": [
+        "Pitt Meadows",
+        "Ridge Meadows RCMP"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-prince-george",
+      "name": "Prince George RCMP",
+      "aliases": [
+        "Prince George"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-richmond",
+      "name": "Richmond RCMP",
+      "aliases": [
+        "Richmond"
+      ],
+      "category": "rcmp",
+      "status": "current",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "metro-vancouver-transit-police",
+      "name": "Metro Vancouver Transit Police",
+      "aliases": [
+        "Greater Vancouver Transportation Authority Police Service",
+        "SCBCTAPS"
+      ],
+      "category": "specialized",
+      "status": "current",
+      "type": "specialized-transit-police",
+      "artwork": {
+        "status": "existing-heraldic-holdings",
+        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "armsHolder": "metro-vancouver-transit-police",
+        "galleryCollection": "collected-metro-vancouver-transit-police",
+        "url": "https://www.gg.ca/en/heraldry/public-register/project/1363"
+      }
+    },
+    {
+      "id": "police-cn",
+      "name": "CN Police Service",
+      "aliases": [],
+      "category": "specialized",
+      "status": "current",
+      "type": "railway-police",
+      "artwork": {
+        "status": "source-lead",
+        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "url": "https://www.cn.ca/en/safety/cn-police-service"
+      }
+    },
+    {
+      "id": "police-cpkc",
+      "name": "CPKC Police Service",
+      "aliases": [
+        "Canadian Pacific Police Service",
+        "CP Police"
+      ],
+      "category": "specialized",
+      "status": "current",
+      "type": "railway-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-organized-crime-agency-bc",
+      "name": "Organized Crime Agency of British Columbia",
+      "aliases": [],
+      "category": "specialized",
+      "status": "current",
+      "type": "designated-specialized-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-cfseu-bc",
+      "name": "Combined Forces Special Enforcement Unit – British Columbia",
+      "aliases": [],
+      "category": "integrated",
+      "status": "current",
+      "type": "integrated-policing-unit",
+      "artwork": {
+        "status": "source-lead",
+        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "url": "https://cfseu.bc.ca/"
+      }
+    },
+    {
+      "id": "police-via-rail",
+      "name": "VIA Rail Police Service",
+      "aliases": [],
+      "category": "specialized",
+      "status": "current",
+      "type": "railway-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-canadian-forces-military",
+      "name": "Canadian Forces Military Police",
+      "aliases": [],
+      "category": "specialized",
+      "status": "current",
+      "type": "military-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-bnsf",
+      "name": "BNSF Police Department",
+      "aliases": [],
+      "category": "specialized",
+      "status": "current",
+      "type": "railway-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "bc-provincial-police",
+      "name": "British Columbia Provincial Police",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "provincial-police",
+      "artwork": {
+        "status": "source-lead",
+        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "url": "https://libguides.unbc.ca/pg/crime"
+      }
+    },
+    {
+      "id": "police-matsqui-historical",
+      "name": "Matsqui Police Department",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "municipal-police",
+      "artwork": {
+        "status": "source-lead",
+        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "url": "https://www.abbypd.ca/vintage-cruiser-timeline"
+      }
+    },
+    {
+      "id": "police-surrey-historical",
+      "name": "Surrey Police Department",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-esquimalt-historical",
+      "name": "Esquimalt municipal police / Police-Fire Department",
+      "aliases": [
+        "Esquimalt Municipal Police",
+        "Esquimalt Police-Fire Department",
+        "Esquimalt Police Department"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-point-grey-historical",
+      "name": "Point Grey Police Department",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-south-vancouver-historical",
+      "name": "South Vancouver Police Department",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-north-vancouver-city-historical",
+      "name": "City of North Vancouver Police",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-cleu-historical",
+      "name": "Coordinated Law Enforcement Unit",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "integrated-policing-unit",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-matsqui-early-historical",
+      "name": "Matsqui municipal police — early service period",
+      "aliases": [
+        "Matsqui Police, 1905–1925"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-ridge-meadows-historical",
+      "name": "Ridge Meadows RCMP (former integrated detachment)",
+      "aliases": [
+        "Ridge Meadows RCMP"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "rcmp-historical-detachment",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-surrey-historical",
+      "name": "Surrey RCMP (former municipal detachment)",
+      "aliases": [
+        "Surrey RCMP",
+        "Surrey Municipal Police Unit (RCMP)"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "rcmp-historical-detachment",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "rcmp-surrey-sposu-historical",
+      "name": "RCMP Surrey Provincial Operations Support Unit (SPOSU)",
+      "aliases": [
+        "SPOSU",
+        "Surrey Provincial Operations Support Unit"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "rcmp-historical-support-unit",
+      "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-burnaby-historical",
+      "name": "Burnaby Municipal Police",
+      "aliases": [
+        "Burnaby Police"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "historical-municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-richmond-historical",
+      "name": "Richmond Municipal Police Force",
+      "aliases": [
+        "Richmond Police",
+        "Richmond Municipal Police"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "historical-municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-coquitlam-historical",
+      "name": "District of Coquitlam Municipal Police",
+      "aliases": [
+        "Coquitlam Municipal Police",
+        "Coquitlam Police"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "historical-municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-port-coquitlam-historical",
+      "name": "Port Coquitlam Municipal Police",
+      "aliases": [
+        "Port Coquitlam Police"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "historical-municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-nanaimo-historical",
+      "name": "Nanaimo Municipal Police",
+      "aliases": [
+        "Nanaimo City Police"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "historical-municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-prince-george-historical",
+      "name": "Prince George Municipal Police",
+      "aliases": [
+        "Prince George City Police"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "historical-municipal-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-bc-electric-security",
+      "name": "BC Electric security section",
+      "aliases": [
+        "British Columbia Electric Railway security"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "transit-security",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-bc-hydro-transit-security",
+      "name": "BC Hydro security — transit function",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "transit-security",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-metro-transit-security-historical",
+      "name": "Metro Transit / BC Transit security — historical phase",
+      "aliases": [
+        "Metro Transit Operating Company security",
+        "BC Transit security"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "transit-security",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-bc-transit-special-constables",
+      "name": "BC Transit / TransLink special constable unit",
+      "aliases": [
+        "BC Transit Special Provincial Constables",
+        "TransLink Special Constables"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "transit-special-constable-unit",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-lillooet-band-security-program",
+      "name": "Lillooet Band Council security program",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "indigenous-security-program",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-stlatlimx-peacekeeping-program",
+      "name": "Lillooet Tribal Council peacekeeping program",
+      "aliases": [
+        "St’at’imc peacekeeping program"
+      ],
+      "category": "historical",
+      "status": "historical",
+      "type": "indigenous-peacekeeping-program",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-stlatlimx-pilot-project",
+      "name": "Stl’atl’imx tribal policing pilot project",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "indigenous-policing-pilot",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-colonial-bc-mainland",
+      "name": "Colonial police of mainland British Columbia",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "colonial-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-colonial-vancouver-island",
+      "name": "Colonial police of Vancouver Island",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "colonial-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    },
+    {
+      "id": "police-united-colony-bc",
+      "name": "United Colony of British Columbia police",
+      "aliases": [],
+      "category": "historical",
+      "status": "historical",
+      "type": "colonial-police",
+      "artwork": {
+        "status": "not-yet-catalogued",
+        "note": "A separate artwork acquisition has not yet been documented for this record."
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "matsqui-abbotsford",
+      "title": "Matsqui and Abbotsford",
+      "description": "Follow local policing, provincial and RCMP contracts, Matsqui’s re-establishment, and the separate 1995 name and service-area changes.",
+      "focusIds": [
+        "police-matsqui-early-historical",
+        "police-matsqui-historical",
+        "abbotsford-police"
+      ],
+      "eventIds": [
+        "matsqui-first-municipal-force-1905",
+        "matsqui-bcpp-contract-1925",
+        "matsqui-rcmp-transfer-1950",
+        "matsqui-reestablishment-1955",
+        "abbotsford-police-name-1995",
+        "abbotsford-rcmp-area-transfer-1995"
+      ],
+      "serviceIds": [
+        "police-matsqui-early-historical",
+        "police-matsqui-historical",
+        "abbotsford-police",
+        "bc-provincial-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "vancouver",
+      "title": "Vancouver, Point Grey and South Vancouver",
+      "description": "The three participating services in the 1929 amalgamation, with their documented origins.",
+      "focusIds": [
+        "vancouver-police",
+        "police-point-grey-historical",
+        "police-south-vancouver-historical"
+      ],
+      "eventIds": [
+        "vancouver-first-chief-1886",
+        "point-grey-police-origin-1908",
+        "vancouver-three-force-amalgamation-1929"
+      ],
+      "serviceIds": [
+        "vancouver-police",
+        "police-point-grey-historical",
+        "police-south-vancouver-historical"
+      ]
+    },
+    {
+      "id": "victoria-esquimalt",
+      "title": "Victoria and Esquimalt",
+      "description": "Origins, the 2003 police-service amalgamation, shared operations and later alternatives. Proposed separation is not a completed split.",
+      "focusIds": [
+        "victoria-police",
+        "police-esquimalt-historical"
+      ],
+      "eventIds": [
+        "victoria-colonial-origin-1858",
+        "esquimalt-municipal-police-origin-1912",
+        "esquimalt-police-fire-duties-1943",
+        "victoria-esquimalt-amalgamation-2003",
+        "south-island-integration-planning-2003",
+        "esquimalt-alternative-provider-review-2011",
+        "esquimalt-amalgamation-retained-2012",
+        "victoria-esquimalt-framework-2014",
+        "south-island-dispatch-consolidated-2019",
+        "esquimalt-framework-nonrenewal-2022",
+        "esquimalt-supported-department-proposal-2024",
+        "esquimalt-policing-review-direction-2026"
+      ],
+      "serviceIds": [
+        "victoria-police",
+        "police-esquimalt-historical",
+        "central-saanich-police",
+        "oak-bay-police",
+        "saanich-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "surrey",
+      "title": "Surrey policing",
+      "description": "The original municipal department, Surrey RCMP, modern SPS and temporary RCMP assistance have distinct operational periods.",
+      "focusIds": [
+        "police-surrey-historical",
+        "rcmp-surrey-historical",
+        "rcmp-surrey-sposu-historical",
+        "surrey-police"
+      ],
+      "eventIds": [
+        "surrey-original-force-established-1887",
+        "surrey-rcmp-service-transfer-1951",
+        "surrey-sps-established-2020",
+        "surrey-sps-first-deployment-2021",
+        "barnston-unit-operates-from-langley-2022",
+        "barnston-public-service-transfer-2024",
+        "surrey-police-of-jurisdiction-transfer-2024",
+        "surrey-rcmp-converts-to-sposu-2024",
+        "surrey-district-two-final-phase-2026",
+        "surrey-sposu-role-concludes-2026",
+        "surrey-transition-completion-planned-2027"
+      ],
+      "serviceIds": [
+        "police-surrey-historical",
+        "rcmp-surrey-historical",
+        "rcmp-surrey-sposu-historical",
+        "surrey-police",
+        "rcmp-langley",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "ridge-meadows",
+      "title": "Ridge Meadows, Maple Ridge and Pitt Meadows",
+      "description": "One former integrated detachment and its two autonomous RCMP successors. All remain within the federal force.",
+      "focusIds": [
+        "rcmp-ridge-meadows-historical",
+        "rcmp-maple-ridge",
+        "rcmp-pitt-meadows"
+      ],
+      "eventIds": [
+        "ridge-meadows-split-2026"
+      ],
+      "serviceIds": [
+        "rcmp-ridge-meadows-historical",
+        "rcmp-maple-ridge",
+        "rcmp-pitt-meadows"
+      ]
+    },
+    {
+      "id": "north-vancouver",
+      "title": "North Vancouver",
+      "description": "Local municipal policing followed by provincial and RCMP responsibility; the City and District remain distinct places.",
+      "focusIds": [
+        "police-north-vancouver-city-historical",
+        "rcmp-north-vancouver"
+      ],
+      "eventIds": [
+        "north-vancouver-first-chief-1907",
+        "north-vancouver-bcpp-transfer-1934",
+        "north-vancouver-rcmp-transfer-1950"
+      ],
+      "serviceIds": [
+        "police-north-vancouver-city-historical",
+        "rcmp-north-vancouver",
+        "bc-provincial-police"
+      ]
+    },
+    {
+      "id": "langley",
+      "title": "Langley policing",
+      "description": "Shared facilities, a proposed separation and the Barnston Island arrangements. The documented cost-sharing termination does not establish a completed detachment split.",
+      "focusIds": [
+        "rcmp-langley"
+      ],
+      "eventIds": [
+        "langley-capital-agreement-1993",
+        "barnston-unit-operates-from-langley-2022",
+        "langley-separate-detachments-proposed-2023",
+        "barnston-public-service-transfer-2024",
+        "langley-capital-agreement-ends-2025"
+      ],
+      "serviceIds": [
+        "rcmp-langley",
+        "rcmp-surrey-historical",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "barnston-island",
+      "title": "Barnston Island",
+      "description": "A change of policing provider and call routing, with provincial jurisdiction retained. This is not a change to municipal boundaries.",
+      "focusIds": [],
+      "eventIds": [
+        "barnston-unit-operates-from-langley-2022",
+        "barnston-public-service-transfer-2024"
+      ],
+      "serviceIds": [
+        "rcmp-langley",
+        "rcmp-surrey-historical",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "burnaby",
+      "title": "Burnaby policing",
+      "description": "Documented local-force, provincial-police and RCMP service changes. Missing founding dates remain explicit gaps.",
+      "focusIds": [
+        "police-burnaby-historical",
+        "rcmp-burnaby"
+      ],
+      "eventIds": [
+        "burnaby-bcpp-transfer-1935",
+        "burnaby-rcmp-transfer-1950"
+      ],
+      "serviceIds": [
+        "police-burnaby-historical",
+        "rcmp-burnaby",
+        "bc-provincial-police"
+      ]
+    },
+    {
+      "id": "richmond",
+      "title": "Richmond policing",
+      "description": "Documented local-force, provincial-police and RCMP service changes. Missing founding dates remain explicit gaps.",
+      "focusIds": [
+        "police-richmond-historical",
+        "rcmp-richmond"
+      ],
+      "eventIds": [
+        "richmond-bcpp-decision-1940",
+        "richmond-bcpp-transfer-1941",
+        "richmond-rcmp-transfer-1950"
+      ],
+      "serviceIds": [
+        "police-richmond-historical",
+        "rcmp-richmond",
+        "bc-provincial-police"
+      ]
+    },
+    {
+      "id": "nanaimo",
+      "title": "Nanaimo policing",
+      "description": "Documented local-force, provincial-police and RCMP service changes. Missing founding dates remain explicit gaps.",
+      "focusIds": [
+        "police-nanaimo-historical",
+        "rcmp-nanaimo"
+      ],
+      "eventIds": [
+        "nanaimo-bcpp-transfer-1926",
+        "nanaimo-rcmp-service-transfer-1950"
+      ],
+      "serviceIds": [
+        "police-nanaimo-historical",
+        "rcmp-nanaimo",
+        "bc-provincial-police"
+      ]
+    },
+    {
+      "id": "coquitlam-port-coquitlam",
+      "title": "Coquitlam and Port Coquitlam",
+      "description": "Separate municipal forces and later provider changes. The precise creation date of today’s shared RCMP detachment remains unverified.",
+      "focusIds": [
+        "police-coquitlam-historical",
+        "police-port-coquitlam-historical",
+        "rcmp-coquitlam"
+      ],
+      "eventIds": [
+        "coquitlam-first-professional-constable-1911",
+        "port-coquitlam-municipal-policing-1913",
+        "port-coquitlam-bcpp-transfer-1926",
+        "coquitlam-bcpp-transfer-1927",
+        "coquitlam-poco-rcmp-service-transfer-1950"
+      ],
+      "serviceIds": [
+        "police-coquitlam-historical",
+        "police-port-coquitlam-historical",
+        "rcmp-coquitlam",
+        "bc-provincial-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "prince-george",
+      "title": "Prince George",
+      "description": "The documented 1915–1925 municipal-force period and the current service record. No unverified handover edge connects the two.",
+      "focusIds": [
+        "police-prince-george-historical",
+        "rcmp-prince-george"
+      ],
+      "eventIds": [
+        "prince-george-municipal-force-1915",
+        "prince-george-municipal-period-ends-1925"
+      ],
+      "serviceIds": [
+        "police-prince-george-historical",
+        "rcmp-prince-george"
+      ]
+    },
+    {
+      "id": "kelowna",
+      "title": "Kelowna",
+      "description": "The documented 1950 BCPP-to-RCMP change; earlier municipal-force transitions remain to be verified.",
+      "focusIds": [
+        "rcmp-kelowna"
+      ],
+      "eventIds": [
+        "kelowna-rcmp-service-transfer-1950"
+      ],
+      "serviceIds": [
+        "rcmp-kelowna",
+        "bc-provincial-police"
+      ]
+    },
+    {
+      "id": "central-saanich",
+      "title": "Central Saanich",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "central-saanich-police"
+      ],
+      "eventIds": [
+        "central-saanich-police-established-1951",
+        "south-island-integration-planning-2003",
+        "south-island-dispatch-consolidated-2019"
+      ],
+      "serviceIds": [
+        "central-saanich-police",
+        "oak-bay-police",
+        "saanich-police",
+        "victoria-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "delta",
+      "title": "Delta and Tsawwassen First Nation",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "delta-police"
+      ],
+      "eventIds": [
+        "delta-police-established-1888",
+        "tfn-delta-policing-agreement-2007",
+        "tfn-delta-treaty-amendment-2009"
+      ],
+      "serviceIds": [
+        "delta-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "nelson",
+      "title": "Nelson",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "nelson-police"
+      ],
+      "eventIds": [
+        "nelson-first-constable-1897"
+      ],
+      "serviceIds": [
+        "nelson-police"
+      ]
+    },
+    {
+      "id": "new-westminster",
+      "title": "New Westminster",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "new-westminster-police"
+      ],
+      "eventIds": [
+        "new-westminster-first-constable-1873"
+      ],
+      "serviceIds": [
+        "new-westminster-police"
+      ]
+    },
+    {
+      "id": "oak-bay",
+      "title": "Oak Bay",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "oak-bay-police"
+      ],
+      "eventIds": [
+        "oak-bay-police-origin-1906",
+        "south-island-integration-planning-2003",
+        "oak-bay-saanich-dispatch-integration-2004",
+        "south-island-dispatch-consolidated-2019"
+      ],
+      "serviceIds": [
+        "oak-bay-police",
+        "central-saanich-police",
+        "saanich-police",
+        "victoria-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "port-moody",
+      "title": "Port Moody",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "port-moody-police"
+      ],
+      "eventIds": [
+        "port-moody-police-established-1913"
+      ],
+      "serviceIds": [
+        "port-moody-police"
+      ]
+    },
+    {
+      "id": "saanich",
+      "title": "Saanich",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "saanich-police"
+      ],
+      "eventIds": [
+        "saanich-police-established-1906",
+        "south-island-integration-planning-2003",
+        "oak-bay-saanich-dispatch-integration-2004",
+        "south-island-dispatch-consolidated-2019"
+      ],
+      "serviceIds": [
+        "saanich-police",
+        "central-saanich-police",
+        "oak-bay-police",
+        "victoria-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "west-vancouver",
+      "title": "West Vancouver",
+      "description": "Documented origins and later changes. A municipal incorporation, constable appointment and legal police establishment can have different dates.",
+      "focusIds": [
+        "west-vancouver-police"
+      ],
+      "eventIds": [
+        "west-vancouver-first-chief-1912"
+      ],
+      "serviceIds": [
+        "west-vancouver-police"
+      ]
+    },
+    {
+      "id": "south-island-integration",
+      "title": "South Island shared operations",
+      "description": "Specialized-service planning and dispatch integration while the participating departments retain separate identities.",
+      "focusIds": [],
+      "eventIds": [
+        "south-island-integration-planning-2003",
+        "oak-bay-saanich-dispatch-integration-2004",
+        "south-island-dispatch-consolidated-2019"
+      ],
+      "serviceIds": [
+        "central-saanich-police",
+        "oak-bay-police",
+        "saanich-police",
+        "victoria-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "transit",
+      "title": "Transit policing",
+      "description": "Security programs, special constables, legal establishment, operational rollout and name changes are separate stages.",
+      "focusIds": [
+        "police-bc-electric-security",
+        "police-bc-hydro-transit-security",
+        "police-metro-transit-security-historical",
+        "police-bc-transit-special-constables",
+        "metro-vancouver-transit-police"
+      ],
+      "eventIds": [
+        "transit-security-officer-1949",
+        "transit-security-bc-hydro-1962",
+        "transit-security-metro-transfer-1979",
+        "transit-special-constables-1985",
+        "transit-special-constables-employer-1999",
+        "transit-police-legal-establishment-2004",
+        "transit-police-operational-transfer-2005",
+        "transit-police-statutory-rename-2007",
+        "transit-police-working-name-2008",
+        "transit-policing-regulation-2026"
+      ],
+      "serviceIds": [
+        "police-bc-electric-security",
+        "police-bc-hydro-transit-security",
+        "police-metro-transit-security-historical",
+        "police-bc-transit-special-constables",
+        "metro-vancouver-transit-police"
+      ]
+    },
+    {
+      "id": "stlatlimx",
+      "title": "Stl’atl’imx policing",
+      "description": "Community security, peacekeeping, the pilot and the designated police service. The pilot’s RCMP jurisdiction differs from the later service’s authority.",
+      "focusIds": [
+        "police-lillooet-band-security-program",
+        "police-stlatlimx-peacekeeping-program",
+        "police-stlatlimx-pilot-project",
+        "stlatlimx-tribal-police"
+      ],
+      "eventIds": [
+        "stlat-security-program-1986",
+        "stlat-peacekeeping-program-1988",
+        "stlat-pilot-project-1992",
+        "stlat-independent-designation-1999",
+        "stlat-service-area-regulation-1999"
+      ],
+      "serviceIds": [
+        "police-lillooet-band-security-program",
+        "police-stlatlimx-peacekeeping-program",
+        "police-stlatlimx-pilot-project",
+        "stlatlimx-tribal-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "provincial-policing",
+      "title": "Colonial and provincial policing",
+      "description": "Source-based colonial and provincial lineage, followed by the 1950 service transfer to the existing RCMP. Colonial Vancouver Island records may overlap Victoria’s claimed origins; no unsupported equivalence is asserted.",
+      "focusIds": [
+        "police-colonial-bc-mainland",
+        "police-colonial-vancouver-island",
+        "police-united-colony-bc",
+        "bc-provincial-police",
+        "bc-rcmp"
+      ],
+      "eventIds": [
+        "bc-colonial-police-origins-1858",
+        "bc-colonial-police-amalgamation-1866",
+        "bc-provincial-constabulary-1871",
+        "bc-provincial-police-name-1895",
+        "bc-provincial-police-disbandment-1950",
+        "bc-provincial-rcmp-transfer-1950"
+      ],
+      "serviceIds": [
+        "police-colonial-bc-mainland",
+        "police-colonial-vancouver-island",
+        "police-united-colony-bc",
+        "bc-provincial-police",
+        "bc-rcmp"
+      ]
+    },
+    {
+      "id": "organized-crime",
+      "title": "Organized-crime enforcement",
+      "description": "CLEU’s replacement by OCABC, then operational integration within CFSEU-BC while OCABC retains its agency identity.",
+      "focusIds": [
+        "police-cleu-historical",
+        "police-organized-crime-agency-bc",
+        "police-cfseu-bc"
+      ],
+      "eventIds": [
+        "ocabc-incorporation-1999",
+        "ocabc-full-operations-2000",
+        "ocabc-cfseu-integration-2004"
+      ],
+      "serviceIds": [
+        "police-cleu-historical",
+        "police-organized-crime-agency-bc",
+        "police-cfseu-bc",
+        "bc-rcmp"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "serviceId": "abbotsford-police",
+      "note": "The early Matsqui and re-established Matsqui periods are documented. Earlier ad hoc constables, the complete Abbotsford/Sumas RCMP unit history, and all legal instruments for the 1995 police transition are not exhaustively reconstructed."
+    },
+    {
+      "serviceId": "central-saanich-police",
+      "note": "1951 formation is sourced. A police-specific service transfer from Saanich, exact start day, change from Department to Service naming, and a documented decision explaining continued independence remain unverified. The municipality's rural-heritage rationale must not automatically be assigned to policing."
+    },
+    {
+      "serviceId": "saanich-police",
+      "note": "1906 origin is sourced at year precision. May 12 is a complaint date, not a founding day. No comprehensive chronology of rejected merger proposals or single sourced reason for continued independence is claimed."
+    },
+    {
+      "serviceId": "oak-bay-police",
+      "note": "1906 origin and later shared dispatch are sourced. July 2 is municipal incorporation, not independently the police appointment date. No comprehensive account of decisions to remain independent is claimed."
+    },
+    {
+      "serviceId": "west-vancouver-police",
+      "note": "May 7, 1912 is the official centennial account's first Chief Constable hiring date. A separate establishment bylaw, predecessor-service handover, and later decisions about independence were not located."
+    },
+    {
+      "serviceId": "delta-police",
+      "note": "1888 formation and TFN agreement changes are sourced. September 4, 2007 is the agreement commencement, not independently observed operational cutover. The agreement's scheduled lands, treaty lands and municipal Delta are not interchangeable geographic entities."
+    },
+    {
+      "serviceId": "nelson-police",
+      "note": "Official publications disagree between April 17 and April 22, 1897; keep April precision pending original council-minute review. The reason for retaining municipal policing rather than RCMP contracting is not established here."
+    },
+    {
+      "serviceId": "new-westminster-police",
+      "note": "1873 first-constable origin is sourced; the City supplies the attributed colonial-purpose account. Exact formation day and dated Department/Service name changes are unverified. The archival museum-collection search result was also inspected, but its session-dependent URL was not retained as a durable citation."
+    },
+    {
+      "serviceId": "port-moody-police",
+      "note": "1913 formation is sourced; no exact appointment day or decision rationale beyond council choosing its own force is established. Requests for BCPP assistance do not make BCPP its organizational predecessor."
+    },
+    {
+      "serviceId": "vancouver-police",
+      "note": "May 10, 1886 appointment and 1929 police amalgamation are sourced. The municipal merger day is known, but the police event remains at the year precision given by VPD. Political motives for municipal amalgamation are outside the verified police evidence."
+    },
+    {
+      "serviceId": "police-point-grey-historical",
+      "note": "Museum catalogue dates police organization to January 1908, but its incidental calculation of an officer's years-after-founding is inconsistent; do not use that arithmetic or artifact date as further evidence. No staff transfer from South Vancouver is established."
+    },
+    {
+      "serviceId": "police-south-vancouver-historical",
+      "note": "Police amalgamation with Vancouver in 1929 is explicit. Municipal incorporation in 1892 and division in 1908 must not be treated as police establishment or police split without police-specific evidence; founding remains open."
+    },
+    {
+      "serviceId": "victoria-police",
+      "note": "July 1858 is a colonial lineage origin and commissioner's appointment, distinct from municipal control. The later transfer to municipal governance needs additional primary documentation. Recent Esquimalt alternatives remain proposals, not completed separation."
+    },
+    {
+      "serviceId": "police-esquimalt-historical",
+      "note": "Use one 1912–2002 policing lineage with a 1943 operational change. The archive's combined Police-Fire entity dates do not prove a separate police legal body's birth. Township and Esquimalt/Xwsepsum Nation histories remain distinct."
+    },
+    {
+      "serviceId": "rcmp-langley",
+      "note": "Operational de-integration is disputed in municipal publications: Langley City said approval had not occurred on May 12, 2025, while Township’s later annual report calls its detachment autonomous from May 10. No independently verified RCMP/provincial effective split date or two current directory units was found. Do not turn the facility agreement termination into a completed detachment split.",
+      "sourceIds": [
+        "rcmp-langley-source-5",
+        "lineage-langley-township-annual-2025"
+      ]
+    },
+    {
+      "serviceId": "rcmp-langley",
+      "note": "Barnston’s provincial unit was based in Langley by March 2022; November 5, 2024 is the RCMP-announced public service transition. Neither date changes the island’s municipal boundaries or provincial policing status.",
+      "sourceIds": [
+        "police-cn-source-3",
+        "lineage-barnston-transfer-2024"
+      ]
+    },
+    {
+      "serviceId": "surrey-police",
+      "note": "March 31, 2027 remains a planned completion date as checked December 8, 2026. Establishment, first deployment, police-of-jurisdiction responsibility, SPOSU conclusion and remaining RCMP assistance are distinct milestones."
+    },
+    {
+      "serviceId": "rcmp-north-vancouver",
+      "note": "The detachment history contains an inconsistent closing reference to BCPP ending in 1951. The same page’s 1950 account and the contemporary federal report establish the 1950 transition; no separate District historical police organization has been inferred from the City’s chief list.",
+      "sourceIds": [
+        "police-north-vancouver-city-historical-source-1",
+        "lineage-rcmp-report-1951"
+      ]
+    },
+    {
+      "serviceId": "rcmp-coquitlam",
+      "note": "Present-day shared-detachment formation date is unverified. The 1951 report separately lists Maillardville and Port Coquitlam; a firsthand veteran memoir describes their later amalgamation after his 1966 posting without giving a year. Municipal boundary changes do not supply that missing detachment date.",
+      "sourceIds": [
+        "lineage-rcmp-report-1951",
+        "lineage-coquitlam-veteran-memoir"
+      ]
+    },
+    {
+      "serviceId": "rcmp-prince-george",
+      "note": "The municipal force’s 1915–1925 period is reported by UNBC from original archival research. Exact founding and municipal-to-BCPP handover dates still need direct records. The 1951 federal municipal inventory proves RCMP service by March 31, 1951 but does not itself establish the precise local takeover date.",
+      "sourceIds": [
+        "lineage-prince-george-research",
+        "lineage-rcmp-report-1951"
+      ]
+    },
+    {
+      "serviceId": "rcmp-burnaby",
+      "note": "The municipal force’s founding date and exact day of the 1935 BCPP takeover were not verified; year-level museum and RCMP evidence is retained."
+    },
+    {
+      "serviceId": "rcmp-richmond",
+      "note": "The cited City Archives distinguishes the November 1940 decision from BCPP records beginning in 1941. A precise January 1, 1941 operational date has not been independently verified and is not asserted."
+    },
+    {
+      "serviceId": "rcmp-nanaimo",
+      "note": "The museum dates an earlier RCMP detachment closure to 1924 and a return in 1950. Those are not assumed to be one continuously operating unit. Municipal force founding and exact 1926 transfer day remain unverified."
+    },
+    {
+      "serviceId": "rcmp-kamloops",
+      "note": "City Archives police records and the 1951 federal RCMP municipal inventory were located. A direct municipal-force founding record and the claimed 1938 BCPP handover were not verified sufficiently for a dated lineage edge; no guessed transition is added."
+    },
+    {
+      "serviceId": "rcmp-kelowna",
+      "note": "The municipal heritage record verifies the 1950 BCPP-to-RCMP change. Earlier Kelowna municipal-force founding and 1932 BCPP transfer dates were not verified in an accessible primary record; no guessed historical predecessor node or causal claim about individual misconduct is added."
+    },
+    {
+      "serviceId": "metro-vancouver-transit-police",
+      "note": "Earlier watchmen and wartime protection units are not fully reconstructed. No exact 1890 founding date is asserted.",
+      "sourceIds": [
+        "metro-vancouver-transit-police-source-3"
+      ]
+    },
+    {
+      "serviceId": "police-bc-transit-special-constables",
+      "note": "The current history summary dates special-constable appointments to December 1985; the legal briefing and 2012 operational review use 1986. The month-level event follows the explicit appointment account and preserves this conflict.",
+      "sourceIds": [
+        "lineage-transit-history-summary",
+        "lineage-transit-legal-framework",
+        "lineage-transit-review"
+      ]
+    },
+    {
+      "serviceId": "metro-vancouver-transit-police",
+      "note": "The statute’s point-in-time notes establish November 30, 2007 continuation under the South Coast name. The agency briefing instead says November 27; the operational review says September 2008. Regulations were amended September 19, 2008. October 15, 2008 is a heraldic confirmation date, not evidence of legal renaming.",
+      "sourceIds": [
+        "lineage-transit-pit",
+        "lineage-transit-legal-framework",
+        "lineage-transit-review",
+        "lineage-transit-reg2008"
+      ]
+    },
+    {
+      "serviceId": "stlatlimx-tribal-police",
+      "note": "Community participation expanded from seven to ten, but individual joining dates are unverified. Traditional-territory extent is not the designated reserve service area.",
+      "sourceIds": [
+        "stlatlimx-about",
+        "stlatlimx-regulation"
+      ]
+    },
+    {
+      "serviceId": "bc-provincial-police",
+      "note": "1858 describes colonial origins;1871 provincial organization and 1895 naming are separate milestones. The federal study identifies 1880 retrospective statutory validation. Early office names and exact constituting dates remain a bounded historical reconstruction, not a complete legal genealogy.",
+      "sourceIds": [
+        "lineage-bcpp-aglg",
+        "lineage-bcpp-legal"
+      ]
+    },
+    {
+      "serviceId": "bc-rcmp",
+      "note": "The 1950 proclamation compresses the transfer into language about forming E Division. RCMP’s divisional history records its 1874 origins. This research therefore represents 1950 as a provincial service transfer, not RCMP/E Division establishment.",
+      "sourceIds": [
+        "lineage-bcpp-rcmp-proclamation",
+        "lineage-rcmp-divisions"
+      ]
+    },
+    {
+      "serviceId": "police-cleu-historical",
+      "note": "March 1999 incorporation of OCABC and February 2000 full operations are distinct. CLEU’s exact dissolution instrument/date has not been verified; neither milestone is silently used as that date.",
+      "sourceIds": [
+        "police-organized-crime-agency-bc-source-1"
+      ]
+    },
+    {
+      "serviceId": "police-organized-crime-agency-bc",
+      "note": "The 2004 arrangement is operational integration. OCABC remains legally distinct within CFSEU-BC. Individual municipal-partner entry dates have not been reconstructed.",
+      "sourceIds": [
+        "police-organized-crime-agency-bc-source-1"
+      ]
+    },
+    {
+      "serviceId": "police-cn",
+      "note": "No dated police-service merger chain or BC Rail police succession was verified. CN’s broad railway-police heritage does not establish the date or identity of each predecessor.",
+      "sourceIds": [
+        "police-cn-source-2"
+      ]
+    },
+    {
+      "serviceId": "police-cpkc",
+      "note": "The April 14, 2023 CP–KCS corporate combination does not itself prove a merger of police services or the effective date of the CPKC Police Service name. No police lineage event is asserted on corporate evidence alone.",
+      "sourceIds": [
+        "police-cpkc-source-2",
+        "lineage-cpkc-company-history"
+      ]
+    },
+    {
+      "serviceId": "police-bnsf",
+      "note": "A Burlington Northern/Santa Fe corporate history cannot by itself establish police-unit continuity. No dated Canadian police merger or predecessor chain was verified.",
+      "sourceIds": [
+        "police-bnsf-source-1"
+      ]
+    },
+    {
+      "serviceId": "police-via-rail",
+      "note": "Official sources conflict: the company history places creation under 2013, while the 2018 annual report says 2015. No single founding event is asserted pending clarification.",
+      "sourceIds": [
+        "police-via-rail-source-2",
+        "police-via-rail-source-5"
+      ]
+    },
+    {
+      "serviceId": "police-colonial-vancouver-island",
+      "note": "The relationship between this colonial force and Victoria Police’s claimed 1858 origins requires further archival verification. The two lineage accounts must not be treated as proof of two wholly separate island forces.",
+      "sourceIds": [
+        "lineage-bcpp-aglg",
+        "lineage-bcpp-legal"
+      ]
+    },
+    {
+      "serviceId": "police-canadian-forces-military",
+      "note": "The 2025–2026 annual report describes Operation FOCUS regional units beginning in August 2026, with Esquimalt Company overseeing Esquimalt and Comox detachments. Its forward-looking wording does not verify implementation or an exact effective day. No completed reorganization event is asserted; earlier naval, army and air-force police lineages also remain undocumented here.",
+      "sourceIds": [
+        "police-canadian-forces-military-source-3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "delta-tfn",
+      "title": "Delta Police — Tsawwassen First Nation Service Team",
+      "url": "https://www.deltapolice.ca/communityprograms/tfnst",
+      "supports": "Police services on TFN Lands including Tsawwassen Mills and Commons under agreement with TFN Executive Council. Current agreement-based Delta policing of TFN lands; supports continuity, not a new 2026 transfer date.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-transition",
+      "title": "Surrey Police — Policing Transition",
+      "url": "https://surreypolice.ca/hello-sps",
+      "supports": "SPS became police of jurisdiction 2024-11-29; latest introduction says District 2 operations began 2026-11-29 and completion due 2027-03-31. Updated introduction says the District 2 final phase began November 29, 2026; March 31, 2027 remains planned. Some lower FAQ and phase text retain older wording, so the dated November 25 release governs the temporary support area.",
+      "retrievalNote": "Some lower FAQ paragraphs retain older District 2 descriptions; use dated 2026-11-25 news for current operational detail.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "surrey-final-phase-2026",
+      "title": "Surrey Police Service Begins Final Phase of Police Transition",
+      "url": "https://www.surreypolice.ca/news-events/news/surrey-police-service-begins-final-phase-of-police-transition",
+      "supports": "From 2026-11-29, RCMP frontline support remains in District 2 east of 152 Street, including Fleetwood and Fraser Heights; SPS provides other services across Surrey; planned completion 2027-03-31. District 2 operational expansion November 29, 2026; temporary RCMP frontline assistance east of 152 Street; final completion planned March 31, 2027.",
+      "publishedAt": "2026-11-25",
+      "date": "2026-11-25",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "esquimalt-policing",
+      "title": "Township of Esquimalt — Policing in Esquimalt",
+      "url": "https://www.esquimalt.ca/public-safety/policing-esquimalt",
+      "supports": "Esquimalt Division is within VicPD, not a separate present-day department. April 2014 framework; August 2022 non-renewal resolution; February 27, 2024 alternative-model exploration; continuing VicPD service and further review in July 2026.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "stlatlimx-about",
+      "title": "Stl’atl’imx Tribal Police Service — About",
+      "url": "https://stlatlimxpolice.ca/?page_id=315",
+      "supports": "Ten participating St’at’imc communities; 1999 designated-force status; traditional territory not itself a definitive service boundary. 1986 security, 1988 peacekeeping, 1992 pilot, 1999 designated-force progression; RCMP authority during pilot; current ten-community membership.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "stlatlimx-regulation",
+      "title": "Stl’atl’imx Tribal Police Service Regulation, B.C. Reg. 389/99",
+      "url": "https://free.bcpublications.ca/civix/document/id/complete/statreg/389_99",
+      "supports": "Legally designated geographic area defined by reserve numbers in Schedule. M 397/99 deposited November 26, 1999, effective December 1, 1999; designated reserve area and board powers. Regulation commencement does not alone date the original unit-creation order.",
+      "date": "1999-12-01",
+      "consolidationDate": "2026-12-01",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "metro-vancouver-transit-police-source-1",
+      "title": "B.C. Regulation 80/2026 — transit policing and law-enforcement units",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v69n09_80-2026",
+      "supports": "Deposit on May 11, 2026 of the transit policing and law-enforcement units regulation; a regulatory event, not police establishment.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "metro-vancouver-transit-police-source-3",
+      "title": "Transit Police — History",
+      "url": "https://transitpolice.ca/about-us/history/",
+      "supports": "Security continuity through BC Electric, BC Hydro and Metro Transit; 1999 employer change.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "metro-vancouver-transit-police-source-4",
+      "title": "Transit Police at 20: Look how far we’ve come! (November 19, 2025)",
+      "url": "https://transitpolice.ca/transit-police-at-20-look-how-far-weve-come/",
+      "supports": "Operational commencement on December 4, 2005, distinct from legal establishment.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-cn-source-2",
+      "title": "CN — CN Police Service",
+      "url": "https://www.cn.ca/en/safety/cn-police-service",
+      "supports": "Current police identity and broad predecessor heritage; no verified date for a specific police-service amalgamation in this research.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-cn-source-3",
+      "title": "BC Police Resources 2022, endnote 4",
+      "url": "https://www2.gov.bc.ca/assets/gov/law-crime-and-justice/criminal-justice/police/publications/statistics/bc-police-resources-2022.pdf",
+      "supports": "Barnston Island Provincial Unit operated from Langley as of March 2022; calls still passed through Surrey dispatch pending technical changes.",
+      "page": 23,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-cpkc-source-2",
+      "title": "CPKC — CPKC Police Service",
+      "url": "https://author.cpkcr.com/en/safety/public-safety/CPKC-Police-Service",
+      "supports": "Current CPKC police identity. Does not establish a dated merger of Canadian police services.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-organized-crime-agency-bc-source-1",
+      "title": "CFSEU-BC — Organized Crime Agency of British Columbia",
+      "url": "https://cfseu.bc.ca/organized-crime-agency-of-british-columbia/",
+      "supports": "Owen Report; March 1999 incorporation; February 2000 full operations;2004 integration; continuing OCABC legal identity.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-via-rail-source-2",
+      "title": "VIA Rail — Company history",
+      "url": "https://corpo.viarail.ca/en/company/our-history",
+      "supports": "Places police-service creation under 2013, conflicting with the 2018 annual report.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-via-rail-source-5",
+      "title": "VIA Rail —2018 Annual Report, printed p.32",
+      "url": "https://corpo.viarail.ca/sites/default/files/publications/rail-annual-report-2018/2018_Annual_Report_EN_1.pdf",
+      "supports": "States police-department establishment in 2015; conflict retained rather than silently resolved.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-canadian-forces-military-source-3",
+      "title": "Canadian Forces Provost Marshal Annual Report 2025–2026 — Operation FOCUS and Figure 1",
+      "url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/provost-marshal-annual-reports/provost-marshal-report-2025-2026.html",
+      "supports": "Describes a planned regional military-policing structure beginning in August 2026, including Western Region and Esquimalt Company oversight of Esquimalt and Comox detachments; the text uses future tense and does not independently confirm implementation.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-bnsf-source-1",
+      "title": "BNSF — Contact and railway-police directory",
+      "url": "https://bnsf.com/contact",
+      "supports": "Current police organization and Canadian contacts; no historical police-merger chronology established.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "bc-provincial-police-source-1",
+      "title": "BC Order in Council 179/1954, first page",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0179_1954",
+      "supports": "Expressly records BCPP disbandment as of August 15, 1950.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-matsqui-historical-source-1",
+      "title": "Abbotsford Police Department — Our History",
+      "url": "https://www.abbypd.ca/our-history",
+      "supports": "Matsqui’s 1905, 1925, 1950, 1955 and 1995 changes; cost and service-allocation reasons.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-surrey-historical-source-3",
+      "title": "Surrey Policing Transition Report, 2019, page 13",
+      "url": "https://edit.surreypolice.ca/sites/default/files/media/documents/SurreyPolicingTransitionReport.pdf",
+      "supports": "Original Surrey police force preceded RCMP municipal takeover on May 1, 1951. The report was made public June 3, 2019.",
+      "page": 13,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-esquimalt-historical-source-1",
+      "title": "Township of Esquimalt — Policing Service Delivery Model Review, December 2023, section 1.1",
+      "url": "https://www.esquimalt.ca/sites/default/files/docs/public-safety/Police/Attachment_2_-_Policing_Service_Delivery_Model_Review_Interim_Report_December_2023.pdf",
+      "supports": "1912 Esquimalt police establishment; 2003 merger; framework expiry or termination does not itself undo amalgamation.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-esquimalt-historical-source-2",
+      "title": "Esquimalt Archives — Esquimalt Police-Fire Department authority record",
+      "url": "https://archives.esquimalt.ca/index.php/esquimalt-b-c-esquimalt-police-fire-department",
+      "supports": "September 1943 formal addition of firefighting duties; Police-Fire Chief title in 1957; police-fire separation and police amalgamation announced in 2002. This does not prove creation of a separate legal police body in 1943.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-point-grey-historical-source-1",
+      "title": "Vancouver Police Department — Vancouver Police Chiefs",
+      "url": "https://vpd.ca/vancouver-police-chiefs/",
+      "supports": "Explicit police-department amalgamation of Point Grey and South Vancouver with Vancouver in 1929; Bingham became chief.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-point-grey-historical-source-2",
+      "title": "Vancouver Police Department — History",
+      "url": "https://vpd.ca/about-the-vpd/history/",
+      "supports": "John Stewart sworn as first Chief Constable May 10, 1886; 1929 municipal amalgamation and police sub-stations in Point Grey and South Vancouver.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "police-north-vancouver-city-historical-source-1",
+      "title": "RCMP — North Vancouver: Our history",
+      "url": "https://rcmp.ca/en/bc/north-vancouver/about",
+      "supports": "City first chief appointed in 1907; BCPP assumed City and District duties October 15, 1934; local account places RCMP contract transition in 1950. A closing reference to BCPP ending in 1951 conflicts with the same page and contemporary 1951 federal report; it is not used.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "rcmp-langley-source-4",
+      "title": "Township of Langley — Joint policing agreement terminated; service continues",
+      "url": "https://www.tol.ca/en/news/joint-policing-agreement-terminated-rcmp-service-delivery-continues.aspx",
+      "supports": "Agreement termination and transfer of facility ownership May 10, 2025; Township says administrative de-integration work continues and no interruption of RCMP service.",
+      "publishedAt": "2025-05-10",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "rcmp-langley-source-5",
+      "title": "Langley City — Responds to termination of shared policing agreement",
+      "url": "https://www.langleycity.ca/news/city-langley-responds-termination-shared-policing-agreement",
+      "supports": "1993 facility/shared municipal staffing agreement ended May 10, 2025. City states this is distinct from operational de-integration and that provincial approval had not occurred as of May 12, 2025.",
+      "publishedAt": "2025-05-12",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "rcmp-pitt-meadows-source-2",
+      "title": "RCMP — Pitt Meadows detachment",
+      "url": "https://rcmp.ca/en/bc/pitt-meadows",
+      "supports": "Current named service communities are City of Pitt Meadows and q̓ic̓əy̓ (Katzie) First Nation; April 1, 2026 separation notice.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-abbotsford-patent",
+      "title": "British Columbia Gazette, March 2, 1995 — Abbotsford/Matsqui Letters Patent",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/hbcgaz1/1106710012",
+      "supports": "Amended incorporation arrangements effective January 1, 1995; municipal context for the police name and coverage change. This is a municipal instrument, not by itself a police merger record.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-central-saanich",
+      "title": "District of Central Saanich — History & Heritage Sites",
+      "url": "https://www.centralsaanich.ca/our-community/history-heritage-sites",
+      "supports": "Municipal separation from Saanich in 1950 and incorporation December 12, 1950; police and fire departments added in 1951. Rural-heritage rationale is stated for municipal separation, not separately for policing.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-central-saanich-plan",
+      "title": "Central Saanich Police Service — 2023 Strategic Plan",
+      "url": "https://www.cspolice.ca/sites/default/files/images/CSPS%20Strategic%20Plan%20FINAL.pdf",
+      "supports": "Chief's message dates formation to 1951, initially with one Chief Constable. The municipal history supplies the separate 1950 incorporation date.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-saanich",
+      "title": "Saanich Police Department Recruiting — History of the Saanich Police Department",
+      "url": "https://joinspd.ca/history-of-the-saanich-police-department/",
+      "supports": "Formation in 1906 shortly after incorporation; first constable and sanitary inspector John Jabez Russell.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-saanich-archives",
+      "title": "District of Saanich Archives — Royal Oak timeline",
+      "url": "https://www.saanich.ca/assets/Parks~Recreation~and~Community~Services/Documents/Archives~Collections~and~Research/Royal%20Oak%20timeline.pdf",
+      "supports": "1906 police formation; first recorded complaint May 12 is not presented as the appointment or establishment date.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-oak-bay",
+      "title": "Oak Bay Police Department — History",
+      "url": "https://oakbaypolice.org/about/history/",
+      "supports": "1906 beginnings with one constable; 1912 police station and expanded force. July 2 is identified as municipal incorporation, not independently as the officer's appointment date.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-west-vancouver",
+      "title": "District of West Vancouver — 2012 Annual Report, Police section, page 12",
+      "url": "https://westvancouver.ca/sites/default/files/media/documents/DWVAnnualReport2012.pdf",
+      "supports": "The police centennial account explicitly identifies May 7, 1912 as the first Chief Constable hiring date (PDF page 18).",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-delta",
+      "title": "Delta Police Board — Governance Manual, May 18, 2022, page 4",
+      "url": "https://deltapolice.ca/sites/default/files/documents/2022-05/DPB%20GOVERNANCE%20MANUAL%20-%20May%2018%202022.pdf",
+      "supports": "Municipal clerk designated constable in 1887; department formed with the first full-time constable Joseph Jordan in 1888.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-delta-tfn-agreement",
+      "title": "B.C. Ministerial Order 79/2009 — Tsawwassen First Nation Police Services Agreement and amendment",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0079_2009",
+      "supports": "Appendix I agreement term starts September 4, 2007; TFN requested Delta policing of scheduled lands. Appendix II dated April 3, 2009 adapts the agreement to the TFN Final Agreement and TFN law enforcement.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-tfn-report",
+      "title": "Tsawwassen First Nation — 2007/2008 Annual Report, page 10",
+      "url": "https://tsawwassenfirstnation.com/pdfs/TFN-About/Information-Centre/Annual-Reports/2007-2008_Annual_Report.pdf",
+      "supports": "TFN reports completed transfer of policing from RCMP to Delta and improved response timeliness. The report is retrospective and does not independently give the transfer day.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-nelson-anniversary",
+      "title": "Nelson Police Department — 120th anniversary letter, February 16, 2017",
+      "url": "https://nelson.civicweb.net/document/54880/NPD%20120%20Year%20Anniversary.pdf?handle=8B1D7AE8CDF942FCBA303398C99A4B68",
+      "supports": "First Chief Constable Robert A. Winearls appointment stated as April 17, 1897; conflicts with another department publication.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-nelson-report",
+      "title": "Nelson Police Department — archived annual report, ArchiveCenter item 177",
+      "url": "https://nelsonpolice.ca/ArchiveCenter/ViewFile/Item/177",
+      "supports": "Department history states first officer appointed at council meeting April 22, 1897 (PDF page 23); conflicts with anniversary letter. Both support April 1897.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-new-west-report",
+      "title": "New Westminster Police — 2009 Annual Report",
+      "url": "https://www.nwpolice.org/wp-content/uploads/2009-Annual-Report.pdf",
+      "supports": "The department's own report identifies its service history as beginning in 1873.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-new-west-truth",
+      "title": "City of New Westminster — Truth Before Reconciliation: Our Journey, 2023, police history",
+      "url": "https://yearoftruth.ca/wp-content/uploads/2023/06/CityofNewWest-YearofTruth-Journal-2023.pdf",
+      "supports": "The City's own reconciliation account attributes the 1873 first-constable hiring to displacement of Indigenous residents and colonial control; retain attribution.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-new-west-publisher",
+      "title": "City of New Westminster — publication of Truth Before Reconciliation journal, June 27, 2023",
+      "url": "https://www.newwestcity.ca/2023/06/27/the-city-of-new-westminster-publishes-truth-before-reconciliation-journal-as-part-of-a-year-of-truth.php",
+      "supports": "Confirms that the Year of Truth journal is a City publication, rather than an unaffiliated historical commentary.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-port-moody",
+      "title": "Port Moody Police Department — History",
+      "url": "https://www.portmoodypolice.com/about/history/",
+      "supports": "Council chose its own department upon 1913 incorporation, with one Chief Constable; BCPP assistance from New Westminster did not make it part of BCPP.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-south-vancouver-archives",
+      "title": "City of Vancouver Archives — Corporation of the District of South Vancouver sousfonds",
+      "url": "https://searcharchives.vancouver.ca/corporation-of-district-of-south-vancouver-sousfonds",
+      "supports": "Municipal division January 1, 1908 and municipal amalgamation January 1, 1929; transfer of policing mandate to Board of Police Commissioners in 1915. Municipal dates alone do not prove police force creation or split.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-point-grey-museum",
+      "title": "Museum of Vancouver — Point Grey Police epaulette, H973.916.2",
+      "url": "https://openmovportal.ca/argus/final/ViewRecord.aspx?record=9334561f-e740-4461-ac01-67dcead55dd2&template=Object",
+      "supports": "Museum catalogue explicitly dates Point Grey police organization to January 1908 and amalgamation with Vancouver to 1929. The artifact-use dating is partly inferential and is not used as a logo adoption date.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-victoria",
+      "title": "Victoria Police Department — History",
+      "url": "https://www.vicpd.ca/About%20Us/history",
+      "supports": "July 1858 appointment of Augustus Pemberton and organization of colonial Victoria Metropolitan Police, described as VicPD's forerunner; earlier ad hoc policing also existed.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-victoria-esquimalt-announcement",
+      "title": "Province of B.C. — Local police join forces to enhance public safety, July 26, 2002",
+      "url": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2002PSSG0017-000590.htm",
+      "supports": "Government's stated merger reasons: reduced duplication and costs, stronger specialist resources, training and service. These were stated expectations, not a finding that savings were subsequently achieved.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-victoria-esquimalt-order",
+      "title": "Ministerial Order 365/2002 — Victoria and Esquimalt Municipal Policing Reorganization Order",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/mo/hmo/m0365_2002",
+      "supports": "Order dated December 18, 2002; section 5 legally amalgamates departments January 1, 2003, transfers staff and applies to both municipalities.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-victoria-esquimalt-oic",
+      "title": "Order in Council 1137/2002",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1137_2002",
+      "supports": "December 18, 2002 approval of ministerial reorganization order. Distinguish from July 2002 OIC 732, the earlier planning order.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-esquimalt-2012",
+      "title": "Province of B.C. — Province releases report on Victoria-Esquimalt policing, accepts recommendations, June 27, 2012",
+      "url": "https://news.gov.bc.ca/releases/2012JAG0127-000944",
+      "supports": "2011 review included Victoria and RCMP proposals; June 27, 2012 Province supported retaining amalgamation with improved governance, funding and conflict resolution. Proposed future renaming is not evidence it occurred.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-esquimalt-2026",
+      "title": "Township of Esquimalt — Staff Report SI-26-016, approved July 20, 2026",
+      "url": "https://esquimalt.ca.legistar.com/LegislationDetail.aspx?FullText=1&GUID=13C83A0A-B799-45F6-97D6-E1C88EF6934D&ID=41760",
+      "supports": "Current review identifies operational, financial and governance barriers to new department; recommends continuing framework and regionalization discussions. Council directed orientation and strategic discussion for 2026–2030 term, not a police separation.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-island-planning-2003",
+      "title": "Order in Council 767/2003 — Central Saanich, Oak Bay, Saanich and Victoria Police Force Integration Planning Order",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0767_2003",
+      "supports": "July 24, 2003 planning committee for integrated specialized services alongside dedicated local patrol and school liaison; establishes planning, not an amalgamated police department.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-island-consultation-2003",
+      "title": "Province of B.C. — Public feedback invited on police integration report, December 5, 2003",
+      "url": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2003PSSG0042-001089.htm",
+      "supports": "Report submitted and public consultation opened; options still under consideration. Not evidence that all recommendations were implemented.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-saanich-dispatch-2004",
+      "title": "District of Saanich — 2005 Annual Report, page 22",
+      "url": "https://www.saanich.ca/assets/Local~Government/Documents/Corporate~and~Annual~Reports/2005%20Annual%20Report.pdf",
+      "supports": "In 2004 Oak Bay dispatch and out-of-hours telephone complaints/inquiries were integrated into Saanich Police Telecoms Centre.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-island-dispatch-2019",
+      "title": "E-Comm — Winter 2019 newsletter",
+      "url": "https://www.ecomm911.ca/wp-content/uploads/2019/03/ecommunique_winter2019_web.pdf",
+      "supports": "Transition from three dispatch centres took place January 22–February 5, 2019; four municipal departments and eleven RCMP detachments; first cutover January 22.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "mun-hist-island-dispatch-opening",
+      "title": "E-Comm — New post-disaster emergency communication centre enhances public safety, March 6, 2019",
+      "url": "https://www.ecomm911.ca/news-release-new-post-disaster-emergency-communication-centre-enhances-public-safety-for-central-and-southern-vancouver-island-residents/",
+      "supports": "Official opening after operational cutovers; documented reasons include cross-border coordination, capacity, efficiency and disaster resilience. Police dispatch consolidation is not force amalgamation.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-ridge-meadows-split-2026",
+      "title": "RCMP — De-integration of Ridge Meadows RCMP",
+      "url": "https://rcmp.ca/en/bc/ridge-meadows/news/2026/04/4351671",
+      "supports": "Official completed detachment separation effective April 1, 2026; provincial approval in 2021; Maple Ridge facility renamed; continuing Lower Mainland integrated support.",
+      "publishedAt": "2026-04-01",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-surrey-about",
+      "title": "Surrey Police Service — About SPS and local policing history",
+      "url": "https://surreypolice.ca/about-sps",
+      "supports": "Original Surrey Police Department established in 1887; first officer arrived March 18, 1887. Distinguishes that department from the new SPS established in 2020.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-sps-establishment",
+      "title": "SPS — Open letter to council and residents",
+      "url": "https://surreypolice.ca/news-events/news/open-letter-surrey-police-service-council-and-residents",
+      "supports": "SPS expressly dates its establishment to August 6, 2020; provincial approval in February 2020 followed the municipal request of November 2018.",
+      "publishedAt": "2023-05-24",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-sps-first-deployment",
+      "title": "SPS — Officers respond to over 1,000 calls since deployment",
+      "url": "https://www.surreypolice.ca/news-events/news/sps-officers-respond-over-1000-calls-deployment",
+      "supports": "First SPS operational deployment November 29, 2021; officers integrated with Surrey RCMP while RCMP remained police of jurisdiction.",
+      "publishedAt": "2022-01-06",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-sps-poj-2024",
+      "title": "SPS — Surrey Police Service becomes police of jurisdiction",
+      "url": "https://www.surreypolice.ca/news-events/news/surrey-police-service-becomes-police-of-jurisdiction-city-of-surrey",
+      "supports": "SPS assumed overarching local policing responsibility at midnight November 29, 2024. Provincial RCMP assistance continued.",
+      "publishedAt": "2024-11-29",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-sposu-creation",
+      "title": "RCMP — Statement on the first anniversary of SPOSU operations",
+      "url": "https://rcmp.ca/en/bc/news/2025/11/4347737",
+      "supports": "RCMP expressly states that on November 29, 2024 Surrey RCMP became SPOSU, with temporary support mandate, and describes the former municipal detachment as closed.",
+      "publishedAt": "2025-11-19",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-sposu-conclusion",
+      "title": "RCMP — SPOSU marks conclusion of service in Surrey",
+      "url": "https://rcmp.ca/en/bc/surrey/news/2026/11/4358967",
+      "supports": "RCMP announcement sets November 29, 2026 for ending the named SPOSU temporary role and its two-year memorandum; integrated and provincial RCMP presence continues.",
+      "publishedAt": "2026-11-20",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-rcmp-report-1951",
+      "title": "RCMP Commissioner’s Report for year ended March 31, 1951",
+      "url": "https://www.publicsafety.gc.ca/lbrr/archives/rcmp-rrcmp-1951-eng.pdf",
+      "supports": "Pages 7–8 document provincial duties and 46 existing municipal contracts passing to RCMP August 15, 1950. Printed page 72 lists municipalities policed March 31, 1951; this inventory is evidence of service, not every present-day detachment’s creation.",
+      "pages": [
+        7,
+        8,
+        72
+      ],
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-langley-notice",
+      "title": "Langley City — January 27, 2025 council meeting highlights",
+      "url": "https://www.langleycity.ca/news/january-27-2025-regular-council-meeting-highlights",
+      "supports": "Council motion records Township termination notice served May 10, 2023 for the Capital and Operations Cost Sharing Agreement; separate Police Servicing Agreement had expired December 31, 2022.",
+      "publishedAt": "2025-01-27",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-langley-township-proposal",
+      "title": "Township of Langley — Moves forward with RCMP deintegration",
+      "url": "https://www.tol.ca/en/news/township-moves-forward-with-rcmp-deintegration.aspx",
+      "supports": "Township describes a council decision to seek a standalone RCMP detachment, motivated by growth, dedicated resources and differing municipal priorities; RCMP membership would continue.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-langley-township-annual-2025",
+      "title": "Township of Langley — Draft 2025 Annual Report, Mayor’s Message",
+      "url": "https://www.tol.ca/en/the-township/resources/plans-reports-strategies/Annual-Reports/Draft-2025-Annual-Report-and-Financial-Statement.pdf",
+      "supports": "Mayor’s Message states Township detachment became autonomous May 10, 2025. Retained as conflicting municipal evidence rather than an independently confirmed RCMP split.",
+      "page": 4,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-barnston-transfer-2024",
+      "title": "RCMP — Barnston Island will continue to be served by the RCMP",
+      "url": "https://bc-archives.rcmp.ca/ViewPage0184.html?contentId=85969&detachmentDataId=43615&languageId=1&siteNodeId=2314&wbdisable=true",
+      "supports": "Official public service transition from Surrey RCMP to Langley RCMP effective November 5, 2024; Barnston remains provincial jurisdiction; includes Katzie First Nation on the island.",
+      "publishedAt": "2024-11-01",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-burnaby-museum",
+      "title": "Burnaby Village Museum — History of Burnaby Resource Guide",
+      "url": "https://www.burnabyvillagemuseum.ca/assets/Resources/History%20of%20Burnaby%20Resource%20Guide.pdf",
+      "supports": "Municipal museum’s account states that Burnaby municipal police were replaced by BCPP in 1935; associates the change with economy and suppression of unemployed protesters.",
+      "page": 14,
+      "sourceKind": "municipal-museum-history",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-burnaby-rcmp",
+      "title": "RCMP — About Burnaby RCMP",
+      "url": "https://rcmp.ca/en/bc/burnaby/corporate-information/about-burnaby-rcmp",
+      "supports": "RCMP itself dates service in Burnaby to 1950; does not give a local establishment day.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-richmond-archives",
+      "title": "City of Richmond Archives — Fall 2013 newsletter, Early records of policing",
+      "url": "https://www.richmond.ca/__shared/assets/newsletterfall201336765.pdf",
+      "supports": "Council chose BCPP in November 1940; BCPP records cover 1941–1950; RCMP took over municipal policing in August 1950. Describes predecessor Richmond police records.",
+      "page": 2,
+      "sourceKind": "municipal-archival-description",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-coquitlam-archives",
+      "title": "City of Coquitlam Archives — Emeri Paré authority record EP-2013-10",
+      "url": "https://searcharchives.coquitlam.ca/index.php/emeri-pare",
+      "supports": "Cites council minutes: J.R. Edwards selected September 18, 1911; municipal policing contracted to BCPP in 1927. Preserves precise appointment and year-only transfer.",
+      "sourceKind": "municipal-archival-description",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-poco-heritage",
+      "title": "PoCo Heritage — Policing PoCo",
+      "url": "https://pocoheritage.org/policing-in-poco/",
+      "supports": "Heritage archive’s history records 1913 staff migration with Port Coquitlam incorporation, municipal force replacement by BCPP in 1926, and RCMP succession in 1950.",
+      "sourceKind": "local-archive-history",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-coquitlam-veteran-memoir",
+      "title": "RCMP Veterans’ Association — Jim Warren’s firsthand reserve memoir",
+      "url": "https://www.rcmpvets.ca/Warehouse/Documents/RCMP_Reserve_Jim_Warren.pdf",
+      "supports": "Page 8 recalls Maillardville and Port Coquitlam RCMP detachments amalgamating at Christmas Way sometime after his 1966 posting; no exact amalgamation year given.",
+      "page": 8,
+      "sourceKind": "firsthand-memoir",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-nanaimo-museum",
+      "title": "Nanaimo Museum — Nanaimo Chronicles 1774–2000",
+      "url": "https://nanaimomuseum.ca/wp-content/uploads/2016/06/nanaimobctimeline.pdf",
+      "supports": "Museum timeline: municipal force replaced by BCPP in 1926; RCMP took over August 15, 1950. Also records a different earlier RCMP presence ending 1924; no continuous unit lineage is assumed.",
+      "pages": [
+        15,
+        19
+      ],
+      "sourceKind": "municipal-museum-history",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-prince-george-research",
+      "title": "UNBC — Revisiting Prince George’s crime history",
+      "url": "https://www.unbc.ca/newsroom/unbc-stories/revisiting-prince-georges-crime-history",
+      "supports": "University report of historian Jonathan Swainger’s original archival research identifies the Prince George municipal force as operating 1915–1925. Does not supply exact founding or replacement dates.",
+      "publishedAt": "2023-11-09",
+      "sourceKind": "institutional-original-research-report",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-kelowna-gurr",
+      "title": "City of Kelowna — Gurr House heritage record",
+      "url": "https://www.kelowna.ca/rest/heritage-buildings",
+      "supports": "Municipal heritage record describes BCPP policing in Kelowna and replacement by RCMP in 1950; does not provide a local transfer day or date of the earlier municipal-to-BCPP change.",
+      "sourceKind": "municipal-heritage-record",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-transit-history-summary",
+      "title": "Transit Police — history summary, pp.1–2",
+      "url": "https://transitpolice.ca/wp-content/uploads/_pda/2023/05/Transit-Police-History.pdf",
+      "supports": "December 1985 appointments, limited special-constable powers, and training into the police service in 2005.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-transit-legal-framework",
+      "title": "Transit Police — historical legal framework, pp.3–6",
+      "url": "https://transitpolice.ca/wp-content/uploads/_pda/2023/05/kind-history-info.2005.pdf",
+      "supports": "Ministerial Order M 373 dated October 20, 2004. Contains placeholders and a November 27, 2007 commencement statement that conflicts with statutory point-in-time notes.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-transit-m373-resume",
+      "title": "BC Laws — 2004 orders resume, volume 31, number 27, Ministerial Order 373",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2004resume27",
+      "supports": "Government record of creation of the Greater Vancouver Transportation Authority Police Service and designated board.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-transit-act",
+      "title": "South Coast British Columbia Transportation Authority Act, s.2(1.1)–(1.2)",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98030_01",
+      "supports": "Express statutory continuation of the police service and board under their South Coast names.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-transit-pit",
+      "title": "SCBCTA Act — point-in-time amendment notes for s.2",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/consol41/consol41/98030_pit",
+      "supports": "Section 2(1.1)–(1.2) added by 2007-41-6 effective November 30, 2007 under BC Reg 399/2007. An archived consolidation is used for historical commencement evidence.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-transit-reg2008",
+      "title": "BC Reg 257/2008 — police regulation name amendments",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v51n18_257-2008",
+      "supports": "September 19, 2008 deposit of amendments changing the police service name in regulations; separate from 2007 statutory continuation.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-transit-review",
+      "title": "Transit Police Operational Review, approved May 2012, history §§2.2 and 2.9–2.14",
+      "url": "https://transitpolice.ca/wp-content/uploads/2016/04/Transit-Police-Operational-Review-FOI-Request.pdf",
+      "supports": "Distinguishes 2004 designation and 2005 operational rollout; records Transit Police working name in 2008. Uses 1986 for special-constable origins and September 2008 for formal renaming.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-bcpp-aglg",
+      "title": "BC Auditor General for Local Government — Port Alberni policing audit (December 2015), printed p.14, §§2.3.28–2.3.29",
+      "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/local-governments/facts-framework/aglg/aglg_policing_port_alberni.pdf",
+      "supports": "1858 colonial origins, 1866 amalgamation, 1871 BC Constabulary, 1895 BCPP name, 1950 RCMP contract. Retrospective official history, not a reproduced original constituting instrument.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-bcpp-legal",
+      "title": "Law Reform Commission of Canada — Legal Status of the Police (1982), printed pp.44–45",
+      "url": "https://publications.gc.ca/collections/collection_2022/jus/J32-6-4-1982-eng.pdf",
+      "supports": "Separate colonial forces were the nucleus of provincial policing. Discusses 1871 provincial organization, 1880 retrospective statutory validation and 1895 legislation.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-bcpp-rcmp-proclamation",
+      "title": "BC proclamation — Royal Canadian Mounted Police Appreciation Day 2020",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/proclamations/proclamations/RCMPApprcDy2020",
+      "supports": "Connects August 15, 1950 BCPP dissolution with members joining the RCMP. Its compressed wording about forming E Division must not be treated as E Division’s original founding date.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-rcmp-origins",
+      "title": "RCMP — Origin story",
+      "url": "https://rcmp.ca/en/history-rcmp/rcmp-origin-story",
+      "supports": "BC provincial policing contract began in August 1950; the RCMP already existed.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-rcmp-divisions",
+      "title": "RCMP — History of the divisions",
+      "url": "https://rcmp.ca/en/history-rcmp/divisions",
+      "supports": "E Division existed in 1874, was in Vancouver by 1919 and assumed its BC provincial role in 1950.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "lineage-cpkc-company-history",
+      "title": "CPKC — Company history",
+      "url": "https://author.cpkcr.com/en/about-cpkc/history",
+      "supports": "April 14, 2023 corporate combination of CP and KCS; insufficient by itself to prove a police-service merger or rename effective on that date.",
+      "checkedAt": "2026-12-08"
+    }
+  ]
+}

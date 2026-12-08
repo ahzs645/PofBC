@@ -185,3 +185,63 @@
 @media (prefers-reduced-motion: reduce) {
   .police * { scroll-behavior: auto; }
 }
+
+.police__modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.police__modes button { min-height: 44px; padding: 10px 17px; border: 1px solid var(--mid); border-radius: 6px; background: var(--surface); color: var(--ink-muted); font: inherit; font-size: .85rem; cursor: pointer; }
+.police__modes button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 650; }
+.police__modes button span { margin-inline-start: 7px; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.police-history { border-top: 1px solid var(--outline); padding-top: 25px; }
+.police-history__header { max-width: 85ch; margin-bottom: 25px; }
+.police-history__header h3 { margin: 0 0 14px; font-size: clamp(26px, 3.5vw, 40px); line-height: 1.17; letter-spacing: -.035em; font-weight: 600; scroll-margin-top: 100px; }
+.police-history__header > p:not(.police__eyebrow) { font-size: .9rem; line-height: 1.65; }
+.police-history__toolbar .police__filter { flex: 1 1 190px; }
+.police-history__toolbar .police__search { flex-basis: 100%; }
+.police-history__events { list-style: none; display: grid; gap: 20px; margin: 22px 0; padding: 0; }
+.police-history__events > li { min-width: 0; }
+.police-history__event { min-width: 0; padding: clamp(19px, 2.6vw, 30px); border: 1px solid var(--outline); border-radius: 9px; background: var(--surface); overflow-wrap: anywhere; }
+.police-history__event[data-event-status="proposed"], .police-history__event[data-event-status="planned"] { border-style: dashed; }
+.police-history__event-meta { display: flex; flex-wrap: wrap; gap: 7px 15px; align-items: center; color: var(--ink-muted); font-size: .75rem; line-height: 1.5; }
+.police-history__event-meta time { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.police-history__status { padding: 3px 7px; border: 1px solid var(--mid); border-radius: 3px; font-size: .68rem; }
+.police-history__status[data-status="proposed"], .police-history__status[data-status="planned"] { color: var(--ink); border-style: dashed; font-weight: 650; }
+.police-history__event :is(h4, h5) { margin: 13px 0 7px; color: var(--ink); font-size: clamp(17px, 1.8vw, 22px); line-height: 1.3; font-weight: 650; letter-spacing: -.02em; }
+.police-history__area { margin: 0 0 16px; color: var(--ink-muted); font-size: .77rem; line-height: 1.5; }
+.police-history__summary, .police-history__reason { margin: 15px 0 0; font-size: .86rem; line-height: 1.65; }
+.police-history__reason { padding-inline-start: 12px; border-inline-start: 2px solid var(--mid); color: var(--ink-muted); }
+.police-history__reason strong { color: var(--ink); font-weight: 600; }
+.police-history__flow { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: center; gap: 14px; margin: 20px 0; }
+.police-history__side { min-width: 0; display: grid; gap: 8px; }
+.police-history__role { color: var(--ink-muted); font-size: .7rem; line-height: 1.45; font-weight: 600; }
+.police-history__arrow { justify-self: center; color: var(--ink-muted); font-size: 1.3rem; }
+.police-history__service { display: grid; gap: 6px; min-height: 44px; padding: 12px 14px; border: 1px solid var(--mid); border-radius: 5px; color: var(--ink); text-decoration: none; background: var(--surface); }
+.police-history__service:hover { border-color: var(--ink); }
+.police-history__service[data-current="true"] { border-color: var(--ink); border-inline-start-width: 3px; }
+.police-history__service strong { font-size: .82rem; line-height: 1.5; font-weight: 600; }
+.police-history__service > span { color: var(--ink-muted); font-size: .68rem; line-height: 1.4; }
+.police-history__participants { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; margin-top: 18px; }
+.police-history__event .police__event-sources { border-top: 1px solid var(--outline); margin-top: 18px; padding-top: 12px; gap: 7px; }
+.police-history__permalink { display: inline-block; min-height: 44px; padding-top: 15px; color: var(--ink); font-size: .76rem; text-underline-offset: 3px; }
+.police-history__notes { padding-inline-start: 18px; font-size: .8rem; line-height: 1.6; color: var(--ink-muted); }
+.police-history__family-links { margin: 14px 0 20px; }
+.police-history__names { display: grid; gap: 10px; padding-inline-start: 12px; border-inline-start: 2px solid var(--mid); margin: 18px 0; }
+.police-history__names dt { color: var(--ink-muted); font-size: .72rem; }
+.police-history__names dd { margin: 4px 0 0; font-size: .84rem; line-height: 1.5; }
+.police-history__reason a { color: inherit; text-underline-offset: 3px; }
+.police-history__event--compact { padding: 17px; }
+.police-history__event--compact h5 { font-size: 1rem; }
+.police-history__event--compact .police-history__flow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.police-history__event--compact .police-history__arrow { transform: rotate(90deg); }
+.police-history__event--compact .police-history__summary, .police-history__event--compact .police-history__reason { font-size: .8rem; }
+.police-history__events--detail { gap: 15px; }
+.police-history > .disclosure { margin-top: 28px; }
+.police-history .disclosure__body { font-size: .84rem; line-height: 1.65; }
+.police-history .disclosure__body .police__scope-guide { padding-top: 0; border: 0; margin-top: 10px; }
+
+@media (max-width: 620px) {
+  .police-history__flow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .police-history__arrow { transform: rotate(90deg); }
+  .police-history__event { padding: 18px 15px; }
+  .police-history__toolbar .police__filter { flex-basis: 100%; }
+  .police-history .police__filter-summary .police__exports { width: 100%; }
+  .police-history .police__exports button { flex: 1; }
+}

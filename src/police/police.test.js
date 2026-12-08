@@ -86,7 +86,8 @@ test('Stl’atl’imx designated reserve IDs retain source repetitions and leadi
   assert.ok(references.includes('00017'))
   assert.equal(references.filter((id) => id === '08117').length, 2)
   assert.ok(record.jurisdictionNotes.some((note) => note.includes('traditional territory')))
-  assert.deepEqual(record.history[0].sourceIds, ['stlatlimx-regulation', 'stlatlimx-about'])
+  assert.deepEqual(record.history.find((event) => event.id === 'stlat-service-area-regulation-1999').sourceIds, ['stlatlimx-regulation'])
+  assert.equal(record.history.find((event) => event.id === 'stlat-independent-designation-1999').datePrecision, 'year')
 })
 
 test('identity adapters preserve existing Transit holdings and exclude individual RCMP offices', () => {
@@ -136,7 +137,8 @@ test('view is lazy-loaded, navigable and clears its URL state when changing view
   const loaders = readFileSync(new URL('../site/viewLoaders.js', import.meta.url), 'utf8')
   assert.match(app, /const PoliceView = lazyView\('police', 'PoliceView'\)/)
   assert.match(app, /<PoliceView key=\{visit\}/)
-  assert.match(app, /'police', 'police-query', 'police-category'\]\) url\.searchParams\.delete/)
+  const cleanup = app.split('\n').find((line) => line.includes('url.searchParams.delete(key)'))
+  for (const key of ['police', 'police-query', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) assert.ok(cleanup.includes(`'${key}'`), `View cleanup omits ${key}`)
   assert.match(menu, /id: 'police', label: 'Police Services'/)
   assert.match(loaders, /police: \(\) => import\('\.\.\/police\/PoliceView\.jsx'\)/)
 })

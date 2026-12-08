@@ -41,6 +41,7 @@ export const RELATED_BODY_KINDS = {
   'transit-police': 'Transit police service',
   'police-service': 'Police service',
   'police-unit': 'Integrated police unit',
+  'historical-policing-program': 'Historical policing or security program',
   'regional-federation': 'Regional federation',
   'ferry-authority': 'Ferry authority',
   'emergency-communications': 'Emergency communications corporation',
@@ -83,7 +84,7 @@ export const RELATED_BODY_KINDS = {
  * own kind and governance.
  */
 export const RELATED_BODY_GROUPS = [
-  { id: 'police-services', label: 'Police services and integrated units', kinds: ['police-service', 'police-unit'] },
+  { id: 'police-services', label: 'Police services, units and programs', kinds: ['police-service', 'police-unit', 'historical-policing-program'] },
   { id: 'school-districts', label: 'School districts', kinds: ['school-district', 'francophone-school-district'] },
   { id: 'transit', label: 'Transit in Metro Vancouver', kinds: ['regional-transportation-authority', 'transit-company', 'transit-police'] },
   { id: 'services', label: 'Regional and public services', kinds: ['regional-federation', 'ferry-authority', 'emergency-communications', 'statutory-authority', 'independent-regulator', 'corporate-subsidiary', 'gaming-centre', 'statutory-foundation', 'project-authority', 'exhibition-corporation', 'provincial-society', 'service-brand'] },
@@ -165,6 +166,7 @@ export const RELATED_BODIES = [
   },
   {
     id: 'metro-vancouver-transit-police', name: 'Metro Vancouver Transit Police', shortName: 'Transit Police',
+    policeService: 'metro-vancouver-transit-police', policeHistoryFamily: 'transit',
     policeService: 'metro-vancouver-transit-police',
     aliases: ['Transit Police', 'TransLink Security Management Ltd.', 'TSML', 'South Coast British Columbia Transportation Authority Police Service'],
     kind: 'transit-police', officialUrl: 'https://transitpolice.ca/',

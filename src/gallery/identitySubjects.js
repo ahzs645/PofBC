@@ -76,6 +76,7 @@ export const IDENTITY_KIND_LABELS = {
   "corporate-subsidiary": "Corporate subsidiary",
   "police-service": "Police service",
   "police-unit": "Integrated police unit",
+  "historical-policing-program": "Historical policing or security program",
   "service-brand": "Service or program brand",
   "municipal-service": "Municipal service",
   "crown-corporation": "Crown corporation",
@@ -108,6 +109,7 @@ export const IDENTITY_KIND_LABELS = {
 }
 
 export const IDENTITY_RELATION_LABELS = {
+  'integrated-with': 'Integrated operationally with',
   'co-publisher-with': 'Co-publisher with',
   'charitable-partner-of': 'Official charitable partner of',
   'renamed-from': 'Renamed from',
@@ -414,6 +416,8 @@ const CURATED_SUBJECTS = [
   },
   {
     "id": "metro-vancouver-transit-police",
+    "policeService": "metro-vancouver-transit-police",
+    "policeHistoryFamily": "transit",
     "policeService": "metro-vancouver-transit-police",
     "label": "Transit Police",
     "name": "Transit Police",

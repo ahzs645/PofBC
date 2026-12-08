@@ -4,6 +4,9 @@
 import municipal from './data/municipal.json' with { type: 'json' }
 import specialist from './data/specialized-history.json' with { type: 'json' }
 import directory from './data/rcmp.json' with { type: 'json' }
+import lineage from './data/lineage.json' with { type: 'json' }
+import { attachPoliceHistory, comparePoliceEvents, filterPoliceEvents, policeDatePrecision, validatePoliceHistory } from './historyModel.js'
+export { POLICE_EVENT_TYPES, POLICE_EVENT_STATUSES } from './historyModel.js'
 
 export const POLICE_AS_OF = '2026-12-08'
 export const POLICE_CATEGORIES = [
@@ -14,7 +17,7 @@ export const POLICE_CATEGORIES = [
   { id: 'specialized', label: 'Specialized services', description: 'Transit, railway, organized-crime and military services with overlapping or purpose-specific responsibilities.' },
   { id: 'integrated', label: 'Integrated policing', description: 'A documented integrated unit; this is not an exhaustive inventory of operational teams.' },
   { id: 'oversight', label: 'Independent investigations', description: 'The IIO’s investigative mandate, separate from general community policing.' },
-  { id: 'historical', label: 'Historical predecessors', description: 'Documented examples and successors, not a complete historical census.' }
+  { id: 'historical', label: 'Historical services and units', description: 'Former police services, RCMP units and earlier security programs. Each record states its role; the historical census remains incomplete.' }
 ]
 
 export const POLICE_BOUNDARY_REFERENCE = {
@@ -43,11 +46,23 @@ export const POLICE_SCOPE_NOTES = [
 const sourceMap = new Map(municipal.sources.map((entry) => [entry.id, { ...entry, checkedAt: POLICE_AS_OF }]))
 const sourceByUrl = new Map([...sourceMap.values()].map((entry) => [entry.url, entry.id]))
 function addSource(entry, suggestedId) {
-  if (sourceByUrl.has(entry.url)) return sourceByUrl.get(entry.url)
+  if (sourceByUrl.has(entry.url)) {
+    const id = sourceByUrl.get(entry.url)
+    const previous = sourceMap.get(id)
+    // A directory URL can later acquire a precise historical locator or date-conflict
+    // note. Keep that evidence while retaining the canonical source identifier.
+    sourceMap.set(id, {
+      ...entry, ...previous, id,
+      title: entry.supports && !previous.supports ? entry.title : previous.title,
+      ...((entry.supports || previous.supports) ? { supports: [...new Set([previous.supports, entry.supports].filter(Boolean))].join(' ') } : {}),
+      ...((entry.note || previous.note) ? { note: [...new Set([previous.note, entry.note].filter(Boolean))].join(' ') } : {})
+    })
+    return id
+  }
   let id = suggestedId
   let suffix = 2
   while (sourceMap.has(id)) id = `${suggestedId}-${suffix++}`
-  sourceMap.set(id, { id, ...entry, checkedAt: POLICE_AS_OF })
+  sourceMap.set(id, { ...entry, id, checkedAt: POLICE_AS_OF })
   sourceByUrl.set(entry.url, id)
   return id
 }
@@ -92,58 +107,31 @@ function normalize(record) {
     ...(SALARY_EMPLOYERS[record.id] ? { employerSlug: SALARY_EMPLOYERS[record.id] } : {}),
     artwork: record.artwork ?? artworkOf(record.id),
     // These subjects are added by the adapter; RCMP office listings remain children of the service.
-    ...(!['rcmp', 'oversight'].includes(record.category) ? { identitySubject: record.id } : {})
+    ...(!['rcmp', 'oversight'].includes(record.category) && !record.type?.startsWith('rcmp-historical-') ? { identitySubject: record.id } : {})
   }
 }
 
 const municipalRecords = municipal.departments.map((record) => {
   const category = record.type === 'indigenous-self-administered' ? 'indigenous' : 'municipal'
   const notes = [...(record.jurisdictionNotes ?? [])]
-  const history = []
-  if (record.effectiveFrom) history.push({
-    date: record.effectiveFrom,
-    event: category === 'indigenous' ? 'Regulatory service designation took effect.' : 'Became the primary police of jurisdiction.',
-    sourceIds: category === 'indigenous' ? ['stlatlimx-regulation', 'stlatlimx-about'] : ['surrey-final-phase-2026']
-  })
   if (record.transition) {
     const transition = record.transition
     notes.unshift(`Temporary RCMP frontline support: ${transition.temporarySupportArea}. The announced completion target is ${transition.expectedCompletion}; it is a planned date.`)
-    history.push({ date: transition.latestChange, event: 'SPS began the final District 2 phase, with temporary RCMP frontline support in the identified area.', sourceIds: [transition.source] })
-    history.push({ date: transition.expectedCompletion, event: 'Planned completion of the transition; not recorded as completed.', planned: true, sourceIds: [transition.source] })
   }
   return normalize({
     ...record, category,
     communities: unique([...(record.communities ?? []), ...(record.additionalServedAreas ?? []).map((area) => area.name)]),
     sources: unique([...record.sources, 'police-act-38']),
-    jurisdictionNotes: notes, history,
+    jurisdictionNotes: notes,
     artwork: artworkOf(record.id, record.artworkResearch?.[0] ? sourceMap.get(record.artworkResearch[0].source)?.url : undefined)
   })
 })
 
-const successors = {
-  'bc-provincial-police': ['bc-rcmp'],
-  'police-matsqui-historical': ['abbotsford-police'],
-  'police-surrey-historical': ['bc-rcmp', 'surrey-police'],
-  'police-esquimalt-historical': ['victoria-police'],
-  'police-point-grey-historical': ['vancouver-police'],
-  'police-south-vancouver-historical': ['vancouver-police'],
-  'police-north-vancouver-city-historical': ['bc-provincial-police'],
-  'police-cleu-historical': ['police-organized-crime-agency-bc']
-}
 const specializedRecords = [...specialist.records, ...specialist.historical].map((entry) => {
   const id = idOf(entry.id)
   const sources = [...entry.sources, ...(entry.artworkSources ?? [])]
     .map((source, index) => addSource(source, `${id}-source-${index + 1}`))
   const historical = entry.status === 'historical'
-  let history = []
-  const start = entry.startDate ?? entry.startYear ?? entry.established
-  const end = entry.endDate ?? entry.endYear
-  if (start) history.push({ date: String(start), event: entry.datesNote ?? 'Establishment or documented start of this organization.', sourceIds: sources })
-  if (entry.operationalSince) history.push({ date: entry.operationalSince, event: 'Became operational; this is distinct from legal establishment.', sourceIds: sources })
-  if (end) history.push({ date: String(end), event: entry.successor ? `Transition or end of the documented period. Successor: ${entry.successor}` : 'End of the documented period.', sourceIds: sources })
-  if (entry.historyEvents) history = entry.historyEvents.map(({ sourceUrls, ...event }) => ({
-    ...event, sourceIds: (sourceUrls ?? []).map((url) => sourceByUrl.get(url)).filter(Boolean)
-  }))
   return normalize({
     id, name: entry.name, legalName: entry.officialName, aliases: entry.aliases ?? [],
     category: historical ? 'historical' : entry.type === 'integrated-policing-unit' ? 'integrated' : 'specialized',
@@ -154,11 +142,7 @@ const specializedRecords = [...specialist.records, ...specialist.historical].map
     jurisdictionKind: historical ? 'historical-service-area' : entry.scope,
     jurisdictionNotes: [...asList(entry.jurisdictionNotes), ...asList(entry.datesNote), ...asList(entry.researchNotes)],
     communities: entry.serviceLocations ?? [],
-    history, sources,
-    relatedServices: [
-      ...(entry.relatedServiceIds ?? []).map((otherId) => ({ id: idOf(otherId), relation: 'Integrated operational relationship' })),
-      ...(successors[id] ?? []).map((otherId) => ({ id: otherId, relation: id === 'police-surrey-historical' && otherId === 'surrey-police' ? 'Later independent municipal service' : 'Successor policing organization' }))
-    ],
+    sources,
     artwork: artworkOf(id, entry.artworkSources?.[0]?.url)
   })
 })
@@ -182,8 +166,7 @@ const organizationRecords = [normalize({
     'First Nations policing agreements can provide dedicated or enhanced service without establishing a separate autonomous police service.',
     'Dated federal and legislative records also document Yukon M Division serving parts of northern B.C., including Lower Post, in coordination with E Division. The present agreement extent remains unverified; the B.C. directory alone cannot establish an exclusive E Division area.'
   ],
-  sources: rcmpOrganizationSources,
-  relatedServices: [{ id: 'bc-provincial-police', relation: 'Historical predecessor for provincial policing' }]
+  sources: rcmpOrganizationSources
 }), normalize({
   id: 'sub-independent-investigations-office', name: 'Independent Investigations Office of British Columbia', shortName: 'IIO BC',
   aliases: ['IIO', 'Independent Investigations Office'], category: 'oversight', status: 'current', website: 'https://iiobc.ca/',
@@ -203,6 +186,7 @@ const rcmpRecords = directory.records.map((entry) => {
   return normalize({
     id: entry.id, name: entry.name, aliases: unique([entry.directoryName, ...(entry.predecessorNames ?? [])]),
     directoryName: entry.directoryName, category: 'rcmp', status: alias ? 'directory-referral' : 'current',
+    parentId: 'bc-rcmp',
     recordKind: entry.recordKind, verification: entry.verification,
     exactBoundaryVerified: false,
     homepageServiceListMissing: entry.homepageServiceListMissing,
@@ -223,24 +207,45 @@ const rcmpRecords = directory.records.map((entry) => {
       { id: 'bc-rcmp', relation: 'Part of the RCMP' },
       ...(rcmpIds.has(entry.parentUnitId) ? [{ id: entry.parentUnitId, relation: 'Parent or regional unit' }] : []),
       ...(rcmpIds.has(entry.referralTargetId) ? [{ id: entry.referralTargetId, relation: 'Directory referral' }] : [])
-    ],
-    history: entry.effectiveFrom ? [{ date: entry.effectiveFrom, event: 'Documented change to this service arrangement; see the linked source.', sourceIds: sources }] : []
+    ]
   })
 })
 
-export const POLICE_RECORDS = [...municipalRecords, ...organizationRecords, ...rcmpRecords, ...specializedRecords]
-const recordMap = new Map(POLICE_RECORDS.map((record) => [record.id, record]))
-// Add reverse predecessor links without changing the original agency’s dates or identity.
-for (const record of POLICE_RECORDS.filter((entry) => entry.category === 'historical')) {
-  for (const link of record.relatedServices) {
-    const target = recordMap.get(link.id)
-    if (target && !target.relatedServices.some((entry) => entry.id === record.id)) {
-      target.relatedServices.push({ id: record.id, relation: 'Historical predecessor or earlier service' })
-    }
-  }
+const lineageSourceIds = new Map(lineage.sources.map((source) => [source.id, addSource(source, source.id)]))
+const resolveLineageSource = (id) => lineageSourceIds.get(id) ?? id
+const historicalRecords = lineage.organizations.map((entry) => normalize({
+  ...entry, status: 'historical', category: 'historical',
+  jurisdictionKind: 'historical-service-area',
+  jurisdictionNotes: asList(entry.notes),
+  sources: entry.sources.map(resolveLineageSource),
+  website: entry.website ?? sourceMap.get(resolveLineageSource(entry.sources[0]))?.url,
+  ...(entry.parentId ? { relatedServices: [{ id: entry.parentId, relation: 'Unit of the RCMP', type: 'part-of' }] } : {})
+}))
+export const POLICE_EVENTS = lineage.events.map((event) => ({
+  ...event, datePrecision: event.datePrecision ?? policeDatePrecision(event.date),
+  sourceIds: unique(event.sourceIds.map(resolveLineageSource)), checkedAt: POLICE_AS_OF
+})).sort(comparePoliceEvents)
+export const POLICE_FAMILIES = lineage.families
+export const POLICE_HISTORY_GAPS = lineage.gaps.map((gap) => ({ ...gap, ...(gap.sourceIds ? { sourceIds: unique(gap.sourceIds.map(resolveLineageSource)) } : {}) }))
+const allRecords = [...municipalRecords, ...organizationRecords, ...rcmpRecords, ...specializedRecords, ...historicalRecords]
+for (const entry of lineage.recordOverrides ?? []) {
+  const record = allRecords.find((candidate) => candidate.id === entry.id)
+  if (!record) throw new Error(`Unknown police record override: ${entry.id}`)
+  if (entry.name) record.name = entry.name
+  if (entry.jurisdictionSummary) record.jurisdictionSummary = entry.jurisdictionSummary
+  record.aliases = unique([...record.aliases, ...(entry.aliases ?? [])])
+  record.jurisdictionNotes = unique([...record.jurisdictionNotes, ...asList(entry.notes)])
+  record.sources = unique([...record.sources, ...entry.sources.map(resolveLineageSource)])
 }
-
+export const POLICE_RECORDS = attachPoliceHistory(
+  allRecords,
+  POLICE_EVENTS, POLICE_HISTORY_GAPS
+)
+const recordMap = new Map(POLICE_RECORDS.map((record) => [record.id, record]))
+const eventMap = new Map(POLICE_EVENTS.map((event) => [event.id, event]))
 export const POLICE_SOURCES = [...sourceMap.values()]
+const historyErrors = validatePoliceHistory({ records: POLICE_RECORDS, events: POLICE_EVENTS, sources: POLICE_SOURCES, families: POLICE_FAMILIES })
+if (historyErrors.length) throw new Error(`Invalid police history:\n${historyErrors.join('\n')}`)
 export const POLICE_COUNTS = {
   municipal: municipalRecords.filter((entry) => entry.category === 'municipal').length,
   municipalities: new Set(municipalRecords.flatMap((entry) => entry.municipalities)).size,
@@ -249,11 +254,19 @@ export const POLICE_COUNTS = {
   rcmpReferrals: rcmpRecords.filter((entry) => entry.status === 'directory-referral').length,
   specialized: specializedRecords.filter((entry) => entry.category === 'specialized').length,
   integrated: specializedRecords.filter((entry) => entry.category === 'integrated').length,
-  historical: specializedRecords.filter((entry) => entry.category === 'historical').length,
+  historical: POLICE_RECORDS.filter((entry) => entry.category === 'historical').length,
+  events: POLICE_EVENTS.length,
+  servicesWithHistory: POLICE_RECORDS.filter((record) => record.history.length).length,
   artworkLinked: POLICE_RECORDS.filter((entry) => entry.artwork.armsHolder).length
 }
 export const policeRecordById = (id) => recordMap.get(id) ?? null
 export const policeSources = (record) => unique(record?.sources ?? []).map((id) => sourceMap.get(id)).filter(Boolean)
+export const policeEventById = (id) => eventMap.get(id) ?? null
+export const policeEventSources = (event) => (event.sourceIds ?? []).map((id) => sourceMap.get(id)).filter(Boolean)
+export const policeFamiliesFor = (serviceId) => POLICE_FAMILIES.filter((family) => (family.focusIds ?? family.serviceIds).includes(serviceId))
+export const searchPoliceEvents = (filters = {}) => filterPoliceEvents(POLICE_EVENTS, POLICE_RECORDS, {
+  ...filters, family: POLICE_FAMILIES.find((family) => family.id === filters.familyId)
+})
 
 // Fold smart apostrophes and accents so names such as Stl’atl’imx and N’Quatqua remain searchable
 // with an ordinary keyboard. Search text never becomes HTML or a regular expression.
@@ -270,26 +283,66 @@ export function searchPoliceRecords({ query = '', category = 'all' } = {}) {
 }
 
 // CSV cells are quoted and formula prefixes neutralized for spreadsheet applications.
-export function policeCsv(records = POLICE_RECORDS) {
-  const cell = (value) => {
+const csvCell = (value) => {
     const text = String(value ?? '')
     const safe = /^[\s]*[=+@-]/.test(text) ? `'${text}` : text
     return `"${safe.replaceAll('"', '""')}"`
-  }
-  const header = ['id', 'name', 'category', 'status', 'record_kind', 'municipalities', 'published_communities', 'jurisdiction', 'jurisdiction_notes', 'governance', 'website', 'checked_at', 'source_urls']
+}
+export function policeCsv(records = POLICE_RECORDS) {
+  const header = ['id', 'name', 'category', 'status', 'record_kind', 'municipalities', 'published_communities', 'jurisdiction', 'jurisdiction_notes', 'governance', 'website', 'checked_at', 'source_urls', 'history_event_ids', 'history_coverage', 'history_gaps']
   const rows = records.map((record) => [record.id, record.name, record.category, record.status,
     record.recordKind ?? record.type ?? '', record.municipalities.join('; '), record.communities.join('; '),
     record.jurisdictionSummary, record.jurisdictionNotes.join(' | '), record.boardName ?? '', record.website,
-    record.checkedAt, policeSources(record).map((source) => source.url).join(' | ')])
-  return [header, ...rows].map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
+    record.checkedAt, policeSources(record).map((source) => source.url).join(' | '),
+    record.historyEventIds.join(' | '), record.historyCoverage, record.historyGaps.join(' | ')])
+  return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 
 export function policeExport(records = POLICE_RECORDS) {
   const sourceIds = new Set(records.flatMap((record) => record.sources))
+  const ids = new Set(records.map((record) => record.id))
+  const history = policeHistoryExport(POLICE_EVENTS.filter((event) => event.participants.some((participant) => ids.has(participant.id))))
   return {
-    schemaVersion: 1, asOf: POLICE_AS_OF, scopeNotes: POLICE_SCOPE_NOTES,
+    schemaVersion: 2, asOf: POLICE_AS_OF, scopeNotes: POLICE_SCOPE_NOTES,
     boundaryReference: POLICE_BOUNDARY_REFERENCE,
-    records,
+    records, historyEvents: history.events, contextEvents: history.contextEvents, historyFamilies: history.families,
+    linkedServices: history.services.filter((service) => !ids.has(service.id)),
+    sources: POLICE_SOURCES.filter((source) => sourceIds.has(source.id) || history.sources.some((entry) => entry.id === source.id))
+  }
+}
+
+export function policeHistoryExport(events = POLICE_EVENTS) {
+  const eventIds = new Set(events.map((event) => event.id))
+  const contextEvents = unique(events.map((event) => event.resolvedBy).filter((id) => id && !eventIds.has(id))).map(policeEventById).filter(Boolean)
+  const included = [...events, ...contextEvents]
+  const families = POLICE_FAMILIES.filter((family) => family.eventIds.some((id) => eventIds.has(id)))
+  const participants = new Set(included.flatMap((event) => event.participants.map(({ id }) => id)))
+  // Family focus records can have an explicitly unverified connection, such as
+  // Prince George's municipal force and present RCMP unit. Retain the caveat even
+  // when no dated succession edge can be asserted between them.
+  for (const family of families) for (const id of family.focusIds) participants.add(id)
+  if (POLICE_EVENTS.every((event) => eventIds.has(event.id))) {
+    for (const gap of POLICE_HISTORY_GAPS) participants.add(gap.serviceId)
+  }
+  // An exported unit's parent remains resolvable without pulling in that parent's
+  // unrelated events or all other communities served by the same organization.
+  for (const id of participants) {
+    const parentId = recordMap.get(id)?.parentId
+    if (parentId) participants.add(parentId)
+  }
+  const gaps = POLICE_HISTORY_GAPS.filter((gap) => participants.has(gap.serviceId))
+  const sourceIds = new Set([...included.flatMap((event) => event.sourceIds), ...gaps.flatMap((gap) => gap.sourceIds ?? [])])
+  return {
+    schemaVersion: 1, asOf: POLICE_AS_OF, scope: lineage.scope, events, contextEvents,
+    services: POLICE_RECORDS.filter((record) => participants.has(record.id)).map(({ id, name, aliases, category, status, type, parentId, artwork }) => ({ id, name, aliases, category, status, type, parentId, artwork })),
+    families: families.map((family) => ({ ...family, eventIds: family.eventIds.filter((id) => eventIds.has(id)), serviceIds: family.serviceIds.filter((id) => participants.has(id)), focusIds: family.focusIds.filter((id) => participants.has(id)) })),
+    gaps,
     sources: POLICE_SOURCES.filter((source) => sourceIds.has(source.id))
   }
+}
+
+export function policeHistoryCsv(events = POLICE_EVENTS) {
+  const header = ['id', 'date', 'date_precision', 'type', 'status', 'title', 'area', 'summary', 'reason', 'participants_json', 'source_urls', 'outcome', 'resolved_by', 'outcome_note', 'previous_name', 'new_name']
+  const rows = events.map((event) => [event.id, event.date, event.datePrecision, event.type, event.status, event.title, event.area, event.summary, event.reason ?? '', JSON.stringify(event.participants), policeEventSources(event).map((source) => source.url).join(' | '), event.outcome ?? '', event.resolvedBy ?? '', event.outcomeNote ?? '', event.previousName ?? '', event.newName ?? ''])
+  return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }

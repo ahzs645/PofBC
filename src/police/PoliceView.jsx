@@ -6,8 +6,11 @@ import { ExternalLink } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import {
   POLICE_AS_OF, POLICE_RECORDS, POLICE_COUNTS, POLICE_CATEGORIES, POLICE_BOUNDARY_REFERENCE,
-  policeRecordById, policeSources, searchPoliceRecords, policeCsv, policeExport
+  policeRecordById, policeSources, searchPoliceRecords, policeCsv, policeExport,
+  POLICE_FAMILIES, POLICE_EVENT_TYPES, POLICE_EVENT_STATUSES, policeFamiliesFor, policeEventById
 } from './catalogue.js'
+import { PoliceHistory, PoliceEventCard } from './PoliceHistory.jsx'
+import { policePlaceForRecord } from './place.js'
 import './police.css'
 
 const PAGE_SIZE = 30
@@ -24,18 +27,31 @@ const recordKindLabels = {
 const readPlace = () => {
   const params = new URLSearchParams(globalThis.location?.search ?? '')
   const category = params.get('police-category') ?? 'all'
+  const family = params.get('police-family') ?? 'all'
+  const change = params.get('police-change') ?? 'all'
+  const historyStatus = params.get('police-status') ?? 'all'
   return {
     id: params.get('police') ?? '',
     query: params.get('police-query') ?? '',
-    category: categoryLabels.has(category) ? category : 'all'
+    category: categoryLabels.has(category) ? category : 'all',
+    mode: params.get('police-mode') === 'history' ? 'history' : 'directory',
+    family: POLICE_FAMILIES.some((entry) => entry.id === family) ? family : 'all',
+    event: params.get('police-event') ?? '',
+    change: POLICE_EVENT_TYPES.some((entry) => entry.id === change) ? change : 'all',
+    historyStatus: Object.hasOwn(POLICE_EVENT_STATUSES, historyStatus) ? historyStatus : 'all'
   }
 }
 
-const placeParams = ({ id = '', query = '', category = 'all' } = {}) => {
+const placeParams = ({ id = '', query = '', category = 'all', mode = 'directory', family = 'all', event = '', change = 'all', historyStatus = 'all' } = {}) => {
   const params = new URLSearchParams({ view: 'police' })
   if (id) params.set('police', id)
   if (query) params.set('police-query', query)
   if (category && category !== 'all') params.set('police-category', category)
+  if (mode === 'history') params.set('police-mode', 'history')
+  if (family !== 'all') params.set('police-family', family)
+  if (event) params.set('police-event', event)
+  if (change !== 'all') params.set('police-change', change)
+  if (historyStatus !== 'all') params.set('police-status', historyStatus)
   return params
 }
 
@@ -66,11 +82,11 @@ const RecordLink = ({ record, place, onSelect, className, children }) => (
   </a>
 )
 
-const PoliceRecordDetail = ({ record, place, onSelect, onClose, headingRef }) => {
+const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFocusEvent, headingRef }) => {
   const sources = policeSources(record)
-  const sourceById = new Map(sources.map((source) => [source.id, source]))
+  const families = policeFamiliesFor(record.id)
   const places = [...new Set([...(record.municipalities ?? []), ...(record.communities ?? [])])]
-  const related = (record.relatedServices ?? []).map((link) => ({ ...link, record: policeRecordById(link.id) })).filter((link) => link.record)
+  const related = [...new Map((record.relatedServices ?? []).map((link) => [`${link.id}:${link.type ?? link.relation}:${link.eventId ?? ''}`, { ...link, record: policeRecordById(link.id) }])).values()].filter((link) => link.record)
   const art = record.artwork ?? {}
   const hasArtworkLinks = art.armsHolder || art.galleryCollection || record.identitySubject || art.url
   return (
@@ -94,6 +110,8 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, headingRef }) =>
         <h4 id="police-service-area-title">Service area and role</h4>
         <dl className="police__facts">
           {record.recordKind && <div><dt>Directory record</dt><dd>{recordKindLabels[record.recordKind] ?? record.recordKind}</dd></div>}
+          {record.type?.startsWith('rcmp-historical-') && <div><dt>Historical role</dt><dd>Former unit of the RCMP; not an independent municipal police department.</dd></div>}
+          {['transit-security', 'indigenous-security-program', 'indigenous-peacekeeping-program', 'indigenous-policing-pilot', 'transit-special-constable-unit'].includes(record.type) && <div><dt>Historical role</dt><dd>Earlier security, peacekeeping or special-constable program. Its powers and relationship to later police services are described in the dated history.</dd></div>}
           {record.parentUnitName && <div><dt>Regional relationship</dt><dd>{record.parentUnitName}</dd></div>}
           {places.length > 0 && <div><dt>{record.category === 'historical' ? 'Documented communities' : 'Named communities'}</dt><dd>{places.join(' · ')}</dd></div>}
           {record.boardName && <div><dt>Governance</dt><dd>{record.boardName}</dd></div>}
@@ -111,23 +129,20 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, headingRef }) =>
         </Disclosure>}
       </section>
 
-      {record.history?.length > 0 && <section className="police__detail-section" aria-labelledby="police-history-title">
+      <section className="police__detail-section" aria-labelledby="police-history-title">
         <h4 id="police-history-title">History and transitions</h4>
-        <ol className="police__timeline">{record.history.map((event, index) => (
-          <li key={`${event.date}-${index}`}>
-            <span className="police__timeline-date">{formatDate(event.date)}</span>
-            <div><p>{event.event}</p>
-              {event.sourceIds?.length > 0 && <div className="police__event-sources">{event.sourceIds.map((id) => sourceById.get(id)).filter(Boolean).map((source, at) => <ExternalLink key={source.id ?? source.url} href={source.url}>{source.title ?? `Source ${at + 1}`}</ExternalLink>)}</div>}
-            </div>
-          </li>
-        ))}</ol>
-      </section>}
+        <p className="police__muted">{record.history.length ? 'Selected sourced events. Shared transitions appear on every participating service’s page; the historical account remains open to further research.' : 'A dated organizational history has not yet been documented for this entry. This does not imply that it had no predecessors or changes.'}</p>
+        {families.length > 0 && <div className="police__actions police-history__family-links">{families.map((family) => <a key={family.id} href={`?view=police&police-mode=history&police-family=${family.id}`} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onHistory(family.id) } }}>Follow {family.title}</a>)}</div>}
+        {record.history.length > 0 && <ol className="police-history__events police-history__events--detail">{record.history.map((event) => <li key={event.id}><PoliceEventCard event={event} currentId={record.id} onSelect={onSelect} onFocus={onFocusEvent} compact /></li>)}</ol>}
+        {record.historyGaps.length > 0 && <Disclosure summary="History gaps and source disagreements"><ul className="police__notes">{record.historyGaps.map((note, index) => <li key={index}>{note}</li>)}</ul></Disclosure>}
+      </section>
 
       {related.length > 0 && <section className="police__detail-section" aria-labelledby="police-connections-title">
         <h4 id="police-connections-title">Connected services</h4>
         <ul className="police__connections">{related.map((link, index) => <li key={`${link.id}-${index}`}>
           <RecordLink record={link.record} place={place} onSelect={onSelect} />
           {link.relation && <span>{link.relation}</span>}
+          {link.eventId && <a href={`?view=police&police-mode=history&police-event=${link.eventId}`} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onFocusEvent(link.eventId) } }}>{formatDate(link.date)} · {link.area}{link.status !== 'completed' ? ` · ${POLICE_EVENT_STATUSES[link.status]}` : ''}</a>}
         </li>)}</ul>
       </section>}
 
@@ -160,6 +175,7 @@ export const PoliceView = () => {
   const [downloadNotice, setDownloadNotice] = useState('')
   const headingRef = useRef(null)
   const directoryRef = useRef(null)
+  const historyRef = useRef(null)
   const selected = policeRecordById(place.id)
   const results = useMemo(() => searchPoliceRecords({ query: place.query, category: place.category }), [place.query, place.category])
   const visible = results.slice(0, limit)
@@ -173,10 +189,22 @@ export const PoliceView = () => {
 
   useEffect(() => {
     setDocumentMeta({
-      title: documentTitle(selected?.name, 'Police services'),
+      title: documentTitle(place.mode === 'history' ? policeEventById(place.event)?.title ?? 'Connected police history' : selected?.name, 'Police services'),
       description: selected?.jurisdictionSummary ?? 'Explore British Columbia police departments, RCMP directory entries, specialized services, jurisdictions, documented history and original identity records.'
     })
-  }, [selected])
+  }, [selected, place.mode, place.event])
+
+  const changePlace = (patch, replace = false) => {
+    const next = { ...place, ...patch }
+    setPlace(next)
+    setDownloadNotice('')
+    changeAddress(next, replace)
+  }
+
+  const openHistory = (family = 'all', event = '') => {
+    changePlace({ mode: 'history', id: '', family, event, query: '', change: 'all', historyStatus: 'all', category: 'all' })
+    globalThis.requestAnimationFrame?.(() => { historyRef.current?.focus({ preventScroll: true }); historyRef.current?.scrollIntoView({ block: 'nearest' }) })
+  }
 
   const updateFilters = (patch) => {
     const next = { ...place, ...patch, id: '' }
@@ -186,8 +214,8 @@ export const PoliceView = () => {
     changeAddress(next, true)
   }
 
-  const selectRecord = (id) => {
-    const next = { ...place, id }
+  const selectRecord = (id, fromHistory = false) => {
+    const next = policePlaceForRecord(place, id, fromHistory)
     setPlace(next)
     changeAddress(next)
     globalThis.requestAnimationFrame?.(() => {
@@ -247,7 +275,12 @@ export const PoliceView = () => {
         <p className="police__checked">Checked {formatDate(POLICE_AS_OF)} · {POLICE_RECORDS.length} directory entries</p>
       </header>
 
-      <section className="police__browse" aria-labelledby="police-directory-title">
+      <nav className="police__modes" aria-label="Explore police services">
+        <button type="button" aria-pressed={place.mode === 'directory'} onClick={() => changePlace({ mode: 'directory', event: '', query: '' })}>Service directory</button>
+        <button type="button" aria-pressed={place.mode === 'history'} onClick={() => openHistory()}>Connected history <span>{POLICE_COUNTS.events}</span></button>
+      </nav>
+
+      {place.mode === 'history' ? <PoliceHistory place={place} onChange={changePlace} onSelect={selectRecord} onFocus={(id) => openHistory('all', id)} headingRef={historyRef} /> : <section className="police__browse" aria-labelledby="police-directory-title">
         <div className="police__toolbar">
           <label className="police__search">Search services and places
             <input type="search" value={place.query} placeholder="Name, community or former service" onChange={(event) => updateFilters({ query: event.target.value })} />
@@ -292,7 +325,7 @@ export const PoliceView = () => {
           </div>
 
           <div className="police__detail-column">
-            {selected ? <PoliceRecordDetail key={selected.id} record={selected} place={place} onSelect={selectRecord} onClose={closeRecord} headingRef={headingRef} />
+            {selected ? <PoliceRecordDetail key={selected.id} record={selected} place={place} onSelect={selectRecord} onClose={closeRecord} onHistory={openHistory} onFocusEvent={(id) => openHistory('all', id)} headingRef={headingRef} />
               : place.id ? <div className="police__empty police__selection-empty"><h3 ref={headingRef} tabIndex={-1}>Service not found</h3><p>This address does not identify an entry in the directory.</p><button className="button button--ghost" type="button" onClick={closeRecord}>Browse the directory</button></div>
                 : <div className="police__selection-empty">
                   <p className="police__eyebrow">Reading the directory</p>
@@ -306,7 +339,7 @@ export const PoliceView = () => {
                 </div>}
           </div>
         </div>
-      </section>
+      </section>}
 
       <footer className="police__footer">
         <Disclosure summary="About jurisdiction boundaries" hint="Official references, coverage changes and reuse limits">

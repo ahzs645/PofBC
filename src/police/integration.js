@@ -1,6 +1,6 @@
 // Connect the police catalogue to existing organization and identity records. An RCMP
 // detachment remains part of the RCMP; directory entries do not create autonomous bodies.
-import { POLICE_RECORDS, POLICE_AS_OF, policeSources } from './catalogue.js'
+import { POLICE_RECORDS, POLICE_AS_OF, policeSources, policeFamiliesFor } from './catalogue.js'
 
 export const POLICE_IDENTITY_FAMILY = {
   id: 'police-services',
@@ -9,11 +9,12 @@ export const POLICE_IDENTITY_FAMILY = {
 }
 
 const TRANSIT_ID = 'metro-vancouver-transit-police'
-const mainRecords = POLICE_RECORDS.filter((record) => !['rcmp', 'oversight'].includes(record.category))
+const mainRecords = POLICE_RECORDS.filter((record) => !['rcmp', 'oversight'].includes(record.category) && !record.type?.startsWith('rcmp-historical-'))
 const byId = new Map(mainRecords.map((record) => [record.id, record]))
 const current = (record) => record.status !== 'historical' && record.category !== 'historical'
-const kindOf = (record) => record.category === 'integrated' || record.type === 'integrated-policing-unit'
-  ? 'police-unit' : 'police-service'
+const PROGRAM_TYPES = new Set(['transit-security', 'transit-special-constable-unit', 'indigenous-security-program', 'indigenous-peacekeeping-program', 'indigenous-policing-pilot'])
+const kindOf = (record) => PROGRAM_TYPES.has(record.type) ? 'historical-policing-program'
+  : record.category === 'integrated' || record.type === 'integrated-policing-unit' ? 'police-unit' : 'police-service'
 
 // These are existing source employer slugs, already linked in the heraldic holder catalogue.
 // Links preserve the salary files and do not merge employer names or individual observations.
@@ -30,8 +31,29 @@ const EMPLOYERS = {
 }
 const salarySlugs = (record) => EMPLOYERS[record.id] ? [EMPLOYERS[record.id]] : []
 const notesOf = (record) => [record.jurisdictionSummary, ...(record.jurisdictionNotes ?? [])].filter(Boolean).join(' ')
-const connectionsOf = (record) => (record.relatedServices ?? []).filter((connection) =>
-  connection.id !== record.id && byId.has(connection.id))
+const identityRelationType = (connection) => {
+  if (!connection.eventId || connection.status !== 'completed') return 'related-to'
+  const forward = connection.fromRole === 'predecessor' && ['successor', 'continuing', 'established'].includes(connection.toRole)
+  const reverse = connection.toRole === 'predecessor' && ['successor', 'continuing', 'established'].includes(connection.fromRole)
+  if (connection.type === 'amalgamation') return forward ? 'amalgamated-into' : 'amalgamated-with'
+  if (connection.type === 'split') return forward ? 'split-into' : reverse ? 'split-from' : 'related-to'
+  if (['service-transfer', 'reestablishment'].includes(connection.type)) return forward ? 'transferred-operations-to' : reverse ? 'received-operations-from' : 'related-to'
+  if (connection.type === 'integration') return 'integrated-with'
+  if (connection.type === 'rename') return forward ? 'renamed-to' : reverse ? 'renamed-from' : 'related-to'
+  return 'related-to'
+}
+const connectionsOf = (record) => {
+  const grouped = new Map()
+  for (const connection of record.relatedServices ?? []) {
+    if (connection.id === record.id || !byId.has(connection.id)) continue
+    const identityType = identityRelationType(connection)
+    const key = `${identityType}:${connection.id}`
+    const value = grouped.get(key) ?? { ...connection, identityType, policeEvents: [] }
+    if (connection.eventId) value.policeEvents.push({ id: connection.eventId, type: connection.type, date: connection.date, status: connection.status, sourceIds: connection.sourceIds })
+    grouped.set(key, value)
+  }
+  return [...grouped.values()]
+}
 
 export const POLICE_IDENTITY_SUBJECTS = mainRecords.filter((record) => record.id !== TRANSIT_ID).map((record) => ({
   id: record.id,
@@ -40,6 +62,7 @@ export const POLICE_IDENTITY_SUBJECTS = mainRecords.filter((record) => record.id
   kind: kindOf(record),
   family: POLICE_IDENTITY_FAMILY.id,
   policeService: record.id,
+  policeHistoryFamily: policeFamiliesFor(record.id)[0]?.id,
   armsHolder: record.artwork?.armsHolder,
   current: current(record),
   graphNode: current(record) ? record.id : record.id === 'bc-provincial-police' ? record.id : null,
@@ -56,7 +79,8 @@ export const POLICE_IDENTITY_SUBJECTS = mainRecords.filter((record) => record.id
     : 'Locate dated official badges, seals and wordmarks; preserve each historical version and its source separately.',
   relations: connectionsOf(record).map((connection) => ({
     subject: connection.id,
-    type: 'related-to',
+    type: connection.identityType,
+    ...(connection.policeEvents.length ? { policeEvents: connection.policeEvents } : {}),
     ...(connection.relation ? { label: connection.relation } : {})
   }))
 }))
@@ -69,6 +93,7 @@ export const POLICE_RELATED_BODIES = mainRecords.filter((record) => current(reco
   aliases: [...new Set(record.aliases ?? [])],
   officialUrl: record.website,
   policeService: record.id,
+  policeHistoryFamily: policeFamiliesFor(record.id)[0]?.id,
   checked: POLICE_AS_OF,
   description: notesOf(record),
   sources: policeSources(record),
@@ -77,6 +102,7 @@ export const POLICE_RELATED_BODIES = mainRecords.filter((record) => current(reco
     id: connection.id,
     label: byId.get(connection.id).name,
     description: connection.relation || 'Connected police service',
+    ...(connection.policeEvents.length ? { policeEvents: connection.policeEvents } : {}),
     ...(!current(byId.get(connection.id)) ? { register: true } : {})
   }))
 }))
