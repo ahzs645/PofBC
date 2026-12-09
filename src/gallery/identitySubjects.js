@@ -1382,9 +1382,14 @@ const CURATED_SUBJECTS = [
         "title": "Interactive Fund three-party funding lockup preview",
         "url": "https://creativebc.com/wp-content/uploads/2026/12/BCAC_CrBC_BCID_Black-1080x468.png",
         "note": "Program-use specimen with the Province and BC Arts Council. Issuer ZIP contained no artwork files at inspection. Not the standalone logo."
+      },
+      {
+        "title": "Standalone Creative BC vectors in the November 2026 Commission partner kit",
+        "url": "https://creativebc.com/wp-content/uploads/2026/11/BC-Film-Commission-Partners.zip",
+        "note": "Contains standalone solid-pink, black and white native SVGs. The pink contours match the homepage PNG; its two-tone fill is not supplied by this kit."
       }
     ],
-    "nextAction": "Seek a standalone master of the refreshed Creative BC mark; keep the March 2022 and November 2026 joint-logo kits distinct.",
+    "nextAction": "Seek the exact two-tone homepage vector; the November 2026 partner kit confirms one-tone standalone variants.",
     "note": "The Film Commission and BC Film and Media merger informs the history; predecessor artwork needs its own evidence.",
     "relations": []
   },
@@ -1418,9 +1423,24 @@ const CURATED_SUBJECTS = [
         "title": "B.C. release showing the Film Commission funding lockup, July 2012",
         "url": "https://archive.news.gov.bc.ca/releases/news_releases_2009-2013/2012CSCD0053-000992.htm",
         "note": "The Commission and Film + Media appear separately. The Commission specimen is a raster funding lockup, not a standalone master."
+      },
+      {
+        "title": "British Columbia Film Commission correspondence, April 15, 2009",
+        "url": "https://tnrd.civicweb.net/document/11897/#page=16",
+        "note": "Raster masthead in the May 6 Thompson-Nicola Regional District Film Commission agenda; Commission mark sits separately from MPPIA."
+      },
+      {
+        "title": "Filming on Location in British Columbia, back cover",
+        "url": "https://creativebc.com/wp-content/uploads/2026/03/Filming-on-Location-British-Columbia-Guide.pdf#page=19",
+        "note": "Raster specimen of the later AT CREATIVE BC program signature, distinct from the external partner-kit treatment. March 2026 is the upload path, not a confirmed edition date."
+      },
+      {
+        "title": "BC Film Commission Brand Kit – External",
+        "url": "https://creativebc.com/wp-content/uploads/2026/11/BC-Film-Commission-Partners.zip",
+        "note": "Publisher kit contains native black and white external lockups and a one-page usage guide; it distinguishes external one-tone use from internal two-tone use."
       }
     ],
-    "nextAction": "Collect historic Commission artwork and current Creative BC program applications separately.",
+    "nextAction": "Seek a native pre-merger Commission master; keep 2009/2012 specimens separate from the continuing program’s partner lockups.",
     "note": "A predecessor organization and a continuing program name can share words without representing the same dated specimen.",
     "relations": [
       {
