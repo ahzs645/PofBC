@@ -4,6 +4,9 @@ import { diameterWords } from '../construction.js'
 const PHOTO_SOURCE = {
   label: 'Supplied front and reverse photographs, received 10 December 2026; original photographs retain their seller watermark'
 }
+const GUIDE_SOURCE = {
+  label: 'Supplied clean image, received 10 December 2026; modern layout guide, not a historical printing master'
+}
 const OVAL_SOURCE = {
   label: 'PofBC Departmental Logos: the shared Forest Service tree oval',
   href: 'https://projects.ahmadjalil.com/PofBC/?view=internal&internal=forests&internal-logo=forest-service'
@@ -19,13 +22,14 @@ export const ANNIVERSARY_1987_CONSTRUCTION = {
   dome: 0.06, finish: 'celluloid', edge: 'rolled',
   back: 'tin-back', backStyle: 'recessed-well',
   fitting: 'safety-pin', fittingStyle: 'brooch-pin', fittingColor: '#aa8b42', fittingStatus: 'seen',
-  face: { svg: 'forest-service-75-years-1987.svg', background: '#F5F4E9' },
+  face: { svg: 'forest-service-75-years-1987.svg', background: '#F3F5ED' },
   evidence: [
     'The supplied front shows a glossy round printed button with an ivory and green design.',
     'The reverse shows a broad silver metal shoulder around a recessed centre, with a brass-coloured horizontal safety pin below the centre.',
     'The two wire legs, left spring and right clasp follow visible features in the photograph; their dimensions are estimates.',
     'No scale or physical measurements were supplied. Diameter, dome, depth, metal thickness and fitting dimensions are illustrative.',
-    'The print reuses the requested PofBC Forest Service vector. Its heavier lettering and diamond separators differ from the photographed impression.'
+    'The print reuses the requested PofBC Forest Service vector. Its heavier lettering and diamond separators differ from the photographed impression.',
+    'The refined print follows the separately supplied clean layout guide; that image places the oval and ribbon lower than the original photograph.'
   ],
   note: 'Visual reconstruction from the front and back photographs. The recessed back and brass-coloured safety pin follow the specimen; the 57 mm diameter and all depths are illustrative.'
 }
@@ -50,12 +54,12 @@ export const ANNIVERSARY_1987_PIN = {
             ['Date on the button', '1912 · 75 YEARS · 1987'],
             ['Slogan', '“Managing For The Future”'],
             ['Format', 'Round printed pin-back button'],
-            ['Status', 'Modern vector reconstruction from photographs'],
+            ['Status', 'Modern vector reconstruction with a supplied clean layout guide'],
             ['Size in 3D', diameterWords(ANNIVERSARY_1987_CONSTRUCTION)]
           ] },
           { links: [OVAL_LINK] },
           { figure: 'front-photo', alt: 'Original photograph of the Forest Service 75 years Managing For The Future button', caption: 'The supplied front photograph, with its glare, perspective and watermark retained.' },
-          { sources: [PHOTO_SOURCE, OVAL_SOURCE] }
+          { sources: [PHOTO_SOURCE, GUIDE_SOURCE, OVAL_SOURCE] }
         ]
       },
       story: ['The ribbon marks 75 years from 1912 to 1987. “Managing For The Future” runs across a pale green forest beneath the Forest Service oval.'],
@@ -63,7 +67,7 @@ export const ANNIVERSARY_1987_PIN = {
     },
     emblem: {
       label: 'Forest Service oval', hint: 'the shared vector',
-      box: { x: 180, y: 76, w: 346, h: 428 }, pad: 0.06,
+      box: { x: 170, y: 111.8, w: 346.6, h: 434.1 }, pad: 0.06,
       layer: '#fs75-emblem', hit: 'shape',
       panel: {
         eyebrow: 'The emblem', heading: 'Forest Service · British Columbia',
@@ -79,34 +83,35 @@ export const ANNIVERSARY_1987_PIN = {
     },
     anniversary: {
       label: '75 years', hint: '1912 to 1987',
-      box: { x: 145, y: 378, w: 406, h: 171 }, pad: 0.06,
+      box: { x: 144, y: 454, w: 401, h: 149 }, pad: 0.06,
       layer: '#fs75-ribbon', hit: 'shape',
       panel: {
         eyebrow: 'The anniversary', heading: '1912 · 75 YEARS · 1987',
-        lede: 'White lettering follows a curved green ribbon beneath the oval, with a year on each end.',
+        lede: 'Cream lettering follows a folded green ribbon beneath the oval, with a year on each raised end.',
         blocks: [
-          { facts: [['Evidence for the year', 'The printed 1987 inscription'], ['Ribbon lettering', 'Outlined reconstruction; the original typeface is not established']] },
+          { facts: [['Evidence for the year', 'The printed 1987 inscription'], ['Ribbon lettering', 'Outlined Lilita One, fitted as a modern visual substitute']] },
+          { note: 'The ribbon has two side panels, two folded returns and a curved centre band. The gaps between the folds are transparent. Its heavy rounded lettering is a measured approximation; the original typeface is not established.' },
           { note: 'The dates identify the anniversary represented by the button. They do not establish when this specimen was manufactured or when the oval design was adopted.' },
-          { sources: [PHOTO_SOURCE] }
+          { sources: [PHOTO_SOURCE, GUIDE_SOURCE] }
         ]
       },
       story: ['The ribbon reads 1912, 75 YEARS and 1987. Its dates identify the anniversary shown on the object.'],
       storySources: [PHOTO_SOURCE]
     },
     slogan: {
-      label: 'Managing For The Future', hint: 'two lines of italic lettering',
-      box: { x: 97, y: 534, w: 830, h: 251 }, pad: 0.05,
+      label: 'Managing For The Future', hint: 'two lines of slanted lettering',
+      box: { x: 129, y: 557, w: 768, h: 259 }, pad: 0.05,
       layer: '#fs75-slogan', hit: 'shape',
       panel: {
         eyebrow: 'The slogan', heading: '“Managing For The Future”',
-        lede: 'Large dark green italic serif letters cross the trees in two lines, preserving the quoted wording on the button.',
+        lede: 'Large dark green serif letters slope across the trees in two lines, preserving the quoted wording on the button.',
         blocks: [
-          { facts: [['Lettering', 'Reconstructed as vector outlines'], ['Original typeface', 'Unverified']] },
-          { note: 'The reconstruction uses a fitted bold italic serif interpretation. The SVG contains the letter shapes, so its display and export do not depend on installed fonts.' },
-          { sources: [PHOTO_SOURCE] }
+          { facts: [['Lettering', 'Outlined P052 Bold with fitted slant, capitals and spacing'], ['Original typeface', 'Unverified']] },
+          { note: 'The refined lettering uses slanted roman glyphs, enlarged lowered capitals and outlined quotation marks. Font shape comparisons favour this Palatino-style construction. The SVG contains the letter shapes, so display and export do not depend on installed fonts.' },
+          { sources: [PHOTO_SOURCE, GUIDE_SOURCE] }
         ]
       },
-      story: ['“Managing For” sits above “The Future”, in oversized italic serif lettering. Both lines are outlined in the vector recreation.'],
+      story: ['“Managing For” sits above “The Future”, in oversized slanted serif lettering. Both lines and their quotation marks are outlined in the vector recreation.'],
       storySources: [PHOTO_SOURCE]
     },
     trees: {
@@ -118,12 +123,12 @@ export const ANNIVERSARY_1987_PIN = {
         lede: 'Small pale green conifers at the top become larger and closer together toward the lower edge.',
         blocks: [
           { palette: [
-            { name: 'Dark green, interpreted', value: '#245E2D' },
-            { name: 'Pale green, interpreted', value: '#B3CBAF' },
-            { name: 'Ivory, interpreted', value: '#F5F4E9' }
+            { name: 'Dark green, clean guide', value: '#1D4727' },
+            { name: 'Pale green, clean guide', value: '#A2BFA3' },
+            { name: 'Cream, clean guide', value: '#F3F5ED' }
           ] },
-          { note: 'The trees are rebuilt as repeated vector shapes. Colours are interpreted from the photograph, which includes ageing, lighting and print texture.' },
-          { sources: [PHOTO_SOURCE] }
+          { note: 'One master conifer is reused by ten SVG row patterns. Each row sets its size and offset in the same coordinate frame as the comparison images. The palette is sampled from the clean guide; it does not establish the original printing inks.' },
+          { sources: [PHOTO_SOURCE, GUIDE_SOURCE] }
         ]
       },
       story: ['The triangular background trees grow in scale down the button and merge into a pale green field. Their simple geometry is separate from the detailed tree inside the oval.'],

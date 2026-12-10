@@ -147,16 +147,24 @@ export function DataPanel({ partId, parts, order, onSelect, tour, story, poster,
           )}
           {compare && (
             <Item as="div" className="pv-variation">
+              {compare.sources?.length > 1 && (
+                <Segmented
+                  label="Comparison source"
+                  value={compare.sourceId}
+                  onChange={compare.onSource}
+                  options={compare.sources.map(({ id, label }) => ({ value: id, label }))}
+                />
+              )}
               <Segmented
-                label="Compare with the original"
+                label={compare.named ? 'Comparison view' : 'Compare with the original'}
                 value={compare.mode}
                 onChange={compare.onMode}
-                options={[{ value: 'reconstruction', label: 'Reconstruction' }, { value: 'original', label: 'Original' }, { value: 'overlay', label: 'Overlay' }]}
+                options={[{ value: 'reconstruction', label: 'Reconstruction' }, { value: 'original', label: compare.named ? 'Reference' : 'Original' }, { value: 'overlay', label: 'Overlay' }]}
               />
               {compare.mode === 'overlay' && (
                 <label className="pv-range">
-                  <span>Original</span>
-                  <Slider min="0" max="1" step="0.05" value={compare.opacity} onChange={(value) => compare.onOpacity(value)} aria-label="How strongly the original shows over the reconstruction" />
+                  <span>{compare.named ? 'Reference' : 'Original'}</span>
+                  <Slider min="0" max="1" step="0.05" value={compare.opacity} onChange={(value) => compare.onOpacity(value)} aria-label={compare.named ? `${compare.label} overlay opacity` : 'How strongly the original shows over the reconstruction'} />
                   <span>{Math.round(compare.opacity * 100)}%</span>
                 </label>
               )}

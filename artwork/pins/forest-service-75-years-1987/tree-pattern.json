@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "description": "A finite set of staggered rows, all repeating one master conifer. Source coordinates are pixels in the supplied 2048 × 2048 clean guide; the builder maps them to the 1000-unit pin face. Measurements are a reconstruction, not verified original production geometry.",
+  "source": {
+    "file": "Gemini_Generated_Image_jv364ujv364ujv36.webp",
+    "width": 2048,
+    "height": 2048
+  },
+  "target": { "x": 0, "y": 0, "width": 1000, "height": 1000 },
+  "fill": "#A2BFA3",
+  "repeat": { "pitch": 207.5, "phase": -4, "tileRepeats": 2 },
+  "tree": { "trunkWidthRatio": 0.128 },
+  "rows": [
+    { "top": 7, "width": 51, "crownHeight": 61, "trunkHeight": 10, "phase": 0 },
+    { "top": 98, "width": 60, "crownHeight": 75, "trunkHeight": 13, "phase": 0.5 },
+    { "top": 190, "width": 67, "crownHeight": 85, "trunkHeight": 16, "phase": 0 },
+    { "top": 314, "width": 76, "crownHeight": 100, "trunkHeight": 18, "phase": 0.5 },
+    { "top": 437, "width": 96, "crownHeight": 128, "trunkHeight": 23, "phase": 0 },
+    { "top": 571, "width": 111, "crownHeight": 148, "trunkHeight": 26, "phase": 0.5 },
+    { "top": 668.5, "width": 173, "crownHeight": 234, "trunkHeight": 38.5, "phase": 0 },
+    { "top": 870, "width": 205, "crownHeight": 279, "trunkHeight": 38, "phase": 0.5 },
+    { "top": 1086, "width": 200, "crownHeight": 277, "trunkHeight": 37, "phase": 0 },
+    { "top": 1197, "width": 211, "crownHeight": 290, "trunkHeight": 0, "phase": 0.5 }
+  ],
+  "solidFrom": 1487
+}

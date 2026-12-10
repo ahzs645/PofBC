@@ -1,0 +1,63 @@
+{
+  "frame": {
+    "width": 2048,
+    "height": 2048
+  },
+  "registration": "Fixed whole artboard; no crop alignment or candidate-specific warping",
+  "crops": {
+    "Tree repeat": {
+      "face_box": [
+        560,
+        140,
+        820,
+        425
+      ],
+      "pixel_box": [
+        1147,
+        287,
+        1679,
+        870
+      ],
+      "before_iou": 0.3101867884905869,
+      "after_iou": 0.9618010581545959,
+      "mask": "nearest per-image palette pale green",
+      "scope": "Unobscured upper-right forest crop only."
+    },
+    "Ribbon and folds": {
+      "face_box": [
+        138,
+        450,
+        552,
+        612
+      ],
+      "pixel_box": [
+        283,
+        922,
+        1130,
+        1253
+      ],
+      "before_iou": 0.16192578269110894,
+      "after_iou": 0.5504440569366155,
+      "mask": "dark ink max RGB < 115",
+      "scope": "Includes all visible ink in the fixed crop; nearby shared-oval differences remain."
+    },
+    "Slogan and quotes": {
+      "face_box": [
+        118,
+        552,
+        910,
+        825
+      ],
+      "pixel_box": [
+        242,
+        1130,
+        1864,
+        1690
+      ],
+      "before_iou": 0.16011187018578663,
+      "after_iou": 0.759944602260157,
+      "mask": "dark ink max RGB < 115",
+      "scope": "Includes all visible ink in the fixed crop; nearby shared-oval differences remain."
+    }
+  }
+}
