@@ -1,0 +1,105 @@
+{
+  "scope": "Actual 75 YEARS path outlines and actual inherited strokes extracted from previous/current SVG; their known curve tangent rotation is removed. Each glyph is then fitted to a common ink box. Reference glyph derotation searched over the same small ranges used in candidate selection. This measures shape only, not full-line placement.",
+  "references": {
+    "guide": [
+      {
+        "label": "Bookman (previous)",
+        "source_svg": "fs75-refinement/baseline/before.svg",
+        "stroke_width_svg": 0.7,
+        "cap_height": null,
+        "advance_width": null,
+        "mean_iou": 0.6831794574288663,
+        "glyph_ious": [
+          0.6480861244019138,
+          0.727235156357625,
+          0.698599269183922,
+          0.6767346601017833,
+          0.6396817717572435,
+          0.7180641530669668,
+          0.6738550671326099
+        ],
+        "reference_glyph_derotation_deg": [
+          31.0,
+          22.0,
+          8.0,
+          1.0,
+          -8.0,
+          -18.0,
+          -23.0
+        ]
+      },
+      {
+        "label": "Lilita (refined)",
+        "source_svg": "PofBC/src/pins/forest-service/forest-service-75-years-1987.svg",
+        "stroke_width_svg": 1.3908701854493581,
+        "cap_height": 32.5,
+        "advance_width": 222,
+        "mean_iou": 0.8506256946700658,
+        "glyph_ious": [
+          0.7858037805741679,
+          0.8460373998219056,
+          0.8979736706246774,
+          0.9027428434543059,
+          0.8255813953488372,
+          0.8614902943018159,
+          0.8347504785647509
+        ],
+        "reference_glyph_derotation_deg": [
+          34.0,
+          22.0,
+          8.0,
+          0.0,
+          -9.0,
+          -20.0,
+          -27.0
+        ]
+      }
+    ],
+    "photo": [
+      {
+        "label": "Bookman (previous)",
+        "source_svg": "fs75-refinement/baseline/before.svg",
+        "stroke_width_svg": 0.7,
+        "cap_height": null,
+        "advance_width": null,
+        "mean_iou": 0.6291136136210608,
+        "glyph_ious": [
+          0.6359161454713922,
+          0.6471058593576474,
+          0.6108486810678839,
+          0.6775410563692854,
+          0.5741563258390951
+        ],
+        "reference_glyph_derotation_deg": [
+          6.0,
+          -6.0,
+          -10.0,
+          -15.0,
+          -27.0
+        ]
+      },
+      {
+        "label": "Lilita (refined)",
+        "source_svg": "PofBC/src/pins/forest-service/forest-service-75-years-1987.svg",
+        "stroke_width_svg": 1.3908701854493581,
+        "cap_height": 32.5,
+        "advance_width": 222,
+        "mean_iou": 0.7983288395097229,
+        "glyph_ious": [
+          0.8461060737796547,
+          0.8565522129469207,
+          0.8268005018820577,
+          0.7461459824166837,
+          0.7160394265232974
+        ],
+        "reference_glyph_derotation_deg": [
+          8.0,
+          -1.0,
+          -12.0,
+          -15.0,
+          -27.0
+        ]
+      }
+    ]
+  }
+}

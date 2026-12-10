@@ -8,7 +8,7 @@
 // `upgrade` that resolves to the real one, which replaces it when it arrives. One with named
 // recolourings (`variations`) gets a switch on its overview; the first is the drawing as it is. An
 // option may instead show layers of its own (`show`) or load a drawing in the same frame (`loadSvg`). One
-// with a picture of the original (`reference`) can be compared with it, the picture laid into the
+// with reference pictures (`reference`) can be compared with a selected source, laid into the
 // drawing's own frame; one made of pages (`pages`) can be read a page at a time. One with a 3D
 // view of the object (`model`, a lazy component given the piece and its module) gets a Drawing / 3D
 // switch in the top bar, and the model takes the drawing's place on the stage until it is switched
@@ -26,6 +26,7 @@ import { useTour } from './hooks/useTour.js'
 import { useColourSwap } from './stage/useColourSwap.js'
 import { useLayerShow } from './stage/useLayerShow.js'
 import { useReferenceOverlay } from './stage/useReferenceOverlay.js'
+import { resolveReference } from './stage/reference.js'
 import { Panel } from './ui/Panel.jsx'
 import { Dock } from './ui/Dock.jsx'
 import { DataPanel } from './ui/DataPanel.jsx'
@@ -68,7 +69,9 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
   const [variationId, setVariationId] = useState(null)
   const selectedVariationId = variationId ?? variations?.defaultId
   const variation = variations?.options.find(({ id }) => id === selectedVariationId) ?? variations?.options[0] ?? null
-  const reference = referenceConfig?.editions?.[variation?.id] ?? referenceConfig
+  const [referenceId, setReferenceId] = useState(null)
+  const comparison = resolveReference(referenceConfig, variation?.id, referenceId)
+  const { reference } = comparison
   const editionLoader = variation?.loadSvg
   const loadDrawing = editionLoader ?? upgrade
   const [loadedDrawing, setLoadedDrawing] = useState(null)
@@ -166,11 +169,19 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
   const variationControl = variations && { ...variations, value: variation.id, onChange: setVariationId }
   const hasArtworkEditions = variations?.options.some(({ loadSvg }) => loadSvg)
 
-  // The original, laid into the drawing's frame for comparison.
+  // The selected reference, laid into the drawing's fixed frame for comparison.
   const [compareMode, setCompareMode] = useState('reconstruction')
   const [compareOpacity, setCompareOpacity] = useState(0.5)
+  const compareTo = useCallback((mode) => {
+    setCompareMode(mode)
+    if (mode !== 'reconstruction') look(false)
+  }, [look])
+  const selectReference = useCallback((id) => {
+    setReferenceId(id)
+    if (compareMode !== 'reconstruction') look(false)
+  }, [compareMode, look])
   useReferenceOverlay(svg, reference ?? null, compareMode, compareOpacity)
-  const compareControl = reference && { reference, mode: compareMode, onMode: setCompareMode, opacity: compareOpacity, onOpacity: setCompareOpacity }
+  const compareControl = reference && { ...comparison, onSource: selectReference, mode: compareMode, onMode: compareTo, opacity: compareOpacity, onOpacity: setCompareOpacity }
   const pagesControl = pages && { count: pages.length, open: () => turnTo(0) }
 
   const paging = pages && page !== null && current === 'overview' && !telling
@@ -242,7 +253,7 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
             </nav>
           )}
           {compareMode !== 'reconstruction' && reference && (
-            <p className="pv-compare-flag" role="status">{compareMode === 'original' ? 'Showing the original' : 'Original over the reconstruction'} · <button type="button" className="pv-ghost" onClick={(e) => { e.stopPropagation(); setCompareMode('reconstruction') }}>Back to the reconstruction</button></p>
+            <p className="pv-compare-flag" role="status">{compareMode === 'original' ? `Showing ${comparison.named ? comparison.label : 'the original'}` : `${comparison.label} over the reconstruction`} · <button type="button" className="pv-ghost" onClick={(e) => { e.stopPropagation(); compareTo('reconstruction') }}>Back to the reconstruction</button></p>
           )}
           {tour.playing && (
             <div className="pv-tour-bar" aria-hidden="true">

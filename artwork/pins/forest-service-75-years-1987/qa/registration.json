@@ -1,0 +1,123 @@
+{
+  "canvas": [
+    1000,
+    1000
+  ],
+  "clean_guide": {
+    "source": "Gemini_Generated_Image_jv364ujv364ujv36.webp",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "method": "Whole square artboard resized to 1000 by 1000; circular exterior alpha clipped.",
+    "source_to_canvas": [
+      [
+        0.48828125,
+        0,
+        0
+      ],
+      [
+        0,
+        0.48828125,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "role": "User-supplied clean layout guide; not historical source evidence."
+  },
+  "photograph": {
+    "source": "s-l1600 (1).webp",
+    "source_size": [
+      1554,
+      1433
+    ],
+    "method": "One affine ellipse normalization fitted to 16 outer-rim landmarks, fixed for all compared candidates.",
+    "rim_points_px": [
+      [
+        786.0,
+        42.0
+      ],
+      [
+        1090.0,
+        96.0
+      ],
+      [
+        1323.0,
+        246.0
+      ],
+      [
+        1475.0,
+        470.0
+      ],
+      [
+        1531.0,
+        723.0
+      ],
+      [
+        1466.0,
+        1006.0
+      ],
+      [
+        1257.0,
+        1240.0
+      ],
+      [
+        1038.0,
+        1354.0
+      ],
+      [
+        788.0,
+        1395.0
+      ],
+      [
+        539.0,
+        1350.0
+      ],
+      [
+        292.0,
+        1220.0
+      ],
+      [
+        115.0,
+        1020.0
+      ],
+      [
+        29.0,
+        753.0
+      ],
+      [
+        67.0,
+        469.0
+      ],
+      [
+        224.0,
+        245.0
+      ],
+      [
+        466.0,
+        100.0
+      ]
+    ],
+    "ellipse": {
+      "cx": 779.5867542499246,
+      "cy": 713.4280055823697,
+      "rx": 753.8239395885805,
+      "ry": 676.2841640559483,
+      "angle_degrees": 4.258671527545624
+    },
+    "canvas_to_source_affine": [
+      1.5034851994617522,
+      -0.10044093939024766,
+      78.06462421417234,
+      0.11195705688721483,
+      1.3488338296120155,
+      -16.967437667245463
+    ],
+    "rim_fit_rms_px": 3.5886504343928207,
+    "limitations": "Approximate rim registration. Lens perspective, dome distortion, glare, print texture and watermark remain. This is not a measured flat scan or exact planar rectification."
+  }
+}

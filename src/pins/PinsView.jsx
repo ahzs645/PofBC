@@ -25,6 +25,8 @@ import treeReference from '../../artwork/pins/three-billionth-tree/qa/reference-
 import anniversaryThumb from './forest-service/forest-service-75-years-1987.svg?url'
 import anniversaryFrontPhoto from '../../artwork/pins/forest-service-75-years-1987/reference-front.webp?url'
 import anniversaryBackPhoto from '../../artwork/pins/forest-service-75-years-1987/reference-back.webp?url'
+import anniversaryCleanReference from '../../artwork/pins/forest-service-75-years-1987/qa/reference-clean-registered.webp?url'
+import anniversaryPhotoReference from '../../artwork/pins/forest-service-75-years-1987/qa/reference-photo-registered.webp?url'
 
 const BASE = import.meta.env?.BASE_URL ?? '/'
 const served = (file) => `${BASE}unbc-origins/svg/${file}`
@@ -54,7 +56,22 @@ const eTeamFile = `${BASE}${ENVIRONMENT_YOUTH_TEAM_PINS['bc-e-team'].file}`
 const LOADERS = {
   'forest-service-75-years-1987': async () => ({
     ...await forestService('forest-service-75-years-1987', () => import('./forest-service/forest-service-75-years-1987.svg?raw').then((module) => module.default))(),
-    figures: { 'front-photo': anniversaryFrontPhoto, 'back-photo': anniversaryBackPhoto }
+    figures: { 'front-photo': anniversaryFrontPhoto, 'back-photo': anniversaryBackPhoto },
+    reference: {
+      defaultId: 'clean-guide',
+      sources: [
+        {
+          id: 'clean-guide', label: 'Clean guide', src: anniversaryCleanReference,
+          box: PINS['forest-service-75-years-1987'].view,
+          caption: 'The supplied clean image guides this reconstruction’s layout, ribbon and tree pattern. It is a modern visual reference, not an original printing master. The requested shared Forest Service oval is retained.'
+        },
+        {
+          id: 'photograph', label: 'Pin photograph', src: anniversaryPhotoReference,
+          box: PINS['forest-service-75-years-1987'].view,
+          caption: 'The original front photograph, normalized to the button rim for comparison. Dome curvature, perspective, glare and the seller watermark remain. The clean guide places the oval and ribbon lower than this specimen.'
+        }
+      ]
+    }
   }),
   'three-billionth-tree-1993': async () => ({
     ...await forestService('three-billionth-tree-1993', () => import('./forest-service/three-billionth-tree-1993.svg?raw').then((module) => module.default))(),
