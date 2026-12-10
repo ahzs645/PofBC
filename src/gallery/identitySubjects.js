@@ -1377,9 +1377,19 @@ const CURATED_SUBJECTS = [
         "title": "Creative BC media room and history",
         "url": "https://creativebc.com/about/media-room/",
         "note": "Describes the Film Commission and BC Film and Media merger."
+      },
+      {
+        "title": "Interactive Fund three-party funding lockup preview",
+        "url": "https://creativebc.com/wp-content/uploads/2026/12/BCAC_CrBC_BCID_Black-1080x468.png",
+        "note": "Program-use specimen with the Province and BC Arts Council. Issuer ZIP contained no artwork files at inspection. Not the standalone logo."
+      },
+      {
+        "title": "Standalone Creative BC vectors in the November 2026 Commission partner kit",
+        "url": "https://creativebc.com/wp-content/uploads/2026/11/BC-Film-Commission-Partners.zip",
+        "note": "Contains standalone solid-pink, black and white native SVGs. The pink contours match the homepage PNG; its two-tone fill is not supplied by this kit."
       }
     ],
-    "nextAction": "Seek a standalone master of the refreshed Creative BC mark; keep the March 2022 and November 2026 joint-logo kits distinct.",
+    "nextAction": "Seek the exact two-tone homepage vector; the November 2026 partner kit confirms one-tone standalone variants.",
     "note": "The Film Commission and BC Film and Media merger informs the history; predecessor artwork needs its own evidence.",
     "relations": []
   },
@@ -1408,9 +1418,29 @@ const CURATED_SUBJECTS = [
         "title": "Creative BC logos and brand",
         "url": "https://creativebc.com/about/logos-and-brand/",
         "note": "The page offers joint-logo JPG/EPS downloads; linked packs do not imply that every master has been inspected."
+      },
+      {
+        "title": "B.C. release showing the Film Commission funding lockup, July 2012",
+        "url": "https://archive.news.gov.bc.ca/releases/news_releases_2009-2013/2012CSCD0053-000992.htm",
+        "note": "The Commission and Film + Media appear separately. The Commission specimen is a raster funding lockup, not a standalone master."
+      },
+      {
+        "title": "British Columbia Film Commission correspondence, April 15, 2009",
+        "url": "https://tnrd.civicweb.net/document/11897/#page=16",
+        "note": "Raster masthead in the May 6 Thompson-Nicola Regional District Film Commission agenda; Commission mark sits separately from MPPIA."
+      },
+      {
+        "title": "Filming on Location in British Columbia, back cover",
+        "url": "https://creativebc.com/wp-content/uploads/2026/03/Filming-on-Location-British-Columbia-Guide.pdf#page=19",
+        "note": "Raster specimen of the later AT CREATIVE BC program signature, distinct from the external partner-kit treatment. March 2026 is the upload path, not a confirmed edition date."
+      },
+      {
+        "title": "BC Film Commission Brand Kit – External",
+        "url": "https://creativebc.com/wp-content/uploads/2026/11/BC-Film-Commission-Partners.zip",
+        "note": "Publisher kit contains native black and white external lockups and a one-page usage guide; it distinguishes external one-tone use from internal two-tone use."
       }
     ],
-    "nextAction": "Collect historic Commission artwork and current Creative BC program applications separately.",
+    "nextAction": "Seek a native pre-merger Commission master; keep 2009/2012 specimens separate from the continuing program’s partner lockups.",
     "note": "A predecessor organization and a continuing program name can share words without representing the same dated specimen.",
     "relations": [
       {
@@ -1442,9 +1472,24 @@ const CURATED_SUBJECTS = [
         "title": "Creative BC media room and history",
         "url": "https://creativebc.com/about/media-room/",
         "note": "Describes the Film Commission and BC Film and Media merger."
+      },
+      {
+        "title": "British Columbia Film annual activity report, 2010/11",
+        "url": "https://creativebc.com/wp-content/uploads/2026/04/BC-Film-and-Media-Activity-Report-2010-11.pdf#page=19",
+        "note": "The back cover uses original native vector artwork for the circular emblem and stacked lettering."
+      },
+      {
+        "title": "BC Film + Media annual activity report, 2011/12",
+        "url": "https://creativebc.com/wp-content/uploads/2026/04/BC-Film-and-Media-Activity-Report-2011-12.pdf#page=1",
+        "note": "Native square grid and outlined name on the cover; p. 21 has an icon-only native variant. The cover backdrop is raster."
+      },
+      {
+        "title": "B.C. release showing the separate Film + Media funding lockup, July 2012",
+        "url": "https://archive.news.gov.bc.ca/releases/news_releases_2009-2013/2012CSCD0053-000992.htm",
+        "note": "Dates the name and raster funding lockup in use by July 9, 2012, not the exact launch day."
       }
     ],
-    "nextAction": "Acquire dated BC Film and Film + Media identities and verify their chronology.",
+    "nextAction": "Seek standalone masters and adoption evidence while keeping the British Columbia Film and Film + Media specimens separate.",
     "note": "The official Creative BC history identifies this side of the merger; current Creative BC artwork does not cover it.",
     "relations": [
       {
@@ -1472,6 +1517,11 @@ const CURATED_SUBJECTS = [
       {
         "title": "BC Arts Council logos and acknowledgement",
         "url": "https://www.bcartscouncil.ca/funding/logo-and-acknowledgement/"
+      },
+      {
+        "title": "Interactive Fund three-party funding lockup preview",
+        "url": "https://creativebc.com/wp-content/uploads/2026/12/BCAC_CrBC_BCID_Black-1080x468.png",
+        "note": "Program-use specimen with Creative BC and the Province, not the Council’s standalone identity."
       }
     ],
     "nextAction": "Compare the Council identifier and joint Province/Council lockups, acquiring missing originals as separately described variants.",
@@ -1531,10 +1581,35 @@ const CURATED_SUBJECTS = [
       {
         "title": "BC Ferries brand-guideline disclosure",
         "url": "https://www.bcferries.com/our-company/freedom-of-information/23-016",
-        "note": "The disclosure page lists a 325-page responsive file. A source lead does not establish that all its contents have been reviewed."
+        "note": "All 325 responsive pages were inspected. Three guide editions are present as full-page rasters, not original artwork files."
+      },
+      {
+        "title": "BC Ferries Graphic Standards Guide, July 2011 edition",
+        "url": "https://www.bcferries.com/web_image/h19/h10/8911891234846.pdf#page=4",
+        "note": "Issuer guide pp. 1–95; parent mark p. 4, typography pp. 18–19. The disclosure is raster-only."
+      },
+      {
+        "title": "BC Ferries Graphic Standards Guide, January 2013 edition",
+        "url": "https://www.bcferries.com/web_image/h19/h10/8911891234846.pdf#page=99",
+        "note": "Issuer guide pp. 96–209; parent mark p. 99, typography pp. 113–114. Edition date is not an adoption date."
+      },
+      {
+        "title": "BC Ferries Graphic Standards Guide, August 2014 edition",
+        "url": "https://www.bcferries.com/web_image/h19/h10/8911891234846.pdf#page=213",
+        "note": "Issuer guide pp. 210–325; parent mark p. 213, typography pp. 224–225. No native paths in the disclosure."
+      },
+      {
+        "title": "BC Ferries strategy, June 2026",
+        "url": "https://www.bcferries.com/web_image/hdd/hc1/9090278260766.pdf#page=26",
+        "note": "Nine native white fills corroborate the existing reverse wave and wordmark; the gallery artwork is unchanged."
+      },
+      {
+        "title": "BC Ferries wave launch and dogwood flag retirement, April 2, 2003",
+        "url": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2003tran0017-000313.htm",
+        "note": "The announcement and flag retirement were on the same day; fleet rollout was phased."
       }
     ],
-    "nextAction": "Enrich the existing multi-era collection from inspected guideline records.",
+    "nextAction": "Keep the dogwood flag, legacy company mark and phased wave rollout distinct; seek earlier documented primary specimens.",
     "note": "The historical BC Ferry Corporation and modern operator have a multi-era collection; this does not cover the modern Ferry Authority or the regulator.",
     "relations": []
   },
