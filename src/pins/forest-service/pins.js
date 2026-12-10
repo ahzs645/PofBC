@@ -1,5 +1,6 @@
 import { PINS } from '../catalogue.js'
 import { diameterWords } from '../construction.js'
+import { ANNIVERSARY_1987_PIN } from './anniversary1987.js'
 
 const ANNOUNCEMENT = {
   label: 'Forest Service Newsletter, vol. 3, no. 5, May 1993, p. 1: Kamloops will be site for three billionth tree',
@@ -45,6 +46,7 @@ const OVAL_LINK = {
 }
 
 export const FOREST_SERVICE_PINS = {
+  'forest-service-75-years-1987': ANNIVERSARY_1987_PIN,
   'three-billionth-tree-1993': {
     id: 'three-billionth-tree-1993',
     construction: THREE_BILLIONTH_TREE_CONSTRUCTION,

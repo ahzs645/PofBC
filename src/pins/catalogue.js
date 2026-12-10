@@ -11,7 +11,7 @@ export const PIN_SERIES = [
     id: 'forest-service',
     title: 'British Columbia Forest Service',
     kind: 'Commemorative buttons',
-    pins: ['three-billionth-tree-1993']
+    pins: ['forest-service-75-years-1987', 'three-billionth-tree-1993']
   },
   {
     id: 'environment-youth-team',
@@ -40,6 +40,13 @@ export const PIN_SERIES = [
 ]
 
 export const PINS = {
+  'forest-service-75-years-1987': {
+    id: 'forest-service-75-years-1987', series: 'forest-service',
+    title: 'Managing For The Future',
+    blurb: 'The Forest Service’s 75th anniversary: 1912–1987, with a green forest and the shared oval.',
+    format: 'Pin-back button', when: '1987, from its anniversary inscription', made: 'vector',
+    view: { x: 0, y: 0, w: 1000, h: 1000 }, page: { w: 10, h: 10 }
+  },
   'three-billionth-tree-1993': {
     id: 'three-billionth-tree-1993', series: 'forest-service',
     title: 'The Three Billionth Tree',

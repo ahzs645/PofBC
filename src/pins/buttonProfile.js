@@ -149,6 +149,31 @@ export function stampedWireLayout (profile) {
 }
 
 /**
+ * The horizontal brooch pin visible below centre on the 1987 anniversary button. The two
+ * separated legs, left spring eye and right keeper are as seen from the back. All dimensions
+ * are proportional estimates from the photograph, not measurements of a physical specimen.
+ */
+export function broochPinLayout (profile) {
+  const { wellRadius, wellZ } = buttonBackProfile(profile, 'recessed-well')
+  const { radius } = profile
+  const half = 0.52 * radius
+  const y = -0.30 * radius
+  const wireRadius = 0.012 * radius
+  return {
+    wellRadius,
+    wellZ,
+    half,
+    y,
+    upperY: -0.15 * radius,
+    eyeRadius: 0.045 * radius,
+    holeRadius: 0.045 * radius,
+    wireRadius,
+    wireZ: wellZ - 2.1 * wireRadius,
+    anchors: [{ x: -half, y }, { x: half, y }]
+  }
+}
+
+/**
  * Normals in the profile's plane, as (nr, nz): the tangent turned a quarter, so the face's normal
  * points out of the face (+z) and the lip's out of the back (−z).
  */

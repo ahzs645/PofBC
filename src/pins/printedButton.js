@@ -9,7 +9,7 @@
 // exactly as before.
 
 import * as THREE from 'three'
-import { buttonBackProfile, buttonProfile, ovalPlacer, profileNormals, stampedWireLayout } from './buttonProfile.js'
+import { broochPinLayout, buttonBackProfile, buttonProfile, ovalPlacer, profileNormals, stampedWireLayout } from './buttonProfile.js'
 
 export const FACE_TEXTURE_SIZE = 2048
 const SEGMENTS = 192
@@ -182,7 +182,7 @@ function ovalShellGeometry (profile, place, { aspect, rim, view }) {
 }
 
 /** The recessed sheet, with genuine openings under the two pressed mounting tabs. */
-function recessedBack (profile, material, punched) {
+function recessedBack (profile, material, fittingLayout) {
   const { points, wellRadius, wellZ } = buttonBackProfile(profile, 'recessed-well')
   const group = new THREE.Group()
   group.name = 'tin back'
@@ -191,8 +191,8 @@ function recessedBack (profile, material, punched) {
   group.add(shoulder)
   const floor = new THREE.Shape()
   floor.absarc(0, 0, wellRadius, 0, Math.PI * 2, false)
-  if (punched) {
-    const { anchors, holeRadius } = stampedWireLayout(profile)
+  if (fittingLayout) {
+    const { anchors, holeRadius } = fittingLayout
     for (const { x, y } of anchors) {
       const hole = new THREE.Path()
       hole.absarc(x, y, holeRadius, 0, Math.PI * 2, true)
@@ -339,6 +339,77 @@ function stampedWirePin (profile, steel, tin) {
 }
 
 /**
+ * A horizontal safety pin with a spring eye, two separated legs and a keeper, as on the supplied
+ * anniversary button. It is mounted below centre on the well, rather than on the outer rim. The
+ * coordinates are described from the back so that the spring stays on the viewer's left.
+ */
+function broochPin (profile, metal, tin) {
+  const { half, y, upperY, eyeRadius: eye, wireRadius: wire, wireZ, wellZ, anchors, holeRadius } = broochPinLayout(profile)
+  const group = new THREE.Group()
+  group.name = 'brooch safety pin'
+  const point = (x, py, z) => new THREE.Vector3(-x, py, z)
+  const add = (geometry, material, name) => {
+    const mesh = new THREE.Mesh(geometry, material)
+    mesh.name = name
+    group.add(mesh)
+    return mesh
+  }
+  const tube = (points, name, radius = wire) => add(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, false, 'centripetal'), Math.max(64, points.length * 3), radius, 12, false),
+    metal,
+    name
+  )
+
+  // The fixed lower leg runs into a planar spring eye. The moving leg leaves the eye above it
+  // and crosses to the keeper, with a small rearward offset so the wires cannot intersect.
+  const start = point(half, y, wireZ)
+  const eyeStart = point(-half, y, wireZ)
+  const eyePoints = Array.from({ length: 61 }, (_, i) => {
+    const t = i / 60
+    const angle = -Math.PI / 2 - t * Math.PI * 2.5
+    return point(-half + eye * Math.cos(angle), y + eye + eye * Math.sin(angle), wireZ - t * 1.2 * wire)
+  })
+  const armZ = wireZ - 1.2 * wire
+  const armStart = point(-half + eye, upperY, armZ)
+  const armEnd = point(half + 0.4 * wire, upperY, armZ)
+  const wirePoints = [start, ...line(start, eyeStart).slice(0, -1), ...eyePoints,
+    ...line(eyePoints.at(-1), armStart), ...line(armStart, armEnd)]
+  tube(wirePoints, 'brooch pin wire')
+  add(new THREE.SphereGeometry(wire, 12, 10), metal, 'brooch wire end').position.copy(start)
+  const tip = add(new THREE.ConeGeometry(wire, 2.6 * wire, 16), metal, 'brooch pin point')
+  tip.rotation.z = Math.PI / 2
+  tip.position.copy(armEnd).add(new THREE.Vector3(-1.3 * wire, 0, 0))
+
+  // A raised keeper arches over the moving leg and returns to the fixed leg. Its open end is
+  // visible beside the wire; the point sits inside its protected span.
+  const keeper = [point(half - eye * 0.75, y, wireZ + 0.5 * wire), point(half - eye * 0.75, upperY, armZ - 1.1 * wire)]
+  for (let i = 1; i <= 16; i++) {
+    const angle = Math.PI - i * Math.PI / 16
+    keeper.push(point(half + eye * 0.75 * Math.cos(angle), upperY + eye * 0.75 * Math.sin(angle), armZ - 1.1 * wire))
+  }
+  keeper.push(point(half + eye * 0.75, y + 0.7 * wire, wireZ - 0.2 * wire))
+  tube(keeper, 'brooch keeper', wire * 1.12)
+  add(new THREE.SphereGeometry(wire * 1.12, 12, 10), metal, 'brooch keeper end').position.copy(keeper.at(-1))
+
+  const shadow = new THREE.MeshStandardMaterial({ name: 'brooch mounting cavity', color: '#343738', metalness: 0.65, roughness: 0.9 })
+  for (const [i, { x, y: ay }] of anchors.entries()) {
+    const cavity = new THREE.CircleGeometry(holeRadius * 1.03, 32)
+    cavity.rotateY(Math.PI)
+    add(cavity, shadow, `brooch mounting cavity ${i + 1}`).position.set(x, ay, wellZ + 0.45 * wire)
+    // These small folded tabs are separate from the wire and arise from the metal back sheet.
+    const tab = new THREE.BoxGeometry(holeRadius * 1.5, holeRadius * 1.8, wire * 0.5, 1, 8, 1)
+    const positions = tab.getAttribute('position')
+    for (let j = 0; j < positions.count; j++) {
+      const t = (positions.getY(j) / (holeRadius * 1.8)) + 0.5
+      positions.setZ(j, positions.getZ(j) - Math.sin(Math.PI * t) * wire * 1.3)
+    }
+    tab.computeVertexNormals()
+    add(tab, tin, `brooch mounting tab ${i + 1}`).position.set(x, ay, wellZ - wire * 0.25)
+  }
+  return group
+}
+
+/**
  * Where a point of the drawing sits on the face, in the model's millimetres: the inverse of the
  * straight-on projection the face shells print with. `view` is the drawing's viewBox ({ x, y, w,
  * h }); `dome` the face's current dome, which sets the printed radius.
@@ -369,7 +440,7 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
     ? new THREE.MeshPhysicalMaterial({ name: 'celluloid face', map, roughness: 0.55, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.06 })
     : new THREE.MeshStandardMaterial({ name: 'printed face', map, roughness: 0.7, metalness: 0 })
   const tin = new THREE.MeshStandardMaterial({ name: 'tin back', color: '#cfd2d5', metalness: 1, roughness: 0.4 })
-  const steel = new THREE.MeshStandardMaterial({ name: 'steel', color: '#c4c8cc', metalness: 1, roughness: 0.35 })
+  const steel = new THREE.MeshStandardMaterial({ name: recipe.fittingColor ? 'pin fitting' : 'steel', color: recipe.fittingColor ?? '#c4c8cc', metalness: 1, roughness: 0.35 })
 
   const place = oval ? ovalPlacer({ radius: profile.radius, aspect: recipe.aspect }) : null
   const shellOf = (shape) => (oval ? ovalShellGeometry(shape, place, { aspect: recipe.aspect, rim: recipe.face.rim, view: recipe.face.view }) : shellGeometry(shape))
@@ -379,13 +450,15 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
   const shell = new THREE.Mesh(shellOf(profile), face)
   shell.name = 'face shell'
   const stamped = recipe.fittingStyle === 'stamped-wire'
+  const brooch = recipe.fittingStyle === 'brooch-pin'
+  const fittingLayout = stamped ? stampedWireLayout(profile) : brooch ? broochPinLayout(profile) : null
   const backPoints = buttonBackProfile(profile).points
   const back = recipe.backStyle === 'recessed-well'
-    ? recessedBack(profile, tin, stamped)
+    ? recessedBack(profile, tin, fittingLayout)
     : new THREE.Mesh(oval ? revolveOval(backPoints, place, null) : revolve(backPoints, null), tin)
   back.name = 'tin back'
   const reach = oval ? place(profile.lipRadius, 0)[0] : profile.lipRadius
-  group.add(shell, back, stamped ? stampedWirePin(profile, steel, tin) : safetyPin(profile, steel, reach))
+  group.add(shell, back, stamped ? stampedWirePin(profile, steel, tin) : brooch ? broochPin(profile, steel, tin) : safetyPin(profile, steel, reach))
 
   return {
     group,
