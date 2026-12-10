@@ -22,6 +22,9 @@ import treeThumb from './forest-service/three-billionth-tree-1993.svg?url'
 import treeFrontPhoto from '../../artwork/pins/three-billionth-tree/reference-front.webp?url'
 import treeBackPhoto from '../../artwork/pins/three-billionth-tree/reference-back.webp?url'
 import treeReference from '../../artwork/pins/three-billionth-tree/qa/reference-rectified.webp?url'
+import anniversaryThumb from './forest-service/forest-service-75-years-1987.svg?url'
+import anniversaryFrontPhoto from '../../artwork/pins/forest-service-75-years-1987/reference-front.webp?url'
+import anniversaryBackPhoto from '../../artwork/pins/forest-service-75-years-1987/reference-back.webp?url'
 
 const BASE = import.meta.env?.BASE_URL ?? '/'
 const served = (file) => `${BASE}unbc-origins/svg/${file}`
@@ -49,6 +52,10 @@ const forestService = fromData(FOREST_SERVICE_PINS)
 const eTeamFile = `${BASE}${ENVIRONMENT_YOUTH_TEAM_PINS['bc-e-team'].file}`
 
 const LOADERS = {
+  'forest-service-75-years-1987': async () => ({
+    ...await forestService('forest-service-75-years-1987', () => import('./forest-service/forest-service-75-years-1987.svg?raw').then((module) => module.default))(),
+    figures: { 'front-photo': anniversaryFrontPhoto, 'back-photo': anniversaryBackPhoto }
+  }),
   'three-billionth-tree-1993': async () => ({
     ...await forestService('three-billionth-tree-1993', () => import('./forest-service/three-billionth-tree-1993.svg?raw').then((module) => module.default))(),
     figures: { 'front-photo': treeFrontPhoto, 'back-photo': treeBackPhoto },
@@ -70,6 +77,7 @@ const LOADERS = {
 }
 
 const THUMBNAILS = {
+  'forest-service-75-years-1987': anniversaryThumb,
   'three-billionth-tree-1993': treeThumb,
   'bc-e-team': eTeamFile,
   ...Object.fromEntries(Object.entries(INTERIOR_UNIVERSITY_PINS).map(([id, { file }]) => [id, served(file)])),

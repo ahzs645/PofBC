@@ -165,6 +165,13 @@ export const FOREST_LOGOS = [
       onSign('queen-charlotte-2008', 'Queen Charlotte Forest District', 'Fire danger sign, published April 2008 · on the district board', 'emblem'),
       onSign('bcfs-flame', 'Flame header, McKinley Landing', 'Fire danger sign, published 2017 · beside BC Forest Service', 'service')
     ],
+    drawnOnPins: [
+      {
+        title: 'Managing For The Future: 75 years',
+        note: '1912–1987 anniversary button · this shared vector is reused in the modern reconstruction; its lettering and separators differ from the photographed print',
+        to: { view: 'pins', pin: 'forest-service-75-years-1987', part: 'emblem' }
+      }
+    ],
     events: [
       { title: 'BC Forest Service Centenary', note: 'The anniversary emblem pairs the tree oval with a ribbon marking 1912–2012.', to: FOREST_SERVICE_CENTENARY_PLACE }
     ],

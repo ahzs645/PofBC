@@ -26,13 +26,14 @@ import { IDENTITY_SUBJECTS } from '../gallery/identitySubjects.js'
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const RECORDS = JSON.parse(read('../../public/unbc-origins/assets.json'))
 const DRAWINGS = {
+  'forest-service-75-years-1987': read('./forest-service/forest-service-75-years-1987.svg'),
   'three-billionth-tree-1993': read('./forest-service/three-billionth-tree-1993.svg'),
   'bc-e-team': read('../../public/initiatives/environment-youth-team/bc-e-team-flat.svg'),
   ...Object.fromEntries(Object.entries(INTERIOR_UNIVERSITY_PINS).map(([id, { file, prefix }]) => [id, prefixIds(read(`../../public/unbc-origins/svg/${file}`), prefix)])),
   'welcome-bc-pattison': read('./novelty/welcome-bc-pattison.svg'),
   'forest-branch-campfires': read('./forest-branch/forest-branch-campfires.svg')
 }
-const PREFIXES = { 'welcome-bc-pattison': 'wbc-', 'forest-branch-campfires': 'fbc-', 'bc-e-team': 'ect-', 'three-billionth-tree-1993': 'tbt-' }
+const PREFIXES = { 'welcome-bc-pattison': 'wbc-', 'forest-branch-campfires': 'fbc-', 'bc-e-team': 'ect-', 'three-billionth-tree-1993': 'tbt-', 'forest-service-75-years-1987': 'fs75-' }
 const ALL_PINS = { ...INTERIOR_UNIVERSITY_PINS, ...NOVELTY_PINS, ...FOREST_BRANCH_PINS, ...ENVIRONMENT_YOUTH_TEAM_PINS, ...FOREST_SERVICE_PINS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))

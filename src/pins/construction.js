@@ -15,7 +15,8 @@
 //   back            'tin-back'
 //   backStyle       'plain' (the default) or 'recessed-well' (round buttons only)
 //   fitting         'safety-pin'
-//   fittingStyle    'coil' (the default) or 'stamped-wire', on a recessed-well back
+//   fittingStyle    'coil' (the default), 'stamped-wire' or 'brooch-pin' on a recessed-well back
+//   fittingColor    optional hex colour for the metal fitting (steel by default)
 //   fittingStatus   'seen' or 'generic'
 //   face            { svg, background, view?, rim? }: the drawing printed on the face, the face's
 //                   ground colour, which the rolled edge carries round to the back, and for an oval
@@ -47,7 +48,7 @@ const HEX = /^#[0-9a-f]{6}$/i
 export const SHAPES = ['round', 'oval']
 export const FINISHES = ['printed', 'celluloid']
 export const BACK_STYLES = ['plain', 'recessed-well']
-export const FITTING_STYLES = ['coil', 'stamped-wire']
+export const FITTING_STYLES = ['coil', 'stamped-wire', 'brooch-pin']
 export const DOME_MAX = 0.15
 export const ASPECT_MAX = 2
 
@@ -93,6 +94,8 @@ export function constructionProblems (recipe) {
   if (recipe.fitting !== 'safety-pin') problems.push('fitting')
   if (!FITTING_STYLES.includes(recipe.fittingStyle ?? 'coil')) problems.push(`unknown fittingStyle ${recipe.fittingStyle}`)
   if (recipe.fittingStyle === 'stamped-wire' && recipe.backStyle !== 'recessed-well') problems.push('stamped-wire fitting requires a recessed-well back')
+  if (recipe.fittingStyle === 'brooch-pin' && recipe.backStyle !== 'recessed-well') problems.push('brooch-pin fitting requires a recessed-well back')
+  if (recipe.fittingColor !== undefined && !HEX.test(recipe.fittingColor)) problems.push('fittingColor')
   if (!['seen', 'generic'].includes(recipe.fittingStatus)) problems.push('fittingStatus')
   if (!recipe.face?.svg || !/^#[0-9a-f]{6}$/i.test(recipe.face.background ?? '')) problems.push('face')
   if (!Array.isArray(recipe.evidence) || !recipe.evidence.length || recipe.evidence.some((line) => typeof line !== 'string' || !line.trim())) problems.push('evidence')

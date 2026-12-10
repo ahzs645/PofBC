@@ -1,0 +1,156 @@
+import { PINS } from '../catalogue.js'
+import { diameterWords } from '../construction.js'
+
+const PHOTO_SOURCE = {
+  label: 'Supplied front and reverse photographs, received 10 December 2026; original photographs retain their seller watermark'
+}
+const OVAL_SOURCE = {
+  label: 'PofBC Departmental Logos: the shared Forest Service tree oval',
+  href: 'https://projects.ahmadjalil.com/PofBC/?view=internal&internal=forests&internal-logo=forest-service'
+}
+const OVAL_LINK = {
+  label: 'Forest Service oval',
+  note: 'The existing vector used for this reconstruction',
+  to: { view: 'internal', internal: 'forests', 'internal-logo': 'forest-service' }
+}
+
+export const ANNIVERSARY_1987_CONSTRUCTION = {
+  kind: 'printed-button', shape: 'round', diameterMm: 57, diameterStatus: 'illustrative',
+  dome: 0.06, finish: 'celluloid', edge: 'rolled',
+  back: 'tin-back', backStyle: 'recessed-well',
+  fitting: 'safety-pin', fittingStyle: 'brooch-pin', fittingColor: '#aa8b42', fittingStatus: 'seen',
+  face: { svg: 'forest-service-75-years-1987.svg', background: '#F5F4E9' },
+  evidence: [
+    'The supplied front shows a glossy round printed button with an ivory and green design.',
+    'The reverse shows a broad silver metal shoulder around a recessed centre, with a brass-coloured horizontal safety pin below the centre.',
+    'The two wire legs, left spring and right clasp follow visible features in the photograph; their dimensions are estimates.',
+    'No scale or physical measurements were supplied. Diameter, dome, depth, metal thickness and fitting dimensions are illustrative.',
+    'The print reuses the requested PofBC Forest Service vector. Its heavier lettering and diamond separators differ from the photographed impression.'
+  ],
+  note: 'Visual reconstruction from the front and back photographs. The recessed back and brass-coloured safety pin follow the specimen; the 57 mm diameter and all depths are illustrative.'
+}
+
+const view = PINS['forest-service-75-years-1987'].view
+
+export const ANNIVERSARY_1987_PIN = {
+  id: 'forest-service-75-years-1987',
+  construction: ANNIVERSARY_1987_CONSTRUCTION,
+  spotlight: { keep: ['fs75-paper'] },
+  // Hit targets are painted back to front; the reading order stays below with the stories.
+  regions: ['body', 'trees', 'emblem', 'anniversary', 'slogan'],
+  parts: {
+    overview: {
+      label: 'Whole button', box: view, pad: 0.04,
+      panel: {
+        eyebrow: 'British Columbia Forest Service · 1912–1987',
+        heading: 'Managing For The Future',
+        lede: 'A 75th anniversary button with the Forest Service oval, a curved anniversary ribbon and a field of green trees.',
+        blocks: [
+          { facts: [
+            ['Date on the button', '1912 · 75 YEARS · 1987'],
+            ['Slogan', '“Managing For The Future”'],
+            ['Format', 'Round printed pin-back button'],
+            ['Status', 'Modern vector reconstruction from photographs'],
+            ['Size in 3D', diameterWords(ANNIVERSARY_1987_CONSTRUCTION)]
+          ] },
+          { links: [OVAL_LINK] },
+          { figure: 'front-photo', alt: 'Original photograph of the Forest Service 75 years Managing For The Future button', caption: 'The supplied front photograph, with its glare, perspective and watermark retained.' },
+          { sources: [PHOTO_SOURCE, OVAL_SOURCE] }
+        ]
+      },
+      story: ['The ribbon marks 75 years from 1912 to 1987. “Managing For The Future” runs across a pale green forest beneath the Forest Service oval.'],
+      storySources: [PHOTO_SOURCE]
+    },
+    emblem: {
+      label: 'Forest Service oval', hint: 'the shared vector',
+      box: { x: 180, y: 76, w: 346, h: 428 }, pad: 0.06,
+      layer: '#fs75-emblem', hit: 'shape',
+      panel: {
+        eyebrow: 'The emblem', heading: 'Forest Service · British Columbia',
+        lede: 'The tree, mountain landscape, oval and lettering reuse the existing Forest Service artwork from Departmental Logos.',
+        blocks: [
+          { links: [OVAL_LINK] },
+          { note: 'The shared vector has heavier lettering and diamond separators; the photographed print uses thinner lettering and small dots. This is the requested shared-logo reconstruction, not an original 1987 printing master.' },
+          { sources: [OVAL_SOURCE, PHOTO_SOURCE] }
+        ]
+      },
+      story: ['The emblem reuses the collection’s Forest Service vector. Its diamond separators and heavier lettering remain visible, while the specimen has small dots and lighter letters.'],
+      storySources: [OVAL_SOURCE, PHOTO_SOURCE]
+    },
+    anniversary: {
+      label: '75 years', hint: '1912 to 1987',
+      box: { x: 145, y: 378, w: 406, h: 171 }, pad: 0.06,
+      layer: '#fs75-ribbon', hit: 'shape',
+      panel: {
+        eyebrow: 'The anniversary', heading: '1912 · 75 YEARS · 1987',
+        lede: 'White lettering follows a curved green ribbon beneath the oval, with a year on each end.',
+        blocks: [
+          { facts: [['Evidence for the year', 'The printed 1987 inscription'], ['Ribbon lettering', 'Outlined reconstruction; the original typeface is not established']] },
+          { note: 'The dates identify the anniversary represented by the button. They do not establish when this specimen was manufactured or when the oval design was adopted.' },
+          { sources: [PHOTO_SOURCE] }
+        ]
+      },
+      story: ['The ribbon reads 1912, 75 YEARS and 1987. Its dates identify the anniversary shown on the object.'],
+      storySources: [PHOTO_SOURCE]
+    },
+    slogan: {
+      label: 'Managing For The Future', hint: 'two lines of italic lettering',
+      box: { x: 97, y: 534, w: 830, h: 251 }, pad: 0.05,
+      layer: '#fs75-slogan', hit: 'shape',
+      panel: {
+        eyebrow: 'The slogan', heading: '“Managing For The Future”',
+        lede: 'Large dark green italic serif letters cross the trees in two lines, preserving the quoted wording on the button.',
+        blocks: [
+          { facts: [['Lettering', 'Reconstructed as vector outlines'], ['Original typeface', 'Unverified']] },
+          { note: 'The reconstruction uses a fitted bold italic serif interpretation. The SVG contains the letter shapes, so its display and export do not depend on installed fonts.' },
+          { sources: [PHOTO_SOURCE] }
+        ]
+      },
+      story: ['“Managing For” sits above “The Future”, in oversized italic serif lettering. Both lines are outlined in the vector recreation.'],
+      storySources: [PHOTO_SOURCE]
+    },
+    trees: {
+      label: 'The forest pattern', hint: 'small trees becoming a forest',
+      box: { x: 540, y: 55, w: 370, h: 470 }, pad: 0.03,
+      layer: '#fs75-trees', hit: 'shape',
+      panel: {
+        eyebrow: 'The background', heading: 'A forest in perspective',
+        lede: 'Small pale green conifers at the top become larger and closer together toward the lower edge.',
+        blocks: [
+          { palette: [
+            { name: 'Dark green, interpreted', value: '#245E2D' },
+            { name: 'Pale green, interpreted', value: '#B3CBAF' },
+            { name: 'Ivory, interpreted', value: '#F5F4E9' }
+          ] },
+          { note: 'The trees are rebuilt as repeated vector shapes. Colours are interpreted from the photograph, which includes ageing, lighting and print texture.' },
+          { sources: [PHOTO_SOURCE] }
+        ]
+      },
+      story: ['The triangular background trees grow in scale down the button and merge into a pale green field. Their simple geometry is separate from the detailed tree inside the oval.'],
+      storySources: [PHOTO_SOURCE]
+    },
+    body: {
+      label: 'Button and pin back', hint: 'rolled rim and brass-coloured pin',
+      box: view, pad: 0.04,
+      layer: '#fs75-paper',
+      panel: {
+        eyebrow: 'The object', heading: 'A glossy button with a recessed back',
+        lede: 'The printed face rolls over the edge above a silver metal back. A brass-coloured safety pin crosses the lower half of its recessed centre.',
+        blocks: [
+          { facts: [
+            ['Visible construction', 'Domed print, rolled rim and recessed metal back'],
+            ['Fastening', 'Two wire legs, a left spring and a right clasp'],
+            ['Rim inscription', 'P.J. NOVELTY CO. LTD.; punctuation is faint'],
+            ['Physical dimensions', 'Not measured']
+          ] },
+          { note: ANNIVERSARY_1987_CONSTRUCTION.note },
+          { figure: 'back-photo', alt: 'Original reverse photograph showing a recessed silver back and a horizontal brass-coloured safety pin', caption: 'The supplied reverse photograph documents the recessed centre, pin arrangement and maker inscription on the wrap edge.' },
+          { sources: [PHOTO_SOURCE] }
+        ]
+      },
+      story: ['The reverse has a broad metal shoulder around a recessed centre and a brass-coloured safety pin below it. The 3D version follows that construction at illustrative dimensions.'],
+      storySources: [PHOTO_SOURCE]
+    }
+  },
+  order: ['overview', 'emblem', 'anniversary', 'slogan', 'trees', 'body']
+}
