@@ -24,6 +24,8 @@
     "*.css"
   ],
   "scripts": {
+    "build:police": "node scripts/build-police-history.mjs && node scripts/export-police-directory.mjs",
+    "check:police": "node scripts/build-police-history.mjs --check && node scripts/export-police-directory.mjs --check && node --test src/police/*.test.js src/gallery/identitySubjects.test.js src/government/relatedBodies.test.js src/site/browserHistory.test.js && node scripts/check-police-render.mjs",
     "build:school-districts": "node scripts/build-school-districts.mjs",
     "build:parties": "node scripts/build-parties.mjs",
     "build:publication-thumbs": "python3 scripts/build_publication_thumbs.py",
