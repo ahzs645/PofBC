@@ -1,0 +1,114 @@
+{
+  "checked": "2026-12-11",
+  "runtime": {
+    "python": "3.12.16",
+    "pymupdf": "1.26.6",
+    "mupdf": "1.26.11",
+    "lxml": "6.1.1"
+  },
+  "inspectionCounts": {
+    "regionalAndCourtPdfDocuments": 17,
+    "additionalCosPrimaryPdfDocuments": 1,
+    "combinedPdfDocuments": 18,
+    "acceptedSubjectVectors": 3
+  },
+  "sources": [
+    {
+      "group": "regional",
+      "subject": "regional-district-strathcona",
+      "sourceFilename": "srd-housing.pdf",
+      "sourceUrl": "https://www.srd.ca/media/file/04-appendix-b-regional-community-engagement-summary-report",
+      "sourceSha256": "58cfad2dddff2f4311dcb61a66ef51fc87a6baa6fe4b39dce000d7daea6e72fd",
+      "sourceBytes": 2031257,
+      "page": 1,
+      "viewBox": [
+        404.08,
+        53.278,
+        154.92,
+        83.698
+      ],
+      "clipIds": [
+        "clip_18",
+        "clip_19"
+      ],
+      "fills": [
+        "#1f7abf",
+        "#7ac142"
+      ],
+      "title": "Strathcona Regional District — blue and green signature",
+      "nativePaintPaths": 4,
+      "totalPathsIncludingClips": 6,
+      "outputFilename": "strathcona-housing-native.svg",
+      "outputSha256": "2bb9f3dc7aab32a719f7ca87aa74f7e37916bf0f53a88b0cb50bf1d565f1bbd5",
+      "outputBytes": 10505,
+      "repositoryAsset": "public/identity-regional-districts/strathcona/housing-native.svg",
+      "note": "Matching full-colour signature; PDF metadata dated 2024-10-02, report describes 2022 engagement. No adoption claim."
+    },
+    {
+      "group": "regional",
+      "subject": "regional-district-bulkley-nechako",
+      "sourceFilename": "rdbn-annual-2025.pdf",
+      "sourceUrl": "https://www.rdbn.bc.ca/download_file/view/10350/4837",
+      "resolvedSourceUrl": "https://www.rdbn.bc.ca/application/files/8617/8335/7907/2025_Annual_Report_Approved_w_Financial_Statements_Compressed_For_Website.pdf",
+      "sourceSha256": "a9d421dbbb75702c285d55962868894758bec5d008cf96442a7aa2d486b072ec",
+      "sourceBytes": 6433518,
+      "page": 1,
+      "viewBox": [
+        16.252,
+        418.341,
+        358.558,
+        358.558
+      ],
+      "clipIds": [
+        "clip_3"
+      ],
+      "fills": [
+        "#0a2242"
+      ],
+      "title": "Regional District of Bulkley-Nechako — navy circular seal",
+      "nativePaintPaths": 155,
+      "totalPathsIncludingClips": 156,
+      "outputFilename": "bulkley-nechako-2025-native.svg",
+      "outputSha256": "f67dca57630f6f87df10c24d00f63040b3784359b8d888846f738f48f1cffd18",
+      "outputBytes": 500761,
+      "repositoryAsset": "public/identity-regional-districts/bulkley-nechako/navy-annual-report-2025.svg",
+      "note": "Official navy variant only. Full-colour source master remains unresolved; no inferred recolouring or adoption date."
+    },
+    {
+      "group": "cos",
+      "subject": "sub-conservation-officer-service",
+      "sourceFilename": "bearsmart_brchr.pdf",
+      "sourceUrl": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/bearsmart_brchr.pdf",
+      "sourceSha256": "903b02d29e96d3b4bb0db4fcaec1b170c9f6ed0c94fc71bb7ac34ea668ecb169",
+      "sourceBytes": 7296114,
+      "page": 1,
+      "recipe": {
+        "id": "cos-badge",
+        "page": 1,
+        "region": [
+          50,
+          28,
+          190,
+          198
+        ]
+      },
+      "viewBox": [
+        60.208,
+        38.828,
+        114.723,
+        148.71
+      ],
+      "nativePaintPaths": 21877,
+      "totalPathsIncludingClips": 21879,
+      "intermediateFilename": "cos-badge.svg",
+      "intermediateSha256": "547ddfde4db9c72689558b41b9eccc45c66e541fae54276b00a63edd63f16f83",
+      "intermediateBytes": 7406880,
+      "extractor": "scripts/pdf_vector_region.py",
+      "extractorSha256": "6acf8dba664baaa6007d8a927ffb03e940549ca7b5447d07c0d75025a787ba2b",
+      "outputFilename": "cos-badge-native.svg",
+      "outputSha256": "9f671dee3e294617dadc2bf2ab14cff6986c5fb8ce0c9234b25f1c13532579e9",
+      "outputBytes": 7209988,
+      "note": "Full-colour publisher badge including white edge. No path simplification, coordinate rounding, recolouring, or adoption-date inference."
+    }
+  ]
+}

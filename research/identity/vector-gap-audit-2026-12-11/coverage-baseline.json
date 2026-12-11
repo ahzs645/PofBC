@@ -1,0 +1,6853 @@
+{
+  "baseCommit": "2c4fe52560c3455ac25f27a34bd124e1ec213ecd",
+  "checkedAt": "2026-12-11",
+  "scope": "Tracked identity coverage subjects; native-vector means at least one accepted source-native version, not every historical or colour variant.",
+  "subjects": [
+    {
+      "id": "translink",
+      "name": "TransLink",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "translink-t-marker",
+      "name": "TransLink T marker",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "coast-mountain-bus-company",
+      "name": "Coast Mountain Bus Company",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "british-columbia-rapid-transit-company",
+      "name": "British Columbia Rapid Transit Company",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 1
+    },
+    {
+      "id": "west-coast-express",
+      "name": "West Coast Express",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "metro-vancouver-transit-police",
+      "name": "Transit Police",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "transit-security",
+      "name": "Transit Security",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "skytrain",
+      "name": "SkyTrain",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "expo-line",
+      "name": "Expo Line",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "millennium-line",
+      "name": "Millennium Line",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "canada-line",
+      "name": "Canada Line",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "seabus",
+      "name": "SeaBus",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "handydart",
+      "name": "HandyDART / handyDART",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "rapidbus",
+      "name": "RapidBus",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "b-line",
+      "name": "B-Line",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "compass",
+      "name": "Compass",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "nightbus",
+      "name": "NightBus",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "west-vancouver-blue-bus",
+      "name": "West Vancouver Blue Bus",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "aircare",
+      "name": "AirCare",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "pacific-vehicle-testing-technologies",
+      "name": "Pacific Vehicle Testing Technologies",
+      "family": "transit",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "quickpass",
+      "name": "QuickPass",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-transit",
+      "name": "BC Transit",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "umo",
+      "name": "Umo",
+      "family": "transit",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "urban-transit-authority",
+      "name": "Urban Transit Authority",
+      "family": "transit",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "metro-transit-operating-company",
+      "name": "Metro Transit Operating Company",
+      "family": "transit",
+      "state": "distinct-unconfirmed",
+      "priority": 3
+    },
+    {
+      "id": "metro-vancouver-regional-parks",
+      "name": "Metro Vancouver Regional Parks",
+      "family": "regional-government",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "liquor-distribution-branch",
+      "name": "Liquor Distribution Branch",
+      "family": "liquor-distribution",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "sub-bcliquor",
+      "name": "BCLIQUOR",
+      "family": "liquor-distribution",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "sub-bc-cannabis-stores",
+      "name": "BC Cannabis Stores",
+      "family": "liquor-distribution",
+      "state": "raster-held",
+      "priority": 1
+    },
+    {
+      "id": "bc-cannabis-wholesale",
+      "name": "BC Cannabis Wholesale",
+      "family": "liquor-distribution",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "ldb-wholesale",
+      "name": "LDB Wholesale Operations",
+      "family": "liquor-distribution",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "liquor-control-board",
+      "name": "Liquor Control Board",
+      "family": "liquor-distribution",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "creative-bc",
+      "name": "Creative BC",
+      "family": "creative-culture",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "bc-film-commission",
+      "name": "BC Film Commission",
+      "family": "creative-culture",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-film-and-media",
+      "name": "BC Film / BC Film + Media",
+      "family": "creative-culture",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-arts-council",
+      "name": "BC Arts Council",
+      "family": "creative-culture",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "e-comm",
+      "name": "E-Comm 9-1-1",
+      "family": "public-safety",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-ferry-corporation",
+      "name": "British Columbia Ferry Corporation (historical operator)",
+      "family": "ferries",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-ferry-authority",
+      "name": "British Columbia Ferry Authority (1964–1977)",
+      "family": "ferries",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-ferry-authority-2003",
+      "name": "B.C. Ferry Authority",
+      "family": "ferries",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "bc-ferry-services-inc",
+      "name": "British Columbia Ferry Services Inc.",
+      "family": "ferries",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-ferry-commission",
+      "name": "BC Ferry Commission",
+      "family": "ferries",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "northern-development-initiative-trust",
+      "name": "Northern Development",
+      "family": "regional-development",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "island-coastal-economic-trust",
+      "name": "Island Coastal Economic Trust",
+      "family": "regional-development",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "etsi-bc",
+      "name": "Economic Trust of the Southern Interior",
+      "family": "regional-development",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "nechako-kitamaat-development-fund",
+      "name": "Nechako-Kitamaat Development Fund",
+      "family": "regional-development",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "bc-pension-corporation",
+      "name": "BC Pension Corporation",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-safety-authority",
+      "name": "BC Safety Authority",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "technical-safety-bc",
+      "name": "Technical Safety BC",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "land-title-and-survey-authority",
+      "name": "Land Title and Survey Authority",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "landsure-systems",
+      "name": "LandSure Systems",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "consumer-protection-bc",
+      "name": "Consumer Protection BC",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "forest-practices-board",
+      "name": "Forest Practices Board",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "provincial-health-services-authority",
+      "name": "Provincial Health Services Authority",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-emergency-health-services",
+      "name": "BC Emergency Health Services",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-ambulance-service",
+      "name": "BC Ambulance Service",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "emergency-health-services-commission",
+      "name": "Emergency Health Services Commission",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-centre-for-disease-control",
+      "name": "BC Centre for Disease Control",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-childrens-hospital",
+      "name": "BC Children’s Hospital",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-womens-hospital",
+      "name": "BC Women’s Hospital + Health Centre",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-cancer",
+      "name": "BC Cancer",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-mental-health-and-substance-use-services",
+      "name": "BC Mental Health and Substance Use Services",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-trans-care-bc",
+      "name": "Trans Care BC",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-transplant",
+      "name": "BC Transplant",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-renal",
+      "name": "BC Renal",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-hydro",
+      "name": "BC Hydro",
+      "family": "hydro",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-powerex",
+      "name": "Powerex",
+      "family": "hydro",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "power-smart",
+      "name": "Power Smart",
+      "family": "hydro",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bclc",
+      "name": "BCLC",
+      "family": "gaming",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-playnow",
+      "name": "PlayNow",
+      "family": "gaming",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "gamesense",
+      "name": "GameSense",
+      "family": "gaming",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-pavilion-corporation",
+      "name": "PavCo",
+      "family": "venues",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-place",
+      "name": "BC Place",
+      "family": "venues",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-vancouver-convention-centre",
+      "name": "Vancouver Convention Centre",
+      "family": "venues",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-place-ltd",
+      "name": "British Columbia Place Ltd.",
+      "family": "venues",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "royal-bc-museum",
+      "name": "Royal BC Museum",
+      "family": "museum-archives",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-archives",
+      "name": "BC Archives",
+      "family": "museum-archives",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "innovate-bc",
+      "name": "Innovate BC",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-innovation-council",
+      "name": "BC Innovation Council",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "science-council-of-bc",
+      "name": "Science Council of BC",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "skilledtradesbc",
+      "name": "SkilledTradesBC",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "industry-training-authority",
+      "name": "Industry Training Authority",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "provincial-apprenticeship-board",
+      "name": "Provincial Apprenticeship Board",
+      "family": "innovation-training",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "ministry-of-advanced-education-2001",
+      "name": "Ministry of Advanced Education (2001–2008)",
+      "family": "innovation-training",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "centre-for-curriculum-transfer-and-technology",
+      "name": "Centre for Curriculum, Transfer and Technology",
+      "family": "innovation-training",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "industry-training-and-apprenticeship-commission",
+      "name": "Industry Training and Apprenticeship Commission",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "chief-electoral-officer",
+      "name": "Elections BC",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "ombudsperson",
+      "name": "BC Ombudsperson",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "information-and-privacy-commissioner",
+      "name": "Information and Privacy Commissioner",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "auditor-general-for-local-government",
+      "name": "Auditor General for Local Government",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "conflict-of-interest-commissioner",
+      "name": "Conflict of Interest Commissioner",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "representative-for-children-and-youth",
+      "name": "Representative for Children and Youth",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "human-rights-commissioner",
+      "name": "BC Human Rights Commissioner",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "police-complaint-commissioner",
+      "name": "Police Complaint Commissioner",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "auditor-general",
+      "name": "Auditor General of British Columbia",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "court-of-appeal",
+      "name": "Court of Appeal for British Columbia",
+      "family": "courts",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "supreme-court",
+      "name": "Supreme Court of British Columbia",
+      "family": "courts",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "provincial-court",
+      "name": "Provincial Court of British Columbia",
+      "family": "courts",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "office-of-the-premier",
+      "name": "Office of the Premier",
+      "family": "provincial-administration",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "government-communications-and-public-engagement",
+      "name": "Government Communications and Public Engagement",
+      "family": "provincial-administration",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "interior-university-society",
+      "name": "Interior University Society",
+      "family": "institutions",
+      "state": "reconstruction",
+      "priority": 2
+    },
+    {
+      "id": "university-of-northern-bc",
+      "name": "University of Northern British Columbia",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "university-of-british-columbia",
+      "name": "University of British Columbia",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "simon-fraser-university",
+      "name": "Simon Fraser University",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "university-of-victoria",
+      "name": "University of Victoria",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bcit",
+      "name": "British Columbia Institute of Technology",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "science-world",
+      "name": "Science World",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-housing",
+      "name": "BC Housing",
+      "family": "historical-research",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-housing-licensing-and-consumer-services",
+      "name": "Licensing and Consumer Services",
+      "family": "historical-research",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "homeowner-protection-office",
+      "name": "Homeowner Protection Office",
+      "family": "historical-research",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "provincial-rental-housing-corporation",
+      "name": "Provincial Rental Housing Corporation",
+      "family": "historical-research",
+      "state": "shared-identity",
+      "priority": 3
+    },
+    {
+      "id": "bc-electric-company-crown",
+      "name": "BC Electric, Crown period",
+      "family": "hydro",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "wlc-developments",
+      "name": "W.L.C. Developments",
+      "family": "historical-research",
+      "state": "distinct-unconfirmed",
+      "priority": 3
+    },
+    {
+      "id": "bc-harbours-board",
+      "name": "BC Harbours Board",
+      "family": "historical-research",
+      "state": "distinct-unconfirmed",
+      "priority": 3
+    },
+    {
+      "id": "bc-railway-company",
+      "name": "BC Rail",
+      "family": "historical-research",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "icbc",
+      "name": "ICBC",
+      "family": "historical-research",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-electric-railway-company",
+      "name": "British Columbia Electric Railway Company Limited",
+      "family": "hydro",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "bc-electric-historical-identity",
+      "name": "BC Electric shared utility and transit identity",
+      "family": "hydro",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "bc-power-corporation-limited",
+      "name": "British Columbia Power Corporation, Limited",
+      "family": "hydro",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "bc-engineering-company-limited",
+      "name": "B.C. Engineering Company Limited",
+      "family": "hydro",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "bc-motor-transportation-limited",
+      "name": "British Columbia Motor Transportation Limited",
+      "family": "hydro",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "leading-edge-bc",
+      "name": "Leading Edge British Columbia",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "islands-trust",
+      "name": "Islands Trust",
+      "family": "regional-government",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "islands-trust-conservancy",
+      "name": "Islands Trust Conservancy",
+      "family": "regional-government",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-ground-water-association",
+      "name": "British Columbia Ground Water Association",
+      "family": "affiliated-organizations",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "fish-wildlife-compensation-program",
+      "name": "Fish & Wildlife Compensation Program",
+      "family": "hydro",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-injury-research-and-prevention-unit",
+      "name": "BC Injury Research and Prevention Unit",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "islands-2050",
+      "name": "Islands 2050",
+      "family": "regional-government",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "concussion-awareness-training-tool",
+      "name": "Concussion Awareness Training Tool",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "prevent-shaken-baby-syndrome-bc",
+      "name": "Prevent Shaken Baby Syndrome BC",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "active-safe-central",
+      "name": "Active & Safe Central",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "cost-of-injury",
+      "name": "Cost of Injury",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "outside-play",
+      "name": "Outside Play",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "rural-coordination-centre-bc",
+      "name": "Rural Coordination Centre of British Columbia",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "joint-standing-committee-on-rural-issues",
+      "name": "Joint Standing Committee on Rural Issues",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "doctors-of-bc",
+      "name": "Doctors of BC",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "rural-and-remote-division-of-family-practice",
+      "name": "Rural and Remote Division of Family Practice",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "rural-health-services-research-network-bc",
+      "name": "Rural Health Services Research Network of BC",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "real-time-virtual-support",
+      "name": "Real-Time Virtual Support",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "endorsed-marks-2019",
+      "name": "BC endorsed marks · 2019 guide",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "advanced-systems-institute-of-bc",
+      "name": "Advanced Systems Institute of BC",
+      "family": "innovation-training",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "liquor-control-and-licensing-branch",
+      "name": "Liquor Control and Licensing Branch",
+      "family": "liquor-distribution",
+      "state": "shared-identity",
+      "priority": 2
+    },
+    {
+      "id": "sub-liquor-and-cannabis-regulation-branch",
+      "name": "Liquor and Cannabis Regulation Branch",
+      "family": "liquor-distribution",
+      "state": "shared-identity",
+      "priority": 2
+    },
+    {
+      "id": "british-columbia-liquor-board",
+      "name": "British Columbia Liquor Board",
+      "family": "liquor-distribution",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "government-liquor-stores",
+      "name": "Government liquor stores",
+      "family": "liquor-distribution",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "bc-signature-liquor-store",
+      "name": "BC Signature Liquor Store",
+      "family": "liquor-distribution",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "sub-british-columbia-geological-survey",
+      "name": "British Columbia Geological Survey",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "legislative-library-bc",
+      "name": "Legislative Library of British Columbia",
+      "family": "historical-research",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "bcgs-mapplace",
+      "name": "MapPlace",
+      "family": "provincial-programs",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "bcgs-minfile",
+      "name": "MINFILE",
+      "family": "provincial-programs",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "geoscience-bc",
+      "name": "Geoscience BC",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-mineral-development-office",
+      "name": "Mineral Development Office",
+      "family": "provincial-programs",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "bcgs-cordilleran-section",
+      "name": "Cordilleran Section",
+      "family": "provincial-programs",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "bcgs-resource-information-section",
+      "name": "Resource Information Section",
+      "family": "provincial-programs",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "bcgs-aris",
+      "name": "Assessment Report Indexing System",
+      "family": "provincial-programs",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "bcgs-coalfile",
+      "name": "COALFILE",
+      "family": "provincial-programs",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "bcgs-property-file",
+      "name": "Property File",
+      "family": "provincial-programs",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "sub-cleanbc",
+      "name": "CleanBC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "legislative-assembly",
+      "name": "Legislative Assembly of British Columbia",
+      "family": "historical-research",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-youth",
+      "name": "BC Youth",
+      "family": "historical-research",
+      "state": "reconstruction",
+      "priority": 2
+    },
+    {
+      "id": "bc-youth-advisory-council",
+      "name": "British Columbia Youth Advisory Council",
+      "family": "historical-research",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "investment-agriculture-foundation",
+      "name": "Investment Agriculture Foundation of British Columbia",
+      "family": "agricultural-partners",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-agricultural-research-development-corporation",
+      "name": "BC Agricultural Research & Development Corporation",
+      "family": "agricultural-partners",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-agriculture-council",
+      "name": "BC Agriculture Council",
+      "family": "agricultural-partners",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "western-agriculture-labour-initiative",
+      "name": "Western Agriculture Labour Initiative",
+      "family": "agricultural-partners",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "bc-agriculture-in-the-classroom-foundation",
+      "name": "BC Agriculture in the Classroom Foundation",
+      "family": "agricultural-partners",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "british-columbia-wine-authority",
+      "name": "British Columbia Wine Authority",
+      "family": "agricultural-partners",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-vqa",
+      "name": "BC VQA",
+      "family": "agricultural-partners",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-wine-grape-council",
+      "name": "British Columbia Wine Grape Council",
+      "family": "agricultural-partners",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-grapegrowers-association",
+      "name": "British Columbia Grapegrowers’ Association",
+      "family": "agricultural-partners",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "destination-bc",
+      "name": "Destination BC Corp.",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "vancouver-coast-mountains",
+      "name": "Vancouver, Coast & Mountains Tourism Region",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "vancouver-coast-mountains-tourism-society",
+      "name": "Vancouver, Coast and Mountains Tourism Region",
+      "family": "tourism-destination-management",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "cariboo-chilcotin-coast-tourism",
+      "name": "Cariboo Chilcotin Coast Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "cariboo-chilcotin-coast-tourism-marketing",
+      "name": "Cariboo Chilcotin Coast Tourism Marketing Association",
+      "family": "tourism-destination-management",
+      "state": "shared-identity",
+      "priority": 3
+    },
+    {
+      "id": "kootenay-rockies-tourism",
+      "name": "Kootenay Rockies Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "nelson-kootenay-lake-tourism",
+      "name": "Nelson Kootenay Lake Tourism Society",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "gold-rush-trail-tourism",
+      "name": "Gold Rush Trail",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "vancouver-island-north-tourism",
+      "name": "Vancouver Island North Tourism",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "parksville-qualicum-beach-tourism-association",
+      "name": "Parksville Qualicum Beach Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-penticton",
+      "name": "Tourism Penticton",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "travel-penticton-society",
+      "name": "Travel Penticton Society",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "kootenay-lake-historical-society",
+      "name": "Kootenay Lake Historical Society",
+      "family": "tourism-destination-management",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "ss-moyie",
+      "name": "S.S. Moyie National Historic Site",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "northern-bc-tourism",
+      "name": "Northern British Columbia Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "thompson-okanagan-tourism",
+      "name": "Thompson Okanagan Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-vancouver-island",
+      "name": "Tourism Association of Vancouver Island",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "4vi-group",
+      "name": "4VI Social Enterprise Group",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "4tvi-stewardship",
+      "name": "4TVI Stewardship",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "4ever-strategies",
+      "name": "4EVER Strategies",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "4good-social-impact-fund",
+      "name": "4GOOD Social Impact Fund",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "indigenous-tourism-bc",
+      "name": "Indigenous Tourism BC",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-industry-association-bc",
+      "name": "Tourism Industry Association of BC",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-regional-tourism-secretariat",
+      "name": "BC Regional Tourism Secretariat",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-tourism-resiliency-network",
+      "name": "BC Tourism Resiliency Network",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-tourism-sustainability-network",
+      "name": "BC Tourism Sustainability Network",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-tourism-climate-resiliency-initiative",
+      "name": "BC Tourism Climate Resiliency Initiative",
+      "family": "tourism-destination-management",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "destination-vancouver",
+      "name": "Destination Vancouver",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-whistler",
+      "name": "Tourism Whistler",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "sunshine-coast-tourism",
+      "name": "Sunshine Coast Tourism",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-chilliwack",
+      "name": "Tourism Chilliwack",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "discover-naramata",
+      "name": "Discover Naramata",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "kitimat-bound",
+      "name": "Kitimat Bound",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-langley",
+      "name": "Tourism Langley",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "destination-bc-co-op-marketing",
+      "name": "Co-operative Marketing Partnerships Program",
+      "family": "tourism-destination-management",
+      "state": "distinct-unconfirmed",
+      "priority": 3
+    },
+    {
+      "id": "backcountry-lodges-of-bc",
+      "name": "Backcountry Lodges of British Columbia Association",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-ale-trail",
+      "name": "The BC Ale Trail",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-bird-trail",
+      "name": "The BC Bird Trail",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "camping-rving-bc-coalition",
+      "name": "Camping and RVing BC Coalition",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-farmers-market-trail",
+      "name": "The BC Farmers’ Market Trail",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "fishing-bc",
+      "name": "Fishing BC",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "gardens-bc",
+      "name": "Gardens British Columbia",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "golf-in-british-columbia",
+      "name": "Golf in British Columbia",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-guest-ranchers-association",
+      "name": "BC Guest Ranchers Association",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "guide-outfitters-association-bc",
+      "name": "Guide Outfitters Association of British Columbia",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "mountain-biking-bc",
+      "name": "Mountain Biking BC",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "paddle-bc",
+      "name": "Paddle BC",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "ahoy-british-columbia",
+      "name": "AHOY British Columbia",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-snowmobile-federation",
+      "name": "British Columbia Snowmobile Federation",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "wines-of-british-columbia",
+      "name": "Wines of British Columbia",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-craft-brewers-guild",
+      "name": "BC Craft Brewers Guild",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "tourism-richmond",
+      "name": "Tourism Richmond",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-lodging-campgrounds-association",
+      "name": "BC Lodging and Campgrounds Association",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-association-farmers-markets",
+      "name": "BC Association of Farmers’ Markets",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-fishing-tourism-association",
+      "name": "BC Fishing Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-golf-marketing-alliance",
+      "name": "BC Golf Marketing Alliance",
+      "family": "tourism-destination-management",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "western-canada-mountain-bike-tourism-association",
+      "name": "Western Canada Mountain Bike Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "destination-castlegar",
+      "name": "Destination Castlegar",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-ocean-boating-tourism-association",
+      "name": "BC Ocean Boating Tourism Association",
+      "family": "tourism-destination-management",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "wine-growers-british-columbia",
+      "name": "Wine Growers British Columbia",
+      "family": "tourism-destination-management",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "bc-wine-route",
+      "name": "BC Wine Route",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "drivebc",
+      "name": "DriveBC",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "lets-ride-bc",
+      "name": "Let’s Ride BC",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "destination-brand",
+      "name": "Super, Natural British Columbia",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "visitor-centre",
+      "name": "BC Visitor Centre network",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "chances-gaming",
+      "name": "Chances gaming venues",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-ferries-travel",
+      "name": "BC Ferries Vacations",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "small-town-love",
+      "name": "Small Town Love",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-fishing-resorts-and-outfitters-association",
+      "name": "BC Fishing Resorts & Outfitters Association",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "visit-terrace",
+      "name": "Visit Terrace",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-prince-george",
+      "name": "Tourism Prince George",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-prince-rupert",
+      "name": "Tourism Prince Rupert",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "haida-gwaii-tourism",
+      "name": "Haida Gwaii tourism",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "alaska-highway",
+      "name": "Alaska Highway tourism",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "tourism-northern-rockies",
+      "name": "Tourism Northern Rockies",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "canada-winter-games-2015",
+      "name": "Prince George 2015 Canada Winter Games",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "lheidli-tenneh",
+      "name": "Lheidli T’enneh",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "golden-raven-experience",
+      "name": "A Golden Raven Experience",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "huble-homestead",
+      "name": "Huble Homestead Historic Site",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "friends-of-fort-st-james",
+      "name": "Friends of Fort St. James National Historic Site",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "chetwynd-chainsaw-carving",
+      "name": "International Chainsaw Carving Championship",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "tourism-dawson-creek",
+      "name": "Tourism Dawson Creek",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "alaska-highway-house",
+      "name": "Alaska Highway House",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "dawson-creek-art-gallery",
+      "name": "Dawson Creek Art Gallery",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "fort-st-john-north-peace-museum",
+      "name": "Fort St. John North Peace Museum",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "fort-nelson-heritage-museum",
+      "name": "Fort Nelson Heritage Museum",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "visit-bulkley-nechako",
+      "name": "Visit Bulkley-Nechako",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "tourism-smithers",
+      "name": "Tourism Smithers",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "hazeltons-tourism",
+      "name": "The Hazeltons tourism",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "ksan-historical-village",
+      "name": "’Ksan Historical Village & Museum",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "stewart-bear-arts-festival",
+      "name": "Stewart Bear Arts Festival",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "stewart-cassiar-highway",
+      "name": "Stewart–Cassiar Highway tourism",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "terrace-riverboat-days",
+      "name": "Terrace Riverboat Days",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "terrace-heritage-park-museum",
+      "name": "Terrace Heritage Park Museum",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "kitimat-museum-archives",
+      "name": "Kitimat Museum & Archives",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "prince-rupert-seafest",
+      "name": "Prince Rupert Seafest",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "gwaii-haanas",
+      "name": "Gwaii Haanas",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "haida-nation",
+      "name": "Haida Nation",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "via-rail",
+      "name": "VIA Rail Canada",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "hawkair",
+      "name": "Hawkair",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "helijet",
+      "name": "Helijet",
+      "family": "tourism-destination-management",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "robson-valley-tourism",
+      "name": "Visit the Robson Valley",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "cassiar-cannery",
+      "name": "Cassiar Cannery",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyxx",
+      "name": "Abbotsford International Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cbs8",
+      "name": "Alberni Valley Regional Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cysq",
+      "name": "Atlin Airport (Peterson Field)",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-czbb",
+      "name": "Boundary Bay Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cypz",
+      "name": "Burns Lake Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cybl",
+      "name": "Campbell River Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyxc",
+      "name": "Canadian Rockies International Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cycw",
+      "name": "Chilliwack Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyqq",
+      "name": "Comox Valley Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cah3",
+      "name": "Courtenay Airpark",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-caj3",
+      "name": "Creston Valley Regional Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cydl",
+      "name": "Dease Lake Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cak3",
+      "name": "Delta Heritage Airpark",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cycz",
+      "name": "Fairmont Hot Springs Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cbq2",
+      "name": "Fort Langley Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyka",
+      "name": "Kamloops Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cylw",
+      "name": "Kelowna International Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cbw2",
+      "name": "Kitimat Airpark",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cynj",
+      "name": "Langley Regional Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cycd",
+      "name": "Nanaimo Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyxj",
+      "name": "North Peace Regional Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyxt",
+      "name": "Northwest Regional Airport Terrace–Kitimat",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyyf",
+      "name": "Penticton Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cypk",
+      "name": "Pitt Meadows Regional Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyxs",
+      "name": "Prince George Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cypr",
+      "name": "Prince Rupert Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyqz",
+      "name": "Quesnel Regional Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyyd",
+      "name": "Smithers Regional Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cad4",
+      "name": "Trail Regional Airport",
+      "family": "airport-identities",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "airport-cbc7",
+      "name": "Vancouver Harbour Heliport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyhc",
+      "name": "Vancouver Harbour Water Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyvr",
+      "name": "Vancouver International Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cyyj",
+      "name": "Victoria International Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "airport-cycg",
+      "name": "West Kootenay Regional Airport",
+      "family": "airport-identities",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "health-officers-council-bc",
+      "name": "Health Officers Council of British Columbia",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-public-health-service",
+      "name": "British Columbia Public Health Service",
+      "family": "specialist-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "department-of-health-services-and-hospital-insurance-1959",
+      "name": "Department of Health Services and Hospital Insurance",
+      "family": "specialist-health",
+      "state": "distinct-unconfirmed",
+      "priority": 3
+    },
+    {
+      "id": "seniors-advisory-council",
+      "name": "Seniors Advisory Council",
+      "family": "specialist-health",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "health-professions-council",
+      "name": "Health Professions Council",
+      "family": "regulators-administration",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "advisory-council-children-youth-support-needs",
+      "name": "Minister’s Advisory Council on Children and Youth with Support Needs",
+      "family": "provincial-administration",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "multicultural-advisory-council",
+      "name": "Multicultural Advisory Council",
+      "family": "provincial-administration",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "ministers-advisory-council-on-indigenous-women",
+      "name": "Minister’s Advisory Council on Indigenous Women",
+      "family": "provincial-administration",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "forest-genetics-council",
+      "name": "Forest Genetics Council of British Columbia",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-forest-genetics-society",
+      "name": "BC Forest Genetics Society",
+      "family": "institutions",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "select-seed",
+      "name": "Select Seed Company Ltd.",
+      "family": "institutions",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "forest-and-range-practices-advisory-council",
+      "name": "Forest and Range Practices Advisory Council",
+      "family": "institutions",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "siferp",
+      "name": "Southern Interior Forest Extension and Research Partnership",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "forrex",
+      "name": "FORREX Forum for Research and Extension in Natural Resources Society",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-council-for-the-family",
+      "name": "British Columbia Council for the Family",
+      "family": "institutions",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "alcohol-and-drug-commission",
+      "name": "Alcohol and Drug Commission of British Columbia",
+      "family": "specialist-health",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "bc-parks-foundation",
+      "name": "BC Parks Foundation",
+      "family": "affiliated-organizations",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "pacific-public-health-foundation",
+      "name": "Pacific Public Health Foundation",
+      "family": "affiliated-organizations",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-centre-on-substance-use",
+      "name": "British Columbia Centre on Substance Use",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-centre-for-excellence-in-hiv-aids",
+      "name": "British Columbia Centre for Excellence in HIV/AIDS",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-human-rights-tribunal",
+      "name": "BC Human Rights Tribunal",
+      "family": "regulators-administration",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "sub-independent-investigations-office",
+      "name": "Independent Investigations Office of BC",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-public-guardian-and-trustee",
+      "name": "Public Guardian and Trustee of British Columbia",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "labour-relations-board",
+      "name": "BC Labour Relations Board",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-office-of-the-seniors-advocate",
+      "name": "Office of the Seniors Advocate British Columbia",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "registrar-of-lobbyists",
+      "name": "Office of the Registrar of Lobbyists for British Columbia",
+      "family": "independent-offices",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-milk-marketing-board",
+      "name": "British Columbia Milk Marketing Board",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-vital-statistics-agency",
+      "name": "British Columbia Vital Statistics Agency",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-livesmart-bc",
+      "name": "LiveSmart BC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-actnow-bc",
+      "name": "ActNow BC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "citizens-assembly-on-electoral-reform",
+      "name": "British Columbia Citizens’ Assembly on Electoral Reform",
+      "family": "historical-research",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-emergency-management-bc",
+      "name": "Emergency Management BC",
+      "family": "provincial-administration",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-perinatal-services-bc",
+      "name": "Perinatal Services BC",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-conservation-officer-service",
+      "name": "Conservation Officer Service",
+      "family": "public-safety",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-forest-service",
+      "name": "British Columbia Forest Service",
+      "family": "historical-research",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "bc-150-years",
+      "name": "BC 150 Years",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "ecosystems-at-risk",
+      "name": "Ecosystems in British Columbia at Risk",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bear-aware-1997",
+      "name": "Revelstoke Bear Awareness Program",
+      "family": "provincial-programs",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "environment-youth-corps",
+      "name": "Environment Youth Corps",
+      "family": "provincial-programs",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "environment-youth-team",
+      "name": "Environment Youth Team",
+      "family": "provincial-programs",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "firesmart-bc",
+      "name": "FireSmart BC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-buy-bc",
+      "name": "Buy BC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "provincial-emergency-program",
+      "name": "Provincial Emergency Program",
+      "family": "provincial-administration",
+      "state": "reconstruction",
+      "priority": 2
+    },
+    {
+      "id": "bchealthcare",
+      "name": "BCHealthCare",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bcpharmacare",
+      "name": "BCPharmaCare",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "workers-compensation-board",
+      "name": "Workers’ Compensation Board of British Columbia",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "sub-bc-timber-sales",
+      "name": "BC Timber Sales",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-parks",
+      "name": "BC Parks",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-lands",
+      "name": "BC Lands",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 2
+    },
+    {
+      "id": "justice-institute",
+      "name": "Justice Institute of British Columbia",
+      "family": "institutions",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-online",
+      "name": "BC OnLine",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 2
+    },
+    {
+      "id": "shared-services-bc",
+      "name": "Shared Services BC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-cancer-foundation",
+      "name": "BC Cancer Foundation",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-workbc",
+      "name": "WorkBC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "welcome-bc",
+      "name": "WelcomeBC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "stronger-bc",
+      "name": "StrongerBC",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "pacific-gateway",
+      "name": "Canada’s Pacific Gateway and Canada Starts Here",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "best-place-on-earth",
+      "name": "The Best Place on Earth",
+      "family": "provincial-programs",
+      "state": "artwork-held",
+      "priority": 3
+    },
+    {
+      "id": "department-of-travel-industry",
+      "name": "Department of Travel Industry",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "ministry-of-environment-1988",
+      "name": "Ministry of Environment, 1988–1991",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "ministry-of-tourism-recreation-and-culture-1986",
+      "name": "Ministry of Tourism, Recreation and Culture, 1986–1988",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "expo-86-corporation",
+      "name": "Expo 86 Corporation",
+      "family": "historical-research",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "reswest",
+      "name": "ResWest",
+      "family": "tourism-destination-management",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "superhost",
+      "name": "SuperHost, the Ministry of Tourism’s hospitality-training program",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "department-of-recreation-and-conservation",
+      "name": "Department of Recreation and Conservation",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "fish-and-wildlife-branch",
+      "name": "Fish and Wildlife Branch",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "bceid",
+      "name": "BCeID",
+      "family": "provincial-programs",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "environmental-reporting-bc",
+      "name": "Environmental Reporting BC",
+      "family": "provincial-programs",
+      "state": "artwork-held",
+      "priority": 3
+    },
+    {
+      "id": "environmental-lab-bc",
+      "name": "B.C. Environmental Laboratory",
+      "family": "provincial-programs",
+      "state": "artwork-held",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-stats",
+      "name": "BC Stats",
+      "family": "provincial-programs",
+      "state": "artwork-held",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-wildfire-service",
+      "name": "BC Wildfire Service",
+      "family": "provincial-programs",
+      "state": "artwork-held",
+      "priority": 2
+    },
+    {
+      "id": "sub-bc-coroners-service",
+      "name": "BC Coroners Service",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-bid",
+      "name": "BC Bid",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "sub-preparedbc",
+      "name": "PreparedBC",
+      "family": "provincial-programs",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "bc-public-service-agency",
+      "name": "BC Public Service Agency",
+      "family": "provincial-programs",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "sub-healthlink-bc",
+      "name": "HealthLink BC",
+      "family": "specialist-health",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-100-mile-house",
+      "name": "District of 100 Mile House",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-abbotsford",
+      "name": "City of Abbotsford",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-alert-bay",
+      "name": "The Corporation of the Village of Alert Bay",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-anmore",
+      "name": "Village of Anmore",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-armstrong",
+      "name": "City of Armstrong",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-ashcroft",
+      "name": "The Corporation of the Village of Ashcroft",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-barriere",
+      "name": "District of Barriere",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-belcarra",
+      "name": "Village of Belcarra",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-bowen-island",
+      "name": "Bowen Island Municipality",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-burnaby",
+      "name": "City of Burnaby",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-burns-lake",
+      "name": "The Corporation of the Village of Burns Lake",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-cache-creek",
+      "name": "Village of Cache Creek",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-campbell-river",
+      "name": "City of Campbell River",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-canal-flats",
+      "name": "Village of Canal Flats",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-castlegar",
+      "name": "City of Castlegar",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-central-saanich",
+      "name": "The Corporation of the District of Central Saanich",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-chase",
+      "name": "Village of Chase",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-chetwynd",
+      "name": "District of Chetwynd",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-chilliwack",
+      "name": "City of Chilliwack",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-clearwater",
+      "name": "District of Clearwater",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-clinton",
+      "name": "Village of Clinton",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-coldstream",
+      "name": "The Corporation of the District of Coldstream",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-colwood",
+      "name": "City of Colwood",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-comox",
+      "name": "Town of Comox",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-coquitlam",
+      "name": "City of Coquitlam",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-courtenay",
+      "name": "The Corporation of the City of Courtenay",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-cranbrook",
+      "name": "The Corporation of the City of Cranbrook",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-creston",
+      "name": "Town of Creston",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-cumberland",
+      "name": "Village of Cumberland",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-daajing-giids",
+      "name": "Village of Daajing Giids",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-dawson-creek",
+      "name": "The Corporation of the City of Dawson Creek",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-delta",
+      "name": "City of Delta",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-duncan",
+      "name": "The Corporation of the City of Duncan",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-elkford",
+      "name": "District of Elkford",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-enderby",
+      "name": "The Corporation of the City of Enderby",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-esquimalt",
+      "name": "Corporation of the Township of Esquimalt",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-fernie",
+      "name": "The Corporation of the City of Fernie",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-fort-st-james",
+      "name": "District of Fort St James",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-fort-st-john",
+      "name": "City of Fort St John",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-fraser-lake",
+      "name": "Village of Fraser Lake",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-fruitvale",
+      "name": "The Corporation of the Village of Fruitvale",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-gibsons",
+      "name": "Town of Gibsons",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-gold-river",
+      "name": "Village of Gold River",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-golden",
+      "name": "Town of Golden",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-grand-forks",
+      "name": "City of Grand Forks",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-granisle",
+      "name": "Village of Granisle",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-greenwood",
+      "name": "City of Greenwood",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-harrison-hot-springs",
+      "name": "Village of Harrison Hot Springs",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-hazelton",
+      "name": "The Corporation of the Village of Hazelton",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-highlands",
+      "name": "District of Highlands",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-hope",
+      "name": "District of Hope",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-houston",
+      "name": "District of Houston",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-hudson-s-hope",
+      "name": "District of Hudsons Hope",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-invermere",
+      "name": "District of Invermere",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-kamloops",
+      "name": "City of Kamloops",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-kaslo",
+      "name": "Village of Kaslo",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-kelowna",
+      "name": "City of Kelowna",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-kent",
+      "name": "District of Kent",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-keremeos",
+      "name": "Village of Keremeos",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-kimberley",
+      "name": "City of Kimberley",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-kitimat",
+      "name": "District of Kitimat",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-ladysmith",
+      "name": "Town of Ladysmith",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-lake-country",
+      "name": "District of Lake Country",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-lake-cowichan",
+      "name": "Town of Lake Cowichan",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-langford",
+      "name": "City of Langford",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-langley-city",
+      "name": "City of Langley",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-langley-township",
+      "name": "The Corporation of the Township of Langley",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-lantzville",
+      "name": "District of Lantzville",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-lillooet",
+      "name": "District of Lillooet",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-lions-bay",
+      "name": "Village of Lions Bay",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-logan-lake",
+      "name": "District of Logan Lake",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-lumby",
+      "name": "The Corporation of the Village of Lumby",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-lytton",
+      "name": "Village of Lytton",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-mackenzie",
+      "name": "District of Mackenzie",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-maple-ridge",
+      "name": "City of Maple Ridge",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-masset",
+      "name": "Village of Masset",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-mcbride",
+      "name": "The Corporation of the Village of McBride",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-merritt",
+      "name": "City of Merritt",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-metchosin",
+      "name": "District of Metchosin",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-midway",
+      "name": "Village of Midway",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-mission",
+      "name": "City of Mission",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-montrose",
+      "name": "Village of Montrose",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-nakusp",
+      "name": "Village of Nakusp",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-nanaimo",
+      "name": "City of Nanaimo",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-nelson",
+      "name": "The Corporation of the City of Nelson",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-new-denver",
+      "name": "Village of New Denver",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-new-hazelton",
+      "name": "District of New Hazelton",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-new-westminster",
+      "name": "City of New Westminster",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-north-cowichan",
+      "name": "The Corporation of the District of North Cowichan",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-north-saanich",
+      "name": "District of North Saanich",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-north-vancouver-city",
+      "name": "City of North Vancouver",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-north-vancouver-district",
+      "name": "The Corporation of the District of North Vancouver",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-northern-rockies",
+      "name": "Northern Rockies Regional Municipality",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-oak-bay",
+      "name": "The Corporation of the District of Oak Bay",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-okanagan-falls",
+      "name": "District of Okanagan Falls",
+      "family": "municipalities",
+      "state": "artwork-missing",
+      "priority": 2
+    },
+    {
+      "id": "municipality-oliver",
+      "name": "Town of Oliver",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-osoyoos",
+      "name": "Town of Osoyoos",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-parksville",
+      "name": "City of Parksville",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-peachland",
+      "name": "The Corporation of the District of Peachland",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-pemberton",
+      "name": "Village of Pemberton",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-penticton",
+      "name": "The Corporation of the City of Penticton",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-pitt-meadows",
+      "name": "City of Pitt Meadows",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-alberni",
+      "name": "City of Port Alberni",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-alice",
+      "name": "Village of Port Alice",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-clements",
+      "name": "Village of Port Clements",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-coquitlam",
+      "name": "City of Port Coquitlam",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-edward",
+      "name": "District of Port Edward",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-hardy",
+      "name": "District of Port Hardy",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-mcneill",
+      "name": "Town of Port McNeill",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-port-moody",
+      "name": "City of Port Moody",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-pouce-coupe",
+      "name": "The Corporation of the Village of Pouce Coupe",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-powell-river",
+      "name": "City of Powell River",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-prince-george",
+      "name": "City of Prince George",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-prince-rupert",
+      "name": "City of Prince Rupert",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-princeton",
+      "name": "Town of Princeton",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-qualicum-beach",
+      "name": "Town of Qualicum Beach",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-quesnel",
+      "name": "City of Quesnel",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-radium-hot-springs",
+      "name": "Village of Radium Hot Springs",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-revelstoke",
+      "name": "City of Revelstoke",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-richmond",
+      "name": "City of Richmond",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-rossland",
+      "name": "City of Rossland",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-saanich",
+      "name": "The Corporation of the District of Saanich",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-salmo",
+      "name": "The Corporation of the Village of Salmo",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-salmon-arm",
+      "name": "City of Salmon Arm",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-sayward",
+      "name": "Village of Sayward",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-sechelt",
+      "name": "District of Sechelt",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-shishalh-nation-government-district",
+      "name": "shíshálh Nation Government District",
+      "family": "municipalities",
+      "state": "artwork-missing",
+      "priority": 2
+    },
+    {
+      "id": "municipality-sicamous",
+      "name": "The Corporation of the District of Sicamous",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-sidney",
+      "name": "Town of Sidney",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-silverton",
+      "name": "The Corporation of the Village of Silverton",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-slocan",
+      "name": "Village of Slocan",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-smithers",
+      "name": "Town of Smithers",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-sooke",
+      "name": "District of Sooke",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-spallumcheen",
+      "name": "The Corporation of the Township of Spallumcheen",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-sparwood",
+      "name": "District of Sparwood",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-squamish",
+      "name": "District of Squamish",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-stewart",
+      "name": "District of Stewart",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-summerland",
+      "name": "The Corporation of the District of Summerland",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-sun-peaks",
+      "name": "Sun Peaks Mountain Resort Municipality",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-surrey",
+      "name": "City of Surrey",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-tahsis",
+      "name": "Village of Tahsis",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-taylor",
+      "name": "District of Taylor",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-telkwa",
+      "name": "The Corporation of the Village of Telkwa",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-terrace",
+      "name": "City of Terrace",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-tofino",
+      "name": "Corporation of the Village of Tofino",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-trail",
+      "name": "City of Trail",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-tumbler-ridge",
+      "name": "District of Tumbler Ridge",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-ucluelet",
+      "name": "District of Ucluelet",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-valemount",
+      "name": "Village of Valemount",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-vancouver",
+      "name": "City of Vancouver",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-vanderhoof",
+      "name": "District of Vanderhoof",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-vernon",
+      "name": "The Corporation of the City of Vernon",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-victoria",
+      "name": "The Corporation of the City of Victoria",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-view-royal",
+      "name": "Town of View Royal",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-warfield",
+      "name": "Village of Warfield",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-wells",
+      "name": "District of Wells",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "municipality-west-kelowna",
+      "name": "City of West Kelowna",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-west-vancouver",
+      "name": "District Municipality of West Vancouver",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-whistler",
+      "name": "Resort Municipality of Whistler",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-white-rock",
+      "name": "City of White Rock",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "municipality-williams-lake",
+      "name": "City of Williams Lake",
+      "family": "municipalities",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "municipality-zeballos",
+      "name": "The Corporation of the Village of Zeballos",
+      "family": "municipalities",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-alberni-clayoquot",
+      "name": "Regional District of Alberni-Clayoquot",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-bulkley-nechako",
+      "name": "Regional District of Bulkley-Nechako",
+      "family": "regional-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-capital",
+      "name": "Capital Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-cariboo",
+      "name": "Cariboo Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-central-coast",
+      "name": "Central Coast Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-central-kootenay",
+      "name": "Regional District of Central Kootenay",
+      "family": "regional-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-central-okanagan",
+      "name": "Regional District of Central Okanagan",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-columbia-shuswap",
+      "name": "Columbia Shuswap Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-comox-valley",
+      "name": "Comox Valley Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-cowichan-valley",
+      "name": "Cowichan Valley Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-east-kootenay",
+      "name": "Regional District of East Kootenay",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-fraser-valley",
+      "name": "Fraser Valley Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-fraser-fort-george",
+      "name": "Regional District of Fraser-Fort George",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-kitimat-stikine",
+      "name": "Regional District of Kitimat-Stikine",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-kootenay-boundary",
+      "name": "Regional District of Kootenay Boundary",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "metro-vancouver",
+      "name": "Metro Vancouver Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-mount-waddington",
+      "name": "Regional District of Mount Waddington",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-nanaimo",
+      "name": "Regional District of Nanaimo",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-north-coast",
+      "name": "North Coast Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-north-okanagan",
+      "name": "Regional District of North Okanagan",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-okanagan-similkameen",
+      "name": "Regional District of Okanagan-Similkameen",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-peace-river",
+      "name": "Peace River Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-qathet",
+      "name": "qathet Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-squamish-lillooet",
+      "name": "Squamish-Lillooet Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-strathcona",
+      "name": "Strathcona Regional District",
+      "family": "regional-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-sunshine-coast",
+      "name": "Sunshine Coast Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-thompson-nicola",
+      "name": "Thompson-Nicola Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "regional-district-comox-strathcona",
+      "name": "Comox-Strathcona Regional District",
+      "family": "regional-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-5",
+      "name": "Southeast Kootenay",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-6",
+      "name": "Rocky Mountain",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-8",
+      "name": "Kootenay Lake",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-10",
+      "name": "Arrow Lakes",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-19",
+      "name": "Revelstoke",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-20",
+      "name": "Kootenay Columbia",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-22",
+      "name": "Vernon",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-23",
+      "name": "Central Okanagan",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-27",
+      "name": "Cariboo Chilcotin",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-28",
+      "name": "Quesnel",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-33",
+      "name": "Chilliwack",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-34",
+      "name": "Abbotsford",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-35",
+      "name": "Langley",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-36",
+      "name": "Surrey",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-37",
+      "name": "Delta",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-38",
+      "name": "Richmond",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-39",
+      "name": "Vancouver",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-40",
+      "name": "New Westminster",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-41",
+      "name": "Burnaby",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-42",
+      "name": "Maple Ridge Pitt Meadows",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-43",
+      "name": "Coquitlam",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-44",
+      "name": "North Vancouver",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-45",
+      "name": "West Vancouver",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-46",
+      "name": "Sunshine Coast",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-47",
+      "name": "qathet",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-48",
+      "name": "Sea To Sky",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-49",
+      "name": "Central Coast",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-50",
+      "name": "Haida Gwaii",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-51",
+      "name": "Boundary",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-52",
+      "name": "Prince Rupert",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-53",
+      "name": "Okanagan Similkameen",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-54",
+      "name": "Bulkley Valley",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-57",
+      "name": "Prince George",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-58",
+      "name": "Nicola Similkameen",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-59",
+      "name": "Peace River South",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-60",
+      "name": "Peace River North",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-61",
+      "name": "Greater Victoria",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-62",
+      "name": "Sooke",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-63",
+      "name": "Saanich",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-64",
+      "name": "Gulf Islands",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-67",
+      "name": "Okanagan Skaha",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-68",
+      "name": "Nanaimo Ladysmith",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-69",
+      "name": "Qualicum",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-70",
+      "name": "Pacific Rim",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-71",
+      "name": "Comox Valley",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-72",
+      "name": "Campbell River",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-73",
+      "name": "Kamloops Thompson",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-74",
+      "name": "Gold Trail",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-75",
+      "name": "Mission",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-78",
+      "name": "Fraser Cascade",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-79",
+      "name": "Cowichan Valley",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-81",
+      "name": "Fort Nelson",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-82",
+      "name": "Coast Mountains",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-83",
+      "name": "K̓wsaltktnéws Ne Secwepemcúl’ecw",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-84",
+      "name": "Vancouver Island West",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-85",
+      "name": "Vancouver Island North",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-87",
+      "name": "Stikine",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-91",
+      "name": "Nechako Lakes",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "school-district-92",
+      "name": "Nisga'a",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "school-district-93",
+      "name": "Conseil scolaire francophone",
+      "family": "school-districts",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-1-fernie",
+      "name": "Fernie",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-2-cranbrook",
+      "name": "Cranbrook",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-3-kimberley",
+      "name": "Kimberley",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-4-windermere",
+      "name": "Windermere",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-7-nelson",
+      "name": "Nelson",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-9-castlegar",
+      "name": "Castlegar",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-11-trail",
+      "name": "Trail",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-12-grand-forks",
+      "name": "Grand Forks",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-13-kettle-valley",
+      "name": "Kettle Valley",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-14-southern-okanagan",
+      "name": "Southern Okanagan",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-15-penticton",
+      "name": "Penticton",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-16-keremeos",
+      "name": "Keremeos",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-17-princeton",
+      "name": "Princeton",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-18-golden",
+      "name": "Golden",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-21-armstrong-spallumcheen",
+      "name": "Armstrong-Spallumcheen",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-24-kamloops",
+      "name": "Kamloops",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-26-north-thompson",
+      "name": "North Thompson",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-29-lillooet",
+      "name": "Lillooet",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-30-south-cariboo",
+      "name": "South Cariboo",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-31-merritt",
+      "name": "Merritt",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-32-hope",
+      "name": "Hope",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-55-burns-lake",
+      "name": "Burns Lake",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-56-nechako",
+      "name": "Nechako",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-65-cowichan",
+      "name": "Cowichan",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-66-lake-cowichan",
+      "name": "Lake Cowichan",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-76-agassiz-harrison",
+      "name": "Agassiz-Harrison",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-77-summerland",
+      "name": "Summerland",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-80-kitimat",
+      "name": "Kitimat",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-86-creston-kaslo",
+      "name": "Creston-Kaslo",
+      "family": "school-districts",
+      "state": "raster-held",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-88-terrace",
+      "name": "Terrace",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "former-school-district-89-shuswap",
+      "name": "Shuswap",
+      "family": "school-districts",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "camosun-college",
+      "name": "Camosun College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "coast-mountain-college",
+      "name": "Coast Mountain College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "college-of-new-caledonia",
+      "name": "College of New Caledonia",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "college-of-the-rockies",
+      "name": "College of the Rockies",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "douglas-college",
+      "name": "Douglas College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "langara-college",
+      "name": "Langara College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "north-island-college",
+      "name": "North Island College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "northern-lights-college",
+      "name": "Northern Lights College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "okanagan-college",
+      "name": "Okanagan College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "selkirk-college",
+      "name": "Selkirk College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "vancouver-community-college",
+      "name": "Vancouver Community College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "capilano-university",
+      "name": "Capilano University",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "emily-carr-university",
+      "name": "Emily Carr University of Art + Design",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "kwantlen-polytechnic-university",
+      "name": "Kwantlen Polytechnic University",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "thompson-rivers-university",
+      "name": "Thompson Rivers University",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "university-of-the-fraser-valley",
+      "name": "University of the Fraser Valley",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "vancouver-island-university",
+      "name": "Vancouver Island University",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "royal-roads-university",
+      "name": "Royal Roads University",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "nicola-valley-institute-of-technology",
+      "name": "Nicola Valley Institute of Technology",
+      "family": "postsecondary-history",
+      "state": "raster-held",
+      "priority": 1
+    },
+    {
+      "id": "northwest-community-college",
+      "name": "Northwest Community College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-vocational-school-prince-george",
+      "name": "British Columbia Vocational School — Prince George",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "institute-for-adult-studies",
+      "name": "Institute for Adult Studies",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "bc-vocational-school-interurban",
+      "name": "British Columbia Vocational School — Interurban",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "junction-campus",
+      "name": "Junction campus",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "east-kootenay-community-college",
+      "name": "East Kootenay Community College",
+      "family": "postsecondary-history",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "kwantlen-college",
+      "name": "Kwantlen College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "kwantlen-university-college",
+      "name": "Kwantlen University College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "okanagan-college-original",
+      "name": "Okanagan College (original institution)",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "okanagan-university-college",
+      "name": "Okanagan University College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "ubc-okanagan-campus",
+      "name": "UBC Okanagan",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 1
+    },
+    {
+      "id": "kootenay-school-of-the-arts",
+      "name": "Kootenay School of the Arts",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "vancouver-city-college",
+      "name": "Vancouver City College",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "vancouver-school-of-art",
+      "name": "Vancouver School of Art",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "emily-carr-college-of-art",
+      "name": "Emily Carr College of Art",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "emily-carr-college-of-art-and-design",
+      "name": "Emily Carr College of Art and Design",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "emily-carr-institute-of-art-and-design",
+      "name": "Emily Carr Institute of Art and Design",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "capilano-college",
+      "name": "Capilano College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "cariboo-college",
+      "name": "Cariboo College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "university-college-of-the-cariboo",
+      "name": "University College of the Cariboo",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "bc-open-university",
+      "name": "British Columbia Open University",
+      "family": "postsecondary-history",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "fraser-valley-college",
+      "name": "Fraser Valley College",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "university-college-of-the-fraser-valley",
+      "name": "University College of the Fraser Valley",
+      "family": "postsecondary-history",
+      "state": "native-vector",
+      "priority": 2
+    },
+    {
+      "id": "malaspina-college",
+      "name": "Malaspina College",
+      "family": "postsecondary-history",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "malaspina-university-college",
+      "name": "Malaspina University-College",
+      "family": "postsecondary-history",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "royal-roads-military-college",
+      "name": "Royal Roads Military College",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "pacific-vocational-institute",
+      "name": "Pacific Vocational Institute",
+      "family": "postsecondary-history",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "pacific-marine-training-institute",
+      "name": "Pacific Marine Training Institute",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "technical-university-of-british-columbia",
+      "name": "Technical University of British Columbia",
+      "family": "postsecondary-history",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "victoria-college",
+      "name": "Victoria College",
+      "family": "postsecondary-history",
+      "state": "distinct-unconfirmed",
+      "priority": 2
+    },
+    {
+      "id": "abbotsford-police",
+      "name": "Abbotsford Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "central-saanich-police",
+      "name": "Central Saanich Police Service",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "delta-police",
+      "name": "Delta Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "nelson-police",
+      "name": "Nelson Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "new-westminster-police",
+      "name": "New Westminster Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "oak-bay-police",
+      "name": "Oak Bay Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "port-moody-police",
+      "name": "Port Moody Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "saanich-police",
+      "name": "Saanich Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "surrey-police",
+      "name": "Surrey Police Service",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "vancouver-police",
+      "name": "Vancouver Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "victoria-police",
+      "name": "Victoria Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "west-vancouver-police",
+      "name": "West Vancouver Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "stlatlimx-tribal-police",
+      "name": "Stl’atl’imx Tribal Police Service",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "bc-rcmp",
+      "name": "Royal Canadian Mounted Police — British Columbia",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-cn",
+      "name": "CN Police Service",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-cpkc",
+      "name": "CPKC Police Service",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-organized-crime-agency-bc",
+      "name": "Organized Crime Agency of British Columbia",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-cfseu-bc",
+      "name": "Combined Forces Special Enforcement Unit – British Columbia",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-via-rail",
+      "name": "VIA Rail Police Service",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-canadian-forces-military",
+      "name": "Canadian Forces Military Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-bnsf",
+      "name": "BNSF Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "bc-provincial-police",
+      "name": "British Columbia Provincial Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-matsqui-historical",
+      "name": "Matsqui Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-surrey-historical",
+      "name": "Surrey Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-esquimalt-historical",
+      "name": "Esquimalt municipal police / Police-Fire Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-point-grey-historical",
+      "name": "Point Grey Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-south-vancouver-historical",
+      "name": "South Vancouver Police Department",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-north-vancouver-city-historical",
+      "name": "City of North Vancouver Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-cleu-historical",
+      "name": "Coordinated Law Enforcement Unit",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-matsqui-early-historical",
+      "name": "Matsqui municipal police — early service period",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-burnaby-historical",
+      "name": "Burnaby Municipal Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-richmond-historical",
+      "name": "Richmond Municipal Police Force",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-coquitlam-historical",
+      "name": "District of Coquitlam Municipal Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-port-coquitlam-historical",
+      "name": "Port Coquitlam Municipal Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-nanaimo-historical",
+      "name": "Nanaimo Municipal Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-prince-george-historical",
+      "name": "Prince George Municipal Police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-bc-electric-security",
+      "name": "BC Electric security section",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-bc-hydro-transit-security",
+      "name": "BC Hydro security — transit function",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-metro-transit-security-historical",
+      "name": "Metro Transit / BC Transit security — historical phase",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-bc-transit-special-constables",
+      "name": "BC Transit / TransLink special constable unit",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-lillooet-band-security-program",
+      "name": "Lillooet Band Council security program",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-stlatlimx-peacekeeping-program",
+      "name": "Lillooet Tribal Council peacekeeping program",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-stlatlimx-pilot-project",
+      "name": "Stl’atl’imx tribal policing pilot project",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-colonial-bc-mainland",
+      "name": "Colonial police of mainland British Columbia",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-colonial-vancouver-island",
+      "name": "Colonial police of Vancouver Island",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "police-united-colony-bc",
+      "name": "United Colony of British Columbia police",
+      "family": "police-services",
+      "state": "source-located",
+      "priority": 2
+    },
+    {
+      "id": "habitat-conservation-trust-fund",
+      "name": "Habitat Conservation Trust Fund",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "habitat-conservation-trust-foundation",
+      "name": "Habitat Conservation Trust Foundation",
+      "family": "regulators-administration",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "health-quality-bc",
+      "name": "Health Quality BC",
+      "family": "specialist-health",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "passenger-transportation-board",
+      "name": "Passenger Transportation Board",
+      "family": "regulators-administration",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-farm-industry-review-board",
+      "name": "BC Farm Industry Review Board",
+      "family": "regulators-administration",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "municipal-finance-authority",
+      "name": "Municipal Finance Authority of British Columbia",
+      "family": "regional-government",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "merit-commissioner",
+      "name": "Office of the Merit Commissioner",
+      "family": "regulators-administration",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "bc-council-on-admissions-and-transfer",
+      "name": "BC Council on Admissions and Transfer",
+      "family": "regulators-administration",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "bc-progress-board",
+      "name": "BC Progress Board",
+      "family": "regulators-administration",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "private-career-training-institutions-agency",
+      "name": "Private Career Training Institutions Agency",
+      "family": "regulators-administration",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "workers-compensation-appeal-tribunal",
+      "name": "Workers’ Compensation Appeal Tribunal",
+      "family": "regulators-administration",
+      "state": "source-located",
+      "priority": 3
+    },
+    {
+      "id": "bc-assessment",
+      "name": "British Columbia Assessment Authority",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-games-society",
+      "name": "BC Games Society",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "legal-aid-bc",
+      "name": "Legal Aid BC",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "first-peoples-cultural-council",
+      "name": "First Peoples' Cultural Council",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-transportation-financing-authority",
+      "name": "BC Transportation Financing Authority",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "columbia-power",
+      "name": "Columbia Power Corporation",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-securities-commission",
+      "name": "British Columbia Securities Commission",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "columbia-basin-trust",
+      "name": "Columbia Basin Trust",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-energy-regulator",
+      "name": "British Columbia Energy Regulator",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-investment-management-corporation",
+      "name": "British Columbia Investment Management Corporation",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "infrastructure-bc",
+      "name": "Infrastructure BC Inc.",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "forestry-innovation-investment",
+      "name": "Forestry Innovation Investment Ltd.",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "community-living-bc",
+      "name": "Community Living British Columbia",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "knowledge-network",
+      "name": "Knowledge Network Corporation",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "transportation-investment-corporation",
+      "name": "Transportation Investment Corporation",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "forest-enhancement-society",
+      "name": "Forest Enhancement Society of BC",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-infrastructure-benefits",
+      "name": "BC Infrastructure Benefits Inc.",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-family-maintenance-agency",
+      "name": "BC Family Maintenance Agency Ltd.",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-financial-services-authority",
+      "name": "BC Financial Services Authority",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "inbc",
+      "name": "InBC Investment Corp.",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-council-for-international-education",
+      "name": "British Columbia Council for International Education",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "fraser-health",
+      "name": "Fraser Health",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "interior-health",
+      "name": "Interior Health",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "island-health",
+      "name": "Island Health",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "northern-health",
+      "name": "Northern Health",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "vancouver-coastal-health",
+      "name": "Vancouver Coastal Health",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "first-nations-health-authority",
+      "name": "First Nations Health Authority",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "pacific-great-eastern-railway",
+      "name": "Pacific Great Eastern Railway Company",
+      "family": "atlas-crowns",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-power-commission",
+      "name": "British Columbia Power Commission",
+      "family": "atlas-crowns",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "bc-toll-highways-and-bridges-authority",
+      "name": "British Columbia Toll Highways and Bridges Authority",
+      "family": "atlas-crowns",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-cellulose-company",
+      "name": "British Columbia Cellulose Company",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-development-corporation",
+      "name": "British Columbia Development Corporation",
+      "family": "atlas-crowns",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-petroleum-corporation",
+      "name": "British Columbia Petroleum Corporation",
+      "family": "atlas-crowns",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "ocean-falls-corporation",
+      "name": "Ocean Falls Corporation",
+      "family": "atlas-crowns",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "forensic-psychiatric-services-commission",
+      "name": "Forensic Psychiatric Services Commission",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "housing-corporation-of-bc",
+      "name": "Housing Corporation of British Columbia",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "panco-poultry",
+      "name": "British Columbia Food Exhibitions Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-steamship-company",
+      "name": "British Columbia Steamship Company (1975) Ltd.",
+      "family": "atlas-crowns",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "crown-development-corporation",
+      "name": "Crown Development Corporation",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "ts-holdings",
+      "name": "T.S. Holdings Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-buildings-corporation",
+      "name": "British Columbia Buildings Corporation",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-heritage-trust",
+      "name": "British Columbia Heritage Trust",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-resources-investment-corporation",
+      "name": "British Columbia Resources Investment Corporation",
+      "family": "atlas-crowns",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-systems-corporation",
+      "name": "British Columbia Systems Corporation",
+      "family": "atlas-crowns",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "swan-valley-foods",
+      "name": "Swan Valley Foods Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "pacific-coach-lines",
+      "name": "Pacific Coach Lines Limited",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "discovery-enterprises",
+      "name": "Discovery Enterprises Inc.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-enterprise-corporation",
+      "name": "British Columbia Enterprise Corporation",
+      "family": "atlas-crowns",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-trade-development-corporation",
+      "name": "British Columbia Trade Development Corporation",
+      "family": "atlas-crowns",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "bc-community-financial-services-corporation",
+      "name": "B.C. Community Financial Services Corporation",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bcif-management",
+      "name": "BCIF Management Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "forest-renewal-bc",
+      "name": "Forest Renewal BC",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "fisheries-renewal-bc",
+      "name": "Fisheries Renewal BC",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "tourism-bc",
+      "name": "Tourism British Columbia",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "oil-and-gas-commission",
+      "name": "BC Oil and Gas Commission",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-assets-and-land-corporation",
+      "name": "British Columbia Assets and Land Corporation",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "rapid-transit-project-2000",
+      "name": "Rapid Transit Project 2000 Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "land-and-water-bc",
+      "name": "Land and Water British Columbia Inc.",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "partnerships-bc",
+      "name": "Partnerships British Columbia",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-transmission-corporation",
+      "name": "British Columbia Transmission Corporation",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "vancouver-convention-centre-expansion-project",
+      "name": "Vancouver Convention Centre Expansion Project Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "pacific-carbon-trust",
+      "name": "Pacific Carbon Trust",
+      "family": "atlas-crowns",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "iok-poultry",
+      "name": "I.O.K. Poultry Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "plateau-mills",
+      "name": "Plateau Mills Ltd.",
+      "family": "atlas-crowns",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "abbotsford-matsqui-health-council",
+      "name": "Abbotsford/Matsqui Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "alberni-valley-health-council",
+      "name": "Alberni Valley Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "armstrong-enderby-and-spallumcheen-health-council",
+      "name": "Armstrong, Enderby and Spallumcheen Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "arrow-lakes-upper-slocan-valley-health-council",
+      "name": "Arrow Lakes/Upper Slocan Valley Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "barriere-and-district-community-health-council",
+      "name": "Barriere and District Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "boundary-health-council",
+      "name": "Boundary Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "burnaby-health-board",
+      "name": "Burnaby Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "capital-health-region",
+      "name": "Capital Health Region",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "cariboo-regional-health-board",
+      "name": "Cariboo Regional Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "castlegar-and-district-health-council",
+      "name": "Castlegar and District Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "central-vancouver-island-health-region",
+      "name": "Central Vancouver Island Health Region",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "chilliwack-kent-harrison-health-council",
+      "name": "Chilliwack/Kent/Harrison Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "clearwater-and-district-community-health-council",
+      "name": "Clearwater and District Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "coast-garibaldi-regional-health-board",
+      "name": "Coast Garibaldi Regional Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "columbia-valley-health-council",
+      "name": "Columbia Valley Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "cranbrook-health-council",
+      "name": "Cranbrook Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "creston-and-district-health-council",
+      "name": "Creston and District Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "delta-health-council",
+      "name": "Delta Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "east-kootenay-regional-health-board",
+      "name": "East Kootenay Regional Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "east-thompson-north-shuswap-health-council",
+      "name": "East Thompson/North Shuswap Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "elk-valley-and-south-country-health-council",
+      "name": "Elk Valley and South Country Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "fraser-valley-health-region",
+      "name": "Fraser Valley Health Region",
+      "family": "atlas-health",
+      "state": "reconstruction",
+      "priority": 3
+    },
+    {
+      "id": "golden-health-council",
+      "name": "Golden Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "greater-trail-community-health-council",
+      "name": "Greater Trail Community Health Council",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "hope-and-district-health-council",
+      "name": "Hope and District Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "hudsons-hope-health-council",
+      "name": "Hudson’s Hope Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "kamloops-community-health-council",
+      "name": "Kamloops Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "kimberley-community-health-council",
+      "name": "Kimberley Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "lillooet-district-health-council",
+      "name": "Lillooet District Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "logan-lake-health-council",
+      "name": "Logan Lake Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "mackenzie-and-area-health-council",
+      "name": "MacKenzie and Area Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "mission-and-district-community-health-council",
+      "name": "Mission and District Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "mount-waddington-health-council",
+      "name": "Mount Waddington Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "nelson-and-area-health-council",
+      "name": "Nelson and Area Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "new-westminster-health-council",
+      "name": "New Westminster Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "nicola-valley-health-council",
+      "name": "Nicola Valley Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "north-coast-community-health-council",
+      "name": "North Coast Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "north-okanagan-health-region",
+      "name": "North Okanagan Health Region",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "north-shore-health-region",
+      "name": "North Shore Health Region",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "north-west-regional-health-board",
+      "name": "North West Regional Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "northern-interior-regional-health-board",
+      "name": "Northern Interior Regional Health Board",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "peace-arch-community-health-council",
+      "name": "Peace Arch Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "powell-river-community-health-council",
+      "name": "Powell River Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "richmond-health-board",
+      "name": "Richmond Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "ridge-meadows-community-health-council",
+      "name": "Ridge Meadows Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "robson-valley-health-council",
+      "name": "Robson Valley Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "saint-bartholomews-health-council",
+      "name": "Saint Bartholomew’s Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "sea-to-sky-community-health-council",
+      "name": "Sea to Sky Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "shuswap-community-health-council",
+      "name": "Shuswap Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "simon-fraser-health-board",
+      "name": "Simon Fraser Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "south-cariboo-community-health-council",
+      "name": "South Cariboo Community Health Council",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "south-cariboo-health-council-1996",
+      "name": "South Cariboo Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "south-fraser-health-region",
+      "name": "South Fraser Health Region",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "south-similkameen-community-health-council",
+      "name": "South Similkameen Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "sunshine-coast-community-health-council",
+      "name": "Sunshine Coast Community Health Council",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "surrey-central-community-health-council",
+      "name": "Surrey Central Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "surrey-north-community-health-council",
+      "name": "Surrey North Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "the-langleys-health-council",
+      "name": "The Langleys’ Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "thompson-health-region",
+      "name": "Thompson Health Region",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "tri-cities-health-council",
+      "name": "Tri-Cities Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "upper-island-central-coast-regional-health-board",
+      "name": "Upper Island/Central Coast Regional Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "vancouver-richmond-health-board",
+      "name": "Vancouver/Richmond Health Board",
+      "family": "atlas-health",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "west-kootenay-boundary-regional-health-board",
+      "name": "West Kootenay-Boundary Regional Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bella-coola-and-district-transitional-health-authority",
+      "name": "Bella Coola and District Transitional Health Authority",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "campbell-river-and-area-health-council",
+      "name": "Campbell River and Area Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "central-cariboo-chilcotin-health-council",
+      "name": "Central Cariboo Chilcotin Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "central-coast-transitional-health-authority",
+      "name": "Central Coast Transitional Health Authority",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "central-okanagan-community-health-council",
+      "name": "Central Okanagan Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "chetwynd-health-council",
+      "name": "Chetwynd Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "comox-valley-community-health-council",
+      "name": "Comox Valley Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "cowichan-communities-health-council",
+      "name": "Cowichan Communities Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "district-69-community-health-council",
+      "name": "District 69 Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "fort-nelson-liard-health-council",
+      "name": "Fort Nelson-Liard Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "fort-st-john-and-district-health-council",
+      "name": "Fort St. John and District Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "greater-vernon-health-council",
+      "name": "Greater Vernon Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "houston-health-council",
+      "name": "Houston Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "kitimat-and-area-health-council",
+      "name": "Kitimat and Area Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "lakes-district-health-council",
+      "name": "Lakes District Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "nanaimo-and-area-community-health-council",
+      "name": "Nanaimo and Area Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "nisgaa-community-health-council",
+      "name": "Nisga’a Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "nootka-community-health-council",
+      "name": "Nootka Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "okanagan-similkameen-health-region",
+      "name": "Okanagan Similkameen Health Region",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "oliver-osoyoos-health-council",
+      "name": "Oliver Osoyoos Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "omineca-health-council",
+      "name": "Omineca Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "oyster-district-community-health-council",
+      "name": "Oyster District Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "peace-river-south-east-health-council",
+      "name": "Peace River South East Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "peace-river-liard-regional-health-board",
+      "name": "Peace River-Liard Regional Health Board",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "penticton-and-area-health-council",
+      "name": "Penticton and Area Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "prince-george-health-council",
+      "name": "Prince George Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "princeton-health-council",
+      "name": "Princeton Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "queen-charlotte-islands-haida-gwaii-community-health-council",
+      "name": "Queen Charlotte Islands/Haida Gwaii Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "quesnel-and-district-community-health-council",
+      "name": "Quesnel and District Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "revelstoke-community-health-council",
+      "name": "Revelstoke Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "smithers-and-area-health-council",
+      "name": "Smithers and Area Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "snow-country-health-council",
+      "name": "Snow Country Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "southern-gulf-islands-community-health-council",
+      "name": "Southern Gulf Islands Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "stikine-health-council",
+      "name": "Stikine Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "summerland-health-council",
+      "name": "Summerland Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "terrace-and-area-health-council",
+      "name": "Terrace and Area Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "tumbler-ridge-health-council",
+      "name": "Tumbler Ridge Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "upper-skeena-community-health-council",
+      "name": "Upper Skeena Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "west-coast-community-health-council",
+      "name": "West Coast Community Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "simon-fraser-health-region",
+      "name": "Simon Fraser Health Region",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bulkley-valley-health-council",
+      "name": "Bulkley Valley Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "campbell-river-nootka-community-health-council",
+      "name": "Campbell River/Nootka Community Health Council",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "cariboo-community-health-services-society",
+      "name": "Cariboo Community Health Services Society",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "coast-garibaldi-community-health-services-society",
+      "name": "Coast Garibaldi Community Health Services Society",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "east-kootenay-community-health-services-society",
+      "name": "East Kootenay Community Health Services Society",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "kootenay-boundary-community-health-services-society",
+      "name": "Kootenay Boundary Community Health Services Society",
+      "family": "atlas-health",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "north-peace-health-council",
+      "name": "North Peace Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "north-west-community-health-services-society",
+      "name": "North West Community Health Services Society",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "peace-liard-community-health-services-society",
+      "name": "Peace Liard Community Health Services Society",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "south-peace-health-council",
+      "name": "South Peace Health Council",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "upper-island-central-coast-community-health-services-society",
+      "name": "Upper Island/Central Coast Community Health Services Society",
+      "family": "atlas-health",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "agricultural-land-commission",
+      "name": "Provincial Agricultural Land Commission",
+      "family": "commissions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-energy-commission",
+      "name": "British Columbia Energy Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-human-rights-commission",
+      "name": "British Columbia Human Rights Commission",
+      "family": "commissions",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-treaty-commission",
+      "name": "British Columbia Treaty Commission",
+      "family": "commissions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "bc-utilities-commission",
+      "name": "British Columbia Utilities Commission",
+      "family": "commissions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "capital-improvement-district-commission",
+      "name": "Capital Improvement District Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "childrens-commission",
+      "name": "Children’s Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "civil-service-commission",
+      "name": "Civil Service Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "electoral-boundaries-commission",
+      "name": "Electoral Boundaries Commission",
+      "family": "commissions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "financial-institutions-commission",
+      "name": "Financial Institutions Commission",
+      "family": "commissions",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "sub-forest-appeals-commission",
+      "name": "Forest Appeals Commission",
+      "family": "commissions",
+      "state": "native-vector",
+      "priority": 3
+    },
+    {
+      "id": "game-commission",
+      "name": "Game Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-hog-marketing-commission",
+      "name": "British Columbia Hog Marketing Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "human-rights-commission-1973",
+      "name": "Human Rights Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "law-reform-commission",
+      "name": "Law Reform Commission of British Columbia",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "legal-services-commission",
+      "name": "Legal Services Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "library-development-commission",
+      "name": "Library Development Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "mediation-commission",
+      "name": "Mediation Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "sub-medical-services-commission",
+      "name": "Medical Services Commission",
+      "family": "commissions",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "bc-police-commission",
+      "name": "British Columbia Police Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "provincial-capital-commission",
+      "name": "Provincial Capital Commission",
+      "family": "commissions",
+      "state": "raster-held",
+      "priority": 3
+    },
+    {
+      "id": "provincial-land-commission",
+      "name": "British Columbia Land Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "public-library-commission",
+      "name": "Public Library Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "public-service-employee-relations-commission",
+      "name": "Public Service Employee Relations Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "public-utilities-commission",
+      "name": "Public Utilities Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "motor-carrier-commission",
+      "name": "Motor Carrier Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-racing-commission",
+      "name": "British Columbia Racing Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "sub-bc-gaming-commission",
+      "name": "BC Gaming Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "private-post-secondary-education-commission",
+      "name": "Private Post-Secondary Education Commission",
+      "family": "commissions",
+      "state": "artwork-missing",
+      "priority": 3
+    },
+    {
+      "id": "bc-vegetable-marketing-commission",
+      "name": "British Columbia Vegetable Marketing Commission",
+      "family": "commissions",
+      "state": "raster-held",
+      "priority": 3
+    }
+  ]
+}

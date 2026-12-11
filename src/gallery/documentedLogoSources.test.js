@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { findGalleryEntry } from './collections.js'
 import records from './documentedLogoSources.json' with { type: 'json' }
 
-test('historical and alternate PDF links attach at design level without changing default artwork', () => {
+test('historical and alternate PDF links attach at stable design IDs and retain original artwork', () => {
   for (const [id, sources] of Object.entries(records)) {
     const entry = findGalleryEntry(id)
     assert.equal(entry.id, id)
@@ -28,7 +28,9 @@ test('historical and alternate PDF links attach at design level without changing
   assert.equal([...svg.matchAll(/<path\b/g)].length, 26)
   assert.doesNotMatch(svg, /<(?:image|text|script|foreignObject)\b/i)
   assert.equal(bowen.asset.id, 'municipal-bowen-island-brand-standards-2017-horizontal')
-  assert.ok(findGalleryEntry('source-recovered-municipal-kent-website-logo').asset.file.endsWith('.png'))
+  const kent = findGalleryEntry('source-recovered-municipal-kent-website-logo')
+  assert.equal(kent.asset.id, 'kent-agassiz-white-ocp-2025')
+  assert.ok(kent.versions.some((version) => version.id === kent.id && version.file.endsWith('.png') && !version.isVector))
 })
 
 test('Lake Country connects source comparisons without calling mixed artwork a vector', () => {

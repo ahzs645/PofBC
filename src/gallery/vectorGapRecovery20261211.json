@@ -1,0 +1,526 @@
+{
+  "reviewed": "2026-12-11",
+  "newBodies": [
+    {
+      "id": "new-westminster-police",
+      "name": "New Westminster Police Department",
+      "shortName": "New Westminster Police Department",
+      "kind": "police-service",
+      "current": true,
+      "observedDate": "2026-12-11",
+      "notes": "Official crest and separate wordmark from the department website, with each source colourway recorded separately.",
+      "assets": []
+    },
+    {
+      "id": "saanich-police",
+      "name": "Saanich Police Department",
+      "shortName": "Saanich Police Department",
+      "kind": "police-service",
+      "current": true,
+      "observedDate": "2026-12-11",
+      "notes": "Official full-colour crest from the 2024 annual report; the existing heraldic lockup remains a separate holding.",
+      "assets": []
+    },
+    {
+      "id": "vancouver-police",
+      "name": "Vancouver Police Department",
+      "shortName": "Vancouver Police Department",
+      "kind": "police-service",
+      "current": true,
+      "observedDate": "2026-12-11",
+      "notes": "Official navy-and-white badge from the 2022–2026 strategic plan, connected to its existing native Arms specimen.",
+      "assets": []
+    }
+  ],
+  "additions": {
+    "regional-district-strathcona": [
+      {
+        "format": "svg",
+        "isVector": true,
+        "reconstruction": false,
+        "observedDate": "2026-12-11",
+        "role": "current",
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "fidelityNote": "Original PDF path geometry, outlined lettering, fills and clipping retained verbatim from PyMuPDF SVG serialization. No tracing, replacement text, recolouring, or embedded bitmap. Visually checked against the official source page and the held design.",
+        "dateNote": "Report period and PDF metadata date the source file or its contents, not adoption of the logo.",
+        "id": "rd-strathcona-housing-native",
+        "label": "Strathcona Regional District · Blue and green signature from housing report",
+        "designLabel": "Blue and green signature",
+        "file": "identity-regional-districts/strathcona/housing-native.svg",
+        "publisher": "Strathcona Regional District",
+        "sourceUrl": "https://www.srd.ca/media/file/04-appendix-b-regional-community-engagement-summary-report",
+        "resolvedSourceUrl": "https://www.srd.ca/media/file/04-appendix-b-regional-community-engagement-summary-report",
+        "sourcePage": "https://www.srd.ca/media/file/04-appendix-b-regional-community-engagement-summary-report#page=1",
+        "sourceLocator": "Physical PDF page 1: upper-right logo, original four filled paths and two clip paths.",
+        "sha256": "2bb9f3dc7aab32a719f7ca87aa74f7e37916bf0f53a88b0cb50bf1d565f1bbd5",
+        "bytes": 10505,
+        "sourceSha256": "58cfad2dddff2f4311dcb61a66ef51fc87a6baa6fe4b39dce000d7daea6e72fd",
+        "variantOf": "rd-strathcona-signature",
+        "versionLabel": "Original vector · blue and green",
+        "sourceDate": null,
+        "extraction": {
+          "method": "Isolate the logo groups from PyMuPDF get_svg_image(text_as_path=True), preserving original d/transform/fill and referenced clip paths. Remove unrelated page art; set viewBox to padded logo bounds.",
+          "pdfPage": 1,
+          "pdfBounds": [
+            404.08,
+            53.278,
+            559.0,
+            136.976
+          ],
+          "sourceSha256": "58cfad2dddff2f4311dcb61a66ef51fc87a6baa6fe4b39dce000d7daea6e72fd",
+          "nativePaintPaths": 4,
+          "clipPaths": 2,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "Matches the held blue/green signature, including lettering and landscape layout; publisher PDF colours retained.",
+        "containsRaster": false
+      }
+    ],
+    "regional-district-bulkley-nechako": [
+      {
+        "format": "svg",
+        "isVector": true,
+        "reconstruction": false,
+        "observedDate": "2026-12-11",
+        "role": "current",
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "fidelityNote": "Original PDF path geometry, outlined lettering, fills and clipping retained verbatim from PyMuPDF SVG serialization. No tracing, replacement text, recolouring, or embedded bitmap. Visually checked against the official source page and the held design.",
+        "dateNote": "Report period and PDF metadata date the source file or its contents, not adoption of the logo.",
+        "id": "rd-bulkley-nechako-navy-native-2025",
+        "label": "Regional District of Bulkley-Nechako · Navy circular seal from 2025 annual report",
+        "designLabel": "Circular seal",
+        "file": "identity-regional-districts/bulkley-nechako/navy-annual-report-2025.svg",
+        "publisher": "Regional District of Bulkley-Nechako",
+        "sourceUrl": "https://www.rdbn.bc.ca/download_file/view/10350/4837",
+        "resolvedSourceUrl": "https://www.rdbn.bc.ca/application/files/8617/8335/7907/2025_Annual_Report_Approved_w_Financial_Statements_Compressed_For_Website.pdf",
+        "sourcePage": "https://www.rdbn.bc.ca/download_file/view/10350/4837#page=1",
+        "sourceLocator": "Physical PDF page 1: navy seal in lower-left cover area; 155 filled paths and original rectangular clip. Decorative cover rings, white cover background and photograph excluded.",
+        "sha256": "f67dca57630f6f87df10c24d00f63040b3784359b8d888846f738f48f1cffd18",
+        "bytes": 500761,
+        "sourceSha256": "a9d421dbbb75702c285d55962868894758bec5d008cf96442a7aa2d486b072ec",
+        "variantOf": "rd-bulkley-nechako-website",
+        "versionLabel": "Original vector · navy",
+        "sourceDate": null,
+        "extraction": {
+          "method": "Isolate the logo groups from PyMuPDF get_svg_image(text_as_path=True), preserving original d/transform/fill and referenced clip paths. Remove unrelated page art; set viewBox to padded logo bounds.",
+          "pdfPage": 1,
+          "pdfBounds": [
+            16.252,
+            418.341,
+            374.81,
+            776.899
+          ],
+          "sourceSha256": "a9d421dbbb75702c285d55962868894758bec5d008cf96442a7aa2d486b072ec",
+          "nativePaintPaths": 155,
+          "clipPaths": 1,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "Official monochrome navy colourway of the held circular seal. This does not recover the multicolour source master; keep the full-colour raster selectable and do not reconstruct its colours from this variant.",
+        "containsRaster": false
+      }
+    ],
+    "british-columbia-rapid-transit-company": [
+      {
+        "id": "bcrtc-white-corporate-2019",
+        "label": "BCRTC · White corporate signature",
+        "designLabel": "BCRTC corporate signature",
+        "versionLabel": "White · 2019 native vector",
+        "variantOf": "source-recovered-british-columbia-rapid-transit-company-publication",
+        "file": "identity-recovered/british-columbia-rapid-transit-company/bcrtc-white-corporate-2019.svg",
+        "format": "svg",
+        "isVector": true,
+        "publisher": "TransLink",
+        "sourceUrl": "https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/board-of-directors/board-minutes-and-reports/2019/december/19_12_06_master_presentation_final.pdf",
+        "sourcePage": "https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/board-of-directors/board-minutes-and-reports/2019/december/19_12_06_master_presentation_final.pdf#page=12",
+        "sourceFile": "Quarterly Board Meeting presentation, December 6, 2019",
+        "sourceLocator": "PDF page 12, bottom-right white BCRTC corporate signature. Second clipped foreground group, last 38 native filled paths; background-layer duplicate excluded.",
+        "sourceDate": "2019-12-06",
+        "specimenDate": "2019-12-06",
+        "observedDate": "2026-12-11",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "dateNote": "The presentation dates this specimen; no adoption or retirement date is inferred.",
+        "notes": "Original white corporate colourway. The green and grey 2025 publication specimen remains selectable as raster artwork. Display adaptations do not establish a green and grey native master.",
+        "fidelityNote": "PyMuPDF get_svg_image(text_as_path=True), select the 38 original BCRTC <path> nodes from the second foreground clipping group; retain d, transform, fill and fill-rule attributes unchanged. Tight viewBox only; source navy slide background excluded.",
+        "sha256": "99dbb63431ec7e78b9bd2c9a64a63fc2056fdfd230c47fca244021cea77b7a6f",
+        "bytes": 17955,
+        "extraction": {
+          "method": "PyMuPDF get_svg_image(text_as_path=True), select the 38 original BCRTC <path> nodes from the second foreground clipping group; retain d, transform, fill and fill-rule attributes unchanged. Tight viewBox only; source navy slide background excluded.",
+          "page": 12,
+          "pdfBounds": [
+            1277.25,
+            769.75,
+            1541.25,
+            842.25
+          ],
+          "sourceSha256": "83db0d47f57b3b95d16ff255a73beaeb161ba9d5d5092acb505e754f51052c38",
+          "nativePaintPaths": 38,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "containsRaster": false,
+        "reconstruction": false
+      }
+    ],
+    "new-westminster-police": [
+      {
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "observedDate": "2026-12-11",
+        "bytes": 319162,
+        "sha256": "71e435b6d12f906a697d1a4a23bce970c8609eabc96b7103a0eb72f3ceb6e425",
+        "id": "new-westminster-police-official-crest-vector",
+        "label": "New Westminster Police Department: Official colour badge",
+        "file": "identity-collected/police/new-westminster-police-official-crest.svg",
+        "publisher": "New Westminster Police Department",
+        "sourcePage": "https://www.nwpolice.org/",
+        "sourceUrl": "https://www.nwpolice.org/media/logo-nwpd-crest.svg",
+        "sourceLocator": "Official website header image logo-nwpd-crest.svg",
+        "sourceDate": "Undated official web asset observed 2026-12-11",
+        "dateNote": "Observation date is not an adoption date; no new adoption claim.",
+        "evidenceType": "official-website-vector",
+        "sourceFile": "logo-nwpd-crest.svg",
+        "fidelityNote": "Publisher SVG retained byte-for-byte. 1,172 path elements plus circle/ellipse shapes, embedded CSS fill styles; no image, text, script, foreignObject or external dependency. Render with a CSS-capable SVG renderer.",
+        "nativeGeometry": {
+          "paths": 1172,
+          "images": 0,
+          "liveText": 0
+        },
+        "darkBackground": false,
+        "role": "current",
+        "sourceGround": "light"
+      },
+      {
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "observedDate": "2026-12-11",
+        "bytes": 4770,
+        "sha256": "a69348865bffef0c06a4a556d2c9c899ec8d7904b5e9bb09b06dca58e999702b",
+        "id": "new-westminster-police-official-white-wordmark",
+        "label": "New Westminster Police Department: Official white wordmark",
+        "file": "identity-collected/police/new-westminster-police-white-wordmark.svg",
+        "publisher": "New Westminster Police Department",
+        "sourcePage": "https://www.nwpolice.org/",
+        "sourceUrl": "https://www.nwpolice.org/media/logo-nwpd-wordmark-white.svg",
+        "sourceLocator": "Official website header wordmark asset, separate from badge",
+        "sourceDate": "Undated official web asset observed 2026-12-11",
+        "dateNote": "Observation date is not an adoption date. Wordmark is a distinct artwork entry, not a recoloured badge variant.",
+        "evidenceType": "official-website-vector",
+        "sourceFile": "logo-nwpd-wordmark-white.svg",
+        "fidelityNote": "Publisher SVG retained byte-for-byte. One composite outlined-lettering path, no raster or live fonts. Original white preserved.",
+        "nativeGeometry": {
+          "paths": 1,
+          "images": 0,
+          "liveText": 0
+        },
+        "darkBackground": true,
+        "role": "current",
+        "sourceGround": "dark"
+      }
+    ],
+    "saanich-police": [
+      {
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "observedDate": "2026-12-11",
+        "bytes": 201602,
+        "sha256": "575b3b6445dad2810f10a9f477605b16d89b056a8ee71614ec4ba5515f940c89",
+        "id": "saanich-police-crest-2024-native",
+        "label": "Saanich Police Department: Native colour crest from 2024 Annual Report",
+        "file": "identity-collected/police/saanich-police-crest-2024-native.svg",
+        "publisher": "Saanich Police Department",
+        "sourcePage": "https://saanichpolice.ca/wp-content/uploads/2025/09/2024-Annual-Report-Final-Version.pdf#page=1",
+        "sourceUrl": "https://saanichpolice.ca/wp-content/uploads/2025/09/2024-Annual-Report-Final-Version.pdf",
+        "sourceLocator": "2024 Annual Report, PDF page 1, crest within [600,360,760,575] points; native ink bounds [610.560,379.440,752.602,562.702]",
+        "sourceDate": "2025",
+        "specimenDate": "2025",
+        "dateNote": "2024 Annual Report published in 2025. Publication dates this specimen, not design adoption; page 5 states approval in 2024 without an exact day.",
+        "evidenceType": "native-pdf-vector-extraction",
+        "fidelityNote": "446 original path elements isolated with the repository pdf_vector_region helper. No logo-intersecting images or live text. Native path transforms/fills retained; non-logo page background and photographs omitted. 0.6 pt transparent padding prevents stroke clipping.",
+        "nativeGeometry": {
+          "paths": 446,
+          "glyphs": 0,
+          "images": 0,
+          "liveText": 0
+        },
+        "sourceSha256": "8feaf000061e405b1eb4c71323e1dc93d30089e23ecd04d475f45417d099de83",
+        "notes": "Distinct badge with ribbon; do not overwrite the already-held horizontal no-ribbon website lockup. New crest incorporates Indigenous art credited in the annual report to Douglas Bear Horne (raven) and Clarence Butch Dick (maple leaves), with Tom LaFortune proposing the raven.",
+        "darkBackground": false,
+        "extraction": {
+          "method": "Isolated original paths with scripts/pdf_vector_region.py; original fills and transforms retained, no tracing or recolouring; 0.6 pt transparent margin added.",
+          "page": 1,
+          "pdfBounds": [
+            600,
+            360,
+            760,
+            575
+          ],
+          "sourceSha256": "8feaf000061e405b1eb4c71323e1dc93d30089e23ecd04d475f45417d099de83"
+        },
+        "role": "current",
+        "sourceGround": "light"
+      }
+    ],
+    "vancouver-police": [
+      {
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "observedDate": "2026-12-11",
+        "bytes": 190856,
+        "sha256": "04d2c22fe1eecc679c01d6cab77161ff2091360ee88c2e5eb84dca5418e6b6a9",
+        "id": "vancouver-police-badge-monochrome-native",
+        "label": "Vancouver Police Department: Navy badge from 2022–2026 Strategic Plan",
+        "file": "identity-collected/police/vancouver-police-badge-monochrome-native.svg",
+        "publisher": "Vancouver Police Department",
+        "sourcePage": "https://vpd.ca/wp-content/uploads/2022/05/2022-2026-vpd-strategic-plan.pdf#page=1",
+        "sourceUrl": "https://vpd.ca/wp-content/uploads/2022/05/2022-2026-vpd-strategic-plan.pdf",
+        "sourceLocator": "2022–2026 Strategic Plan, PDF page 1, badge within [50,670,117,750] points; native ink bounds [58.220,674.349,112.979,738.981]",
+        "sourceDate": "2022",
+        "specimenDate": "2022",
+        "dateNote": "Publication year records the specimen, not adoption. Existing heraldic catalogue notes 2000 grant separately.",
+        "evidenceType": "native-pdf-vector-extraction",
+        "fidelityNote": "183 original SVG drawing paths isolated from 147 PDF painting operations. Ordered native path data and fill values match all 183 drawn path elements in existing src/arms/artwork/institution-vancouver-police-badge-monochrome-source.svg exactly. Unrelated clipped page-text glyphs omitted; 0.6 pt transparent padding prevents stroke clipping. No raster/live text in extracted result.",
+        "nativeGeometry": {
+          "paths": 183,
+          "glyphs": 0,
+          "images": 0,
+          "liveText": 0
+        },
+        "sourceSha256": "599dbc4f4b66a249b8b6b8a81af97de59f0d20a535209c849ab9c048443c52ed",
+        "existingSource": "src/arms/artwork/institution-vancouver-police-badge-monochrome-source.svg",
+        "existingSourceSha256": "dd060aa8ee62a5f41416956422b965e3ebd8d51b06a67ee031ef2a6627f15e0e",
+        "notes": "Existing verified native arms holding newly linked to gallery coverage. Colour navy is the original publication treatment, not a recolour of a full-colour badge.",
+        "darkBackground": false,
+        "extraction": {
+          "method": "Isolated original paths with scripts/pdf_vector_region.py; original fills and transforms retained, no tracing or recolouring; 0.6 pt transparent margin added.",
+          "page": 1,
+          "pdfBounds": [
+            50,
+            670,
+            117,
+            750
+          ],
+          "sourceSha256": "599dbc4f4b66a249b8b6b8a81af97de59f0d20a535209c849ab9c048443c52ed"
+        },
+        "role": "current",
+        "sourceGround": "light"
+      }
+    ],
+    "municipality-gold-river": [
+      {
+        "id": "gold-river-stacked-gold-2022",
+        "label": "Gold River stacked gold wordmark with tree-ring O",
+        "file": "identity-recovered/municipalities/gold-river/gold-river-stacked-gold-2022.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "publisher": "Village of Gold River",
+        "sourceUrl": "https://goldriver.ca/wp-content/uploads/2022/03/brochure.pdf",
+        "sourcePage": "https://goldriver.ca/wp-content/uploads/2022/03/brochure.pdf#page=1",
+        "sourceFile": "Village of Gold River visitor brochure",
+        "sourceLocator": "Physical PDF page 1; 22 original filled logo paths.",
+        "sourceDate": null,
+        "observedDate": "2026-12-11",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "sha256": "e1a876d1e2bc94635888d207234957492907419730071e5b21b228acb54237d3",
+        "bytes": 26430,
+        "sourceSha256": "626fadca42c676bf2c08d87665f1b83f95289bb8923d396d017ca20ba82607ec",
+        "fidelityNote": "PyMuPDF get_svg_image(text_as_path=True), copy only the verified native logo path elements with every original attribute unchanged. No ancestor transforms apply. Remove unrelated page content and tighten viewBox; no tracing, font substitution, shape editing or recolouring.",
+        "dateNote": "Publication sighting from brochure hosted under /2022/03/. Exact publication and design-adoption dates are unverified.",
+        "extraction": {
+          "method": "PyMuPDF get_svg_image(text_as_path=True), copy only the verified native logo path elements with every original attribute unchanged. No ancestor transforms apply. Remove unrelated page content and tighten viewBox; no tracing, font substitution, shape editing or recolouring.",
+          "pdfPage": 1,
+          "pdfBounds": [
+            400,
+            388,
+            1184,
+            776
+          ],
+          "sourceSha256": "626fadca42c676bf2c08d87665f1b83f95289bb8923d396d017ca20ba82607ec",
+          "nativePaintPaths": 22,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "Matching stacked website design; candidate preferredVector of source-recovered-municipal-gold-river-website-logo. Excludes surrounding Welcome To text and decorative separator.",
+        "variantOf": "source-recovered-municipal-gold-river-website-logo",
+        "versionLabel": "Original vector · stacked gold",
+        "designLabel": "Stacked tree-ring wordmark"
+      },
+      {
+        "id": "gold-river-horizontal-rooted-in-nature-2022",
+        "label": "Gold River horizontal gold Rooted in Nature signature",
+        "file": "identity-recovered/municipalities/gold-river/gold-river-horizontal-rooted-in-nature-2022.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "publisher": "Village of Gold River",
+        "sourceUrl": "https://goldriver.ca/wp-content/uploads/2022/03/brochure.pdf",
+        "sourcePage": "https://goldriver.ca/wp-content/uploads/2022/03/brochure.pdf#page=4",
+        "sourceFile": "Village of Gold River visitor brochure",
+        "sourceLocator": "Physical PDF page 4; 36 original filled logo paths.",
+        "sourceDate": null,
+        "observedDate": "2026-12-11",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "sha256": "4e774cd272f50566ebc7fc897c5cccc7a92a04f4965aa8e62167e9eb5ea7cd10",
+        "bytes": 36824,
+        "sourceSha256": "626fadca42c676bf2c08d87665f1b83f95289bb8923d396d017ca20ba82607ec",
+        "fidelityNote": "PyMuPDF get_svg_image(text_as_path=True), copy only the verified native logo path elements with every original attribute unchanged. No ancestor transforms apply. Remove unrelated page content and tighten viewBox; no tracing, font substitution, shape editing or recolouring.",
+        "dateNote": "Publication sighting from brochure hosted under /2022/03/. Exact publication and design-adoption dates are unverified.",
+        "extraction": {
+          "method": "PyMuPDF get_svg_image(text_as_path=True), copy only the verified native logo path elements with every original attribute unchanged. No ancestor transforms apply. Remove unrelated page content and tighten viewBox; no tracing, font substitution, shape editing or recolouring.",
+          "pdfPage": 4,
+          "pdfBounds": [
+            5582,
+            2927,
+            6598,
+            3141
+          ],
+          "sourceSha256": "626fadca42c676bf2c08d87665f1b83f95289bb8923d396d017ca20ba82607ec",
+          "nativePaintPaths": 36,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "Separate horizontal layout with tagline, not a replacement for the stacked design.",
+        "designLabel": "Horizontal Rooted in Nature signature",
+        "versionLabel": "Original vector · horizontal gold"
+      }
+    ],
+    "municipality-kent": [
+      {
+        "id": "kent-agassiz-white-ocp-2025",
+        "label": "District of Kent–Agassiz white cover signature",
+        "file": "identity-recovered/municipalities/kent/kent-agassiz-white-ocp-2025.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "publisher": "District of Kent",
+        "sourceUrl": "https://www.kentbc.ca/media/2m3dsbwb/official-community-plan_2025-update.pdf",
+        "sourcePage": "https://www.kentbc.ca/media/2m3dsbwb/official-community-plan_2025-update.pdf#page=1",
+        "sourceFile": "District of Kent Official Community Plan, 2025 update",
+        "sourceLocator": "Physical PDF page 1; 5 original filled logo paths.",
+        "sourceDate": null,
+        "observedDate": "2026-12-11",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "sha256": "0564028a745ada1773598bb18a14a02f360ac199435396a3d45c2b46e2caae30",
+        "bytes": 7472,
+        "sourceSha256": "ce4626fd3ed30beda1439c11725ca0d91856ae7b09db7a1d29b77178ab70c2a3",
+        "fidelityNote": "PyMuPDF get_svg_image(text_as_path=True), copy only the verified native logo path elements with every original attribute unchanged. No ancestor transforms apply. Remove unrelated page content and tighten viewBox; no tracing, font substitution, shape editing or recolouring.",
+        "dateNote": "Seen on the 2025 OCP update cover. This is not an adoption date. The retrieved PDF metadata records March 2026; the plan title alone does not establish a 2025 first-use date.",
+        "extraction": {
+          "method": "PyMuPDF get_svg_image(text_as_path=True), copy only the verified native logo path elements with every original attribute unchanged. No ancestor transforms apply. Remove unrelated page content and tighten viewBox; no tracing, font substitution, shape editing or recolouring.",
+          "pdfPage": 1,
+          "pdfBounds": [
+            473,
+            662,
+            545,
+            730
+          ],
+          "sourceSha256": "ce4626fd3ed30beda1439c11725ca0d91856ae7b09db7a1d29b77178ab70c2a3",
+          "nativePaintPaths": 5,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "Separate white source colourway of the existing institutional design. Keep full-colour raster; do not derive a purported full-colour source vector by recolouring.",
+        "variantOf": "source-recovered-municipal-kent-website-logo",
+        "versionLabel": "Original vector · white",
+        "designLabel": "Kent–Agassiz signature"
+      }
+    ],
+    "sub-conservation-officer-service": [
+      {
+        "id": "cos-badge-native",
+        "label": "Conservation Officer Service · Official full-colour badge",
+        "designLabel": "Conservation Officer Service badge",
+        "versionLabel": "Original vector · full colour",
+        "file": "identity-collected/conservation-officer-service/cos-badge-native.svg",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "publisher": "British Columbia Conservation Officer Service",
+        "sourceUrl": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/bearsmart_brchr.pdf",
+        "sourcePage": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/bearsmart_brchr.pdf#page=1",
+        "sourceFile": "Bear Smart Communities brochure",
+        "sourceLocator": "Bear Smart Communities brochure, physical PDF page 1, upper-left full-colour badge. Original native PDF paths, including white edge border.",
+        "sourceDate": null,
+        "observedDate": "2026-12-11",
+        "evidenceType": "native-pdf-vector-extraction",
+        "sourceGround": "light",
+        "darkBackground": false,
+        "sha256": "9f671dee3e294617dadc2bf2ab14cff6986c5fb8ce0c9234b25f1c13532579e9",
+        "bytes": 7209988,
+        "sourceSha256": "903b02d29e96d3b4bb0db4fcaec1b170c9f6ed0c94fc71bb7ac34ea668ecb169",
+        "dateNote": "PDF metadata and brochure publication are source sightings, not badge adoption or heraldic grant dates.",
+        "fidelityNote": "21,877 native painted paths remain in the original paint order. Path data and fill values are unchanged. Clip geometry is unchanged. Transform factorizations were checked using exact Decimal coefficients; before/after renderings are pixel-identical at 2x and 8x.",
+        "extraction": {
+          "method": "Remove inter-element XML whitespace. Factor the shared exact y-reflection of 21,876 paths into their parent group, retaining each original x and y decimal coefficient (y negated textually), d string, fill, paint order and outer clip. No rounding, geometry simplification, recolouring or rasterization.",
+          "pdfPage": 1,
+          "pdfBounds": [
+            50,
+            28,
+            190,
+            198
+          ],
+          "sourceSha256": "903b02d29e96d3b4bb0db4fcaec1b170c9f6ed0c94fc71bb7ac34ea668ecb169",
+          "nativePaintPaths": 21877,
+          "clipPaths": 2,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "Publisher’s full-colour badge, including white edge and internal details. Lossless XML and exact transform factoring reduced 7,406,880 bytes to 7,209,988 bytes; all 21,877 painted paths are retained. The Canadian Heraldic Authority painting remains separately available in the Arms collection; publication metadata is not an adoption date."
+      }
+    ]
+  },
+  "assetPatches": {
+    "rd-strathcona-signature": {
+      "preferredVector": "rd-strathcona-housing-native",
+      "designLabel": "Blue and green signature",
+      "versionLabel": "Blue and green · 2016 raster"
+    },
+    "rd-bulkley-nechako-website": {
+      "preferredVector": "rd-bulkley-nechako-navy-native-2025",
+      "designLabel": "Circular seal",
+      "versionLabel": "Full colour · published raster"
+    },
+    "source-recovered-british-columbia-rapid-transit-company-publication": {
+      "preferredVector": "bcrtc-white-corporate-2019",
+      "designLabel": "BCRTC corporate signature",
+      "versionLabel": "Green and grey · 2025 raster"
+    },
+    "source-recovered-municipal-gold-river-website-logo": {
+      "preferredVector": "gold-river-stacked-gold-2022",
+      "designLabel": "Stacked tree-ring wordmark",
+      "versionLabel": "Website PNG · gold"
+    },
+    "source-recovered-municipal-kent-website-logo": {
+      "preferredVector": "kent-agassiz-white-ocp-2025",
+      "designLabel": "Kent–Agassiz signature",
+      "versionLabel": "Website PNG · full colour"
+    }
+  },
+  "bodyPatches": {}
+}

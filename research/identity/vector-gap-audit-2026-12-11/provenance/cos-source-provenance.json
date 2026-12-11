@@ -1,0 +1,93 @@
+{
+  "subject": "sub-conservation-officer-service",
+  "id": "cos-badge-native",
+  "file": "cos-badge-native.svg",
+  "publisher": "British Columbia Conservation Officer Service",
+  "sourceUrl": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/conservation-officer-service/bearsmart_brchr.pdf",
+  "sourceLocator": "Bear Smart Communities brochure, physical PDF page 1, upper-left full-colour badge. Original native PDF paths, including white edge border.",
+  "observedDate": "2026-12-11",
+  "sourceSha256": "903b02d29e96d3b4bb0db4fcaec1b170c9f6ed0c94fc71bb7ac34ea668ecb169",
+  "sha256": "9f671dee3e294617dadc2bf2ab14cff6986c5fb8ce0c9234b25f1c13532579e9",
+  "bytes": 7209988,
+  "format": "svg",
+  "isVector": true,
+  "reconstruction": false,
+  "extraction": {
+    "recipe": {
+      "id": "cos-badge",
+      "page": 1,
+      "region": [
+        50,
+        28,
+        190,
+        198
+      ]
+    },
+    "box": [
+      60.208,
+      38.828,
+      114.723,
+      148.71
+    ],
+    "counts": {
+      "paths": 21877,
+      "glyphs": 0,
+      "images": 0,
+      "text": 0
+    },
+    "bytes": 7406880,
+    "sha256": "547ddfde4db9c72689558b41b9eccc45c66e541fae54276b00a63edd63f16f83"
+  },
+  "optimization": {
+    "inputBytes": 7406880,
+    "outputBytes": 7209988,
+    "bytesRemoved": 196892,
+    "reductionPercent": 2.6582,
+    "nativePaintPaths": 21877,
+    "totalPathsIncludingClips": 21879,
+    "images": 0,
+    "text": 0,
+    "useElements": 0,
+    "exactTransformFactorizations": 21876,
+    "sourceSvgSha256": "547ddfde4db9c72689558b41b9eccc45c66e541fae54276b00a63edd63f16f83",
+    "sha256": "9f671dee3e294617dadc2bf2ab14cff6986c5fb8ce0c9234b25f1c13532579e9",
+    "unchangedPathDataColoursClippingAndOrder": true,
+    "exactEffectiveMatrices": true,
+    "renderChecks": [
+      {
+        "scale": 2,
+        "width": 230,
+        "height": 298,
+        "identicalRGBA": true
+      },
+      {
+        "scale": 8,
+        "width": 918,
+        "height": 1190,
+        "identicalRGBA": true
+      }
+    ],
+    "method": "Remove inter-element XML whitespace. Factor the shared exact y-reflection of 21,876 paths into their parent group, retaining each original x and y decimal coefficient (y negated textually), d string, fill, paint order and outer clip. No rounding, geometry simplification, recolouring or rasterization."
+  },
+  "sourceMetadata": {
+    "format": "PDF 1.4",
+    "title": "Bear Smart Communities",
+    "author": "British Columbia Conservation Officer Service",
+    "subject": "Every year, B.C.’s Conservation Officers respond to thousands of complaints regarding bears. Most of these conflicts begin when people allow bears to access non-natural food sources. Unfortunately, because there are few alternative control methods once bears have learned to access human food, Conservation Officers have no choice but to euthenize those bears.\r",
+    "keywords": "",
+    "creator": "Adobe InDesign CC 2017 (Macintosh)",
+    "producer": "Adobe PDF Library 15.0",
+    "creationDate": "D:20170619092953-07'00'",
+    "modDate": "D:20190205160350-08'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "dateNote": "PDF metadata and brochure publication are source sightings, not badge adoption or heraldic grant dates.",
+  "displayOverride": {
+    "light": false,
+    "dark": false,
+    "note": "Keep the publisher’s full-colour badge, white edge border and internal white details unchanged in both themes; these already provide separation from light and dark surfaces.",
+    "preserve-ink": true
+  },
+  "fidelityNote": "21,877 native painted paths remain in the original paint order. Path data and fill values are unchanged. Clip geometry is unchanged. Transform factorizations were checked using exact Decimal coefficients; before/after renderings are pixel-identical at 2x and 8x."
+}
