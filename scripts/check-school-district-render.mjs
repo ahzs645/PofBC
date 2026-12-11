@@ -46,6 +46,16 @@ try {
       if (entry.asset.darkBackground && !collectedDisplay(entry.asset)) assert.ok(mark.includes('data-dark="true"'), entry.id)
     }
   }
+  for (const number of [33, 48, 53]) {
+    const entry = collectedEntriesOf(`school-district-${number}`).find(({ versions }) =>
+      versions?.some(({ reconstruction }) => reconstruction))
+    const asset = entry?.versions.find(({ reconstruction }) => reconstruction)
+    assert.ok(asset, `SD${number}: reconstruction is selectable`)
+    globalThis.location = new URL(`https://example.test/PofBC/?view=gallery&logos=collected-school-district-${number}&mark=${asset.id}`)
+    const mark = renderToStaticMarkup(React.createElement(CollectedMarkView, { entry }))
+    assert.ok(mark.includes(`href="/PofBC/${asset.file}" download`), asset.id)
+    assert.match(mark, /SVG · Reconstruction/)
+  }
   assert.match(render({ district: 'school-district-70' }), /Institutional origin/)
   assert.match(render({ district: 'school-district-93' }), /Sources give different dates/)
   assert.match(render({ district: 'does-not-exist' }), /District not found/)

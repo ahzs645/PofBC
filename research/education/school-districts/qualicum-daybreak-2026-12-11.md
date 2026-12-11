@@ -1,0 +1,13 @@
+# Qualicum SD69 — Daybreak emblem reconstruction review
+
+[Qualicum Board minutes, June 27, 2023 — Daybreak district logo](https://www.sd69.bc.ca/Board/BoardMeetingAgendasMinutes/Agendas/2023-2024/2023.08.29%20Regular%20Board%20Meeting%20Agenda.pdf#page=8), physical page 8, names the design Daybreak and records unanimous approval (motion 23-55R). The minutes describe the Indigenous artist’s contribution and refer to revisiting the agreement before it ends. They do not document third-party redistribution terms or establish the public launch date. The district’s [branding policy](https://www.qsdlearns.ca/download/555472#page=1) governs changes to identifiers; it is not a reuse licence.
+
+Visual comparison confirms that the uploaded reconstruction depicts the current circular sun, evergreen and shoreline emblem already represented by the collected district website bitmap. It is not the earlier human-and-apple emblem and is not the full lockup. The SVG renders as vector paths, shapes, clips and a luminance mask, with no embedded bitmap or text dependency. Package documentation describes the reference SVG as a bitmap wrapper, not a native master.
+
+Supplied reconstruction SHA-256: `27fddc6fccf528181d4cd9f79d1e9c6de9763504595d12f8f62266ffefb39eaa`. This review adds the date and source evidence; the uploaded SVG and reference material are not distributed, and the default remains unchanged.
+
+## Artist credit and rollout
+
+- The district’s [2023–2028 Strategic Plan, physical p. 10](https://www.sd69.bc.ca/Planning%20and%20Directions/Strategic%20Planning%20and%20Direction%20Documents/Qualicum%20School%20District%20Strategic%20Plan%202023-2027.pdf#page=10) credits local Indigenous artist **Jessie Recalma** for the logo and separately credits Cherie Abela of Aituze Graphics for the brochure design. Use the plan’s printed years rather than the filename.
+- On September 26, 2023, the district reported that the [logo rollout was underway](https://www.sd69.bc.ca/Board/BoardMeetingAgendasMinutes/_layouts/15/download.aspx?SourceUrl=%2FBoard%2FBoardMeetingAgendasMinutes%2FMinutes%2FArchive%2F2023-2024%2F2023.09.26+Regular+Board+Meeting+Minutes.pdf#page=6), with website, documents, vehicles and buildings being updated. This is rollout evidence, not a first-use date.
+- At that meeting the board also [approved “Qualicum School District” as the public-facing name](https://www.sd69.bc.ca/Board/BoardMeetingAgendasMinutes/_layouts/15/download.aspx?SourceUrl=%2FBoard%2FBoardMeetingAgendasMinutes%2FMinutes%2FArchive%2F2023-2024%2F2023.09.26+Regular+Board+Meeting+Minutes.pdf#page=4) (23-79R). The numbered corporate title was retained for official and legal purposes. This was separate from the June logo approval.

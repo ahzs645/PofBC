@@ -706,5 +706,24 @@
   "rd-bulkley-nechako-navy-native-2025": { "dark-palette": { "#0a2242": "#adc9e7" }, "note": "Lighten the complete navy seal for the dark preview; the source download retains its published navy ink." },
   "rd-strathcona-housing-native": { "dark-palette": { "#1f7abf": "#63b4ec" }, "note": "Lighten the blue wordmark and water on dark surfaces; preserve the green landscape and the unchanged source download." },
   "vancouver-police-badge-monochrome-native": { "dark": "plate", "preserve-ink": true, "note": "The source badge includes white internal fills. Preserve the whole navy-and-white drawing on a light plate in the dark theme so the ribbon and outlines remain legible without losing their contrast." },
-  "cos-badge-native": {"preserve-ink": true, "light": false, "dark": false, "note": "Keep the publisher’s full-colour badge, white edge border and internal white details unchanged in both themes; these already provide separation from light and dark surfaces."}
+  "cos-badge-native": {"preserve-ink": true, "light": false, "dark": false, "note": "Keep the publisher’s full-colour badge, white edge border and internal white details unchanged in both themes; these already provide separation from light and dark surfaces."},
+  "sd20-values-2020": {
+    "preserve-ink": true,
+    "preserve-canvas": true
+  },
+  "sd33-mountain-reconstruction": {
+    "preserve-ink": true,
+    "preserve-canvas": true,
+    "dark": "plate"
+  },
+  "sd48-sea-to-sky-reconstruction": {
+    "preserve-ink": true,
+    "preserve-canvas": true,
+    "dark": "plate"
+  },
+  "sd53-people-circle-reconstruction": {
+    "preserve-ink": true,
+    "preserve-canvas": true,
+    "dark": "plate"
+  }
 }

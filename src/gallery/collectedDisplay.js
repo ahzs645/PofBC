@@ -12141,6 +12141,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "sd20-values-2020": {
+  "light": {
+   "file": "identity-display/sd20-values-2020.light.svg",
+   "aspect": 1.3317,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd20-values-2020.light.svg",
+   "aspect": 1.3317,
+   "recoloured": false
+  }
+ },
  "school-district-22-ripple-strategic-plan": {
   "light": {
    "file": "identity-display/school-district-22-ripple-strategic-plan.light.svg",
@@ -12187,6 +12199,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-28-logo-current.dark.svg",
    "aspect": 2.6773,
    "recoloured": true
+  }
+ },
+ "sd33-mountain-reconstruction": {
+  "light": {
+   "file": "identity-display/sd33-mountain-reconstruction.light.svg",
+   "aspect": 2.4915,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd33-mountain-reconstruction.light.svg",
+   "aspect": 2.4915,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-34-logo-current": {
@@ -12505,6 +12530,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "sd48-sea-to-sky-reconstruction": {
+  "light": {
+   "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
+   "aspect": 2.3857,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
+   "aspect": 2.3857,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "school-district-52-district-directory-signature": {
   "light": {
    "file": "identity-display/school-district-52-district-directory-signature.light.svg",
@@ -12515,6 +12553,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-52-district-directory-signature.dark.svg",
    "aspect": 3.6494,
    "recoloured": true
+  }
+ },
+ "sd53-people-circle-reconstruction": {
+  "light": {
+   "file": "identity-display/sd53-people-circle-reconstruction.light.svg",
+   "aspect": 1.8963,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd53-people-circle-reconstruction.light.svg",
+   "aspect": 1.8963,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-58-logo-current": {

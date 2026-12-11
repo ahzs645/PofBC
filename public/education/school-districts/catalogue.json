@@ -811,6 +811,12 @@
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "The B.C. Gazette,18 April 1946, printed page 1123, PDF page 75; SD19 notice"
+        },
+        {
+          "title": "Revelstoke Board of Education Policy 4.11 — Educational Heritage (sd19-policy-manual-letterhead-bitmap)",
+          "url": "https://www.sd19.bc.ca/wp-content/uploads/2024/06/4.11-Educational-Heritage.pdf#page=1",
+          "locator": "Physical p. 1, upper-left letterhead",
+          "note": "The 785 × 843 policy-manual lockup includes two lines of lettering missing from the current crest-only header. Both this first-party policy and the supplied November 2022 chart embed this design as a bitmap, not native paths. Not a replacement for the current WebP."
         }
       ],
       "assets": [
@@ -1012,6 +1018,41 @@
           "darkBackground": false,
           "sourceLocator": null,
           "adoptionSource": null
+        },
+        {
+          "id": "sd20-values-2020",
+          "label": "Kootenay-Columbia — Values poster mark (2020)",
+          "role": "alternate",
+          "sourceUrl": "https://22.files.edl.io/ea9f/11/17/20/181009-c8946b1a-a47f-4ae1-bb14-a22fbcd08fd1.pdf#page=1",
+          "sourcePage": "https://www.sd20.bc.ca/apps/spotlightmessages/4881",
+          "sourceTitle": "School District 20 — Values poster, p. 1",
+          "sourceLocator": "Values.pdf, physical p. 1, upper-right apple graphic",
+          "sourceDate": "2020-10-21",
+          "observedDate": "2026-12-11",
+          "adoptionDate": null,
+          "notes": "PDF creation date only. White rays and book fill, dark stacked lettering and orange background differ from the current horizontal website header.",
+          "fidelityNote": "Native artwork and original embedded glyph outlines, not a trace. Preserves the orange field as a rectangular crop; excludes the poster illustration. The district-hosted PDF matches the supplied edition byte-for-byte.",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "derivation": "outline-extraction",
+          "evidenceType": "native-pdf-vector-extraction",
+          "extraction": {
+            "page": 1,
+            "pdfBounds": [
+              1361,
+              148,
+              1626,
+              347
+            ],
+            "sourceSha256": "5f7effdc0239dcbb968f7c5f62d5bbea744e0945561b364c12dc57ec24cdf9c1"
+          },
+          "sha256": "5d9db643b376a6ea06ac87002c55c408fa4645574937243486231effb8abda3f",
+          "bytes": 62792,
+          "width": 265,
+          "height": 199,
+          "file": "education/school-districts/logos/recovered/sd20-values-2020.svg",
+          "darkBackground": false
         }
       ],
       "logoStatus": "captured",
@@ -1688,7 +1729,33 @@
           "publisher": "Chilliwack School District",
           "darkBackground": true,
           "sourceLocator": null,
-          "adoptionSource": null
+          "adoptionSource": null,
+          "versionLabel": "Published image"
+        },
+        {
+          "id": "sd33-mountain-reconstruction",
+          "label": "Chilliwack — dark-lettered mountain lockup (reconstruction)",
+          "role": "alternate",
+          "variantOf": "school-district-33-logo-current",
+          "versionLabel": "SVG reconstruction",
+          "reconstruction": true,
+          "sourceUrl": "https://sd33.bc.ca/news/welcome-letter-superintendent-0",
+          "sourcePage": "https://sd33.bc.ca/news/welcome-letter-superintendent-0",
+          "sourceTitle": "District superintendent welcome letter; building sign photograph",
+          "observedDate": "2026-12-11",
+          "adoptionDate": null,
+          "notes": "Black lettering on a transparent field differs from the reversed white website lettering. District photo corroborates the emblem and dark-lettered treatment, not exact SVG geometry.",
+          "fidelityNote": "Rebuilt from the supplied raster using vector geometry and outlined lettering. The district link documents the design; it is not the source of the SVG.",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "derivation": "reconstruction",
+          "sha256": "ecb1de1741703a7cde1968fa91566c6b918fba4078322ce51a9fd559c1320308",
+          "bytes": 7531,
+          "width": 588,
+          "height": 236,
+          "file": "education/school-districts/logos/recovered/sd33-mountain-reconstruction.svg",
+          "darkBackground": false
         }
       ],
       "logoStatus": "captured",
@@ -4090,6 +4157,16 @@
           "url": "https://media.sd47.bc.ca/media/Default/frf/5/qathet%20School%20District%20FESL.pdf#page=1",
           "locator": "PDF page 1",
           "note": "The district’s published external-use approval requirement needs review before these additional files are redistributed."
+        },
+        {
+          "title": "District logo announcement, November 25, 2024 (sd47-orca-reconstruction)",
+          "url": "https://www.sd47.bc.ca/kc/_ci/p/7682",
+          "note": "Supplied reconstruction matches the current orca design. No additional SVG published: district Policy 1 §6 requires prior Superintendent approval for external logo use."
+        },
+        {
+          "title": "March 13, 2024 regular board agenda, p. 1 (sd47-geometric-reconstruction)",
+          "url": "https://media.sd47.bc.ca/media/Default/medialib/03-13-24-regular-agenda.c6a4d36721.pdf#page=1",
+          "note": "Distinct earlier mark on district letterhead by March 13, 2024, not an adoption date. No SVG published pending clarification of external logo-use approval for the earlier mark."
         }
       ],
       "assets": [
@@ -4284,7 +4361,33 @@
           "publisher": "Sea To Sky School District",
           "darkBackground": false,
           "sourceLocator": null,
-          "adoptionSource": null
+          "adoptionSource": null,
+          "versionLabel": "Published image"
+        },
+        {
+          "id": "sd48-sea-to-sky-reconstruction",
+          "label": "Sea to Sky — bordered mountain wordmark (reconstruction)",
+          "role": "alternate",
+          "variantOf": "school-district-48-logo-current",
+          "versionLabel": "SVG reconstruction",
+          "reconstruction": true,
+          "sourceUrl": "https://www.sd48seatosky.org/pics/header_logo.png",
+          "sourcePage": "https://www.sd48seatosky.org/pics/header_logo.png",
+          "sourceTitle": "Official website header",
+          "observedDate": "2026-12-11",
+          "adoptionDate": null,
+          "notes": "Same design as the held website logo; the original PNG stays available and remains the default. Original typeface unverified.",
+          "fidelityNote": "Rebuilt from the supplied raster using vector geometry and outlined lettering. The district link documents the design; it is not the source of the SVG.",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "derivation": "reconstruction",
+          "sha256": "939ea631c3c6243b25cc69491cb88d79ca1cf6459814f1980b71114006b1d014",
+          "bytes": 14606,
+          "width": 1200,
+          "height": 503,
+          "file": "education/school-districts/logos/recovered/sd48-sea-to-sky-reconstruction.svg",
+          "darkBackground": false
         }
       ],
       "logoStatus": "captured",
@@ -5062,7 +5165,8 @@
           "publisher": "Okanagan Similkameen School District",
           "darkBackground": false,
           "sourceLocator": null,
-          "adoptionSource": null
+          "adoptionSource": null,
+          "versionLabel": "Published image"
         },
         {
           "id": "sd53-learning-today",
@@ -5085,6 +5189,31 @@
           "width": 195,
           "height": 98,
           "file": "education/school-districts/logos/recovered/sd53-learning-today.png",
+          "darkBackground": false
+        },
+        {
+          "id": "sd53-people-circle-reconstruction",
+          "label": "Okanagan Similkameen — people-circle lockup (reconstruction)",
+          "role": "alternate",
+          "variantOf": "school-district-53-logo-current",
+          "versionLabel": "SVG reconstruction",
+          "reconstruction": true,
+          "sourceUrl": "https://www.sd53.bc.ca/images/logo.png?fingerprint=ppb20251217053415",
+          "sourcePage": "https://www.sd53.bc.ca/images/logo.png?fingerprint=ppb20251217053415",
+          "sourceTitle": "Official website header",
+          "observedDate": "2026-12-11",
+          "adoptionDate": null,
+          "notes": "Same design family as the current website artwork, with the supplied reference’s more spacious layout; not the former Learning Today rectangle.",
+          "fidelityNote": "Rebuilt from the supplied raster using vector geometry and outlined lettering. The district link documents the design; it is not the source of the SVG.",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "derivation": "reconstruction",
+          "sha256": "24f94ec29369f1f825e49dff4594e32bcda95e14f84d56b40abab1f4be6e1bc6",
+          "bytes": 16145,
+          "width": 1280,
+          "height": 675,
+          "file": "education/school-districts/logos/recovered/sd53-people-circle-reconstruction.svg",
           "darkBackground": false
         }
       ],
@@ -6560,6 +6689,7 @@
           "darkBackground": false,
           "sourceLocator": null,
           "adoptionSource": null,
+          "versionLabel": "Published image",
           "preferredVector": "sd64-full-colour-lockup-2023-native"
         },
         {
@@ -7266,6 +7396,12 @@
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "Department of Education notice for School District No. 69 (Qualicum), printed page 1147 (PDF page 99); dated 12 April 1946"
+        },
+        {
+          "title": "Qualicum Board minutes, June 27, 2023 — Daybreak district logo (sd69-daybreak-reconstruction-review)",
+          "url": "https://www.sd69.bc.ca/Board/BoardMeetingAgendasMinutes/Agendas/2023-2024/2023.08.29%20Regular%20Board%20Meeting%20Agenda.pdf#page=8",
+          "locator": "August 29 agenda packet, physical p. 8; June 27 minutes, printed p. 5, item 11(d), motion 23-55R",
+          "note": "The board approved Daybreak on June 27, 2023 (motion 23-55R); the minutes discuss a time-limited agreement to use the artist’s work. The upload is a vector reconstruction of the current emblem alone, not the full lockup or an official master. Record the source but do not republish the SVG without clarification of redistribution rights."
         }
       ],
       "assets": [
@@ -8765,6 +8901,12 @@
           "title": "Order in Council 874/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0874_1996",
           "locator": "First page, sections 1–5"
+        },
+        {
+          "title": "Cowichan Valley School District — May 2022 brand standards, full-colour landscape (sd79-landscape-reconstruction-review)",
+          "url": "https://sd79.bc.ca/wp-content/uploads/2022-Cowichan-Valley-School-District-Brand-Standards1.pdf#page=11",
+          "locator": "Physical page 11 (printed page 5)",
+          "note": "Supplied SVG reconstructs Stuart Pagaduan’s full-colour landscape design already represented by sd79-full-colour-landscape-2022; not an official native vector or the default portrait. District board policy requires prior Superintendent or designate approval for external use. No new logo file published."
         }
       ],
       "assets": [

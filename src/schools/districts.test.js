@@ -118,10 +118,10 @@ test('the shared catalogue connects current governance and every identity withou
 
 test('the recovery batch preserves distinct design and source evidence without changing the succession graph', () => {
   const { records } = JSON.parse(file('research/education/school-districts/recoveries-2026-11-26.json'))
-  assert.equal(records.length, 70)
+  assert.equal(records.length, 79)
   const artwork = records.filter(({ disposition }) => disposition === 'gallery')
-  assert.equal(artwork.length, 62)
-  assert.equal(artwork.filter(({ asset }) => asset.isVector).length, 16)
+  assert.equal(artwork.length, 66)
+  assert.equal(artwork.filter(({ asset }) => asset.isVector && !asset.reconstruction).length, 17)
   for (const row of records) {
     const district = districtById(row.subject)
     assert.ok(district, row.subject)
@@ -134,4 +134,49 @@ test('the recovery batch preserves distinct design and source evidence without c
   assert.equal(primaryDistrictLogo(districtById(72)).id, 'school-district-72-logo-current')
   assert.ok(districtById('former-school-district-56-nechako').assets.some(({ id }) => id === 'sd56-nechako-1991'))
   assert.equal(districtById(91).assets.some(({ id }) => id === 'sd56-nechako-1991'), false)
+})
+
+test('SD19 keeps its current crest; SD20’s native poster artwork does not override its current header', () => {
+  assert.equal(primaryDistrictLogo(districtById(19)).id, 'school-district-19-logo-current')
+  const sd20 = districtById(20)
+  assert.equal(primaryDistrictLogo(sd20).id, 'school-district-20-logo-current')
+  const poster = sd20.assets.find(({ id }) => id === 'sd20-values-2020')
+  assert.equal(poster.role, 'alternate')
+  assert.equal(poster.sourceUrl, 'https://22.files.edl.io/ea9f/11/17/20/181009-c8946b1a-a47f-4ae1-bb14-a22fbcd08fd1.pdf#page=1')
+  assert.equal(poster.sourcePage, 'https://www.sd20.bc.ca/apps/spotlightmessages/4881')
+  assert.equal(poster.isVector, true)
+  assert.equal(poster.containsRaster, false)
+  assert.match(file('public/' + poster.file).toString('utf8'), /<path\b/)
+  assert.doesNotMatch(file('public/' + poster.file).toString('utf8'), /<(?:image|text|use|script|foreignObject)\b/i)
+})
+
+test('supplied reconstructions are selectable without replacing district defaults', () => {
+  for (const [number, id] of [[33, 'sd33-mountain'], [48, 'sd48-sea-to-sky'], [53, 'sd53-people-circle']]) {
+    const district = districtById(number)
+    const original = primaryDistrictLogo(district)
+    const asset = district.assets.find(({ id: key }) => key === id + '-reconstruction')
+    assert.equal(original.id, `school-district-${number}-logo-current`)
+    assert.equal(asset.variantOf, original.id)
+    assert.equal(asset.reconstruction, true)
+    assert.equal(asset.containsRaster, false)
+    assert.doesNotMatch(file('public/' + asset.file).toString('utf8'), /<(?:image|text|script|foreignObject)\b/i)
+  }
+  const qathet = districtById(47)
+  assert.equal(qathet.assets.some(({ reconstruction }) => reconstruction), false)
+  assert.ok(districtSources(qathet).some(({ url }) => url.includes('03-13-24-regular-agenda')))
+})
+
+test('Qualicum Daybreak approval evidence does not install or replace logo artwork', () => {
+  const district = districtById(69)
+  assert.equal(primaryDistrictLogo(district).id, 'school-district-69-logo-current')
+  assert.ok(!district.assets.some(({ id }) => id.includes('daybreak-reconstruction')))
+  assert.ok(districtSources(district).some(({ title }) => title.includes('Daybreak')))
+})
+
+test('Cowichan landscape reconstruction remains source-only', () => {
+  const district = districtById(79)
+  assert.equal(primaryDistrictLogo(district).id, 'school-district-79-logo-current')
+  assert.ok(district.assets.some(({ id }) => id === 'sd79-full-colour-landscape-2022'))
+  assert.ok(!district.assets.some(({ id }) => id.includes('landscape-reconstruction')))
+  assert.ok(districtSources(district).some(({ title }) => title.includes('sd79-landscape-reconstruction-review')))
 })
