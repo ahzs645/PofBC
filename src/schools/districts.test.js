@@ -142,6 +142,8 @@ test('SD19 keeps its current crest; SD20’s native poster artwork does not over
   assert.equal(primaryDistrictLogo(sd20).id, 'school-district-20-logo-current')
   const poster = sd20.assets.find(({ id }) => id === 'sd20-values-2020')
   assert.equal(poster.role, 'alternate')
+  assert.equal(poster.sourceUrl, 'https://22.files.edl.io/ea9f/11/17/20/181009-c8946b1a-a47f-4ae1-bb14-a22fbcd08fd1.pdf#page=1')
+  assert.equal(poster.sourcePage, 'https://www.sd20.bc.ca/apps/spotlightmessages/4881')
   assert.equal(poster.isVector, true)
   assert.equal(poster.containsRaster, false)
   assert.match(file('public/' + poster.file).toString('utf8'), /<path\b/)
