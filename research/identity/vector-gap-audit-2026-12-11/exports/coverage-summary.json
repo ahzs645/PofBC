@@ -1,0 +1,1467 @@
+{
+  "reviewed": "2026-12-11",
+  "metric": {
+    "id": "subjects-with-at-least-one-accepted-native-vector",
+    "definition": "A subject is covered when at least one accepted original native-vector version is reachable in its own gallery collection. Reconstructed SVGs, bitmap-containing SVGs, source leads, and another body’s artwork do not fill this gap.",
+    "limitation": "This metric does not establish native artwork for every colourway, layout or historical era, and does not establish adoption dates. Remaining gaps include raster-held, reconstruction, source-located, missing, shared-identity and distinct-unconfirmed evidence states."
+  },
+  "baseline": {
+    "file": "coverage-baseline.json",
+    "baseCommit": "2c4fe52560c3455ac25f27a34bd124e1ec213ecd",
+    "checkedAt": "2026-12-11",
+    "sha256": "ce973f7f2cbc69f340ca687548c940e7572342b7905a8ca9ad30aa2c3b56fa39"
+  },
+  "current": {
+    "dataset": "src/gallery/identityCoverage.js",
+    "recoveryPackage": "src/gallery/vectorGapRecovery20261211.json",
+    "recoveryPackageSha256": "baf75ade0f26fb272ad14bfa31676475396bd4a3b63eccb3dd105a41ba4c840d",
+    "acquiredArtworkFiles": 11
+  },
+  "before": {
+    "totalSubjects": 978,
+    "nativeVectorSubjects": 471,
+    "withoutNativeVector": 507,
+    "nativeVectorPercent": 48.16,
+    "byState": {
+      "artwork-held": 5,
+      "artwork-missing": 135,
+      "distinct-unconfirmed": 29,
+      "native-vector": 471,
+      "not-catalogued": 0,
+      "raster-held": 201,
+      "reconstruction": 23,
+      "shared-identity": 4,
+      "source-located": 110
+    }
+  },
+  "after": {
+    "totalSubjects": 978,
+    "nativeVectorSubjects": 480,
+    "withoutNativeVector": 498,
+    "nativeVectorPercent": 49.08,
+    "byState": {
+      "artwork-held": 5,
+      "artwork-missing": 135,
+      "distinct-unconfirmed": 29,
+      "native-vector": 480,
+      "not-catalogued": 0,
+      "raster-held": 196,
+      "reconstruction": 23,
+      "shared-identity": 4,
+      "source-located": 106
+    }
+  },
+  "change": {
+    "trackedSubjectDelta": 0,
+    "nativeVectorSubjectDelta": 9,
+    "remainingGapDelta": -9,
+    "byState": {
+      "artwork-held": 0,
+      "artwork-missing": 0,
+      "distinct-unconfirmed": 0,
+      "native-vector": 9,
+      "not-catalogued": 0,
+      "raster-held": -5,
+      "reconstruction": 0,
+      "shared-identity": 0,
+      "source-located": -4
+    }
+  },
+  "byFamily": {
+    "affiliated-organizations": {
+      "label": "Affiliated organizations",
+      "before": {
+        "totalSubjects": 3,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 3,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "agricultural-partners": {
+      "label": "Agricultural program partners",
+      "before": {
+        "totalSubjects": 9,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 6,
+        "nativeVectorPercent": 33.33,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 3
+        }
+      },
+      "after": {
+        "totalSubjects": 9,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 6,
+        "nativeVectorPercent": 33.33,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 3
+        }
+      }
+    },
+    "airport-identities": {
+      "label": "Airports",
+      "before": {
+        "totalSubjects": 34,
+        "nativeVectorSubjects": 13,
+        "withoutNativeVector": 21,
+        "nativeVectorPercent": 38.24,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 13,
+          "not-catalogued": 0,
+          "raster-held": 21,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 34,
+        "nativeVectorSubjects": 13,
+        "withoutNativeVector": 21,
+        "nativeVectorPercent": 38.24,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 13,
+          "not-catalogued": 0,
+          "raster-held": 21,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "atlas-crowns": {
+      "label": "Other Crown corporations",
+      "before": {
+        "totalSubjects": 58,
+        "nativeVectorSubjects": 31,
+        "withoutNativeVector": 27,
+        "nativeVectorPercent": 53.45,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 16,
+          "distinct-unconfirmed": 0,
+          "native-vector": 31,
+          "not-catalogued": 0,
+          "raster-held": 5,
+          "reconstruction": 6,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 58,
+        "nativeVectorSubjects": 31,
+        "withoutNativeVector": 27,
+        "nativeVectorPercent": 53.45,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 16,
+          "distinct-unconfirmed": 0,
+          "native-vector": 31,
+          "not-catalogued": 0,
+          "raster-held": 5,
+          "reconstruction": 6,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "atlas-health": {
+      "label": "Other health bodies",
+      "before": {
+        "totalSubjects": 120,
+        "nativeVectorSubjects": 13,
+        "withoutNativeVector": 107,
+        "nativeVectorPercent": 10.83,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 97,
+          "distinct-unconfirmed": 0,
+          "native-vector": 13,
+          "not-catalogued": 0,
+          "raster-held": 9,
+          "reconstruction": 1,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 120,
+        "nativeVectorSubjects": 13,
+        "withoutNativeVector": 107,
+        "nativeVectorPercent": 10.83,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 97,
+          "distinct-unconfirmed": 0,
+          "native-vector": 13,
+          "not-catalogued": 0,
+          "raster-held": 9,
+          "reconstruction": 1,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "commissions": {
+      "label": "Commissions",
+      "before": {
+        "totalSubjects": 30,
+        "nativeVectorSubjects": 5,
+        "withoutNativeVector": 25,
+        "nativeVectorPercent": 16.67,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 20,
+          "distinct-unconfirmed": 0,
+          "native-vector": 5,
+          "not-catalogued": 0,
+          "raster-held": 5,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 30,
+        "nativeVectorSubjects": 5,
+        "withoutNativeVector": 25,
+        "nativeVectorPercent": 16.67,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 20,
+          "distinct-unconfirmed": 0,
+          "native-vector": 5,
+          "not-catalogued": 0,
+          "raster-held": 5,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "courts": {
+      "label": "Courts",
+      "before": {
+        "totalSubjects": 3,
+        "nativeVectorSubjects": 0,
+        "withoutNativeVector": 3,
+        "nativeVectorPercent": 0,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 0,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 3,
+        "nativeVectorSubjects": 0,
+        "withoutNativeVector": 3,
+        "nativeVectorPercent": 0,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 0,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "creative-culture": {
+      "label": "Creative industries and arts",
+      "before": {
+        "totalSubjects": 4,
+        "nativeVectorSubjects": 4,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 4,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 4,
+        "nativeVectorSubjects": 4,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 4,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "ferries": {
+      "label": "Ferries and governance",
+      "before": {
+        "totalSubjects": 5,
+        "nativeVectorSubjects": 2,
+        "withoutNativeVector": 3,
+        "nativeVectorPercent": 40,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 2,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 5,
+        "nativeVectorSubjects": 2,
+        "withoutNativeVector": 3,
+        "nativeVectorPercent": 40,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 2,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "gaming": {
+      "label": "BCLC and its programs",
+      "before": {
+        "totalSubjects": 3,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 3,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "historical-research": {
+      "label": "Existing historical research",
+      "before": {
+        "totalSubjects": 15,
+        "nativeVectorSubjects": 6,
+        "withoutNativeVector": 9,
+        "nativeVectorPercent": 40,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 3,
+          "native-vector": 6,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 1,
+          "shared-identity": 1,
+          "source-located": 1
+        }
+      },
+      "after": {
+        "totalSubjects": 15,
+        "nativeVectorSubjects": 6,
+        "withoutNativeVector": 9,
+        "nativeVectorPercent": 40,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 3,
+          "native-vector": 6,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 1,
+          "shared-identity": 1,
+          "source-located": 1
+        }
+      }
+    },
+    "hydro": {
+      "label": "BC Hydro and related identities",
+      "before": {
+        "totalSubjects": 10,
+        "nativeVectorSubjects": 4,
+        "withoutNativeVector": 6,
+        "nativeVectorPercent": 40,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 4,
+          "not-catalogued": 0,
+          "raster-held": 2,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 4
+        }
+      },
+      "after": {
+        "totalSubjects": 10,
+        "nativeVectorSubjects": 4,
+        "withoutNativeVector": 6,
+        "nativeVectorPercent": 40,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 4,
+          "not-catalogued": 0,
+          "raster-held": 2,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 4
+        }
+      }
+    },
+    "independent-offices": {
+      "label": "Independent offices",
+      "before": {
+        "totalSubjects": 10,
+        "nativeVectorSubjects": 10,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 10,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 10,
+        "nativeVectorSubjects": 10,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 10,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "innovation-training": {
+      "label": "Innovation and trades training",
+      "before": {
+        "totalSubjects": 11,
+        "nativeVectorSubjects": 8,
+        "withoutNativeVector": 3,
+        "nativeVectorPercent": 72.73,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 8,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 3
+        }
+      },
+      "after": {
+        "totalSubjects": 11,
+        "nativeVectorSubjects": 8,
+        "withoutNativeVector": 3,
+        "nativeVectorPercent": 72.73,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 8,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 3
+        }
+      }
+    },
+    "institutions": {
+      "label": "Universities and public institutions",
+      "before": {
+        "totalSubjects": 16,
+        "nativeVectorSubjects": 11,
+        "withoutNativeVector": 5,
+        "nativeVectorPercent": 68.75,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 2,
+          "native-vector": 11,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 2,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 16,
+        "nativeVectorSubjects": 11,
+        "withoutNativeVector": 5,
+        "nativeVectorPercent": 68.75,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 2,
+          "native-vector": 11,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 2,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "liquor-distribution": {
+      "label": "Liquor and cannabis administration",
+      "before": {
+        "totalSubjects": 11,
+        "nativeVectorSubjects": 4,
+        "withoutNativeVector": 7,
+        "nativeVectorPercent": 36.36,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 2,
+          "native-vector": 4,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 2,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 11,
+        "nativeVectorSubjects": 4,
+        "withoutNativeVector": 7,
+        "nativeVectorPercent": 36.36,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 2,
+          "native-vector": 4,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 2,
+          "source-located": 0
+        }
+      }
+    },
+    "municipalities": {
+      "label": "Municipalities",
+      "before": {
+        "totalSubjects": 162,
+        "nativeVectorSubjects": 112,
+        "withoutNativeVector": 50,
+        "nativeVectorPercent": 69.14,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 2,
+          "distinct-unconfirmed": 0,
+          "native-vector": 112,
+          "not-catalogued": 0,
+          "raster-held": 48,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 162,
+        "nativeVectorSubjects": 114,
+        "withoutNativeVector": 48,
+        "nativeVectorPercent": 70.37,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 2,
+          "distinct-unconfirmed": 0,
+          "native-vector": 114,
+          "not-catalogued": 0,
+          "raster-held": 46,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "museum-archives": {
+      "label": "Museum and archives",
+      "before": {
+        "totalSubjects": 2,
+        "nativeVectorSubjects": 1,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 50,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 1,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 2,
+        "nativeVectorSubjects": 1,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 50,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 1,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "police-services": {
+      "label": "Police services",
+      "before": {
+        "totalSubjects": 46,
+        "nativeVectorSubjects": 0,
+        "withoutNativeVector": 46,
+        "nativeVectorPercent": 0,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 0,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 46
+        }
+      },
+      "after": {
+        "totalSubjects": 46,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 43,
+        "nativeVectorPercent": 6.52,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 43
+        }
+      }
+    },
+    "postsecondary-history": {
+      "label": "Public colleges and post-secondary history",
+      "before": {
+        "totalSubjects": 49,
+        "nativeVectorSubjects": 30,
+        "withoutNativeVector": 19,
+        "nativeVectorPercent": 61.22,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 12,
+          "native-vector": 30,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 6
+        }
+      },
+      "after": {
+        "totalSubjects": 49,
+        "nativeVectorSubjects": 30,
+        "withoutNativeVector": 19,
+        "nativeVectorPercent": 61.22,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 12,
+          "native-vector": 30,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 6
+        }
+      }
+    },
+    "provincial-administration": {
+      "label": "Provincial administration",
+      "before": {
+        "totalSubjects": 7,
+        "nativeVectorSubjects": 1,
+        "withoutNativeVector": 6,
+        "nativeVectorPercent": 14.29,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 1,
+          "not-catalogued": 0,
+          "raster-held": 2,
+          "reconstruction": 1,
+          "shared-identity": 0,
+          "source-located": 3
+        }
+      },
+      "after": {
+        "totalSubjects": 7,
+        "nativeVectorSubjects": 1,
+        "withoutNativeVector": 6,
+        "nativeVectorPercent": 14.29,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 1,
+          "not-catalogued": 0,
+          "raster-held": 2,
+          "reconstruction": 1,
+          "shared-identity": 0,
+          "source-located": 3
+        }
+      }
+    },
+    "provincial-programs": {
+      "label": "Provincial branches, services and programs",
+      "before": {
+        "totalSubjects": 47,
+        "nativeVectorSubjects": 19,
+        "withoutNativeVector": 28,
+        "nativeVectorPercent": 40.43,
+        "byState": {
+          "artwork-held": 5,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 6,
+          "native-vector": 19,
+          "not-catalogued": 0,
+          "raster-held": 6,
+          "reconstruction": 11,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 47,
+        "nativeVectorSubjects": 19,
+        "withoutNativeVector": 28,
+        "nativeVectorPercent": 40.43,
+        "byState": {
+          "artwork-held": 5,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 6,
+          "native-vector": 19,
+          "not-catalogued": 0,
+          "raster-held": 6,
+          "reconstruction": 11,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "public-safety": {
+      "label": "Public safety",
+      "before": {
+        "totalSubjects": 2,
+        "nativeVectorSubjects": 1,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 50,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 1,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 1
+        }
+      },
+      "after": {
+        "totalSubjects": 2,
+        "nativeVectorSubjects": 2,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 2,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "regional-development": {
+      "label": "Regional development trusts",
+      "before": {
+        "totalSubjects": 4,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 75,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 4,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 75,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "regional-districts": {
+      "label": "Regional districts",
+      "before": {
+        "totalSubjects": 28,
+        "nativeVectorSubjects": 25,
+        "withoutNativeVector": 3,
+        "nativeVectorPercent": 89.29,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 25,
+          "not-catalogued": 0,
+          "raster-held": 3,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 28,
+        "nativeVectorSubjects": 27,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 96.43,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 27,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "regional-government": {
+      "label": "Regional government",
+      "before": {
+        "totalSubjects": 5,
+        "nativeVectorSubjects": 5,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 5,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 5,
+        "nativeVectorSubjects": 5,
+        "withoutNativeVector": 0,
+        "nativeVectorPercent": 100,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 5,
+          "not-catalogued": 0,
+          "raster-held": 0,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    },
+    "regulators-administration": {
+      "label": "Regulators and public administration",
+      "before": {
+        "totalSubjects": 25,
+        "nativeVectorSubjects": 16,
+        "withoutNativeVector": 9,
+        "nativeVectorPercent": 64,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 16,
+          "not-catalogued": 0,
+          "raster-held": 2,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 7
+        }
+      },
+      "after": {
+        "totalSubjects": 25,
+        "nativeVectorSubjects": 16,
+        "withoutNativeVector": 9,
+        "nativeVectorPercent": 64,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 16,
+          "not-catalogued": 0,
+          "raster-held": 2,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 7
+        }
+      }
+    },
+    "school-districts": {
+      "label": "School districts",
+      "before": {
+        "totalSubjects": 91,
+        "nativeVectorSubjects": 39,
+        "withoutNativeVector": 52,
+        "nativeVectorPercent": 42.86,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 39,
+          "not-catalogued": 0,
+          "raster-held": 26,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 26
+        }
+      },
+      "after": {
+        "totalSubjects": 91,
+        "nativeVectorSubjects": 39,
+        "withoutNativeVector": 52,
+        "nativeVectorPercent": 42.86,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 39,
+          "not-catalogued": 0,
+          "raster-held": 26,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 26
+        }
+      }
+    },
+    "specialist-health": {
+      "label": "Specialist health services",
+      "before": {
+        "totalSubjects": 35,
+        "nativeVectorSubjects": 21,
+        "withoutNativeVector": 14,
+        "nativeVectorPercent": 60,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 21,
+          "not-catalogued": 0,
+          "raster-held": 10,
+          "reconstruction": 1,
+          "shared-identity": 0,
+          "source-located": 2
+        }
+      },
+      "after": {
+        "totalSubjects": 35,
+        "nativeVectorSubjects": 21,
+        "withoutNativeVector": 14,
+        "nativeVectorPercent": 60,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 21,
+          "not-catalogued": 0,
+          "raster-held": 10,
+          "reconstruction": 1,
+          "shared-identity": 0,
+          "source-located": 2
+        }
+      }
+    },
+    "tourism-destination-management": {
+      "label": "Tourism and destination management",
+      "before": {
+        "totalSubjects": 104,
+        "nativeVectorSubjects": 60,
+        "withoutNativeVector": 44,
+        "nativeVectorPercent": 57.69,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 60,
+          "not-catalogued": 0,
+          "raster-held": 35,
+          "reconstruction": 0,
+          "shared-identity": 1,
+          "source-located": 7
+        }
+      },
+      "after": {
+        "totalSubjects": 104,
+        "nativeVectorSubjects": 60,
+        "withoutNativeVector": 44,
+        "nativeVectorPercent": 57.69,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 60,
+          "not-catalogued": 0,
+          "raster-held": 35,
+          "reconstruction": 0,
+          "shared-identity": 1,
+          "source-located": 7
+        }
+      }
+    },
+    "transit": {
+      "label": "Transit and fare systems",
+      "before": {
+        "totalSubjects": 25,
+        "nativeVectorSubjects": 15,
+        "withoutNativeVector": 10,
+        "nativeVectorPercent": 60,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 15,
+          "not-catalogued": 0,
+          "raster-held": 8,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 1
+        }
+      },
+      "after": {
+        "totalSubjects": 25,
+        "nativeVectorSubjects": 16,
+        "withoutNativeVector": 9,
+        "nativeVectorPercent": 64,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 1,
+          "native-vector": 16,
+          "not-catalogued": 0,
+          "raster-held": 7,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 1
+        }
+      }
+    },
+    "venues": {
+      "label": "PavCo and venues",
+      "before": {
+        "totalSubjects": 4,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 75,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      },
+      "after": {
+        "totalSubjects": 4,
+        "nativeVectorSubjects": 3,
+        "withoutNativeVector": 1,
+        "nativeVectorPercent": 75,
+        "byState": {
+          "artwork-held": 0,
+          "artwork-missing": 0,
+          "distinct-unconfirmed": 0,
+          "native-vector": 3,
+          "not-catalogued": 0,
+          "raster-held": 1,
+          "reconstruction": 0,
+          "shared-identity": 0,
+          "source-located": 0
+        }
+      }
+    }
+  },
+  "recoveredSubjects": [
+    {
+      "id": "british-columbia-rapid-transit-company",
+      "name": "British Columbia Rapid Transit Company",
+      "family": "transit",
+      "beforeState": "raster-held",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "bcrtc-white-corporate-2019"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=british-columbia-rapid-transit-company"
+    },
+    {
+      "id": "municipality-gold-river",
+      "name": "Village of Gold River",
+      "family": "municipalities",
+      "beforeState": "raster-held",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "gold-river-stacked-gold-2022",
+        "gold-river-horizontal-rooted-in-nature-2022"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=municipality-gold-river"
+    },
+    {
+      "id": "municipality-kent",
+      "name": "District of Kent",
+      "family": "municipalities",
+      "beforeState": "raster-held",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "kent-agassiz-white-ocp-2025"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=municipality-kent"
+    },
+    {
+      "id": "new-westminster-police",
+      "name": "New Westminster Police Department",
+      "family": "police-services",
+      "beforeState": "source-located",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "new-westminster-police-official-crest-vector",
+        "new-westminster-police-official-white-wordmark"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=new-westminster-police"
+    },
+    {
+      "id": "regional-district-bulkley-nechako",
+      "name": "Regional District of Bulkley-Nechako",
+      "family": "regional-districts",
+      "beforeState": "raster-held",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "rd-bulkley-nechako-navy-native-2025"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=regional-district-bulkley-nechako"
+    },
+    {
+      "id": "regional-district-strathcona",
+      "name": "Strathcona Regional District",
+      "family": "regional-districts",
+      "beforeState": "raster-held",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "rd-strathcona-housing-native"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=regional-district-strathcona"
+    },
+    {
+      "id": "saanich-police",
+      "name": "Saanich Police Department",
+      "family": "police-services",
+      "beforeState": "source-located",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "saanich-police-crest-2024-native"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=saanich-police"
+    },
+    {
+      "id": "sub-conservation-officer-service",
+      "name": "Conservation Officer Service",
+      "family": "public-safety",
+      "beforeState": "source-located",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "cos-badge-native"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=sub-conservation-officer-service"
+    },
+    {
+      "id": "vancouver-police",
+      "name": "Vancouver Police Department",
+      "family": "police-services",
+      "beforeState": "source-located",
+      "afterState": "native-vector",
+      "acquiredAssetIds": [
+        "vancouver-police-badge-monochrome-native"
+      ],
+      "gallerySubjectUrl": "https://ahzs645.github.io/PofBC/?view=gallery&subject=vancouver-police"
+    }
+  ],
+  "exportFormat": {
+    "encoding": "UTF-8 with BOM for CSV; UTF-8 for JSON",
+    "recordSeparator": "LF",
+    "rowOrder": "Subject ID ascending",
+    "columns": [
+      "id",
+      "name",
+      "family",
+      "before_state",
+      "after_state",
+      "priority",
+      "source_urls",
+      "next_action",
+      "gallery_subject_url"
+    ],
+    "sourceUrls": "Unique HTTP(S) URLs from the current subject register and every accepted artwork version, including source pages, resolved URLs and additional sightings; separated by \" | \". These are recorded sources and leads, not a claim that every link contains native artwork.",
+    "nextAction": "The current identity register’s nextAction text, retained as recorded.",
+    "galleryBaseUrl": "https://ahzs645.github.io/PofBC/",
+    "deploymentNote": "Gallery URLs use the public deployment route; local recovery changes become visible there after deployment.",
+    "rebuildCommand": "node research/identity/vector-gap-audit-2026-12-11/scripts/export-coverage.mjs",
+    "checkCommand": "node research/identity/vector-gap-audit-2026-12-11/scripts/export-coverage.mjs --check"
+  },
+  "exports": [
+    {
+      "file": "coverage-all-subjects.csv",
+      "description": "Every tracked subject, with baseline and current evidence states.",
+      "rows": 978,
+      "bytes": 691683,
+      "sha256": "2036f90c9c642db8183adfaeea8328083958188462fc6615c08feb06fb57dfd5"
+    },
+    {
+      "file": "coverage-original-gaps.csv",
+      "description": "The baseline cohort without a native vector, including subjects recovered in this audit.",
+      "rows": 507,
+      "bytes": 275332,
+      "sha256": "84dcd6f7c4fadf2a973886b4fb1de08579808748622c9d017491a57a8270e523"
+    },
+    {
+      "file": "coverage-remaining-gaps.csv",
+      "description": "Every current subject without an accepted native-vector version.",
+      "rows": 498,
+      "bytes": 265539,
+      "sha256": "cedcbeecc3bd5aab487c7a2d5a22a363bead6c05fdb7bad18b5597bee71d3520"
+    },
+    {
+      "file": "coverage-recovered-subjects.csv",
+      "description": "Baseline gaps upgraded to native-vector by this recovery package.",
+      "rows": 9,
+      "bytes": 9907,
+      "sha256": "00829c8a4544763fc6c7ddec202ae03a7cb4b062ff1cf1bd4f8b7d70690036a4"
+    },
+    {
+      "file": "remaining-municipalities.csv",
+      "description": "Current native-vector gaps in Municipalities.",
+      "family": "municipalities",
+      "rows": 48,
+      "bytes": 37306,
+      "sha256": "40fe8de6f6fdbfc81ec3f4cb5a09486ba3ba032a13899983deebc5be764b3052"
+    },
+    {
+      "file": "remaining-school-districts.csv",
+      "description": "Current native-vector gaps in School districts.",
+      "family": "school-districts",
+      "rows": 52,
+      "bytes": 30462,
+      "sha256": "b49a17b5dc9707716f224718b8cc4ac3b39701919b3152e144950dedae7cf5c3"
+    },
+    {
+      "file": "remaining-airports.csv",
+      "description": "Current native-vector gaps in Airports.",
+      "family": "airport-identities",
+      "rows": 21,
+      "bytes": 9860,
+      "sha256": "ae0600b1ae82ac10dd7721d4507a1e1b23dd8d5de3e04c44493b3ec5cbacec86"
+    },
+    {
+      "file": "remaining-police-services.csv",
+      "description": "Current native-vector gaps in Police services.",
+      "family": "police-services",
+      "rows": 43,
+      "bytes": 29725,
+      "sha256": "9d08a5a9418c725fb95c98958e5a4b2a07561386408d6ffc06e83258fd8555a6"
+    },
+    {
+      "file": "remaining-regional-districts.csv",
+      "description": "Current native-vector gaps in Regional districts.",
+      "family": "regional-districts",
+      "rows": 1,
+      "bytes": 875,
+      "sha256": "0ecc2799efb604e402ae28aaf0adf41a76297f52d3cfdbd59561c6bc800d0def"
+    },
+    {
+      "file": "remaining-courts.csv",
+      "description": "Current native-vector gaps in Courts.",
+      "family": "courts",
+      "rows": 3,
+      "bytes": 1451,
+      "sha256": "5c2886dcf64ed3e3e308f7d6fa2ad38b0fb5c4df7e9c66306e42df6790d7bdaf"
+    },
+    {
+      "file": "remaining-tourism-dmos.csv",
+      "description": "Current native-vector gaps in Tourism and destination management.",
+      "family": "tourism-destination-management",
+      "rows": 44,
+      "bytes": 28739,
+      "sha256": "33037cffdea61950df5429fee7cd783e47832dabe506aeb0f76acc200d43b79d"
+    }
+  ]
+}

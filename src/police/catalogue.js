@@ -78,6 +78,9 @@ const ARMS_HOLDERS = new Set([
   'new-westminster-police', 'port-moody-police', 'saanich-police', 'surrey-police',
   'vancouver-police', 'victoria-police', 'west-vancouver-police'
 ])
+const GALLERY_HOLDERS = new Set([
+  'metro-vancouver-transit-police', 'new-westminster-police', 'saanich-police', 'vancouver-police'
+])
 const SALARY_EMPLOYERS = {
   'central-saanich-police': 'central-saanich-police', 'delta-police': 'delta-police',
   'metro-vancouver-transit-police': 'metro-vancouver-transit-police', 'nelson-police': 'nelson-police',
@@ -87,13 +90,15 @@ const SALARY_EMPLOYERS = {
 }
 function artworkOf(id, lead) {
   return {
-    status: ARMS_HOLDERS.has(id) ? 'existing-heraldic-holdings' : lead ? 'source-lead' : 'not-yet-catalogued',
-    note: ARMS_HOLDERS.has(id)
+    status: GALLERY_HOLDERS.has(id) ? 'existing-gallery-holdings' : ARMS_HOLDERS.has(id) ? 'existing-heraldic-holdings' : lead ? 'source-lead' : 'not-yet-catalogued',
+    note: GALLERY_HOLDERS.has(id)
+      ? 'Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.'
+      : ARMS_HOLDERS.has(id)
       ? 'Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.'
       : lead ? 'An official identity or historical source is linked for further acquisition. No new logo file is claimed here.'
         : 'A separate artwork acquisition has not yet been documented for this record.',
     ...(ARMS_HOLDERS.has(id) ? { armsHolder: id } : {}),
-    ...(id === 'metro-vancouver-transit-police' ? { galleryCollection: 'collected-metro-vancouver-transit-police' } : {}),
+    ...(GALLERY_HOLDERS.has(id) ? { galleryCollection: `collected-${id}` } : {}),
     ...(id === 'sub-independent-investigations-office' ? { status: 'existing-gallery-holdings', galleryCollection: 'collected-sub-independent-investigations-office', note: 'The existing gallery holds source SVG versions of the IIO identity. Each specimen retains its own source and observation date.' } : {}),
     ...(lead ? { url: lead } : {})
   }

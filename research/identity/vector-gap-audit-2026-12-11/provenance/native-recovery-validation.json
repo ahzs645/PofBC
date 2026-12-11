@@ -1,0 +1,71 @@
+{
+  "python": "3.12.16",
+  "pymupdf": "1.26.6",
+  "mupdf": "1.26.11",
+  "lxml": "6.1.1.0",
+  "results": [
+    {
+      "subject": "regional-district-strathcona",
+      "sourceSha256": "58cfad2dddff2f4311dcb61a66ef51fc87a6baa6fe4b39dce000d7daea6e72fd",
+      "output": "strathcona-housing-native.svg",
+      "sha256": "2bb9f3dc7aab32a719f7ca87aa74f7e37916bf0f53a88b0cb50bf1d565f1bbd5",
+      "bytes": 10505,
+      "verification": {
+        "nativePaintPaths": 4,
+        "totalPathsIncludingClips": 6,
+        "images": 0,
+        "text": 0
+      }
+    },
+    {
+      "subject": "regional-district-bulkley-nechako",
+      "sourceSha256": "a9d421dbbb75702c285d55962868894758bec5d008cf96442a7aa2d486b072ec",
+      "output": "bulkley-nechako-2025-native.svg",
+      "sha256": "f67dca57630f6f87df10c24d00f63040b3784359b8d888846f738f48f1cffd18",
+      "bytes": 500761,
+      "verification": {
+        "nativePaintPaths": 155,
+        "totalPathsIncludingClips": 156,
+        "images": 0,
+        "text": 0
+      }
+    },
+    {
+      "subject": "sub-conservation-officer-service",
+      "sourceSha256": "903b02d29e96d3b4bb0db4fcaec1b170c9f6ed0c94fc71bb7ac34ea668ecb169",
+      "output": "cos-badge-native.svg",
+      "sha256": "9f671dee3e294617dadc2bf2ab14cff6986c5fb8ce0c9234b25f1c13532579e9",
+      "bytes": 7209988,
+      "verification": {
+        "inputBytes": 7406880,
+        "outputBytes": 7209988,
+        "bytesRemoved": 196892,
+        "reductionPercent": 2.6582,
+        "nativePaintPaths": 21877,
+        "totalPathsIncludingClips": 21879,
+        "images": 0,
+        "text": 0,
+        "useElements": 0,
+        "exactTransformFactorizations": 21876,
+        "sourceSvgSha256": "547ddfde4db9c72689558b41b9eccc45c66e541fae54276b00a63edd63f16f83",
+        "sha256": "9f671dee3e294617dadc2bf2ab14cff6986c5fb8ce0c9234b25f1c13532579e9",
+        "unchangedPathDataColoursClippingAndOrder": true,
+        "exactEffectiveMatrices": true,
+        "renderChecks": [
+          {
+            "scale": 2,
+            "width": 230,
+            "height": 298,
+            "identicalRGBA": true
+          },
+          {
+            "scale": 8,
+            "width": 918,
+            "height": 1190,
+            "identicalRGBA": true
+          }
+        ]
+      }
+    }
+  ]
+}
