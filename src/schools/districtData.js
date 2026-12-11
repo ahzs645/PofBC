@@ -8898,6 +8898,12 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "Order in Council 874/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0874_1996",
           "locator": "First page, sections 1–5"
+        },
+        {
+          "title": "Cowichan Valley School District — May 2022 brand standards, full-colour landscape (sd79-landscape-reconstruction-review)",
+          "url": "https://sd79.bc.ca/wp-content/uploads/2022-Cowichan-Valley-School-District-Brand-Standards1.pdf#page=11",
+          "locator": "Physical page 11 (printed page 5)",
+          "note": "Supplied SVG reconstructs Stuart Pagaduan’s full-colour landscape design already represented by sd79-full-colour-landscape-2022; not an official native vector or the default portrait. District board policy requires prior Superintendent or designate approval for external use. No new logo file published."
         }
       ],
       "assets": [
