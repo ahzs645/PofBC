@@ -7393,6 +7393,12 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "Department of Education notice for School District No. 69 (Qualicum), printed page 1147 (PDF page 99); dated 12 April 1946"
+        },
+        {
+          "title": "Qualicum Board minutes, June 27, 2023 — Daybreak district logo (sd69-daybreak-reconstruction-review)",
+          "url": "https://www.sd69.bc.ca/Board/BoardMeetingAgendasMinutes/Agendas/2023-2024/2023.08.29%20Regular%20Board%20Meeting%20Agenda.pdf#page=8",
+          "locator": "August 29 agenda packet, physical p. 8; June 27 minutes, printed p. 5, item 11(d), motion 23-55R",
+          "note": "The board approved Daybreak on June 27, 2023 (motion 23-55R); the minutes discuss a time-limited agreement to use the artist’s work. The upload is a vector reconstruction of the current emblem alone, not the full lockup or an official master. Record the source but do not republish the SVG without clarification of redistribution rights."
         }
       ],
       "assets": [

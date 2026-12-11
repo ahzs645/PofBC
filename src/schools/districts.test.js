@@ -118,7 +118,7 @@ test('the shared catalogue connects current governance and every identity withou
 
 test('the recovery batch preserves distinct design and source evidence without changing the succession graph', () => {
   const { records } = JSON.parse(file('research/education/school-districts/recoveries-2026-11-26.json'))
-  assert.equal(records.length, 77)
+  assert.equal(records.length, 78)
   const artwork = records.filter(({ disposition }) => disposition === 'gallery')
   assert.equal(artwork.length, 66)
   assert.equal(artwork.filter(({ asset }) => asset.isVector && !asset.reconstruction).length, 17)
@@ -164,4 +164,11 @@ test('supplied reconstructions are selectable without replacing district default
   const qathet = districtById(47)
   assert.equal(qathet.assets.some(({ reconstruction }) => reconstruction), false)
   assert.ok(districtSources(qathet).some(({ url }) => url.includes('03-13-24-regular-agenda')))
+})
+
+test('Qualicum Daybreak approval evidence does not install or replace logo artwork', () => {
+  const district = districtById(69)
+  assert.equal(primaryDistrictLogo(district).id, 'school-district-69-logo-current')
+  assert.ok(!district.assets.some(({ id }) => id.includes('daybreak-reconstruction')))
+  assert.ok(districtSources(district).some(({ title }) => title.includes('Daybreak')))
 })
