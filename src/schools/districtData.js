@@ -1731,6 +1731,31 @@ export const SCHOOL_DISTRICT_DATA = {
           "darkBackground": true,
           "sourceLocator": null,
           "adoptionSource": null
+        },
+        {
+          "id": "sd33-mountain-reconstruction",
+          "label": "Chilliwack — dark-lettered mountain lockup (reconstruction)",
+          "role": "alternate",
+          "variantOf": "school-district-33-logo-current",
+          "versionLabel": "SVG reconstruction",
+          "reconstruction": true,
+          "sourceUrl": "https://sd33.bc.ca/news/welcome-letter-superintendent-0",
+          "sourcePage": "https://sd33.bc.ca/news/welcome-letter-superintendent-0",
+          "sourceTitle": "District superintendent welcome letter; building sign photograph",
+          "observedDate": "2026-12-11",
+          "adoptionDate": null,
+          "notes": "Black lettering on a transparent field differs from the reversed white website lettering. District photo corroborates the emblem and dark-lettered treatment, not exact SVG geometry.",
+          "fidelityNote": "Rebuilt from the supplied raster using vector geometry and outlined lettering. The district link documents the design; it is not the source of the SVG.",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "derivation": "reconstruction",
+          "sha256": "ecb1de1741703a7cde1968fa91566c6b918fba4078322ce51a9fd559c1320308",
+          "bytes": 7531,
+          "width": 588,
+          "height": 236,
+          "file": "education/school-districts/logos/recovered/sd33-mountain-reconstruction.svg",
+          "darkBackground": false
         }
       ],
       "logoStatus": "captured",
@@ -4132,6 +4157,16 @@ export const SCHOOL_DISTRICT_DATA = {
           "url": "https://media.sd47.bc.ca/media/Default/frf/5/qathet%20School%20District%20FESL.pdf#page=1",
           "locator": "PDF page 1",
           "note": "The district’s published external-use approval requirement needs review before these additional files are redistributed."
+        },
+        {
+          "title": "District logo announcement, November 25, 2024 (sd47-orca-reconstruction)",
+          "url": "https://www.sd47.bc.ca/kc/_ci/p/7682",
+          "note": "Supplied reconstruction matches the current orca design. No additional SVG published: district Policy 1 §6 requires prior Superintendent approval for external logo use."
+        },
+        {
+          "title": "March 13, 2024 regular board agenda, p. 1 (sd47-geometric-reconstruction)",
+          "url": "https://media.sd47.bc.ca/media/Default/medialib/03-13-24-regular-agenda.c6a4d36721.pdf#page=1",
+          "note": "Distinct earlier mark on district letterhead by March 13, 2024, not an adoption date. No SVG published pending clarification of external logo-use approval for the earlier mark."
         }
       ],
       "assets": [
@@ -4327,6 +4362,31 @@ export const SCHOOL_DISTRICT_DATA = {
           "darkBackground": false,
           "sourceLocator": null,
           "adoptionSource": null
+        },
+        {
+          "id": "sd48-sea-to-sky-reconstruction",
+          "label": "Sea to Sky — bordered mountain wordmark (reconstruction)",
+          "role": "alternate",
+          "variantOf": "school-district-48-logo-current",
+          "versionLabel": "SVG reconstruction",
+          "reconstruction": true,
+          "sourceUrl": "https://www.sd48seatosky.org/pics/header_logo.png",
+          "sourcePage": "https://www.sd48seatosky.org/pics/header_logo.png",
+          "sourceTitle": "Official website header",
+          "observedDate": "2026-12-11",
+          "adoptionDate": null,
+          "notes": "Same design as the held website logo; the original PNG stays available and remains the default. Original typeface unverified.",
+          "fidelityNote": "Rebuilt from the supplied raster using vector geometry and outlined lettering. The district link documents the design; it is not the source of the SVG.",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "derivation": "reconstruction",
+          "sha256": "939ea631c3c6243b25cc69491cb88d79ca1cf6459814f1980b71114006b1d014",
+          "bytes": 14606,
+          "width": 1200,
+          "height": 503,
+          "file": "education/school-districts/logos/recovered/sd48-sea-to-sky-reconstruction.svg",
+          "darkBackground": false
         }
       ],
       "logoStatus": "captured",
@@ -5127,6 +5187,31 @@ export const SCHOOL_DISTRICT_DATA = {
           "width": 195,
           "height": 98,
           "file": "education/school-districts/logos/recovered/sd53-learning-today.png",
+          "darkBackground": false
+        },
+        {
+          "id": "sd53-people-circle-reconstruction",
+          "label": "Okanagan Similkameen — people-circle lockup (reconstruction)",
+          "role": "alternate",
+          "variantOf": "school-district-53-logo-current",
+          "versionLabel": "SVG reconstruction",
+          "reconstruction": true,
+          "sourceUrl": "https://www.sd53.bc.ca/images/logo.png?fingerprint=ppb20251217053415",
+          "sourcePage": "https://www.sd53.bc.ca/images/logo.png?fingerprint=ppb20251217053415",
+          "sourceTitle": "Official website header",
+          "observedDate": "2026-12-11",
+          "adoptionDate": null,
+          "notes": "Same design family as the current website artwork, with the supplied reference’s more spacious layout; not the former Learning Today rectangle.",
+          "fidelityNote": "Rebuilt from the supplied raster using vector geometry and outlined lettering. The district link documents the design; it is not the source of the SVG.",
+          "format": "svg",
+          "isVector": true,
+          "containsRaster": false,
+          "derivation": "reconstruction",
+          "sha256": "24f94ec29369f1f825e49dff4594e32bcda95e14f84d56b40abab1f4be6e1bc6",
+          "bytes": 16145,
+          "width": 1280,
+          "height": 675,
+          "file": "education/school-districts/logos/recovered/sd53-people-circle-reconstruction.svg",
           "darkBackground": false
         }
       ],

@@ -118,10 +118,10 @@ test('the shared catalogue connects current governance and every identity withou
 
 test('the recovery batch preserves distinct design and source evidence without changing the succession graph', () => {
   const { records } = JSON.parse(file('research/education/school-districts/recoveries-2026-11-26.json'))
-  assert.equal(records.length, 72)
+  assert.equal(records.length, 77)
   const artwork = records.filter(({ disposition }) => disposition === 'gallery')
-  assert.equal(artwork.length, 63)
-  assert.equal(artwork.filter(({ asset }) => asset.isVector).length, 17)
+  assert.equal(artwork.length, 66)
+  assert.equal(artwork.filter(({ asset }) => asset.isVector && !asset.reconstruction).length, 17)
   for (const row of records) {
     const district = districtById(row.subject)
     assert.ok(district, row.subject)
@@ -148,4 +148,20 @@ test('SD19 keeps its current crest; SD20’s native poster artwork does not over
   assert.equal(poster.containsRaster, false)
   assert.match(file('public/' + poster.file).toString('utf8'), /<path\b/)
   assert.doesNotMatch(file('public/' + poster.file).toString('utf8'), /<(?:image|text|use|script|foreignObject)\b/i)
+})
+
+test('supplied reconstructions are selectable without replacing district defaults', () => {
+  for (const [number, id] of [[33, 'sd33-mountain'], [48, 'sd48-sea-to-sky'], [53, 'sd53-people-circle']]) {
+    const district = districtById(number)
+    const original = primaryDistrictLogo(district)
+    const asset = district.assets.find(({ id: key }) => key === id + '-reconstruction')
+    assert.equal(original.id, `school-district-${number}-logo-current`)
+    assert.equal(asset.variantOf, original.id)
+    assert.equal(asset.reconstruction, true)
+    assert.equal(asset.containsRaster, false)
+    assert.doesNotMatch(file('public/' + asset.file).toString('utf8'), /<(?:image|text|script|foreignObject)\b/i)
+  }
+  const qathet = districtById(47)
+  assert.equal(qathet.assets.some(({ reconstruction }) => reconstruction), false)
+  assert.ok(districtSources(qathet).some(({ url }) => url.includes('03-13-24-regular-agenda')))
 })
