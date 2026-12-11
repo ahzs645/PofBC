@@ -2703,6 +2703,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "cos-badge-native": {
+  "light": {
+   "file": "identity-display/cos-badge-native.light.svg",
+   "aspect": 0.7719,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/cos-badge-native.light.svg",
+   "aspect": 0.7719,
+   "recoloured": false
+  }
+ },
  "leading-edge-2005": {
   "light": {
    "file": "identity-display/leading-edge-2005.light.svg",
@@ -7890,6 +7902,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "rd-bulkley-nechako-navy-native-2025": {
+  "light": {
+   "file": "identity-display/rd-bulkley-nechako-navy-native-2025.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/rd-bulkley-nechako-navy-native-2025.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "rd-capital-signature": {
   "light": {
    "file": "identity-display/rd-capital-signature.light.svg",
@@ -8396,6 +8421,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-vector-slrd-2018-horizontal-black.dark.svg",
    "aspect": 8.8189,
    "recoloured": true
+  }
+ },
+ "rd-strathcona-housing-native": {
+  "light": {
+   "file": "identity-display/rd-strathcona-housing-native.light.svg",
+   "aspect": 1.877,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/rd-strathcona-housing-native.dark.svg",
+   "aspect": 1.877,
+   "recoloured": true,
+   "palette": true
   }
  },
  "rd-sunshine-coast-website": {
@@ -9703,6 +9741,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "gold-river-stacked-gold-2022": {
+  "light": {
+   "file": "identity-display/gold-river-stacked-gold-2022.light.svg",
+   "aspect": 2.0271,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/gold-river-stacked-gold-2022.light.svg",
+   "aspect": 2.0271,
+   "recoloured": false
+  }
+ },
+ "gold-river-horizontal-rooted-in-nature-2022": {
+  "light": {
+   "file": "identity-display/gold-river-horizontal-rooted-in-nature-2022.light.svg",
+   "aspect": 4.8398,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/gold-river-horizontal-rooted-in-nature-2022.light.svg",
+   "aspect": 4.8398,
+   "recoloured": false
+  }
+ },
  "golden-annual-report-2017": {
   "light": {
    "file": "identity-display/golden-annual-report-2017.light.svg",
@@ -9785,6 +9847,18 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/municipal-kelowna-urban-forest-print.dark.svg",
    "aspect": 1.3591,
    "recoloured": true
+  }
+ },
+ "kent-agassiz-white-ocp-2025": {
+  "light": {
+   "file": "identity-display/kent-agassiz-white-ocp-2025.light.svg",
+   "aspect": 1.0545,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/kent-agassiz-white-ocp-2025.dark.svg",
+   "aspect": 1.0545,
+   "recoloured": false
   }
  },
  "source-recovered-municipal-kimberley-website-logo": {
@@ -11258,6 +11332,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bcrtc-white-corporate-2019": {
+  "light": {
+   "file": "identity-display/bcrtc-white-corporate-2019.light.svg",
+   "aspect": 3.7309,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcrtc-white-corporate-2019.dark.svg",
+   "aspect": 3.7309,
+   "recoloured": false
+  }
+ },
  "quickpass-2009-black-vector": {
   "light": {
    "file": "identity-display/quickpass-2009-black-vector.light.svg",
@@ -12055,6 +12141,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "sd20-values-2020": {
+  "light": {
+   "file": "identity-display/sd20-values-2020.light.svg",
+   "aspect": 1.3317,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd20-values-2020.light.svg",
+   "aspect": 1.3317,
+   "recoloured": false
+  }
+ },
  "school-district-22-ripple-strategic-plan": {
   "light": {
    "file": "identity-display/school-district-22-ripple-strategic-plan.light.svg",
@@ -12101,6 +12199,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-28-logo-current.dark.svg",
    "aspect": 2.6773,
    "recoloured": true
+  }
+ },
+ "sd33-mountain-reconstruction": {
+  "light": {
+   "file": "identity-display/sd33-mountain-reconstruction.light.svg",
+   "aspect": 2.4915,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd33-mountain-reconstruction.light.svg",
+   "aspect": 2.4915,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-34-logo-current": {
@@ -12419,6 +12530,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "sd48-sea-to-sky-reconstruction": {
+  "light": {
+   "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
+   "aspect": 2.3857,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
+   "aspect": 2.3857,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "school-district-52-district-directory-signature": {
   "light": {
    "file": "identity-display/school-district-52-district-directory-signature.light.svg",
@@ -12429,6 +12553,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-52-district-directory-signature.dark.svg",
    "aspect": 3.6494,
    "recoloured": true
+  }
+ },
+ "sd53-people-circle-reconstruction": {
+  "light": {
+   "file": "identity-display/sd53-people-circle-reconstruction.light.svg",
+   "aspect": 1.8963,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/sd53-people-circle-reconstruction.light.svg",
+   "aspect": 1.8963,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-58-logo-current": {
@@ -14200,6 +14337,55 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/mfabc-2010-script-vector.dark.svg",
    "aspect": 3.5577,
    "recoloured": true
+  }
+ },
+ "new-westminster-police-official-crest-vector": {
+  "light": {
+   "file": "identity-display/new-westminster-police-official-crest-vector.light.svg",
+   "aspect": 0.7939,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/new-westminster-police-official-crest-vector.light.svg",
+   "aspect": 0.7939,
+   "recoloured": false
+  }
+ },
+ "new-westminster-police-official-white-wordmark": {
+  "light": {
+   "file": "identity-display/new-westminster-police-official-white-wordmark.light.svg",
+   "aspect": 4.0134,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/new-westminster-police-official-white-wordmark.dark.svg",
+   "aspect": 4.0134,
+   "recoloured": false
+  }
+ },
+ "saanich-police-crest-2024-native": {
+  "light": {
+   "file": "identity-display/saanich-police-crest-2024-native.light.svg",
+   "aspect": 0.7719,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/saanich-police-crest-2024-native.light.svg",
+   "aspect": 0.7719,
+   "recoloured": false
+  }
+ },
+ "vancouver-police-badge-monochrome-native": {
+  "light": {
+   "file": "identity-display/vancouver-police-badge-monochrome-native.light.svg",
+   "aspect": 0.8502,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-police-badge-monochrome-native.light.svg",
+   "aspect": 0.8502,
+   "recoloured": false,
+   "plate": true
   }
  },
  "vector-bc-public-service-where-ideas-work-2023-reverse": {

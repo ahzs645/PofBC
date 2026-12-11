@@ -1,4 +1,5 @@
 import { OrganizationLinks } from './OrganizationLinks.jsx'
+import { courtPlaceForGovernmentBody } from '../courts/courtBodyLinks.js'
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
@@ -124,6 +125,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
             {selected.policeService && <p className="gov-links"><SiteLink to={{ view: 'police', police: selected.policeService }}>Police service and jurisdiction →</SiteLink></p>}
             {selected.policeHistoryFamily && <p className="gov-links"><SiteLink to={{ view: 'police', 'police-mode': 'history', 'police-family': selected.policeHistoryFamily }}>Connected police history →</SiteLink></p>}
             <OrganizationLinks body={selected} />
+            {courtPlaceForGovernmentBody(selected.id) && <p className="gov-links"><SiteLink to={courtPlaceForGovernmentBody(selected.id)}>Current court and tribunal routes →</SiteLink></p>}
           </section>
 
           <SupportProvided id={selected.id} />

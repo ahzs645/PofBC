@@ -1730,7 +1730,8 @@ export const SCHOOL_DISTRICT_DATA = {
           "publisher": "Chilliwack School District",
           "darkBackground": true,
           "sourceLocator": null,
-          "adoptionSource": null
+          "adoptionSource": null,
+          "versionLabel": "Published image"
         },
         {
           "id": "sd33-mountain-reconstruction",
@@ -4361,7 +4362,8 @@ export const SCHOOL_DISTRICT_DATA = {
           "publisher": "Sea To Sky School District",
           "darkBackground": false,
           "sourceLocator": null,
-          "adoptionSource": null
+          "adoptionSource": null,
+          "versionLabel": "Published image"
         },
         {
           "id": "sd48-sea-to-sky-reconstruction",
@@ -5164,7 +5166,8 @@ export const SCHOOL_DISTRICT_DATA = {
           "publisher": "Okanagan Similkameen School District",
           "darkBackground": false,
           "sourceLocator": null,
-          "adoptionSource": null
+          "adoptionSource": null,
+          "versionLabel": "Published image"
         },
         {
           "id": "sd53-learning-today",
@@ -6687,6 +6690,7 @@ export const SCHOOL_DISTRICT_DATA = {
           "darkBackground": false,
           "sourceLocator": null,
           "adoptionSource": null,
+          "versionLabel": "Published image",
           "preferredVector": "sd64-full-colour-lockup-2023-native"
         },
         {

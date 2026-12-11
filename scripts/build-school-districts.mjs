@@ -34,8 +34,12 @@ const attachRecoveries = (row) => {
   const newAssets = reviews.filter((review) => review.asset).map(({ asset }) => ({
     ...asset, darkBackground: Boolean(asset.darkBackground)
   }))
-  const assets = [...row.assets.map((asset) => preferred.has(asset.id)
-    ? { ...asset, preferredVector: preferred.get(asset.id) } : asset), ...newAssets]
+  const assets = [...row.assets.map((asset) => {
+    const versions = newAssets.filter((version) => version.variantOf === asset.id)
+    const labeled = versions.length && !asset.versionLabel
+      ? { ...asset, versionLabel: asset.isVector ? 'Published vector' : 'Published image' } : asset
+    return preferred.has(asset.id) ? { ...labeled, preferredVector: preferred.get(asset.id) } : labeled
+  }), ...newAssets]
   const ids = new Set(assets.map((asset) => asset.id))
   if (ids.size !== assets.length) throw new Error(`Duplicate artwork IDs for ${row.id}`)
   for (const asset of newAssets) {

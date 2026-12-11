@@ -1,0 +1,44 @@
+{
+  "id": "bcrtc-white-corporate-2019",
+  "subjectId": "british-columbia-rapid-transit-company",
+  "sourceUrl": "https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/board-of-directors/board-minutes-and-reports/2019/december/19_12_06_master_presentation_final.pdf",
+  "publisher": "TransLink",
+  "sourceTitle": "Quarterly Board Meeting presentation, December 6, 2019",
+  "pdfPage": 12,
+  "sourceSha256": "83db0d47f57b3b95d16ff255a73beaeb161ba9d5d5092acb505e754f51052c38",
+  "sourceBytes": 9048428,
+  "sourceLocator": "PDF page 12, bottom-right white BCRTC corporate signature. Second clipped foreground group, last 38 native filled paths; background-layer duplicate excluded.",
+  "sourceColourway": "white reverse",
+  "date": "2019-12-06",
+  "datePrecision": "day",
+  "dateKind": "sighting",
+  "method": "PyMuPDF get_svg_image(text_as_path=True), select the 38 original BCRTC <path> nodes from the second foreground clipping group; retain d, transform, fill and fill-rule attributes unchanged. Tight viewBox only; source navy slide background excluded.",
+  "cropPdfPoints": [
+    1277.25,
+    769.75,
+    1541.25,
+    842.25
+  ],
+  "nativePathCount": 38,
+  "embeddedImageCount": 0,
+  "liveTextCount": 0,
+  "externalReferenceCount": 0,
+  "outputFile": "bcrtc-white-corporate-2019.svg",
+  "outputBytes": 17955,
+  "outputSha256": "99dbb63431ec7e78b9bd2c9a64a63fc2056fdfd230c47fca244021cea77b7a6f",
+  "sameNativeAttributes": true,
+  "visualValidation": {
+    "renderer": "PyMuPDF at 4\u00d7, source clip and SVG aligned to PDF pixel grid",
+    "pixelSize": [
+      1056,
+      290
+    ],
+    "whiteArtworkMaskThreshold": 180,
+    "intersectionOverUnion": 0.9998999119224918,
+    "pdfWhitePixels": 49953,
+    "svgWhitePixels": 49954,
+    "visuallyReviewed": true
+  },
+  "integrationNote": "Add as separately documented white native colourway/variant. It matches the corporate layout, not the SkyTrain service icon or TransLink identity. Do not recolour it to claim a source green-and-grey vector. Keep existing green/grey raster selectable. Use existing display pipeline for light-background treatment.",
+  "rightsNote": "Original corporate artwork; no open licence or separate reuse permission established by this extraction."
+}
