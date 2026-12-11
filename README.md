@@ -19,6 +19,23 @@ outlined exports and PDFs all work, with slightly different letterforms. Builds 
 `FONT_REQUIRED` set still require Helvetica. `npm run shots:salaries` screenshots the salary
 pages at phone and desktop widths and counts their words (needs Playwright with Chromium).
 
+## Courts and tribunals
+
+The **Courts & Tribunals** view (`?view=courts`) maps court, tribunal and administrative review
+routes. Its initial catalogue has 30 bodies, 53 conditional routes and 28 explicit examples,
+supported by 56 primary sources checked on 11 December 2026. Choose a case type, select a body or
+connection, read its conditions and evidence, or switch to the route list. BC, federal and combined
+scopes, abbreviation search, shareable selections and JSON export use the same catalogue.
+
+This is a route graph, so different case types can take different paths. Small-claims appeals
+do not inherit an onward BC Court of Appeal connection; current CRT challenges use judicial review;
+some criminal and tribunal appeals bypass BC Supreme Court. Twenty existing Government records
+link to the new view and back. Diagram position describes review context, not executive control.
+
+Run `npm run check:courts` for the data, route, URL, cross-link and rendered-view checks. See
+[Courts and tribunals: coverage and maintenance](docs/courts-and-tribunals.md) for the source policy,
+scope, example links and extension instructions. The dedicated view loads on demand.
+
 ## School district histories and logos
 
 The **School Districts** view (`?view=school-districts`) connects all 60 current B.C. districts
