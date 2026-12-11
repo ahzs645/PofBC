@@ -34,6 +34,7 @@ import { CARDS } from '../cards/catalogue.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { partyPlaceFor } from '../parties/partyLinks.js'
 import { areaById, healthMapLink } from '../health/healthStoryData.js'
+import { courtPlaceForGovernmentBody } from '../courts/courtBodyLinks.js'
 
 // The pay card brings every employer's totals with it (salaryIndex.js, about twelve megabytes of
 // script), which the diagram itself never reads. It is fetched once the diagram is up and the
@@ -784,6 +785,9 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
           </p>
         )}
         <OrganizationLinks body={node} />
+        {courtPlaceForGovernmentBody(node.id) && (
+          <p className="gov-links"><SiteLink to={courtPlaceForGovernmentBody(node.id)}>Current court and tribunal routes →</SiteLink></p>
+        )}
         {areaById(node.id) && (
           <p className="gov-links"><a href={healthMapLink(node.id)}>Explore this area in the historical health map →</a></p>
         )}
