@@ -118,10 +118,10 @@ test('the shared catalogue connects current governance and every identity withou
 
 test('the recovery batch preserves distinct design and source evidence without changing the succession graph', () => {
   const { records } = JSON.parse(file('research/education/school-districts/recoveries-2026-11-26.json'))
-  assert.equal(records.length, 70)
+  assert.equal(records.length, 72)
   const artwork = records.filter(({ disposition }) => disposition === 'gallery')
-  assert.equal(artwork.length, 62)
-  assert.equal(artwork.filter(({ asset }) => asset.isVector).length, 16)
+  assert.equal(artwork.length, 63)
+  assert.equal(artwork.filter(({ asset }) => asset.isVector).length, 17)
   for (const row of records) {
     const district = districtById(row.subject)
     assert.ok(district, row.subject)
@@ -134,4 +134,16 @@ test('the recovery batch preserves distinct design and source evidence without c
   assert.equal(primaryDistrictLogo(districtById(72)).id, 'school-district-72-logo-current')
   assert.ok(districtById('former-school-district-56-nechako').assets.some(({ id }) => id === 'sd56-nechako-1991'))
   assert.equal(districtById(91).assets.some(({ id }) => id === 'sd56-nechako-1991'), false)
+})
+
+test('SD19 keeps its current crest; SD20’s native poster artwork does not override its current header', () => {
+  assert.equal(primaryDistrictLogo(districtById(19)).id, 'school-district-19-logo-current')
+  const sd20 = districtById(20)
+  assert.equal(primaryDistrictLogo(sd20).id, 'school-district-20-logo-current')
+  const poster = sd20.assets.find(({ id }) => id === 'sd20-values-2020')
+  assert.equal(poster.role, 'alternate')
+  assert.equal(poster.isVector, true)
+  assert.equal(poster.containsRaster, false)
+  assert.match(file('public/' + poster.file).toString('utf8'), /<path\b/)
+  assert.doesNotMatch(file('public/' + poster.file).toString('utf8'), /<(?:image|text|use|script|foreignObject)\b/i)
 })

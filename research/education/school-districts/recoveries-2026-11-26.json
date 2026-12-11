@@ -2201,6 +2201,63 @@
         "height": 318,
         "file": "education/school-districts/logos/recovered/sd92-emblem-from-policy.png"
       }
+    },
+    {
+      "id": "sd19-policy-manual-letterhead-bitmap",
+      "subject": "school-district-19",
+      "source": {
+        "title": "Revelstoke Board of Education Policy 4.11 — Educational Heritage",
+        "url": "https://www.sd19.bc.ca/wp-content/uploads/2024/06/4.11-Educational-Heritage.pdf#page=1",
+        "locator": "Physical p. 1, upper-left letterhead"
+      },
+      "disposition": "source-only",
+      "reason": "The 785 × 843 policy-manual lockup includes two lines of lettering missing from the current crest-only header. Both this first-party policy and the supplied November 2022 chart embed this design as a bitmap, not native paths. Not a replacement for the current WebP."
+    },
+    {
+      "id": "sd20-values-2020",
+      "subject": "school-district-20",
+      "source": {
+        "title": "Values poster (user-supplied PDF); district publications index for context",
+        "url": "https://www.sd20.bc.ca/apps/pages/index.jsp?pREC_ID=1370177&type=d&uREC_ID=1097679",
+        "locator": "Values.pdf, physical p. 1, upper right"
+      },
+      "sourceArtifactSha256": "5f7effdc0239dcbb968f7c5f62d5bbea744e0945561b364c12dc57ec24cdf9c1",
+      "evidenceNote": "Different artwork arrangement from the current horizontal header; not an adoption date or a verified public URL to the supplied PDF.",
+      "disposition": "gallery",
+      "asset": {
+        "id": "sd20-values-2020",
+        "label": "Kootenay-Columbia — Values poster mark (2020)",
+        "role": "alternate",
+        "sourceUrl": "https://www.sd20.bc.ca/apps/pages/index.jsp?pREC_ID=1370177&type=d&uREC_ID=1097679",
+        "sourcePage": "https://www.sd20.bc.ca/apps/pages/index.jsp?pREC_ID=1370177&type=d&uREC_ID=1097679",
+        "sourceTitle": "Values poster, supplied PDF (link: district publications context)",
+        "sourceLocator": "Values.pdf, physical p. 1, upper-right apple graphic",
+        "sourceDate": "2020-10-21",
+        "observedDate": "2026-12-11",
+        "adoptionDate": null,
+        "notes": "PDF creation date only. White rays and book fill, dark stacked lettering and orange background differ from the current horizontal website header.",
+        "fidelityNote": "Native artwork and original embedded glyph outlines, not a trace. Preserves the orange field as a rectangular crop; excludes the poster illustration. The linked district publications page is context, not the PDF download.",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "derivation": "outline-extraction",
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "page": 1,
+          "pdfBounds": [
+            1361,
+            148,
+            1626,
+            347
+          ],
+          "sourceSha256": "5f7effdc0239dcbb968f7c5f62d5bbea744e0945561b364c12dc57ec24cdf9c1"
+        },
+        "sha256": "5d9db643b376a6ea06ac87002c55c408fa4645574937243486231effb8abda3f",
+        "bytes": 62792,
+        "width": 265,
+        "height": 199,
+        "file": "education/school-districts/logos/recovered/sd20-values-2020.svg"
+      }
     }
   ],
   "archiveLeads": [
