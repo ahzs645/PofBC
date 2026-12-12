@@ -1,3 +1,5 @@
+import { Disclosure } from '../site/Disclosure.jsx'
+import { VECTOR_METHODS, VECTOR_REVIEW } from './vectorReview.js'
 import { useState } from 'react'
 import { adoptionOf, assetUrl, parseSpecimenDate } from './collectedCollections.js'
 import { collectedDetailPreview, defaultCollectedAsset } from './tileArt.js'
@@ -23,6 +25,7 @@ const SourceMarkView = ({ entry }) => {
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
   const asset = entry.versions?.find((each) => each.id === version) ?? defaultCollectedAsset(entry, theme)
+  const option = VECTOR_REVIEW.find((row) => row.asset.id === asset.id)?.option
   const specimenDate = parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
   const adoption = adoptionOf(asset) ?? entry.versions?.map(adoptionOf).find(Boolean)
   const dateLabel = adoption ? `${adoption.verb} ${adoption.label}${specimenDate ? ` · this file ${specimenDate.label}` : ''}`
@@ -106,6 +109,15 @@ const SourceMarkView = ({ entry }) => {
           <a className="button button--ghost" href={assetUrl(asset.preview)} download>Download PNG preview</a>
         )}
       </div>
+      {option && (
+        <Disclosure summary={<> Vector option · {VECTOR_METHODS[option.kind]}</>}>
+          <div className="gallery__recovered-preview" data-dark={option.dark}>
+            <img loading="lazy" src={assetUrl(option.file)} alt={VECTOR_METHODS[option.kind]} />
+          </div>
+          <p className="gallery__note">{option.note}</p>
+          <a href={assetUrl(option.file)} download>Download vector option (SVG)</a>
+        </Disclosure>
+      )}
       <ProgramPlacement asset={asset} />
       {entry.documentedLogoSources?.length > 0 && (
         <section aria-label="Logo history and alternate layouts">

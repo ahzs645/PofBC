@@ -699,6 +699,38 @@ So these keep a collection each, with their links left to the government diagram
 The list is `CONTINUATIONS` in `src/gallery/collectedCollections.js`, and
 `collectedCollections.test.js` checks each fold against `src/government/historyData.js`.
 
+### Comparing rasters and vectors
+
+Open **Logos → Compare rasters and vectors** (`?view=gallery&logos=raster-review`).
+Search by name or filename and filter by method or review status. **Review results**
+steps through the selection. Each pair links the original reference and, when different,
+the publication used for the vector. Use the arrow keys outside form fields to move
+between pairs. Review status and notes stay in the current browser and can be downloaded
+as JSON separately from the artwork.
+The ZIP contains one SVG per distinct drawing in the filtered results. Its
+`comparisons.json` keeps a record for every specimen with source links, credits,
+checksums, the basis for the drawing and any known limitations.
+
+Earlier sources superseded in the gallery are listed in `src/gallery/vectorReviewArchive.json`.
+Their original bytes are kept under `public/identity-study-sources/` when no longer held in the current gallery.
+The first review covers 97 raster originals and one SVG with embedded bitmap lettering.
+Ten drawings already existed as SVGs. The 78 additions under `public/identity-vectors/`
+include four conversions from matching EPS artwork. The remaining drawings are
+reconstructions. Several clippings and colour variants share artwork.
+
+- **Adaptations** reuse shapes, sometimes from a clearer reproduction of the same design.
+  The notes identify changes to colour, orientation or layout.
+- **Traces** follow the printed or digital contours. Print damage can remain visible.
+  **Redraws** reconstruct shapes by hand and may use substitute lettering.
+- **Approximations** need stronger evidence. **Partial artwork** isolates a heading or
+  emblem from an object, page or photograph.
+
+The original downloads, source classifications and historical coverage counts are unchanged.
+The review excludes display previews. It makes no new claims about authenticity or rights.
+To add a comparison, map the collected asset ID in `src/gallery/vectorOptions.json` to
+its SVG, method, basis asset ID and note. Use `dark` for white artwork. Run
+`node --test src/gallery/vectorReview.test.js` to check coverage and the ZIP contents.
+
 ---
 
 ## Signs
@@ -797,12 +829,13 @@ it (Lands Department, Forest Service, its parks, Department or Ministry of Fores
 to the dates the [BC Forest Service timeline](https://bcfs100.for.gov.bc.ca/bscripts/timeline.asp)
 gives for them, which bound the wording rather than date the patch, and links a Forest Oval card to
 its Departmental Logos entry. The Parks Branch and BC Parks flag semicircles are constructed in Patcher
-(a true semicircle, its field the exact inset, concentric lettering). Nothing else about the patches
-is kept here. The drawings, the organization each belongs to, and the
+(a true semicircle, its field the exact inset, concentric lettering). The artwork review keeps its own
+references and study inputs. The drawings, the organization each belongs to, and the
 digitizer are all Patcher's (see its [`library/README.md`](vendor/patcher/library/README.md)). To
 regroup a patch, edit Patcher's `library/orgs.json` and re-import there, then move the submodule
-forward (below). PofBC only needs the view: `src/patches/PatchesView.jsx` (the index) and
-`PatchViewer.jsx` (one patch). Patcher stores repeated crests and outlines once (29 MB of drawings in
+forward (below). The shared index is `src/patches/PatchesView.jsx`. A patch opens in
+`PatchViewer.jsx` and a badge in `src/badges/BadgeViewer.jsx`. The optional study tools
+open in `StudyViewer.jsx` and `BadgeStudio.jsx`. Patcher stores repeated crests and outlines once (29 MB of drawings in
 8 MB), so the viewer gets each drawing from `loadPatchSvg`, which joins a patch with its shared parts
 and checks the result against the atlas's SHA-256. `vite.config.js` aliases `patcher` and `patcher/library` to the
 submodule's TypeScript source, which Vite compiles together with Patcher's digitizing worker.
@@ -830,6 +863,137 @@ To take a newer Patcher:
 git -C vendor/patcher fetch && git -C vendor/patcher checkout origin/main
 git add vendor/patcher && git commit -m "Patcher: …"
 ```
+
+### Reviewing patch embroidery
+
+In **Patches → Artwork review** (`?view=patches&review=artwork`), choose **Review 141 with sources** to compare
+each design with its own reference. **Review all 154** includes 13 additional
+colourways. Their related examples document shape only. **Review 16 flagged**
+starts with potential identification and colour issues. The numbers follow your
+organization, search and review filters. Each variant has its own review record.
+
+The current patch viewer and 3D badge viewer remain the default. To open an individual
+study directly, append `&specimen=MC32-O01` or `&specimen=S56-O36` to the patch review URL.
+The review keeps earlier template inputs and retired colourways under
+`src/patches/study-bases/`. These are the joined Patcher SVGs from revision
+`1e41f5e01a517d2232197ff57ba5b4f1c9d0636e`, checked against their original SHA-256 digests.
+Other reviewed drawings use the pinned Patcher library.
+
+**Compare 16 studies** opens an experimental interpretation of each flagged
+design. Switch between **Study** and **Detailed** to compare
+the proposed and original artwork. Study is opt-in. The dark fabric behind
+MC24-O01, MC31-O05 and MC32-O01 is a preview background. The study SVG and PNG
+are transparent there, and neither the field nor the rectangular edge is sewn.
+The studies in `src/patches/patchStudies.js` and `collectorStudies.js` are
+local to this viewer. Both badges and patches fit outlined lettering with
+`outlinedCaption.js`. New letters use the build’s bold face, which can be
+TeX Gyre Heros when Helvetica is unavailable. Confirm the type, colours and
+small heraldic details against the physical specimens.
+
+In **Study → All three**, choose **Generator crest** on MC32-O01 or
+**Published fan** on S56-O36 to inspect the logo beside the study vector
+and its stitches. **Show original crop** returns to the photograph.
+MC32-O01 uses the generator’s complete framed symbol in gold. S56-O36 takes
+only the four paths in the published S56-O46 monogram. The snapshot and its
+source are in `artwork/patches/justice-institute/`. These two studies use
+finer thread. Check the tiny letters on an actual sew-out.
+
+Use **Archive roundel** on S56-O35 to see the BC Ferry Corporation photograph.
+Its checksum matches the historical uniform photograph in the BC Ferries
+research package. **Related arch** shows a different three-line specimen on
+S56-O37. The two-line reading remains uncertain. On S56-O36, O48 and O49,
+use the nearby design for a second view of the centre mark. The original
+board crop and citation remain available. Search includes proposed titles.
+Five suggested readings carry an **Unverified wording** notice in Study and
+an equivalent annotation in the SVG. They leave the catalogue labels intact.
+
+1. Choose **All three** to compare the reference, SVG and simulated embroidery.
+   Check the silhouette, wording and colours against the source first. Small
+   collector-board images can leave lettering unresolved. **Open source**
+   links to the original. Use **2× zoom** and point or tap to inspect a detail
+   across the views. Placement is proportional and can differ between crops.
+2. Compare **Detailed** with **Classic** at the same width, edge and finish.
+   Detailed is the default. It recognizes outlined captions, keeps smaller
+   regions and samples straight edges every 0.52 mm before smoothing them.
+   Its thread shading follows the stitch paths. **Auto** uses flat lettering
+   on the Forest Ovals and selected Parks designs. Where a separate lettering
+   layer exists, try **Flat** or **Raised** to compare small counters and serifs.
+   Classic uses Patcher’s original digitizer settings and renderer.
+3. Use **Review and notes** to mark a design and export the browser’s notes.
+   The flags in `src/patches/patchReference.js` are observations about the
+   drawing or source. They do not set your review status. **Next**, **Previous**
+   and the arrow keys keep your comparison settings during a review.
+4. PNG, DST and EXP use the selected plan. Glossy and Metallic affect the
+   preview and PNG only. Metallic appears when Detailed or Study detects
+   gold or brass colours in the thread palette. Other colours stay matte.
+   Classic and Detailed preserve the original SVG. Study downloads
+   carry a `study-` prefix and use the experimental artwork. Test on scrap before
+   production. The reference may be a printed emblem, poster or drawing, and
+   actual thread colours, dimensions and machine settings still need checking.
+   **Open in Patcher** opens the source design with that app’s own settings.
+
+For new sources, save the image under `public/patch-references/` and record the
+original URL, filename and SHA-256 in `src/patches/patchReferences.json`. A
+design entry points to the source key. The optional crop is in source pixels
+as `[left, top, right, bottom]`, with `selection` set to `atlas` or `manual`.
+An optional `comparison` object gives the secondary source key, box and
+label. The viewer clips the image at display time. S58 uses the embedded JPEG
+from page 75 of the Ministry of Forests PDF. The 61 source files include shared
+photographs and existing artwork. Check permission to republish the reference
+material before a public release. The matching tests in `patchRendering.test.js`
+check source links, hashes, related designs, lettering and edge geometry.
+
+### Making and reviewing badges
+
+Start in **Badges → Badge studio** (`?view=badges&review=artwork`). The 14 drawings use seven templates.
+For example, **Numbered Ranger shield** groups six specimens. Open **174** for
+the classic shield, **672** for the green inset, or **1229** for the full arms.
+The main source of a variation remains the specimen you started with.
+
+1. **Choose a base.** Filter by template, organization, review status or words.
+   Open a card or use **Review** to step through that selection. The order stays
+   fixed until you return to the list.
+2. **Compare the evidence.** In **Method**, read the specimen check and expand
+   **Parts and limits**. Switch photographs where available. In **Overlay** align
+   the shoulders, lower edge and centre of the badge before checking smaller
+   discrepancies. The opacity slider fades the drawing. **Try another photo**
+   accepts a local PNG, JPEG or WebP for this visit. Photo files and alignment
+   settings stay out of exports.
+3. **Build a study.** Toggle layers, change their size or offsets, then check
+   lettering, plate number and colours. Each changed line is outlined along
+   its existing straight, quadratic or elliptical baseline. Long lines may
+   compress. Compare the result at full size and shorten crowded inscriptions.
+   **Show original vector** compares the unedited drawing without losing the study.
+   Record the new source, visible details and estimates in **Study source and notes**.
+4. **Review.** Check the silhouette, emblem, exact wording, digits and material.
+   Mark uncertain readings **Find a better source**, and geometry corrections
+   **Needs work**. **Reviewed** is a workflow status, with no claim of authenticity.
+   Download review notes as JSON to share decisions across browsers.
+5. **Save.** Download the SVG and **Save recipe**. Use **Build → Load recipe**
+   on the same specimen to resume. The browser keeps one current study per
+   specimen, so save a recipe before starting another. The filtered badge ZIP
+   includes originals, separate edited SVGs, recipes and a `badges.json` index
+   with reference links and checks. Embroidery uses the original atlas drawing.
+
+#### Adding another specimen
+
+For a different outline, emblem or caption arrangement, add a base drawing to
+Patcher and update the submodule. Preserve the source ID, link, SHA-256 and crop
+in original image pixels. Record a template, master, parts, placement transform,
+caption runs, evidence and limits alongside the vector. Use a separate sighting
+when the same object appears in several photos. Keep the original photo in
+`public/badge-references/<specimen>.jpg` when appropriate for distribution.
+The 14 primary files match the hashes in the SVG metadata. Four additional
+photographs supply 14 alternate crops in `src/patches/badgeReferences.js`.
+S32 stays linked on Drive because the photograph also shows ID cards.
+
+Map the family to its template and add a specimen check in
+`src/patches/badgeDesign.js`. Each top-level drawing operation belongs to the
+frame, emblem, lettering or number layer. Preserve the paint order. Update the
+coverage counts and run `node --test src/patches/*.test.js`. Check the overlay
+and download a study. Reopen the recipe and compare the two SVGs. Recipes bind
+the source and drawing hashes to a specimen and record the replacement font.
+A new photo alone cannot generate the underlying geometry.
 
 ---
 

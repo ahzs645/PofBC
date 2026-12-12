@@ -36,6 +36,7 @@ import { hasGlow, renderOneOffSvg, rolesOf } from './renderOneOff.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import { BCTS_FOREST, BCTS_TEAL } from './oneOffs.js'
 import { SuppliedMarkView } from './SuppliedMarkView.jsx'
+import { VectorReview } from './VectorReview.jsx'
 import { CollectedMarkView } from './CollectedMarkView.jsx'
 import { supportProvidedBy } from '../government/forrex.js'
 import { FundingHistory, SupportProvided, RuralHealthConnections } from '../government/FundingHistory.jsx'
@@ -851,6 +852,7 @@ const readParam = (key) => new URLSearchParams(globalThis.location?.search ?? ''
 
 /** The collection in the address bar — or, for a link to a mark alone, the one that holds it. */
 const readCollection = () => {
+  if (readParam('logos') === 'raster-review') return 'raster-review'
   // A link to a body's collection from before it was folded into a later name's still opens there.
   const named = collectionById(readParam('logos'))
   if (named) return named.id
@@ -1284,6 +1286,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       {councilTimeline}
     </IdentitySubjectDetail>
   </div>
+  if (collectionId === 'raster-review') return <VectorReview onHome={home} />
   if (showCoverage || subjectId) return <div className="gallery"><IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
 
   if (open) {
@@ -1321,6 +1324,9 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
           setMode(value)
           replaceBrowse({ mode: value, year })
         }} />
+        <button type="button" className="button button--ghost" onClick={() => go('raster-review', null)}>
+          Compare rasters and vectors
+        </button>
         <div className="gallery__toolbar" role="search" aria-label="Filter the logo gallery">
           <GallerySearch query={query} inputRef={searchInput} onChange={(value) => {
             scrollToBrowseResults()

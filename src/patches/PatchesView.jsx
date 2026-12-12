@@ -3,7 +3,7 @@
 
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { TEMPLATE_FAMILIES, cardLabel, cardOf, findPatch, isCard, orgsBySector, templateFamilyOf, variantsOf } from './library.js'
-import { searchFor } from '../site/navigation.jsx'
+import { searchFor, SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {
   catalogueCards, filterCatalogue, groupCatalogueByTemplate,
@@ -28,8 +28,26 @@ const COLLECTIONS = {
 const isPlainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 const countLabel = (count, noun) => `${count} ${noun}${count === 1 ? '' : 's'}`
 
+const StudyReview = lazy(() => import('./StudyReview.jsx').then((module) => ({ default: module.StudyReview })))
+
 /** @param {{ collection?: 'patches' | 'badges' }} props */
 export const PatchesView = ({ collection = 'patches' }) => {
+  const params = new URLSearchParams(globalThis.location?.search ?? '')
+  if (params.get('review') !== 'artwork') return <Catalogue collection={collection} />
+  return (
+    <Suspense fallback={<p role="status">Loading artwork…</p>}>
+      <StudyReview collection={collection} />
+    </Suspense>
+  )
+}
+
+const ReviewLink = ({ collection, patch }) => (
+  <SiteLink className="button button--ghost" to={{ view: collection, review: 'artwork', specimen: patch?.id }}>
+    {collection === 'badges' ? 'Badge studio' : 'Artwork review'}
+  </SiteLink>
+)
+
+const Catalogue = ({ collection }) => {
   const copy = COLLECTIONS[collection]
   const sectors = useMemo(() => orgsBySector(collection), [collection])
   const catalogue = useMemo(() => catalogueCards(sectors, { isCard, variantsOf, cardLabel, templateFamilyOf }), [sectors])
@@ -98,6 +116,7 @@ export const PatchesView = ({ collection = 'patches' }) => {
         <Breadcrumbs label={collection === 'badges' ? 'Badges' : 'Patches'} steps={[{ label: `All ${copy.noun}`, onClick: close }, { label: openOrg.name }]} />
         <p role="status">Loading the {collection === 'badges' ? 'badge' : 'patch'} viewer…</p>
       </section>}>
+        {!open.added && (collection === 'badges' || open.sourceUrl || open.group) && <ReviewLink collection={collection} patch={open} />}
         <Viewer
           key={cardId}
           patch={open}
@@ -165,6 +184,7 @@ export const PatchesView = ({ collection = 'patches' }) => {
           <button type="button" aria-pressed={place.group !== 'template'} onClick={() => regroup('organization')}>By organization</button>
           <button type="button" aria-pressed={place.group === 'template'} onClick={() => regroup('template')}>By template</button>
         </div>
+        <ReviewLink collection={collection} />
         <label className="shelf-tools__filter">
           <span>Organization</span>
           <Select keepPlace value={place.org ?? ''} onChange={(value) => selectFilter({ org: value || null })}>
