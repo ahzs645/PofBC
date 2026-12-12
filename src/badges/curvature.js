@@ -179,8 +179,9 @@ function subdivide (sourceGeometry, toRoot, maxEdge, budget) {
 export class PreparedBadgeCurvature {
   /**
    * @param {import('three').Object3D} root
-   * @param {{ maxEdgeLength?: number, maxVertices?: number }} [options]
+   * @param {{ maxEdgeLength?: number, maxVertices?: number, surfaces?: Map }} [options]
    *   maxEdgeLength: the longest triangle edge allowed in the unbent XY plane.
+   *   surfaces: optional per-mesh relief to apply to the subdivided blank before bending.
    *   maxVertices: a safety ceiling; preparation stops without changing the model.
    */
   constructor (root, options = {}) {
@@ -201,7 +202,9 @@ export class PreparedBadgeCurvature {
         const normalToRoot = new Matrix3().getNormalMatrix(toRoot)
         const vectorToRoot = new Matrix3().setFromMatrix4(toRoot)
         const toLocal = toRoot.clone().invert()
-        const geometry = subdivide(mesh.geometry, toRoot, maxEdge, maxVertices - count)
+        const surface = options.surfaces?.get(mesh)
+        const geometry = subdivide(mesh.geometry, toRoot, Math.min(maxEdge, surface?.maxEdgeLength ?? Infinity), maxVertices - count)
+        surface?.apply(geometry)
         const position = geometry.getAttribute('position')
         const normal = geometry.getAttribute('normal')
         const tangent = geometry.getAttribute('tangent')

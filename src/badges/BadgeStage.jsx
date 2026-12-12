@@ -29,7 +29,7 @@ export const webglAvailable = () => {
  * `cameras` narrows the presets (a pin has no use for Top); `unavailable` words the message for a
  * browser without WebGL.
  */
-export function BadgeStage ({ sceneRef, toolbar, status, onReady, label, camera, onCamera, cameras = CAMERAS, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
+export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, label, camera, onCamera, cameras = CAMERAS, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
   const canvas = useRef(null)
   const pane = useRef(null)
   const hintId = useId()
@@ -52,6 +52,14 @@ export function BadgeStage ({ sceneRef, toolbar, status, onReady, label, camera,
     return () => { observer.disconnect(); onReady(null); scene.dispose(); if (sceneRef.current === scene) sceneRef.current = null }
   }, [])
 
+  const paired = Boolean(companion)
+  useEffect(() => {
+    const scene = sceneRef.current
+    if (!scene || (!paired && !scene.comparePhoto)) return
+    scene.comparePhoto = paired
+    scene.resize(pane.current.clientWidth, pane.current.clientHeight)
+  }, [paired])
+
   const onKeyDown = (event) => {
     const scene = sceneRef.current
     if (!scene) return
@@ -72,11 +80,14 @@ export function BadgeStage ({ sceneRef, toolbar, status, onReady, label, camera,
           <Segmented ariaLabel="Camera" options={cameras} value={camera} onChange={(value) => { sceneRef.current?.setView(value); onCamera(value) }} compact />
         </div>
       </div>
-      <div ref={pane} className="badge-stage__pane">
-        {failed
-          ? <p className="patch__status" role="alert">{unavailable}</p>
-          : <canvas ref={canvas} tabIndex={0} role="img" aria-label={label} aria-describedby={hintId} onKeyDown={onKeyDown} />}
-        {!failed && status && <p className="patch__status badge-stage__status" role="status">{status}</p>}
+      <div className="badge-stage__panes" data-paired={paired}>
+        {companion}
+        <div ref={pane} className="badge-stage__pane">
+          {failed
+            ? <p className="patch__status" role="alert">{unavailable}</p>
+            : <canvas ref={canvas} tabIndex={0} role="img" aria-label={label} aria-describedby={hintId} onKeyDown={onKeyDown} />}
+          {!failed && status && <p className="patch__status badge-stage__status" role="status">{status}</p>}
+        </div>
       </div>
       {!failed && <p id={hintId} className="badge-stage__hint">Drag to rotate · Pinch or scroll to zoom · Arrow keys to turn · R to reset the view</p>}
     </div>

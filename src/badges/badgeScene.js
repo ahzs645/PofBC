@@ -9,6 +9,35 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { PreparedBadgeCurvature } from './curvature.js'
 
+// The photographed shields reflect a cool surface below and broad, bright
+// highlights above. These cards live outside the model, so the reflections
+// move with the viewer and do not stain the exported metal blue.
+function silverStudio (renderer) {
+  const room = new THREE.Scene()
+  room.background = new THREE.Color(0.2, 0.22, 0.25)
+  const card = (x, y, z, width, height, color, intensity) => {
+    const geometry = new THREE.PlaneGeometry(width, height)
+    const material = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+    material.color.multiplyScalar(intensity)
+    const panel = new THREE.Mesh(geometry, material)
+    panel.position.set(x, y, z)
+    panel.lookAt(0, 0, 0)
+    room.add(panel)
+  }
+  card(0, -2.8, 9, 36, 5, '#8bb3ce', 0.63)
+  card(0.5, 0.9, 8, 17, 0.64, '#fff7ea', 1.65)
+  card(-3, 4.6, 9, 10, 5.7, '#fff9eb', 2.6)
+  card(7.7, 1.6, 6, 4, 9, '#e6f6ff', 3.8)
+  card(-8, 0, 3, 1.8, 13, '#ffffff', 5)
+  card(0, 9, -1, 18, 7, '#ffffff', 4.6)
+  card(2, -8, -3, 14, 2.5, '#edf6ff', 2.8)
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  const target = pmrem.fromScene(room, 0.024)
+  for (const panel of room.children) { panel.material.dispose(); panel.geometry.dispose() }
+  pmrem.dispose()
+  return target
+}
+
 /** Camera directions, scaled to the badge's size when used. */
 const VIEWS = {
   front: [0, 0, 1],
@@ -91,10 +120,17 @@ export class BadgeScene {
    * polished metal, a diffuse surface washes out. A model that is not `bendable` skips the
    * curvature's preparation, and `bend` leaves it as it is.
    */
-  setModel (group, { metal = 'gold', bendable = true } = {}) {
+  setModel (group, { metal = 'gold', bendable = true, study = false, surfaces, view = this.viewName } = {}) {
     this.clearModel()
     const light = LIGHTING[metal] ?? LIGHTING.metal
-    this.renderer.toneMappingExposure = light.exposure
+    this.renderer.toneMappingExposure = light.exposure * (study ? 0.85 : 1)
+    const silver = study && metal === 'silver'
+    if (silver) this.studio ??= silverStudio(this.renderer)
+    // Camera moves leave the badge and its lights fixed. Reuse the study's
+    // shadow map until a different model or bend changes its silhouette.
+    this.renderer.shadowMap.autoUpdate = !study
+    this.renderer.shadowMap.needsUpdate = true
+    this.scene.environment = silver ? this.studio.texture : this.environment
     this.scene.environmentIntensity = light.environment
     this.lights.forEach((one, i) => { one.intensity = [3.4, 1.7, 1.3][i] * light.lights })
     this.model = group
@@ -119,10 +155,10 @@ export class BadgeScene {
     Object.assign(shadow, { left: -half, right: half, top: half, bottom: -half, near: 1, far: this.reach * 4 })
     this.lights[0].position.setLength(this.reach * 1.6)
     shadow.updateProjectionMatrix()
-    this.curvature = bendable ? new PreparedBadgeCurvature(group, { maxEdgeLength: Math.max(0.8, this.reach / 36), maxVertices: 2_400_000 }) : null
+    this.curvature = bendable ? new PreparedBadgeCurvature(group, { maxEdgeLength: Math.max(0.8, this.reach / 36), maxVertices: 2_400_000, surfaces }) : null
     this.controls.minDistance = this.reach * 0.9
     this.controls.maxDistance = this.reach * 3.6
-    this.setView(this.viewName)
+    this.setView(view)
   }
 
   /** Give a field its struck texture: the normal map stipple.js made for this badge's field. */
@@ -138,6 +174,16 @@ export class BadgeScene {
     map.needsUpdate = true
     this.modelTextures.push(map)
     material.normalMap = map
+    if (field.patina) {
+      const patina = new THREE.DataTexture(field.patina, field.width, field.height)
+      patina.colorSpace = THREE.SRGBColorSpace
+      patina.minFilter = map.minFilter
+      patina.magFilter = map.magFilter
+      patina.generateMipmaps = true
+      patina.needsUpdate = true
+      this.modelTextures.push(patina)
+      material.map = patina
+    }
     // The bumps' crowns catch the light: a little smoother than a plain satin field.
     material.roughness = field.roughness
     if (field.tone) material.color.multiplyScalar(field.tone)
@@ -166,6 +212,7 @@ export class BadgeScene {
     if (!this.curvature) return null
     const safe = mode === 'flat' ? 0 : Math.min(rise, this.maxRise(mode))
     const result = this.curvature.apply({ mode, rise: safe, neutralZ: 0 })
+    this.renderer.shadowMap.needsUpdate = true
     this.render()
     return result
   }
@@ -182,8 +229,8 @@ export class BadgeScene {
     this.camera.up.set(0, 1, 0)
     if (this.viewName === 'top') this.camera.up.set(0, 0, -1)
     this.controls.target.set(0, 0, -0.8)
-    this.controls.update()
-    this.render()
+    // OrbitControls dispatches a change (and draws) when update returns true.
+    if (!this.controls.update()) this.render()
   }
 
   /**
@@ -237,6 +284,7 @@ export class BadgeScene {
     if (!width || !height) return
     this.renderer.setSize(width, height, false)
     this.camera.aspect = width / height
+    if (this.comparePhoto !== undefined) this.camera.zoom = this.comparePhoto ? Math.min(1, this.camera.aspect / 0.82) : 1
     this.camera.updateProjectionMatrix()
     this.render()
   }
@@ -257,8 +305,7 @@ export class BadgeScene {
     s.theta += dTheta
     s.phi = Math.max(0.05, Math.min(Math.PI - 0.05, s.phi + dPhi))
     this.camera.position.copy(new THREE.Vector3().setFromSpherical(s).add(this.controls.target))
-    this.controls.update()
-    this.render()
+    if (!this.controls.update()) this.render()
   }
 
   /** @returns {Promise<Blob>} */
@@ -293,6 +340,7 @@ export class BadgeScene {
     this.stopFlight()
     this.clearModel()
     this.controls.dispose()
+    this.studio?.dispose()
     this.environment.dispose()
     this.renderer.dispose()
   }

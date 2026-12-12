@@ -18,3 +18,19 @@
 
 /* Where the full model could not be built, the relief stands in, and says so. */
 .badge__fallback { margin: 0; padding: 0 12px 12px; text-align: center; }
+
+.badge-comparison-tools, .badge-specimen figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.badge-comparison-tools button[aria-pressed="true"].button { background: var(--ink); color: var(--surface); }
+.badge-stage__panes { display: grid; min-height: 0; min-width: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.badge-stage__panes[data-paired="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.badge-specimen { margin: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--surface); }
+.badge-specimen img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.badge-specimen figcaption { justify-content: space-between; padding: 8px 12px; font-size: 13px; }
+.badge-specimen select { width: auto; max-width: 100%; color: inherit; font: inherit; background: var(--surface); border: 1px solid var(--outline); border-radius: 5px; padding: 4px; }
+@media (min-width: 651px) {
+  .badge-specimen img { padding: clamp(12px, 2vw, 32px); }
+}
+@media (max-width: 650px) {
+  .badge-stage:has([data-paired="true"]) { height: clamp(720px, 105svh, 960px); }
+  .badge-stage__panes[data-paired="true"] { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr); }
+}

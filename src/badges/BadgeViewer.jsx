@@ -41,11 +41,36 @@ const REVIEW_MODES = [
   { value: 'source', label: 'Source', title: 'The original photograph crop' },
   { value: 'compare', label: 'Compare', title: 'The source photograph beside the vector' }
 ]
+const MODELS = [
+  { value: 'original', label: 'Current' },
+  { value: 'study', label: 'Photo study' }
+]
 const CURVES = [
   { value: 'flat', label: 'Flat' },
   { value: 'cylinder', label: 'Curve', title: 'Bent across its width, as a badge curves to a chest or a cap' },
   { value: 'dome', label: 'Dome', title: 'A shallow dome' }
 ]
+
+function Specimen ({ sources, title }) {
+  const [id, select] = useState(sources[0].id)
+  const [failed, setFailed] = useState(false)
+  const source = sources.find((entry) => entry.id === id)
+  return (
+    <figure className="badge-specimen">
+      {failed
+        ? <p className="patch__status" role="alert">The reference could not be loaded.</p>
+        : <img src={import.meta.env.BASE_URL + source.crop} alt={title + ', reference ' + id} onError={() => setFailed(true)} />}
+      <figcaption>
+        {sources.length > 1
+          ? <select aria-label="Reference image" value={id} onChange={(event) => { select(event.target.value); setFailed(false) }}>
+              {sources.map((entry) => <option key={entry.id} value={entry.id}>{entry.id} · {entry.kind}</option>)}
+            </select>
+          : <span>{id} · {source.kind}</span>}
+        <a target="_blank" rel="noreferrer" href={source.url}>Full source</a>
+      </figcaption>
+    </figure>
+  )
+}
 
 const storage = () => { try { return globalThis.localStorage } catch { return null } }
 
@@ -66,6 +91,8 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
   const set = (change) => setView((current) => { const next = { ...current, ...change }; saveBadgeView(storage(), next); return next })
   const [drawing, setDrawing] = useState(null)
   const [attempt, setAttempt] = useState(0)
+  const [study, setStudy] = useState(false)
+  const [paired, setPaired] = useState(false)
   const [built, setBuilt] = useState(null)
   const [phase, setPhase] = useState('loading')
   const [scene, setScene] = useState(null)
@@ -137,27 +164,30 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
   useEffect(() => {
     if (!current || !scene || mode !== 'metal') return undefined
     // A stage that remounted (back from the Vector tab) is a new, empty scene.
-    if (built?.patchId === patch.id && built.drawing === current && built.scene === scene) return undefined
+    if (built?.patchId === patch.id && built.drawing === current && built.scene === scene && built.study === study) {
+      setPhase('ready')
+      return undefined
+    }
     setBend(null)
     setPhase('building')
     const timer = setTimeout(() => {
       try {
-        const badge = buildBadge(current.text, { medium: patch.medium, finish: patch.finish, sizeMm: NOMINAL_SIZE_MM, family: patch.family })
-        scene.setModel(badge.group, { metal: badge.metal })
-        scene.setView(cameraRef.current)
-        setBuilt({ patchId: patch.id, drawing: current, scene, metal: badge.metal, sizeMm: badge.sizeMm, stats: badge.stats })
+        const badge = buildBadge(current.text, { medium: patch.medium, finish: patch.finish, sizeMm: NOMINAL_SIZE_MM, family: patch.family, study })
+        scene.setModel(badge.group, { metal: badge.metal, study, surfaces: badge.surfaces, view: cameraRef.current })
+        setBuilt({ study, patchId: patch.id, drawing: current, scene, metal: badge.metal, sizeMm: badge.sizeMm, stats: badge.stats })
         setPhase('ready')
       } catch (error) {
         console.error(error)
         scene.clearModel()
+        setBuilt(null)
         setPhase('failed-build')
       }
     }, 30)
     return () => clearTimeout(timer)
-  }, [current, scene, mode, patch.id, patch.medium, patch.finish, patch.family, built?.patchId, built?.drawing, built?.scene])
+  }, [current, scene, mode, patch.id, patch.medium, patch.finish, patch.family, study, built?.study, built?.patchId, built?.drawing, built?.scene])
 
   // A built model is not exportable until its current requested curve has actually been applied.
-  const modelReady = mode === 'metal' && phase === 'ready' && built?.patchId === patch.id && built.drawing === current && built.scene === scene && Boolean(scene)
+  const modelReady = mode === 'metal' && phase === 'ready' && built?.patchId === patch.id && built.drawing === current && built.scene === scene && built.study === study && Boolean(scene)
   const maxRise = modelReady ? scene.maxRise(view.curvature) : 8
   const shape = badgeShapeFor(view, maxRise)
   const shapeStatus = modelReady ? badgeShapeStatus(bend, built, shape) : 'pending'
@@ -178,7 +208,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
     exportRequest.current = null
     setExporting(null)
     setExportError(null)
-  }, [patch.id, scene, mode, built, shape.mode, shape.rise])
+  }, [patch.id, scene, mode, study, built, shape.mode, shape.rise])
   useEffect(() => () => { exportRequest.current = null; exportCurrent.current = null }, [])
 
   const back = useRef(null)
@@ -215,6 +245,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
     try {
       const blob = format === 'png' ? await scene.png() : await scene.glb({
         badge: patch.id,
+        ...(study ? { profile: 'photo-study' } : {}),
         label: patch.label,
         organization: org.name,
         material: metal.name,
@@ -227,7 +258,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
         limitations: 'Interpreted relief, size, finish and curvature; the reverse is generated, without fittings or marks.'
       })
       if (exportRequest.current !== request || exportCurrent.current !== snapshot) return
-      download(blob, `${name}-${built.metal}-${snapshot.result.mode}-${snapshot.result.rise.toFixed(1)}mm.${format}`)
+      download(blob, `${name}-${built.metal}-${snapshot.result.mode}-${snapshot.result.rise.toFixed(1)}mm${study ? '-study' : ''}.${format}`)
     } catch (error) {
       if (exportRequest.current === request && exportCurrent.current === snapshot) {
         console.error(error)
@@ -291,7 +322,15 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
             : mode === 'metal'
             ? <BadgeStage
                 sceneRef={sceneRef}
-                toolbar={modeSwitch}
+                toolbar={<div className="badge-comparison-tools">
+                  {modeSwitch}
+                  {reference?.sources.length > 0 && <button type="button" className="button" aria-pressed={paired}
+                    onClick={() => {
+                      if (!paired) { sceneRef.current?.setView('front'); set({ camera: 'front' }) }
+                      setPaired(!paired)
+                    }}>Compare photo</button>}
+                </div>}
+                companion={paired && reference?.sources.length > 0 && <Specimen key={patch.id} title={title} sources={reference.sources} />}
                 status={status}
                 onReady={setScene}
                 label={`${title}, 3D model`}
@@ -324,6 +363,11 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
               />
             </div>
           )}
+          {mode === 'metal' && reference?.sources.length > 0 && <>
+            <Segmented label="Model" options={MODELS} value={study ? 'study' : 'original'}
+              onChange={(value) => { setStudy(value === 'study'); if (phase === 'failed-build') setPhase('loading') }} compact />
+            {study && <p className="patch__source">An interpretation of the reference. PNG and GLB use this study. SVG keeps the catalogue drawing.</p>}
+          </>}
           {/* The relief that stands in for a model that couldn't be built has no shape to set or export. */}
           {mode === 'metal' && phase !== 'failed-build' && <>
             <Segmented label="Shape" options={CURVES} value={view.curvature} onChange={(value) => set({ curvature: value })} compact />
@@ -343,7 +387,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
             )}
 
             {ready && (
-              <dl className="patch__facts">
+              <dl className="patch__facts" data-profile={study ? 'study' : 'original'}>
                 <div><dt>Nominal size</dt><dd>{Math.round(built.sizeMm.width)} × {Math.round(built.sizeMm.height)} mm</dd></div>
                 <div><dt>Finish</dt><dd>{metal.name}</dd></div>
               </dl>

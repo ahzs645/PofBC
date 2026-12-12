@@ -31,6 +31,14 @@
  * smooth polished relief reads brighter against it, as the photographs show.
  */
 export const TEXTURES = {
+  struck: {
+    kind: 'struck', pxPerMm: 22, pitchMm: 0.90, haloMm: 0.12, bandMm: 0.75,
+    strength: 0.29, roughness: 0.305, tone: 0.82, seed: 266
+  },
+  bronze: {
+    kind: 'grain', pxPerMm: 18, grainMm: 0.09, haloMm: 0.14, bandMm: 0.55,
+    strength: 0.095, roughness: 0.56, seed: 51
+  },
   pebbled: {
     kind: 'bumps',
     pxPerMm: 24,
@@ -250,6 +258,38 @@ export function stampBumps (bumps, { w, h, flatten = 0.75 }) {
   return height
 }
 
+// S11, S12, S17 and S20 show closely adjoining facets. Offset successive
+// courses and vary the spacing so the highlights move across the curved
+// metal without forming a uniform dot screen.
+export function struckHeight (recipe, { w, h, px, edge, raised }) {
+  const rand = random(recipe.seed)
+  const heights = new Float32Array(w * h)
+  const step = recipe.pitchMm * px
+  const reach = Math.ceil(step)
+  for (let row = 0; row * step < h + step; row++) {
+    for (let col = -1; col * step < w + step; col++) {
+      const x = step * (col + (row % 2) * 0.38 + 0.48 * (rand() - 0.5) + Math.sin(row * 0.22 + col * 0.12) * 0.86)
+      const y = step * (row + 0.41 * (rand() - 0.5) + 0.73 * Math.sin(col * 0.19 + row * 0.11))
+      const rx = step * (0.61 + rand() * 0.17)
+      const ry = step * (0.58 + rand() * 0.16)
+      const peak = 0.7 + 0.3 * rand()
+      const skew = 0.45 * (rand() - 0.5)
+      for (let j = Math.max(0, Math.floor(y) - reach); j <= Math.min(h - 1, y + reach); j++) {
+        const v = (j - y) / ry
+        for (let i = Math.max(0, Math.floor(x) - reach); i <= Math.min(w - 1, x + reach); i++) {
+          const k = j * w + i
+          const space = Math.min(edge[k] - recipe.bandMm, raised[k] - recipe.haloMm)
+          if (space <= 0) continue
+          const u = (i - x) / rx + skew * v
+          const height = peak * (1 - u * u - v * v + 0.48 * u * u * v * v)
+          heights[k] = Math.max(heights[k], height * Math.min(1, space / 0.3))
+        }
+      }
+    }
+  }
+  return heights
+}
+
 /** A sandblasted grain: blurred seeded noise, fading out over the edge band and the relief's halo. */
 export function grainHeight (recipe, { w, h, px, edge, raised }) {
   const rand = random(recipe.seed)
@@ -309,13 +349,47 @@ export function normalFromHeight (height, w, h, px, liftMm) {
   return out
 }
 
+// An illustrative patina on old bronze. Variation on three scales keeps
+// wear separate from the fine grain of the metal. Recesses stay darker.
+function bronzePatina (w, h, px, relief, seed) {
+  const rand = random(seed)
+  const tones = new Float32Array(w * h)
+  for (const [mm, strength] of [[6, 0.5], [1.8, 0.3], [0.27, 0.18]]) {
+    const step = mm * px
+    const stride = Math.ceil(w / step) + 1
+    const samples = Float32Array.from({ length: stride * (Math.ceil(h / step) + 1) }, rand)
+    for (let y = 0; y < h; y++) {
+      const v = y / step
+      const dy = v % 1
+      for (let x = 0; x < w; x++) {
+        const u = x / step
+        const dx = u % 1
+        const i = Math.floor(v) * stride + Math.floor(u)
+        const a = samples[i] * (1 - dx) + samples[i + 1] * dx
+        const b = samples[i + stride] * (1 - dx) + samples[i + stride + 1] * dx
+        tones[y * w + x] += strength * (a * (1 - dy) + b * dy)
+      }
+    }
+  }
+  const data = new Uint8ClampedArray(w * h * 4)
+  for (let i = 0; i < tones.length; i++) {
+    const t = tones[i]
+    const shade = (0.6 + 0.4 * Math.min(1, relief[i])) * (0.92 + 0.16 * rand())
+    data[i * 4] = (30 + 300 * t) * shade
+    data[i * 4 + 1] = (77 + 215 * t) * shade
+    data[i * 4 + 2] = (110 + 125 * t) * shade
+    data[i * 4 + 3] = 255
+  }
+  return new Uint8Array(data.buffer)
+}
+
 /**
  * A badge's field texture.
  * @param {keyof TEXTURES} name
  * @param {{ width: number, height: number, field: number[][][], raised: number[][][] }} frame
  *   The field's box in mm, and the field's and the relief's rings ([[x, y], …], mm, y up, from the
  *   box's lower left).
- * @returns {{ data: Uint8Array, width: number, height: number, roughness: number, tone?: number, bumps?: number }}
+ * @returns {{ data: Uint8Array, width: number, height: number, roughness: number, tone?: number, bumps?: number, patina?: Uint8Array }}
  */
 export function fieldTexture (name, { width, height, field, raised }) {
   const recipe = TEXTURES[name]
@@ -323,12 +397,23 @@ export function fieldTexture (name, { width, height, field, raised }) {
   const px = Math.min(recipe.pxPerMm, MAX_SIZE / Math.max(width, height))
   const w = Math.max(2, Math.ceil(width * px))
   const h = Math.max(2, Math.ceil(height * px))
-  const edge = distanceTo(rasterize(field, w, h, px), w, h, 0, px)
+  const mask = rasterize(field, w, h, px)
+  // A field may touch the texture boundary. The normal map has no pixels
+  // outside the frame for the distance calculation to find on that side.
+  if (name === 'struck' || name === 'bronze') {
+    mask.fill(0, 0, w)
+    mask.fill(0, (h - 1) * w)
+    for (let row = 0; row < h; row++) mask[row * w] = mask[(row + 1) * w - 1] = 0
+  }
+  const edge = distanceTo(mask, w, h, 0, px)
   const relief = distanceTo(rasterize(raised, w, h, px), w, h, 1, px)
   let heights
   let lift
   let bumps
-  if (recipe.kind === 'bumps') {
+  if (recipe.kind === 'struck') {
+    heights = struckHeight(recipe, { w, h, px, edge, raised: relief })
+    lift = recipe.strength
+  } else if (recipe.kind === 'bumps') {
     const placed = placeBumps(recipe, { w, h, px, edge, raised: relief })
     heights = stampBumps(placed, { w, h, flatten: recipe.flatten })
     lift = recipe.maxRadiusMm * 0.5 * recipe.strength
@@ -337,5 +422,6 @@ export function fieldTexture (name, { width, height, field, raised }) {
     heights = grainHeight(recipe, { w, h, px, edge, raised: relief })
     lift = recipe.strength
   }
-  return { data: normalFromHeight(heights, w, h, px, lift), width: w, height: h, roughness: recipe.roughness, tone: recipe.tone, bumps }
+  const patina = name === 'bronze' ? bronzePatina(w, h, px, relief, recipe.seed) : undefined
+  return { data: normalFromHeight(heights, w, h, px, lift), patina, width: w, height: h, roughness: recipe.roughness, tone: recipe.tone, bumps }
 }

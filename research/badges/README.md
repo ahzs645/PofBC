@@ -104,6 +104,38 @@ the lighting makes its own.
   differently placed environment light for front views, or a slightly rougher finish on raised
   parts near the centre.
 
+## Comparing a badge with the photograph
+
+Open `?view=badges&patch=S17-O01`, choose **3D** and **Compare photo**, then switch
+between **Current** and **Photo study**. The study is optional. Its PNG and GLB downloads
+carry the `-study` suffix. The SVG download always contains the catalogue drawing.
+
+Start with the front view at a 4 mm curve and keep the camera and curve fixed when switching.
+Check the silhouette and the spaces around the lettering first. Compare the openings inside
+letters, the widths of the number strokes and the gap between each line and its rim. Then turn
+the badge to check which details hold their shape and which are reflections. Where there are
+several photos, use the reference selector to check the same feature from another angle.
+
+| Specimens | What to inspect |
+|---|---|
+| S11, S12, S17, S20 | Individual number punches, the lip of the plate and the density of the struck field |
+| S14, S18 | Enamel edges, scroll returns, framed and full arms, and the lines below the motto |
+| S13, S15, S19 | Lettering clear of the scroll edges, flutes, folded ends and central relief |
+| S02 | Clearance around the outer inscription and detail inside the crown |
+| S01, S51 | Letter shoulders, edge wear and contrast between the field and central emblem |
+| S07, S21 | Branch tips, gaps in the trunk, roots, shoreline and water |
+
+For a new specimen, keep the source record and the catalogue SVG intact. Apply changes to
+the parsed copy in `photoStudy.js`. Use a family rule for shared construction and a specific
+caption or component for an individual die. Keep small surface texture in `stipple.js` and
+put changes that affect the silhouette or reflections into `studyRelief.js`. The latter
+works in millimetres on the subdivided, flat mesh before the global bend. Check that flat,
+curved and domed views all retain the relief, then export a GLB and check the profile.
+
+The photographs support comparisons of proportions. They leave the original typeface,
+depths, alloy and precise wear pattern uncertain. The study uses a separate lighting setup
+for silver, so the difference between models includes lighting as well as geometry.
+
 ## Checks
 
 `node --test src/badges/*.test.js` runs the curvature checks and the part rules. Every library badge
