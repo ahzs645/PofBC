@@ -6,7 +6,7 @@ Usage:
     python build_catalogue.py /path/to/catalogue.json --compact
     python build_catalogue.py /path/to/catalogue.json --output /path/to/review.pdf
 
-Requires ReportLab and Pillow. Images are embedded as supplied, fitted to the
+Requires ReportLab, Pillow and CairoSVG for SVG illustrations. Images fit the
 available rectangle without cropping, recolouring, sharpening, or retouching.
 Section-grouped pagination is the default. --compact packs up to four records
 per page in their existing order and prints section labels on mixed pages.
@@ -34,6 +34,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import date
 from html import escape
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -42,6 +43,7 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
@@ -199,9 +201,16 @@ def load_inventory(path: Path) -> tuple[dict, list[dict], OrderedDict[str, dict]
             if not image.is_file():
                 raise CatalogueError(f"Image for {entry['id']} does not exist: {image}")
             try:
-                with Image.open(image) as im:
-                    width, height = im.size
-                    im.verify()
+                if image.suffix.lower() == ".svg":
+                    # Keep the source vector on the site. ReportLab needs a print-sized image.
+                    from cairosvg import svg2png
+                    image = ImageReader(BytesIO(svg2png(bytestring=image.read_bytes(), output_width=1800)))
+                    width, height = image.getSize()
+                else:
+                    with Image.open(image) as im:
+                        width, height = im.size
+                        im.verify()
+                    image = str(image)
             except Exception as exc:
                 raise CatalogueError(f"Cannot read image for {entry['id']}: {image}: {exc}") from exc
             if width <= 0 or height <= 0:
@@ -402,7 +411,7 @@ def draw_image(c: canvas.Canvas, entry: dict, box: tuple[float, float, float, fl
     c.rect(x, y, width, height, fill=1, stroke=0)
     if entry["image"]:
         # ReportLab retains the source image; only its placement/scale changes.
-        c.drawImage(str(entry["image"]), x + 2, y + 2, width=width - 4, height=height - 4,
+        c.drawImage(entry["image"], x + 2, y + 2, width=width - 4, height=height - 4,
                     preserveAspectRatio=True, anchor="c", mask="auto", anchorAtXY=False)
     else:
         c.setStrokeColor(RULE)
@@ -439,7 +448,7 @@ def page_base(c: canvas.Canvas, data: dict, page: int, total: int) -> None:
     c.line(MARGIN, FOOTER_TOP, PAGE_W - MARGIN, FOOTER_TOP)
     c.setFont(FONTS["regular"], 7.3)
     c.setFillColor(MUTED)
-    c.drawString(MARGIN, 14.5, f"REFERENCE CATALOGUE  |  Prepared {data['createdOn']}")
+    c.drawString(MARGIN, 14.5, f"REFERENCE CATALOGUE  |  Prepared {data.get('updatedOn') or data['createdOn']}")
     c.drawRightString(PAGE_W - MARGIN, 14.5, f"{page:02d} / {total:02d}")
 
 

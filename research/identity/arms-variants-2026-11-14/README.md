@@ -1,6 +1,6 @@
 # British Columbia arms: a visual catalogue
 
-**32 illustrated specimens, proposals, objects and reproduction treatments, with 30 linked sources; researched 14 November 2026.** This is a source catalogue for the PofBC Identity collection. It extends the [document-heading study](../document-arms-2026-11-13/README.md) with actual dated examples of different drawings.
+**38 illustrated entries and 35 linked sources.** First compiled on 14 November 2026 and updated on 14 December 2026. This is a source catalogue for the PofBC Identity collection. It extends the [document-heading study](../document-arms-2026-11-13/README.md) with actual dated examples of different drawings.
 
 Open the [visual catalogue PDF](catalogue.pdf), the [selected variants overview](selected-variants.jpg), the [dated print comparison](printed-comparison.jpg), or the [machine-readable inventory](catalogue.json). The inventory records dates, classifications, source URLs, image hashes and evidence limits for every illustrated entry.
 
@@ -43,6 +43,29 @@ The blackletter sheet is a **map attachment, not a complete Crown-grant instrume
 The 1970 report independently demonstrates both captioned and arms-only applications within one publication. These distinctions are preserved in entries 15–16 and 19–21. See the [source register][S20], [1970 report][S19] and [OIC 1121/1978][S30].
 
 The existing Historic arms renderer remains a **provisional layout study**. The earlier audit identifies its shared geometry as a vector conversion of a generated master. The new evidence supplies better reconstruction targets; it does not retroactively make that existing path an exact historical engraving.
+
+## The bordered provincial symbol
+
+[No. 38](reference/stylized-coat-of-arms.svg) is the design called **Crest** in the generator. The Province called it the **Stylized Coat of Arms**. It belongs with the pre-1987 arms as a graphic adaptation. The three heraldic stages above stay the same.
+
+### Why the band?
+
+The [1977 General Manual][S31] places an assortment of departmental logos beside the new symbol. The Province wanted to bring its ministries under one identity. People already knew the arms, so using them saved the cost of introducing an unfamiliar emblem. The designers simplified the drawing for reproduction and put a rounded band around it to focus attention on the symbol. The [glossary](https://projects.ahmadjalil.com/PofBC/?view=guides&guide=general&page=G03) calls the emblem and the provincial name together the *provincial signature*.
+
+### From a report title page to Forest Service signs
+
+- **April 1977.** The title page of the Ministry of Economic Development’s *British Columbia Economic Activity, 1976 Review and Outlook*, vol. XXVIII, places the symbol above the provincial and ministry names. The year in the title describes the economy under review. The April 1977 imprint establishes use by that month. The records examined give neither a designer’s name nor an exact date of adoption.
+- **1977–78.** The [Forest Service report][S33] for 1977, printed in 1978, carries the bordered arms on its title page. On p. Q11 the Information Division reports redesigning all Forest Service signs for the Visual Identity Program. Full production was still a plan. The older engraved headings also appear on the [May 1978 order][S30] in entries 20 and 21.
+- **July 1979.** *Exploration in British Columbia 1978*, Ministry of Energy, Mines and Petroleum Resources, PDF pp. 1–2, shows the bordered symbol over a stacked ministry name. The following page gives the Victoria imprint and month.
+- **27 September 1982.** [Douglas W. Heal’s memo][S34] gave ministries and Crown corporations more latitude to use the flag wordmark on new projects and materials. He wanted to avoid unnecessary repainting, reprinting or replacement. The [enclosed guidelines][S35] show both the formal arms and the bordered symbol. They pair the latter with the words “Province of British Columbia” for government ministries. The memo gives no retirement date.
+
+### The drawing and the evidence
+
+The [Reproduction Manual][S32], printed p. 10, shows why a photographic negative would fail. In the black and white examples the Union Jack stays black and the sun stays white, even as the border changes colour. The Queen’s Printer supplied separate positive and reverse sheets (nos. 19 and 20 for the symbol alone). The [colour page](https://projects.ahmadjalil.com/PofBC/?view=guides&guide=general&page=G07) illustrates the provincial brown, Pantone 462.
+
+The catalogue shows the [generator’s Crest](https://projects.ahmadjalil.com/PofBC/?c=%7B%22era%22%3A%22historical%22%2C%22showWordmark%22%3Afalse%2C%22ministry%22%3A%22%22%7D) on the green from the [supplied Illustrator artwork](../../../artwork/lockup-stacked.svg). The generator uses the same paths for every colour choice. These paths come from the three supplied lockups, as checked by [build-mark.mjs](../../../scripts/build-mark.mjs). The date of the vector artwork is unknown. The green example illustrates the project’s rendering of the historical symbol.
+
+The manual and memo links open public reconstructions. The evidence was checked against scans of the General Manual (PDF pp. 2–7), the Reproduction Manual (PDF pp. 11 and 34) and the memo and enclosure (PDF pp. 1–2). The source records and the two publication references on entry 38 in [the inventory](catalogue.json) identify the scanned files by SHA-256. The scans remain in their original collection.
 
 ## Suggested Identity structure
 
@@ -117,7 +140,7 @@ drawing again; they stay separate entries because each is a different treatment.
 
 ## Files and regeneration
 
-The complete catalogue is `catalogue.json`; `reference/` contains its 32 image assets. `build_catalogue.py` renders the PDF using Python, Pillow and ReportLab:
+The 38 entries in `catalogue.json` each have an image in `reference/`. The first 32 numbers date to the original survey. Numbers 33–37 identify later reconstructions. The bordered symbol keeps no. 38 so earlier citations remain valid. The web page places it in the 1906–1987 period. The PDF builder uses Python, Pillow, ReportLab and CairoSVG. SVG sources remain vectors on the site and render at 1,800 pixels wide for the PDF.
 
 ```sh
 python build_catalogue.py catalogue.json --compact
@@ -161,6 +184,12 @@ The script reads only local catalogue assets. Consult its `--help` output for ou
 | 30 | [Reverse white-on-blue treatment](reference/guide-reverse.png) | Guide undated | Production treatment | [S25][S25] |
 | 31 | [Shield with English wordmark](reference/guide-shield-only.png) | Guide undated | Component / wordmark layout | [S25][S25] |
 | 32 | [Great Seal for Charles III](reference/great-seal-2023.png) | Released 6 May 2023 | Related administrative seal | [S26][S26] · [S27][S27] |
+| 33 | [Colour reconstruction of the government illustration](reference/reconstruction-colour-ornate.svg) | Reconstruction supplied 2026 · drawing undated | Supplied vector reconstruction | [S01][S01] |
+| 34 | [Engraved monochrome reconstruction](reference/reconstruction-monochrome-engraved.svg) | Reconstruction supplied 2026 · drawing as printed 1936 | Supplied vector reconstruction | [S15][S15] |
+| 35 | [Simplified line reconstruction](reference/reconstruction-monochrome-line.svg) | Reconstruction supplied 2026 · source drawing not identified | Supplied vector reconstruction | Supplied artwork |
+| 36 | [Colour reconstruction of the 1895 arms](reference/reconstruction-beanlands-colour.svg) | Reconstruction supplied 2026 · source picture undated | Supplied vector reconstruction | [S01][S01] |
+| 37 | [Hatched line reconstruction](reference/reconstruction-hatched-line.svg) | Reconstruction supplied 2026 · reference picture generated, undated | Supplied vector reconstruction | Supplied artwork |
+| 38 | [Stylized Coat of Arms](reference/stylized-coat-of-arms.svg) | In use by April 1977 | Provincial symbol | [S31][S31] · [S32][S32] · [S33][S33] · [S34][S34] · [S35][S35] |
 
 ## Sources and credits
 
@@ -194,6 +223,11 @@ The script reads only local catalogue assets. Consult its `--help` output for ou
 - **S28 — [The Blazon, Summer 2021: historical illustrations and Watt reprint](https://bc-yukon.heraldry.ca/archives/blazon/issues/Blazon-2021-2-Summer.pdf)**. Later survey and reprint of 1987 ceremony history.
 - **S29 — [Royal BC Museum: annual report archive](https://rbcm.ca/corporate-information/reports-policies/annual-report-archive/)**. Official source index.
 - **S30 — [Order in Council 1121/1978](https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1121_1978)**. Contemporary official record, approved 4 May 1978. Queen's Printer of British Columbia / BC Laws. Government heading on PDF page 1; blackletter map attachment on page 4. The complete retained PDF is identified by SHA-256 in the inventory.
+- **S31 — [General Manual, 1977, p. 3 · Why the arms gained a border](https://projects.ahmadjalil.com/PofBC/?view=guides&guide=general&page=G05)**. Province of British Columbia, Visual Identity Program. General Manual, p. 3, “V.I.P. Symbol”.
+- **S32 — [Reproduction Manual, p. 10 · Positive and reverse forms](https://projects.ahmadjalil.com/PofBC/?view=guides&guide=reproduction&page=R11)**. Province of British Columbia, Visual Identity Program. Reproduction Manual, pp. 10 and 27.
+- **S33 — [Forest Service report for 1977, p. Q11 · Sign redesign](https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1966-80/annual_1977.pdf#page=10)**. Ministry of Forests, printed 1978. Title page and p. Q11 (PDF pp. 1 and 10).
+- **S34 — [Memo of 27 September 1982 · The flag wordmark](https://projects.ahmadjalil.com/PofBC/?view=guides&guide=policy-1982&page=D82-01)**. Douglas W. Heal, Deputy Minister, Information Programs. B.C. Identity Program, 27 September 1982.
+- **S35 — [1982 guidelines · Formal and stylized arms](https://projects.ahmadjalil.com/PofBC/?view=guides&guide=policy-1982&page=D82-02)**. Visual Identity Program, Guidelines on the Use of Symbols, sections 1 and 2.
 
 [S01]: https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/symbols-of-bc/coat-of-arms
 [S02]: https://www.gg.ca/en/heraldry/public-register/project/1406
@@ -225,3 +259,8 @@ The script reads only local catalogue assets. Consult its `--help` output for ou
 [S28]: https://bc-yukon.heraldry.ca/archives/blazon/issues/Blazon-2021-2-Summer.pdf
 [S29]: https://rbcm.ca/corporate-information/reports-policies/annual-report-archive/
 [S30]: https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1121_1978
+[S31]: https://projects.ahmadjalil.com/PofBC/?view=guides&guide=general&page=G05
+[S32]: https://projects.ahmadjalil.com/PofBC/?view=guides&guide=reproduction&page=R11
+[S33]: https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1966-80/annual_1977.pdf#page=10
+[S34]: https://projects.ahmadjalil.com/PofBC/?view=guides&guide=policy-1982&page=D82-01
+[S35]: https://projects.ahmadjalil.com/PofBC/?view=guides&guide=policy-1982&page=D82-02

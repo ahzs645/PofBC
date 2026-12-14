@@ -77,6 +77,8 @@
 .arms__facts dt { color: var(--ink-muted); }
 .arms__facts dd { margin: 0; }
 .arms__description { margin: 0; max-width: 68ch; line-height: 1.55; }
+.arms__jump, .arms__generator { justify-self: start; color: var(--ink); font-size: 14px; font-weight: 600; }
+.arms__generator { margin-block: 6px 2px; }
 .arms__note { margin: 0; max-width: 68ch; color: var(--ink-muted); font-size: 14px; line-height: 1.5; }
 .arms__credit { margin: 0; color: var(--ink-faint); font-size: 13px; }
 
@@ -101,6 +103,14 @@
   list-style: none;
 }
 .arms__specimen figure { display: grid; gap: 10px; margin: 0; height: 100%; align-content: start; }
+.arms__specimen[data-entry] { scroll-margin-block-start: 56px; }
+.arms__specimen--feature { grid-column: 1 / -1; }
+.arms__specimen--feature .disclosure { margin-top: 6px; }
+.arms__specimen--feature figcaption strong { font-size: 18px; }
+@media (min-width: 760px) {
+  .arms__specimen--feature figure { grid-template-columns: minmax(220px, 26%) minmax(0, 68ch); gap: 24px; }
+  .arms__specimen--feature .arms__specimen-art { height: auto; aspect-ratio: 1; }
+}
 .arms__specimen-art {
   display: block;
   box-sizing: border-box;

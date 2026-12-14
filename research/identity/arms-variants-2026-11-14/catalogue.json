@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "title": "British Columbia arms: a visual catalogue",
-  "subtitle": "32 illustrated specimens, proposals, objects and reproduction treatments",
+  "subtitle": "38 specimens, proposals, objects, reproduction treatments and reconstructions",
   "createdOn": "2026-11-14",
+  "updatedOn": "2026-12-14",
   "scope": "A bounded survey of variants found in accessible public sources and the supplied document crops. Specimen count is not a count of official redesigns.",
   "datePolicy": "Design/adoption dates, object dates, report periods, imprint years, artwork dates, image publication and retrieval dates are separate. An attested use is not an introduction date.",
   "taxonomy": [
@@ -208,6 +209,46 @@
       "sourceSha256": "ec6855c051f623c3af29a474743a041fa8b967f9ccc0cc0ab6ec90ae42b2646e",
       "retainedCopyUrl": "https://github.com/ahzs645/PofBC/blob/d3e4fbf55538e3991179a9868496dcf2e28a68c5/research/identity/document-arms-2026-11-14/reference/oic-1121-1978.pdf",
       "pages": 4
+    },
+    {
+      "id": "S31",
+      "title": "General Manual, 1977, p. 3 · Why the arms gained a border",
+      "url": "https://projects.ahmadjalil.com/PofBC/?view=guides&guide=general&page=G05",
+      "kind": "Provincial manual, linked to the reconstructed page",
+      "credit": "Province of British Columbia, Visual Identity Program. General Manual, p. 3, “V.I.P. Symbol”.",
+      "sourceSha256": "70aacdc433e2b27e71b99699663d92d4798d52e3783eb15ead84f1567f9b247b"
+    },
+    {
+      "id": "S32",
+      "title": "Reproduction Manual, p. 10 · Positive and reverse forms",
+      "url": "https://projects.ahmadjalil.com/PofBC/?view=guides&guide=reproduction&page=R11",
+      "kind": "Provincial manual, linked to the reconstructed page",
+      "credit": "Province of British Columbia, Visual Identity Program. Reproduction Manual, pp. 10 and 27.",
+      "sourceSha256": "ad2787705f6c64d4566a4e1db8fb7a308b9a530f3ea99099b59e0fba665059f1"
+    },
+    {
+      "id": "S33",
+      "title": "Forest Service report for 1977, p. Q11 · Sign redesign",
+      "url": "https://www.for.gov.bc.ca/hfd/pubs/docs/mr/annual/ar_1966-80/annual_1977.pdf#page=10",
+      "kind": "Contemporary ministry report",
+      "credit": "Ministry of Forests, printed 1978. Title page and p. Q11 (PDF pp. 1 and 10).",
+      "sourceSha256": "18761d7a38dfaeb7a959e90250bd097ccda293edca302b48162d25a33df13c58"
+    },
+    {
+      "id": "S34",
+      "title": "Memo of 27 September 1982 · The flag wordmark",
+      "url": "https://projects.ahmadjalil.com/PofBC/?view=guides&guide=policy-1982&page=D82-01",
+      "kind": "Policy memo, linked to the reconstructed page",
+      "credit": "Douglas W. Heal, Deputy Minister, Information Programs. B.C. Identity Program, 27 September 1982.",
+      "sourceSha256": "d588b985a211454f20d85f6fd0e89b6d8c0738be9a30f15d85026aac0444f5b3"
+    },
+    {
+      "id": "S35",
+      "title": "1982 guidelines · Formal and stylized arms",
+      "url": "https://projects.ahmadjalil.com/PofBC/?view=guides&guide=policy-1982&page=D82-02",
+      "kind": "Policy enclosure, linked to the reconstructed page",
+      "credit": "Visual Identity Program, Guidelines on the Use of Symbols, sections 1 and 2.",
+      "sourceSha256": "d588b985a211454f20d85f6fd0e89b6d8c0738be9a30f15d85026aac0444f5b3"
     }
   ],
   "entries": [
@@ -1288,6 +1329,46 @@
       "imagePath": "reference/reconstruction-hatched-line.svg",
       "sources": [],
       "visualSha256": "3176f0cacf6024fc9c84c49157e14c2668a53dfab4e6438c346074cb7671159d"
+    },
+    {
+      "id": "stylized-coat-of-arms",
+      "catalogueNumber": 38,
+      "section": "09 · Visual Identity Program",
+      "title": "Stylized Coat of Arms",
+      "classification": "Provincial symbol",
+      "designFamily": "1906-arms-with-unofficial-achievement",
+      "dateLabel": "In use by April 1977",
+      "description": "To give its ministries a common identity, the Province chose an emblem people already knew. It simplified the arms for print and added a rounded band to draw the eye. The symbol appears on the title page of the Ministry of Economic Development’s April 1977 review. That year the Forest Service redesigned all its signs for the program.",
+      "datingNote": "The 1982 guidelines called the bordered emblem the “Stylized Coat of Arms”. On 27 September, Deputy Minister Douglas W. Heal gave ministries and Crown corporations more freedom to use the flag wordmark on new work. Existing signs and stationery could stay in use.",
+      "credit": "The generator’s Crest artwork, shown in white on green. The 1977 manual illustrates the symbol in black and brown.",
+      "sources": [
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35"
+      ],
+      "printEvidence": [
+        {
+          "title": "British Columbia Economic Activity, 1976 Review and Outlook",
+          "volume": "XXVIII",
+          "publisher": "British Columbia Ministry of Economic Development",
+          "imprint": "April 1977",
+          "locator": "Title page, PDF p. 1",
+          "sourceSha256": "d1cc511964b46cf6a8bfd60b19bff4f8ab241994f737d42ec59016c3db1497ad"
+        },
+        {
+          "title": "Exploration in British Columbia 1978",
+          "publisher": "British Columbia Ministry of Energy, Mines and Petroleum Resources",
+          "imprint": "Victoria, July 1979",
+          "locator": "PDF pp. 1–2",
+          "sourceSha256": "2d96acd02d68925a171080364807c0542b37dd971b09536a3c14403a80a1a849"
+        }
+      ],
+      "retrievedOn": "2026-12-14",
+      "transformation": "The supplied Illustrator exports in artwork/lockup-*.svg share the paths extracted by scripts/build-mark.mjs. The Crest renderer places the symbol alone on the supplied green ground. The vector artwork is undated.",
+      "imagePath": "reference/stylized-coat-of-arms.svg",
+      "visualSha256": "ba8d17238720686a3d13a8f14d0bc0fe3cd8eb2b12993939702cc5e6bb79f331"
     }
   ],
   "documentaryRecordsAndLeads": [

@@ -6,10 +6,10 @@
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { ARMS } from '../assets/crestMark.js'
-import { SiteLink } from '../site/navigation.jsx'
+import { SiteLink, searchFor } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {
-  ACQUISITION_DIR, CATALOGUE_DIR, GROUPS, PROVINCE, PROVINCE_STORY, holderById, holdersInGroup
+  ACQUISITION_DIR, CATALOGUE_DIR, GROUPS, PROVINCE, PROVINCE_STORY, STYLIZED_ARMS, holderById, holdersInGroup
 } from './armsData.js'
 import './arms.css'
 import { SourceList } from '../site/SourceList.jsx'
@@ -39,6 +39,7 @@ const writeHolder = (id) => {
   if (!globalThis.location) return
   const url = new URL(globalThis.location.href)
   url.searchParams.set('view', 'arms')
+  url.searchParams.delete('specimen')
   if (id) url.searchParams.set('holder', id)
   else url.searchParams.delete('holder')
   writeHistory(url)
@@ -321,11 +322,13 @@ const Copies = ({ entry }) => (
 )
 
 const StoryEntry = ({ entry }) => {
+  const isCrest = entry.id === STYLIZED_ARMS
   const url = fileImageUrl(entry.lead)
   const single = entry.files.length === 1 ? entry.lead : null
   const kind = [KINDS[entry.kind] ?? entry.kind, entry.historical && 'historical'].filter(Boolean).join(' · ')
   return (
-    <li className="arms__specimen" data-entry={entry.id}>
+    <li className={isCrest ? 'arms__specimen arms__specimen--feature' : 'arms__specimen'}
+      data-entry={entry.id} id={`arms-entry-${entry.id}`} tabIndex={-1}>
       <figure>
         <a className="arms__specimen-art" href={url ?? undefined} target="_blank" rel="noreferrer" aria-label={`${entry.title}, full image`}>
           {url && <img src={url} alt="" loading="lazy" decoding="async" onLoad={groundFor} />}
@@ -336,6 +339,13 @@ const StoryEntry = ({ entry }) => {
           <span className="arms__specimen-date">{entry.date}</span>
           <span className="arms__specimen-class">{[entry.classification ?? kind, entry.lead.vector && 'vector'].filter(Boolean).join(' · ')}</span>
           {entry.description && <p>{entry.description}</p>}
+          {isCrest && <p>{entry.dating}</p>}
+          {/* The generator reads a shared configuration on page load. */}
+          {isCrest && (
+            <a className="arms__generator" href={searchFor({ c: JSON.stringify(entry.generator) })}>
+              Open Crest in the generator <span aria-hidden="true">→</span>
+            </a>
+          )}
           {entry.follows && <p className="arms__credit">Redrawn from no. {entry.follows}; a reconstruction, not original artwork.</p>}
           {/* The entry's credit is its own file's; when another copy is shown, the copies list credits each. */}
           {entry.credit && entry.lead.id === entry.id && <p className="arms__credit">{entry.credit}</p>}
@@ -346,7 +356,16 @@ const StoryEntry = ({ entry }) => {
             </>
           )}
           {!single && <Copies entry={entry} />}
-          <CardSources sources={entry.sources} />
+          {entry.printEvidence ? (
+            <Disclosure summary="Sources and print examples">
+              <ul className="arms__sources">
+                {entry.printEvidence.map((item) => (
+                  <li key={item.title}><cite>{item.title}</cite>, {item.publisher}, {item.imprint}, {item.locator}</li>
+                ))}
+              </ul>
+              <CardSources sources={entry.sources} />
+            </Disclosure>
+          ) : <CardSources sources={entry.sources} />}
         </figcaption>
       </figure>
     </li>
@@ -415,6 +434,11 @@ const Detail = ({ holder, onBack, titleRef }) => (
           {holder.register?.volume && <div><dt>Register</dt><dd>{holder.register.volume}</dd></div>}
         </dl>
         {holder.description && <p className="arms__description">{holder.description}</p>}
+        {holder.id === PROVINCE.id && (
+          <SiteLink className="arms__jump" to={{ view: 'arms', holder: holder.id, specimen: STYLIZED_ARMS }}>
+            See the 1977 Stylized Coat of Arms (Crest) <span aria-hidden="true">↓</span>
+          </SiteLink>
+        )}
         {holder.note && <p className="arms__note">{holder.note}</p>}
         <Elements record={holder.blazon} title="Blazon" />
         <Elements record={holder.symbolism} title="Symbolism, from the register" fold />
@@ -455,6 +479,13 @@ export const ArmsView = () => {
 
   useEffect(() => {
     if (holder) {
+      const specimen = new URLSearchParams(globalThis.location.search).get('specimen')
+      const entry = specimen && document.getElementById(`arms-entry-${specimen}`)
+      if (entry) {
+        entry.focus({ preventScroll: true })
+        entry.scrollIntoView({ block: 'start' })
+        return
+      }
       globalThis.scrollTo?.({ top: 0 })
       title.current?.focus({ preventScroll: true })
     }

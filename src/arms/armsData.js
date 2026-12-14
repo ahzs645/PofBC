@@ -33,6 +33,7 @@ const specimen = (entry) => ({
   date: entry.dateLabel,
   classification: entry.classification,
   description: entry.description,
+  printEvidence: entry.printEvidence,
   dating: entry.datingNote ?? null,
   credit: entry.credit ?? null,
   image: entry.imagePath.replace(/^reference\//, ''),
@@ -160,7 +161,7 @@ const copiesOf = (id) => [
  * catalogue holds it; its picture is the best file: a source vector first (AGENTS.md), then the
  * one `lead` names, else the catalogue's own. The rest are listed as further copies.
  */
-const storyEntry = ({ id, lead }) => {
+const storyEntry = ({ id, lead, generator }) => {
   const specimen = entriesById.get(id)
   const artwork = provinceArtworkById.get(id)
   if (!specimen && !artwork) throw new Error(`Unknown arms entry ${id}`)
@@ -177,10 +178,12 @@ const storyEntry = ({ id, lead }) => {
     number: specimen?.number ?? null,
     title: specimen?.title ?? artwork.title,
     date: specimen?.date ?? artwork.date,
+    generator,
     classification: specimen?.classification ?? null,
     kind: artwork?.kind ?? null,
     historical: artwork?.historical ?? null,
     description: specimen?.description ?? null,
+    printEvidence: specimen?.printEvidence,
     dating: specimen?.dating ?? null,
     credit: specimen?.credit ?? null,
     // A reconstruction names the specimen it was redrawn from; it is not a copy of it.
@@ -192,6 +195,10 @@ const storyEntry = ({ id, lead }) => {
 }
 
 const stage = (year) => PROVINCE.stages.find((item) => item.year === year)
+
+// The generator calls the bordered symbol "Crest" (era historical). Its internal
+// era "crest" is the later, unbordered Arms identity with the two-line wordmark.
+export const STYLIZED_ARMS = 'stylized-coat-of-arms'
 
 const STORY = [
   {
@@ -231,6 +238,13 @@ const STORY = [
       {
         title: 'Dated printings and undated illustrations',
         entries: ['museum-report-1915', 'museum-report-1935', 'canada-year-book-1943-44', 'museum-report-1952', 'museum-report-1960', 'recreation-conservation-report-1970-cover', 'recreation-conservation-report-1970-title', 'old-full-arms-government', 'old-full-arms-colour'].map((id) => ({ id }))
+      },
+      {
+        title: 'Visual Identity Program',
+        entries: [{
+          id: STYLIZED_ARMS,
+          generator: { era: 'historical', showWordmark: false, ministry: '' }
+        }]
       },
       {
         title: 'Document headings',

@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import {
   ACQUISITION_DIR, CATALOGUE_DIR, GROUPS, HOLDERS, PROVINCE, PROVINCE_SPECIMENS, PROVINCE_STORY, holderById, holdersInGroup, provinceSections,
-  provinceStoryEntries
+  provinceStoryEntries, STYLIZED_ARMS
 } from './armsData.js'
+import { renderLockupSvg } from '../logo/renderLogoSvg.js'
+import { clearSpacePadding } from '../logo/layouts.js'
+import { readConfigParam } from '../site/configFormat.js'
+import { DEFAULTS } from '../site/lockupDefaults.js'
+import { applyShare } from '../site/lockupReducer.js'
 import acquisition from './artwork.json' with { type: 'json' }
 import armsCatalogue from '../../research/identity/arms-variants-2026-11-14/catalogue.json' with { type: 'json' }
 import acquisitionCatalogue from '../../research/identity/arms-acquisition-2026-11-16/catalogue.json' with { type: 'json' }
@@ -19,6 +25,28 @@ test('the Province comes first, with its three designs', () => {
   assert.equal(HOLDERS[0], PROVINCE)
   assert.deepEqual(PROVINCE.stages.map(({ year }) => year), ['1895', '1906', '1987'])
   for (const stage of PROVINCE.stages) assert.ok(stage.sources.length > 0, `${stage.year} has a source`)
+})
+
+test('the 1977 provincial symbol opens the matching Crest artwork without a ministry or wordmark', () => {
+  const period = PROVINCE_STORY.find(({ id }) => id === 'grant-1906')
+  const entry = period.groups.flatMap(({ entries }) => entries).find(({ id }) => id === STYLIZED_ARMS)
+  assert.equal(entry.date, 'In use by April 1977')
+  assert.equal(entry.number, 38)
+  assert.ok(entry.sources.some(({ url }) => url.includes('page=G05')))
+  assert.ok(entry.sources.some(({ url }) => url.includes('page=D82-02')))
+  const query = new URLSearchParams({ c: JSON.stringify(entry.generator) })
+  const state = applyShare(DEFAULTS, readConfigParam(query.toString()))
+  assert.equal(state.era, 'historical')
+  assert.equal(state.source, 'manual')
+  assert.equal(state.manualMinistry, '')
+  assert.equal(state.wordmark, false)
+  const file = readFileSync(`${root}${CATALOGUE_DIR}/reference/${entry.lead.image}`, 'utf8')
+  const record = armsCatalogue.entries.find(({ id }) => id === STYLIZED_ARMS)
+  assert.equal(createHash('sha256').update(file).digest('hex'), record.visualSha256)
+  assert.equal(file.trim(), renderLockupSvg({
+    title: entry.title, wordmark: state.wordmark, ministry: state.manualMinistry,
+    markColor: state.markColor, background: state.background, padding: clearSpacePadding(state.clearSpace)
+  }))
 })
 
 test('every catalogue specimen is shown once, in catalogue order, with its image on disk', () => {
