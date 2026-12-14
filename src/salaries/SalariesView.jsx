@@ -42,20 +42,18 @@ import { Select } from '../site/ui/Select.jsx'
 import { EMPLOYER_ORDERS } from './EmployerInsights.jsx'
 import { PayComparison } from './PayComparison.jsx'
 import './explorer.css'
-import { BrowseBar } from './CompanionShell.jsx'
+import { BrowseBar, OTHER_BROWSE } from './CompanionShell.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 const CouncilPayView = lazy(() => import('./CouncilPayView.jsx'))
 const WorkforceView = lazy(() => import('./WorkforceView.jsx'))
 const AboutView = lazy(() => import('./AboutView.jsx'))
 
-// Changing section from the tab bar keeps the bar under the reader's finger, even as the section
-// below it is replaced (Council pay and Workforce are loaded on demand and draw their own copy of
-// the bar). About is reached by a link, not a tab, and opens at its top. Called before the change,
-// so the bar is measured where it was; returns what to do once the change is made.
+// Hold the record tabs in place while switching between lists. Sections in
+// More have their own heading and search, which need to open in view.
 const BROWSE_BAR = '.salaries__browse-bar--sections'
 const settleBrowse = (browse) => {
-  if (browse === 'about') return toTop
+  if (OTHER_BROWSE.some(({ value }) => value === browse)) return toTop
   const bars = () => [...(globalThis.document?.querySelectorAll(BROWSE_BAR) ?? [])]
   // The one on screen: while the next section loads, the last is kept in the page, hidden.
   holdScroll(bars()[0], { find: () => bars().find((bar) => bar.getClientRects().length) })
@@ -116,9 +114,11 @@ export const SalariesView = ({ onOpenGovernment }) => {
   }, [companion, municipality])
   const leaveFor = (label) => (browse) => {
     if (browse === navigation.place.browse) return
-    const settle = settleBrowse(browse)
-    navigation.go({ ...navigation.place, browse, q: '', person: null, personAt: null, employer: null, employerYear: null, role: null, title: null, show: null }, label)
-    settle()
+    navigation.go({
+      ...navigation.place, browse, q: '', person: null, personAt: null, employer: null, employerYear: null,
+      role: null, title: null, show: null, councilMunicipality: null
+    }, label)
+    toTop()
   }
   if (navigation.place.browse === 'about') return (
     <Suspense fallback={<p className="gallery__intro" role="status">Loading…</p>}>
@@ -130,12 +130,7 @@ export const SalariesView = ({ onOpenGovernment }) => {
       <WorkforceView
         place={navigation.place}
         setPlace={navigation.setPlace}
-        onBrowse={(browse) => {
-          if (browse === 'workforce') return
-          const settle = settleBrowse(browse)
-          navigation.go({ ...navigation.place, browse, q: '', person: null, personAt: null, employer: null, employerYear: null, role: null, title: null, show: null }, 'Workforce statistics')
-          settle()
-        }}
+        onBrowse={leaveFor('Workforce statistics')}
       />
     </Suspense>
   )
@@ -150,17 +145,12 @@ export const SalariesView = ({ onOpenGovernment }) => {
           navigation.go({ ...navigation.place, councilMunicipality: name, q: '' }, 'Council pay')
           toTop()
         }}
-        back={[{ label: 'Council pay', onClick: () => { navigation.goBack({ ...navigation.place, councilMunicipality: 'all' }); toTop() } }]}
+        back={[{ label: navigation.trail.at(-1)?.label ?? 'Council pay', onClick: () => { navigation.goBack({ ...navigation.place, councilMunicipality: 'all' }); toTop() } }]}
         onEmployer={(slug) => {
-          navigation.go({ ...navigation.place, browse: 'employers', q: '', person: null, personAt: null, employer: slug, employerYear: null, role: null, title: null, show: null }, 'Council pay')
+          navigation.go({ ...navigation.place, browse: 'employers', q: '', person: null, personAt: null, employer: slug, employerYear: null, role: null, title: null, show: null }, municipality ? municipality + ' council pay' : 'Council pay')
           toTop()
         }}
-        onBrowse={(browse) => {
-          if (browse === 'council') return
-          const settle = settleBrowse(browse)
-          navigation.go({ ...navigation.place, browse, q: '', person: null, personAt: null, employer: null, employerYear: null, role: null, title: null, show: null }, 'Council pay')
-          settle()
-        }}
+        onBrowse={leaveFor('Council pay')}
       />
     </Suspense>
   )
@@ -188,7 +178,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const queryTokens = useMemo(() => nameSearchTokens(query), [query])
   const wordSearch = !typed.includes(',') && queryTokens.some((token) => token.length >= 2)
   const browse = ['employers', 'people', 'positions'].includes(place.browse) ? place.browse : 'employers'
-  const setSector = (value) => setPlace((current) => ({ ...current, sector: value }))
+  const setSector = (value) => setPlace((current) => ({ ...current, sector: value, namePage: null }))
 
   useEffect(() => {
     // One packed file stands for the two published indexes (browseIndex.js).
@@ -204,7 +194,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   // The year filter is kept as a label, so a shared link survives older years being added.
   const range = salaryYearRange(place.year, index?.years ?? [])
   const within = (at) => !range || (at >= range[0] && at <= range[1])
-  const setRange = (next) => setPlace((current) => ({ ...current, year: salaryYearValue(next, index.years) }))
+  const setRange = (next) => setPlace((current) => ({ ...current, year: salaryYearValue(next, index.years), namePage: null }))
 
   // Precise comma searches and initials-only alternatives still use the surname matcher.
   // A single unpunctuated word is discovered in the name directory; it is not presumed a surname.
@@ -356,7 +346,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const metaTitle = place.person ? personTitle(place.person)
     : place.employer ? pageEmployer?.names.at(-1) ?? null
       : place.title ? titleName ?? place.title
-        : typed ? `“${typed}”` : place.browse === 'compare' ? 'Compare employer pay' : null
+        : typed ? `“${typed}”` : place.browse === 'compare' ? 'Compare pay' : null
   useEffect(() => {
     setDocumentMeta({
       title: documentTitle(metaTitle, 'Salaries'),
@@ -375,7 +365,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const periodCounts = years.map((_, at) => employersIndex.employers.reduce((sum, entry) => sum + (entry.counts[at] ?? 0), 0))
   const yearAt = place.employerYear ? years.indexOf(place.employerYear) : -1
   const pageYear = yearAt >= 0 ? yearAt : null
-  const rootLabel = query.trim() ? `All “${query.trim()}” results` : place.browse === 'compare' ? 'Compare employer pay' : 'Salaries'
+  const rootLabel = query.trim() ? `All “${query.trim()}” results` : place.browse === 'compare' ? 'Compare pay' : 'Salaries'
 
   // Going somewhere remembers where from, under the name of the page being left. A new page starts
   // at its top; a tab on the same page (`settle`, from settleBrowse or holdScroll) keeps the reader's
@@ -387,20 +377,33 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
     )
     settle()
   }
-  const goBack = (parentEmployer) => {
+  const goBack = (parentEmployer, distance = 1) => {
     backPlace({
       ...place, person: null, personAt: null, personTrack: null, employer: parentEmployer ?? null, role: null, title: null,
       show: parentEmployer ? 'people' : null,
       q: parentEmployer ? '' : place.q
-    })
+    }, distance)
     toTop()
   }
-  // The trail's steps before the page: the list it was opened from, then the employer a name was
-  // opened at, where it was.
-  const backButton = (parentEmployer = null) => [
-    { label: rootLabel, onClick: () => goBack(null) },
-    ...(parentEmployer ? [{ label: employersIndex.employers.find((entry) => entry.slug === parentEmployer)?.name ?? 'Employer', onClick: () => goBack(parentEmployer) }] : [])
-  ]
+  // The two useful destinations are the last list (or comparison) and the
+  // immediate parent. A shared URL has no history, so use its explicit scope.
+  const backButton = (parentEmployer = null) => {
+    const { trail } = navigation
+    if (trail.length) {
+      const root = trail.findLastIndex((step) => !step.detail)
+      const last = trail.length - 1
+      const steps = root >= 0 && root < last && trail[root].label !== trail[last].label ? [root, last] : [last]
+      return steps.map((at) => ({
+        label: trail[at].label,
+        onClick: () => goBack(null, trail.length - at)
+      }))
+    }
+    const employer = employersIndex.employers.find((entry) => entry.slug === parentEmployer)
+    return [
+      { label: rootLabel, onClick: () => goBack(null) },
+      ...(employer ? [{ label: employer.names.at(-1), onClick: () => goBack(parentEmployer) }] : [])
+    ]
+  }
   const back = backButton(place.person && employersIndex.employers.some((entry) => entry.slug === place.personAt) ? place.personAt : null)
   const remember = (label) => { heading.current = label }
   const setYear = (at) => setPlace((current) => ({ ...current, employerYear: years[at] }))
@@ -411,10 +414,9 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
     const last = entry ? entry.counts.findLastIndex((count, at) => count > 0 && within(at)) : -1
     go({ employer: slug, employerYear: employerYear ?? years[last] ?? yearFromFilter })
   }
-  const openPerson = (name) => go({ q: name, person: personKey(name) })
   // A name opened from an employer's page shows its records at that employer first; the rest of the
   // name's records are one click away.
-  const openPersonAt = (name, slug) => go({ q: name, person: personKey(name), personAt: slug })
+  const openPersonAt = (name, slug) => go({ person: personKey(name), personAt: slug })
   const openPersonKey = (key) => go({ person: key, personAt: place.personAt })
   const openTitle = (key) => {
     const selected = range && availableTitles?.find((title) => title.key === key)
@@ -422,11 +424,11 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   }
   const openRole = (slug, key, at) => go({ employer: slug, role: key, employerYear: at !== undefined && at !== null && at >= 0 ? years[at] : place.employerYear })
   const compare = (slug, year) => go({
-    browse: 'compare', q: '', compare: slug, payYear: year, payStat: null, employerYear: null
+    browse: 'compare', q: '', compare: slug, payYear: year, payStat: null, payView: null, payTogether: null, employerYear: null
   })
   const search = (text) => {
-    if (place.person || place.employer || place.title) go({ q: text, results: null, browse: place.browse === 'compare' ? 'employers' : place.browse })
-    else setPlace((current) => ({ ...current, q: text, results: text.trim() ? current.results : null }))
+    if (place.person || place.employer || place.title) go({ q: text, namePage: null, results: null, browse: place.browse === 'compare' ? 'employers' : place.browse })
+    else setPlace((current) => ({ ...current, q: text, namePage: null, results: text.trim() ? current.results : null }))
     setReading(null)
   }
   // Keep the same field mounted across browse and detail pages, including the first keystroke
@@ -455,7 +457,8 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
         <EmployerPage
           key={`${entry.slug}|${place.role ?? ''}`}
           entry={entry}
-          onCompare={(year) => compare(entry.slug, years[year])}
+          onCompare={place.browse === 'compare' ? null : (year) => compare(entry.slug, years[year])}
+          onCouncil={(name) => go({ browse: 'council', councilMunicipality: name, q: '', employerYear: null })}
           years={employersIndex.years}
           sources={employersIndex.sources ?? index.sources}
           year={pageYear}
@@ -552,8 +555,14 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
     )
   }
 
+  if (place.person) return withSearch(<div>{personTrail}
+    <p role="alert" className="salaries__hint">This name could not be found.{' '}
+      <button type="button" className="salaries__link" onClick={() => search(personTitle(place.person))}>Search for the name</button>
+    </p>
+  </div>)
+
   if (place.browse === 'compare' && !typed) {
-    return <PayComparison index={employersIndex} place={place}
+    return <PayComparison index={employersIndex} place={place} backLabel={navigation.trail.at(-1)?.label}
       update={(changes) => setPlace((current) => ({ ...current, ...changes }))}
       onOpen={openEmployer}
       onBack={() => { backPlace({ ...place, browse: 'employers', compare: null, payYear: null, payStat: null }); toTop() }} />
@@ -603,7 +612,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   )
   const showChart = !typed && browse === 'employers' && sector === 'all' && order === 'sector' && layout === 'cards'
   const tabs = !typed && (
-    <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next }, settleBrowse(next))} layout={layout}
+    <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next, councilMunicipality: null }, settleBrowse(next))} layout={layout}
       onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))}
       tools={browse === 'employers' && !showChart && orderControl} />
   )
@@ -653,6 +662,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             sector={sector}
             range={range}
             onOpen={openPersonKey}
+            paging={{ page: place.namePage ?? 1, onPage: (namePage) => setPlace((current) => ({ ...current, namePage })) }}
             describeGroup={describeNameGroup}
             renderCard={(each, onOpen) => <PersonCard key={each.key} each={each} index={index} onOpen={onOpen} />}
             initials={wordInitials}

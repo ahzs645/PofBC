@@ -363,3 +363,9 @@ export const MUNICIPAL_PROFILE_BY_REGISTER = {
   "https://www.gg.ca/en/heraldry/public-register/project/822": ["municipality-maple-ridge","current"],
   "https://www.gg.ca/en/heraldry/public-register/project/925": ["municipality-kimberley","current"]
 }
+
+// Both sides use the same reviewed municipal profile. Some councils publish
+// office rates without a corresponding employer in the employee collection.
+const councilsByProfile = new Map(Object.entries(MUNICIPAL_PROFILE_BY_COUNCIL).map(([name, id]) => [id, name]))
+export const councilForEmployer = (slug) => councilsByProfile.get(MUNICIPAL_PROFILE_BY_EMPLOYER[slug]) ?? null
+export const hasCouncilEmployer = ({ name, employerSlug }) => Boolean(employerSlug && councilForEmployer(employerSlug) === name)

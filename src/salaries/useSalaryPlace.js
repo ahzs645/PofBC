@@ -33,9 +33,14 @@ export const useSalaryPlace = () => {
     const { place, trail } = current.current
     commit(typeof update === 'function' ? update(place) : update, trail, true)
   }
-  const go = (place, label) => commit(place, [...current.current.trail, { label }], false)
-  const goBack = (fallback) => {
-    if (current.current.trail.length) globalThis.history.back()
+  const go = (place, label) => {
+    const { place: from, trail } = current.current
+    const detail = Boolean(from.person || from.employer || from.title)
+    commit(place, [...trail, { label, detail }], false)
+  }
+  const goBack = (fallback, distance = 1) => {
+    if (distance > 1 && distance <= current.current.trail.length) globalThis.history.go(-distance)
+    else if (current.current.trail.length) globalThis.history.back()
     // A shared link has no local history. Its Back link opens the employer or searchable root.
     else commit(fallback, [], true)
   }

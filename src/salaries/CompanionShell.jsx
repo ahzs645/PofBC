@@ -2,6 +2,7 @@
 // browse bar with the cards/table switch, then the section's own chips and content. Council pay and
 // Workforce use it so they read, and are worked, the same way as Employers and People.
 
+import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { SalarySearchField } from './MobileFilters.jsx'
 import { LAYOUTS } from './common.jsx'
@@ -9,16 +10,16 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 // The bar holds two kinds of thing. Employers, People and Positions are three ways through the same
 // payment records, and keep the period and sector chosen: a segmented control. Council pay, Workforce
-// and About are other collections, with their own figures and sources: plainer links beside it.
+// and About share a secondary menu beside it.
 export const RECORD_BROWSE = [
   { value: 'employers', label: 'Employers' },
   { value: 'people', label: 'People' },
   { value: 'positions', label: 'Positions' }
 ]
 export const OTHER_BROWSE = [
-  { value: 'council', label: 'Council pay' },
-  { value: 'workforce', label: 'Workforce' },
-  { value: 'about', label: 'About' }
+  { value: 'council', label: 'Council pay', note: 'Mayor and councillor rates and pay' },
+  { value: 'workforce', label: 'Workforce', note: 'Public service headcount and pay' },
+  { value: 'about', label: 'About', note: 'Sources, privacy and corrections' }
 ]
 /** Every section with a tab of its own (About is a page of notes, not a section). */
 export const BROWSE = [...RECORD_BROWSE, ...OTHER_BROWSE.filter(({ value }) => value !== 'about')]
@@ -33,12 +34,13 @@ export const BrowseBar = ({ browse, onBrowse, layout, onLayout, tools }) => (
   <div className="salaries__browse-bar salaries__browse-bar--sections">
     <div className="salaries__sections">
       <Segmented ariaLabel="Browse the payment records" value={browse} onChange={onBrowse} options={RECORD_BROWSE} />
-      <div className="salaries__other-sections" role="group" aria-label="Other collections">
-        {OTHER_BROWSE.map((option) => (
-          <button key={option.value} type="button" className="salaries__section-link" aria-pressed={browse === option.value} onClick={() => onBrowse(option.value)}>
-            {option.label}
-          </button>
-        ))}
+      <div className="salary-more">
+        <Select aria-label="More salary sections" className="salary-more__button" menuClassName="salary-more__menu"
+          value={browse} onChange={onBrowse} display="More" searchable={false}>
+          {OTHER_BROWSE.map(({ value, label, note }) => (
+            <option key={value} value={value}><strong>{label}</strong><small>{note}</small></option>
+          ))}
+        </Select>
       </div>
     </div>
     {tools}
@@ -63,7 +65,6 @@ export const CompanionShell = ({ browse, onBrowse, layout, onLayout, query, onSe
         <h2 id={`salaries-${browse}-intro`} className="salaries__heading">{heading}</h2>
       </div>
       {intro}
-      {browse !== 'about' && onBrowse && <p className="salaries__about-link"><button type="button" className="salaries__link" onClick={() => onBrowse('about')}>About these records, privacy and corrections</button></p>}
       {tiles.length > 0 && (
         <dl className="salaries__tiles">
           {tiles.map((tile) => (

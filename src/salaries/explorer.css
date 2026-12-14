@@ -70,8 +70,6 @@
   .salary-explorer .salaries__sections > .field { grid-column: 1; grid-row: 1; }
   .salary-explorer .salaries__browse-bar--sections .field--compact { justify-self: end; }
   .salary-explorer .salaries__browse-bar--sections .employer-insights__order { grid-row: 2; grid-column: 1 / -1; justify-self: end; }
-  .salary-explorer .salaries__other-sections { justify-self: start; gap: 0; }
-  .salary-explorer .salaries__section-link { font-size: 13px; padding-inline: 7px; }
   .salary-explorer .employer-insights__order .ui-select { font-size: 13px; max-width: 128px; }
   .sector-chart { padding-top: 14px; }
   .salary-explorer .sector-chart__head > .field { width: 100%; }
@@ -94,7 +92,6 @@
 @media (max-width: 374px) {
   .salary-intro .salaries__heading { font-size: 17px; }
   .salary-intro .pay-launch { font-size: 13px; }
-  .salary-explorer .salaries__section-link { font-size: 12px; padding: 4px; }
   .salary-explorer .employer-insights__order .ui-select { max-width: 105px; }
   .salary-explorer .salaries__filter-trigger > span:first-of-type { display: none; }
   .sector-chart { --pad: 12px; }
@@ -108,3 +105,16 @@
 .salaries-filter-sheet__body > [hidden] { display: none; }
 .salary-compare { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--ink-muted); }
 .salary-compare .ui-select { max-width: 100%; width: auto; min-height: 42px; background: var(--surface); color: var(--ink); border: 1px solid var(--mid); border-radius: var(--radius-sm); padding: 6px 10px; font: inherit; }
+
+@media (max-width: 390px) {
+  .salaries .salaries__browse-bar--sections .field:not(.field--compact) .segmented button { padding-inline: 3px; font-size: 13px; }
+  .salaries .salary-more .salary-more__button { padding-inline: 7px; font-size: 13px; gap: 4px; }
+}
+@media (max-width: 349px) {
+  .salaries .salaries__browse-bar--sections .field:not(.field--compact) .segmented button { font-size: 12px; }
+  .salaries .salary-more .salary-more__button { padding-inline: 5px; }
+  .salary-more .ui-select__chevron { display: none; }
+}
+.salaries .gallery__crumbs { flex-wrap: wrap; white-space: normal; gap: 4px 8px; overflow-wrap: anywhere; }
+.salaries .gallery__crumbs .gallery__back, .salaries .gallery__crumbs .gallery__crumb { max-width: 100%; min-width: 0; white-space: normal; text-align: left; }
+.salaries .gallery__crumbs [aria-current=page] { flex: 0 1 auto; }

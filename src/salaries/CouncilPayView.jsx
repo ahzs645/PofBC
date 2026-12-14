@@ -11,7 +11,7 @@ import { councilCsv, councilFiguresByYear, councilMeasure, councilMunicipalities
 import { formatMoney } from './money.js'
 import { saveText } from './exportCsv.js'
 import { SiteLink } from '../site/navigation.jsx'
-import { MUNICIPAL_PROFILE_BY_COUNCIL } from './municipalProfiles.js'
+import { hasCouncilEmployer, MUNICIPAL_PROFILE_BY_COUNCIL } from './municipalProfiles.js'
 import './councilPay.css'
 
 const money = (value, currency = 'CAD') => formatMoney(value, 'Not reported', currency)
@@ -66,11 +66,12 @@ const Municipality = ({ data, place, sources, layout, onEmployer }) => {
   return (
     <div className="council-pay">
       <p className="salaries__meta council-pay__links">
-        {place.employerSlug && onEmployer && <><button type="button" className="salaries__link" onClick={() => onEmployer(place.employerSlug)}>Every disclosed salary at {place.name}</button> · </>}
+        {hasCouncilEmployer(place) && onEmployer && <><button type="button" className="salaries__link" onClick={() => onEmployer(place.employerSlug)}>Every disclosed salary at {place.name}</button> · </>}
         <button type="button" className="salaries__link" onClick={download}>Download as CSV</button>
         {MUNICIPAL_PROFILE_BY_COUNCIL[place.name] && <> · <SiteLink className="salaries__link" to={{ view: 'gallery', subject: MUNICIPAL_PROFILE_BY_COUNCIL[place.name] }}>Municipal profile: logo and arms</SiteLink></>}
       </p>
 
+      {!hasCouncilEmployer(place) && <p className="salaries__meta">Employee salary records for {place.name} are unavailable in this collection.</p>}
       <section aria-labelledby="council-figures">
         <div className="salaries__head">
           <h3 id="council-figures" className="salaries__title">Pay for each office</h3>

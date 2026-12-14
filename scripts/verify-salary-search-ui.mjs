@@ -337,17 +337,26 @@ try {
     const then = summary()
     fireEvent.click(document.querySelector('[aria-label="Previous period"]'))
     assert.ok(new URL(location.href).searchParams.has('pay-year'))
+    const switchView = (name) => fireEvent.click(within(document.querySelector('[aria-label="Comparison view"]')).getByRole('button', { name }))
+    switchView('Distribution')
     const values = () => document.querySelector('.pay-hist').textContent
     const previous = values()
     fireEvent.click(document.querySelector('[aria-label="Dollars"] button:last-child'))
     assert.equal(new URL(location.href).searchParams.get('salary-dollars'), 'real')
     assert.notEqual(values(), previous)
     assert.notEqual(summary(), then)
-    assert.equal(document.querySelector('.pay-table tr[data-chosen=true] td').textContent, summary())
     fireEvent.click(document.querySelector('.pay-band'))
     assert.match(document.querySelector('.pay-band__detail').textContent, / of /)
-    fireEvent.click(document.querySelector('.pay-selection button'))
-    assert.equal(document.querySelector('.pay-summary'), null)
+    switchView('Percentiles')
+    assert.equal(document.querySelector('.pay-table tr[data-chosen=true] td').textContent, summary())
+    assert.equal(document.querySelector('.pay-hist'), null)
+    fireEvent.click(document.querySelector('.pay-combine input'))
+    await waitFor(() => assert.equal(document.querySelectorAll('.pay-summary strong').length, 1))
+    assert.equal(document.querySelector('.pay-table tr[data-chosen=true] td').textContent, summary())
+    assert.equal(new URL(location.href).searchParams.get('pay-together'), 'yes')
+    switchView('Trend')
+    assert.ok(document.querySelector('.pay-graph'))
+    assert.equal(document.querySelector('.pay-table'), null)
   })
 
   await test('A job query can be narrowed to positions and cleared without retaining its category', async () => {
@@ -413,6 +422,17 @@ try {
       assert.equal(section.getAttribute('aria-busy'), 'false')
       assert.equal(cards(section).length, 24)
       assert.notDeepEqual(cards(section).map(node => node.querySelector('.salaries__name').textContent), first)
+    })
+    const pageTwo = location.href
+    const result = cards(section)[0]
+    const selected = result.querySelector('.salaries__name').textContent
+    fireEvent.click(result)
+    await waitFor(() => assert.ok(document.querySelector('#salaries-person')))
+    fireEvent.click(backStep(document.querySelector('.salaries__person')))
+    await waitFor(() => {
+      assert.equal(location.href, pageTwo)
+      assert.equal(cards()[0]?.querySelector('.salaries__name').textContent, selected)
+      assert.equal(peopleSection()?.querySelector('.salaries-pager__range').textContent, pageRange(2))
     })
     search('milad')
     await ready(miladCount)
@@ -522,6 +542,8 @@ try {
       assert.equal(document.querySelector('#salaries-person')?.textContent, targetName)
       assert.equal(new URL(location.href).searchParams.get('person-at'), northernHealth.slug)
     })
+    assert.equal(new URL(location.href).searchParams.get('q'), 'northern health')
+    assert.equal(backStep(document.querySelector('.salaries__person')).textContent, northernHealth.names.at(-1))
     fireEvent.click(backStep(document.querySelector('section[aria-labelledby="salaries-person"]')))
     await waitFor(() => {
       assert.equal(document.querySelector('#salaries-employer')?.textContent, northernHealth.names.at(-1))

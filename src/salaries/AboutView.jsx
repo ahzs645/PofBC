@@ -1,5 +1,5 @@
 // What the salary records are, where they come from, how personal information is handled and how to
-// ask for a correction. Linked from every salary section's introduction.
+// ask for a correction. Available in More from each salary section.
 
 import { useEffect, useState } from 'react'
 import { CompanionShell } from './CompanionShell.jsx'

@@ -108,15 +108,15 @@ export const RecordRow = ({ rank, name, position, pay, expenses, expenseText, so
  * A list in pages: `items` is the page on screen, `pager` the control under it (none for one page).
  * The page returns to the first whenever `reset` changes — a new filter, year or order.
  */
-export const usePages = (list, size, reset) => {
+export const usePages = (list, size, reset, paging) => {
   const [state, setState] = useState({ page: 1, reset })
   // Remember every new search/filter key, including while its results are loading. Otherwise
   // revisiting an earlier query can resurrect the page number left under that old key.
   if (state.reset !== reset) setState({ page: 1, reset })
-  const page = state.reset === reset ? state.page : 1
+  const page = paging?.page ?? (state.reset === reset ? state.page : 1)
   const pages = Math.max(1, Math.ceil(list.length / size))
   const at = Math.min(page, pages)
-  const go = (next) => setState({ page: next, reset })
+  const go = (next) => paging ? paging.onPage(next) : setState({ page: next, reset })
   return {
     items: list.slice((at - 1) * size, at * size),
     pager: pages > 1 ? <Pager page={at} pages={pages} total={list.length} size={size} onPage={go} /> : null

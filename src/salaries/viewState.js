@@ -11,6 +11,8 @@ const PARAMETERS = {
 
 // Optional controls on the records view. Leave existing links free of default values.
 const explorerParams = {
+  payView: ['pay-view', ['distribution', 'percentiles']],
+  payTogether: ['pay-together', ['yes']],
   payStat: ['pay-stat', ['mean', 'p10', 'p25', 'p75', 'p90']],
   dollars: ['salary-dollars', ['real']],
   measure: ['salary-metric', ['employers', 'median']],
@@ -35,8 +37,11 @@ export const readSalaryPlace = (search = '') => {
   if (place.browse === 'positions') place.category = params.get('category') ?? 'all'
   for (const [key, [param, choices]] of Object.entries(explorerParams)) {
     const value = params.get(param)
+    if (key.startsWith('pay') && place.browse !== 'compare') continue
     if (choices.includes(value) && (key !== 'results' || place.q.trim())) place[key] = value
   }
+  const page = Number(params.get('name-page'))
+  if (place.q.trim() && Number.isSafeInteger(page) && page > 1) place.namePage = page
   if (place.browse === 'compare') {
     const ids = params.get('compare')
     if (ids) place.compare = [...new Set(ids.split(',').filter(Boolean))].slice(0, 3).join(',')
@@ -69,7 +74,9 @@ export const salaryPlaceUrl = (href, place) => {
     if (place.browse === 'compare' && place[key]) url.searchParams.set(param, place[key])
     else url.searchParams.delete(param)
   }
-  if (place.browse !== 'compare') url.searchParams.delete('pay-stat')
+  if (place.q?.trim() && Number.isSafeInteger(place.namePage) && place.namePage > 1) url.searchParams.set('name-page', String(place.namePage))
+  else url.searchParams.delete('name-page')
+  if (place.browse !== 'compare') for (const key of ['pay-stat', 'pay-view', 'pay-together']) url.searchParams.delete(key)
   return url
 }
 

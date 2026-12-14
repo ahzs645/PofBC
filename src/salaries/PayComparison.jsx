@@ -1,4 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { Segmented } from '../site/Segmented.jsx'
+import { Checkbox } from '../site/ui/Checkbox.jsx'
+import { EmployerPicker } from './EmployerPicker.jsx'
+import { loadJson } from './common.jsx'
+import { combinePeriods } from './combinedPay.js'
 import { useEmployerStatistics } from './EmployerInsights.jsx'
 import { MIN_EMPLOYER_RECORDS } from './employerStats.js'
 import { consecutive, edges, sameWindow, sharedPeriods, valueOf } from './distribution.js'
@@ -73,10 +78,8 @@ const Histogram = ({ cells, names, real, year }) => {
   const shares = counts.map((bins, i) => bins.map((n) => n / cells[i].count))
   const max = Math.max(...shares.flat())
   return (
-    <section className="pay-panel pay-hist">
-      <h3>Pay distribution</h3>
+    <section className="pay-hist" aria-label="Pay distribution">
       <p>{year} · Share of payments in {real ? CPI_LATEST + ' dollars' : 'CAD as paid'}. Select a band for counts.</p>
-      <div className="pay-legend">{names.map((name, i) => <span key={i} style={colour(i)}><i className="pay-dot" />{name}</span>)}</div>
       {bands.map((label, at) => (
         <div key={label}>
           <button className="pay-band" type="button" aria-expanded={band === at} onClick={() => setBand(at === band ? null : at)}>
@@ -99,96 +102,119 @@ const Histogram = ({ cells, names, real, year }) => {
   )
 }
 
-const chooseEmployer = (entry) => ({ value: entry.slug, label: entry.names.at(-1) })
 const threshold = (cell) => cell.threshold == null ? 'Threshold unspecified'
   : ({ '>': 'Over ', 'greater-than': 'Over ', '>=': 'At least ' }[cell.comparison] ?? 'Threshold ') + money(cell.threshold) + (cell.comparison === 'reported-conflict' ? ' (wording differs)' : '')
 
+const views = [
+  { value: 'trend', label: 'Trend' },
+  { value: 'distribution', label: 'Distribution' },
+  { value: 'percentiles', label: 'Percentiles' }
+]
+
+// The ordinary comparison is small. Fetch original amounts only when the user
+// explicitly asks for the combined distribution, once per employer selection.
+const useCombined = (enabled, periods, chosen, years, sources) => {
+  const [result, setResult] = useState(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    if (!enabled || !periods.length) return
+    let live = true
+    const slugs = chosen.map((entry) => entry.slug)
+    Promise.all(slugs.map((slug) => loadJson('salaries/employers/' + slug + '.json.gzip', { reload: attempt > 0 })))
+      .then((files) => {
+        if (live) setResult({ periods, data: combinePeriods(periods, slugs, files, years, sources) })
+      }).catch(() => { if (live) setResult({ periods, failed: true }) })
+    return () => { live = false }
+  }, [enabled, periods, chosen, years, sources, attempt])
+  return {
+    data: result?.periods === periods ? result.data : null,
+    failed: result?.periods === periods && result.failed,
+    retry: () => { setResult(null); setAttempt((n) => n + 1) }
+  }
+}
+
 const ComparisonBody = ({ employers, years, data, sources, place, update, onOpen }) => {
-  const entries = employers.map((entry) => ({
-    ...chooseEmployer(entry), cells: (data[entry.slug] ?? []).filter((cell) => cell.bins && cell.count >= MIN_EMPLOYER_RECORDS)
-  })).filter((entry) => entry.cells.length).sort((a, b) => a.label.localeCompare(b.label, 'en-CA'))
-  const slugs = place.compare === 'none' ? [] : place.compare?.split(',') ?? sample
-  const chosen = slugs.map((slug) => entries.find((entry) => entry.value === slug)).filter(Boolean)
-  const periods = sharedPeriods(chosen.map((item) => item.cells))
-  const names = chosen.map((item) => item.label)
+  const [editing, setEditing] = useState(false)
+  const entries = useMemo(() => employers.map((entry) => ({
+    ...entry, label: entry.names.at(-1),
+    cells: (data[entry.slug] ?? []).filter((cell) => cell.bins && cell.count >= MIN_EMPLOYER_RECORDS)
+  })).filter((entry) => entry.cells.length).sort((a, b) => a.label.localeCompare(b.label, 'en-CA')), [data, employers])
+  const slugs = useMemo(() => place.compare === 'none' ? [] : place.compare?.split(',') ?? sample, [place.compare])
+  const chosen = useMemo(() => slugs.map((slug) => entries.find((entry) => entry.slug === slug)).filter(Boolean), [entries, slugs])
+  const shared = useMemo(() => sharedPeriods(chosen.map((item) => item.cells)), [chosen])
+  const together = chosen.length > 1 && place.payTogether === 'yes'
+  const combined = useCombined(together, shared, chosen, years, sources)
+  const periods = together ? combined.data : shared
+  const names = together ? ['Combined'] : chosen.map((item) => item.label)
   const real = place.dollars === 'real'
   const metric = place.payStat ?? 'median'
-  const wanted = periods.findIndex((p) => years[p.year] === place.payYear)
-  const active = wanted >= 0 ? wanted : periods.length - 1
-  const period = periods[active]
+  const wanted = shared.findIndex((p) => years[p.year] === place.payYear)
+  const active = wanted >= 0 ? wanted : shared.length - 1
+  const individual = shared[active]
+  const period = periods?.[active]
+  const availableViews = shared.length > 1 ? views : views.filter(({ value }) => value !== 'trend')
+  const view = place.payView ?? availableViews[0].value
   const setEmployers = (next) => {
-    const keepPeriod = period && next.length && next.every((slug) => data[slug]?.some((cell) => cell.bins && sameWindow(cell, period)))
-    update({ compare: next.join(',') || 'none', payYear: keepPeriod ? years[period.year] : null })
+    const keepPeriod = individual && next.every((slug) => data[slug].some((cell) => cell.bins && sameWindow(cell, individual)))
+    update({ compare: next.join(','), payYear: keepPeriod ? years[individual.year] : null, payTogether: next.length > 1 ? place.payTogether : null })
+    setEditing(false)
   }
-  const pick = (at) => update({ payYear: years[periods[at].year] })
-  const selected = chosen.map((item) => item.value)
-  const selector = (item, i) => {
-    const others = chosen.filter((_, at) => i !== at)
-    // A replacement may start a new time series. An addition needs at least one exact overlap.
-    const options = entries.filter((e) => !others.includes(e) && (!others.length ||
-      sharedPeriods([e.cells, ...others.map((other) => other.cells)]).length))
-    return <div key={i} className="pay-pick" style={colour(i)}>
-      {item && <i className="pay-dot" />}
-      <Select searchable aria-label={item ? 'Employer ' + (i + 1) : 'Add employer'} value={item?.value ?? ''}
-        placeholder={options.length ? '+ Add employer' : 'No shared periods'} disabled={!options.length}
-        onChange={(slug) => { const next = [...selected]; next[i] = slug; setEmployers(next) }}>
-        {options.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-      </Select>
-      {item && <button type="button" aria-label={'Remove ' + item.label}
-        onClick={() => setEmployers(selected.filter((slug) => slug !== item.value))}>×</button>}
-    </div>
-  }
+  const pick = (at) => update({ payYear: years[shared[at].year] })
   if (!entries.length) return <p role="alert">No distribution data available. Reload to check for updated employer statistics.</p>
-  const incomplete = selected.length !== slugs.length
-  return <>
-    <div className="pay-selection">
-      <span>{!place.compare ? 'Example · Choose up to three employers' : chosen.length ? 'Only matching reporting dates' : entries.length + ' employers · Choose up to three'}</span>
-      <button type="button" className="salaries__link" onClick={() => setEmployers(chosen.length ? [] : sample)}>{chosen.length ? 'Clear employers' : 'Try an example'}</button>
+  return <div className="pay-panel">
+    <div className="pay-row pay-selection">
+      <div>
+        <h2 id="pay-title" className="salaries__heading">Compare pay</h2>
+        <p>{!place.compare ? 'Example · ' : ''}{together || !individual ? chosen.map((entry) => entry.label).join(' · ') || 'Select up to three employers' : shared.length + (shared.length === 1 ? ' matching period' : ' matching periods')}</p>
+      </div>
+      <button type="button" className="button" onClick={() => setEditing(true)}>
+        {chosen.length ? 'Edit employers' : 'Choose employers'}
+      </button>
     </div>
-    <div className="pay-picks">
-      {chosen.map(selector)}
-      {chosen.length < palette.length && selector(null, chosen.length)}
-    </div>
-    {incomplete && <p role="status">An employer in this selection has no eligible annual employee schedule. Select another employer or <button className="salaries__link" type="button" onClick={() => setEmployers(sample)}>try the health authority example</button>.</p>}
-    {chosen.length > 0 && !period && <p role="status">No shared reporting dates. Remove an employer or change the selection to see a common period.</p>}
-    {period && <>
+    {editing && <EmployerPicker entries={entries} selected={chosen.map((entry) => entry.slug)}
+      limit={palette.length} onApply={setEmployers} onCancel={() => setEditing(false)} />}
+    {chosen.length !== slugs.length && <p role="status">An employer has no eligible annual employee schedule. Choose another employer to compare.</p>}
+    {chosen.length > 0 && !individual && <p role="status">No shared reporting dates. Change your selection to see a common period.</p>}
+    {individual && <>
       <div className="pay-controls">
         <div className="pay-period">
           <button type="button" aria-label="Previous period" disabled={!active} onClick={() => pick(active - 1)}>‹</button>
           <Select aria-label="Comparison period" value={String(active)} onChange={(v) => pick(Number(v))}>
-            {periods.map((p, i) => <option key={p.start} value={String(i)}>{years[p.year]}</option>)}
+            {shared.map((p, i) => <option key={p.start} value={String(i)}>{years[p.year]}</option>)}
           </Select>
-          <button type="button" aria-label="Next period" disabled={active === periods.length - 1} onClick={() => pick(active + 1)}>›</button>
+          <button type="button" aria-label="Next period" disabled={active === shared.length - 1} onClick={() => pick(active + 1)}>›</button>
         </div>
-        <span>{displayDate(period.start)} – {displayDate(period.end)}</span>
+        <span>{displayDate(individual.start)} – {displayDate(individual.end)}</span>
         <Dollars real={real} onChange={(dollars) => update({ dollars })} />
+        {chosen.length > 1 && <label className="pay-combine"><Checkbox checked={together} onChange={(value) => update({ payTogether: value ? 'yes' : null })} />Combine payments</label>}
       </div>
       {place.payYear && wanted < 0 && <p role="status">No eligible data for {place.payYear}. Showing the latest available period.</p>}
-      <div className="pay-summary" aria-live="polite">
-        {period.cells.map((cell, i) => (
-          <button type="button" key={selected[i]} style={colour(i)} onClick={() => onOpen(selected[i], years[cell.year])}>
-            <span><i className="pay-dot" />{names[i]} <span aria-hidden="true">→</span></span>
-            <strong>{money(valueOf(cell, metric, years, real))}</strong>
-            <small>{measures[metric]} · {cell.count.toLocaleString('en-CA')} records</small>
-          </button>
-        ))}
-      </div>
-      <p className="pay-note">Disclosed employee payments only. {new Set(period.cells.map(threshold)).size > 1 ? 'Disclosure rules differ across these reports.' : threshold(period.cells[0]) + ' as paid.'} {real && 'Adjusted using the B.C. consumer price index.'}</p>
-      <div className="pay-layout">
-        <div className="pay-main">
-          <section className="pay-panel">
-            <div className="pay-heading"><h3>Pay over time</h3>
-              <Select aria-label="Trend measure" value={metric} onChange={(payStat) => update({ payStat })}>
-                {Object.entries(measures).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-              </Select>
+      {together && !period && (combined.failed
+        ? <p role="alert">The payments could not be reconciled with the summaries. <button type="button" className="salaries__link" onClick={combined.retry}>Retry</button></p>
+        : <p role="status">Combining disclosed payments…</p>)}
+      {period && <>
+        <div className="pay-row pay-heading">
+          <Segmented ariaLabel="Comparison view" value={view} options={availableViews} onChange={(payView) => update({ payView })} />
+          <Select aria-label="Pay measure" value={metric} onChange={(payStat) => update({ payStat })}>
+            {Object.entries(measures).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </Select>
+        </div>
+        <div className="pay-summary" aria-live="polite">
+          {period.cells.map((cell, i) => (
+            <div key={i} style={colour(i)}>
+              <span><i className="pay-dot" />{together ? names[i] :
+                <button type="button" className="salaries__link" onClick={() => onOpen(chosen[i].slug, years[cell.year])}>{names[i]}</button>}</span>
+              <strong>{money(valueOf(cell, metric, years, real))}</strong>
+              <small>{measures[metric]} · {cell.count.toLocaleString('en-CA')} records</small>
             </div>
-            {periods.length > 1 ? <>
-              <p>Select a year to see its distribution. {real ? CPI_LATEST + ' CAD' : 'CAD as paid'}.</p>
-              <Trend {...{ periods, years, metric, real, active, pick, names }} />
-            </> : <p>Only one eligible period. A trend needs at least two periods.</p>}
-          </section>
-          <section className="pay-panel pay-table">
-            <h3>Percentiles &amp; average</h3>
+          ))}
+        </div>
+        {view === 'trend' && <>
+          <Trend {...{ periods, years, metric, real, active, pick, names }} />
+          <p>Select a year on the chart to update the figures.</p>
+        </>}
+        {view === 'percentiles' && (
+          <section className="pay-table" aria-label="Percentiles and average">
             <p>{years[period.year]} · The 25th and 75th percentiles mark the middle half of payments.</p>
             <table aria-label={'Pay percentiles and average for ' + years[period.year] + (real ? ' in ' + CPI_LATEST + ' dollars' : ' as paid')}>
               <thead><tr><th>Pay</th>{names.map((name, i) => <th key={i} style={colour(i)}><i className="pay-dot" />{name}</th>)}</tr></thead>
@@ -199,30 +225,28 @@ const ComparisonBody = ({ employers, years, data, sources, place, update, onOpen
                 </tr>)}</tbody>
             </table>
           </section>
-        </div>
-        <Histogram year={years[period.year]} cells={period.cells} names={names} real={real} />
-      </div>
-      <details className="pay-panel pay-notes">
+        )}
+        {view === 'distribution' && <Histogram year={years[period.year]} cells={period.cells} names={names} real={real} />}
+        <p className="pay-note">Disclosed employee payments only. {new Set(individual.cells.map(threshold)).size > 1 ? 'Disclosure rules differ across reports.' : threshold(individual.cells[0]) + ' as paid.'} {real && 'Adjusted using the B.C. consumer price index.'}</p>
+      </>}
+      <details className="pay-notes">
         <summary>Sources, thresholds and calculation methods</summary>
         <p>Official annual employee schedules with at least {MIN_EMPLOYER_RECORDS} CAD payments. Only matching start and end dates appear together. Disclosure thresholds and who gets listed can change. These payments can include overtime and represent only the disclosed portion of the workforce.</p>
-        {period.cells.map((cell, i) => <div key={i} style={colour(i)}>
-          <i className="pay-dot" /><strong>{names[i]}</strong> · {threshold(cell)} as paid
+        {individual.cells.map((cell, i) => <div key={i} style={colour(i)}>
+          <i className="pay-dot" /><strong>{chosen[i].label}</strong> · {threshold(cell)} as paid
           {cell.sourceIds.map((id, at) => <span key={id}> · <SourceLink sources={sources} sourceId={id} label={'Report' + (cell.sourceIds.length > 1 ? ' ' + (at + 1) : '')} /></span>)}
           <SourceNotes sourceIds={cell.sourceIds} sources={sources} />
         </div>)}
-        <p>Percentiles use linear interpolation. Constant dollars use the <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noreferrer">B.C. all-items CPI</a>. April–March years use 75/25 weights and July–June years use equal weights. Months beyond {CPI_LATEST} use that year’s index.</p>
+        <p>Combined statistics count each disclosed payment once and use the pooled amounts for percentiles. Percentiles use linear interpolation. Constant dollars use the <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noreferrer">B.C. all-items CPI</a>. April–March years use 75/25 weights and July–June years use equal weights. Months beyond {CPI_LATEST} use that year’s index.</p>
       </details>
     </>}
-  </>
+  </div>
 }
 
-export const PayComparison = ({ index, place, update, onOpen, onBack }) => {
+export const PayComparison = ({ index, place, update, onOpen, onBack, backLabel }) => {
   const { data, failed, retry } = useEmployerStatistics(index.years)
-  return <section className="salaries salary-explorer pay-compare" aria-labelledby="pay-title">
-    <div className="pay-intro">
-      <button type="button" className="salaries__link" onClick={onBack}>← Back to salaries</button>
-      <h2 className="salaries__heading" id="pay-title">Compare employer pay</h2>
-    </div>
+  return <section className="salaries salary-explorer pay-compare" aria-label="Compare pay">
+    <button type="button" className="salaries__link pay-back" onClick={onBack}>← Back to {backLabel && backLabel !== 'Salaries' ? backLabel : 'salaries'}</button>
     {failed ? <p role="alert">Unable to load pay data. <button type="button" onClick={retry}>Retry</button></p>
       : !data ? <p role="status">Loading distributions…</p>
         : <ComparisonBody {...index} data={data} place={place} update={update} onOpen={onOpen} />}

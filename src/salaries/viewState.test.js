@@ -158,3 +158,22 @@ test('a pay comparison shares its period, employers, measure and dollar basis', 
   const home = salaryPlaceUrl(url.href, { ...place, browse: 'employers', dollars: 'nominal' })
   for (const key of ['compare', 'pay-year', 'pay-stat', 'salary-dollars']) assert.equal(home.searchParams.has(key), false)
 })
+
+test('comparison controls round trip and stay out of employer links', () => {
+  const place = { ...readSalaryPlace(), browse: 'compare', compare: 'first,second', payView: 'percentiles',
+    dollars: 'real', payStat: 'p75', payYear: '2023/24', payTogether: 'yes' }
+  const url = salaryPlaceUrl('https://example.org/?view=salaries', place)
+  assert.deepEqual(readSalaryPlace(url.search), place)
+  const employer = salaryPlaceUrl(url, { ...place, browse: 'employers', employer: 'first' })
+  for (const key of ['compare', 'pay-view', 'pay-together', 'pay-year', 'pay-stat']) assert.ok(!employer.searchParams.has(key))
+  assert.equal(readSalaryPlace('?browse=compare&compare=a,b,b,c,d').compare, 'a,b,c')
+})
+
+test('name result pages are scoped to a search and omit default or invalid values', () => {
+  const url = salaryPlaceUrl('https://example.org/?view=salaries', { q: 'Lee', namePage: 3 })
+  assert.equal(readSalaryPlace(url.search).namePage, 3)
+  assert.ok(!salaryPlaceUrl(url, { q: '', namePage: 3 }).searchParams.has('name-page'))
+  for (const n of [0, 1, 1.5, -1, 'invalid', 1e20]) {
+    assert.equal(readSalaryPlace('?q=Lee&name-page=' + n).namePage, undefined)
+  }
+})

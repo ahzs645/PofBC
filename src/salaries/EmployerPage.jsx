@@ -25,7 +25,7 @@ import { SourceLink } from './DisclosureEvidence.jsx'
 import { filterPositionGroups, matchesRecordQuery } from './viewState.js'
 import { isCadEmployer } from './recordAnnotations.js'
 import { ForeignObservations } from './RecordAnnotation.jsx'
-import { MUNICIPAL_PROFILE_BY_EMPLOYER } from './municipalProfiles.js'
+import { councilForEmployer, MUNICIPAL_PROFILE_BY_EMPLOYER } from './municipalProfiles.js'
 import { useEmployerStatistics } from './EmployerInsights.jsx'
 import { Select } from '../site/ui/Select.jsx'
 
@@ -73,7 +73,7 @@ const RankAmount = ({ pay, label }) => {
   )
 }
 
-export const EmployerPage = ({ entry, onCompare, years, sources, year: wantedYear, show, role, layout = 'cards', back, onYear, onShow, onLayout, onRole, onTitle, onPerson, onOpenGovernment, remember }) => {
+export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year: wantedYear, show, role, layout = 'cards', back, onYear, onShow, onLayout, onRole, onTitle, onPerson, onOpenGovernment, remember }) => {
   const seen = seenYears(entry)
   const { data: employerStats } = useEmployerStatistics(years)
   const [sourceRows, setRows] = useState(null)
@@ -227,10 +227,11 @@ export const EmployerPage = ({ entry, onCompare, years, sources, year: wantedYea
         <p className="salaries__note">
           {entry.sector}
           {entry.names.length > 1 ? ` · also filed as ${entry.names.slice(0, -1).map((each) => `“${each}”`).join(', ')}` : ''}
+          {onCouncil && councilForEmployer(entry.slug) && <> · <button className="salaries__link" type="button" onClick={() => onCouncil(councilForEmployer(entry.slug))}>Council pay</button></>}
           {/* A municipality is not a provincial body, so its profile is in the collection register. */}
           {!entry.body && MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] && <> · <SiteLink className="salaries__link" to={{ view: 'gallery', subject: MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] }}>Municipal profile in the register →</SiteLink></>}
         </p>
-        {onCompare && employerStats?.[entry.slug]?.some((cell) => cell.bins) && <button type="button" className="salaries__link pay-launch" onClick={() => onCompare(year)}>Pay distribution &amp; comparison →</button>}
+        {onCompare && employerStats?.[entry.slug]?.some((cell) => cell.bins) && <button type="button" className="salaries__link pay-launch" onClick={() => onCompare(year)}>Compare pay →</button>}
         <YearPicker years={years} counts={entry.counts} coverage={entry.coverage} value={year} onChange={pick} />
         {foreignRows.length > 0 && <p className="salaries__hint salaries__hint--small">Comparisons use CAD observations. Other currencies remain available below with their original amounts and evidence.</p>}
         {categories.length > 1 && (

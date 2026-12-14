@@ -17,7 +17,7 @@ const readLinks = (shard, reload) => loadJson(`salaries/links/${shard}.json.gzip
  * while it searches and when it finds no one; `onCount` reports the number of names, so the page can
  * say it in one line after the other results.
  */
-export const NameSearchResults = ({ query, index, sector, range, onOpen, renderCard, describeGroup, initials = [], initialsLoading = false, initialsFailed = false, onRetryInitials, quiet = false, hidden = false, onCount }) => {
+export const NameSearchResults = ({ query, index, sector, range, paging, onOpen, renderCard, describeGroup, initials = [], initialsLoading = false, initialsFailed = false, onRetryInitials, quiet = false, hidden = false, onCount }) => {
   const [manifest, setManifest] = useState(null)
   const [manifestFailed, setManifestFailed] = useState(false)
   const [contextChanged, setContextChanged] = useState(false)
@@ -67,7 +67,7 @@ export const NameSearchResults = ({ query, index, sector, range, onOpen, renderC
     ? searchNameSearchDocuments(bucketState.documents, query, { employerIds, yearIds }) : [],
   [directoryReady, file, bucketState, query, employerIds, yearIds])
   const reset = `${query}|${sector}|${rangeKey}`
-  const page = usePages(matches, 24, reset)
+  const page = usePages(matches, 24, reset, paging)
   const pageKey = JSON.stringify([reset, page.items.map((item) => [item.key, item.employerIds])])
   const recordShards = hidden ? [] : [...new Set(page.items.flatMap((item) => item.recordShards))].sort()
   const shardKey = recordShards.join('|')
