@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { COLLECTING } from './collectingData.js'
 import { COLLECTED_BODIES } from './collectedData.js'
+import { allCollectedAssets } from './collectedBodies.js'
 import { ACQUIRED_VECTORS } from './acquiredVectorData.js'
 import { LOGO_BRAND_GUIDELINES } from './logoBrandGuidelines.js'
 import { COLLECTED_COLLECTIONS, CONTINUATIONS, REGISTER_CONTINUATIONS, adoptionOf, assetUrl, collectedEntriesOf, nodesOf, parseSpecimenDate, researchLabel } from './collectedCollections.js'
@@ -87,6 +88,17 @@ test('an event year mentioned inside an undated report cannot date its logo', ()
     assert.equal(entry.identity.applicability.years, 'undated', entry.id)
     assert.match(entry.identity.applicability.note, /does not establish a dated specimen/)
     assert.doesNotMatch(entry.identity.applicability.note, /This is the date of the cited specimen/)
+  }
+})
+
+test('every preferred source vector or reconstruction leads its design and keeps the original selectable', () => {
+  for (const design of allCollectedAssets()) {
+    const preferred = design.preferredVector ?? design.preferredReconstruction
+    if (!preferred) continue
+    const entry = findGalleryEntry(design.designId ?? design.id)
+    assert.equal(entry.asset.id, preferred, design.id)
+    assert.equal(entry.versions[0], entry.asset, design.id)
+    assert.ok(entry.versions.some((version) => version.id === design.id), design.id)
   }
 })
 

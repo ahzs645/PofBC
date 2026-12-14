@@ -100,6 +100,7 @@ const bcMarkDestinations = new Map([
 
 export function movedGalleryPlace({ view, logos, mark, subject, coverage }) {
   if (view !== 'gallery' || subject || coverage) return null
+  if (logos === 'raster-review') return { view }
   if (mark === 'icet-lowercase-teal-specimen') return { view, logos: 'collected-island-coastal-economic-trust', mark: 'icet-lowercase-report' }
   if (logos === 'collected-forrex' && mark === 'forrex-siferp') return { view, logos: 'collected-siferp', mark }
   if (mark === TRAVEL_LOGO) return TRAVEL_PLACE

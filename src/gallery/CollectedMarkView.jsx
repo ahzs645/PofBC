@@ -1,5 +1,4 @@
 import { Disclosure } from '../site/Disclosure.jsx'
-import { VECTOR_METHODS, VECTOR_REVIEW } from './vectorReview.js'
 import { useState } from 'react'
 import { adoptionOf, assetUrl, parseSpecimenDate } from './collectedCollections.js'
 import { collectedDetailPreview, defaultCollectedAsset } from './tileArt.js'
@@ -8,29 +7,20 @@ import { ProgramPlacement } from './ProgramPlacement.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { CollectedPaletteView } from './CollectedPaletteView.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
-import sourceChecks from './logoSourceChecks.json' with { type: 'json' }
+import vectorOptions from './vectorOptions.json' with { type: 'json' }
+import logoSources from './logoSources.json' with { type: 'json' }
 
-// A check can be a failed request or a different design. Keep these findings
-// separate from the selectable artwork and from the dates of published sightings.
-const LogoSourceChecks = ({ designId }) => {
-  const review = sourceChecks[designId]
-  if (!review) return null
-  const directory = 'identity-collected/logo-review'
+const PublishedSources = ({ designId }) => {
+  const sources = logoSources[designId]
+  if (!sources) return null
   return (
-    <Disclosure summary={`Source review · ${review.findings.length} findings`}>
-      <div className="row gallery__asset-downloads">
-        <a href={assetUrl(`${directory}/BC-16-revised-comparisons.pdf#page=${review.page}`)} target="_blank" rel="noreferrer">
-          Compare revisions (PDF, p. {review.page})
-        </a>
-        <a href={assetUrl(`${directory}/BC-16-source-checks.csv`)} download>Download all 73 findings (CSV)</a>
-      </div>
+    <Disclosure summary="Published sources">
       <dl className="gallery__asset-source">
-        {review.findings.map(({ relation, label, finding, url, file }) => (
+        {sources.map(({ relation, label, url, file }) => (
           <div key={url}>
             <dt>{relation}</dt>
             <dd>
               <a href={url} target="_blank" rel="noreferrer">{label}</a>
-              <br />{finding}
               {file && <><br /><a href={assetUrl(file)} download>Download archived {file.split('.').pop().toUpperCase()}</a></>}
             </dd>
           </div>
@@ -40,7 +30,6 @@ const LogoSourceChecks = ({ designId }) => {
   )
 }
 
-/** A recovered mark is displayed in its source format; raster files stay raster. */
 export const CollectedMarkView = ({ entry }) => entry.paletteGroup
   ? <CollectedPaletteView entry={entry} />
   : <SourceMarkView entry={entry} />
@@ -56,7 +45,7 @@ const SourceMarkView = ({ entry }) => {
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
   const asset = entry.versions?.find((each) => each.id === version) ?? defaultCollectedAsset(entry, theme)
-  const option = VECTOR_REVIEW.find((row) => row.asset.id === asset.id)?.option
+  const study = !entry.asset.isVector && vectorOptions[asset.id]
   const specimenDate = parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
   const adoption = adoptionOf(asset) ?? entry.versions?.map(adoptionOf).find(Boolean)
   const dateLabel = adoption ? `${adoption.verb} ${adoption.label}${specimenDate ? ` · this file ${specimenDate.label}` : ''}`
@@ -75,7 +64,7 @@ const SourceMarkView = ({ entry }) => {
   const downloadLabel = colourSource ? `Download ${colourSource}-colour` : asset.reconstruction ? 'Download reconstruction'
     : vectorAdaptation ? 'Download' : extractedArtwork ? 'Download source artwork' : 'Download original'
   const downloadNote = colourSource ? `The SVG download uses the ${colourSource} colours.` : asset.reconstruction
-    ? 'The download is the reconstruction, not original artwork.'
+    ? 'The SVG download contains the reconstructed artwork.'
     : vectorAdaptation ? 'The SVG download uses this version’s inks on a transparent canvas.'
     : extractedArtwork ? `The source artwork is available to download as ${asset.format.toUpperCase()}.` : 'The original file is available to download as published.'
   const preview = (
@@ -140,17 +129,13 @@ const SourceMarkView = ({ entry }) => {
           <a className="button button--ghost" href={assetUrl(asset.preview)} download>Download PNG preview</a>
         )}
       </div>
-      {option && (
-        <Disclosure summary={<> Vector option · {VECTOR_METHODS[option.kind]}</>}>
-          <div className="gallery__recovered-preview" data-dark={option.dark}>
-            <img loading="lazy" src={assetUrl(option.file)} alt={VECTOR_METHODS[option.kind]} />
-          </div>
-          <p className="gallery__note">{option.note}</p>
-          <a href={assetUrl(option.file)} download>Download vector option (SVG)</a>
-        </Disclosure>
+      {study && (
+        <p className="gallery__note">
+          <a href={assetUrl(study.file)} download>Download vector study (SVG)</a> · {study.note}
+        </p>
       )}
       <ProgramPlacement asset={asset} />
-      <LogoSourceChecks designId={entry.id} />
+      <PublishedSources designId={entry.id} />
       {entry.documentedLogoSources?.length > 0 && (
         <section aria-label="Logo history and alternate layouts">
           <h3>Logo history and alternate layouts</h3>
@@ -170,6 +155,7 @@ const SourceMarkView = ({ entry }) => {
         <div><dt>Collected</dt><dd>{asset.observedDate}</dd></div>
         {!specimenDate && asset.sourceDate && <div><dt>Source-date context</dt><dd>{asset.sourceDate}</dd></div>}
         <div><dt>Artwork</dt><dd>{asset.reconstruction && 'Reconstruction. '}{asset.fidelityNote}</dd></div>
+        {asset.sourceCreator && <div><dt>Original artwork</dt><dd>{asset.sourceCreator}</dd></div>}
         {asset.creator && <div><dt>Credit</dt><dd>{asset.creator}</dd></div>}
         {asset.license && <div><dt>Source licence</dt><dd>{asset.license_url ? <a href={asset.license_url} target="_blank" rel="noreferrer">{asset.license}</a> : asset.license}</dd></div>}
         {asset.previewNote && <div><dt>Preview</dt><dd>{asset.previewNote}</dd></div>}

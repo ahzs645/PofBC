@@ -1,5 +1,5 @@
-// A drawing is an optional version of a published design. Its source can be
-// a clearer scan or colourway registered under that same design.
+// Reviewed drawings open first unless the design has a preferred source vector.
+// Keep each published specimen on its original design for attribution and download.
 import drawings from './rasterReconstructions.json' with { type: 'json' }
 
 export const withRasterReconstructions = (body) => {
@@ -12,29 +12,40 @@ export const withRasterReconstructions = (body) => {
     if (!source || source.isVector || (source.variantOf ?? source.id) !== asset.id) {
       throw new Error(`Missing raster source for ${asset.id}`)
     }
+    const id = `redrawn-${asset.id}`
     versions.push({
       ...drawing,
-      id: `redrawn-${asset.id}`,
+      id,
       label: asset.label,
       variantOf: asset.id,
       versionLabel: drawing.versionLabel ?? 'SVG reconstruction',
       derivedFrom: source.id,
       reconstruction: true,
       reconstructionDate: '2026-12-13',
-      provenance: 'third_party_reconstruction',
+      provenance: 'reconstructed',
       evidenceType: 'raster-reconstruction',
       format: 'svg',
       isVector: true,
       containsRaster: false,
-      publisher: source.publisher,
+      publisher: source.publisher ?? body.name ?? body.program,
+      sourceCreator: source.creator,
       sourcePage: source.sourcePage,
       sourceUrl: source.sourceUrl,
       sourceLocator: source.sourceLocator,
       observedDate: source.observedDate,
+      sourceDate: source.sourceDate,
+      role: asset.role,
+      dateNote: source.dateNote,
+      rights: source.rights,
+      alsoSeen: source.alsoSeen,
       specimenDate: source.specimenDate ?? source.sourceDate,
       fidelityNote: drawing.fidelityNote ?? 'Reconstructed from the published image. Colours and fine details are approximate.',
     })
-    return asset.versionLabel ? asset : { ...asset, versionLabel: 'Published image' }
+    return {
+      ...asset,
+      versionLabel: asset.versionLabel ?? 'Published image',
+      preferredReconstruction: asset.preferredReconstruction ?? id,
+    }
   })
   return versions.length ? { ...body, assets: [...originals, ...versions] } : body
 }

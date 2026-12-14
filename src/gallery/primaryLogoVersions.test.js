@@ -27,18 +27,21 @@ test('primary-logo variants preserve the gallery design IDs, published sources, 
       continue
     }
     if (!variant) {
-      assert.equal(entry.asset.id, id)
+      const published = entry.versions?.find((asset) => asset.id === id) ?? entry.asset
+      assert.equal(published.id, id)
       // A citation-only record can describe an existing publisher SVG (e.g. Ashcroft).
       // Compare with the published source asset, not the citation or the displayed result.
       const original = RECOVERED_IDENTITY_BODIES.flatMap((body) => body.assets).find((asset) => asset.id === id)
-      const expected = original?.isVector ? 'published_vector' : 'published_raster'
-      assert.equal(entry.identity.provenance, expected, id)
-      if (original) assert.equal(entry.asset.file, original.file, id)
+      if (original) assert.equal(published.file, original.file, id)
       if (drawings[id]) {
-        assert.deepEqual(entry.versions.map((v) => v.id), [id, `redrawn-${id}`])
-        assert.equal(entry.versions[1].reconstruction, true)
-      } else assert.equal(entry.versions, undefined)
-      for (const source of record.alsoSeen) assert.ok(entry.asset.alsoSeen.includes(source))
+        assert.deepEqual(entry.versions.map((v) => v.id), [`redrawn-${id}`, id])
+        assert.equal(entry.asset.reconstruction, true)
+        assert.equal(entry.identity.provenance, 'reconstructed')
+      } else {
+        assert.equal(entry.versions, undefined)
+        assert.equal(entry.identity.provenance, original?.isVector ? 'published_vector' : 'published_raster', id)
+      }
+      for (const source of record.alsoSeen) assert.ok(published.alsoSeen.includes(source))
       continue
     }
     assert.equal(entry.id, id)

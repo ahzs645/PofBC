@@ -220,7 +220,7 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
     label: COLLECTED_PALETTES[design.id]?.label ??
       (versions.length > 1 && !versions.some((version) => version.versionLabel === 'Published image') ? design.designLabel ?? design.publisher : design.label),
     // A card says what the mark is in a sentence; its full account, versions and sources are on its page.
-    note: firstSentence(asset.notes),
+    note: firstSentence(asset.evidenceType === 'raster-reconstruction' ? design.notes : asset.notes),
     // A publication reproducing historical artwork is dated as such, beside the use it records.
     years: adoption ? `${adoption.verb} ${adoption.label}` : asset.sourceReproduction && asset.historicalDateLabel && parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
       ? `${asset.historicalDateLabel} · reproduced ${parseSpecimenDate(asset.specimenDate ?? asset.sourceDate).label}`

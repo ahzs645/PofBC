@@ -199,13 +199,13 @@ test('historical acquisitions do not replace the verified current collection cov
 
 test('NVIT rider and eagle specimens retain the newspaper dates and distinct PDF and printed page references', () => {
   const specimens = [
-    ['recovered-nvit-rider-circle-1989', '1989-05-26', 22, 22],
-    ['recovered-nvit-rider-initials-1999', '1999-04', 54, 34],
-    ['recovered-nvit-eagle-monochrome-2006', '2006-03', 33, 21]
+    ['recovered-nvit-rider-circle-1989', '1989-05-26', 22, 22, 'reconstructed'],
+    ['recovered-nvit-rider-initials-1999', '1999-04', 54, 34, 'reconstructed'],
+    ['recovered-nvit-eagle-monochrome-2006', '2006-03', 33, 21, 'published_raster']
   ]
-  for (const [id, date, pdfPage, printedPage] of specimens) {
+  for (const [id, date, pdfPage, printedPage, provenance] of specimens) {
     const entry = findGalleryEntry(id)
-    const asset = entry.asset
+    const asset = versionsOf(entry).find((v) => v.id === id)
     assert.equal(asset.isVector, false, id)
     assert.equal(asset.format, 'png', id)
     assert.equal(asset.reconstruction, false, id)
@@ -214,7 +214,7 @@ test('NVIT rider and eagle specimens retain the newspaper dates and distinct PDF
     assert.equal(new URL(asset.sourceUrl).hostname, 'windspeaker.com', id)
     assert.equal(new URL(asset.sourcePage).hash, `#page=${pdfPage}`, id)
     assert.match(asset.notes, new RegExp(`PDF page ${pdfPage}, printed page ${printedPage}\\b`), id)
-    assert.equal(entry.identity.provenance, 'published_raster', id)
+    assert.equal(entry.identity.provenance, provenance, id)
     assert.equal(entry.identity.applicability.kind, 'dated_specimen', id)
     assert.equal(entry.identity.applicability.years, date, id)
     assert.match(entry.identity.applicability.note, /not a verified first use or adoption date/, id)
@@ -233,7 +233,8 @@ test('NVIT reporting, PDF creation, upload and retrieval years are not turned in
     assert.equal(entry.identity.applicability.kind, 'unknown', entry.id)
     assert.equal(entry.identity.applicability.years, 'undated', entry.id)
     assert.equal(entry.years, 'Logo dates unestablished', entry.id)
-    assert.equal(entry.asset.isVector, false, entry.id)
+    assert.equal(entry.asset.reconstruction, true, entry.id)
+    assert.equal(entry.versions.find((v) => v.id === entry.id).isVector, false, entry.id)
     assert.match(entry.asset.dateNote, /transition from rider to eagle remains unestablished/, entry.id)
   }
   assert.equal(current.asset.role, 'current')

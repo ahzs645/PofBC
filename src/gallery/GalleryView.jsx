@@ -37,7 +37,6 @@ import { hasGlow, renderOneOffSvg, rolesOf } from './renderOneOff.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import { BCTS_FOREST, BCTS_TEAL } from './oneOffs.js'
 import { SuppliedMarkView } from './SuppliedMarkView.jsx'
-import { VectorReview } from './VectorReview.jsx'
 import { CollectedMarkView } from './CollectedMarkView.jsx'
 import { supportProvidedBy } from '../government/forrex.js'
 import { FundingHistory, SupportProvided, RuralHealthConnections } from '../government/FundingHistory.jsx'
@@ -207,8 +206,7 @@ const PROVENANCE_SENTENCES = {
   published_vector: 'Vector artwork recovered from a published source, with that source recorded.',
   published_raster: 'An image recovered from a published source, with that source recorded.',
   third_party_reconstruction: 'An existing third-party redraw, retained with its attribution. It is not an original historical master.',
-  reconstructed: 'Reconstructed: redrawn by this project from pictures or written rules, not taken from ' +
-    'original artwork.',
+  reconstructed: 'The project redrew this mark from reference images or documented design rules.',
   synthetic_name_variant: 'A generated interpretation (a name set in a style it never had), and not an ' +
     'authentic historical mark.'
 }
@@ -854,7 +852,6 @@ const readParam = (key) => new URLSearchParams(globalThis.location?.search ?? ''
 
 /** The collection in the address bar — or, for a link to a mark alone, the one that holds it. */
 const readCollection = () => {
-  if (readParam('logos') === 'raster-review') return 'raster-review'
   // A link to a body's collection from before it was folded into a later name's still opens there.
   const named = collectionById(readParam('logos'))
   if (named) return named.id
@@ -1216,7 +1213,6 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       {councilTimeline}
     </IdentitySubjectDetail>
   </div>
-  if (collectionId === 'raster-review') return <VectorReview onHome={home} />
   if (showCoverage || subjectId) return <div className="gallery"><IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
 
   if (open) {
@@ -1255,9 +1251,6 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             setMode(value)
             replaceBrowse({ mode: value, year })
           }} />
-          <button type="button" className="button button--ghost" onClick={() => go('raster-review', null)}>
-            Raster vs vector
-          </button>
         </div>
         <div className="gallery__toolbar" role="search" aria-label="Filter the logo gallery">
           <GallerySearch query={query} inputRef={searchInput} onChange={(value) => {

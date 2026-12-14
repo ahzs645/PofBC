@@ -699,17 +699,19 @@ So these keep a collection each, with their links left to the government diagram
 The list is `CONTINUATIONS` in `src/gallery/collectedCollections.js`, and
 `collectedCollections.test.js` checks each fold against `src/government/historyData.js`.
 
-### Comparing rasters and vectors
+### Gallery artwork and source images
 
-Open **Logos → Compare rasters and vectors** (`?view=gallery&logos=raster-review`).
-Search by name or filename and filter by method or review status. **Review results**
-steps through the selection. Each pair links the original reference and, when different,
-the publication used for the vector. Use the arrow keys outside form fields to move
-between pairs. Review status and notes stay in the current browser and can be downloaded
-as JSON separately from the artwork.
-The ZIP contains one SVG per distinct drawing in the filtered results. Its
-`comparisons.json` keeps a record for every specimen with source links, credits,
-checksums, the basis for the drawing and any known limitations.
+The [December review](research/identity/logo-review-2026-12-13/README.md) covers 208 designs.
+The gallery uses the accepted SVGs for collection covers, search results, logo pages and
+downloads. Trail uses verified PDF artwork. The other 207 designs open their reconstructions
+and identify them as such. Choose another version on the logo page to see or download the
+published source. The design IDs and historical dates stay the same.
+
+The comparison tool is retired. Old bookmarks open the gallery home. The project keeps
+the proof PDF and the full findings log under research. The gallery links to published
+sources and retains the editable artwork downloads.
+
+### Earlier comparison archive
 
 Earlier sources superseded in the gallery are listed in `src/gallery/vectorReviewArchive.json`.
 Their original bytes are kept under `public/identity-study-sources/` when no longer held in the current gallery.

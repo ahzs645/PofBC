@@ -224,7 +224,6 @@ export const StudyReview = ({ collection = 'patches' }) => {
             <button className="button" type="button" disabled={!shown || packing} onClick={downloadBadges}>
               {packing ? 'Preparing ZIP…' : 'Download badge ZIP'}
             </button>
-            <SiteLink to={{ view: 'gallery', logos: 'raster-review' }}>Compare logo rasters</SiteLink>
           </div>
         </div>}
         {error && <p role="alert">{error}</p>}

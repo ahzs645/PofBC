@@ -35,8 +35,10 @@ test('historical and alternate PDF links attach at stable design IDs and retain 
 
 test('Lake Country connects source comparisons without calling mixed artwork a vector', () => {
   const entry = findGalleryEntry('source-recovered-municipal-lake-country-website-logo')
-  assert.equal(entry.asset.format, 'png')
-  assert.equal(entry.asset.isVector, false)
+  assert.equal(entry.asset.reconstruction, true)
+  const original = entry.versions.find((v) => v.id === entry.id)
+  assert.equal(original.format, 'png')
+  assert.equal(original.isVector, false)
   assert.deepEqual(entry.documentedLogoSources.map(({ format }) => format), [
     'Mixed PDF artwork', 'Mixed PDF artwork', 'PDF bitmap', 'PDF bitmap',
   ])

@@ -3,6 +3,12 @@ import assert from 'node:assert/strict'
 import { movedGalleryUrl, TRAVEL_PLACE } from './movedGalleryPlaces.js'
 import { galleryPlaceUrl, readCoverageFilters } from './galleryPlace.js'
 
+test('bookmarks for the retired logo review open the gallery home', () => {
+  const home = 'https://example.org/PofBC/?view=gallery'
+  assert.equal(movedGalleryUrl(home + '&logos=raster-review').href, home)
+  assert.equal(movedGalleryUrl(home), null)
+})
+
 test('a subject link leaves the prior mark, palette and register filters behind', () => {
   const url = galleryPlaceUrl('https://example.org/PofBC/?view=gallery&logos=old&mark=old-mark&colour=blue&coverage=1&identity-family=transit&identity-category=transport#railway-history', { subject: 'translink' })
   assert.equal(url.pathname, '/PofBC/')

@@ -2686,7 +2686,6 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 /* ── The gallery's ways through its logos: collections, all logos, current, timeline ────────── */
 .gallery__mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .gallery__mode-bar .gallery__mode-picker { display: none; }
-.gallery__mode-bar > .button { flex: none; }
 .gallery__modes {
   display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px;
   border-radius: 999px; background: var(--track);
@@ -2706,11 +2705,11 @@ button.gallery__collecting-status, .gallery__collecting-graph {
     flex: 1;
     max-width: 320px;
     min-width: 0;
+    min-height: 44px;
     padding: 0 12px;
     background: var(--surface);
     border-radius: var(--radius-sm);
   }
-  .gallery__mode-bar > .button, .gallery__mode-bar .gallery__mode-picker { min-height: 44px; }
 }
 
 .gallery__mode-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 18px 4px 10px; }

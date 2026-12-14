@@ -65,8 +65,11 @@ test('source-linked checks do not convert raster specimens or assert new adoptio
     ['source-recovered-municipal-invermere-website-logo', /budget-booklet/],
   ]) {
     const entry = findGalleryEntry(id)
-    assert.equal(entry.asset.isVector, false, id)
-    assert.ok(entry.asset.alsoSeen.some(({ source }) => href.test(source)))
+    const original = entry.versions.find((v) => v.id === id)
+    assert.equal(original.isVector, false, id)
+    assert.ok(original.alsoSeen.some(({ source }) => href.test(source)))
+    assert.equal(entry.asset.reconstruction, true)
+    assert.notEqual(entry.identity.applicability.kind, 'documented_adoption')
   }
 })
 
@@ -94,7 +97,8 @@ test('the added register records distinguish held artwork from source-only resea
 test('Osoyoos keeps its current raster and adds the larger earlier print as a version', () => {
   const id = 'source-recovered-municipal-osoyoos-website-logo'
   const entry = findGalleryEntry(id)
-  assert.equal(entry.asset.id, id)
+  assert.equal(entry.asset.id, `redrawn-${id}`)
+  assert.ok(entry.versions.some((v) => v.id === id && !v.isVector))
   const print = entry.versions.find((x) => x.id === 'osoyoos-2008-report-original-raster')
   assert.equal(print.isVector, false)
   assert.deepEqual(print.dimensions, { width: 1800, height: 531 })

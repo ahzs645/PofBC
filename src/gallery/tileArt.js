@@ -44,8 +44,7 @@ export const collectedDetailPreview = (asset, theme, sourceVersionSelected = fal
   return { file: display?.file ?? collectedPreviewFile(asset), display, ground, themed: Boolean(themeCopy) }
 }
 
-// A reconstruction of the default file can supply the on-page preview. The mark page still
-// opens the published artwork and offers the reconstruction as a selectable version.
+// Cards and mark pages use the same preferred artwork and its designated reverse, if any.
 export const defaultCollectedAsset = (entry, theme) =>
   (theme === 'dark' && entry.asset.darkVariant && entry.versions?.find((version) => version.id === entry.asset.darkVariant)) || entry.asset
 

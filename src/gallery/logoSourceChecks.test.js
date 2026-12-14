@@ -5,7 +5,8 @@ import { test } from 'node:test'
 import { findGalleryEntry } from './collections.js'
 import { COLLECTED_DISPLAY } from './collectedDisplay.js'
 import { defaultCollectedAsset } from './tileArt.js'
-import checks from './logoSourceChecks.json' with { type: 'json' }
+import sources from './logoSources.json' with { type: 'json' }
+import checks from '../../research/identity/logo-review-2026-12-13/logoSourceChecks.json' with { type: 'json' }
 
 const read = (path) => readFileSync(new URL(`../../public/${path}`, import.meta.url))
 const hash = (file) => createHash('sha256').update(read(file)).digest('hex')
@@ -15,7 +16,7 @@ test('all 73 checks stay attached to the reviewed designs, including alternative
   const reviews = Object.entries(checks)
   assert.equal(reviews.length, 16)
   assert.equal(reviews.flatMap(([, record]) => record.findings).length, 73)
-  const csv = read('identity-collected/logo-review/BC-16-source-checks.csv').toString()
+  const csv = readFileSync(new URL('../../research/identity/logo-review-2026-12-13/BC-16-source-checks.csv', import.meta.url), 'utf8')
   assert.equal(csv.trim().split(/\r?\n/).length, 74)
   assert.deepEqual(reviews.map(([, review]) => review.page).sort((a, b) => a - b), Array.from({ length: 16 }, (_, i) => i + 3))
   let editable = 0
@@ -32,7 +33,7 @@ test('all 73 checks stay attached to the reviewed designs, including alternative
     if (id === trail) continue
     const drawing = entry.versions.find((asset) => asset.evidenceType === 'raster-reconstruction')
     assert.ok(drawing?.reconstruction, id)
-    assert.equal(entry.asset.isVector, false)
+    assert.equal(entry.asset, drawing)
     for (const { file } of drawing.downloads ?? []) {
       const data = read(file)
       if (file.endsWith('.zip')) {
@@ -43,6 +44,14 @@ test('all 73 checks stay attached to the reviewed designs, including alternative
     }
   }
   assert.equal(editable, 8)
+})
+
+test('the gallery cites published artwork without exposing the internal comparison notes', () => {
+  assert.deepEqual(Object.keys(sources), Object.keys(checks))
+  for (const [id, { findings }] of Object.entries(checks)) {
+    const published = findings.filter(({ relation }) => !['Unavailable', 'Source search', 'Font comparison'].includes(relation))
+    assert.deepEqual(sources[id], published.map(({ finding, sha256, ...citation }) => citation))
+  }
 })
 
 test('Trail uses the two verified PDF colourways and keeps its original website image selectable', () => {
