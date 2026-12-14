@@ -1,3 +1,20 @@
 .council-pay { display: grid; gap: 14px; color: var(--ink); padding-block: 0 48px; }
 .council-pay a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .council-pay :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.council-pay__links, .council-pay__filter { display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: center; }
+.council-pay__links .salaries__link, .council-pay__filter button { text-decoration: underline; text-underline-offset: 3px; }
+.council-pay > section:has(.council-pay__years) { max-width: 880px; background: var(--surface); padding: 16px 20px; border-radius: var(--radius); }
+.council-pay .council-pay__years { max-width: none; }
+.council-pay__years .salaries-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.council-pay__years .salaries-row__pay { max-width: 100%; margin: 0; gap: 2px; }
+.council-pay__years li:last-child { border: 0; padding-bottom: 0; }
+#council-payments { scroll-margin-top: 24px; }
+@media (max-width: 639px) {
+  .council-pay > section:has(.council-pay__years) { padding: 14px; }
+  .council-pay .council-pay__years > li { grid-template-columns: 40px minmax(0, 1fr); }
+  .council-pay__links { gap: 6px 14px; }
+  .council-pay__links .council-link-prefix { display: none; }
+  .council-profile-label { text-transform: capitalize; }
+  .council-pay__links .salaries__link { min-height: 36px; display: inline-block; line-height: 36px; }
+  .council-pay__named .salaries-row__pay { max-width: 120px; }
+}

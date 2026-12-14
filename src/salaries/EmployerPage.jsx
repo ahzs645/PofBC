@@ -26,7 +26,8 @@ import { filterPositionGroups, matchesRecordQuery } from './viewState.js'
 import { isCadEmployer } from './recordAnnotations.js'
 import { ForeignObservations } from './RecordAnnotation.jsx'
 import { councilForEmployer, MUNICIPAL_PROFILE_BY_EMPLOYER } from './municipalProfiles.js'
-import { useEmployerStatistics } from './EmployerInsights.jsx'
+import { MunicipalPayTabs } from './MunicipalPayTabs.jsx'
+import { useEmployerStatistics } from './useEmployerStatistics.js'
 import { Select } from '../site/ui/Select.jsx'
 
 const SHOWS = ['positions', 'people', 'everyone', 'trends']
@@ -227,10 +228,10 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
         <p className="salaries__note">
           {entry.sector}
           {entry.names.length > 1 ? ` · also filed as ${entry.names.slice(0, -1).map((each) => `“${each}”`).join(', ')}` : ''}
-          {onCouncil && councilForEmployer(entry.slug) && <> · <button className="salaries__link" type="button" onClick={() => onCouncil(councilForEmployer(entry.slug))}>Council pay</button></>}
           {/* A municipality is not a provincial body, so its profile is in the collection register. */}
           {!entry.body && MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] && <> · <SiteLink className="salaries__link" to={{ view: 'gallery', subject: MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] }}>Municipal profile in the register →</SiteLink></>}
         </p>
+        {onCouncil && councilForEmployer(entry.slug) && <MunicipalPayTabs value="employees" onSwitch={() => onCouncil(councilForEmployer(entry.slug))} />}
         {onCompare && employerStats?.[entry.slug]?.some((cell) => cell.bins) && <button type="button" className="salaries__link pay-launch" onClick={() => onCompare(year)}>Compare pay →</button>}
         <YearPicker years={years} counts={entry.counts} coverage={entry.coverage} value={year} onChange={pick} />
         {foreignRows.length > 0 && <p className="salaries__hint salaries__hint--small">Comparisons use CAD observations. Other currencies remain available below with their original amounts and evidence.</p>}

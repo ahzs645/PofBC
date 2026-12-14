@@ -97,7 +97,9 @@ const ROMAN = /^(i{1,3}|iv|v|vi{0,3}|ix|x{1,3})$/i
  * Display only: keys, search and the published records are unchanged.
  */
 export const displayTitle = (text) => {
-  const value = String(text ?? '')
+  // A damaged apostrophe in the compiled TransLink department. Keep the source
+  // string untouched for matching, grouping and exports.
+  const value = String(text ?? '').replaceAll('Mayors\uFFFD\u06EA Council', 'Mayors’ Council')
   // Mixed case is kept, except an acronym an employer's title-casing flattened ("Ceo/Cio").
   if (/[a-z]/.test(value)) return value.replace(/\b[A-Z][a-z]{1,3}\b/g, (word) => (FLATTENED.has(word.toLowerCase()) ? word.toUpperCase() : word))
   if (!/[A-Z]{2}/.test(value)) return value

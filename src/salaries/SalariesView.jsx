@@ -38,11 +38,12 @@ import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
 import { connectRelatedSalaryBodies } from '../government/relatedBodies.js'
 import { loadSalaryIndexes } from './browseIndex.js'
 import { Segmented } from '../site/Segmented.jsx'
-import { Select } from '../site/ui/Select.jsx'
-import { EMPLOYER_ORDERS } from './EmployerInsights.jsx'
 import { PayComparison } from './PayComparison.jsx'
 import './explorer.css'
 import { BrowseBar, OTHER_BROWSE } from './CompanionShell.jsx'
+import { councilYearFromRange } from './councilSearch.js'
+import { useCouncilSearch } from './useCouncilSearch.js'
+import { CouncilError, CouncilResults } from './CouncilResults.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 const CouncilPayView = lazy(() => import('./CouncilPayView.jsx'))
@@ -60,8 +61,7 @@ const settleBrowse = (browse) => {
   return () => {}
 }
 
-// "All 42 crown corporations →" sits at the foot of a preview and opens that sector's whole list:
-// the reader wants its start, not the page's top and not wherever the preview happened to end.
+// Start at the first employer when drilling into a sector.
 const showListStart = () => globalThis.requestAnimationFrame?.(() => {
   const list = globalThis.document?.querySelector('.salaries__records')
   if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: 'start' })
@@ -106,7 +106,7 @@ const PersonCard = ({ each, index, onOpen }) => (
 export const SalariesView = ({ onOpenGovernment }) => {
   const navigation = useSalaryPlace()
   const companion = navigation.place.browse
-  const municipality = companion === 'council' && navigation.place.councilMunicipality !== 'all' ? navigation.place.councilMunicipality : null
+  const municipality = companion === 'council' && navigation.place.councilMunicipality !== 'all' ? navigation.place.councilMunicipality || null : null
   useEffect(() => {
     if (companion === 'workforce') setDocumentMeta({ title: documentTitle('Workforce statistics', 'Salaries'), description: 'B.C. Public Service headcount, average salary and Workforce Profile tables from official releases.' })
     else if (companion === 'about') setDocumentMeta({ title: documentTitle('About, privacy and corrections', 'Salaries'), description: 'Where the B.C. public-sector salary records come from, what they can and cannot show, how personal information is handled and how to report an error.' })
@@ -141,11 +141,15 @@ export const SalariesView = ({ onOpenGovernment }) => {
       <CouncilPayView
         place={navigation.place}
         setPlace={navigation.setPlace}
-        onOpen={(name) => {
-          navigation.go({ ...navigation.place, councilMunicipality: name, q: '' }, 'Council pay')
+        onCompare={() => {
+          navigation.go({ ...navigation.place, browse: 'compare', compare: null, q: '', payYear: null, payStat: null, payView: null, payTogether: null }, 'Council pay')
           toTop()
         }}
-        back={[{ label: navigation.trail.at(-1)?.label ?? 'Council pay', onClick: () => { navigation.goBack({ ...navigation.place, councilMunicipality: 'all' }); toTop() } }]}
+        onOpen={(name, q = '') => {
+          navigation.go({ ...navigation.place, councilMunicipality: name, q }, 'All councils')
+          toTop()
+        }}
+        back={[{ label: navigation.trail.at(-1)?.label ?? 'All councils', onClick: () => { navigation.goBack({ ...navigation.place, councilMunicipality: 'all' }); toTop() } }]}
         onEmployer={(slug) => {
           navigation.go({ ...navigation.place, browse: 'employers', q: '', person: null, personAt: null, employer: slug, employerYear: null, role: null, title: null, show: null }, municipality ? municipality + ' council pay' : 'Council pay')
           toTop()
@@ -194,6 +198,14 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   // The year filter is kept as a label, so a shared link survives older years being added.
   const range = salaryYearRange(place.year, index?.years ?? [])
   const within = (at) => !range || (at >= range[0] && at <= range[1])
+  const councilEligible = sector === 'all' || sector === 'Municipalities'
+  const councilFilters = useMemo(() => {
+    const span = salaryYearRange(place.year, index?.years ?? [])
+    return { year: councilYearFromRange(index?.years, span) }
+  }, [index, place.year])
+  const council = useCouncilSearch(Boolean(typed && !place.person && !place.employer && !place.title && councilEligible
+    && queryTokens.some((token) => token.length >= 2)), query, councilFilters)
+  const councilCount = council.results?.places.length ?? 0
   const setRange = (next) => setPlace((current) => ({ ...current, year: salaryYearValue(next, index.years), namePage: null }))
 
   // Precise comma searches and initials-only alternatives still use the surname matcher.
@@ -409,6 +421,12 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const setYear = (at) => setPlace((current) => ({ ...current, employerYear: years[at] }))
   const yearFromFilter = range ? years[range[1]] : place.employerYear
 
+  const openCouncil = (name, q = '') => {
+    go({
+      browse: 'council', councilMunicipality: name, q, results: null, namePage: null,
+      councilRole: null, councilYear: councilFilters.year || null, employerYear: null
+    })
+  }
   const openEmployer = (slug, employerYear) => {
     const entry = !employerYear && range && employersIndex.employers.find((employer) => employer.slug === slug)
     const last = entry ? entry.counts.findLastIndex((count, at) => count > 0 && within(at)) : -1
@@ -438,7 +456,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
       <div className="salary-search">
         {introduction}
         <div className={`salaries__search salaries__global-search salaries__desktop-filters${filters ? ' salaries__global-search--filters' : ''}`}>
-          <SalarySearchField placeholder="Search by name, employer or position" value={query} onChange={search} />
+          <SalarySearchField placeholder="Search by name, employer, position or council" value={query} onChange={search} />
           {filters && <div className="salaries__desktop-filters">{filters}</div>}
         </div>
         <MobileSalaryFilters query={query} onSearch={search} years={years} counts={periodCounts} range={range} onRange={setRange} sectors={sectors} employers={employersIndex.employers} sector={sector} onSector={setSector} showFilters={Boolean(filters)} />
@@ -458,7 +476,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
           key={`${entry.slug}|${place.role ?? ''}`}
           entry={entry}
           onCompare={place.browse === 'compare' ? null : (year) => compare(entry.slug, years[year])}
-          onCouncil={(name) => go({ browse: 'council', councilMunicipality: name, q: '', employerYear: null })}
+          onCouncil={(name) => go({ browse: 'council', councilMunicipality: name, q: '', employerYear: null, councilYear: null, councilRole: null })}
           years={employersIndex.years}
           sources={employersIndex.sources ?? index.sources}
           year={pageYear}
@@ -568,35 +586,14 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
       onBack={() => { backPlace({ ...place, browse: 'employers', compare: null, payYear: null, payStat: null }); toTop() }} />
   }
 
-  // Every record, named or not: the people index holds only the named ones.
-  const total = employersIndex.employers.reduce((sum, entry) => sum + entry.counts.reduce((a, b) => a + b, 0), 0)
   const peopleSettled = result && !result.loading
   const filtered = Boolean(range) || sector !== 'all'
   const layout = place.layout === 'table' ? 'table' : 'cards'
-  // Count individual official rows even when the same period also retains compiled records.
-  // Older indexes lack recordCounts and use the previous period-level estimate.
-  const compiled = new Set(Object.entries(employersIndex.sources ?? {}).filter(([, source]) => source.scope === 'compiled-unverified' || source.sourceKind === 'compiled').map(([id]) => id))
-  const official = employersIndex.recordCounts?.official ?? employersIndex.employers.reduce((sum, entry) => sum + entry.coverage.reduce((part, cell, at) => part + (cell?.status === 'available' && !(cell.sourceIds ?? []).some((id) => compiled.has(id)) ? entry.counts[at] : 0), 0), 0)
-
   const selectedCounts = employersIndex.employers
     .filter((entry) => sector === 'all' || entry.sector === sector)
     .map((entry) => entry.counts.reduce((sum, n, at) => within(at) ? sum + n : sum, 0))
     .filter(Boolean)
   const selectedTotal = selectedCounts.reduce((sum, n) => sum + n, 0)
-  const order = place.order ?? 'sector'
-  const setOrder = (value) => {
-    setPlace((current) => ({ ...current, order: value }))
-    showListStart()
-  }
-  const orderControl = (
-    <div className="employer-insights__order">
-      <label><span>Order employers</span>
-        <Select aria-label="Order employers" value={order} onChange={setOrder}>
-          {EMPLOYER_ORDERS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-        </Select>
-      </label>
-    </div>
-  )
   const introduction = !typed && (
     <div className="salary-intro">
       <h2 className="salaries__heading">Public-sector salaries</h2>
@@ -610,11 +607,10 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
       </p>
     </div>
   )
-  const showChart = !typed && browse === 'employers' && sector === 'all' && order === 'sector' && layout === 'cards'
+  const showChart = !typed && browse === 'employers' && sector === 'all' && layout === 'cards'
   const tabs = !typed && (
-    <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next, councilMunicipality: null }, settleBrowse(next))} layout={layout}
-      onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))}
-      tools={browse === 'employers' && !showChart && orderControl} />
+    <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next, councilMunicipality: null, councilYear: null, councilRole: null }, settleBrowse(next))} layout={layout}
+      onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))} />
   )
   const category = (value, name, n) => ({
     value, label: <>{name}{n != null && <span>{n.toLocaleString('en-CA')}</span>}</>
@@ -631,7 +627,8 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             { value: 'all', label: 'All' },
             category('employers', 'Employers', employerMatches.length),
             category('people', 'People', peopleCount),
-            category('positions', 'Positions', titleQuery && !titleFailed && !searchingTitles ? titleMatches.length : null)
+            category('positions', 'Positions', titleQuery && !titleFailed && !searchingTitles ? titleMatches.length : null),
+            ...(councilCount || results === 'council' ? [category('council', 'Council', councilCount)] : [])
           ]} />
         <button type="button" className="salaries__link" onClick={() => search('')}>Clear search</button>
       </div>}
@@ -642,6 +639,15 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
 
       {typed && (
         <>
+          {includes('council') && council.failed && <CouncilError retry={council.retry} />}
+          {includes('council') && councilCount > 0 && <CouncilResults results={council.results} query={query}
+            onOpen={openCouncil} all={results === 'council'} onShowAll={() => setPlace((current) => ({ ...current, results: 'council' }))} />}
+          {results === 'council' && !councilCount && !council.failed && <p className="salaries__hint" role="status">
+            {!councilEligible ? 'Council pay is available under Municipalities or All sectors.'
+              : !queryTokens.some((token) => token.length >= 2) ? 'Enter at least two letters of a municipality, name or office.'
+                : !council.results ? 'Searching council pay…' : 'No council records match this search and period.'}
+          </p>}
+
           {results === 'employers' && !employerMatches.length && <p className="salaries__hint">No employers match “{typed}”{filtered ? ' with these filters' : ''}.</p>}
           {includes('employers') && employerMatches.length > 0 && (
             <section aria-labelledby="salaries-employer-results">
@@ -669,12 +675,12 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             initialsLoading={found.some((each) => each.loading)}
             initialsFailed={nameSearchFailed}
             onRetryInitials={retryNames}
-            quiet={results === 'all' && (employerMatches.length > 0 || titleMatches.length > 0)}
+            quiet={results === 'all' && (employerMatches.length > 0 || titleMatches.length > 0 || councilCount > 0)}
             hidden={!includes('people')}
             onCount={setNameCount}
           />}
 
-          {includes('people') && !wordSearch && readings.length > 0 && !(results === 'all' && peopleSettled && !nameSearchFailed && !people.length && (employerMatches.length > 0 || titleMatches.length > 0)) && (
+          {includes('people') && !wordSearch && readings.length > 0 && !(results === 'all' && peopleSettled && !nameSearchFailed && !people.length && (employerMatches.length > 0 || titleMatches.length > 0 || councilCount > 0)) && (
             <section aria-labelledby="salaries-results">
               <div className="salaries__head">
                 <h2 id="salaries-results" className="salaries__title">People</h2>
@@ -734,11 +740,11 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             </section>
           )}
 
-          {results === 'all' && (employerMatches.length > 0 || titleMatches.length > 0) && (wordSearch ? nameCount === 0 : readings.length > 0 && peopleSettled && !nameSearchFailed && !people.length) && (
+          {results === 'all' && !councilCount && (employerMatches.length > 0 || titleMatches.length > 0) && (wordSearch ? nameCount === 0 : readings.length > 0 && peopleSettled && !nameSearchFailed && !people.length) && (
             <p className="salaries__hint salaries__hint--small">No disclosed name matches “{typed}”{filtered ? ' with these filters' : ''}.</p>
           )}
 
-          {results === 'all' && !wordSearch && !readings.length && !employerMatches.length && !titleMatches.length && <p className="salaries__hint">Type at least two letters of any part of a name, or part of an employer’s name or a position.</p>}
+          {results === 'all' && !wordSearch && !readings.length && !employerMatches.length && !titleMatches.length && !councilCount && <p className="salaries__hint">Type at least two letters of any part of a name, or part of an employer’s name or a position.</p>}
         </>
       )}
 
@@ -747,11 +753,10 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
           {browse === 'employers' && <EmployerBrowse
             employers={employersIndex.employers} sources={employersIndex.sources} years={employersIndex.years}
             sector={sector} range={range} layout={layout} onOpen={openEmployer}
-            orderControl={orderControl} measure={place.measure ?? 'records'}
+            measure={place.measure ?? 'records'}
             onMeasure={(measure) => setPlace((current) => ({ ...current, measure }))}
-            order={order} onOrder={setOrder}
             onSector={(name) => {
-              if (name === 'all') setPlace((current) => ({ ...current, sector: 'all', order: 'sector' }))
+              if (name === 'all') setPlace((current) => ({ ...current, sector: 'all' }))
               else go({ sector: name }, showListStart)
             }} />}
           {browse === 'people' && <h3 className="salaries__title">Highest payments by name and employer</h3>}
@@ -759,11 +764,6 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
           {browse === 'positions' && !titleFailed && <PositionBrowse titles={availableTitles} years={years} scoped={scopedTitles} filterKey={`${place.year}|${sector}`} layout={layout} onTitle={openTitle} category={place.category} onCategory={(value) => setPlace((current) => ({ ...current, category: value }))} />}
         </section>
       )}
-      {!typed && <details className="salary-coverage">
-        <summary>About the data and sources</summary>
-        <span>Full collection · {years.length} reporting periods ({years[0]}–{years.at(-1)}) · {sectors.length} sectors · {official.toLocaleString('en-CA')} records ({Math.round(official / total * 100)}%) from employer reports</span>
-        <button type="button" className="salaries__link" onClick={() => go({ browse: 'about', q: '' })}>Sources, privacy and corrections</button>
-      </details>}
     </div>,
     <PeriodRange years={years} counts={periodCounts} value={range} onChange={setRange} />,
     introduction, tabs

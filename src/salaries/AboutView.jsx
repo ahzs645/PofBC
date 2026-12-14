@@ -6,7 +6,7 @@ import { CompanionShell } from './CompanionShell.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { councilNotes, councilSourceUrl, loadCouncilPay } from './councilPay.js'
 import { CouncilSource } from './CouncilPayView.jsx'
-import { MIN_EMPLOYER_RECORDS, MIN_RANKED_STAYERS, MIN_STAYERS } from './employerStats.js'
+import { MIN_EMPLOYER_RECORDS, MIN_STAYERS } from './employerStats.js'
 
 const BASE = import.meta.env?.BASE_URL ?? '/'
 
@@ -94,9 +94,9 @@ export default function AboutView({ onBrowse }) {
           <h3 id="about-employers" className="salaries__title">Employer comparisons</h3>
           <ul>
             <li><strong>Median and average</strong> describe each employer’s disclosed records in its latest official annual schedule within the periods and sector chosen, part-year payments included. They mix different roles. Council, board, executive-only, compiled and incomplete schedules are left out.</li>
-            <li><strong>Typical raise</strong> is the median change in pay for names on both of two consecutive lists with the same threshold and period rules: at least {MIN_STAYERS} names, or {MIN_RANKED_STAYERS} to be ranked. A promotion, a part year or retroactive pay shows as a raise or a cut.</li>
+            <li><strong>Typical raise</strong> is the median change in pay for names on both of two consecutive lists with the same threshold and period rules. At least {MIN_STAYERS} names must appear on both lists. A promotion, a part year or retroactive pay shows as a raise or a cut.</li>
             <li><strong>Most added to the list</strong> counts published records, not employees or new hires, because the fixed threshold lets more people cross it each year.</li>
-            <li><strong>Rankings</strong> need at least {MIN_EMPLOYER_RECORDS} records and leave out employers whose latest disclosure is much older than the rest. For a closer comparison, choose one period and sector.</li>
+            <li><strong>Sector medians</strong> give each eligible employer equal weight. Each employer needs at least {MIN_EMPLOYER_RECORDS} disclosed employee payments. Compare pay can also combine the individual payments from employers with matching reporting dates.</li>
           </ul>
         </section>
 

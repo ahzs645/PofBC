@@ -163,6 +163,7 @@ test('role discovery preserves stricter existing payment agreement for title var
 
 test('titles published in capitals are shown in ordinary capitals; mixed case is left as published', async () => {
   const { displayTitle } = await import('./positions.js')
+  assert.equal(displayTitle('Mayors\uFFFD\u06EA Council'), 'Mayors’ Council')
   assert.equal(displayTitle('TEACHER'), 'Teacher')
   assert.equal(displayTitle('TRADES II - CARPENTER'), 'Trades II - Carpenter')
   assert.equal(displayTitle('DIRECTOR OF FINANCE'), 'Director of Finance')

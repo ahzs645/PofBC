@@ -2275,7 +2275,6 @@ button.gallery__collecting-status, .gallery__collecting-graph {
   .salaries .salaries-datatable__sort { line-height: 40px; }
   .salaries .salaries-datatable__filter { min-height: 40px; font-size: 16px; }
   .salaries .salaries__rank input { min-height: 40px; font-size: 16px; }
-  .employer-insights__tile :is(.employer-insights__label, .employer-insights__name) { min-height: 32px; display: inline-flex; align-items: center; gap: 0.3em; }
   /* Beside the sections the switch is one button: it shows the layout a tap would change to. */
   .salaries__browse-bar--sections .field--compact .segmented button[aria-pressed='true'] { display: none; }
   .salaries__browse-bar--sections .field--compact .segmented button { min-width: 36px; }

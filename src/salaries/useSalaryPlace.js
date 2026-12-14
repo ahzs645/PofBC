@@ -35,7 +35,8 @@ export const useSalaryPlace = () => {
   }
   const go = (place, label) => {
     const { place: from, trail } = current.current
-    const detail = Boolean(from.person || from.employer || from.title)
+    const municipality = from.browse === 'council' && from.councilMunicipality && from.councilMunicipality !== 'all'
+    const detail = Boolean(from.person || from.employer || from.title || municipality)
     commit(place, [...trail, { label, detail }], false)
   }
   const goBack = (fallback, distance = 1) => {

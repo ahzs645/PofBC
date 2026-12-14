@@ -10,7 +10,7 @@ const measures = [
   { value: 'median', label: 'Median pay' }
 ]
 
-export const SectorChart = ({ sectors, years, range, onSector, onOpen, measure, onMeasure, ready, failed }) => {
+export const SectorChart = ({ sectors, years, range, onSector, measure, onMeasure, ready, failed }) => {
   const ordered = [...sectors].sort((a, b) => (b[measure] ?? -Infinity) - (a[measure] ?? -Infinity) || a.name.localeCompare(b.name))
   const max = Math.max(1, ordered[0]?.[measure] ?? 0)
   const unit = measures.find((option) => option.value === measure).label
@@ -49,18 +49,6 @@ export const SectorChart = ({ sectors, years, range, onSector, onOpen, measure, 
           )
         })}
       </ul>
-      <details className="sector-directory">
-        <summary>Largest employers by sector</summary>
-        <p>Up to three per sector, by record count in each employer’s latest disclosure in the selected period.</p>
-        {ordered.map(({ name, largest }) => (
-          <div key={name}>
-            <h4>{name}</h4>
-            {largest.map(({ entry, name: employer, stats }) => (
-              <button type="button" className="salaries__link" key={entry.slug} onClick={() => onOpen(entry.slug, stats ? years[stats.year] : undefined)}>{employer}</button>
-            ))}
-          </div>
-        ))}
-      </details>
     </section>
   )
 }

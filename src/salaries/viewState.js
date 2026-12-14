@@ -16,8 +16,7 @@ const explorerParams = {
   payStat: ['pay-stat', ['mean', 'p10', 'p25', 'p75', 'p90']],
   dollars: ['salary-dollars', ['real']],
   measure: ['salary-metric', ['employers', 'median']],
-  order: ['salary-order', ['count', 'median', 'mean', 'raise', 'growth']],
-  results: ['salary-results', ['people', 'employers', 'positions']]
+  results: ['salary-results', ['people', 'employers', 'positions', 'council']]
 }
 
 // These filters belong only to the companion. Keep the main salary filters intact when visiting
@@ -52,6 +51,7 @@ export const readSalaryPlace = (search = '') => {
 
 export const salaryPlaceUrl = (href, place) => {
   const url = new URL(href)
+  url.searchParams.delete('salary-order')
   for (const [key, param] of Object.entries(PARAMETERS)) {
     const value = place[key]
     if (value && value !== 'all' && (key !== 'employerYear' || place.employer || place.title || place.personAt) && (key !== 'personTrack' || place.person)) url.searchParams.set(param, value)

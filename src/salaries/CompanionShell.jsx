@@ -1,49 +1,34 @@
-// The frame every salary section shares: the search field, a heading with its figures in tiles, the
-// browse bar with the cards/table switch, then the section's own chips and content. Council pay and
-// Workforce use it so they read, and are worked, the same way as Employers and People.
-
 import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { SalarySearchField } from './MobileFilters.jsx'
 import { LAYOUTS } from './common.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
-// The bar holds two kinds of thing. Employers, People and Positions are three ways through the same
-// payment records, and keep the period and sector chosen: a segmented control. Council pay, Workforce
-// and About share a secondary menu beside it.
+// Council pay shares the main navigation and search. Its office figures
+// and named payments stay separate from employee statistics.
 export const RECORD_BROWSE = [
   { value: 'employers', label: 'Employers' },
   { value: 'people', label: 'People' },
-  { value: 'positions', label: 'Positions' }
+  { value: 'positions', ariaLabel: 'Positions', label: <><span className="salary-full-title">Positions</span><span className="salary-short-title">Jobs</span></> },
+  { value: 'council', ariaLabel: 'Council pay', label: <>Council<span className="salary-council-suffix"> pay</span></> }
 ]
 export const OTHER_BROWSE = [
-  { value: 'council', label: 'Council pay', note: 'Mayor and councillor rates and pay' },
   { value: 'workforce', label: 'Workforce', note: 'Public service headcount and pay' },
   { value: 'about', label: 'About', note: 'Sources, privacy and corrections' }
 ]
-/** Every section with a tab of its own (About is a page of notes, not a section). */
-export const BROWSE = [...RECORD_BROWSE, ...OTHER_BROWSE.filter(({ value }) => value !== 'about')]
-
-/**
- * The sections, drawn the same on every page: SalariesView's settleBrowse finds the bar by its
- * `salaries__browse-bar--sections` class, to keep it under the reader's finger as the section
- * changes. On a collection of its own (Council pay, Workforce, About) none of the three records
- * tabs is pressed.
- */
-export const BrowseBar = ({ browse, onBrowse, layout, onLayout, tools }) => (
+export const BrowseBar = ({ browse, onBrowse, layout, onLayout }) => (
   <div className="salaries__browse-bar salaries__browse-bar--sections">
     <div className="salaries__sections">
       <Segmented ariaLabel="Browse the payment records" value={browse} onChange={onBrowse} options={RECORD_BROWSE} />
       <div className="salary-more">
         <Select aria-label="More salary sections" className="salary-more__button" menuClassName="salary-more__menu"
-          value={browse} onChange={onBrowse} display="More" searchable={false}>
+          value={browse} onChange={onBrowse} display={<><span className="salary-more__text">More</span><span className="salary-more__short" aria-hidden="true">•••</span></>} searchable={false}>
           {OTHER_BROWSE.map(({ value, label, note }) => (
             <option key={value} value={value}><strong>{label}</strong><small>{note}</small></option>
           ))}
         </Select>
       </div>
     </div>
-    {tools}
     {onLayout && <Segmented compact ariaLabel="Layout" value={layout} onChange={onLayout} options={LAYOUTS} />}
   </div>
 )

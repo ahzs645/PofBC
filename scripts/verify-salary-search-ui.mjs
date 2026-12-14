@@ -328,6 +328,57 @@ try {
     assert.equal(document.querySelector('.employer-list__head h3').textContent, name)
   })
 
+  await test('The sector chart and employer lists omit the retired panels and ordering menu', async () => {
+    await mount('', { params: '&salary-order=raise' })
+    await waitFor(() => assert.ok(document.querySelector('.sector-chart')))
+    const check = () => {
+      assert.equal(document.querySelector('.sector-directory, .salary-rankings, .salary-coverage, .employer-insights, [aria-label="Order employers"]'), null)
+      assert.doesNotMatch(document.body.textContent, /Largest employers by sector|Pay highlights|Rank employers by pay or growth|About the data and sources/)
+    }
+    check()
+    fireEvent.click(document.querySelector('.sector-chart li button'))
+    await waitFor(() => assert.ok(document.querySelector('.employer-list__head')))
+    check()
+    assert.equal(new URL(location.href).searchParams.has('salary-order'), false)
+  })
+
+  await test('Main search reaches council office figures, employee salaries and the original results', async () => {
+    await mount('Vancouver mayor')
+    const council = () => document.querySelector('section[aria-labelledby="salaries-council-results"]')
+    await waitFor(() => assert.equal(council()?.querySelector('.salaries__name')?.textContent, 'Vancouver'))
+    fireEvent.click(council().querySelector('button.salaries__card'))
+    await waitFor(() => assert.ok(document.querySelector('#council-figures')))
+    assert.equal(document.querySelector('#salaries-council-intro').textContent, 'Vancouver')
+    const offices = [...document.querySelectorAll('.council-pay__years:not(.council-pay__named) .salaries__name')]
+    assert.ok(offices.length && offices.every((node) => node.textContent === 'Mayor'))
+    fireEvent.click(within(document.querySelector('.municipal-pay-tabs')).getByRole('button', { name: 'Employee salaries' }))
+    await waitFor(() => assert.equal(document.querySelector('#salaries-employer')?.textContent, 'City of Vancouver'))
+    fireEvent.click(document.querySelector('.gallery__crumbs button'))
+    await waitFor(() => assert.ok(council()))
+    assert.equal(new URL(location.href).searchParams.get('q'), 'Vancouver mayor')
+  })
+
+  await test('Council pay opens as a primary tab and handles a missing employee collection', async () => {
+    await mount('')
+    await waitFor(() => assert.ok(document.querySelector('.sector-chart')))
+    fireEvent.click(within(document.querySelector('.salaries__sections')).getByRole('button', { name: 'Council pay' }))
+    await waitFor(() => assert.ok(document.querySelector('#salaries-council-results')))
+    search('Alert Bay')
+    fireEvent.click(document.querySelector('.council-pay .salaries__card'))
+    await waitFor(() => assert.match(document.body.textContent, /Employee salary records for Alert Bay are unavailable/))
+    assert.equal(document.querySelector('.municipal-pay-tabs'), null)
+  })
+
+  await test('A missing council file keeps the other search results and can be retried', async () => {
+    const path = '/salaries/council-pay.json'
+    const { faults } = await mount('Vancouver', { faults: new Map([[path, 500]]) })
+    await readyEmployer('Vancouver', employerBySlug('city-of-vancouver'))
+    await waitFor(() => assert.match(document.body.textContent, /Retry council pay/))
+    faults.clear()
+    fireEvent.click(within(document.body).getByRole('button', { name: 'Retry council pay' }))
+    await waitFor(() => assert.ok(document.querySelector('#salaries-council-results')))
+  })
+
   await test('An employer comparison keeps the trend, distribution and dollar basis in sync', async () => {
     await mount('')
     await waitFor(() => assert.ok(document.querySelector('.pay-launch')))

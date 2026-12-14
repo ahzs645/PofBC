@@ -19,9 +19,9 @@ import { DataTable } from './DataTable.jsx'
 import { TitleCard } from './TitlePage.jsx'
 import { GrowthTip, rateColumn } from './Growth.jsx'
 import { Segmented } from '../site/Segmented.jsx'
-import { employerRanking, employerSnapshot, MIN_EMPLOYER_RECORDS } from './employerStats.js'
+import { employerSnapshot, MIN_EMPLOYER_RECORDS } from './employerStats.js'
 import { medianOf } from './growth.js'
-import { EmployerInsights, EMPLOYER_ORDERS, employerRate, useEmployerStatistics } from './EmployerInsights.jsx'
+import { employerRate, useEmployerStatistics } from './useEmployerStatistics.js'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { isJobCategory, JOB_CATEGORIES, jobCategory, jobCategoryCounts, jobCategoryLabel } from './jobCategories.js'
 import { useScrollRow } from './MobileFilters.jsx'
@@ -58,7 +58,7 @@ export const EmployerCard = ({ entry, years, range, onOpen, stats, sources }) =>
 /** The Financial Information Act's threshold: said once in the notes, and on a card only when it differs. */
 export const STANDARD_THRESHOLD = 75000
 
-export const EmployerBrowse = ({ orderControl, employers, years, sector, range, layout, onOpen, onSector, sources, measure, onMeasure, order, onOrder }) => {
+export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen, onSector, sources, measure, onMeasure }) => {
   const { data: statistics, failed, retry } = useEmployerStatistics(years)
   const inRange = within(range)
   const visible = employers.filter((entry) => (sector === 'all' || entry.sector === sector) && entry.counts.some((value, at) => value && inRange(at)))
@@ -85,10 +85,9 @@ export const EmployerBrowse = ({ orderControl, employers, years, sector, range, 
 
   const latestCount = ({ entry }) => entry.counts.findLast((value, at) => value && inRange(at)) ?? 0
   const byLatestCount = (a, b) => latestCount(b) - latestCount(a)
-  const measured = order === 'sector' ? rows : employerRanking(rows, order)
   const eligibleMedian = ({ stats }) => stats && stats.count >= MIN_EMPLOYER_RECORDS && Number.isFinite(stats.median)
-  const overview = layout !== 'table' && order === 'sector' && sector === 'all' && rows.length > 0
-  const insights = <EmployerInsights rows={rows} years={years} ready={Boolean(statistics)} failed={failed} onRetry={retry} onOpen={onOpen} onOrder={onOrder} />
+  const overview = layout !== 'table' && sector === 'all' && rows.length > 0
+  const statisticsError = failed && <p className="salaries__hint" role="alert">Employer statistics could not be loaded. <button type="button" className="salaries__link" onClick={retry}>Retry statistics</button></p>
   if (overview) {
     const groups = new Map()
     for (const row of rows) {
@@ -100,43 +99,37 @@ export const EmployerBrowse = ({ orderControl, employers, years, sector, range, 
       return {
         name, employers: list.length,
         records: list.reduce((sum, row) => sum + row.records, 0),
-        median: medianOf(eligible.map((stats) => stats.median)), measured: eligible.length,
-        largest: list.sort(byLatestCount).slice(0, 3)
+        median: medianOf(eligible.map((stats) => stats.median)), measured: eligible.length
       }
     })
-    return <div className="employer-overview">
-      <SectorChart sectors={sectors} years={years} range={range} measure={measure} onMeasure={onMeasure} onSector={onSector} onOpen={onOpen} ready={Boolean(statistics)} failed={failed} />
-      <details className="salary-rankings">
-        <summary>Rank employers by pay or growth</summary>
-        {orderControl}
-        {insights}
-      </details>
-    </div>
+    return <>
+      <SectorChart sectors={sectors} years={years} range={range} measure={measure} onMeasure={onMeasure} onSector={onSector} ready={Boolean(statistics)} failed={failed} />
+      {statisticsError}
+    </>
   }
 
-  // Keep the controls above results on narrow screens, even for a ranked list.
-  const byMedian = sector !== 'all' && measure === 'median' && order === 'sector' && layout === 'cards'
+  const byMedian = sector !== 'all' && measure === 'median' && layout === 'cards'
   const eligiblePay = (row) => eligibleMedian(row) ? row.stats.median : -Infinity
   const eligibleCount = byMedian ? rows.filter(eligibleMedian).length : 0
-  const sorted = order === 'sector' ? [...rows].sort((a, b) =>
-    (byMedian && eligiblePay(b) - eligiblePay(a)) || byLatestCount(a, b)) : measured
+  const sorted = [...rows].sort((a, b) =>
+    (byMedian && eligiblePay(b) - eligiblePay(a)) || byLatestCount(a, b))
   return <>
     <div className="employer-list__head">
-      {(sector !== 'all' || order !== 'sector') && <button type="button" className="salaries__link" onClick={() => onSector('all')}>← All sectors</button>}
-      <h3 className="salaries__title">{order !== 'sector' ? EMPLOYER_ORDERS.find((item) => item.value === order).label : sector === 'all' ? 'Employers' : sector}</h3>
-      <span className="salaries__meta" role="status">{count(measured.length, 'employer', 'employers')}{order !== 'sector' && ' with eligible statistics'}</span>
+      {sector !== 'all' && <button type="button" className="salaries__link" onClick={() => onSector('all')}>← All sectors</button>}
+      <h3 className="salaries__title">{sector === 'all' ? 'Employers' : sector}</h3>
+      <span className="salaries__meta" role="status">{count(rows.length, 'employer', 'employers')}</span>
     </div>
     {byMedian && statistics && <p className="salaries__meta">{eligibleCount
       ? <>{count(eligibleCount, 'employer qualifies', 'employers qualify')} for the sector median. Eligible employers appear first, ordered by median pay.</>
       : 'No employers qualified for a sector median in this period.'}</p>}
     {layout === 'table'
-      ? <DataTable compare key={order} data={measured} columns={columns} sorting={[{ id: order === 'sector' ? 'records' : order, desc: true }]} label="Employers" />
+      ? <DataTable compare data={rows} columns={columns} sorting={[{ id: 'records', desc: true }]} label="Employers" />
       : sorted.length
-        ? <Paged list={sorted} size={24} reset={`${sector}|${range}|${order}`}>
+        ? <Paged list={sorted} size={24} reset={`${sector}|${range}`}>
           {(page) => <div className="salaries__grid">{page.map(({ entry, stats }) => <EmployerCard key={entry.slug} entry={entry} stats={stats} years={years} range={range} sources={sources} onOpen={onOpen} />)}</div>}
         </Paged>
-        : <p className="salaries__hint">{!rows.length ? 'No records in this sector and period. Try different filters.' : statistics ? 'No comparable employee statistics in this selection. Choose other periods or a different ranking.' : failed ? 'Choose By sector to browse while statistics are unavailable.' : 'Loading organization statistics…'}</p>}
-    {insights}
+        : <p className="salaries__hint">No records in this sector and period. Try different filters.</p>}
+    {statisticsError}
   </>
 }
 

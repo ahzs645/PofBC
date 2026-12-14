@@ -4,7 +4,7 @@ import { Segmented } from '../site/Segmented.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
 
 /** One search state, visible on every salary page and also in the mobile filter sheet. */
-export const SalarySearchField = ({ value, onChange, labelled = false, label = 'Search', placeholder, help: helpText, ariaLabel = 'Search a name, an employer or a position' }) => {
+export const SalarySearchField = ({ value, onChange, labelled = false, label = 'Search', placeholder, help: helpText, ariaLabel = 'Search a name, an employer, a position or a council' }) => {
   const id = useId()
   const help = `${id}-help`
   return (
@@ -23,7 +23,7 @@ export const SalarySearchField = ({ value, onChange, labelled = false, label = '
         <span className="salaries__tip">
           <button type="button" className="salaries__tip-button" aria-label={helpText ? 'How this search works' : 'How names are searched'} aria-describedby={help}>i</button>
           <span role="tooltip" id={help} className="salaries__tip-text">
-            {helpText ?? 'Search any part of a name, in any order, such as “Milad” or “Milad Fathi”. Partial words work too. Use a comma for a precise surname-first search, as in “Van der Meer, J”.'}
+            {helpText ?? 'Search a name in any order, an employer, a position or a council, such as “Vancouver mayor”. Use a comma for a precise surname-first search, as in “Van der Meer, J”.'}
           </span>
         </span>
       </span>
