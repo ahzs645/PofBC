@@ -1,0 +1,586 @@
+{
+  "airport-cypz-illustrated-banner": {
+    "proof": "044",
+    "page": 3,
+    "findings": [
+      {
+        "label": "Airport website",
+        "relation": "Source search",
+        "url": "https://burnslakeairport.com/",
+        "finding": "The airport masthead points to a JPEG banner. The six linked pages and three airport news posts checked had no linked SVG, PDF, EPS or artwork archive."
+      },
+      {
+        "label": "Publisher’s banner",
+        "relation": "Design reference",
+        "url": "https://burnslakeairport.com/LakesDistrictAirport_WebsiteBanner_091525.jpg",
+        "finding": "1,800 × 450 site banner. The aircraft overlaps the cream text. The isolated title is a reconstruction.",
+        "file": "identity-airports/cypz/illustrated-banner.jpg",
+        "sha256": "1292e280f8dc93fe2c6be539ba3ca03d73fe9c49f32b75c9eb83c923f04d8ddc"
+      },
+      {
+        "label": "Norwester specimen",
+        "relation": "Font comparison",
+        "url": "https://jamiewilson.github.io/norwester/",
+        "finding": "Type check only. Norwester v1.2 has rounded B and R bowls that differ from the square corners of the banner."
+      }
+    ]
+  },
+  "sd9-castlegar-1991": {
+    "proof": "053",
+    "page": 4,
+    "findings": [
+      {
+        "label": "Castlegar letterhead · p. 174",
+        "relation": "Design reference",
+        "url": "https://depot-e.uqtr.ca/id/eprint/5345/1/000606437.pdf#page=174",
+        "finding": "The 1991 Castlegar letterhead on PDF page 174 is a monochrome JBIG2 scan. The page has OCR text and no drawn paths.",
+        "file": "education/school-districts/logos/recovered/sd9-castlegar-1991.png",
+        "sha256": "4bdd7e74ef1be25e458c24b281af823a4d16fd733bd9918143bebe1d33361557"
+      },
+      {
+        "label": "Current school district",
+        "relation": "Other design",
+        "url": "https://www.sd20.bc.ca/",
+        "finding": "The current district website shows the Kootenay-Columbia SD20 identity. No historical SD9 vector was located there."
+      }
+    ]
+  },
+  "airport-cycw-signature": {
+    "proof": "055",
+    "page": 5,
+    "findings": [
+      {
+        "label": "Engagement survey · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://www.chilliwackairport.ca/_uploads/_pdfs/magnum-management-inc-community-engagement-fillable-1-1.pdf#page=1",
+        "finding": "The airport’s community engagement survey, page 1, embeds the CYCW mark as a 422 × 225 JPEG with a transparency mask."
+      },
+      {
+        "label": "Airport masthead",
+        "relation": "Design reference",
+        "url": "https://www.chilliwackairport.ca/assets/images/layout/top-logo.png",
+        "finding": "The airport masthead is the same 422 × 225 PNG as the saved reference. It shows the lighter green edges on both peaks.",
+        "file": "identity-airports/cycw/signature.png",
+        "sha256": "ac7d9053b6802295bc78c49803235d6d2597f110f7ccf00161ffa83c9197cd4a"
+      },
+      {
+        "label": "Airport documents",
+        "relation": "Source search",
+        "url": "https://www.chilliwackairport.ca/documents",
+        "finding": "The airport documents page links to the survey. No separate vector brand package was listed."
+      }
+    ]
+  },
+  "source-recovered-municipal-trail-website-logo": {
+    "proof": "060",
+    "page": 6,
+    "findings": [
+      {
+        "label": "City organizational chart · p. 1",
+        "relation": "Original paths",
+        "url": "https://trail.ca/wp-content/uploads/2026/07/Org-Chart.pdf",
+        "finding": "Page 1, lower-left footer. Extracted seven original outline paths, including the script and shadow. No bitmap. Source colours are white, green and black over blue.",
+        "file": "identity-municipal/trail/explore-your-trail-reversed.svg",
+        "sha256": "cf23a8620878607f15493fe6887ab35578387defa41c48d534c56da6b5be6d60"
+      },
+      {
+        "label": "Active Transportation Plan · p. 2",
+        "relation": "Original paths",
+        "url": "https://trail.ca/wp-content/uploads/2026/06/Active-Transportation-Plan.pdf",
+        "finding": "PDF p. 2, lower-left footer. Extracted the seven blue, black and green paths unchanged. The PDF uses lighter colours and rounds its control points. The script shadow sits over the letters as on the website.",
+        "file": "identity-municipal/trail/explore-your-trail-blue.svg",
+        "sha256": "092f480d378ea2f8c6926ce837884a8b134a1c786d89a21c4154cde5eb681975"
+      },
+      {
+        "label": "Website palette",
+        "relation": "Design reference",
+        "url": "https://trail.ca/wp-content/uploads/2026/03/trail_logo-blue.png",
+        "finding": "City of Trail website. The blue #2E72B9, green #89AF00 and black #231F20 come from opaque pixels in this PNG.",
+        "file": "identity-recovered/municipalities/trail/website-logo.png",
+        "sha256": "778bd3bf9965e0647637ca48611088cdcada3d48414bd3989333ab1ec7381980"
+      },
+      {
+        "label": "Annual report · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://trail.ca/wp-content/uploads/2026/07/2025-Annual-Report-Final.pdf",
+        "finding": "2025 annual report, p. 1. The reversed logo is an embedded raster."
+      },
+      {
+        "label": "City media library",
+        "relation": "Source search",
+        "url": "https://trail.ca/wp-json/wp/v2/media?search=logo",
+        "finding": "The public media catalogue lists blue and reversed PNGs for this logo."
+      }
+    ]
+  },
+  "source-recovered-municipal-highlands-website-logo": {
+    "proof": "072",
+    "page": 7,
+    "findings": [
+      {
+        "label": "Municipal artwork",
+        "relation": "Design reference",
+        "url": "https://www.highlands.ca/sites/31/files/Highlands-transparent-logo.png",
+        "finding": "Official transparent PNG, 1000 × 649. The leaf pixels have a brighter green than the trunk. Measured colours and redrew the illustration and both lines of lettering.",
+        "file": "identity-recovered/municipalities/highlands/website-logo.png",
+        "sha256": "80e57d4789f3c845fe366de0759fdbee94ef717e0c99f01c5da154c427773e5c"
+      },
+      {
+        "label": "2025 annual report · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://www.highlands.ca/sites/31/files/2026-07/2025%20Annual%20Report%20with%20Financial%20Statements%20FINAL.pdf",
+        "finding": "2025 annual report, p. 1. The matching logo is an embedded 621 × 403 bitmap."
+      },
+      {
+        "label": "2024 annual report · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://www.highlands.ca/sites/31/files/2025-06/2024%20Annual%20Report%20-%20FINAL_5.pdf",
+        "finding": "2024 annual report, p. 1. The logo is a 621 × 403 bitmap."
+      },
+      {
+        "label": "Strategic plan · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://www.highlands.ca/sites/31/files/2026-03/2023-2026%20Strategic%20Plan%202026.pdf",
+        "finding": "2023–2026 strategic plan, p. 1. The logo is a 704 × 479 bitmap."
+      },
+      {
+        "label": "Land use map · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://www.highlands.ca/sites/31/files/2025-06/277%20-%20OCP%20Map%202.1-%20Land%20Use%20Designations%20May%2020%2C%202025.pdf",
+        "finding": "OCP Map 2.1, p. 1. The map is vector artwork, but the black logo in the upper right is a 968 × 644 raster."
+      },
+      {
+        "label": "Parks and trails map · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://www.highlands.ca/sites/31/files/2026-05/Highlands%20Parks%20and%20Trails%20Map_2026.pdf",
+        "finding": "Parks and Trails 2026, p. 1. The upper-right black logo is a 720 × 479 bitmap in a vector map."
+      }
+    ]
+  },
+  "minfile-early-web": {
+    "proof": "110",
+    "page": 8,
+    "findings": [
+      {
+        "label": "Geological survey · p. 140",
+        "relation": "Design reference",
+        "url": "https://cmscontent.nrs.gov.bc.ca/geoscience/PublicationCatalogue/GeologyExplorationMining/BCGS_EXP1998-00.pdf#page=140",
+        "finding": "Printed p. E-9, PDF p. 140. The page contains a 1,696 × 2,249 monochrome scan and no drawn paths. The boxed text is in the scan.",
+        "file": "identity-collected/bcgs-minfile/web-inventory.png",
+        "sha256": "9d26f0c6d8f6f19e50a73a9244c843ddfee61cb7069c92bf26a33cef92243938"
+      },
+      {
+        "label": "MINFILE manual · p. 10",
+        "relation": "Other design",
+        "url": "https://cmscontent.nrs.gov.bc.ca/geoscience/MINFILE/MINFILE_usermanual.pdf#page=10",
+        "finding": "2007 user manual, p. 10. The 723 × 444 desktop screenshot shows a separate, later treatment.",
+        "file": "identity-collected/bcgs-minfile/desktop-2007.jpeg",
+        "sha256": "77ace1381a21bb81470783d1c8ed03ab4a0911739f90706b57a23127d11e760a"
+      },
+      {
+        "label": "Current provincial masthead",
+        "relation": "Other design",
+        "url": "https://minfile.gov.bc.ca/images/logo_bcgov_minfile.gif",
+        "finding": "The inventory homepage uses a GIF for its government masthead. It is a different design."
+      }
+    ]
+  },
+  "recovered-nvit-rider-initials-1999": {
+    "proof": "114",
+    "page": 9,
+    "findings": [
+      {
+        "label": "Windspeaker · April 1999 · p. 54",
+        "relation": "Design reference",
+        "url": "https://windspeaker.com/sites/default/files/2019-12/April%201999.pdf#page=54",
+        "finding": "Windspeaker, April 1999, p. 54 (print p. 34). The rider and initials are part of a halftone page scan. No vector drawing objects.",
+        "file": "identity-vector-recovery-2026-11-26/nicola-valley-institute-of-technology/nvit-rider-initials-1999.png",
+        "sha256": "8812dc8b407715950b5d52185b114cd2933e9b1b136f0d0c3b427c0d879ba8dc"
+      },
+      {
+        "label": "Windspeaker · March 2001 · p. 35",
+        "relation": "Supporting detail",
+        "url": "https://windspeaker.com/sites/default/files/2019-12/March%202001.pdf#page=35",
+        "finding": "Windspeaker, March 2001, p. 35. A clearer scan helped refine the rider and the tiny ground mark. It lacks the NVIT initials and contains no vector paths.",
+        "file": "identity-collected/logo-review/nvit-rider-2001-detail.png",
+        "sha256": "c96996e8aa8c426ff5a6f3faed326dfdcf6b7a56e79a750c6008611d7addbf06"
+      },
+      {
+        "label": "Windspeaker · May 1993 · p. 23",
+        "relation": "Other design",
+        "url": "https://www.windspeaker.com/sites/default/files/2019-12/May%2010%2C%201993.pdf#page=23",
+        "finding": "Windspeaker, May 1993, p. 23. This earlier version has a circular border and no initials. The page is a scan with no drawn paths."
+      }
+    ]
+  },
+  "recovered-nvit-eagle-colour-2012-report": {
+    "proof": "115",
+    "page": 10,
+    "findings": [
+      {
+        "label": "2012 report · p. 1",
+        "relation": "Archived reference",
+        "url": "https://www2.gov.bc.ca/assets/gov/environment/climate-change/cnar/2012/ps/nvit_2012.pdf#page=1",
+        "finding": "2012 Carbon Neutral Action Report, p. 1. The archive records an embedded 406 × 286 bitmap, PDF object 167. The live link returned HTTP 503. Used the archived extraction.",
+        "file": "identity-vector-recovery-2026-11-26/nicola-valley-institute-of-technology/nvit-eagle-colour-2012-report.png",
+        "sha256": "52107104a662438e2e6325d21dbeda282a7deb06bd3961e295629c62f8bc1baa"
+      },
+      {
+        "label": "Quick Facts · p. 1",
+        "relation": "Other design",
+        "url": "https://www.nvit.ca/wp-content/uploads/2025/12/NVIT-Quick-Facts-May-2025.pdf#page=1",
+        "finding": "NVIT Quick Facts, p. 1. The eagle at upper left is a 275 × 165 bitmap, PDF object 23. The lettering differs from the 2012 version."
+      },
+      {
+        "label": "Admissions form · p. 1",
+        "relation": "Other design",
+        "url": "https://www.nvit.ca/wp-content/uploads/2024/09/Application-for-Admission-Form.pdf#page=1",
+        "finding": "NVIT application form, p. 1. The upper-left eagle is a 476 × 476 bitmap, object 306, with the full name. The PDF’s other drawn objects are unrelated."
+      },
+      {
+        "label": "Accountability plan · p. 1",
+        "relation": "Other design",
+        "url": "https://www.nvit.ca/wp-content/uploads/2025/10/Institutional-Accountability-Plan-Report-24-25.pdf#page=1",
+        "finding": "NVIT Accountability Plan 2024–25, cover. A 234 × 234 bitmap, PDF object 96, adds the full institute name below the initials."
+      },
+      {
+        "label": "Current NVIT website mark",
+        "relation": "Other design",
+        "url": "https://www.nvit.ca/wp-content/uploads/2023/12/new-main-logo-color.png",
+        "finding": "NVIT’s current website displays a horizontal PNG. Matching SVG, PDF and EPS filenames on its server returned HTTP 404."
+      }
+    ]
+  },
+  "school-district-70-logo-current": {
+    "proof": "121",
+    "page": 11,
+    "findings": [
+      {
+        "label": "School district website",
+        "relation": "Supporting detail",
+        "url": "https://www.sd70.bc.ca",
+        "finding": "The district site still references the SVG. The archived copy contains two original circles and a 585 × 299 embedded raster. Both circles were retained."
+      },
+      {
+        "label": "Original district SVG",
+        "relation": "Original paths",
+        "url": "https://sb45storage.blob.core.windows.net/pub/themes/Sd70/images/logo.svg",
+        "finding": "District SVG. The storage host blocked a fresh download. The archived original preserves the full pale blue rim and white disc.",
+        "file": "education/school-districts/logos/sd070.svg",
+        "sha256": "2f3d46dce797f493ab53ae42b4da6075603b6c9cd827ddb34f45e2d9decb0a21"
+      },
+      {
+        "label": "Financial plan · cover",
+        "relation": "Supporting detail",
+        "url": "https://media.sd70.bc.ca/media/Default/medialib/2026-27-2028-29-multi_year_financial_plan_final.6bbd5b12998.pdf#page=1",
+        "finding": "Multi-Year Financial Plan 2026/27, cover. PDF object 1254 is a 585 × 299 bitmap showing the same painted landscape."
+      },
+      {
+        "label": "Interim report · cover",
+        "relation": "Other design",
+        "url": "https://media.sd70.bc.ca/media/Default/medialib/sd070_2026-interim-progress-report.4dd73412891.pdf#page=1",
+        "finding": "Interim Progress Report 2026, cover. The version without the circle is a 320 × 177 bitmap, PDF object 23."
+      },
+      {
+        "label": "Facilities plan · cover",
+        "relation": "Other design",
+        "url": "https://media.sd70.bc.ca/media/Default/medialib/sd70-pacific-rim-lrfp-april-2024.4c6fd68166.pdf#page=1",
+        "finding": "Long Range Facilities Plan, cover. The SD70 text variation is a raster, object 6628. The page has no vector drawings."
+      },
+      {
+        "label": "Strategic plan · p. 11",
+        "relation": "Supporting detail",
+        "url": "https://media.sd70.bc.ca/media/Default/medialib/strategic-planning-presentation-2023.7e4aee5180.pdf#page=11",
+        "finding": "Strategic plan, p. 11. The logo in the contact panel is a reduced 114 × 59 bitmap, object 308."
+      }
+    ]
+  },
+  "source-recovered-municipal-hazelton-website-logo": {
+    "proof": "160",
+    "page": 12,
+    "findings": [
+      {
+        "label": "Village masthead",
+        "relation": "Design reference",
+        "url": "https://hazelton.ca/wp-content/uploads/2019/09/Hazelton-300x236.png",
+        "finding": "Municipal header, 300 × 236 PNG. This version sets the type, colour and layout.",
+        "file": "identity-recovered/municipalities/hazelton/website-logo.png",
+        "sha256": "d9047d1a4604c82bbcb9b0b0dda8f5d41e9e1ca377c69f01b083159ad6682eea"
+      },
+      {
+        "label": "Seal with sternwheeler",
+        "relation": "Supporting detail",
+        "url": "https://hazelton.ca/wp-content/uploads/2020/06/VoH-logo-no-background.png",
+        "finding": "Municipal seal, 1080 × 1052 PNG. The alternate circular treatment clarifies the wheel, windows, smoke and waves.",
+        "file": "identity-collected/logo-review/hazelton-seal.png",
+        "sha256": "a9ce3b55dd6bdf984573cc9a6a406359beaad751ce63f466c53c02b1385806e9"
+      },
+      {
+        "label": "2021 annual report · p. 1",
+        "relation": "Other design",
+        "url": "https://hazelton.ca/?mdocs-file=2467",
+        "finding": "2021 annual report, p. 1. The monochrome boat is a 301 × 245 bitmap, with the title above it."
+      },
+      {
+        "label": "2020 annual report · p. 1",
+        "relation": "Other design",
+        "url": "https://hazelton.ca/wp-content/uploads/2021/11/Annual-Report-Consolidated.pdf",
+        "finding": "2020 annual report, p. 1. The boat is a 301 × 245 bitmap."
+      },
+      {
+        "label": "2024 annual report · p. 1",
+        "relation": "Other design",
+        "url": "https://hazelton.ca/?mdocs-file=2657",
+        "finding": "2024 annual report, p. 1. A 238 × 232 bitmap shows the circular variant."
+      },
+      {
+        "label": "Economic plan · p. 1",
+        "relation": "Other design",
+        "url": "https://hazelton.ca/?mdocs-file=2564",
+        "finding": "2024–2026 economic development plan, p. 1. The circular variant is a 324 × 316 bitmap."
+      },
+      {
+        "label": "Municipal media library",
+        "relation": "Source search",
+        "url": "https://hazelton.ca/wp-json/wp/v2/media?search=logo&per_page=100",
+        "finding": "Municipal media search for logo artwork yielded only raster files."
+      }
+    ]
+  },
+  "tourism-northern-rockies-2015": {
+    "proof": "169",
+    "page": 13,
+    "findings": [
+      {
+        "label": "2013 travel guide · p. 38",
+        "relation": "Archived reference",
+        "url": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/5a61b69d-7ee3-460b-9638-ff6b76e8a143/content#page=38",
+        "finding": "2013 travel guide, p. 38. The archived PDF audit records an image-backed logo with zero paths. Used the held 494 × 194 crop for the lettering. A new download timed out.",
+        "file": "identity-collected/northern-bc-travel-guides/tourism-northern-rockies-2013.png",
+        "sha256": "f51934eff3eb03c8d75e141db1c8e73032e7d50559efca2847f8e4a85d3a66fe"
+      },
+      {
+        "label": "2015 travel guide · p. 38",
+        "relation": "Archived reference",
+        "url": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2704bdf5-89c5-4778-a978-ba04e1ab02dd/content#page=38",
+        "finding": "2015 travel guide, p. 38. The archived PDF audit records an image-backed logo with zero paths. Used this 258 × 132 reference for the peaks and the full view. A new download timed out.",
+        "file": "identity-collected/northern-bc-travel-guides/tourism-northern-rockies-2015.png",
+        "sha256": "091069386b75c09dcfff6fc72a7cee75be81d8bb700079fb6f3b401d0358d4a1"
+      },
+      {
+        "label": "Visitor information centre",
+        "relation": "Unavailable",
+        "url": "https://www.tourismnorthernrockies.ca/planning/visitor-info-centre",
+        "finding": "Visitor information page returned HTTP 403. No useable vector was obtained."
+      }
+    ]
+  },
+  "fort-nelson-adventure-peak-2012": {
+    "proof": "170",
+    "page": 14,
+    "findings": [
+      {
+        "label": "2012 travel guide · p. 40",
+        "relation": "Archived reference",
+        "url": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a30e5117-4e75-43f6-b52e-017cdba837e7/content#page=40",
+        "finding": "2012 travel guide, p. 40. The archived PDF audit records one placed image and zero paths in this region. Used the held 1144 × 440 advertisement crop. A new download timed out.",
+        "file": "identity-collected/northern-bc-travel-guides/fort-nelson-adventure-peak-2012.png",
+        "sha256": "451cb663b90f7775b161a1f85044f09f120ec342d8f2591d6e9010fd618a4260"
+      },
+      {
+        "label": "Visitor information centre",
+        "relation": "Unavailable",
+        "url": "https://www.tourismnorthernrockies.ca/planning/visitor-info-centre",
+        "finding": "The visitor information page returned HTTP 403. No matching editable file could be verified."
+      },
+      {
+        "label": "Municipal website",
+        "relation": "Unavailable",
+        "url": "https://www.northernrockies.ca/en/index.aspx",
+        "finding": "The municipal home page returned HTTP 403."
+      }
+    ]
+  },
+  "source-recovered-municipal-port-mcneill-website-logo": {
+    "proof": "174",
+    "page": 15,
+    "findings": [
+      {
+        "label": "Community plan · pp. 51–57",
+        "relation": "Supporting detail",
+        "url": "https://portmcneill.ca/wp-content/uploads/2022/04/No.-704-2021-Official-Community-Plan-with-plan.pdf#page=57",
+        "finding": "The town’s community plan, PDF pages 51–57, shows the tree mark as a raster alongside a later logo. Page 57 uses a 685 × 400 image."
+      },
+      {
+        "label": "Town website logo",
+        "relation": "Design reference",
+        "url": "https://portmcneill.ca/wp-content/themes/portmcneill/images/shell/portmcneill-logo.svg",
+        "finding": "The town’s SVG file embeds a JPEG. Its file hash matches the archived source.",
+        "file": "identity-recovered/municipalities/port-mcneill/website-logo.jpg",
+        "sha256": "17b7ab30700ee06dbb881ffd96ddcae7ad659783e3bca3a3b23417e96269a568"
+      },
+      {
+        "label": "2020 annual report · cover",
+        "relation": "Supporting detail",
+        "url": "https://portmcneill.ca/wp-content/uploads/2021/07/2020-Annual-Report.pdf#page=1",
+        "finding": "The 2020 annual report cover also uses the tree logo as a 117 × 68 image."
+      },
+      {
+        "label": "2024 annual report · cover",
+        "relation": "Other design",
+        "url": "https://portmcneill.ca/wp-content/uploads/2025/06/2024-TOPM-Annual-Report_FINAL.pdf#page=1",
+        "finding": "The 2024 annual report cover uses a different mountain-and-wave logo on a full-page image."
+      },
+      {
+        "label": "2023 annual report · cover",
+        "relation": "Other design",
+        "url": "https://portmcneill.ca/wp-content/uploads/2025/02/2023-TOPM-Annual-Report-OFFICIAL-1.pdf#page=1",
+        "finding": "The 2023 annual report has the newer mountain-and-wave design on its raster cover."
+      },
+      {
+        "label": "Transportation plan · cover",
+        "relation": "Other design",
+        "url": "https://portmcneill.ca/wp-content/uploads/2021/07/ATNP-Final.pdf#page=1",
+        "finding": "The Active Transportation Plan cover shows the later circular logo."
+      },
+      {
+        "label": "2022 report · cover",
+        "relation": "Other design",
+        "url": "https://portmcneill.ca/wp-content/uploads/2024/01/Port-McNeill-2023-Annual-Report-1.pdf#page=1",
+        "finding": "The report for 2022 has a script signature with a maple leaf on the cover, a different design."
+      },
+      {
+        "label": "Town media library",
+        "relation": "Source search",
+        "url": "https://portmcneill.ca/wp-json/wp/v2/media?search=logo&per_page=100",
+        "finding": "A search of the town’s media library for logo files returned raster assets only."
+      },
+      {
+        "label": "Circular town emblem",
+        "relation": "Other design",
+        "url": "https://portmcneill.ca/wp-content/uploads/2021/01/PortMcNeill_Logo-2020.jpg",
+        "finding": "The town’s 2020 logo file depicts the alternate circular mountain-and-wave design.",
+        "file": "identity-collected/logo-review/port-mcneill-emblem.jpg",
+        "sha256": "787033fc9fa4b82679f39ba53f9a5b6cf1475c5eaa0cba8aeddd15408f7d6262"
+      }
+    ]
+  },
+  "travel-penticton-website-reverse": {
+    "proof": "180",
+    "page": 16,
+    "findings": [
+      {
+        "label": "Black wordmark · full resolution",
+        "relation": "Design reference",
+        "url": "https://visitpenticton.com/wp-content/uploads/2020/05/Travel_Penticton_K.jpg",
+        "finding": "Visit Penticton media library. Black wordmark, 1120 × 282 JPEG. Used for the newly drawn letter shapes and proportions.",
+        "file": "identity-collected/logo-review/travel-penticton-black.jpg",
+        "sha256": "531c9122e0738d6e2b660f8f787cea464024f27859e6300492324f3730d3c378"
+      },
+      {
+        "label": "White website header",
+        "relation": "Design reference",
+        "url": "https://travelpenticton.com/wp-content/uploads/2017/06/img-logo-travel-penticton.png",
+        "finding": "Official reverse header, 200 × 51 PNG. Confirms the white colourway.",
+        "file": "identity-collected/tourism-partners/travel-penticton-website-reverse.png",
+        "sha256": "c28ae574febc741828adacaee6dcffac612559350d2ea55942ab516896b1836b"
+      },
+      {
+        "label": "2017 year-end report",
+        "relation": "Unavailable",
+        "url": "https://www.travelpenticton.com/wp-content/uploads/2018/04/2017-Year-End-Report.pdf#page=1",
+        "finding": "2017 report cited by the archive. Request returned HTTP 403, so its geometry could not be checked."
+      },
+      {
+        "label": "Destination news release",
+        "relation": "Other design",
+        "url": "https://visitpenticton.com/wp-content/uploads/2026/10/2026-10-14-Penticton-ranks-among-worlds-top-travel-destinations.pdf#page=1",
+        "finding": "The page 1 header is a 279-pixel-wide image with the different VISIT wording."
+      },
+      {
+        "label": "City agenda · p. 27",
+        "relation": "Other design",
+        "url": "https://www.penticton.ca/sites/default/files/uploads/meetings/agendas/2016-11-15%20Regular%20Agenda%20Package.pdf#page=27",
+        "finding": "Page 27 describes the merger and shows the city logo rather than the Travel wordmark."
+      }
+    ]
+  },
+  "municipal-queen-charlotte-protocol-2006-circle": {
+    "proof": "185",
+    "page": 17,
+    "findings": [
+      {
+        "label": "Community protocol · p. 1",
+        "relation": "Design reference",
+        "url": "https://static1.squarespace.com/static/66a42eb6e157224ea438eb79/t/685045e42a481475eaf7f02a/1750091239792/Protocol_QCC.pdf",
+        "finding": "2006 protocol, p. 1. The circular script is part of the 1654 × 2153 scan. There are no paths or embedded fonts.",
+        "file": "identity-recovered/municipalities/daajing-giids/queen-charlotte-protocol-2006.png",
+        "sha256": "de7a299209ba7ba4739f53de6b72252ceaa7f9ee37a2c2e63815efe630605c16"
+      },
+      {
+        "label": "2007 annual report · p. 1",
+        "relation": "Other design",
+        "url": "https://daajinggiids.civicweb.net/document/4512/",
+        "finding": "2007 annual report, p. 1. A 634 × 520 bitmap shows a different landscape logo."
+      },
+      {
+        "label": "Village Voice · p. 6",
+        "relation": "Other design",
+        "url": "https://daajinggiids.civicweb.net/document/46310/",
+        "finding": "Village Voice, p. 6. The newer Daajing Giids logo differs from the 2006 circular wordmark."
+      },
+      {
+        "label": "Village media library",
+        "relation": "Source search",
+        "url": "https://daajinggiids.ca/wp-json/wp/v2/media?search=protocol&per_page=100",
+        "finding": "Current municipal media search returned only a mail-survey image for “protocol”."
+      }
+    ]
+  },
+  "source-recovered-municipal-new-denver-website-logo": {
+    "proof": "196",
+    "page": 18,
+    "findings": [
+      {
+        "label": "Website masthead",
+        "relation": "Design reference",
+        "url": "https://newdenver.ca/wp-content/uploads/2022/04/ND-logo_header.png",
+        "finding": "Municipal website header, 800 × 310 PNG. Primary colour and layout reference.",
+        "file": "identity-recovered/municipalities/new-denver/website-logo.png",
+        "sha256": "1b4c284cf9545192a3bb71296525ed265851a2b07354a73284f2fcfbe6b8a894"
+      },
+      {
+        "label": "Full-colour village artwork",
+        "relation": "Supporting detail",
+        "url": "https://newdenver.ca/wp-content/uploads/2022/03/ND-logo-colour_RGB.jpg",
+        "finding": "Municipal RGB artwork, 1200 × 670 JPEG. Confirms the script, dry-brush gaps and reflection.",
+        "file": "identity-collected/logo-review/new-denver-rgb.jpg",
+        "sha256": "3d106469c77d2bd50e601da2ffc2d8cf41b658c93fc4a5b7742a4fe79fe7c434"
+      },
+      {
+        "label": "2025 annual report · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://newdenver.ca/wp-content/uploads/2026/06/Village_of_New_Denver_2025_Annual_Report-w-SOFI.pdf",
+        "finding": "2025 annual report, p. 1. The mark is a 262 × 146 bitmap."
+      },
+      {
+        "label": "2023 annual report · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://newdenver.ca/wp-content/uploads/2024/06/2023-Annual-Report-Approved.pdf",
+        "finding": "2023 annual report, p. 1. The logo is a 562 × 314 bitmap."
+      },
+      {
+        "label": "Accessibility plan · p. 1",
+        "relation": "Supporting detail",
+        "url": "https://newdenver.ca/wp-content/uploads/2025/02/Full-Final-Draft-VoND-Accessibility-Plan.pdf",
+        "finding": "Accessibility plan, p. 1. The logo with a white glow is a 999 × 521 bitmap."
+      },
+      {
+        "label": "Village media library",
+        "relation": "Source search",
+        "url": "https://newdenver.ca/wp-json/wp/v2/media?search=logo&per_page=100",
+        "finding": "Municipal media search for logos found several raster versions and a request for proposals."
+      }
+    ]
+  }
+}

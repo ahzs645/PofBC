@@ -1,0 +1,121 @@
+{
+  "reviewed": "2026-12-13",
+  "assetPatches": {
+    "source-recovered-municipal-trail-website-logo": {
+      "preferredVector": "trail-explore-web",
+      "versionLabel": "Website PNG",
+      "designLabel": "Explore your Trail"
+    }
+  },
+  "additions": {
+    "municipality-trail": [
+      {
+        "id": "trail-explore-web",
+        "label": "City of Trail · Explore your Trail",
+        "variantOf": "source-recovered-municipal-trail-website-logo",
+        "versionLabel": "Website colours · SVG",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "file": "identity-municipal/trail/explore-your-trail-web.svg",
+        "sha256": "45998f0efd0e93b7843304fb3016d07a4fddb4b73559b1d41f38803ce7088878",
+        "bytes": 20157,
+        "observedDate": "2026-12-13",
+        "publisher": "City of Trail",
+        "sourcePage": "https://trail.ca/wp-content/uploads/2026/07/Org-Chart.pdf#page=1",
+        "sourceUrl": "https://trail.ca/wp-content/uploads/2026/07/Org-Chart.pdf",
+        "sourceLocator": "Organizational Chart, PDF page 1, lower-left footer.",
+        "sourceSha256": "41f0e640514766199d38079497baeca1a847c0b140257a2163946a6d2160afd3",
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "website-colours-on-source-vector",
+        "extraction": {
+          "method": "Isolated the seven filled paths from the lower-left footer using PyMuPDF, preserving the original outlines. Matched the website PNG colours and the script shadow order in the Active Transportation Plan.",
+          "pdfPage": 1,
+          "sourceSha256": "41f0e640514766199d38079497baeca1a847c0b140257a2163946a6d2160afd3",
+          "nativePaintPaths": 7,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "The City’s “Explore your Trail” signature in its website colours.",
+        "fidelityNote": "Isolated the seven filled paths from the lower-left footer using PyMuPDF, preserving the original outlines. Matched the website PNG colours and the script shadow order in the Active Transportation Plan.",
+        "darkVariant": "trail-explore-reversed",
+        "alsoSeen": [
+          {
+            "label": "Blue lettering and script shadow in the Active Transportation Plan",
+            "source": "https://trail.ca/wp-content/uploads/2026/06/Active-Transportation-Plan.pdf#page=2"
+          },
+          {
+            "label": "Published website colours",
+            "source": "https://trail.ca/wp-content/uploads/2026/03/trail_logo-blue.png"
+          }
+        ]
+      },
+      {
+        "id": "trail-explore-blue",
+        "label": "City of Trail · Explore your Trail",
+        "variantOf": "source-recovered-municipal-trail-website-logo",
+        "versionLabel": "Blue · PDF original",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "file": "identity-municipal/trail/explore-your-trail-blue.svg",
+        "sha256": "092f480d378ea2f8c6926ce837884a8b134a1c786d89a21c4154cde5eb681975",
+        "bytes": 9665,
+        "observedDate": "2026-12-13",
+        "publisher": "City of Trail",
+        "sourcePage": "https://trail.ca/wp-content/uploads/2026/06/Active-Transportation-Plan.pdf#page=2",
+        "sourceUrl": "https://trail.ca/wp-content/uploads/2026/06/Active-Transportation-Plan.pdf",
+        "sourceLocator": "Active Transportation Plan, PDF page 2, lower-left footer.",
+        "sourceSha256": "606b6fed20c196b9faa16fa26755e968804752b5aaa3b75156ae241bc4631d2c",
+        "sourceGround": "light",
+        "darkBackground": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "method": "Isolated the seven filled paths from the lower-left footer using PyMuPDF, preserving the original outlines. Preserved the source fills and drawing order.",
+          "pdfPage": 2,
+          "sourceSha256": "606b6fed20c196b9faa16fa26755e968804752b5aaa3b75156ae241bc4631d2c",
+          "nativePaintPaths": 7,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "The City’s blue signature from the Active Transportation Plan.",
+        "fidelityNote": "Isolated the seven filled paths from the lower-left footer using PyMuPDF, preserving the original outlines. Preserved the source fills and drawing order."
+      },
+      {
+        "id": "trail-explore-reversed",
+        "label": "City of Trail · Explore your Trail",
+        "variantOf": "source-recovered-municipal-trail-website-logo",
+        "versionLabel": "White · PDF original",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "file": "identity-municipal/trail/explore-your-trail-reversed.svg",
+        "sha256": "cf23a8620878607f15493fe6887ab35578387defa41c48d534c56da6b5be6d60",
+        "bytes": 19065,
+        "observedDate": "2026-12-13",
+        "publisher": "City of Trail",
+        "sourcePage": "https://trail.ca/wp-content/uploads/2026/07/Org-Chart.pdf#page=1",
+        "sourceUrl": "https://trail.ca/wp-content/uploads/2026/07/Org-Chart.pdf",
+        "sourceLocator": "Organizational Chart, PDF page 1, lower-left footer.",
+        "sourceSha256": "41f0e640514766199d38079497baeca1a847c0b140257a2163946a6d2160afd3",
+        "sourceGround": "dark",
+        "darkBackground": true,
+        "evidenceType": "native-pdf-vector-extraction",
+        "extraction": {
+          "method": "Isolated the seven filled paths from the lower-left footer using PyMuPDF, preserving the original outlines. Preserved the source fills and drawing order.",
+          "pdfPage": 1,
+          "sourceSha256": "41f0e640514766199d38079497baeca1a847c0b140257a2163946a6d2160afd3",
+          "nativePaintPaths": 7,
+          "embeddedImages": 0,
+          "liveText": 0
+        },
+        "notes": "The City’s white signature from the Organizational Chart.",
+        "fidelityNote": "Isolated the seven filled paths from the lower-left footer using PyMuPDF, preserving the original outlines. Preserved the source fills and drawing order."
+      }
+    ]
+  }
+}

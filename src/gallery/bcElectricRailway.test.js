@@ -80,10 +80,16 @@ test('six original raster specimens form five designs in two separately attribut
   assert.equal(entries.length, 5)
   assert.equal(artworkAssets.length, 6)
   assert.equal(new Set(artworkAssets.map(({ file }) => file)).size, 6)
-  assert.equal(entries.flatMap((entry) => entry.versions ?? [entry.asset]).length, 6)
+  const versions = entries.flatMap((entry) => entry.versions)
+  assert.equal(versions.filter((asset) => !asset.reconstruction).length, 6)
+  assert.equal(versions.filter((asset) => asset.reconstruction).length, 5)
   for (const entry of entries) {
     assert.equal(entry.identity.provenance, 'published_raster')
-    for (const asset of entry.versions ?? [entry.asset]) {
+    const drawings = entry.versions.filter((asset) => asset.reconstruction)
+    assert.equal(drawings.length, 1)
+    assert.equal(drawings[0].derivedFrom, entry.asset.id)
+    assert.equal(drawings[0].isVector, true)
+    for (const asset of entry.versions.filter((asset) => !asset.reconstruction)) {
       assert.equal(asset.isVector, false, asset.id)
       assert.equal(asset.reconstruction, false, asset.id)
     }
@@ -101,9 +107,9 @@ test('the cleaner 1955 script becomes the default without losing the 1952 route 
   assert.equal(entry.asset.id, BCE_SCRIPT_CLEAN_LOGO.id)
   assert.equal(entry.asset.file, BCE_SCRIPT_CLEAN_LOGO.file)
   assert.equal(findGalleryEntry(BCE_SCRIPT_CLEAN_LOGO.id), entry)
-  assert.deepEqual(entry.versions.map(({ id }) => id), [BCE_SCRIPT_CLEAN_LOGO.id, BCE_SCRIPT_LOGO.id])
+  assert.deepEqual(entry.versions.map(({ id }) => id), [BCE_SCRIPT_CLEAN_LOGO.id, BCE_SCRIPT_LOGO.id, `redrawn-${BCE_SCRIPT_CLEAN_LOGO.id}`])
   assert.deepEqual(entry.versions.map(({ versionLabel }) => versionLabel), [
-    '1955 report · cleaner specimen', '1952 report · earlier specimen'
+    '1955 report · cleaner specimen', '1952 report · earlier specimen', 'SVG reconstruction'
   ])
   const earlier = entry.versions.find(({ id }) => id === BCE_SCRIPT_LOGO.id)
   assert.equal(earlier.file, BCE_SCRIPT_LOGO.file)
@@ -119,7 +125,8 @@ test('left- and right-facing initials stay distinct, with the guide detail kept 
   assert.notEqual(transit, right)
   for (const entry of [transit, right]) {
     assert.equal(entry.asset.variantOf, undefined)
-    assert.equal(entry.versions, undefined, 'different layouts must not become source versions of one design')
+    assert.deepEqual(entry.versions.map((v) => v.id), [entry.asset.id, `redrawn-${entry.asset.id}`],
+      'each layout keeps its own original and reconstruction')
   }
   assert.equal(transit.asset.file, BCER_GUIDE.file, 'the dated full guide is the principal transit specimen')
   assert.match(BCE_RIGHT_INITIALS_LOGO.notes, /right-facing/)

@@ -2423,6 +2423,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-bchrt-primary-colour-2023": {
+  "light": {
+   "file": "identity-display/redrawn-bchrt-primary-colour-2023.light.svg",
+   "aspect": 2.6774,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bchrt-primary-colour-2023.light.svg",
+   "aspect": 2.6774,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bchrt-secondary-colour-2023": {
+  "light": {
+   "file": "identity-display/redrawn-bchrt-secondary-colour-2023.light.svg",
+   "aspect": 6.7444,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bchrt-secondary-colour-2023.light.svg",
+   "aspect": 6.7444,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "iio-colour-2026": {
   "light": {
    "file": "identity-display/iio-colour-2026.light.svg",
@@ -2921,6 +2947,58 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-psbsbc-2024": {
+  "light": {
+   "file": "identity-display/redrawn-psbsbc-2024.light.svg",
+   "aspect": 9.8737,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-psbsbc-2024.light.svg",
+   "aspect": 9.8737,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-active-safe-central-2024": {
+  "light": {
+   "file": "identity-display/redrawn-active-safe-central-2024.light.svg",
+   "aspect": 5.2536,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-active-safe-central-2024.light.svg",
+   "aspect": 5.2536,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-cost-of-injury-2024": {
+  "light": {
+   "file": "identity-display/redrawn-cost-of-injury-2024.light.svg",
+   "aspect": 2.7237,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cost-of-injury-2024.light.svg",
+   "aspect": 2.7237,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-outside-play-2024": {
+  "light": {
+   "file": "identity-display/redrawn-outside-play-2024.light.svg",
+   "aspect": 2.1794,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-outside-play-2024.light.svg",
+   "aspect": 2.1794,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "rccbc-original-horizontal-vector": {
   "light": {
    "file": "identity-display/rccbc-original-horizontal-vector.light.svg",
@@ -3069,6 +3147,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-jsc-conference-signature": {
+  "light": {
+   "file": "identity-display/redrawn-jsc-conference-signature.light.svg",
+   "aspect": 2.5288,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-jsc-conference-signature.light.svg",
+   "aspect": 2.5288,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "rrdfp-forum-2017": {
   "light": {
    "file": "identity-display/rrdfp-forum-2017.light.svg",
@@ -3079,6 +3170,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/rrdfp-forum-2017.dark.svg",
    "aspect": 6.0673,
    "recoloured": true
+  }
+ },
+ "redrawn-rhsrnbc-mountains-river": {
+  "light": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river.light.svg",
+   "aspect": 1.1526,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river.light.svg",
+   "aspect": 1.1526,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-rhsrnbc-mountains-river-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river-emblem.light.svg",
+   "aspect": 1.4907,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river-emblem.light.svg",
+   "aspect": 1.4907,
+   "recoloured": false,
+   "plate": true
   }
  },
  "rtvs-hummingbird-horizontal": {
@@ -3446,6 +3563,71 @@ export const COLLECTED_DISPLAY = {
    "preserveCanvas": true
   }
  },
+ "redrawn-bcer-script-wordmark-1915": {
+  "light": {
+   "file": "identity-display/redrawn-bcer-script-wordmark-1915.light.svg",
+   "aspect": 4.7369,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcer-script-wordmark-1915.light.svg",
+   "aspect": 4.7369,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bce-laurel-services-report-1946": {
+  "light": {
+   "file": "identity-display/redrawn-bce-laurel-services-report-1946.light.svg",
+   "aspect": 0.989,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bce-laurel-services-report-1946.light.svg",
+   "aspect": 0.989,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bce-thunderbird-script-report-1955": {
+  "light": {
+   "file": "identity-display/redrawn-bce-thunderbird-script-report-1955.light.svg",
+   "aspect": 0.9232,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bce-thunderbird-script-report-1955.light.svg",
+   "aspect": 0.9232,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bce-thunderbird-initials-guide-1957": {
+  "light": {
+   "file": "identity-display/redrawn-bce-thunderbird-initials-guide-1957.light.svg",
+   "aspect": 0.7275,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bce-thunderbird-initials-guide-1957.light.svg",
+   "aspect": 0.7275,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bce-thunderbird-right-initials-report-1959": {
+  "light": {
+   "file": "identity-display/redrawn-bce-thunderbird-right-initials-report-1959.light.svg",
+   "aspect": 0.8275,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bce-thunderbird-right-initials-report-1959.light.svg",
+   "aspect": 0.8275,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "iaf-curled-leaves": {
   "light": {
    "file": "identity-display/iaf-curled-leaves.light.svg",
@@ -3518,6 +3700,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-bcwa-purple-wordmark": {
+  "light": {
+   "file": "identity-display/redrawn-bcwa-purple-wordmark.light.svg",
+   "aspect": 3.012,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcwa-purple-wordmark.light.svg",
+   "aspect": 3.012,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "bc-vqa-dna-campaign-2016": {
   "light": {
    "file": "identity-display/bc-vqa-dna-campaign-2016.light.svg",
@@ -3552,6 +3747,57 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bc-vqa-30th-white.dark.svg",
    "aspect": 2.2705,
    "recoloured": false
+  }
+ },
+ "redrawn-bcwgc-bottle-and-map": {
+  "light": {
+   "file": "identity-display/redrawn-bcwgc-bottle-and-map.light.svg",
+   "aspect": 2.7619,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcwgc-bottle-and-map.light.svg",
+   "aspect": 2.7619,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bcwgc-bottle-and-map-stacked": {
+  "light": {
+   "file": "identity-display/redrawn-bcwgc-bottle-and-map-stacked.light.svg",
+   "aspect": 0.7919,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcwgc-bottle-and-map-stacked.dark.svg",
+   "aspect": 0.7919,
+   "recoloured": false
+  }
+ },
+ "redrawn-bcwgc-grape-crest-2017": {
+  "light": {
+   "file": "identity-display/redrawn-bcwgc-grape-crest-2017.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcwgc-grape-crest-2017.light.svg",
+   "aspect": 1.0,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bcgga-grape-cluster": {
+  "light": {
+   "file": "identity-display/redrawn-bcgga-grape-cluster.light.svg",
+   "aspect": 2.4518,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcgga-grape-cluster.light.svg",
+   "aspect": 2.4518,
+   "recoloured": false,
+   "plate": true
   }
  },
  "vcm-stacked-colour-vector": {
@@ -3759,6 +4005,44 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-travel-penticton-website-reverse": {
+  "light": {
+   "file": "identity-display/redrawn-travel-penticton-website-reverse.light.svg",
+   "aspect": 3.3529,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-travel-penticton-website-reverse.dark.svg",
+   "aspect": 3.3529,
+   "recoloured": false
+  }
+ },
+ "redrawn-ss-moyie-sternwheeler-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-ss-moyie-sternwheeler-emblem.light.svg",
+   "aspect": 1.1528,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-ss-moyie-sternwheeler-emblem.light.svg",
+   "aspect": 1.1528,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-ss-moyie-125th-anniversary-2023": {
+  "light": {
+   "file": "identity-display/redrawn-ss-moyie-125th-anniversary-2023.light.svg",
+   "aspect": 0.9862,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-ss-moyie-125th-anniversary-2023.light.svg",
+   "aspect": 0.9862,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "nbcta-horizontal": {
   "light": {
    "file": "identity-display/nbcta-horizontal.light.svg",
@@ -3904,6 +4188,58 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-4vi-group-signature": {
+  "light": {
+   "file": "identity-display/redrawn-4vi-group-signature.light.svg",
+   "aspect": 1.6305,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-4vi-group-signature.light.svg",
+   "aspect": 1.6305,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-4tvi-stewardship-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-4tvi-stewardship-lockup.light.svg",
+   "aspect": 2.0982,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-4tvi-stewardship-lockup.light.svg",
+   "aspect": 2.0982,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-4ever-strategies-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-4ever-strategies-lockup.light.svg",
+   "aspect": 2.7411,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-4ever-strategies-lockup.light.svg",
+   "aspect": 2.7411,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-4good-impact-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-4good-impact-lockup.light.svg",
+   "aspect": 2.8694,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-4good-impact-lockup.light.svg",
+   "aspect": 2.8694,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "itbc-corporate-colour": {
   "light": {
    "file": "identity-display/itbc-corporate-colour.light.svg",
@@ -3976,6 +4312,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-tiabc-waves": {
+  "light": {
+   "file": "identity-display/redrawn-tiabc-waves.light.svg",
+   "aspect": 6.6429,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tiabc-waves.light.svg",
+   "aspect": 6.6429,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-tiabc-website": {
+  "light": {
+   "file": "identity-display/redrawn-tiabc-website.light.svg",
+   "aspect": 3.6342,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tiabc-website.light.svg",
+   "aspect": 3.6342,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "bcrts-colour-vector": {
   "light": {
    "file": "identity-display/bcrts-colour-vector.light.svg",
@@ -3998,6 +4360,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bctrn-square.light.svg",
    "aspect": 0.9997,
    "recoloured": false
+  }
+ },
+ "redrawn-bctsn-horizontal": {
+  "light": {
+   "file": "identity-display/redrawn-bctsn-horizontal.light.svg",
+   "aspect": 6.8942,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bctsn-horizontal.light.svg",
+   "aspect": 6.8942,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bctsn-square": {
+  "light": {
+   "file": "identity-display/redrawn-bctsn-square.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bctsn-square.light.svg",
+   "aspect": 1.0,
+   "recoloured": false,
+   "plate": true
   }
  },
  "destination-vancouver-wordmark": {
@@ -4193,6 +4581,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-camping-rving-bc-coalition-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-camping-rving-bc-coalition-appendix-2024.light.svg",
+   "aspect": 3.3412,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-camping-rving-bc-coalition-appendix-2024.light.svg",
+   "aspect": 3.3412,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-camping-rving-bc-coalition-mountain-rv-site": {
+  "light": {
+   "file": "identity-display/redrawn-camping-rving-bc-coalition-mountain-rv-site.light.svg",
+   "aspect": 1.7362,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-camping-rving-bc-coalition-mountain-rv-site.light.svg",
+   "aspect": 1.7362,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "bc-farmers-market-trail-header-horizontal": {
   "light": {
    "file": "identity-display/bc-farmers-market-trail-header-horizontal.light.svg",
@@ -4289,6 +4703,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-bc-guest-ranchers-association-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-bc-guest-ranchers-association-appendix-2024.light.svg",
+   "aspect": 1.3757,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-guest-ranchers-association-appendix-2024.dark.svg",
+   "aspect": 1.3757,
+   "recoloured": false
+  }
+ },
+ "redrawn-guide-outfitters-association-bc-wildlife-first-reverse": {
+  "light": {
+   "file": "identity-display/redrawn-guide-outfitters-association-bc-wildlife-first-reverse.light.svg",
+   "aspect": 1.098,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-guide-outfitters-association-bc-wildlife-first-reverse.dark.svg",
+   "aspect": 1.098,
+   "recoloured": false
+  }
+ },
  "mountain-biking-bc-tagline-vector": {
   "light": {
    "file": "identity-display/mountain-biking-bc-tagline-vector.light.svg",
@@ -4323,6 +4761,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/paddle-bc-wordmark.dark.svg",
    "aspect": 6.2364,
    "recoloured": true
+  }
+ },
+ "redrawn-ahoy-british-columbia-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-ahoy-british-columbia-appendix-2024.light.svg",
+   "aspect": 3.2257,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-ahoy-british-columbia-appendix-2024.light.svg",
+   "aspect": 3.2257,
+   "recoloured": false,
+   "plate": true
   }
  },
  "bc-snowmobile-federation-shield-vector": {
@@ -4397,6 +4848,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-bc-craft-brewers-guild-badge": {
+  "light": {
+   "file": "identity-display/redrawn-bc-craft-brewers-guild-badge.light.svg",
+   "aspect": 0.9936,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-craft-brewers-guild-badge.light.svg",
+   "aspect": 0.9936,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "tourism-richmond-pacific-authentic": {
   "light": {
    "file": "identity-display/tourism-richmond-pacific-authentic.light.svg",
@@ -4419,6 +4883,45 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/tourism-richmond-pacific-authentic-white.dark.svg",
    "aspect": 11.8883,
    "recoloured": false
+  }
+ },
+ "redrawn-bc-lodging-campgrounds-association-travel-bc-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-bc-lodging-campgrounds-association-travel-bc-emblem.light.svg",
+   "aspect": 1.6406,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-lodging-campgrounds-association-travel-bc-emblem.light.svg",
+   "aspect": 1.6406,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bc-association-farmers-markets-association-2018": {
+  "light": {
+   "file": "identity-display/redrawn-bc-association-farmers-markets-association-2018.light.svg",
+   "aspect": 6.2397,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-association-farmers-markets-association-2018.light.svg",
+   "aspect": 6.2397,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-bc-fishing-tourism-association-association-site": {
+  "light": {
+   "file": "identity-display/redrawn-bc-fishing-tourism-association-association-site.light.svg",
+   "aspect": 3.7975,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-fishing-tourism-association-association-site.light.svg",
+   "aspect": 3.7975,
+   "recoloured": false,
+   "plate": true
   }
  },
  "destination-castlegar-heart-kootenays-2026-vector": {
@@ -4479,6 +4982,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/drivebc-web-white.dark.svg",
    "aspect": 3.2272,
+   "recoloured": false
+  }
+ },
+ "redrawn-lets-ride-bc-campaign-site": {
+  "light": {
+   "file": "identity-display/redrawn-lets-ride-bc-campaign-site.light.svg",
+   "aspect": 2.679,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-lets-ride-bc-campaign-site.dark.svg",
+   "aspect": 2.679,
    "recoloured": false
   }
  },
@@ -4688,6 +5203,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-bcfroa-red-2013": {
+  "light": {
+   "file": "identity-display/redrawn-bcfroa-red-2013.light.svg",
+   "aspect": 4.3739,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcfroa-red-2013.light.svg",
+   "aspect": 4.3739,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "visit-terrace-bear-script-2013": {
   "light": {
    "file": "identity-display/visit-terrace-bear-script-2013.light.svg",
@@ -4821,6 +5349,32 @@ export const COLLECTED_DISPLAY = {
    "plate": true
   }
  },
+ "redrawn-tourism-northern-rockies-2015": {
+  "light": {
+   "file": "identity-display/redrawn-tourism-northern-rockies-2015.light.svg",
+   "aspect": 2.0238,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tourism-northern-rockies-2015.light.svg",
+   "aspect": 2.0238,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-fort-nelson-adventure-peak-2012": {
+  "light": {
+   "file": "identity-display/redrawn-fort-nelson-adventure-peak-2012.light.svg",
+   "aspect": 2.5711,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-fort-nelson-adventure-peak-2012.light.svg",
+   "aspect": 2.5711,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "canada-winter-games-pg-full-colour-2013": {
   "light": {
    "file": "identity-display/canada-winter-games-pg-full-colour-2013.light.svg",
@@ -4884,6 +5438,31 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-huble-homestead-official-brochure": {
+  "light": {
+   "file": "identity-display/redrawn-huble-homestead-official-brochure.light.svg",
+   "aspect": 1.3333,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-huble-homestead-official-brochure.dark.svg",
+   "aspect": 1.3333,
+   "recoloured": false
+  }
+ },
+ "redrawn-friends-fort-st-james-badge-2012": {
+  "light": {
+   "file": "identity-display/redrawn-friends-fort-st-james-badge-2012.light.svg",
+   "aspect": 1.1168,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-friends-fort-st-james-badge-2012.light.svg",
+   "aspect": 1.1168,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "dawson-creek-red-banner-2012": {
   "light": {
    "file": "identity-display/dawson-creek-red-banner-2012.light.svg",
@@ -4932,6 +5511,31 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-alaska-highway-house-blue-2015": {
+  "light": {
+   "file": "identity-display/redrawn-alaska-highway-house-blue-2015.light.svg",
+   "aspect": 0.4133,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-alaska-highway-house-blue-2015.light.svg",
+   "aspect": 0.4133,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-alaska-highway-house-journey-2015": {
+  "light": {
+   "file": "identity-display/redrawn-alaska-highway-house-journey-2015.light.svg",
+   "aspect": 3.7208,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-alaska-highway-house-journey-2015.dark.svg",
+   "aspect": 3.7208,
+   "recoloured": false
+  }
+ },
  "dawson-creek-the-granary-2015": {
   "light": {
    "file": "identity-display/dawson-creek-the-granary-2015.light.svg",
@@ -4942,6 +5546,42 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/dawson-creek-the-granary-2015.dark.svg",
    "aspect": 3.6351,
    "recoloured": true
+  }
+ },
+ "redrawn-bulkley-nechako-picture-it-2015": {
+  "light": {
+   "file": "identity-display/redrawn-bulkley-nechako-picture-it-2015.light.svg",
+   "aspect": 2.4497,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bulkley-nechako-picture-it-2015.dark.svg",
+   "aspect": 2.4497,
+   "recoloured": false
+  }
+ },
+ "redrawn-bulkley-nechako-map-pin-2015": {
+  "light": {
+   "file": "identity-display/redrawn-bulkley-nechako-map-pin-2015.light.svg",
+   "aspect": 1.059,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bulkley-nechako-map-pin-2015.dark.svg",
+   "aspect": 1.059,
+   "recoloured": false
+  }
+ },
+ "redrawn-bulkley-nechako-map-pin-callout-2015": {
+  "light": {
+   "file": "identity-display/redrawn-bulkley-nechako-map-pin-callout-2015.light.svg",
+   "aspect": 1.2359,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bulkley-nechako-map-pin-callout-2015.dark.svg",
+   "aspect": 1.2359,
+   "recoloured": false
   }
  },
  "tourism-smithers-orange-figure-2015": {
@@ -4980,6 +5620,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-ksan-museum-2012": {
+  "light": {
+   "file": "identity-display/redrawn-ksan-museum-2012.light.svg",
+   "aspect": 2.2714,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-ksan-museum-2012.dark.svg",
+   "aspect": 2.2714,
+   "recoloured": false
+  }
+ },
  "stewart-bear-arts-2015": {
   "light": {
    "file": "identity-display/stewart-bear-arts-2015.light.svg",
@@ -5004,6 +5656,44 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-stewart-cassiar-red-2015": {
+  "light": {
+   "file": "identity-display/redrawn-stewart-cassiar-red-2015.light.svg",
+   "aspect": 2.6213,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-stewart-cassiar-red-2015.light.svg",
+   "aspect": 2.6213,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-riverboat-days-2013": {
+  "light": {
+   "file": "identity-display/redrawn-riverboat-days-2013.light.svg",
+   "aspect": 0.8958,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-riverboat-days-2013.light.svg",
+   "aspect": 0.8958,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-heritage-park-museum-2015": {
+  "light": {
+   "file": "identity-display/redrawn-heritage-park-museum-2015.light.svg",
+   "aspect": 1.2086,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-heritage-park-museum-2015.dark.svg",
+   "aspect": 1.2086,
+   "recoloured": false
+  }
+ },
  "kitimat-museum-archives-2012": {
   "light": {
    "file": "identity-display/kitimat-museum-archives-2012.light.svg",
@@ -5014,6 +5704,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/kitimat-museum-archives-2012.dark.svg",
    "aspect": 1.851,
    "recoloured": true
+  }
+ },
+ "redrawn-seafest-harbour-2015": {
+  "light": {
+   "file": "identity-display/redrawn-seafest-harbour-2015.light.svg",
+   "aspect": 2.0775,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-seafest-harbour-2015.light.svg",
+   "aspect": 2.0775,
+   "recoloured": false,
+   "plate": true
   }
  },
  "gwaii-haanas-blue-panel-2012": {
@@ -5088,6 +5791,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-hawkair-script-2015": {
+  "light": {
+   "file": "identity-display/redrawn-hawkair-script-2015.light.svg",
+   "aspect": 3.2337,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-hawkair-script-2015.light.svg",
+   "aspect": 3.2337,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "helijet-blue-charters-2015": {
   "light": {
    "file": "identity-display/helijet-blue-charters-2015.light.svg",
@@ -5098,6 +5814,198 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/helijet-blue-charters-2015.dark.svg",
    "aspect": 3.0118,
    "recoloured": false
+  }
+ },
+ "redrawn-visit-robson-valley-2015": {
+  "light": {
+   "file": "identity-display/redrawn-visit-robson-valley-2015.light.svg",
+   "aspect": 8.4922,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-visit-robson-valley-2015.light.svg",
+   "aspect": 8.4922,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-cassiar-cannery-historic-resort-2015": {
+  "light": {
+   "file": "identity-display/redrawn-cassiar-cannery-historic-resort-2015.light.svg",
+   "aspect": 6.632,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cassiar-cannery-historic-resort-2015.light.svg",
+   "aspect": 6.632,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cyxx-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyxx-signature.light.svg",
+   "aspect": 2.3692,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyxx-signature.light.svg",
+   "aspect": 2.3692,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cbs8-avra": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cbs8-avra.light.svg",
+   "aspect": 6.4997,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cbs8-avra.light.svg",
+   "aspect": 6.4997,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cbs8-landscape": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cbs8-landscape.light.svg",
+   "aspect": 1.2962,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cbs8-landscape.light.svg",
+   "aspect": 1.2962,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cysq-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cysq-signature.light.svg",
+   "aspect": 3.0818,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cysq-signature.light.svg",
+   "aspect": 3.0818,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-czbb-white": {
+  "light": {
+   "file": "identity-display/redrawn-airport-czbb-white.light.svg",
+   "aspect": 1.6863,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-czbb-white.dark.svg",
+   "aspect": 1.6863,
+   "recoloured": false
+  }
+ },
+ "redrawn-airport-czbb-colour": {
+  "light": {
+   "file": "identity-display/redrawn-airport-czbb-colour.light.svg",
+   "aspect": 1.7713,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-czbb-colour.light.svg",
+   "aspect": 1.7713,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cypz-illustrated-banner": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cypz-illustrated-banner.light.svg",
+   "aspect": 7.937,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cypz-illustrated-banner.dark.svg",
+   "aspect": 7.937,
+   "recoloured": false
+  }
+ },
+ "redrawn-airport-cybl-colour": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cybl-colour.light.svg",
+   "aspect": 4.4008,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cybl-colour.light.svg",
+   "aspect": 4.4008,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cybl-campbell-river-eagle-2017": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cybl-campbell-river-eagle-2017.light.svg",
+   "aspect": 1.4921,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cybl-campbell-river-eagle-2017.light.svg",
+   "aspect": 1.4921,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cybl-ybl-stacked-2024": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cybl-ybl-stacked-2024.light.svg",
+   "aspect": 1.6026,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cybl-ybl-stacked-2024.light.svg",
+   "aspect": 1.6026,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cyxc-four-panel": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyxc-four-panel.light.svg",
+   "aspect": 3.5636,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyxc-four-panel.light.svg",
+   "aspect": 3.5636,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cyxc-bird-wordmark": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyxc-bird-wordmark.light.svg",
+   "aspect": 2.1948,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyxc-bird-wordmark.dark.svg",
+   "aspect": 2.1948,
+   "recoloured": false
+  }
+ },
+ "redrawn-airport-cycw-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cycw-signature.light.svg",
+   "aspect": 1.7427,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cycw-signature.light.svg",
+   "aspect": 1.7427,
+   "recoloured": false,
+   "plate": true
   }
  },
  "airport-cyqq-signature-vector": {
@@ -5123,6 +6031,97 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/airport-cyqq-green-and-teal-2015.light.svg",
    "aspect": 1.2526,
    "recoloured": false
+  }
+ },
+ "redrawn-airport-cah3-roundel": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cah3-roundel.light.svg",
+   "aspect": 1.5497,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cah3-roundel.light.svg",
+   "aspect": 1.5497,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-caj3-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-caj3-signature.light.svg",
+   "aspect": 3.2388,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-caj3-signature.light.svg",
+   "aspect": 3.2388,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cydl-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cydl-signature.light.svg",
+   "aspect": 1.7958,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cydl-signature.light.svg",
+   "aspect": 1.7958,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cak3-website-header": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cak3-website-header.light.svg",
+   "aspect": 2.1277,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cak3-website-header.light.svg",
+   "aspect": 2.1277,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cak3-delta-heritage-2020-wordmark": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cak3-delta-heritage-2020-wordmark.light.svg",
+   "aspect": 2.2184,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cak3-delta-heritage-2020-wordmark.light.svg",
+   "aspect": 2.2184,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cycz-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cycz-signature.light.svg",
+   "aspect": 1.5769,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cycz-signature.light.svg",
+   "aspect": 1.5769,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cycz-cycz-wing-script-2023": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cycz-cycz-wing-script-2023.light.svg",
+   "aspect": 1.6948,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cycz-cycz-wing-script-2023.light.svg",
+   "aspect": 1.6948,
+   "recoloured": false,
+   "plate": true
   }
  },
  "airport-cbq2-signature": {
@@ -5172,6 +6171,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/airport-cylw-signature-vector.dark.svg",
    "aspect": 2.3897,
    "recoloured": true
+  }
+ },
+ "redrawn-airport-cbw2-operator-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cbw2-operator-emblem.light.svg",
+   "aspect": 2.7779,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cbw2-operator-emblem.light.svg",
+   "aspect": 2.7779,
+   "recoloured": false,
+   "plate": true
   }
  },
  "airport-cynj-signature": {
@@ -5354,6 +6366,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-airport-cyxj-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyxj-signature.light.svg",
+   "aspect": 4.4486,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyxj-signature.light.svg",
+   "aspect": 4.4486,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "airport-cyxt-advertising-signature-2024": {
   "light": {
    "file": "identity-display/airport-cyxt-advertising-signature-2024.light.svg",
@@ -5402,6 +6427,44 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-airport-cyyf-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyyf-signature.light.svg",
+   "aspect": 7.302,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyyf-signature.light.svg",
+   "aspect": 7.302,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cypk-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cypk-signature.light.svg",
+   "aspect": 0.5271,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cypk-signature.light.svg",
+   "aspect": 0.5271,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cypk-monogram-reverse": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cypk-monogram-reverse.light.svg",
+   "aspect": 0.4879,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cypk-monogram-reverse.dark.svg",
+   "aspect": 0.4879,
+   "recoloured": false
+  }
+ },
  "airport-cyxs-colour-annual-report-2023": {
   "light": {
    "file": "identity-display/airport-cyxs-colour-annual-report-2023.light.svg",
@@ -5436,6 +6499,71 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/yxs-airport-2012-annual-report-vector.dark.svg",
    "aspect": 2.3165,
    "recoloured": false
+  }
+ },
+ "redrawn-airport-cypr-monogram": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cypr-monogram.light.svg",
+   "aspect": 1.8477,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cypr-monogram.light.svg",
+   "aspect": 1.8477,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cyqz-green-and-gold": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyqz-green-and-gold.light.svg",
+   "aspect": 2.3262,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyqz-green-and-gold.light.svg",
+   "aspect": 2.3262,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cyyd-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyyd-signature.light.svg",
+   "aspect": 1.2474,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyyd-signature.light.svg",
+   "aspect": 1.2474,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cyyd-smithers-alphorn-2014-back": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyyd-smithers-alphorn-2014-back.light.svg",
+   "aspect": 2.7733,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyyd-smithers-alphorn-2014-back.light.svg",
+   "aspect": 2.7733,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-airport-cad4-advertising-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cad4-advertising-signature.light.svg",
+   "aspect": 3.8784,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cad4-advertising-signature.light.svg",
+   "aspect": 3.8784,
+   "recoloured": false,
+   "plate": true
   }
  },
  "airport-cbc7-phs-operator-emblem-2016-blue": {
@@ -5752,6 +6880,58 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/provincial-library-archives-emblem-rebuilt.light.svg",
    "aspect": 0.7287,
    "recoloured": false
+  }
+ },
+ "redrawn-mapplace-web-panel-2001": {
+  "light": {
+   "file": "identity-display/redrawn-mapplace-web-panel-2001.light.svg",
+   "aspect": 1.5231,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-mapplace-web-panel-2001.light.svg",
+   "aspect": 1.5231,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-mapplace-wired-mouse": {
+  "light": {
+   "file": "identity-display/redrawn-mapplace-wired-mouse.light.svg",
+   "aspect": 3.7805,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-mapplace-wired-mouse.light.svg",
+   "aspect": 3.7805,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-mapplace-digital-geoscience": {
+  "light": {
+   "file": "identity-display/redrawn-mapplace-digital-geoscience.light.svg",
+   "aspect": 3.463,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-mapplace-digital-geoscience.light.svg",
+   "aspect": 3.463,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-minfile-early-web": {
+  "light": {
+   "file": "identity-display/redrawn-minfile-early-web.light.svg",
+   "aspect": 5.904,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-minfile-early-web.light.svg",
+   "aspect": 5.904,
+   "recoloured": false,
+   "plate": true
   }
  },
  "geoscience-bc-green-ridges": {
@@ -7848,6 +9028,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-liquor-signature-design": {
+  "light": {
+   "file": "identity-display/redrawn-liquor-signature-design.light.svg",
+   "aspect": 12.8902,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-liquor-signature-design.light.svg",
+   "aspect": 12.8902,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "rd-alberni-clayoquot-horizontal": {
   "light": {
    "file": "identity-display/rd-alberni-clayoquot-horizontal.light.svg",
@@ -7963,6 +9156,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/rd-central-coast-mountains-2010.dark.svg",
    "aspect": 0.8631,
    "recoloured": true
+  }
+ },
+ "redrawn-rd-central-kootenay-website": {
+  "light": {
+   "file": "identity-display/redrawn-rd-central-kootenay-website.light.svg",
+   "aspect": 1.3891,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-central-kootenay-website.light.svg",
+   "aspect": 1.3891,
+   "recoloured": false,
+   "plate": true
   }
  },
  "rd-central-okanagan-website": {
@@ -9607,6 +10813,58 @@ export const COLLECTED_DISPLAY = {
    "field": true
   }
  },
+ "redrawn-source-recovered-municipal-daajing-giids-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-daajing-giids-website-logo.light.svg",
+   "aspect": 3.6294,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-daajing-giids-website-logo.light.svg",
+   "aspect": 3.6294,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-municipal-queen-charlotte-protocol-2006-circle": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-queen-charlotte-protocol-2006-circle.light.svg",
+   "aspect": 0.9972,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-queen-charlotte-protocol-2006-circle.light.svg",
+   "aspect": 0.9972,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-municipal-queen-charlotte-annual-report-2007-landscape": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-queen-charlotte-annual-report-2007-landscape.light.svg",
+   "aspect": 1.2587,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-queen-charlotte-annual-report-2007-landscape.light.svg",
+   "aspect": 1.2587,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-municipal-daajing-giids-village-voice-2026-landscape": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-daajing-giids-village-voice-2026-landscape.light.svg",
+   "aspect": 1.39,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-daajing-giids-village-voice-2026-landscape.light.svg",
+   "aspect": 1.39,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "municipal-delta-annual-report-teal": {
   "light": {
    "file": "identity-display/municipal-delta-annual-report-teal.light.svg",
@@ -9666,6 +10924,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-elkford-website-logo.dark.svg",
    "aspect": 1.7353,
    "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-enderby-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-enderby-website-logo.light.svg",
+   "aspect": 1.4342,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-enderby-website-logo.light.svg",
+   "aspect": 1.4342,
+   "recoloured": false,
+   "plate": true
   }
  },
  "municipal-esquimalt-annual-report-2009": {
@@ -9741,6 +11012,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-fruitvale-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-fruitvale-website-logo.light.svg",
+   "aspect": 1.1009,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-fruitvale-website-logo.light.svg",
+   "aspect": 1.1009,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "gold-river-stacked-gold-2022": {
   "light": {
    "file": "identity-display/gold-river-stacked-gold-2022.light.svg",
@@ -9775,6 +11059,45 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/golden-annual-report-2017.dark.svg",
    "aspect": 1.295,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-greenwood-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-greenwood-website-logo.light.svg",
+   "aspect": 1.0902,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-greenwood-website-logo.light.svg",
+   "aspect": 1.0902,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-harrison-hot-springs-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-harrison-hot-springs-website-logo.light.svg",
+   "aspect": 1.9968,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-harrison-hot-springs-website-logo.light.svg",
+   "aspect": 1.9968,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-highlands-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-highlands-website-logo.light.svg",
+   "aspect": 1.5312,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-highlands-website-logo.light.svg",
+   "aspect": 1.5312,
+   "recoloured": false,
+   "plate": true
   }
  },
  "source-recovered-municipal-hope-website-logo": {
@@ -9823,6 +11146,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-hudson-s-hope-website-logo.dark.svg",
    "aspect": 4.445,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-invermere-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-invermere-website-logo.light.svg",
+   "aspect": 4.0704,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-invermere-website-logo.light.svg",
+   "aspect": 4.0704,
+   "recoloured": false,
+   "plate": true
   }
  },
  "municipal-kelowna-urban-forest-web-colours": {
@@ -9883,6 +11219,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/municipal-ladysmith-strategic-plan-heritage-window.dark.svg",
    "aspect": 0.6878,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-lake-country-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lake-country-website-logo.light.svg",
+   "aspect": 2.0638,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lake-country-website-logo.light.svg",
+   "aspect": 2.0638,
+   "recoloured": false,
+   "plate": true
   }
  },
  "source-recovered-municipal-langford-website-logo": {
@@ -9981,6 +11330,31 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-lillooet-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lillooet-website-logo.light.svg",
+   "aspect": 2.4275,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lillooet-website-logo.dark.svg",
+   "aspect": 2.4275,
+   "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-lumby-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lumby-website-logo.light.svg",
+   "aspect": 1.5459,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lumby-website-logo.light.svg",
+   "aspect": 1.5459,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "lytton-communications-white-on-blue": {
   "light": {
    "file": "identity-display/lytton-communications-white-on-blue.light.svg",
@@ -10015,6 +11389,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/municipal-maple-ridge-annual-report-colour.dark.svg",
    "aspect": 5.0488,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-mcbride-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-mcbride-website-logo.light.svg",
+   "aspect": 1.0044,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-mcbride-website-logo.light.svg",
+   "aspect": 1.0044,
+   "recoloured": false,
+   "plate": true
   }
  },
  "source-recovered-municipal-merritt-website-logo": {
@@ -10090,6 +11477,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-montrose-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-montrose-website-logo.light.svg",
+   "aspect": 1.9063,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-montrose-website-logo.light.svg",
+   "aspect": 1.9063,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "recovered-nakusp-stacked-colour-2023": {
   "light": {
    "file": "identity-display/recovered-nakusp-stacked-colour-2023.light.svg",
@@ -10124,6 +11524,45 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-nelson-website-logo.dark.svg",
    "aspect": 2.2645,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-new-denver-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-new-denver-website-logo.light.svg",
+   "aspect": 2.9544,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-new-denver-website-logo.light.svg",
+   "aspect": 2.9544,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-municipal-new-denver-bear-smart-wooden-oval": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-new-denver-bear-smart-wooden-oval.light.svg",
+   "aspect": 1.8329,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-new-denver-bear-smart-wooden-oval.light.svg",
+   "aspect": 1.8329,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-new-hazelton-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-new-hazelton-website-logo.light.svg",
+   "aspect": 1.3862,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-new-hazelton-website-logo.light.svg",
+   "aspect": 1.3862,
+   "recoloured": false,
+   "plate": true
   }
  },
  "new-westminster-tugboat": {
@@ -10211,6 +11650,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-oliver-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-oliver-website-logo.light.svg",
+   "aspect": 2.3296,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-oliver-website-logo.light.svg",
+   "aspect": 2.3296,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-osoyoos-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-osoyoos-website-logo.light.svg",
+   "aspect": 3.3331,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-osoyoos-website-logo.light.svg",
+   "aspect": 3.3331,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "source-recovered-municipal-parksville-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-municipal-parksville-website-logo.light.svg",
@@ -10221,6 +11686,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-parksville-website-logo.dark.svg",
    "aspect": 3.5602,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-peachland-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-peachland-website-logo.light.svg",
+   "aspect": 2.5445,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-peachland-website-logo.light.svg",
+   "aspect": 2.5445,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-pemberton-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-pemberton-website-logo.light.svg",
+   "aspect": 3.3388,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-pemberton-website-logo.light.svg",
+   "aspect": 3.3388,
+   "recoloured": false,
+   "plate": true
   }
  },
  "municipal-penticton-annual-report-2016": {
@@ -10261,6 +11752,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-port-clements-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-clements-website-logo.light.svg",
+   "aspect": 2.93,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-clements-website-logo.dark.svg",
+   "aspect": 2.93,
+   "recoloured": false
+  }
+ },
  "port-coquitlam-annual-report-serif-colour": {
   "light": {
    "file": "identity-display/port-coquitlam-annual-report-serif-colour.light.svg",
@@ -10295,6 +11798,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/port-coquitlam-annual-report-serif-white.dark.svg",
    "aspect": 1.6431,
    "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-port-edward-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-edward-website-logo.light.svg",
+   "aspect": 3.2998,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-edward-website-logo.light.svg",
+   "aspect": 3.2998,
+   "recoloured": false,
+   "plate": true
   }
  },
  "source-recovered-municipal-port-hardy-website-monochrome-logo": {
@@ -10332,6 +11848,45 @@ export const COLLECTED_DISPLAY = {
    "aspect": 4.44,
    "recoloured": true,
    "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-pouce-coupe-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-pouce-coupe-website-logo.light.svg",
+   "aspect": 1.1693,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-pouce-coupe-website-logo.light.svg",
+   "aspect": 1.1693,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-powell-river-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-powell-river-website-logo.light.svg",
+   "aspect": 2.1751,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-powell-river-website-logo.light.svg",
+   "aspect": 2.1751,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-princeton-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-princeton-website-logo.light.svg",
+   "aspect": 0.9991,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-princeton-website-logo.light.svg",
+   "aspect": 0.9991,
+   "recoloured": false,
+   "plate": true
   }
  },
  "qualicum-beach-earlier-two-line": {
@@ -10430,6 +11985,31 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-source-recovered-municipal-rossland-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-rossland-website-logo.light.svg",
+   "aspect": 1.8206,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-rossland-website-logo.dark.svg",
+   "aspect": 1.8206,
+   "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-salmo-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-salmo-website-logo.light.svg",
+   "aspect": 0.9978,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-salmo-website-logo.light.svg",
+   "aspect": 0.9978,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "source-recovered-municipal-salmon-arm-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-municipal-salmon-arm-website-logo.light.svg",
@@ -10440,6 +12020,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-salmon-arm-website-logo.dark.svg",
    "aspect": 3.8683,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-sayward-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-sayward-website-logo.light.svg",
+   "aspect": 2.1369,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-sayward-website-logo.light.svg",
+   "aspect": 2.1369,
+   "recoloured": false,
+   "plate": true
   }
  },
  "municipal-sechelt-consultation-site-colour": {
@@ -10466,6 +12059,31 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-sidney-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-sidney-website-logo.light.svg",
+   "aspect": 2.5823,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-sidney-website-logo.light.svg",
+   "aspect": 2.5823,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-silverton-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-silverton-website-logo.light.svg",
+   "aspect": 1.0227,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-silverton-website-logo.dark.svg",
+   "aspect": 1.0227,
+   "recoloured": false
+  }
+ },
  "recovered-sooke-primary-horizontal-pantone": {
   "light": {
    "file": "identity-display/recovered-sooke-primary-horizontal-pantone.light.svg",
@@ -10476,6 +12094,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/recovered-sooke-primary-horizontal-pantone.dark.svg",
    "aspect": 2.6008,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-spallumcheen-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-spallumcheen-website-logo.light.svg",
+   "aspect": 1.5505,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-spallumcheen-website-logo.light.svg",
+   "aspect": 1.5505,
+   "recoloured": false,
+   "plate": true
   }
  },
  "recovered-sparwood-unbounded-charcoal": {
@@ -10610,6 +12241,31 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-source-recovered-municipal-summerland-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-summerland-website-logo.light.svg",
+   "aspect": 2.6026,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-summerland-website-logo.dark.svg",
+   "aspect": 2.6026,
+   "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-sun-peaks-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-sun-peaks-website-logo.light.svg",
+   "aspect": 2.4943,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-sun-peaks-website-logo.light.svg",
+   "aspect": 2.4943,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "tahsis-website-wordmark-rebuilt": {
   "light": {
    "file": "identity-display/tahsis-website-wordmark-rebuilt.light.svg",
@@ -10670,6 +12326,44 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "trail-explore-web": {
+  "light": {
+   "file": "identity-display/trail-explore-web.light.svg",
+   "aspect": 2.7667,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/trail-explore-web.light.svg",
+   "aspect": 2.7667,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "trail-explore-blue": {
+  "light": {
+   "file": "identity-display/trail-explore-blue.light.svg",
+   "aspect": 2.755,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/trail-explore-blue.light.svg",
+   "aspect": 2.755,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "trail-explore-reversed": {
+  "light": {
+   "file": "identity-display/trail-explore-reversed.light.svg",
+   "aspect": 2.7723,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/trail-explore-reversed.dark.svg",
+   "aspect": 2.7723,
+   "recoloured": false
+  }
+ },
  "source-recovered-municipal-ucluelet-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-municipal-ucluelet-website-logo.light.svg",
@@ -10680,6 +12374,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-municipal-ucluelet-website-logo.dark.svg",
    "aspect": 3.0489,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-valemount-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-valemount-website-logo.light.svg",
+   "aspect": 3.3728,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-valemount-website-logo.light.svg",
+   "aspect": 3.3728,
+   "recoloured": false,
+   "plate": true
   }
  },
  "vancouver-emblem-2006-colour": {
@@ -10971,6 +12678,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-wells-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-wells-website-logo.light.svg",
+   "aspect": 1.6461,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-wells-website-logo.light.svg",
+   "aspect": 1.6461,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "municipal-west-kelowna-annual-report-2019": {
   "light": {
    "file": "identity-display/municipal-west-kelowna-annual-report-2019.light.svg",
@@ -11056,6 +12776,45 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-zeballos-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-zeballos-website-logo.light.svg",
+   "aspect": 0.5646,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-zeballos-website-logo.light.svg",
+   "aspect": 0.5646,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-armstrong-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-armstrong-website-logo.light.svg",
+   "aspect": 0.6859,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-armstrong-website-logo.light.svg",
+   "aspect": 0.6859,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-cache-creek-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-cache-creek-website-logo.light.svg",
+   "aspect": 0.6287,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-cache-creek-website-logo.light.svg",
+   "aspect": 0.6287,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "municipal-gibsons-annual-report-salmon-seal": {
   "light": {
    "file": "identity-display/municipal-gibsons-annual-report-salmon-seal.light.svg",
@@ -11066,6 +12825,71 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/municipal-gibsons-annual-report-salmon-seal.light.svg",
    "aspect": 0.9799,
    "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-lake-cowichan-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lake-cowichan-website-logo.light.svg",
+   "aspect": 0.8192,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-lake-cowichan-website-logo.light.svg",
+   "aspect": 0.8192,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-masset-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-masset-website-logo.light.svg",
+   "aspect": 0.7351,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-masset-website-logo.light.svg",
+   "aspect": 0.7351,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-visit-masset-script-2013": {
+  "light": {
+   "file": "identity-display/redrawn-visit-masset-script-2013.light.svg",
+   "aspect": 3.2282,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-visit-masset-script-2013.light.svg",
+   "aspect": 3.2282,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-municipal-port-mcneill-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-mcneill-website-logo.light.svg",
+   "aspect": 1.7128,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-mcneill-website-logo.light.svg",
+   "aspect": 1.7128,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-municipal-port-mcneill-experience-2023": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-port-mcneill-experience-2023.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-port-mcneill-experience-2023.light.svg",
+   "aspect": 1.0,
+   "recoloured": false,
+   "plate": true
   }
  },
  "clearwater-adventure-starts-here-profile": {
@@ -11104,6 +12928,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-municipal-kaslo-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-kaslo-website-logo.light.svg",
+   "aspect": 0.6136,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-kaslo-website-logo.light.svg",
+   "aspect": 0.6136,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "tumbler-ridge-waterfall-white-2012": {
   "light": {
    "file": "identity-display/tumbler-ridge-waterfall-white-2012.light.svg",
@@ -11140,6 +12977,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-source-recovered-municipal-hazelton-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-hazelton-website-logo.light.svg",
+   "aspect": 1.1396,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-hazelton-website-logo.light.svg",
+   "aspect": 1.1396,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "source-recovered-municipal-kitimat-website-logo": {
   "light": {
    "file": "identity-display/source-recovered-municipal-kitimat-website-logo.light.svg",
@@ -11174,6 +13024,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/kitimat-youre-invited-stamp-2017.dark.svg",
    "aspect": 1.1124,
    "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-slocan-website-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-slocan-website-emblem.light.svg",
+   "aspect": 0.9633,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-slocan-website-emblem.light.svg",
+   "aspect": 0.9633,
+   "recoloured": false,
+   "plate": true
   }
  },
  "recovered-tofino-stacked-colour": {
@@ -11258,6 +13121,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/municipal-port-alberni-bear-smart-serif.dark.svg",
    "aspect": 1.943,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-municipal-granisle-publication-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-granisle-publication-logo.light.svg",
+   "aspect": 2.5394,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-granisle-publication-logo.light.svg",
+   "aspect": 2.5394,
+   "recoloured": false,
+   "plate": true
   }
  },
  "source-recovered-seabus-official": {
@@ -11381,6 +13257,44 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-source-recovered-b-line-publication": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-b-line-publication.light.svg",
+   "aspect": 5.5927,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-b-line-publication.light.svg",
+   "aspect": 5.5927,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-rapidbus-publication": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-rapidbus-publication.light.svg",
+   "aspect": 2.6049,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-rapidbus-publication.dark.svg",
+   "aspect": 2.6049,
+   "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-transit-security-official": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-transit-security-official.light.svg",
+   "aspect": 0.8004,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-transit-security-official.light.svg",
+   "aspect": 0.8004,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "source-recovered-power-smart-reversed-wordmark": {
   "light": {
    "file": "identity-display/source-recovered-power-smart-reversed-wordmark.light.svg",
@@ -11391,6 +13305,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-recovered-power-smart-reversed-wordmark.dark.svg",
    "aspect": 6.1113,
    "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-west-vancouver-blue-bus-decal-proof": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-west-vancouver-blue-bus-decal-proof.light.svg",
+   "aspect": 2.9265,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-west-vancouver-blue-bus-decal-proof.light.svg",
+   "aspect": 2.9265,
+   "recoloured": false,
+   "plate": true
   }
  },
  "aircare-wordmark-rebuilt": {
@@ -12057,6 +13984,84 @@ export const COLLECTED_DISPLAY = {
    "plate": true
   }
  },
+ "redrawn-source-recovered-followup-municipality-lions-bay-council-agenda-2025": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-followup-municipality-lions-bay-council-agenda-2025.light.svg",
+   "aspect": 3.177,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-followup-municipality-lions-bay-council-agenda-2025.light.svg",
+   "aspect": 3.177,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-municipal-lions-bay-bear-smart-stacked": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-lions-bay-bear-smart-stacked.light.svg",
+   "aspect": 2.3848,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-lions-bay-bear-smart-stacked.light.svg",
+   "aspect": 2.3848,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-followup-provincial-court-website-signature": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-followup-provincial-court-website-signature.light.svg",
+   "aspect": 4.0036,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-followup-provincial-court-website-signature.light.svg",
+   "aspect": 4.0036,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-followup-liquor-control-board-letterhead-1941": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-followup-liquor-control-board-letterhead-1941.light.svg",
+   "aspect": 2.0454,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-followup-liquor-control-board-letterhead-1941.light.svg",
+   "aspect": 2.0454,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-followup-court-of-appeal-frequently-cited-authorities-2018": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-followup-court-of-appeal-frequently-cited-authorities-2018.light.svg",
+   "aspect": 0.8947,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-followup-court-of-appeal-frequently-cited-authorities-2018.light.svg",
+   "aspect": 0.8947,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-source-recovered-followup-supreme-court-forms-of-address-2020": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-followup-supreme-court-forms-of-address-2020.light.svg",
+   "aspect": 0.8906,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-followup-supreme-court-forms-of-address-2020.light.svg",
+   "aspect": 0.8906,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "gcpe-estimate-notes-2024-rebuilt": {
   "light": {
    "file": "identity-display/gcpe-estimate-notes-2024-rebuilt.light.svg",
@@ -12067,6 +14072,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/gcpe-estimate-notes-2024-rebuilt.dark.svg",
    "aspect": 4.2627,
    "recoloured": true
+  }
+ },
+ "redrawn-source-recovered-followup-office-of-the-premier-letterhead-1991": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-followup-office-of-the-premier-letterhead-1991.light.svg",
+   "aspect": 1.6847,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-followup-office-of-the-premier-letterhead-1991.light.svg",
+   "aspect": 1.6847,
+   "recoloured": false,
+   "plate": true
   }
  },
  "municipal-grand-forks-brand-book-shield": {
@@ -12139,6 +14157,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/sd10-unframed-tree-2024.dark.svg",
    "aspect": 0.968,
    "recoloured": true
+  }
+ },
+ "redrawn-school-district-19-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-19-logo-current.light.svg",
+   "aspect": 0.7681,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-19-logo-current.light.svg",
+   "aspect": 0.7681,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd19-round-badge": {
+  "light": {
+   "file": "identity-display/redrawn-sd19-round-badge.light.svg",
+   "aspect": 1.0292,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd19-round-badge.light.svg",
+   "aspect": 1.0292,
+   "recoloured": false,
+   "plate": true
   }
  },
  "sd20-values-2020": {
@@ -12530,6 +14574,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-school-district-47-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-47-logo-current.light.svg",
+   "aspect": 1.3853,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-47-logo-current.light.svg",
+   "aspect": 1.3853,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "sd48-sea-to-sky-reconstruction": {
   "light": {
    "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
@@ -12539,6 +14596,84 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
    "aspect": 2.3857,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-49-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-49-logo-current.light.svg",
+   "aspect": 1.0335,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-49-logo-current.light.svg",
+   "aspect": 1.0335,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-50-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-50-logo-current.light.svg",
+   "aspect": 0.8022,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-50-logo-current.light.svg",
+   "aspect": 0.8022,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd50-primary-2022": {
+  "light": {
+   "file": "identity-display/redrawn-sd50-primary-2022.light.svg",
+   "aspect": 2.605,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd50-primary-2022.light.svg",
+   "aspect": 2.605,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd50-primary-2024": {
+  "light": {
+   "file": "identity-display/redrawn-sd50-primary-2024.light.svg",
+   "aspect": 2.3322,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd50-primary-2024.light.svg",
+   "aspect": 2.3322,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd50-primary-large": {
+  "light": {
+   "file": "identity-display/redrawn-sd50-primary-large.light.svg",
+   "aspect": 2.4238,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd50-primary-large.light.svg",
+   "aspect": 2.4238,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-51-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-51-logo-current.light.svg",
+   "aspect": 4.2158,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-51-logo-current.light.svg",
+   "aspect": 4.2158,
    "recoloured": false,
    "plate": true
   }
@@ -12568,6 +14703,71 @@ export const COLLECTED_DISPLAY = {
    "plate": true
   }
  },
+ "redrawn-school-district-54-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-54-logo-current.light.svg",
+   "aspect": 2.5667,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-54-logo-current.light.svg",
+   "aspect": 2.5667,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd54-large-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-sd54-large-emblem.light.svg",
+   "aspect": 0.8807,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd54-large-emblem.light.svg",
+   "aspect": 0.8807,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd54-plain-feather-blue-observed-2013": {
+  "light": {
+   "file": "identity-display/redrawn-sd54-plain-feather-blue-observed-2013.light.svg",
+   "aspect": 0.8614,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd54-plain-feather-blue-observed-2013.light.svg",
+   "aspect": 0.8614,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-57-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-57-logo-current.light.svg",
+   "aspect": 0.8336,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-57-logo-current.light.svg",
+   "aspect": 0.8336,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-57-sd057-observed-2024": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-57-sd057-observed-2024.light.svg",
+   "aspect": 1.256,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-57-sd057-observed-2024.light.svg",
+   "aspect": 1.256,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "school-district-58-logo-current": {
   "light": {
    "file": "identity-display/school-district-58-logo-current.light.svg",
@@ -12590,6 +14790,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-59-logo-current.light.svg",
    "aspect": 2.6406,
    "recoloured": false
+  }
+ },
+ "redrawn-school-district-60-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-60-logo-current.light.svg",
+   "aspect": 3.6012,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-60-logo-current.light.svg",
+   "aspect": 3.6012,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-61-strategic-plan-reverse": {
@@ -12772,6 +14985,45 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-school-district-69-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-69-logo-current.light.svg",
+   "aspect": 0.9978,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-69-logo-current.light.svg",
+   "aspect": 0.9978,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd69-learning-lifetime-monochrome-2012": {
+  "light": {
+   "file": "identity-display/redrawn-sd69-learning-lifetime-monochrome-2012.light.svg",
+   "aspect": 0.6851,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd69-learning-lifetime-monochrome-2012.light.svg",
+   "aspect": 0.6851,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd69-learning-lifetime-blue-2014": {
+  "light": {
+   "file": "identity-display/redrawn-sd69-learning-lifetime-blue-2014.light.svg",
+   "aspect": 1.0173,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd69-learning-lifetime-blue-2014.light.svg",
+   "aspect": 1.0173,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "school-district-70-logo-current": {
   "light": {
    "file": "identity-display/school-district-70-logo-current.light.svg",
@@ -12782,6 +15034,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-70-logo-current.light.svg",
    "aspect": 1.4755,
    "recoloured": false
+  }
+ },
+ "redrawn-school-district-70-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-70-logo-current.light.svg",
+   "aspect": 1.4704,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-70-logo-current.light.svg",
+   "aspect": 1.4704,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd70-alberni-letterhead-2019": {
+  "light": {
+   "file": "identity-display/redrawn-sd70-alberni-letterhead-2019.light.svg",
+   "aspect": 10.9614,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd70-alberni-letterhead-2019.light.svg",
+   "aspect": 10.9614,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-71-brand-standards-signature": {
@@ -12856,6 +15134,149 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-school-district-78-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-78-logo-current.light.svg",
+   "aspect": 2.9608,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-78-logo-current.light.svg",
+   "aspect": 2.9608,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd78-open-learning": {
+  "light": {
+   "file": "identity-display/redrawn-sd78-open-learning.light.svg",
+   "aspect": 4.3634,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd78-open-learning.light.svg",
+   "aspect": 4.3634,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd78-native-education": {
+  "light": {
+   "file": "identity-display/redrawn-sd78-native-education.light.svg",
+   "aspect": 0.982,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd78-native-education.light.svg",
+   "aspect": 0.982,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-79-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-79-logo-current.light.svg",
+   "aspect": 1.3308,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-79-logo-current.light.svg",
+   "aspect": 1.3308,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd79-full-colour-landscape-2022": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-full-colour-landscape-2022.light.svg",
+   "aspect": 4.1091,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-full-colour-landscape-2022.light.svg",
+   "aspect": 4.1091,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-81-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-81-logo-current.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-81-logo-current.light.svg",
+   "aspect": 1.0,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd81-crest-from-plan": {
+  "light": {
+   "file": "identity-display/redrawn-sd81-crest-from-plan.light.svg",
+   "aspect": 0.9978,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd81-crest-from-plan.light.svg",
+   "aspect": 0.9978,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-82-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-82-logo-current.light.svg",
+   "aspect": 1.2283,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-82-logo-current.light.svg",
+   "aspect": 1.2283,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-83-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-83-logo-current.light.svg",
+   "aspect": 2.211,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-83-logo-current.light.svg",
+   "aspect": 2.211,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-school-district-83-sd083-former-learning-zone": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-83-sd083-former-learning-zone.light.svg",
+   "aspect": 0.803,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-83-sd083-former-learning-zone.light.svg",
+   "aspect": 0.803,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd83-music-2025": {
+  "light": {
+   "file": "identity-display/redrawn-sd83-music-2025.light.svg",
+   "aspect": 0.9531,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd83-music-2025.light.svg",
+   "aspect": 0.9531,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "school-district-84-strategic-plan-reverse": {
   "light": {
    "file": "identity-display/school-district-84-strategic-plan-reverse.light.svg",
@@ -12866,6 +15287,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-84-strategic-plan-reverse.dark.svg",
    "aspect": 0.7474,
    "recoloured": false
+  }
+ },
+ "redrawn-school-district-85-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-85-logo-current.light.svg",
+   "aspect": 1.6147,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-85-logo-current.light.svg",
+   "aspect": 1.6147,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd85-dimensional-oval-current": {
+  "light": {
+   "file": "identity-display/redrawn-sd85-dimensional-oval-current.light.svg",
+   "aspect": 1.3717,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd85-dimensional-oval-current.light.svg",
+   "aspect": 1.3717,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-87-stikine-number-sign": {
@@ -12892,6 +15339,32 @@ export const COLLECTED_DISPLAY = {
    "aspect": 1.92,
    "recoloured": true,
    "palette": true
+  }
+ },
+ "redrawn-school-district-92-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-92-logo-current.light.svg",
+   "aspect": 2.875,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-92-logo-current.light.svg",
+   "aspect": 2.875,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd92-emblem-from-policy": {
+  "light": {
+   "file": "identity-display/redrawn-sd92-emblem-from-policy.light.svg",
+   "aspect": 0.9212,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd92-emblem-from-policy.light.svg",
+   "aspect": 0.9212,
+   "recoloured": false,
+   "plate": true
   }
  },
  "school-district-93-logo-current": {
@@ -12952,6 +15425,71 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/sd93-colour-signature-reverse-2025.dark.svg",
    "aspect": 5.0152,
    "recoloured": false
+  }
+ },
+ "redrawn-sd9-castlegar-1991": {
+  "light": {
+   "file": "identity-display/redrawn-sd9-castlegar-1991.light.svg",
+   "aspect": 1.2898,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd9-castlegar-1991.light.svg",
+   "aspect": 1.2898,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd18-golden-1991": {
+  "light": {
+   "file": "identity-display/redrawn-sd18-golden-1991.light.svg",
+   "aspect": 0.983,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd18-golden-1991.light.svg",
+   "aspect": 0.983,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd24-kamloops-1991": {
+  "light": {
+   "file": "identity-display/redrawn-sd24-kamloops-1991.light.svg",
+   "aspect": 4.193,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd24-kamloops-1991.light.svg",
+   "aspect": 4.193,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd56-nechako-1991": {
+  "light": {
+   "file": "identity-display/redrawn-sd56-nechako-1991.light.svg",
+   "aspect": 1.1342,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd56-nechako-1991.light.svg",
+   "aspect": 1.1342,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-sd86-creston-kaslo-1991": {
+  "light": {
+   "file": "identity-display/redrawn-sd86-creston-kaslo-1991.light.svg",
+   "aspect": 6.9943,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd86-creston-kaslo-1991.light.svg",
+   "aspect": 6.9943,
+   "recoloured": false,
+   "plate": true
   }
  },
  "ius-ius-print-colour": {
@@ -13291,6 +15829,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bc-youth-left-flag.dark.svg",
    "aspect": 1.9344,
    "recoloured": false
+  }
+ },
+ "redrawn-hocbc-crowned-emblem-2017": {
+  "light": {
+   "file": "identity-display/redrawn-hocbc-crowned-emblem-2017.light.svg",
+   "aspect": 0.8619,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-hocbc-crowned-emblem-2017.light.svg",
+   "aspect": 0.8619,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-hocbc-herons-and-dogwood": {
+  "light": {
+   "file": "identity-display/redrawn-hocbc-herons-and-dogwood.light.svg",
+   "aspect": 0.9917,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-hocbc-herons-and-dogwood.light.svg",
+   "aspect": 0.9917,
+   "recoloured": false,
+   "plate": true
   }
  },
  "bccf-letterhead": {
@@ -14099,6 +16663,58 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-recovered-nvit-rider-circle-1989": {
+  "light": {
+   "file": "identity-display/redrawn-recovered-nvit-rider-circle-1989.light.svg",
+   "aspect": 2.1969,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-recovered-nvit-rider-circle-1989.light.svg",
+   "aspect": 2.1969,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-recovered-nvit-rider-initials-1999": {
+  "light": {
+   "file": "identity-display/redrawn-recovered-nvit-rider-initials-1999.light.svg",
+   "aspect": 2.4105,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-recovered-nvit-rider-initials-1999.light.svg",
+   "aspect": 2.4105,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-recovered-nvit-eagle-colour-2012-report": {
+  "light": {
+   "file": "identity-display/redrawn-recovered-nvit-eagle-colour-2012-report.light.svg",
+   "aspect": 1.4247,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-recovered-nvit-eagle-colour-2012-report.light.svg",
+   "aspect": 1.4247,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-recovered-nvit-eagle-fullname-colour": {
+  "light": {
+   "file": "identity-display/redrawn-recovered-nvit-eagle-fullname-colour.light.svg",
+   "aspect": 1.1602,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-recovered-nvit-eagle-fullname-colour.light.svg",
+   "aspect": 1.1602,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "source-vector-alc-green-emblem-2026": {
   "light": {
    "file": "identity-display/source-vector-alc-green-emblem-2026.light.svg",
@@ -14159,6 +16775,71 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-historical-source-provincial-capital-2014-grey": {
+  "light": {
+   "file": "identity-display/redrawn-historical-source-provincial-capital-2014-grey.light.svg",
+   "aspect": 4.2228,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-historical-source-provincial-capital-2014-grey.light.svg",
+   "aspect": 4.2228,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-historical-source-provincial-capital-2011-gold-purple": {
+  "light": {
+   "file": "identity-display/redrawn-historical-source-provincial-capital-2011-gold-purple.light.svg",
+   "aspect": 3.3285,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-historical-source-provincial-capital-2011-gold-purple.light.svg",
+   "aspect": 3.3285,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-historical-source-financial-institutions-2003-colour-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-historical-source-financial-institutions-2003-colour-lockup.light.svg",
+   "aspect": 5.7765,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-historical-source-financial-institutions-2003-colour-lockup.light.svg",
+   "aspect": 5.7765,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-historical-source-medical-services-1972-seal": {
+  "light": {
+   "file": "identity-display/redrawn-historical-source-medical-services-1972-seal.light.svg",
+   "aspect": 0.9983,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-historical-source-medical-services-1972-seal.light.svg",
+   "aspect": 0.9983,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "redrawn-historical-source-human-rights-2001-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-historical-source-human-rights-2001-lockup.light.svg",
+   "aspect": 4.4373,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-historical-source-human-rights-2001-lockup.light.svg",
+   "aspect": 4.4373,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "source-vector-bcuc-2022-colour-lockup": {
   "light": {
    "file": "identity-display/source-vector-bcuc-2022-colour-lockup.light.svg",
@@ -14181,6 +16862,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bcuc-1997-seal-black.dark.svg",
    "aspect": 0.9952,
    "recoloured": true
+  }
+ },
+ "redrawn-official-raster-vegetable-marketing-2024-colour-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-official-raster-vegetable-marketing-2024-colour-lockup.light.svg",
+   "aspect": 3.3256,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-official-raster-vegetable-marketing-2024-colour-lockup.light.svg",
+   "aspect": 3.3256,
+   "recoloured": false,
+   "plate": true
   }
  },
  "recovered-bc-treaty-official-white": {
@@ -14325,6 +17019,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/ptb-passenger-2014-15-vector.dark.svg",
    "aspect": 3.9299,
    "recoloured": true
+  }
+ },
+ "redrawn-bcfirb-current-horizontal-raster": {
+  "light": {
+   "file": "identity-display/redrawn-bcfirb-current-horizontal-raster.light.svg",
+   "aspect": 5.3837,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcfirb-current-horizontal-raster.light.svg",
+   "aspect": 5.3837,
+   "recoloured": false,
+   "plate": true
   }
  },
  "mfabc-2010-script-vector": {

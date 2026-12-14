@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { findGalleryEntry } from './collections.js'
 import { COLLECTED_DISPLAY } from './collectedDisplay.js'
+import drawings from './rasterReconstructions.json' with { type: 'json' }
 import reviewed from './primaryLogoVersions.json' with { type: 'json' }
 import { RECOVERY_PACKAGES } from './vectorRecovery.js'
 import { RECOVERED_IDENTITY_BODIES } from './recoveredIdentityData.js'
@@ -33,7 +34,10 @@ test('primary-logo variants preserve the gallery design IDs, published sources, 
       const expected = original?.isVector ? 'published_vector' : 'published_raster'
       assert.equal(entry.identity.provenance, expected, id)
       if (original) assert.equal(entry.asset.file, original.file, id)
-      assert.equal(entry.versions, undefined)
+      if (drawings[id]) {
+        assert.deepEqual(entry.versions.map((v) => v.id), [id, `redrawn-${id}`])
+        assert.equal(entry.versions[1].reconstruction, true)
+      } else assert.equal(entry.versions, undefined)
       for (const source of record.alsoSeen) assert.ok(entry.asset.alsoSeen.includes(source))
       continue
     }

@@ -8,6 +8,37 @@ import { ProgramPlacement } from './ProgramPlacement.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { CollectedPaletteView } from './CollectedPaletteView.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
+import sourceChecks from './logoSourceChecks.json' with { type: 'json' }
+
+// A check can be a failed request or a different design. Keep these findings
+// separate from the selectable artwork and from the dates of published sightings.
+const LogoSourceChecks = ({ designId }) => {
+  const review = sourceChecks[designId]
+  if (!review) return null
+  const directory = 'identity-collected/logo-review'
+  return (
+    <Disclosure summary={`Source review · ${review.findings.length} findings`}>
+      <div className="row gallery__asset-downloads">
+        <a href={assetUrl(`${directory}/BC-16-revised-comparisons.pdf#page=${review.page}`)} target="_blank" rel="noreferrer">
+          Compare revisions (PDF, p. {review.page})
+        </a>
+        <a href={assetUrl(`${directory}/BC-16-source-checks.csv`)} download>Download all 73 findings (CSV)</a>
+      </div>
+      <dl className="gallery__asset-source">
+        {review.findings.map(({ relation, label, finding, url, file }) => (
+          <div key={url}>
+            <dt>{relation}</dt>
+            <dd>
+              <a href={url} target="_blank" rel="noreferrer">{label}</a>
+              <br />{finding}
+              {file && <><br /><a href={assetUrl(file)} download>Download archived {file.split('.').pop().toUpperCase()}</a></>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Disclosure>
+  )
+}
 
 /** A recovered mark is displayed in its source format; raster files stay raster. */
 export const CollectedMarkView = ({ entry }) => entry.paletteGroup
@@ -119,6 +150,7 @@ const SourceMarkView = ({ entry }) => {
         </Disclosure>
       )}
       <ProgramPlacement asset={asset} />
+      <LogoSourceChecks designId={entry.id} />
       {entry.documentedLogoSources?.length > 0 && (
         <section aria-label="Logo history and alternate layouts">
           <h3>Logo history and alternate layouts</h3>
