@@ -1,0 +1,21 @@
+.career { margin: 8px 0; border-block: 1px solid var(--outline); padding: 6px 0; color: var(--ink); }
+.career summary { cursor: pointer; font-weight: 600; font-size: 18px; line-height: 40px; letter-spacing: -.02em; }
+.career p { margin: 4px 0 18px; max-width: 80ch; color: var(--ink-muted); font-size: 14px; }
+.career ol { list-style: none; margin: 0; padding: 0; }
+.career li { padding: 10px 0; }
+.career li + li { border-top: 1px solid var(--outline); }
+.career__when { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.career__when span { font-weight: 500; color: var(--ink-muted); }
+.career__row { display: flex; justify-content: space-between; gap: 4px 16px; align-items: baseline; flex-wrap: wrap; margin-top: 4px; }
+.career__row > div { display: grid; justify-items: start; font-size: 14px; color: var(--ink-muted); overflow-wrap: anywhere; }
+.career__row .salaries__link { text-align: left; text-decoration: none; min-height: 28px; }
+.career__row .salaries__link:hover { text-decoration: underline; }
+.career__row .salaries__link:first-child, .career__row strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+.career__row strong { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .career { padding: 6px 0; }
+  .career__row { flex-direction: column; }
+  .career__row .salaries__link { min-height: 34px; }
+  .career p, .career__when { font-size: 13px; }
+}
+.salaries .salaries__dollars .segmented button { min-height: 36px; font-size: 14px; }

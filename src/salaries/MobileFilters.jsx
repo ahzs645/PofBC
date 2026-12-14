@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { PeriodRange, rangeLabel } from './parts.jsx'
 import { Segmented } from '../site/Segmented.jsx'
-import { ExploreIcon } from './ExploreIcon.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
 
 /** One search state, visible on every salary page and also in the mobile filter sheet. */
@@ -12,7 +11,6 @@ export const SalarySearchField = ({ value, onChange, labelled = false, label = '
     <div className="salaries__filter-field">
       {labelled && <label htmlFor={id} className="salaries__filter-label">{label}</label>}
       <span className="salaries__field">
-        <ExploreIcon name="search" />
         <input
           id={id}
           type="search"

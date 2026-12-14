@@ -2,7 +2,6 @@
 // browse bar with the cards/table switch, then the section's own chips and content. Council pay and
 // Workforce use it so they read, and are worked, the same way as Employers and People.
 
-import { ExploreIcon } from './ExploreIcon.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { SalarySearchField } from './MobileFilters.jsx'
 import { LAYOUTS } from './common.jsx'
@@ -33,7 +32,7 @@ export const BROWSE = [...RECORD_BROWSE, ...OTHER_BROWSE.filter(({ value }) => v
 export const BrowseBar = ({ browse, onBrowse, layout, onLayout, tools }) => (
   <div className="salaries__browse-bar salaries__browse-bar--sections">
     <div className="salaries__sections">
-      <Segmented ariaLabel="Browse the payment records" value={browse} onChange={onBrowse} options={RECORD_BROWSE.map((item) => ({ ...item, label: <><ExploreIcon name={item.value} size={18} />{item.label}</> }))} />
+      <Segmented ariaLabel="Browse the payment records" value={browse} onChange={onBrowse} options={RECORD_BROWSE} />
       <div className="salaries__other-sections" role="group" aria-label="Other collections">
         {OTHER_BROWSE.map((option) => (
           <button key={option.value} type="button" className="salaries__section-link" aria-pressed={browse === option.value} onClick={() => onBrowse(option.value)}>

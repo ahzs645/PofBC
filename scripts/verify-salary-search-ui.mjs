@@ -328,6 +328,28 @@ try {
     assert.equal(document.querySelector('.employer-list__head h3').textContent, name)
   })
 
+  await test('An employer comparison keeps the trend, distribution and dollar basis in sync', async () => {
+    await mount('')
+    await waitFor(() => assert.ok(document.querySelector('.pay-launch')))
+    fireEvent.click(document.querySelector('.pay-launch'))
+    await waitFor(() => assert.equal(document.querySelectorAll('.pay-summary button').length, 2))
+    const summary = () => document.querySelector('.pay-summary strong').textContent
+    const then = summary()
+    fireEvent.click(document.querySelector('[aria-label="Previous period"]'))
+    assert.ok(new URL(location.href).searchParams.has('pay-year'))
+    const values = () => document.querySelector('.pay-hist').textContent
+    const previous = values()
+    fireEvent.click(document.querySelector('[aria-label="Dollars"] button:last-child'))
+    assert.equal(new URL(location.href).searchParams.get('salary-dollars'), 'real')
+    assert.notEqual(values(), previous)
+    assert.notEqual(summary(), then)
+    assert.equal(document.querySelector('.pay-table tr[data-chosen=true] td').textContent, summary())
+    fireEvent.click(document.querySelector('.pay-band'))
+    assert.match(document.querySelector('.pay-band__detail').textContent, / of /)
+    fireEvent.click(document.querySelector('.pay-selection button'))
+    assert.equal(document.querySelector('.pay-summary'), null)
+  })
+
   await test('A job query can be narrowed to positions and cleared without retaining its category', async () => {
     await mount('nurse')
     await readyTitles('nurse')

@@ -2,7 +2,8 @@
 // absent from folded into runs that give the reason. Names that only may be the same — a surname with
 // compatible initials — are kept apart, below. None of this is a verified employment history.
 
-import { useState } from 'react'
+import { careerTimeline } from './careerTimeline.js'
+import { CareerTimeline } from './CareerTimeline.jsx'
 import { displayName, nameMatch, nameOnly, personKey, withoutCompiledRepeats } from './people.js'
 import { personTracks, sharedYears } from './personTracks.js'
 import { displayTitle, titleKey } from './positions.js'
@@ -14,9 +15,9 @@ import { count, SalaryPageHeading } from './common.jsx'
 import { hasExpenseAmount } from './viewState.js'
 import { isCadPerson, personAnnotation, personCurrency } from './recordAnnotations.js'
 import { RecordAnnotation } from './RecordAnnotation.jsx'
-import { Segmented } from '../site/Segmented.jsx'
+import { Dollars } from './Dollars.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
-import { CPI_LATEST, inDollarsOf } from './inflation.js'
+import { CPI_LATEST, inPeriodDollars } from './inflation.js'
 
 /** A change between two payments as a signed whole percentage, with a true minus sign. */
 export const percentChange = (from, to) => {
@@ -34,18 +35,15 @@ const asPerson = (named, rows) => ({
   latest: rows.reduce((best, row) => (row[5] > best[5] || (row[5] === best[5] && row[2] > best[2]) ? row : best))
 })
 
-export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], joinedElsewhere = [], all, scope, index, back, onEmployer, onRole, onPerson, onOpenGovernment, remember }) => {
+export const PersonPage = ({ chosen: named, dollars = 'nominal', setDollars, track = null, onTrack, joins = [], joinedElsewhere = [], all, scope, index, back, onEmployer, onRole, onPerson, onOpenGovernment, remember }) => {
   // Paid then, or in the latest published year's dollars by the B.C. CPI (inflation.js).
-  const [dollars, setDollars] = useState('nominal')
   const real = dollars === 'real'
   // A record under a joined spelling says how it was disclosed.
   const disclosedAs = (row) => (personKey(row[0]) === chosen.key ? null : row[0])
   const sureness = (status) => (status === 'verified' ? 'verified' : 'likely the same person')
   const employerOf = (row) => index.employers[row[4]]
   const slugOf = (row) => employerOf(row)[3]
-  // Where a year holds more than one record, the name is more than one person: it is split into the
-  // fewest people that can hold every record, by job continuity (personTracks.js), and one of them can
-  // be shown on its own. `track` counts from 1; anything else shows every record.
+  // A name with multiple records in one year can be viewed by possible history.
   const everyRecord = withoutCompiledRepeats(named.rows, index.sources, (row) => personCurrency(row, index))
   const tracks = personTracks(everyRecord)
   const trackAt = tracks && Number(track) >= 1 && Number(track) <= tracks.length ? Number(track) - 1 : null
@@ -73,12 +71,18 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
     // would be a second salary, so it is most likely someone else and is not offered.
     .filter((row) => !chosen.years.includes(row[5]))
   const yearLabels = chosen.years.map((at) => index.years[at])
-  // Compiled-edition records are shown under their plain label, without naming the compilation.
-  // Only a record whose own source leaves its period unstated is marked.
-  const periodOf = (row) => {
-    const period = recordPeriodLabel(index.years[row[5]], index.sources?.[row[6]])
-    return period.kind === 'compiled' ? { label: index.years[row[5]], kind: 'verified' } : period
+  const periodOf = (row) => recordPeriodLabel(index.years[row[5]], index.sources?.[row[6]])
+  const paymentValue = (row) => {
+    if (!real || !isCadPerson(row, index)) return row[2]
+    const source = index.sources?.[row[6]]
+    return inPeriodDollars(row[2], index.years[row[5]], source?.periodStart, source?.periodEnd)
   }
+  const payment = (row) => {
+    const value = paymentValue(row)
+    const currency = personCurrency(row, index)
+    return money(real && currency === 'CAD' && Number.isFinite(value) ? Math.round(value) : value, '—', currency)
+  }
+  const { steps, previous } = careerTimeline(rows, index)
   const hasUnverifiedPeriods = rows.some((row) => periodOf(row).kind !== 'verified')
   const yearLabel = (at) => {
     const labels = rows.filter((row) => row[5] === at).map(periodOf)
@@ -90,7 +94,7 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
   // shows them all.
   const points = chosen.years.flatMap((at) => {
     const matching = cadRows.filter((row) => row[5] === at)
-    return matching.length ? [{ year: at, pay: Math.max(...matching.map((row) => row[2])) }] : []
+    return matching.length ? [{ year: at, pay: Math.max(...matching.map(paymentValue)) }] : []
   })
   // Gaps are counted only among periods of the kinds the name appears in: a name in calendar-year
   // reports has no gap at every fiscal label.
@@ -98,17 +102,16 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
   const missing = periods.filter((at) => !chosen.years.includes(at))
   // Change from one period to the next, only where both have a single record and nothing missing
   // between them: several records in a year or a gap would make a percentage misleading.
-  const single = (at) => rows.filter((row) => row[5] === at).length === 1
   const payAt = (at) => points.find((point) => point.year === at)?.pay
   const changeAt = new Map(chosen.years.map((at) => {
-    const before = periods[periods.indexOf(at) - 1]
-    return [at, before !== undefined && chosen.years.includes(before) && single(at) && single(before) && payAt(before) > 0 ? percentChange(payAt(before), payAt(at)) : null]
+    const before = previous.get(at)
+    return [at, before !== undefined && payAt(before) > 0 ? percentChange(payAt(before), payAt(at)) : null]
   }))
   // A payment that more than doubled or fell by more than half from the year before usually has a
   // reason the record does not give: a part year, severance, a payout or retroactive pay.
   const unusual = new Set(chosen.years.filter((at) => {
-    const before = periods[periods.indexOf(at) - 1]
-    if (before === undefined || !chosen.years.includes(before) || !single(at) || !single(before)) return false
+    const before = previous.get(at)
+    if (before === undefined) return false
     const from = payAt(before)
     const to = payAt(at)
     return from > 0 && to > 0 && (to / from > 2 || to / from < 0.5)
@@ -118,11 +121,7 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
   const top = points.reduce((best, point) => (!best || point.pay > best.pay ? point : best), null)
   // Where the latest payment is also the highest, the second tile shows the change since the first
   // period — only when every record is in CAD, so the two ends are comparable.
-  const sinceFirst = top && !hasOtherCurrencies && !shared && top.year === last.year && first.year !== last.year && first.pay > 0 ? percentChange(first.pay, last.pay) : null
-  // The chart and the first-to-last change, in today's dollars when asked.
-  const shownPoints = real ? points.map((point) => ({ ...point, pay: inDollarsOf(point.pay, index.years[point.year]) ?? point.pay })) : points
-  const realSinceFirst = first && last && first.year !== last.year && first.pay > 0 && !hasOtherCurrencies && !shared
-    ? percentChange(inDollarsOf(first.pay, index.years[first.year]), inDollarsOf(last.pay, index.years[last.year])) : null
+  const sinceFirst = top && !hasOtherCurrencies && !shared && previous.size === rows.length - 1 && top.year === last.year && first.year !== last.year && first.pay > 0 ? percentChange(first.pay, last.pay) : null
   const runs = gapRuns(missing, (at) => gapReason(index.coverage, associated, at), periods)
   const lines = [
     ...chosen.years.map((at) => ({ at, rows: rows.filter((row) => row[5] === at).sort((a, b) => b[2] - a[2]) })),
@@ -152,12 +151,12 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
             </span>
           )}
           {as && <span className="salaries__line">As “{nameOnly(as)}”</span>}
-          {personOf?.has(row) && <span className="salaries-record__person">Person {personOf.get(row)}</span>}
+          {personOf?.has(row) && <span className="salaries-record__person">Group {personOf.get(row)}</span>}
           <RecordAnnotation annotation={annotation} />
         </span>
         <span className="salaries-row__pay">
           {money(row[2], '—', currency)}
-          {real && currency === 'CAD' && Number.isFinite(row[2]) && index.years[row[5]] !== String(CPI_LATEST) && <span className="salaries__line">≈ {money(Math.round(inDollarsOf(row[2], index.years[row[5]])))} in {CPI_LATEST} dollars</span>}
+          {real && currency === 'CAD' && Number.isFinite(row[2]) && index.years[row[5]] !== String(CPI_LATEST) && <span className="salaries__line">≈ {payment(row)} in {CPI_LATEST} dollars</span>}
           {details.length > 0 && (
             <span className="salaries__line">
               {details.map((detail, at) => <span key={at}>{at > 0 ? ' · ' : ''}{detail}</span>)}
@@ -202,10 +201,10 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
       ))}
 
       {tracks && (
-        <div className="salaries-people" role="group" aria-label="The people under this name">
+        <div className="salaries-people" role="group" aria-label="Possible histories under this name">
           <p className="salaries__hint salaries__hint--small">
-            More than one record in {overlaps.length > 1 ? `${overlaps.slice(0, -1).join(', ')} and ${overlaps.at(-1)}` : overlaps[0]}: this name is at least {tracks.length} people.
-            {' '}Their records are grouped by employer and job title from year to year. The grouping is inferred, not disclosed: two records in a year can also be one person’s change of job.
+            There are multiple records in {overlaps.length > 1 ? `${overlaps.slice(0, -1).join(', ')} and ${overlaps.at(-1)}` : overlaps[0]}.
+            {' '}The {tracks.length} possible histories below are inferred from employer and job title. Multiple records may reflect a job change or different people with the same name.
           </p>
           <div className="salaries-people__choices">
             <button type="button" className="salaries-people__choice" aria-pressed={trackAt === null} onClick={() => onTrack?.(null)}>
@@ -216,7 +215,7 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
               const labels = [...new Set(each.rows.map((row) => row[5]))].sort((a, b) => a - b).map((year) => index.years[year])
               return (
                 <button key={at} type="button" className="salaries-people__choice" aria-pressed={trackAt === at} onClick={() => onTrack?.(String(at + 1))}>
-                  <b>Person {at + 1}</b>
+                  <b>Group {at + 1}</b>
                   <span>{[latest[1] && displayTitle(latest[1]), index.employers[latest[4]][0]].filter(Boolean).join(' · ')}</span>
                   <span>{yearSpan(labels)} · {count(each.rows.length, 'record', 'records')}</span>
                 </button>
@@ -226,23 +225,24 @@ export const PersonPage = ({ chosen: named, track = null, onTrack, joins = [], j
         </div>
       )}
 
+      {points.length > 0 && (
+        <div className="salaries__dollars">
+          <Dollars real={real} onChange={setDollars} />
+          {real && <span className="salaries__line">Estimated using <a className="salaries__link" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noreferrer">B.C. CPI</a>. The annual list retains original payments.</span>}
+        </div>
+      )}
       <dl className="salaries__tiles salaries__tiles--three salaries__tiles--person">
-        <div><dt>{periodOf(chosen.latest).kind === 'verified' ? 'Latest' : 'Latest label'}</dt><dd>{money(chosen.latest[2], '—', personCurrency(chosen.latest, index))}</dd><dd className="salaries__line">{periodOf(chosen.latest).label}</dd></div>
+        <div><dt>{periodOf(chosen.latest).kind === 'verified' ? 'Latest' : 'Latest label'}</dt><dd>{payment(chosen.latest)}</dd><dd className="salaries__line">{periodOf(chosen.latest).label}</dd></div>
         {sinceFirst
           ? <div><dt>Change</dt><dd>{sinceFirst}</dd><dd className="salaries__line">since {index.years[first.year]}</dd></div>
-          : <div><dt>{hasOtherCurrencies ? 'Highest CAD' : 'Highest'}</dt><dd>{top ? money(top.pay) : '—'}</dd><dd className="salaries__line">{top ? yearLabel(top.year) : 'No comparable CAD observation'}</dd></div>}
+          : <div><dt>{hasOtherCurrencies ? 'Highest CAD' : 'Highest'}</dt><dd>{top ? money(real ? Math.round(top.pay) : top.pay) : '—'}</dd><dd className="salaries__line">{top ? yearLabel(top.year) : 'No comparable CAD observation'}</dd></div>}
         <div><dt>{hasUnverifiedPeriods ? 'Labels' : 'Periods'}</dt><dd>{yearLabels.length}</dd><dd className="salaries__line">of {periods.length} corresponding {hasUnverifiedPeriods ? 'labels' : 'periods'}</dd></div>
       </dl>
       {hasOtherCurrencies && <p className="salaries__hint salaries__hint--small">CAD comparisons exclude observations in other currencies. Their original amounts and currency evidence are listed below; no exchange rate is assumed.</p>}
 
-      {points.length > 1 && (
-        <div className="salaries__dollars">
-          <Segmented compact ariaLabel="Dollars" value={dollars} onChange={setDollars} options={[{ value: 'nominal', label: 'Paid then' }, { value: 'real', label: `${CPI_LATEST} dollars`, title: 'Adjusted by the B.C. consumer price index' }]} />
-          {real && <span className="salaries__line">Adjusted by the B.C. consumer price index (Statistics Canada).{realSinceFirst ? ` ${realSinceFirst} after inflation since ${index.years[first.year]}.` : ''}</span>}
-        </div>
-      )}
-      {points.length > 1 && <PayChart years={index.years} points={shownPoints} multiple={shared} label={real ? `Disclosed pay in ${CPI_LATEST} dollars` : hasOtherCurrencies ? 'CAD observations only, by reporting label' : hasUnverifiedPeriods ? 'Disclosed payments by reporting label; some periods are unverified' : undefined} />}
+      {points.length > 1 && <PayChart years={index.years} points={points} describe={real ? (value) => money(Math.round(value)) : undefined} multiple={shared} label={real ? `Disclosed pay in ${CPI_LATEST} dollars` : hasOtherCurrencies ? 'CAD observations only, by reporting label' : hasUnverifiedPeriods ? 'Disclosed payments by reporting label; some periods are unverified' : undefined} />}
 
+      {rows.length > 1 && <CareerTimeline {...{ steps, index, payment, real, onRole, onEmployer }} />}
       <h3 className="salaries__title salaries__title--spaced">{hasUnverifiedPeriods ? 'Records by label' : 'Year by year'}</h3>
       <ol className="salaries-years">
         {lines.map((line) => line.run

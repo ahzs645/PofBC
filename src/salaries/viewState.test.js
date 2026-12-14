@@ -146,3 +146,15 @@ test('salary explorer comparisons and result filters survive a link and ignore u
   assert.equal(cleared.href, href)
   assert.deepEqual(readSalaryPlace('?salary-order=bad&salary-results=people&salary-metric=bad'), readSalaryPlace(''))
 })
+
+test('a pay comparison shares its period, employers, measure and dollar basis', () => {
+  const place = readSalaryPlace('?browse=compare&compare=a,b,b,c,d&pay-year=2023%2F24&pay-stat=p75&salary-dollars=real')
+  assert.equal(place.compare, 'a,b,c')
+  assert.equal(place.payYear, '2023/24')
+  assert.equal(place.payStat, 'p75')
+  assert.equal(place.dollars, 'real')
+  const url = salaryPlaceUrl('https://example.org/?view=salaries', place)
+  assert.deepEqual(readSalaryPlace(url.search), place)
+  const home = salaryPlaceUrl(url.href, { ...place, browse: 'employers', dollars: 'nominal' })
+  for (const key of ['compare', 'pay-year', 'pay-stat', 'salary-dollars']) assert.equal(home.searchParams.has(key), false)
+})

@@ -1,0 +1,104 @@
+.pay-compare.salary-explorer { gap: 16px; }
+.pay-compare p { font-size: 14px; color: var(--ink-muted); margin: 0; }
+.pay-compare .salaries__link { color: var(--ink); font-size: 14px; }
+.pay-intro .salaries__link { text-decoration: none; min-height: 28px; }
+.pay-picks, .pay-summary { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 12px; }
+.pay-pick, .pay-controls, .pay-period, .pay-heading { display: flex; gap: 10px; align-items: center; }
+.pay-pick, .pay-period, .pay-compare .ui-select, .pay-summary button {
+  background: var(--surface); border: 1px solid var(--mid); border-radius: var(--salaries-control-radius); font: inherit; color: var(--ink);
+}
+.pay-pick { padding-left: 14px; gap: 0; min-width: 0; }
+.pay-pick:has(.pay-dot) { padding-right: 2px; }
+.pay-pick:not(:has(.pay-dot)) { border: 1px dashed var(--ink-muted); background: transparent; padding: 0; }
+.pay-pick:not(:has(.pay-dot)) .ui-select { color: var(--ink); }
+.pay-compare .ui-select { min-height: 44px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
+.pay-pick .ui-select, .pay-period .ui-select { border: 0; background: transparent; flex: 1; min-width: 0; }
+.pay-compare .ui-select:hover, .pay-compare button:not(:disabled):hover { background: var(--hover); }
+.pay-pick > button:not(.ui-select), .pay-period > button:not(.ui-select) {
+  background: transparent; padding: 0; border: 0; min-width: 40px; height: 42px; font-size: 21px; color: var(--ink-muted); cursor: pointer; border-radius: 9px;
+}
+.pay-period button:disabled { opacity: .3; cursor: default; }
+.pay-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--series); flex: none; margin-right: 7px; }
+.pay-pick .pay-dot { margin-right: 0; }
+.pay-controls { flex-wrap: wrap; color: var(--ink-muted); font-size: 14px; }
+.pay-period { gap: 0; }
+.pay-controls .field { margin: 0 0 0 auto; }
+.pay-controls .segmented { --track: var(--mid); width: 100%; }
+.salaries .pay-controls .segmented button { min-height: 36px; font-size: 14px; }
+.pay-summary button { display: grid; text-align: left; padding: 15px 20px; gap: 4px; align-content: start; cursor: pointer; }
+.pay-summary button span { display: flex; align-items: center; font-weight: 600; overflow-wrap: anywhere; }
+.pay-summary button span[aria-hidden] { margin-left: auto; flex-shrink: 0; color: var(--ink); }
+.pay-summary strong { font-size: 22px; }
+.pay-summary small { font-size: 13px; color: var(--ink-faint); }
+.pay-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px,1fr); gap: 16px; align-items: start; }
+.pay-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.pay-panel { border-radius: var(--radius); background: var(--surface); padding: 20px 24px; }
+.pay-panel h3 { font-size: 17px; margin: 0; }
+.pay-heading { justify-content: space-between; flex-wrap: wrap; }
+.pay-heading .ui-select { width: auto; }
+.pay-panel p { margin-top: 6px; line-height: 1.5; font-size: 13px; }
+.pay-graph { position: relative; height: 192px; margin: 28px 26px 34px 58px; font-size: 12px; color: var(--ink-faint); }
+.pay-graph__rule { position: absolute; width: 100%; border-bottom: 1px dashed var(--mid); }
+.pay-graph__rule span { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); white-space: nowrap; }
+.pay-graph svg, .pay-graph button, .pay-graph__cursor { position: absolute; height: 100%; top: 0; }
+.pay-graph svg { width: 100%; overflow: visible; }
+.pay-graph button { background: transparent !important; padding: 0; cursor: pointer; border: none; }
+.pay-graph button:hover { box-shadow: inset 0 -4px var(--mid); }
+.pay-graph__dot { position: absolute; width: 7px; height: 7px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--series); pointer-events: none; }
+.pay-graph__dot[data-active=true] { width: 12px; height: 12px; border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--series); }
+.pay-graph__date { position: absolute; bottom: -28px; transform: translateX(-50%); }
+.pay-graph__cursor { border-left: 2px solid var(--ink-faint); }
+.pay-hist > p:first-of-type { margin-bottom: 14px; }
+.pay-band { min-height: 44px; display: grid; width: 100%; align-items: center; grid-template-columns: 84px 1fr; padding: 7px 0; text-align: left; font: inherit; font-size: 13px; border: 0; border-top: 1px solid var(--outline); color: inherit; background: transparent; cursor: pointer; }
+.pay-band__bars > span { display: grid; grid-template-columns: 1fr 55px; align-items: center; min-height: 18px; }
+.pay-band__bars i { height: 10px; background: var(--series); border-radius: 0 3px 3px 0; }
+.pay-band__bars b { text-align: right; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pay-band__detail { font-size: 13px; padding: 8px 10px; background: var(--hover); border-radius: 8px; margin: 0 0 10px; }
+.pay-table table { margin-top: 10px; font-size: 14px; width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pay-table th, .pay-table td { text-align: right; padding: 9px 5px; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--outline); overflow-wrap: anywhere; }
+.pay-table th { font-weight: 600; }
+.pay-table th:first-child { width: 20%; text-align: left; }
+.pay-table [data-chosen=true] { color: var(--ink); background: var(--hover); }
+.pay-notes > div { margin-top: 8px; font-size: 13px; }
+.pay-notes a { color: var(--ink); }
+@media (max-width: 865px) {
+  .pay-layout { grid-template-columns: minmax(0,1fr); }
+  .pay-main { display: contents; }
+  .pay-table { grid-row: 3; }
+  .pay-picks { grid-auto-flow: row; grid-template-columns: minmax(0,1fr); gap: 6px; }
+}
+@media (max-width: 639px) {
+  .pay-compare.salary-explorer, .pay-layout { gap: 12px; }
+  .pay-panel { padding: 14px; }
+  .pay-intro .salaries__link { min-height: 36px; }
+  .pay-compare p { font-size: 13px; }
+  .pay-controls { justify-content: space-between; gap: 6px; }
+  .pay-controls .field { margin: 0; width: 100%; }
+  .salaries .pay-controls .segmented button { flex: 1; min-height: 40px; }
+  .pay-controls > span { font-size: 13px; }
+  .pay-summary { gap: 8px; }
+  .pay-summary button { padding: 9px; font-size: 13px; }
+  .pay-summary strong { font-size: 21px; }
+  .pay-summary .pay-dot { width: 8px; height: 8px; }
+  .pay-summary small { font-size: 12px; }
+  .pay-summary:has(button:nth-child(3)) { grid-auto-flow: row; }
+  .pay-summary:has(button:nth-child(3)) button { grid-template-columns: 1fr auto; }
+  .pay-summary:has(button:nth-child(3)) strong { grid-row: 1/3; grid-column: 2; align-self: center; }
+  .pay-panel h3 { font-size: 17px; }
+  .pay-graph { height: 160px; margin-left: 49px; font-size: 11px; }
+  .pay-table th, .pay-table td { padding: 8px 2px; font-size: 12px; }
+  .pay-table th:first-child { width: 18%; }
+  .pay-table .pay-dot { display: block; margin: 0 0 4px auto; }
+}
+@media (max-width: 375px) {
+  .pay-controls .pay-period button:not(.ui-select) { min-width: 32px; }
+  .pay-controls > span { font-size: 12px; }
+  .pay-summary strong { font-size: 18px; }
+  .pay-table th, .pay-table td { font-size: 11px; }
+}
+.pay-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-bottom: 12px; }
+.pay-compare .pay-intro { display: grid; justify-items: start; padding: 0; }
+.pay-compare .pay-notes > summary { cursor: pointer; font-weight: 600; }
+.pay-compare .pay-note { color: var(--ink-muted); font-size: 13px; }
+.pay-compare .pay-selection { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -8px 0 -10px; font-size: 13px; color: var(--ink-muted); }
+.pay-selection button { min-height: 40px; flex-shrink: 0; }

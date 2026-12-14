@@ -1,227 +1,90 @@
-/* The records explorer uses a cooler version of the site's theme. Keep its tokens
-   local so the same controls still inherit the palette of other collections. */
-:root:has(.app .salary-explorer) {
-  --page: light-dark(#f4f7fa, #0d1723);
-  --surface: light-dark(#fff, #162332);
-  --ink: light-dark(#102c49, #eff6ff);
-  --ink-2: light-dark(#26405c, #dee9f6);
-  --ink-muted: light-dark(#405b75, #b6c8da);
-  --ink-faint: light-dark(#556c81, #a6bdd2);
-  --hover: light-dark(#f1f7fc, #203549);
-  --mid: light-dark(#d5dfe9, #34495e);
-  --outline: light-dark(#e4ebf1, #293d50);
-  --track: light-dark(#edf2f7, #0f1d2c);
-  --segment: var(--surface);
-}
-.app:has(.salary-explorer) { max-width: 1320px; padding-top: 0; }
-.app:has(.salary-explorer) .masthead { background: transparent; padding-inline: 0; min-height: 64px; margin-bottom: 0; }
-.app:has(.salary-explorer) .masthead__sun { width: 25px; height: 25px; }
-.salary-explorer.salaries { gap: 20px; --blue: light-dark(#125eaa, #8cc7ff); }
-.salary-search { display: grid; gap: 16px; min-width: 0; }
-.salary-search--coast {
-  padding: 32px 36px;
-  border-radius: 16px;
-  --sky: light-dark(#e3f1fb, #14334e);
-  background:
-    linear-gradient(90deg, var(--sky) 35%, transparent 68%),
-    linear-gradient(light-dark(transparent, #09203766), light-dark(transparent, #06182b66)),
-    url('./coast.webp') right center / auto 100% no-repeat var(--sky);
-}
-.salary-intro h2 { font: 600 clamp(36px, 3.55vw, 50px)/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; margin: 0; }
-.salary-intro p { font-size: 15px; color: var(--ink-2); margin: 8px 0 4px; }
-.salary-intro p span { margin-inline: 6px; }
-.salary-search .salaries__global-search { gap: 10px; }
-.salary-search--coast .salaries__global-search { width: min(62%, 700px); min-width: min(100%, 570px); }
-.salary-search--coast :is(.salaries-range__trigger, input, .salaries__filter-trigger) {
-  border-color: light-dark(#bfcedd,#49627b);
-  box-shadow: 0 2px 4px #132f4b0d;
-}
-.salaries__field > svg { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
-.salaries .salaries__field input { padding-left: 44px; }
-.salary-search input::placeholder { color: var(--ink-faint); opacity: 1; }
+/* Use the site's masthead, type, segmented controls, links and palette unchanged. */
+.salary-search { display: grid; gap: 14px; min-width: 0; }
+.salary-intro { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+.salary-intro p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+.salary-intro p span { margin-inline: 4px; }
+.salary-intro .pay-launch { grid-column: 2; grid-row: 1 / 3; }
+.salaries .pay-launch { min-height: 42px; font-size: 15px; justify-self: start; color: var(--ink); }
 .salary-search .salaries-range__panel { max-width: min(100vw - 100px, 560px); }
-.salary-coverage { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; color: var(--ink-faint); font-size: 13px; padding: 6px 0; }
-.salary-explorer .salary-coverage .salaries__link { color: var(--blue); }
-.salary-explorer .salaries__browse-bar--sections {
-  border-bottom: 1px solid var(--mid); gap: 14px; margin-top: -9px;
-  display: flex; flex-wrap: wrap; justify-content: flex-start;
-}
 .salary-explorer .salaries__sections { margin-right: auto; }
-.salary-explorer .salaries__sections .segmented { background: none; gap: 6px; padding: 0; }
-.salary-explorer .salaries__sections .segmented button {
-  position: relative; display: flex; gap: 8px; align-items: center; justify-content: center;
-  padding: 0 14px; height: 58px; font-weight: 600; font-size: 15px; color: var(--ink-muted);
-  border-radius: 0; background: transparent; box-shadow: none;
-}
-.salary-explorer .salaries__sections .segmented button[aria-pressed='true'] {
-  color: var(--blue); box-shadow: inset 0 -3px var(--blue);
-}
-.salaries__sections .segmented button svg { flex-shrink: 0; }
-.salary-explorer .salaries__sections .segmented button:hover { background: var(--hover); }
-.salary-explorer .salaries__browse-bar--sections .field--compact .segmented {
-  padding: 3px; background: var(--track); border: 1px solid var(--mid); border-radius: 9px;
-}
-.salary-explorer .employer-insights__order label { color: var(--ink-muted); }
-.salary-explorer .employer-insights__order .ui-select { font-size: 14px; color: var(--ink); }
 .employer-list__head, .salary-results { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .salary-explorer .salary-results .field { margin: 0; width: auto; }
-.salary-results .segmented, .sector-chart .segmented { gap: 2px; background: var(--track); border-radius: 10px; }
-.salary-results .segmented button, .sector-chart .segmented button { min-height: 34px; font-size: 13px; padding: 6px 13px; border-radius: 8px; }
+.salary-results .segmented { --track: var(--mid); --segment: var(--surface); }
 .salary-results .segmented button span { font-size: 12px; margin-left: 6px; font-variant-numeric: tabular-nums; }
-.salary-results .segmented [aria-pressed=true], .sector-chart .segmented [aria-pressed=true] {
-  background: var(--surface); color: var(--blue); font-weight: 600; box-shadow: 0 1px 4px #14385e22;
-}
-.salary-explorer .employer-list__head button, .salary-explorer .salary-results > button { color: var(--blue); font-size: 14px; min-height: 40px; }
-.salary-explorer .salaries__grid { gap: 12px; }
-.salary-explorer .salaries__card { padding: 16px; gap: 10px; border-color: var(--mid); }
-.salary-explorer .salaries__card:hover { border-color: var(--blue); }
-.salary-explorer .salaries__card .salaries__name, .salary-explorer .salaries__aside { font-size: 15px; font-weight: 600; }
-.salary-explorer .salaries__line { font-size: 13px; line-height: 1.45; }
-.salary-explorer .salaries__title { font-size: 18px; letter-spacing: -.02em; }
-.employer-overview { display: grid; align-items: start; gap: 20px; grid-template-columns: minmax(0, 2.15fr) minmax(330px, 1fr); }
-.employer-overview > section { border: 1px solid var(--outline); border-radius: 16px; background: var(--surface); box-shadow: 0 2px 5px #16305206; }
-.sector-chart { --pad: 24px; padding-block: 20px 8px; }
-.sector-chart__head { display: flex; justify-content: space-between; align-items: center; padding-inline: var(--pad); gap: 10px; flex-wrap: wrap; }
-.sector-chart__head h3, .employer-overview .employer-insights__head h3 { font-size: 21px; font-weight: 600; letter-spacing: -.035em; margin: 0; }
+.salary-explorer .employer-list__head button, .salary-explorer .salary-results > button { font-size: 14px; min-height: 40px; }
+.salary-coverage { font-size: 13px; color: var(--ink-muted); }
+.salary-coverage .salaries__link { margin-left: 8px; }
+.employer-overview { display: grid; grid-template-columns: minmax(0,1fr); }
+.sector-chart { --pad: 20px; background: var(--surface); border-radius: var(--radius); padding: 16px 0 0; }
+.sector-chart__head { display: flex; justify-content: space-between; align-items: center; padding-inline: var(--pad); gap: 8px; flex-wrap: wrap; }
+.sector-chart__head .salaries__title { font-size: 17px; }
 .salary-explorer .sector-chart__head .field { margin: 0; width: auto; }
-.sector-chart__caption { font-size: 13px; color: var(--ink-faint); padding-inline: var(--pad); margin: 3px 0 14px; }
-.sector-directory { padding: 0 var(--pad); border-top: 1px solid var(--outline); font-size: 14px; }
-.sector-directory summary { cursor: pointer; padding: 14px 0 8px; color: var(--blue); font-weight: 600; }
+.sector-chart__head:has(+ ul) { margin-bottom: 12px; }
+.sector-chart__caption { font-size: 13px; color: var(--ink-muted); padding-inline: var(--pad); margin: 0 0 12px; }
+.sector-directory { padding-inline: var(--pad); border-top: 1px solid var(--outline); font-size: 14px; }
+.sector-directory summary, .salary-rankings summary, .salary-coverage summary { cursor: pointer; padding: 12px 0; font-size: 14px; color: var(--ink-muted); }
 .sector-directory p { margin: 0 0 8px; color: var(--ink-faint); }
 .sector-directory h4 { margin: 8px 0 0; }
-.sector-directory .salaries__link { padding-block: 10px; margin-right: 14px; color: var(--blue); }
+.sector-directory .salaries__link { padding-block: 10px; margin-right: 14px; }
+.salary-rankings[open] { padding-bottom: 12px; }
+.salary-rankings .employer-insights__order { margin-bottom: 8px; }
+.salary-explorer .salary-coverage { margin-top: -16px; }
 .sector-chart ul { margin: 0; padding: 0; list-style: none; }
 .sector-chart li { border-top: 1px solid var(--outline); }
 .sector-chart li button {
   width: 100%; display: grid; align-items: center; text-align: left;
-  grid-template-columns: 40px minmax(200px, 1fr) minmax(100px, 1.4fr) 84px 18px;
-  grid-template-areas: 'icon name bar amount arrow' 'icon sub bar amount arrow';
-  gap: 2px 14px; padding: 13px var(--pad); border: none; background: none; font: inherit; color: inherit; cursor: pointer;
+  grid-template-columns: minmax(205px, 1fr) minmax(100px, 2fr) 86px 130px 16px;
+  grid-template-areas: 'name bar amount sub arrow';
+  gap: 4px 20px; min-height: 55px; padding: 10px var(--pad); border: none; background: none; font: inherit; color: inherit; cursor: pointer;
 }
-.sector-chart li button:is(:hover,:focus-visible) { background: var(--hover); color: var(--blue); }
+.sector-chart li button:is(:hover,:focus-visible) { background: var(--hover); }
 .sector-chart li button:focus-visible { outline-offset: -3px; }
-.sector-chart__icon {
-  grid-area: icon; display: grid; place-items: center; width: 40px; height: 40px;
-  background: color-mix(in srgb, var(--sector) 11%, var(--surface));
-  color: color-mix(in srgb, var(--sector) 77%, var(--ink)); border-radius: 12px;
-}
 .sector-chart__name { grid-area: name; font-size: 15px; font-weight: 600; }
-.sector-chart__sub { grid-area: sub; font-size: 13px; color: var(--ink-faint); }
-.sector-chart__number { grid-area: amount; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.sector-chart li button > svg { grid-area: arrow; color: var(--ink-faint); }
-.sector-chart__track { grid-area: bar; background: var(--track); height: 10px; border-radius: 6px; overflow: hidden; }
-.sector-chart__track span { display: block; height: 100%; border-radius: inherit; background: var(--sector); }
+.sector-chart__sub { grid-area: sub; font-size: 13px; color: var(--ink-muted); text-align: right; }
+.sector-chart__number { grid-area: amount; text-align: right; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sector-chart__arrow { grid-area: arrow; color: var(--ink-faint); }
+.sector-chart__track { grid-area: bar; background: var(--track); height: 8px; border-radius: 4px; overflow: hidden; }
+.sector-chart__track span { display: block; height: 100%; border-radius: inherit; background: var(--salaries-ink); }
 @media (prefers-reduced-motion: no-preference) {
   .sector-chart__track span { transition: width .25s ease; }
 }
-.employer-overview .employer-insights { padding: 25px 24px 20px; }
-.employer-insights .employer-insights__head h3 { display: flex; align-items: center; gap: 10px; }
-.employer-insights__head svg { color: var(--blue); }
-.employer-overview .employer-insights__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.employer-overview .employer-insights__tile {
-  grid-template-columns: 1fr; border: 0; border-bottom: 1px solid var(--outline); border-radius: 0; gap: 4px;
-  padding: 19px 0;
+@media (max-width: 1020px) {
+  .salary-explorer .salaries__browse-bar--sections .employer-insights__order label > span { display: none; }
+  .sector-chart li button { column-gap: 12px; }
 }
-.employer-overview .employer-insights__tile > * { grid-column: 1; grid-row: auto; }
-.employer-overview .employer-insights__label {
-  display: flex; align-items: center; justify-content: space-between; width: 100%; color: var(--ink-muted); font-size: 14px;
-  font-weight: 500; text-decoration: none;
-}
-.employer-overview .employer-insights__label span { color: var(--blue); font-size: 20px; line-height: 1; }
-.employer-overview .employer-insights__value { font-size: 28px; letter-spacing: -.035em; }
-.employer-overview .employer-insights__name { font-size: 14px; color: var(--blue); text-decoration: none; text-align: left; }
-.employer-overview .employer-insights button:hover { text-decoration: underline; }
-.employer-overview .employer-insights__definitions { margin-top: 16px; line-height: 1.55; }
-@media (max-width: 1150px) {
-  .salary-explorer .employer-insights__order label > span:first-child { display: none; }
-  .salary-explorer .salaries__sections .segmented button { padding-inline: 8px; min-width: auto; }
-  .salary-explorer .salaries__other-sections { padding-left: 6px; }
-  .salary-explorer .salaries__section-link { padding-inline: 8px; }
-  .sector-chart { --pad: 18px; }
-  .sector-chart li button { column-gap: 10px; grid-template-columns: 40px minmax(180px, 1.2fr) minmax(65px, 1fr) 76px 16px; }
-}
-@media (max-width: 960px) {
-  .employer-overview { grid-template-columns: minmax(0,1fr); }
-  .salary-explorer .salaries__browse-bar--sections { gap: 8px; display: grid; grid-template-columns: 1fr auto auto; }
-  .salary-explorer .salaries__sections { display: contents; }
-  .salary-explorer .salaries__other-sections { border: none; padding: 0; grid-row: 2; grid-column: 1 / -1; }
-  .salary-explorer .salaries__browse-bar--sections .field--compact { grid-row: 1; grid-column: 3; }
-  .salary-search--coast { padding: 24px; background-size: auto, auto, auto 100%; background-position: center, center, right -56px center; }
-  .salary-search--coast .salaries__global-search { min-width: min(100%, 535px); }
-  .salary-intro p { font-size: 13px; }
-  .salary-search--coast .salaries__field input { font-size: 14px; }
-}
-.salary-explorer .sector-chart .segmented { --track: light-dark(#eef3f8, #0d1b2a); }
-.salary-explorer .salaries__browse-bar--sections .field--compact .segmented { --track: light-dark(#e9eff5, #0e1b2a); }
-.salaries:not(.salary-explorer) .salaries__sections .segmented button svg { display: none; }
-.salary-explorer .employer-overview .employer-insights__head h3 { min-height: 30px; }
-@media (min-width: 961px) and (max-width: 1080px) {
-  .salary-explorer .salaries__sections .segmented button svg { display: none; }
-}
-@media (max-width: 720px) {
-  .salary-explorer .salaries__sections .segmented button svg { display: none; }
-  .salary-explorer .salaries__browse-bar--sections { grid-template-columns: minmax(0, 1fr) auto; gap: 0 6px; }
-  .salary-explorer .salaries__browse-bar--sections .field--compact { grid-column: 2; }
-  .salary-explorer .employer-insights__order { grid-row: 2; grid-column: 2; justify-self: end; max-width: 155px; }
-  .salary-explorer .employer-insights__order label { min-width: 0; }
-  .salary-explorer .salaries__other-sections { grid-column: 1; padding: 0; gap: 0; }
-  .salary-explorer .salaries__section-link { font-size: 13px; padding-inline: 8px; }
-  .salary-explorer .salaries__browse-bar--sections .field:not(.field--compact) .segmented { gap: 0; }
-  .salary-explorer .salaries__browse-bar--sections .field:not(.field--compact) .segmented button { padding-inline: 3px; height: 48px; }
-  .salary-explorer .salaries__browse-bar--sections { padding-bottom: 4px; }
-  .sector-chart li button { grid-template-columns: 36px minmax(170px, 1fr) minmax(40px, 1fr) 72px 14px; }
+@media (max-width: 735px) {
+  .sector-chart { --pad: 16px; }
+  .sector-chart li button { grid-template-columns: minmax(190px,1fr) 1fr auto 16px; grid-template-areas: 'name bar amount arrow' 'sub bar amount arrow'; }
+  .sector-chart__sub { text-align: left; }
 }
 @media (max-width: 639px) {
-  .app:has(.salary-explorer) .masthead { min-height: 50px; padding-block: 3px; }
   .salary-explorer.salaries { gap: 12px; }
-  .salary-search { gap: 12px; }
-  .salary-search--coast { padding: 0; background: none; }
-  .salary-intro {
-    border-radius: 12px; padding: 16px;
-    background:
-      linear-gradient(90deg, var(--sky) 20%, transparent 68%),
-      radial-gradient(ellipse 82% 40% at 14% 97%, var(--sky) 44%, transparent 88%),
-      linear-gradient(light-dark(transparent, #10294266), light-dark(transparent, #10294266)),
-      url('./coast.webp') right -36px center / auto 100% no-repeat var(--sky);
-  }
-  .salary-intro h2 { max-width: 6.8em; font-size: 30px; line-height: 1; }
-  .salary-intro p { margin: 9px 0 0; font-size: 12px; color: var(--ink); }
-  .salary-intro p span { margin: 0 1px; }
+  .salary-search { gap: 10px; }
+  .salary-intro .salaries__heading { font-size: 19px; }
+  .salary-intro p { grid-column: 1 / -1; font-size: 13px; }
+  .salary-intro .pay-launch { grid-row: 1; font-size: 14px; }
+  .salary-intro { gap: 0 8px; }
   .salary-intro p .salary-dates { display: none; }
-  .salary-explorer .salaries__mobile-filters .salaries__field input { font-size: 16px; padding-inline: 36px 5px; }
-  .salary-search .salaries__field > svg { left: 10px; width: 18px; }
-  .salary-explorer .salaries__mobile-filters .salaries__filter-trigger { padding-inline: 10px; gap: 5px; }
+  .salary-explorer .salaries__mobile-filters .salaries__field input { font-size: 16px; }
   .salary-explorer .salaries__filter-pills { margin-top: -4px; }
-  .salary-explorer .salaries__browse-bar--sections { margin-top: -7px; row-gap: 4px; }
   .salary-explorer .salaries__sections > .field { grid-column: 1; grid-row: 1; }
   .salary-explorer .salaries__browse-bar--sections .field--compact { justify-self: end; }
-  .salary-explorer .salaries__browse-bar--sections .field--compact .segmented { padding: 0; }
+  .salary-explorer .salaries__browse-bar--sections .employer-insights__order { grid-row: 2; grid-column: 1 / -1; justify-self: end; }
+  .salary-explorer .salaries__other-sections { justify-self: start; gap: 0; }
+  .salary-explorer .salaries__section-link { font-size: 13px; padding-inline: 7px; }
   .salary-explorer .employer-insights__order .ui-select { font-size: 13px; max-width: 128px; }
-  .salary-explorer .salaries__browse-bar--sections { grid-template-columns: minmax(0,1fr) 44px; }
-  .salary-explorer .employer-insights__order { grid-column: 1 / -1; z-index: 1; }
-  .salary-explorer .salaries__other-sections { grid-column: 1 / -1; justify-self: start; }
-  .salary-explorer .salaries__card { padding: 12px; gap: 8px; }
-  .salary-explorer .salaries__grid { gap: 8px; }
-  .salary-explorer .salaries__card .salaries__name, .salary-explorer .salaries__aside { font-size: 14px; }
-  .sector-chart { --pad: 15px; padding-block: 14px 4px; }
-  .sector-chart__head h3, .employer-overview .employer-insights__head h3 { font-size: 19px; }
-  .sector-chart__head { gap: 9px; }
+  .sector-chart { padding-top: 14px; }
   .salary-explorer .sector-chart__head > .field { width: 100%; }
   .sector-chart .segmented button { min-height: 40px; padding-inline: 4px; }
   .sector-chart__caption { margin: 8px 0 11px; font-size: 12px; }
   .sector-chart li button {
-    grid-template-columns: 34px auto minmax(0,1fr) auto 13px;
-    grid-template-areas: 'icon name name amount arrow' 'icon sub bar bar arrow';
-    gap: 3px 9px; padding: 12px var(--pad);
+    grid-template-columns: auto minmax(0,1fr) auto 14px;
+    grid-template-areas: 'name name amount arrow' 'sub bar bar arrow';
+    gap: 3px 10px; padding: 10px var(--pad);
   }
-  .sector-chart__icon { width: 34px; height: 36px; border-radius: 10px; }
-  .sector-chart__sub { font-size: 12px; width: 92px; }
+  .sector-chart__sub { font-size: 12px; width: 96px; }
   .sector-chart__name, .sector-chart__number { font-size: 14px; }
-  .sector-chart__track { height: 7px; }
-  .sector-chart li button > svg { width: 14px; }
-  .employer-overview { gap: 12px; }
-  .employer-overview .employer-insights { padding: 14px 16px; }
-  .employer-overview .employer-insights__tile { padding-block: 10px; gap: 0; }
+  .sector-chart__track { height: 6px; }
   .salary-results { gap: 0; }
   .salary-explorer .salary-results .field { width: 100%; }
   .salary-results .segmented button { display: grid; place-items: center; padding: 5px 3px; font-size: 13px; min-height: 44px; }
@@ -229,22 +92,19 @@
   .salary-explorer .salary-results > button { margin-left: auto; margin-bottom: -10px; }
 }
 @media (max-width: 374px) {
-  .salary-intro { padding: 12px; }
-  .salary-intro h2 { font-size: 27px; }
-  .salary-intro p { font-size: 11px; }
+  .salary-intro .salaries__heading { font-size: 17px; }
+  .salary-intro .pay-launch { font-size: 13px; }
   .salary-explorer .salaries__section-link { font-size: 12px; padding: 4px; }
   .salary-explorer .employer-insights__order .ui-select { max-width: 105px; }
   .salary-explorer .salaries__filter-trigger > span:first-of-type { display: none; }
-  .sector-chart { --pad: 10px; }
+  .sector-chart { --pad: 12px; }
   .sector-chart li button { column-gap: 6px; }
   .sector-chart__number, .sector-chart__name { font-size: 13px; }
 }
 .salary-explorer .salaries__chips--categories { margin-inline: -3px; padding-inline: 3px 40px; }
-.salary-explorer .salaries-filter-sheet .salaries__field input { padding-left: 44px; }
 .salary-explorer .salaries-filter-sheet__body { gap: 14px; min-height: 0; align-content: start; }
 .salaries-filter-sheet__body > .field { margin: 0; }
 .salaries-filter-sheet__body .segmented button { min-height: 40px; }
 .salaries-filter-sheet__body > [hidden] { display: none; }
-.salary-explorer .salaries-filter-sheet__actions .salaries__more { background: var(--blue); color: var(--surface); font-weight: 600; }
 .salary-compare { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--ink-muted); }
-.salary-compare .ui-select { max-width: 100%; width: auto; min-height: 42px; background: var(--surface); color: var(--ink); border: 1px solid var(--mid); border-radius: 8px; padding: 6px 10px; font: inherit; }
+.salary-compare .ui-select { max-width: 100%; width: auto; min-height: 42px; background: var(--surface); color: var(--ink); border: 1px solid var(--mid); border-radius: var(--radius-sm); padding: 6px 10px; font: inherit; }

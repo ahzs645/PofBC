@@ -58,7 +58,7 @@ export const EmployerCard = ({ entry, years, range, onOpen, stats, sources }) =>
 /** The Financial Information Act's threshold: said once in the notes, and on a card only when it differs. */
 export const STANDARD_THRESHOLD = 75000
 
-export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen, onSector, sources, measure, onMeasure, order, onOrder }) => {
+export const EmployerBrowse = ({ orderControl, employers, years, sector, range, layout, onOpen, onSector, sources, measure, onMeasure, order, onOrder }) => {
   const { data: statistics, failed, retry } = useEmployerStatistics(years)
   const inRange = within(range)
   const visible = employers.filter((entry) => (sector === 'all' || entry.sector === sector) && entry.counts.some((value, at) => value && inRange(at)))
@@ -106,7 +106,11 @@ export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen
     })
     return <div className="employer-overview">
       <SectorChart sectors={sectors} years={years} range={range} measure={measure} onMeasure={onMeasure} onSector={onSector} onOpen={onOpen} ready={Boolean(statistics)} failed={failed} />
-      {insights}
+      <details className="salary-rankings">
+        <summary>Rank employers by pay or growth</summary>
+        {orderControl}
+        {insights}
+      </details>
     </div>
   }
 

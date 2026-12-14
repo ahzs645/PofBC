@@ -11,6 +11,8 @@ const PARAMETERS = {
 
 // Optional controls on the records view. Leave existing links free of default values.
 const explorerParams = {
+  payStat: ['pay-stat', ['mean', 'p10', 'p25', 'p75', 'p90']],
+  dollars: ['salary-dollars', ['real']],
   measure: ['salary-metric', ['employers', 'median']],
   order: ['salary-order', ['count', 'median', 'mean', 'raise', 'growth']],
   results: ['salary-results', ['people', 'employers', 'positions']]
@@ -35,6 +37,11 @@ export const readSalaryPlace = (search = '') => {
     const value = params.get(param)
     if (choices.includes(value) && (key !== 'results' || place.q.trim())) place[key] = value
   }
+  if (place.browse === 'compare') {
+    const ids = params.get('compare')
+    if (ids) place.compare = [...new Set(ids.split(',').filter(Boolean))].slice(0, 3).join(',')
+    if (params.get('pay-year')) place.payYear = params.get('pay-year')
+  }
   return place
 }
 
@@ -58,6 +65,11 @@ export const salaryPlaceUrl = (href, place) => {
     if (choices.includes(place[key]) && (key !== 'results' || place.q?.trim())) url.searchParams.set(param, place[key])
     else url.searchParams.delete(param)
   }
+  for (const [key, param] of [['compare', 'compare'], ['payYear', 'pay-year']]) {
+    if (place.browse === 'compare' && place[key]) url.searchParams.set(param, place[key])
+    else url.searchParams.delete(param)
+  }
+  if (place.browse !== 'compare') url.searchParams.delete('pay-stat')
   return url
 }
 

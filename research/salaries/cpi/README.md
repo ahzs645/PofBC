@@ -14,9 +14,9 @@ two agree. When a new annual average is published, add the year to both.
 How a disclosure period is priced:
 
 - A calendar year (`2024`) uses that year's average.
-- A fiscal year (`2024/25`, April to March, or July to June for school districts) uses three quarters
-  of the first year's average and one quarter of the next year's. This is an approximation; monthly
-  CPI would be more exact for July–June years.
+- April–March years use three quarters of the first year's average and one quarter of the next.
+  Comparisons and person pages use equal weights for verified July–June years. When only a fiscal
+  label is available, the April–March approximation applies. These estimates use annual averages.
 - A period after the latest published annual average uses the latest one, so the most recent
   periods are shown at roughly their own prices rather than projected forward.
 

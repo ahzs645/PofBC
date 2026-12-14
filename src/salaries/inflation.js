@@ -39,3 +39,13 @@ export const inflationRate = (fromLabel, toLabel, span) => {
   const to = cpiFor(toLabel)
   return from && to && span > 0 ? (to / from) ** (1 / span) - 1 : null
 }
+
+/** Use actual month weights where the source provides a full annual window.
+ * Label-only records retain the established fiscal approximation. */
+export const inPeriodDollars = (value, label, start, end) => {
+  const year = Number(start?.slice(0, 4))
+  if (!Number.isFinite(value) || !year || start !== year + '-07-01' || end !== (year + 1) + '-06-30') {
+    return inDollarsOf(value, label)
+  }
+  return value * (annual(CPI_LATEST) / ((annual(year) + annual(year + 1)) / 2))
+}

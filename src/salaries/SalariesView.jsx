@@ -40,6 +40,7 @@ import { loadSalaryIndexes } from './browseIndex.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { EMPLOYER_ORDERS } from './EmployerInsights.jsx'
+import { PayComparison } from './PayComparison.jsx'
 import './explorer.css'
 import { BrowseBar } from './CompanionShell.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -355,7 +356,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const metaTitle = place.person ? personTitle(place.person)
     : place.employer ? pageEmployer?.names.at(-1) ?? null
       : place.title ? titleName ?? place.title
-        : typed ? `“${typed}”` : null
+        : typed ? `“${typed}”` : place.browse === 'compare' ? 'Compare employer pay' : null
   useEffect(() => {
     setDocumentMeta({
       title: documentTitle(metaTitle, 'Salaries'),
@@ -374,7 +375,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const periodCounts = years.map((_, at) => employersIndex.employers.reduce((sum, entry) => sum + (entry.counts[at] ?? 0), 0))
   const yearAt = place.employerYear ? years.indexOf(place.employerYear) : -1
   const pageYear = yearAt >= 0 ? yearAt : null
-  const rootLabel = query.trim() ? `All “${query.trim()}” results` : 'Salaries'
+  const rootLabel = query.trim() ? `All “${query.trim()}” results` : place.browse === 'compare' ? 'Compare employer pay' : 'Salaries'
 
   // Going somewhere remembers where from, under the name of the page being left. A new page starts
   // at its top; a tab on the same page (`settle`, from settleBrowse or holdScroll) keeps the reader's
@@ -420,8 +421,11 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
     go({ title: key, employerYear: selected ? years[selected.last] : yearFromFilter })
   }
   const openRole = (slug, key, at) => go({ employer: slug, role: key, employerYear: at !== undefined && at !== null && at >= 0 ? years[at] : place.employerYear })
+  const compare = (slug, year) => go({
+    browse: 'compare', q: '', compare: slug, payYear: year, payStat: null, employerYear: null
+  })
   const search = (text) => {
-    if (place.person || place.employer || place.title) go({ q: text, results: null })
+    if (place.person || place.employer || place.title) go({ q: text, results: null, browse: place.browse === 'compare' ? 'employers' : place.browse })
     else setPlace((current) => ({ ...current, q: text, results: text.trim() ? current.results : null }))
     setReading(null)
   }
@@ -429,10 +433,10 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   // of a new search from a shared link. Institution-specific searches remain inside their page.
   const withSearch = (content, filters = null, introduction = null, tabs = null) => (
     <div className="salaries salary-explorer">
-      <div className={introduction ? 'salary-search salary-search--coast' : 'salary-search'}>
+      <div className="salary-search">
         {introduction}
         <div className={`salaries__search salaries__global-search salaries__desktop-filters${filters ? ' salaries__global-search--filters' : ''}`}>
-          <SalarySearchField placeholder="Name, employer or position" value={query} onChange={search} />
+          <SalarySearchField placeholder="Search by name, employer or position" value={query} onChange={search} />
           {filters && <div className="salaries__desktop-filters">{filters}</div>}
         </div>
         <MobileSalaryFilters query={query} onSearch={search} years={years} counts={periodCounts} range={range} onRange={setRange} sectors={sectors} employers={employersIndex.employers} sector={sector} onSector={setSector} showFilters={Boolean(filters)} />
@@ -451,6 +455,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
         <EmployerPage
           key={`${entry.slug}|${place.role ?? ''}`}
           entry={entry}
+          onCompare={(year) => compare(entry.slug, years[year])}
           years={employersIndex.years}
           sources={employersIndex.sources ?? index.sources}
           year={pageYear}
@@ -542,9 +547,16 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   if (chosen) {
     return withSearch(
       <div className="salaries">
-        <PersonPage chosen={chosen} track={place.personTrack} onTrack={(personTrack) => setPlace((current) => ({ ...current, personTrack }))} joins={joins} joinedElsewhere={joinedElsewhere} onPerson={openPersonKey} all={scoped ? personRows.filter((row) => index.employers[row[4]][3] === place.personAt) : personRows} scope={scope} index={index} back={backButton(personEmployerForBack(place.personAt, personList, index.employers))} onEmployer={openEmployer} onRole={openRole} onOpenGovernment={onOpenGovernment} remember={remember} />
+        <PersonPage chosen={chosen} dollars={place.dollars} setDollars={(dollars) => setPlace((current) => ({ ...current, dollars }))} track={place.personTrack} onTrack={(personTrack) => setPlace((current) => ({ ...current, personTrack }))} joins={joins} joinedElsewhere={joinedElsewhere} onPerson={openPersonKey} all={scoped ? personRows.filter((row) => index.employers[row[4]][3] === place.personAt) : personRows} scope={scope} index={index} back={backButton(personEmployerForBack(place.personAt, personList, index.employers))} onEmployer={openEmployer} onRole={openRole} onOpenGovernment={onOpenGovernment} remember={remember} />
       </div>
     )
+  }
+
+  if (place.browse === 'compare' && !typed) {
+    return <PayComparison index={employersIndex} place={place}
+      update={(changes) => setPlace((current) => ({ ...current, ...changes }))}
+      onOpen={openEmployer}
+      onBack={() => { backPlace({ ...place, browse: 'employers', compare: null, payYear: null, payStat: null }); toTop() }} />
   }
 
   // Every record, named or not: the people index holds only the named ones.
@@ -578,7 +590,10 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   )
   const introduction = !typed && (
     <div className="salary-intro">
-      <h2>Public-sector salaries</h2>
+      <h2 className="salaries__heading">Public-sector salaries</h2>
+      <button type="button" className="salaries__link pay-launch" onClick={() => compare()}>
+        Compare pay →
+      </button>
       <p>
         <strong>{selectedTotal.toLocaleString('en-CA')}</strong> {selectedTotal === 1 ? 'record' : 'records'} <span>·</span>{' '}
         <strong>{selectedCounts.length}</strong> {selectedCounts.length === 1 ? 'employer' : 'employers'}
@@ -590,7 +605,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const tabs = !typed && (
     <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next }, settleBrowse(next))} layout={layout}
       onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))}
-      tools={browse === 'employers' && orderControl} />
+      tools={browse === 'employers' && !showChart && orderControl} />
   )
   const category = (value, name, n) => ({
     value, label: <>{name}{n != null && <span>{n.toLocaleString('en-CA')}</span>}</>
@@ -722,7 +737,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
           {browse === 'employers' && <EmployerBrowse
             employers={employersIndex.employers} sources={employersIndex.sources} years={employersIndex.years}
             sector={sector} range={range} layout={layout} onOpen={openEmployer}
-            measure={place.measure ?? 'records'}
+            orderControl={orderControl} measure={place.measure ?? 'records'}
             onMeasure={(measure) => setPlace((current) => ({ ...current, measure }))}
             order={order} onOrder={setOrder}
             onSector={(name) => {
@@ -734,10 +749,11 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
           {browse === 'positions' && !titleFailed && <PositionBrowse titles={availableTitles} years={years} scoped={scopedTitles} filterKey={`${place.year}|${sector}`} layout={layout} onTitle={openTitle} category={place.category} onCategory={(value) => setPlace((current) => ({ ...current, category: value }))} />}
         </section>
       )}
-      {!typed && <footer className="salary-coverage">
+      {!typed && <details className="salary-coverage">
+        <summary>About the data and sources</summary>
         <span>Full collection · {years.length} reporting periods ({years[0]}–{years.at(-1)}) · {sectors.length} sectors · {official.toLocaleString('en-CA')} records ({Math.round(official / total * 100)}%) from employer reports</span>
         <button type="button" className="salaries__link" onClick={() => go({ browse: 'about', q: '' })}>Sources, privacy and corrections</button>
-      </footer>}
+      </details>}
     </div>,
     <PeriodRange years={years} counts={periodCounts} value={range} onChange={setRange} />,
     introduction, tabs

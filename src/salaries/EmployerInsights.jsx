@@ -3,7 +3,6 @@ import { count, loadJson } from './common.jsx'
 import { CURRENT_WINDOW_DAYS, currentSince, employerRanking, isCurrent, MIN_EMPLOYER_RECORDS } from './employerStats.js'
 import { formatSummaryMoney as formatMoney } from './money.js'
 import { SiteLink } from '../site/navigation.jsx'
-import { ExploreIcon } from './ExploreIcon.jsx'
 import './employerInsights.css'
 
 export const employerRate = (value) => value == null ? '—' : new Intl.NumberFormat('en-CA', {
@@ -58,7 +57,7 @@ export const EmployerInsights = ({ rows, years, ready, failed, onRetry, onOpen, 
   return (
   <section className="employer-insights" aria-labelledby="employer-insights-heading">
     <div className="salaries__head employer-insights__head">
-      <h3 id="employer-insights-heading" className="salaries__title"><ExploreIcon name="trend" /> Pay highlights</h3>
+      <h3 id="employer-insights-heading" className="salaries__title">Pay highlights</h3>
     </div>
     {failed
       ? <p className="salaries__hint" role="alert">Organization statistics could not be loaded. <button type="button" className="salaries__link" onClick={onRetry}>Retry statistics</button></p>

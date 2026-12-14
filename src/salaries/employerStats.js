@@ -1,5 +1,6 @@
 // Employer comparisons use official annual employee schedules, apart from council, board,
 // executive-only and compiled observations. Counts describe published records, not headcount.
+import { distribution } from './distribution.js'
 import { medianMoney } from './money.js'
 import { isCadEmployer } from './recordAnnotations.js'
 import { medianOf, stayerRaises } from './growth.js'
@@ -57,6 +58,7 @@ export const buildEmployerStats = (rows, { slug, years, sources }) => {
     const names = list.map((row) => row[0]?.trim().toLocaleLowerCase('en-CA')).filter(Boolean)
     return [{
       year, count: pay.length, named: names.length, uniqueNames: new Set(names).size,
+      ...(pay.length >= MIN_EMPLOYER_RECORDS ? distribution(pay, years[year], source.periodStart, source.periodEnd) : {}),
       median: medianMoney(pay), mean: Math.round(totalCents / pay.length) / 100,
       total: totalCents / 100, max: pay.at(-1), above100k: pay.filter((value) => value >= 100000).length,
       periodType: source.periodType, start: source.periodStart, end: source.periodEnd,

@@ -26,6 +26,7 @@ import { filterPositionGroups, matchesRecordQuery } from './viewState.js'
 import { isCadEmployer } from './recordAnnotations.js'
 import { ForeignObservations } from './RecordAnnotation.jsx'
 import { MUNICIPAL_PROFILE_BY_EMPLOYER } from './municipalProfiles.js'
+import { useEmployerStatistics } from './EmployerInsights.jsx'
 import { Select } from '../site/ui/Select.jsx'
 
 const SHOWS = ['positions', 'people', 'everyone', 'trends']
@@ -72,8 +73,9 @@ const RankAmount = ({ pay, label }) => {
   )
 }
 
-export const EmployerPage = ({ entry, years, sources, year: wantedYear, show, role, layout = 'cards', back, onYear, onShow, onLayout, onRole, onTitle, onPerson, onOpenGovernment, remember }) => {
+export const EmployerPage = ({ entry, onCompare, years, sources, year: wantedYear, show, role, layout = 'cards', back, onYear, onShow, onLayout, onRole, onTitle, onPerson, onOpenGovernment, remember }) => {
   const seen = seenYears(entry)
+  const { data: employerStats } = useEmployerStatistics(years)
   const [sourceRows, setRows] = useState(null)
   // The employer's reviewed name joins (nameLinks.js): until they arrive, only identical names count.
   const [nameLinks, setNameLinks] = useState(null)
@@ -228,6 +230,7 @@ export const EmployerPage = ({ entry, years, sources, year: wantedYear, show, ro
           {/* A municipality is not a provincial body, so its profile is in the collection register. */}
           {!entry.body && MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] && <> · <SiteLink className="salaries__link" to={{ view: 'gallery', subject: MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] }}>Municipal profile in the register →</SiteLink></>}
         </p>
+        {onCompare && employerStats?.[entry.slug]?.some((cell) => cell.bins) && <button type="button" className="salaries__link pay-launch" onClick={() => onCompare(year)}>Pay distribution &amp; comparison →</button>}
         <YearPicker years={years} counts={entry.counts} coverage={entry.coverage} value={year} onChange={pick} />
         {foreignRows.length > 0 && <p className="salaries__hint salaries__hint--small">Comparisons use CAD observations. Other currencies remain available below with their original amounts and evidence.</p>}
         {categories.length > 1 && (
