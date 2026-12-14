@@ -1,6 +1,6 @@
 // The four identities on guide page 16 plus the other public-facing programs documented by FireSmart BC.
 const cover = (slug, alt, page) => ({
-  file: `identity-collected/firesmart-bc/${slug}-positive.svg`, alt,
+  file: `identity-collected/firesmart-bc/${slug}-positive.svg`, displayId: `firesmart-bc-${slug}`, alt,
   caption: `FireSmart BC Brand Guidelines, version two, page ${page} (July 2025)`
 })
 

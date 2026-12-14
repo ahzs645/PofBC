@@ -60,15 +60,15 @@ export const ancestorsOf = (id, initiatives) => {
 
 /** The index: each top-level program with the parts that match. A matching part brings its program. */
 export const indexGroups = (matches, initiatives) => {
-  const matched = new Set(matches.map((initiative) => initiative.id))
-  const index = byId(initiatives)
-  const rootOf = (initiative) => ancestorsOf(initiative.id, initiatives)[0] ?? initiative
-  const roots = initiatives.filter((initiative) => !index.has(initiative.parentId))
-  return roots.map((program) => {
-    const descendants = initiatives.filter((initiative) => initiative !== program && rootOf(initiative) === program)
-    const parts = matched.has(program.id) ? descendants : descendants.filter((part) => matched.has(part.id))
-    return { program, parts, matched: matched.has(program.id) }
-  }).filter((group) => group.matched || group.parts.length)
+  const groups = new Map()
+  for (const match of matches) {
+    const program = ancestorsOf(match.id, initiatives)[0] ?? match
+    if (!groups.has(program.id)) groups.set(program.id, { program, parts: [], matched: false })
+    const group = groups.get(program.id)
+    if (match.id === program.id) group.matched = true
+    else group.parts.push(match)
+  }
+  return [...groups.values()].sort((a, b) => a.program.title.localeCompare(b.program.title, 'en-CA'))
 }
 
 const CONTENT_LAST = { timeline: 1, sources: 2 }

@@ -6,12 +6,11 @@ import { ancestorsOf, partsOf, templateInitiative } from './initiativeModel.js'
 import { educationProvinceId, educationProvinceTitle, educationProvinceWordmark } from './educationProvinceArtwork.js'
 
 // The index stays small: an initiative's sourced records are loaded only when it opens.
-// The index card's cover sits on a light panel, so a logo made for a dark ground is shown there as
-// the gallery's copy of its vector redrawn for a light page, not as the white file itself.
+// Pair cover files with the gallery’s theme-specific copies where available.
 const gamesenseCover = {
-  file: 'identity-display/source-recovered-gamesense-bclc-2025-reverse.light.svg',
+  file: 'identity-display/source-recovered-gamesense-bclc-2025-reverse.light.svg', displayId: 'source-recovered-gamesense-bclc-2025-reverse',
   alt: 'GameSense capsule with the BCLC wordmark beneath',
-  caption: 'BCLC’s 2025 retailer card, its white logo redrawn for a light ground'
+  caption: 'BCLC’s 2025 retailer card, adapted for display'
 }
 const gamesenseLogo = {
   file: 'identity-recovered/gamesense/gamesense-reversed.png',
@@ -50,9 +49,9 @@ export const INITIATIVES = [
     id: 'power-smart', title: 'Power Smart', subtitle: 'BC Hydro · since 1989',
     summary: 'BC Hydro launched Power Smart in 1989 to help British Columbians use electricity more efficiently. The program’s own wordmark is documented separately from BC Hydro’s corporate signature.',
     cover: {
-      file: 'identity-display/source-recovered-power-smart-reversed-wordmark.light.svg',
+      file: 'identity-display/source-recovered-power-smart-reversed-wordmark.light.svg', displayId: 'source-recovered-power-smart-reversed-wordmark',
       alt: 'Power Smart wordmark',
-      caption: 'From the 2013 Power Smart Forum cover; gallery display adapted for a light background'
+      caption: 'From the 2013 Power Smart Forum cover, adapted for display'
     },
     tags: ['Energy efficiency', 'Conservation', 'Logos', 'Timeline'],
     searchTerms: ['PowerSmart', 'BC Hydro', 'Power Smart 2.0', 'electricity', 'demand response'],
@@ -63,7 +62,7 @@ export const INITIATIVES = [
   {
     id: 'buy-bc', title: 'Buy BC', subtitle: 'Government of British Columbia · since 1993',
     summary: 'British Columbia launched Buy BC in 1993 to help shoppers find local food and beverages. Producers use its sun, land and water emblem on packaging, and retailers use it on shelves to identify B.C. products.',
-    cover: { file: 'identity-display/buy-bc-vertical-colour.light.svg', alt: 'Yellow sun over green land and blue water above the red buyBC name', caption: 'Vertical logo from the Buy BC Graphic Standards' },
+    cover: { file: 'identity-display/buy-bc-vertical-colour.light.svg', displayId: 'buy-bc-vertical-colour', alt: 'Yellow sun over green land and blue water above the red buyBC name', caption: 'Vertical logo from the Buy BC Graphic Standards' },
     tags: ['Agriculture', 'Food and seafood', 'Logos', 'Timeline'],
     searchTerms: ['buyBC', 'Buy BC Partnership Program', 'Eat Drink Local', 'BC Agriculture Council', 'Investment Agriculture Foundation'],
     exploreLabel: 'Explore the Buy BC logos and program history',
@@ -72,7 +71,7 @@ export const INITIATIVES = [
   {
     id: 'ecosystems-at-risk', title: 'Ecosystems at Risk', subtitle: 'B.C. Conservation Data Centre · brochures seen 1993 and 2006',
     summary: 'The B.C. Conservation Data Centre’s public brochures about threatened habitats carry a tilted “Ecosystems in British Columbia at Risk” badge. It is held from Garry Oak Ecosystems (October 1993) and Estuaries in British Columbia (March 2006).',
-    cover: { file: 'identity-display/ecosystems-at-risk-badge.light.svg', alt: 'Tilted badge with the series name above tall orange-red AT RISK lettering', caption: 'Badge from Estuaries in British Columbia, March 2006' },
+    cover: { file: 'identity-display/ecosystems-at-risk-badge.light.svg', displayId: 'ecosystems-at-risk-badge', alt: 'Tilted badge with the series name above tall orange-red AT RISK lettering', caption: 'Badge from Estuaries in British Columbia, March 2006' },
     exploreLabel: 'Explore the series badge and its brochures',
     tags: ['Conservation', 'Brochure series', 'Logos'],
     searchTerms: ['Ecosystems in British Columbia at Risk', 'Conservation Data Centre', 'Garry Oak Ecosystems', 'Estuaries in British Columbia']
@@ -96,7 +95,7 @@ export const INITIATIVES = [
   {
     id: 'bc-youth', title: 'BC Youth', exploreLabel: 'Explore the youth grants, newspaper marks and ministry history', subtitle: 'Ministry of Advanced Education and Job Training',
     summary: 'Provincial youth grants, the Youth Advisory Council and the BC Youth mark that appeared in government advertisements.',
-    cover: { file: 'identity-collected/bc-youth/right-flag.svg', alt: 'BC Youth wordmark and waving flag', caption: 'Reconstruction of the mark printed in October 1989' },
+    cover: { file: 'identity-collected/bc-youth/right-flag.svg', displayId: 'bc-youth-right-flag', alt: 'BC Youth wordmark and waving flag', caption: 'Reconstruction of the mark printed in October 1989' },
     tags: ['Youth grants', 'Logos', 'Timeline'],
     searchTerms: ['British Columbia Youth Advisory Council', 'The Next Step', 'Stanley B. Hagen', 'Minister Responsible for Youth', 'Youth Grants Program'],
     relatedBodyIds: ['bc-youth', 'bc-youth-advisory-council', 'ministry-of-labour-1976', 'ministry-of-advanced-education-and-job-training-1986'],
@@ -119,7 +118,7 @@ export const INITIATIVES = [
     id: 'pacific-gateway', title: 'Canada’s Pacific Gateway', subtitle: 'Government of British Columbia · until 2011',
     summary: 'British Columbia promoted itself as Canada’s Pacific Gateway before introducing “Canada Starts Here” in 2011. The BC Jobs Plan preserves two versions of the shipping-container logo.',
     cover: {
-      file: 'identity-display/vector-canada-starts-here-2012.light.svg', alt: 'Canada Starts Here shipping-container logo',
+      file: 'identity-display/vector-canada-starts-here-2012.light.svg', displayId: 'vector-canada-starts-here-2012', alt: 'Canada Starts Here shipping-container logo',
       caption: 'Canada Starts Here artwork from the 2012 BC Jobs Plan'
     },
     tags: ['Trade and investment', 'Logos', 'Timeline'],

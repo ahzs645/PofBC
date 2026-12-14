@@ -15,15 +15,15 @@ export const openLabel = (to) => to.view !== 'initiatives' ? `Open in ${SECTION_
 const Forward = () => <span aria-hidden="true"> →</span>
 
 /** A program's parts as a row of small linked cards, each with the part's own cover. */
-export const InitiativeParts = ({ program, parts, theme, headingLevel = 3, onOpen, linkRef }) => {
+export const InitiativeParts = ({ program, parts, theme, headingLevel = 3, onOpen, linkRef, compact = false }) => {
   if (!parts.length) return null
   const Heading = `h${headingLevel}`
   const meta = program.parts ?? {}
   return <section className="initiatives__parts" aria-label={meta.label ?? `Parts of ${program.title}`}>
-    <div className="initiatives__parts-head">
+    {!compact && <div className="initiatives__parts-head">
       <Heading>{meta.label ?? `Within ${program.title}`}</Heading>
       {meta.note && <p>{meta.note}{meta.source && <> <a href={meta.source.url} target="_blank" rel="noreferrer">{meta.source.title}<span aria-hidden="true"> ↗</span></a></>}</p>}
-    </div>
+    </div>}
     <ul>
       {parts.map((part) => <li key={part.id}>
         <SiteLink ref={linkRef?.(part.id)} className="initiatives__part" to={{ view: 'initiatives', initiative: part.id }}

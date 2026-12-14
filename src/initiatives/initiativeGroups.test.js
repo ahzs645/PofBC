@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { COLLECTED_DISPLAY } from '../gallery/collectedDisplay.js'
 import { INITIATIVES, initiativeAncestors, initiativeById, initiativeParts, loadInitiative } from './initiatives.js'
 import { ancestorsOf, indexGroups, resolveInitiativeSelection, searchInitiatives } from './initiativeModel.js'
 import { initiativePlaceUrl, legacyInitiativeUrl, readInitiativePlace } from './initiativePlace.js'
@@ -63,6 +64,30 @@ test('a search that matches only a part keeps it under its program', () => {
     [['firesmart-bc', ['firesmart-bc-plant-program'], false]])
   const youth = indexGroups(searchInitiatives('BC Youth', INITIATIVES), INITIATIVES).find(({ program }) => program.id === 'bc-youth')
   assert.equal(youth.parts.length, 3)
+})
+
+test('the directory orders programs by name and only lists matching children during a search', () => {
+  const groups = indexGroups(INITIATIVES, INITIATIVES)
+  const titles = groups.map(({ program }) => program.title)
+  assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'en-CA')))
+  const matches = searchInitiatives('FireSmart community', INITIATIVES)
+  const [group] = indexGroups(matches, INITIATIVES)
+  assert.equal(group.matched, true)
+  assert.deepEqual(group.parts.map(({ id }) => id), ['firesmart-bc-local-collective', 'firesmart-bc-training-summit'])
+  assert.equal(group.parts.length + 1, matches.length)
+  assert.deepEqual(indexGroups([], INITIATIVES), [])
+})
+
+test('themed initiative covers have artwork for both gallery themes', () => {
+  for (const { id, cover } of INITIATIVES) {
+    if (cover?.file.startsWith('identity-display/')) assert.ok(cover.displayId, id)
+    if (!cover?.displayId) continue
+    for (const theme of ['light', 'dark']) {
+      const file = COLLECTED_DISPLAY[cover.displayId]?.[theme]?.file
+      assert.ok(file, id)
+      assert.match(readFileSync(new URL(`../../public/${file}`, import.meta.url), 'utf8'), /<svg\b/, id)
+    }
+  }
 })
 
 // Section IDs as they were published before the pages shared one template; every one must still open.

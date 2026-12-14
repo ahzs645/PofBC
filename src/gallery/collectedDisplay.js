@@ -3735,6 +3735,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-bc-vqa-glass": {
+  "light": {
+   "file": "identity-display/redrawn-bc-vqa-glass.light.svg",
+   "aspect": 0.8999,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-vqa-glass.dark.svg",
+   "aspect": 0.8999,
+   "recoloured": true
+  }
+ },
  "redrawn-bcwgc-bottle-and-map": {
   "light": {
    "file": "identity-display/redrawn-bcwgc-bottle-and-map.light.svg",
