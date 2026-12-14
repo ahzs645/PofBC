@@ -376,10 +376,6 @@ def build_vector(asset, settings, work):
     left, top, right, bottom = trim_box(rgba[..., 3])
     sx, sy = vw / rgba.shape[1], vh / rgba.shape[0]
     pad = 0.5 * max(sx, sy)
-    # Give light lettering room inside its contrasting preview field. Keep the
-    # same framing on both themes without changing the downloadable artwork.
-    if asset.get("evidenceType") == "raster-reconstruction" and asset.get("darkBackground"):
-        pad += 0.12 * min((right - left) * sx, (bottom - top) * sy)
     box = [vx + left * sx - pad, vy + top * sy - pad, (right - left) * sx + 2 * pad, (bottom - top) * sy + 2 * pad]
     if settings.get("preserve-canvas"):
         box = [vx, vy, vw, vh]
@@ -597,10 +593,6 @@ def main():
             if only and asset["id"] not in only:
                 continue
             settings = OVERRIDES.get(asset["id"], {})
-            # Keep reconstructed inks consistent with their source on both themes.
-            if asset.get("evidenceType") == "raster-reconstruction":
-                ground = {"light-preview-background": "#263849"} if asset.get("darkBackground") else {"dark": "plate"}
-                settings = {"preserve-ink": True, **ground, **settings}
             # A publisher may supply distinct artwork for each ground. Keep the source inks
             # intact on their intended ground while allowing per-file overrides.
             if ground := asset.get("sourceGround"):

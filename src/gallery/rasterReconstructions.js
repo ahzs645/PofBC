@@ -24,6 +24,8 @@ export const withRasterReconstructions = (body) => {
       reconstructionDate: '2026-12-13',
       provenance: 'reconstructed',
       evidenceType: 'raster-reconstruction',
+      // Keep the original inks on their intended ground and adapt the opposite preview.
+      sourceGround: drawing.darkBackground ? 'dark' : 'light',
       format: 'svg',
       isVector: true,
       containsRaster: false,

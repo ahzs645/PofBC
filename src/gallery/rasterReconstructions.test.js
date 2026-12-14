@@ -27,9 +27,15 @@ test('reviewed reconstructions open first on cards and detail pages while retain
     for (const theme of ['light', 'dark']) {
       assert.equal(defaultCollectedAsset(entry, theme), drawing)
       const { file } = COLLECTED_DISPLAY[drawing.id][theme]
-      assert.equal(collectedDetailPreview(drawing, theme).file, file)
-      assert.ok(tileArt(entry, theme).includes(file), drawing.id)
-      assert.ok(tileArt(entry, theme, { cover: true }).includes(file), drawing.id)
+      const preview = collectedDetailPreview(drawing, theme)
+      assert.equal(preview.file, file)
+      assert.equal(preview.ground, undefined, drawing.id)
+      assert.equal(collectedDetailPreview(drawing, theme, true).ground, undefined, drawing.id)
+      for (const cover of [false, true]) {
+        const html = tileArt(entry, theme, { cover })
+        assert.ok(html.includes(file), drawing.id)
+        assert.doesNotMatch(html, /data-plate/, drawing.id)
+      }
     }
     const source = entry.versions.find((v) => v.id === drawing.derivedFrom)
     assert.ok(source && !source.isVector && !source.reconstruction, drawing.id)
@@ -42,12 +48,19 @@ test('reviewed reconstructions open first on cards and detail pages while retain
   }
 })
 
+// The preview may change ink and framing. It must never introduce a background shape.
+const shapes = (svg) => svg.match(/<(?:rect|path|circle|ellipse|line|polyline|polygon)\b/g)
+
 test('each reconstructed download and its two previews use self-contained outlines', () => {
   for (const [id, record] of Object.entries(drawings)) {
     const display = COLLECTED_DISPLAY[`redrawn-${id}`]
-    assert.equal(createHash('sha256').update(read(record.file)).digest('hex'), record.sha256)
+    const source = read(record.file)
+    assert.equal(createHash('sha256').update(source).digest('hex'), record.sha256)
+    assert.equal(display[record.darkBackground ? 'dark' : 'light'].recoloured, false, id)
+    const originalShapes = shapes(source.toString())
     for (const file of new Set([record.file, display.light.file, display.dark.file])) {
       const svg = read(file).toString()
+      assert.deepEqual(shapes(svg), originalShapes, file)
       assert.match(svg, /<path\b/, file)
       assert.doesNotMatch(svg, /<(?:\w+:)?(?:image|text|script|foreignObject)\b|\bhref\s*=|data:image/i, file)
     }
