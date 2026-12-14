@@ -15,6 +15,7 @@ const explorerParams = {
   payTogether: ['pay-together', ['yes']],
   payStat: ['pay-stat', ['mean', 'p10', 'p25', 'p75', 'p90']],
   dollars: ['salary-dollars', ['real']],
+  order: ['salary-order', ['largest', 'count', 'median', 'mean', 'raise', 'growth']],
   measure: ['salary-metric', ['employers', 'median']],
   results: ['salary-results', ['people', 'employers', 'positions', 'council']]
 }
@@ -51,7 +52,6 @@ export const readSalaryPlace = (search = '') => {
 
 export const salaryPlaceUrl = (href, place) => {
   const url = new URL(href)
-  url.searchParams.delete('salary-order')
   for (const [key, param] of Object.entries(PARAMETERS)) {
     const value = place[key]
     if (value && value !== 'all' && (key !== 'employerYear' || place.employer || place.title || place.personAt) && (key !== 'personTrack' || place.person)) url.searchParams.set(param, value)

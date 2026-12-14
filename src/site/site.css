@@ -2373,9 +2373,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .segmented[aria-label='Layout'] button { padding-inline: 8px; }
 .salaries__matches + .salaries__about { margin-top: 0; }
 .salaries__about { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); }
-.salaries__about:not(.disclosure), .salaries__about > .disclosure__body { display: grid; gap: 8px; }
-.salaries__caveats > .disclosure__body { display: grid; gap: 6px; }
-.salaries__caveats.disclosure { margin-top: 4px; }
+.salaries__caveats.salary-dialog { margin-top: 4px; }
 
 /* How pay moved: the tip beside a heading, the measures as tiles, and charts side by side when there
    is room. */

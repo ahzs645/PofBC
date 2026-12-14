@@ -115,14 +115,17 @@ export const SalariesView = ({ onOpenGovernment }) => {
   const leaveFor = (label) => (browse) => {
     if (browse === navigation.place.browse) return
     navigation.go({
-      ...navigation.place, browse, q: '', person: null, personAt: null, employer: null, employerYear: null,
+      ...navigation.place, browse, order: null, q: '', person: null, personAt: null, employer: null, employerYear: null,
       role: null, title: null, show: null, councilMunicipality: null
     }, label)
     toTop()
   }
   if (navigation.place.browse === 'about') return (
     <Suspense fallback={<p className="gallery__intro" role="status">Loading…</p>}>
-      <AboutView onBrowse={leaveFor('About these records')} />
+      <AboutView onBrowse={leaveFor('About these records')} back={[{
+        label: navigation.trail.at(-1)?.label ?? 'Salaries',
+        onClick: () => { navigation.goBack({ ...navigation.place, browse: 'employers' }); toTop() }
+      }]} />
     </Suspense>
   )
   if (navigation.place.browse === 'workforce') return (
@@ -355,10 +358,11 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
     ? employersIndex.employers.find((each) => each.slug === (employersIndex.aliases?.[place.employer] ?? place.employer) || each.body === place.employer)
     : null
   const titleName = place.title && titlesIndex ? keyedTitles(titlesIndex).find((each) => each.key === place.title)?.label : null
+  const employerTool = place.order === 'largest' ? 'Largest employers' : place.order ? 'Employer rankings' : null
   const metaTitle = place.person ? personTitle(place.person)
     : place.employer ? pageEmployer?.names.at(-1) ?? null
       : place.title ? titleName ?? place.title
-        : typed ? `“${typed}”` : place.browse === 'compare' ? 'Compare pay' : null
+        : typed ? `“${typed}”` : place.browse === 'compare' ? 'Compare pay' : employerTool
   useEffect(() => {
     setDocumentMeta({
       title: documentTitle(metaTitle, 'Salaries'),
@@ -377,7 +381,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const periodCounts = years.map((_, at) => employersIndex.employers.reduce((sum, entry) => sum + (entry.counts[at] ?? 0), 0))
   const yearAt = place.employerYear ? years.indexOf(place.employerYear) : -1
   const pageYear = yearAt >= 0 ? yearAt : null
-  const rootLabel = query.trim() ? `All “${query.trim()}” results` : place.browse === 'compare' ? 'Compare pay' : 'Salaries'
+  const rootLabel = query.trim() ? `All “${query.trim()}” results` : place.browse === 'compare' ? 'Compare pay' : employerTool ?? 'Salaries'
 
   // Going somewhere remembers where from, under the name of the page being left. A new page starts
   // at its top; a tab on the same page (`settle`, from settleBrowse or holdScroll) keeps the reader's
@@ -423,7 +427,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
 
   const openCouncil = (name, q = '') => {
     go({
-      browse: 'council', councilMunicipality: name, q, results: null, namePage: null,
+      browse: 'council', order: null, councilMunicipality: name, q, results: null, namePage: null,
       councilRole: null, councilYear: councilFilters.year || null, employerYear: null
     })
   }
@@ -442,7 +446,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   }
   const openRole = (slug, key, at) => go({ employer: slug, role: key, employerYear: at !== undefined && at !== null && at >= 0 ? years[at] : place.employerYear })
   const compare = (slug, year) => go({
-    browse: 'compare', q: '', compare: slug, payYear: year, payStat: null, payView: null, payTogether: null, employerYear: null
+    browse: 'compare', order: null, q: '', compare: slug, payYear: year, payStat: null, payView: null, payTogether: null, employerYear: null
   })
   const search = (text) => {
     if (place.person || place.employer || place.title) go({ q: text, namePage: null, results: null, browse: place.browse === 'compare' ? 'employers' : place.browse })
@@ -597,8 +601,8 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const introduction = !typed && (
     <div className="salary-intro">
       <h2 className="salaries__heading">Public-sector salaries</h2>
-      <button type="button" className="salaries__link pay-launch" onClick={() => compare()}>
-        Compare pay →
+      <button type="button" className="button button--primary pay-launch" onClick={() => compare()}>
+        Compare pay
       </button>
       <p>
         <strong>{selectedTotal.toLocaleString('en-CA')}</strong> {selectedTotal === 1 ? 'record' : 'records'} <span>·</span>{' '}
@@ -607,10 +611,18 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
       </p>
     </div>
   )
-  const showChart = !typed && browse === 'employers' && sector === 'all' && layout === 'cards'
+  const showChart = !typed && browse === 'employers' && sector === 'all' && layout === 'cards' && !place.order
+  const orderEmployers = (value) => {
+    const order = value === 'sector' ? null : value
+    if (!place.order) go({ order }, showListStart)
+    else {
+      setPlace((current) => ({ ...current, order }))
+      showListStart()
+    }
+  }
   const tabs = !typed && (
-    <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next, councilMunicipality: null, councilYear: null, councilRole: null }, settleBrowse(next))} layout={layout}
-      onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))} />
+    <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next, order: null, councilMunicipality: null, councilYear: null, councilRole: null }, settleBrowse(next))} layout={layout}
+      onLayout={place.order === 'largest' ? null : (next) => setPlace((current) => ({ ...current, layout: next }))} />
   )
   const category = (value, name, n) => ({
     value, label: <>{name}{n != null && <span>{n.toLocaleString('en-CA')}</span>}</>
@@ -753,11 +765,14 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
           {browse === 'employers' && <EmployerBrowse
             employers={employersIndex.employers} sources={employersIndex.sources} years={employersIndex.years}
             sector={sector} range={range} layout={layout} onOpen={openEmployer}
+            order={place.order} onOrder={orderEmployers}
+            onBack={() => { backPlace({ ...place, order: null }); toTop() }}
+            onAbout={() => go({ browse: 'about', order: null })}
             measure={place.measure ?? 'records'}
             onMeasure={(measure) => setPlace((current) => ({ ...current, measure }))}
             onSector={(name) => {
               if (name === 'all') setPlace((current) => ({ ...current, sector: 'all' }))
-              else go({ sector: name }, showListStart)
+              else go({ sector: name, order: null }, showListStart)
             }} />}
           {browse === 'people' && <h3 className="salaries__title">Highest payments by name and employer</h3>}
           {browse === 'people' && <PeopleBrowse index={index} sector={sector} range={range} layout={layout} onPerson={openPersonAt} onEmployer={openEmployer} />}

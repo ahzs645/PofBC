@@ -142,6 +142,10 @@ test('salary explorer comparisons and result filters survive a link and ignore u
   const place = { ...readSalaryPlace(''), measure: 'median', q: 'vancouver', results: 'council' }
   const shared = salaryPlaceUrl(href, place)
   assert.deepEqual(readSalaryPlace(shared.search), place)
+  for (const order of ['largest', 'count', 'median', 'mean', 'raise', 'growth']) {
+    const ordered = salaryPlaceUrl(shared.href, { ...place, order })
+    assert.deepEqual(readSalaryPlace(ordered.search), { ...place, order })
+  }
   const cleared = salaryPlaceUrl(shared.href + '&salary-order=raise', { ...place, measure: 'records', q: '' })
   assert.equal(cleared.href, href)
   assert.deepEqual(readSalaryPlace('?salary-order=bad&salary-results=people&salary-metric=bad'), readSalaryPlace(''))

@@ -4,7 +4,7 @@
 .salary-intro p { margin: 0; font-size: 14px; color: var(--ink-muted); }
 .salary-intro p span { margin-inline: 4px; }
 .salary-intro .pay-launch { grid-column: 2; grid-row: 1 / 3; }
-.salaries .pay-launch { min-height: 42px; font-size: 15px; justify-self: start; color: var(--ink); }
+.salaries .pay-launch { min-height: 44px; font-size: 14px; width: auto; justify-self: start; white-space: nowrap; }
 .salary-search .salaries-range__panel { max-width: min(100vw - 100px, 560px); }
 .salary-explorer .salaries__sections { margin-right: auto; }
 .employer-list__head, .salary-results { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
@@ -52,7 +52,7 @@
   .salary-search { gap: 10px; }
   .salary-intro .salaries__heading { font-size: 19px; }
   .salary-intro p { grid-column: 1 / -1; font-size: 13px; }
-  .salary-intro .pay-launch { grid-row: 1; font-size: 14px; }
+  .salary-intro .pay-launch { grid-row: 1; padding-inline: 11px; }
   .salary-intro { gap: 0 8px; }
   .salary-intro p .salary-dates { display: none; }
   .salary-explorer .salaries__mobile-filters .salaries__field input { font-size: 16px; }
@@ -79,7 +79,7 @@
 }
 @media (max-width: 374px) {
   .salary-intro .salaries__heading { font-size: 17px; }
-  .salary-intro .pay-launch { font-size: 13px; }
+  .salary-intro .pay-launch { padding-inline: 7px; }
   .salary-explorer .salaries__filter-trigger > span:first-of-type { display: none; }
   .sector-chart { --pad: 12px; }
   .sector-chart li button { column-gap: 6px; }

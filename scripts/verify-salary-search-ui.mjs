@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gunzipSync } from 'node:zlib'
+import { connectRelatedSalaryBodies } from '../src/government/relatedBodies.js'
 import { chooseNameSearchBucket, searchNameSearchDocuments } from '../src/salaries/nameSearch.js'
 import { displayName, nameOnly, nameQueryTier, personKey, surnameShard, withoutCompiledRepeats } from '../src/salaries/people.js'
 import { formatMoney } from '../src/salaries/money.js'
@@ -54,6 +55,11 @@ globalThis.scrollTo = () => {}
 globalThis.matchMedia = query => ({ matches: query.includes('min-width'), media: query, addEventListener() {}, removeEventListener() {} })
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 win.HTMLElement.prototype.scrollIntoView = () => {}
+win.HTMLDialogElement.prototype.showModal ??= function () { this.open = true }
+win.HTMLDialogElement.prototype.close ??= function () {
+  this.open = false
+  this.dispatchEvent(new win.Event('close'))
+}
 const React = appRequire('react')
 const { createRoot } = appRequire('react-dom/client')
 const roots = new Set()
@@ -328,18 +334,46 @@ try {
     assert.equal(document.querySelector('.employer-list__head h3').textContent, name)
   })
 
-  await test('The sector chart and employer lists omit the retired panels and ordering menu', async () => {
-    await mount('', { params: '&salary-order=raise' })
+  await test('Largest employers use the latest selected disclosure and lead to the sector list', async () => {
+    await mount('')
     await waitFor(() => assert.ok(document.querySelector('.sector-chart')))
-    const check = () => {
-      assert.equal(document.querySelector('.sector-directory, .salary-rankings, .salary-coverage, .employer-insights, [aria-label="Order employers"]'), null)
-      assert.doesNotMatch(document.body.textContent, /Largest employers by sector|Pay highlights|Rank employers by pay or growth|About the data and sources/)
+    assert.equal(document.querySelector('details, .employer-ranking, .largest-employers'), null)
+    fireEvent.click(document.querySelector('[aria-label="Largest employers by sector"]'))
+    const sectors = [...document.querySelectorAll('.largest-employers section')]
+    const { employers } = connectRelatedSalaryBodies(employersIndex)
+    assert.equal(sectors.length, new Set(employers.map(entry => entry.sector)).size)
+    for (const section of sectors) {
+      const name = section.querySelector('h4').textContent
+      const expected = employers.filter(entry => entry.sector === name)
+        .map(entry => entry.counts.findLast(Boolean)).sort((a, b) => b - a).slice(0, 3)
+      const actual = [...section.querySelectorAll('b')].map(b => Number(b.firstChild.textContent.replaceAll(',', '')))
+      assert.deepEqual(actual, expected)
     }
-    check()
-    fireEvent.click(document.querySelector('.sector-chart li button'))
-    await waitFor(() => assert.ok(document.querySelector('.employer-list__head')))
-    check()
+    const sector = sectors[0].querySelector('h4').textContent
+    fireEvent.click(sectors[0].querySelector('.button'))
+    assert.equal(document.querySelector('.employer-list__head h3').textContent, sector)
     assert.equal(new URL(location.href).searchParams.has('salary-order'), false)
+  })
+
+  await test('Pay highlights open a dialog and lead to a shareable ranking with an order control', async () => {
+    await mount('')
+    await waitFor(() => assert.ok(document.querySelector('.employer-tools')))
+    fireEvent.click(document.querySelector('.employer-highlights > button'))
+    await waitFor(() => assert.equal(document.querySelectorAll('dialog[open] .employer-highlight').length, 3))
+    const first = document.querySelector('.employer-highlight .salaries__link').textContent
+    fireEvent.click(document.querySelector('[aria-label="Rank by median pay"]'))
+    assert.equal(document.querySelector('details, dialog[open], .sector-chart'), null)
+    assert.ok(document.querySelector('[aria-label="Order employers"]'))
+    assert.equal(new URL(location.href).searchParams.get('salary-order'), 'median')
+    assert.ok(document.querySelector('.employer-ranking li').textContent.startsWith(first))
+    await mount('', { params: '&salary-order=raise' })
+    await waitFor(() => assert.ok(document.querySelector('.employer-ranking li')))
+    assert.match(document.querySelector('.employer-ranking li').textContent, /names on both lists.*%/)
+    fireEvent.click(document.querySelector('.employer-tools a'))
+    await waitFor(() => assert.ok(document.querySelector('.salaries__intro--about .salaries__tiles')))
+    assert.equal(document.querySelector('details'), null)
+    assert.ok(document.querySelector('#about-employers'))
+    assert.ok(document.querySelector('.salaries__tiles').textContent.includes(new Set(connectRelatedSalaryBodies(employersIndex).employers.map(entry => entry.sector)).size + ' sectors'))
   })
 
   await test('Main search reaches council office figures, employee salaries and the original results', async () => {
@@ -384,6 +418,14 @@ try {
     await waitFor(() => assert.ok(document.querySelector('.pay-launch')))
     fireEvent.click(document.querySelector('.pay-launch'))
     await waitFor(() => assert.equal(document.querySelectorAll('.pay-summary button').length, 2))
+    const back = document.querySelector('.pay-selection [aria-label="Back to salaries"]')
+    assert.ok(back?.querySelector('svg'))
+    assert.equal(back.textContent, '')
+    assert.equal(document.querySelector('details'), null)
+    fireEvent.click(document.querySelector('.pay-notes > button'))
+    assert.equal(document.querySelectorAll('.pay-notes dialog[open] a[title]').length, 2)
+    fireEvent.click(document.querySelector('.pay-notes [aria-label="Close"]'))
+    assert.equal(document.querySelector('dialog[open]'), null)
     const summary = () => document.querySelector('.pay-summary strong').textContent
     const then = summary()
     fireEvent.click(document.querySelector('[aria-label="Previous period"]'))
@@ -396,8 +438,8 @@ try {
     assert.equal(new URL(location.href).searchParams.get('salary-dollars'), 'real')
     assert.notEqual(values(), previous)
     assert.notEqual(summary(), then)
-    fireEvent.click(document.querySelector('.pay-band'))
-    assert.match(document.querySelector('.pay-band__detail').textContent, / of /)
+    assert.match(document.querySelector('.pay-band__count').textContent, / of /)
+    assert.equal(document.querySelector('.pay-hist [aria-expanded]'), null)
     switchView('Percentiles')
     assert.equal(document.querySelector('.pay-table tr[data-chosen=true] td').textContent, summary())
     assert.equal(document.querySelector('.pay-hist'), null)

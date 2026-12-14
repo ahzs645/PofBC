@@ -12,6 +12,7 @@ import { formatSummaryMoney as money } from './money.js'
 import { Select } from '../site/ui/Select.jsx'
 import { Dollars } from './Dollars.jsx'
 import { SourceLink, SourceNotes } from './DisclosureEvidence.jsx'
+import { BackIcon, SalaryDialog } from './SalaryDialog.jsx'
 import './comparison.css'
 
 const measures = {
@@ -73,28 +74,23 @@ const Trend = ({ periods, years, metric, real, active, pick, names }) => {
 }
 
 const Histogram = ({ cells, names, real, year }) => {
-  const [band, setBand] = useState(null)
   const counts = cells.map((cell) => real ? cell.realBins : cell.bins)
   const shares = counts.map((bins, i) => bins.map((n) => n / cells[i].count))
   const max = Math.max(...shares.flat())
   return (
     <section className="pay-hist" aria-label="Pay distribution">
-      <p>{year} · Share of payments in {real ? CPI_LATEST + ' dollars' : 'CAD as paid'}. Select a band for counts.</p>
+      <p>{year} · Payment counts and shares by pay band in {real ? CPI_LATEST + ' dollars' : 'CAD as paid'}.</p>
       {bands.map((label, at) => (
-        <div key={label}>
-          <button className="pay-band" type="button" aria-expanded={band === at} onClick={() => setBand(at === band ? null : at)}>
-            <span>{label}</span>
-            <span className="pay-band__bars">{shares.map((list, i) => (
-              <span key={i} style={colour(i)}>
-                <span className="visually-hidden">{names[i]} </span>
-                <i style={{ width: list[at] * 100 / max + '%' }} />
-                <b>{percent(list[at])}</b>
-              </span>
-            ))}</span>
-          </button>
-          {band === at && <div className="pay-band__detail">{names.map((name, i) => (
-            <div key={i} style={colour(i)}><i className="pay-dot" />{name} · {counts[i][at].toLocaleString('en-CA')} of {cells[i].count.toLocaleString('en-CA')}</div>
-          ))}</div>}
+        <div className="pay-band" key={label}>
+          <span>{label}</span>
+          <span className="pay-band__bars">{shares.map((list, i) => (
+            <span key={i} style={colour(i)}>
+              <span className="visually-hidden">{names[i]} </span>
+              <i style={{ width: list[at] * 100 / max + '%' }} />
+              <span className="pay-band__count">{counts[i][at].toLocaleString('en-CA')}<span className="visually-hidden"> of {cells[i].count.toLocaleString('en-CA')} payments</span></span>
+              <b>{percent(list[at])}</b>
+            </span>
+          ))}</span>
         </div>
       ))}
       <p>Each band includes its lower bound. Bar lengths use the largest share as the scale.</p>
@@ -133,7 +129,7 @@ const useCombined = (enabled, periods, chosen, years, sources) => {
   }
 }
 
-const ComparisonBody = ({ employers, years, data, sources, place, update, onOpen }) => {
+const ComparisonBody = ({ employers, years, data, sources, place, update, onOpen, back }) => {
   const [editing, setEditing] = useState(false)
   const entries = useMemo(() => employers.map((entry) => ({
     ...entry, label: entry.names.at(-1),
@@ -160,14 +156,13 @@ const ComparisonBody = ({ employers, years, data, sources, place, update, onOpen
     setEditing(false)
   }
   const pick = (at) => update({ payYear: years[shared[at].year] })
-  if (!entries.length) return <p role="alert">No distribution data available. Reload to check for updated employer statistics.</p>
+  if (!entries.length) return <>{back}<p role="alert">No distribution data available. Reload to check for updated employer statistics.</p></>
   return <div className="pay-panel">
-    <div className="pay-row pay-selection">
-      <div>
-        <h2 id="pay-title" className="salaries__heading">Compare pay</h2>
-        <p>{!place.compare ? 'Example · ' : ''}{together || !individual ? chosen.map((entry) => entry.label).join(' · ') || 'Select up to three employers' : shared.length + (shared.length === 1 ? ' matching period' : ' matching periods')}</p>
-      </div>
-      <button type="button" className="button" onClick={() => setEditing(true)}>
+    <div className="pay-selection">
+      {back}
+      <h2 id="pay-title" className="salaries__heading">Compare pay</h2>
+      <p>{!place.compare ? 'Example · ' : ''}{together || !individual ? chosen.map((entry) => entry.label).join(' · ') || 'Select up to three employers' : shared.length + (shared.length === 1 ? ' matching period' : ' matching periods')}</p>
+      <button type="button" className="button pay-edit" onClick={() => setEditing(true)}>
         {chosen.length ? 'Edit employers' : 'Choose employers'}
       </button>
     </div>
@@ -229,26 +224,31 @@ const ComparisonBody = ({ employers, years, data, sources, place, update, onOpen
         {view === 'distribution' && <Histogram year={years[period.year]} cells={period.cells} names={names} real={real} />}
         <p className="pay-note">Disclosed employee payments only. {new Set(individual.cells.map(threshold)).size > 1 ? 'Disclosure rules differ across reports.' : threshold(individual.cells[0]) + ' as paid.'} {real && 'Adjusted using the B.C. consumer price index.'}</p>
       </>}
-      <details className="pay-notes">
-        <summary>Sources, thresholds and calculation methods</summary>
-        <p>Official annual employee schedules with at least {MIN_EMPLOYER_RECORDS} CAD payments. Only matching start and end dates appear together. Disclosure thresholds and who gets listed can change. These payments can include overtime and represent only the disclosed portion of the workforce.</p>
-        {individual.cells.map((cell, i) => <div key={i} style={colour(i)}>
-          <i className="pay-dot" /><strong>{chosen[i].label}</strong> · {threshold(cell)} as paid
-          {cell.sourceIds.map((id, at) => <span key={id}> · <SourceLink sources={sources} sourceId={id} label={'Report' + (cell.sourceIds.length > 1 ? ' ' + (at + 1) : '')} /></span>)}
+      <SalaryDialog className="pay-notes" label="Sources and methods" title="Sources, thresholds and calculation methods">
+        <h4>{displayDate(individual.start)} – {displayDate(individual.end)}</h4>
+        {individual.cells.map((cell, i) => <div className="pay-source" key={i} style={colour(i)}>
+          <strong><i className="pay-dot" />{chosen[i].label}</strong>
+          <span>{threshold(cell)} as paid</span>
+          <div>{cell.sourceIds.map((id, at) => <SourceLink key={id} sources={sources} sourceId={id} label={'Report' + (cell.sourceIds.length > 1 ? ' ' + (at + 1) : '')} />)}</div>
           <SourceNotes sourceIds={cell.sourceIds} sources={sources} />
         </div>)}
-        <p>Combined statistics count each disclosed payment once and use the pooled amounts for percentiles. Percentiles use linear interpolation. Constant dollars use the <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noreferrer">B.C. all-items CPI</a>. April–March years use 75/25 weights and July–June years use equal weights. Months beyond {CPI_LATEST} use that year’s index.</p>
-      </details>
+        <h4>Which payments qualify?</h4>
+        <p>Each annual employee report must include at least {MIN_EMPLOYER_RECORDS} payments in Canadian dollars. We compare reports with matching start and end dates. Payments can include overtime. Disclosure thresholds can change who appears in each report.</p>
+        <h4>How we calculate the figures</h4>
+        <p>Combined statistics count each disclosed payment once and use the pooled amounts for percentiles. Percentiles use linear interpolation.</p>
+        <p>Constant dollars use the <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noreferrer">B.C. all-items CPI</a>. April–March years use 75/25 weights and July–June years use equal weights. Months beyond {CPI_LATEST} use that year’s index.</p>
+      </SalaryDialog>
     </>}
   </div>
 }
 
 export const PayComparison = ({ index, place, update, onOpen, onBack, backLabel }) => {
   const { data, failed, retry } = useEmployerStatistics(index.years)
+  const back = <BackIcon label={`Back to ${backLabel && backLabel !== 'Salaries' ? backLabel : 'salaries'}`} onClick={onBack} />
   return <section className="salaries salary-explorer pay-compare" aria-label="Compare pay">
-    <button type="button" className="salaries__link pay-back" onClick={onBack}>← Back to {backLabel && backLabel !== 'Salaries' ? backLabel : 'salaries'}</button>
+    {!data && back}
     {failed ? <p role="alert">Unable to load pay data. <button type="button" onClick={retry}>Retry</button></p>
       : !data ? <p role="status">Loading distributions…</p>
-        : <ComparisonBody {...index} data={data} place={place} update={update} onOpen={onOpen} />}
+        : <ComparisonBody {...index} data={data} place={place} update={update} onOpen={onOpen} back={back} />}
   </section>
 }

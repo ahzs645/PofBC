@@ -14,6 +14,7 @@ import { formatMoney as money, formatSummaryMoney as summary } from './money.js'
 import { personAnnotation, personCurrency } from './recordAnnotations.js'
 import { rangeLabel, YearStrip } from './parts.jsx'
 import { count, loadJson, Paged, PersonIcon, RoleIcon, seenYears } from './common.jsx'
+import { EmployerTools, EmployerRankings, LargestEmployers } from './EmployerTools.jsx'
 import { SectorChart } from './SectorChart.jsx'
 import { DataTable } from './DataTable.jsx'
 import { TitleCard } from './TitlePage.jsx'
@@ -58,13 +59,13 @@ export const EmployerCard = ({ entry, years, range, onOpen, stats, sources }) =>
 /** The Financial Information Act's threshold: said once in the notes, and on a card only when it differs. */
 export const STANDARD_THRESHOLD = 75000
 
-export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen, onSector, sources, measure, onMeasure }) => {
+export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen, onSector, sources, measure, onMeasure, order, onOrder, onBack, onAbout }) => {
   const { data: statistics, failed, retry } = useEmployerStatistics(years)
   const inRange = within(range)
   const visible = employers.filter((entry) => (sector === 'all' || entry.sector === sector) && entry.counts.some((value, at) => value && inRange(at)))
   const rows = useMemo(() => visible.map((entry) => {
     const periods = entry.counts.map((value, at) => (value && inRange(at) ? at : null)).filter((at) => at !== null)
-    return { entry, stats: employerSnapshot(statistics?.[entry.slug], range), name: entry.names.at(-1), sector: entry.sector, records: periods.reduce((sum, at) => sum + entry.counts[at], 0), periods: periods.length, latest: years[periods.at(-1)] }
+    return { entry, stats: employerSnapshot(statistics?.[entry.slug], range), name: entry.names.at(-1), sector: entry.sector, records: periods.reduce((sum, at) => sum + entry.counts[at], 0), periods: periods.length, latest: years[periods.at(-1)], latestCount: entry.counts[periods.at(-1)] }
   }), [visible, range, statistics, years]) // eslint-disable-line react-hooks/exhaustive-deps
   const columns = useMemo(() => [
     { id: 'name', header: 'Employer', accessorKey: 'name', cell: ({ row }) => <button type="button" className="salaries__link salaries-row__name" onClick={() => onOpen(row.original.entry.slug, row.original.stats ? years[row.original.stats.year] : undefined)}>{row.original.name}</button> },
@@ -83,11 +84,14 @@ export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen
     { id: 'growth-period', header: 'Growth periods', accessorFn: ({ stats }) => stats?.from != null ? `${years[stats.from]} → ${years[stats.year]}` : '—' }
   ], [onOpen, years])
 
-  const latestCount = ({ entry }) => entry.counts.findLast((value, at) => value && inRange(at)) ?? 0
-  const byLatestCount = (a, b) => latestCount(b) - latestCount(a)
+  const byLatestCount = (a, b) => b.latestCount - a.latestCount
   const eligibleMedian = ({ stats }) => stats && stats.count >= MIN_EMPLOYER_RECORDS && Number.isFinite(stats.median)
   const overview = layout !== 'table' && sector === 'all' && rows.length > 0
   const statisticsError = failed && <p className="salaries__hint" role="alert">Employer statistics could not be loaded. <button type="button" className="salaries__link" onClick={retry}>Retry statistics</button></p>
+  const status = statisticsError || (!statistics && <p className="salaries__hint" role="status">Loading employer statistics…</p>)
+  const toolProps = { rows, years, onOpen, onOrder, onAbout, status }
+  if (order === 'largest') return <LargestEmployers rows={rows} onSector={onSector} onOpen={onOpen} onBack={onBack} onAbout={onAbout} />
+  if (order) return <EmployerRankings {...toolProps} order={order} layout={layout} columns={columns} range={range} sector={sector} onBack={onBack} />
   if (overview) {
     const groups = new Map()
     for (const row of rows) {
@@ -104,6 +108,7 @@ export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen
     })
     return <>
       <SectorChart sectors={sectors} years={years} range={range} measure={measure} onMeasure={onMeasure} onSector={onSector} ready={Boolean(statistics)} failed={failed} />
+      <EmployerTools {...toolProps} />
       {statisticsError}
     </>
   }
@@ -119,6 +124,7 @@ export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen
       <h3 className="salaries__title">{sector === 'all' ? 'Employers' : sector}</h3>
       <span className="salaries__meta" role="status">{count(rows.length, 'employer', 'employers')}</span>
     </div>
+    <EmployerTools {...toolProps} />
     {byMedian && statistics && <p className="salaries__meta">{eligibleCount
       ? <>{count(eligibleCount, 'employer qualifies', 'employers qualify')} for the sector median. Eligible employers appear first, ordered by median pay.</>
       : 'No employers qualified for a sector median in this period.'}</p>}

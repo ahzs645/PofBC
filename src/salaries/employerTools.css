@@ -1,0 +1,65 @@
+.employer-tools, .employer-tools__heading, .employer-order { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.employer-tools .button, .employer-order .ui-select, .employer-tools__heading .button { background: var(--surface); min-height: 44px; }
+.employer-tools > .button::first-letter { text-transform: uppercase; }
+.employer-tools > .salaries__link { margin-left: auto; font-size: 14px; color: var(--ink-muted); }
+.employer-tools__heading .salaries__title { flex: 1; font-size: 18px; }
+.employer-order { gap: 16px; color: var(--ink-muted); font-size: 14px; justify-content: space-between; }
+.employer-order .ui-select { width: auto; padding: 8px 14px; border: 1px solid var(--outline); border-radius: var(--radius-sm); color: var(--ink); font: inherit; font-weight: 500; }
+.employer-highlight { display: grid; justify-items: start; gap: 5px; padding-bottom: 14px; border-bottom: 1px solid var(--outline); }
+.employer-highlight > div { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; width: 100%; flex-wrap: wrap; }
+.employer-highlight > div strong:last-child { font-size: 19px; font-variant-numeric: tabular-nums; }
+.employer-highlight > span { font-size: 13px; color: var(--ink-muted); }
+.employer-highlight .salaries__link { text-align: left; }
+.employer-highlight .button { margin-top: 4px; background: var(--hover); }
+.employer-ranking { background: var(--surface); border-radius: var(--radius); margin: 0; padding: 0 18px 0 48px; }
+.employer-ranking li::marker { color: var(--ink-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.employer-ranking li + li, .largest-employers section > button { border-top: 1px solid var(--outline); }
+.employer-ranking li button, .largest-employers section > button {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 14px; text-align: left;
+  width: 100%; background: transparent; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: inherit; padding: 11px 6px;
+}
+.employer-ranking li button { border: none; }
+.employer-ranking small, .largest-employers small { display: block; color: var(--ink-muted); font-weight: 400; font-size: 13px; margin-top: 2px; }
+.employer-ranking b, .largest-employers b { font-variant-numeric: tabular-nums; }
+.largest-employers { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 12px; }
+.largest-employers section { padding: 6px 14px; background: var(--surface); border-radius: var(--radius); }
+.largest-employers section > div { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px; }
+.largest-employers h4 { margin: 0; font-size: 16px; }
+.largest-employers .button { min-height: 38px; flex-shrink: 0; }
+.largest-employers section > button { border-inline: none; border-bottom: none; grid-template-columns: minmax(0, 1fr) auto 68px; }
+.largest-employers b { text-align: right; }
+.employer-ranking li button:is(:hover,:focus-visible), .largest-employers section > button:is(:hover,:focus-visible) { background: var(--hover); }
+@media (max-width: 950px) {
+  .largest-employers { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 710px) {
+  .employer-tools > .salaries__link { width: 100%; text-align: center; padding-block: 8px; }
+  .employer-tools > * { flex: 1 1 auto; }
+  .employer-tools .salary-dialog > .button { text-align: center; width: 100%; }
+  .employer-tools__heading .salaries__title { font-size: 16px; }
+  .employer-ranking { padding-inline: 35px 8px; }
+  .employer-ranking li button, .largest-employers section > button { font-size: 14px; gap: 2px 8px; }
+  .employer-ranking small, .largest-employers small { font-size: 12px; }
+  .largest-employers section > button { grid-template-columns: minmax(0,1fr) auto; }
+  .largest-employers b { grid-area: 1 / 2 / 3; }
+}
+@media (max-width: 490px) {
+  .employer-tools { gap: 6px; }
+  .employer-tools > .button:nth-child(2) span { display: none; }
+  .employer-tools .button, .employer-tools__heading .button, .employer-order .ui-select { padding-inline: 9px; font-size: 13px; }
+  .employer-order { font-size: 12px; }
+}
+@media (min-width: 800px) {
+  .employer-ranking li button { grid-template-columns: 1.4fr 0.8fr 1fr 100px; gap: 16px; }
+  .employer-ranking b { text-align: right; }
+  .employer-ranking__track { position: relative; background: var(--track); height: 8px; border-radius: 4px; }
+  .employer-ranking__track > span { position: absolute; height: 100%; border-radius: inherit; background: var(--salaries-ink); }
+}
+@media (max-width: 799px) {
+  .employer-ranking__track, .employer-ranking .employer-ranking__sector { display: none; }
+  .employer-order { order: 1; flex-basis: 100%; flex-direction: row-reverse; gap: 6px; }
+  .employer-order .ui-select { margin-right: auto; }
+}
+@media (max-width: 379px) {
+  .employer-tools > .button:first-child span { display: none; }
+}

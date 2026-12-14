@@ -1,4 +1,4 @@
-import { Disclosure } from '../site/Disclosure.jsx'
+import { SalaryDialog } from './SalaryDialog.jsx'
 import { coverageStatus, disclosurePeriod, materialSourceQualifications, readerNotes, scopeLabel, sourceHref, thresholdLabel } from './coverage.js'
 
 export const SourceLink = ({ sourceId, sources = {}, pdfPage, label, url }) => {
@@ -12,19 +12,19 @@ export const SourceLink = ({ sourceId, sources = {}, pdfPage, label, url }) => {
 
 const month = (value) => new Intl.DateTimeFormat('en-CA', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`))
 
-/** A source's reader caveats as plain notes, for a section that is already folded away. */
+/** A source's reader caveats as plain notes, for a source dialog. */
 export const SourceNotes = ({ sourceIds, sources }) => readerNotes(sourceIds, sources).map((warning) => (
   <p key={warning} className="salaries__hint salaries__hint--small">{warning}</p>
 ))
 
-/** Source caveats stay folded away until asked for: on a long history they would fill the page. */
+/** Keep lengthy source notes available alongside the relevant records. */
 export const SourceWarnings = ({ sourceIds, sources }) => {
   const warnings = readerNotes(sourceIds, sources)
   if (!warnings.length) return null
   return (
-    <Disclosure className="salaries__caveats" summary={warnings.length === 1 ? 'Source note' : `Source notes (${warnings.length})`}>
+    <SalaryDialog className="salaries__caveats" title={warnings.length === 1 ? 'Source note' : `Source notes (${warnings.length})`}>
       <SourceNotes sourceIds={sourceIds} sources={sources} />
-    </Disclosure>
+    </SalaryDialog>
   )
 }
 

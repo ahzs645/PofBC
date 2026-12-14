@@ -1,0 +1,20 @@
+.salary-dialog > .button { min-height: 42px; text-align: left; }
+.salary-dialog dialog {
+  padding: 0; border: 0; width: min(640px, 100% - 24px); max-width: none; max-height: none;
+  border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: var(--menu-shadow-token);
+}
+.salary-dialog dialog::backdrop { background: rgb(0 0 0 / .38); }
+body:has(.salary-dialog dialog[open]) { overflow: hidden; }
+.salary-dialog__panel { display: grid; grid-template-rows: auto minmax(0,1fr); max-height: 88dvh; }
+.salary-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px 12px 22px; border-bottom: 1px solid var(--outline); }
+.salary-dialog header h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.salary-dialog header button, .salaries .button.salary-back { display: grid; place-items: center; width: 42px; min-height: 42px; flex-shrink: 0; padding: 0; }
+.salary-dialog__body { padding: 20px 22px; display: grid; gap: 14px; overflow: auto; overscroll-behavior: contain; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; text-align: left; }
+.salary-dialog__body:focus-visible { outline-offset: -3px; }
+.salary-dialog .salary-dialog__body p { font-size: inherit; color: inherit; margin: 0; }
+.salary-dialog__body a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .salary-dialog header { padding: 8px 8px 8px 16px; }
+  .salary-dialog header h3 { font-size: 16px; }
+  .salary-dialog__body { padding: 16px; font-size: 14px; }
+}

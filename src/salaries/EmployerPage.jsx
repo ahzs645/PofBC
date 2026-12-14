@@ -232,7 +232,7 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
           {!entry.body && MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] && <> · <SiteLink className="salaries__link" to={{ view: 'gallery', subject: MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] }}>Municipal profile in the register →</SiteLink></>}
         </p>
         {onCouncil && councilForEmployer(entry.slug) && <MunicipalPayTabs value="employees" onSwitch={() => onCouncil(councilForEmployer(entry.slug))} />}
-        {onCompare && employerStats?.[entry.slug]?.some((cell) => cell.bins) && <button type="button" className="salaries__link pay-launch" onClick={() => onCompare(year)}>Compare pay →</button>}
+        {onCompare && employerStats?.[entry.slug]?.some((cell) => cell.bins) && <button type="button" className="button button--primary pay-launch" onClick={() => onCompare(year)}>Compare pay</button>}
         <YearPicker years={years} counts={entry.counts} coverage={entry.coverage} value={year} onChange={pick} />
         {foreignRows.length > 0 && <p className="salaries__hint salaries__hint--small">Comparisons use CAD observations. Other currencies remain available below with their original amounts and evidence.</p>}
         {categories.length > 1 && (

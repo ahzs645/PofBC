@@ -3,8 +3,8 @@ import { CPI_LATEST } from './inflation.js'
 import './career.css'
 
 export const CareerTimeline = ({ steps, index, payment, real, onRole, onEmployer }) => (
-  <details className="career" open>
-    <summary>Career timeline</summary>
+  <section className="career" aria-label="Career timeline">
+    <h3>Career timeline</h3>
     <p>One name can refer to different people. Consecutive reports are grouped by employer and reported title. {real ? 'CAD payments are in ' + CPI_LATEST + ' dollars.' : 'Amounts are shown as paid.'}</p>
     <ol>
       {steps.map(({ first, last, note, count }, at) => {
@@ -28,5 +28,5 @@ export const CareerTimeline = ({ steps, index, payment, real, onRole, onEmployer
         )
       })}
     </ol>
-  </details>
+  </section>
 )

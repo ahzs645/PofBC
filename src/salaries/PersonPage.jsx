@@ -16,7 +16,7 @@ import { hasExpenseAmount } from './viewState.js'
 import { isCadPerson, personAnnotation, personCurrency } from './recordAnnotations.js'
 import { RecordAnnotation } from './RecordAnnotation.jsx'
 import { Dollars } from './Dollars.jsx'
-import { Disclosure } from '../site/Disclosure.jsx'
+import { SalaryDialog } from './SalaryDialog.jsx'
 import { CPI_LATEST, inPeriodDollars } from './inflation.js'
 
 /** A change between two payments as a signed whole percentage, with a true minus sign. */
@@ -265,7 +265,7 @@ export const PersonPage = ({ chosen: named, dollars = 'nominal', setDollars, tra
       </ol>
 
       {near.length > 0 && (
-        <Disclosure className="salaries__about salaries__matches" summary={`Possible matches (${near.length})`}>
+        <SalaryDialog className="salaries__about salaries__matches" title={`Possible matches (${near.length})`}>
           <p className="salaries__hint salaries__hint--small">The same surname with compatible initials or given names, in periods this name has no record. These may be the same person or someone else.</p>
           <ol className="salaries-years salaries-years--weak">
             {[...new Set(near.map((row) => row[5]))].sort((a, b) => b - a).map((at) => (
@@ -275,10 +275,10 @@ export const PersonPage = ({ chosen: named, dollars = 'nominal', setDollars, tra
               </li>
             ))}
           </ol>
-        </Disclosure>
+        </SalaryDialog>
       )}
 
-      <Disclosure className="salaries__about" summary="About these records">
+      <SalaryDialog className="salaries__about" title="About these records">
         <p className="salaries__hint salaries__hint--small">
           Amounts are payments disclosed for a reporting period, not annual salary rates.
           Records are grouped by the disclosed name only, so they may not all concern one person.
@@ -303,7 +303,7 @@ export const PersonPage = ({ chosen: named, dollars = 'nominal', setDollars, tra
         )}
         <SourceNotes sourceIds={chosen.rows.map((row) => row[6])} sources={index.sources} />
         {[...new Map(chosen.rows.map((row) => personAnnotation(row, index)).filter(Boolean).map((annotation) => [annotation.id, annotation])).values()].map((annotation) => <p className="salaries__hint salaries__hint--small" key={annotation.id}>{annotation.note}</p>)}
-      </Disclosure>
+      </SalaryDialog>
     </section>
   )
 }

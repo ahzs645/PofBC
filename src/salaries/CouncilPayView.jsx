@@ -177,7 +177,7 @@ export default function CouncilPayView({ place, setPlace, onBrowse, onOpen, onEm
     <div className="salary-search">
       <div className="salary-intro">
         <h2 className="salaries__heading" id="salaries-council-intro">Public-sector salaries</h2>
-        <button type="button" className="salaries__link pay-launch" onClick={onCompare}>Compare pay →</button>
+        <button type="button" className="button button--primary pay-launch" onClick={onCompare}>Compare pay</button>
         <p>{data && <><strong>{places.length}</strong> municipalities <span>·</span> {Math.min(...years)}–{Math.max(...years)}</>}</p>
       </div>
       <div className="salaries__search salaries__global-search">
