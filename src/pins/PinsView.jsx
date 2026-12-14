@@ -21,17 +21,17 @@ const REFERENCES = {
   'forest-service-75-years-1987': {
     figures: { 'front-photo': anniversaryFrontPhoto, 'back-photo': anniversaryBackPhoto },
     reference: {
-      defaultId: 'clean-guide',
+      defaultId: 'photograph',
       sources: [
-        {
-          id: 'clean-guide', label: 'Clean guide', src: anniversaryCleanReference,
-          box: PINS['forest-service-75-years-1987'].view,
-          caption: 'The supplied clean image guides this reconstruction’s layout, ribbon and tree pattern. It is a modern visual reference, not an original printing master. The requested shared Forest Service oval is retained.'
-        },
         {
           id: 'photograph', label: 'Pin photograph', src: anniversaryPhotoReference,
           box: PINS['forest-service-75-years-1987'].view,
-          caption: 'The original front photograph, normalized to the button rim for comparison. Dome curvature, perspective, glare and the seller watermark remain. The clean guide places the oval and ribbon lower than this specimen.'
+          caption: 'The drawing follows the photographed button. The rims are aligned, with glare, curvature and the seller watermark still visible.'
+        },
+        {
+          id: 'clean-guide', label: 'Clean guide', src: anniversaryCleanReference,
+          box: PINS['forest-service-75-years-1987'].view,
+          caption: 'This modern colour guide places the oval, ribbon and slogan lower than the photographed button.'
         }
       ]
     }

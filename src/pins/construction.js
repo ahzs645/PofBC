@@ -55,7 +55,7 @@ export const ASPECT_MAX = 2
 
 // Shared construction defaults are illustrative. A record supplies its artwork, evidence,
 // and any departures supported by the specimen. Never infer a measured size or seen back.
-const printedButton = (shape, { diameterMm = 57, diameterStatus = 'illustrative', dome = 0.02, ...details }) => ({
+const printedButton = (shape, { diameterMm = 57, diameterStatus = 'illustrative', dome = 0.012, ...details }) => ({
   kind: 'printed-button', shape, diameterMm, diameterStatus, dome,
   edge: 'rolled', back: 'tin-back', fitting: 'safety-pin', fittingStatus: 'generic',
   ...details
@@ -63,18 +63,22 @@ const printedButton = (shape, { diameterMm = 57, diameterStatus = 'illustrative'
 
 export const roundButton = (details) => printedButton('round', details)
 
+// A low crown gives glossy prints a curved reflection. The rim and the hardware
+// have their own dimensions in buttonProfile, independent of the printed face.
+const glossyFace = { dome: 0.025, finish: 'celluloid' }
+
 export const recessedButton = (details) => roundButton({
-  dome: 0.06, finish: 'celluloid', backStyle: 'recessed-well', ...details
+  ...glossyFace, backStyle: 'recessed-well', ...details
 })
 
 export const ovalButton = (details) => {
   const { rx, ry } = details.face.rim
   return printedButton('oval', {
-    dome: 0.06, finish: 'celluloid', ...details, aspect: rx / ry
+    ...glossyFace, ...details, aspect: rx / ry
   })
 }
 
-export const enamelPin = ({ widthMm = 25.4, sizeStatus = 'illustrative', thicknessMm = 1.4, enamel = 'soft', ...details }) => ({
+export const enamelPin = ({ widthMm = 25.4, sizeStatus = 'illustrative', thicknessMm = 1.0, enamel = 'soft', ...details }) => ({
   kind: 'enamel-pin', widthMm, sizeStatus, thicknessMm, enamel,
   back: 'clutch', fitting: 'post', fittingStatus: 'generic',
   ...details

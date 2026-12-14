@@ -2,7 +2,7 @@
 
 The GLB is exported through PofBC's actual enamel-pin builder and the application's GLB export method. Its reconstructed SVG is carried as an embedded face texture.
 
-Nominal width: 19.05 mm. Illustrative blank thickness: 1.4 mm. GLB units: metres, using the application's 0.001 scale wrapper.
+Nominal width: 19.05 mm. Illustrative blank thickness: 1 mm. GLB units: metres, using the application's 0.001 scale wrapper.
 
 ## Reproduce the model
 

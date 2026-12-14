@@ -11,6 +11,14 @@ const OVAL_SOURCE = {
   label: 'PofBC Departmental Logos: the shared Forest Service tree oval',
   href: 'https://projects.ahmadjalil.com/PofBC/?view=internal&internal=forests&internal-logo=forest-service'
 }
+const SLOGAN_FONT = {
+  label: 'P052 Bold · URW Base 35',
+  href: 'https://github.com/ArtifexSoftware/urw-base35-fonts/blob/master/fonts/P052-Bold.otf'
+}
+const RIBBON_FONT = {
+  label: 'Lilita One · Juan Montoreano',
+  href: 'https://fonts.google.com/specimen/Lilita+One'
+}
 const OVAL_LINK = {
   label: 'Forest Service oval',
   note: 'The existing vector used for this reconstruction',
@@ -26,7 +34,7 @@ export const ANNIVERSARY_1987_CONSTRUCTION = recessedButton({
     'The two wire legs, left spring and right clasp follow visible features in the photograph; their dimensions are estimates.',
     'No scale or physical measurements were supplied. Diameter, dome, depth, metal thickness and fitting dimensions are illustrative.',
     'The print reuses the requested PofBC Forest Service vector. Its heavier lettering and diamond separators differ from the photographed impression.',
-    'The refined print follows the separately supplied clean layout guide; that image places the oval and ribbon lower than the original photograph.'
+    'The artwork follows the front photograph aligned to the rim. The modern guide supplies the colours.'
   ],
   note: 'Visual reconstruction from the front and back photographs. The recessed back and brass-coloured safety pin follow the specimen; the 57 mm diameter and all depths are illustrative.'
 })
@@ -54,12 +62,14 @@ export const ANNIVERSARY_1987_PIN = definePin({
             ['Date on the button', '1912 · 75 YEARS · 1987'],
             ['Slogan', '“Managing For The Future”'],
             ['Format', 'Round printed pin-back button'],
-            ['Status', 'Modern vector reconstruction with a supplied clean layout guide'],
+            ['Status', 'Vector reconstruction from the photographed button'],
             ['Size in 3D', diameterWords(ANNIVERSARY_1987_CONSTRUCTION)]
           ] },
           { links: [OVAL_LINK] },
+          { downloads: [{ label: 'Editable SVG · P052 Bold and Lilita One', file: 'pins/forest-service-75-years-1987-editable.svg' }] },
           { figure: 'front-photo', alt: 'Original photograph of the Forest Service 75 years Managing For The Future button', caption: 'The supplied front photograph, with its glare, perspective and watermark retained.' },
-          { sources: [PHOTO_SOURCE, GUIDE_SOURCE, OVAL_SOURCE] }
+          { note: 'Install the two typefaces below to edit the lettering. The Forest Service oval keeps its Kabel Black outlines.' },
+          { sources: [SLOGAN_FONT, RIBBON_FONT, PHOTO_SOURCE, GUIDE_SOURCE, OVAL_SOURCE] }
         ]
       },
       story: ['In 1987 the Forest Service marked 75 years with a message about what came next. The dates fit on a small ribbon, while “Managing For The Future” stretches across a forest of young trees.'],
@@ -67,14 +77,14 @@ export const ANNIVERSARY_1987_PIN = definePin({
     },
     emblem: {
       label: 'Forest Service oval', hint: 'the shared vector',
-      box: { x: 170, y: 111.8, w: 346.6, h: 434.1 }, pad: 0.06,
+      box: { x: 160, y: 92, w: 347, h: 412 }, pad: 0.06,
       layer: '#fs75-emblem', hit: 'shape',
       panel: {
         eyebrow: 'The emblem', heading: 'Forest Service · British Columbia',
         lede: 'The tree, mountain landscape, oval and lettering reuse the existing Forest Service artwork from Departmental Logos.',
         blocks: [
           { links: [OVAL_LINK] },
-          { note: 'The shared vector has heavier lettering and diamond separators; the photographed print uses thinner lettering and small dots. This is the requested shared-logo reconstruction, not an original 1987 printing master.' },
+          { note: 'The reconstruction keeps the shared oval’s outlines, with lighter lettering and smaller diamonds. The specimen has small dots and a slightly different landscape.' },
           { sources: [OVAL_SOURCE, PHOTO_SOURCE] }
         ]
       },
@@ -83,16 +93,16 @@ export const ANNIVERSARY_1987_PIN = definePin({
     },
     anniversary: {
       label: '75 years', hint: '1912 to 1987',
-      box: { x: 144, y: 454, w: 401, h: 149 }, pad: 0.06,
+      box: { x: 131, y: 407, w: 411, h: 155 }, pad: 0.06,
       layer: '#fs75-ribbon', hit: 'shape',
       panel: {
         eyebrow: 'The anniversary', heading: '1912 · 75 YEARS · 1987',
         lede: 'Cream lettering follows a folded green ribbon beneath the oval, with a year on each raised end.',
         blocks: [
           { facts: [['Evidence for the year', 'The printed 1987 inscription'], ['Ribbon lettering', 'Outlined Lilita One, fitted as a modern visual substitute']] },
-          { note: 'The ribbon has two side panels, two folded returns and a curved centre band. The gaps between the folds are transparent. Its heavy rounded lettering is a measured approximation; the original typeface is not established.' },
+          { note: 'Each date sits on a folded end. The larger letters follow the curve of the centre band. The original typeface is unknown.' },
           { note: 'The dates identify the anniversary represented by the button. They do not establish when this specimen was manufactured or when the oval design was adopted.' },
-          { sources: [PHOTO_SOURCE, GUIDE_SOURCE] }
+          { sources: [PHOTO_SOURCE, RIBBON_FONT] }
         ]
       },
       story: ['The ribbon reads 1912, 75 YEARS and 1987. Its dates identify the anniversary shown on the object.'],
@@ -100,15 +110,15 @@ export const ANNIVERSARY_1987_PIN = definePin({
     },
     slogan: {
       label: 'Managing For The Future', hint: 'two lines of slanted lettering',
-      box: { x: 129, y: 557, w: 768, h: 259 }, pad: 0.05,
+      box: { x: 116, y: 505, w: 804, h: 286 }, pad: 0.05,
       layer: '#fs75-slogan', hit: 'shape',
       panel: {
         eyebrow: 'The slogan', heading: '“Managing For The Future”',
         lede: 'Large dark green serif letters slope across the trees in two lines, preserving the quoted wording on the button.',
         blocks: [
           { facts: [['Lettering', 'Outlined P052 Bold with fitted slant, capitals and spacing'], ['Original typeface', 'Unverified']] },
-          { note: 'The refined lettering uses slanted roman glyphs, enlarged lowered capitals and outlined quotation marks. Font shape comparisons favour this Palatino-style construction. The SVG contains the letter shapes, so display and export do not depend on installed fonts.' },
-          { sources: [PHOTO_SOURCE, GUIDE_SOURCE] }
+          { note: 'The capital letters sit slightly below the baseline of each word. Both lines are editable in the SVG under About.' },
+          { sources: [PHOTO_SOURCE, SLOGAN_FONT] }
         ]
       },
       story: ['“Managing For” sits above “The Future”, in oversized slanted serif lettering. Both lines and their quotation marks are outlined in the vector recreation.'],

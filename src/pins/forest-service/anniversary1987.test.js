@@ -36,6 +36,51 @@ test('the anniversary button reuses every path of the shared Forest Service oval
   assert.match(drawing, /viewBox="0 0 1000 1000"/)
 })
 
+test('the anniversary proof matches the current drawing and registered photograph', () => {
+  const proof = JSON.parse(read('../../../artwork/pins/forest-service-75-years-1987/qa/photo-overlap.json'))
+  const source = document.getElementById('fs75-provenance').getAttribute('data-layout-reference')
+  assert.equal(source, 'qa/reference-photo-registered.webp')
+  assert.equal(proof.sha256.after, createHash('sha256').update(drawing).digest('hex'), 'rerun qa/photo-overlap.py for the current SVG')
+  const { photo, after } = proof.ribbonBoundsXYXYExclusive
+  const { box } = ANNIVERSARY_1987_PIN.parts.anniversary
+  assert.ok(after.every((v, i) => Math.abs(v - photo[i]) <= 4), 'ribbon follows the photographed edges')
+  assert.ok(after[0] >= box.x && after[1] >= box.y && after[2] <= box.x + box.w && after[3] <= box.y + box.h, 'story frames the complete band')
+  for (const [id, label] of [['year-1912', '1912'], ['anniversary', '75 YEARS'], ['year-1987', '1987']]) {
+    const run = document.getElementById('fs75-' + id)
+    assert.equal(run.getAttribute('aria-label'), label)
+    assert.equal(elements(run, 'path').length, label.replace(' ', '').length)
+  }
+})
+
+test('the editable download shares the oval, forest, ribbon and type placement with the print', () => {
+  const blocks = ANNIVERSARY_1987_PIN.parts.overview.panel.blocks
+  const [download] = blocks.flatMap(block => block.downloads ?? [])
+  const editable = parse(read('../../../public/' + download.file))
+  const ids = ['fs75-emblem', 'fs75-trees', 'fs75-ribbon-panels']
+  for (const id of ids) {
+    const paths = doc => elements(doc.getElementById(id), 'path').map(p => p.getAttribute('d'))
+    assert.deepEqual(paths(editable), paths(document), id)
+  }
+  for (const doc of [document, editable]) {
+    const ribbon = doc.getElementById('fs75-ribbon')
+    const emblem = doc.getElementById('fs75-emblem')
+    assert.ok(emblem.getAttribute('transform').startsWith(ribbon.getAttribute('transform')))
+    for (const part of ['date-panel', 'return']) {
+      const mirrored = doc.getElementById('fs75-ribbon-right-' + part)
+      assert.equal(mirrored.tagName, 'use')
+      assert.equal(mirrored.getAttribute('href'), '#fs75-ribbon-left-' + part)
+    }
+  }
+  for (const id of ['slogan-first', 'slogan-second', 'opening-quote', 'closing-quote', 'year-1912', 'anniversary', 'year-1987']) {
+    const live = editable.getElementById('fs75-' + id)
+    const print = document.getElementById('fs75-' + id)
+    const text = elements(live, 'text').map(t => t.textContent).join('')
+    assert.equal(text.replace(/\s/g, ''), print.getAttribute('aria-label').replace(/\s/g, ''))
+    assert.equal(live.getAttribute('font-family'), print.getAttribute('data-typeface'))
+    assert.ok(['Lilita One', 'P052'].includes(live.getAttribute('font-family')))
+  }
+})
+
 test('the forest pattern keeps one master tree and ten reusable row patterns', () => {
   const defs = document.getElementById('fs75-definitions')
   const trees = document.getElementById('fs75-trees')

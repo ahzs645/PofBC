@@ -3,18 +3,15 @@
 
 The SVG has ONE conifer path in <defs>, then two <use>s inside each row's
 <pattern>. A finite rectangle paints each row. A single two-dimensional tile
-cannot describe the guide's changing tree sizes, vertical gaps and lower solid
+cannot describe the print's changing tree sizes, vertical gaps and lower solid
 field, so ten horizontal row patterns share the one master shape instead.
 
 ``tree-pattern.json`` contains the editable source-space measurements. ``top``,
 ``width``, ``crownHeight``, ``trunkHeight`` and repeat ``pitch`` / ``phase`` are in
-the supplied 2048-pixel guide's coordinates. A row's ``phase`` is a fraction of
-the horizontal pitch: 0 and 0.5 make alternating staggered rows. ``target`` maps
-those measurements to the pin's 1000-unit SVG viewBox. The source's slight
-per-tree distortions are intentionally regularized by the repeating pattern.
-Two trees share a tile so the measured 207.5-pixel pitch becomes a whole
-415-pixel tile at the production 2048-pixel texture size. This avoids resvg's
-fractional-tile rounding without replacing the reusable vector definition.
+the photograph's registered 1000-unit frame. A row's phase is a fraction of
+the horizontal pitch. Each row has a measured offset with a common 100.5-unit
+pitch, regularizing small variations in perspective across the specimen.
+Two repeats give a 201-unit tile in the registration frame.
 
 The master path has unit width and unit crown height. Its trunk is long enough
 for every row; each finite painted row clips that same trunk to the row's

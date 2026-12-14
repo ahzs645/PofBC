@@ -167,6 +167,16 @@ test('the welcome button has a printed-button recipe that says what is illustrat
   for (const [id, { construction }] of Object.entries(PIN_RECORDS)) if (construction) assert.deepEqual(constructionProblems(construction), [], id)
 })
 
+test('the rolled edge never folds back through the face, including on the thin profiles', () => {
+  for (const [id, { construction: recipe }] of Object.entries(PIN_RECORDS)) {
+    if (recipe.kind !== 'printed-button') continue
+    const { points } = buttonProfile(recipe)
+    for (let i = 1; i < points.length; i++) {
+      assert.ok(points[i].z <= points[i - 1].z + 1e-9, id)
+    }
+  }
+})
+
 test('a printed button’s profile stays within its diameter and closes to the back', () => {
   for (const diameterMm of [32, 38, 57]) {
     for (const dome of [0, 0.02, 0.06]) {
@@ -237,7 +247,7 @@ test('the Forest Branch oval has an oval, celluloid recipe that says the back is
   assert.deepEqual([view.w, view.h], [PINS['forest-branch-campfires'].view.w, PINS['forest-branch-campfires'].view.h])
   // The glare in the reference supports a higher dome than the welcome button.
   assert.ok(recipe.dome > NOVELTY_PINS['welcome-bc-pattison'].construction.dome)
-  assert.equal(recipe.dome, 0.06)
+  assert.equal(recipe.dome, 0.025)
   assert.match(recipe.note, /whetstone/)
   const facts = Object.fromEntries(FOREST_BRANCH_PINS['forest-branch-campfires'].parts.overview.panel.blocks.find((block) => block.facts).facts)
   assert.equal(facts['Size in 3D'], '70 × 42 mm (2¾ × 1⅝ in), illustrative')
@@ -383,7 +393,7 @@ test('shared construction profiles apply defaults without overriding specimen ev
   assert.equal(first.dome, 0.034)
   assert.equal(first.diameterMm, 44)
   assert.equal(first.diameterStatus, 'measured')
-  assert.equal(second.dome, 0.02)
+  assert.equal(second.dome, 0.012)
   assert.equal(second.diameterStatus, 'illustrative')
   assert.equal(second.fittingStatus, 'generic')
   const recessed = recessedButton({ face, evidence, fittingStyle: 'brooch-pin', fittingStatus: 'seen' })
@@ -395,6 +405,12 @@ test('shared construction profiles apply defaults without overriding specimen ev
   assert.equal(enamel.fitting, 'post')
   assert.equal(enamel.enamel, 'soft')
   assert.equal(enamel.backFinish, undefined)
+  assert.equal(enamel.thicknessMm, 1)
+  assert.equal(enamelPin({ face: enamel.face, evidence, thicknessMm: 1.25 }).thicknessMm, 1.25)
+  for (const [recipe, fraction] of [[second, 0.072], [recessed, 0.085], [oval, 0.085]]) {
+    const { rise, backZ } = buttonProfile(recipe)
+    assert.ok(Math.abs(rise - backZ - recipe.diameterMm * fraction) < 1e-8)
+  }
   for (const recipe of [first, second, recessed, oval, enamel]) assert.deepEqual(constructionProblems(recipe), [])
 })
 

@@ -2,14 +2,14 @@
   "result": "pass",
   "scope": "Targeted headless GLB structure, geometry, material, embedded PNG texture and scale validation; no WebGL rendering or manufacturing validation.",
   "artifact": "bc-e-team-pin.glb",
-  "byteLength": 1619932,
-  "sha256": "c876881dcf58d20f64f3cfa792bbb07ab131c9e358e1385c8f8884c02de1c18a",
+  "byteLength": 1620160,
+  "sha256": "5d7a61ab60b53c607ae09bb144c0f42ddec83c0b665992fdec44b18c6d87db8f",
   "engine": "PofBC src/pins/enamelPin.js buildEnamelPin",
   "exportPath": "PofBC src/badges/badgeScene.js BadgeScene.prototype.glb",
   "threeVersion": "184",
   "recipe": {
     "widthMm": 19.05,
-    "thicknessMm": 1.4,
+    "thicknessMm": 1,
     "sizeStatus": "illustrative",
     "fittingStatus": "seen",
     "enamel": "soft"
@@ -24,12 +24,12 @@
   "sizeMetres": [
     0.019049999237060546,
     0.019049999237060546,
-    0.007420000015497207
+    0.00701999997973442
   ],
   "sizeMm": [
     19.049999237060547,
     19.049999237060547,
-    7.420000015497207
+    7.01999997973442
   ],
   "sourceMeshes": [
     {
@@ -76,7 +76,7 @@
   "exported": {
     "meshes": 8,
     "primitives": 9,
-    "vertices": 14306,
+    "vertices": 14322,
     "triangles": 10228,
     "materials": [
       "enamel face",
@@ -132,8 +132,8 @@
   "sourceHashes": {
     "source": "PofBC enamelPin.js and BadgeScene.glb; headless export of the application construction recipe",
     "artworkSha256": "cca61029e873b5877c1bae9c562cc68dec5b3cc5fe3cbd48f9ea9715bef0e60c",
-    "recipeModuleSha256": "b0eaa5e7c9dbe9a5e3bc18d153105b58e615c6b02ea747433cf6fbe0ab5688b3",
-    "engineSha256": "87e2c622104f7ae0562093e33257d6e93c9759fad3ab538293e01bf34e8262b8",
+    "recipeModuleSha256": "cc0483adbcf6c82f9e863962464209bca6c85a7e6e9175e96f94981e3cbff235",
+    "engineSha256": "afffe23bb9a9018b35a6701c58dde2215df94a5445ca1a37c8819499176d4fce",
     "exporterSha256": "9f201df1cb9423caa3b593c8bfb40d7791c91a58d1f411c69bb3396ba3085a2c",
     "units": "metres; application geometry in millimetres under a 0.001 wrapper scale"
   },

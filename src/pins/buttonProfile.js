@@ -8,15 +8,15 @@
 
 /** Proportions of the diameter, for a button of ordinary make. */
 export const PROPORTIONS = {
-  shoulder: 0.035, // the radius the face rolls over at its rim
-  depth: 0.11, // from the face's rim to the back of the curl
-  curl: 0.022, // the radius of the curl under, to the back
-  lip: 0.035, // how far the curled edge reaches in over the back
+  shoulder: 0.021, // the radius the face rolls over at its rim
+  depth: 0.06, // from the face's rim to the back of the curl
+  curl: 0.014, // the radius of the curl under, to the back
+  lip: 0.043, // how far the curled edge reaches in over the back
   recess: 0.35 // mm the tin back sits in behind the lip
 }
 
 // The 1993 back photograph shows a narrow rolled wrapper outside the exposed metal sheet.
-// These affect only that recipe; earlier illustrative buttons keep PROPORTIONS unchanged.
+// Both Forest Service buttons use this narrower wrap around the recessed sheet.
 export const RECESSED_EDGE = { curl: 0.007, lip: 0.006 }
 
 const arc = (centre, radius, from, to, steps) => Array.from({ length: steps + 1 }, (_, i) => {
@@ -116,7 +116,8 @@ export function buttonBackProfile ({ plateZ, plateRadius, radius }, style = 'pla
     return { points, wellRadius: 0, wellZ: plateZ, depth: 0 }
   }
   const wellRadius = 0.67 * radius
-  const depth = 0.10 * radius
+  // Keep the wire below the lip and the floor behind even a flat face.
+  const depth = Math.min(0.084 * radius, -plateZ * 0.86)
   const wellZ = plateZ + depth
   const outer = plateRadius - 0.6
   for (let i = 1; i <= 24; i++) {

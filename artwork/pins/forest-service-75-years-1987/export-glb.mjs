@@ -15,6 +15,7 @@ import * as THREE from 'three'
 import { BadgeScene } from '../../../src/badges/badgeScene.js'
 import { ANNIVERSARY_1987_CONSTRUCTION as recipe } from '../../../src/pins/forest-service/anniversary1987.js'
 import { constructionProblems } from '../../../src/pins/construction.js'
+import { buttonProfile } from '../../../src/pins/buttonProfile.js'
 import { buildPrintedButton, FACE_TEXTURE_SIZE, faceTexture } from '../../../src/pins/printedButton.js'
 
 const svgUrl = new URL('../../../src/pins/forest-service/forest-service-75-years-1987.svg', import.meta.url)
@@ -145,7 +146,8 @@ function validateGlb (bytes) {
   const size = bounds.getSize(new THREE.Vector3())
   assert.ok(Math.abs(size.x - recipe.diameterMm / 1000) < 1e-6, 'diameter exported in metres')
   assert.ok(Math.abs(size.y - recipe.diameterMm / 1000) < 1e-6, 'round face exported in metres')
-  assert.ok(size.z > 0.006 && size.z < 0.015, 'illustrative total depth')
+  const { rise, backZ } = buttonProfile(recipe)
+  assert.ok(Math.abs(size.z - (rise - backZ) / 1000) < 1e-6, 'shell depth in metres including the crown')
   assert.ok(json.nodes.some(({ extras }) => extras?.physicalMeasurements === false))
   return {
     bytes: bytes.length,

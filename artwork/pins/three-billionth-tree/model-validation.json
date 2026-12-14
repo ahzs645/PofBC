@@ -2,8 +2,8 @@
   "result": "pass",
   "artifact": "three-billionth-tree-1993.glb",
   "scope": "Headless exported geometry, materials, texture, metre-scale and provenance validation. No browser rendering or fabrication certification.",
-  "byteLength": 1333800,
-  "sha256": "1d89a509c4253be319b94ad83baf95331504ef300dc515721d4e388067654ff7",
+  "byteLength": 1333820,
+  "sha256": "64dba2747166d8449102e442468d55ec1eaf55afea59dedaf2e278462dafff1e",
   "threeRevision": "184",
   "physicalMeasurements": false,
   "units": "metres",
@@ -15,21 +15,21 @@
   "sizeMm": [
     57,
     57,
-    9.690000057220459
+    4.8450000286102295
   ],
   "construction": {
     "kind": "printed-button",
     "shape": "round",
     "diameterMm": 57,
     "diameterStatus": "illustrative",
-    "dome": 0.06,
-    "finish": "celluloid",
+    "dome": 0.025,
     "edge": "rolled",
     "back": "tin-back",
-    "backStyle": "recessed-well",
     "fitting": "safety-pin",
-    "fittingStyle": "stamped-wire",
     "fittingStatus": "seen",
+    "finish": "celluloid",
+    "backStyle": "recessed-well",
+    "fittingStyle": "stamped-wire",
     "face": {
       "svg": "three-billionth-tree-1993.svg",
       "background": "#F3EFD9"
@@ -79,9 +79,9 @@
   },
   "sourceHashes": {
     "artworkSha256": "c2504cf341bcc7dc39768232ed57bfb0d467b6e3586b28c9437713fbbd9707e7",
-    "recipeModuleSha256": "65648083ff9d57c0c9be01878b70df2a71cafadacd2f1ac5da8bc0533e5266f2",
-    "engineSha256": "bc6d4a430cbf0893204a1ea791dcb21552241aaa23de8ac9c79c6b5f510b4552",
-    "profileSha256": "00dba445a60ad095c0e7e175c9ce2489e0bf328963d7c7422ac77bdfedb422a1",
+    "recipeModuleSha256": "5e78c0bf3ef0942ae38e97e57048ec08e6f37fc748037a323acbe3ca83934fee",
+    "engineSha256": "9837bf6e5b9a6506de7a35cbf535b84cbcdcad9f96c4b95466f61156da735569",
+    "profileSha256": "032b7d7428604e27474cd7e13a17c699686e2fd44dd330d6a52a673175e062d8",
     "exporterSha256": "92c0a8dce0689d396a56e654c3f65d5e7eec90ae099008efe95e6bfaa361b300"
   },
   "caveats": [

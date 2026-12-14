@@ -1,0 +1,87 @@
+{
+  "method": "Ink intersection over union in the original 1000 x 1000 rim frame. No per-layer alignment. Trees use only x529–813, y156–380. Glare, perspective, halftone, the watermark and mask thresholds affect scores.",
+  "sha256": {
+    "before": "5dfd6048b2698d5d6a5fc253626728c0d73af17d60d581ce1f326037071c0b86",
+    "after": "bcbe1f9f6552f5a92eda94e7fa48669d9de6f2281334eef10a4a332fa637aacb"
+  },
+  "ribbonBoundsXYXYExclusive": {
+    "before": [
+      144,
+      455,
+      544,
+      602
+    ],
+    "after": [
+      132,
+      409,
+      540,
+      561
+    ],
+    "photo": [
+      133,
+      407,
+      543,
+      562
+    ],
+    "clean": [
+      144,
+      454,
+      545,
+      602
+    ]
+  },
+  "overlap": {
+    "photo": {
+      "oval": {
+        "before": 0.2159,
+        "after": 0.6255
+      },
+      "ribbon": {
+        "before": 0.1096,
+        "after": 0.7452
+      },
+      "75 YEARS": {
+        "before": 0.0005,
+        "after": 0.7723
+      },
+      "dates": {
+        "before": 0.0819,
+        "after": 0.6853
+      },
+      "slogan": {
+        "before": 0.1733,
+        "after": 0.78
+      },
+      "trees": {
+        "before": 0.1415,
+        "after": 0.7987
+      }
+    },
+    "clean": {
+      "oval": {
+        "before": 0.316,
+        "after": 0.2053
+      },
+      "ribbon": {
+        "before": 0.7469,
+        "after": 0.1411
+      },
+      "75 YEARS": {
+        "before": 0.7752,
+        "after": 0.0001
+      },
+      "dates": {
+        "before": 0.4992,
+        "after": 0.041
+      },
+      "slogan": {
+        "before": 0.7422,
+        "after": 0.1732
+      },
+      "trees": {
+        "before": 0.9463,
+        "after": 0.1377
+      }
+    }
+  }
+}

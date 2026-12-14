@@ -29,7 +29,7 @@ The lower emblem deliberately reuses the vector from the [requested Forest Servi
 
 The reverse photograph supports a rolled perimeter, broad metal shoulder, indented central well and horizontal wire near the top, held at two mounting positions. The model adds `backStyle: 'recessed-well'` and `fittingStyle: 'stamped-wire'` to the printed-button construction recipe. The central floor recedes toward the front face when viewed from behind; the headline remains printed on a smooth dome.
 
-The **57 mm diameter** and well depth of **5% of diameter** are illustrative. Dome, sheet thickness, wire dimensions and small mounting details are also estimates. Material names such as celluloid, tin and steel describe rendering choices, not chemical identification from a photograph. This is a visual reconstruction, not measured fabrication geometry.
+The current model has an illustrative **57 mm diameter**, a 3.42 mm rolled rim, a 1.425 mm crown and a 2.394 mm recessed well. The total shell depth is 4.845 mm. The earlier render in the QA review shows the previous thicker profile. Dome, sheet thickness, wire dimensions and small mounting details are also estimates. Material names such as celluloid, tin and steel describe rendering choices, not chemical identification from a photograph. This is a visual reconstruction, not measured fabrication geometry.
 
 The GLB uses metres and embeds a PNG rendered from the separate SVG. The SVG remains the vector master; the 3D face uses a texture. The validation report checks finite geometry, rear-facing well normals, embedded texture, materials, scale and provenance. Those checks are distinct from browser rendering and physical manufacture.
 
