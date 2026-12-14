@@ -13,7 +13,6 @@ import { useSiteTheme } from '../site/useTheme.js'
 import './initiatives.css'
 
 const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-const Forward = () => <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.4" /></svg>
 const INDEX_DESCRIPTION = 'Explore British Columbia’s public programs, campaigns and services through their websites, identities, publications and source records.'
 
 export const InitiativesView = () => {
@@ -96,9 +95,8 @@ export const InitiativesView = () => {
   const card = ({ program, matched }) => <a key={program.id} className="initiatives__card" data-context={matched ? undefined : true}
     href={`?view=initiatives&initiative=${encodeURIComponent(program.id)}`} onClick={(event) => open(event, program.id)} ref={(element) => { cards.current[program.id] = element }}>
     <div className="initiatives__card-copy">
-      <p className="initiatives__eyebrow">{program.subtitle}</p><h3>{program.title}</h3><p>{program.summary}</p>
+      <p className="initiatives__eyebrow">{program.subtitle}</p><h3>{program.title} <span aria-hidden="true">→</span></h3>
       {program.tags?.length > 0 && <ul className="initiatives__tags" aria-label="Available material">{program.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
-      <span className="initiatives__explore">Explore initiative <Forward /></span>
     </div>
     {program.cover && <figure className="initiatives__cover">
       <span className="initiatives__art" data-themed={coverFile(program.cover, theme) !== program.cover.file ? true : undefined} data-dark={program.cover.darkBackground ? true : undefined}>
@@ -109,7 +107,7 @@ export const InitiativesView = () => {
   </a>
   return <main className="initiatives">
     <div className="initiatives__toolbar">
-      <div><h3>Explore initiatives</h3><p aria-live="polite">{results.length} {results.length === 1 ? 'initiative' : 'initiatives'}{query.trim() ? ' matching your search' : ' in the collection'}</p></div>
+      <h2 aria-live="polite">{results.length} {results.length === 1 ? 'initiative' : 'initiatives'}</h2>
       <label className="initiatives__search"><span className="initiatives__sr-only">Search initiatives</span><input type="search" placeholder="Search initiatives or programs" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
     </div>
     {programs.map((group) => <article key={group.program.id} className="initiatives__program" aria-label={group.program.title}>
@@ -118,6 +116,5 @@ export const InitiativesView = () => {
     </article>)}
     {singles.length > 0 && <div className="initiatives__grid" data-single={singles.length === 1 && !programs.length}>{singles.map(card)}</div>}
     {!results.length && <div className="initiatives__empty"><h3>No matching initiatives</h3><p>Try a program, campaign or organization name.</p><button type="button" onClick={() => setQuery('')}>Show all initiatives</button></div>}
-    <aside className="initiatives__about"><h3>One initiative, a connected history.</h3><p>Websites, campaign artwork and publications belong together. Each collection keeps the original material alongside its dates, sources and related organizations. A program’s campaigns, events and sub-programs are listed beneath it and keep pages of their own.</p></aside>
   </main>
 }

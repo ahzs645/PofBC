@@ -426,6 +426,11 @@ export function facePoint (recipe, view, dome, px, py) {
 /** The drawing's point under a texture coordinate of the face (a raycast's `uv`), in its own units. */
 export const drawingPoint = (view, uv) => ({ x: view.x + uv.x * view.w, y: view.y + (1 - uv.y) * view.h })
 
+/** The enamel blank's back and edge also have UVs, but only its first material carries artwork. */
+export const pointOnFace = (view, hit) => hit?.uv && hit.face.materialIndex === 0 && hit.face.normal.z > 0
+  ? drawingPoint(view, hit.uv)
+  : null
+
 /**
  * @param {object} recipe  A pin's construction (construction.js).
  * @param {{ map: THREE.Texture, dome?: number }} options  The printed face, and a dome to use in
@@ -437,10 +442,10 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
   const oval = recipe.shape === 'oval'
   // A celluloid face is a clear, glossy film over the print; a printed one is matte ink.
   const face = recipe.finish === 'celluloid'
-    ? new THREE.MeshPhysicalMaterial({ name: 'celluloid face', map, roughness: 0.55, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.06 })
+    ? new THREE.MeshPhysicalMaterial({ name: 'celluloid face', map, roughness: 0.55, metalness: 0, clearcoat: 0.42, clearcoatRoughness: 0.14 })
     : new THREE.MeshStandardMaterial({ name: 'printed face', map, roughness: 0.7, metalness: 0 })
-  const tin = new THREE.MeshStandardMaterial({ name: 'tin back', color: '#cfd2d5', metalness: 1, roughness: 0.4 })
-  const steel = new THREE.MeshStandardMaterial({ name: recipe.fittingColor ? 'pin fitting' : 'steel', color: recipe.fittingColor ?? '#c4c8cc', metalness: 1, roughness: 0.35 })
+  const tin = new THREE.MeshStandardMaterial({ name: 'tin back', color: '#d3d0c9', metalness: 0.93, roughness: 0.32, envMapIntensity: 1.5 })
+  const steel = new THREE.MeshStandardMaterial({ name: recipe.fittingColor ? 'pin fitting' : 'steel', color: recipe.fittingColor ?? '#c4c8cc', metalness: 0.95, roughness: 0.26, envMapIntensity: 1.45 })
 
   const place = oval ? ovalPlacer({ radius: profile.radius, aspect: recipe.aspect }) : null
   const shellOf = (shape) => (oval ? ovalShellGeometry(shape, place, { aspect: recipe.aspect, rim: recipe.face.rim, view: recipe.face.view }) : shellGeometry(shape))

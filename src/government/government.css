@@ -567,6 +567,15 @@
 .gov__overlay--bottom { bottom: 0; align-items: flex-end; }
 .gov__tools { display: flex; gap: 8px; }
 
+/* On a phone the search field needs the whole row while open. */
+@media (max-width: 760px) {
+  .gov-search + .gov__tools { display: none; }
+  .gov__overlay--top { gap: 4px; }
+  .gov__tools { gap: 4px; }
+  .gov__tools .gov__related-link { padding-inline: clamp(4px, 1.6vw, 12px); font-size: clamp(12px, 3.5vw, 14px); }
+  .gov__overlay--top .gov-button, .gov__overlay--top .gov-search input { height: 42px; }
+}
+
 /* On a wide screen the breadcrumb and the diagram's tools share the top line, so they share its
    height: the search, Related bodies, the theme toggle and the steps are as tall as the breadcrumb
    card beside them, and their tops and bottoms line up. */
@@ -1025,7 +1034,7 @@
 .gov-holders li[aria-current='true'] { background: var(--gov-hover); font-weight: 500; }
 .gov-holders li > span:last-child { flex: none; font-size: 12px; font-variant-numeric: tabular-nums; }
 .gov-holders__title { font-size: 12px; font-weight: 400; color: var(--gov-ink-3); }
-.gov-card p.gov-sources__licence { margin-top: 12px; font-size: 12px; }
+.gov-card p.gov-sources__licence { margin-top: 12px; font-size: 12px; overflow-wrap: anywhere; }
 
 /* ── A ministry's lineage, as a small chart ──────────────────────────────────────────────── */
 

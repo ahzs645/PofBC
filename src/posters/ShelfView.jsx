@@ -33,12 +33,13 @@ import { holdScroll } from '../site/holdScroll.js'
  *                                   Members of that group have a `variantLabel` for the viewer's picker.
  * @param {object} props.loaders     Each piece's loader: resolves to its drawing and parts or a DetailView component.
  * @param {object} props.thumbnails  Each piece's card image URL.
+ * @param {boolean} [props.storyLinks] Offer direct story links on a shelf where every piece has chapters.
  * @param {Array}  [props.facets]    [{ key, label }]: card fields the shelf can be filtered by.
  * @param {Array}  [props.detailParams] URL keys to clear when changing pieces.
  * @param {object} [props.aliases]   Old ids of pieces that were merged into another, by the id they
  *                                   now open: an address with an old id opens the piece it became.
  */
-export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, facets, detailParams, aliases = {} }) => {
+export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, storyLinks = false, facets, detailParams, aliases = {} }) => {
   const known = (id) => (items[id] ? id : items[aliases[id]] ? aliases[id] : null)
   const read = () => {
     const params = new URLSearchParams(globalThis.location?.search ?? '')
@@ -60,15 +61,18 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   const shelved = (entry) => itemsOf(entry).filter((id) => !items[id].unlisted && !items[id].variantOf)
   const listed = series.filter((entry) => !entry.unlisted && shelved(entry).length)
   const order = listed.flatMap(shelved)
+  const matches = (id) => Object.entries(filters).every(([key, value]) => !value || items[id][key] === value)
+  const found = order.filter(matches)
   const seriesOf = (id) => series.find((entry) => itemsOf(entry).includes(id)) ?? null
   const cardIdOf = useCallback((id) => items[id]?.variantOf ?? id, [items])
   // The pieces stepped through from one: the shelf's, or an unlisted series' own, among themselves.
   const runOf = (id) => {
     const own = seriesOf(id)
-    return own?.unlisted && !items[id]?.unlisted ? shelved(own) : order
+    if (own?.unlisted && !items[id]?.unlisted) return shelved(own)
+    return found.includes(cardIdOf(id)) ? found : order
   }
 
-  const go = useCallback(({ id, part }, entering = false) => {
+  const go = useCallback(({ id, part, story, model }, entering = false) => {
     setPlace({ id, part })
     const url = new URL(globalThis.location.href)
     url.searchParams.set('view', view)
@@ -79,6 +83,8 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     else url.searchParams.delete(param)
     if (id && part && part !== 'overview') url.searchParams.set('part', part)
     else url.searchParams.delete('part')
+    if (story) url.searchParams.set('story', '1')
+    if (model === '0' || model === '1') url.searchParams.set('3d', model)
     if (!id) { url.searchParams.delete('story'); url.searchParams.delete('3d') }
     if (entering) openCard(url, cardIdOf(id), { layout, filters })
     else writeHistory(url, { replace: true })
@@ -108,7 +114,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   const navigate = useCallback((params) => {
     if (params.view === view) {
       const id = known(params[param])
-      go({ id, part: params.part || 'overview' }, Boolean(id && !place.id))
+      go({ id, part: params.part || 'overview', story: params.story === '1', model: params['3d'] }, Boolean(id && !place.id))
       if (!params[param]) globalThis.scrollTo?.({ top: 0 })
     } else parentNavigate?.(params)
   }, [go, parentNavigate, view, param, items, aliases, place.id]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -142,7 +148,8 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   }, [place.id])
 
   // The layout and the filters redraw the shelf below them, often much shorter; the toolbar stays
-  // where it is on screen (holdScroll.js), as each filter's own select does.
+  // where it is on screen. Anchor the whole toolbar, since a longer selection may
+  // wrap the filter onto a new row and move the next touch target during a tap.
   const tools = useRef(null)
   const arrange = (next) => {
     if (next !== layout) holdScroll(tools.current)
@@ -153,21 +160,33 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     setFilters({})
   }
   const narrowed = Object.values(filters).some(Boolean)
-  const matches = (id) => Object.entries(filters).every(([key, value]) => !value || items[id][key] === value)
-  const found = order.filter(matches)
   const valuesOf = (key) => [...new Set(order.map((id) => items[id][key]).filter(Boolean))]
-  const card = (id) => (
-    <SiteLink key={id} to={{ view, [param]: id }} className="posters__card" ref={(element) => { cards.current[id] = element }}>
-      <span className="posters__thumb">
-        <img src={thumbnails[id]} alt="" loading="lazy" />
-      </span>
-      <span className="posters__card-text">
-        <span className="posters__title">{items[id].title}</span>
-        {items[id].blurb && <span className="posters__blurb">{items[id].blurb}</span>}
-        <span className="posters__dated">{[items[id].format, items[id].when].filter(Boolean).join(' · ')}</span>
-      </span>
-    </SiteLink>
-  )
+  const card = (id) => {
+    const item = items[id]
+    const to = { view, [param]: id }
+    const link = (
+      <SiteLink key={id} to={to} className="posters__card" aria-description={item.blurb} ref={(element) => { cards.current[id] = element }}>
+        <span className="posters__thumb">
+          <img src={thumbnails[id]} alt="" loading="lazy" />
+        </span>
+        <span className="posters__card-text">
+          <span className="posters__title">{item.title}</span>
+          <span className="posters__dated">{[item.format, item.when].filter(Boolean).join(' · ')}</span>
+        </span>
+      </SiteLink>
+    )
+    if (!storyLinks) return link
+    return (
+      <div key={id} className="posters__story-card">
+        {link}
+        <SiteLink className="posters__story-link" to={{ ...to, story: '1' }} aria-label={`Read the story of ${item.title}`}>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+            <path d="M10 5Q6 2 1.5 4v12Q6 14 10 17q4-3 8.5-1V4Q14 2 10 5v12" />
+          </svg>Story
+        </SiteLink>
+      </div>
+    )
+  }
 
   return (
     <NavigationContext.Provider value={navigate}>
@@ -188,7 +207,10 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
           {(facets ?? []).map(({ key, label }) => (
             <label key={key} className="shelf-tools__filter">
               <span>{label}</span>
-              <Select keepPlace value={filters[key] ?? ''} onChange={(value) => setFilters((before) => ({ ...before, [key]: value || null }))}>
+              <Select value={filters[key] ?? ''} onChange={(value) => {
+                holdScroll(tools.current)
+                setFilters((before) => ({ ...before, [key]: value || null }))
+              }}>
                 <option value="">All</option>
                 {valuesOf(key).map((value) => <option key={value} value={value}>{value}</option>)}
               </Select>
@@ -204,7 +226,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
             <section className="posters__series" aria-label={narrowed ? `Matching ${noun}s` : `All ${noun}s`}>
               {found.length
                 ? <div className="posters__grid posters__grid--all">{found.map(card)}</div>
-                : <p className="posters__none">No {noun} matches all of those. <button type="button" className="shelf-tools__clear" onClick={clear}>Clear filters</button></p>}
+                : <p className="posters__none">No matching {noun}s. <button type="button" className="shelf-tools__clear" onClick={clear}>Clear filters</button></p>}
             </section>
           )
           : (

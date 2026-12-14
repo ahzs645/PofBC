@@ -99,20 +99,19 @@ const FlagsIndex = ({ place, onFilter }) => {
   const pieceQuery = place.query.toLocaleLowerCase().trim()
   const pieces = COMPONENTS.filter((piece) => `${piece.title} ${piece.summary ?? ''}`.toLocaleLowerCase().includes(pieceQuery))
   const isPieces = place.tab === 'pieces'
-  return <main className="flags" aria-labelledby="flags-title">
-    <header className="flags__header">
-      <div><p className="flags__eyebrow">PofBC collection</p><h2 id="flags-title">Flags of British Columbia</h2><p>{DESCRIPTION}</p></div>
+  return <main className="flags" aria-label="Flags of British Columbia">
+    {!isPieces && <header className="flags__header">
       <dl className="flags__counts">
-        <div><dt>Flag records</dt><dd>{counts.flags}</dd></div>
-        <div><dt>With vectors</dt><dd>{counts.vectors}</dd></div>
+        <div><dt>Flags</dt><dd>{counts.flags}</dd></div>
+        <div><dt>Vectors</dt><dd>{counts.vectors}</dd></div>
         <div><dt>Raster references</dt><dd>{counts.rasters}</dd></div>
       </dl>
-    </header>
+    </header>}
     <nav className="flags__tabs" aria-label="Flag collection sections">
-      <SiteLink className={!isPieces ? 'is-active' : undefined} aria-current={!isPieces ? 'page' : undefined} to={flagPlaceParams({ tab: 'flags' })}>Flags <span>{counts.flags}</span></SiteLink>
+      <SiteLink className={!isPieces ? 'is-active' : undefined} aria-current={!isPieces ? 'page' : undefined} to={flagPlaceParams({ tab: 'flags' })}>Flags{isPieces && <span>{counts.flags}</span>}</SiteLink>
       <SiteLink className={isPieces ? 'is-active' : undefined} aria-current={isPieces ? 'page' : undefined} to={flagPlaceParams({ tab: 'pieces' })}>Artwork pieces <span>{COMPONENTS.length}</span></SiteLink>
     </nav>
-    {isPieces && <p className="flags__section-note">Existing symbols, lettering and complete marks that can help rebuild a documented flag. Each piece links to its source and the flags that use it.</p>}
+    {isPieces && <p className="flags__section-note">Symbols and lettering used on the flags, with sources.</p>}
     <div className="flags__filters">
       <label className="flags__search">Search {isPieces ? 'pieces' : 'flags'}<input type="search" value={place.query} onChange={(event) => onFilter({ query: event.target.value })} placeholder={isPieces ? 'Symbol or organization' : 'Name, place or organization'} /></label>
       {!isPieces && <>
@@ -127,7 +126,7 @@ const FlagsIndex = ({ place, onFilter }) => {
         </select></label>
       </>}
     </div>
-    <div className="flags__results-bar"><p role="status">{isPieces ? `${pieces.length} artwork pieces` : `${filtered.length} of ${FLAGS.length} flag records`}</p>{isPieces ? <DownloadSelection pieces={pieces} /> : <DownloadSelection flags={filtered} />}</div>
+    <div className="flags__results-bar"><p role="status">{isPieces ? `${pieces.length} artwork pieces` : filtered.length === FLAGS.length ? '' : `${filtered.length} of ${FLAGS.length} flags`}</p>{isPieces ? <DownloadSelection pieces={pieces} /> : <DownloadSelection flags={filtered} />}</div>
     {(isPieces ? pieces.length : filtered.length) ? <ul className="flags__grid">
       {isPieces ? pieces.map((piece) => <PieceCard key={piece.id} piece={piece} place={place} />) : filtered.map((flag) => <FlagCard key={flag.id} flag={flag} place={place} />)}
     </ul> : <div className="flags__empty"><h3>No matches</h3><p>Try a broader name or clear the filters.</p><button type="button" className="button" onClick={() => onFilter({ query: '', category: 'all', format: 'all' })}>Clear filters</button></div>}

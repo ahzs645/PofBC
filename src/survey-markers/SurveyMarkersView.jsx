@@ -21,7 +21,7 @@ export const SurveyMarkersView = () => <>
     view="survey-markers"
     param="marker"
     title="Survey markers"
-    intro="British Columbia’s survey caps and tablets, reconstructed from photographs. Open a face to explore its crown, inscriptions, sources and organizations; download bronze or monochrome SVG artwork. Dates identify specimens, not design adoptions."
+    intro="Reconstructed from photographs. Dates identify individual markers. Design adoption dates may differ."
     noun="face"
     series={SURVEY_SERIES}
     itemsOf={markersOf}

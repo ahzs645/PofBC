@@ -26,7 +26,6 @@ const statusLabels = {
   'no-separate-mark-found': 'Separate mark unverified',
   'branding-in-development': 'Branding in development'
 }
-const tabs = [{ id: 'artwork', label: 'Artwork' }, { id: 'directory', label: 'Directory' }]
 const pageSize = 36
 const fold = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 
@@ -41,6 +40,10 @@ const facilities = inventory.map(({ code, name, iata, locality, ...site }) => {
 const published = facilities.filter(({ brand }) => brand)
 const listed = facilities.filter(({ lead }) => !lead)
 const hasLead = facilities.some(({ lead }) => lead)
+const tabs = [
+  { id: 'artwork', label: `Artwork (${published.length})` },
+  { id: 'directory', label: `Directory (${listed.length})` }
+]
 
 const galleryLink = ({ code }) => ({ view: 'gallery', logos: airportCollectionId(code) })
 
@@ -102,22 +105,12 @@ export const AirportsView = () => {
   const visible = matches.slice(0, limit)
 
   return (
-    <main className="airports">
-      <header className="airports__header">
-        <div>
-          <h2>British Columbia airports</h2>
-          <p>Published airport identities, with original artwork, colourways and a province-wide facility directory.</p>
-        </div>
-        <div className="airports__totals">
-          <span><strong>{published.length}</strong> with artwork</span>
-          <span><strong>{listed.length}</strong> provincial records</span>
-        </div>
-      </header>
+    <main className="airports" aria-label="British Columbia airports">
       <TabList idPrefix="airport-view" label="Airport collection" tabs={tabs} selected={tab} onChange={update(setTab)} />
       <section role="tabpanel" id={`airport-view-panel-${tab}`} aria-labelledby={`airport-view-tab-${tab}`}>
         <div className="airports__tools">
           <label>Search airports
-            <input type="search" placeholder="Name, community or airport code" value={query} onChange={(event) => update(setQuery)(event.target.value)} />
+            <input type="search" placeholder="Name, place or code" value={query} onChange={(event) => update(setQuery)(event.target.value)} />
           </label>
           <label>Facility type
             <select value={type} onChange={(event) => update(setType)(event.target.value)}>
@@ -134,11 +127,11 @@ export const AirportsView = () => {
           <p role="status">{matches.length} {matches.length === 1 ? 'facility' : 'facilities'}</p>
         </div>
         {visible.length ? (tab === 'artwork'
-          ? <div className="airports__grid">{visible.map((facility) => <AirportCard key={facility.id} facility={facility} theme={theme} />)}</div>
+          ? <div className="airports__grid">{visible.map((facility) => <AirportCard key={facility.code} facility={facility} theme={theme} />)}</div>
           : <div className="airports__table-wrap">
             <table className="airports__table">
               <thead><tr><th scope="col">Facility</th><th scope="col">Codes</th><th scope="col">Type</th><th scope="col">Branding</th></tr></thead>
-              <tbody>{visible.map((facility) => <DirectoryRow key={facility.id} facility={facility} />)}</tbody>
+              <tbody>{visible.map((facility) => <DirectoryRow key={facility.code} facility={facility} />)}</tbody>
             </table>
           </div>) : <p className="airports__empty">No airports match these filters.</p>}
         {visible.length < matches.length && (

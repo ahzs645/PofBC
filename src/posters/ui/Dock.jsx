@@ -1,15 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 
-/**
- * A bar along the bottom of the stage, in three parts: where you are on the left, the steps in the
- * middle, and the way forward on the right. `steps` is [{ id, label }]. With no current step the
- * left shows `hint` and the right a start button; once a step is open they become a count and a
- * pair of arrows. Starting selects the first step and runs the optional `onStart` action.
- * The arrows sit at the bar's edge, so they stay put under the pointer however
- * wide the current step's label is. On touch screens every step keeps its label.
- */
-export function Dock({ steps, current, onSelect, onStart, hint, startLabel = 'Start →', coarse = false }) {
+// The step row scrolls independently. Keep the arrows available through the story,
+// including its opening chapter before the first numbered part.
+export function Dock({ steps, current, onSelect, onStart, telling, coarse = false }) {
   const i = steps.findIndex((s) => s.id === current)
   const open = i >= 0
   const pad = (n) => String(n).padStart(2, '0')
@@ -20,8 +14,9 @@ export function Dock({ steps, current, onSelect, onStart, hint, startLabel = 'St
   useEffect(() => {
     const el = row.current
     const step = el?.querySelector('.pv-current')
-    if (!step || el.scrollWidth <= el.clientWidth) return
-    el.scrollTo({ left: step.offsetLeft - (el.clientWidth - step.offsetWidth) / 2, behavior: 'smooth' })
+    if (!step) { el?.scrollTo({ left: 0 }); return }
+    if (el.scrollWidth <= el.clientWidth) return
+    el.scrollTo({ left: step.offsetLeft - (el.clientWidth - step.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [current])
 
   return (
@@ -29,7 +24,7 @@ export function Dock({ steps, current, onSelect, onStart, hint, startLabel = 'St
       <div className="pv-dock-start">
         {open
           ? <span className="pv-dock-count"><b>{pad(i + 1)}</b> / {pad(steps.length)}</span>
-          : hint && <span className="pv-dock-hint">{hint}</span>}
+          : <span>{steps.length} {steps.length === 1 ? 'part' : 'parts'}</span>}
       </div>
 
       <div className="pv-steps" role="tablist" ref={row}>
@@ -49,21 +44,21 @@ export function Dock({ steps, current, onSelect, onStart, hint, startLabel = 'St
             {/* Every step shows its number, so the row reads as numbered parts rather than blank
                 placeholders; the open one, or every one on a touch screen, its name as well. */}
             <motion.span layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <em>{n + 1}</em>{(s.id === current || coarse) && <> {s.label}</>}
+              <em>{n + 1}</em>{(s.id === current || coarse || steps.length <= 7) && <> {s.label}</>}
             </motion.span>
           </motion.button>
         ))}
       </div>
 
       <div className="pv-dock-end">
-        {open
+        {open || telling
           ? (
             <>
-              <button type="button" className="pv-arrow" aria-label="Previous" onClick={() => onSelect(i <= 0 ? null : steps[i - 1].id)}>←</button>
+              <button type="button" className="pv-arrow" aria-label="Previous" disabled={!open} onClick={() => onSelect(i <= 0 ? null : steps[i - 1].id)}>←</button>
               <button type="button" className="pv-arrow" aria-label="Next" onClick={() => onSelect(i >= steps.length - 1 ? null : steps[i + 1].id)}>→</button>
             </>
           )
-          : <button type="button" className="pv-ghost pv-solid pv-dock-go" onClick={() => { onSelect(steps[0].id); onStart?.() }}>{startLabel}</button>}
+          : <button type="button" className="pv-ghost pv-solid pv-dock-go" onClick={onStart ?? (() => onSelect(steps[0].id))}>{onStart ? 'Read story' : 'Explore'} →</button>}
       </div>
     </nav>
   )

@@ -39,17 +39,11 @@ const DepartmentIndex = () => {
   useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [])
   return (
     <section className="internal-logos gallery" aria-label="Departmental Logos">
-      <div className="gallery__collection-head">
-        <div>
-          <h2 className="gallery__collection-heading" ref={heading} tabIndex={-1}>Departmental Logos</h2>
-          <p className="gallery__note">The Province’s own departments, branches, programs and services · {DEPARTMENT_INDEX.length + PROGRAM_INDEX.length} collections</p>
-        </div>
-      </div>
       <section className="gallery__shelf gallery__category" aria-labelledby="internal-departments">
         <div className="gallery__category-head">
-          <h2 id="internal-departments" className="gallery__category-title">Departments, ministries and branches</h2>
+          <h2 id="internal-departments" ref={heading} tabIndex={-1} className="gallery__category-title">Departments, ministries and branches</h2>
         </div>
-        <p className="gallery__intro gallery__shelf-intro">Former departments, ministries and government branches, oldest first.</p>
+        <p className="gallery__intro gallery__shelf-intro">{DEPARTMENT_INDEX.length} collections, oldest first</p>
         <div className="gallery__collections">
           {DEPARTMENT_INDEX.map((department) => <DepartmentCard key={department.id} {...department} />)}
         </div>
@@ -59,8 +53,7 @@ const DepartmentIndex = () => {
           <h2 id="internal-programs" className="gallery__category-title">Programs and services</h2>
         </div>
         <p className="gallery__intro gallery__shelf-intro">
-          The Province’s own programs and services, and the one-off signatures it set beside the BC mark. Campaigns
-          with a history of their own are in <SiteLink to={{ view: 'initiatives' }}>Initiatives</SiteLink>.
+          {PROGRAM_INDEX.length} collections · <SiteLink to={{ view: 'initiatives' }}>Campaigns and initiatives →</SiteLink>
         </p>
         <div className="gallery__collections">
           {PROGRAM_INDEX.map((program) => <DepartmentCard key={program.id} {...program} />)}

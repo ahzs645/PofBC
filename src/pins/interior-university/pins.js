@@ -7,8 +7,8 @@
 // All three are modern reconstructions from photographs, as their records say
 // (research/identity/unbc-origins/assets.json); none is an original master.
 
-import { PINS } from '../catalogue.js'
-import { diameterWords } from '../construction.js'
+import { definePin, pinSeries } from '../pinRecord.js'
+import { diameterWords, enamelPin, roundButton } from '../construction.js'
 
 // ── Sources ─────────────────────────────────────────────────────────────────────────────────────
 // As the UNBC origins collection cites them (src/gallery/unbcHistoryData.js).
@@ -47,15 +47,7 @@ const RECONSTRUCTED = 'reconstruction from a photograph'
 // How the 3D view builds it (see ../construction.js and ../enamelPin.js). One photograph of the
 // front is all there is: the size, the thickness, the enamel and the whole back are modelling
 // choices. The blank is cut to the drawing's own outline, the metal body's path.
-const ENAMEL_PIN_CONSTRUCTION = {
-  kind: 'enamel-pin',
-  widthMm: 25.4,
-  sizeStatus: 'illustrative',
-  thicknessMm: 1.4,
-  enamel: 'soft',
-  back: 'clutch',
-  fitting: 'post',
-  fittingStatus: 'generic',
+const ENAMEL_PIN_CONSTRUCTION = enamelPin({
   face: {
     svg: 'ius-enamel-pin.svg',
     background: '#D8D4C8',
@@ -70,19 +62,20 @@ const ENAMEL_PIN_CONSTRUCTION = {
     'The outline is the reconstruction’s, estimated from the photograph; 1 in across is an illustrative lapel-pin size.'
   ],
   note: 'Illustrative: size, thickness, enamel and the back are not known from the photograph; the face is the reconstruction.'
-}
+})
 
-const ENAMEL_PIN = {
+const ENAMEL_PIN = definePin({
   id: 'ius-enamel-pin',
+  title: 'Interior University Society',
+  blurb: 'The society’s name on orange enamel, each word over a bar.',
   construction: ENAMEL_PIN_CONSTRUCTION,
-  file: 'ius-enamel-pin.svg',
+  file: ENAMEL_PIN_CONSTRUCTION.face.svg,
   prefix: 'iusp-',
   spotlight: {},
   regions: ['body', 'bars', 'lettering'],
   parts: {
     overview: {
       label: 'Whole pin',
-      box: PINS['ius-enamel-pin'].view,
       pad: 0.05,
       panel: {
         eyebrow: 'Interior University Society · pin',
@@ -103,10 +96,8 @@ const ENAMEL_PIN = {
           { links: IUS_LINKS }
         ]
       },
-      story: [
-        'The Interior University Society incorporated on 1 December 1987 to campaign for a university in the North. Its pin carries nothing but its name.'
-      ],
-      storySources: [INCORPORATION]
+      story: ['On 1 December 1987, the Interior University Society incorporated to campaign for a university in northern British Columbia. The society fitted its entire name onto a small five-sided pin.'],
+      storySources: [INCORPORATION, CAMPAIGN]
     },
     lettering: {
       label: 'Lettering',
@@ -172,24 +163,15 @@ const ENAMEL_PIN = {
         'Orange enamel in a pale metal edge. The size, the finish and the colours come from a photograph and are approximate.'
       ]
     }
-  },
-  order: ['overview', 'lettering', 'bars', 'body']
-}
+  }
+})
 
 // ── Northern U ──────────────────────────────────────────────────────────────────────────────────
 
 // How the 3D view builds the two campaign buttons (see ../construction.js). One photograph of each
 // front is all there is: the size, the dome and the whole back are modelling choices. 2¼ in is a
 // common campaign-button size; the face's ground carries round the rolled edge.
-const campaignButton = (svg, background) => ({
-  kind: 'printed-button',
-  diameterMm: 57,
-  diameterStatus: 'illustrative',
-  dome: 0.02,
-  edge: 'rolled',
-  back: 'tin-back',
-  fitting: 'safety-pin',
-  fittingStatus: 'generic',
+const campaignButton = (svg, background) => roundButton({
   face: { svg, background },
   evidence: [
     'One photograph of the front; the back is not shown.',
@@ -200,17 +182,18 @@ const campaignButton = (svg, background) => ({
 const NORTHERN_U_CONSTRUCTION = campaignButton('northern-u-button.svg', '#DE8D3F')
 const SAY_YES_CONSTRUCTION = campaignButton('say-yes-button.svg', '#1D1D1B')
 
-const NORTHERN_U = {
+const NORTHERN_U = definePin({
   id: 'northern-u-button',
+  title: 'Northern U',
+  blurb: 'A university for the North, said in one letter.',
   construction: NORTHERN_U_CONSTRUCTION,
-  file: 'northern-u-button.svg',
+  file: NORTHERN_U_CONSTRUCTION.face.svg,
   prefix: 'nub-',
   spotlight: {},
   regions: ['face', 'northern', 'u'],
   parts: {
     overview: {
       label: 'Whole button',
-      box: PINS['northern-u-button'].view,
       pad: 0.05,
       panel: {
         eyebrow: 'Interior University Society · button',
@@ -230,9 +213,7 @@ const NORTHERN_U = {
           { links: IUS_LINKS }
         ]
       },
-      story: [
-        'In 1988, 16,000 people paid $5 to join the society in support of a university in the North. This button says what they wanted in two words.'
-      ],
+      story: ['In 1988, 16,000 people each paid $5 to join the campaign for a university in the North. This orange button condensed the campaign into one word and one letter.'],
       storySources: [CAMPAIGN]
     },
     northern: {
@@ -286,23 +267,23 @@ const NORTHERN_U = {
         'All on orange. The orange, like the button’s size, is unconfirmed.'
       ]
     }
-  },
-  order: ['overview', 'northern', 'u', 'face']
-}
+  }
+})
 
 // ── I say yes to Northern Interior University ───────────────────────────────────────────────────
 
-const SAY_YES = {
+const SAY_YES = definePin({
   id: 'say-yes-button',
+  title: 'I say yes to Northern Interior University',
+  blurb: 'A pledge in the first person, and YES twice.',
   construction: SAY_YES_CONSTRUCTION,
-  file: 'say-yes-button.svg',
+  file: SAY_YES_CONSTRUCTION.face.svg,
   prefix: 'syb-',
   spotlight: {},
   regions: ['face', 'pledge', 'name', 'yes'],
   parts: {
     overview: {
       label: 'Whole button',
-      box: PINS['say-yes-button'].view,
       pad: 0.05,
       panel: {
         eyebrow: 'Interior University Society · button',
@@ -323,9 +304,8 @@ const SAY_YES = {
           { links: IUS_LINKS }
         ]
       },
-      story: [
-        'A button that asks its wearer to vote, in effect, for a university. Read it from the top.'
-      ]
+      story: ['“I say yes” gave the wearer a voice in the campaign for a northern university. The button calls it Northern Interior University. In 1990, the province chose the name University of Northern British Columbia.'],
+      storySources: [CAMPAIGN, ACT]
     },
     pledge: {
       label: 'I SAY YES TO',
@@ -401,12 +381,7 @@ const SAY_YES = {
         'A cream face in a black printed ring. The tint and the size are approximate.'
       ]
     }
-  },
-  order: ['overview', 'pledge', 'name', 'yes', 'face']
-}
+  }
+})
 
-export const INTERIOR_UNIVERSITY_PINS = {
-  'ius-enamel-pin': ENAMEL_PIN,
-  'northern-u-button': NORTHERN_U,
-  'say-yes-button': SAY_YES
-}
+export const INTERIOR_UNIVERSITY_PINS = pinSeries(ENAMEL_PIN, NORTHERN_U, SAY_YES)

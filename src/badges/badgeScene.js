@@ -99,7 +99,10 @@ export class BadgeScene {
     const rim = new THREE.DirectionalLight('#ffe2b1', 1.3)
     rim.position.set(-30, -30, 10)
     this.lights = [key, fill, rim]
-    this.scene.add(key, fill, rim)
+    // A broad highlight on the reverse lets the pin fittings read when turned over.
+    this.reverseLight = new THREE.DirectionalLight('#fff4df', 0)
+    this.reverseLight.position.set(18, 24, -50)
+    this.scene.add(key, fill, rim, this.reverseLight)
 
     this.camera = new THREE.PerspectiveCamera(40, 1, 1, 400)
     this.controls = new OrbitControls(this.camera, canvas)
@@ -131,6 +134,9 @@ export class BadgeScene {
     this.renderer.shadowMap.autoUpdate = !study
     this.renderer.shadowMap.needsUpdate = true
     this.scene.environment = silver ? this.studio.texture : this.environment
+    const pin = metal === 'printed' || metal === 'enamel'
+    this.reverseLight.intensity = pin ? 1.35 : 0
+    this.scene.environmentRotation.y = pin ? 0.65 : 0
     this.scene.environmentIntensity = light.environment
     this.lights.forEach((one, i) => { one.intensity = [3.4, 1.7, 1.3][i] * light.lights })
     this.model = group
@@ -221,10 +227,10 @@ export class BadgeScene {
     this.stopFlight()
     if (this.reach) this.controls.minDistance = this.reach * 0.9
     this.viewName = VIEWS[name] ? name : 'oblique'
-    const [x, y, z] = VIEWS[this.viewName]
-    // A pane taller than it is wide crops the sides at the badges' distance; a scene that asks to
-    // `fitWidth` (the pins) steps back until the model's width fits too.
-    const distance = this.reach * 1.75 * (this.fitWidth ? Math.max(1, 0.85 / this.camera.aspect) : 1)
+    // The pin photos show the reverse straight on, including the fastening.
+    const [x, y, z] = this.fitWidth && this.viewName === 'back' ? [0, 0, -1] : VIEWS[this.viewName]
+    // At the side of a square pin the near edge is half a width closer.
+    const distance = this.reach * (this.fitWidth && this.viewName === 'side' ? 2 : 1.75)
     this.camera.position.set(x, y, z).normalize().multiplyScalar(distance)
     this.camera.up.set(0, 1, 0)
     if (this.viewName === 'top') this.camera.up.set(0, 0, -1)
@@ -239,9 +245,9 @@ export class BadgeScene {
    */
   focus ({ x, y, z = 0 }, size, ms = 520) {
     const target = new THREE.Vector3(x, y, z)
-    const [dx, dy, dz] = VIEWS[this.viewName === 'back' ? 'oblique' : this.viewName]
+    const [dx, dy, dz] = VIEWS[this.viewName === 'back' || this.viewName === 'side' ? 'oblique' : this.viewName]
     const direction = new THREE.Vector3(dx * 0.6, dy * 0.6, dz).normalize()
-    const fit = (size / 2) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) / Math.min(1, this.camera.aspect)
+    const fit = (size / 2) / Math.tan(THREE.MathUtils.degToRad(this.camera.getEffectiveFOV() / 2)) / Math.min(1, this.camera.aspect)
     const distance = Math.max(this.reach * 0.35, Math.min(this.reach * 1.75, fit * 1.5))
     this.controls.minDistance = Math.min(this.reach * 0.9, distance * 0.6)
     this.fly(target, target.clone().addScaledVector(direction, distance), ms)
@@ -259,8 +265,7 @@ export class BadgeScene {
       const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
       this.controls.target.lerpVectors(fromTarget, target, ease)
       this.camera.position.lerpVectors(fromPosition, position, ease)
-      this.controls.update()
-      this.render()
+      if (!this.controls.update()) this.render()
       this.flight = t < 1 ? requestAnimationFrame(step) : null
     }
     this.flight = requestAnimationFrame(step)
@@ -290,6 +295,10 @@ export class BadgeScene {
   }
 
   render () {
+    // The story panel and phone orientation can change the pane after a preset
+    // is selected. Widen the lens to keep the object in frame while preserving
+    // the reader's orbit, zoom and point of focus.
+    if (this.fitWidth) this.camera.zoom = Math.min(1, this.camera.aspect / 0.95)
     // A clip range local to the badge keeps the depth precision its thin layers need.
     const distance = this.camera.position.distanceTo(this.controls.target)
     this.camera.near = Math.max(1, distance - this.reach)

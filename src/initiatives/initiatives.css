@@ -3,9 +3,9 @@
 .initiatives button, .initiatives input { font: inherit; }
 .initiatives a:focus-visible, .initiatives button:focus-visible, .initiatives input:focus-visible, .initiatives__teaser:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .initiatives__eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .12em; line-height: 1.7; text-transform: uppercase; color: var(--ink-muted); }
-.initiatives__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 14px 0 16px; }
-.initiatives__toolbar h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
-.initiatives__toolbar p { margin: 5px 0 0; color: var(--ink-muted); font-size: 12px; }
+.initiatives__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 0 0 12px; }
+.initiatives__toolbar h2 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+
 .initiatives__search { flex: 0 1 310px; }
 .initiatives__search input { min-height: 45px; width: 100%; border: 1px solid var(--mid); border-radius: 8px; padding: 11px 13px; font-size: 14px; background: var(--surface); color: var(--ink); }
 /* Artwork grounds. A logo made for a light page keeps a light ground in both themes (dimmed a little
@@ -26,13 +26,13 @@
 .initiatives__card { border: 1px solid transparent; display: flex; flex-direction: column; color: var(--ink); background: var(--surface); border-radius: var(--radius); text-decoration: none; overflow: hidden; transition: border-color .12s; }
 .initiatives__card:hover { border-color: var(--mid); }
 .initiatives__grid[data-single='true'] .initiatives__card, .initiatives__program > .initiatives__card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-.initiatives__card-copy { padding: 20px 20px 4px; flex: 1; display: flex; flex-direction: column; }
+.initiatives__card-copy { padding: 16px; justify-content: center; flex: 1; display: flex; flex-direction: column; }
 .initiatives__card .initiatives__eyebrow { margin-bottom: 6px; font-size: 11px; }
 .initiatives__card h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
-.initiatives__card-copy > p:not(.initiatives__eyebrow) { font-size: 14px; line-height: 1.55; color: var(--ink-muted); margin: 8px 0 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.initiatives__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+
+.initiatives__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
 .initiatives__tags li { font-size: 11px; color: var(--ink-muted); padding: 3px 8px; border: 1px solid var(--mid); border-radius: 5px; }
-.initiatives__explore { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; font-size: 13px; font-weight: 600; color: var(--ink); }
+
 .initiatives__cover { margin: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .initiatives__cover .initiatives__art { padding: 16px; min-height: 122px; }
 .initiatives__cover img { width: 100%; max-width: 220px; height: 90px; object-fit: contain; }
@@ -58,9 +58,7 @@
 .initiatives__part-copy strong { font-size: 14px; font-weight: 500; line-height: 1.35; }
 .initiatives__part-copy span { font-size: 12px; color: var(--ink-muted); }
 .initiative-detail > .initiatives__parts { margin-top: 14px; border: 0; border-radius: var(--radius); }
-.initiatives__about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 35px; border-top: 1px solid var(--mid); margin-top: 30px; padding-top: 25px; }
-.initiatives__about h3 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; }
-.initiatives__about p { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.9; max-width: 660px; }
+
 .initiatives__loading { padding: 30px 0; color: var(--ink-muted); }
 .initiatives__empty { padding: 30px; border-radius: var(--radius); background: var(--surface); line-height: 1.7; }
 .initiatives__empty h2, .initiatives__empty h3 { font-weight: 500; }
@@ -76,12 +74,13 @@
   .initiatives__cover .initiatives__art { padding: 14px; min-height: 0; }
   .initiatives__cover img { height: 80px; }
   .initiatives__parts { padding: 14px; }
-  .initiatives__about { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+
 }
 @media (prefers-reduced-motion: reduce) { .initiatives__card, .initiatives__part { transition: none; } }
 @media (max-width: 450px) {
   .initiatives { padding-top: 2px; }
   .initiatives__toolbar { align-items: stretch; }
   .initiatives__search { flex-basis: 100%; }
+  .initiatives__search input { font-size: 16px; }
   .initiatives__card h3 { font-size: 20px; }
 }

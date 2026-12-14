@@ -95,7 +95,6 @@ export const PaperModelsView = () => {
         <div key={series.id} className="paper-models__series" role="group" aria-label={series.label}>
           <div className="paper-models__series-head">
             <h2>{series.label}</h2>
-            <p>{series.summary}</p>
           </div>
           <div className="paper-models__picker">
             {series.models.map((entry) => (
@@ -130,11 +129,6 @@ export const PaperModelsView = () => {
         </div>
 
         <aside className="paper-models__panel" aria-label={model.title}>
-          <header>
-            <h3>{model.title}</h3>
-            <p>{model.livery}</p>
-          </header>
-
           <div className="paper-models__transport">
             <button
               type="button"

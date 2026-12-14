@@ -193,7 +193,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'plate', 'area', 'chapter', 'story', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash)) url.hash = ''
@@ -243,6 +243,7 @@ export const App = () => {
   }, [view])
   const showView = (next) => {
     writeView(next)
+    globalThis.scrollTo?.({ top: 0 })
     setView(next)
     setVisit((value) => value + 1)
   }
@@ -270,7 +271,6 @@ export const App = () => {
   const openInGenerator = ({ era, name }) => {
     update(generatorPatchFor({ era, name }))
     showView('generator')
-    globalThis.scrollTo?.({ top: 0 })
   }
   const preloadIdentities = () => {
     loadDocumentArms().catch(() => {})
@@ -336,7 +336,7 @@ export const App = () => {
       <header className="masthead">
         <h1 className="masthead__crumbs">
           <SunGlyph className="masthead__sun" />
-          <span className="masthead__site">Province of BC</span>
+          <span className="masthead__site"><span className="masthead__prefix">Province of </span>BC</span>
           <span className="masthead__slash" aria-hidden="true">/</span>
           <ViewSwitcher view={view} onChange={showView} />
         </h1>
@@ -606,17 +606,7 @@ export const App = () => {
               options={ERA_OPTIONS}
               value={state.era}
               onChange={chooseIdentity}
-              hint={
-                isDocument
-                  ? 'Earlier government document headings. A reconstruction study using the plate artwork; the original engraving and typefaces remain unverified.'
-                  : isCurrent
-                  ? 'The Province’s current marks, used exactly as published, with the wording set to match.'
-                  : isFlag
-                    ? 'BC beside the waving provincial flag. Any ministry, any colour.'
-                    : isCrest
-                      ? 'The coat of arms with the BRITISH COLUMBIA wordmark. Any ministry, any colourway.'
-                      : 'The crest identity, rebuilt from the supplied artwork. Any ministry, any colourway.'
-              }
+              hint={isDocument ? 'Reconstructed heading. The original engraving and typefaces are unverified.' : undefined}
             />
             <Segmented
               label="Preview on"
@@ -640,7 +630,7 @@ export const App = () => {
                 onChange={(value) => update({ clearSpace: value })}
                 hint="Margin around the mark. The background colour fills it."
               />
-              <p className="gallery__note">Check program mark placement in the gallery.{' '}
+              <p className="gallery__note">Placement examples{' '}
                 <a href="?view=gallery&logos=collected-sub-cleanbc&mark=cleanbc-base-endorsed#placement">CleanBC</a> ·{' '}
                 <a href="?view=gallery&logos=bc-mark&mark=vector-BCID_StrongerBC_RGB_pos#placement">StrongerBC</a> ·{' '}
                 <a href="?view=gallery&logos=collected-endorsed-marks-2019&mark=endorsed-2019-lockup#placement">2019 endorsed marks</a>

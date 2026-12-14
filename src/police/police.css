@@ -6,7 +6,7 @@
 }
 
 .police__header {
-  padding: clamp(26px, 5vw, 64px) clamp(8px, 3vw, 32px) 28px;
+  padding: 8px 0 14px;
 }
 
 .police__eyebrow {
@@ -18,37 +18,17 @@
   text-transform: uppercase;
 }
 
-.police__header h2 {
-  max-width: 17ch;
-  margin: 0;
-  font-size: clamp(37px, 5.3vw, 66px);
-  font-weight: 650;
-  letter-spacing: -.055em;
-  line-height: 1.04;
-  text-wrap: balance;
-}
-
-.police__intro {
-  max-width: 60ch;
-  margin: 18px 0 0;
-  color: var(--ink-muted);
-  font-size: 1.04rem;
-  line-height: 1.6;
-}
-
 .police__totals {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
-  margin-top: 32px;
-  padding-top: 22px;
+  padding-top: 12px;
   border-top: 1px solid var(--mid);
 }
 
 .police__totals > div { display: flex; align-items: center; gap: 12px; }
 .police__totals strong { font-size: clamp(27px, 3vw, 38px); font-weight: 550; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
 .police__totals span { color: var(--ink-muted); font-size: .78rem; line-height: 1.45; }
-.police__checked { margin: 22px 0 0; color: var(--ink-muted); font-size: .76rem; }
 
 .police__browse { border-top: 1px solid var(--outline); padding-top: 20px; }
 .police__toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
@@ -78,7 +58,6 @@
 .police button:disabled { opacity: .5; cursor: not-allowed; }
 .police__filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 12px 0 0; font-size: .78rem; color: var(--ink-muted); }
 .police__filter-summary p { margin: 0; }
-.police__filter-summary > span { margin-inline-start: auto; }
 .police__text-button { border: 0; padding: 6px 0; color: var(--ink); background: transparent; font: inherit; font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .police__category-note { max-width: 90ch; margin: 12px 0 0; color: var(--ink-muted); font-size: .84rem; line-height: 1.5; }
 .police__download-notice { min-height: 1px; margin: 8px 0; font-size: .78rem; color: var(--ink-muted); }
@@ -94,8 +73,6 @@
 .police__record-type { color: var(--ink-muted); font-size: .69rem; font-weight: 600; letter-spacing: .035em; }
 .police__record strong { font-size: .96rem; font-weight: 600; line-height: 1.35; }
 .police__record-area { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: var(--ink-muted); font-size: .79rem; line-height: 1.5; }
-.police__record-open { display: flex; justify-content: space-between; margin-top: 3px; color: var(--ink-muted); font-size: .71rem; }
-.police__record-open > span { color: var(--ink); font-size: .95rem; }
 .police__more { width: 100%; margin-top: 12px; min-height: 44px; }
 .police__pagination { margin: 9px 0 0; color: var(--ink-muted); font-size: .74rem; line-height: 1.5; }
 
@@ -162,16 +139,13 @@
 }
 
 @media (max-width: 720px) {
-  .police__header { padding-inline: 4px; padding-bottom: 24px; }
-  .police__header h2 { max-width: 18ch; }
-  .police__totals { gap: 19px 12px; margin-top: 25px; }
+  .police__totals { gap: 14px 12px; }
   .police__totals > div { gap: 9px; align-items: start; }
   .police__totals strong { line-height: 1.15; }
   .police__totals span { font-size: .72rem; }
   .police__search { flex-basis: 100%; }
   .police__filter { flex: 1 1 190px; }
   .police__exports .button { padding-inline: 13px; }
-  .police__filter-summary > span { flex-basis: 100%; margin-inline-start: 0; }
   .police__workspace { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .police__records { max-height: none; padding-inline-end: 0; overflow: visible; }
   .police__workspace--selected .police__detail-column { grid-row: 1; }
@@ -186,7 +160,7 @@
   .police * { scroll-behavior: auto; }
 }
 
-.police__modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.police__modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .police__modes button { min-height: 44px; padding: 10px 17px; border: 1px solid var(--mid); border-radius: 6px; background: var(--surface); color: var(--ink-muted); font: inherit; font-size: .85rem; cursor: pointer; }
 .police__modes button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 650; }
 .police__modes button span { margin-inline-start: 7px; font-size: .72rem; font-variant-numeric: tabular-nums; }

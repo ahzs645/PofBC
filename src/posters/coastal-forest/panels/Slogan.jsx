@@ -6,7 +6,7 @@ import { Checkbox } from '../../../site/ui/Checkbox.jsx'
 export function Slogan({ glyphs, highlight, onHighlight }) {
   return (
     <Reveal>
-      <Item as="p" className="pv-eyebrow">Part 5 of 5 · The slogan</Item>
+      <Item as="p" className="pv-eyebrow">Slogan</Item>
       <Item as="h2">The Environment ~ <em>It’s Your Home!</em></Item>
       <Item as="p" className="pv-lede">The ministry's line of the period, set full width in the same Bookman as the title. Two swash capitals, and one small mark that took its own correction.</Item>
       <Item as="label" className="pv-toggle"><Checkbox id="hl-slogan" checked={highlight} onChange={(checked) => onHighlight(checked)} /> Highlight the alternates and the tilde</Item>

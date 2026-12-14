@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readPlatePlace, plateUrl} from './platePlace.js'
+import {inDecade} from './timeline.js'
 import {commissionById} from '../gallery/commissionHistory.js'
 
 const catalogue = {
@@ -37,4 +38,22 @@ test('closing a specimen clears its URL while preserving the selected trailer fi
   assert.equal(url.searchParams.has('specimen'), false)
   assert.equal(url.searchParams.has('plate'), false)
   assert.equal(url.searchParams.get('subtype'), 'trailer-utility')
+})
+
+test('a decade follows a plate link until an exact year takes precedence', () => {
+  const place = {family: 'trailer', subtype: 'trailer-utility', plate: 'olympic-utility', specimen: null, decade: 2000, year: null}
+  const link = plateUrl('https://example.test/PofBC/', place)
+  assert.deepEqual(readPlatePlace(link.search, catalogue), place)
+  assert.equal(plateUrl(link, {...place, year: 2008}).searchParams.has('decade'), false)
+  assert.equal(readPlatePlace('?year=2008&decade=1950', catalogue).decade, undefined)
+  for (const invalid of ['1890', '1955', '2030', 'abc']) {
+    assert.equal(readPlatePlace('?decade=' + invalid, catalogue).decade, undefined)
+  }
+})
+
+test('decade filtering includes designs in use at either boundary', () => {
+  for (const period of [[1948, 1950], [1959, 1962], [1940, 1960], [1951, 1951]]) {
+    assert.ok(inDecade({period}, 1950))
+  }
+  for (const period of [[1940, 1949], [1960, 1965]]) assert.equal(inDecade({period}, 1950), false)
 })

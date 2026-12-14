@@ -146,10 +146,6 @@ const PublicationIndex = ({ browse, onBrowse, openId, onOpen }) => {
 
   return (
     <section className="pubs" aria-label="Publications">
-      <div className="pubs__intro">
-        <h2>Publications</h2>
-        <p>Books, handbooks and reports issued by or about the Province, kept as the objects they are: each at its own proportions, with its front, spine and back. Take one down from the shelf to open it, or open its page to turn it over in 3D.</p>
-      </div>
       <div className="shelf-tools" role="group" aria-label="Browse the publications" ref={tools}>
         <div className="shelf-tools__toggle" role="group" aria-label="Layout">
           {LAYOUTS.map(({ value, label }) => (
@@ -210,8 +206,8 @@ const Covers = ({ records }) => (
           <span className="pubs__thumb"><FlatCover record={record} surfaces={surfacesOf(record)} /></span>
           <span className="pubs__card-text">
             <span className="pubs__title">{record.title}{record.edition ? <span className="pubs__edition"> · {record.edition}</span> : null}</span>
-            {record.issuers[0] && <span className="pubs__issuer">{record.issuers[0].name}</span>}
-            <span className="pubs__dated">{kindLine(record)}</span>
+            {record.issuers[0] && !record.title.includes(record.issuers[0].name) && <span className="pubs__issuer">{record.issuers[0].name}</span>}
+            <span className="pubs__dated">{[record.kind, record.when].filter(Boolean).join(' · ')}</span>
           </span>
         </SiteLink>
       ))}

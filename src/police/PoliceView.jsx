@@ -263,16 +263,15 @@ export const PoliceView = () => {
   return (
     <main className="police">
       <header className="police__header">
-        <p className="police__eyebrow">Organizations and their places</p>
-        <h2>Police in British Columbia</h2>
-        <p className="police__intro">Find a police service, the communities it serves, and the records behind its jurisdiction and identity.</p>
-        <div className="police__totals" aria-label="Directory coverage">
-          <div><strong>{POLICE_COUNTS.municipal}</strong><span>municipal departments<br />serving {POLICE_COUNTS.municipalities} municipalities</span></div>
-          <div><strong>{POLICE_COUNTS.indigenous}</strong><span>self-administered<br />Indigenous police service</span></div>
-          <div><strong>{POLICE_COUNTS.rcmpDirectory}</strong><span>RCMP directory<br />entries</span></div>
-          <div><strong>{POLICE_COUNTS.historical}</strong><span>documented historical<br />examples</span></div>
-        </div>
-        <p className="police__checked">Checked {formatDate(POLICE_AS_OF)} · {POLICE_RECORDS.length} directory entries</p>
+        <h2 className="visually-hidden">Police in British Columbia</h2>
+        <Disclosure summary={`Directory coverage · checked ${formatDate(POLICE_AS_OF)}`}>
+          <div className="police__totals">
+            <div><strong>{POLICE_COUNTS.municipal}</strong><span>municipal departments<br />serving {POLICE_COUNTS.municipalities} municipalities</span></div>
+            <div><strong>{POLICE_COUNTS.indigenous}</strong><span>self-administered<br />Indigenous police service</span></div>
+            <div><strong>{POLICE_COUNTS.rcmpDirectory}</strong><span>RCMP directory<br />entries</span></div>
+            <div><strong>{POLICE_COUNTS.historical}</strong><span>documented historical<br />examples</span></div>
+          </div>
+        </Disclosure>
       </header>
 
       <nav className="police__modes" aria-label="Explore police services">
@@ -299,7 +298,6 @@ export const PoliceView = () => {
         <div className="police__filter-summary">
           <p role="status">{results.length} {results.length === 1 ? 'entry' : 'entries'}{place.query ? ` matching “${place.query}”` : ''}</p>
           {(place.query || place.category !== 'all') && <button type="button" className="police__text-button" onClick={() => updateFilters({ query: '', category: 'all' })}>Clear filters</button>}
-          <span>Downloads include sources.</span>
         </div>
         {category?.description && <p className="police__category-note">{category.description}</p>}
         {place.category === 'historical' && <p className="police__category-note">These are documented examples. The historical inventory is still being expanded.</p>}
@@ -311,9 +309,8 @@ export const PoliceView = () => {
             {visible.length > 0 ? <ul className="police__records" aria-label="Police services">{visible.map((record) => <li key={record.id}>
               <RecordLink record={record} place={place} onSelect={selectRecord} className={`police__record${selected?.id === record.id ? ' police__record--selected' : ''}`}>
                 <span className="police__record-type">{categoryLabels.get(record.category) ?? record.category}{record.category === 'rcmp' && record.recordKind ? ` · ${recordKindLabels[record.recordKind] ?? record.recordKind}` : ''}{record.status === 'historical' && record.category !== 'historical' ? ' · Historical' : ''}</span>
-                <strong>{record.name}</strong>
+                <strong>{record.name} <span aria-hidden="true">→</span></strong>
                 <span className="police__record-area">{record.jurisdictionSummary}</span>
-                <span className="police__record-open" aria-hidden="true">View service <span>→</span></span>
               </RecordLink>
             </li>)}</ul> : <div className="police__empty">
               <h4>No services match these filters</h4>

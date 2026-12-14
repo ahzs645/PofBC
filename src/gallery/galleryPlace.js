@@ -1,6 +1,6 @@
 // Gallery pages and register filters are shareable without carrying another page's selection.
 const COVERAGE_FILTERS = ['family', 'state', 'scope', 'query', 'region', 'category']
-export const GALLERY_PLACE_KEYS = ['logos', 'mark', 'subject', 'coverage', 'gallery-mode', 'gallery-year', ...COVERAGE_FILTERS.map((key) => `identity-${key}`)]
+export const GALLERY_PLACE_KEYS = ['logos', 'mark', 'subject', 'coverage', 'gallery-mode', 'gallery-year', 'gallery-category', ...COVERAGE_FILTERS.map((key) => `identity-${key}`)]
 
 export const readCoverageFilters = (search = globalThis.location?.search ?? '') => {
   const params = new URLSearchParams(search)
@@ -8,8 +8,8 @@ export const readCoverageFilters = (search = globalThis.location?.search ?? '') 
 }
 
 /**
- * The gallery's address for a place. `browse` is the first page's mode and the timeline's year,
- * kept only on the first page: a collection, mark or register link carries neither.
+ * The gallery's address for a place. `browse` is the first page's category, mode and timeline year,
+ * kept only on the first page: a collection, mark or register link carries none.
  */
 export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = false, filters = {}, browse = {} } = {}) => {
   const url = new URL(href)
@@ -24,6 +24,7 @@ export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = fa
   } else {
     if (collection) url.searchParams.set('logos', collection)
     if (mark) url.searchParams.set('mark', mark)
+    if (!collection && !mark && browse.category) url.searchParams.set('gallery-category', browse.category)
     if (!collection && !mark && browse.mode) {
       url.searchParams.set('gallery-mode', browse.mode)
       if (browse.mode === 'timeline' && browse.year) url.searchParams.set('gallery-year', String(browse.year))

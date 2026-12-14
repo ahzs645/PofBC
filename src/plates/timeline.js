@@ -11,6 +11,9 @@ export const spanOf = (formats) => [
 /** Whether a design was issued or valid in `year`. */
 export const inUse = (format, year) => format.period[0] <= year && year <= format.period[1]
 
+// A renewed design can remain on the road in the next decade.
+export const inDecade = ({ period: [from, to] }, decade) => from <= decade + 9 && to >= decade
+
 /** The designs packed into as few lanes as never overlap, oldest first. */
 export const lanesOf = (formats) => {
   const lanes = []

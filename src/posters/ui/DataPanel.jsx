@@ -3,6 +3,7 @@
 
 import { useState } from 'react'
 import { SiteLink } from '../../site/navigation.jsx'
+import { Disclosure } from '../../site/Disclosure.jsx'
 import { Facts, Item, Reveal } from './Reveal.jsx'
 import { Connections } from './Connections.jsx'
 import { Segmented } from './Segmented.jsx'
@@ -109,16 +110,14 @@ let full = (() => { try { return localStorage.getItem(FULL_KEY) === '1' } catch 
 const keepFull = (on) => { full = on; try { localStorage.setItem(FULL_KEY, on ? '1' : '0') } catch { /* private window */ } }
 
 /**
- * One part's panel. On the overview it also lists the parts, as a table of contents, offers the
- * tour and any named recolouring (`variation`), and ends with the piece's connections from the
+ * One part's panel. On the overview it also lists the parts as a table of contents,
+ * offers any named recolouring (`variation`), and ends with the piece's connections from the
  * registry (`poster` is its id there).
  */
-export function DataPanel({ partId, parts, order, onSelect, tour, story, poster, variation, compare, pages, figures, noun = 'poster' }) {
+export function DataPanel({ partId, parts, order, onSelect, poster, variation, compare, pages, figures }) {
   const part = parts[partId]
   const { panel } = part
   const steps = order.filter((id) => id !== 'overview')
-  const index = steps.indexOf(partId)
-  const eyebrow = index >= 0 ? [`Part ${index + 1} of ${steps.length}`, panel.eyebrow].filter(Boolean).join(' · ') : panel.eyebrow
   const [open, setOpen] = useState(full)
   const toggle = () => { keepFull(!open); setOpen(!open) }
   const all = panel.blocks ?? []
@@ -128,7 +127,7 @@ export function DataPanel({ partId, parts, order, onSelect, tour, story, poster,
   const tail = partId === 'overview' && blocks.findIndex((b) => b.h) >= 0 ? blocks.findIndex((b) => b.h) : blocks.length
   return (
     <Reveal>
-      <Item as="p" className="pv-eyebrow">{eyebrow}</Item>
+      {panel.eyebrow && <Item as="p" className="pv-eyebrow">{panel.eyebrow}</Item>}
       <Item as="h2">{panel.heading}{panel.em && <>, <em>{panel.em}</em></>}</Item>
       <Item as="p" className="pv-lede">{panel.lede}</Item>
       {blocks.slice(0, tail).map((block, i) => <Block key={i} block={block} figures={figures} brief={!open} />)}
@@ -168,39 +167,29 @@ export function DataPanel({ partId, parts, order, onSelect, tour, story, poster,
                   <span>{Math.round(compare.opacity * 100)}%</span>
                 </label>
               )}
-              <p className="pv-muted">{compare.reference.caption} The two share one frame: open any part, and both zoom to it.</p>
+              <p className="pv-muted">{compare.reference.caption}</p>
             </Item>
           )}
           {pages && (
             <Item as="div" className="pv-row">
-              <button type="button" className="pv-ghost pv-solid" onClick={pages.open}>Read it page by page</button>
-              <span className="pv-muted">{pages.count} pages, with Home, Back and Next</span>
+              <button type="button" className="pv-ghost" onClick={pages.open}>Browse {pages.count} pages</button>
             </Item>
           )}
-          {story && (
-            <Item as="div" className="pv-row">
-              <button type="button" className="pv-ghost pv-solid" onClick={story}>Read it as a story</button>
-              <span className="pv-muted">Scroll, and the {noun} follows</span>
-            </Item>
+          {steps.length > 0 && (
+            <Disclosure className="pv-parts" summary={`Parts (${steps.length})`}>
+              <ol className="pv-contents">
+                {steps.map((id, i) => (
+                  <li key={id}>
+                    <button type="button" onClick={() => onSelect(id)}>
+                      <span className="pv-num">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="pv-name">{parts[id].label}</span>
+                      <span className="pv-hint">{parts[id].hint}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </Disclosure>
           )}
-          {tour && (
-            <Item as="div" className="pv-row">
-              <button type="button" className="pv-ghost pv-solid" onClick={tour.toggle}>{tour.playing ? 'Stop the tour' : 'Play the tour'}</button>
-              <span className="pv-muted">{tour.seconds} seconds a part, hands free</span>
-            </Item>
-          )}
-          <Item as="p" className="pv-eyebrow" style={{ marginTop: 22 }}>Contents</Item>
-          <Item as="ol" className="pv-contents">
-            {steps.map((id, i) => (
-              <li key={id}>
-                <button type="button" onClick={() => onSelect(id)}>
-                  <span className="pv-num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="pv-name">{parts[id].label}</span>
-                  <span className="pv-hint">{parts[id].hint}</span>
-                </button>
-              </li>
-            ))}
-          </Item>
         </>
       )}
       {blocks.slice(tail).map((block, i) => <Block key={tail + i} block={block} figures={figures} brief={!open} />)}

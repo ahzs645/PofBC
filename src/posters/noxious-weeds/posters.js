@@ -66,8 +66,7 @@ const SHATTERING_PARTS = {
       ]
     },
     story: [
-      'This poster puts four weeds into a mountain valley and breaks the picture like glass.',
-      'Read it left to right, the way the weeds stand in it.'
+      'This poster puts four weeds into a mountain valley and breaks the picture like glass.'
     ]
   },
   landscape: {
@@ -277,8 +276,7 @@ const EXPLOSION_PARTS = {
       ]
     },
     story: [
-      'The second poster is a field guide. Ten weeds, each with what it looks like and how it spreads, around one enormous thistle gone to seed.',
-      'Read it from the top: the warning, the title, the thistle, then the weeds around it, then what to do.'
+      'The second poster is a field guide. Ten weeds, each with what it looks like and how it spreads, around one enormous thistle gone to seed.'
     ]
   },
   headline: {

@@ -19,6 +19,7 @@ import { formatEventDate } from '../government/events.js'
 import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
 import { withOrganizationLinks } from '../government/organizationLinks.js'
 import { ColourField } from '../site/ColourField.jsx'
+import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
@@ -432,19 +433,20 @@ export const OpenMark = ({ entry, openId, onChooseVersion }) => {
  * mark's address (`href`), it is a link to it, which a plain click still opens through `onOpen`.
  */
 export const Tile = ({ entry, onOpen, theme, said = [], owner, href }) => {
+  const showOwner = owner && owner !== entry.label
   const Control = href ? 'a' : 'button'
   const control = href
     ? { href, onClick: (event) => { if (!isPlainClick(event)) return; event.preventDefault(); onOpen() } }
     : { type: 'button', onClick: onOpen }
   return (
-  <Control {...control} className="gallery__pick gallery__pick--tile" aria-label={`Open ${entry.label}${owner ? `, ${owner}` : ''}`}>
+  <Control {...control} className="gallery__pick gallery__pick--tile" aria-label={`Open ${entry.label}${showOwner ? `, ${owner}` : ''}`}>
     <span
       className="gallery__art"
       data-ground={onPage(entry, theme) ? 'page' : 'own'}
       // Built by this project's own renderers; every value is escaped where written.
       dangerouslySetInnerHTML={{ __html: tileArt(entry, theme) }}
     />
-    {owner && <span className="gallery__owner">{owner}</span>}
+    {showOwner && <span className="gallery__owner">{owner}</span>}
     <span className="gallery__label">{entry.label}{entry.kind === 'collected' && <span className="gallery__asset-format"> · {defaultCollectedAsset(entry, theme).format.toUpperCase()}</span>}</span>
     <span className="gallery__note">{owner ? entry.years : entry.note}</span>
     <Chips labels={[...(entry.markRole ? [MARK_ROLE_LABELS[entry.markRole]] : []), ...chipsOf(entry.identity).filter((label) => !said.includes(label))]} title={FIDELITY[entry.identity.fidelity]} />
@@ -921,7 +923,7 @@ const GallerySearch = ({ query, onChange, inputRef }) => (
       ref={inputRef}
       type="search"
       value={query}
-      placeholder="Search logos and identities…"
+      placeholder="Search logos"
       aria-label="Search the logos"
       aria-keyshortcuts={IS_MAC ? 'Meta+K' : 'Control+K'}
       onChange={(event) => onChange(event.target.value)}
@@ -944,70 +946,14 @@ const GallerySearch = ({ query, onChange, inputRef }) => (
   </div>
 )
 
-const GalleryTypeFilters = ({ value, onChange }) => {
-  const rowRef = useRef(null)
-  const [canScrollBack, setCanScrollBack] = useState(false)
-  const [canScrollForward, setCanScrollForward] = useState(false)
-
-  useLayoutEffect(() => {
-    const row = rowRef.current
-    const updateArrows = () => {
-      setCanScrollBack(row.scrollLeft > 1)
-      setCanScrollForward(row.scrollWidth - row.clientWidth - row.scrollLeft > 1)
-    }
-    updateArrows()
-    row.addEventListener('scroll', updateArrows, { passive: true })
-    const resize = new ResizeObserver(updateArrows)
-    resize.observe(row)
-    return () => {
-      resize.disconnect()
-      row.removeEventListener('scroll', updateArrows)
-    }
-  }, [])
-
-  useLayoutEffect(() => {
-    const row = rowRef.current
-    const active = row.querySelector('[aria-pressed="true"]')
-    const start = active.offsetLeft - 3
-    const end = start + active.offsetWidth + 6
-    if (start < row.scrollLeft) row.scrollLeft = start
-    else if (end > row.scrollLeft + row.clientWidth) row.scrollLeft = end - row.clientWidth
-  }, [value])
-
-  const slide = (direction) => {
-    const row = rowRef.current
-    row.scrollBy({
-      left: direction * row.clientWidth * 0.75,
-      behavior: globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    })
-  }
-
-  return (
-    <div className="gallery__filters" role="group" aria-label="Organization type">
-      <button type="button" className="gallery__filter-arrow" aria-label="Scroll to previous categories"
-        aria-disabled={!canScrollBack} onClick={() => canScrollBack && slide(-1)}>
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m10 4-4 4 4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
-      <div className="gallery__filter-row" ref={rowRef}>
-        {GALLERY_TYPE_OPTIONS.map((option) => (
-          <button key={option.value} type="button" className="gallery__filter-chip" aria-pressed={value === option.value}
-            onClick={() => onChange(option.value)}>
-            {option.label}
-          </button>
-        ))}
-      </div>
-      <button type="button" className="gallery__filter-arrow" aria-label="Scroll to more categories"
-        aria-disabled={!canScrollForward} onClick={() => canScrollForward && slide(1)}>
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
-    </div>
-  )
+const categoryOptions = [{ value: '', label: 'All categories' }, ...GALLERY_TYPE_OPTIONS.slice(1)]
+const readCategory = () => {
+  const value = readParam('gallery-category')
+  return categoryOptions.some((option) => option.value === value) ? value : ''
 }
 
-const GalleryCategory = ({ section, theme, onChooseCollection, onOpenRegister, onOpenSubject }) => {
+const GalleryCategory = ({ section, theme, onChooseCollection, onCategory, preview, onOpenSubject }) => {
   const { value, label, collections, records } = section
-  const recordCount = `${records.length} identity ${records.length === 1 ? 'record' : 'records'}`
-  const recordsLabel = `View ${recordCount} for ${label}`
   const direct = collections.filter((entry) => !entry.foldedUnder)
   const cnc = records.find(({ id }) => id === CNC_SUBJECT)
   const cards = (entries, subject) => (
@@ -1018,55 +964,32 @@ const GalleryCategory = ({ section, theme, onChooseCollection, onOpenRegister, o
       {subject && <CncIdentityCard subject={subject} onOpen={onOpenSubject} theme={theme} />}
     </div>
   )
+  if (preview) {
+    // Show a sample only on the landing page. Category filters and search use the full index.
+    const sample = collections.slice(0, 4)
+    return (
+      <section className="gallery__shelf gallery__category gallery__sample" aria-labelledby={`category-${value}`}>
+        <div className="gallery__category-head">
+          <h2 id={`category-${value}`} className="gallery__category-title">{label}</h2>
+          {(gallerySections(value)[0].collections.length > sample.length || cnc) && (
+            <button type="button" className="gallery__see-all" aria-label={`View all ${label}`} onClick={() => onCategory(value)}>
+              View all <span aria-hidden="true">→</span>
+            </button>
+          )}
+        </div>
+        {cards(sample)}
+      </section>
+    )
+  }
   const ids = new Set(collections.map(({ id }) => id))
   return (
     <section className="gallery__shelf gallery__category" aria-labelledby={`category-${value}`}>
       <div className="gallery__category-head">
         <h2 id={`category-${value}`} className="gallery__category-title">{label}</h2>
         {value === 'airports' && <SiteLink className="gallery__category-records-link" to={{ view: 'airports' }}>Airport directory</SiteLink>}
-        {records.length > 0 && (
-          <a
-            className="gallery__category-records-link"
-            href={`?view=gallery&coverage=1&identity-category=${encodeURIComponent(value)}`}
-            aria-label={recordsLabel}
-            title={recordsLabel}
-            onClick={(event) => {
-              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-              event.preventDefault()
-              onOpenRegister({ category: value })
-            }}
-          >
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M6 3h6l3 3v11H5V3h1Zm6 0v4h3M8 10h4m-4 3h4" />
-            </svg>
-            {!collections.length && <span>{recordCount}</span>}
-          </a>
-        )}
+        {value === 'provincial' && <SiteLink className="gallery__category-records-link" to={{ view: 'internal' }}>Departmental Logos</SiteLink>}
+        <button type="button" className="gallery__see-all" onClick={() => onCategory('')}>All categories</button>
       </div>
-      {value === 'local' && (
-        <p className="gallery__intro gallery__shelf-intro">
-          The <a href="?view=gallery&coverage=1&identity-family=municipalities" onClick={(event) => {
-            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-            event.preventDefault()
-            onOpenRegister({ family: 'municipalities' })
-          }}>municipal register</a> lists official sources and artwork still wanted.
-        </p>
-      )}
-      {value === 'provincial' && (
-        <p className="gallery__intro gallery__shelf-intro">
-          The Province’s own departments, programs and services, and its one-offs on the BC mark, are
-          in <SiteLink to={{ view: 'internal' }}>Departmental Logos</SiteLink>.
-        </p>
-      )}
-      {value === 'regional-districts' && (
-        <p className="gallery__intro gallery__shelf-intro">
-          Explore district logos, historical artwork and member municipalities in the <a href="?view=gallery&coverage=1&identity-family=regional-districts" onClick={(event) => {
-            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-            event.preventDefault()
-            onOpenRegister({ family: 'regional-districts' })
-          }}>regional districts register</a>.
-        </p>
-      )}
       {(direct.length > 0 || cnc) && cards(direct, cnc)}
       {FOLDED_GROUPS.map(({ parent, children }) => {
         const inCategory = children.filter(({ id }) => ids.has(id))
@@ -1156,7 +1079,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
     setOpenId(nextMark)
     setSubjectId(nextSubject)
     setShowCoverage(coverage)
-    writePlace(nextCollection, nextMark, nextSubject, coverage, filters, { mode, year })
+    writePlace(nextCollection, nextMark, nextSubject, coverage, filters, { mode, year, category: organizationType })
     setArrival({ from: collectionId, key: pageKey(nextCollection, nextMark, nextSubject, coverage) })
   }
   // App remounts views on history navigation; the listener also makes the standalone review work.
@@ -1164,7 +1087,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
     const restore = () => {
       setCollectionId(readCollection()); setOpenId(readMark())
       setSubjectId(readParam('subject')); setShowCoverage(readParam('coverage') === '1')
-      setMode(readMode()); setYear(readYear())
+      setMode(readMode()); setYear(readYear()); setOrganizationType(readCategory())
     }
     globalThis.addEventListener?.('popstate', restore)
     return () => globalThis.removeEventListener?.('popstate', restore)
@@ -1196,21 +1119,28 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
 
   // Search, on the first page. Cmd-K (Ctrl-K elsewhere) reaches it from any page of the gallery.
   const [query, setQuery] = useState('')
-  const [organizationType, setOrganizationType] = useState('')
+  const [organizationType, setOrganizationType] = useState(readCategory)
   const sections = useMemo(() => gallerySections(organizationType), [organizationType])
   // The mode and year change the page in place, so they replace the address rather than add to it.
-  const replaceBrowse = (browse) => {
-    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { browse }), { replace: true })
-  }
+  const replaceBrowse = useCallback((browse) => {
+    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { browse: { category: organizationType, ...browse } }), { replace: true })
+  }, [organizationType])
   const pickYear = useCallback((value) => {
     setYear(value)
     replaceBrowse({ mode: 'timeline', year: value })
-  }, [])
+  }, [replaceBrowse])
   const browsePage = useRef(null)
   const searchInput = useRef(null)
   const scrollToBrowseResults = () => {
     const top = browsePage.current?.getBoundingClientRect().top
     if (top < 0) globalThis.scrollBy({ top, behavior: 'instant' })
+  }
+  const selectCategory = (category) => {
+    if (category === organizationType) return
+    scrollToBrowseResults()
+    setOrganizationType(category)
+    replaceBrowse({ category, mode, year })
+    browsePage.current?.querySelector('.gallery__category-picker')?.focus({ preventScroll: true })
   }
   const [focusSearch, setFocusSearch] = useState(false)
   useEffect(() => {
@@ -1319,24 +1249,23 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   if (!collection) {
     return (
       <div className="gallery" ref={browsePage}>
-        <GalleryModeSwitch value={mode} onChange={(value) => {
-          if (value === mode) return
-          setMode(value)
-          replaceBrowse({ mode: value, year })
-        }} />
-        <button type="button" className="button button--ghost" onClick={() => go('raster-review', null)}>
-          Compare rasters and vectors
-        </button>
+        <div className="gallery__mode-bar">
+          <GalleryModeSwitch value={mode} onChange={(value) => {
+            if (value === mode) return
+            setMode(value)
+            replaceBrowse({ mode: value, year })
+          }} />
+          <button type="button" className="button button--ghost" onClick={() => go('raster-review', null)}>
+            Raster vs vector
+          </button>
+        </div>
         <div className="gallery__toolbar" role="search" aria-label="Filter the logo gallery">
           <GallerySearch query={query} inputRef={searchInput} onChange={(value) => {
             scrollToBrowseResults()
             setQuery(value)
           }} />
-          <GalleryTypeFilters value={organizationType} onChange={(value) => {
-            if (value === organizationType) return
-            scrollToBrowseResults()
-            setOrganizationType(value)
-          }} />
+          <Select className="gallery__category-picker" aria-label="Logo category" options={categoryOptions}
+            value={organizationType} onChange={selectCategory} searchable={false} />
           {mode === 'timeline' && !query.trim() && <TimelineScrubber sections={sections} year={year} onYear={pickYear} />}
         </div>
         {query.trim()
@@ -1352,36 +1281,25 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
                   : mode === 'changes'
                     ? <LogoChanges sections={sections} theme={theme} onOpenMark={openFound} />
                     : mode === 'sources'
-                      ? <GallerySources sections={sections} theme={theme} onOpenMark={openFound} />
-                      : (
-            <>
-              {!organizationType && <p className="gallery__intro"><SiteLink to={{ view: 'parties' }}>Browse political party logos →</SiteLink></p>}
-              {!organizationType && <IdentityCoverageOverview onOpenRegister={openRegister} />}
-              {sections.map((section) => (
-                <GalleryCategory
-                  key={section.value}
-                  section={section}
-                  theme={theme}
-                  onChooseCollection={choose}
-                  onOpenRegister={openRegister}
-                  onOpenSubject={openSubject}
-                />
-              ))}
-              {!organizationType && WANTED.length > 0 && (
-                <section className="gallery__shelf" aria-labelledby="shelf-wanted">
-                  <h2 id="shelf-wanted" className="gallery__category-title">Not yet in the gallery</h2>
-                  <p className="gallery__intro gallery__shelf-intro">
-                    Public bodies whose marks have been looked for and not obtained. None is drawn, because no
-                    artwork for it has been verified; each says how far the search has got. From the research
-                    companion’s logo routes, as of {WANTED_AS_OF}.
-                  </p>
-                  <div className="gallery__collections">
-                    {WANTED.map((item) => <WantedCard key={item.id} item={item} onOpenGovernment={onOpenGovernment} />)}
-                  </div>
-                </section>
-              )}
-            </>
-          )}
+                      ? <>
+                        {!organizationType && <IdentityCoverageOverview onOpenRegister={openRegister} />}
+                        {!organizationType && WANTED.length > 0 && (
+                          <Disclosure summary="Missing artwork" hint={`No verified artwork found as of ${WANTED_AS_OF}`}>
+                            {() => <div className="gallery__collections">
+                              {WANTED.map((item) => <WantedCard key={item.id} item={item} onOpenGovernment={onOpenGovernment} />)}
+                            </div>}
+                          </Disclosure>
+                        )}
+                        <GallerySources sections={sections} theme={theme} onOpenMark={openFound} />
+                      </>
+                      : <>
+                        {sections.map((section) => (
+                          <GalleryCategory key={section.value} section={section} theme={theme}
+                            preview={!organizationType} onCategory={selectCategory}
+                            onChooseCollection={choose} onOpenSubject={openSubject} />
+                        ))}
+                        {!organizationType && <p className="gallery__intro"><SiteLink to={{ view: 'parties' }}>Political party logos →</SiteLink></p>}
+                      </>}
       </div>
     )
   }

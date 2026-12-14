@@ -30,16 +30,22 @@
 .hm-kicker { margin: 0 0 6px; color: var(--ink-muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; line-height: 1.4; text-transform: uppercase; }
 .hm-small { color: var(--ink-muted); font-size: 13px; line-height: 1.6; }
 
-.hm-header { padding: 32px 8px 28px; max-width: 860px; }
-.hm-header h2 { margin: 6px 0 14px; font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.08; }
-.hm-lede { margin: 0; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
 
 .hm-atlas { scroll-margin-top: 16px; background: var(--surface); border: 1px solid var(--mid); border-radius: var(--radius); padding: 16px; }
 .hm-tabs { display: flex; gap: 4px; padding: 4px; background: var(--track); border-radius: 10px; overflow-x: auto; scrollbar-width: none; }
 .hm-tabs button { flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 48px; padding: 7px 14px; border: 0; border-radius: 7px; background: transparent; color: var(--ink-muted); font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; }
 .hm-tabs button span { font-size: 11px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .hm-tabs button:hover { color: var(--ink); }
-.hm-tabs button[aria-selected="true"] { background: var(--segment); color: var(--ink); box-shadow: var(--segment-shadow); }
+.hm-tabs button[aria-pressed="true"] { background: var(--segment); color: var(--ink); box-shadow: var(--segment-shadow); }
+.hm-picker { display: none; }
+@media (max-width: 1023px) {
+  .hm-tabs { display: none; }
+  .hm-picker { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; }
+  .hm-picker .hm-button { justify-content: center; min-height: 44px; padding: 0; font-size: 20px; }
+  .hm-picker .hm-button:disabled { opacity: .4; cursor: default; }
+  .hm-picker .ui-select { width: 100%; min-height: 44px; font-size: 14px; padding: 5px 9px; gap: 4px; }
+  .hm-picker .ui-select__value { white-space: normal; text-align: left; }
+}
 .hm-intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 18px 4px 14px; }
 .hm-intro h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 .hm-intro p { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 1.55; }
@@ -157,10 +163,7 @@
 }
 @media (max-width: 600px) {
   .hm-svg, .hm-loading { height: auto; min-height: 0; aspect-ratio: 800 / 720; }
-  .hm-header { padding: 20px 0 20px; }
-  .hm-lede { font-size: 16px; }
   .hm-atlas { padding: 10px; border-radius: var(--radius-sm); margin: 0 -4px; }
-  .hm-tabs button { padding: 6px 10px; font-size: 13px; }
   .hm-map-tools button { min-width: 34px; min-height: 34px; padding: 0 8px; font-size: 12px; }
   .hm-filters { grid-template-columns: minmax(0, 1fr); }
   .hm-directory, .hm-method, .hm-sources { padding: 36px 0 0; }

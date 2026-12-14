@@ -134,31 +134,36 @@ export function HealthStoryView() {
     setSelectedId(next?.id ?? null)
     writePlace(id, next?.id)
   }
+  const mapIndex = FRAMEWORKS.indexOf(current)
+  const changeMap = (event, index) => {
+    if (index === mapIndex) return
+    holdScrollFrom(event)
+    chooseFramework(FRAMEWORKS[index].id)
+  }
   const showInAtlas = (id) => {
     select(id)
     document.getElementById('hm-atlas')?.scrollIntoView({ block: 'start', behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 
   return <main className="health-story hm">
-    <header className="hm-header">
-      <p className="hm-kicker">Historical atlas · British Columbia</p>
-      <h2>How BC’s health map changed</h2>
-      <p className="hm-lede">Before five health authorities took over in December 2001, BC’s health services were run by regional boards, community councils and service societies. These maps put each of those organizations back on the map, with its dates, its earlier names and what it became.</p>
-    </header>
-
     <section id="hm-atlas" className="hm-atlas" aria-labelledby="hm-atlas-title">
       <h2 id="hm-atlas-title" className="hm-visually-hidden">Map of historical health organizations</h2>
-      <div className="hm-tabs" role="tablist" aria-label="Choose a historical map">
-        {FRAMEWORKS.map((entry) => <button type="button" role="tab" key={entry.id} aria-selected={entry.id === framework} onClick={(event) => {
-          // Another map loads in below the tabs, with its own intro and details: the tabs stay
-          // where they are on screen (holdScroll.js).
-          if (entry.id !== framework) holdScrollFrom(event)
-          chooseFramework(entry.id)
-        }}>
+      <div className="hm-tabs" role="group" aria-label="Choose a historical map">
+        {FRAMEWORKS.map((entry, index) => <button type="button" key={entry.id} aria-pressed={entry.id === framework}
+          onClick={(event) => changeMap(event, index)}>
           <span>{entry.year}</span>{entry.label}
         </button>)}
       </div>
-      <div className="hm-intro"><h3>{current.title}</h3><p>{current.blurb}</p></div>
+      <div className="hm-picker">
+        <button className="hm-button" type="button" aria-label="Previous map" disabled={mapIndex === 0}
+          onClick={(event) => changeMap(event, mapIndex - 1)}>←</button>
+        <Select keepPlace aria-label="Historical map" value={framework} onChange={chooseFramework}>
+          {FRAMEWORKS.map(({ id, label, year }) => <option key={id} value={id}>{year} · {label}</option>)}
+        </Select>
+        <button className="hm-button" type="button" aria-label="Next map" disabled={mapIndex === FRAMEWORKS.length - 1}
+          onClick={(event) => changeMap(event, mapIndex + 1)}>→</button>
+      </div>
+      <div className="hm-intro" aria-live="polite"><h3>{current.title}</h3><p>{current.blurb}</p></div>
       <div className="hm-grid">
         <div className="hm-map-column">
           {geo.phase === 'error' ? <div className="hm-loading" role="alert"><p>{geo.error}</p><button type="button" className="hm-button" onClick={geo.retry}>Try again</button></div>

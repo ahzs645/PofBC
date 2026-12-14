@@ -145,6 +145,11 @@ const Catalogue = ({ collection }) => {
   const renderCard = (entry) => {
     const { patch, selected, org, members, label, template } = entry
     const name = splitLabel(label)
+    const metadata = [
+      collection === 'badges' && selected.medium === 'Metal badge' ? null : selected.medium,
+      selected.finish,
+      members.length > 1 && countLabel(members.length, 'variant')
+    ].filter(Boolean).join(' · ')
     const sourceCount = sourcePhotoCount(selected)
     const selectedVariant = selected.id !== patch.id
     return (
@@ -167,10 +172,7 @@ const Catalogue = ({ collection }) => {
           <span className="patches__title">{name.title}</span>
           {name.detail && <span className="patches__detail">{name.detail}</span>}
           {selectedVariant && <span className="patches__matched">Showing {selected.variant || plainLabel(selected.label)}</span>}
-          <span className="patches__medium">
-            {[selected.medium, selected.finish].filter(Boolean).join(' · ')}
-            {members.length > 1 && ` · ${countLabel(members.length, 'variant')}`}
-          </span>
+          {metadata && <span className="patches__medium">{metadata}</span>}
         </span>
       </a>
     )
@@ -181,8 +183,8 @@ const Catalogue = ({ collection }) => {
       {/* The same toolbar as the posters' (shelfTools.css): grouping, filters, search, count. */}
       <div className="shelf-tools" role="group" aria-label={`Browse the ${copy.noun}`} ref={tools}>
         <div className="shelf-tools__toggle" role="group" aria-label="Group by">
-          <button type="button" aria-pressed={place.group !== 'template'} onClick={() => regroup('organization')}>By organization</button>
-          <button type="button" aria-pressed={place.group === 'template'} onClick={() => regroup('template')}>By template</button>
+          <button type="button" aria-pressed={place.group !== 'template'} onClick={() => regroup('organization')}>Organization</button>
+          <button type="button" aria-pressed={place.group === 'template'} onClick={() => regroup('template')}>Template</button>
         </div>
         <ReviewLink collection={collection} />
         <label className="shelf-tools__filter">

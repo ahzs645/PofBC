@@ -1,7 +1,6 @@
 // How a pin is put together, for its 3D view: a recipe that sits beside the pin's parts (see
 // novelty/pins.js) and says what kind of object it is and which of its dimensions are known. Data
-// only, no three.js, so a recipe can be checked without a browser. A pin opts in to the 3D view by
-// having one; printedButton.js builds the model from it.
+// only, so the shelf, the viewer and offline exports can all use the same recipe.
 //
 // A printed button's recipe:
 //   kind            'printed-button'
@@ -33,6 +32,8 @@
 //   thicknessMm     the blank's thickness, 0.6 to 3
 //   enamel          'soft' (the enamel sits below the metal lines) or 'hard' (polished flush)
 //   back            'clutch'
+//   backFinish      'stippled' for the photographed pebbled reverse, otherwise smooth
+//   fittingColor    optional hex colour for the clutch and post
 //   fitting         'post'
 //   fittingStatus   'seen' or 'generic'
 //   face            { svg, background, metal, view, outline }: the drawing on the face; the metal's
@@ -52,21 +53,38 @@ export const FITTING_STYLES = ['coil', 'stamped-wire', 'brooch-pin']
 export const DOME_MAX = 0.15
 export const ASPECT_MAX = 2
 
-/** The face's shapes offered in the 3D view. */
-export const FACE_SHAPES = [
-  { value: 'flat', label: 'Flat', dome: 0, title: 'A flat face' },
-  { value: 'slight', label: 'Slight dome', dome: 0.02, title: 'A rise of 2% of the diameter' },
-  { value: 'domed', label: 'Domed', dome: 0.06, title: 'A rise of 6% of the diameter' }
-]
+// Shared construction defaults are illustrative. A record supplies its artwork, evidence,
+// and any departures supported by the specimen. Never infer a measured size or seen back.
+const printedButton = (shape, { diameterMm = 57, diameterStatus = 'illustrative', dome = 0.02, ...details }) => ({
+  kind: 'printed-button', shape, diameterMm, diameterStatus, dome,
+  edge: 'rolled', back: 'tin-back', fitting: 'safety-pin', fittingStatus: 'generic',
+  ...details
+})
 
-/** The enamel finishes offered in an enamel pin's 3D view. */
-export const ENAMEL_STYLES = [
-  { value: 'soft', label: 'Soft enamel', title: 'The enamel sits below the metal lines, which stand up from it' },
-  { value: 'hard', label: 'Hard enamel', title: 'The enamel is polished flush with the metal lines' }
-]
+export const roundButton = (details) => printedButton('round', details)
 
-/** The face shape nearest a recipe's dome. */
-export const faceShapeFor = (dome) => FACE_SHAPES.reduce((best, shape) => (Math.abs(shape.dome - dome) < Math.abs(best.dome - dome) ? shape : best))
+export const recessedButton = (details) => roundButton({
+  dome: 0.06, finish: 'celluloid', backStyle: 'recessed-well', ...details
+})
+
+export const ovalButton = (details) => {
+  const { rx, ry } = details.face.rim
+  return printedButton('oval', {
+    dome: 0.06, finish: 'celluloid', ...details, aspect: rx / ry
+  })
+}
+
+export const enamelPin = ({ widthMm = 25.4, sizeStatus = 'illustrative', thicknessMm = 1.4, enamel = 'soft', ...details }) => ({
+  kind: 'enamel-pin', widthMm, sizeStatus, thicknessMm, enamel,
+  back: 'clutch', fitting: 'post', fittingStatus: 'generic',
+  ...details
+})
+
+/** The SVG bounds used for the shelf, full-object chapters and drawing export. */
+export const faceView = ({ face }) => ({ x: 0, y: 0, ...(face.view ?? { w: 1000, h: 1000 }) })
+
+export const formatOf = ({ kind, shape }) =>
+  kind === 'enamel-pin' ? 'Enamel pin' : shape === 'oval' ? 'Oval button' : 'Round button'
 
 /** @returns {string[]} what is wrong with a recipe; empty when it is sound. */
 export function constructionProblems (recipe) {
@@ -110,6 +128,8 @@ function enamelPinProblems (recipe) {
   if (!(recipe.thicknessMm >= THICKNESS_RANGE[0] && recipe.thicknessMm <= THICKNESS_RANGE[1])) problems.push('thicknessMm out of range')
   if (!ENAMELS.includes(recipe.enamel)) problems.push(`unknown enamel ${recipe.enamel}`)
   if (recipe.back !== 'clutch') problems.push('back')
+  if (recipe.backFinish !== undefined && recipe.backFinish !== 'stippled') problems.push('backFinish')
+  if (recipe.fittingColor !== undefined && !HEX.test(recipe.fittingColor)) problems.push('fittingColor')
   if (recipe.fitting !== 'post') problems.push('fitting')
   if (!['seen', 'generic'].includes(recipe.fittingStatus)) problems.push('fittingStatus')
   const { svg, background, metal, view, outline } = recipe.face ?? {}

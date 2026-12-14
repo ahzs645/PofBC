@@ -1,5 +1,5 @@
-import { PINS } from '../catalogue.js'
-import { diameterWords } from '../construction.js'
+import { definePin, pinSeries } from '../pinRecord.js'
+import { diameterWords, enamelPin, faceView } from '../construction.js'
 import { eTeamSource } from '../../initiatives/environmentYouthTeamSources.js'
 
 const source = (id) => {
@@ -10,9 +10,9 @@ const PIN = source('e-team-pin')
 const PROGRAM = source('e-team-1997')
 const BC21 = source('community-stewardship')
 
-export const E_TEAM_CONSTRUCTION = {
-  kind: 'enamel-pin', widthMm: 19.05, sizeStatus: 'illustrative',
-  thicknessMm: 1.4, enamel: 'soft', back: 'clutch', fitting: 'post', fittingStatus: 'seen',
+export const E_TEAM_CONSTRUCTION = enamelPin({
+  widthMm: 19.05, fittingStatus: 'seen',
+  backFinish: 'stippled', fittingColor: '#D5AE54',
   face: {
     svg: 'bc-e-team-flat.svg', background: '#D0B15D', metal: '#D0B15D',
     view: { w: 1000, h: 1000 },
@@ -21,11 +21,11 @@ export const E_TEAM_CONSTRUCTION = {
   evidence: [
     'The supplied front photographs show blue and green colour fields separated by gold-tone metal.',
     'The dealer gives an approximate width of 3/4 inch; 19.05 mm is an illustrative conversion, not an independent measurement.',
-    'The dealer’s reverse photograph shows a central butterfly clutch and a stippled gold-tone back; the model approximates the observed fitting type.',
+    'The reverse photograph shows a round butterfly clutch on a stippled gold-tone back.',
     'Thickness, metal composition, exact clutch geometry and soft versus hard enamel are unconfirmed.'
   ],
-  note: 'Reconstructed face at approximately 19 mm across, based on the dealer’s stated size. Thickness and relief are illustrative; the model’s generic butterfly clutch approximates the fitting visible in the reverse photograph.'
-}
+  note: 'The round butterfly clutch and stippled back follow the photograph. The fittings and surface relief are approximate.'
+})
 
 const links = [
   { label: 'Environment Youth Team history', note: 'The program, its records and the photographed pin', to: { view: 'initiatives', initiative: 'environment-youth-team' } },
@@ -33,14 +33,16 @@ const links = [
   { label: 'Environment Youth Corps', note: 'An earlier related program; formal succession has not been established', to: { view: 'initiatives', initiative: 'environment-youth-corps' } }
 ]
 
-export const ENVIRONMENT_YOUTH_TEAM_PINS = {
-  'bc-e-team': {
-    id: 'bc-e-team', file: 'initiatives/environment-youth-team/bc-e-team-flat.svg',
+export const ENVIRONMENT_YOUTH_TEAM_PINS = pinSeries(
+  definePin({
+    id: 'bc-e-team',
+    title: 'BC E-Team',
+    blurb: 'Two green mountain peaks and gold-tone lettering for the Environment Youth Team.',
+    file: 'initiatives/environment-youth-team/bc-e-team-flat.svg',
     construction: E_TEAM_CONSTRUCTION, spotlight: {},
-    regions: ['bc', 'mountains', 'team', 'body'],
     parts: {
       overview: {
-        label: 'Whole pin', box: PINS['bc-e-team'].view, pad: 0.05,
+        label: 'Whole pin', pad: 0.05,
         panel: {
           eyebrow: 'Environment Youth Team · enamel pin', heading: 'BC E-Team',
           lede: 'Gold-tone BC capitals, two green mountain peaks and E·TEAM lettering on a square blue-and-green pin.',
@@ -51,14 +53,14 @@ export const ENVIRONMENT_YOUTH_TEAM_PINS = {
               ['Pin date', 'Undated; the dealer’s 1990s attribution is provisional'],
               ['Status', 'modern vector reconstruction from photographs'],
               ['Size in 3D', diameterWords(E_TEAM_CONSTRUCTION)],
-              ['Back in 3D', 'generic geometry; the butterfly-clutch type is visible in the dealer’s reverse photograph']
+              ['Back in 3D', 'stippled gold-tone back and round butterfly clutch, approximated from the reverse photograph']
             ] },
             { note: 'The supplied photos document the design. The exact enamel colours, maker, issue date and manufacturing dimensions are unconfirmed.' },
             { sources: [PIN, PROGRAM] },
             { h: 'Related programs' }, { links }
           ]
         },
-        story: ['BC E-Team was the Environment Youth Team, a provincial environmental employment and training program. This modern reconstruction follows the surviving pin photographs.'],
+        story: ['In the 1990s, the Environment Youth Team offered young people work and training on environmental projects in British Columbia. On this little square pin, two green peaks rise into the letters BC.'],
         storySources: [PROGRAM, PIN]
       },
       bc: {
@@ -93,7 +95,8 @@ export const ENVIRONMENT_YOUTH_TEAM_PINS = {
         storySources: [PROGRAM, BC21]
       },
       body: {
-        label: 'Body and rim', hint: 'square gold-tone blank', box: PINS['bc-e-team'].view, pad: 0.035,
+        storyCamera: 'back',
+        label: 'Body and rim', hint: 'square gold-tone blank', box: faceView(E_TEAM_CONSTRUCTION), pad: 0.035,
         layer: '#ect-metal-body, #ect-blue-enamel',
         panel: {
           eyebrow: 'The object', heading: 'A square enamel pin',
@@ -103,10 +106,9 @@ export const ENVIRONMENT_YOUTH_TEAM_PINS = {
             { note: E_TEAM_CONSTRUCTION.note }, { sources: [PIN] }
           ]
         },
-        story: ['The dealer describes a pin about three-quarters of an inch across. Its reverse shows a central butterfly clutch; the model uses a generic version of that fitting.'],
+        story: ['The dealer describes a pin about three-quarters of an inch across. The reverse photograph shows a round clutch against a stippled gold-tone back.'],
         storySources: [PIN]
       }
-    },
-    order: ['overview', 'bc', 'mountains', 'team', 'body']
-  }
-}
+    }
+  })
+)

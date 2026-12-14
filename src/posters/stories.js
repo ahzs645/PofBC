@@ -50,8 +50,7 @@ export const STORIES = {
   },
   'coastal-forest': {
     overview: [
-      'A dark sheet, a photograph of trees in mist, and four columns of small type under a swash title. The Ministry of Environment is explaining a forest, not advertising one.',
-      'Read it the way the eye takes it: the picture, the title, the argument, and then who signed it.'
+      'A dark sheet, a photograph of trees in mist, and four columns of small type under a swash title. The Ministry of Environment is explaining a forest, not advertising one.'
     ],
     photograph: [
       'Backlit conifers and a low sun through mist. The copy beneath names what stands here: Douglas fir, Sitka spruce, western hemlock and western red cedar.',
@@ -107,8 +106,7 @@ export const STORIES = {
   },
   'enjoy-protect-forests': {
     overview: [
-      'A cream sign with a tan border, and on it a tree with a face. Where REWARD bargains, this one simply asks.',
-      'Read it from the words down to the name at the foot.'
+      'A cream sign with a tan border, and on it a tree with a face. Where REWARD bargains, this one simply asks.'
     ],
     headline: [
       'Enjoy & Protect our Forests. Two verbs, and the friendlier one comes first: the sign invites before it asks.',
@@ -150,8 +148,7 @@ export const STORIES = {
   },
   'dont-gamble-with-fire': {
     overview: [
-      'The second badge says the same thing with a joke. Where DON’T DROP IT! names the act, this one makes carelessness a bet.',
-      'Read it top to bottom: the cheerful line, the dice, and then the word it was all leading to.'
+      'The second badge says the same thing with a joke. Where DON’T DROP IT! names the act, this one makes carelessness a bet.'
     ],
     headline: [
       '“don’t gamble!” in a soft, heavy lowercase, almost friendly. The exclamation mark leans out past the end of the line.'
@@ -171,8 +168,7 @@ export const STORIES = {
   },
   'be-careful': {
     overview: [
-      'A decal for a truck window or a hard hat, from 1960: a forest, a fire, and two big letters.',
-      'Read it from the trees down to the name at the foot.'
+      'A decal for a truck window or a hard hat, from 1960: a forest, a fire, and two big letters.'
     ],
     forest: [
       'Conifers along the top and left; on the right the same edge rises into flames. The fire is already in the forest.'
@@ -192,8 +188,7 @@ export const STORIES = {
   },
   'fire-kills': {
     overview: [
-      'Two words and a fire. The Forest Service puts the cost first and the request second.',
-      'Read it from the flame to the name at the foot.'
+      'Two words and a fire. The Forest Service puts the cost first and the request second.'
     ],
     flames: [
       'A single flame takes nearly the whole sheet, its tongues running off the right edge as if the wind were behind it. Nothing in the picture is burning yet; the fire is the picture.'
@@ -229,7 +224,7 @@ export const STORIES = {
   'prevent-forest-fires': {
     overview: [
       'A yellow sky, a forest going up in orange flame, and burnt timber at the foot: the case against fire made as a loss.',
-      'Read it from the treetops down to the name at the foot. Its drawing and lettering give an impression of the middle of the century, but that is an impression: nothing on the poster dates it.'
+      'The drawing and lettering suggest the mid-century, though the poster gives no date.'
     ],
     canopy: [
       'Along the top, dark conifers stand against the yellow, cut like a woodcut. The flames are already climbing into them.'
@@ -259,7 +254,7 @@ export const STORIES = {
   'matches-not-for-children': {
     overview: [
       'A gallows made of matches, a small match figure hanging from it, and the warning underneath in tall dark capitals.',
-      'The picture does the arguing: matches left within a child’s reach end in a death. Read it from the gallows down to the service’s name.'
+      'The image warns that leaving matches within a child’s reach can be fatal.'
     ],
     paint: [
       'Behind it all, broad strokes of yellow, orange and red, dragged on dry, so the ground itself reads as fire.',
@@ -293,8 +288,7 @@ export const STORIES = {
   },
   'go-bc-ferries': {
     overview: [
-      'A small rounded sticker for a car window: teal sea, green mountains, a ferry and a gull. It sells a crossing the way a resort sticker sells a place.',
-      'Read it from the rim inward.'
+      'A small rounded sticker for a car window: teal sea, green mountains, a ferry and a gull. It sells a crossing the way a resort sticker sells a place.'
     ],
     routes: [
       'Round the cream rim run the places the ferries go: Victoria, Vancouver and Nanaimo across the top, the coast and the islands across the bottom.',
@@ -325,8 +319,7 @@ export const STORIES = {
   },
   'queen-of-sidney': {
     overview: [
-      'An orange sticker with a white edge, and inside it one particular ship. Where GO B.C. FERRIES sells the system, this is a souvenir of a vessel.',
-      'Read it from the name at the top to the name at the bottom.'
+      'An orange sticker with a white edge, and inside it one particular ship. Where GO B.C. FERRIES sells the system, this is a souvenir of a vessel.'
     ],
     lettering: [
       'Across the top, split by the flagpole: BRITISH COLUMBIA FERRIES. The short name, not the Toll Authority’s.',
@@ -356,8 +349,7 @@ export const STORIES = {
   },
   'expo-86-davidson': {
     overview: [
-      'Almost the whole sheet is one image: Robert Davidson’s design in black, red and blue-grey on cream, mirrored down its middle. The fair itself takes only a strip along the foot.',
-      'Read it the way the poster is built: the artwork, the artist’s signature under it, then the fair’s mark, its name and dates, and the fine print.'
+      'Almost the whole sheet is one image: Robert Davidson’s design in black, red and blue-grey on cream, mirrored down its middle. The fair itself takes only a strip along the foot.'
     ],
     artwork: [
       'Black formlines swell and taper round heads, eyes and beaks; red and blue-grey fill the spaces they enclose. At the centre is a face under a cross-hatched brow, with two hands below it, an eye in each palm.',
@@ -411,8 +403,7 @@ export const STORIES = {
   },
   'our-british-columbia': {
     overview: [
-      'Blue, white and red come down the sheet into a yellow sunburst, and in the sunburst the film’s title. Under it, the film’s credits, like any film poster’s.',
-      'Read it from the top: the bands and the sun, the title, the credits, the fine print, then the three marks round the foot.'
+      'Blue, white and red come down the sheet into a yellow sunburst, and in the sunburst the film’s title. Under it, the film’s credits, like any film poster’s.'
     ],
     rays: [
       'Two blue fields and a red one fall straight from the top edge, with white between them, and red rays slant in from the sides. Red, white, blue and gold are the provincial flag’s colours.'

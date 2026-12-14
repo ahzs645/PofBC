@@ -118,7 +118,7 @@ const Search = ({ onPick }) => {
         ref={input}
         type="search"
         value={query}
-        placeholder="Search ministries, public bodies or TransLink…"
+        placeholder="Ministry or public body"
         onChange={(event) => setQuery(event.target.value)}
         onKeyDown={(event) => { if (event.key === 'Enter' && results[0]) choose(results[0]) }}
         aria-label="Search the government"
@@ -340,7 +340,7 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
     <div className="gov" data-theme={themeName} data-sheeted={sheeted || undefined}>
       <nav className="gov-card gov-breadcrumb" aria-label="Breadcrumb">
         <SunGlyph fill={theme.people} />
-        <strong className="gov-breadcrumb__site">Province of BC</strong>
+        <strong className="gov-breadcrumb__site"><span className="masthead__prefix">Province of </span>BC</strong>
         <span className="gov-muted" aria-hidden="true">/</span>
         <ViewSwitcher view="government" onChange={onChangeView} className="gov-breadcrumb__views" />
         <span className="gov-muted gov-breadcrumb__year-slash" aria-hidden="true">/</span>

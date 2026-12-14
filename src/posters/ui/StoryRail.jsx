@@ -22,10 +22,8 @@ const SETTLE_MS = 1400
  * @param {Function} props.onChapter Called with a part id when reading reaches its chapter.
  * @param {Function} props.onDetails Called with a part id to open its full panel instead.
  * @param {Function} props.onLeave   Leaves story mode.
- * @param {string} props.title       The poster's title.
- * @param {string} [props.noun]      What one piece is called (`poster`, `card`, `pin`).
  */
-export function StoryRail({ chapters, parts, current, onChapter, onDetails, onLeave, title, noun = 'poster' }) {
+export function StoryRail({ chapters, parts, current, onChapter, onDetails, onLeave }) {
   const root = useRef(null)
   const shown = useRef(null)
   const quietUntil = useRef(0)
@@ -75,14 +73,14 @@ export function StoryRail({ chapters, parts, current, onChapter, onDetails, onLe
     }
   }, [chapters])
 
-  // Part → reading: bring its chapter to the reading line, unless reading put it there.
+  // Part → reading: align the selected chapter with the top, unless reading put it there.
   useLayoutEffect(() => {
     const el = scroller()
     const chapter = root.current?.querySelector(`[data-chapter="${active}"]`)
     if (!el || !chapter) return
     const first = shown.current === null
     if (active === shown.current) return undefined
-    const top = el.scrollTop + chapter.getBoundingClientRect().top - el.getBoundingClientRect().top - el.clientHeight * READING_LINE * 0.35
+    const top = active === chapters[0] ? 0 : el.scrollTop + chapter.getBoundingClientRect().top - el.getBoundingClientRect().top
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     quietUntil.current = performance.now() + SETTLE_MS
     if (first) {
@@ -102,15 +100,13 @@ export function StoryRail({ chapters, parts, current, onChapter, onDetails, onLe
 
   return (
     <div className="pv-story" ref={root}>
-      <p className="pv-eyebrow">Story · {chapters.filter((id) => id !== 'overview').length} parts</p>
-      <p className="pv-story-hint">Scroll to read {title} from top to bottom; the {noun} follows.</p>
       <ol className="pv-story-chapters">
         {chapters.map((id, i) => {
           const { panel, story, storySources, label } = parts[id]
           return (
             <li key={id} data-chapter={id} className={'pv-story-chapter' + (id === active ? ' pv-story-active' : '')} aria-current={id === active ? 'step' : undefined}>
               {/* Numbered as the dock numbers the parts: the whole poster comes first, uncounted. */}
-              <p className="pv-eyebrow">{id === 'overview' ? `The ${noun}` : `${String(i + (chapters[0] === 'overview' ? 0 : 1)).padStart(2, '0')} · ${label}`}</p>
+              <p className="pv-eyebrow">{id === 'overview' ? `Story · ${chapters.length - 1} parts` : `${String(i + (chapters[0] === 'overview' ? 0 : 1)).padStart(2, '0')} · ${label}`}</p>
               <h2>{panel.heading}{panel.em && <>, <em>{panel.em}</em></>}</h2>
               {story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {storySources?.length > 0 && (
@@ -130,10 +126,9 @@ export function StoryRail({ chapters, parts, current, onChapter, onDetails, onLe
         })}
       </ol>
       <div className="pv-story-end">
-        <p className="pv-muted">The end of the story.</p>
         <div className="pv-row">
-          <button type="button" className="pv-ghost" onClick={() => onChapterRef.current(chapters[0])}>Back to the top</button>
-          <button type="button" className="pv-ghost pv-solid" onClick={onLeave}>Leave the story</button>
+          <button type="button" className="pv-ghost" onClick={() => onChapterRef.current(chapters[0])}>Back to top</button>
+          <button type="button" className="pv-ghost pv-solid" onClick={onLeave}>Exit story</button>
         </div>
       </div>
     </div>

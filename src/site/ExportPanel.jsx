@@ -120,8 +120,8 @@ export const ExportPanel = ({ lockup, era = 'historical' }) => {
       </label>
       <p className="field__note">
         {outlineText
-          ? 'The type becomes shapes: no font to substitute, and no longer editable. What a printer usually asks for.'
-          : 'The type stays live, with the font embedded. Outline it only if a printer asks.'}
+          ? 'Outlined text can’t be edited as type.'
+          : 'Text stays editable with the font embedded.'}
       </p>
     </>
   )
@@ -184,8 +184,8 @@ export const ExportPanel = ({ lockup, era = 'historical' }) => {
           ) : canOutline ? outlineControl : (
             <p className="field__note">
               {era === 'document'
-                ? 'The arms and fixed heading are already vector outlines. The reconstruction note travels in the SVG metadata.'
-                : 'The official artwork is already outlined (the wording is drawn, not set), so it needs no font and nothing to convert.'}
+                ? 'The arms and heading are outlined. SVG files include the reconstruction note.'
+                : 'The official artwork is already outlined.'}
             </p>
           )}
         </>

@@ -29,11 +29,15 @@ export const webglAvailable = () => {
  * `cameras` narrows the presets (a pin has no use for Top); `unavailable` words the message for a
  * browser without WebGL.
  */
-export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, label, camera, onCamera, cameras = CAMERAS, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
+export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onUnavailable, label, camera, onCamera, cameras = CAMERAS, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
   const canvas = useRef(null)
   const pane = useRef(null)
   const hintId = useId()
   const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    if (failed) onUnavailable?.()
+  }, [failed, onUnavailable])
 
   useEffect(() => {
     if (!webglAvailable()) { setFailed(true); return undefined }

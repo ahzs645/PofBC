@@ -1,15 +1,7 @@
 .arms { display: grid; gap: var(--gap); min-width: 0; }
 
-.arms__intro {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 20px;
-}
-.arms__intro h2 { margin: 0 0 6px; font-size: 22px; }
-.arms__intro p { margin: 0; max-width: 68ch; color: var(--ink-muted); line-height: 1.55; }
-
 .arms__group { display: grid; gap: 8px; margin-top: 12px; }
-.arms__group h3 { margin: 0; padding: 0 4px; font-size: 18px; }
+.arms__group :is(h2, h3) { margin: 0; padding: 0 4px; font-size: 18px; }
 .arms__group-description { margin: 0 0 4px; padding: 0 4px; max-width: 68ch; color: var(--ink-muted); line-height: 1.5; }
 
 .arms__grid {
@@ -152,7 +144,6 @@
 
 .arms__letters { margin-top: 16px; }
 .arms__count { margin-left: 6px; color: var(--ink-faint); font-size: 13px; font-weight: 400; }
-
 
 @media (max-width: 640px) {
   .arms__header { grid-template-columns: minmax(0, 1fr); padding: 16px; }

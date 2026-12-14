@@ -43,11 +43,8 @@ export const StationeryView = () => {
   return (
     <section className="stationery" aria-label="Stationery">
       <div className="stationery__intro">
-        <h2>Stationery, 1977</h2>
-        <p>
-          The Visual Identity Program’s General Use calling card, letterhead and envelope, rebuilt from the
-          millimetre grid on the <SiteLink to={{ view: 'guides', guide: 'reproduction', page: 'R08' }}>Reproduction Manual’s specification sheet</SiteLink>.
-        </p>
+        <h2>1977 stationery</h2>
+        <SiteLink to={{ view: 'guides', guide: 'reproduction', page: 'R08' }}>Original specifications</SiteLink>
       </div>
       <TemplateStudio
         brand={brand}
@@ -81,8 +78,7 @@ export const StationeryView = () => {
           </div>
         </div>
         <p className="stationery__about">
-          <strong>About the type and ink:</strong> Helvetica Medium is set in the bold the site carries, and the italic is the
-          regular slanted. Pantone 462 is shown as Pantone’s screen conversion; proof the ink with the printer.
+          Bold type stands in for Helvetica Medium. Italics use slanted regular type. Confirm Pantone 462 with your printer.
         </p>
       </TemplateStudio>
     </section>

@@ -11,6 +11,7 @@
 // flush with them, so only a trace of the lines' edges shows.
 
 import * as THREE from 'three'
+import { fieldTexture } from '../badges/stipple.js'
 import { heightMm } from './construction.js'
 
 /** Millimetres per drawing unit, and the drawing point a model point stands for, and back. */
@@ -243,53 +244,69 @@ export function blankGeometry (recipe, { bevel = 0.18 } = {}) {
   return geometry
 }
 
-/**
- * A generic post and butterfly clutch, behind `at` on a back at z = `backZ`: a short post soldered
- * on a round pad, and the clutch pushed most of the way on, its two wings curled back over the post.
- */
-function clutch ({ x, y }, backZ, metal) {
+// The reverse of the E-Team pin shows a fine struck texture inside a smooth rim.
+// Reuse the badge field at twice its normal resolution to halve the grain size.
+function reverseTexture (recipe) {
+  const width = recipe.widthMm * 2
+  const height = heightMm(recipe) * 2
+  const field = outlineMm(recipe).map(({ x, y }) => [2 * x + width / 2, 2 * y + height / 2])
+  const relief = fieldTexture('pebbled', { width, height, field: [field], raised: [] })
+  const map = new THREE.DataTexture(relief.data, relief.width, relief.height)
+  map.name = 'stippled reverse'
+  map.generateMipmaps = true
+  map.minFilter = THREE.LinearMipmapLinearFilter
+  map.magFilter = THREE.LinearFilter
+  map.needsUpdate = true
+  return map
+}
+
+// A round butterfly clutch with a rolled edge and two folded, pierced tabs.
+// Only the E-Team reverse documents this fitting. On the Society pin the
+// clutch is illustrative, with the same silver finish as its unverified post.
+function clutch ({ x, y }, backZ, metal, photographed) {
   const group = new THREE.Group()
   group.name = 'post and clutch'
-  const add = (geometry, name, place) => {
+  const add = (geometry, name, z) => {
     const mesh = new THREE.Mesh(geometry, metal)
     mesh.name = name
-    place?.(mesh)
+    mesh.position.z = z
     group.add(mesh)
     return mesh
   }
-  const along = (mesh) => { mesh.rotation.x = Math.PI / 2 }
-  // The pad and the post, standing straight back from the pin.
-  add(new THREE.CylinderGeometry(1.3, 1.45, 0.25, 32), 'pad', (m) => { along(m); m.position.z = backZ - 0.12 })
-  const postLength = 7.5
-  add(new THREE.CylinderGeometry(0.55, 0.55, postLength, 20), 'post', (m) => { along(m); m.position.z = backZ - postLength / 2 })
-  add(new THREE.ConeGeometry(0.55, 0.8, 20), 'post tip', (m) => { m.rotation.x = -Math.PI / 2; m.position.z = backZ - postLength - 0.4 })
-  // The clutch: a plate with rounded corners, its long side across the pin.
-  const plateZ = backZ - 3.2
-  const w = 9
-  const h = 6.6
-  const r = 1.4
+  const axis = (geometry, name, z) => add(geometry.rotateX(Math.PI / 2), name, z)
+  axis(new THREE.CylinderGeometry(1.3, 1.45, 0.25, 32), 'pad', backZ - 0.12)
+  axis(new THREE.CylinderGeometry(0.42, 0.42, 5.6, 24), 'post', backZ - 2.8)
+  const plateZ = backZ - 2.85
   const plate = new THREE.Shape()
-  plate.moveTo(-w / 2 + r, -h / 2)
-  plate.lineTo(w / 2 - r, -h / 2)
-  plate.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r)
-  plate.lineTo(w / 2, h / 2 - r)
-  plate.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2)
-  plate.lineTo(-w / 2 + r, h / 2)
-  plate.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r)
-  plate.lineTo(-w / 2, -h / 2 + r)
-  plate.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2)
+  plate.absarc(0, 0, 4.7, 0, 2 * Math.PI, false)
   const hole = new THREE.Path()
-  hole.absarc(0, 0, 0.62, 0, Math.PI * 2, true)
+  hole.absarc(0, 0, 0.45, 0, 2 * Math.PI, true)
   plate.holes.push(hole)
-  add(new THREE.ExtrudeGeometry(plate, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 2, curveSegments: 10 }), 'clutch plate', (m) => { m.position.z = plateZ - 0.3 })
-  // The wings: each half a tube along the plate's short side (a cylinder's own axis is y), curled
-  // back from the plate's edge towards the post: the half of the turn behind the plate.
-  const curl = 1.85
+  const stamp = { depth: 0.24, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 3, curveSegments: 32 }
+  add(new THREE.ExtrudeGeometry(plate, stamp), 'clutch plate', plateZ)
+  add(new THREE.TorusGeometry(4.53, 0.23, 12, 96), 'rolled edge', plateZ)
+  // The tabs curve out from the plate and back around the centre post.
   for (const side of [-1, 1]) {
-    add(new THREE.CylinderGeometry(curl, curl, h - 0.6, 28, 1, true, Math.PI / 2, Math.PI), side > 0 ? 'clutch wing right' : 'clutch wing left', (m) => {
-      m.position.set(side * (w / 2 - curl), 0, plateZ - 0.3)
-    })
+    // Bend a subdivided oval band, so its highlights follow the fold all
+    // the way around the opening. An extruded cutout leaves long flat facets.
+    const curled = new THREE.TorusGeometry(1, 0.4, 16, 64)
+    const points = curled.getAttribute('position')
+    const uv = curled.getAttribute('uv')
+    for (let i = 0; i < points.count; i++) {
+      const a = uv.getX(i) * 2 * Math.PI
+      const b = uv.getY(i) * 2 * Math.PI
+      const u = (1.25 + 0.49 * Math.cos(b)) * Math.cos(a) / 1.74
+      const v = (2.2 + 0.54 * Math.cos(b)) * Math.sin(a)
+      const z = -1.45 * (1 - u) - 0.8 * (1 - u * u) + 0.16 * Math.sin(b)
+      points.setXYZ(i, 2.06 + 1.6 * u, v, z)
+    }
+    curled.computeVertexNormals()
+    const ear = add(curled, side > 0 ? 'clutch wing right' : 'clutch wing left', plateZ)
+    if (side < 0) ear.rotation.z = Math.PI
   }
+  // End of the fastening, recessed between the wings.
+  add(new THREE.SphereGeometry(0.42, 24, 12), 'post end', backZ - 5.6)
+  if (photographed) group.rotation.z = -Math.PI / 7
   group.position.set(x, y, 0)
   return group
 }
@@ -299,7 +316,7 @@ function clutch ({ x, y }, backZ, metal) {
  * @param {{ map: THREE.Texture, relief?: { height: THREE.Texture, finish: THREE.Texture }, enamel?: 'soft'|'hard' }} options
  *   The face's drawing, the relief maps reliefCanvases made from it, and an enamel to use in place
  *   of the recipe's.
- * @returns {{ group: THREE.Group, shell: THREE.Mesh, setMap: (map: THREE.Texture) => void, setEnamel: (enamel: string) => void, sizeMm: { width: number, height: number } }}
+ * @returns {{ group: THREE.Group, shell: THREE.Mesh, reverseMap: THREE.DataTexture|null, setMap: (map: THREE.Texture) => void, setEnamel: (enamel: string) => void, sizeMm: { width: number, height: number } }}
  */
 export function buildEnamelPin (recipe, { map, relief = null, enamel = recipe.enamel }) {
   const plating = new THREE.Color(recipe.face.metal)
@@ -311,9 +328,15 @@ export function buildEnamelPin (recipe, { map, relief = null, enamel = recipe.en
     roughnessMap: relief?.finish ?? null,
     bumpMap: relief?.height ?? null
   })
-  const edge = new THREE.MeshStandardMaterial({ name: 'plated metal', color: plating, metalness: 1, roughness: 0.3 })
-  // Double-sided: the clutch's wings are open tubes, seen from inside as well.
-  const steel = new THREE.MeshStandardMaterial({ name: 'clutch', color: '#c9c5b8', metalness: 1, roughness: 0.38, side: THREE.DoubleSide })
+  const reverseMap = recipe.backFinish === 'stippled' ? reverseTexture(recipe) : null
+  const edge = new THREE.MeshStandardMaterial({
+    name: 'plated metal', color: plating, metalness: 0.91, roughness: 0.32,
+    normalMap: reverseMap, normalScale: new THREE.Vector2(0.27, 0.27),
+    envMapIntensity: 2.15
+  })
+  const fitting = new THREE.MeshStandardMaterial({
+    name: 'clutch', color: recipe.fittingColor ?? '#c9c5b8', metalness: 0.9, roughness: 0.31, envMapIntensity: 1.8
+  })
   const look = (which) => {
     const settings = ENAMEL_LOOKS[which] ?? ENAMEL_LOOKS.soft
     face.roughness = settings.roughness
@@ -331,10 +354,10 @@ export function buildEnamelPin (recipe, { map, relief = null, enamel = recipe.en
   shell.name = 'pin blank'
   group.add(shell)
   const points = outlineMm(recipe)
-  group.add(clutch(centroid(points), -recipe.thicknessMm, steel))
+  group.add(clutch(centroid(points), -recipe.thicknessMm, fitting, recipe.fittingStatus === 'seen'))
 
   return {
-    group,
+    group, reverseMap,
     /** The blank, for picking a point of the drawing on its face. */
     shell,
     sizeMm: { width: recipe.widthMm, height: heightMm(recipe) },

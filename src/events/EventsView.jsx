@@ -15,11 +15,7 @@ const EventDate = ({ event }) => (
 )
 
 const EventIndex = () => (
-  <main className="events" aria-labelledby="events-title">
-    <header className="events__header">
-      <h2 id="events-title">Events</h2>
-      <p>{description}</p>
-    </header>
+  <main className="events" aria-label="Events">
     <ul className="events__list">
       {EVENTS.map((event) => (
         <li key={event.id}>
@@ -27,7 +23,7 @@ const EventIndex = () => (
             <span className="events__art events__art--card"><img src={event.artwork.svg} alt="" width={event.artwork.width} height={event.artwork.height} /></span>
             <div className="events__card-copy">
               <EventDate event={event} />
-              <h3>{event.title} <span aria-hidden="true">→</span></h3>
+              <h2>{event.title} <span aria-hidden="true">→</span></h2>
               <p>{event.summary}</p>
             </div>
           </SiteLink>

@@ -1,8 +1,8 @@
 // Novelty and souvenir buttons: their parts, where each sits in its drawing, what the panel says and
 // what each part says in story mode. Data only, in the signs' format (src/signs/forest-service/signs.js).
 
-import { PINS } from '../catalogue.js'
-import { diameterWords } from '../construction.js'
+import { definePin, pinSeries } from '../pinRecord.js'
+import { diameterWords, roundButton } from '../construction.js'
 
 // ── Sources ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -50,15 +50,8 @@ const WELCOME_LINKS = [
 
 // How the 3D view builds it (see ../construction.js). One straight-on photograph is all there is:
 // the size, the dome and the whole back are modelling choices. 1½ in is a common pin-back size.
-const WELCOME_CONSTRUCTION = {
-  kind: 'printed-button',
+const WELCOME_CONSTRUCTION = roundButton({
   diameterMm: 38,
-  diameterStatus: 'illustrative',
-  dome: 0.02,
-  edge: 'rolled',
-  back: 'tin-back',
-  fitting: 'safety-pin',
-  fittingStatus: 'generic',
   face: { svg: 'welcome-bc-pattison.svg', background: '#F1F2E9' },
   evidence: [
     'One straight-on photograph of the face; the back is not shown.',
@@ -66,10 +59,12 @@ const WELCOME_CONSTRUCTION = {
     'Shading only in a narrow band at the rim: a rolled edge.',
     'A scuffed face and small chips at the rim suggest ink printed on metal; an inference.'
   ]
-}
+})
 
-const WELCOME_BC = {
+const WELCOME_BC = definePin({
   id: 'welcome-bc-pattison',
+  title: 'Welcome to B.C., A Division of Jim Pattison Enterprises',
+  blurb: 'The whole province, credited as one more Pattison division.',
   construction: WELCOME_CONSTRUCTION,
   spotlight: { keep: ['wbc-pin-face'] },
   variations: {
@@ -84,7 +79,6 @@ const WELCOME_BC = {
   parts: {
     overview: {
       label: 'Whole button',
-      box: PINS['welcome-bc-pattison'].view,
       pad: 0.05,
       panel: {
         eyebrow: 'Novelty button',
@@ -105,10 +99,8 @@ const WELCOME_BC = {
           { links: WELCOME_LINKS }
         ]
       },
-      story: [
-        'A plain white pin-back button: WELCOME TO B.C. in wide capitals, underlined, then in typewriter letters “A Division of Jim Pattison Enterprises”.',
-        'Its maker and date are unknown, and no catalogue record of it was found.'
-      ]
+      story: ['At first the button offers a familiar greeting, “Welcome to B.C.” Then the small print makes the whole province sound like a division of Jim Pattison Enterprises. Who made the joke, and when, remains a mystery.'],
+      storySources: [DNB]
     },
     division: {
       label: 'A Division of…',
@@ -176,8 +168,7 @@ const WELCOME_BC = {
       ],
       storySources: [ENCYCLOPEDIA_EXPO, CBC, MONITOR]
     }
-  },
-  order: ['overview', 'division', 'headline', 'face']
-}
+  }
+})
 
-export const NOVELTY_PINS = { 'welcome-bc-pattison': WELCOME_BC }
+export const NOVELTY_PINS = pinSeries(WELCOME_BC)

@@ -5,6 +5,7 @@
 
 import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { CollectionCard, Tile } from './GalleryView.jsx'
+import { Select } from '../site/ui/Select.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { tileArt, onPage } from './tileArt.js'
 import {
@@ -108,14 +109,18 @@ const ModeSelect = ({ label, value, options, onChange }) => (
 )
 
 export const GalleryModeSwitch = ({ value, onChange }) => (
-  <div className="gallery__modes" role="group" aria-label="Show">
-    {GALLERY_MODES.map((mode) => (
-      <button key={mode.value} type="button" className="gallery__mode" aria-pressed={value === mode.value}
-        title={mode.title} onClick={() => onChange(mode.value)}>
-        {mode.label}
-      </button>
-    ))}
-  </div>
+  <>
+    <Select className="gallery__mode-picker" aria-label="Show logos by" options={GALLERY_MODES} value={value} onChange={onChange}
+      display={value === 'current' ? 'Current' : value === 'former' ? 'Former' : undefined} />
+    <div className="gallery__modes" role="group" aria-label="Show">
+      {GALLERY_MODES.map((mode) => (
+        <button key={mode.value} type="button" className="gallery__mode" aria-pressed={value === mode.value}
+          title={mode.title} onClick={() => onChange(mode.value)}>
+          {mode.label}
+        </button>
+      ))}
+    </div>
+  </>
 )
 
 // ── All logos ─────────────────────────────────────────────────────────────────────────────────────
@@ -182,10 +187,7 @@ export const CurrentOrganizations = ({ sections, theme, onChooseCollection }) =>
   return (
     <>
       <p className="gallery__intro gallery__mode-intro">
-        <strong>{total}</strong> organizations stand today, each shown with its logo in use today where one is dated
-        to the present, and otherwise with its collection’s cover. An organization
-        counts as current only when its dates run to the present, the identity register or the government atlas
-        lists it as current, or it is a local government or school district.
+        <strong>{total}</strong> current {total === 1 ? 'organization' : 'organizations'}. Where the current logo is unknown, the collection cover is shown.
       </p>
       {shelves.filter(({ current }) => current.length).map((section) => (
         <section key={section.value} className="gallery__shelf gallery__category" aria-labelledby={`current-${section.value}`}>
@@ -202,7 +204,7 @@ export const CurrentOrganizations = ({ sections, theme, onChooseCollection }) =>
             <h2 id="current-unconfirmed" className="gallery__category-title">Status not confirmed</h2>
             <span className="gallery__count">{unconfirmed.length}</span>
           </div>
-          <Disclosure summary={`Show the ${unconfirmed.length} organizations`} hint="No source here says whether they stand today">
+          <Disclosure summary="Show organizations">
             <div className="gallery__collections">{unconfirmed.map(card)}</div>
           </Disclosure>
         </section>
@@ -225,10 +227,7 @@ export const FormerOrganizations = ({ sections, theme, onChooseCollection }) => 
   return (
     <>
       <p className="gallery__intro gallery__mode-intro">
-        <strong>{rows.length}</strong> organizations no longer stand, each shown with the last logo dated to it,
-        newest first in each category. An organization counts as former only when its dates end before today
-        or the identity register records it as a former body; one whose status no source here confirms is on
-        neither this page nor the current one’s main list.
+        <strong>{rows.length}</strong> former {rows.length === 1 ? 'organization' : 'organizations'}, sorted by last dated logo in each category.
       </p>
       <Shelves id="former" rows={rows} shelfOf={shelfOf} tiles="gallery__collections" renderRow={({ collection, last, reason }) => (
         <CollectionCard key={collection.id} collection={collection} theme={theme} coverEntry={last?.entry}
@@ -357,9 +356,9 @@ export const GalleryTimeline = ({ sections, year, theme, onOpenMark }) => {
         </label>
       </div>
       <p className="gallery__intro gallery__shelf-intro">
-        {documented} with a logo dated to {shown}
-        {!documentedOnly && rows.length > documented && `, ${rows.length - documented} with their last dated logo, carried forward while the organization is known to stand`}.
-        {' '}{undated} logos have no established date and are not placed.
+        {documented} dated to {shown}
+        {!documentedOnly && rows.length > documented && ` · ${rows.length - documented} shown with their last known logo`}
+        {undated > 0 && ` · ${undated} undated logos excluded`}
       </p>
       {rows.length === 0
         ? <p className="gallery__intro" role="status">No logo in this selection is dated to {shown}.</p>
@@ -438,11 +437,9 @@ export const LogoChanges = ({ sections, theme, onOpenMark }) => {
         </div>
       </div>
       <p className="gallery__intro gallery__shelf-intro">
-        Each card shows an organization’s logo before a change and the one that followed, newest first. A change is
-        placed in the first year the new logo is dated to; {adopted ? `${adopted} rest on a documented adoption, the rest on` : 'each rests on'} a
-        dated specimen or sighting, so the change may have come earlier. {alongside} new logos stand beside an older one
-        still dated for more than a year after, and say so. Campaign, commemorative and partner marks, and logos
-        with no established date, are left out.
+        {adopted ? `${adopted} with a documented adoption date. ` : ''}
+        “First dated” means the earliest known example. The logo may have been adopted earlier.
+        {!replacementsOnly && alongside > 0 && ` In ${alongside} cases, records show the older logo more than a year later.`}
       </p>
       {rows.length === 0
         ? <p className="gallery__intro" role="status">No logo change in this selection is dated.</p>
@@ -477,11 +474,6 @@ export const GallerySources = ({ sections, theme, onOpenMark }) => {
         <h2 id="sources-heading" className="gallery__category-title">{rows.length} logos</h2>
         <ModeSelect label="Group by" value={groupValue} options={SOURCE_GROUPINGS} onChange={setGroupValue} />
       </div>
-      <p className="gallery__intro gallery__shelf-intro">
-        Every logo by its identity record: where the artwork drawn here came from, most direct first; what its
-        date rests on; or how closely the drawing has been checked against its source. The three vary apart, so a
-        well-dated logo can still be a published image waiting for a vector.
-      </p>
       <Shelves key={groupValue} id="sources" rows={rows} shelfOf={shelfOf} step={96} renderRow={({ entry, collection }) => (
         <Tile key={`${collection.id}/${entry.id}`} entry={entry} theme={theme} owner={collection.label}
           said={[grouping.labels[grouping.keyOf(entry)]]} onOpen={() => onOpenMark(collection.id, entry)} />

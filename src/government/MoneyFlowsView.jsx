@@ -996,7 +996,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
       <a className="gov-flows__skip" href="#money-main" onClick={skip}>{skipLabel}</a>
       <nav className="gov-card gov-breadcrumb" aria-label="Breadcrumb">
         <SunGlyph fill={themeName === 'dark' ? '#fcba19' : '#e8a412'} />
-        <strong className="gov-breadcrumb__site">Province of BC</strong>
+        <strong className="gov-breadcrumb__site"><span className="masthead__prefix">Province of </span>BC</strong>
         <span className="gov-muted" aria-hidden="true">/</span>
         <ViewSwitcher view="government" onChange={onChangeView} className="gov-breadcrumb__views" compact={phone} />
         <span className="gov-muted" aria-hidden="true">/</span>

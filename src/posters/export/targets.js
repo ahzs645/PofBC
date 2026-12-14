@@ -9,6 +9,7 @@ const round = (value) => Math.round(value / 100) * 100
  */
 export const posterTarget = ({ meta, getSvg, printPdf, tag, noun = 'poster', changed = 'with the swapped logo' }) => {
   const { page } = meta
+  const size = `${+page.w.toFixed(2)} × ${+page.h.toFixed(2)} in`
   const widths = [...new Set(DPI.map((dpi) => round(page.w * dpi)))]
   // What the file holds follows what the drawing is made of (the card's `made`), not which poster it is.
   const photo = meta.made === 'mixed' || meta.made === 'photographic'
@@ -23,10 +24,12 @@ export const posterTarget = ({ meta, getSvg, printPdf, tag, noun = 'poster', cha
     backgrounds: meta.background
       ? [{ name: 'Its own paper', value: meta.background }]
       : [{ name: 'Transparent', value: null }, { name: 'White', value: '#ffffff' }],
-    largeNote: { from: 4800, text: `Large canvases can fail in Safari. Chrome and Firefox handle ${widths.at(-1)} px (300 dpi at ${page.w} × ${page.h} in).` },
-    vectorNote: (format) => (format === 'pdf'
-      ? `A ${page.w} × ${page.h} inch page, no bleed or crop marks. ${photo ? 'The photographs are embedded as they are; the lettering and line work stay vector.' : 'Everything stays vector; the lettering is already outlined.'}`
-      : photo ? 'The outlined master with its photographs embedded as data URIs, so the file stands alone. The photographs stay photographs; only the lettering and line work are vector.' : 'The outlined master; nothing in the file refers to a font or an image.'),
+    largeNote: { from: 4800, text: `Large canvases can fail in Safari. Chrome and Firefox handle ${widths.at(-1)} px (300 dpi at ${size}).` },
+    vectorNote: (format) => {
+      if (format === 'pdf' && printPdf) return `Print PDF · ${size}`
+      const drawing = photo ? 'Vector artwork with embedded photographs.' : 'Vector artwork with outlined lettering.'
+      return format === 'pdf' ? `${size}, no bleed or crop marks. ${drawing}` : drawing
+    },
     fileName: (spec, width) => `${meta.id}${tag ? `-${tag}` : ''}${width ? `-${width}` : ''}.${spec.ext}`
   }
 }

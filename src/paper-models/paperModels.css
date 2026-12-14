@@ -24,13 +24,6 @@
   font-size: 1.1rem;
 }
 
-.paper-models__series-head p {
-  margin: 0;
-  max-width: 70ch;
-  color: var(--ink-muted);
-  line-height: 1.5;
-}
-
 .paper-models__picker {
   display: flex;
   flex-wrap: wrap;
@@ -116,16 +109,6 @@
   padding: 16px 18px;
   border-radius: var(--radius);
   background: var(--surface);
-}
-
-.paper-models__panel header h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.paper-models__panel header p {
-  margin: 2px 0 0;
-  color: var(--ink-muted);
 }
 
 .paper-models__transport {
@@ -317,9 +300,6 @@
 
   .paper-models__choice {
     align-content: start;
-  }
-
-  .paper-models__choice {
     padding: 8px 12px;
   }
 

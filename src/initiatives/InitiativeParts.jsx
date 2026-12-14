@@ -34,8 +34,7 @@ export const InitiativeParts = ({ program, parts, theme, headingLevel = 3, onOpe
             {part.cover ? <img src={coverUrl(coverFile(part.cover, theme))} alt="" loading="lazy" /> : 'No logo held'}
           </span>
           <span className="initiatives__part-copy">
-            <strong>{part.title}</strong>
-            <span>{openLabel({ view: 'initiatives' })}<Forward /></span>
+            <strong>{part.title}<Forward /></strong>
           </span>
         </SiteLink>
       </li>)}

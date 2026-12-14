@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
 /**
@@ -6,9 +6,24 @@ import { AnimatePresence, motion } from 'motion/react'
  * bottom on narrow ones. Contents keyed by `contentKey` swap at once and fade in, so stepping
  * quickly never leaves the panel empty while the old contents leave; the scroll resets.
  */
-export const Panel = ({ open, narrow = false, contentKey, onClose, className = '', children }) => {
+export const Panel = ({ open, narrow = false, contentKey, onClose, onInset, className = '', children }) => {
   const ref = useRef(null)
   useEffect(() => { ref.current?.scrollTo({ top: 0 }) }, [contentKey])
+
+  // Keep both the SVG zoom and the 3D canvas clear of the actual panel, including after
+  // rotating a phone or wrapping a long title onto another line.
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!open || !el) return
+    const measure = () => {
+      const margin = parseFloat(getComputedStyle(el).right) || 0
+      onInset(narrow ? { right: 0, bottom: el.offsetHeight } : { right: el.offsetWidth + 2 * margin, bottom: 0 })
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [open, narrow, onInset])
 
   return (
     <AnimatePresence>

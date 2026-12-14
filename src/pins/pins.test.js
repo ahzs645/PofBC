@@ -5,15 +5,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { PINS, PIN_SERIES, pinIds } from './catalogue.js'
+import { PINS, PIN_RECORDS, PIN_SERIES, pinIds } from './catalogue.js'
 import { INTERIOR_UNIVERSITY_PINS } from './interior-university/pins.js'
 import { NOVELTY_PINS } from './novelty/pins.js'
 import { FOREST_BRANCH_PINS } from './forest-branch/pins.js'
 import { ENVIRONMENT_YOUTH_TEAM_PINS } from './environment-youth-team/pins.js'
-import { FOREST_SERVICE_PINS } from './forest-service/pins.js'
 import { initiativeById } from '../initiatives/initiatives.js'
 import { prefixIds } from './prefixIds.js'
-import { ENAMEL_STYLES, FACE_SHAPES, constructionProblems, diameterWords } from './construction.js'
+import { ENAMELS, constructionProblems, diameterWords, enamelPin, ovalButton, recessedButton, roundButton } from './construction.js'
 import { blankGeometry, centroid, enamelFacePoint, outlineMm, outlinePoints } from './enamelPin.js'
 import { buttonProfile, ovalPlacer, profileNormals } from './buttonProfile.js'
 import { POSTERS } from '../posters/catalogue.js'
@@ -25,16 +24,15 @@ import { IDENTITY_SUBJECTS } from '../gallery/identitySubjects.js'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const RECORDS = JSON.parse(read('../../public/unbc-origins/assets.json'))
-const DRAWINGS = {
-  'forest-service-75-years-1987': read('./forest-service/forest-service-75-years-1987.svg'),
-  'three-billionth-tree-1993': read('./forest-service/three-billionth-tree-1993.svg'),
-  'bc-e-team': read('../../public/initiatives/environment-youth-team/bc-e-team-flat.svg'),
-  ...Object.fromEntries(Object.entries(INTERIOR_UNIVERSITY_PINS).map(([id, { file, prefix }]) => [id, prefixIds(read(`../../public/unbc-origins/svg/${file}`), prefix)])),
-  'welcome-bc-pattison': read('./novelty/welcome-bc-pattison.svg'),
-  'forest-branch-campfires': read('./forest-branch/forest-branch-campfires.svg')
-}
+const DRAWINGS = Object.fromEntries(pinIds().map((id) => {
+  const { construction, file, prefix } = PIN_RECORDS[id]
+  const { series } = PINS[id]
+  const path = series === 'interior-university' ? `../../public/unbc-origins/svg/${file}`
+    : file ? `../../public/${file}` : `./${series}/${construction.face.svg}`
+  const svg = read(path)
+  return [id, prefix ? prefixIds(svg, prefix) : svg]
+}))
 const PREFIXES = { 'welcome-bc-pattison': 'wbc-', 'forest-branch-campfires': 'fbc-', 'bc-e-team': 'ect-', 'three-billionth-tree-1993': 'tbt-', 'forest-service-75-years-1987': 'fs75-' }
-const ALL_PINS = { ...INTERIOR_UNIVERSITY_PINS, ...NOVELTY_PINS, ...FOREST_BRANCH_PINS, ...ENVIRONMENT_YOUTH_TEAM_PINS, ...FOREST_SERVICE_PINS }
 const GOVERNMENT = read('../government/historyData.js')
 const GALLERIES = new Set(GALLERY_COLLECTIONS.map(({ id }) => id))
 const SUBJECTS = new Set(IDENTITY_SUBJECTS.map(({ id }) => id))
@@ -46,12 +44,15 @@ test('every series lists pins that exist, each in the series it names', () => {
   const listed = pinIds()
   assert.equal(new Set(listed).size, listed.length)
   assert.deepEqual([...listed].sort(), Object.keys(PINS).sort())
-  for (const series of PIN_SERIES) for (const id of series.pins) assert.equal(PINS[id].series, series.id)
-  assert.deepEqual(Object.keys(ALL_PINS).sort(), pinIds().sort())
+  for (const series of PIN_SERIES) for (const id of series.pins) {
+    assert.equal(PINS[id].series, series.id)
+    assert.equal(PIN_RECORDS[id].id, id)
+  }
+  assert.deepEqual(Object.keys(PIN_RECORDS).sort(), pinIds().sort())
 })
 
 test('every part sits on its drawing and names layers the drawing has', () => {
-  for (const [id, { parts, order, regions }] of Object.entries(ALL_PINS)) {
+  for (const [id, { parts, order, regions }] of Object.entries(PIN_RECORDS)) {
     const { view } = PINS[id]
     const viewBox = /viewBox="([^"]+)"/.exec(DRAWINGS[id])[1].split(/[\s,]+/).map(Number)
     assert.deepEqual(viewBox, [view.x, view.y, view.w, view.h], `${id}: viewBox`)
@@ -70,7 +71,8 @@ test('every part sits on its drawing and names layers the drawing has', () => {
 
 test('every drawing has its ids prefixed and a plain title', () => {
   for (const [id, drawing] of Object.entries(DRAWINGS)) {
-    const prefix = INTERIOR_UNIVERSITY_PINS[id]?.prefix ?? PREFIXES[id]
+    const prefix = PIN_RECORDS[id].prefix ?? PREFIXES[id] ?? drawing.match(/ id="([\w]+-)/)?.[1]
+    assert.ok(prefix, `${id}: missing SVG ID prefix`)
     for (const [, name] of drawing.matchAll(/ id="([^"]+)"/g)) assert.ok(name.startsWith(prefix), `${id}: ${name}`)
     for (const [, names] of drawing.matchAll(/aria-labelledby="([^"]+)"/g)) for (const name of names.split(' ')) assert.ok(drawing.includes(`id="${name}"`), `${id}: ${name}`)
     assert.ok(!/<title[^>]*>[^<]*(—| - )/.test(drawing), id)
@@ -91,7 +93,7 @@ test('the society’s pins are the gallery’s files, and their panels say they 
 })
 
 test('every part tells the story in a few sentences, and its sources are named', () => {
-  for (const [id, { parts, order }] of Object.entries(ALL_PINS)) {
+  for (const [id, { parts, order }] of Object.entries(PIN_RECORDS)) {
     for (const partId of order) {
       const { story, storySources = [] } = parts[partId]
       assert.ok(Array.isArray(story) && story.length, `${id}/${partId}: no story`)
@@ -106,7 +108,7 @@ test('every part tells the story in a few sentences, and its sources are named',
 })
 
 test('every link lands somewhere that exists, and no text has an em dash', () => {
-  for (const [id, { parts, variations }] of Object.entries(ALL_PINS)) {
+  for (const [id, { parts, variations }] of Object.entries(PIN_RECORDS)) {
     for (const option of variations?.options ?? []) assert.ok(!`${option.label} ${option.note}`.includes('—'), `${id}: ${option.label}`)
     for (const [partId, { panel, story, storySources, label, hint }] of Object.entries(parts)) {
       const words = [label, hint, panel.eyebrow, panel.heading, panel.em, panel.lede, ...story, ...(storySources ?? []).map((s) => s.label)]
@@ -162,12 +164,12 @@ test('the welcome button has a printed-button recipe that says what is illustrat
   assert.match(facts['Size in 3D'], /^38 mm \(1½ in\), illustrative$/)
   assert.match(facts['Back in 3D'], /generic/)
   // Every recipe a pin has is sound; pins without one simply have no 3D view.
-  for (const [id, { construction }] of Object.entries(ALL_PINS)) if (construction) assert.deepEqual(constructionProblems(construction), [], id)
+  for (const [id, { construction }] of Object.entries(PIN_RECORDS)) if (construction) assert.deepEqual(constructionProblems(construction), [], id)
 })
 
 test('a printed button’s profile stays within its diameter and closes to the back', () => {
   for (const diameterMm of [32, 38, 57]) {
-    for (const { dome } of FACE_SHAPES) {
+    for (const dome of [0, 0.02, 0.06]) {
       const profile = buttonProfile({ diameterMm, dome })
       const { points, radius, shoulder, backZ, lipRadius } = profile
       assert.equal(points[0].r, 0)
@@ -233,9 +235,9 @@ test('the Forest Branch oval has an oval, celluloid recipe that says the back is
   assert.equal(recipe.aspect, rim.rx / rim.ry)
   assert.ok(DRAWINGS['forest-branch-campfires'].includes(`<ellipse cx="${rim.cx}" cy="${rim.cy}" rx="${rim.rx}" ry="${rim.ry}" fill="${recipe.face.background}"/>`))
   assert.deepEqual([view.w, view.h], [PINS['forest-branch-campfires'].view.w, PINS['forest-branch-campfires'].view.h])
-  // More domed than the welcome button, and one of the Face shapes the 3D view offers.
+  // The glare in the reference supports a higher dome than the welcome button.
   assert.ok(recipe.dome > NOVELTY_PINS['welcome-bc-pattison'].construction.dome)
-  assert.ok(FACE_SHAPES.some(({ dome }) => dome === recipe.dome))
+  assert.equal(recipe.dome, 0.06)
   assert.match(recipe.note, /whetstone/)
   const facts = Object.fromEntries(FOREST_BRANCH_PINS['forest-branch-campfires'].parts.overview.panel.blocks.find((block) => block.facts).facts)
   assert.equal(facts['Size in 3D'], '70 × 42 mm (2¾ × 1⅝ in), illustrative')
@@ -259,7 +261,7 @@ test('an oval recipe needs a sound aspect and rim, and a round one has neither',
 test('an oval button keeps its aspect, an even rim and an unfolded face', () => {
   const recipe = FOREST_BRANCH_PINS['forest-branch-campfires'].construction
   for (const aspect of [1, 1.25, recipe.aspect, 2]) {
-    for (const { dome } of FACE_SHAPES) {
+    for (const dome of [0, 0.02, 0.06]) {
       const profile = buttonProfile({ diameterMm: recipe.diameterMm, dome })
       const place = ovalPlacer({ radius: profile.radius, aspect })
       const turns = Array.from({ length: 96 }, (_, j) => (j / 96) * Math.PI * 2)
@@ -287,7 +289,7 @@ test('an oval button keeps its aspect, an even rim and an unfolded face', () => 
 })
 
 test('every pin has a 3D view, so every story can be told on the object', () => {
-  for (const id of pinIds()) assert.ok(ALL_PINS[id].construction, `${id}: no construction`)
+  for (const id of pinIds()) assert.ok(PIN_RECORDS[id].construction, `${id}: no construction`)
 })
 
 test('the society’s buttons have printed-button recipes whose edge carries their drawn ground', () => {
@@ -310,7 +312,7 @@ test('the society’s enamel pin is cut to its drawing’s own outline, with its
   assert.deepEqual(constructionProblems(recipe), [])
   assert.equal(recipe.kind, 'enamel-pin')
   assert.equal(recipe.sizeStatus, 'illustrative')
-  assert.ok(ENAMEL_STYLES.some(({ value }) => value === recipe.enamel))
+  assert.ok(ENAMELS.includes(recipe.enamel))
   const drawing = DRAWINGS['ius-enamel-pin']
   // The outline is the metal body's path, inside the artwork group's offset, painted the metal colour.
   assert.ok(drawing.includes(`<path id="iusp-metal-body" d="${recipe.face.outline.d}" fill="${recipe.face.metal}"/>`))
@@ -370,5 +372,43 @@ test('the enamel pin’s blank is its size, faces forward, and its face maps bac
     const py = view.h * (1 - uv.getY(i))
     const back = enamelFacePoint(recipe, { x: 0, y: 0, ...view }, px, py)
     assert.ok(Math.abs(back.x - position.getX(i)) < 1e-4 && Math.abs(back.y - position.getY(i)) < 1e-4)
+  }
+})
+
+test('shared construction profiles apply defaults without overriding specimen evidence', () => {
+  const face = { svg: 'piece.svg', background: '#fcfcfc' }
+  const evidence = ['Front photograph']
+  const first = roundButton({ face, evidence, dome: 0.034, diameterMm: 44, diameterStatus: 'measured' })
+  const second = roundButton({ face, evidence })
+  assert.equal(first.dome, 0.034)
+  assert.equal(first.diameterMm, 44)
+  assert.equal(first.diameterStatus, 'measured')
+  assert.equal(second.dome, 0.02)
+  assert.equal(second.diameterStatus, 'illustrative')
+  assert.equal(second.fittingStatus, 'generic')
+  const recessed = recessedButton({ face, evidence, fittingStyle: 'brooch-pin', fittingStatus: 'seen' })
+  assert.equal(recessed.backStyle, 'recessed-well')
+  assert.equal(recessed.fittingStatus, 'seen')
+  const oval = ovalButton({ face: { ...face, view: { w: 120, h: 80 }, rim: { cx: 60, cy: 40, rx: 57, ry: 38 } }, evidence })
+  assert.equal(oval.aspect, 1.5)
+  const enamel = enamelPin({ face: ENVIRONMENT_YOUTH_TEAM_PINS['bc-e-team'].construction.face, evidence })
+  assert.equal(enamel.fitting, 'post')
+  assert.equal(enamel.enamel, 'soft')
+  assert.equal(enamel.backFinish, undefined)
+  for (const recipe of [first, second, recessed, oval, enamel]) assert.deepEqual(constructionProblems(recipe), [])
+})
+
+test('every card has a distinct sourced opening and the right format for its model', () => {
+  const openings = new Set()
+  for (const [id, { parts, order, construction }] of Object.entries(PIN_RECORDS)) {
+    const title = parts.overview.story[0]
+    assert.ok(parts.overview.storySources?.length, id)
+    assert.ok(!openings.has(title) && title !== parts.overview.panel.lede, id)
+    openings.add(title)
+    assert.ok(order.length > 1 && PINS[id].title && PINS[id].blurb, id)
+    const expected = construction.kind === 'enamel-pin' ? 'Enamel pin' : construction.shape === 'oval' ? 'Oval button' : 'Round button'
+    assert.equal(PINS[id].format, expected)
+    const reverse = order.filter(key => parts[key].storyCamera === 'back')
+    assert.equal(reverse.length, construction.fittingStatus === 'seen' ? 1 : 0, id)
   }
 })

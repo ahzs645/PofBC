@@ -1,5 +1,5 @@
-import { PINS } from '../catalogue.js'
-import { diameterWords } from '../construction.js'
+import { definePin, pinSeries } from '../pinRecord.js'
+import { diameterWords, faceView, recessedButton } from '../construction.js'
 import { ANNIVERSARY_1987_PIN } from './anniversary1987.js'
 
 const ANNOUNCEMENT = {
@@ -24,11 +24,8 @@ const SHARED_OVAL = {
 }
 const PHOTOGRAPHS = { label: 'Supplied front and reverse photographs, received 6 December 2026; original seller and maker unverified' }
 
-export const THREE_BILLIONTH_TREE_CONSTRUCTION = {
-  kind: 'printed-button', shape: 'round', diameterMm: 57, diameterStatus: 'illustrative',
-  dome: 0.06, finish: 'celluloid', edge: 'rolled',
-  back: 'tin-back', backStyle: 'recessed-well',
-  fitting: 'safety-pin', fittingStyle: 'stamped-wire', fittingStatus: 'seen',
+export const THREE_BILLIONTH_TREE_CONSTRUCTION = recessedButton({
+  fittingStyle: 'stamped-wire', fittingStatus: 'seen',
   face: { svg: 'three-billionth-tree-1993.svg', background: '#F3EFD9' },
   evidence: [
     'The supplied front photograph shows printed green and dark ink under a glossy domed face.',
@@ -37,7 +34,7 @@ export const THREE_BILLIONTH_TREE_CONSTRUCTION = {
     'The lower emblem reuses the requested PofBC Forest Service vector; its heavier lettering and diamond separators differ from the photographed impression.'
   ],
   note: 'Reconstructed from front and back photographs at an illustrative 57 mm diameter. The recessed centre and upper wire follow the observed construction; their depth, thickness and dimensions are estimates.'
-}
+})
 
 const OVAL_LINK = {
   label: 'The shared Forest Service oval',
@@ -45,10 +42,13 @@ const OVAL_LINK = {
   to: { view: 'internal', internal: 'forests', 'internal-logo': 'forest-service' }
 }
 
-export const FOREST_SERVICE_PINS = {
-  'forest-service-75-years-1987': ANNIVERSARY_1987_PIN,
-  'three-billionth-tree-1993': {
+export const FOREST_SERVICE_PINS = pinSeries(
+  ANNIVERSARY_1987_PIN,
+  definePin({
     id: 'three-billionth-tree-1993',
+    title: 'The Three Billionth Tree',
+    blurb: 'Planted in ’93: a green seedling, brush lettering and the Forest Service oval.',
+    when: 'Inscribed 1993',
     construction: THREE_BILLIONTH_TREE_CONSTRUCTION,
     spotlight: { keep: ['tbt-paper'] },
     variations: {
@@ -58,10 +58,9 @@ export const FOREST_SERVICE_PINS = {
         { id: 'white', label: 'White', note: 'A clean white ground for comparison, with the same green and dark ink.', changed: 'with a white ground', swap: [['#F3EFD9', '#FFFFFF']] }
       ]
     },
-    regions: ['headline', 'seedling', 'date', 'emblem', 'body'],
     parts: {
       overview: {
-        label: 'Whole button', box: PINS['three-billionth-tree-1993'].view, pad: 0.04,
+        label: 'Whole button', pad: 0.04,
         panel: {
           eyebrow: 'British Columbia Forest Service · 1993',
           heading: 'The Three Billionth Tree', em: 'Planted in ’93',
@@ -81,7 +80,7 @@ export const FOREST_SERVICE_PINS = {
             { figure: 'front-photo', alt: 'Original photograph of the cream Three Billionth Tree button', caption: 'The supplied front photograph. Colour, perspective and glare are retained as evidence.' }
           ]
         },
-        story: ['The button says The Three Billionth Tree, Planted in ’93. A Ministry of Forests press release reprinted later that year records Minister Dan Miller’s symbolic planting in Kamloops on 4 June 1993.'],
+        story: ['On 4 June 1993, Forests Minister Dan Miller planted a ceremonial tree in Kamloops to mark three billion trees planted in British Columbia. On the button, a single green seedling stands for all three billion.'],
         storySources: [REPORT, MILESTONES]
       },
       headline: {
@@ -147,8 +146,9 @@ export const FOREST_SERVICE_PINS = {
         storySources: [SHARED_OVAL]
       },
       body: {
+        storyCamera: 'back',
         label: 'The button and back', hint: 'recessed centre and upper wire',
-        box: PINS['three-billionth-tree-1993'].view, pad: 0.04,
+        box: faceView(THREE_BILLIONTH_TREE_CONSTRUCTION), pad: 0.04,
         layer: '#tbt-paper',
         panel: {
           eyebrow: 'The object', heading: 'A domed button with a recessed back',
@@ -162,7 +162,6 @@ export const FOREST_SERVICE_PINS = {
         },
         story: ['The reverse shows the indented centre, surrounding metal shoulder and upper wire. The 3D model follows those features at illustrative dimensions.']
       }
-    },
-    order: ['overview', 'headline', 'seedling', 'date', 'emblem', 'body']
-  }
-}
+    }
+  })
+)

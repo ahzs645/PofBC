@@ -89,3 +89,15 @@ test('2019 endorsed guide links open the BC mark in Departmental Logos and prese
   assert.equal(movedGalleryUrl(old + '&mark=endorsed-2019-province-grey-reverse').search,
     '?view=internal&internal=bc-mark&internal-logo=endorsed-2019-province-grey-reverse')
 })
+
+test('a shared category survives a mode change and stays out of detail and register links', () => {
+  const browse = { category: 'schools', mode: 'timeline', year: 1995 }
+  const url = galleryPlaceUrl('https://example.org/PofBC/?gallery-category=local', { browse })
+  assert.equal(url.searchParams.get('gallery-category'), 'schools')
+  assert.equal(url.searchParams.get('gallery-year'), '1995')
+  for (const target of [{ collection: 'bc-hydro' }, { coverage: true }, { subject: 'translink' }, {}]) {
+    const next = galleryPlaceUrl(url, target)
+    assert.equal(next.searchParams.has('gallery-category'), false)
+    assert.equal(next.searchParams.has('gallery-year'), false)
+  }
+})

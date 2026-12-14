@@ -14,7 +14,7 @@
   padding: 12px 20px;
   margin-bottom: var(--gap);
 }
-@media (pointer: coarse) { .shelf-tools { --tool-h: 38px; } }
+@media (pointer: coarse) { .shelf-tools { --tool-h: 44px; } }
 
 .shelf-tools__toggle {
   display: inline-flex;
@@ -77,7 +77,13 @@
 .shelf-tools__search:focus-visible, .shelf-tools__clear:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 @media (max-width: 600px) {
-  .shelf-tools { padding: 12px 16px; gap: 8px 12px; }
+  .shelf-tools { padding: 10px 12px; gap: 8px 10px; }
+  .shelf-tools__toggle { max-width: 100%; }
+  .shelf-tools__toggle button { padding-inline: 9px; }
+  .shelf-tools__count { white-space: normal; }
+  .shelf-tools__clear { min-height: 36px; }
+  .shelf-tools > .button { padding-inline: 5px; min-height: var(--tool-h); }
+  .shelf-tools__filter { gap: 5px; }
   .shelf-tools__search { max-width: none; }
   .shelf-tools .shelf-tools__filter .ui-select { max-width: 200px; }
 }

@@ -81,6 +81,97 @@
    wait until the sheet is closed. */
 .pv-model--short .pin-model__foot, .pv-model--short .pin-model__error { display: none; }
 
+/* Reserve room for the cameras above the artwork on small screens. */
+.pin-viewer {
+  --pin-gutter: clamp(10px, 2vw, 20px);
+  container: pin / size;
+}
+.pin-viewer .patch-stage__tools:empty { display: none; }
+.pin-viewer .badge-stage__cameras { margin-inline: auto; }
+.pin-viewer .patch-stage__bar {
+  justify-content: center;
+  flex-wrap: nowrap;
+  inset-inline: var(--pin-gutter);
+}
+.pin-viewer .segmented { flex-wrap: nowrap; border-radius: 14px; }
+.pin-viewer .badge-stage__cameras .segmented button {
+  min-height: 32px;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+.pin-viewer .badge-stage__pane > .patch__status { inset: 50% 0 auto; transform: translateY(-50%); text-align: center; }
+.pin-viewer .pin-model__foot {
+  flex-wrap: nowrap;
+  inset-inline: var(--pin-gutter);
+  align-items: center;
+  gap: 6px;
+}
+.pin-viewer :is(.pv-ghost, .disclosure__summary) {
+  padding: 6px 12px;
+  min-height: 38px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.pin-model__details { margin: 0 auto 0 0; }
+.pin-model__compare[aria-pressed="true"] { color: var(--bg); background: var(--text); }
+.pin-viewer .badge-stage:has([data-paired="true"]) {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: auto;
+}
+.pin-viewer:has([data-paired="true"]) .patch-stage__bar { position: static; margin: 4px var(--pin-gutter); }
+.pin-viewer:has([data-paired="true"]) .pin-model__foot { position: relative; inset: auto; margin: 4px var(--pin-gutter) 8px; }
+.pin-viewer .badge-stage__panes[data-paired="true"] { grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pin-viewer [data-paired="true"] .badge-stage__pane { position: relative; }
+.pin-model__photo { margin: 0; min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+.pin-model__photo img { width: 100%; height: 100%; object-fit: contain; }
+.pin-model__photo figcaption { color: var(--muted); text-align: center; font-size: 12px; }
+@container pin (aspect-ratio < 1) {
+  .pin-viewer .badge-stage__panes[data-paired="true"] { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr); }
+}
+.pin-model__details .disclosure__summary { flex-wrap: nowrap; font-weight: 500; border: 1px solid var(--line-2); border-radius: 999px; }
+.pin-model__details .disclosure__body { padding: 0; }
+.pin-model__notes {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: min(100%, 42ch);
+  max-height: min(48dvh, 380px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  box-shadow: var(--ui-menu-shadow);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pin-model__notes p, .pin-model__notes ul { margin: 8px 0 0; }
+.pin-model__notes ul { padding-left: 18px; color: var(--muted); }
+.pin-model__notes li + li { margin-top: 6px; }
+.pin-model__details :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+@media (pointer: coarse) {
+  .pin-viewer .badge-stage__cameras .segmented button { min-height: 38px; }
+  .pin-viewer :is(.pv-ghost, .disclosure__summary) { min-height: 44px; }
+}
+@container pin (width < 720px) {
+  .pin-viewer .badge-stage { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .pin-viewer .patch-stage__bar { position: static; margin: 4px var(--pin-gutter); gap: 6px; }
+  .pin-viewer .badge-stage__pane { position: relative; }
+  .pin-viewer .pin-model__foot { position: relative; inset: auto; margin: 4px var(--pin-gutter) 8px; }
+  .pin-viewer .badge-stage__cameras .segmented button { padding-inline: 7px; }
+}
+@container pin (height < 300px) {
+  .pv-model:has(~ .pv-panel) .pin-viewer .pin-model__foot { display: none; }
+}
+@container pin (width < 365px) {
+  .pin-viewer .badge-stage__cameras .segmented button { padding-inline: 5px; }
+  .pin-viewer .badge-stage__cameras { flex-shrink: 0; }
+  .pin-viewer :is(.pv-ghost, .disclosure__summary) { padding-inline: 8px; font-size: 12px; gap: 4px; }
+}
+
 /* A fire-danger sign's 3D view (src/signs/fire-danger/SignModel.jsx) shares this layout; its
    controls are several, side by side. */
 .sign-model__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }

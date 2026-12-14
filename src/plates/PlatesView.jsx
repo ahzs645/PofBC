@@ -20,7 +20,7 @@ import { searchFor } from '../site/navigation.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { PlateViewer } from './PlateViewer.jsx'
 import { YearTimeline } from './PlatesTimeline.jsx'
-import { inUse, lanesOf, spanOf, undash } from './timeline.js'
+import { inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
 import { readPlatePlace, plateUrl } from './platePlace.js'
 import './plates.css'
 import '../posters/shelfTools.css'
@@ -30,6 +30,9 @@ const REGION = BRITISH_COLUMBIA
 const FAMILIES = regionFamilies(REGION)
 const TOTAL = FAMILIES.reduce((n, family) => n + family.formats.length, 0)
 const SPAN = spanOf(REGION.formats)
+const FIRST_DECADE = Math.floor(SPAN[0] / 10) * 10
+const DECADES = Array.from({ length: Math.floor((SPAN[1] - FIRST_DECADE) / 10) + 1 }, (_, i) => FIRST_DECADE + i * 10)
+
 const familyOf = (format) => FAMILIES.find((family) => family.formats.includes(format))
 
 const MODES = [
@@ -140,16 +143,28 @@ export const PlatesView = () => {
 
   const families = useMemo(() => FAMILIES
     .filter((family) => !place.family || family.id === place.family)
-    .map((family) => ({ family, sections: regionSections(REGION, { family: family.id, query: deferredQuery, subtype: place.subtype, includeRelated: !!place.family }) }))
+    .map((family) => {
+      const sections = regionSections(REGION, { family: family.id, query: deferredQuery, subtype: place.subtype, includeRelated: !!place.family })
+      if (!place.decade) return { family, sections }
+      const matching = sections.map((section) => ({
+        ...section, cards: section.cards.filter(({ format }) => inDecade(format, place.decade))
+      })).filter((section) => section.cards.length)
+      return { family, sections: matching }
+    })
     .filter(({ sections }) => sections.some((section) => section.cards.length || section.gap)),
-  [place.family, place.subtype, deferredQuery])
+  [place.family, place.subtype, place.decade, deferredQuery])
   const shown = families.reduce((n, { sections }) => n + sections.reduce((m, s) => m + s.cards.length, 0), 0)
 
   const open = place.plate ? REGION.formats.find((f) => f.id === place.plate) : null
   const openFamilyId = open && place.family && formatsForFamily(REGION, place.family).includes(open) ? place.family : open ? familyOf(open)?.id : null
   const openSubtype = open?.subtype === place.subtype ? place.subtype : null
   const openFamily = useMemo(() => openFamilyId ? {...FAMILIES.find(f => f.id === openFamilyId), formats: formatsForFamily(REGION, openFamilyId, {subtype: openSubtype})} : null, [openFamilyId, openSubtype])
-  const order = useMemo(() => (openFamily ? orderOf(openFamily.id, openSubtype) : []), [openFamily, openSubtype])
+  const order = useMemo(() => {
+    const entries = openFamily ? orderOf(openFamily.id, openSubtype) : []
+    return place.decade && open && inDecade(open, place.decade)
+      ? entries.filter(({ format }) => inDecade(format, place.decade))
+      : entries
+  }, [openFamily, openSubtype, open, place.decade])
 
   // The year timeline: a strip per family, or, with one family chosen, a lane per design.
   const chosen = FAMILIES.find((family) => family.id === place.family)
@@ -209,7 +224,7 @@ export const PlatesView = () => {
         <div className="shelf-tools__toggle" role="group" aria-label="Arrange the plates">
           {MODES.map((option) => (
             <button key={option.value} type="button" title={option.title} aria-pressed={mode === option.value}
-              onClick={() => { if (option.value === mode) return; holdScroll(tools.current); setPlaying(false); go({ ...place, year: option.value === 'year' ? SPAN[1] : null }) }}>
+              onClick={() => { if (option.value === mode) return; holdScroll(tools.current); setPlaying(false); go({ ...place, year: option.value === 'year' ? Math.max(place.decade ?? SPAN[1], SPAN[0]) : null, decade: null }) }}>
               {option.label}
             </button>
           ))}
@@ -228,10 +243,17 @@ export const PlatesView = () => {
             {subtypes.map(subtype => <option key={subtype.id} value={subtype.id}>{subtype.label}</option>)}
           </Select>
         </label>}
+        {mode === 'family' && <label className="shelf-tools__filter">
+          <span>Decade</span>
+          <Select keepPlace value={place.decade ?? ''} onChange={(value) => go({ ...place, decade: value ? Number(value) : null })}>
+            <option value="">All</option>
+            {DECADES.map((decade) => <option key={decade} value={decade}>{decade}s</option>)}
+          </Select>
+        </label>}
         <input type="search" className="shelf-tools__search" aria-label="Search the plates" value={query} placeholder="1953, flag, totem, Expo…" onChange={(event) => setQuery(event.target.value)} />
         <p className="shelf-tools__count" role="status">
-          {mode === 'year' || place.family || place.subtype || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates
-          {(place.family || place.subtype || query) && <> · <button type="button" className="shelf-tools__clear" onClick={() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, subtype: null, plate: null, specimen: null }) }}>Clear filters</button></>}
+          {mode === 'year' || place.family || place.subtype || place.decade || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates
+          {(place.family || place.subtype || place.decade || query) && <> · <button type="button" className="shelf-tools__clear" onClick={() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, subtype: null, decade: null }) }}>Clear filters</button></>}
         </p>
       </div>
 
@@ -249,8 +271,8 @@ export const PlatesView = () => {
               // where it is on screen (holdScroll.js).
               onRow={chosen ? undefined : (id) => { holdScroll(timeline.current); go({ ...place, family: id, subtype: null }) }}
               note={chosen
-                ? `${chosen.label}: each bar is one design, across the years it was issued or valid; those in use in ${place.year} are highlighted.`
-                : `Each bar is a design, across the years it was issued or valid; those in use in ${place.year} are highlighted. Choose a family to see its designs one by one.`}
+                ? `${chosen.label} designs in use in ${place.year} are highlighted.`
+                : `Highlighted bars show plates in use in ${place.year}. Select a family for individual designs.`}
             />
           </section>
           <section className="plates__family" aria-labelledby="plates-in-use">
@@ -260,7 +282,7 @@ export const PlatesView = () => {
               <p>
                 {usingCount === 0
                   ? (deferredQuery ? `No plates in use in ${place.year} match “${deferredQuery}”.` : `PlateForge has no ${chosen ? chosen.label.toLowerCase() + ' ' : ''}plates dated to ${place.year}.`)
-                  : 'Issued that year, or still valid from an earlier issue: a multi-year base renewed with tabs or decals counts in every year it was on the road.'}
+                  : 'Includes older designs renewed with tabs or decals.'}
               </p>
             </header>
             {using.map(({ family, formats }) => (
@@ -287,14 +309,14 @@ export const PlatesView = () => {
         </>
       )}
 
-      {mode === 'family' && shown === 0 && <p className="plates__empty" role="status">No plates match “{query}”.</p>}
+      {mode === 'family' && shown === 0 && <p className="plates__empty" role="status">No plates match {query.trim() ? `“${query}”` : 'these filters'}.</p>}
 
       {mode === 'family' && families.map(({ family, sections }) => (
         <section key={family.id} className="plates__family" aria-labelledby={`plates-${family.id}`}>
           <header className="plates__family-head">
             <h3 id={`plates-${family.id}`}>
               <a
-                href={searchFor({ view: 'plates', family: family.id, subtype: place.subtype })}
+                href={searchFor({ view: 'plates', family: family.id, subtype: place.subtype, decade: place.decade })}
                 // Narrows the plates to this family: the ones above it go, and its heading stays under
                 // the finger as far as the page allows (holdScroll.js).
                 onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); holdScroll(event.currentTarget); go({ ...place, family: family.id, plate: null, specimen: null }) } }}
@@ -326,7 +348,7 @@ export const PlatesView = () => {
                       key={format.id}
                       format={format}
                       meta={meta}
-                      href={searchFor({ view: 'plates', family: place.family, subtype: place.subtype, plate: format.id })}
+                      href={searchFor({ view: 'plates', family: place.family, subtype: place.subtype, decade: place.decade, plate: format.id })}
                       onOpen={() => go({ ...place, plate: format.id, specimen: null }, format.id)}
                       cardRef={(element) => { cards.current[format.id] = element }}
                     />

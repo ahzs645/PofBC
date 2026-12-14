@@ -4,7 +4,7 @@ import { POSTER_BLACK } from './logo/renderLogo.js'
 
 export const logoTarget = ({ getSvg, tag }) => ({
   id: 'logo',
-  label: 'The logo as configured',
+  label: 'Logo',
   getSvg,
   inches: (aspect) => ({ w: 8, h: 8 * aspect }),
   widths: [512, 1024, 2048, 4096],
@@ -13,6 +13,6 @@ export const logoTarget = ({ getSvg, tag }) => ({
     { name: 'Poster black', value: POSTER_BLACK },
     { name: 'White', value: '#ffffff' }
   ],
-  vectorNote: (format) => (format === 'pdf' ? 'An 8 inch wide page, vector, type already outlined.' : 'Type outlined; nothing in the file refers to a font.'),
+  vectorNote: (format) => (format === 'pdf' ? '8 in wide. Vector artwork with outlined lettering.' : 'Vector artwork with outlined lettering.'),
   fileName: (spec, width) => `bc-logo-${tag}${width ? `-${width}` : ''}.${spec.ext}`
 })

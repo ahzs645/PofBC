@@ -64,7 +64,7 @@ export function ExportDialog({ open, onClose, targets, target, onTarget, initial
         blob = await exportSvg(svg, { format, width, inches, background: bg })
       }
       downloadBlob(blob, fileName)
-      setStatus({ ok: true, text: `Saved ${fileName} (${formatBytes(blob.size)}).` })
+      setStatus({ ok: true, text: `Download started · ${formatBytes(blob.size)}` })
     } catch (error) {
       setStatus({ ok: false, text: error.message || String(error) })
     } finally {
@@ -84,10 +84,10 @@ export function ExportDialog({ open, onClose, targets, target, onTarget, initial
           {FORMAT_ORDER.map((f) => (
             <button key={f} type="button" className="pv-format-btn" aria-pressed={format === f} disabled={!supported[f]} title={supported[f] ? FORMATS[f].note : 'This browser cannot encode this format'} onClick={() => setFormat(f)}>
               <b>{FORMATS[f].label}</b>
-              <span>{FORMATS[f].note}</span>
             </button>
           ))}
         </div>
+        <p className="pv-dialog-note">{spec.vector && t.vectorNote ? t.vectorNote(format) : spec.note}</p>
       </div>
 
       {!spec.vector && (
@@ -128,7 +128,7 @@ export function ExportDialog({ open, onClose, targets, target, onTarget, initial
               </label>
             )}
           </div>
-          {custom && <p className="pv-dialog-note">Any width from {MIN_WIDTH} to {widest} px{widest < MAX_WIDTH ? '; this sheet is tall, so its whole canvas sets the limit' : ''}.</p>}
+          {custom && <p className="pv-dialog-note">{MIN_WIDTH}–{widest} px</p>}
           {t.largeNote && width >= t.largeNote.from && <p className="pv-dialog-note">{t.largeNote.text}</p>}
           {t.backgrounds && (
             <Segmented label="Background" value={background} onChange={setBackground} style={{ marginTop: 8 }} options={t.backgrounds.map((b) => ({
@@ -137,8 +137,6 @@ export function ExportDialog({ open, onClose, targets, target, onTarget, initial
           )}
         </div>
       )}
-
-      {spec.vector && t.vectorNote && <p className="pv-dialog-note">{t.vectorNote(format)}</p>}
 
       <div className="pv-dialog-foot">
         <code className="pv-file-name">{fileName}</code>

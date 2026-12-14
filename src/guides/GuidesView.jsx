@@ -34,10 +34,9 @@ export const GuidesView = () => {
   if (tool) return <Suspense fallback={<p role="status">Opening the guide tools…</p>}><GuideTools options={tool} manualBase={`${BASE}visual-guides/`} /></Suspense>
   return <>
     <section className="guides-tools-entry" aria-label="Create a guide">
-      <div><h2>Make a guide from a template</h2><p>Use the brand’s guide, preserve a manual page’s layout, or inspect the measurements connected to its artwork.</p></div>
       <div className="guides-tools-entry__actions">
         <SiteLink className="button" to={guideToolParams()}>Create a guide</SiteLink>
-        <SiteLink className="button button--quiet" to={guideToolParams({ tool: 'connected' })}>Inspect connected diagrams</SiteLink>
+        <SiteLink className="button button--quiet" to={guideToolParams({ tool: 'connected' })}>Inspect diagrams</SiteLink>
       </div>
     </section>
     <ManualLibrary

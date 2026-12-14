@@ -23,7 +23,7 @@ import { Slogan } from './panels/Slogan.jsx'
 // The drawing refers to its photograph by a bare file name; the bundle gives it a hashed one.
 const prepare = (raw) => raw.replace('href="forest.jpg"', `href="${forestPhoto}"`)
 
-function useCoastal({ svg, part, select, openExport, tour }) {
+function useCoastal({ svg, part, select, openExport }) {
   const [sectionFocus, setSectionFocus] = useState(null)
   const [sectionZoom, setSectionZoom] = useState(null)
   const [hlTitle, setHlTitle] = useState(true)
@@ -60,7 +60,7 @@ function useCoastal({ svg, part, select, openExport, tour }) {
   const className = (part === 'title' && hlTitle ? 'pv-hl-title ' : '') + (part === 'slogan' && hlSlogan ? 'pv-hl-slogan' : '')
 
   const content = {
-    overview: <Overview onSelect={select} onTour={tour.toggle} touring={tour.playing} />,
+    overview: <Overview onSelect={select} />,
     photograph: <Photograph />,
     title: <Title glyphs={glyphs.title} highlight={hlTitle} onHighlight={setHlTitle} />,
     copy: <Copy focus={sectionFocus} zoom={sectionZoom} onFocus={setSectionFocus} onZoom={setSectionZoom} />,

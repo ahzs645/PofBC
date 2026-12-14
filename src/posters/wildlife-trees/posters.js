@@ -104,8 +104,7 @@ export const WILDLIFE_TREES = {
           ] },
           { palette: [{ name: 'The one ink', value: INK }, { name: 'Paper', value: '#FFFFFF' }] },
           { note: 'A reconstruction. The penwork is rebuilt as filled Bézier outlines fitted to the scan, the lettering is set again in a substitute face, and the two logos are this site’s own drawings placed where the printed ones are. The site shows a lighter copy of the master. Each part’s panel says what was repaired and what was left as found.' },
-          { h: 'Read it as a story' },
-          'The Story button (or S) reads the poster from top to bottom: scroll, and the drawing follows.',
+          { h: 'Publication history' },
           'The Province still hosts a scan of this sheet, as Side 2 of its Stand-level Biodiversity Brochure: the same tree, portraits, copy and signatures. Its 2006 guidance on wildlife trees records a first policy in 1985, an update in February 2000 and an evaluation in 2002. That is the setting the poster belongs to; no publication record yet says which of them, if any, it was made for.',
           { sources: [OFFICIAL_COPY_SOURCE, PUBLICATIONS_SOURCE, GUIDANCE_SOURCE] }
         ]

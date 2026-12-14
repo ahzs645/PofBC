@@ -98,21 +98,14 @@ const CommissionRegisterLink = ({ onOpenRegister }) => (
   }}>Commissions</a>
 )
 
-export const IdentityCoverageOverview = ({ onOpenRegister }) => {
-  const summary = coverageSummary()
-  return (
-    <div className="identity-overview">
-      <p className="identity-overview__counts">
-        <strong>{summary.subjects}</strong> subjects · <strong>{summary.held}</strong>{' '}
-        <span className="identity-overview__wide">with artwork</span><span className="identity-overview__compact">held</span>
-        {' · '}<strong>{summary.sources}</strong> leads
-      </p>
-      <button type="button" className="identity-primary" aria-label="Browse the register" onClick={() => onOpenRegister()}>
-        <span>Browse<span className="identity-overview__wide"> the register</span></span><span aria-hidden="true">→</span>
-      </button>
-    </div>
-  )
-}
+export const IdentityCoverageOverview = ({ onOpenRegister }) => (
+  <div className="identity-overview">
+    <span className="identity-overview__counts">{IDENTITY_COVERAGE.length} subjects</span>
+    <button type="button" className="identity-primary" onClick={() => onOpenRegister()}>
+      Browse the register <span aria-hidden="true">→</span>
+    </button>
+  </div>
+)
 
 const located = (subjects) => {
   const count = subjects.filter((subject) => subject.state === 'source-located').length

@@ -1,5 +1,5 @@
-import { PINS } from '../catalogue.js'
-import { diameterWords } from '../construction.js'
+import { definePin } from '../pinRecord.js'
+import { diameterWords, faceView, recessedButton } from '../construction.js'
 
 const PHOTO_SOURCE = {
   label: 'Supplied front and reverse photographs, received 10 December 2026; original photographs retain their seller watermark'
@@ -17,11 +17,8 @@ const OVAL_LINK = {
   to: { view: 'internal', internal: 'forests', 'internal-logo': 'forest-service' }
 }
 
-export const ANNIVERSARY_1987_CONSTRUCTION = {
-  kind: 'printed-button', shape: 'round', diameterMm: 57, diameterStatus: 'illustrative',
-  dome: 0.06, finish: 'celluloid', edge: 'rolled',
-  back: 'tin-back', backStyle: 'recessed-well',
-  fitting: 'safety-pin', fittingStyle: 'brooch-pin', fittingColor: '#aa8b42', fittingStatus: 'seen',
+export const ANNIVERSARY_1987_CONSTRUCTION = recessedButton({
+  fittingStyle: 'brooch-pin', fittingColor: '#aa8b42', fittingStatus: 'seen',
   face: { svg: 'forest-service-75-years-1987.svg', background: '#F3F5ED' },
   evidence: [
     'The supplied front shows a glossy round printed button with an ivory and green design.',
@@ -32,19 +29,22 @@ export const ANNIVERSARY_1987_CONSTRUCTION = {
     'The refined print follows the separately supplied clean layout guide; that image places the oval and ribbon lower than the original photograph.'
   ],
   note: 'Visual reconstruction from the front and back photographs. The recessed back and brass-coloured safety pin follow the specimen; the 57 mm diameter and all depths are illustrative.'
-}
+})
 
-const view = PINS['forest-service-75-years-1987'].view
+const view = faceView(ANNIVERSARY_1987_CONSTRUCTION)
 
-export const ANNIVERSARY_1987_PIN = {
+export const ANNIVERSARY_1987_PIN = definePin({
   id: 'forest-service-75-years-1987',
+  title: 'Managing For The Future',
+  blurb: 'The Forest Service’s 75th anniversary: 1912–1987, with a green forest and the shared oval.',
+  when: 'Inscribed 1987',
   construction: ANNIVERSARY_1987_CONSTRUCTION,
   spotlight: { keep: ['fs75-paper'] },
   // Hit targets are painted back to front; the reading order stays below with the stories.
   regions: ['body', 'trees', 'emblem', 'anniversary', 'slogan'],
   parts: {
     overview: {
-      label: 'Whole button', box: view, pad: 0.04,
+      label: 'Whole button', pad: 0.04,
       panel: {
         eyebrow: 'British Columbia Forest Service · 1912–1987',
         heading: 'Managing For The Future',
@@ -62,7 +62,7 @@ export const ANNIVERSARY_1987_PIN = {
           { sources: [PHOTO_SOURCE, GUIDE_SOURCE, OVAL_SOURCE] }
         ]
       },
-      story: ['The ribbon marks 75 years from 1912 to 1987. “Managing For The Future” runs across a pale green forest beneath the Forest Service oval.'],
+      story: ['In 1987 the Forest Service marked 75 years with a message about what came next. The dates fit on a small ribbon, while “Managing For The Future” stretches across a forest of young trees.'],
       storySources: [PHOTO_SOURCE]
     },
     emblem: {
@@ -135,6 +135,7 @@ export const ANNIVERSARY_1987_PIN = {
       storySources: [PHOTO_SOURCE]
     },
     body: {
+      storyCamera: 'back',
       label: 'Button and pin back', hint: 'rolled rim and brass-coloured pin',
       box: view, pad: 0.04,
       layer: '#fs75-paper',
@@ -156,6 +157,5 @@ export const ANNIVERSARY_1987_PIN = {
       story: ['The reverse has a broad metal shoulder around a recessed centre and a brass-coloured safety pin below it. The 3D version follows that construction at illustrative dimensions.'],
       storySources: [PHOTO_SOURCE]
     }
-  },
-  order: ['overview', 'emblem', 'anniversary', 'slogan', 'trees', 'body']
-}
+  }
+})

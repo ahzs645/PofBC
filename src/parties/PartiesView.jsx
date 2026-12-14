@@ -271,7 +271,7 @@ export const PartiesView = () => {
     <main className="parties">
       <header className="parties__intro">
         <h2>Political party logos</h2>
-        <p>{PARTY_COUNTS.designs} designs across {PARTY_COUNTS.withArtwork} party collections. The historical roster covers {PARTY_COUNTS.parties} parties and electoral labels.</p>
+        <p>{PARTY_COUNTS.designs} designs · {PARTY_COUNTS.withArtwork} collections · {PARTY_COUNTS.parties} parties and labels</p>
       </header>
 
       <div className="parties__toolbar" role="search" aria-label="Find party artwork">

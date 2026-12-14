@@ -10,15 +10,8 @@
   margin: 0 auto;
 }
 :root[data-theme='dark'] .courts { --court-blue: #92b9ed; --court-teal: #74cabb; --court-amber: #e0b348; --court-purple: #c2a1e8; --court-rust: #f3a08a; }
-.courts__header { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 40px; align-items: end; padding: 34px 8px 30px; }
 .courts__eyebrow { margin: 0 0 12px; color: var(--ink-muted); font-size: .68rem; line-height: 1.5; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
-.courts__header h2 { margin: 0; font-size: clamp(38px, 4.9vw, 66px); font-weight: 600; line-height: 1.05; letter-spacing: -.055em; }
-.courts__intro { margin: 16px 0 0; max-width: 48ch; font-size: 1.02rem; color: var(--ink-muted); line-height: 1.6; }
-.courts__header-note { border-left: 2px solid var(--court-amber); padding-left: 22px; max-width: 390px; }
-.courts__header-note > span { color: var(--court-amber); font-size: .75rem; font-weight: 600; }
-.courts__header-note p { font-size: .82rem; line-height: 1.6; margin: 8px 0 10px; }
-.courts__header-note small { color: var(--ink-muted); font-size: .71rem; }
-.courts__controls { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--mid); padding: 20px 0 0; }
+.courts__controls { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
 .courts__controls > label { display: grid; min-width: 0; gap: 7px; font-size: .74rem; font-weight: 550; }
 .courts__scenario-label { flex: 1 1 250px; }
 .courts__scope-label { flex: 0 1 205px; }
@@ -30,18 +23,17 @@
 .courts__button { min-height: 42px; padding: 9px 12px; border: 1px solid var(--mid); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; font-size: .75rem; cursor: pointer; }
 .courts__button:hover { background: var(--hover); }
 .courts__notice { min-height: 17px; margin: 8px 0; font-size: .72rem; color: var(--ink-muted); }
+.courts__notice:empty { min-height: 0; margin: 12px 0; }
 .courts__workspace { display: grid; grid-template-columns: minmax(270px, 330px) minmax(0, 1fr); gap: 18px; align-items: start; }
 .courts__sidebar { display: grid; gap: 16px; min-width: 0; }
 .courts__detail { padding: 23px; border: 1px solid var(--mid); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
 .courts__detail-top { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
 .courts__detail-top .courts__eyebrow { margin-bottom: 0; }
 .courts__detail h3 { margin: 14px 0; font-size: 1.65rem; line-height: 1.12; font-weight: 600; letter-spacing: -.045em; }
-.courts__overview h3 { margin-top: 0; font-size: 2rem; }
+.courts__overview h3 { margin-top: 0; font-size: 1.25rem; }
 .courts__detail-summary { margin: 14px 0 0; font-size: .84rem; line-height: 1.65; }
 .courts__text-button { padding: 3px 0; border: 0; color: var(--ink-muted); background: transparent; font: inherit; font-size: .72rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .courts__text-button:hover { color: var(--ink); }
-.courts__steps { display: grid; gap: 13px; padding-left: 17px; margin: 22px 0; font-size: .79rem; line-height: 1.6; color: var(--ink-muted); }
-.courts__steps strong { color: var(--ink); font-weight: 600; }
 .courts__muted { color: var(--ink-muted); font-size: .75rem; line-height: 1.6; }
 .courts__detail-section { margin-top: 22px; padding-top: 19px; border-top: 1px solid var(--outline); }
 .courts__detail-section h4 { margin: 0 0 12px; font-size: .84rem; font-weight: 650; }
@@ -146,15 +138,11 @@
 @media (max-width: 1050px) {
   .courts__workspace { grid-template-columns: minmax(245px, 290px) minmax(0, 1fr); gap: 13px; }
   .courts__detail { padding: 19px; }
-  .courts__header { gap: 26px; }
   .courts__footer { grid-template-columns: 1fr 1fr; }
   .courts__footer > a { grid-column: 1 / -1; }
   .courts-graph__caption { flex-direction: column; gap: 5px; }
 }
 @media (max-width: 760px) {
-  .courts__header { grid-template-columns: 1fr; gap: 23px; padding: 26px 3px 24px; }
-  .courts__header-note { max-width: none; padding-left: 15px; }
-  .courts__header-note p { max-width: 70ch; }
   .courts__controls { gap: 10px; }
   .courts__scenario-label { flex-basis: 100%; }
   .courts__scope-label { flex: 1 1 155px; }
@@ -172,7 +160,6 @@
   .courts__body-list { max-height: 420px; }
   .courts__route-list { padding: 15px; }
   .courts__footer { grid-template-columns: 1fr; gap: 14px; }
-  .courts__header h2 { font-size: 43px; }
 }
 @media print {
   .courts__actions, .courts__search, .courts-graph__tools, .courts__directory, .courts__controls { display: none; }

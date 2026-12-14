@@ -44,7 +44,7 @@ export const SERIES = [
   {
     id: 'noxious-weeds',
     title: 'Noxious Weeds',
-    kind: 'Ministry of Forests campaign · PDFs made in 1999 and 2000',
+    kind: 'Ministry of Forests campaign',
     posters: ['shattering-the-environment', 'explosion-in-slow-motion']
   },
   {
@@ -77,7 +77,8 @@ export const SERIES = [
  * large to fetch on spec says `prefetch: false`, and is loaded only when opened.
  *
  * `issuer`, `subject` and `format` are what the shelf filters by (FACETS, below), in a few broad
- * words each; `blurb` is one line on what the piece asks or says, shown on its card.
+ * words each. `blurb` describes the card for screen readers. A long headline can have a
+ * shorter `viewerTitle` for the toolbar while it is already on the drawing.
  */
 export const POSTERS = {
   'rule-of-road-1920': {
@@ -106,6 +107,7 @@ export const POSTERS = {
   },
   'super-natural-spring': {
     id: 'super-natural-spring', series: 'tourism', issuer: 'Province of British Columbia',
+    viewerTitle: 'Spring orcas',
     subject: 'Coastal travel', format: 'Magazine ad', made: 'mixed',
     title: 'So many of our visitors return in Spring.', when: '1984, from the creators’ published account',
     blurb: 'Returning orcas introduce a spring invitation to British Columbia.',
@@ -116,6 +118,7 @@ export const POSTERS = {
   },
   'super-natural-ferries': {
     id: 'super-natural-ferries', series: 'tourism', issuer: 'Province of British Columbia',
+    viewerTitle: 'Gulf Islands ferry',
     subject: 'Coastal travel', format: 'Magazine ad', made: 'mixed',
     title: 'Our good ferries take you to some very enchanted islands.',
     when: 'Publication date unestablished · campaign awarded in 1985',
@@ -127,6 +130,7 @@ export const POSTERS = {
   },
   'super-natural-lake': {
     id: 'super-natural-lake', series: 'tourism', issuer: 'Province of British Columbia',
+    viewerTitle: 'Mountain lake',
     subject: 'Mountain travel', format: 'Magazine ad', made: 'mixed',
     title: 'Take away our great hotels, fine restaurants, markets and sparkling nightlife and what’s left?',
     when: 'Publication date unestablished · campaign awarded in 1985',

@@ -98,14 +98,6 @@ const HolderCard = ({ holder, onOpen, feature = false }) => (
 
 const Index = ({ onOpen }) => (
   <>
-    <div className="arms__intro">
-      <h2>Coats of Arms</h2>
-      <p>
-        The Province’s arms and their dated drawings, and the registered arms of B.C.’s public
-        bodies, each linked to its record in the Canadian Heraldic Authority’s register or another
-        primary source.
-      </p>
-    </div>
     <ul className="arms__grid arms__grid--feature">
       <HolderCard holder={PROVINCE} onOpen={onOpen} feature />
     </ul>
@@ -114,7 +106,7 @@ const Index = ({ onOpen }) => (
       if (!holders.length) return null
       return (
         <section key={group.id} className="arms__group" aria-labelledby={`arms-group-${group.id}`}>
-          <h3 id={`arms-group-${group.id}`}>{group.title}</h3>
+          <h2 id={`arms-group-${group.id}`}>{group.title}</h2>
           <p className="arms__group-description">{group.description}</p>
           <ul className="arms__grid">
             {holders.map((holder) => <HolderCard key={holder.id} holder={holder} onOpen={onOpen} />)}

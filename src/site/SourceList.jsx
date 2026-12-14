@@ -4,7 +4,11 @@
 
 /** A link to a page outside the site, opened in a new tab and marked as such. */
 export const ExternalLink = ({ href, className, children }) => (
-  <a className={className} href={href} target="_blank" rel="noreferrer">{children}<span aria-hidden="true"> ↗</span></a>
+  <a className={className} href={href} target="_blank" rel="noreferrer">
+    {children}&#8288;<svg aria-hidden="true" width="0.95em" height="0.8em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M4 13 14 3M5 3h9v9" />
+    </svg>
+  </a>
 )
 
 /**

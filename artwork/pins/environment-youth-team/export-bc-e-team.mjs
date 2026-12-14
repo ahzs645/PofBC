@@ -139,7 +139,7 @@ built.group.traverse(mesh => {
 const caveats = [
   'Modern reconstruction from photographs; not an original manufacturer model or measured scan.',
   'Width is nominal and illustrative; a dealer describes an approximately three-quarter-inch specimen.',
-  'Thickness and post dimensions are illustrative. The application engine uses generic post and butterfly-clutch geometry; it does not reproduce the photographed round gold clutch exactly.',
+  'The reverse photograph shows the stippled finish and round gold-tone clutch. The grain, thickness, post and clutch dimensions are estimates.',
   'Colours and enamel/metal finishes are photographic estimates, not an official material specification.',
   'The outline is extruded geometry; lettering and enamel boundaries are texture/bump shading, not separate raised manufacturing solids.',
   'The GLB uses EXT_materials_bump. Viewers without that optional extension may display the colour and metalness textures with reduced surface relief.',
@@ -244,7 +244,9 @@ const faceMaterial = gltf.materials.find(material => material.name === 'enamel f
 assert.ok(faceMaterial?.pbrMetallicRoughness.baseColorTexture)
 assert.ok(faceMaterial.pbrMetallicRoughness.metallicRoughnessTexture)
 assert.ok(faceMaterial.extensions?.EXT_materials_bump?.bumpTexture, 'Bump map exported through supported exporter extension')
-assert.ok(images.length >= 3, 'Colour, finish and bump maps embedded')
+const backMaterial = gltf.materials.find(material => material.name === 'plated metal')
+assert.ok(backMaterial?.normalTexture, 'The reverse carries the stippled normal map')
+assert.ok(images.length >= 4, 'Colour, finish, face relief and reverse texture embedded')
 for (const material of gltf.materials) for (const property of ['metallicFactor', 'roughnessFactor']) if (material.pbrMetallicRoughness?.[property] !== undefined) assert.ok(Number.isFinite(material.pbrMetallicRoughness[property]))
 
 const report = {

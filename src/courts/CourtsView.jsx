@@ -68,13 +68,10 @@ const BodyDetail = ({ body, visibleRoutes = COURT_ROUTES, restricted = false, on
   </article>
 }
 
-const Overview = ({ scenario }) => <article className="courts__detail courts__overview">
-  <p className="courts__eyebrow">How to read the graph</p>
-  <h3>Follow the decision.</h3>
-  <p className="courts__detail-summary">Courts and tribunals have different responsibilities. The route to another body depends on the type of decision and the law that applies.</p>
-  <ol className="courts__steps"><li><strong>Choose a pathway.</strong> Explore a case type, or find a court or tribunal below.</li><li><strong>Select a connection.</strong> Read the conditions and sources behind each arrow.</li><li><strong>Check the next step.</strong> An appeal, judicial review and internal review have different purposes.</li></ol>
-  {scenario?.stopNote && <p className="courts__stop-note">{scenario.stopNote}</p>}
-  <p className="courts__muted">A selected body shows its immediate connections. A pathway shows the specific connections documented for that example.</p>
+const Overview = () => <article className="courts__detail courts__overview">
+  <h3>How to read a route</h3>
+  <p className="courts__detail-summary">An arrow points to the body that may review a decision. Select it for conditions and sources.</p>
+  <p className="courts__muted">The available routes depend on the decision and the law that applies.</p>
 </article>
 
 export const CourtsView = () => {
@@ -141,19 +138,16 @@ export const CourtsView = () => {
     setNotice('Downloaded the visible bodies, routes and their source records.')
   }
   const copyLink = async () => {
-    try { await navigator.clipboard.writeText(globalThis.location.href); setNotice('Link copied. It includes the current pathway and selection.') }
+    try { await navigator.clipboard.writeText(globalThis.location.href); setNotice('Link copied.') }
     catch { setNotice('Copy the address from your browser to share this selection.') }
   }
   const graphTitle = restricted ? scenario.label : bodyGraphFocus ? `Connections: ${bodyGraphFocus.shortLabel || bodyGraphFocus.label}` : selectedRoute ? `Route: ${selectedRoute.label}` : place.scenario === 'overview' && place.scope !== 'bc' ? scopeLabels[place.scope] : scenario?.label || 'All documented routes'
 
   return <main className="courts">
-    <header className="courts__header">
-      <div><p className="courts__eyebrow">Justice in British Columbia</p><h2>Courts &amp; tribunals</h2><p className="courts__intro">Explore the bodies, the cases they hear, and the routes for challenging a decision.</p></div>
-      <div className="courts__header-note"><span>Appeal · Judicial review · Internal review</span><p>A route depends on the decision and the governing law. Every connection includes its conditions and sources.</p><small>Sources checked {dateLabel(REVIEWED_AT)}</small></div>
-    </header>
+    <h2 className="courts__sr-only">Courts &amp; tribunals</h2>
 
     <section className="courts__controls" aria-label="Explore court pathways">
-      <label className="courts__scenario-label"><span>Explore a pathway</span><Select value={place.scenario} onChange={selectScenario} aria-label="Explore a pathway">{COURT_SCENARIOS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}{!COURT_SCENARIOS.some((entry) => entry.id === 'all') && <option value="all">All documented connections</option>}</Select></label>
+      <label className="courts__scenario-label"><span>Case or pathway</span><Select value={place.scenario} onChange={selectScenario} aria-label="Explore a pathway">{COURT_SCENARIOS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}{!COURT_SCENARIOS.some((entry) => entry.id === 'all') && <option value="all">All documented connections</option>}</Select></label>
       <label className="courts__scope-label"><span>Jurisdiction</span><Select value={place.scope} onChange={(scope) => changePlace({ scope, scenario: scope === 'bc' ? 'overview' : 'all', bodyId: '', routeId: '' })} aria-label="Jurisdiction">{Object.entries(scopeLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</Select></label>
       <Segmented ariaLabel="Court view" compact value={place.mode} onChange={(mode) => changePlace({ mode })} options={[{ value: 'graph', label: 'Graph' }, { value: 'list', label: 'Route list' }]} />
       <div className="courts__actions"><button type="button" className="courts__button" onClick={copyLink}>Share link</button><button type="button" className="courts__button" onClick={download}>Export JSON</button></div>
@@ -162,11 +156,11 @@ export const CourtsView = () => {
 
     <div className="courts__workspace">
       <aside className="courts__sidebar" aria-label="Court and route details">
-        {notFound ? <article className="courts__detail"><h3>Selection not found</h3><p className="courts__muted">This link refers to a body or route that is not in the current catalogue.</p><button type="button" className="courts__text-button" onClick={closeDetail}>Return to the pathway</button></article> : selectedRoute ? <RouteDetail route={selectedRoute} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} onSelectBody={selectBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : selectedBody ? <BodyDetail body={selectedBody} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} restricted={restricted} onExploreAll={exploreBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : <Overview scenario={scenario} />}
+        {notFound ? <article className="courts__detail"><h3>Selection not found</h3><p className="courts__muted">This link refers to a body or route that is not in the current catalogue.</p><button type="button" className="courts__text-button" onClick={closeDetail}>Return to the pathway</button></article> : selectedRoute ? <RouteDetail route={selectedRoute} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} onSelectBody={selectBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : selectedBody ? <BodyDetail body={selectedBody} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} restricted={restricted} onExploreAll={exploreBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : <Overview />}
         <section className="courts__directory" aria-labelledby="courts-directory-title">
           <div className="courts__directory-heading"><h3 id="courts-directory-title">Find a body</h3><span>{directory.length}</span></div>
           <label className="courts__search"><span className="courts__sr-only">Search courts and tribunals</span><input type="search" placeholder="Name, abbreviation or subject…" value={place.query} onChange={(event) => changePlace({ query: event.target.value }, true)} /></label>
-          <p className="courts__directory-context">{scopeLabels[place.scope]} · Courts, tribunals and review bodies</p>
+          <p className="courts__directory-context">{scopeLabels[place.scope]}</p>
           {directory.length > 0 ? <ul className="courts__body-list">{directory.map((body) => <li key={body.id}><button type="button" aria-pressed={body.id === place.bodyId} onClick={() => exploreBody(body.id)}><span>{kindLabels[body.kind]}</span><strong>{body.label}</strong><span aria-hidden="true" className="courts__body-open">↗</span></button></li>)}</ul> : <div className="courts__empty"><p>No bodies match “{place.query}” in this jurisdiction.</p><button type="button" className="courts__text-button" onClick={() => changePlace({ query: '', scope: 'all' }, true)}>Search all bodies</button></div>}
         </section>
       </aside>
@@ -179,6 +173,6 @@ export const CourtsView = () => {
         {place.mode === 'graph' ? <CourtsGraph nodes={graph.nodes} routes={graph.routes} selectedBodyId={place.bodyId} selectedRouteId={place.routeId} onSelectBody={selectBody} onSelectRoute={selectRoute} onShowRoutes={() => changePlace({ mode: 'list' })} /> : <div className="courts__route-list" aria-label="Documented routes">{graph.routes.length ? graph.routes.map((route) => <RouteCard key={route.id} route={route} selected={route.id === place.routeId} onSelect={selectRoute} />) : <p className="courts__empty">No routes are documented in this selection.</p>}</div>}
       </section>
     </div>
-    <footer className="courts__footer"><p>This is an educational map of selected pathways. The linked legislation and official guidance give the eligibility rules, time limits and procedures for a particular decision.</p><p>Tribunals are shown by their review routes. Their position in the diagram does not place them under a court’s administration.</p><SiteLink to={{ view: 'government' }}>Explore the government graph <span aria-hidden="true">↗</span></SiteLink></footer>
+    <footer className="courts__footer"><p>This is an educational map of selected pathways. The linked legislation and official guidance give the eligibility rules, time limits and procedures for a particular decision. Sources checked {dateLabel(REVIEWED_AT)}.</p><p>Tribunals are shown by their review routes. Their position in the diagram does not place them under a court’s administration.</p><SiteLink to={{ view: 'government' }}>Explore the government graph <span aria-hidden="true">↗</span></SiteLink></footer>
   </main>
 }

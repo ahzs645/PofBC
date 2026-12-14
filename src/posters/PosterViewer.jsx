@@ -13,8 +13,8 @@
 // view of the object (`model`, a lazy component given the piece and its module) gets a Drawing / 3D
 // switch in the top bar, and the model takes the drawing's place on the stage until it is switched
 // back. It is a mode of the same viewer, not a window of its own: the open part, the story and the
-// tour carry on in it, and the model is told the open part and how to open another. A piece with a
-// model tells its story on the model: starting the story switches to it.
+// tour carry on in it, and the model is told the open part and how to open another. Pins start in 3D,
+// and keep a reader's explicit drawing choice when they open the story.
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
@@ -37,10 +37,7 @@ import { posterTarget } from './export/targets.js'
 import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from './ui/Segmented.jsx'
 
-const PANEL_INSET = 440 + 40
-// Keep in step with --pv-dock-h and the narrow sheet's height in posters.css.
-const DOCK_HEIGHT = 60
-const SHEET_SHARE = 0.52
+const NO_INSET = { right: 0, bottom: 0 }
 const TOUR_SECONDS = 12
 const noExtras = () => ({})
 const LOOKS = [
@@ -50,17 +47,21 @@ const LOOKS = [
 
 // Story mode is kept in the address (`&story=1`), so a link can open a poster as its story.
 const storyInAddress = () => new URLSearchParams(globalThis.location?.search ?? '').get('story') === '1'
-const writeFlag = (name) => (on) => {
+const writeFlag = (name) => (on, defaultOn = false) => {
   if (!globalThis.history?.replaceState) return
   const url = new URL(globalThis.location.href)
-  if (on) url.searchParams.set(name, '1')
+  if (on !== defaultOn) url.searchParams.set(name, on ? '1' : '0')
   else url.searchParams.delete(name)
   writeHistory(url, { replace: true })
 }
 const writeStory = writeFlag('story')
-// So is the 3D view (`&3d=1`).
-const modelInAddress = () => new URLSearchParams(globalThis.location?.search ?? '').get('3d') === '1'
 const writeModel = writeFlag('3d')
+// Older 3D links still work. For a model-first shelf, an explicit drawing also
+// survives a reload without adding a flag to every ordinary link.
+const modelInAddress = (fallback) => {
+  const flag = new URLSearchParams(globalThis.location?.search ?? '').get('3d')
+  return flag === '1' || (flag !== '0' && fallback)
+}
 
 export function PosterViewer({ meta, series, module, part, onPart, onExit, previous, next, shelf, variants, onVariant, backLabel = 'Posters', noun = 'poster' }) {
   const { parts, order, regions, spotlight, svgRaw, prepare, upgrade, variations, reference: referenceConfig, pages, figures, model: Model } = module
@@ -94,28 +95,45 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
   const [aboutOpen, setAboutOpen] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
   const [exportTarget, setExportTarget] = useState('poster')
-  const narrow = useMedia('(max-width: 900px)')
+  const narrow = useMedia('(max-width: 599px), (max-width: 900px) and (orientation: portrait)')
+  const [panelInset, setPanelInset] = useState(NO_INSET)
   const coarse = useMedia('(hover: none)')
   const current = parts[part] ? part : 'overview'
   // The parts with a story, in order; a poster with fewer than two has no story mode.
   const chapters = useMemo(() => order.filter((id) => parts[id].story?.length), [order, parts])
+  const hasParts = order.length > 1
   const canTell = chapters.length > 1
   const [telling, setTelling] = useState(() => canTell && storyInAddress())
-  // The 3D view, for a piece that has one: it stands in for the drawing, and the parts, the story
-  // and the tour go on in it. Its story is told on the object: starting the story (or opening a
-  // link to it) shows the 3D view, and the drawing stays a switch away.
-  const [modelled, setModelled] = useState(() => Boolean(Model) && (modelInAddress() || (canTell && storyInAddress())))
+  const modelFirst = module.defaultView === 'model'
+  const [modelled, setModelled] = useState(() => Boolean(Model) && modelInAddress(modelFirst || telling))
+  const [modelFailed, setModelFailed] = useState(false)
+  const [showFallback, setShowFallback] = useState(false)
   const look = useCallback((on) => {
     setModelled(on)
-    writeModel(on)
+    if (modelFirst || !on) writeModel(on, modelFirst)
+  }, [modelFirst])
+  useEffect(() => {
+    // Preserve the existing shareable 3D address for drawing-first collections.
+    if (!modelFirst && modelled) writeModel(true)
+  }, [modelFirst, modelled])
+  const modelUnavailable = useCallback(() => {
+    // A local WebGL failure must not turn a shared pin link into a drawing-only link.
+    setModelled(false)
+    writeModel(false)
+    setModelFailed(true)
+    setShowFallback(true)
   }, [])
-  useEffect(() => { if (modelled) writeModel(true) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!showFallback) return
+    const timer = setTimeout(() => setShowFallback(false), 4000)
+    return () => clearTimeout(timer)
+  }, [showFallback])
   const tell = useCallback((on) => {
     setTelling(on)
     writeStory(on)
     setAboutOpen(false)
-    if (on && Model) look(true)
-  }, [Model, look])
+    if (on && Model && !modelFailed && !modelFirst) look(true)
+  }, [Model, look, modelFailed, modelFirst])
 
   // The page under the viewer stays where it was and does not scroll behind it.
   useEffect(() => {
@@ -142,32 +160,31 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
     setPage(null)
     if (manual) tour.stop()
   }, [onPart, tour.stop]) // eslint-disable-line react-hooks/exhaustive-deps
-  const showModel = (on) => look(on)
   const select = useCallback((id) => move(id, true), [move])
   const openAbout = () => {
     if (telling) { tell(false); select('overview'); setAboutOpen(true); return }
     if (current !== 'overview') select('overview')
+    tour.stop()
     setAboutOpen((o) => !o)
   }
-  const openExport = useCallback((target) => { setExportTarget(target); setExportOpen(true) }, [])
+  const openExport = useCallback((target) => { tour.stop(); setExportTarget(target); setExportOpen(true) }, [tour.stop])
 
   useKeyboardNav({
     order, current, onSelect: select, enabled: !exportOpen,
     keys: useMemo(() => ({
-      e: () => { if (exportable) setExportOpen(true) },
-      p: tour.toggle,
+      e: () => { if (exportable) openExport('poster') },
+      p: () => { if (hasParts) tour.toggle() },
       s: () => { if (canTell) tell(!telling) },
       '[': () => previous?.open(),
       ']': () => next?.open()
-    }), [tour.toggle, previous, next, canTell, telling, tell, exportable])
+    }), [tour.toggle, previous, next, hasParts, canTell, telling, tell, exportable, openExport])
   })
 
-  const extras = useExtras({ svg, part: current, select, openExport, tour })
+  const extras = useExtras({ svg, part: current, select, openExport })
 
   useColourSwap(svg, variation?.swap ?? null)
   useLayerShow(svg, variations?.options ?? null, variation?.id)
   const variationControl = variations && { ...variations, value: variation.id, onChange: setVariationId }
-  const hasArtworkEditions = variations?.options.some(({ loadSvg }) => loadSvg)
 
   // The selected reference, laid into the drawing's fixed frame for comparison.
   const [compareMode, setCompareMode] = useState('reconstruction')
@@ -189,7 +206,7 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
     ? { box: pages[page].box, pad: 0.04, initial: parts.overview.box }
     : { box: parts[current].box, pad: parts[current].pad, initial: parts.overview.box })
   const panelOpen = telling || current !== 'overview' || aboutOpen
-  const inset = { right: panelOpen && !narrow ? PANEL_INSET : 0, bottom: DOCK_HEIGHT + (panelOpen && narrow ? Math.round(innerHeight * SHEET_SHARE) : 0) }
+  const inset = panelOpen ? panelInset : NO_INSET
   const steps = useMemo(() => order.filter((id) => id !== 'overview').map((id) => ({ id, label: parts[id].label })), [order, parts])
   const regionList = useMemo(() => regions.map((id) => ({ id, ...parts[id] })), [regions, parts])
 
@@ -204,20 +221,23 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
         chapters={chapters}
         parts={parts}
         current={current}
-        title={meta.title}
-        noun={noun}
         onChapter={select}
         onDetails={(id) => { tell(false); select(id) }}
         onLeave={() => tell(false)}
       />
     )
-    : extras.content ?? <DataPanel partId={current} parts={parts} order={order} onSelect={select} tour={tour} story={canTell ? () => tell(true) : null} poster={meta.id} variation={variations?.toolbar ? null : variationControl} compare={compareControl} pages={pagesControl} figures={figures} noun={noun} />
+    : extras.content ?? <DataPanel partId={current} parts={parts} order={order} onSelect={select} poster={meta.id} variation={variations?.toolbar ? null : variationControl} compare={compareControl} pages={pagesControl} figures={figures} />
 
   const dismiss = () => {
-    if (current !== 'overview') select('overview')
+    if (current !== 'overview' || aboutOpen || paging) select('overview')
     else if (telling) tell(false)
-    else if (modelled) look(false)
+    else if (modelled && !modelFirst) look(false)
     else onExit()
+  }
+
+  const closePanel = () => {
+    if (telling) tell(false)
+    select('overview')
   }
 
   return (
@@ -239,10 +259,11 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
           {drawing.state !== 'ready' && (
             <p className={'pv-drawing-status' + (drawing.state === 'failed' ? ' pv-drawing-failed' : '')} role="status">
               {drawing.state === 'failed'
-                ? <>{editionLoader ? `${variation.label} did not load. Showing manual artwork.` : 'The full drawing did not load; this is a preview.'} <button type="button" className="pv-ghost" onClick={(e) => { e.stopPropagation(); setAttempt((n) => n + 1) }}>Retry</button></>
-                : <><span className="pv-drawing-spinner" aria-hidden="true" />{editionLoader ? `Loading ${variation.label.toLowerCase()}` : 'Loading the full drawing; this is a preview'}</>}
+                ? <>{editionLoader ? `${variation.label} did not load. Showing manual artwork.` : 'Full drawing unavailable. Showing a preview.'} <button type="button" className="pv-ghost" onClick={(e) => { e.stopPropagation(); setAttempt((n) => n + 1) }}>Retry</button></>
+                : <><span className="pv-drawing-spinner" aria-hidden="true" />{editionLoader ? `Loading ${variation.label.toLowerCase()}` : 'Loading full drawing…'}</>}
             </p>
           )}
+          {showFallback && <p className="pv-drawing-status" role="status">3D unavailable. Showing the drawing.</p>}
           {paging && (
             <nav className="pv-pager" aria-label="Pages" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="pv-ghost" disabled={page === 0} onClick={() => turnTo(0)}>Home</button>
@@ -252,9 +273,6 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
               <button type="button" className="pv-ghost" onClick={() => turnTo(null)}>All pages</button>
             </nav>
           )}
-          {compareMode !== 'reconstruction' && reference && (
-            <p className="pv-compare-flag" role="status">{compareMode === 'original' ? `Showing ${comparison.named ? comparison.label : 'the original'}` : `${comparison.label} over the reconstruction`} · <button type="button" className="pv-ghost" onClick={(e) => { e.stopPropagation(); compareTo('reconstruction') }}>Back to the reconstruction</button></p>
-          )}
           {tour.playing && (
             <div className="pv-tour-bar" aria-hidden="true">
               <div className="pv-tour-fill" key={current} style={{ animationDuration: `${tour.seconds}s` }} />
@@ -263,24 +281,40 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
         </Poster>
 
         {Model && modelled && (
-          <div className={`pv-model${narrow && panelOpen ? ' pv-model--short' : ''}`} style={{ right: inset.right || undefined, bottom: narrow && panelOpen ? inset.bottom + 8 : undefined }}>
+          <div className={`pv-model${narrow && panelOpen ? ' pv-model--short' : ''}`} style={inset}>
             <Suspense fallback={<p className="pv-model-loading" role="status">Loading the 3D view…</p>}>
-              <Model meta={meta} module={module} swap={variation?.swap ?? null} variation={variation?.id ?? null} current={current} regions={regionList} onSelect={select} />
+              <Model telling={telling} onUnavailable={modelUnavailable} meta={meta} module={module} swap={variation?.swap ?? null} variation={variation?.id ?? null} current={current} regions={regionList} onSelect={select} />
             </Suspense>
           </div>
         )}
 
-        <header className={`pv-top${variants ? ' pv-top--variants' : ''}${hasArtworkEditions ? ' pv-top--artwork' : ''}`}>
-          {/* The way back sits in the title itself: "← All posters │ REWARD: A Living Forest". */}
+        <header className="pv-top">
           <nav className="pv-crumb" aria-label={`${meta.title}, in ${backLabel.toLowerCase()}`}>
             <button type="button" className="pv-back" data-initial-focus onClick={onExit} title={`All ${backLabel.toLowerCase()} (Esc from the whole ${noun})`} aria-label={`Back to all ${backLabel.toLowerCase()}`}>
               <span aria-hidden="true">←</span> <span className="pv-back-label">All {backLabel.toLowerCase()}</span>
             </button>
-            <button type="button" className="pv-brand" onClick={() => select('overview')} aria-label={`Back to the whole ${noun}`}>
-              <b>{meta.title}</b>
+            <button type="button" className="pv-brand" onClick={closePanel} title={meta.title} aria-label={`Back to the whole ${noun}`}>
+              <b>{meta.viewerTitle ?? meta.title}</b>
               <span>{series.title}</span>
             </button>
           </nav>
+          {shelf && shelf.list.length > 1 && (
+            <div className="pv-switch" role="group" aria-label={`Other ${backLabel.toLowerCase()}`}>
+              <button type="button" className="pv-switch-step" disabled={!previous} onClick={previous?.open} title={previous ? `Previous: ${previous.title} ([)` : undefined} aria-label={previous ? `Previous ${noun}: ${previous.title}` : `No previous ${noun}`}>‹</button>
+              {/* The count reads as "3 / 5", and opens a list of every one to jump to. */}
+              <Select
+                className="pv-switch-pick"
+                title={`Go to another ${noun}`}
+                aria-label={`Go to another ${noun}`}
+                value={shelf.value}
+                onChange={(value) => shelf.open(value)}
+                display={<><span className="pv-switch-noun">{noun[0].toUpperCase() + noun.slice(1)} </span>{shelf.index + 1} / {shelf.list.length}</>}
+              >
+                {shelf.list.map((entry, i) => <option key={entry.id} value={entry.id}>{i + 1}. {entry.title}</option>)}
+              </Select>
+              <button type="button" className="pv-switch-step" disabled={!next} onClick={next?.open} title={next ? `Next: ${next.title} (])` : undefined} aria-label={next ? `Next ${noun}: ${next.title}` : `No next ${noun}`}>›</button>
+            </div>
+          )}
           <div className="pv-top-actions">
             {variations?.toolbar && (
               <Select className="pv-edition" aria-label={variations.label} value={variation.id} onChange={setVariationId}>
@@ -291,36 +325,27 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
               <Select className="pv-edition" aria-label="Variants" display="Variants" value={meta.id} options={variants} onChange={onVariant} />
             )}
             {module.editorHref && <a className="pv-ghost" href={module.editorHref}>Edit template</a>}
-            {shelf && shelf.list.length > 1 && (
-              <div className="pv-switch" role="group" aria-label={`Other ${backLabel.toLowerCase()}`}>
-                <button type="button" className="pv-switch-step" disabled={!previous} onClick={previous?.open} title={previous ? `Previous: ${previous.title} ([)` : undefined} aria-label={previous ? `Previous ${noun}: ${previous.title}` : `No previous ${noun}`}>‹</button>
-                {/* The count reads as "3 / 5", and opens a list of every one to jump to. */}
-                <Select
-                  className="pv-switch-pick"
-                  title={`Go to another ${noun}`}
-                  aria-label={`Go to another ${noun}`}
-                  value={shelf.value}
-                  onChange={(value) => shelf.open(value)}
-                  display={<><span className="pv-switch-noun">{noun[0].toUpperCase() + noun.slice(1)} </span>{shelf.index + 1} / {shelf.list.length}</>}
-                >
-                  {shelf.list.map((entry, i) => <option key={entry.id} value={entry.id}>{i + 1}. {entry.title}</option>)}
-                </Select>
-                <button type="button" className="pv-switch-step" disabled={!next} onClick={next?.open} title={next ? `Next: ${next.title} (])` : undefined} aria-label={next ? `Next ${noun}: ${next.title}` : `No next ${noun}`}>›</button>
-              </div>
-            )}
-            {Model && <Segmented className="pv-look" label="Show" options={LOOKS} value={modelled ? 'model' : 'drawing'} onChange={(value) => showModel(value === 'model')} />}
+            {Model && <Segmented className="pv-look" label="Show" options={modelFailed ? [LOOKS[0], { ...LOOKS[1], disabled: true, title: '3D unavailable' }] : LOOKS} value={modelled ? 'model' : 'drawing'} onChange={(value) => look(value === 'model')} />}
             <button type="button" className="pv-ghost" aria-pressed={!telling && aboutOpen && current === 'overview'} onClick={openAbout}>About</button>
-            <button type="button" className="pv-ghost pv-tour-btn" aria-pressed={tour.playing} onClick={tour.toggle} title="Play the tour (P)">{tour.playing ? 'Stop' : 'Tour'}</button>
-            <button type="button" className="pv-ghost pv-solid" onClick={() => openExport('poster')} disabled={!exportable} title={exportable ? 'Export (E)' : 'Export is ready once the full drawing has loaded'}>Export</button>
+            {hasParts && <button type="button" className="pv-ghost pv-tour-btn" aria-pressed={tour.playing} onClick={tour.toggle} title={tour.playing ? 'Stop tour (P)' : `Tour · ${tour.seconds} seconds per part (P)`}>{tour.playing ? 'Stop' : 'Tour'}</button>}
+            <button type="button" className="pv-ghost pv-solid" onClick={() => openExport('poster')} disabled={!exportable} title={exportable ? 'Export (E)' : 'Export is ready once the full drawing has loaded'}>{modelled ? 'Export 2D' : 'Export'}</button>
           </div>
         </header>
 
-        <Panel open={panelOpen} narrow={narrow} contentKey={telling ? 'story' : current} onClose={telling ? () => tell(false) : () => select('overview')} className={telling ? 'pv-panel-story' : ''}>
+        <Panel open={panelOpen} narrow={narrow} contentKey={telling ? 'story' : current} onClose={closePanel} onInset={setPanelInset} className={telling ? 'pv-panel-story' : ''}>
           {content}
         </Panel>
 
-        {/* The story starts from here (or S); the top bar keeps to the piece, About, the tour and export. */}
-        <Dock steps={steps} current={current} onSelect={select} coarse={coarse} startLabel={canTell ? 'Start the story →' : undefined} onStart={canTell ? () => tell(true) : undefined} />
+        {compareMode !== 'reconstruction' && reference && !modelled && (
+          <p className="pv-compare-flag" role="status">
+            <span>{compareMode === 'original' ? (comparison.named ? comparison.label : 'Original') : 'Overlay'}</span>
+            <button type="button" className="pv-ghost" onClick={() => compareTo('reconstruction')}>Show reconstruction</button>
+          </p>
+        )}
+
+        {hasParts && (
+          <Dock steps={steps} current={current} onSelect={select} coarse={coarse} telling={telling} onStart={canTell ? () => tell(true) : undefined} />
+        )}
 
         <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} targets={targets} target={exportTarget} onTarget={setExportTarget} initialFormat={meta.exportFormat} />
       </div>

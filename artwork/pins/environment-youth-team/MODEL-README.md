@@ -26,7 +26,7 @@ The GLB and construction JSON default to public/initiatives/environment-youth-te
 
 - Modern reconstruction from photographs; not an original manufacturer model or measured scan.
 - Width is nominal and illustrative; a dealer describes an approximately three-quarter-inch specimen.
-- Thickness and post dimensions are illustrative. The application engine uses generic post and butterfly-clutch geometry; it does not reproduce the photographed round gold clutch exactly.
+- The reverse photograph shows the stippled finish and round gold-tone clutch. The grain, thickness, post and clutch dimensions are estimates.
 - Colours and enamel/metal finishes are photographic estimates, not an official material specification.
 - The outline is extruded geometry; lettering and enamel boundaries are texture/bump shading, not separate raised manufacturing solids.
 - The GLB uses EXT_materials_bump. Viewers without that optional extension may display the colour and metalness textures with reduced surface relief.
@@ -34,4 +34,4 @@ The GLB and construction JSON default to public/initiatives/environment-youth-te
 
 ## Validation
 
-The accompanying JSON records 7 meshes, 2156 triangles, 3 embedded PNG textures and the checked world bounds. All position, normal and UV values inspected were finite. The original application construction recipe and file hashes are preserved.
+The accompanying JSON records 8 meshes, 10228 triangles, 4 embedded PNG textures and the checked world bounds. All position, normal and UV values inspected were finite. The original application construction recipe and file hashes are preserved.

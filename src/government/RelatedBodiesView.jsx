@@ -92,7 +92,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
     <div className="gov gov-related" data-theme={themeName} data-selected={selected ? '' : undefined} ref={top}>
       <nav className="gov-card gov-breadcrumb" aria-label="Breadcrumb" ref={crumbs} data-fold={folded.join(' ') || undefined}>
         <SunGlyph fill={themeName === 'dark' ? '#fcba19' : '#e8a412'} />
-        <strong className="gov-breadcrumb__site">Province of BC</strong>
+        <strong className="gov-breadcrumb__site"><span className="masthead__prefix">Province of </span>BC</strong>
         <span className="gov-muted" aria-hidden="true">/</span>
         <ViewSwitcher view="government" onChange={onChangeView} className="gov-breadcrumb__views" compact={foldView} />
         <span className="gov-muted" aria-hidden="true">/</span>

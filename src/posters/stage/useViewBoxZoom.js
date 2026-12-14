@@ -25,7 +25,7 @@ export const useViewBoxZoom = (svg, stageRef, { box, pad = 0.05, inset = { right
 
   const target = () => {
     const rect = stageRef.current.getBoundingClientRect()
-    const free = { width: Math.max(rect.width - inset.right, 200), height: Math.max(rect.height - inset.bottom, 200) }
+    const free = { width: Math.max(rect.width - inset.right, 1), height: Math.max(rect.height - inset.bottom, 1) }
     const v = fit(box, pad, free)
     const unitsPerPx = v.w / free.width
     return { x: v.x, y: v.y, w: v.w + inset.right * unitsPerPx, h: v.h + inset.bottom * unitsPerPx }

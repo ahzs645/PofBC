@@ -556,7 +556,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
     <>
       {!typed && <section className="salaries__intro salaries__intro--totals" aria-labelledby="salaries-intro">
         <h2 id="salaries-intro" className="salaries__heading">Public-sector salaries</h2>
-        <p className="salaries__about-link"><button type="button" className="salaries__link" onClick={() => go({ browse: 'about', q: '' })}>About these records, privacy and corrections</button></p>
+        <p className="salaries__about-link"><button type="button" className="salaries__link" onClick={() => go({ browse: 'about', q: '' })}>Sources, privacy and corrections</button></p>
         <dl className="salaries__tiles">
           <div><dt>Records</dt><dd>{total.toLocaleString('en-CA')}</dd><dd className="salaries__line">disclosed payments</dd></div>
           <div><dt>Employers</dt><dd>{employersIndex.employers.length.toLocaleString('en-CA')}</dd><dd className="salaries__line">{sectors.length} sectors</dd></div>

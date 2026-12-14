@@ -22,7 +22,6 @@
   --body: Inter, 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius: 18px;
-  --pv-dock-h: 60px;
   /* The shared controls (src/site/ui) in the viewer's dark glass, whatever the site's theme. */
   --ui-field-bg: rgba(0, 0, 0, 0.35);
   --ui-field-ink: var(--text);
@@ -66,12 +65,21 @@ dialog.pv { padding: 0; }
 dialog.pv-dialog-backdrop { color: inherit; font: inherit; }
 dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 
-.pv-app { position: relative; height: 100%; }
+/* The stage gets the space between the measured toolbar and dock. This also keeps 3D and
+   the reading panel in the same frame when the header wraps or a device rotates. */
+.pv-app {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.pv-stage, .pv-model, .pv-panel { grid-area: 2 / 1 / 3 / 2; }
 
 /* ── The stage ── */
 .pv-stage {
-  position: absolute;
-  inset: 0;
+  position: relative;
   overflow: hidden;
   background:
     radial-gradient(90% 70% at 50% 45%, #1a1e1a 0%, var(--bg) 75%);
@@ -143,24 +151,20 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 
 /* ── Top bar ── */
 .pv-top {
-  position: absolute;
-  left: 0; right: 0;
-  top: env(safe-area-inset-top, 0px);
+  grid-row: 1;
   display: flex;
   align-items: stretch;
-  justify-content: space-between;
-  padding: 14px 20px;
-  pointer-events: none;
+  gap: 6px;
+  padding: 10px 20px;
   z-index: 6;
 }
-.pv-top > * { pointer-events: auto; }
-.pv-crumb, .pv-top-actions > :is(.pv-switch, .pv-look, .pv-ghost) { border-radius: 14px; }
+.pv-crumb, .pv-switch, .pv-top-actions > :is(.pv-look, .pv-ghost) { border-radius: 12px; }
 .pv-brand {
   text-align: left;
   display: grid;
-  gap: 1px;
+  align-content: center;
   min-width: 0;
-  padding: 5px 14px 6px 12px;
+  padding: 4px 14px 4px 12px;
   border: 0;
   background: none;
   color: inherit;
@@ -195,6 +199,8 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 
 /* Other posters: previous, "3 / 5" over a list of them all, next. */
 .pv-switch {
+  flex: none;
+  margin-left: auto;
   display: flex;
   align-items: stretch;
   border: 1px solid var(--line-2);
@@ -243,14 +249,18 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 .pv-app { animation: pv-enter 180ms ease-out; }
 @keyframes pv-enter { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
 .pv-switching .pv-stage { opacity: 0.55; transition: opacity 200ms; }
-.pv-brand b, .pv-brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-brand b, .pv-brand span { overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.pv-brand b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.pv-brand span { white-space: nowrap; }
 .pv-brand b { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.015em; font-variation-settings: 'opsz' 48; }
 .pv-brand span { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-.pv-top { gap: 10px; }
 .pv-top-actions { display: flex; align-items: stretch; gap: 6px; flex: none; }
+.pv-crumb + .pv-top-actions { margin-left: auto; }
+.pv-top-actions > a { display: inline-flex; align-items: center; text-decoration: none; }
 .pv-edition {
   width: auto;
-  flex: none;
+  min-width: 0;
+  max-width: 20vw;
   padding: 0 10px;
   font-size: 13px;
   border: 1px solid var(--line-2);
@@ -281,10 +291,7 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
    over it as the viewer's do. It sits between the top bar and the dock, and beside an open panel. */
 .pv-model {
   position: absolute;
-  top: calc(72px + env(safe-area-inset-top, 0px));
-  left: 0;
-  right: 0;
-  bottom: calc(var(--pv-dock-h) + env(safe-area-inset-bottom, 0px));
+  inset: 0;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -298,14 +305,11 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 
 /* ── Dock: a bar along the bottom edge, which the drawing is framed above ── */
 .pv-dock {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: calc(var(--pv-dock-h) + env(safe-area-inset-bottom, 0px));
-  padding: 0 20px env(safe-area-inset-bottom, 0px);
+  grid-row: 4;
+  min-height: 60px;
+  padding: 6px 20px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(100px, 1fr) minmax(0, auto) minmax(112px, 1fr);
   align-items: center;
   gap: 16px;
   background: rgba(10, 12, 10, 0.9);
@@ -314,18 +318,18 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
   z-index: 6;
 }
 .pv-dock-start { min-width: 0; font-size: 13.5px; color: var(--muted); }
-.pv-dock-hint { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pv-dock-count { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; }
 .pv-dock-count b { color: var(--text); font-weight: 500; }
 .pv-dock-end { display: flex; justify-content: flex-end; gap: 4px; }
 .pv-dock .pv-arrow { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: none; color: var(--text); font-size: 16px; transition: background 150ms, border-color 150ms; }
-.pv-dock .pv-arrow:hover { background: var(--glass-3); border-color: rgba(255, 255, 255, 0.28); }
-.pv-steps { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.pv-dock .pv-arrow:disabled { cursor: default; opacity: 0.35; }
+.pv-dock .pv-arrow:hover:not(:disabled) { background: var(--glass-3); border-color: rgba(255, 255, 255, 0.28); }
+.pv-steps { justify-self: center; position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .pv-steps::-webkit-scrollbar { display: none; }
 .pv-step {
   flex: none;
-  height: 30px;
-  min-width: 18px;
+  height: 36px;
+  min-width: 36px;
   padding: 0;
   border: none;
   border-radius: 999px;
@@ -338,21 +342,24 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 }
 .pv-step:hover { background: rgba(255, 255, 255, 0.35); }
 /* A finger needs a bigger target than a pointer. */
-@media (pointer: coarse) { .pv-step { height: 36px; min-width: 28px; } }
+@media (pointer: coarse) {
+  .pv-step, .pv-dock .pv-arrow, .pv-dock-go { min-height: 42px; min-width: 42px; }
+}
+.pv-step:focus-visible, .pv-crumb button:focus-visible { outline-offset: -3px; }
 .pv-step.pv-current { background: var(--text); padding: 0 14px 0 10px; }
 .pv-step span { white-space: nowrap; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
-.pv-step span em { font-style: normal; font-family: var(--mono); font-size: 11px; opacity: 0.6; }
+.pv-step span em { font-style: normal; font-family: var(--mono); font-size: 12px; opacity: 0.8; }
 .pv-step:not(.pv-current) span { color: var(--text); padding: 0 12px; font-weight: 500; }
 .pv-step:not(.pv-current):has(span) { background: var(--glass-2); }
 
 /* ── The panel ── */
 .pv-panel {
   position: absolute;
-  top: calc(66px + env(safe-area-inset-top, 0px));
+  top: 0;
   right: 20px;
-  bottom: calc(var(--pv-dock-h) + env(safe-area-inset-bottom, 0px) + 14px);
-  width: 440px;
-  max-width: calc(100% - 40px);
+  bottom: 14px;
+  width: min(440px, 46%);
+  overflow-wrap: anywhere;
   background: var(--glass);
   backdrop-filter: blur(24px) saturate(1.2);
   border: 1px solid var(--line);
@@ -417,11 +424,11 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 .pv-panel a { color: var(--mint); text-decoration: none; border-bottom: 1px solid rgba(127, 196, 182, 0.35); }
 .pv-panel b { font-weight: 600; color: var(--text); }
 .pv-muted { color: var(--muted); font-size: 13px; }
-.pv-row { display: flex; align-items: center; gap: 12px; margin: 6px 0 14px; }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 14px; }
 
 .pv-facts {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
   gap: 0 16px;
   margin: 14px 0 18px;
   border-top: 1px solid var(--line);
@@ -440,6 +447,15 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 }
 .pv-note p { margin: 0; color: var(--text); }
 
+.pv-parts.disclosure {
+  --ink: var(--text);
+  --ink-2: var(--text);
+  --ink-faint: var(--muted);
+  --focus: var(--amber);
+  margin: 10px 0 18px;
+  border-block: 1px solid var(--line);
+}
+.pv-parts .disclosure__summary { width: 100%; min-height: 44px; }
 .pv-contents { list-style: none; margin: 0 0 18px; padding: 0; display: grid; }
 .pv-contents button {
   width: 100%;
@@ -570,16 +586,15 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 .pv-link-btn.pv-primary:hover { background: #fff; }
 
 /* ── Export dialog ── */
-.pv-dialog-backdrop { position: fixed; inset: 0; background: rgba(4, 5, 4, 0.6); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.pv-dialog-backdrop { grid-template: minmax(0, 1fr) / minmax(0, 1fr); position: fixed; inset: 0; background: rgba(4, 5, 4, 0.6); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; z-index: 20; }
 .pv-dialog { width: min(560px, 100%); max-height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; background: rgba(18, 20, 18, 0.9); backdrop-filter: blur(24px); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 20px 22px 18px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6); }
 .pv-dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .pv-dialog h2 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; margin: 0; }
 .pv-dialog .pv-close { background: none; border: none; font-size: 26px; line-height: 1; color: var(--muted); padding: 0 4px; }
 .pv-dialog .pv-control { margin-bottom: 14px; }
-.pv-formats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-.pv-format-btn { border: 1px solid var(--line); background: var(--glass-2); border-radius: 10px; padding: 8px 10px; text-align: left; display: grid; gap: 2px; color: var(--muted); transition: border-color 150ms; }
+.pv-formats { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-format-btn { flex: 1; min-height: 40px; place-items: center; border: 1px solid var(--line); background: var(--glass-2); border-radius: 10px; padding: 8px 10px; text-align: left; display: grid; gap: 2px; color: var(--muted); transition: border-color 150ms; }
 .pv-format-btn b { color: var(--text); font-size: 13.5px; }
-.pv-format-btn span { font-size: 11.5px; line-height: 1.3; }
 .pv-format-btn[aria-pressed="true"] { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
 .pv-format-btn:disabled { opacity: 0.35; cursor: default; }
 .pv-dialog-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
@@ -589,50 +604,85 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 .pv-status.pv-ok { color: var(--mint); }
 .pv-status.pv-err { color: var(--danger); }
 
-/* ── Narrow screens: the panel becomes a sheet from the bottom ── */
-@media (max-width: 900px) {
+/* Portrait phones and tablets put reading below the artwork. A landscape phone has
+   more room for the two side by side. Keep the query in sync with PosterViewer. */
+@media (max-width: 599px), (max-width: 900px) and (orientation: portrait) {
   .pv-panel {
     top: auto;
     left: 10px; right: 10px;
-    bottom: calc(var(--pv-dock-h) + env(safe-area-inset-bottom, 0px));
+    bottom: 0;
     width: auto;
-    max-width: none;
-    height: 52vh;
+    height: 55%;
     border-radius: var(--radius) var(--radius) 0 0;
     border-bottom: none;
   }
-  .pv-panel-body { padding: 22px 18px 34px; }
-  .pv-dock { padding-left: 14px; padding-right: 14px; gap: 10px; }
-  .pv-brand span { display: none; }
-  .pv-top { padding: 12px 14px; }
-  .pv-ghost { padding: 6px 11px; font-size: 13px; }
-  .pv-chip { display: none; }
-  .pv-switch-step { display: none; }
-  .pv-switch-pick { border: 0; }
-  .pv-model { top: calc(64px + env(safe-area-inset-top, 0px)); }
 }
-@media (max-width: 600px) {
-  .pv-top--artwork { flex-direction: column; align-items: flex-start; }
-  .pv-top--artwork .pv-top-actions { flex-wrap: wrap; max-width: 100%; }
-  .pv-back-label, .pv-tour-btn { display: none; }
-  /* No room for a hint: the steps take the left, the way forward stays on the right. */
-  .pv-dock { grid-template-columns: minmax(0, 1fr) auto; }
-  .pv-dock-start { display: none; }
+@media (max-width: 1120px) {
+  .pv-brand span, .pv-back-label, .pv-switch-noun { display: none; }
+  .pv-brand b { display: block; overflow-wrap: anywhere; }
+  .pv-top { padding-inline: 10px; }
+  .pv-top-actions .pv-ghost { padding-inline: 10px; }
+}
+@media (max-width: 900px) {
+  .pv-panel-body { padding: 18px 16px 28px; }
+  .pv-panel h2 { font-size: 24px; line-height: 1.15; margin-bottom: 10px; }
+  .pv-panel .pv-eyebrow { padding-right: 30px; margin-bottom: 8px; }
+  .pv-panel p.pv-lede { font-size: 15px; }
+  .pv-panel-close { width: 38px; height: 38px; top: 6px; margin: 6px 6px 0 0; }
+  .pv-dock { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 10px; min-height: 54px; gap: 8px; }
+  .pv-dock-start, .pv-switch-step, .pv-chip { display: none; }
   .pv-steps { justify-self: start; }
-  .pv-top-actions { gap: 4px; }
+  .pv-top { padding: 8px 10px; }
+  .pv-switch-pick { border: 0; padding: 0 8px; }
   .pv-brand { padding: 4px 10px; }
-  .pv-back { padding: 0 10px; }
-  .pv-top { gap: 6px; }
-  .pv-switch-pick { padding: 0 9px; letter-spacing: -0.04em; }
-  .pv-switch-noun { display: none; }
-  .pv-switch-pick .ui-select__chevron { display: none; }
-  /* A long title takes two short lines rather than being cut to its first word. */
-  .pv-brand b { font-size: 14px; line-height: 1.2; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .pv-brand b { font-size: 14px; }
+  .pv-back { padding-inline: 12px; font-size: 17px; }
+  .pv-back, .pv-switch-pick, .pv-top-actions > * { min-height: 40px; }
+  .pv-ghost { padding: 6px 10px; font-size: 13px; }
+  .pv-top-actions .pv-look { flex-wrap: nowrap; }
+  .pv-top-actions .pv-look button { padding: 4px 8px; }
+  .pv-dialog { padding: 16px; }
+  .pv-dialog .pv-close { width: 40px; height: 40px; }
+  .pv-formats { gap: 4px; }
+  .pv-format-btn { padding-inline: 3px; }
+  .pv-dialog-foot .pv-link-btn { min-height: 40px; }
+  .pv-studio textarea, .pv-number input { font-size: 16px; }
 }
-@media (max-width: 460px) {
-  .pv-top--variants { flex-direction: column; align-items: flex-start; }
+@media (max-width: 720px) {
+  .pv-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .pv-crumb:has(+ .pv-top-actions), .pv-top-actions { grid-column: 1 / -1; }
+  .pv-top-actions { gap: 4px; flex-wrap: wrap; }
+  .pv-crumb + .pv-top-actions { margin-left: 0; }
+  .pv-top-actions .pv-ghost { flex: 1; justify-content: center; padding-inline: 7px; }
+  .pv-top-actions .pv-edition { max-width: 100%; flex: 1 1 94px; }
+  .pv-top-actions .pv-look { flex: 1 0 auto; }
+  .pv-switch-pick { letter-spacing: -0.04em; }
+}
+@media (min-width: 600px) and (max-width: 720px) and (orientation: landscape) {
+  .pv-top:not(:has(.pv-edition ~ .pv-look)) { display: flex; }
+  .pv-top-actions { flex-wrap: nowrap; }
+}
+@media (max-width: 440px) {
+  .pv-top-actions:has(.pv-look) .pv-edition { flex-basis: 54%; }
+  .pv-top-actions:has(.pv-edition) .pv-look { flex-basis: 42%; }
+}
+@media (max-width: 359px) {
+  .pv-top-actions .pv-look button { padding-inline: 6px; }
+  .pv-top-actions .pv-ghost { padding-inline: 5px; }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  .pv-panel { right: 10px; bottom: 4px; }
+  .pv-top { padding-block: 4px; }
+  .pv-dock { min-height: 50px; padding-block: 4px; }
 }
 
+@media (max-height: 420px) {
+  .pv-dialog-backdrop { padding: 8px 16px; }
+  .pv-dialog { padding-block: 8px; }
+  .pv-dialog-head, .pv-dialog .pv-control, .pv-dialog .pv-seg.pv-wide { margin-bottom: 6px; }
+  .pv-dialog-foot { margin-top: 0; padding-top: 6px; }
+  .pv-dialog .pv-control { gap: 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .pv-app { animation: none; }
   .pv-stage { --pv-spotlight-transition: none; }
@@ -680,7 +730,7 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 .pv-pager {
   position: absolute;
   left: 50%;
-  top: 84px;
+  top: 8px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -695,27 +745,24 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 }
 .pv-pager-at { font-size: 13px; color: var(--muted); padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pv-pager-at b { color: var(--text); font-weight: 600; }
+/* Reserve a row for the source so the comparison controls never cover the artwork. */
 .pv-compare-flag {
-  position: absolute;
-  left: 20px;
-  bottom: calc(var(--pv-dock-h) + 14px);
-  margin: 0;
+  grid-row: 3;
+  justify-self: center;
+  max-width: calc(100% - 20px);
+  margin: 0 0 4px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: var(--glass);
-  backdrop-filter: blur(14px);
+  gap: 10px;
   font-size: 13px;
   color: var(--text);
-  z-index: 3;
 }
+.pv-compare-flag .pv-ghost { min-height: 38px; }
 @media (max-width: 900px) {
-  .pv-pager { top: 70px; }
+  .pv-pager { gap: 4px; }
   .pv-pager .pv-ghost { padding-inline: 10px; }
 }
+.pv-compare-flag > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pv-variation p { margin: 0; }
 .pv-palette { list-style: none; margin: 10px 0 16px; padding: 0; display: grid; gap: 6px; }
 .pv-palette li { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; font-size: 13.5px; }
@@ -761,6 +808,26 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
   background: var(--surface);
   transition: border-color 150ms, transform 150ms, box-shadow 150ms;
 }
+.posters__story-card { position: relative; display: grid; min-width: 0; }
+.posters__story-card .posters__thumb img { max-height: 100%; }
+.posters__story-link {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 4px;
+  padding-inline: 10px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.posters__story-card .posters__thumb { padding-block: 40px 14px; }
+.posters__story-link:hover { background: var(--surface); }
+.posters__story-link:focus-visible { outline: 2px solid var(--focus); }
 .posters__card:hover { border-color: var(--mid); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
 .posters__card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .posters__thumb {
@@ -778,12 +845,26 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 .posters__card-text { display: grid; align-content: start; gap: 2px; padding: 12px 16px 14px; }
 .posters__title { font-weight: 650; font-size: 16px; }
 .posters__dated { font-size: 12.5px; color: var(--ink-faint); }
-.posters__blurb { font-size: 13.5px; color: var(--ink-muted); line-height: 1.4; }
 .posters__none { margin: 0; color: var(--ink-muted); }
 .posters__grid--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 @media (max-width: 600px) {
-  .posters__intro, .posters__series { padding: 16px; }
-  .posters__grid { grid-template-columns: 1fr; }
+  .posters__intro, .posters__series { padding: 12px; }
+  .posters__series-head { display: block; margin-bottom: 10px; }
+  .posters__series-head h3 { font-size: 16px; }
+  .posters__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .posters__thumb { height: clamp(150px, 46vw, 216px); padding: 10px; }
+  .posters__thumb img { max-height: 100%; }
+  .posters__card-text { padding: 10px; gap: 4px; overflow-wrap: anywhere; }
+  .posters__title { font-size: 14px; line-height: 1.25; }
+  .posters__dated { font-size: 12px; line-height: 1.35; }
+  .posters__story-card:only-child { grid-column: 1 / -1; }
+  .posters__story-card:only-child .posters__card { grid-template: auto / 44% minmax(0, 1fr); }
+  .posters__story-card:only-child .posters__story-link { right: 56%; }
+  .posters__story-card:only-child .posters__card-text { align-content: center; }
+  .posters__card:only-child { grid-column: 1 / -1; grid-template: auto / 44% minmax(0, 1fr); }
+  .posters__card:only-child .posters__card-text { align-content: center; }
+  .posters__card:only-child .posters__thumb { height: auto; min-height: 120px; }
+  .posters__card:only-child img { max-height: 154px; }
 }
 
 /* Safari draws WebKit scrollbars and ignores scrollbar-color; give it the same slim, quiet bar. */
@@ -796,17 +877,16 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 
 /* ── Story mode: one column of chapters, read with the drawing following ── */
 .pv-story { --pv-rail-h: 60vh; }
-.pv-story-hint { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
 .pv-story-chapters { list-style: none; margin: 0; padding: 0; }
 .pv-story-chapter {
   /* Room enough that one chapter at a time crosses the reading line. */
   min-height: calc(var(--pv-rail-h) * 0.55);
   padding: 22px 0 18px;
   border-top: 1px solid var(--line);
-  opacity: 0.42;
+  opacity: 0.68;
   transition: opacity 360ms ease;
 }
-.pv-story-chapter:first-child { border-top: 0; }
+.pv-story-chapter:first-child { border-top: 0; padding-top: 0; }
 .pv-story-chapter.pv-story-active { opacity: 1; }
 .pv-story-chapter h2 { margin-top: 2px; }
 .pv-story-chapter p:not(.pv-eyebrow) { font-size: 16px; line-height: 1.55; color: var(--text); }
@@ -838,7 +918,7 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
 .pv-drawing-status {
   position: absolute;
   left: 20px;
-  top: calc(84px + env(safe-area-inset-top, 0px));
+  top: 8px;
   z-index: 4;
   display: flex;
   align-items: center;
@@ -866,12 +946,6 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
   animation: pv-spin 900ms linear infinite;
 }
 @keyframes pv-spin { to { transform: rotate(360deg); } }
-@media (max-width: 900px) {
-  .pv-drawing-status { left: 14px; top: calc(64px + env(safe-area-inset-top, 0px)); }
-}
-@media (max-width: 600px) {
-  .pv:has(.pv-top--artwork) .pv-drawing-status { top: calc(128px + env(safe-area-inset-top, 0px)); }
-}
 @media (prefers-reduced-motion: reduce) {
   .pv-drawing-spinner { animation-duration: 2.4s; }
 }

@@ -3,8 +3,8 @@
 // (src/signs/forest-service/signs.js). Boxes are in the drawing's own units, measured in Chromium
 // from its named layers.
 
-import { PINS } from '../catalogue.js'
-import { diameterWords } from '../construction.js'
+import { definePin, pinSeries } from '../pinRecord.js'
+import { diameterWords, ovalButton } from '../construction.js'
 
 // ── Sources ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -56,18 +56,8 @@ const LOOKOUT_LINK = {
 // How the 3D view builds it (see ../construction.js). One photograph of the front is all there is.
 // Its glare reads as a domed celluloid face; the size, the dome and the whole back are modelling
 // choices, and the back may not be a pin at all.
-const CAMPFIRES_CONSTRUCTION = {
-  kind: 'printed-button',
-  shape: 'oval',
+const CAMPFIRES_CONSTRUCTION = ovalButton({
   diameterMm: 42,
-  aspect: 711 / 426,
-  diameterStatus: 'illustrative',
-  dome: 0.06,
-  finish: 'celluloid',
-  edge: 'rolled',
-  back: 'tin-back',
-  fitting: 'safety-pin',
-  fittingStatus: 'generic',
   face: {
     svg: 'forest-branch-campfires.svg',
     background: '#E4D02B',
@@ -81,10 +71,13 @@ const CAMPFIRES_CONSTRUCTION = {
     'Celluloid-faced giveaways of the period were made as pin-back buttons and as pocket sharpening stones; the pin-back here is generic.'
   ],
   note: 'Illustrative: size, dome and back are not known. The back is not shown, and it may be a whetstone rather than a pin.'
-}
+})
 
-const CAMPFIRES = {
+const CAMPFIRES = definePin({
   id: 'forest-branch-campfires',
+  title: 'Prevent Forest Fires: Put Your Campfires Out',
+  blurb: 'Two instructions for the woods, on a glossy yellow oval the Forest Branch gave away.',
+  when: 'Forest Branch era, 1912–1945',
   construction: CAMPFIRES_CONSTRUCTION,
   spotlight: { keep: ['fbc-oval-background'] },
   variations: {
@@ -106,7 +99,6 @@ const CAMPFIRES = {
   parts: {
     overview: {
       label: 'Whole oval',
-      box: PINS['forest-branch-campfires'].view,
       pad: 0.05,
       panel: {
         eyebrow: 'British Columbia Forest Branch · giveaway',
@@ -129,10 +121,8 @@ const CAMPFIRES = {
           { links: [CARD_LINK, SEAL_LINK, DEPARTMENT_LINK, BADGES_LINK, DECAL_LINK, LOOKOUT_LINK] }
         ]
       },
-      story: [
-        'A yellow oval with six lines of red lettering: PREVENT FOREST FIRES over the top, PUT YOUR CAMPFIRES OUT across the middle, and a credit to the Forest Branch round the foot.',
-        'Read it as a camper would: the warning, the place, the two instructions, and who handed it out.'
-      ]
+      story: ['The Forest Branch took its fire prevention campaign into the woods on small giveaways. On this yellow oval the largest words are “PUT” and “OUT”. The rest of the message fits between them and around the rim.'],
+      storySources: [PARMINTER]
     },
     title: {
       label: 'PREVENT FOREST FIRES',
@@ -280,8 +270,7 @@ const CAMPFIRES = {
       ],
       storySources: [PARMINTER, MACMILLAN]
     }
-  },
-  order: ['overview', 'title', 'woods', 'campfires', 'matches', 'credit', 'oval']
-}
+  }
+})
 
-export const FOREST_BRANCH_PINS = { 'forest-branch-campfires': CAMPFIRES }
+export const FOREST_BRANCH_PINS = pinSeries(CAMPFIRES)

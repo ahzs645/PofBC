@@ -7,10 +7,9 @@ export function Logo({ config, onConfig, live, onLive, onExport }) {
   const crest = config.era === 'crest'
   return (
     <Reveal>
-      <Item as="p" className="pv-eyebrow">Part 4 of 5 · The logo</Item>
-      <Item as="h2">The crest the Province <em>used before the sun</em></Item>
-      <Item as="p" className="pv-lede">A rounded square holding the arms of British Columbia, then "Province of British Columbia" in bold Helvetica, then the ministry in regular. This is the identity the Province ran on its signage, letterhead and posters through the 1970s and 80s. Change anything below and the poster follows.</Item>
-
+      <Item as="p" className="pv-eyebrow">Logo</Item>
+      <Item as="h2">Ministry of Environment</Item>
+      <Item as="p" className="pv-lede">The Province used this crest on signs, letterhead and posters in the 1970s and 80s.</Item>
       <Item as="div">
         <LogoStudio config={config} onChange={onConfig} live={live} onLive={onLive} onExport={onExport} />
       </Item>
