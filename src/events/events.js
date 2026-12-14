@@ -1,4 +1,4 @@
-import { FOREST_SERVICE_CENTENARY_PLACE } from './eventPlaces.js'
+import { BC_CENTENARY_PLACE, FOREST_SERVICE_CENTENARY_PLACE } from './eventPlaces.js'
 
 const centenarySvg = new URL('./bc-forest-service-centenary-1912-2012.svg', import.meta.url).href
 const centenaryPdf = new URL('./bc-forest-service-centenary-1912-2012.pdf', import.meta.url).href
@@ -44,6 +44,18 @@ const lookouts = {
   url: 'https://news.gov.bc.ca/releases/2012FOR0178-001437',
   locator: 'Provincial news release, 26 September 2012',
   note: 'Announces restorations near Terrace, Houston, Enderby, Kaslo and Boston Bar.'
+}
+
+const colonyAct = {
+  title: 'An Act to provide for the Government of British Columbia',
+  url: 'https://www.legislation.gov.uk/ukpga/Vict/21-22/99/enacted',
+  locator: '21 & 22 Victoria, c. 99, 2 August 1858',
+  note: 'The British Parliament set out the territory and government of the mainland colony.'
+}
+const centenaryPrints = {
+  title: 'B.C. Centenary print samples and reconstruction notes',
+  url: 'https://github.com/ahzs645/PofBC/tree/main/artwork/events/bc-centenary-1958',
+  note: 'Three undated print samples supplied to the collection show the emblem in black, gold and colour.'
 }
 
 export const EVENTS = [
@@ -110,5 +122,43 @@ export const EVENTS = [
       }
     ],
     sources: [forestAct, newsletter, celebration, societyArchive, materials, ovalPaths, lookouts]
+  },
+  {
+    id: BC_CENTENARY_PLACE.event,
+    place: BC_CENTENARY_PLACE,
+    title: 'B.C. Centenary',
+    date: '1958',
+    dateTime: '1958',
+    location: 'British Columbia',
+    summary: 'The centenary marked 100 years since the creation of the mainland colony of British Columbia. On the anniversary emblem, the dates 1858 and 1958 interrupt the branches of two firs framing the provincial shield.',
+    artwork: {
+      svg: new URL('../../artwork/events/bc-centenary-1958/bc-centenary-1958-black.svg', import.meta.url).href,
+      pdf: new URL('../../artwork/events/bc-centenary-1958/bc-centenary-1958-black.pdf', import.meta.url).href,
+      filename: 'bc-centenary-1958-black',
+      width: 346,
+      height: 407,
+      alt: 'B.C. above the shield, with two firs, the dates 1858 and 1958, a harbour and the word CENTENARY.',
+      caption: 'Vector reconstruction of the black print. The small buildings and shoreline are approximate.',
+      gallery: { view: 'gallery', mark: BC_CENTENARY_PLACE.event }
+    },
+    timeline: [
+      {
+        key: 'colony', date: '2 August 1858', dateTime: '1858-08-02',
+        title: 'The mainland colony',
+        description: 'The British Parliament’s act for the government of British Columbia received royal assent. Vancouver Island was a separate colony at the time.',
+        references: [colonyAct]
+      },
+      {
+        key: 'emblem', date: '1958', dateTime: '1958',
+        title: 'One anniversary, several emblems',
+        description: 'The black print spells out CENTENARY below the harbour. The gold print puts waves in its place. A colour version on an Evergreen Press piece omits the lettering and dates.',
+        references: [centenaryPrints]
+      }
+    ],
+    related: [
+      { title: 'Black, gold and colour versions', section: 'Logos', to: { view: 'gallery', mark: BC_CENTENARY_PLACE.event } },
+      { title: 'BC Forest Service Centenary', section: 'Events', to: FOREST_SERVICE_CENTENARY_PLACE }
+    ],
+    sources: [colonyAct, centenaryPrints]
   }
 ]

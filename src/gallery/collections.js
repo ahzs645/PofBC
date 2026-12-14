@@ -15,6 +15,9 @@
 // permission (see the research companion's MODEL_NOTES, "Identity assets", 2026-09-25). Where an
 // era's marks all share one record it is written once, on the era, and each entry inherits it.
 
+import { BC_CENTENARY } from './bcCentenary.js'
+import { HANDLE_WITH_CARE } from './handleWithCare.js'
+import { handleWithCareSources } from '../initiatives/handleWithCareSources.js'
 import { BCTS_ENTRIES, ONE_OFFS } from './oneOffs.js'
 import { COLLECTION_ERAS, TIMELINES, timelineKeyOf } from './timelines.js'
 import { LOGO_BRAND_GUIDELINES } from './logoBrandGuidelines.js'
@@ -1007,14 +1010,20 @@ const withSpecimens = (marks, program) => {
     .map((era) => [era, [...(marks[era] ?? []), ...specimens.filter((entry) => entry.asset.timelineEra === era)]]))
 }
 
-/**
- * The gallery in two shelves.
- *
- * The first is public bodies with identities of their own — a Crown corporation, a program, an
- * agency — each a collection that may run through several eras. The second is the Province's own
- * one-offs: names set beside the BC mark, drawn once, which sit together on a page of their own
- * because what they share is the mark, not the body.
- */
+// Each event or initiative opens directly to its drawing. The different print
+// versions belong together and share one account of their source and dates.
+const reconstruction = ({ id, shelf, label, body, years, note, variants, sources, fidelityNote, applicability }) => ({
+  id, shelf, label, body, years, cover: id, intro: note,
+  ...(shelf === 'initiatives' && { initiativeId: id, showInGalleryIndex: false }),
+  entries: [{
+    id, owner: id, label, years, note, kind: 'reconstruction', variants, sources,
+    identity: {
+      provenance: 'reconstructed', fidelity: 'source compared', fidelityNote, applicability,
+      rights: PROVINCE_RIGHTS
+    }
+  }]
+})
+
 export const GALLERY_COLLECTIONS = [
   {
     id: 'health-program-signatures',
@@ -1483,7 +1492,40 @@ export const GALLERY_COLLECTIONS = [
       // A division's signature on the BC mark, from its 2012 and 2015 publications.
       ...collectedEntriesOf('sub-emergency-management-bc')
     ]
-  }
+  },
+  reconstruction({
+    id: 'bc-centenary-1958',
+    shelf: 'events',
+    label: 'B.C. Centenary',
+    body: 'British Columbia · 1858–1958',
+    years: '1958',
+    variants: BC_CENTENARY,
+    note: 'The centenary of the mainland colony of British Columbia. Two firs frame the provincial shield above a small waterfront scene.',
+    fidelityNote: 'Redrawn by hand from three supplied print samples. The small shoreline details and the print colours are approximate. ' +
+      'The colour version follows the emblem on the Evergreen Press piece, without the surrounding page decoration.',
+    applicability: {
+      kind: 'dated_specimen', years: '1958',
+      note: 'The black and gold emblems carry the dates 1858 and 1958. These identify the anniversary. The printing dates are unknown.'
+    }
+  }),
+  reconstruction({
+    id: 'bc-handle-with-care',
+    shelf: 'initiatives',
+    label: 'British Columbia — Handle with care',
+    body: 'Provincial environmental campaign',
+    years: 'Seen 1990–1996',
+    variants: HANDLE_WITH_CARE,
+    note: 'The Ministry of Environment and other provincial ministries used the sun, mountains and waves for environmental initiatives. ' +
+      'The mark also appeared alongside the Environment Youth Corps logo in recruitment ads.',
+    fidelityNote: 'The stacked drawing follows Canadian official mark 0904429 and an April 1990 report cover. A 1996 Water Act order shows the horizontal arrangement. ' +
+      'The closest type match is ITC Caslon No. 224 Bold at about 80% width with tight spacing. The original typeface remains unconfirmed.',
+    applicability: {
+      kind: 'dated_specimen', years: '21 March 1990',
+      note: 'A newspaper advertisement shows the mark on that date. It still appeared on ministry stationery on 16 January 1996. ' +
+        'The campaign’s launch and retirement dates are unknown.'
+    },
+    sources: handleWithCareSources
+  })
 ]
 
 // Collections recovered by the acquisition pass use source files directly. Existing researched

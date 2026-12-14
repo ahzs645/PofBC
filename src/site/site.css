@@ -310,6 +310,8 @@ a { color: inherit; text-underline-offset: 2px; }
   filter: drop-shadow(0 1px 3px var(--frame-edge));
 }
 
+.gallery__reconstruction svg { filter: none; }
+
 @media (min-width: 900px) {
   .stage__frame svg { max-height: min(58vh, 520px); }
 }

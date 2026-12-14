@@ -241,7 +241,17 @@ each draws itself from the same renderer as everything else, so a card cannot dr
 gives you. On a dark page the cards show every mark in its reversal: a mark supplied with a reversed version takes it, and the Crown corporations' other marks (ICBC, BCLC, BC Ferries, WorkSafeBC, BC Transit) have their black and navy inks drawn white, their own colours kept, rather than sitting on a white plate; opened, each is still drawn exactly as supplied. The second is **BC Hydro**, in all three of its identities (below); `src/gallery/collections.js` is where another body's
 marks would go, and an entry's `kind` decides what opening it shows.
 
-**Every mark sits on a timeline.** BC Hydro's page runs through its three identities oldest first,
+**Events and Initiatives** include two reconstructed marks with editors in Logos. Open
+[B.C. Centenary](artwork/events/bc-centenary-1958/) with `?view=gallery&mark=bc-centenary-1958`
+for the black, gold and colour versions, or [British Columbia — Handle with care](artwork/initiatives/handle-with-care/)
+with `?view=gallery&mark=bc-handle-with-care` for the stacked and horizontal versions.
+The event and campaign pages are at `?view=events&event=bc-centenary-1958` and
+`?view=initiatives&initiative=bc-handle-with-care`. Each drawing is built from paths,
+including the lettering. The two artwork folders contain
+the SVGs and source notes. Run `node scripts/build-gallery-reconstructions.mjs` after editing
+the drawing modules to refresh those files.
+
+**Public bodies have timelines.** BC Hydro's page runs through its three identities oldest first,
 and so does every other body's: BC Parks from its flag-era badge to today's logo, BC Timber Sales
 from its first banner in 2003, and — under each one-off, when it is opened — WorkBC, WelcomeBC,
 BC Stats, BC Wildfire Service and the rest, each with the eras its body has had. A rail across the

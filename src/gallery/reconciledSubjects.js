@@ -1,3 +1,4 @@
+import { handleWithCareSources } from '../initiatives/handleWithCareSources.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareReport, bearAwareTitle } from '../initiatives/bearAwareArtwork.js'
 import { environmentYouthCorpsAd, environmentYouthCorpsGalleryId, environmentYouthCorpsId, environmentYouthCorpsReprint } from '../initiatives/environmentYouthCorpsArtwork.js'
 import { environmentYouthTeamGalleryId, environmentYouthTeamId, eTeamPeriodRaster } from '../initiatives/environmentYouthTeamArtwork.js'
@@ -16,6 +17,7 @@ import { RESWEST_SOURCES } from './resWest.js'
 // PROGRAM_ENTRY_OWNERS gives the entries that had no owner at all an explicit one.
 
 export const RECONCILED_FAMILIES = [
+  { id: 'events', label: 'Events', description: 'Emblems marking anniversaries and other events in British Columbia.' },
   {
     id: 'affiliated-organizations', label: 'Affiliated organizations',
     description: 'Independent organizations with a documented formal relationship to a provincial body.'
@@ -70,6 +72,19 @@ const subject = ({ id, label, name = label, kind, family = 'provincial-programs'
 })
 
 export const RECONCILED_SUBJECTS = [
+  subject({
+    id: 'bc-centenary-1958', label: 'B.C. Centenary', kind: 'campaign', family: 'events',
+    collectionIds: ['bc-centenary-1958'], aliases: ['British Columbia Centennial', 'BC Centenary', '1858–1958'],
+    sources: [{ title: 'B.C. Centenary print samples', citation: 'Black and gold anniversary emblems and a colour emblem printed by Evergreen Press Ltd., undated.' }],
+    note: 'The letters and dates on two of the three prints identify the centenary of the mainland colony.',
+    nextAction: 'Look for a dated programme or a printer’s original drawing of the emblem.'
+  }),
+  subject({
+    id: 'bc-handle-with-care', label: 'British Columbia — Handle with care', kind: 'campaign',
+    collectionIds: ['bc-handle-with-care'], aliases: ['BC Handle with care'], sources: handleWithCareSources,
+    note: 'Environmental campaign documented on ministry publications, advertisements and stationery from 1990 to 1996.',
+    nextAction: 'Look for the original campaign standards to confirm the lettering and colours.'
+  }),
   subject({
     id: 'bc-150-years', label: 'BC 150 Years', kind: 'service-brand',
     collectionIds: ['bc-mark'],

@@ -7,7 +7,7 @@
 // line between what was supplied and what was derived; recolouring here would blur it.
 
 import { CROWN_MARKS } from '../assets/crownMarks.js'
-import { TRANSPARENT, resolveColor } from '../logo/logoColors.js'
+import { TRANSPARENT, parseHex, resolveColor } from '../logo/logoColors.js'
 
 const escapeXml = (value) => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -28,24 +28,40 @@ const round = (value) => Math.round(value * 1000) / 1000
  * @param {string} [options.previewFile]      Gallery display copy with the same canvas as the mark.
  * @returns {{svg: string, view: {x: number, y: number, width: number, height: number}}}
  */
-export const renderSuppliedSvg = ({ id, background = TRANSPARENT, clearSpace = 0, width, title, inks, previewFile } = {}) => {
+export const renderSuppliedSvg = ({ id, inks, previewFile, ...placement } = {}) => {
   const mark = CROWN_MARKS[id]
   if (!mark) throw new Error(`no supplied mark called ${id}`)
   const [x, y, w, h] = mark.viewBox
+  const artwork = previewFile
+    ? `<image href="${escapeXml(previewFile)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`
+    : inks ? reink(mark.body, inks) : mark.body
+  return placeMark(mark.viewBox, artwork, placement)
+}
+
+// One-ink reconstructions use the same ink for solid shapes and fine rules.
+// Keep the SVG self-contained, including for PDF readers without currentColor.
+export const renderReconstructionSvg = (variant, { ink, ...placement } = {}) => {
+  const colour = parseHex(resolveColor(ink, variant.ink))
+  const fill = colour && variant.ink
+    ? '#' + colour.map((c) => c.toString(16).padStart(2, '0')).join('')
+    : variant.ink ?? 'none'
+  const body = `<g fill="${fill}" fill-rule="evenodd" stroke-linejoin="round">${variant.body.replaceAll('currentColor', fill)}</g>`
+  return placeMark(variant.viewBox, body, placement)
+}
+
+const placeMark = (viewBox, body, { background = TRANSPARENT, clearSpace = 0, width, title }) => {
+  const [x, y, w, h] = viewBox
   const pad = clearSpace * Math.min(w, h)
   const view = { x: x - pad, y: y - pad, width: w + 2 * pad, height: h + 2 * pad }
   const ground = resolveColor(background, TRANSPARENT)
   const size = width ? ` width="${width}" height="${Math.max(1, Math.round(width * view.height / view.width))}"` : ''
 
-  const artwork = previewFile
-    ? `<image href="${escapeXml(previewFile)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`
-    : inks ? reink(mark.body, inks) : mark.body
   const svg = `<svg xmlns="http://www.w3.org/2000/svg"${size} viewBox="${[view.x, view.y, view.width, view.height].map(round).join(' ')}">` +
     (title ? `<title>${escapeXml(title)}</title>` : '') +
     (ground && ground !== TRANSPARENT
       ? `<rect x="${round(view.x)}" y="${round(view.y)}" width="${round(view.width)}" height="${round(view.height)}" fill="${escapeXml(ground)}"/>`
       : '') +
-    artwork +
+    body +
     '</svg>'
 
   return { svg, view }

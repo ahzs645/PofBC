@@ -60,6 +60,19 @@ export const INITIATIVES = [
   },
   bearAwareIndex,
   {
+    id: 'bc-handle-with-care', title: 'British Columbia — Handle with care',
+    subtitle: 'Provincial environmental campaign · documented 1990–1996',
+    summary: 'A sun rising over mountains and water linked provincial messages about water conservation, recycling and environmental work for young people.',
+    cover: {
+      file: 'initiatives/handle-with-care/bc-handle-with-care-stacked.svg',
+      alt: 'Sun, mountains and waves above British Columbia and Handle with care',
+      caption: 'Vector reconstruction of the stacked campaign mark'
+    },
+    tags: ['Environment', 'Conservation', 'Logos', 'Timeline'],
+    searchTerms: ['BC Handle with care', 'Ministry of Environment', 'Environment Youth Corps', '0904429'],
+    exploreLabel: 'Explore the environmental campaign and its two logo layouts'
+  },
+  {
     id: 'buy-bc', title: 'Buy BC', subtitle: 'Government of British Columbia · since 1993',
     summary: 'British Columbia launched Buy BC in 1993 to help shoppers find local food and beverages. Producers use its sun, land and water emblem on packaging, and retailers use it on shelves to identify B.C. products.',
     cover: { file: 'identity-display/buy-bc-vertical-colour.light.svg', displayId: 'buy-bc-vertical-colour', alt: 'Yellow sun over green land and blue water above the red buyBC name', caption: 'Vertical logo from the Buy BC Graphic Standards' },
@@ -509,6 +522,10 @@ const gamesenseDetail = () => ({
 
 // Literal imports let the bundler keep each initiative's data in its own deferred chunk.
 const LOADERS = {
+  'bc-handle-with-care': async () => {
+    const { handleWithCareDetail } = await import('./handleWithCare.js')
+    return handleWithCareDetail(initiativeById('bc-handle-with-care'))
+  },
   [environmentYouthTeamId]: async () => {
     const { environmentYouthTeamDetail } = await import('./environmentYouthTeam.js')
     return environmentYouthTeamDetail(environmentYouthTeamIndex)

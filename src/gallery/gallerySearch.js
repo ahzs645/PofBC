@@ -39,6 +39,7 @@ const organizationTypes = [
   { value: 'health', label: 'Health authorities and services', matchesSubject: ({ family, kind }) =>
     family === 'specialist-health' || ['health-authority', 'health-agency', 'health-service'].includes(kind) },
   { value: 'transport', label: 'Transit and ferries', matchesSubject: ({ family }) => family === 'transit' || family === 'ferries' },
+  { value: 'events', label: 'Events', matchesSubject: ({ family }) => family === 'events' },
   { value: 'airports', label: 'Airports', matchesSubject: () => false },
   { value: 'provincial', label: 'Provincial departments and programs', matchesSubject: ({ family, kind }) =>
     family === 'provincial-programs' || family === 'provincial-administration' || kind === 'government-branch' },

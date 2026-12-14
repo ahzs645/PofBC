@@ -50,7 +50,8 @@ const EventDetail = ({ event }) => (
         <div className="events__art"><img src={event.artwork.svg} alt={event.artwork.alt} width={event.artwork.width} height={event.artwork.height} /></div>
         <figcaption>
           {event.artwork.caption}{' '}
-          <ExternalLink href={event.artwork.published.url}>{event.artwork.published.title}</ExternalLink>
+          {event.artwork.published && <ExternalLink href={event.artwork.published.url}>{event.artwork.published.title}</ExternalLink>}
+          {event.artwork.gallery && <SiteLink to={event.artwork.gallery}>See all versions in Logos →</SiteLink>}
         </figcaption>
       </figure>
     </div>

@@ -11,7 +11,7 @@ import { pageColoursFor } from './pageColours.js'
 import { ONE_OFF_MARKS } from '../assets/oneOffMarks.js'
 import { TRANSPARENT } from '../logo/logoColors.js'
 import { renderCurrentSvg } from '../current/currentMarks.js'
-import { darkPageInks, renderSuppliedSvg } from './renderSupplied.js'
+import { darkPageInks, renderReconstructionSvg, renderSuppliedSvg } from './renderSupplied.js'
 import { assetUrl } from './collectedCollections.js'
 import { COLLECTED_DISPLAY } from './collectedDisplay.js'
 import { collectedPreviewFile } from './collectedPalettes.js'
@@ -72,6 +72,9 @@ export const logoScale = (aspect) => Math.round(Math.min(1, Math.max(0.42, Math.
  * BC Hydro's current colourways, each of which is defined by what it sits on.
  */
 export const tileArt = (entry, theme = 'light', { cover = false } = {}) => {
+  if (entry.kind === 'reconstruction') {
+    return renderReconstructionSvg(entry.variants[0], { ink: theme === 'dark' ? '#ffffff' : undefined, clearSpace: 0.02 }).svg
+  }
   if (entry.kind === 'collected') {
     const escape = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     const asset = tileAsset(entry, theme)
@@ -144,5 +147,5 @@ export const generatorArt = (generator, theme = 'light') => {
 }
 
 /** Whether a card draws on the page's ground, or keeps a ground of its own. */
-export const onPage = (entry, theme = 'light') => (entry.kind === 'collected' && Boolean(COLLECTED_DISPLAY[tileAsset(entry, theme).id])) || entry.kind === 'artwork' || entry.kind === 'current' || entry.kind === 'flag' || entry.kind === 'supplied' || entry.mark === '1990' ||
+export const onPage = (entry, theme = 'light') => entry.kind === 'reconstruction' || (entry.kind === 'collected' && Boolean(COLLECTED_DISPLAY[tileAsset(entry, theme).id])) || entry.kind === 'artwork' || entry.kind === 'current' || entry.kind === 'flag' || entry.kind === 'supplied' || entry.mark === '1990' ||
   (entry.kind === 'hydro' && HYDRO_PRESETS[entry.preset]?.group === 'signature')

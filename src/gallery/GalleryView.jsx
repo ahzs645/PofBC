@@ -36,6 +36,7 @@ import { HydroMarkView } from '../hydro/HydroMarkView.jsx'
 import { hasGlow, renderOneOffSvg, rolesOf } from './renderOneOff.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import { BCTS_FOREST, BCTS_TEAL } from './oneOffs.js'
+import { ReconstructionView } from './ReconstructionView.jsx'
 import { SuppliedMarkView } from './SuppliedMarkView.jsx'
 import { CollectedMarkView } from './CollectedMarkView.jsx'
 import { supportProvidedBy } from '../government/forrex.js'
@@ -421,6 +422,7 @@ export const OpenMark = ({ entry, openId, onChooseVersion }) => {
   if (entry.kind === 'hydro-mark') {
     return <HydroMarkView key={openId} mark={entry.mark} variant={editorVersion?.variant ?? entry.variant} options={entry.editorVersions?.map((version) => version.variant)} brandGuidelines={entry.brandGuidelines} />
   }
+  if (entry.kind === 'reconstruction') return <ReconstructionView key={entry.id} entry={entry} />
   if (entry.kind === 'supplied') return <SuppliedMarkView key={entry.id} entry={editorVersion ?? entry} family={entry} onChooseVersion={onChooseVersion} />
   if (entry.kind === 'collected') return <CollectedMarkView key={openId} entry={entry} />
   return <Detail key={entry.id} entry={entry} />
@@ -517,6 +519,9 @@ export const CollectionCard = ({ collection, onOpen, theme, href, coverEntry, ch
   const cover = coverEntry || specimen || findGalleryEntry(collection.cover) || entries[0]
   const count = entries.length
   const fileCount = collection.fileCollection ? entries.reduce((total, entry) => total + (entry.versions?.length || 1), 0) : 0
+  const holdings = cover?.kind === 'reconstruction'
+    ? `${cover.variants.length} versions`
+    : collection.fileCollection ? `${fileCount} artwork ${fileCount === 1 ? 'file' : 'files'}` : `${count} ${count === 1 ? 'mark' : 'marks'}`
   const Control = href ? 'a' : 'button'
   const controlProps = href ? { href } : { type: 'button', id: `collection-card-${collection.id}` }
   return (
@@ -538,7 +543,7 @@ export const CollectionCard = ({ collection, onOpen, theme, href, coverEntry, ch
         {/* A collection holding only secondary marks shows one, and says what it is. */}
         {!specimen && cover?.markRole && <span className="gallery__note gallery__specimen">{MARK_ROLE_LABELS[cover.markRole]}</span>}
         <span className="gallery__years">
-          {collection.years} · {collection.fileCollection ? `${fileCount} artwork ${fileCount === 1 ? 'file' : 'files'}` : `${count} ${count === 1 ? 'mark' : 'marks'}`}
+          {collection.years} · {holdings}
           {collection.eras ? ` · ${collection.eras.length} ${collection.eras.length === 1 ? 'era' : 'eras'}` : ''}
         </span>
         {children}
@@ -863,6 +868,8 @@ const readCollection = () => {
 const readMark = () => {
   const requested = readParam('mark')
   const entry = requested && findGalleryEntry(requested)
+  const collection = collectionById(readParam('logos'))
+  if (!entry && collection && entriesOf(collection)[0]?.kind === 'reconstruction') return collection.cover
   return entry && entry.kind !== 'current' ? requested : null
 }
 
@@ -968,6 +975,7 @@ const GalleryCategory = ({ section, theme, onChooseCollection, onCategory, previ
       <section className="gallery__shelf gallery__category gallery__sample" aria-labelledby={`category-${value}`}>
         <div className="gallery__category-head">
           <h2 id={`category-${value}`} className="gallery__category-title">{label}</h2>
+          {value === 'events' && <SiteLink className="gallery__category-records-link" to={{ view: 'events' }}>All events</SiteLink>}
           {(gallerySections(value)[0].collections.length > sample.length || cnc) && (
             <button type="button" className="gallery__see-all" aria-label={`View all ${label}`} onClick={() => onCategory(value)}>
               View all <span aria-hidden="true">→</span>
@@ -983,6 +991,7 @@ const GalleryCategory = ({ section, theme, onChooseCollection, onCategory, previ
     <section className="gallery__shelf gallery__category" aria-labelledby={`category-${value}`}>
       <div className="gallery__category-head">
         <h2 id={`category-${value}`} className="gallery__category-title">{label}</h2>
+        {value === 'events' && <SiteLink className="gallery__category-records-link" to={{ view: 'events' }}>All events</SiteLink>}
         {value === 'airports' && <SiteLink className="gallery__category-records-link" to={{ view: 'airports' }}>Airport directory</SiteLink>}
         {value === 'provincial' && <SiteLink className="gallery__category-records-link" to={{ view: 'internal' }}>Departmental Logos</SiteLink>}
         <button type="button" className="gallery__see-all" onClick={() => onCategory('')}>All categories</button>
@@ -1230,6 +1239,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
           </section>
         )}
         <RailwayHistory history={collection?.railwayHistory} compact />
+        {collection?.shelf === 'events' && <p><SiteLink to={{ view: 'events', event: collection.id }}>Explore the {collection.label} event →</SiteLink></p>}
         {initiativeId && <InitiativeLink id={initiativeId} />}
         <IdentityCollectionLinks collectionId={collection?.id} entryId={open.id} onOpenCollection={choose} onOpenSubject={openSubject} onOpenGovernment={onOpenGovernment} />
         <GalleryHistory hasTimeline={Boolean(eras && !markTimeline)} id={collection?.historyId ?? open.owner ?? collection?.graphNode} theme={theme} onChooseCollection={choose} onOpenSubject={openSubject} successorsOnly />
@@ -1237,6 +1247,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         <RuralHealthConnections id={open.owner ?? collection?.graphNode} />
         {safetyHistory}
         {councilTimeline}
+        {open.kind === 'reconstruction' && <Sources sources={open.sources} />}
         <AboutMark identity={editorVersion?.identity ?? open.identity} drawing={open.caveat} />
       </div>
     )

@@ -101,7 +101,7 @@ export const HydroDownload = ({ fileName, draw, canOutline = false, width: keptW
         </>
       )}
       {format === 'svg' && !canOutline && (
-        <p className="field__note">Drawn from the supplied artwork, so every letter is already a shape and no font is needed.</p>
+        <p className="field__note">Every letter is already a shape, so no font is needed.</p>
       )}
       {!spec.vector && (
         <div className="field">
