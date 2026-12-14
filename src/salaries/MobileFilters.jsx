@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { PeriodRange, rangeLabel } from './parts.jsx'
+import { Segmented } from '../site/Segmented.jsx'
+import { ExploreIcon } from './ExploreIcon.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
 
 /** One search state, visible on every salary page and also in the mobile filter sheet. */
@@ -10,6 +12,7 @@ export const SalarySearchField = ({ value, onChange, labelled = false, label = '
     <div className="salaries__filter-field">
       {labelled && <label htmlFor={id} className="salaries__filter-label">{label}</label>}
       <span className="salaries__field">
+        <ExploreIcon name="search" />
         <input
           id={id}
           type="search"
@@ -85,6 +88,7 @@ const focusable = (dialog) => [...dialog.querySelectorAll('button:not(:disabled)
 /** Mobile filters share the page's live values; closing never resets a filter or its URL. */
 export const MobileSalaryFilters = ({ query, onSearch, years, counts, range, onRange, sectors, employers, sector, onSector, showSector = true, showFilters = true }) => {
   const [open, setOpen] = useState(false)
+  const [panel, setPanel] = useState('sector')
   const id = useId()
   const dialog = useRef(null)
   const title = useRef(null)
@@ -172,7 +176,7 @@ export const MobileSalaryFilters = ({ query, onSearch, years, counts, range, onR
     <>
       <div className="salaries__mobile-filters">
         {/* The wide screen's "First name, surname, employer or position", as short as a phone needs. */}
-        <SalarySearchField value={query} onChange={onSearch} placeholder="Name, employer, position" />
+        <SalarySearchField value={query} onChange={onSearch} placeholder="Name, employer, job" />
         {showFilters && <button
           ref={trigger}
           type="button"
@@ -220,12 +224,16 @@ export const MobileSalaryFilters = ({ query, onSearch, years, counts, range, onR
           </div>
         {open && <>
           <div className="salaries-filter-sheet__body">
-            <SalarySearchField labelled value={query} onChange={onSearch} />
-            <section aria-label="Period" className="salaries__filter-field">
+            <SalarySearchField labelled value={query} onChange={onSearch} placeholder="Name, employer, job" />
+            {showSector && <Segmented ariaLabel="Choose filter" value={panel} onChange={setPanel} options={[
+              { value: 'sector', label: sector === 'all' ? 'Sector' : 'Sector (1)' },
+              { value: 'period', label: range ? 'Period (1)' : 'Period' }
+            ]} />}
+            <section hidden={showSector && panel !== 'period'} aria-label="Period" className="salaries__filter-field">
               <h3 className="salaries__filter-label">Period</h3>
               <PeriodRange inline years={years} counts={counts} value={range} onChange={onRange} />
             </section>
-            {showSector && <section aria-label="Filter by sector" className="salaries__filter-field">
+            {showSector && <section hidden={panel !== 'sector'} aria-label="Filter by sector" className="salaries__filter-field">
               <h3 className="salaries__filter-label">Sector</h3>
               <SalarySectorChips scroll={false} sectors={sectors} employers={employers} value={sector} onChange={onSector} />
             </section>}

@@ -14,6 +14,7 @@ import { formatMoney as money, formatSummaryMoney as summary } from './money.js'
 import { personAnnotation, personCurrency } from './recordAnnotations.js'
 import { rangeLabel, YearStrip } from './parts.jsx'
 import { count, loadJson, Paged, PersonIcon, RoleIcon, seenYears } from './common.jsx'
+import { SectorChart } from './SectorChart.jsx'
 import { DataTable } from './DataTable.jsx'
 import { TitleCard } from './TitlePage.jsx'
 import { GrowthTip, rateColumn } from './Growth.jsx'
@@ -21,7 +22,6 @@ import { Segmented } from '../site/Segmented.jsx'
 import { employerRanking, employerSnapshot, MIN_EMPLOYER_RECORDS } from './employerStats.js'
 import { medianOf } from './growth.js'
 import { EmployerInsights, EMPLOYER_ORDERS, employerRate, useEmployerStatistics } from './EmployerInsights.jsx'
-import { Select } from '../site/ui/Select.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { isJobCategory, JOB_CATEGORIES, jobCategory, jobCategoryCounts, jobCategoryLabel } from './jobCategories.js'
 import { useScrollRow } from './MobileFilters.jsx'
@@ -55,17 +55,10 @@ export const EmployerCard = ({ entry, years, range, onOpen, stats, sources }) =>
   )
 }
 
-/** How many of a sector's largest employers its overview row names. */
-const LARGEST = 3
 /** The Financial Information Act's threshold: said once in the notes, and on a card only when it differs. */
 export const STANDARD_THRESHOLD = 75000
 
-/**
- * Every employer, by sector, as cards: with every sector shown, each lists its largest few and a way
- * to the rest; with one chosen, all of its employers, in pages. As a table, one row an employer.
- */
-export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen, onSector, sources }) => {
-  const [order, setOrder] = useState('sector')
+export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen, onSector, sources, measure, onMeasure, order, onOrder }) => {
   const { data: statistics, failed, retry } = useEmployerStatistics(years)
   const inRange = within(range)
   const visible = employers.filter((entry) => (sector === 'all' || entry.sector === sector) && entry.counts.some((value, at) => value && inRange(at)))
@@ -90,88 +83,56 @@ export const EmployerBrowse = ({ employers, years, sector, range, layout, onOpen
     { id: 'growth-period', header: 'Growth periods', accessorFn: ({ stats }) => stats?.from != null ? `${years[stats.from]} → ${years[stats.year]}` : '—' }
   ], [onOpen, years])
 
+  const latestCount = ({ entry }) => entry.counts.findLast((value, at) => value && inRange(at)) ?? 0
+  const byLatestCount = (a, b) => latestCount(b) - latestCount(a)
   const measured = order === 'sector' ? rows : employerRanking(rows, order)
-  const header = (
-    <EmployerInsights rows={rows} years={years} ready={Boolean(statistics)} failed={failed} onRetry={retry} onOpen={onOpen} onOrder={setOrder} tools={(
-      <div className="employer-insights__order">
-        {order !== 'sector' && <p className="salaries__meta" role="status">{count(measured.length, 'organization', 'organizations')} with eligible statistics</p>}
-        <label>Order employers <Select aria-label="Order employers" value={order} onChange={(value) => setOrder(value)}>{EMPLOYER_ORDERS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</Select></label>
-      </div>
-    )} />
-  )
+  const eligibleMedian = ({ stats }) => stats && stats.count >= MIN_EMPLOYER_RECORDS && Number.isFinite(stats.median)
+  const overview = layout !== 'table' && order === 'sector' && sector === 'all' && rows.length > 0
+  const insights = <EmployerInsights rows={rows} years={years} ready={Boolean(statistics)} failed={failed} onRetry={retry} onOpen={onOpen} onOrder={onOrder} />
+  if (overview) {
+    const groups = new Map()
+    for (const row of rows) {
+      if (!groups.has(row.sector)) groups.set(row.sector, [])
+      groups.get(row.sector).push(row)
+    }
+    const sectors = [...groups].map(([name, list]) => {
+      const eligible = list.filter(eligibleMedian).map(({ stats }) => stats)
+      return {
+        name, employers: list.length,
+        records: list.reduce((sum, row) => sum + row.records, 0),
+        median: medianOf(eligible.map((stats) => stats.median)), measured: eligible.length,
+        largest: list.sort(byLatestCount).slice(0, 3)
+      }
+    })
+    return <div className="employer-overview">
+      <SectorChart sectors={sectors} years={years} range={range} measure={measure} onMeasure={onMeasure} onSector={onSector} onOpen={onOpen} ready={Boolean(statistics)} failed={failed} />
+      {insights}
+    </div>
+  }
 
-  if (layout === 'table') {
-    return <>{header}<DataTable key={order} data={measured} columns={columns} sorting={[{ id: order === 'sector' ? 'records' : order, desc: true }]} label="Employers" /></>
-  }
-  if (order !== 'sector') return <>{header}{measured.length
-    ? <Paged list={measured} size={24} reset={`${sector}|${range}|${order}`}>
-      {(page) => <div className="salaries__grid">{page.map(({ entry, stats }) => <EmployerCard key={entry.slug} entry={entry} stats={stats} years={years} range={range} sources={sources} onOpen={onOpen} />)}</div>}
-    </Paged>
-    : <p className="salaries__hint">{statistics ? 'No comparable employee statistics in this selection. Choose other periods or a different ranking.' : failed ? 'Choose By sector to browse while statistics are unavailable.' : 'Loading organization statistics…'}</p>}</>
-  const statsBySlug = new Map(rows.map(({ entry, stats }) => [entry.slug, stats]))
-  const bySector = new Map()
-  for (const entry of visible) {
-    if (!bySector.has(entry.sector)) bySector.set(entry.sector, [])
-    bySector.get(entry.sector).push(entry)
-  }
-  const latestCount = (entry) => entry.counts.findLast((value, at) => value && inRange(at)) ?? 0
-  const largest = (a, b) => latestCount(b) - latestCount(a)
-  if (!visible.length) return <>{header}<p className="salaries__hint">No employers have imported records in these periods and sector. Choose other periods or clear the filters above.</p></>
-  if (sector !== 'all') {
-    return (
-      <>{header}
-      <Paged list={[...visible].sort(largest)} size={24} reset={`${sector}|${range}`}>
-        {(page) => <div className="salaries__grid">{page.map((entry) => <EmployerCard key={entry.slug} entry={entry} stats={statsBySlug.get(entry.slug)} years={years} range={range} sources={sources} onOpen={onOpen} />)}</div>}
-      </Paged>
-      </>
-    )
-  }
-  // Every sector at once is an overview, one row a sector: its size, its records and its typical pay,
-  // with its largest few employers named. The cards, with each employer's figures and years, are a
-  // sector's own list, a click on.
-  const recordsOf = (entry) => entry.counts.reduce((sum, value, at) => sum + (inRange(at) ? value : 0), 0)
-  const overview = [...bySector].sort(([a], [b]) => a.localeCompare(b)).map(([name, list]) => {
-    const eligible = list.map((entry) => statsBySlug.get(entry.slug)).filter((stats) => stats && stats.count >= MIN_EMPLOYER_RECORDS && Number.isFinite(stats.median))
-    return { name, list: [...list].sort(largest), records: list.reduce((sum, entry) => sum + recordsOf(entry), 0), median: medianOf(eligible.map((stats) => stats.median)), measured: eligible.length }
-  })
-  return <>{header}
-    <section className="salaries-sectors" aria-labelledby="salaries-sectors-heading">
-      <div className="salaries__head">
-        <h3 id="salaries-sectors-heading" className="salaries__title">Employers by sector</h3>
-        <p className="salaries__meta">{count(visible.length, 'employer', 'employers')} in {count(overview.length, 'sector', 'sectors')}{range ? ` · ${rangeLabel(years, range)}` : ''}</p>
-      </div>
-      <ul className="salaries-sectors__list">
-        {overview.map(({ name, list, records, median, measured }) => (
-          <li key={name} className="salaries-sectors__row">
-            <div className="salaries-sectors__name">
-              <h4 className="salaries-sectors__title">{name}</h4>
-              <p className="salaries-sectors__largest">
-                <span className="visually-hidden">Largest: </span>
-                {list.slice(0, LARGEST).map((entry, at) => (
-                  <span key={entry.slug}>
-                    {at > 0 && <span aria-hidden="true"> · </span>}
-                    <button type="button" className="salaries__link" onClick={() => onOpen(entry.slug, statsBySlug.get(entry.slug) ? years[statsBySlug.get(entry.slug).year] : undefined)}>{entry.names.at(-1)}</button>
-                  </span>
-                ))}
-              </p>
-            </div>
-            <div className="salaries-sectors__figures">
-              <p className="salaries-sectors__figure"><b>{list.length.toLocaleString('en-CA')}</b> {list.length === 1 ? 'employer' : 'employers'}</p>
-              <p className="salaries-sectors__figure"><b>{records.toLocaleString('en-CA')}</b> {records === 1 ? 'record' : 'records'}</p>
-              <p className="salaries-sectors__figure" title={measured ? `The middle of ${count(measured, 'employer’s', 'employers’')} median pay` : undefined}>
-                {median != null ? <>Median <b>{summary(median)}</b></> : statistics ? 'No median' : failed ? 'Median —' : 'Median …'}
-              </p>
-            </div>
-            <button type="button" className="salaries__more salaries-sectors__all" onClick={() => onSector(name)} aria-label={`All ${list.length} ${name.toLowerCase()}`}>
-              All {list.length.toLocaleString('en-CA')} <span aria-hidden="true">→</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p className="salaries__meta salaries-sectors__note">
-        Records count every disclosed payment in the periods chosen. Median is the middle of the sector’s employer medians, each employer with {MIN_EMPLOYER_RECORDS} or more employee records counted once, from its latest employee disclosure.
-      </p>
-    </section>
+  // Keep the controls above results on narrow screens, even for a ranked list.
+  const byMedian = sector !== 'all' && measure === 'median' && order === 'sector' && layout === 'cards'
+  const eligiblePay = (row) => eligibleMedian(row) ? row.stats.median : -Infinity
+  const eligibleCount = byMedian ? rows.filter(eligibleMedian).length : 0
+  const sorted = order === 'sector' ? [...rows].sort((a, b) =>
+    (byMedian && eligiblePay(b) - eligiblePay(a)) || byLatestCount(a, b)) : measured
+  return <>
+    <div className="employer-list__head">
+      {(sector !== 'all' || order !== 'sector') && <button type="button" className="salaries__link" onClick={() => onSector('all')}>← All sectors</button>}
+      <h3 className="salaries__title">{order !== 'sector' ? EMPLOYER_ORDERS.find((item) => item.value === order).label : sector === 'all' ? 'Employers' : sector}</h3>
+      <span className="salaries__meta" role="status">{count(measured.length, 'employer', 'employers')}{order !== 'sector' && ' with eligible statistics'}</span>
+    </div>
+    {byMedian && statistics && <p className="salaries__meta">{eligibleCount
+      ? <>{count(eligibleCount, 'employer qualifies', 'employers qualify')} for the sector median. Eligible employers appear first, ordered by median pay.</>
+      : 'No employers qualified for a sector median in this period.'}</p>}
+    {layout === 'table'
+      ? <DataTable compare key={order} data={measured} columns={columns} sorting={[{ id: order === 'sector' ? 'records' : order, desc: true }]} label="Employers" />
+      : sorted.length
+        ? <Paged list={sorted} size={24} reset={`${sector}|${range}|${order}`}>
+          {(page) => <div className="salaries__grid">{page.map(({ entry, stats }) => <EmployerCard key={entry.slug} entry={entry} stats={stats} years={years} range={range} sources={sources} onOpen={onOpen} />)}</div>}
+        </Paged>
+        : <p className="salaries__hint">{!rows.length ? 'No records in this sector and period. Try different filters.' : statistics ? 'No comparable employee statistics in this selection. Choose other periods or a different ranking.' : failed ? 'Choose By sector to browse while statistics are unavailable.' : 'Loading organization statistics…'}</p>}
+    {insights}
   </>
 }
 
@@ -243,7 +204,7 @@ export const PeopleBrowse = ({ index, sector, range, layout, onPerson, onEmploye
   if (!top || !links) return <p className="salaries__hint" role="status">Loading the highest-paid records…</p>
   // How the list is ranked, and that a name is not an identity, are on the About page.
   const otherCurrencies = <>{unranked.length > 0 && <section aria-label="Other currencies"><h3 className="salaries__title">Other currencies · unranked</h3><div className="salaries__grid">{unranked.map((group) => <TopRecordCard key={group.key} group={group} index={index} onPerson={onPerson} />)}</div></section>}</>
-  if (layout === 'table') return <><DataTable data={rows} columns={columns} sorting={[{ id: 'pay', desc: true }]} label="Highest CAD payments by name and employer" />{otherCurrencies}</>
+  if (layout === 'table') return <><DataTable compare data={rows} columns={columns} sorting={[{ id: 'pay', desc: true }]} label="Highest CAD payments by name and employer" />{otherCurrencies}</>
   return (
     <>
       <Paged list={rows} size={24} reset={`${sector}|${range}`}>
@@ -336,7 +297,7 @@ export const PositionBrowse = ({ titles, years, scoped, filterKey, layout, onTit
   </>)
   if (!visible.length) return <>{note}<p className="salaries__hint">No positions match these filters and ordering.{kind !== 'all' && <> <button type="button" className="salaries__link" onClick={() => onCategory?.('all')}>Show every kind of work</button></>}</p></>
   const sorting = [order === 'used' ? { id: 'employers', desc: true } : { id: order, desc: true }]
-  if (layout === 'table') return <>{note}<DataTable key={order} data={visible} columns={columns} sorting={sorting} label={kind === 'all' ? 'Positions across employers' : `${jobCategoryLabel(kind)} positions across employers`} /></>
+  if (layout === 'table') return <>{note}<DataTable compare key={order} data={visible} columns={columns} sorting={sorting} label={kind === 'all' ? 'Positions across employers' : `${jobCategoryLabel(kind)} positions across employers`} /></>
   return (
     <>
       {note}

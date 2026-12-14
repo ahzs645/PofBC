@@ -2195,38 +2195,6 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .salaries__section-link[aria-pressed='true'] { color: var(--ink); background: var(--hover); box-shadow: inset 0 -2px 0 var(--salaries-ink); }
 .salaries__section-link:focus-visible { outline: 2px solid var(--salaries-ink); outline-offset: 1px; }
 
-/* Every sector at once (Browse.jsx): a row a sector, its figures in columns, its whole list a click on. */
-.salaries-sectors__list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mid); border-radius: 12px; background: var(--surface); overflow: hidden; }
-.salaries-sectors__row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 8.5em 10.5em 10.5em 6.5em; align-items: center; gap: 4px 20px;
-  padding: 10px 12px 10px 16px;
-}
-.salaries-sectors__row + .salaries-sectors__row { border-top: 1px solid var(--outline); }
-.salaries-sectors__name { display: grid; gap: 2px; min-width: 0; }
-.salaries-sectors__title { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
-.salaries-sectors__largest { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-faint); overflow-wrap: anywhere; }
-.salaries-sectors__largest .salaries__link:hover { color: var(--salaries-ink); }
-.salaries-sectors__figures { display: contents; }
-.salaries-sectors__figure { margin: 0; font-size: 13px; color: var(--ink-faint); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.salaries-sectors__figure b { font-size: 15px; font-weight: 600; color: var(--ink); }
-.salaries-sectors .salaries-sectors__all { justify-self: end; margin: 0; min-height: 36px; white-space: nowrap; }
-.salaries-sectors__all:focus-visible { outline: 2px solid var(--salaries-ink); outline-offset: 2px; }
-.salaries-sectors__note { margin-top: 8px; max-width: 90ch; }
-@media (max-width: 900px) {
-  /* The name and its way to the whole list on one line; the largest employers, then the figures,
-     each the row's full width under them. */
-  .salaries-sectors__row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title all' 'largest largest' 'figures figures'; gap: 2px 12px; padding: 10px 12px 12px 14px; }
-  .salaries-sectors__name { display: contents; }
-  .salaries-sectors__title { grid-area: title; align-self: center; }
-  .salaries-sectors__largest { grid-area: largest; }
-  .salaries-sectors .salaries-sectors__all { grid-area: all; min-height: 40px; }
-  .salaries-sectors__figures { grid-area: figures; display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 2px; }
-  .salaries-sectors__figure { text-align: left; }
-  .salaries-sectors__figure b { font-size: 14px; }
-  /* A name in the line of the largest is a link to tap: given a line's height to land on. */
-  .salaries-sectors__largest .salaries__link { display: inline-block; padding: 5px 0; }
-}
-
 /* The main mobile filters use one modal sheet; its period chips stay inside that sheet. */
 .salaries__filter-field { min-width: 0; }
 .salaries__filter-label { display: block; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
@@ -2470,9 +2438,6 @@ button.gallery__collecting-status, .gallery__collecting-graph {
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
-  /* On a phone the collection's four totals give their figures without the line under each. Council
-     pay and Workforce keep theirs: there the line says which year the figure is for. */
-  .salaries__intro--totals .salaries__tiles .salaries__line { display: none; }
   .salaries__intro { padding: 16px; }
   .salaries__intro .salaries__tiles div { padding: 8px 10px; }
   .salaries__intro .salaries__tiles dd { font-size: 17px; }

@@ -3,6 +3,7 @@ import { count, loadJson } from './common.jsx'
 import { CURRENT_WINDOW_DAYS, currentSince, employerRanking, isCurrent, MIN_EMPLOYER_RECORDS } from './employerStats.js'
 import { formatSummaryMoney as formatMoney } from './money.js'
 import { SiteLink } from '../site/navigation.jsx'
+import { ExploreIcon } from './ExploreIcon.jsx'
 import './employerInsights.css'
 
 export const employerRate = (value) => value == null ? '—' : new Intl.NumberFormat('en-CA', {
@@ -50,15 +51,14 @@ const detail = (metric, stats, years) => {
   return `${years[stats.year]} · ${count(stats.count, 'employee record', 'employee records')}`
 }
 
-/** The three leaders, small: a line of tiles above the list, with `tools` (the list's order) beside its heading. */
-export const EmployerInsights = ({ rows, years, ready, failed, onRetry, onOpen, onOrder, tools = null }) => {
+/** Open the employer or compare the full ranking for each measure. */
+export const EmployerInsights = ({ rows, years, ready, failed, onRetry, onOpen, onOrder }) => {
   const since = currentSince(rows)
   const older = rows.filter(({ stats }) => stats && stats.count >= MIN_EMPLOYER_RECORDS && !isCurrent(stats, since)).length
   return (
   <section className="employer-insights" aria-labelledby="employer-insights-heading">
     <div className="salaries__head employer-insights__head">
-      <h3 id="employer-insights-heading" className="salaries__title">Across organizations</h3>
-      {tools}
+      <h3 id="employer-insights-heading" className="salaries__title"><ExploreIcon name="trend" /> Pay highlights</h3>
     </div>
     {failed
       ? <p className="salaries__hint" role="alert">Organization statistics could not be loaded. <button type="button" className="salaries__link" onClick={onRetry}>Retry statistics</button></p>

@@ -5,6 +5,7 @@
 
 import { useMemo, useRef, useState } from 'react'
 import { flexRender, getCoreRowModel, getFilteredRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table'
+import { Select } from '../site/ui/Select.jsx'
 import { useVirtualizer } from '@tanstack/react-virtual'
 
 const folded = (value) => String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -29,16 +30,23 @@ const minimumFilter = (row, id, value) => {
  * @param {Array} [props.sorting] The order the table opens in.
  * @param {string} props.label    What the table holds, for screen readers.
  */
-export const DataTable = ({ data, columns, sorting: initialSorting = [], label, rowHeight = 44 }) => {
+export const DataTable = ({ data, columns, sorting: initialSorting = [], label, rowHeight = 44, compare = false }) => {
   const [sorting, setSorting] = useState(initialSorting)
   const [columnFilters, setColumnFilters] = useState([])
+  // In wide browse tables, bring a chosen measure alongside the row label.
+  // Reorder columns by id, keeping the table's filters and sort attached to their data.
+  const [picked, setPicked] = useState(null)
+  const first = compare && columns.slice(1).find(({ id }) => id === (picked ?? initialSorting[0]?.id))
+  const labelId = columns[0]?.id
+  const compareId = first?.id
+  const columnOrder = useMemo(() => compareId ? [labelId, compareId] : [], [labelId, compareId])
   const prepared = useMemo(() => columns.map((column) => ({
     ...column,
     filterFn: column.filterFn ?? (['money', 'number'].includes(column.meta?.kind) ? minimumFilter : wordsFilter),
     enableColumnFilter: column.meta?.filter !== false
   })), [columns])
   const table = useReactTable({
-    data, columns: prepared, state: { sorting, columnFilters }, onSortingChange: setSorting, onColumnFiltersChange: setColumnFilters,
+    data, columns: prepared, state: { sorting, columnFilters, columnOrder }, onSortingChange: setSorting, onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(), getSortedRowModel: getSortedRowModel(), getFilteredRowModel: getFilteredRowModel()
   })
   const { rows } = table.getRowModel()
@@ -51,6 +59,14 @@ export const DataTable = ({ data, columns, sorting: initialSorting = [], label, 
 
   return (
     <div className="salaries-datatable">
+      {compare && <label className="salary-compare">First column after {columns[0].header.toLowerCase()}
+        <Select aria-label="Comparison column" value={first?.id ?? columns[1].id} onChange={(id) => {
+          setPicked(id)
+          if (box.current) box.current.scrollLeft = 0
+        }}>
+          {columns.slice(1).map(({ id, header }) => <option key={id} value={id}>{header}</option>)}
+        </Select>
+      </label>}
       {columnFilters.length > 0 && (
         <p className="salaries__meta salaries-datatable__count" role="status">
           {rows.length.toLocaleString('en-CA')} of {data.length.toLocaleString('en-CA')} rows match · <button type="button" className="salaries__link" onClick={() => setColumnFilters([])}>Clear column filters</button>

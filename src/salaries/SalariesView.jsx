@@ -19,7 +19,7 @@ import { displayName, nameQueryTier, nameReadings, personKey, surnameShard } fro
 import { displayTitle, keyedTitles, titleKey, titleMatcher } from './positions.js'
 import { filterTitles } from './titleScope.js'
 import { formatMoney as money } from './money.js'
-import { PeriodRange, YearStrip } from './parts.jsx'
+import { PeriodRange, rangeLabel, YearStrip } from './parts.jsx'
 import { MobileSalaryFilters, SalarySearchField, SalarySectorChips } from './MobileFilters.jsx'
 import { personEmployerForBack, salaryYearRange, salaryYearValue } from './viewState.js'
 import { useSalaryPlace } from './useSalaryPlace.js'
@@ -37,6 +37,10 @@ import { employerMatcher } from './employerSearch.js'
 import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
 import { connectRelatedSalaryBodies } from '../government/relatedBodies.js'
 import { loadSalaryIndexes } from './browseIndex.js'
+import { Segmented } from '../site/Segmented.jsx'
+import { Select } from '../site/ui/Select.jsx'
+import { EMPLOYER_ORDERS } from './EmployerInsights.jsx'
+import './explorer.css'
 import { BrowseBar } from './CompanionShell.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
@@ -338,9 +342,10 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
       .sort((a, b) => rank(a.tier) - rank(b.tier) || b.title.employers - a.title.employers || b.title.rows - a.title.rows)
       .map(({ title, tier }) => (tier === 4 ? { ...title, note: `Department: ${displayTitle(title.department)}` } : title))
   }, [titleQuery, availableTitles])
-  // A word search that finds no names, while employers or positions answer it, is told in one line
-  // after those results rather than as an empty People section above them.
-  const [namesEmpty, setNamesEmpty] = useState(false)
+  // The name directory resolves independently of employer and title matches.
+  const [nameCount, setNameCount] = useState(null)
+  const results = place.results ?? 'all'
+  const includes = (type) => results === 'all' || results === type
 
   // The tab names the page: an employer, a title or a name. A name's page asks not to be indexed.
   const pageEmployer = employersIndex && place.employer
@@ -416,21 +421,23 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   }
   const openRole = (slug, key, at) => go({ employer: slug, role: key, employerYear: at !== undefined && at !== null && at >= 0 ? years[at] : place.employerYear })
   const search = (text) => {
-    if (place.person || place.employer || place.title) go({ q: text })
-    else setPlace((current) => ({ ...current, q: text }))
+    if (place.person || place.employer || place.title) go({ q: text, results: null })
+    else setPlace((current) => ({ ...current, q: text, results: text.trim() ? current.results : null }))
     setReading(null)
   }
   // Keep the same field mounted across browse and detail pages, including the first keystroke
   // of a new search from a shared link. Institution-specific searches remain inside their page.
-  const withSearch = (content, filters = null, introduction = null) => (
-    <div className="salaries">
-      <div className={`salaries__search salaries__global-search salaries__desktop-filters${filters ? ' salaries__global-search--filters' : ''}`}>
-        <SalarySearchField labelled label="Search people, employers or positions" value={query} onChange={search} />
-        {filters && <div className="salaries__desktop-filters">{filters}</div>}
+  const withSearch = (content, filters = null, introduction = null, tabs = null) => (
+    <div className="salaries salary-explorer">
+      <div className={introduction ? 'salary-search salary-search--coast' : 'salary-search'}>
+        {introduction}
+        <div className={`salaries__search salaries__global-search salaries__desktop-filters${filters ? ' salaries__global-search--filters' : ''}`}>
+          <SalarySearchField placeholder="Name, employer or position" value={query} onChange={search} />
+          {filters && <div className="salaries__desktop-filters">{filters}</div>}
+        </div>
+        <MobileSalaryFilters query={query} onSearch={search} years={years} counts={periodCounts} range={range} onRange={setRange} sectors={sectors} employers={employersIndex.employers} sector={sector} onSector={setSector} showFilters={Boolean(filters)} />
       </div>
-      {/* On a phone the search comes first on every page, as it does on a wide screen. */}
-      <MobileSalaryFilters query={query} onSearch={search} years={years} counts={periodCounts} range={range} onRange={setRange} sectors={sectors} employers={employersIndex.employers} sector={sector} onSector={setSector} showFilters={Boolean(filters)} />
-      {introduction}
+      {tabs}
       {content}
     </div>
   )
@@ -550,35 +557,69 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const compiled = new Set(Object.entries(employersIndex.sources ?? {}).filter(([, source]) => source.scope === 'compiled-unverified' || source.sourceKind === 'compiled').map(([id]) => id))
   const official = employersIndex.recordCounts?.official ?? employersIndex.employers.reduce((sum, entry) => sum + entry.coverage.reduce((part, cell, at) => part + (cell?.status === 'available' && !(cell.sourceIds ?? []).some((id) => compiled.has(id)) ? entry.counts[at] : 0), 0), 0)
 
-  // While a search is typed its results come straight under the field: the totals for the whole
-  // collection would only stand between a question and its answer.
-  const introduction = (
-    <>
-      {!typed && <section className="salaries__intro salaries__intro--totals" aria-labelledby="salaries-intro">
-        <h2 id="salaries-intro" className="salaries__heading">Public-sector salaries</h2>
-        <p className="salaries__about-link"><button type="button" className="salaries__link" onClick={() => go({ browse: 'about', q: '' })}>Sources, privacy and corrections</button></p>
-        <dl className="salaries__tiles">
-          <div><dt>Records</dt><dd>{total.toLocaleString('en-CA')}</dd><dd className="salaries__line">disclosed payments</dd></div>
-          <div><dt>Employers</dt><dd>{employersIndex.employers.length.toLocaleString('en-CA')}</dd><dd className="salaries__line">{sectors.length} sectors</dd></div>
-          <div><dt>Periods</dt><dd>{years.length}</dd><dd className="salaries__line">{years[0]} – {years.at(-1)}</dd></div>
-          <div><dt>From employer reports</dt><dd>{Math.round((official / total) * 100)}%</dd><dd className="salaries__line">{official.toLocaleString('en-CA')} records</dd></div>
-        </dl>
-      </section>}
-
-      {!typed && <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next }, settleBrowse(next))} layout={layout} onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))} />}
-    </>
+  const selectedCounts = employersIndex.employers
+    .filter((entry) => sector === 'all' || entry.sector === sector)
+    .map((entry) => entry.counts.reduce((sum, n, at) => within(at) ? sum + n : sum, 0))
+    .filter(Boolean)
+  const selectedTotal = selectedCounts.reduce((sum, n) => sum + n, 0)
+  const order = place.order ?? 'sector'
+  const setOrder = (value) => {
+    setPlace((current) => ({ ...current, order: value }))
+    showListStart()
+  }
+  const orderControl = (
+    <div className="employer-insights__order">
+      <label><span>Order employers</span>
+        <Select aria-label="Order employers" value={order} onChange={setOrder}>
+          {EMPLOYER_ORDERS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+        </Select>
+      </label>
+    </div>
   )
+  const introduction = !typed && (
+    <div className="salary-intro">
+      <h2>Public-sector salaries</h2>
+      <p>
+        <strong>{selectedTotal.toLocaleString('en-CA')}</strong> {selectedTotal === 1 ? 'record' : 'records'} <span>·</span>{' '}
+        <strong>{selectedCounts.length}</strong> {selectedCounts.length === 1 ? 'employer' : 'employers'}
+        <span className="salary-dates"> · &nbsp;{range ? rangeLabel(years, range) : `${years[0]}–${years.at(-1)}`}</span>
+      </p>
+    </div>
+  )
+  const showChart = !typed && browse === 'employers' && sector === 'all' && order === 'sector' && layout === 'cards'
+  const tabs = !typed && (
+    <BrowseBar browse={browse} onBrowse={(next) => go({ browse: next }, settleBrowse(next))} layout={layout}
+      onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))}
+      tools={browse === 'employers' && orderControl} />
+  )
+  const category = (value, name, n) => ({
+    value, label: <>{name}{n != null && <span>{n.toLocaleString('en-CA')}</span>}</>
+  })
+  const searchingTitles = titleQuery && !availableTitles && !titleFailed
+  const peopleCount = wordSearch ? nameCount : peopleSettled && !nameSearchFailed ? people.length : null
 
   return withSearch(
     <div className="salaries">
-      <div className="salaries__desktop-filters">
+      {typed && <div className="salary-results">
+        <Segmented ariaLabel="Show search results" value={results}
+          onChange={(value) => setPlace((current) => ({ ...current, results: value }))}
+          options={[
+            { value: 'all', label: 'All' },
+            category('employers', 'Employers', employerMatches.length),
+            category('people', 'People', peopleCount),
+            category('positions', 'Positions', titleQuery && !titleFailed && !searchingTitles ? titleMatches.length : null)
+          ]} />
+        <button type="button" className="salaries__link" onClick={() => search('')}>Clear search</button>
+      </div>}
+      {!showChart && <div className="salaries__desktop-filters">
         <SalarySectorChips sectors={sectors} employers={employersIndex.employers} value={sector} onChange={setSector} />
-      </div>
+      </div>}
       {needTitles && titleFailed && <p className="salaries__hint" role="alert">Position records could not be loaded. <button type="button" onClick={() => setTitleAttempt((value) => value + 1)}>Retry positions</button></p>}
 
       {typed && (
         <>
-          {employerMatches.length > 0 && (
+          {results === 'employers' && !employerMatches.length && <p className="salaries__hint">No employers match “{typed}”{filtered ? ' with these filters' : ''}.</p>}
+          {includes('employers') && employerMatches.length > 0 && (
             <section aria-labelledby="salaries-employer-results">
               <div className="salaries__head">
                 <h2 id="salaries-employer-results" className="salaries__title">Employers</h2>
@@ -590,6 +631,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             </section>
           )}
 
+          {results === 'people' && !wordSearch && !readings.length && <p className="salaries__hint">Enter at least two letters of a name.</p>}
           {wordSearch && <NameSearchResults
             query={query}
             index={index}
@@ -602,11 +644,12 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             initialsLoading={found.some((each) => each.loading)}
             initialsFailed={nameSearchFailed}
             onRetryInitials={retryNames}
-            quiet={employerMatches.length > 0 || titleMatches.length > 0}
-            onNoNames={setNamesEmpty}
+            quiet={results === 'all' && (employerMatches.length > 0 || titleMatches.length > 0)}
+            hidden={!includes('people')}
+            onCount={setNameCount}
           />}
 
-          {!wordSearch && readings.length > 0 && !(peopleSettled && !nameSearchFailed && !people.length && (employerMatches.length > 0 || titleMatches.length > 0)) && (
+          {includes('people') && !wordSearch && readings.length > 0 && !(results === 'all' && peopleSettled && !nameSearchFailed && !people.length && (employerMatches.length > 0 || titleMatches.length > 0)) && (
             <section aria-labelledby="salaries-results">
               <div className="salaries__head">
                 <h2 id="salaries-results" className="salaries__title">People</h2>
@@ -651,7 +694,10 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             </section>
           )}
 
-          {titleMatches.length > 0 && (
+          {results === 'positions' && !titleMatches.length && !titleFailed && (
+            <p className="salaries__hint" role="status">{!titleQuery ? 'Enter at least three letters of a position.' : searchingTitles ? 'Searching positions…' : <>No positions match “{typed}”{filtered ? ' with these filters' : ''}.</>}</p>
+          )}
+          {includes('positions') && titleMatches.length > 0 && (
             <section aria-labelledby="salaries-title-results">
               <div className="salaries__head">
                 <h2 id="salaries-title-results" className="salaries__title">Positions</h2>
@@ -663,23 +709,37 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
             </section>
           )}
 
-          {(employerMatches.length > 0 || titleMatches.length > 0) && (wordSearch ? namesEmpty : readings.length > 0 && peopleSettled && !nameSearchFailed && !people.length) && (
+          {results === 'all' && (employerMatches.length > 0 || titleMatches.length > 0) && (wordSearch ? nameCount === 0 : readings.length > 0 && peopleSettled && !nameSearchFailed && !people.length) && (
             <p className="salaries__hint salaries__hint--small">No disclosed name matches “{typed}”{filtered ? ' with these filters' : ''}.</p>
           )}
 
-          {!wordSearch && !readings.length && !employerMatches.length && !titleMatches.length && <p className="salaries__hint">Type at least two letters of any part of a name, or part of an employer’s name or a position.</p>}
+          {results === 'all' && !wordSearch && !readings.length && !employerMatches.length && !titleMatches.length && <p className="salaries__hint">Type at least two letters of any part of a name, or part of an employer’s name or a position.</p>}
         </>
       )}
 
       {!typed && (
         <section aria-label="Browse" className="salaries__records">
-          {browse === 'employers' && <EmployerBrowse employers={employersIndex.employers} sources={employersIndex.sources} years={employersIndex.years} sector={sector} range={range} layout={layout} onOpen={openEmployer} onSector={(name) => { setSector(name); showListStart() }} />}
+          {browse === 'employers' && <EmployerBrowse
+            employers={employersIndex.employers} sources={employersIndex.sources} years={employersIndex.years}
+            sector={sector} range={range} layout={layout} onOpen={openEmployer}
+            measure={place.measure ?? 'records'}
+            onMeasure={(measure) => setPlace((current) => ({ ...current, measure }))}
+            order={order} onOrder={setOrder}
+            onSector={(name) => {
+              if (name === 'all') setPlace((current) => ({ ...current, sector: 'all', order: 'sector' }))
+              else go({ sector: name }, showListStart)
+            }} />}
+          {browse === 'people' && <h3 className="salaries__title">Highest payments by name and employer</h3>}
           {browse === 'people' && <PeopleBrowse index={index} sector={sector} range={range} layout={layout} onPerson={openPersonAt} onEmployer={openEmployer} />}
           {browse === 'positions' && !titleFailed && <PositionBrowse titles={availableTitles} years={years} scoped={scopedTitles} filterKey={`${place.year}|${sector}`} layout={layout} onTitle={openTitle} category={place.category} onCategory={(value) => setPlace((current) => ({ ...current, category: value }))} />}
         </section>
       )}
+      {!typed && <footer className="salary-coverage">
+        <span>Full collection · {years.length} reporting periods ({years[0]}–{years.at(-1)}) · {sectors.length} sectors · {official.toLocaleString('en-CA')} records ({Math.round(official / total * 100)}%) from employer reports</span>
+        <button type="button" className="salaries__link" onClick={() => go({ browse: 'about', q: '' })}>Sources, privacy and corrections</button>
+      </footer>}
     </div>,
     <PeriodRange years={years} counts={periodCounts} value={range} onChange={setRange} />,
-    introduction
+    introduction, tabs
   )
 }

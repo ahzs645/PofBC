@@ -16,11 +16,28 @@ writeFileSync(join(temp, 'index.html'), '<!doctype html><html lang="en"><head><m
 writeFileSync(join(temp, 'main.jsx'), `
 import React from 'react'
 import { createRoot } from 'react-dom/client'
+import { SunGlyph, ThemeIcon } from '../src/site/icons.jsx'
+import { useSiteTheme } from '../src/site/useTheme.js'
 import { SalariesView } from '../src/salaries/SalariesView.jsx'
 import '../src/site/site.css'
 import '@fontsource/inter/400.css'
 import '@fontsource/inter/600.css'
-createRoot(document.getElementById('root')).render(<div className="app"><header className="masthead"><h1 className="masthead__crumbs">Province of BC / Salaries</h1></header><SalariesView /></div>)
+const Preview = () => {
+  const theme = useSiteTheme()
+  return <div className="app">
+    <header className="masthead">
+      <h1 className="masthead__crumbs">
+        <SunGlyph className="masthead__sun" />
+        <span className="masthead__site"><span className="masthead__prefix">Province of </span>BC</span>
+        <span className="masthead__slash" aria-hidden="true">/</span>
+        <a href="?view=salaries" style={{textDecoration: 'none'}}>Salaries</a>
+      </h1>
+      <button type="button" className="icon-button" onClick={theme.toggle} aria-label="Toggle theme"><ThemeIcon name={theme.name} /></button>
+    </header>
+    <SalariesView />
+  </div>
+}
+createRoot(document.getElementById('root')).render(<Preview />)
 `)
 // A fixed-width iframe uses real viewport media queries when the browser automation
 // surface cannot change its outer window size. Query parameters pass to the real view.

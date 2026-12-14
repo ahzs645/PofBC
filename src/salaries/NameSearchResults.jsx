@@ -14,10 +14,10 @@ const readLinks = (shard, reload) => loadJson(`salaries/links/${shard}.json.gzip
 /**
  * Discover names independently of surname storage, then hydrate only the current result page.
  * With `quiet` (employers or positions already answer the search), the section stays out of the way
- * while it searches and when it finds no one; `onNoNames` is told whether that is so, so the page can
+ * while it searches and when it finds no one; `onCount` reports the number of names, so the page can
  * say it in one line after the other results.
  */
-export const NameSearchResults = ({ query, index, sector, range, onOpen, renderCard, describeGroup, initials = [], initialsLoading = false, initialsFailed = false, onRetryInitials, quiet = false, onNoNames }) => {
+export const NameSearchResults = ({ query, index, sector, range, onOpen, renderCard, describeGroup, initials = [], initialsLoading = false, initialsFailed = false, onRetryInitials, quiet = false, hidden = false, onCount }) => {
   const [manifest, setManifest] = useState(null)
   const [manifestFailed, setManifestFailed] = useState(false)
   const [contextChanged, setContextChanged] = useState(false)
@@ -69,7 +69,7 @@ export const NameSearchResults = ({ query, index, sector, range, onOpen, renderC
   const reset = `${query}|${sector}|${rangeKey}`
   const page = usePages(matches, 24, reset)
   const pageKey = JSON.stringify([reset, page.items.map((item) => [item.key, item.employerIds])])
-  const recordShards = [...new Set(page.items.flatMap((item) => item.recordShards))].sort()
+  const recordShards = hidden ? [] : [...new Set(page.items.flatMap((item) => item.recordShards))].sort()
   const shardKey = recordShards.join('|')
 
   useEffect(() => {
@@ -115,12 +115,11 @@ export const NameSearchResults = ({ query, index, sector, range, onOpen, renderC
   const filtered = Boolean(range) || sector !== 'all'
   const noNames = directoryReady && !directoryFailed && !contextChanged && matches.length === 0 && !initialsLoading && !initialsFailed && initialsOnly.length === 0
   const searching = !directoryFailed && !contextChanged && (!directoryReady || (matches.length === 0 && initialsLoading))
-  useEffect(() => {
-    onNoNames?.(noNames)
-  }, [noNames]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => onNoNames?.(false), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const total = !directoryReady || directoryFailed || contextChanged || initialsLoading || initialsFailed ? null : matches.length + initialsOnly.length
+  useEffect(() => { onCount?.(total) }, [total, onCount])
+  useEffect(() => () => onCount?.(null), [onCount])
 
-  if (quiet && (noNames || searching)) return null
+  if (hidden || (quiet && (noNames || searching))) return null
 
   return (
     <section aria-labelledby="salaries-people-results" aria-busy={!contextChanged && !directoryFailed && !pageFailed && !missingRows && (!directoryReady || !pageReady)}>

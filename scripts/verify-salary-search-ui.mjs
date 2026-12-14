@@ -305,6 +305,42 @@ async function test(label, fn) {
 }
 
 try {
+  await test('Sector measures reflect the disclosure counts and open the selected sector', async () => {
+    await mount('')
+    const rows = () => [...document.querySelectorAll('.sector-chart li')]
+    await waitFor(() => assert.ok(rows().length))
+    const readValues = () => rows().map(row => Number(row.querySelector('.sector-chart__number').firstChild.textContent.replaceAll(',', '')))
+    const check = (expected) => {
+      const values = readValues()
+      assert.deepEqual(values, [...values].sort((a, b) => b - a))
+      assert.equal(values.reduce((sum, n) => sum + n, 0), expected)
+    }
+    check(employersIndex.employers.reduce((total, entry) => total + entry.counts.reduce((a, b) => a + b, 0), 0))
+    const metrics = within(document.querySelector('[aria-label="Compare sectors by"]'))
+    fireEvent.click(metrics.getByRole('button', { name: 'Employers' }))
+    check(employersIndex.employers.filter(entry => entry.counts.some(Boolean)).length)
+    fireEvent.click(metrics.getByRole('button', { name: 'Median pay' }))
+    await waitFor(() => assert.match(rows()[0].querySelector('.sector-chart__number').textContent, /^\$/))
+    const name = rows()[0].querySelector('.sector-chart__name').textContent
+    fireEvent.click(rows()[0].querySelector('button'))
+    assert.equal(new URL(location.href).searchParams.get('salary-sector'), name)
+    assert.equal(new URL(location.href).searchParams.get('salary-metric'), 'median')
+    assert.equal(document.querySelector('.employer-list__head h3').textContent, name)
+  })
+
+  await test('A job query can be narrowed to positions and cleared without retaining its category', async () => {
+    await mount('nurse')
+    await readyTitles('nurse')
+    await waitFor(() => assert.ok(peopleSection()))
+    fireEvent.click(document.querySelector('.salary-results .segmented button:last-child'))
+    assert.equal(peopleSection(), null)
+    assert.equal(new URL(location.href).searchParams.get('salary-results'), 'positions')
+    await readyTitles('nurse')
+    fireEvent.click(document.querySelector('.salary-results > button'))
+    assert.equal(new URL(location.href).searchParams.has('salary-results'), false)
+    assert.ok(document.querySelector('.sector-chart'))
+  })
+
   await test('Milad: complete current results, original-record summary, detail and Back', async () => {
     const { requests } = await mount('milad')
     await ready(miladCount)

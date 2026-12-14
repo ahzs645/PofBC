@@ -136,3 +136,13 @@ test('a positions category survives a shared link, follows a title opened from i
   assert.equal('category' in readSalaryPlace(employers.search), false)
   assert.equal(readSalaryPlace('?view=salaries&browse=positions').category, 'all')
 })
+
+test('salary explorer comparisons and result filters survive a link and ignore unsupported options', () => {
+  const href = 'https://example.org/PofBC/?view=salaries'
+  const place = { ...readSalaryPlace(''), measure: 'median', order: 'raise', q: 'nurse', results: 'positions' }
+  const shared = salaryPlaceUrl(href, place)
+  assert.deepEqual(readSalaryPlace(shared.search), place)
+  const cleared = salaryPlaceUrl(shared.href, { ...place, order: 'sector', measure: 'records', q: '' })
+  assert.equal(cleared.href, href)
+  assert.deepEqual(readSalaryPlace('?salary-order=bad&salary-results=people&salary-metric=bad'), readSalaryPlace(''))
+})

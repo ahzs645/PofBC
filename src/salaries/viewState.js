@@ -9,6 +9,13 @@ const PARAMETERS = {
   year: 'salary-year', sector: 'salary-sector', employerYear: 'employer-year'
 }
 
+// Optional controls on the records view. Leave existing links free of default values.
+const explorerParams = {
+  measure: ['salary-metric', ['employers', 'median']],
+  order: ['salary-order', ['count', 'median', 'mean', 'raise', 'growth']],
+  results: ['salary-results', ['people', 'employers', 'positions']]
+}
+
 // These filters belong only to the companion. Keep the main salary filters intact when visiting
 // council pay, and remove companion parameters when leaving it.
 const COUNCIL_PARAMETERS = {
@@ -24,6 +31,10 @@ export const readSalaryPlace = (search = '') => {
   if (place.browse === 'workforce') place.workforcePopulation = params.get('workforce-population') ?? 'all'
   // The kind of work the positions are narrowed to (jobCategories.js), only while positions are browsed.
   if (place.browse === 'positions') place.category = params.get('category') ?? 'all'
+  for (const [key, [param, choices]] of Object.entries(explorerParams)) {
+    const value = params.get(param)
+    if (choices.includes(value) && (key !== 'results' || place.q.trim())) place[key] = value
+  }
   return place
 }
 
@@ -43,6 +54,10 @@ export const salaryPlaceUrl = (href, place) => {
   else url.searchParams.delete('workforce-population')
   if (place.browse === 'positions' && place.category && place.category !== 'all') url.searchParams.set('category', place.category)
   else url.searchParams.delete('category')
+  for (const [key, [param, choices]] of Object.entries(explorerParams)) {
+    if (choices.includes(place[key]) && (key !== 'results' || place.q?.trim())) url.searchParams.set(param, place[key])
+    else url.searchParams.delete(param)
+  }
   return url
 }
 
