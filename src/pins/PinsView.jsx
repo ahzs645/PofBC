@@ -16,8 +16,24 @@ import anniversaryPhotoReference from '../../artwork/pins/forest-service-75-year
 const BASE = import.meta.env?.BASE_URL ?? '/'
 const PinModel = lazy(() => import('./PinModel.jsx'))
 
+// Keep the Canada Modern photographs intact. Position each 1300 × 953 image
+// by the bounds of the object on its black ground, in drawing coordinates.
+function expoReference(id, left, top, width, height) {
+  const { w, h } = PINS[id].view
+  const src = BASE + PIN_RECORDS[id].photo
+  return {
+    figures: { 'front-photo': src },
+    reference: {
+      src, box: { x: -left * w / width, y: -top * h / height, w: 1300 * w / width, h: 953 * h / height },
+      caption: 'Canada Modern · Front photograph aligned by the outer edges. Lighting and perspective differ from the drawing.'
+    }
+  }
+}
+
 // Only pieces with a registered comparison or original photos need an entry here.
 const REFERENCES = {
+  'expo-86-button': expoReference('expo-86-button', 286, 116, 729, 726),
+  'expo-86-lapel-pin': expoReference('expo-86-lapel-pin', 389, 145, 517, 655),
   'forest-service-75-years-1987': {
     figures: { 'front-photo': anniversaryFrontPhoto, 'back-photo': anniversaryBackPhoto },
     reference: {

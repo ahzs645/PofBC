@@ -40,3 +40,26 @@ test('history links lead to marks, generator identities and reconstructed manual
   assert.match(current.sources[0].url, /20151121/)
   assert.equal(province.at(-1).sources.includes(headers[1].source), true)
 })
+
+test('all three drawings reproduce from source, at catalogue size, without fonts or raster layers', async () => {
+  const { drawObject } = await import('../../scripts/build-design-objects.mjs')
+  const { PIN_RECORDS } = await import('../pins/catalogue.js')
+  const sizes = { 'cm347.jpg': [41, 25], 'cm165.jpg': [75, 75], 'cm351.jpg': [11, 14] }
+  assert.equal(objects.length, 3)
+  for (const item of objects) {
+    const svg = readFileSync(new URL('../../public/' + item.art, import.meta.url), 'utf8')
+    const [width, height] = sizes[item.file]
+    assert.equal(svg, drawObject(item), item.art)
+    assert.match(svg, new RegExp('width="' + width + 'mm" height="' + height + 'mm"'))
+    assert.match(svg, /Vector reconstruction/)
+    assert.ok(svg.includes(item.source.url))
+    assert.doesNotMatch(svg, /<(image|text|foreignObject)\b|data:|NaN|Infinity/)
+    if (item.file === 'cm347.jpg') continue
+    const { file, photo, construction } = PIN_RECORDS[item.pin]
+    assert.equal(file, item.art)
+    assert.equal(photo, 'design-history/' + item.file)
+    assert.equal(construction.fittingStatus, 'generic')
+    assert.equal(construction.widthMm ?? construction.diameterMm, width)
+    if (construction.kind === 'enamel-pin') assert.ok(svg.includes(construction.face.outline.d))
+  }
+})

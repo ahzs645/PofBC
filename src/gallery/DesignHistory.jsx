@@ -76,7 +76,35 @@ const provincialCaptions = {
   'bc-mark-alone': 'The landscape stays in use.'
 }
 
-const Viewer = ({ items, initial, onClose }) => {
+const ObjectControls = ({ mode, onChange }) => (
+  <div className="design__modes" role="group" aria-label="Compare the objects">
+    {['Recreations', 'Archive photos', 'Compare'].map((label) => (
+      <button type="button" key={label} aria-pressed={mode === label} onClick={() => onChange(label)}>{label}</button>
+    ))}
+  </div>
+)
+
+const Artwork = ({ item, mode }) => item.art ? (
+  <span className="design__pair" data-mode={mode}>
+    <span className="design__piece">
+      <img src={assetUrl(item.art)} alt={item.label + ' · Vector reconstruction'} />
+      <span>Recreation</span>
+    </span>
+    <span className="design__piece">
+      <img src={imageUrl(item.file)} alt={item.label + ' · Archive photograph'} />
+      <span>Archive photo</span>
+    </span>
+  </span>
+) : <img src={imageUrl(item.file)} alt={item.label} />
+
+const ObjectLinks = ({ item }) => (
+  <div className="design__downloads">
+    {item.pin && <SiteLink to={{ view: 'pins', pin: item.pin }}>Explore in 3D →</SiteLink>}
+    <a href={assetUrl(item.art)} download aria-label={'Download SVG · ' + item.label}>Download SVG</a>
+  </div>
+)
+
+const Viewer = ({ items, initial, onClose, mode, onChange }) => {
   const dialog = useRef(null)
   const [index, setIndex] = useState(initial)
   const item = items[index]
@@ -100,31 +128,34 @@ const Viewer = ({ items, initial, onClose }) => {
           <button className="button" type="button" onClick={() => step(1)}>Next →</button>
           <button className="button" type="button" onClick={onClose}>Close</button>
         </div>
+        {item.art && <ObjectControls mode={mode} onChange={onChange} />}
         <div className="design__plate" data-reverse={item.reverse}>
-          <img src={imageUrl(item.file)} alt={item.label} />
+          <Artwork item={item} mode={mode} />
         </div>
         <div aria-live="polite">
           <h3 id="specimen-label">{item.label}</h3>
           <p>{item.note}</p>
           <Citation source={item.source} />
+          {item.art && <ObjectLinks item={item} />}
         </div>
       </div>
     </dialog>
   )
 }
 
-const Specimens = ({ items, kind, onInspect }) => (
+const Specimens = ({ items, kind, onInspect, mode }) => (
   <div className={`design__grid design__${kind}`} data-count={items.length}>
     {items.map((item, i) => (
       <figure key={item.file}>
         <button type="button" className="design__plate" data-reverse={item.reverse}
           aria-label={`Enlarge ${item.label}`} onClick={() => onInspect({ items, initial: i })}>
-          <img src={imageUrl(item.file)} alt="" />
+          <Artwork item={item} mode={mode} />
         </button>
         <figcaption>
           <strong>{item.label}</strong>
           {kind !== 'variants' && <span className="design__text">{item.note}</span>}
           {(kind === 'objects' || kind === 'headers') && <Citation source={item.source} />}
+          {item.art && <ObjectLinks item={item} />}
         </figcaption>
       </figure>
     ))}
@@ -155,6 +186,10 @@ const Variants = ({ onInspect }) => {
 
 export const DesignHistory = ({ onOpenInGenerator }) => {
   const [viewer, inspect] = useState(null)
+  const [mode, setMode] = useState('Recreations')
+  useEffect(() => {
+    if (location.hash === '#objects-title') document.getElementById('objects-title')?.scrollIntoView()
+  }, [])
   return (
     <div className="gallery">
       <nav className="gallery__crumbs" aria-label="Gallery">
@@ -165,6 +200,7 @@ export const DesignHistory = ({ onOpenInGenerator }) => {
         <header>
           <h2>BC Hydro &amp; the Province</h2>
           <p>Follow the H from a bus to a web page, then see how British Columbia went from a framed crest to a coastal sunrise.</p>
+          <a className="design__jump" href="#objects-title">1971 stamp and Expo 86 pins ↓</a>
         </header>
 
         <section className="design__section" aria-labelledby="hydro-title">
@@ -205,11 +241,12 @@ export const DesignHistory = ({ onOpenInGenerator }) => {
 
         <section className="design__section" aria-labelledby="objects-title">
           <h3 id="objects-title">British Columbia in miniature</h3>
-          <p>Three objects from the Canada Modern collection show how designers made a centenary and a world’s fair legible at the scale of a stamp or a pin.</p>
-          <Specimens items={objects} kind="objects" onInspect={inspect} />
+          <p>Compare the 1971 stamp and two Expo 86 souvenirs with Canada Modern’s photographs. These vector reconstructions approximate the lettering, colours and finishes of the originals.</p>
+          <ObjectControls mode={mode} onChange={setMode} />
+          <Specimens items={objects} kind="objects" mode={mode} onInspect={inspect} />
         </section>
         <footer>Archival images are shown for comparison. Rights remain with the respective owners. Reproduction permissions are unresolved. The Province requires approval for third-party use of its marks.</footer>
-        {viewer && <Viewer {...viewer} onClose={() => inspect(null)} />}
+        {viewer && <Viewer {...viewer} mode={mode} onChange={setMode} onClose={() => inspect(null)} />}
       </article>
     </div>
   )

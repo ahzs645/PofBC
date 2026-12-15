@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 517 658" width="11mm" height="14mm" role="img" aria-labelledby="exp-title exp-desc">
+  <title id="exp-title">From 1982 · Expo 86 lapel pin · Vector reconstruction</title>
+  <desc id="exp-desc">Ian MacLeod and Frank Mayrs. Die line and metalwork estimated from the front photograph. Based on Canada Modern · CM351, https://canadamodern.org/expo-86-lapel-pin-cm351/ Colours and proportions are approximate.</desc>
+  <defs>
+    <linearGradient id="exp-bevel" x2=".93" y2=".36">
+      <stop stop-color="#fdf3da"/><stop offset=".18" stop-color="#866740"/>
+      <stop offset=".45" stop-color="#efdeb9"/><stop offset=".8" stop-color="#725534"/>
+      <stop offset="1" stop-color="#d3b17b"/>
+    </linearGradient>
+    <linearGradient id="exp-blue" x2=".85" y2="1">
+      <stop stop-color="#2573d6"/><stop offset=".5" stop-color="#165bbe"/><stop offset="1" stop-color="#134ea3"/>
+    </linearGradient>
+  </defs>
+  <g id="exp-body">
+    <path fill="#bb995f" d="M78 4 Q20 4 20 46 L20 207 Q20 223 14 242 C0 285 -2 321 5 362 Q8 379 5 395 C-25 550 91 663 227 644 Q238 642 247 646 C357 689 517 602 517 461 Q517 383 460 326 Q455 321 461 314 L497 273 Q514 253 500 235 L475 204 Q470 198 476 190 C505 140 494 55 441 22 Q405 0 343 0 Z"/>
+    <path fill="none" stroke="url(#exp-bevel)" stroke-width="10" transform="translate(6 6) scale(.977 .982)" d="M78 4 Q20 4 20 46 L20 207 Q20 223 14 242 C0 285 -2 321 5 362 Q8 379 5 395 C-25 550 91 663 227 644 Q238 642 247 646 C357 689 517 602 517 461 Q517 383 460 326 Q455 321 461 314 L497 273 Q514 253 500 235 L475 204 Q470 198 476 190 C505 140 494 55 441 22 Q405 0 343 0 Z"/>
+    <path fill="url(#exp-blue)" stroke="url(#exp-bevel)" stroke-width="5" d="M82 42Q49 42 49 71V174Q49 199 80 199C26 254 13 326 42 387Q45 393 42 401C0 533 115 633 235 602C374 663 519 486 444 371Q426 341 391 324L453 265Q468 251 454 237L418 199C481 143 455 42 372 42Z"/>
+  </g>
+  <g id="exp-expo" fill="none" stroke="#bb995f" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" aria-label="EXPO">
+    <path d="M129 82H89V161H129M89 121H129M165 82L217 162M217 82L165 162M253 169V82H273C311 82 311 132 273 132H253"/>
+    <circle cx="373" cy="124" r="43"/>
+  </g>
+  <g id="exp-numerals">
+  <path fill="#fafaff" stroke="#bb995f" stroke-width="6" fill-rule="evenodd" stroke-linejoin="round" aria-label="86" d="
+    M77 388C31 302 92 196 184 196C243 196 287 231 306 283L380 214Q385 209 392 215L418 241Q428 251 417 262L342 337
+    C407 352 454 418 433 494C413 571 325 611 243 568Q238 565 232 568C114 605 26 491 77 388Z
+    M120 339C107 296 140 257 183 257C226 257 260 296 249 337Q186 310 120 339Z
+    M124 439Q151 449 185 451Q185 484 196 516C153 518 115 488 124 439Z
+    M309 395C347 395 381 428 381 463C381 505 343 536 295 528Q327 468 309 395Z"/>
+  <path fill="#bb995f" d="M164 388Q186 375 209 386Q187 398 164 388ZM253 438Q266 461 246 483Q236 458 253 438Z"/>
+  </g>
+
+</svg>

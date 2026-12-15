@@ -196,7 +196,7 @@ const writeView = (view) => {
   for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
-  if (/^#tourism-/.test(url.hash)) url.hash = ''
+  if (/^#tourism-/.test(url.hash) || url.hash === '#objects-title') url.hash = ''
   if (view !== 'generator') url.searchParams.set('view', view)
   writeHistory(url)
 }
@@ -254,7 +254,7 @@ export const App = () => {
     const next = VIEW_IDS.includes(params.view) ? params.view : 'generator'
     const url = new URL(globalThis.location.href)
     url.search = searchFor({ ...params, view: next === 'generator' ? null : next })
-    if (/^#tourism-/.test(url.hash)) url.hash = ''
+    if (/^#tourism-/.test(url.hash) || url.hash === '#objects-title') url.hash = ''
     writeHistory(url)
     setView(next)
     setVisit((value) => value + 1)
@@ -504,7 +504,6 @@ export const App = () => {
       {view === 'gallery' && (
         <Suspense fallback={<p className="gallery__intro">Loading the gallery…</p>}>
           <GalleryView
-            key={visit}
             onOpenGovernment={openInGovernment}
             onOpenInGenerator={(patch) => {
               update(patch)
