@@ -69,6 +69,39 @@ Designer names follow the catalogue credit fields. Canada Modern dates the Expo 
 1980, the objects from 1982 and the exhibition to 1986. The postal and exhibition designs
 are related objects outside the provincial government timeline.
 
+## Three vector reconstructions
+
+The [object drawings](../../public/design-history/objects/) are new interpretations of those
+photographs. Regenerate them with `node scripts/build-design-objects.mjs`. The tests check
+that the drawings reproduce from source, contain no raster or live text, and match the sizes
+in the catalogue. The archive photographs stay separate from the drawings.
+
+| Catalogue | Size, width × height | Reconstruction |
+| --- | --- | --- |
+| CM347 | 41 × 25 mm | Single stamp. The B uses two groups of rounded stripes and the C uses five nested bands. The paper has a regular perforated edge. |
+| CM165 | 75 mm diameter | The three rings and diagonal are fitted to the print. Two arcs of lettering and the small TM marks follow the photograph. The gold colour and rolled edge are estimates. |
+| CM351 | 11 × 14 mm | The longer side is upright. The metal letters, enamel openings and outer contour follow the front photograph. The drawing and the model use the same outline. |
+
+The [existing Expo artwork](../../public/identity-collected/expo-86-corporation/) includes
+the stacked logo and the ring symbol. Neither file depicts these complete objects. The
+button has its own circular inscription and the small enamel pin has wider, joined numerals.
+No original die drawing, button artwork or stamp printing plate was identified. The stamp
+and button use outlined [TeX Gyre Heros Bold](../../src/fonts/stand-in/FONT-NOTICE.txt).
+The original type and ink specifications are unconfirmed.
+
+The [Expo series](../../src/pins/expo-86/pins.js) uses the catalogue dimensions.
+Canada Modern shows only the fronts. The backs, post, wire, thickness and surface relief
+are illustrative. To compare a drawing to its photograph, open **Drawing** and **About**,
+then choose **Overlay**. The alignment uses the outside bounds of the object and leaves
+lighting and perspective intact.
+
+The [offline edition](design-history/BC-design-history.html) contains the 53 images,
+three drawings and the comparison controls. Save the HTML and open it in a browser.
+The links to the interactive models and sources require internet access.
+The [six-page PDF](design-history/BC-design-history.pdf) puts the objects together on
+page 3. [Selected marks](design-history/BC-design-comparison.png) and
+[the three objects](design-history/BC-objects.png) are also available as quick previews.
+
 These copies document design history. Rights remain with the respective owners and permission
 to reproduce the material has not been established. The Province requires approval for third-party
-use of its marks. The comparison offers no artwork exports for these research images.
+use of its marks. The downloads contain the reconstructed artwork. They convey no permission to use the original designs.

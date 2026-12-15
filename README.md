@@ -585,14 +585,21 @@ cannot be compared at all: its arms are an embedded raster in the source file. A
 
 ## Design history in Logos
 
-[BC Hydro & the Province](?view=gallery&story=design-history) compares three Hydro marks and
+[BC Hydro & the Province](https://projects.ahmadjalil.com/PofBC/?view=gallery&story=design-history) compares three Hydro marks and
 five provincial examples with the images that help date them. Select a mark to open its studio.
 Select an archival image for a larger view, use the arrow keys to compare examples and press
 Escape to close. The 41 provincial variants are grouped by language and use.
 
-[Sources and limits](research/identity/design-history.md) documents the catalogue records, the
-archived website images and the original files. The historical images stay separate from studio
-artwork.
+[British Columbia in miniature](https://projects.ahmadjalil.com/PofBC/?view=gallery&story=design-history#objects-title)
+compares the reconstructed 1971 stamp, Expo 86 pinback button and enamel lapel pin with
+Canada Modern’s photographs. Download a drawing as SVG or open the
+[button](https://projects.ahmadjalil.com/PofBC/?view=pins&pin=expo-86-button) or
+[lapel pin](https://projects.ahmadjalil.com/PofBC/?view=pins&pin=expo-86-lapel-pin)
+in Pins for a 3D view, story and export. The backs and fittings are illustrative.
+
+See the [sources and reconstruction notes](research/identity/design-history.md),
+[offline comparison](research/identity/design-history/BC-design-history.html) and
+[illustrated PDF](research/identity/design-history/BC-design-history.pdf).
 
 ## BC Hydro, in the gallery
 
