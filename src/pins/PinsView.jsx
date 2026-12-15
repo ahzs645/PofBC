@@ -85,18 +85,25 @@ const loadPin = async (id) => {
 const LOADERS = Object.fromEntries(pinIds().map((id) => [id, () => loadPin(id)]))
 const pinsOf = (series) => series.pins
 
-export const PinsView = () => (
-  <ShelfView
-    view="pins"
-    param="pin"
-    title="Pins"
-    noun="pin"
-    series={PIN_SERIES}
-    itemsOf={pinsOf}
-    items={PINS}
-    loaders={LOADERS}
-    thumbnails={THUMBNAILS}
-    facets={[{ key: 'format', label: 'Format' }]}
-    storyLinks
-  />
-)
+const CollectorPins = lazy(() => import('./CollectorPins.jsx'))
+
+export const PinsView = () => {
+  const id = new URLSearchParams(globalThis.location?.search ?? '').get('pin')
+  if (id && !Object.hasOwn(PINS, id)) return <CollectorPins />
+  return (
+    <ShelfView
+      view="pins"
+      param="pin"
+      title="Pins"
+      noun="pin"
+      intro={<a href="?view=pins&pin=collection">Explore 60 more pins, badges and patches with photo overlays and 3D models →</a>}
+      series={PIN_SERIES}
+      itemsOf={pinsOf}
+      items={PINS}
+      loaders={LOADERS}
+      thumbnails={THUMBNAILS}
+      facets={[{ key: 'format', label: 'Format' }]}
+      storyLinks
+    />
+  )
+}

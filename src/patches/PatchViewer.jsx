@@ -15,6 +15,7 @@ import { plainLabel, splitLabel } from './patchCatalogue.js'
 import { VIEW_DEFAULTS, exportScale, exportSize, loadView, modeFor, saveView } from './patchView.js'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
+import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 /** Patcher's own site, which opens a library patch with every digitizing setting exposed. */
@@ -372,6 +373,9 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
           </p>
 
           <PatchHistory patch={patch} />
+          {['S56-O04', 'S56-O05'].includes(patch.id) && (
+            <p className="patch__source"><SiteLink to={{ view: 'pins', pin: 'deputy' }}>Compare the photographed Deputy Sheriff patch →</SiteLink></p>
+          )}
           {!showSourceReview && patch.limitations && (
             <p className="patch__limits"><strong>Limitations:</strong> {patch.limitations}</p>
           )}

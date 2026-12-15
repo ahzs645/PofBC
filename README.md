@@ -801,6 +801,20 @@ viewer parts and historical/current organization destinations. `node scripts/bui
 
 ---
 
+## Pins, badges and patches
+
+From **Pins** (`?view=pins`), open the collector catalogue (`?view=pins&pin=collection`)
+for 42 front reconstructions and 18 small studies
+from 62 photographs, plus eight variant studies from online listings.
+Each entry has a self-contained SVG, a textured GLB, registered photographs,
+an independent perimeter check, size controls and linked evidence. Try `?view=pins&pin=quesnel` for Goldpan City, `?view=pins&pin=williston` for
+the Vernon imprint comparison or `?view=pins&pin=deputy` for the two Patcher alternatives.
+The [collection notes](scripts/pins/README.md) describe the drawing methods, uncertainties,
+campaign history and offline export. Rebuild with `npm run build:pins` and verify with
+`node --test scripts/pins/*.test.mjs`.
+The [pin artwork workflow](scripts/pins/imagegen.md) preserves the three ImageGen prompts,
+reference order and review steps for future reconstructions.
+
 ## Patches
 
 **Patches** in the title menu (`?view=patches`) is the patch library of

@@ -187,6 +187,9 @@ const Catalogue = ({ collection }) => {
           <button type="button" aria-pressed={place.group === 'template'} onClick={() => regroup('template')}>Template</button>
         </div>
         <ReviewLink collection={collection} />
+        <SiteLink className="button button--ghost" to={{ view: 'pins', pin: 'collection', kind: collection === 'patches' ? 'Patch' : null }}>
+          Collector {collection === 'patches' ? 'patches' : 'pins and badges'} →
+        </SiteLink>
         <label className="shelf-tools__filter">
           <span>Organization</span>
           <Select keepPlace value={place.org ?? ''} onChange={(value) => selectFilter({ org: value || null })}>

@@ -1232,9 +1232,17 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
   if (showCoverage || subjectId) return <div className="gallery"><IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
 
   if (open) {
+    const example = {
+      'bcf-dogwood-lockup': 'ferries',
+      'bcf-dogwood-flag': 'ferries',
+      'bclc-legacy': 'lottery',
+      'bclc-legacy-symbol': 'falklands',
+      'bc-parks': 'parks',
+    }[open.id]
     return (
       <div className="gallery">
         {crumbs}
+        {example && <p className="gallery__note"><SiteLink to={{ view: 'pins', pin: example }}>See this design on a collector pin →</SiteLink></p>}
         {/* A mark with its own history below lists the same eras there; the rail would say them twice. */}
         {!markTimeline && timeline}
         <UnbcOriginsTeaser owner={open.owner} />

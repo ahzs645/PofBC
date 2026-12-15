@@ -1,0 +1,75 @@
+{
+  "reference": 62,
+  "coordinates": "top left, top right, bottom left rule intersections in screen px",
+  "referencePoints": [
+    402,
+    1325,
+    946,
+    1300,
+    410,
+    1444
+  ],
+  "method": "After affine fit, normalized cross-correlation of local gray contrast inside the rules. Correlations measure resemblance, and are not attribution probabilities.",
+  "matches": [
+    {
+      "frame": 44,
+      "start": [
+        65,
+        229.5,
+        206,
+        229,
+        67,
+        261
+      ],
+      "fitted": [
+        62.8422,
+        229.4212,
+        207.3334,
+        229.6988,
+        62.8484,
+        260.3359
+      ],
+      "overall": 0.9212,
+      "emblem": 0.9617,
+      "lettering": 0.9199,
+      "referenceToFrameSVG": [
+        0.264793,
+        0.012411,
+        -0.017749,
+        0.258953,
+        -20.08655,
+        -118.680635
+      ]
+    },
+    {
+      "frame": 28,
+      "start": [
+        190,
+        297,
+        72,
+        275,
+        193,
+        271
+      ],
+      "fitted": [
+        187.8053,
+        296.7085,
+        70.5318,
+        272.9319,
+        193.2711,
+        272.3265
+      ],
+      "overall": 0.8926,
+      "emblem": 0.9521,
+      "lettering": 0.8658,
+      "referenceToFrameSVG": [
+        -0.212808,
+        -0.052959,
+        0.060238,
+        -0.201331,
+        193.539115,
+        584.761547
+      ]
+    }
+  ]
+}
