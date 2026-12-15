@@ -809,7 +809,9 @@ dialog.pv-dialog-backdrop::backdrop { background: transparent; }
   transition: border-color 150ms, transform 150ms, box-shadow 150ms;
 }
 .posters__story-card { position: relative; display: grid; min-width: 0; }
-.posters__story-card .posters__thumb img { max-height: 100%; }
+/* Some pin drawings specify their actual size in millimetres. Fit even the
+   smallest lapel pin to the shelf preview without changing its download. */
+.posters__story-card .posters__thumb img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
 .posters__story-link {
   position: absolute;
   top: 0;
