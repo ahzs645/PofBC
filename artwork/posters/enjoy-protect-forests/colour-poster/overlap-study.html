@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enjoy &amp; Protect our Forests — Overlay study</title>
+<style>
+:root{--paper:#f6f4eb;--dark:#133b34;--soft:#46605b;--rule:#c9cfc3;--a:#ed673e;--b:#1397c1;--ab:#123d2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.46 Arial,Helvetica,sans-serif}
+header,main,footer{width:min(1230px,92%);margin:auto}
+header,footer,.controls,.bar,.view,.stat,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--dark);padding:18px 0 13px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:2px}
+.mark{vertical-align:middle;width:25px;margin-right:8px}
+main{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:5%;align-items:start;padding:26px 0}
+h1{font:normal clamp(37px,3.9vw,58px)/1.03 Georgia,serif;letter-spacing:-1.6px;margin:6px 0 15px;text-wrap:balance}
+p{margin:0 0 14px}
+article{padding-top:4px}
+.view{flex-wrap:wrap;gap:4px}
+button,select,summary,label{cursor:pointer}
+button,select{font:600 14px Arial,sans-serif;color:inherit;border:1px solid var(--rule);border-radius:4px;background:transparent;padding:10px 12px}
+button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+button:hover,select:hover{border-color:var(--dark)}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+select{max-width:100%;background:white}
+figure{margin:0;position:sticky;top:12px}
+#frame{position:relative;overflow:hidden;isolation:isolate;background:white;border:1px solid var(--rule);margin:10px auto;aspect-ratio:747/950;max-height:calc(100svh - 225px);min-height:300px;width:100%;display:flex;align-items:center;justify-content:center}
+#stage{width:100%;height:100%;display:block;position:relative;touch-action:pan-y}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#stage.masks #under :is(path,rect,polygon,ellipse,circle):not([fill=none]){fill:var(--a)}
+#stage.masks #over :is(path,rect,polygon,ellipse,circle):not([fill=none]){fill:var(--b)}
+#stage.masks #under :is(g,path,rect,polygon,ellipse,circle)[stroke]:not([stroke=none]){stroke:var(--a)}
+#stage.masks #over :is(g,path,rect,polygon,ellipse,circle)[stroke]:not([stroke=none]){stroke:var(--b)}
+#stage.masks #over{mix-blend-mode:multiply}
+#stage.draggable{cursor:ew-resize}
+#frame.title{aspect-ratio:4.8;min-height:84px}
+#duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;font-size:13px;font-weight:bold;margin-top:28px}
+#duo svg{display:block;width:100%;height:auto;margin-top:10px}
+#duo svg#fullPoster{margin:10px auto 0;width:93%;padding-top:3%}
+#rule{position:absolute;inset-block:0;width:2px;background:#fff;box-shadow:0 0 2px #253432;pointer-events:none;transform:translateX(-1px)}
+#rule:after{content:'‹ ›';display:block;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);padding-bottom:2px;min-width:33px;font:700 21px/31px Arial;text-align:center;border-radius:50%;background:var(--dark);color:white;border:2px solid #fff}
+#rule[hidden], [hidden]{display:none!important}
+.bar,.legend,.controls,.fine,.source,footer{color:var(--soft);font-size:14px}
+.bar{margin:14px 0 8px;font-weight:bold}
+.legend{justify-content:center;flex-wrap:wrap;gap:16px;padding:1px 0}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+input{accent-color:var(--dark)}
+input[type=range]{width:100%;margin:0;display:block;min-height:24px}
+.controls label{display:flex;align-items:center;gap:5px}
+#left,#right{font-size:13px;white-space:nowrap}
+.stat{border-block:1px solid var(--rule);padding:16px 0;margin:21px 0;justify-content:flex-start;gap:22px}
+.stat strong{font-family:Georgia,serif;font-size:clamp(42px,4.3vw,62px);font-weight:normal;letter-spacing:-2px;line-height:1}
+.stat div{font-size:14px;max-width:33ch}
+h2{font:400 26px/1.1 Georgia,serif;letter-spacing:-.4px;margin:20px 0 12px}
+details{border-top:1px solid var(--rule);padding:12px 0}
+details p,.fine,.source{font-size:14px;margin:9px 0 0;color:var(--soft)}
+summary{font-weight:600;font-size:15px}
+table{width:100%;font-size:13px;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:5px 4px;text-align:right;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+a{color:inherit;text-underline-offset:3px}
+footer{border-top:1px solid var(--dark);padding:16px 0 24px;flex-wrap:wrap;font-size:13px}
+#scan{max-width:100%;margin:10px 0 4px;font:14px Arial}
+#reset{margin:5px 0}
+#pointKey{text-align:center;font-size:13px}
+#pointKey b{display:inline-block;height:10px;width:10px;border-radius:50%;background:#fdc641;box-shadow:0 0 0 1.4px #15282c;margin:0 6px}
+#pointKey b:nth-child(2){background:#fff}
+@media(max-width:1000px){main{gap:3%;grid-template-columns:1.14fr 1fr}button,select{padding:9px 7px;font-size:13px}.stat{gap:10px}.view{justify-content:center;gap:8px}}
+@media(max-width:760px){header{font-size:10px;letter-spacing:1.1px}main{display:flex;flex-direction:column;gap:18px;padding:14px 0}figure{position:relative;top:auto;width:100%}.view{justify-content:space-between}#frame{min-height:220px;max-height:66svh}article{padding:0}h1{margin-top:0}.stat{gap:20px}header span:last-child{text-align:right}}
+@media(max-width:490px){.view{flex-wrap:wrap}.view select{width:100%}.view div{display:flex;gap:5px;width:100%}.view button{flex:1}.legend{gap:8px;font-size:12px}.controls{gap:6px}#left,#right{font-size:12px}.bar{font-size:13px}.mark{display:none}}
+@media print{body{background:white;font-size:12px}header,main,footer{width:99%}main{gap:4%}figure{position:static}#frame{height:auto;max-height:none}details,.bar,.view,.controls{display:none}h1{font-size:30px}h2{font-size:19px}.stat strong{font-size:34px}}
+</style>
+<header><span><svg class="mark" viewBox="0 0 30 31" aria-hidden="true"><path fill="#28863b" d="M15 0 3 12 10 10 1 20 8 17 0 28 15 24Z"/><path fill="#009ed3" d="M15 0 27 12 20 10 29 20 22 17 30 28 15 24Z"/><path fill="#133b34" d="M14 24h2l1 7h-4Z"/></svg>BC Forest Service</span><span>Poster study &nbsp; / &nbsp; Overlap</span></header>
+<main>
+<figure>
+  <div class="view">
+   <select id="alignment" aria-label="Registration">
+    <option value="crown">Align the tree crowns</option>
+    <option value="sheet">Match the full sheets</option>
+    <option value="title">Fit the headlines</option>
+   </select>
+   <div role="group" aria-label="Layer comparison">
+    <button id="wipe" aria-pressed="true">Wipe</button>
+    <button id="blend" aria-pressed="false">Blend</button>
+    <button id="masks" aria-pressed="false">Silhouettes</button>
+   </div>
+  </div>
+  <div id="frame">
+   <div id="stage">
+    <svg id="under" aria-label="PofBC sign"></svg>
+    <svg id="over" aria-label="Colour poster reconstruction"></svg>
+    <svg id="spots" aria-hidden="true"></svg>
+    <div id="rule"></div>
+   </div>
+  </div>
+  <figcaption>
+    <div id="slide" class="controls"><span id="left"></span><input type="range" id="percent" aria-label="Layer position" min="0" max="100" value="38"><span id="right"></span></div>
+    <div id="key" class="legend" hidden><span><i style="background:var(--a)"></i>Sign only</span><span><i style="background:var(--ab)"></i>Shared</span><span><i style="background:var(--b)"></i>Poster only</span></div>
+    <div class="bar"><label id="spotLabel"><input type="checkbox" id="showPoints"> Scan landmarks</label><span id="readout"></span></div>
+    <div id="pointKey" hidden><b></b>19 fit points &nbsp; <b></b>14 checks &nbsp; × Aligned sign</div>
+  </figcaption>
+<div id="duo" hidden><div>PofBC sign<svg id="fullSign" viewBox="0 0 1122 1402"></svg></div><div>Colour poster<svg id="fullPoster" viewBox="0 0 747 950"></svg></div></div>
+</figure>
+<article>
+<h1>Enjoy &amp; Protect our Forests</h1>
+<p>The branch tips, hat brim and flowers line up closely. The poster gives the smiling tree a blue half, adds fine outlines and replaces the rounded sign panel with a full sheet of warm paper.</p>
+<div class="stat" aria-live="polite"><strong id="score"></strong><div id="description"></div></div>
+<p id="finding"></p>
+<p class="fine" id="measure"></p>
+<h2>What carries across</h2>
+<p>The poster uses all 23 headline outlines from the sign, with each letter fitted individually. The seven shapes of the evergreen badge also carry across. Its centre moves about 42 units right and 12 down from where the tree alignment would put it.</p>
+<p>The tree, visitor, flowers and lighter service capitals were drawn again. The tiny imprint appears to read “F.P.-21”. The two designs look related, but the comparison can’t establish their dates or which came first.</p>
+<details><summary>How the overlap was measured</summary>
+<p>The source sign is a 1,122 × 1,402 reconstruction from <a href="https://projects.ahmadjalil.com/PofBC/?view=posters&amp;poster=enjoy-protect-forests">PofBC</a>. The poster was rebuilt on a 747 × 950 grid using the image supplied in chat. The measurements use two distinct comparisons.</p>
+<p><b>Landmarks.</b> I read positions by eye on the supplied scan. A least-squares affine fit maps 19 points on the sign’s crown onto the scan. It allows independent scale and shear. The fit gives a 3.6 px root-mean-square error. Fourteen other landmarks on the illustration give 6.3 px. The five layout checks are separate.</p>
+<p><b>Area.</b> I rendered the two vectors at four samples per axis per poster unit and counted pixels at or above half opacity. Overlap is the area common to both silhouettes divided by their combined area. The illustration includes the tree, figure and flowers. All interior colours count equally. The headline is measured separately. The percentage measures shared area. Both the redrawn and the reused shapes contribute to that area.</p>
+<p>Changing the slider only changes what you see. Measurements stay fixed. The study stores the manually read landmarks. You can load a local scan below to inspect the registration visually.</p>
+</details>
+<details><summary>Landmark measurements</summary><p>Distances in poster units from the aligned sign to the positions read on the scan. The first 19 rows determined the fit.</p>
+<table><thead><tr><th>Point</th><th>Set</th><th>Scan x, y</th><th>Distance</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+<details><summary>Compare with a local scan</summary><p>Choose the same full sheet to compare it with the new poster at matching page edges. The file stays in this browser. This is a visual check only.</p>
+<input id="scan" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose reference scan"><button id="reset" hidden>Return to sign</button><p id="error" role="alert"></p></details>
+</article>
+</main>
+<footer><span>Reconstruction study · Colour poster and rounded sign</span><a href="https://projects.ahmadjalil.com/PofBC/?view=posters&amp;poster=enjoy-protect-forests">View the PofBC sign</a></footer>
+<template id="old">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" viewBox="0 0 1122 1402" width="1122" height="1402">
+  <title>Enjoy &amp; Protect our Forests: reconstructed vector sign</title>
+  <desc>Manually reconstructed vector artwork from the user-supplied reference. Separate editable shapes, solid fills, smooth Bezier curves, and no embedded raster image. This is a visual remake, not authenticated original production artwork.</desc>
+  <g id="sign-background" inkscape:label="01 · Sign panel and border" inkscape:groupmode="layer">
+    <rect id="outer-rounded-panel" x="35" y="37" width="1053" height="1329" rx="61" ry="61" fill="#EED1A7" stroke="#D4C8AE" stroke-width="1"/>
+    <rect id="inner-cream-panel" x="62" y="65" width="999" height="1274" rx="46" ry="46" fill="#F8F3E3" stroke="#D4C8AE" stroke-width="1"/>
+  </g>
+  <g id="smiling-tree" inkscape:label="02 · Smiling evergreen" inkscape:groupmode="layer">
+    <path id="tapered-trunk" d="M 568 700 H 623 V 778 C 623 918 630 1087 647 1217 Q 647.4 1220 644.5 1220 H 548.5 Q 546 1220 546.6 1217 C 560 1082 566 918 568 775 Z" fill="#101417"/>
+    <path id="evergreen-crown" d="M 589 200 Q 594 196 598 198 C 690 259 779 334 840 411 C 808 397 773 385 737 378 C 797 421 852 474 888 524 C 835 498 778 480 721 470 C 808 527 879 596 924 675 C 865 647 801 624 738 609 C 799 653 853 714 884 777 C 845 756 805 741 765 730 C 850 792 909 868 940 952 C 772 921 649 851 597 723 C 565 797 510 857 464 890 C 422 923 377 945 371 962 C 369 989 367 1018 363 1042 Q 362 1047 358 1044 C 310 1012 278 972 269 933 Q 267 927 271 921 C 317 845 394 771 482 716 C 399 739 321 780 239 824 C 282 739 363 667 465 615 C 398 610 323 634 268 666 C 310 576 404 500 496 450 C 432 457 371 476 319 506 C 366 445 444 391 524 348 C 465 347 404 363 344 385 C 420 311 503 245 589 200 Z" fill="#28B537"/>
+    <g id="tree-face" inkscape:label="Eyes and smile">
+      <ellipse id="left-eye-white" cx="558" cy="557" rx="30.5" ry="34.5" fill="#F8F3E3"/>
+      <ellipse id="right-eye-white" cx="637.5" cy="557" rx="30.5" ry="34.5" fill="#F8F3E3"/>
+      <ellipse id="left-pupil" cx="558.6" cy="560.6" rx="14.6" ry="15.4" fill="#101417"/>
+      <ellipse id="right-pupil" cx="638.0" cy="560.6" rx="14.6" ry="15.4" fill="#101417"/>
+      <path id="tree-smile" d="M 552 617 C 561 635 576 642 594 642 C 613 642 627 632 638 616 Q 640 613 640.5 620 C 644 654 626 693 596 694 C 566 695 548 660 550 627 Q 550.5 614 552 617 Z" fill="#101417"/>
+    </g>
+  </g>
+  <g id="forest-character" inkscape:label="03 · Red-hatted forest character" inkscape:groupmode="layer">
+    <g id="character-feet" inkscape:label="Cream boots with black contours">
+      <path id="left-boot" d="M 372 1158 L 390 1162 C 386 1186 379 1208 372 1219 Q 368 1224 366 1218 L 364 1208 C 353 1215 341 1220 330 1217 C 335 1204 349 1196 365 1194 Z" fill="#F8F3E3" stroke="#101417" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="right-boot" d="M 424 1161 L 440 1159 L 442 1194 C 457 1200 470 1208 476 1218 C 465 1220 452 1215 442 1209 L 440 1218 Q 434 1224 430 1217 C 426 1204 425 1180 424 1161 Z" fill="#F8F3E3" stroke="#101417" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g id="character-trousers" inkscape:label="Black trouser legs">
+      <path id="left-trouser-leg" d="M 365 1107 L 408 1107 C 404 1124 403 1148 396 1163 Q 393 1170 383 1170 L 373 1169 C 362 1169 360 1164 361 1151 Z" fill="#101417"/>
+      <path id="right-trouser-leg" d="M 412 1106 L 456 1105 C 455 1129 455 1151 448 1164 Q 444 1169 433 1170 Q 423 1170 420 1164 C 414 1152 414 1127 412 1106 Z" fill="#101417"/>
+    </g>
+    <g id="character-hands" inkscape:label="Outstretched hands">
+      <path id="left-hand" d="M 234 990 C 223 994 218 990 211 984 L 203 979 C 196 974 190 979 193 986 L 197 993 C 185 994 176 998 173 1003 Q 168 1009 180 1011 L 190 1010 C 181 1017 174 1023 180 1028 Q 185 1033 199 1020 C 191 1034 197 1041 204 1033 C 209 1025 212 1017 219 1013 L 239 1007 Z" fill="#F8F3E3" stroke="#101417" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="right-hand" d="M 594 965 C 610 963 623 958 636 950 C 642 946 648 941 652 945 C 657 949 648 959 644 964 C 651 967 662 970 663 977 C 664 983 656 985 648 981 L 640 977 C 645 983 653 990 650 995 C 647 1001 639 995 632 989 L 626 984 C 624 990 627 1005 621 1006 C 614 1007 618 987 607 983 L 594 982 Z" fill="#F8F3E3" stroke="#101417" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <path id="red-shirt" d="M 288 968 C 311 960 339 954 365 953 L 441 952 C 488 952 542 953 590 958 Q 598 959 599 971 Q 600 980 596 983 L 499 998 C 496 1024 498 1081 491 1096 Q 488 1107 473 1110 C 441 1117 393 1117 354 1119 Q 336 1120 333 1103 C 329 1084 327 1046 325 1010 L 241 1011 Q 233 1011 232 1005 L 229 992 Q 227 987 230 985 Z" fill="#FD1D1A"/>
+    <path id="foreground-evergreen-branch" d="M 311 880 C 294 898 280 915 271 925 Q 267 929 270 940 C 280 983 312 1018 358 1044 Q 362 1047 363 1042 C 367 1018 370 985 371 962 C 354 953 343 942 338 928 L 321 945 L 321 893 Z" fill="#28B537"/>
+    <path id="black-neckerchief" d="M 370 950 C 399 956 440 954 469 950 C 466 974 443 1004 419 1020 Q 416 1023 413 1020 C 392 1002 377 977 370 950 Z" fill="#101417"/>
+    <path id="hair-behind-face" d="M 394 851 C 421 831 466 813 483 824 C 497 832 482 850 475 866 C 467 883 467 896 475 909 C 480 942 458 970 435 980 C 410 986 374 970 358 956 C 340 944 329 925 328 903 Z" fill="#101417"/>
+    <path id="face-and-ear" d="M 470 823 C 481 820 489 824 488 832 C 487 841 478 852 473 863 C 465 879 466 888 473 903 C 485 932 465 974 419 973 C 402 973 388 968 374 962 L 374 935 C 365 934 360 926 365 916 C 369 905 378 906 386 912 Q 389 915 393 912 L 401 906 C 395 898 392 889 393 877 C 421 850 447 831 470 823 Z" fill="#F8F3E3" stroke="#101417" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse id="character-eye" cx="417" cy="876.5" rx="8.7" ry="9" fill="#101417"/>
+    <path id="character-smile" d="M 436 886 C 437 900 443 908 454 908 C 463 908 470 904 475 899" fill="none" stroke="#101417" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path id="red-hat" d="M 321 947 L 321 893 C 312 884 297 876 296 868 C 293 858 305 842 319 835 C 326 831 333 832 340 833 L 339 821 C 336 809 352 800 365 795 C 372 791 376 791 382 795 C 392 801 399 809 406 815 Q 409 818 416 818 L 454 818 Z" fill="#FD1D1A" stroke="#101417" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="flowers" inkscape:label="04 · Red flowers and green leaves" inkscape:groupmode="layer">
+    <path id="stalk-and-broad-leaf" d="M 690 1217 L 681 1167 L 690 1166 L 696 1191 C 709 1174 723 1152 739 1130 C 733 1150 730 1170 719 1183 Z" fill="#28B537"/>
+    <path id="upper-pointed-leaf" d="M 748 1134 L 778 1083 Q 766 1124 751 1155 C 752 1147 751 1140 748 1134 Z" fill="#28B537"/>
+    <path id="slender-lower-stem" d="M 702 1218 L 727 1179 C 737 1174 742 1166 746 1159 C 736 1181 719 1204 702 1218 Z" fill="#28B537"/>
+    <path id="back-upper-petal" d="M 690 1098 C 706 1081 730 1087 740 1102 C 750 1120 737 1143 721 1153 C 735 1124 719 1100 690 1098 Z" fill="#FD1D1A"/>
+    <path id="back-lower-petal" d="M 742 1136 C 752 1153 747 1170 728 1180 C 733 1166 739 1151 742 1136 Z" fill="#FD1D1A" stroke="#F8F3E3" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path id="cream-petal-separation" d="M 690 1098 C 710 1092 729 1111 727 1130 C 726 1139 723 1148 718 1154 C 729 1129 713 1103 687 1102 Z" fill="#F8F3E3"/>
+    <ellipse id="front-red-flower" cx="685.6" cy="1138.2" rx="36.4" ry="33.2" transform="rotate(-40 685.6 1138.2)" fill="#FD1D1A" stroke="#F8F3E3" stroke-width="1.6"/>
+  </g>
+  <g id="forest-service-emblem" inkscape:label="05 · BC Forest Service emblem" inkscape:groupmode="layer">
+    <g id="emblem-artwork" transform="translate(961.000 1236.750) scale(0.147856) translate(-624 -616)" inkscape:label="BC evergreen emblem (from bc-evergreen-vector)">
+      <g inkscape:label="01 · Curved badge" id="emblem-badge-layer">
+        <path id="emblem-badge" fill="#278F38" d="M 264,213 C 383,186 504,173 624,173 C 744,173 865,186 984,213 C 1006,218 1016,230 1022,255 C 1051,378 1065,497 1065,616 C 1065,735 1051,854 1022,977 C 1016,1002 1006,1014 984,1019 C 865,1046 744,1059 624,1059 C 504,1059 383,1046 264,1019 C 242,1014 232,1002 226,977 C 197,854 183,735 183,616 C 183,497 197,378 226,255 C 232,230 242,218 264,213 Z"/>
+      </g>
+      <g inkscape:label="02 · Mainland and islands" id="emblem-map-layer" fill="#FFFFFF">
+        <path id="emblem-mainland" d="M 315.5,354.5 L 702.5,354.5 L 708.5,447 L 692.5,602 L 697.5,652.5 L 858,841.5 H 602 C 592.5,841.5 589.8,831.1 585.4,823.1 C 580.9,819.9 572.4,819.6 566.4,813.2 C 559.5,806.6 559.1,797.7 551.8,790.7 C 543.7,782.8 530.5,778.7 522.4,771.9 C 513.4,764.2 512.7,751.6 505.5,746.7 C 499,742.2 489.1,741.4 481.5,732.7 C 471.6,721.3 473.3,707.8 470.1,691.6 C 466.8,675.3 458,661 450.9,646.1 C 443.9,631.6 441.1,619.4 444.3,607.4 C 447.8,595 461,584.9 469.6,577.7 C 473.4,574.5 473.9,569.5 474.2,564.3 L 475.7,545.8 C 466.7,542.6 460.2,539.2 455.9,531.7 L 384.7,406.5 C 380.5,399.1 374.2,395.7 366.1,398.6 C 354.2,402.9 335,414.8 326.9,404 C 324.3,400.6 324.1,396 323.3,391.6 Z"/>
+        <path id="emblem-island-north" d="M 377.9,587.2 C 387.3,590.2 397.5,592.5 406.1,596.5 C 412.9,599.6 415.3,604.1 413.7,611.1 C 411.8,619.2 412.4,624.3 412.5,630.1 C 412.9,638 410.2,642.5 404.8,642.8 C 396.6,643.3 389.9,636.3 385.4,627.5 C 380.6,617.7 376.5,604.2 374.6,593.2 C 374,589.1 374.9,586.2 377.9,587.2 Z"/>
+        <path id="emblem-island-middle" d="M 394.8,664 C 404.3,666.3 414.7,668.6 419.1,674.4 C 423,679.5 424,689.2 426.1,699.1 C 428.3,709.6 424.7,713.2 418.1,709.5 C 406,702.7 395.2,690 391.1,677.9 C 388.5,670.4 389.3,662.6 394.8,664 Z"/>
+        <path id="emblem-island-south" d="M 441.3,751.1 L 480.2,761.9 C 501.3,767.5 510.4,781.7 522.6,800 L 554.7,849.6 C 560.6,859.1 563.4,869.4 556.6,874 C 551.4,877.5 543.2,875.2 536,871.7 C 512.8,860.4 498.6,852 489.9,839.4 C 484.7,831.9 481.2,824.5 478.6,817.7 C 466.5,812.5 458.8,807.3 452.1,800.5 C 441.8,790 432.9,777.7 429,767.7 C 424.3,755.4 428.4,747.7 441.3,751.1 Z"/>
+      </g>
+      <g inkscape:label="03 · Evergreen" id="emblem-tree-layer" fill="#00240B">
+        <rect id="emblem-tree-trunk" x="757.5" y="625" width="48" height="68"/>
+        <polygon id="emblem-tree-crown" points="781.5,285 939,633.5 624,633.5"/>
+      </g>
+    </g>
+  </g>
+  <g id="lettering" inkscape:label="06 · Headline and service name" inkscape:groupmode="layer">
+    <g id="reconstructed-headline" inkscape:label="Enjoy &amp; Protect our Forests, custom outlined letters" aria-label="Enjoy &amp; Protect our Forests">
+      <path id="headline-glyph-01" d="M 1 0 H 35 Q 36 0 36 1 V 10 Q 36 11 35 11 H 14 V 27 H 32 Q 33 27 33 28 V 38 Q 33 39 32 39 H 14 V 58 H 35 Q 36 58 36 59 V 69 Q 36 70 35 70 H 1 Q 0 70 0 69 V 1 Q 0 0 1 0 Z" fill="#101417" fill-rule="evenodd" transform="translate(105 109) scale(1.00000000 1.00000000)" inkscape:label="E"/>
+      <path id="headline-glyph-02" d="M 0 1 H 12 V 6 C 15 2 18 0 23 0 C 32 0 36 5 36 16 V 50 H 23 V 17 C 23 12 21 10 18 10 C 14 10 13 13 13 17 V 50 H 0 Z" fill="#101417" fill-rule="evenodd" transform="translate(147 129) scale(1.00000000 1.00000000)" inkscape:label="n"/>
+      <path id="headline-glyph-03" d="M 6 0 H 17 Q 18 0 18 1 V 10 Q 18 11 17 11 H 6 Q 5 11 5 10 V 1 Q 5 0 6 0 Z M 5 20 H 18 V 69 C 18 81 13 86 2 86 H 0 V 75 H 2 C 5 75 5 73 5 69 Z" fill="#101417" fill-rule="evenodd" transform="translate(186 109) scale(1.00000000 1.01162791)" inkscape:label="j"/>
+      <path id="headline-glyph-04" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#101417" fill-rule="evenodd" transform="translate(210 129) scale(1.00000000 1.00000000)" inkscape:label="o"/>
+      <path id="headline-glyph-05" d="M 0 0 H 13 L 21 31 L 28 0 H 40 L 21 66 H 7 L 14 48 Z" fill="#101417" fill-rule="evenodd" transform="translate(248 130) scale(1.00000000 1.00000000)" inkscape:label="y"/>
+      <path id="headline-glyph-06" d="M 41 63 C 35 69 29 71 21 71 C 7 71 0 63 0 52 C 0 42 5 36 15 30 C 9 24 5 19 5 13 C 5 5 12 0 23 0 C 35 0 42 5 42 14 C 42 22 36 27 29 32 L 43 48 C 45 44 46 39 46 33 H 56 C 56 41 54 49 50 56 L 58 69 H 44 Z M 22 38 C 16 42 13 46 13 51 C 13 57 17 61 23 61 C 28 61 32 59 35 56 Z M 23 9 C 19 9 17 12 17 15 C 17 18 20 22 23 25 C 28 22 31 19 31 15 C 31 11 28 9 23 9 Z" fill="#101417" fill-rule="evenodd" transform="translate(304 109) scale(1.00000000 1.00000000)" inkscape:label="Ampersand"/>
+      <path id="headline-glyph-07" d="M 1 0 H 20 C 35 0 43 8 43 23 C 43 39 35 46 20 46 H 14 V 70 H 0 V 1 Q 0 0 1 0 Z M 14 11 V 35 H 20 C 27 35 29 31 29 23 C 29 15 27 11 20 11 Z" fill="#101417" fill-rule="evenodd" transform="translate(381 109) scale(1.00000000 1.00000000)" inkscape:label="P"/>
+      <path id="headline-glyph-08" d="M 0 1 H 12 V 9 C 15 3 18 0 25 0 V 14 C 16 12 13 17 13 26 V 50 H 0 Z" fill="#101417" fill-rule="evenodd" transform="translate(427 129) scale(1.00000000 1.00000000)" inkscape:label="r"/>
+      <path id="headline-glyph-09" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#101417" fill-rule="evenodd" transform="translate(454 129) scale(1.00000000 1.00000000)" inkscape:label="o"/>
+      <path id="headline-glyph-10" d="M 7 6 L 20 0 V 13 H 27 V 22 H 20 V 47 C 20 52 20 53 24 53 H 27 V 61 C 24 62 21 62 20 62 C 11 62 7 56 7 47 V 22 H 0 V 13 H 7 Z" fill="#101417" fill-rule="evenodd" transform="translate(492 117) scale(1.00000000 1.00000000)" inkscape:label="t"/>
+      <path id="headline-glyph-11" d="M 37 29 H 13 V 32 C 13 39 15 41 20 41 C 24 41 25 39 25 35 H 37 C 37 46 31 50 20 50 C 6 50 0 45 0 32 V 19 C 0 6 6 0 19 0 C 31 0 37 6 37 20 Z M 13 20 H 25 V 17 C 25 11 23 9 19 9 C 15 9 13 12 13 17 Z" fill="#101417" fill-rule="evenodd" transform="translate(521 129) scale(1.00000000 1.00000000)" inkscape:label="e"/>
+      <path id="headline-glyph-12" d="M 36 18 H 24 V 15 C 24 11 22 10 19 10 C 14 10 13 13 13 20 V 31 C 13 38 14 40 19 40 C 23 40 24 38 24 33 H 36 C 36 45 30 50 18 50 C 5 50 0 44 0 31 V 19 C 0 6 6 0 18 0 C 31 0 36 6 36 18 Z" fill="#101417" fill-rule="evenodd" transform="translate(562 129) scale(1.00000000 1.00000000)" inkscape:label="c"/>
+      <path id="headline-glyph-13" d="M 7 6 L 20 0 V 13 H 27 V 22 H 20 V 47 C 20 52 20 53 24 53 H 27 V 61 C 24 62 21 62 20 62 C 11 62 7 56 7 47 V 22 H 0 V 13 H 7 Z" fill="#101417" fill-rule="evenodd" transform="translate(599 117) scale(0.96296296 1.00000000)" inkscape:label="t"/>
+      <path id="headline-glyph-14" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#101417" fill-rule="evenodd" transform="translate(643 129) scale(1.00000000 0.98039216)" inkscape:label="o"/>
+      <path id="headline-glyph-15" d="M 0 0 H 13 V 33 C 13 39 14 41 18 41 C 22 41 23 38 23 33 V 0 H 36 V 49 H 24 V 44 C 21 49 17 50 12 50 C 4 50 0 45 0 36 Z" fill="#101417" fill-rule="evenodd" transform="translate(686 130) scale(1.00000000 0.98000000)" inkscape:label="u"/>
+      <path id="headline-glyph-16" d="M 0 1 H 12 V 9 C 15 3 18 0 25 0 V 14 C 16 12 13 17 13 26 V 50 H 0 Z" fill="#101417" fill-rule="evenodd" transform="translate(728 129) scale(1.00000000 1.00000000)" inkscape:label="r"/>
+      <path id="headline-glyph-17" d="M 1 0 H 33 Q 34 0 34 1 V 10 Q 34 11 33 11 H 14 V 28 H 30 Q 31 28 31 29 V 38 Q 31 39 30 39 H 14 V 70 H 0 V 1 Q 0 0 1 0 Z" fill="#101417" fill-rule="evenodd" transform="translate(776 109) scale(1.00000000 1.00000000)" inkscape:label="F"/>
+      <path id="headline-glyph-18" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#101417" fill-rule="evenodd" transform="translate(811 129) scale(1.02702703 0.98039216)" inkscape:label="o"/>
+      <path id="headline-glyph-19" d="M 0 1 H 12 V 9 C 15 3 18 0 25 0 V 14 C 16 12 13 17 13 26 V 50 H 0 Z" fill="#101417" fill-rule="evenodd" transform="translate(854 129) scale(1.00000000 1.00000000)" inkscape:label="r"/>
+      <path id="headline-glyph-20" d="M 37 29 H 13 V 32 C 13 39 15 41 20 41 C 24 41 25 39 25 35 H 37 C 37 46 31 50 20 50 C 6 50 0 45 0 32 V 19 C 0 6 6 0 19 0 C 31 0 37 6 37 20 Z M 13 20 H 25 V 17 C 25 11 23 9 19 9 C 15 9 13 12 13 17 Z" fill="#101417" fill-rule="evenodd" transform="translate(880 129) scale(1.00000000 1.00000000)" inkscape:label="e"/>
+      <path id="headline-glyph-21" d="M 34 15 H 22 C 22 10 20 9 17 9 C 13 9 12 11 12 14 C 12 17 15 18 21 21 C 31 25 35 28 35 36 C 35 46 29 50 17 50 C 6 50 0 45 0 35 H 12 C 12 40 14 42 18 42 C 22 42 24 40 24 37 C 24 34 20 32 14 30 C 4 26 1 22 1 15 C 1 5 7 0 18 0 C 29 0 34 5 34 15 Z" fill="#101417" fill-rule="evenodd" transform="translate(920 129) scale(1.00000000 1.00000000)" inkscape:label="s"/>
+      <path id="headline-glyph-22" d="M 7 6 L 20 0 V 13 H 27 V 22 H 20 V 47 C 20 52 20 53 24 53 H 27 V 61 C 24 62 21 62 20 62 C 11 62 7 56 7 47 V 22 H 0 V 13 H 7 Z" fill="#101417" fill-rule="evenodd" transform="translate(956 117) scale(0.96296296 1.00000000)" inkscape:label="t"/>
+      <path id="headline-glyph-23" d="M 34 15 H 22 C 22 10 20 9 17 9 C 13 9 12 11 12 14 C 12 17 15 18 21 21 C 31 25 35 28 35 36 C 35 46 29 50 17 50 C 6 50 0 45 0 35 H 12 C 12 40 14 42 18 42 C 22 42 24 40 24 37 C 24 34 20 32 14 30 C 4 26 1 22 1 15 C 1 5 7 0 18 0 C 29 0 34 5 34 15 Z" fill="#101417" fill-rule="evenodd" transform="translate(984 129) scale(1.00000000 1.00000000)" inkscape:label="s"/>
+    </g>
+    <g id="service-name" transform="translate(136.33175 1305.58556) scale(0.02336464 -0.02072193)" inkscape:label="BRITISH COLUMBIA FOREST SERVICE" aria-label="BRITISH COLUMBIA FOREST SERVICE">
+      <path id="service-name-glyph-01" d="M1000 420Q1000 216 888.5 108.0Q777 0 591 0H157V1456H573Q760 1456 866.0 1363.5Q972 1271 972 1068Q972 968 921.5 889.5Q871 811 785 768Q890 735 945.0 639.5Q1000 544 1000 420ZM341 1298V836H575Q668 836 728.0 898.0Q788 960 788 1070Q788 1293 582 1298ZM816 418Q816 674 610 681H341V157H591Q698 157 757.0 227.5Q816 298 816 418Z" fill="#101417" transform="translate(0 0)"/>
+      <path id="service-name-glyph-02" d="M857 0 598 590H342V0H158V1456H565Q782 1456 890.5 1346.5Q999 1237 999 1019Q999 737 771 632L1054 12V0ZM342 1298V747H563Q689 747 752.0 826.5Q815 906 815 1019Q815 1145 758.0 1221.5Q701 1298 565 1298Z" fill="#101417" transform="translate(1118 0)"/>
+      <path id="service-name-glyph-03" d="M349 1456V0H165V1456Z" fill="#101417" transform="translate(2205 0)"/>
+      <path id="service-name-glyph-04" d="M61 1298V1456H1008V1298H625V0H443V1298Z" fill="#101417" transform="translate(2717 0)"/>
+      <path id="service-name-glyph-05" d="M349 1456V0H165V1456Z" fill="#101417" transform="translate(3783 0)"/>
+      <path id="service-name-glyph-06" d="M794 368Q794 470 740.0 530.0Q686 590 509.0 653.5Q332 717 228.0 815.0Q124 913 124 1080Q124 1250 237.0 1363.0Q350 1476 541 1476Q754 1476 866.0 1341.0Q978 1206 978 1036H794Q794 1158 734.0 1238.0Q674 1318 541 1318Q420 1318 364.5 1250.5Q309 1183 309 1082Q309 990 374.5 929.0Q440 868 578 818Q792 748 885.0 644.0Q978 540 978 370Q978 192 862.5 86.0Q747 -20 550 -20Q436 -20 329.0 30.0Q222 80 153.5 178.5Q85 277 85 422H269Q269 273 351.5 205.0Q434 137 550 137Q670 137 732.0 199.5Q794 262 794 368Z" fill="#101417" transform="translate(4295 0)"/>
+      <path id="service-name-glyph-07" d="M926 0V673H341V0H157V1456H341V830H926V1456H1110V0Z" fill="#101417" transform="translate(5357 0)"/>
+      <path id="service-name-glyph-09" d="M886 463H1070Q1060 238 944.0 109.0Q828 -20 601 -20Q382 -20 253.5 146.5Q125 313 125 594V863Q125 1143 255.5 1309.5Q386 1476 618 1476Q830 1476 945.0 1350.0Q1060 1224 1070 989H886Q875 1161 814.0 1239.5Q753 1318 618 1318Q458 1318 383.5 1194.0Q309 1070 309 865V594Q309 403 374.5 270.0Q440 137 601 137Q752 137 812.0 213.0Q872 289 886 463Z" fill="#101417" transform="translate(7097 0)"/>
+      <path id="service-name-glyph-10" d="M1104 601Q1104 292 973.0 136.0Q842 -20 616 -20Q401 -20 265.5 132.0Q130 284 126 583V854Q126 1162 261.0 1319.0Q396 1476 615 1476Q839 1476 970.0 1322.0Q1101 1168 1104 868ZM922 856Q922 1096 843.0 1204.0Q764 1312 615 1312Q473 1312 390.5 1204.0Q308 1096 308 856V601Q308 360 391.5 251.5Q475 143 616 143Q766 143 843.5 250.0Q921 357 922 595Z" fill="#101417" transform="translate(8258 0)"/>
+      <path id="service-name-glyph-11" d="M912 157V0H157V1456H341V157Z" fill="#101417" transform="translate(9489 0)"/>
+      <path id="service-name-glyph-12" d="M842 1456H1026V431Q1026 185 890.0 82.5Q754 -20 577 -20Q388 -20 259.0 82.5Q130 185 130 431V1456H313V431Q313 260 385.0 198.5Q457 137 577 137Q698 137 770.0 198.5Q842 260 842 431Z" fill="#101417" transform="translate(10463 0)"/>
+      <path id="service-name-glyph-13" d="M774 269 1154 1456H1389V0H1206V568L1223 1132L843 0H703L323 1134L340 568V0H157V1456H393Z" fill="#101417" transform="translate(11613 0)"/>
+      <path id="service-name-glyph-14" d="M1000 420Q1000 216 888.5 108.0Q777 0 591 0H157V1456H573Q760 1456 866.0 1363.5Q972 1271 972 1068Q972 968 921.5 889.5Q871 811 785 768Q890 735 945.0 639.5Q1000 544 1000 420ZM341 1298V836H575Q668 836 728.0 898.0Q788 960 788 1070Q788 1293 582 1298ZM816 418Q816 674 610 681H341V157H591Q698 157 757.0 227.5Q816 298 816 418Z" fill="#101417" transform="translate(13160 0)"/>
+      <path id="service-name-glyph-15" d="M349 1456V0H165V1456Z" fill="#101417" transform="translate(14278 0)"/>
+      <path id="service-name-glyph-16" d="M43 0 512 1456H670L1139 0H951L837 381H345L231 0ZM393 539H789L591 1200Z" fill="#101417" transform="translate(14790 0)"/>
+      <path id="service-name-glyph-18" d="M157 0V1456H915V1298H341V801H832V643H341V0Z" fill="#101417" transform="translate(16441 0)"/>
+      <path id="service-name-glyph-19" d="M1104 601Q1104 292 973.0 136.0Q842 -20 616 -20Q401 -20 265.5 132.0Q130 284 126 583V854Q126 1162 261.0 1319.0Q396 1476 615 1476Q839 1476 970.0 1322.0Q1101 1168 1104 868ZM922 856Q922 1096 843.0 1204.0Q764 1312 615 1312Q473 1312 390.5 1204.0Q308 1096 308 856V601Q308 360 391.5 251.5Q475 143 616 143Q766 143 843.5 250.0Q921 357 922 595Z" fill="#101417" transform="translate(17426 0)"/>
+      <path id="service-name-glyph-20" d="M857 0 598 590H342V0H158V1456H565Q782 1456 890.5 1346.5Q999 1237 999 1019Q999 737 771 632L1054 12V0ZM342 1298V747H563Q689 747 752.0 826.5Q815 906 815 1019Q815 1145 758.0 1221.5Q701 1298 565 1298Z" fill="#101417" transform="translate(18657 0)"/>
+      <path id="service-name-glyph-21" d="M157 0V1456H930V1298H341V830H855V673H341V157H940V0Z" fill="#101417" transform="translate(19744 0)"/>
+      <path id="service-name-glyph-22" d="M794 368Q794 470 740.0 530.0Q686 590 509.0 653.5Q332 717 228.0 815.0Q124 913 124 1080Q124 1250 237.0 1363.0Q350 1476 541 1476Q754 1476 866.0 1341.0Q978 1206 978 1036H794Q794 1158 734.0 1238.0Q674 1318 541 1318Q420 1318 364.5 1250.5Q309 1183 309 1082Q309 990 374.5 929.0Q440 868 578 818Q792 748 885.0 644.0Q978 540 978 370Q978 192 862.5 86.0Q747 -20 550 -20Q436 -20 329.0 30.0Q222 80 153.5 178.5Q85 277 85 422H269Q269 273 351.5 205.0Q434 137 550 137Q670 137 732.0 199.5Q794 262 794 368Z" fill="#101417" transform="translate(20762 0)"/>
+      <path id="service-name-glyph-23" d="M61 1298V1456H1008V1298H625V0H443V1298Z" fill="#101417" transform="translate(21824 0)"/>
+      <path id="service-name-glyph-25" d="M794 368Q794 470 740.0 530.0Q686 590 509.0 653.5Q332 717 228.0 815.0Q124 913 124 1080Q124 1250 237.0 1363.0Q350 1476 541 1476Q754 1476 866.0 1341.0Q978 1206 978 1036H794Q794 1158 734.0 1238.0Q674 1318 541 1318Q420 1318 364.5 1250.5Q309 1183 309 1082Q309 990 374.5 929.0Q440 868 578 818Q792 748 885.0 644.0Q978 540 978 370Q978 192 862.5 86.0Q747 -20 550 -20Q436 -20 329.0 30.0Q222 80 153.5 178.5Q85 277 85 422H269Q269 273 351.5 205.0Q434 137 550 137Q670 137 732.0 199.5Q794 262 794 368Z" fill="#101417" transform="translate(23360 0)"/>
+      <path id="service-name-glyph-26" d="M157 0V1456H930V1298H341V830H855V673H341V157H940V0Z" fill="#101417" transform="translate(24422 0)"/>
+      <path id="service-name-glyph-27" d="M857 0 598 590H342V0H158V1456H565Q782 1456 890.5 1346.5Q999 1237 999 1019Q999 737 771 632L1054 12V0ZM342 1298V747H563Q689 747 752.0 826.5Q815 906 815 1019Q815 1145 758.0 1221.5Q701 1298 565 1298Z" fill="#101417" transform="translate(25440 0)"/>
+      <path id="service-name-glyph-28" d="M1107 1456 655 0H495L43 1456H243L574 279L907 1456Z" fill="#101417" transform="translate(26527 0)"/>
+      <path id="service-name-glyph-29" d="M349 1456V0H165V1456Z" fill="#101417" transform="translate(27675 0)"/>
+      <path id="service-name-glyph-30" d="M886 463H1070Q1060 238 944.0 109.0Q828 -20 601 -20Q382 -20 253.5 146.5Q125 313 125 594V863Q125 1143 255.5 1309.5Q386 1476 618 1476Q830 1476 945.0 1350.0Q1060 1224 1070 989H886Q875 1161 814.0 1239.5Q753 1318 618 1318Q458 1318 383.5 1194.0Q309 1070 309 865V594Q309 403 374.5 270.0Q440 137 601 137Q752 137 812.0 213.0Q872 289 886 463Z" fill="#101417" transform="translate(28187 0)"/>
+      <path id="service-name-glyph-31" d="M157 0V1456H930V1298H341V830H855V673H341V157H940V0Z" fill="#101417" transform="translate(29348 0)"/>
+    </g>
+  </g>
+</svg></template>
+<template id="new">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" viewBox="0 0 747 950" width="747" height="950">
+  <title>Enjoy &amp; Protect our Forests — British Columbia Forest Service · two-colour evergreen</title>
+  <desc>Vector reconstruction from the supplied poster image. A green and blue evergreen puts a branch around a visitor in a yellow hat. Headline outlines and evergreen badge adapted from the PofBC sign reconstruction. The small imprint is a tentative reading.</desc>
+  <g id="paper" inkscape:label="01 · Paper" inkscape:groupmode="layer">
+    <rect id="warm-paper" fill="#EBDECD" x="0" y="0" width="747" height="950" />
+  </g>
+  <g id="evergreen" inkscape:label="02 · Two-colour evergreen" inkscape:groupmode="layer" stroke="#373534" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path id="tapered-trunk" fill="#B7AB50" d="M371.4 465 L408.3 465 C408.9 508 407.1 573 409.6 624.3 C412.3 697.9 416.7 784.6 425.6 854.1 L355.7 855.2 C362 788.6 366.3 707.6 369.4 645.6 C371.9 574 372 513.8 371.4 465 Z" />
+    <path id="west-boughs" fill="#27873B" d="M393.1 78.2 C345.5 102.5 265.8 164.6 213.9 211.3 C254.2 201.2 302.4 191.5 343.2 192.6 C283.2 224 226.4 264.1 189.3 307.8 C228 289.1 279.3 270.5 324.6 265.8 C249.4 307.7 184.5 350.8 161.4 422.4 C207.8 400.6 254.8 384.3 297.3 396.8 C223.2 428.8 163.6 484.4 143.4 543.1 C202.9 510 255.1 482.3 316.9 473.1 C282.8 488.9 254.8 511.3 229.2 536.1 L188.6 581.9 L207 610 L264.6 626 C316.5 601.2 359.6 553.7 390.6 477.6 C390.9 348.4 392.3 193 393.1 78.2 Z" />
+    <path id="east-boughs" fill="#019ED3" d="M393.1 78.2 C457.4 123.8 527.1 183.3 569.7 251.9 C546.3 236.8 522.7 225.7 497.4 219 C541.3 254.7 585.5 299.2 605.4 337.8 C567.9 315.7 525.6 297 484.7 289.9 C550.1 336.1 600.1 398.9 632.3 455.3 C587.5 427.4 544.6 409.8 497.1 393.7 C538 427.1 577 477.9 596.9 526.7 C568.9 510.9 541.7 498.4 514.4 489.7 C578.1 540.8 616.1 594.2 639.7 666.5 C513.2 631.3 429.1 587.1 390.6 477.6 C390.9 348.4 392.3 193 393.1 78.2 Z" />
+  </g>
+  <g id="tree-face" inkscape:label="03 · Eyes and smile" inkscape:groupmode="layer" stroke="#373534" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse id="left-eye-white" fill="#EBDECD" cx="363.1" cy="352" rx="20.47" ry="23.29" transform="rotate(2 363.1 352)" />
+    <ellipse id="right-eye-white" fill="#EBDECD" cx="419.5" cy="352.8" rx="20.63" ry="23.52" transform="rotate(-4 419.5 352.8)" />
+    <ellipse id="left-pupil" fill="#3F4042" cx="363.0" cy="351.9" rx="10.03" ry="11.68" stroke="none" />
+    <ellipse id="right-pupil" fill="#3F4042" cx="419.8" cy="352.8" rx="10.1" ry="12.05" stroke="none" />
+    <path id="tree-smile" fill="#3F4042" d="M359.8 395.1 C368 405.7 378.8 412.5 390.9 412.5 C403.1 412.5 413.8 403.7 419.8 392.1 C425.6 424.9 411.2 451.1 391.5 451.5 C373.1 451.9 355.8 426.4 359.8 395.1 Z" stroke-width="0.92" />
+  </g>
+  <g id="visitor" inkscape:label="04 · Outstretched arms and work clothes" inkscape:groupmode="layer" stroke="#373534" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <g id="feet-and-trousers" inkscape:label="Ochre boots and blue trousers">
+      <path id="left-boot" fill="#CA962B" d="M225.3 802.5 L239.2 805.9 C236.6 822.2 232.3 841.1 227.6 850.7 Q226 853.5 223 850.6 Q220.8 847.1 221 841.9 C214.9 847.7 204.7 850.7 193.1 850.4 C197.7 841.7 209.2 836.5 222.8 833.9 Z" />
+      <path id="right-boot" fill="#CA962B" d="M265.3 804.1 L278.3 803.1 L277.7 833.8 C287.4 836.6 296.9 842.1 302.1 850.3 Q289.2 850.7 277 842.2 L276.1 849.7 Q274.6 853.7 269.5 849.4 C266 845.6 265.4 822.9 265.3 804.1 Z" />
+      <path id="left-trouser-leg" fill="#126EB3" d="M223.3 764.4 L252.1 764.4 C248 779 246.4 795.8 242.8 806.6 Q240.5 813.1 231.6 811.9 Q220.3 811.3 220.4 804 C220.3 790.6 221.6 777.3 223.3 764.4 Z" />
+      <path id="right-trouser-leg" fill="#126EB3" d="M259.3 764 L285.8 763.1 C284.8 779 285.5 798.1 281.3 806.5 Q278.4 812.1 269.8 811.1 Q262.2 810.5 261.5 804.5 C259.7 793.5 259.2 774.9 259.3 764 Z" />
+    </g>
+    <g id="hands" inkscape:label="Hands">
+      <path id="left-hand" fill="#E48273" d="M128.4 665.8 L116.2 667.3 Q113.3 667.2 108.2 662.3 C103 656.9 99 654.5 96.9 657.1 C94.9 659.4 99.1 664.6 100.8 669.8 C95.1 672.2 87.1 671.5 83.7 674.7 C80.1 678.4 83.1 682.1 88.3 681.1 L97.1 679.8 C92.4 684.5 83.4 688.1 87.5 693.7 C90.6 697.3 96.1 690.4 102.1 687.6 C98.9 693 97.8 698 101.6 698.9 C107.3 700.2 108.2 688.6 118.4 681.9 L128.9 679.1 Z" />
+      <path id="right-hand" fill="#E48273" d="M387.7 662.6 C399 662.8 412.8 659.1 420.8 653.2 C427.5 648.5 431.1 651.3 426.7 659.3 Q421.5 666.4 425.1 668.6 C428.9 671.6 437.8 675.4 436.1 679.2 C434.4 684.5 427.5 679.7 421.9 675.8 C421.8 680 431.6 688.2 426.9 691.4 C423.3 694 418.9 685 412.6 682.7 C410.2 685.7 414.3 695.1 408 694.6 C402.8 694.5 406.7 682.3 399.9 678.2 Q397.8 676.6 386.6 676.2 Z" />
+    </g>
+    <path id="vermillion-shirt" fill="#E95228" d="M125.3 662.3 C170.1 652.5 207.9 646.1 247 646.1 C293.8 646 347.8 652.5 390.5 659.6 Q392.7 660 392.5 666.2 L392.6 673.5 Q392.5 676.6 390.1 677 L320 684 C319.6 710.5 318.2 743.3 314.9 760.6 C313.9 767 307.8 768.2 300.7 769.9 C286.1 772 240.2 772.4 213.8 772.7 C202.3 772.8 199.3 769.6 197.3 757.6 C195.5 741.2 194.7 711 193.4 685.9 L126.2 681.1 Q123 680.8 123.2 677.4 L123.5 665.6 Q123.7 663.1 125.3 662.3 Z" />
+  </g>
+  <g id="embrace" inkscape:label="05 · Branch over sleeve" inkscape:groupmode="layer" stroke="#373534" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path id="foreground-evergreen-branch" fill="#27873B" d="M190.6 578.5 Q172.5 597.5 155 618.5 Q152.3 621.9 153.6 628.3 C159.7 658.4 185.7 700.3 216.7 717.9 Q218.7 719.3 219.2 716.1 C224.4 699.3 224.7 671.9 225.9 650.2 Q205.3 635.2 203.4 619.4 L215.7 595.7 Z" />
+  </g>
+  <g id="portrait" inkscape:label="06 · Hat, face and neckerchief" inkscape:groupmode="layer" stroke="#373534" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path id="neckerchief" fill="#F69028" d="M226.5 644.2 Q257.5 640.4 300.7 642.7 C296.4 661.2 277.3 686.6 257.7 699 C245.3 686.5 232.4 668.2 226.5 644.2 Z" />
+    <path id="hair" fill="#CA962B" d="M200.8 614.2 L260 566 L273 574 Q264.2 600.8 251.4 646.7 Q241.6 651.2 228 652.9 C214.5 645.7 205.5 633.9 200.8 614.2 Z" />
+    <path id="face-and-ear" fill="#E48273" d="M242.6 587.3 C259.1 570.5 282 552.9 298.6 546.7 C307.4 543.7 314.5 547.5 311.4 557.1 C308.4 566.7 298.9 576.8 298.7 585.6 C298.4 596.1 305.7 606 304.6 619.9 C303 641.1 290 659.1 265.8 661.3 C251.8 662.8 238 657.9 228.6 651.9 L228 632.7 C221.5 631.6 218.3 621.4 223.2 615 C227.7 608 235.8 609.2 241 617 L248.9 610.1 Q241.2 599.9 242.6 587.3 Z" />
+    <ellipse id="cheek" fill="#CF5C5D" cx="261.6" cy="631.4" rx="17.38" ry="16.97" transform="rotate(-12 261.6 631.4)" />
+    <ellipse id="character-eye" fill="#3F4042" cx="259.8" cy="588.2" rx="6.27" ry="6.29" stroke="none" />
+    <path id="character-smile" fill="none" d="M272.5 595.5 C273.3 606.6 277.7 614.7 286 614.4 Q295.2 613.9 302.4 604.9" stroke-width="1.65" />
+    <path id="sun-yellow-hat" fill="#FFDA16" d="M190.2 638.9 L192.5 597.2 C184.6 589.1 173.5 583.2 173.1 574.8 C172.7 567.8 181.6 559.3 188.7 554 Q192.7 550.5 205.4 554.9 C198.9 543.9 204.8 535.3 219.5 526.7 Q226.1 522.5 232.5 526.8 Q242.7 533.2 252.9 545 L287.5 543.1 Z" />
+  </g>
+  <g id="flowers" inkscape:label="07 · Three flowers and leaves" inkscape:groupmode="layer" stroke="#373534" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path id="upper-pointed-leaf" fill="#27873B" d="M466.8 854.5 C485.5 821.9 502.9 791.1 521.6 758.2 Q505.4 820.3 466.8 854.5 Z" stroke-width="0.88" />
+    <path id="left-stem" fill="#27873B" d="M450 810 L458.6 808.3 L465.2 842.4 L457.5 855.2 Q455.6 829 450 810 Z" stroke-width="0.95" />
+    <ellipse id="yellow-flower" fill="#FFDA16" cx="471.1" cy="782.5" rx="23.95" ry="24.04" />
+    <ellipse id="orange-flower" fill="#F69028" cx="476.8" cy="808.7" rx="19.7" ry="19.22" />
+    <path id="broad-leaf" fill="#27873B" d="M457.5 855.2 L460.9 836.7 Q475.2 817.3 489.2 797.3 C484.8 819.5 474.3 838.2 457.5 855.2 Z" stroke-width="1" />
+    <ellipse id="plum-flower" fill="#A25678" cx="454.1" cy="795.6" rx="25.82" ry="25.57" transform="rotate(-25 454.1 795.6)" />
+  </g>
+  <g id="forest-service-emblem" inkscape:label="08 · Forest Service emblem" inkscape:groupmode="layer">
+    <g id="emblem-artwork" transform="translate(697.1 895.35) scale(.054) translate(-624 -616)" inkscape:label="PofBC · Evergreen and map of British Columbia">
+      <g inkscape:label="01 · Curved badge" id="emblem-badge-layer">
+        <path id="emblem-badge" fill="#27873B" d="M 264,213 C 383,186 504,173 624,173 C 744,173 865,186 984,213 C 1006,218 1016,230 1022,255 C 1051,378 1065,497 1065,616 C 1065,735 1051,854 1022,977 C 1016,1002 1006,1014 984,1019 C 865,1046 744,1059 624,1059 C 504,1059 383,1046 264,1019 C 242,1014 232,1002 226,977 C 197,854 183,735 183,616 C 183,497 197,378 226,255 C 232,230 242,218 264,213 Z" />
+      </g>
+      <g inkscape:label="02 · Mainland and islands" id="emblem-map-layer" fill="#EBDECD">
+        <path id="emblem-mainland" d="M 315.5,354.5 L 702.5,354.5 L 708.5,447 L 692.5,602 L 697.5,652.5 L 858,841.5 H 602 C 592.5,841.5 589.8,831.1 585.4,823.1 C 580.9,819.9 572.4,819.6 566.4,813.2 C 559.5,806.6 559.1,797.7 551.8,790.7 C 543.7,782.8 530.5,778.7 522.4,771.9 C 513.4,764.2 512.7,751.6 505.5,746.7 C 499,742.2 489.1,741.4 481.5,732.7 C 471.6,721.3 473.3,707.8 470.1,691.6 C 466.8,675.3 458,661 450.9,646.1 C 443.9,631.6 441.1,619.4 444.3,607.4 C 447.8,595 461,584.9 469.6,577.7 C 473.4,574.5 473.9,569.5 474.2,564.3 L 475.7,545.8 C 466.7,542.6 460.2,539.2 455.9,531.7 L 384.7,406.5 C 380.5,399.1 374.2,395.7 366.1,398.6 C 354.2,402.9 335,414.8 326.9,404 C 324.3,400.6 324.1,396 323.3,391.6 Z" />
+        <path id="emblem-island-north" d="M 377.9,587.2 C 387.3,590.2 397.5,592.5 406.1,596.5 C 412.9,599.6 415.3,604.1 413.7,611.1 C 411.8,619.2 412.4,624.3 412.5,630.1 C 412.9,638 410.2,642.5 404.8,642.8 C 396.6,643.3 389.9,636.3 385.4,627.5 C 380.6,617.7 376.5,604.2 374.6,593.2 C 374,589.1 374.9,586.2 377.9,587.2 Z" />
+        <path id="emblem-island-middle" d="M 394.8,664 C 404.3,666.3 414.7,668.6 419.1,674.4 C 423,679.5 424,689.2 426.1,699.1 C 428.3,709.6 424.7,713.2 418.1,709.5 C 406,702.7 395.2,690 391.1,677.9 C 388.5,670.4 389.3,662.6 394.8,664 Z" />
+        <path id="emblem-island-south" d="M 441.3,751.1 L 480.2,761.9 C 501.3,767.5 510.4,781.7 522.6,800 L 554.7,849.6 C 560.6,859.1 563.4,869.4 556.6,874 C 551.4,877.5 543.2,875.2 536,871.7 C 512.8,860.4 498.6,852 489.9,839.4 C 484.7,831.9 481.2,824.5 478.6,817.7 C 466.5,812.5 458.8,807.3 452.1,800.5 C 441.8,790 432.9,777.7 429,767.7 C 424.3,755.4 428.4,747.7 441.3,751.1 Z" />
+      </g>
+      <g inkscape:label="03 · Evergreen" id="emblem-tree-layer" fill="#24382F">
+        <rect id="emblem-tree-trunk" x="757.5" y="625" width="48" height="68" />
+        <polygon id="emblem-tree-crown" points="781.5,285 939,633.5 624,633.5" />
+      </g>
+    </g>
+  </g>
+  <g id="reconstructed-headline" inkscape:label="09 · Enjoy &amp; Protect our Forests" inkscape:groupmode="layer" aria-label="Enjoy &amp; Protect our Forests">
+    <path id="headline-glyph-01" d="M 1 0 H 35 Q 36 0 36 1 V 10 Q 36 11 35 11 H 14 V 27 H 32 Q 33 27 33 28 V 38 Q 33 39 32 39 H 14 V 58 H 35 Q 36 58 36 59 V 69 Q 36 70 35 70 H 1 Q 0 70 0 69 V 1 Q 0 0 1 0 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(33.8 5.0) scale(0.7333333 0.7428571)" inkscape:label="E" />
+    <path id="headline-glyph-02" d="M 0 1 H 12 V 6 C 15 2 18 0 23 0 C 32 0 36 5 36 16 V 50 H 23 V 17 C 23 12 21 10 18 10 C 14 10 13 13 13 17 V 50 H 0 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(64.1 21.0) scale(0.7250000 0.7200000)" inkscape:label="n" />
+    <path id="headline-glyph-03" d="M 6 0 H 17 Q 18 0 18 1 V 10 Q 18 11 17 11 H 6 Q 5 11 5 10 V 1 Q 5 0 6 0 Z M 5 20 H 18 V 69 C 18 81 13 86 2 86 H 0 V 75 H 2 C 5 75 5 73 5 69 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(91.1 5.3) scale(0.7555556 0.7511628)" inkscape:label="j" />
+    <path id="headline-glyph-04" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(109.1 21) scale(0.7162162 0.7215686)" inkscape:label="o" />
+    <path id="headline-glyph-05" d="M 0 0 H 13 L 21 31 L 28 0 H 40 L 21 66 H 7 L 14 48 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(136.6 21.3) scale(0.7100000 0.7378788)" inkscape:label="y" />
+    <path id="headline-glyph-06" d="M 41 63 C 35 69 29 71 21 71 C 7 71 0 63 0 52 C 0 42 5 36 15 30 C 9 24 5 19 5 13 C 5 5 12 0 23 0 C 35 0 42 5 42 14 C 42 22 36 27 29 32 L 43 48 C 45 44 46 39 46 33 H 56 C 56 41 54 49 50 56 L 58 69 H 44 Z M 22 38 C 16 42 13 46 13 51 C 13 57 17 61 23 61 C 28 61 32 59 35 56 Z M 23 9 C 19 9 17 12 17 15 C 17 18 20 22 23 25 C 28 22 31 19 31 15 C 31 11 28 9 23 9 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(177 5.8) scale(0.7275862 0.7380282)" inkscape:label="Ampersand" />
+    <path id="headline-glyph-07" d="M 1 0 H 20 C 35 0 43 8 43 23 C 43 39 35 46 20 46 H 14 V 70 H 0 V 1 Q 0 0 1 0 Z M 14 11 V 35 H 20 C 27 35 29 31 29 23 C 29 15 27 11 20 11 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(232.1 5.8) scale(0.7372093 0.7385714)" inkscape:label="P" />
+    <path id="headline-glyph-08" d="M 0 1 H 12 V 9 C 15 3 18 0 25 0 V 14 C 16 12 13 17 13 26 V 50 H 0 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(266 21.8) scale(0.7240000 0.7200000)" inkscape:label="r" />
+    <path id="headline-glyph-09" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(285.1 21.9) scale(0.7189189 0.7137255)" inkscape:label="o" />
+    <path id="headline-glyph-10" d="M 7 6 L 20 0 V 13 H 27 V 22 H 20 V 47 C 20 52 20 53 24 53 H 27 V 61 C 24 62 21 62 20 62 C 11 62 7 56 7 47 V 22 H 0 V 13 H 7 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(313.1 13.8) scale(0.7148148 0.7177419)" inkscape:label="t" />
+    <path id="headline-glyph-11" d="M 37 29 H 13 V 32 C 13 39 15 41 20 41 C 24 41 25 39 25 35 H 37 C 37 46 31 50 20 50 C 6 50 0 45 0 32 V 19 C 0 6 6 0 19 0 C 31 0 37 6 37 20 Z M 13 20 H 25 V 17 C 25 11 23 9 19 9 C 15 9 13 12 13 17 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(334.2 22) scale(0.7216216 0.7260000)" inkscape:label="e" />
+    <path id="headline-glyph-12" d="M 36 18 H 24 V 15 C 24 11 22 10 19 10 C 14 10 13 13 13 20 V 31 C 13 38 14 40 19 40 C 23 40 24 38 24 33 H 36 C 36 45 30 50 18 50 C 5 50 0 44 0 31 V 19 C 0 6 6 0 18 0 C 31 0 36 6 36 18 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(364.1 22.1) scale(0.7138889 0.7280000)" inkscape:label="c" />
+    <path id="headline-glyph-13" d="M 7 6 L 20 0 V 13 H 27 V 22 H 20 V 47 C 20 52 20 53 24 53 H 27 V 61 C 24 62 21 62 20 62 C 11 62 7 56 7 47 V 22 H 0 V 13 H 7 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(391.2 14.2) scale(0.7111111 0.7193548)" inkscape:label="t" />
+    <path id="headline-glyph-14" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(424.2 22.9) scale(0.7351351 0.7078431)" inkscape:label="o" />
+    <path id="headline-glyph-15" d="M 0 0 H 13 V 33 C 13 39 14 41 18 41 C 22 41 23 38 23 33 V 0 H 36 V 49 H 24 V 44 C 21 49 17 50 12 50 C 4 50 0 45 0 36 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(455.9 23.1) scale(0.7222222 0.7326531)" inkscape:label="u" />
+    <path id="headline-glyph-16" d="M 0 1 H 12 V 9 C 15 3 18 0 25 0 V 14 C 16 12 13 17 13 26 V 50 H 0 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(487.2 23) scale(0.7400000 0.7220000)" inkscape:label="r" />
+    <path id="headline-glyph-17" d="M 1 0 H 33 Q 34 0 34 1 V 10 Q 34 11 33 11 H 14 V 28 H 30 Q 31 28 31 29 V 38 Q 31 39 30 39 H 14 V 70 H 0 V 1 Q 0 0 1 0 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(523.1 7.1) scale(0.7735294 0.7371429)" inkscape:label="F" />
+    <path id="headline-glyph-18" d="M 18.5 0 C 5 0 0 6 0 19 V 32 C 0 46 5 51 18.5 51 C 32 51 37 45 37 32 V 19 C 37 6 32 0 18.5 0 Z M 18.5 10 C 14 10 13 13 13 20 V 31 C 13 38 14 41 18.5 41 C 23 41 24 38 24 31 V 20 C 24 13 23 10 18.5 10 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(550.8 23.2) scale(0.7351351 0.7078431)" inkscape:label="o" />
+    <path id="headline-glyph-19" d="M 0 1 H 12 V 9 C 15 3 18 0 25 0 V 14 C 16 12 13 17 13 26 V 50 H 0 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(582 23.3) scale(0.7320000 0.7180000)" inkscape:label="r" />
+    <path id="headline-glyph-20" d="M 37 29 H 13 V 32 C 13 39 15 41 20 41 C 24 41 25 39 25 35 H 37 C 37 46 31 50 20 50 C 6 50 0 45 0 32 V 19 C 0 6 6 0 19 0 C 31 0 37 6 37 20 Z M 13 20 H 25 V 17 C 25 11 23 9 19 9 C 15 9 13 12 13 17 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(601.2 23) scale(0.6972973 0.7280000)" inkscape:label="e" />
+    <path id="headline-glyph-21" d="M 34 15 H 22 C 22 10 20 9 17 9 C 13 9 12 11 12 14 C 12 17 15 18 21 21 C 31 25 35 28 35 36 C 35 46 29 50 17 50 C 6 50 0 45 0 35 H 12 C 12 40 14 42 18 42 C 22 42 24 40 24 37 C 24 34 20 32 14 30 C 4 26 1 22 1 15 C 1 5 7 0 18 0 C 29 0 34 5 34 15 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(629.9 23.7) scale(0.7200000 0.7260000)" inkscape:label="s" />
+    <path id="headline-glyph-22" d="M 7 6 L 20 0 V 13 H 27 V 22 H 20 V 47 C 20 52 20 53 24 53 H 27 V 61 C 24 62 21 62 20 62 C 11 62 7 56 7 47 V 22 H 0 V 13 H 7 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(655.5 15.8) scale(0.7592593 0.7145161)" inkscape:label="t" />
+    <path id="headline-glyph-23" d="M 34 15 H 22 C 22 10 20 9 17 9 C 13 9 12 11 12 14 C 12 17 15 18 21 21 C 31 25 35 28 35 36 C 35 46 29 50 17 50 C 6 50 0 45 0 35 H 12 C 12 40 14 42 18 42 C 22 42 24 40 24 37 C 24 34 20 32 14 30 C 4 26 1 22 1 15 C 1 5 7 0 18 0 C 29 0 34 5 34 15 Z" fill="#3F4042" fill-rule="evenodd" transform="translate(677.6 23.8) scale(0.7285714 0.7340000)" inkscape:label="s" />
+  </g>
+  <g id="service-name" inkscape:label="10 · British Columbia Forest Service" inkscape:groupmode="layer" fill-rule="evenodd" aria-label="BRITISH COLUMBIA FOREST SERVICE">
+    <g id="word-british" inkscape:label="BRITISH">
+      <path id="service-british-1" fill="#3F4042" d="M0 0 H7 C11.4 0 14.2 1.9 14.2 5.6 Q14.2 9.1 10.8 10.4 C13.8 11.1 15 12.9 15 15.8 C15 19.7 12 22 7.7 22 H0 Z M2.15 2 V9.45 H7.1 C10.5 9.45 12 8.1 12 5.6 Q12 2 7.1 2 Z M2.15 11.5 V20 H7.55 C11 20 12.77 18.7 12.77 15.8 Q12.77 11.5 7.3 11.5 Z" transform="translate(108 890.18) scale(1.04000 1.014)" inkscape:label="B" />
+      <path id="service-british-2" fill="#3F4042" d="M0 0 H7.1 C12.5 0 15 2.1 15 6.2 Q15 11.1 10 12.35 L16 22 H13.3 L7.6 12.65 H2.2 V22 H0 Z M2.2 2 V10.6 H7.2 Q12.8 10.6 12.8 6.2 Q12.8 2 7.1 2 Z" transform="translate(125.9 890.23) scale(1.00625 1.014)" inkscape:label="R" />
+      <path id="service-british-3" fill="#3F4042" d="M0 0 H2.2 V22 H0 Z" transform="translate(145.1 890.29) scale(1.02273 1.014)" inkscape:label="I" />
+      <path id="service-british-4" fill="#3F4042" d="M0 0 H17 V2 H9.6 V22 H7.4 V2 H0 Z" transform="translate(149.7 890.30) scale(1.00000 1.014)" inkscape:label="T" />
+      <path id="service-british-5" fill="#3F4042" d="M0 0 H2.2 V22 H0 Z" transform="translate(169.6 890.36) scale(1.02273 1.014)" inkscape:label="I" />
+      <path id="service-british-6" fill="#3F4042" d="M15.55 5.5 L13.42 5.9 C13 3.2 11 1.66 7.9 1.66 C4.7 1.66 2.78 3.12 2.78 5.5 C2.78 11.3 16 7.6 16 16.1 C16 20.1 12.6 22.4 8.16 22.4 C3.6 22.4 .5 20 0 15.5 L2.2 15.2 C2.7 18.6 4.7 20.4 8.18 20.4 C11.6 20.4 13.8 18.9 13.8 16.3 C13.8 10.3 .55 14 .55 5.67 C.55 1.9 3.8 -.36 7.9 -.36 Q14.53 -.36 15.55 5.5 Z" transform="translate(177 890.38) scale(1.04375 1.014)" inkscape:label="S" />
+      <path id="service-british-7" fill="#3F4042" d="M0 0 H2.2 V9.55 H14.8 V0 H17 V22 H14.8 V11.6 H2.2 V22 H0 Z" transform="translate(197.1 890.44) scale(1.04706 1.014)" inkscape:label="H" />
+    </g>
+    <g id="word-columbia" inkscape:label="COLUMBIA">
+      <path id="service-columbia-1" fill="#3F4042" d="M17.85 5 L15.95 6.1 C14.6 3.35 12.75 1.7 9.68 1.7 C4.7 1.7 2.25 5.9 2.25 11 C2.25 16 5.1 20.38 9.75 20.38 Q14.1 20.38 16.1 15.65 L18 16.6 Q15.6 22.42 9.58 22.42 C3.9 22.42 0 17.8 0 11 C0 4.32 3.75 -.36 9.6 -.36 Q15.21 -.36 17.85 5 Z" transform="translate(231.4 890.54) scale(1.00556 1.014)" inkscape:label="C" />
+      <path id="service-columbia-2" fill="#3F4042" d="M9.5 -.38 C15.43 -.38 19 4.25 19 11 C19 17.68 15.43 22.42 9.5 22.42 C3.6 22.42 0 17.68 0 11 C0 4.25 3.6 -.38 9.5 -.38 Z M9.5 1.7 C4.9 1.7 2.25 5.8 2.25 11 C2.25 16.2 4.9 20.33 9.5 20.33 C14.1 20.33 16.75 16.2 16.75 11 C16.75 5.8 14.1 1.7 9.5 1.7 Z" transform="translate(251.2 890.60) scale(1.01579 1.014)" inkscape:label="O" />
+      <path id="service-columbia-3" fill="#3F4042" d="M0 0 H2.2 V19.95 H13.2 V22 H0 Z" transform="translate(272.5 890.67) scale(1.03788 1.014)" inkscape:label="L" />
+      <path id="service-columbia-4" fill="#3F4042" d="M0 0 H2.2 V13.9 Q2.2 20.36 8.21 20.36 Q14.2 20.36 14.2 13.9 V0 H16.4 V14.1 Q16.4 22.4 8.2 22.4 Q0 22.4 0 14 Z" transform="translate(288 890.71) scale(1.00610 1.014)" inkscape:label="U" />
+      <path id="service-columbia-5" fill="#3F4042" d="M0 22 V0 H3.1 L11 18.8 L18.9 0 H22 V22 H19.83 V3.82 L12 22 H10 L2.14 3.8 V22 Z" transform="translate(308.1 890.77) scale(0.97727 1.014)" inkscape:label="M" />
+      <path id="service-columbia-6" fill="#3F4042" d="M0 0 H7 C11.4 0 14.2 1.9 14.2 5.6 Q14.2 9.1 10.8 10.4 C13.8 11.1 15 12.9 15 15.8 C15 19.7 12 22 7.7 22 H0 Z M2.15 2 V9.45 H7.1 C10.5 9.45 12 8.1 12 5.6 Q12 2 7.1 2 Z M2.15 11.5 V20 H7.55 C11 20 12.77 18.7 12.77 15.8 Q12.77 11.5 7.3 11.5 Z" transform="translate(333.3 890.84) scale(1.03333 1.014)" inkscape:label="B" />
+      <path id="service-columbia-7" fill="#3F4042" d="M0 0 H2.2 V22 H0 Z" transform="translate(351.7 890.90) scale(1.00000 1.014)" inkscape:label="I" />
+      <path id="service-columbia-8" fill="#3F4042" d="M0 22 L8.87 0 H11.13 L20 22 H17.62 L15.43 16.4 H4.52 L2.29 22 Z M5.3 14.41 H14.65 L9.98 2.75 Z" transform="translate(357.2 890.92) scale(1.07000 1.014)" inkscape:label="A" />
+    </g>
+    <g id="word-forest" inkscape:label="FOREST">
+      <path id="service-forest-1" fill="#3F4042" d="M0 0 H13.2 V2 H2.2 V9.7 H11.8 V11.76 H2.2 V22 H0 Z" transform="translate(395.9 891.03) scale(0.96212 1.014)" inkscape:label="F" />
+      <path id="service-forest-2" fill="#3F4042" d="M9.5 -.38 C15.43 -.38 19 4.25 19 11 C19 17.68 15.43 22.42 9.5 22.42 C3.6 22.42 0 17.68 0 11 C0 4.25 3.6 -.38 9.5 -.38 Z M9.5 1.7 C4.9 1.7 2.25 5.8 2.25 11 C2.25 16.2 4.9 20.33 9.5 20.33 C14.1 20.33 16.75 16.2 16.75 11 C16.75 5.8 14.1 1.7 9.5 1.7 Z" transform="translate(409.4 891.07) scale(1.02105 1.014)" inkscape:label="O" />
+      <path id="service-forest-3" fill="#3F4042" d="M0 0 H7.1 C12.5 0 15 2.1 15 6.2 Q15 11.1 10 12.35 L16 22 H13.3 L7.6 12.65 H2.2 V22 H0 Z M2.2 2 V10.6 H7.2 Q12.8 10.6 12.8 6.2 Q12.8 2 7.1 2 Z" transform="translate(431.5 891.13) scale(0.99375 1.014)" inkscape:label="R" />
+      <path id="service-forest-4" fill="#3F4042" d="M0 0 H13.55 V2 H2.2 V9.6 H12.25 V11.65 H2.2 V19.96 H13.8 V22 H0 Z" transform="translate(450 891.19) scale(1.00000 1.014)" inkscape:label="E" />
+      <path id="service-forest-5" fill="#3F4042" d="M15.55 5.5 L13.42 5.9 C13 3.2 11 1.66 7.9 1.66 C4.7 1.66 2.78 3.12 2.78 5.5 C2.78 11.3 16 7.6 16 16.1 C16 20.1 12.6 22.4 8.16 22.4 C3.6 22.4 .5 20 0 15.5 L2.2 15.2 C2.7 18.6 4.7 20.4 8.18 20.4 C11.6 20.4 13.8 18.9 13.8 16.3 C13.8 10.3 .55 14 .55 5.67 C.55 1.9 3.8 -.36 7.9 -.36 Q14.53 -.36 15.55 5.5 Z" transform="translate(465.7 891.24) scale(1.00625 1.014)" inkscape:label="S" />
+      <path id="service-forest-6" fill="#3F4042" d="M0 0 H17 V2 H9.6 V22 H7.4 V2 H0 Z" transform="translate(483 891.29) scale(0.97647 1.014)" inkscape:label="T" />
+    </g>
+    <g id="word-service" inkscape:label="SERVICE">
+      <path id="service-service-1" fill="#3F4042" d="M15.55 5.5 L13.42 5.9 C13 3.2 11 1.66 7.9 1.66 C4.7 1.66 2.78 3.12 2.78 5.5 C2.78 11.3 16 7.6 16 16.1 C16 20.1 12.6 22.4 8.16 22.4 C3.6 22.4 .5 20 0 15.5 L2.2 15.2 C2.7 18.6 4.7 20.4 8.18 20.4 C11.6 20.4 13.8 18.9 13.8 16.3 C13.8 10.3 .55 14 .55 5.67 C.55 1.9 3.8 -.36 7.9 -.36 Q14.53 -.36 15.55 5.5 Z" transform="translate(511.4 891.37) scale(1.01250 1.014)" inkscape:label="S" />
+      <path id="service-service-2" fill="#3F4042" d="M0 0 H13.55 V2 H2.2 V9.6 H12.25 V11.65 H2.2 V19.96 H13.8 V22 H0 Z" transform="translate(529.6 891.42) scale(0.97826 1.014)" inkscape:label="E" />
+      <path id="service-service-3" fill="#3F4042" d="M0 0 H7.1 C12.5 0 15 2.1 15 6.2 Q15 11.1 10 12.35 L16 22 H13.3 L7.6 12.65 H2.2 V22 H0 Z M2.2 2 V10.6 H7.2 Q12.8 10.6 12.8 6.2 Q12.8 2 7.1 2 Z" transform="translate(546.1 891.47) scale(0.99375 1.014)" inkscape:label="R" />
+      <path id="service-service-4" fill="#3F4042" d="M0 0 H2.43 L9.54 19.05 L16.66 0 H19 L10.65 22 H8.44 Z" transform="translate(562.6 891.52) scale(1.02105 1.014)" inkscape:label="V" />
+      <path id="service-service-5" fill="#3F4042" d="M0 0 H2.2 V22 H0 Z" transform="translate(584.5 891.59) scale(1.02273 1.014)" inkscape:label="I" />
+      <path id="service-service-6" fill="#3F4042" d="M17.85 5 L15.95 6.1 C14.6 3.35 12.75 1.7 9.68 1.7 C4.7 1.7 2.25 5.9 2.25 11 C2.25 16 5.1 20.38 9.75 20.38 Q14.1 20.38 16.1 15.65 L18 16.6 Q15.6 22.42 9.58 22.42 C3.9 22.42 0 17.8 0 11 C0 4.32 3.75 -.36 9.6 -.36 Q15.21 -.36 17.85 5 Z" transform="translate(589.5 891.60) scale(1.00000 1.014)" inkscape:label="C" />
+      <path id="service-service-7" fill="#3F4042" d="M0 0 H13.55 V2 H2.2 V9.6 H12.25 V11.65 H2.2 V19.96 H13.8 V22 H0 Z" transform="translate(609.4 891.66) scale(0.96377 1.014)" inkscape:label="E" />
+    </g>
+  </g>
+  <g id="imprint" inkscape:label="11 · F.P.-21 (tentative)" inkscape:groupmode="layer" fill-rule="evenodd" aria-label="F.P.-21" transform="translate(684.9 928.45)">
+    <path id="imprint-f" fill="#373534" d="M0 0 H3.8 L3.85 1.46 H3.6 Q3.33 .4 2.4 .4 H1.44 V2.59 H2.05 Q2.77 2.59 2.8 1.83 H3.1 V3.79 H2.82 Q2.69 3.01 2.09 3 H1.44 V5.18 L2.26 5.34 V5.6 H0 V5.34 L.6 5.18 V.44 L0 .29 Z" />
+    <ellipse id="imprint-period-1" fill="#373534" cx="4.88" cy="5.15" rx="0.47" ry="0.47" />
+    <path id="imprint-p" fill="#373534" d="M6.4 0 H8.5 Q10.6 0 10.6 1.56 Q10.6 3.26 8.5 3.26 H7.88 V5.19 L8.64 5.32 V5.6 H6.4 V5.32 L7 5.19 V.39 L6.4 .29 Z M7.88 .4 V2.87 H8.47 Q9.7 2.87 9.7 1.56 Q9.7 .4 8.47 .4 Z" />
+    <ellipse id="imprint-period-2" fill="#373534" cx="11.3" cy="5.15" rx="0.47" ry="0.47" />
+    <path id="imprint-hyphen" fill="#373534" d="M12.6 3 H14.35 V3.52 H12.6 Z" />
+    <path id="imprint-2" fill="#373534" d="M15.33 1.47 C15.7 -.67 18.86 -.51 18.86 1.37 C18.86 2.62 17.5 3.58 16.14 4.88 H18.43 L18.85 4.16 H19.1 L18.77 5.6 H15.16 V5.28 C16.25 4.07 18.03 2.74 18.03 1.54 C18.03 .3 16.45 .09 15.61 1.61 Z" />
+    <path id="imprint-1" fill="#373534" d="M20.06 .74 L21.58 -.03 H21.85 V5.17 L22.79 5.33 V5.6 H20.05 V5.33 L21 5.17 V.9 L20.14 1.03 Z" />
+  </g>
+</svg></template>
+<script>
+'use strict';
+const data={"sign_sha256": "b02a8b2a7bae894294513d6b6bda2747640eedf2244b5aed2dd28d77ccca324e", "poster_sha256": "bde40a09e27f8addf553cd200b6a93dea08a8b5a9c65b14e888363de8361f79d", "grid": [747, 950], "samples_per_axis": 4, "alpha_cutoff": 128, "renderer": "Inkscape 1.4 (e7c3feb100, 2024-10-09)", "affine_svg": [0.716352001, 0.033406011, -0.000645163, 0.761663748, -32.148036531, -91.475697161], "fit": {"n": 19, "median_px": 2.815, "rms_px": 3.614, "max_px": 7.827}, "check": {"n": 14, "median_px": 6.38, "rms_px": 6.283, "max_px": 11.035}, "layout": {"n": 5, "median_px": 41.076, "rms_px": 36.881, "max_px": 54.272}, "landmarks": [{"set": "fit", "landmark": "Apex", "sign_x": "594", "sign_y": "197.3", "scan_x": "393", "scan_y": "78", "aligned_x": 393.24, "aligned_y": 78.64, "error_px": 0.69}, {"set": "fit", "landmark": "Left tip 1", "sign_x": "344", "sign_y": "385", "scan_x": "214", "scan_y": "211", "aligned_x": 214.03, "aligned_y": 213.26, "error_px": 2.26}, {"set": "fit", "landmark": "Left tip 2", "sign_x": "319", "sign_y": "506", "scan_x": "189", "scan_y": "308", "aligned_x": 196.04, "aligned_y": 304.58, "error_px": 7.83}, {"set": "fit", "landmark": "Left tip 3", "sign_x": "268", "sign_y": "666", "scan_x": "161", "scan_y": "422", "aligned_x": 159.4, "aligned_y": 424.75, "error_px": 3.18}, {"set": "fit", "landmark": "Left tip 4", "sign_x": "239", "sign_y": "824", "scan_x": "143", "scan_y": "543", "aligned_x": 138.53, "aligned_y": 544.12, "error_px": 4.61}, {"set": "fit", "landmark": "Right tip 1", "sign_x": "840", "sign_y": "411", "scan_x": "570", "scan_y": "252", "aligned_x": 569.32, "aligned_y": 249.63, "error_px": 2.47}, {"set": "fit", "landmark": "Right tip 2", "sign_x": "888", "sign_y": "524", "scan_x": "605", "scan_y": "338", "aligned_x": 603.63, "aligned_y": 337.3, "error_px": 1.53}, {"set": "fit", "landmark": "Right tip 3", "sign_x": "924", "sign_y": "675", "scan_x": "632", "scan_y": "455", "aligned_x": 629.33, "aligned_y": 453.51, "error_px": 3.06}, {"set": "fit", "landmark": "Right tip 4", "sign_x": "884", "sign_y": "777", "scan_x": "597", "scan_y": "527", "aligned_x": 600.61, "aligned_y": 529.87, "error_px": 4.61}, {"set": "fit", "landmark": "Right tip 5", "sign_x": "940", "sign_y": "952", "scan_x": "640", "scan_y": "666", "aligned_x": 640.61, "aligned_y": 665.03, "error_px": 1.15}, {"set": "fit", "landmark": "Left notch 1", "sign_x": "524", "sign_y": "348", "scan_x": "343", "scan_y": "193", "aligned_x": 343.0, "aligned_y": 191.09, "error_px": 1.91}, {"set": "fit", "landmark": "Left notch 2", "sign_x": "496", "sign_y": "450", "scan_x": "325", "scan_y": "266", "aligned_x": 322.87, "aligned_y": 267.84, "error_px": 2.81}, {"set": "fit", "landmark": "Left notch 3", "sign_x": "465", "sign_y": "615", "scan_x": "297", "scan_y": "397", "aligned_x": 300.56, "aligned_y": 392.48, "error_px": 5.75}, {"set": "fit", "landmark": "Left notch 4", "sign_x": "482", "sign_y": "716", "scan_x": "317", "scan_y": "473", "aligned_x": 312.67, "aligned_y": 469.98, "error_px": 5.28}, {"set": "fit", "landmark": "Right notch 1", "sign_x": "737", "sign_y": "378", "scan_x": "497", "scan_y": "219", "aligned_x": 495.56, "aligned_y": 221.05, "error_px": 2.51}, {"set": "fit", "landmark": "Right notch 2", "sign_x": "721", "sign_y": "470", "scan_x": "485", "scan_y": "290", "aligned_x": 484.04, "aligned_y": 290.59, "error_px": 1.13}, {"set": "fit", "landmark": "Right notch 3", "sign_x": "738", "sign_y": "609", "scan_x": "497", "scan_y": "394", "aligned_x": 496.13, "aligned_y": 397.03, "error_px": 3.15}, {"set": "fit", "landmark": "Right notch 4", "sign_x": "765", "sign_y": "730", "scan_x": "514", "scan_y": "490", "aligned_x": 515.39, "aligned_y": 490.09, "error_px": 1.39}, {"set": "fit", "landmark": "Fork above trunk", "sign_x": "597", "sign_y": "723", "scan_x": "391", "scan_y": "478", "aligned_x": 395.05, "aligned_y": 479.15, "error_px": 4.21}, {"set": "check", "landmark": "Left eye centre", "sign_x": "558", "sign_y": "557", "scan_x": "363", "scan_y": "352", "aligned_x": 367.22, "aligned_y": 351.41, "error_px": 4.26}, {"set": "check", "landmark": "Right eye centre", "sign_x": "637.5", "sign_y": "557", "scan_x": "420", "scan_y": "353", "aligned_x": 424.17, "aligned_y": 354.07, "error_px": 4.3}, {"set": "check", "landmark": "Base of smile", "sign_x": "596", "sign_y": "694", "scan_x": "391", "scan_y": "451", "aligned_x": 394.35, "aligned_y": 457.03, "error_px": 6.9}, {"set": "check", "landmark": "Left trunk foot", "sign_x": "546.6", "sign_y": "1220", "scan_x": "356", "scan_y": "855", "aligned_x": 358.62, "aligned_y": 856.01, "error_px": 2.81}, {"set": "check", "landmark": "Right trunk foot", "sign_x": "647", "sign_y": "1220", "scan_x": "426", "scan_y": "854", "aligned_x": 430.54, "aligned_y": 859.37, "error_px": 7.03}, {"set": "check", "landmark": "Hat lower left", "sign_x": "321", "sign_y": "947", "scan_x": "190", "scan_y": "639", "aligned_x": 197.19, "aligned_y": 640.54, "error_px": 7.35}, {"set": "check", "landmark": "Hat brim point", "sign_x": "454", "sign_y": "818", "scan_x": "287", "scan_y": "543", "aligned_x": 292.55, "aligned_y": 546.73, "error_px": 6.69}, {"set": "check", "landmark": "Visitor eye", "sign_x": "417", "sign_y": "876.5", "scan_x": "260", "scan_y": "588", "aligned_x": 266.01, "aligned_y": 590.05, "error_px": 6.35}, {"set": "check", "landmark": "Neckerchief point", "sign_x": "416", "sign_y": "1021.5", "scan_x": "258", "scan_y": "699", "aligned_x": 265.2, "aligned_y": 700.46, "error_px": 7.34}, {"set": "check", "landmark": "Right underarm", "sign_x": "499", "sign_y": "998", "scan_x": "320", "scan_y": "684", "aligned_x": 324.67, "aligned_y": 685.33, "error_px": 4.85}, {"set": "check", "landmark": "Left boot toe", "sign_x": "330", "sign_y": "1217", "scan_x": "193", "scan_y": "850", "aligned_x": 203.46, "aligned_y": 846.49, "error_px": 11.04}, {"set": "check", "landmark": "Right boot toe", "sign_x": "476", "sign_y": "1218", "scan_x": "302", "scan_y": "850", "aligned_x": 308.05, "aligned_y": 852.13, "error_px": 6.41}, {"set": "check", "landmark": "Front flower centre", "sign_x": "685.6", "sign_y": "1138.2", "scan_x": "454", "scan_y": "796", "aligned_x": 458.25, "aligned_y": 798.35, "error_px": 4.86}, {"set": "check", "landmark": "Tall leaf tip", "sign_x": "778", "sign_y": "1083", "scan_x": "522", "scan_y": "758", "aligned_x": 524.48, "aligned_y": 759.4, "error_px": 2.84}, {"set": "layout", "landmark": "Headline upper left", "sign_x": "105", "sign_y": "109", "scan_x": "34", "scan_y": "5", "aligned_x": 43.0, "aligned_y": -4.95, "error_px": 13.41}, {"set": "layout", "landmark": "Headline top of F", "sign_x": "776", "sign_y": "109", "scan_x": "523", "scan_y": "7", "aligned_x": 523.67, "aligned_y": 17.47, "error_px": 10.49}, {"set": "layout", "landmark": "Service name upper left", "sign_x": "140", "sign_y": "1275", "scan_x": "108", "scan_y": "890", "aligned_x": 67.32, "aligned_y": 884.32, "error_px": 41.08}, {"set": "layout", "landmark": "Service name lower right", "sign_x": "844", "sign_y": "1306", "scan_x": "623", "scan_y": "914", "aligned_x": 571.61, "aligned_y": 931.45, "error_px": 54.27}, {"set": "layout", "landmark": "Badge centre", "sign_x": "961", "sign_y": "1236.75", "scan_x": "697", "scan_y": "895", "aligned_x": 655.47, "aligned_y": 882.62, "error_px": 43.34}], "page_svg": [0.6657754010695187, 0, 0, 0.6776034236804565, 0, 0], "headline_svg": [0.7322757111597374, 0, 0, 0.7471264367816092, -43.08894967177244, -76.43678160919539], "illustration": {"sheet": {"intersection": 2399589, "union": 3616325, "iou": 0.663544}, "crown": {"intersection": 3168768, "union": 3412933, "iou": 0.928459}}, "upper_crown": {"crown": {"intersection": 1697374, "union": 1756702, "iou": 0.966228}}, "headline": {"box": {"intersection": 184722, "union": 307243, "iou": 0.601224}}, "badge": {"sign_width": 130.41, "poster_width": 47.63}};
+const el=id=>document.getElementById(id), svg=(tag,props)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let [k,v] of Object.entries(props)) n.setAttribute(k,v);return n};
+let style='wipe',scanURL='',dragging=false;
+const oldArt=['smiling-tree','forest-character','flowers'],newArt=['evergreen','tree-face','visitor','embrace','portrait','flowers'];
+const fmt=x=>(x*100).toFixed(1)+'%';
+const configs={
+crown:{matrix:data.affine_svg,box:'0 52 747 831',iou:data.illustration.crown.iou,
+desc:'Illustration overlap after fitting 19 points around the crown.',
+copy:'The crown silhouettes overlap by '+fmt(data.upper_crown.crown.iou)+' in the top half of the sheet. Fourteen points kept out of the fit, including the eyes and boots, land a median 6.4 pixels from the corresponding points on the scan.'},
+sheet:{matrix:data.page_svg,box:'0 0 747 950',iou:data.illustration.sheet.iou,
+desc:'Illustration overlap when the outer page edges match.',
+copy:'The sign leaves space for a tan frame. The paper poster brings the headline up to the edge and gives the tree more height. Switch to the crown alignment to see how much of the illustration falls into place.'},
+title:{matrix:data.headline_svg,box:'15 -30 717 135',iou:data.headline.box.iou,
+desc:'Headline overlap after fitting the sign’s entire line into the new title box.',
+copy:'Small differences in the spacing of narrow letters have a large effect on shared ink. The overlap shows why resizing the title as one block falls short. The poster uses each original letter path with its own position and scale.'}}
+function loadLayer(dest,source,ids,matrix){
+  const layer=el(dest);layer.replaceChildren();
+  // The isolated front drawing needs an opaque paper base for a true crossfade.
+  if (dest==='over' && ids && style==='blend')
+    layer.append(svg('rect',{x:-2000,y:-2000,width:5000,height:5000,fill:'#ebdecd'}));
+  const g=svg('g',matrix?{transform:'matrix('+matrix.join(' ')+')'}:{});
+  const master=el(source).content.querySelector('svg');
+  const parts=ids?ids.map(id=>master.querySelector('#'+id)):Array.from(master.children).filter(n=>n.tagName==='g');
+  for (const part of parts){const clone=part.cloneNode(true);for (const node of [clone,...clone.querySelectorAll('[id]')])node.removeAttribute('id');g.appendChild(clone)}
+  layer.appendChild(g)
+}
+function update(){
+  const align=el('alignment').value, cfg=configs[align], local=!!scanURL;
+  const mask=style==='masks',wipe=style==='wipe';
+  for(const id of ['wipe','blend','masks'])el(id).setAttribute('aria-pressed',String(style===id));
+  el('masks').disabled=local;el('alignment').disabled=local;
+  el('stage').classList.toggle('draggable',wipe);
+  el('frame').classList.toggle('title',align==='title');
+  el('duo').hidden=align!=='title';
+  el('stage').classList.toggle('masks',mask);
+  el('slide').hidden=mask;el('key').hidden=!mask;el('rule').hidden=!wipe;
+  const box=local?configs.sheet.box:cfg.box;
+  for (const id of ['under','over','spots']) el(id).setAttribute('viewBox',box);
+  if(local){
+    el('under').replaceChildren(svg('image',{href:scanURL,x:0,y:0,width:747,height:950,preserveAspectRatio:'none'}));
+    loadLayer('over','new',null,null)
+  }else{
+    const ids=align==='title'?['reconstructed-headline']:align==='crown'||mask?oldArt:null;
+    loadLayer('under','old',ids,cfg.matrix);
+    loadLayer('over','new',ids===oldArt?newArt:ids,null)
+  }
+  el('under').setAttribute('aria-label',local?'Local scan':'PofBC sign');
+  el('frame').style.background=mask?'white':align==='sheet'||local?'#fcfbf6':'#ebdecd';
+  el('stage').style.background=mask?'white':'transparent';
+  el('spotLabel').hidden=local||align!=='crown';
+  el('pointKey').hidden=el('spotLabel').hidden||!el('showPoints').checked;
+  el('spots').style.display=el('pointKey').hidden?'none':'block';
+  el('score').textContent=local?'1∶1':fmt(cfg.iou);
+  el('description').textContent=local?'The local image and the poster share the same page bounds.':cfg.desc;
+  el('finding').textContent=local?'Move the divider across the poster or blend the layers to inspect the shapes. Choose “Return to sign” below to restore the measured comparison.':cfg.copy;
+  el('measure').textContent=local?'The image stays on this device.':(align==='title'?'The score compares the two sets of vector letters.':'The score compares the two vector silhouettes of the tree, visitor and flowers. It excludes the paper, lettering and badge.')+' Scan landmarks were estimated by eye.';
+  slide()
+}
+function slide(){
+  const p=Number(el('percent').value),wipe=style==='wipe',left=scanURL?'Local scan':'PofBC sign';
+  el('left').textContent=wipe?left+' · left':left;el('right').textContent=wipe?'Poster · right':'Colour poster';
+  el('under').style.clipPath=wipe?'inset(0 '+(100-p)+'% 0 0)':'none';
+  el('under').style.opacity=1;
+  el('over').style.clipPath=wipe?'inset(0 0 0 '+p+'%)':'none';
+  el('over').style.opacity=style==='blend'?p/100:1;
+  el('rule').style.left=p+'%';
+  el('readout').textContent=style==='masks'?'Shared area in dark green':wipe?'Divider at '+p+'%':'Poster opacity '+p+'%';
+}
+for(const id of ['wipe','blend','masks'])el(id).onclick=()=>{style=id;update()};
+el('alignment').onchange=el('showPoints').onchange=update;el('percent').oninput=slide;
+const stage=el('stage');
+function move(e){
+  if(!dragging)return;
+  const bounds=stage.getBoundingClientRect();el('percent').value=Math.round(100*(e.clientX-bounds.left)/bounds.width);slide()
+}
+stage.onpointerdown=e=>{if(style!=='wipe')return;stage.setPointerCapture(e.pointerId);dragging=true;move(e)};
+stage.onpointermove=move;stage.onpointerup=stage.onpointercancel=()=>dragging=false;
+for(const r of data.landmarks){
+  if(r.set!=='layout'){
+    const g=svg('g',{}),x=r.aligned_x,y=r.aligned_y;
+    const t=svg('title',{});t.textContent=r.landmark+' · '+r.error_px+' px';g.append(t);
+    g.append(svg('circle',{cx:r.scan_x,cy:r.scan_y,r:5.8,stroke:'#142f2e','stroke-width':1.6,fill:r.set==='fit'?'#fdc641':'white'}));
+    const d='M'+(x-4)+' '+(y-4)+'l8 8m-8 0l8 -8';
+    for(const [colour,w] of [['white',3.8],['#15292d',2.2]])g.append(svg('path',{d,stroke:colour,'stroke-width':w}))
+    el('spots').append(g)
+  }
+  const row=el('rows').insertRow();for(const v of [r.landmark,r.set,r.scan_x+', '+r.scan_y,r.error_px.toFixed(1)])row.insertCell().textContent=v
+}
+el('scan').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file),im=new Image();im.src=url;
+  try{await im.decode()}catch{URL.revokeObjectURL(url);el('error').textContent='Choose a JPEG, PNG or WebP scan.';return}
+  if(scanURL)URL.revokeObjectURL(scanURL);
+  scanURL=url;el('error').textContent=Math.abs(im.naturalWidth/im.naturalHeight-747/950)>.012?'This scan has a different aspect ratio. The preview fits it to the poster edges.':'';
+  el('reset').hidden=false;style='wipe';el('alignment').value='sheet';update();
+};
+el('reset').onclick=()=>{URL.revokeObjectURL(scanURL);scanURL='';el('scan').value='';el('error').textContent='';el('reset').hidden=true;el('alignment').value='crown';update()};
+loadLayer('fullSign','old',null,null)
+loadLayer('fullPoster','new',null,null)
+update()
+</script></html>

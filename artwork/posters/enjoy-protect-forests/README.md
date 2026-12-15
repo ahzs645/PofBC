@@ -1,5 +1,9 @@
 # Enjoy & Protect our Forests — vector reconstruction
 
+For the paper variant with the two-colour tree and yellow hat, see the
+[colour poster and overlap study](colour-poster/). The files below describe
+the rounded sign.
+
 A clean visual remake of the image supplied in this conversation. The illustration
 and headline are manually constructed vector geometry, not an automatic contour
 trace. The supplied bitmap is not embedded in any SVG or in the vector PDF.
