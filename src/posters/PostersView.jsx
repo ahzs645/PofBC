@@ -23,6 +23,7 @@ import coonsAgeThumb from './forest-service/coons-age.thumb.jpg'
 import preventFiresThumb from './forest-service/prevent-forest-fires.thumb.jpg'
 import matchesThumb from './forest-service/matches-not-for-children.thumb.jpg'
 import fireKillsThumb from './forest-service/fire-kills.svg?url'
+import firefingerThumb from './forest-service/firefinger.svg?url'
 import fireNoticeThumb from './forest-service/fire-notice.svg?url'
 import paulBunyanThumb from './forest-service/paul-bunyan.svg?url'
 import holdThatMatchThumb from './forest-service/hold-that-match.svg?url'
@@ -60,6 +61,7 @@ const LOADERS = {
   'prevent-forest-fires': forestService('prevent-forest-fires'),
   'matches-not-for-children': forestService('matches-not-for-children'),
   'fire-kills': forestService('fire-kills'),
+  firefinger: forestService('firefinger'),
   'fire-notice': forestService('fire-notice'),
   'paul-bunyan': forestService('paul-bunyan'),
   'hold-that-match': forestService('hold-that-match'),
@@ -93,6 +95,7 @@ const THUMBNAILS = {
   'prevent-forest-fires': preventFiresThumb,
   'matches-not-for-children': matchesThumb,
   'fire-kills': fireKillsThumb,
+  firefinger: firefingerThumb,
   'fire-notice': fireNoticeThumb,
   'paul-bunyan': paulBunyanThumb,
   'hold-that-match': holdThatMatchThumb,

@@ -600,6 +600,20 @@ const BY_POSTER = {
       certainty: 'inferred'
     }
   ],
+  firefinger: [
+    SERVICE_COLLECTION,
+    {
+      group: 'marks',
+      rel: 'Reconstructed with',
+      label: 'The one-ink oval seal',
+      note: 'The reconstruction uses the oval from the matches poster. The printed seal differs in the fine lettering and landscape.',
+      to: logo('forest-service-one-ink-oval'),
+      certainty: 'documented'
+    },
+    firePiece('matches-not-for-children', 'The poster that supplied the reconstructed one-ink oval'),
+    firePiece('dont-drop-it', 'Another Forest Service warning about a burning cigarette'),
+    firePiece('fire-kills', 'A second poster with the same BE CAREFUL warning')
+  ],
   'fire-kills': [
     { ...SERVICE_COLLECTION, label: 'B.C. Forest Service' },
     firePiece('be-careful', 'Posters · the 1960 decal, which also asks the reader to Be Careful. No record ties the two together.'),

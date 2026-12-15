@@ -1,0 +1,138 @@
+{
+  "canvas": [
+    575,
+    850
+  ],
+  "measurements": {
+    "All ink": {
+      "iou": 97.2,
+      "intersection": 161086,
+      "union": 165726,
+      "scanOnly": 2372,
+      "vectorOnly": 2268
+    },
+    "Headline": {
+      "iou": 96.213,
+      "intersection": 33156,
+      "union": 34461,
+      "scanOnly": 761,
+      "vectorOnly": 544
+    },
+    "Hand and flame": {
+      "iou": 98.516,
+      "intersection": 111060,
+      "union": 112733,
+      "scanOnly": 667,
+      "vectorOnly": 1006
+    },
+    "Cigarette": {
+      "iou": 92.825,
+      "intersection": 4321,
+      "union": 4655,
+      "scanOnly": 167,
+      "vectorOnly": 167
+    },
+    "Be careful": {
+      "iou": 96.816,
+      "intersection": 9092,
+      "union": 9391,
+      "scanOnly": 190,
+      "vectorOnly": 109
+    },
+    "Service name": {
+      "iou": 86.158,
+      "intersection": 2247,
+      "union": 2608,
+      "scanOnly": 250,
+      "vectorOnly": 111
+    },
+    "Oval seal": {
+      "iou": 63.98,
+      "intersection": 1167,
+      "union": 1824,
+      "scanOnly": 327,
+      "vectorOnly": 330
+    },
+    "Print code": {
+      "iou": 84.444,
+      "intersection": 38,
+      "union": 45,
+      "scanOnly": 1,
+      "vectorOnly": 6
+    }
+  },
+  "faces": [
+    {
+      "face": "Helvetica Bold",
+      "iou": 95.319,
+      "intersection": 42053,
+      "union": 44118
+    },
+    {
+      "face": "Helvetica Neue Bold",
+      "iou": 95.266,
+      "intersection": 42340,
+      "union": 44444
+    },
+    {
+      "face": "TeX Gyre Heros Bold",
+      "iou": 95.262,
+      "intersection": 42002,
+      "union": 44091
+    },
+    {
+      "face": "Nimbus Sans Bold",
+      "iou": 95.253,
+      "intersection": 41978,
+      "union": 44070
+    },
+    {
+      "face": "Neue Helvetica 75 Bold",
+      "iou": 95.065,
+      "intersection": 42326,
+      "union": 44523
+    },
+    {
+      "face": "Liberation Sans Bold",
+      "iou": 88.721,
+      "intersection": 39282,
+      "union": 44276
+    },
+    {
+      "face": "Neue Helvetica 85 Heavy",
+      "iou": 87.426,
+      "intersection": 42599,
+      "union": 48726
+    },
+    {
+      "face": "DejaVu Sans Bold",
+      "iou": 87.343,
+      "intersection": 41964,
+      "union": 48045
+    },
+    {
+      "face": "Helvetica Neue Medium",
+      "iou": 85.439,
+      "intersection": 37413,
+      "union": 43789
+    },
+    {
+      "face": "Neue Helvetica 65 Medium",
+      "iou": 85.251,
+      "intersection": 37328,
+      "union": 43786
+    },
+    {
+      "face": "Helvetica",
+      "iou": 71.659,
+      "intersection": 31394,
+      "union": 43810
+    },
+    {
+      "face": "Nimbus Sans",
+      "iou": 69.102,
+      "intersection": 30261,
+      "union": 43792
+    }
+  ]
+}

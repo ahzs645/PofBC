@@ -6,6 +6,7 @@ import rewardComparison from './reward-comparison.webp'
 import ashtrayReference from './use-your-ashtray.reference.png'
 import raccoon from './coons-age-raccoon.webp'
 import fireKillsReference from './fire-kills.reference.jpg'
+import firefingerReference from './firefinger.reference.jpg'
 import beCarefulBulletin from './be-careful.bulletin.webp'
 import beCarefulColour from './be-careful.colour-reference.webp'
 import beCarefulColourReview from './be-careful.colour-review.webp'
@@ -22,6 +23,11 @@ const FIGURES = {
 const BE_CAREFUL_BOX = FOREST_SERVICE_POSTERS['be-careful'].parts.overview.box
 
 const REFERENCES = {
+  firefinger: {
+    src: firefingerReference,
+    box: FOREST_SERVICE_POSTERS.firefinger.parts.overview.box,
+    caption: 'Supplied 575 × 850 pixel scan with the BC Forest Discovery Centre watermark. The reconstruction uses a replacement oval seal and omits the wear along the edges.'
+  },
   'be-careful': {
     src: beCarefulColour,
     box: BE_CAREFUL_BOX,
@@ -77,6 +83,7 @@ const DRAWINGS = {
   'prevent-forest-fires': () => import('./prevent-forest-fires.svg?raw'),
   'matches-not-for-children': () => import('./matches-not-for-children.svg?raw'),
   'fire-kills': () => import('./fire-kills.svg?raw'),
+  firefinger: () => import('./firefinger.svg?raw'),
   'fire-notice': () => import('./fire-notice.svg?raw'),
   'paul-bunyan': () => import('./paul-bunyan.svg?raw'),
   'hold-that-match': () => import('./hold-that-match.svg?raw')

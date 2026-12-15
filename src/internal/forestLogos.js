@@ -221,7 +221,8 @@ export const FOREST_LOGOS = [
       'The artwork is the seal from the poster’s vector reconstruction, drawn from one photograph: analytic ellipse rings, a hand-drawn tree and landscape, and lettering from URW Bookman Demi outlines fitted to the photographed letter positions. That typeface is a stand-in, not an identification. The lettering, rings and sky are open, as printed, so the poster’s paint shows through them.'
     ],
     seenOn: [
-      onPoster('matches-not-for-children', 'Matches Are Not for Children!!', 'Fire-prevention poster F. P. 19, about 1966–67 · bottom right, beside the headline', 'seal')
+      onPoster('matches-not-for-children', 'Matches Are Not for Children!!', 'Fire-prevention poster F. P. 19, about 1966–67 · bottom right, beside the headline', 'seal'),
+      onPoster('firefinger', 'Don’t Be a Firefinger', 'The reconstruction uses this oval in place of the seal at the bottom right of the scan.', 'seal')
     ],
     sources: []
   },

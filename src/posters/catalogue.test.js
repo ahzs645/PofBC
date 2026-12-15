@@ -64,6 +64,7 @@ const DRAWINGS = {
   'prevent-forest-fires': read('./forest-service/prevent-forest-fires.svg'),
   'matches-not-for-children': read('./forest-service/matches-not-for-children.svg'),
   'fire-kills': read('./forest-service/fire-kills.svg'),
+  firefinger: read('./forest-service/firefinger.svg'),
   'fire-notice': read('./forest-service/fire-notice.svg'),
   'paul-bunyan': read('./forest-service/paul-bunyan.svg'),
   'hold-that-match': read('./forest-service/hold-that-match.svg'),
@@ -369,7 +370,7 @@ test('a mark, the pieces that use it and the object made of it name each other',
 })
 
 test('no card dates a piece more firmly than its evidence', () => {
-  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'fire-kills', 'wildlife-trees', 'shattering-the-environment', 'explosion-in-slow-motion']) {
+  for (const id of ['reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'fire-kills', 'firefinger', 'wildlife-trees', 'shattering-the-environment', 'explosion-in-slow-motion']) {
     assert.match(POSTERS[id].when, /^Undated/, `${id}: ${POSTERS[id].when}`)
   }
   assert.match(POSTERS['coastal-forest'].when, /1979–86 or 1988–91/)
@@ -472,8 +473,8 @@ test('neighbours step through the posters in catalogue order', () => {
 })
 
 // The pieces imported from supplied packages: the 1960 decal, the 1971 advertisement, the
-// Prevent Forest Fires, matches and Fire Kills posters, and two of the Expo 86 posters.
-const IMPORTED = ['be-careful', 'coons-age', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'expo-86-fiorucci', 'our-british-columbia']
+// Prevent Forest Fires, matches, Fire Kills and Firefinger posters, and two of the Expo 86 posters.
+const IMPORTED = ['be-careful', 'coons-age', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'firefinger', 'expo-86-fiorucci', 'our-british-columbia']
 
 test('the imported pieces say nothing with an em dash, on the card, in the panels, the story or the drawing’s title', () => {
   const strings = (value) => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(strings) : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []
@@ -492,6 +493,7 @@ test('the imported drawings keep their ids to themselves', () => {
   for (const id of ids(DRAWINGS['prevent-forest-fires'])) assert.ok(id.startsWith('pff-'), `prevent-forest-fires: ${id}`)
   for (const id of ids(DRAWINGS['matches-not-for-children'])) assert.ok(id.startsWith('mnc-'), `matches-not-for-children: ${id}`)
   for (const id of ids(DRAWINGS['fire-kills'])) assert.ok(id.startsWith('fk-'), `fire-kills: ${id}`)
+  for (const id of ids(DRAWINGS.firefinger)) assert.ok(id.startsWith('ffp-'), `firefinger: ${id}`)
   for (const id of ids(DRAWINGS['expo-86-fiorucci'])) assert.ok(id.startsWith('fio-'), `expo-86-fiorucci: ${id}`)
   for (const id of ids(DRAWINGS['our-british-columbia'])) assert.ok(id.startsWith('obc-'), `our-british-columbia: ${id}`)
   for (const piece of IMPORTED) {
@@ -551,13 +553,31 @@ test('Matches Are Not for Children!! is fetched only when opened, and every refe
   assert.match(svg, /aria-label="1966"/)
 })
 
-test('the matches poster’s seal and its logo point at each other', () => {
+test('the one-ink oval links to both poster reconstructions and back', () => {
   const seal = FOREST_LOGOS.find(({ id }) => id === 'forest-service-one-ink-oval')
-  assert.deepEqual(seal.seenOn.map(({ to }) => [to.poster, to.part]), [['matches-not-for-children', 'seal']])
-  assert.deepEqual(postersForLogo('forest-service-one-ink-oval'), ['matches-not-for-children'])
-  const links = FOREST_SERVICE_POSTERS['matches-not-for-children'].parts.seal.panel.blocks.flatMap((block) => block.links ?? [])
-  assert.ok(links.some(({ to }) => to.view === 'internal' && to['internal-logo'] === 'forest-service-one-ink-oval'), 'the seal does not link to its logo')
+  const posters = ['matches-not-for-children', 'firefinger']
+  assert.deepEqual(seal.seenOn.map(({ to }) => [to.poster, to.part]), posters.map((id) => [id, 'seal']))
+  assert.deepEqual(postersForLogo(seal.id).sort(), [...posters].sort())
+  for (const id of posters) {
+    const links = FOREST_SERVICE_POSTERS[id].parts.seal.panel.blocks.flatMap((block) => block.links ?? [])
+    assert.ok(links.some(({ to }) => to.view === 'internal' && to['internal-logo'] === seal.id), id)
+  }
   assert.ok(hasId(DRAWINGS['matches-not-for-children'], 'mnc-forest-service-oval'))
+})
+
+test('Firefinger keeps the seal paths, clip, scan and downloadable comparison', () => {
+  const svg = DRAWINGS.firefinger
+  const paths = (raw) => [...raw.matchAll(/<path\b[^>]* d="([^"]+)"/g)].map((m) => m[1])
+  const seal = paths(read('../internal/forest-service-one-ink-oval.svg'))
+  assert.ok(seal.length > 0)
+  assert.match(svg, /id="ffp-headline" clip-path="url\(#ffp-trim\)"/)
+  assert.match(svg, /clip-path="url\(#ffp-poster-emblem-interior-v2\)"/)
+  assert.deepEqual(paths(svg.slice(svg.indexOf('id="ffp-forest-service-one-ink-oval"'))).slice(0, seal.length), seal)
+  for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(hasId(svg, id), id)
+  assert.ok(existsSync(new URL('./forest-service/firefinger.reference.jpg', import.meta.url)))
+  const files = FOREST_SERVICE_POSTERS.firefinger.parts.overview.panel.blocks.flatMap((b) => b.downloads ?? [])
+  assert.equal(files.length, 2)
+  for (const { file } of files) assert.ok(existsSync(new URL(`../../public/${file}`, import.meta.url)), file)
 })
 
 test('a part is found by its box, its shapes, or its lettering and the gaps between', () => {

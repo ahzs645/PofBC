@@ -27,7 +27,7 @@ export const SERIES = [
     id: 'forest-service',
     title: 'British Columbia Forest Service',
     kind: 'Public notices, campaign posters, signs and advertising',
-    posters: ['fire-notice', 'paul-bunyan', 'hold-that-match', 'reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
+    posters: ['fire-notice', 'paul-bunyan', 'hold-that-match', 'reward-living-forest', 'enjoy-protect-forests', 'prevent-forest-fires', 'matches-not-for-children', 'fire-kills', 'firefinger', 'use-your-ashtray', 'coons-age', 'bc-campers-code', 'put-er-there-pal']
   },
   {
     id: 'fire-prevention',
@@ -266,6 +266,19 @@ export const POSTERS = {
     view: { x: 193, y: 48, w: 520, h: 520 },
     // 300 mm square, the package's export size; the artwork was not measured.
     page: { w: 11.811, h: 11.811 }
+  },
+  firefinger: {
+    id: 'firefinger',
+    issuer: 'BC Forest Service',
+    subject: 'Fire prevention',
+    format: 'Poster',
+    blurb: 'A red hand holds a cigarette with one finger pointing straight at a flame.',
+    series: 'forest-service',
+    title: 'Don’t Be a Firefinger',
+    when: 'Undated',
+    made: 'vector',
+    view: { x: 0, y: 0, w: 575, h: 850 },
+    page: { w: 11.5, h: 17 }
   },
   'bc-campers-code': {
     id: 'bc-campers-code',

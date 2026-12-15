@@ -186,6 +186,35 @@ export const STORIES = {
       'And under it, small and spaced out, the signature: BC Forest Service.'
     ]
   },
+  firefinger: {
+    overview: [
+      'A single hand fills the sheet. Follow the finger to the edge and you find the fire.'
+    ],
+    headline: [
+      'The first line climbs from the left margin. The second gives nearly the whole width to one word, FIREFINGER.'
+    ],
+    hand: [
+      'The finger leads the eye back down the same slope as the type. Fine strips of paper separate the three fingers curled underneath.'
+    ],
+    cigarette: [
+      'There is enough of the cigarette showing on either side of the finger to see how the hand holds it.'
+    ],
+    flame: [
+      'The yellow tip of the flame comes within a sliver of the red fingertip. The rest of the fire runs off the sheet.'
+    ],
+    careful: [
+      'Under the hand, the type changes direction. Two level words tell the reader what to do.'
+    ],
+    credit: [
+      'The British Columbia Forest Service signs the warning in a line of much smaller capitals.'
+    ],
+    seal: [
+      'The oval at the end of the line holds a whole landscape, with a single conifer standing above the water.'
+    ],
+    imprint: [
+      'A few tiny characters in the bottom left corner are all that remain of the printer’s code. The final digits are hard to read.'
+    ]
+  },
   'fire-kills': {
     overview: [
       'Two words and a fire. The Forest Service puts the cost first and the request second.'
