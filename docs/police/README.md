@@ -89,6 +89,8 @@ npm run check:police
 
 ## Artwork review
 
+The [15 December review](../../research/police/2026-12-15/) includes a [filterable workbook](../../research/police/2026-12-15/police-review.xlsx), the [interface audit with screenshots](../../research/police/2026-12-15/interface-audit.md), [artwork and provenance](../../research/police/2026-12-15/police-artwork.zip) and [map data with service references](../../research/police/2026-12-15/police-map-data.zip). The archived implementation patch is for the earlier checkout at `dfa43503d` only. This repository already includes the changes.
+
 Use `?view=police&police-art=vector` to find seven organizations with original vector artwork. Adding `&police-category=municipal` limits that to Abbotsford, New Westminster, Saanich and Vancouver. The other three are the RCMP, IIO BC and Transit Police. Seven more municipal departments have published raster artwork. Delta has a [registered badge](https://www.gg.ca/en/heraldry/public-register/project/2322) only. Its department site returned HTTP 403 during collection.
 
 | Directory status | Records |
