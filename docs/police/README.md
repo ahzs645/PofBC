@@ -1,6 +1,6 @@
 # Police services and jurisdictions in British Columbia
 
-Research checked **8 December 2026**. Open the collection at `?view=police` after this change is deployed. A record is shareable, for example `?view=police&police=surrey-police`. Browse connected history at `?view=police&police-mode=history`, or a local history at `?view=police&police-mode=history&police-family=matsqui-abbotsford`.
+Directory checked **8 December 2026**. Artwork and map sources reviewed **15 December 2026**. Open the collection at `?view=police` after this change is deployed. A record is shareable, for example `?view=police&police=surrey-police`. Browse connected history at `?view=police&police-mode=history`, or a local history at `?view=police&police-mode=history&police-family=matsqui-abbotsford`.
 
 This collection connects policing organizations to their published service areas, governance, dated changes, sources and existing PofBC artwork. It distinguishes the organization, an office or directory entry, a primary service area, and an overlapping specialized mandate.
 
@@ -63,11 +63,44 @@ Examples include Matsqui’s 1905–1925 municipal period, BCPP/RCMP service and
 
 **Specialized services overlap local policing.** Transit is tied to its statutory transportation region and functions. Railway powers have both property and purpose conditions; a simple buffer around every railway is insufficient. Military policing and integrated anti-gang work are also not replacement municipality territories. VIA’s national service is recorded without claiming an independently verified BC police detachment; conflicting official 2013/2015 establishment statements remain unresolved.
 
-## Why there is no certified jurisdiction map
+## Service map
 
-The [provincial Police Jurisdiction Boundaries dataset](https://catalogue.data.gov.bc.ca/dataset/police-jurisdiction-boundaries) is accessible through [ArcGIS layer 24](https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_admin_boundaries/MapServer/24), but the inspected labels remain stale: Surrey is RCMP, Ridge Meadows is combined, Stl’atl’imx is classified as RCMP, and the independent class includes DND. The metadata’s December 2026 update does not establish a matching geometry effective date.
+Open `?view=police&police-mode=map`. The map uses the Health Maps controls and land outline. It loads local files only when opened. Each place also works through a keyboard-accessible list without WebGL. A dot locates a polygon. It does not identify a station or supply emergency routing.
 
-The catalogue also identifies the data as **Access Only**. [DataBC’s licence guidance](https://bcgov.github.io/data-publication/pages/dps_licences.html) distinguishes this from open-licensed redistribution. The directory links to the official source and explains its limits. It includes no copied or simplified boundary geometry. Current, licensed service polygons need their own acquisition and verification before a map or spatial lookup is enabled.
+- **Municipalities** · `&area=m-119` selects Surrey. Of 161 [municipal outlines](https://catalogue.data.gov.bc.ca/dataset/municipalities-legally-defined-administrative-areas-of-bc), 149 have an explicit service or community label in `src/police/data/municipalLinks.json`. Seven more have separate local government evidence in `municipalSources.json`, including a dated 2022 statement for Oliver. The map links 156 places to 105 records. Bowen Island, Greenwood, Northern Rockies, Princeton and Williams Lake remain unconfirmed. A detachment name, contact number or neighbouring community alone cannot establish coverage. This layer omits unincorporated areas and overlapping assignments, including Delta's separate service agreement with Tsawwassen First Nation.
+- **Designated reserves** · `&area=reserves` selects the [Stl’atl’imx schedule](https://free.bcpublications.ca/civix/document/id/complete/statreg/389_99). The [federal administrative outlines](https://catalogue.data.gov.bc.ca/dataset/indian-reserves-and-band-names-administrative-boundaries) match all 76 distinct reserve numbers by CLAB_ID. The list retains both community references for each of the three shared numbers. For example, `&area=r-08117` opens Cayoosh Creek 1. These boundaries describe the scheduled reserves only.
+- **Official police boundaries** · The [provincial catalogue](https://catalogue.data.gov.bc.ca/dataset/police-jurisdiction-boundaries) records November 5, 2019 as the last data update and identifies the layer as [Access Only](https://bcgov.github.io/data-publication/pages/dps_licences.html). The December 2026 metadata date cannot establish a more recent effective date. The [previously inspected service](https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_admin_boundaries/MapServer/24) retained older assignments. The [provincial map viewer](https://www.arcgis.com/apps/mapviewer/index.html?layers=98ef95370ac54d5cbe81581c3480ec02) is linked for comparison. The site does not rehost that geometry. A certified jurisdiction layer would need current service boundaries and redistribution rights.
+
+### Rebuild the two open layers
+
+Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61) from the Province of British Columbia and the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada) from Natural Resources Canada. The GDAL 3 builder simplifies BC Albers polygons at 35 m for municipalities and 5 m for reserves before transforming to longitude and latitude. Each output records its input checksum. Live WFS responses can change. Check identifiers and evidence again before accepting new outputs.
+
+```sh
+workdir=$(mktemp -d)
+curl -fsSLG 'https://openmaps.gov.bc.ca/geo/pub/wfs' \
+  --data 'service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_LEGAL_ADMIN_BOUNDARIES.ABMS_MUNICIPALITIES_SP&outputFormat=application/json&srsName=EPSG:3005' \
+  -o "$workdir/municipal.geojson"
+curl -fsSLG 'https://openmaps.gov.bc.ca/geo/pub/wfs' \
+  --data 'service=WFS&version=2.0.0&request=GetFeature&typeNames=pub:WHSE_ADMIN_BOUNDARIES.ADM_INDIAN_RESERVES_BANDS_SP&outputFormat=application/json&srsName=EPSG:3005' \
+  -o "$workdir/reserves.geojson"
+python3 scripts/build_police_geography.py "$workdir/municipal.geojson" "$workdir/reserves.geojson"
+npm run check:police
+```
+
+## Artwork review
+
+Use `?view=police&police-art=vector` to find seven organizations with original vector artwork. Adding `&police-category=municipal` limits that to Abbotsford, New Westminster, Saanich and Vancouver. The other three are the RCMP, IIO BC and Transit Police. Seven more municipal departments have published raster artwork. Delta has a [registered badge](https://www.gg.ca/en/heraldry/public-register/project/2322) only. Its department site returned HTTP 403 during collection.
+
+| Directory status | Records |
+| --- | ---: |
+| Original vector held | 7 |
+| Published raster only | 10 |
+| Shared national RCMP signature | 132 |
+| Heraldic badge only | 1 |
+| Historical source awaiting verification | 2 |
+| No artwork held, including five current organizations | 31 |
+
+The 17 police and oversight collections contain 22 files. A further Vancouver colour logo with its motto is linked from the city’s 2018 Visual Standards Guide collection. Eleven organizations also link to the separate heraldic register, including Delta. For this review, `src/police/data/artwork.json` records 13 acquisitions and the Saanich horizontal PNG from the heraldry archive, with source URLs and checksums. The Abbotsford and Transit Police SVGs preserve paths from first-party PDFs. The RCMP SVG is its national bilingual signature. Nelson’s footer SVG embeds a bitmap, and the Port Moody PDF uses raster shading on the ribbon. The complete website images are retained for those two departments. No logo adoption dates are inferred. Display copies live separately from original downloads. Inclusion does not confer permission to reuse a police mark.
 
 ## Files and integrations
 
@@ -83,9 +116,7 @@ The catalogue also identifies the data as **Access Only**. [DataBC’s licence g
 - `police-services.csv` and `police-services.json` beside this document: full reproducible directory exports, including provenance.
 - `police-history.csv` and `police-history.json`: shared events, dates, roles, statuses and event-specific sources. JSON also carries related service context, parent organizations, proposal resolutions and sourced research gaps.
 
-Eleven police organizations already have heraldic holdings in PofBC. These records link directly to those holdings; Transit and IIO also link to existing collected SVG artwork. No new unverified vector or logo adoption date is introduced by this change.
-
-The view provides text search, directory and history filters, detail pages, source lists, connected services, reserve identifiers and filtered CSV/JSON downloads. URL parameters `police`, `police-query`, `police-category`, `police-mode`, `police-family`, `police-event`, `police-change` and `police-status` preserve a shareable place. Browser Back/Forward uses the site’s existing history conventions. Opening a service from an event clears history-only filters so the destination remains visible.
+The view provides text search, directory and history filters, detail pages, source lists, connected services, reserve identifiers and filtered CSV/JSON downloads. URL parameters `police`, `police-query`, `police-category`, `police-art`, `police-mode`, `area`, `police-family`, `police-event`, `police-change` and `police-status` preserve a shareable place. Browser Back/Forward uses the site’s existing history conventions. Opening a service from an event clears history-only filters so the destination remains visible.
 
 Filtered history JSON includes participating services, relevant family focus records and parent-service context without importing unrelated events. A proposal’s outcome event is retained separately as `contextEvents`. The complete history export also includes services whose researched history currently consists only of an explicit gap. CSV represents events; use JSON to retain the full relationship and gap structure.
 

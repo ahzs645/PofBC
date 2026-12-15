@@ -267,7 +267,14 @@ const connectionGroups = (subject) => {
     if (relation.label) described.add(relation.label)
     add(relation.label ?? IDENTITY_RELATION_LABELS[relation.type] ?? relation.type.replace(/-/g, ' '), relation)
   }
-  for (const relation of incoming) add(INVERSE_RELATION_LABELS[relation.type] ?? relation.type.replace(/-/g, ' '), relation)
+  for (const relation of incoming) {
+    // Police history records both participants. Prefer the outgoing description
+    // only when it accounts for all the same events with this service.
+    const events = relation.source?.policeEvents
+    if (events?.length && outgoing.some((other) => other.target.id === relation.target.id &&
+      events.every(({ id }) => other.policeEvents?.some((event) => event.id === id)))) continue
+    add(INVERSE_RELATION_LABELS[relation.type] ?? relation.type.replace(/-/g, ' '), relation)
+  }
   return [...groups].map(([label, relations]) => ({ label, relations, described: described.has(label) }))
 }
 

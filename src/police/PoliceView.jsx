@@ -11,6 +11,10 @@ import {
 } from './catalogue.js'
 import { PoliceHistory, PoliceEventCard } from './PoliceHistory.jsx'
 import { policePlaceForRecord } from './place.js'
+import { ARTWORK_LABELS, artworkKind } from './artwork.js'
+import { PoliceArtwork, ArtworkIndex, Preview } from './PoliceArtwork.jsx'
+import { areasForRecord, areaById } from './serviceAreas.js'
+import { PoliceMap } from './PoliceMap.jsx'
 import './police.css'
 
 const PAGE_SIZE = 30
@@ -27,6 +31,8 @@ const recordKindLabels = {
 const readPlace = () => {
   const params = new URLSearchParams(globalThis.location?.search ?? '')
   const category = params.get('police-category') ?? 'all'
+  const art = params.get('police-art')
+  const mode = params.get('police-mode')
   const family = params.get('police-family') ?? 'all'
   const change = params.get('police-change') ?? 'all'
   const historyStatus = params.get('police-status') ?? 'all'
@@ -34,7 +40,9 @@ const readPlace = () => {
     id: params.get('police') ?? '',
     query: params.get('police-query') ?? '',
     category: categoryLabels.has(category) ? category : 'all',
-    mode: params.get('police-mode') === 'history' ? 'history' : 'directory',
+    mode: ['history', 'map'].includes(mode) ? mode : 'directory',
+    art: Object.hasOwn(ARTWORK_LABELS, art) ? art : 'all',
+    area: params.get('area') ?? '',
     family: POLICE_FAMILIES.some((entry) => entry.id === family) ? family : 'all',
     event: params.get('police-event') ?? '',
     change: POLICE_EVENT_TYPES.some((entry) => entry.id === change) ? change : 'all',
@@ -42,8 +50,14 @@ const readPlace = () => {
   }
 }
 
-const placeParams = ({ id = '', query = '', category = 'all', mode = 'directory', family = 'all', event = '', change = 'all', historyStatus = 'all' } = {}) => {
+const placeParams = ({ area, art = 'all', id = '', query = '', category = 'all', mode = 'directory', family = 'all', event = '', change = 'all', historyStatus = 'all' } = {}) => {
   const params = new URLSearchParams({ view: 'police' })
+  if (mode === 'map') {
+    params.set('police-mode', mode)
+    if (area) params.set('area', area)
+    return params
+  }
+  if (mode === 'directory' && art !== 'all') params.set('police-art', art)
   if (id) params.set('police', id)
   if (query) params.set('police-query', query)
   if (category && category !== 'all') params.set('police-category', category)
@@ -72,7 +86,7 @@ const formatDate = (date) => {
 const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
 const RecordLink = ({ record, place, onSelect, className, children }) => (
-  <a className={className} href={placeHref({ ...place, id: record.id })} aria-current={place.id === record.id ? 'true' : undefined}
+  <a className={className} data-record={record.id} href={placeHref({ ...place, id: record.id })} aria-current={place.id === record.id ? 'true' : undefined}
     onClick={(event) => {
       if (!plainClick(event)) return
       event.preventDefault()
@@ -87,8 +101,7 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
   const families = policeFamiliesFor(record.id)
   const places = [...new Set([...(record.municipalities ?? []), ...(record.communities ?? [])])]
   const related = [...new Map((record.relatedServices ?? []).map((link) => [`${link.id}:${link.type ?? link.relation}:${link.eventId ?? ''}`, { ...link, record: policeRecordById(link.id) }])).values()].filter((link) => link.record)
-  const art = record.artwork ?? {}
-  const hasArtworkLinks = art.armsHolder || art.galleryCollection || record.identitySubject || art.url
+  const mapped = areasForRecord(record.id)
   return (
     <article className="police__detail" aria-labelledby="police-detail-title">
       <header className="police__detail-header">
@@ -103,8 +116,14 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
           {record.district && <span>{record.district}</span>}
         </div>
         <p className="police__lead">{record.jurisdictionSummary}</p>
-        {record.website && <div className="police__actions"><ExternalLink href={record.website}>{record.status === 'historical' ? 'Reference website' : 'Official website'}</ExternalLink></div>}
+        <div className="police__actions">
+          {mapped.length > 0 && <SiteLink to={{ view: 'police', 'police-mode': 'map', area: mapped[0].number ? 'reserves' : mapped[0].id }}>
+            {mapped[0].number ? 'Map scheduled reserves' : 'View on service map'}
+          </SiteLink>}
+          {record.website && <ExternalLink href={record.website}>{record.status === 'historical' ? 'Reference website' : 'Official website'}</ExternalLink>}
+        </div>
       </header>
+      <PoliceArtwork record={record} />
 
       <section className="police__detail-section" aria-labelledby="police-service-area-title">
         <h4 id="police-service-area-title">Service area and role</h4>
@@ -114,6 +133,11 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
           {['transit-security', 'indigenous-security-program', 'indigenous-peacekeeping-program', 'indigenous-policing-pilot', 'transit-special-constable-unit'].includes(record.type) && <div><dt>Historical role</dt><dd>Earlier security, peacekeeping or special-constable program. Its powers and relationship to later police services are described in the dated history.</dd></div>}
           {record.parentUnitName && <div><dt>Regional relationship</dt><dd>{record.parentUnitName}</dd></div>}
           {places.length > 0 && <div><dt>{record.category === 'historical' ? 'Documented communities' : 'Named communities'}</dt><dd>{places.join(' · ')}</dd></div>}
+          {mapped.length > 1 && !record.reserveSchedule && <div><dt>Municipal maps</dt><dd className="police__actions">
+            {mapped.map((area) => <SiteLink key={area.id} to={{ view: 'police', 'police-mode': 'map', area: area.id }}>{area.name}</SiteLink>)}
+          </dd></div>}
+          {mapped.filter((area) => area.source).map((area) => <div key={area.id}><dt>Municipal source</dt>
+            <dd><ExternalLink href={area.source.url}>{area.name}</ExternalLink> · {area.source.note}</dd></div>)}
           {record.boardName && <div><dt>Governance</dt><dd>{record.boardName}</dd></div>}
           {record.aliases?.length > 0 && <div><dt>Also recorded as</dt><dd>{record.aliases.join(' · ')}</dd></div>}
         </dl>
@@ -146,17 +170,6 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
         </li>)}</ul>
       </section>}
 
-      <section className="police__detail-section" aria-labelledby="police-identity-title">
-        <h4 id="police-identity-title">Identity and artwork</h4>
-        <p className="police__muted">{art.note || (hasArtworkLinks ? 'Explore the identity records and documented artwork connected to this service.' : 'Artwork has not yet been connected to this directory entry.')}</p>
-        {hasArtworkLinks && <div className="police__actions">
-          {art.armsHolder && <SiteLink to={{ view: 'arms', holder: art.armsHolder }}>Arms and badge</SiteLink>}
-          {art.galleryCollection && <SiteLink to={{ view: 'gallery', logos: art.galleryCollection }}>Collected artwork</SiteLink>}
-          {record.identitySubject && <SiteLink to={{ view: 'gallery', subject: record.identitySubject }}>Identity register</SiteLink>}
-          {art.url && <ExternalLink href={art.url}>Artwork source</ExternalLink>}
-        </div>}
-      </section>
-
       <section className="police__detail-section" aria-labelledby="police-sources-title">
         <h4 id="police-sources-title">Sources</h4>
         <p className="police__source-date">Directory checked {formatDate(POLICE_AS_OF)}. Source dates and the periods they describe may differ.</p>
@@ -171,28 +184,55 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
 
 export const PoliceView = () => {
   const [place, setPlace] = useState(readPlace)
-  const [limit, setLimit] = useState(PAGE_SIZE)
+  const [limit, setLimit] = useState(() => globalThis.history?.state?.policeLimit || PAGE_SIZE)
   const [downloadNotice, setDownloadNotice] = useState('')
   const headingRef = useRef(null)
   const directoryRef = useRef(null)
+  const listRef = useRef(null)
   const historyRef = useRef(null)
+  const pendingFocus = useRef(null)
   const selected = policeRecordById(place.id)
-  const results = useMemo(() => searchPoliceRecords({ query: place.query, category: place.category }), [place.query, place.category])
+  const results = useMemo(() => searchPoliceRecords({ query: place.query, category: place.category, art: place.art }), [place.query, place.category, place.art])
   const visible = results.slice(0, limit)
   const category = POLICE_CATEGORIES.find(({ id }) => id === place.category)
 
+  const focusRecord = (id) => {
+    const link = [...(listRef.current?.querySelectorAll('a') ?? [])].find((item) => item.dataset.record === id)
+    const target = link ?? directoryRef.current
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'nearest' })
+  }
+
+  // App remounts the view on Back/Forward, so keep the expanded batch and the
+  // return link on the directory's browser history entry.
   useEffect(() => {
-    const restore = () => { setPlace(readPlace()); setLimit(PAGE_SIZE) }
-    globalThis.addEventListener?.('popstate', restore)
-    return () => globalThis.removeEventListener?.('popstate', restore)
+    const id = globalThis.history?.state?.policeReturn
+    if (id) focusRecord(id)
   }, [])
+
+  // Wait for the requested view or batch to commit before looking up the target.
+  useEffect(() => {
+    const target = pendingFocus.current
+    if (!target) return
+    pendingFocus.current = null
+    if (target.record) focusRecord(target.record)
+    else {
+      target.current?.focus({ preventScroll: true })
+      target.current?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [place, limit])
+
+  const showMore = () => {
+    pendingFocus.current = { record: results[limit].id }
+    setLimit(limit + PAGE_SIZE)
+  }
 
   useEffect(() => {
     setDocumentMeta({
-      title: documentTitle(place.mode === 'history' ? policeEventById(place.event)?.title ?? 'Connected police history' : selected?.name, 'Police services'),
+      title: documentTitle(place.mode === 'map' ? areaById.get(place.area)?.name ?? 'Service map' : place.mode === 'history' ? policeEventById(place.event)?.title ?? 'Connected police history' : selected?.name, 'Police services'),
       description: selected?.jurisdictionSummary ?? 'Explore British Columbia police departments, RCMP directory entries, specialized services, jurisdictions, documented history and original identity records.'
     })
-  }, [selected, place.mode, place.event])
+  }, [selected, place.mode, place.event, place.area])
 
   const changePlace = (patch, replace = false) => {
     const next = { ...place, ...patch }
@@ -201,9 +241,15 @@ export const PoliceView = () => {
     changeAddress(next, replace)
   }
 
+  const switchMode = (mode, area = '') => {
+    if (mode === place.mode) return
+    setLimit(PAGE_SIZE)
+    changePlace({ mode, area, id: '', category: 'all', query: '', art: 'all', family: 'all', change: 'all', historyStatus: 'all', event: '' })
+  }
+
   const openHistory = (family = 'all', event = '') => {
-    changePlace({ mode: 'history', id: '', family, event, query: '', change: 'all', historyStatus: 'all', category: 'all' })
-    globalThis.requestAnimationFrame?.(() => { historyRef.current?.focus({ preventScroll: true }); historyRef.current?.scrollIntoView({ block: 'nearest' }) })
+    changePlace({ mode: 'history', art: 'all', area: '', id: '', family, event, query: '', change: 'all', historyStatus: 'all', category: 'all' })
+    pendingFocus.current = historyRef
   }
 
   const updateFilters = (patch) => {
@@ -211,27 +257,24 @@ export const PoliceView = () => {
     setPlace(next)
     setLimit(PAGE_SIZE)
     setDownloadNotice('')
-    changeAddress(next, true)
+    writeHistory(placeHref(next), { replace: true, state: null })
   }
 
   const selectRecord = (id, fromHistory = false) => {
+    if (!place.id && place.mode === 'directory') {
+      writeHistory(location.href, { replace: true, state: { policeLimit: limit, policeReturn: id } })
+    }
     const next = policePlaceForRecord(place, id, fromHistory)
     setPlace(next)
     changeAddress(next)
-    globalThis.requestAnimationFrame?.(() => {
-      headingRef.current?.focus({ preventScroll: true })
-      headingRef.current?.scrollIntoView({ block: 'nearest' })
-    })
+    pendingFocus.current = headingRef
   }
 
   const closeRecord = () => {
     const next = { ...place, id: '' }
     setPlace(next)
     changeAddress(next)
-    globalThis.requestAnimationFrame?.(() => {
-      directoryRef.current?.focus({ preventScroll: true })
-      directoryRef.current?.scrollIntoView({ block: 'nearest' })
-    })
+    pendingFocus.current = { record: place.id }
   }
 
   const download = (format) => {
@@ -240,7 +283,7 @@ export const PoliceView = () => {
         ...policeExport(results),
         title: 'PofBC — British Columbia police services',
         asOf: POLICE_AS_OF,
-        filters: { query: place.query, category: place.category },
+        filters: { query: place.query, category: place.category, art: place.art },
         recordCount: results.length,
         scope: 'Current services, RCMP directory entries and documented historical examples. Service descriptions are not certified boundary geometry.',
         boundaryReference: POLICE_BOUNDARY_REFERENCE,
@@ -275,11 +318,13 @@ export const PoliceView = () => {
       </header>
 
       <nav className="police__modes" aria-label="Explore police services">
-        <button type="button" aria-pressed={place.mode === 'directory'} onClick={() => changePlace({ mode: 'directory', event: '', query: '' })}>Service directory</button>
-        <button type="button" aria-pressed={place.mode === 'history'} onClick={() => openHistory()}>Connected history <span>{POLICE_COUNTS.events}</span></button>
+        <button type="button" aria-pressed={place.mode === 'directory'} onClick={() => selected ? closeRecord() : switchMode('directory')}>Directory</button>
+        <button type="button" aria-pressed={place.mode === 'map'} onClick={() => switchMode('map', selected?.reserveSchedule ? 'reserves' : areasForRecord(place.id)[0]?.id)}>Service map</button>
+        <button type="button" aria-pressed={place.mode === 'history'} onClick={() => openHistory()}>History <span>{POLICE_COUNTS.events}</span></button>
       </nav>
 
-      {place.mode === 'history' ? <PoliceHistory place={place} onChange={changePlace} onSelect={selectRecord} onFocus={(id) => openHistory('all', id)} headingRef={historyRef} /> : <section className="police__browse" aria-labelledby="police-directory-title">
+      {place.mode === 'map' ? <PoliceMap areaId={place.area} onSelect={(area) => changePlace({ area }, true)} />
+        : place.mode === 'history' ? <PoliceHistory place={place} onChange={changePlace} onSelect={selectRecord} onFocus={(id) => openHistory('all', id)} headingRef={historyRef} /> : <section className="police__browse" aria-labelledby="police-directory-title">
         <div className="police__toolbar">
           <label className="police__search">Search services and places
             <input type="search" value={place.query} placeholder="Name, community or former service" onChange={(event) => updateFilters({ query: event.target.value })} />
@@ -290,6 +335,12 @@ export const PoliceView = () => {
               {POLICE_CATEGORIES.filter(({ id }) => id !== 'all').map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
+          <label className="police__filter">Artwork
+            <select value={place.art} onChange={(event) => updateFilters({ art: event.target.value })}>
+              <option value="all">All artwork</option>
+              {Object.entries(ARTWORK_LABELS).map(([kind, label]) => <option key={kind} value={kind}>{label}</option>)}
+            </select>
+          </label>
           <div className="police__exports" aria-label="Download the filtered directory">
             <button className="button button--ghost" type="button" aria-label="Download filtered directory as CSV" disabled={!results.length} onClick={() => download('csv')}>CSV</button>
             <button className="button button--ghost" type="button" aria-label="Download filtered directory as JSON" disabled={!results.length} onClick={() => download('json')}>JSON</button>
@@ -297,7 +348,7 @@ export const PoliceView = () => {
         </div>
         <div className="police__filter-summary">
           <p role="status">{results.length} {results.length === 1 ? 'entry' : 'entries'}{place.query ? ` matching “${place.query}”` : ''}</p>
-          {(place.query || place.category !== 'all') && <button type="button" className="police__text-button" onClick={() => updateFilters({ query: '', category: 'all' })}>Clear filters</button>}
+          {(place.query || place.category !== 'all' || place.art !== 'all') && <button type="button" className="police__text-button" onClick={() => updateFilters({ query: '', category: 'all', art: 'all' })}>Clear filters</button>}
         </div>
         {category?.description && <p className="police__category-note">{category.description}</p>}
         {place.category === 'historical' && <p className="police__category-note">These are documented examples. The historical inventory is still being expanded.</p>}
@@ -306,34 +357,27 @@ export const PoliceView = () => {
         <div className={`police__workspace${place.id ? ' police__workspace--selected' : ''}`}>
           <div className="police__directory">
             <h3 id="police-directory-title" ref={directoryRef} tabIndex={-1}>Service directory</h3>
-            {visible.length > 0 ? <ul className="police__records" aria-label="Police services">{visible.map((record) => <li key={record.id}>
+            {visible.length > 0 ? <ul ref={listRef} className="police__records" aria-label="Police services">{visible.map((record) => <li key={record.id}>
               <RecordLink record={record} place={place} onSelect={selectRecord} className={`police__record${selected?.id === record.id ? ' police__record--selected' : ''}`}>
+                {record.category !== 'rcmp' && <Preview record={record} />}
                 <span className="police__record-type">{categoryLabels.get(record.category) ?? record.category}{record.category === 'rcmp' && record.recordKind ? ` · ${recordKindLabels[record.recordKind] ?? record.recordKind}` : ''}{record.status === 'historical' && record.category !== 'historical' ? ' · Historical' : ''}</span>
                 <strong>{record.name} <span aria-hidden="true">→</span></strong>
+                <span className="police__record-art">{ARTWORK_LABELS[artworkKind(record)]}</span>
                 <span className="police__record-area">{record.jurisdictionSummary}</span>
               </RecordLink>
             </li>)}</ul> : <div className="police__empty">
               <h4>No services match these filters</h4>
               <p>Try another community, a shorter name, or all service types.</p>
-              <button className="button button--ghost" type="button" onClick={() => updateFilters({ query: '', category: 'all' })}>Show all services</button>
+              <button className="button button--ghost" type="button" onClick={() => updateFilters({ query: '', category: 'all', art: 'all' })}>Show all services</button>
             </div>}
-            {visible.length < results.length && <button className="button button--ghost police__more" type="button" onClick={() => setLimit((previous) => previous + PAGE_SIZE)}>Show {Math.min(PAGE_SIZE, results.length - visible.length)} more services</button>}
+            {visible.length < results.length && <button className="button button--ghost police__more" type="button" onClick={showMore}>Show {Math.min(PAGE_SIZE, results.length - visible.length)} more services</button>}
             {results.length > PAGE_SIZE && <p className="police__pagination">Showing {visible.length} of {results.length}. Downloads include all matching entries.</p>}
           </div>
 
           <div className="police__detail-column">
             {selected ? <PoliceRecordDetail key={selected.id} record={selected} place={place} onSelect={selectRecord} onClose={closeRecord} onHistory={openHistory} onFocusEvent={(id) => openHistory('all', id)} headingRef={headingRef} />
               : place.id ? <div className="police__empty police__selection-empty"><h3 ref={headingRef} tabIndex={-1}>Service not found</h3><p>This address does not identify an entry in the directory.</p><button className="button button--ghost" type="button" onClick={closeRecord}>Browse the directory</button></div>
-                : <div className="police__selection-empty">
-                  <p className="police__eyebrow">Reading the directory</p>
-                  <h3>A service, a place,<br />and its history.</h3>
-                  <p>Select an entry to see its service area, governance, connected organizations and source records.</p>
-                  <dl className="police__scope-guide">
-                    <div><dt>Local policing</dt><dd>Municipal and Indigenous departments, alongside the RCMP’s published B.C. directory.</dd></div>
-                    <div><dt>Shared responsibilities</dt><dd>Specialized services and integrated teams have roles that can overlap local policing.</dd></div>
-                    <div><dt>Changing organizations</dt><dd>Dated transitions and documented former departments connect the present to the historical collection.</dd></div>
-                  </dl>
-                </div>}
+                : <ArtworkIndex results={results} onSelect={selectRecord} />}
           </div>
         </div>
       </section>}

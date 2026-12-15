@@ -2233,13 +2233,19 @@
     {
       "id": "abbotsford-police",
       "name": "Abbotsford Police Department",
-      "aliases": [],
+      "aliases": [
+        "AbbyPD"
+      ],
       "category": "municipal",
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
+        "galleryCollection": "collected-abbotsford-police",
+        "file": "identity-collected/police/abbotsford-police-reverse-signature.svg",
+        "format": "svg",
+        "url": "https://www.abbypd.ca/files/APD854_APD_2025_Annual_Report_HI_RES_2.pdf#page=15"
       }
     },
     {
@@ -2250,9 +2256,13 @@
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "central-saanich-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "central-saanich-police",
+        "galleryCollection": "collected-central-saanich-police",
+        "file": "identity-collected/police/central-saanich-police-colour-crest.png",
+        "format": "png",
+        "url": "https://www.cspolice.ca/"
       }
     },
     {
@@ -2264,7 +2274,7 @@
       "type": "independent-municipal",
       "artwork": {
         "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "note": "The heraldic register documents this badge. A separate operational logo has yet to be verified.",
         "armsHolder": "delta-police"
       }
     },
@@ -2276,9 +2286,13 @@
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "nelson-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "nelson-police",
+        "galleryCollection": "collected-nelson-police",
+        "file": "identity-collected/police/nelson-police-website-crest.png",
+        "format": "png",
+        "url": "https://www.nelsonpolice.ca/3138/Police"
       }
     },
     {
@@ -2290,9 +2304,12 @@
       "type": "independent-municipal",
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "new-westminster-police",
-        "galleryCollection": "collected-new-westminster-police"
+        "galleryCollection": "collected-new-westminster-police",
+        "file": "identity-collected/police/new-westminster-police-official-crest.svg",
+        "format": "svg",
+        "url": "https://www.nwpolice.org/"
       }
     },
     {
@@ -2303,8 +2320,12 @@
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-oak-bay-police",
+        "file": "identity-collected/police/oak-bay-police-website-crest.png",
+        "format": "png",
+        "url": "https://oakbaypolice.org/"
       }
     },
     {
@@ -2315,9 +2336,13 @@
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "port-moody-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "port-moody-police",
+        "galleryCollection": "collected-port-moody-police",
+        "file": "identity-collected/police/port-moody-police-colour-crest.png",
+        "format": "png",
+        "url": "https://www.portmoodypolice.com/"
       }
     },
     {
@@ -2329,10 +2354,12 @@
       "type": "independent-municipal",
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "saanich-police",
         "galleryCollection": "collected-saanich-police",
-        "url": "https://saanichpolice.ca/our-organization/our-crest/"
+        "file": "identity-collected/police/saanich-police-crest-2024-native.svg",
+        "format": "svg",
+        "url": "https://saanichpolice.ca/wp-content/uploads/2025/09/2024-Annual-Report-Final-Version.pdf#page=1"
       }
     },
     {
@@ -2343,9 +2370,13 @@
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "surrey-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "surrey-police",
+        "galleryCollection": "collected-surrey-police",
+        "file": "identity-collected/police/surrey-police-reverse-signature.png",
+        "format": "png",
+        "url": "https://www.surreypolice.ca/"
       }
     },
     {
@@ -2357,9 +2388,17 @@
       "type": "independent-municipal",
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "vancouver-police",
-        "galleryCollection": "collected-vancouver-police"
+        "relatedMark": {
+          "collection": "collected-municipality-vancouver",
+          "id": "vancouver-police-department-2018",
+          "label": "Colour logo in the 2018 city guide"
+        },
+        "galleryCollection": "collected-vancouver-police",
+        "file": "identity-collected/police/vancouver-police-badge-monochrome-native.svg",
+        "format": "svg",
+        "url": "https://vpd.ca/wp-content/uploads/2022/05/2022-2026-vpd-strategic-plan.pdf#page=1"
       }
     },
     {
@@ -2370,9 +2409,13 @@
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "victoria-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "victoria-police",
+        "galleryCollection": "collected-victoria-police",
+        "file": "identity-collected/police/victoria-police-wordmark.png",
+        "format": "png",
+        "url": "https://www.vicpd.ca/"
       }
     },
     {
@@ -2383,9 +2426,13 @@
       "status": "current",
       "type": "independent-municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "west-vancouver-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "west-vancouver-police",
+        "galleryCollection": "collected-west-vancouver-police",
+        "file": "identity-collected/police/west-vancouver-police-website-crest.webp",
+        "format": "webp",
+        "url": "https://westvanpolice.ca/"
       }
     },
     {
@@ -2396,8 +2443,12 @@
       "status": "current",
       "type": "indigenous-self-administered",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-stlatlimx-tribal-police",
+        "file": "identity-collected/police/stlatlimx-tribal-police-emblem.png",
+        "format": "png",
+        "url": "https://stlatlimxpolice.ca/"
       }
     },
     {
@@ -2411,8 +2462,12 @@
       "category": "provincial",
       "status": "current",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
+        "galleryCollection": "collected-bc-rcmp",
+        "file": "identity-collected/police/bc-rcmp-bilingual-signature.svg",
+        "format": "svg",
+        "url": "https://rcmp.ca/en/bc"
       }
     },
     {
@@ -2425,8 +2480,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2439,8 +2496,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2453,8 +2512,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2467,8 +2528,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2481,8 +2544,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2496,8 +2561,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2510,8 +2577,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2524,8 +2593,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2539,8 +2610,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2553,8 +2626,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2567,8 +2642,10 @@
       "status": "current",
       "parentId": "bc-rcmp",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
       }
     },
     {
@@ -2583,10 +2660,12 @@
       "type": "specialized-transit-police",
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "metro-vancouver-transit-police",
         "galleryCollection": "collected-metro-vancouver-transit-police",
-        "url": "https://www.gg.ca/en/heraldry/public-register/project/1363"
+        "file": "identity-collected/police/metro-vancouver-transit-police-shield.svg",
+        "format": "svg",
+        "url": "https://transitpolice.ca/wp-content/uploads/_pda/2023/11/Transit-Police-Strategic-Plan-20211208-v10-FINAL-printready4.pdf#page=1"
       }
     },
     {
@@ -2597,8 +2676,11 @@
       "status": "current",
       "type": "railway-police",
       "artwork": {
-        "status": "source-lead",
-        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-police-cn",
+        "file": "identity-collected/police/police-cn-badges.png",
+        "format": "png",
         "url": "https://www.cn.ca/en/safety/cn-police-service"
       }
     },
@@ -2637,8 +2719,11 @@
       "status": "current",
       "type": "integrated-policing-unit",
       "artwork": {
-        "status": "source-lead",
-        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-police-cfseu-bc",
+        "file": "identity-collected/police/police-cfseu-bc-white-badge.png",
+        "format": "png",
         "url": "https://cfseu.bc.ca/"
       }
     },

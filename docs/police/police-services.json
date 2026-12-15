@@ -18,6 +18,7 @@
   "boundaryReference": {
     "title": "Province of B.C. — Police Jurisdiction Boundaries",
     "url": "https://catalogue.data.gov.bc.ca/dataset/police-jurisdiction-boundaries",
+    "viewerUrl": "https://www.arcgis.com/apps/mapviewer/index.html?layers=98ef95370ac54d5cbe81581c3480ec02",
     "serviceUrl": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_admin_boundaries/MapServer/24",
     "licenceUrl": "https://bcgov.github.io/data-publication/pages/dps_licences.html",
     "checkedAt": "2026-12-08",
@@ -25,13 +26,15 @@
     "notes": [
       "The official layer is a reference, not a verified map of the service areas in this directory. Its geometry has no confirmed current effective date.",
       "The inspected layer still labels Surrey as RCMP and combines the former Ridge Meadows area. It also classifies Stl’atl’imx as RCMP and includes a DND area among its independent labels.",
-      "The catalogue’s December 2026 metadata update does not establish that its policing boundaries were updated then.",
+      "The catalogue’s lineage records a November 5, 2019 update to the boundaries. Its December 2026 metadata update does not confirm newer assignments.",
       "The dataset is published as Access Only. Its boundary geometry is not redistributed here; the official catalogue and service remain linked for reference."
     ]
   },
   "records": [
     {
-      "aliases": [],
+      "aliases": [
+        "AbbyPD"
+      ],
       "municipalities": [
         "Abbotsford"
       ],
@@ -148,8 +151,12 @@
       ],
       "category": "municipal",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
+        "galleryCollection": "collected-abbotsford-police",
+        "file": "identity-collected/police/abbotsford-police-reverse-signature.svg",
+        "format": "svg",
+        "url": "https://www.abbypd.ca/files/APD854_APD_2025_Annual_Report_HI_RES_2.pdf#page=15"
       },
       "identitySubject": "abbotsford-police",
       "historyEventIds": [
@@ -401,9 +408,13 @@
       ],
       "category": "municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "central-saanich-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "central-saanich-police",
+        "galleryCollection": "collected-central-saanich-police",
+        "file": "identity-collected/police/central-saanich-police-colour-crest.png",
+        "format": "png",
+        "url": "https://www.cspolice.ca/"
       },
       "employerSlug": "central-saanich-police",
       "identitySubject": "central-saanich-police",
@@ -550,7 +561,7 @@
       "category": "municipal",
       "artwork": {
         "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
+        "note": "The heraldic register documents this badge. A separate operational logo has yet to be verified.",
         "armsHolder": "delta-police"
       },
       "employerSlug": "delta-police",
@@ -619,9 +630,13 @@
       ],
       "category": "municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "nelson-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "nelson-police",
+        "galleryCollection": "collected-nelson-police",
+        "file": "identity-collected/police/nelson-police-website-crest.png",
+        "format": "png",
+        "url": "https://www.nelsonpolice.ca/3138/Police"
       },
       "employerSlug": "nelson-police",
       "identitySubject": "nelson-police",
@@ -689,9 +704,12 @@
       "category": "municipal",
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "new-westminster-police",
-        "galleryCollection": "collected-new-westminster-police"
+        "galleryCollection": "collected-new-westminster-police",
+        "file": "identity-collected/police/new-westminster-police-official-crest.svg",
+        "format": "svg",
+        "url": "https://www.nwpolice.org/"
       },
       "employerSlug": "new-west-police",
       "identitySubject": "new-westminster-police",
@@ -979,8 +997,12 @@
       ],
       "category": "municipal",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-oak-bay-police",
+        "file": "identity-collected/police/oak-bay-police-website-crest.png",
+        "format": "png",
+        "url": "https://oakbaypolice.org/"
       },
       "identitySubject": "oak-bay-police",
       "historyEventIds": [
@@ -1046,9 +1068,13 @@
       ],
       "category": "municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "port-moody-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "port-moody-police",
+        "galleryCollection": "collected-port-moody-police",
+        "file": "identity-collected/police/port-moody-police-colour-crest.png",
+        "format": "png",
+        "url": "https://www.portmoodypolice.com/"
       },
       "employerSlug": "port-moody-police",
       "identitySubject": "port-moody-police",
@@ -1347,10 +1373,12 @@
       "category": "municipal",
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "saanich-police",
         "galleryCollection": "collected-saanich-police",
-        "url": "https://saanichpolice.ca/our-organization/our-crest/"
+        "file": "identity-collected/police/saanich-police-crest-2024-native.svg",
+        "format": "svg",
+        "url": "https://saanichpolice.ca/wp-content/uploads/2025/09/2024-Annual-Report-Final-Version.pdf#page=1"
       },
       "employerSlug": "saanich-police",
       "identitySubject": "saanich-police",
@@ -1763,9 +1791,13 @@
       },
       "category": "municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "surrey-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "surrey-police",
+        "galleryCollection": "collected-surrey-police",
+        "file": "identity-collected/police/surrey-police-reverse-signature.png",
+        "format": "png",
+        "url": "https://www.surreypolice.ca/"
       },
       "employerSlug": "surrey-police",
       "identitySubject": "surrey-police",
@@ -1906,9 +1938,17 @@
       "category": "municipal",
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "vancouver-police",
-        "galleryCollection": "collected-vancouver-police"
+        "relatedMark": {
+          "collection": "collected-municipality-vancouver",
+          "id": "vancouver-police-department-2018",
+          "label": "Colour logo in the 2018 city guide"
+        },
+        "galleryCollection": "collected-vancouver-police",
+        "file": "identity-collected/police/vancouver-police-badge-monochrome-native.svg",
+        "format": "svg",
+        "url": "https://vpd.ca/wp-content/uploads/2022/05/2022-2026-vpd-strategic-plan.pdf#page=1"
       },
       "employerSlug": "vancouver-police",
       "identitySubject": "vancouver-police",
@@ -2369,9 +2409,13 @@
       ],
       "category": "municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "victoria-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "victoria-police",
+        "galleryCollection": "collected-victoria-police",
+        "file": "identity-collected/police/victoria-police-wordmark.png",
+        "format": "png",
+        "url": "https://www.vicpd.ca/"
       },
       "employerSlug": "victoria-police",
       "identitySubject": "victoria-police",
@@ -2448,9 +2492,13 @@
       ],
       "category": "municipal",
       "artwork": {
-        "status": "existing-heraldic-holdings",
-        "note": "Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.",
-        "armsHolder": "west-vancouver-police"
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "armsHolder": "west-vancouver-police",
+        "galleryCollection": "collected-west-vancouver-police",
+        "file": "identity-collected/police/west-vancouver-police-website-crest.webp",
+        "format": "webp",
+        "url": "https://westvanpolice.ca/"
       },
       "identitySubject": "west-vancouver-police",
       "historyEventIds": [
@@ -2719,8 +2767,12 @@
       ],
       "category": "indigenous",
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-stlatlimx-tribal-police",
+        "file": "identity-collected/police/stlatlimx-tribal-police-emblem.png",
+        "format": "png",
+        "url": "https://stlatlimxpolice.ca/"
       },
       "identitySubject": "stlatlimx-tribal-police",
       "historyEventIds": [
@@ -3521,8 +3573,12 @@
         "lineage-sposu-conclusion"
       ],
       "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
+        "galleryCollection": "collected-bc-rcmp",
+        "file": "identity-collected/police/bc-rcmp-bilingual-signature.svg",
+        "format": "svg",
+        "url": "https://rcmp.ca/en/bc"
       },
       "identitySubject": "bc-rcmp",
       "historyEventIds": [
@@ -3573,8 +3629,11 @@
       ],
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "The existing gallery holds source SVG versions of the IIO identity. Each specimen retains its own source and observation date.",
-        "galleryCollection": "collected-sub-independent-investigations-office"
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
+        "galleryCollection": "collected-sub-independent-investigations-office",
+        "file": "identity-collected/sub-independent-investigations-office/iio-colour-2026.svg",
+        "format": "svg",
+        "url": "https://iiobc.ca/publications/"
       },
       "historyEventIds": [],
       "historyGaps": [],
@@ -3605,6 +3664,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -3621,10 +3686,6 @@
       ],
       "sourceDateModified": "2026-06-17",
       "parentUnitName": "Upper Fraser Valley Regional Detachment",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -3654,6 +3715,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "satellite-office",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -3670,10 +3737,6 @@
       ],
       "sourceDateModified": "2024-12-17",
       "parentUnitName": "Tofino RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -3708,6 +3771,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -3723,10 +3792,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2024-11-30",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -3764,6 +3829,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -3779,10 +3850,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-11-30",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -3815,6 +3882,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -3830,10 +3903,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -3863,6 +3932,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -3879,10 +3954,6 @@
       ],
       "sourceDateModified": "2025-01-28",
       "parentUnitName": "Vernon North Okanagan RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -3920,6 +3991,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -3935,10 +4012,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -3967,6 +4040,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "directory-only",
       "exactBoundaryVerified": false,
@@ -3982,10 +4061,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4026,6 +4101,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4041,10 +4122,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4076,6 +4153,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4091,10 +4174,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4127,6 +4206,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4142,10 +4227,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4175,6 +4256,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -4191,10 +4278,6 @@
       ],
       "sourceDateModified": "2026-06-17",
       "parentUnitName": "Upper Fraser Valley Regional Detachment",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4226,6 +4309,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4242,10 +4331,6 @@
       ],
       "sourceDateModified": "2024-12-01",
       "parentUnitName": "Sea to Sky RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4321,6 +4406,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-service-description",
       "exactBoundaryVerified": false,
@@ -4339,10 +4430,6 @@
         "lineage-rcmp-report-1951"
       ],
       "sourceDateModified": "2026-03-26",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "burnaby-rcmp-transfer-1950"
       ],
@@ -4388,6 +4475,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4403,10 +4496,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4440,6 +4529,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4455,10 +4550,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4488,6 +4579,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "municipal-service-confirmed",
       "exactBoundaryVerified": false,
@@ -4504,10 +4601,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2026-04-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4544,6 +4637,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4559,10 +4658,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4594,6 +4689,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4609,10 +4710,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-12-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4642,6 +4739,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -4658,10 +4761,6 @@
       ],
       "sourceDateModified": "2026-06-17",
       "parentUnitName": "Upper Fraser Valley Regional Detachment",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4698,6 +4797,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4713,10 +4818,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-05",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4756,6 +4857,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4771,10 +4878,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-11",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4813,6 +4916,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4828,10 +4937,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-12",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4867,6 +4972,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -4882,10 +4993,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-02-08",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -4982,6 +5089,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5000,10 +5113,6 @@
         "lineage-poco-heritage"
       ],
       "sourceDateModified": "2026-09-25",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "coquitlam-poco-rcmp-service-transfer-1950"
       ],
@@ -5038,6 +5147,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5053,10 +5168,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2026-04-07",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5098,6 +5209,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5113,10 +5230,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-05",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5148,6 +5261,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5163,10 +5282,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-08",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5204,6 +5319,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5219,10 +5340,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-12",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5255,6 +5372,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5270,10 +5393,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-12",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5312,6 +5431,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-detachment",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5328,10 +5453,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-13",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5361,6 +5482,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -5377,10 +5504,6 @@
       ],
       "sourceDateModified": "2025-02-06",
       "parentUnitName": "Elk Valley RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5410,6 +5533,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -5426,10 +5555,6 @@
       ],
       "sourceDateModified": "2025-01-28",
       "parentUnitName": "Vernon North Okanagan RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5459,6 +5584,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -5475,10 +5606,6 @@
       ],
       "sourceDateModified": "2025-01-28",
       "parentUnitName": "Vernon North Okanagan RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5508,6 +5635,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -5524,10 +5657,6 @@
       ],
       "sourceDateModified": "2025-02-05",
       "parentUnitName": "Elk Valley RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5557,6 +5686,12 @@
       "category": "rcmp",
       "status": "directory-referral",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "directory-referral",
       "verification": "official-referral",
       "exactBoundaryVerified": false,
@@ -5571,10 +5706,6 @@
         "rcmp-directory",
         "rcmp-alexis-creek-source-3"
       ],
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5611,6 +5742,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5626,10 +5763,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2026-04-14",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5665,6 +5798,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5680,10 +5819,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5713,6 +5848,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5728,10 +5869,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5765,6 +5902,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5780,10 +5923,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2026-04-27",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5813,6 +5952,12 @@
       "category": "rcmp",
       "status": "directory-referral",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "directory-referral",
       "verification": "official-referral",
       "exactBoundaryVerified": false,
@@ -5827,10 +5972,6 @@
         "rcmp-directory",
         "rcmp-agassiz-source-3"
       ],
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5868,6 +6009,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5883,10 +6030,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5918,6 +6061,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -5933,10 +6082,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -5966,6 +6111,12 @@
       "category": "rcmp",
       "status": "directory-referral",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "directory-referral",
       "verification": "official-referral",
       "exactBoundaryVerified": false,
@@ -5980,10 +6131,6 @@
         "rcmp-directory",
         "rcmp-alexis-creek-source-3"
       ],
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6013,6 +6160,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -6029,10 +6182,6 @@
       ],
       "sourceDateModified": "2026-06-17",
       "parentUnitName": "Upper Fraser Valley Regional Detachment",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6065,6 +6214,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6080,10 +6235,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6113,6 +6264,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "municipal-service-confirmed",
       "exactBoundaryVerified": false,
@@ -6129,10 +6286,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-20",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6172,6 +6325,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6187,10 +6346,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-11-12",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6228,6 +6383,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6243,10 +6404,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-11-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [
         "City Archives police records and the 1951 federal RCMP municipal inventory were located. A direct municipal-force founding record and the claimed 1938 BCPP handover were not verified sufficiently for a dated lineage edge; no guessed transition is added."
@@ -6278,6 +6435,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "municipal-service-confirmed",
       "exactBoundaryVerified": false,
@@ -6295,10 +6458,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-21",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6375,6 +6534,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6392,10 +6557,6 @@
         "lineage-rcmp-report-1951"
       ],
       "sourceDateModified": "2024-12-19",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "kelowna-rcmp-service-transfer-1950"
       ],
@@ -6432,6 +6593,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6447,10 +6614,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-05",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6485,6 +6648,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6500,10 +6669,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2026-06-15",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6535,6 +6700,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6550,10 +6721,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2024-12-24",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6590,6 +6757,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6605,10 +6778,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2026-06-25",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6638,6 +6807,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "municipal-service-confirmed",
       "exactBoundaryVerified": false,
@@ -6654,10 +6829,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-21",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6693,6 +6864,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -6708,10 +6885,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2024-12-31",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -6918,6 +7091,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "service-confirmed-administration-review",
       "exactBoundaryVerified": false,
@@ -6942,10 +7121,6 @@
         "lineage-langley-township-proposal"
       ],
       "sourceDateModified": "2025-02-10",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "langley-capital-agreement-1993",
         "barnston-unit-operates-from-langley-2022",
@@ -6987,6 +7162,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7002,10 +7183,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-31",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7038,6 +7215,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7053,10 +7236,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7090,6 +7269,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7105,10 +7290,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2026-04-09",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7138,6 +7319,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -7154,10 +7341,6 @@
       ],
       "sourceDateModified": "2025-01-23",
       "parentUnitName": "Vernon North Okanagan RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7193,6 +7376,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7208,10 +7397,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-07",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7242,6 +7427,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7257,10 +7448,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-07",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7355,6 +7542,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-service-description",
       "exactBoundaryVerified": false,
@@ -7373,10 +7566,6 @@
         "rcmp-pitt-meadows-source-2"
       ],
       "sourceDateModified": "2026-04-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "ridge-meadows-split-2026"
       ],
@@ -7410,6 +7599,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7425,10 +7620,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-07",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7461,6 +7652,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7476,10 +7673,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-08",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7515,6 +7708,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7530,10 +7729,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-08",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7563,6 +7758,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -7579,10 +7780,6 @@
       ],
       "sourceDateModified": "2025-01-22",
       "parentUnitName": "Grand Forks RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7613,6 +7810,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7628,10 +7831,6 @@
         "rcmp-agassiz-source-3"
       ],
       "sourceDateModified": "2025-03-08",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7667,6 +7866,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7682,10 +7887,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2026-06-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7763,6 +7964,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7780,10 +7987,6 @@
         "lineage-rcmp-report-1951"
       ],
       "sourceDateModified": "2024-11-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "nanaimo-rcmp-service-transfer-1950"
       ],
@@ -7831,6 +8034,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7844,10 +8053,6 @@
         "rcmp-nelson-source-2"
       ],
       "sourceDateModified": "2025-01-15",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7888,6 +8093,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7903,10 +8114,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-14",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7941,6 +8148,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -7956,10 +8169,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-14",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -7991,6 +8200,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8006,10 +8221,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-14",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8088,6 +8299,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8105,10 +8322,6 @@
         "lineage-rcmp-report-1951"
       ],
       "sourceDateModified": "2025-03-04",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "north-vancouver-rcmp-transfer-1950"
       ],
@@ -8150,6 +8363,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8165,10 +8384,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2026-05-08",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8211,6 +8426,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8226,10 +8447,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2024-12-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8255,6 +8472,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -8271,10 +8494,6 @@
       ],
       "sourceDateModified": "2024-12-16",
       "parentUnitName": "Penticton South Okanagan Similkameen Regional Detachment",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8307,6 +8526,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8322,10 +8547,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8358,6 +8579,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8373,10 +8600,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2024-12-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8408,6 +8631,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8424,10 +8653,6 @@
       ],
       "sourceDateModified": "2025-01-22",
       "parentUnitName": "Sea to Sky RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8461,6 +8686,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8476,10 +8707,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2024-12-23",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8575,6 +8802,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8592,10 +8825,6 @@
         "lineage-ridge-meadows-split-2026"
       ],
       "sourceDateModified": "2026-04-01",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "ridge-meadows-split-2026"
       ],
@@ -8633,6 +8862,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8648,10 +8883,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2024-12-23",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8681,6 +8912,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "satellite-office",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -8697,10 +8934,6 @@
       ],
       "sourceDateModified": "2024-12-23",
       "parentUnitName": "Port Hardy RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8734,6 +8967,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8749,10 +8988,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8788,6 +9023,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8803,10 +9044,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8844,6 +9081,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8859,10 +9102,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-09-29",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -8895,6 +9134,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8912,10 +9157,6 @@
         "lineage-rcmp-report-1951"
       ],
       "sourceDateModified": "2026-08-06",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [
         "The municipal force’s 1915–1925 period is reported by UNBC from original archival research. Exact founding and municipal-to-BCPP handover dates still need direct records. The 1951 federal municipal inventory proves RCMP service by March 31, 1951 but does not itself establish the precise local takeover date."
@@ -8952,6 +9193,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -8967,10 +9214,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-15",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9006,6 +9249,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9021,10 +9270,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2026-04-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9057,6 +9302,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9072,10 +9323,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-15",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9106,6 +9353,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9121,10 +9374,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-15",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9155,6 +9404,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-service-description",
       "exactBoundaryVerified": false,
@@ -9172,10 +9427,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9247,6 +9498,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-service-description",
       "exactBoundaryVerified": false,
@@ -9263,10 +9520,6 @@
         "lineage-richmond-archives"
       ],
       "sourceDateModified": "2024-10-30",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [
         "richmond-rcmp-transfer-1950"
       ],
@@ -9305,6 +9558,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9320,10 +9579,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2026-05-13",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9372,6 +9627,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-service-description",
       "exactBoundaryVerified": false,
@@ -9388,10 +9649,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9421,6 +9678,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-service-description",
       "exactBoundaryVerified": false,
@@ -9437,10 +9700,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9471,6 +9730,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9486,10 +9751,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9522,6 +9783,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9537,10 +9804,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9573,6 +9836,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9588,10 +9857,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9626,6 +9891,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9641,10 +9912,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9680,6 +9947,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9695,10 +9968,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-22",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9731,6 +10000,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9746,10 +10021,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9784,6 +10055,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9799,10 +10076,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9832,6 +10105,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -9848,10 +10127,6 @@
       ],
       "sourceDateModified": "2025-02-06",
       "parentUnitName": "Elk Valley RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9882,6 +10157,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9898,10 +10179,6 @@
       ],
       "sourceDateModified": "2024-12-17",
       "parentUnitName": "Sea to Sky RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9931,6 +10208,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -9946,10 +10229,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-09-05",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -9979,6 +10258,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "municipal-service-confirmed",
       "exactBoundaryVerified": false,
@@ -9995,10 +10280,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-02",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10031,6 +10312,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10046,10 +10333,6 @@
         "rcmp-agassiz-source-3"
       ],
       "sourceDateModified": "2025-09-30",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10079,6 +10362,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10094,10 +10383,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-08-21",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10127,6 +10412,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "satellite-office",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -10143,10 +10434,6 @@
       ],
       "sourceDateModified": "2025-02-05",
       "parentUnitName": "Dease Lake RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10180,6 +10467,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10195,10 +10488,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10228,6 +10517,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "satellite-office",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -10244,10 +10539,6 @@
       ],
       "sourceDateModified": "2025-02-05",
       "parentUnitName": "Powell River RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10285,6 +10576,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10300,10 +10597,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2024-12-17",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10337,6 +10630,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10352,10 +10651,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10386,6 +10681,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10401,10 +10702,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10434,6 +10731,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10449,10 +10752,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10488,6 +10787,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10503,17 +10808,14 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
     },
     {
       "aliases": [
-        "University"
+        "University",
+        "UBC"
       ],
       "municipalities": [],
       "communities": [
@@ -10538,6 +10840,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10553,10 +10861,6 @@
         "rcmp-agassiz-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10589,6 +10893,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-detachment",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10604,10 +10914,6 @@
         "rcmp-agassiz-source-3"
       ],
       "sourceDateModified": "2024-12-16",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10640,6 +10946,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10655,10 +10967,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-08-21",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10688,6 +10996,12 @@
       "category": "rcmp",
       "status": "directory-referral",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "directory-referral",
       "verification": "official-referral",
       "exactBoundaryVerified": false,
@@ -10702,10 +11016,6 @@
         "rcmp-directory",
         "rcmp-agassiz-source-3"
       ],
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10737,6 +11047,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10752,10 +11068,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10797,6 +11109,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-detachment",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10812,10 +11130,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-02-04",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10848,6 +11162,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10863,10 +11183,6 @@
         "rcmp-armstrong-source-3"
       ],
       "sourceDateModified": "2025-04-23",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10902,6 +11218,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -10917,10 +11239,6 @@
         "rcmp-ahousaht-source-3"
       ],
       "sourceDateModified": "2026-09-29",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10946,6 +11264,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "regional-subunit",
       "verification": "published-parent-relationship",
       "exactBoundaryVerified": false,
@@ -10962,10 +11286,6 @@
       ],
       "sourceDateModified": "2024-12-17",
       "parentUnitName": "Sea to Sky RCMP",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -10995,6 +11315,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "municipal-service-confirmed",
       "exactBoundaryVerified": false,
@@ -11011,10 +11337,6 @@
         "rcmp-agassiz-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -11053,6 +11375,12 @@
       "category": "rcmp",
       "status": "current",
       "parentId": "bc-rcmp",
+      "artwork": {
+        "status": "shared-parent",
+        "galleryCollection": "collected-bc-rcmp",
+        "url": "https://rcmp.ca/en/bc",
+        "note": "This entry shares the national RCMP signature. No separate local logo is claimed."
+      },
       "recordKind": "detachment-directory-entry",
       "verification": "published-community-list",
       "exactBoundaryVerified": false,
@@ -11068,10 +11396,6 @@
         "rcmp-alexis-creek-source-3"
       ],
       "sourceDateModified": "2025-01-03",
-      "artwork": {
-        "status": "not-yet-catalogued",
-        "note": "A separate artwork acquisition has not yet been documented for this record."
-      },
       "historyEventIds": [],
       "historyGaps": [],
       "historyCoverage": "not-yet-documented"
@@ -11277,10 +11601,12 @@
       ],
       "artwork": {
         "status": "existing-gallery-holdings",
-        "note": "Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.",
+        "note": "The gallery holds original vector artwork. Each file has its own source and observation date.",
         "armsHolder": "metro-vancouver-transit-police",
         "galleryCollection": "collected-metro-vancouver-transit-police",
-        "url": "https://www.gg.ca/en/heraldry/public-register/project/1363"
+        "file": "identity-collected/police/metro-vancouver-transit-police-shield.svg",
+        "format": "svg",
+        "url": "https://transitpolice.ca/wp-content/uploads/_pda/2023/11/Transit-Police-Strategic-Plan-20211208-v10-FINAL-printready4.pdf#page=1"
       },
       "employerSlug": "metro-vancouver-transit-police",
       "identitySubject": "metro-vancouver-transit-police",
@@ -11323,8 +11649,11 @@
         "police-cn-source-3"
       ],
       "artwork": {
-        "status": "source-lead",
-        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-police-cn",
+        "file": "identity-collected/police/police-cn-badges.png",
+        "format": "png",
         "url": "https://www.cn.ca/en/safety/cn-police-service"
       },
       "identitySubject": "police-cn",
@@ -11641,8 +11970,11 @@
         "police-cfseu-bc-source-3"
       ],
       "artwork": {
-        "status": "source-lead",
-        "note": "An official identity or historical source is linked for further acquisition. No new logo file is claimed here.",
+        "status": "existing-gallery-holdings",
+        "note": "The gallery holds a published image. A matching source vector remains unverified.",
+        "galleryCollection": "collected-police-cfseu-bc",
+        "file": "identity-collected/police/police-cfseu-bc-white-badge.png",
+        "format": "png",
         "url": "https://cfseu.bc.ca/"
       },
       "identitySubject": "police-cfseu-bc",

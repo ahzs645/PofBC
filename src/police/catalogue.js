@@ -1,6 +1,7 @@
 // Police organizations and their published service responsibilities. The RCMP directory is a
 // separate kind of record: its regional units, satellite offices and referrals are not independent
 // police departments. Sources are resolved here so every export carries its evidence with it.
+import { POLICE_LOGOS, artworkKind, ARTWORK_LABELS } from './artwork.js'
 import municipal from './data/municipal.json' with { type: 'json' }
 import specialist from './data/specialized-history.json' with { type: 'json' }
 import directory from './data/rcmp.json' with { type: 'json' }
@@ -23,6 +24,7 @@ export const POLICE_CATEGORIES = [
 export const POLICE_BOUNDARY_REFERENCE = {
   title: 'Province of B.C. — Police Jurisdiction Boundaries',
   url: 'https://catalogue.data.gov.bc.ca/dataset/police-jurisdiction-boundaries',
+  viewerUrl: 'https://www.arcgis.com/apps/mapviewer/index.html?layers=98ef95370ac54d5cbe81581c3480ec02',
   serviceUrl: 'https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_admin_boundaries/MapServer/24',
   licenceUrl: 'https://bcgov.github.io/data-publication/pages/dps_licences.html',
   checkedAt: POLICE_AS_OF,
@@ -30,7 +32,7 @@ export const POLICE_BOUNDARY_REFERENCE = {
   notes: [
     'The official layer is a reference, not a verified map of the service areas in this directory. Its geometry has no confirmed current effective date.',
     'The inspected layer still labels Surrey as RCMP and combines the former Ridge Meadows area. It also classifies Stl’atl’imx as RCMP and includes a DND area among its independent labels.',
-    'The catalogue’s December 2026 metadata update does not establish that its policing boundaries were updated then.',
+    'The catalogue’s lineage records a November 5, 2019 update to the boundaries. Its December 2026 metadata update does not confirm newer assignments.',
     'The dataset is published as Access Only. Its boundary geometry is not redistributed here; the official catalogue and service remain linked for reference.'
   ]
 }
@@ -78,9 +80,6 @@ const ARMS_HOLDERS = new Set([
   'new-westminster-police', 'port-moody-police', 'saanich-police', 'surrey-police',
   'vancouver-police', 'victoria-police', 'west-vancouver-police'
 ])
-const GALLERY_HOLDERS = new Set([
-  'metro-vancouver-transit-police', 'new-westminster-police', 'saanich-police', 'vancouver-police'
-])
 const SALARY_EMPLOYERS = {
   'central-saanich-police': 'central-saanich-police', 'delta-police': 'delta-police',
   'metro-vancouver-transit-police': 'metro-vancouver-transit-police', 'nelson-police': 'nelson-police',
@@ -89,18 +88,24 @@ const SALARY_EMPLOYERS = {
   'vancouver-police': 'vancouver-police', 'victoria-police': 'victoria-police'
 }
 function artworkOf(id, lead) {
+  const logo = POLICE_LOGOS.get(id)
+  const heraldry = ARMS_HOLDERS.has(id)
+  const url = logo?.sourcePage ?? lead
   return {
-    status: GALLERY_HOLDERS.has(id) ? 'existing-gallery-holdings' : ARMS_HOLDERS.has(id) ? 'existing-heraldic-holdings' : lead ? 'source-lead' : 'not-yet-catalogued',
-    note: GALLERY_HOLDERS.has(id)
-      ? 'Official source-vector artwork is held in the gallery, with publication or observation dates recorded for each specimen. Heraldic grant illustrations remain separate from operational logo specimens.'
-      : ARMS_HOLDERS.has(id)
-      ? 'Published heraldic artwork is already held in Coats of Arms. A grant or registration dates that specimen; it does not automatically date adoption of a current operational logo.'
-      : lead ? 'An official identity or historical source is linked for further acquisition. No new logo file is claimed here.'
-        : 'A separate artwork acquisition has not yet been documented for this record.',
-    ...(ARMS_HOLDERS.has(id) ? { armsHolder: id } : {}),
-    ...(GALLERY_HOLDERS.has(id) ? { galleryCollection: `collected-${id}` } : {}),
-    ...(id === 'sub-independent-investigations-office' ? { status: 'existing-gallery-holdings', galleryCollection: 'collected-sub-independent-investigations-office', note: 'The existing gallery holds source SVG versions of the IIO identity. Each specimen retains its own source and observation date.' } : {}),
-    ...(lead ? { url: lead } : {})
+    status: logo ? 'existing-gallery-holdings' : heraldry ? 'existing-heraldic-holdings' : lead ? 'source-lead' : 'not-yet-catalogued',
+    note: logo
+      ? logo.isVector ? 'The gallery holds original vector artwork. Each file has its own source and observation date.'
+        : 'The gallery holds a published image. A matching source vector remains unverified.'
+      : heraldry ? 'The heraldic register documents this badge. A separate operational logo has yet to be verified.'
+        : lead ? 'An official identity or historical source is linked for further acquisition. No new logo file is claimed here.'
+          : 'A separate artwork acquisition has not yet been documented for this record.',
+    ...(heraldry ? { armsHolder: id } : {}),
+    ...(id === 'vancouver-police' ? { relatedMark: {
+      collection: 'collected-municipality-vancouver', id: 'vancouver-police-department-2018',
+      label: 'Colour logo in the 2018 city guide'
+    } } : {}),
+    ...(logo ? { galleryCollection: `collected-${id}`, file: logo.file, format: logo.format } : {}),
+    ...(url ? { url } : {})
   }
 }
 function normalize(record) {
@@ -125,6 +130,7 @@ const municipalRecords = municipal.departments.map((record) => {
   }
   return normalize({
     ...record, category,
+    ...(record.id === 'abbotsford-police' ? { aliases: unique([...(record.aliases ?? []), 'AbbyPD']) } : {}),
     communities: unique([...(record.communities ?? []), ...(record.additionalServedAreas ?? []).map((area) => area.name)]),
     sources: unique([...record.sources, 'police-act-38']),
     jurisdictionNotes: notes,
@@ -189,9 +195,13 @@ const rcmpRecords = directory.records.map((entry) => {
   }, `${entry.id}-source-${index + 1}`))
   const alias = entry.recordKind === 'directory-referral'
   return normalize({
-    id: entry.id, name: entry.name, aliases: unique([entry.directoryName, ...(entry.predecessorNames ?? [])]),
+    id: entry.id, name: entry.name, aliases: unique([entry.directoryName, ...(entry.predecessorNames ?? []), entry.id === 'rcmp-university' && 'UBC']),
     directoryName: entry.directoryName, category: 'rcmp', status: alias ? 'directory-referral' : 'current',
     parentId: 'bc-rcmp',
+    artwork: {
+      status: 'shared-parent', galleryCollection: 'collected-bc-rcmp', url: POLICE_LOGOS.get('bc-rcmp').sourcePage,
+      note: 'This entry shares the national RCMP signature. No separate local logo is claimed.'
+    },
     recordKind: entry.recordKind, verification: entry.verification,
     exactBoundaryVerified: false,
     homepageServiceListMissing: entry.homepageServiceListMissing,
@@ -281,9 +291,10 @@ const indexed = new Map(POLICE_RECORDS.map((record) => [record.id, fold([
   ...record.communities, record.district, record.boardName, record.jurisdictionSummary,
   ...record.jurisdictionNotes, record.parentUnitName
 ].filter(Boolean).join(' '))]))
-export function searchPoliceRecords({ query = '', category = 'all' } = {}) {
+export function searchPoliceRecords({ query = '', category = 'all', art = 'all' } = {}) {
   const words = fold(query).split(/\s+/).filter(Boolean)
   return POLICE_RECORDS.filter((record) => (!category || category === 'all' || record.category === category)
+    && (art === 'all' || artworkKind(record) === art)
     && words.every((word) => indexed.get(record.id).includes(word)))
 }
 
@@ -294,12 +305,13 @@ const csvCell = (value) => {
     return `"${safe.replaceAll('"', '""')}"`
 }
 export function policeCsv(records = POLICE_RECORDS) {
-  const header = ['id', 'name', 'category', 'status', 'record_kind', 'municipalities', 'published_communities', 'jurisdiction', 'jurisdiction_notes', 'governance', 'website', 'checked_at', 'source_urls', 'history_event_ids', 'history_coverage', 'history_gaps']
+  const header = ['id', 'name', 'category', 'status', 'record_kind', 'municipalities', 'published_communities', 'jurisdiction', 'jurisdiction_notes', 'governance', 'website', 'checked_at', 'source_urls', 'history_event_ids', 'history_coverage', 'history_gaps', 'artwork', 'gallery', 'heraldry', 'artwork_source']
   const rows = records.map((record) => [record.id, record.name, record.category, record.status,
     record.recordKind ?? record.type ?? '', record.municipalities.join('; '), record.communities.join('; '),
     record.jurisdictionSummary, record.jurisdictionNotes.join(' | '), record.boardName ?? '', record.website,
     record.checkedAt, policeSources(record).map((source) => source.url).join(' | '),
-    record.historyEventIds.join(' | '), record.historyCoverage, record.historyGaps.join(' | ')])
+    record.historyEventIds.join(' | '), record.historyCoverage, record.historyGaps.join(' | '),
+    ARTWORK_LABELS[artworkKind(record)], record.artwork.galleryCollection, record.artwork.armsHolder, record.artwork.url])
   return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 

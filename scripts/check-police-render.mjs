@@ -59,6 +59,17 @@ try {
   assert.ok(render('police=rcmp-fort-nelson').includes('police=rcmp-northern-rockies'))
   assert.ok(render('police=sub-independent-investigations-office').includes('logos=collected-sub-independent-investigations-office'))
 
+  assert.match(render('police-art=vector'), /7 entries/)
+  assert.match(servicePages.get('abbotsford-police'), /Download SVG/)
+  assert.match(servicePages.get('delta-police'), /Heraldry only/)
+  assert.match(servicePages.get('vancouver-police'), /mark=vancouver-police-department-2018/)
+  assert.match(servicePages.get('rcmp-hope'), /Shared RCMP identity/)
+  assert.ok(hasLink(render('police-mode=map&area=m-119'), serviceHref('surrey-police')))
+  assert.ok(hasLink(render('police-mode=map&area=r-08117'), serviceHref('stlatlimx-tribal-police')))
+  assert.match(render('police-mode=map&area=m-107'), /No service link has been confirmed/)
+  assert.match(render('police-mode=map&area=invalid'), /Unknown area/)
+  assert.match(render('police-mode=map&area=m-145'), /Municipal source/)
+
   // Every deep link must expose that transition's evidence and participants, independently
   // of the list's pagination. Shared events must also be visible from each participant page.
   const statusLabels = { completed: 'Recorded change', proposed: 'Proposal / review', planned: 'Planned', 'not-adopted': 'Not adopted' }

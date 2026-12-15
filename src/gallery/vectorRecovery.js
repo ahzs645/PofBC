@@ -12,10 +12,11 @@ import weeklySources from './weeklySourceArtwork.json' with { type: 'json' }
 import documentVectors from './documentVectorRecoveries.json' with { type: 'json' }
 import gapRecovery from './vectorGapRecovery20261211.json' with { type: 'json' }
 import trail from './trailVectorRecovery.json' with { type: 'json' }
+import police from '../police/data/artwork.json' with { type: 'json' }
 import { groupSpecimen } from './groupedSpecimens.js'
 
 /** Every package of recovered artwork, oldest first. */
-export const RECOVERY_PACKAGES = [recovery, vancouver, nwcc, readiness, municipalPublications, weeklySources, documentVectors, gapRecovery, trail]
+export const RECOVERY_PACKAGES = [recovery, vancouver, nwcc, readiness, municipalPublications, weeklySources, documentVectors, gapRecovery, trail, police]
 
 export const withVectorRecovery = (bodies) => {
   const held = new Set(bodies.map(({ id }) => id))

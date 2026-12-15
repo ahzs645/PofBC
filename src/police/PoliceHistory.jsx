@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import {
@@ -63,6 +63,14 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
   const family = POLICE_FAMILIES.find((entry) => entry.id === place.family)
   const focused = policeEventById(place.event)
   const results = useMemo(() => searchPoliceEvents({ query: place.query, type: place.change, status: place.historyStatus, familyId: place.family }), [place.query, place.change, place.historyStatus, place.family])
+  const listRef = useRef(null)
+  const showMore = () => setLimit(limit + 24)
+  useEffect(() => {
+    if (limit <= 24) return
+    const item = listRef.current?.children[limit - 24]
+    item?.focus({ preventScroll: true })
+    item?.scrollIntoView({ block: 'start' })
+  }, [limit])
   const shown = focused ? [focused] : results.slice(0, limit)
   const gaps = family ? POLICE_HISTORY_GAPS.filter((gap) => family.serviceIds.includes(gap.serviceId)) : POLICE_HISTORY_GAPS
   useEffect(() => { setLimit(24); setNotice('') }, [place.query, place.change, place.historyStatus, place.family, place.event])
@@ -106,9 +114,9 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
     </div>
     {notice && <p className="police__download-notice" role="status">{notice}</p>}
     {place.event && !focused ? <div className="police__empty"><h4>Transition not found</h4><p>This address does not identify a documented transition. Choose a connected history or clear the filters.</p></div>
-      : shown.length ? <ol className="police-history__events">{shown.map((event) => <li key={event.id}><PoliceEventCard event={event} onSelect={onSelect} onFocus={focused ? undefined : onFocus} /></li>)}</ol>
+      : shown.length ? <ol ref={listRef} className="police-history__events">{shown.map((event) => <li key={event.id} tabIndex={-1}><PoliceEventCard event={event} onSelect={onSelect} onFocus={focused ? undefined : onFocus} /></li>)}</ol>
         : <div className="police__empty"><h4>No transitions match these filters</h4><p>Try a service name, another change type, or all connected histories.</p></div>}
-    {!place.event && shown.length < results.length && <button className="button button--ghost police__more" type="button" onClick={() => setLimit((n) => n + 24)}>Show {Math.min(24, results.length - shown.length)} more events</button>}
+    {!place.event && shown.length < results.length && <button className="button button--ghost police__more" type="button" onClick={showMore}>Show {Math.min(24, results.length - shown.length)} more events</button>}
     <Disclosure summary="How to read the connections" hint="Types, dates and unresolved history">
       <dl className="police__scope-guide">{POLICE_EVENT_TYPES.map((type) => <div key={type.id}><dt>{type.label}</dt><dd>{type.description}</dd></div>)}</dl>
       <p>Year-only and month-only dates retain their source’s precision. An appointment, legal designation, operational start and later artwork sighting can be different events. Planned and proposed changes do not establish completed successors.</p>

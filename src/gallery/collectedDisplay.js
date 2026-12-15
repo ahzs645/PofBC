@@ -7891,6 +7891,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "metro-vancouver-transit-police-shield": {
+  "light": {
+   "file": "identity-display/metro-vancouver-transit-police-shield.light.svg",
+   "aspect": 0.8179,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/metro-vancouver-transit-police-shield.light.svg",
+   "aspect": 0.8179,
+   "recoloured": false
+  }
+ },
  "source-expanded-creative-bc-website-logo": {
   "light": {
    "file": "identity-display/source-expanded-creative-bc-website-logo.light.svg",
@@ -16945,6 +16957,30 @@ export const COLLECTED_DISPLAY = {
    "aspect": 0.8502,
    "recoloured": false,
    "plate": true
+  }
+ },
+ "abbotsford-police-reverse-signature": {
+  "light": {
+   "file": "identity-display/abbotsford-police-reverse-signature.light.svg",
+   "aspect": 0.6848,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/abbotsford-police-reverse-signature.dark.svg",
+   "aspect": 0.6848,
+   "recoloured": false
+  }
+ },
+ "bc-rcmp-bilingual-signature": {
+  "light": {
+   "file": "identity-display/bc-rcmp-bilingual-signature.light.svg",
+   "aspect": 5.6804,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-rcmp-bilingual-signature.dark.svg",
+   "aspect": 5.6804,
+   "recoloured": true
   }
  },
  "vector-bc-public-service-where-ideas-work-2023-reverse": {

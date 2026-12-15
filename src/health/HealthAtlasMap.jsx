@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Map, MapControls, MapFillLayer, MapLineLayer, MapMarker, MarkerContent, geojsonBasemapStyle, useMap,
+  Map, MapControls, MapCircleLayer, MapFillLayer, MapLineLayer, MapMarker, MarkerContent, geojsonBasemapStyle, useMap,
 } from '@pgmaps/geo-toolkit/map'
 import { escapeHtml } from '@pgmaps/geo-toolkit/ui'
 import '@pgmaps/geo-toolkit/styles.css'
@@ -33,19 +33,26 @@ const tooltip = (properties) => `<div class="hm-tip">${escapeHtml(properties.nam
 
 // Frames the province or the selection, and brings a newly selected area into view when it is off
 // screen or too small to see; otherwise the reader's view is left alone.
-function Camera({ regions, selected, command }) {
+function Camera({ regions, selected, command, smallAreas }) {
   const { map, isLoaded } = useMap()
   const all = useMemo(() => featureBounds(regions?.features ?? []) ?? BC, [regions])
-  const fit = (bounds, duration = 450) => map?.fitBounds(padBounds(bounds), { padding: 24, duration, maxZoom: 9 })
+  const fit = (bounds, duration = 450) => map?.fitBounds(
+    smallAreas ? padBounds(bounds, .15, .003) : padBounds(bounds),
+    { padding: 24, duration, maxZoom: smallAreas ? 15 : 9 }
+  )
   useEffect(() => { if (map && isLoaded) fit(all, 0) }, [map, isLoaded]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!map || !isLoaded || !selected) return
+    if (!map || !isLoaded) return
+    if (!selected) {
+      if (smallAreas) fit(all, 0)
+      return
+    }
     const bounds = featureBounds([selected])
-    if (bounds && (!isInside(bounds, map.getBounds()) || isSmall(bounds, map))) fit(bounds)
+    if (bounds && (smallAreas || !isInside(bounds, map.getBounds()) || isSmall(bounds, map))) fit(bounds)
   }, [map, isLoaded, selected?.properties.id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!command || !map || !isLoaded) return
-    if (command.to === 'province') fit(all)
+    if (command.to === 'province') fit(smallAreas ? BC : all)
     else if (selected) fit(featureBounds([selected]) ?? all)
   }, [command]) // eslint-disable-line react-hooks/exhaustive-deps
   return null
@@ -79,7 +86,7 @@ function Labels({ features, selectedId, onSelect }) {
 // Province map for one historical framework, drawn with geo-toolkit (MapLibre) on an offline
 // basemap built from the province outline. Region shapes come from the boundary files; the
 // optional overlay is the printed source map, georectified.
-export function HealthAtlasMap({ base, regions, overlay, overlayOpacity = .75, selectedId, onSelect, frameworkLabel }) {
+export function HealthAtlasMap({ base, regions, overlay, overlayOpacity = .75, selectedId, onSelect, frameworkLabel, showPoints = false }) {
   const { name: theme } = useSiteTheme()
   const palette = PALETTE[theme] ?? PALETTE.light
   const styles = useMemo(() => {
@@ -87,6 +94,14 @@ export function HealthAtlasMap({ base, regions, overlay, overlayOpacity = .75, s
     return { light: style(PALETTE.light), dark: style(PALETTE.dark) }
   }, [base])
   const features = regions?.features ?? []
+  // Small administrative areas disappear at provincial scale. Keep a selectable
+  // point on each polygon until the outlines are large enough to use directly.
+  const points = useMemo(() => showPoints && ({
+    type: 'FeatureCollection',
+    features: regions.features.map(({ properties }) => ({
+      type: 'Feature', properties, geometry: { type: 'Point', coordinates: properties.labelPoint }
+    }))
+  }), [regions, showPoints])
   const selected = features.find((feature) => feature.properties.id === selectedId) ?? null
   const [command, setCommand] = useState(null)
   const [failed, setFailed] = useState(false)
@@ -94,7 +109,7 @@ export function HealthAtlasMap({ base, regions, overlay, overlayOpacity = .75, s
 
   if (failed) {
     return <div className="hm-map hm-map--failed" role="alert">
-      <p>This browser could not start the map (it needs WebGL). The list below and the downloads still work.</p>
+      <p>This browser could not start the map (it needs WebGL). You can still select an area from the list.</p>
     </div>
   }
 
@@ -109,7 +124,7 @@ export function HealthAtlasMap({ base, regions, overlay, overlayOpacity = .75, s
       styles={styles}
       bounds={BC}
       minZoom={3}
-      maxZoom={11}
+      maxZoom={showPoints ? 16 : 11}
       attributionControl={false}
       rtlTextPlugin={false}
       showLoadingOverlay={false}
@@ -161,8 +176,13 @@ export function HealthAtlasMap({ base, regions, overlay, overlayOpacity = .75, s
         lineWidth={0}
         onFeatureClick={(id) => onSelect(String(id))}
       />
+      {points && <MapCircleLayer data={points} layerOrder={5} idProperty="id"
+        color={regionFill(palette.regions)} strokeColor={palette.edge}
+        radius={['interpolate', ['linear'], ['zoom'], 6, 5, 10, 3, 13, 0]}
+        selectedId={selectedId ?? null} selectionColor={palette.select}
+        hoverHtml={tooltip} onFeatureClick={(id) => onSelect(String(id))} />}
       <Labels features={features} selectedId={selectedId} onSelect={onSelect} />
-      <Camera regions={regions} selected={selected} command={command} />
+      <Camera smallAreas={showPoints} regions={regions} selected={selected} command={command} />
     </Map>
     <div className="hm-readout" aria-live="polite">{selected?.properties.name ?? 'Select an area on the map'}</div>
   </div>
