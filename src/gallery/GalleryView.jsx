@@ -18,6 +18,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { formatEventDate } from '../government/events.js'
 import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
 import { withOrganizationLinks } from '../government/organizationLinks.js'
+import { DesignHistory, HistoryLink } from './DesignHistory.jsx'
 import { ColourField } from '../site/ColourField.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
@@ -616,6 +617,7 @@ const Sources = ({ sources }) => sources?.length > 0 && (
         {index > 0 && '; '}
         {/* A printed source not found online is named, with no link. */}
         {source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : <cite>{source.title}</cite>}
+        {source.archive && <> (<a href={source.archive} target="_blank" rel="noreferrer">archived copy</a>)</>}
         {source.locator && <span className="gallery__sources-locator">, {source.locator}</span>}
       </span>
     ))}
@@ -759,6 +761,7 @@ const EraMore = ({ era }) => {
   return (
     <Disclosure className="gallery__era-more" summary={dated ? 'Dates & sources' : 'Sources'}>
       <EraDates era={era} />
+      {era.guide && <SiteLink to={{ view: 'guides', ...era.guide }}>Read the reconstructed manual · {era.guide.page}</SiteLink>}
       <SeenAt urls={era.seenAt} />
       <Sources sources={era.sources} />
     </Disclosure>
@@ -1052,7 +1055,11 @@ const BrowseResults = ({ query, type, theme, onChooseCollection, onOpenMark, onO
   )
 }
 
-export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
+export const GalleryView = (props) => readParam('story') === 'design-history'
+  ? <DesignHistory onOpenInGenerator={props.onOpenInGenerator} />
+  : <LogoGallery {...props} />
+
+const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
   const { name: theme } = useSiteTheme()
   const [collectionId, setCollectionId] = useState(readCollection)
   const [openId, setOpenId] = useState(readMark)
@@ -1238,6 +1245,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             {markTimeline.eras.map(eraSection)}
           </section>
         )}
+        {(collection?.id === 'bc-hydro' || open.id === 'best-place-on-earth') && <HistoryLink />}
         <RailwayHistory history={collection?.railwayHistory} compact />
         {collection?.shelf === 'events' && <p><SiteLink to={{ view: 'events', event: collection.id }}>Explore the {collection.label} event →</SiteLink></p>}
         {initiativeId && <InitiativeLink id={initiativeId} />}
@@ -1272,6 +1280,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             value={organizationType} onChange={selectCategory} searchable={false} />
           {mode === 'timeline' && !query.trim() && <TimelineScrubber sections={sections} year={year} onYear={pickYear} />}
         </div>
+        {!query.trim() && !organizationType && !mode && <HistoryLink />}
         {query.trim()
           ? <BrowseResults query={query} type={organizationType} theme={theme} onChooseCollection={choose} onOpenMark={openFound} onOpenSubject={openSubject} />
           : mode === 'all'
@@ -1348,6 +1357,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
 
       {collection.initiativeId && <InitiativeLink id={collection.initiativeId} />}
       <GalleryHistory id={collection.historyId ?? collection.graphNode} theme={theme} onChooseCollection={choose} onOpenSubject={openSubject} hasTimeline={Boolean(eras)} showPreviews />
+      {['bc-hydro', 'bc-mark'].includes(collection.id) && <HistoryLink />}
 
       {timeline}
       {collection.eras

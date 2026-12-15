@@ -3,7 +3,7 @@
 // TeX Gyre Termes Regular (c) 2006–2009 B. Jackowski and J.M. Nowacki, on behalf of TeX Users
 // Groups — a derivative of URW's Nimbus Roman No9 L, distributed under the LaTeX Project Public
 // License 1.3c (GUST Font License). The substitute the historical BC Hydro signatures are set in;
-// their own typeface was never recovered.
+// the 1983 manual names Times Roman, with a custom fit for each signature.
 //
 // Units are 1/1000 em. Boxes are [left, top, right, bottom] from the pen, y downward; outlines are
 // SVG path data in the same frame, baseline at zero.

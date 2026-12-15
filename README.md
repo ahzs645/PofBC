@@ -583,13 +583,24 @@ cannot be compared at all: its arms are an embedded raster in the source file. A
 
 ---
 
+## Design history in Logos
+
+[BC Hydro & the Province](?view=gallery&story=design-history) compares three Hydro marks and
+five provincial examples with the images that help date them. Select a mark to open its studio.
+Select an archival image for a larger view, use the arrow keys to compare examples and press
+Escape to close. The 41 provincial variants are grouped by language and use.
+
+[Sources and limits](research/identity/design-history.md) documents the catalogue records, the
+archived website images and the original files. The historical images stay separate from studio
+artwork.
+
 ## BC Hydro, in the gallery
 
 The gallery's second collection is BC Hydro, in its three identities, oldest first. Each opens in
 the generator's own layout: the preview stage with its backdrop control, then a column of panels
 ending in the same Download panel (SVG, PDF, PNG, WebP, JPEG).
 
-| | 1961–1990 | 1990–2016 | 2016–present |
+| | 1961 design | Around 1990 | By November 2015 |
 |---|---|---|---|
 | The mark | Jim Rimmer's ringed H beside "B.C.Hydro" | "BC hydro" in a heavy slab, the symbol squared off after it | The symbol as a circle before "BC Hydro", with "Power smart" |
 | Where it comes from | Rebuilt from five pages of its identity manual | Lifted from the supplied Illustrator file ([`artwork/hydro/bc-hydro-1990.ai`](artwork/hydro)) | Lifted from BC Hydro's February 2020 brand guidelines ([`artwork/hydro/brand-guidelines-2020-logo.pdf`](artwork/hydro), its two logo pages) |
@@ -610,7 +621,7 @@ defaults to the guidelines' own unit, one symbol's width on every side. The colo
 guidelines' digital values (Grass `#50b848`, Sea `#10a3c8`, Granite `#3e3935`), not the slightly
 different print conversions in the PDF's artwork.
 
-The 1961 signature is the larger piece of work, because nothing of it survives as artwork:
+The gallery reconstructs the historical signatures from the manual. No production master is on file.
 
 | | |
 |---|---|
@@ -629,9 +640,9 @@ declared, never read off a hex colour — the manual's percentages describe ink 
 screen colour cannot establish. Where the manual gives no number (how much to enlarge a reversed
 signature), the view says so rather than inventing one.
 
-**The lettering is set in TeX Gyre Termes.** The original typeface was never recovered; the
-reconstruction was fitted against Nimbus Roman, and Termes is its free derivative, with identical
-widths. Because Termes is under the LaTeX Project Public License, its metrics, kerning and outlines
+**The lettering is set in TeX Gyre Termes.** The June 1983 manual names Times Roman (H03).
+The precise fitted lettering is unavailable. The reconstruction uses the widths of Nimbus Roman
+and its free derivative Termes. Because Termes is under the LaTeX Project Public License, its metrics, kerning and outlines
 are committed (`src/hydro/serif.js`, from `npm run build:hydro-serif`), unlike Helvetica and Adobe
 Garamond — so the layout runs in Node, and the lettering draws identically on every machine with no
 font installed. Exports outline it by default; live text asks for Termes, then Nimbus Roman, then

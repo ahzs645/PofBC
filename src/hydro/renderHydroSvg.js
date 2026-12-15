@@ -99,8 +99,8 @@ export const renderHydroSvg = (settings, {
     `<title id="${prefix}-title">${escapeXml(titleOf(settings))}, historical B.C. Hydro reconstruction</title>` +
     (info
       ? `<desc>Unofficial reconstruction from a historical BC Hydro identity manual; not current BC Hydro brand guidance. ` +
-        `Lettering is set in TeX Gyre Termes, a substitute for the unrecovered original. Screen colours are approximations; ` +
-        `the manual’s print recipe is kept in the metadata.</desc>` +
+        `Lettering is set in TeX Gyre Termes, a substitute for the 1983 manual’s Times Roman. Screen colours are approximate. ` +
+        `The metadata includes the manual’s print recipe.</desc>` +
         `<metadata id="${prefix}-settings">${escapeXml(JSON.stringify(info))}</metadata>`
       : '') +
     (background

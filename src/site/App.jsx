@@ -504,6 +504,7 @@ export const App = () => {
       {view === 'gallery' && (
         <Suspense fallback={<p className="gallery__intro">Loading the gallery…</p>}>
           <GalleryView
+            key={visit}
             onOpenGovernment={openInGovernment}
             onOpenInGenerator={(patch) => {
               update(patch)

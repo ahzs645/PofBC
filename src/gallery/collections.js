@@ -18,6 +18,7 @@
 import { BC_CENTENARY } from './bcCentenary.js'
 import { HANDLE_WITH_CARE } from './handleWithCare.js'
 import { handleWithCareSources } from '../initiatives/handleWithCareSources.js'
+import { hydroCatalogue, hydroDates, hydroHeader, hydroHistory, hydroLogos } from './designSources.js'
 import { BCTS_ENTRIES, ONE_OFFS } from './oneOffs.js'
 import { COLLECTION_ERAS, TIMELINES, timelineKeyOf } from './timelines.js'
 import { LOGO_BRAND_GUIDELINES } from './logoBrandGuidelines.js'
@@ -103,12 +104,6 @@ const PUBLISHED = {
  * rest on is said here in brief, for the mark's own account of itself.
  */
 const DATED_BY_TIMELINE = (kind, years, note) => ({ kind, years, note: `${note} Its timeline cites the sources.` })
-
-const UNSOURCED = (years) => ({
-  kind: 'estimated_era',
-  years,
-  note: 'No record of adoption is cited for these dates in this project.'
-})
 
 const SUPPLIED_FIDELITY = 'Every shape is the supplied file’s own. Where and when that file was published ' +
   'is not recorded, and no side-by-side check of the drawing against it is recorded.'
@@ -310,12 +305,15 @@ const era = ({ identity, entries, ...rest }) => ({
   entries: entries.map((entry) => ({ identity, ...entry }))
 })
 
-const hydro = (entry) => ({ kind: 'hydro', years: '1961–1990', ...entry })
+// The gallery's year filter uses each entry's own span. The design date of the
+// corporate H cannot date the individual applications in the June 1983 manual.
+const hydro = (entry) => ({ kind: 'hydro', years: '1983 manual', ...entry })
 
 /** BC Hydro's 1961 signatures, and the applications their manual sets them out for. */
 export const HYDRO_ENTRIES = [
   hydro({
     id: 'bc-hydro-corporate',
+    years: '1961 design · seen through 1989',
     preset: 'standard',
     label: 'Corporate signature',
     note: 'The ringed symbol (an H of two four-pointed stars, green over blue) beside “B.C.Hydro”. ' +
@@ -1066,23 +1064,24 @@ export const GALLERY_COLLECTIONS = [
     eras: [
       era({
         id: 'bc-hydro-1961',
-        years: '1961–1990',
+        years: hydroDates.rimmer,
         label: 'The Rimmer signature',
-        note: 'Designed by Jim Rimmer and launched in 1961: a ringed H of two four-pointed stars, green ' +
-          'over blue, beside “B.C.Hydro” in a serif, drawn from five pages of its identity ' +
-          'manual: four signatures, and the rules for signs, backgrounds and vehicles, checked as you ' +
-          'go. The typeface was never recovered; the lettering is set in a close substitute.',
+        note: 'Canada Modern dates Jim Rimmer’s H to 1961. Its two four-pointed stars suggest water and a ' +
+          'spark of electricity. BC Hydro dates the creation of the authority to 1962. The June 1983 manual ' +
+          'pairs the ringed H with closely spaced Times Roman lettering.',
+        guide: { guide: 'hydro', page: 'H03' },
+        sources: [hydroCatalogue, hydroHistory, hydroLogos],
         identity: {
           provenance: 'reconstructed',
           fidelity: 'font substitution',
           fidelityNote: '“B.C.Hydro” is fitted letter by letter over the printed signature; every other ' +
-            'word is set in TeX Gyre Termes, standing in for a typeface that was never recovered. The ' +
+            'word uses TeX Gyre Termes, a substitute for the manual’s Times Roman. The ' +
             'colours are sampled from screenshots of the manual and are approximations.',
           applicability: {
             kind: 'estimated_era',
-            years: '1961–1990',
-            note: 'The manual pages carry no date or edition, and neither year is tied to a record of ' +
-              'adoption or retirement. The government graph dates the authority itself from March 1962.'
+            years: hydroDates.rimmer,
+            note: 'The catalogue dates the symbol. The June 1983 manual records the signatures, and ' +
+              'Logopedia shows a 1989 print sample. The date each application began is uncertain.'
           },
           rights: {
             status: 'unresolved',
@@ -1094,16 +1093,22 @@ export const GALLERY_COLLECTIONS = [
       }),
       era({
         id: 'bc-hydro-1990',
-        years: '1990–2016',
+        years: hydroDates.slab,
         label: 'BC hydro',
         note: 'The name reset in a heavy slab, “BC” green and “hydro” blue, with the symbol squared off ' +
-          'and set after it.',
+          'and set after it. Logopedia shows this arrangement in a print sample labelled 1993.',
+        sources: [hydroLogos],
         identity: {
           provenance: 'original_supplied',
           fidelity: 'partially compared',
           fidelityNote: 'Every shape is the supplied Illustrator file’s own, unchanged; no side-by-side ' +
             'check of the drawing against the file is recorded.',
-          applicability: UNSOURCED('1990–2016'),
+          applicability: {
+            kind: 'estimated_era',
+            years: hydroDates.slab,
+            note: 'Logopedia places the change in 1990, between print samples labelled 1989 and 1993. ' +
+              'The exact transition dates remain uncertain.'
+          },
           rights: HYDRO_RIGHTS
         },
         entries: [
@@ -1111,7 +1116,7 @@ export const GALLERY_COLLECTIONS = [
             id: 'bc-hydro-1990',
             kind: 'hydro-mark',
             mark: '1990',
-            years: '1990–2016',
+            years: 'Around 1990–2015',
             label: 'BC hydro',
             note: 'From the supplied Illustrator artwork. Any part can be recoloured.'
           },
@@ -1120,11 +1125,12 @@ export const GALLERY_COLLECTIONS = [
       }),
       era({
         id: 'bc-hydro-2016',
-        years: '2016–present',
+        years: hydroDates.current,
         label: 'BC Hydro, Power smart',
-        note: 'The logo in use today, from BC Hydro’s brand guidelines: the symbol made a circle and moved ' +
-          'to the front, a contemporary sans, and the “Power smart” tagline. Offered only in the ' +
-          'variations the guidelines give.',
+        note: 'The round H returns to the left of the name. Logopedia places the change in 2016, ' +
+          'but an archived BC Hydro web image shows this design with “Power smart” in November 2015. ' +
+          'The versions here come from the February 2020 brand guidelines.',
+        sources: [hydroHeader, hydroLogos],
         identity: {
           provenance: 'extracted_from_official_vector',
           fidelity: 'partially compared',
@@ -1132,10 +1138,10 @@ export const GALLERY_COLLECTIONS = [
             'versions are the same shapes as the colour one. The colours are the guidelines’ screen ' +
             'values rather than the PDF’s print conversion, and no side-by-side check is recorded.',
           applicability: {
-            kind: 'estimated_era',
-            years: '2016–present',
-            note: 'Shown in BC Hydro’s February 2020 brand guidelines; the 2016 start is not tied to a ' +
-              'source in this project.'
+            kind: 'dated_specimen',
+            years: '21 November 2015',
+            note: 'BC Hydro’s archived web header shows the colour logo with its tagline. The 2020 ' +
+              'guidelines document these variants. The launch date remains uncertain.'
           },
           rights: {
             status: 'unresolved',
@@ -1154,7 +1160,7 @@ export const GALLERY_COLLECTIONS = [
           mark: 'current',
           variant: variants[0],
           label,
-          years: '2016–present',
+          years: variants[0] === 'colour' ? 'Seen 2015–present' : '2020 guidelines',
           note: CURRENT_VARIANTS[variants[0]].hint,
           brandGuidelines: LOGO_BRAND_GUIDELINES[`bc-hydro-current-${variants[0]}`],
           editorVersions: variants.map((variant) => ({

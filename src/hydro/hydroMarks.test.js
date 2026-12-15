@@ -62,7 +62,7 @@ test('the 1990 mark keeps its even-odd fills and takes any colour', () => {
 
 test('the gallery lists BC Hydro’s three eras, and every entry opens', () => {
   const hydro = GALLERY_COLLECTIONS.find((collection) => collection.id === 'bc-hydro')
-  assert.deepEqual(hydro.eras.map((era) => era.years), ['1961–1990', '1990–2016', '2016–present'])
+  assert.deepEqual(hydro.eras.map((era) => era.years), ['1961 design', 'Around 1990', 'By 2015'])
   for (const entry of entriesOf(hydro)) assert.equal(findGalleryEntry(entry.id), entry)
   const designs = hydro.eras[2].entries
   assert.equal(designs.length, 3)

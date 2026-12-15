@@ -1,5 +1,8 @@
 # Identity timelines: what the gallery knows about each body's marks over time
 
+[BC Hydro and provincial design history](design-history.md) records the evidence behind the visual comparison, including the November 2015 Hydro header and the 2003 and 2005 government headers.
+
+
 The gallery puts every mark on a timeline of the eras its body has had, oldest first, the way BC
 Hydro's three identities are shown. The eras are in `src/gallery/timelines.js` (the one-offs'
 timelines, and the BC Parks and BC Timber Sales collections' eras); each cites its sources inline.

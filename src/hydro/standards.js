@@ -150,7 +150,7 @@ export const HYDRO_STANDARDS = {
   "limitations": [
     "The historical \"value\" percentage is entered explicitly by the user; it is not inferred from a HEX colour, RGB luminance, or WCAG contrast.",
     "No absolute minimum size or exact enlargement factor appears on these pages.",
-    "TeX Gyre Termes (the free derivative of Nimbus Roman, which the reconstruction was fitted against) remains a visual substitute; these pages do not identify the historical typeface.",
+    "The June 1983 Graphic Standards Manual names Times Roman on page 2. TeX Gyre Termes substitutes for it here. The original fitted lettering has not been recovered.",
     "Vector shapes and optical wordmark adjustments remain reconstructions, not recovered production masters.",
     "Custom wording, screen colours, and geometric edits can depart from the historical examples."
   ]

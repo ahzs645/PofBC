@@ -7,6 +7,7 @@
 
 import { PreviewBackground } from '../gallery/PreviewBackground.jsx'
 import { useMemo, useState } from 'react'
+import { hydroDates } from '../gallery/designSources.js'
 import { ColourField } from '../site/ColourField.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
@@ -119,7 +120,7 @@ const CurrentView = ({ initialVariant = 'colour', options = CURRENT_VARIANT_ORDE
 
   return (
     <Frame
-      years="2016–present"
+      years={hydroDates.current}
       title="BC Hydro"
       note="The logo in use today: the symbol turned into a circle and moved to the left, “BC Hydro” in a contemporary sans, and the “Power smart” tagline."
       onClose={onClose}
@@ -180,9 +181,9 @@ const View1990 = ({ onClose }) => {
 
   return (
     <Frame
-      years="1990–2016"
+      years={hydroDates.slab}
       title="BC hydro"
-      note="“BC” and “hydro” in a heavy slab, with the symbol squared off and set after the name: the mark the 2016 logo rounded and moved to the front."
+      note="“BC” and “hydro” in a heavy slab, with the symbol squared off and set after the name — the later design rounds the symbol and moves it to the front."
       onClose={onClose}
       svg={svg}
       label="BC hydro, 1990"

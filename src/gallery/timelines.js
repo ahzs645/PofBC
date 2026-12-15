@@ -27,6 +27,8 @@ import { ecosystemsAtRiskSources } from './ecosystemsAtRisk.js'
 // but nobody has looked at it yet, the era says that too, rather than describing it from its
 // filename. The research behind this is in research/identity/ (2026-09-26).
 
+import { header2003, header2005, governmentMarks, provincialLogos } from './designSources.js'
+
 const wayback = (stamp, url) => `https://web.archive.org/web/${stamp}/${url}`
 
 /** A source: what it is, where it is, and where in it the claim is. */
@@ -44,6 +46,8 @@ const INVERMERE_2004 = source(
   'https://data.nrs.gov.bc.ca/TSR_Historical/TSA/Invermere_09/TSR_2005/Data_Package/InvermereTSR3_Data_Package_v3.0.pdf',
   'Draft v3.0, cover dated 8 March 2004'
 )
+const FLAG_HISTORY = source('Flags of the World · Dean McGee, 8 October 2007',
+  'https://www.crwflags.com/fotw/flags/ca-bc.html', 'Government Logo, on the overlap of the crest and flag')
 
 const TYEE_2011 = source(
   'The Tyee, “What happened to the Best Place on Earth?”, 4 Oct 2011',
@@ -100,6 +104,22 @@ export const TIMELINES = {
     label: 'The BC mark',
     eras: [
       {
+        id: 'bc-mark-crest',
+        status: 'generator',
+        years: '1977 manual',
+        label: 'The framed crest',
+        note: 'The Visual Identity Program adapted the arms for printing and put a thick frame around them. ' +
+          'Some letterheads kept the crest after the flag arrived.',
+        generator: { era: 'historical' },
+        guide: { guide: 'general', page: 'G05' },
+        applicability: {
+          kind: 'dated_specimen',
+          years: '1977',
+          note: 'The General Manual explains the choice of symbol. Its date establishes use by that year.'
+        },
+        sources: [FLAG_HISTORY]
+      },
+      {
         id: 'bc-mark-flag',
         status: 'generator',
         years: 'documented by 1982–2005',
@@ -116,9 +136,23 @@ export const TIMELINES = {
         sources: [
           source('B.C. Identity Program, 27 September 1982', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/b75b0006-a27b-4976-a4c3-f2a0492c019a/content#page=2',
             'PDF p. 2: policy memo and gradual rollout; PDF p. 7: horizontal and stacked artwork.'),
-          source('Flags of the World, British Columbia (Dean McGee, 8 Oct 2007)', 'https://www.crwflags.com/fotw/flags/ca-bc.html',
-            '“Around 1983, the British Columbia Government began using a stylized flag as its main logo”')
+          FLAG_HISTORY
         ]
+      },
+      {
+        id: 'bc-mark-arms',
+        status: 'generator',
+        years: 'By 2003',
+        label: 'Arms and wordmark',
+        note: 'The coat of arms stands free of the frame, next to the name in serif capitals. ' +
+          'The government website carried this arrangement in 2003.',
+        generator: { era: 'crest' },
+        applicability: {
+          kind: 'dated_specimen',
+          years: '21 October 2003',
+          note: 'The archived header dates this example. The same image address served the landscape by June 2005.'
+        },
+        sources: [header2003, header2005]
       },
       {
         id: 'bc-mark-best-place',
@@ -129,23 +163,22 @@ export const TIMELINES = {
         note: 'The sun rising behind mountains over the sea, “British Columbia” in Garamond, a gold keyline, ' +
           'and the slogan beneath it.',
         applicability: { kind: 'documented_adoption', years: '2005–2011', note: TAGLINE_YEARS },
-        sources: [TYEE_2011, GLOBAL_2011]
+        sources: [TYEE_2011, GLOBAL_2011, header2005]
       },
       {
         id: 'bc-mark-alone',
         status: 'generator',
         years: '2011–present',
-        label: 'The mark without its slogan',
-        note: 'The slogan went and the mark stayed. Its sun has since been drawn flat, and it is the mark ' +
-          'every ministry mark is set beside today: the generator’s Current identity. When the sun went ' +
-          'flat has not been found.',
+        label: 'After the slogan',
+        note: 'The Province retired the slogan in 2011. A version without it already appeared online in ' +
+          '2005. The landscape also appears with French, bilingual and international wordmarks.',
         generator: { era: 'current' },
         applicability: {
           kind: 'documented_adoption',
           years: '2011–present',
-          note: 'The slogan’s retirement is reported for 2011, with no month; nothing dates the flat sun.'
+          note: '2011 dates the retirement of the slogan. It is unclear when the sun went flat or when each variant appeared.'
         },
-        sources: [GLOBAL_2011]
+        sources: [GLOBAL_2011, header2005, governmentMarks, provincialLogos]
       }
     ]
   },
