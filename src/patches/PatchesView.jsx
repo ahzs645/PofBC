@@ -3,11 +3,13 @@
 
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { TEMPLATE_FAMILIES, cardLabel, cardOf, findPatch, isCard, orgsBySector, templateFamilyOf, variantsOf } from './library.js'
+import { Photographs, RelatedObjects } from '../pins/Photographs.jsx'
+import { addPhotoInsignia } from '../pins/photoRecords.js'
 import { searchFor, SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {
   catalogueCards, filterCatalogue, groupCatalogueByTemplate,
-  patchPlaceParams, patchPlaceUrl, plainLabel, readPatchPlace, sourcePhotoCount, splitLabel
+  patchPlaceParams, patchPlaceUrl, plainLabel, readPatchPlace, sourcePhotoCount, splitLabel, studyOptions
 } from './patchCatalogue.js'
 import './patches.css'
 import '../posters/shelfTools.css'
@@ -19,6 +21,8 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 const PatchViewer = lazy(() => import('./PatchViewer.jsx').then((module) => ({ default: module.PatchViewer })))
 // Badges are built in 3D rather than sewn (src/badges, preliminary).
 const BadgeViewer = lazy(() => import('../badges/BadgeViewer.jsx').then((module) => ({ default: module.BadgeViewer })))
+
+const PhotoStudy = lazy(() => import('../pins/CollectorPins.jsx').then(module => ({ default: module.PhotoStudy })))
 
 const COLLECTIONS = {
   patches: { view: 'patches', title: 'Patches', placeholder: 'Sheriff, rocker, Parks…', noun: 'patches', one: 'patch' },
@@ -33,7 +37,7 @@ const StudyReview = lazy(() => import('./StudyReview.jsx').then((module) => ({ d
 /** @param {{ collection?: 'patches' | 'badges' }} props */
 export const PatchesView = ({ collection = 'patches' }) => {
   const params = new URLSearchParams(globalThis.location?.search ?? '')
-  if (params.get('review') !== 'artwork') return <Catalogue collection={collection} />
+  if (params.get('review') !== 'artwork') return <Photographs>{data => <Catalogue collection={collection} data={data} />}</Photographs>
   return (
     <Suspense fallback={<p role="status">Loading artwork…</p>}>
       <StudyReview collection={collection} />
@@ -47,19 +51,24 @@ const ReviewLink = ({ collection, patch }) => (
   </SiteLink>
 )
 
-const Catalogue = ({ collection }) => {
+const Catalogue = ({ collection, data }) => {
   const copy = COLLECTIONS[collection]
-  const sectors = useMemo(() => orgsBySector(collection), [collection])
+  const sectors = useMemo(() => addPhotoInsignia(orgsBySector(collection), collection, data, import.meta.env.BASE_URL), [collection, data])
+  const [start, setStart] = useState('Vector')
   const catalogue = useMemo(() => catalogueCards(sectors, { isCard, variantsOf, cardLabel, templateFamilyOf }), [sectors])
   const allCards = useMemo(() => filterCatalogue(catalogue), [catalogue])
   const familySections = useMemo(() => groupCatalogueByTemplate(allCards, TEMPLATE_FAMILIES), [allCards])
   const organizations = useMemo(() => sectors.flatMap(({ orgs }) => orgs), [sectors])
+  const lookup = useMemo(() => {
+    const photos = new Map(catalogue.filter(c => c.patch.photo).map(c => [c.patch.id, c.patch]))
+    return id => photos.get(id) ?? findPatch(id)
+  }, [catalogue])
   const read = useCallback(() => readPatchPlace(globalThis.location?.search ?? '', {
     collection,
     orgIds: organizations.map(({ id }) => id),
     familyIds: familySections.map(({ family }) => family.id),
-    findPatch
-  }), [collection, organizations, familySections])
+    findPatch: lookup
+  }), [collection, organizations, familySections, lookup])
   const [place, setPlace] = useState(read)
   const currentPlace = useRef(place)
   const deferredQuery = useDeferredValue(place.q)
@@ -84,22 +93,30 @@ const Catalogue = ({ collection }) => {
     return () => globalThis.removeEventListener('popstate', restore)
   }, [read])
 
-  const shown = useMemo(() => filterCatalogue(catalogue, { q: deferredQuery, org: place.org, family: place.family }), [catalogue, deferredQuery, place.org, place.family])
+  const shown = useMemo(() => filterCatalogue(catalogue, { q: deferredQuery, org: place.org, family: place.family, study: place.study }), [catalogue, deferredQuery, place.org, place.family, place.study])
   const templates = useMemo(() => groupCatalogueByTemplate(shown, TEMPLATE_FAMILIES), [shown])
-  const open = place.patch ? findPatch(place.patch) : null
+  const open = place.patch ? lookup(place.patch) : null
   const openOrg = open ? organizations.find((org) => org.id === open.orgId) : null
-  const filtering = Boolean(place.org || place.family || deferredQuery.trim())
+  const filtering = Boolean(place.org || place.family || place.study || deferredQuery.trim())
 
   const close = useCallback(() => {
-    const selected = findPatch(currentPlace.current.patch)
+    const selected = lookup(currentPlace.current.patch)
+    setStart('Vector')
     const id = selected ? cardOf(selected).id : currentPlace.current.patch
     go({ patch: null })
     requestAnimationFrame(() => cardElements.current[id]?.focus())
-  }, [go])
+  }, [go, lookup])
 
   // Opening a patch starts at its top; switching between a card's variants stays where it is.
   const openCard = open ? cardOf(open).id : null
   useEffect(() => { if (!openCard) return; globalThis.scrollTo?.({ top: 0 }) }, [openCard])
+
+  useEffect(() => {
+    if (!open?.photo) return
+    const escape = e => { if (e.key === 'Escape' && !e.defaultPrevented) close() }
+    window.addEventListener('keydown', escape)
+    return () => window.removeEventListener('keydown', escape)
+  }, [open, close])
 
   if (open && openOrg) {
     // Preserve organization-based stepping, scoped to the current filters when the open card is
@@ -110,6 +127,16 @@ const Catalogue = ({ collection }) => {
       ? visibleSiblings
       : allCards.filter(({ org }) => org.id === openOrg.id)
     const at = siblings.findIndex(({ patch }) => patch.id === cardId)
+    if (open.photo) {
+      const list = siblings.map(({ selected }) => selected)
+      return (
+        <Suspense fallback={<p role="status">Loading {open.label}…</p>}>
+          <Breadcrumbs label={copy.title} steps={[{ label: 'All ' + copy.noun, onClick: close }, { label: openOrg.name }]} />
+          <PhotoStudy data={data} item={open.photo} shelf={{ list }} backLabel={copy.title} start={start}
+            onExit={close} onOpen={(id, mode) => { setStart(mode); go({ patch: id }) }} />
+        </Suspense>
+      )
+    }
     const Viewer = collection === 'badges' ? BadgeViewer : PatchViewer
     return (
       <Suspense fallback={<section className="patches__intro" aria-label="Loading patch">
@@ -117,6 +144,7 @@ const Catalogue = ({ collection }) => {
         <p role="status">Loading the {collection === 'badges' ? 'badge' : 'patch'} viewer…</p>
       </section>}>
         {!open.added && (collection === 'badges' || open.sourceUrl || open.group) && <ReviewLink collection={collection} patch={open} />}
+        <RelatedObjects place={{ view: collection, patch: open.id, org: openOrg.id }} />
         <Viewer
           key={cardId}
           patch={open}
@@ -140,7 +168,7 @@ const Catalogue = ({ collection }) => {
   }
   const clear = () => {
     holdScroll(tools.current)
-    selectFilter({ org: null, family: null, q: '' })
+    selectFilter({ org: null, family: null, study: null, q: '' })
   }
   const renderCard = (entry) => {
     const { patch, selected, org, members, label, template } = entry
@@ -161,7 +189,7 @@ const Catalogue = ({ collection }) => {
         // card says them only when asked.
         title={[place.group !== 'template' && template?.label, sourceCount > 1 && `seen in ${sourceCount} sources`].filter(Boolean).join(' · ') || undefined}
         href={hrefFor({ patch: selected.id })}
-        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); go({ patch: selected.id }) } }}
+        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); setStart(place.study === 'review' ? 'Outline' : 'Vector'); go({ patch: selected.id }) } }}
       >
         <span className="patches__thumb">
           {selected.previewUrl && <img src={selected.previewUrl} alt="" loading="lazy" decoding="async" />}
@@ -187,9 +215,6 @@ const Catalogue = ({ collection }) => {
           <button type="button" aria-pressed={place.group === 'template'} onClick={() => regroup('template')}>Template</button>
         </div>
         <ReviewLink collection={collection} />
-        <SiteLink className="button button--ghost" to={{ view: 'pins', pin: 'collection', kind: collection === 'patches' ? 'Patch' : null }}>
-          Collector {collection === 'patches' ? 'patches' : 'pins and badges'} →
-        </SiteLink>
         <label className="shelf-tools__filter">
           <span>Organization</span>
           <Select keepPlace value={place.org ?? ''} onChange={(value) => selectFilter({ org: value || null })}>
@@ -208,6 +233,13 @@ const Catalogue = ({ collection }) => {
             {familySections.map(({ family }) => <option key={family.id} value={family.id}>{family.label}</option>)}
           </Select>
         </label>
+        {collection === 'patches' && <label className="shelf-tools__filter">
+          <span>Photo study</span>
+          <Select keepPlace value={place.study ?? ''} onChange={(value) => selectFilter({ study: value || null })}>
+            <option value="">Any</option>
+            {Object.entries(studyOptions).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </Select>
+        </label>}
         <input type="search" className="shelf-tools__search" aria-label={`Search the ${copy.noun}`} value={place.q} placeholder={copy.placeholder} onChange={(event) => selectFilter({ q: event.target.value })} />
         <p className="shelf-tools__count" role="status">
           {filtering ? `${shown.length} of ${catalogue.length}` : catalogue.length} {shown.length === 1 && filtering ? copy.one : copy.noun}
@@ -215,6 +247,7 @@ const Catalogue = ({ collection }) => {
         </p>
       </div>
 
+      {place.org && <RelatedObjects place={{ view: collection, org: place.org }} />}
       {shown.length === 0 && <p className="patches__empty" role="status">No {copy.noun} match these filters.</p>}
 
       {place.group === 'template'

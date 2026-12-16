@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { SourceList, ExternalLink } from '../site/SourceList.jsx'
+import { RelatedObjects } from '../pins/Photographs.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
 import { writeHistory } from '../site/browserHistory.js'
@@ -167,6 +168,7 @@ const FlagDetail = ({ flag, place }) => {
         {adoptionLabel(flag) && <p className="flags__date">{adoptionLabel(flag)}{flag.adoption?.source && <> · <ExternalLink href={flag.adoption.source.url}>{flag.adoption.source.title}</ExternalLink></>}</p>}
         {flag.dateNote && <p className="flags__date">{flag.dateNote}</p>}
         <p>{flag.summary}</p>
+        <RelatedObjects place={{ view: 'flags', flag: flag.id }} />
         <div className="flags__actions"><FileLink item={flag.artwork} className="button button--primary" filename={`${flag.id}.${flag.artwork.format}`} /><button type="button" className="button" onClick={() => downloadCatalogue([flag])}>Download record</button></div>
         {flag.artwork.method && <p className="flags__method">{flag.artwork.method}</p>}
         {flag.related?.length > 0 && <nav className="flags__related" aria-label="Related collection records">{flag.related.map((item, index) => <CollectionLink key={`${item.url}-${index}`} item={item} />)}</nav>}

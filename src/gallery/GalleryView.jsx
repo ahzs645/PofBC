@@ -56,6 +56,7 @@ import { galleryHistoryOf, hasGalleryHistory } from './galleryHistory.js'
 import { identitySubjectById, subjectsForCollection } from './identityCoverage.js'
 import { CNC_SUBJECT } from './cncIdentity.js'
 import { CncIdentityCard, IdentityCollectionLinks, IdentityCoverageBrowser, IdentityCoverageOverview, IdentitySearchResults, IdentitySubjectDetail, RegionalDistrictMembers, SubjectLink } from './IdentityCoverage.jsx'
+import { RelatedObjects } from '../pins/Photographs.jsx'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { movedGalleryPlace } from './movedGalleryPlaces.js'
 import { galleryPlaceUrl } from './galleryPlace.js'
@@ -1232,21 +1233,14 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
   if (showCoverage || subjectId) return <div className="gallery"><IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
 
   if (open) {
-    const example = {
-      'bcf-dogwood-lockup': 'ferries',
-      'bcf-dogwood-flag': 'ferries',
-      'bclc-legacy': 'lottery',
-      'bclc-legacy-symbol': 'falklands',
-      'bc-parks': 'parks',
-    }[open.id]
     return (
       <div className="gallery">
         {crumbs}
-        {example && <p className="gallery__note"><SiteLink to={{ view: 'pins', pin: example }}>See this design on a collector pin →</SiteLink></p>}
         {/* A mark with its own history below lists the same eras there; the rail would say them twice. */}
         {!markTimeline && timeline}
         <UnbcOriginsTeaser owner={open.owner} />
         <OpenMark entry={open} openId={openId} onChooseVersion={(id) => go(collectionId, id)} />
+        <RelatedObjects place={{ view: 'gallery', logos: collection?.id, mark: open.id }} />
         {markTimeline && (
           <section className="gallery__history" aria-labelledby="mark-history">
             <h2 id="mark-history" className="gallery__shelf-title">{markTimeline.label} through time</h2>
@@ -1353,6 +1347,7 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
       {crumbs}
       <CollectionHead collection={collection} onOpenGovernment={onOpenGovernment} />
       <p className="gallery__intro">{collection.intro}</p>
+      <RelatedObjects place={{ view: 'gallery', logos: collection.id }} />
       {councilTimeline && <a className="gallery__graph-link" href="#council-timeline-heading">Organization and logo timeline ↓</a>}
       {collection.relatedGenerator && onOpenInGenerator && (
         <button type="button" className="gallery__graph-link" onClick={() => onOpenInGenerator({ era: collection.relatedGenerator.era })}>

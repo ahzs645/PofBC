@@ -152,7 +152,7 @@ export const tourismProgramsSection = {
       description: 'Established in 2000, 2010 Legacies Now used the Olympic bid and Games to support community programs. It partnered with Tourism BC on sport tourism and contributed to Games-related training initiatives.',
       current: 'LIFT Philanthropy Partners launched its new venture-philanthropy mission in February 2011 and became LIFT Impact Partners in 2021. It now helps Canadian social purpose organizations build capacity. viaSport administers the provincial Hosting BC grant.',
       sourceRefs: [brief(5), brief(11), cite('lift-2011'), cite('lift-current'), cite('viasport-hosting-bc')],
-      links: [link('LIFT Impact Partners', 'https://www.liftpartners.ca/organization'), tourismRecord('Hosting BC', 'hosting-bc')]
+      links: [link('Spirit of BC pin', '?view=pins&pin=spirit'), link('LIFT Impact Partners', 'https://www.liftpartners.ca/organization'), tourismRecord('Hosting BC', 'hosting-bc')]
     },
     {
       id: 'bc-sport-tourism-events-marketplace', title: 'BC Sport Tourism Events Marketplace', kind: 'sport tourism event', statusLabel: 'Historical event',

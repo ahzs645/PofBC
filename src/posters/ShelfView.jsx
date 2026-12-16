@@ -35,11 +35,14 @@ import { holdScroll } from '../site/holdScroll.js'
  * @param {object} props.thumbnails  Each piece's card image URL.
  * @param {boolean} [props.storyLinks] Offer direct story links on a shelf where every piece has chapters.
  * @param {Array}  [props.facets]    [{ key, label }]: card fields the shelf can be filtered by.
+ * @param {Function} [props.FilterTools] Shelf-specific filters with the same history as the standard facets.
+ * @param {Function} [props.matchesItem] Match a card against the active filters, including the standard facets.
+ * @param {Function} [props.afterShelf] Additional results or references below the shelf.
  * @param {Array}  [props.detailParams] URL keys to clear when changing pieces.
  * @param {object} [props.aliases]   Old ids of pieces that were merged into another, by the id they
  *                                   now open: an address with an old id opens the piece it became.
  */
-export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, storyLinks = false, facets, detailParams, aliases = {} }) => {
+export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, storyLinks = false, facets, FilterTools, matchesItem, afterShelf, detailParams, aliases = {} }) => {
   const known = (id) => (items[id] ? id : items[aliases[id]] ? aliases[id] : null)
   const read = () => {
     const params = new URLSearchParams(globalThis.location?.search ?? '')
@@ -61,7 +64,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   const shelved = (entry) => itemsOf(entry).filter((id) => !items[id].unlisted && !items[id].variantOf)
   const listed = series.filter((entry) => !entry.unlisted && shelved(entry).length)
   const order = listed.flatMap(shelved)
-  const matches = (id) => Object.entries(filters).every(([key, value]) => !value || items[id][key] === value)
+  const matches = (id) => matchesItem ? matchesItem(items[id], filters) : Object.entries(filters).every(([key, value]) => !value || items[id][key] === value)
   const found = order.filter(matches)
   const seriesOf = (id) => series.find((entry) => itemsOf(entry).includes(id)) ?? null
   const cardIdOf = useCallback((id) => items[id]?.variantOf ?? id, [items])
@@ -84,6 +87,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     if (id && part && part !== 'overview') url.searchParams.set('part', part)
     else url.searchParams.delete('part')
     if (story) url.searchParams.set('story', '1')
+    else if (items[id]?.alternate) url.searchParams.delete('story')
     if (model === '0' || model === '1') url.searchParams.set('3d', model)
     if (!id) { url.searchParams.delete('story'); url.searchParams.delete('3d') }
     if (entering) openCard(url, cardIdOf(id), { layout, filters })
@@ -134,7 +138,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   const index = run.indexOf(cardId)
   const step = (id) => id && { title: items[id].title, open: () => go({ id, part: 'overview' }) }
   // A piece unlisted alone stands alone: no stepping to the shelf's pieces either side of it.
-  const shelf = index < 0 ? null : { list: run.map((id) => ({ id, title: items[id].title })), index, value: cardId, open: (id) => go({ id, part: 'overview' }) }
+  const shelf = index < 0 ? null : { list: run.map((id) => ({ id, title: items[id].title })), index, value: cardId, open: (id, part = 'overview') => go({ id, part }) }
   const variants = shown?.variantLabel ? itemsOf(shownSeries)
     .filter((id) => cardIdOf(id) === cardId)
     .map((id) => ({ value: id, label: items[id].variantLabel })) : []
@@ -179,11 +183,15 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     return (
       <div key={id} className="posters__story-card">
         {link}
-        <SiteLink className="posters__story-link" to={{ ...to, story: '1' }} aria-label={`Read the story of ${item.title}`}>
+        {item.alternate ? (
+          <SiteLink className="posters__story-link" to={{ ...to, ...item.alternate.params }} aria-label={item.alternate.label}>
+            {item.alternate.text}
+          </SiteLink>
+        ) : <SiteLink className="posters__story-link" to={{ ...to, story: '1' }} aria-label={`Read the story of ${item.title}`}>
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
             <path d="M10 5Q6 2 1.5 4v12Q6 14 10 17q4-3 8.5-1V4Q14 2 10 5v12" />
           </svg>Story
-        </SiteLink>
+        </SiteLink>}
       </div>
     )
   }
@@ -216,6 +224,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
               </Select>
             </label>
           ))}
+          {FilterTools && <FilterTools filters={filters} setFilters={setFilters} items={items} />}
           <p className="shelf-tools__count" role="status">
             {narrowed ? `${found.length} of ${order.length}` : order.length} {found.length === 1 ? noun : `${noun}s`}
             {narrowed && <> · <button type="button" className="shelf-tools__clear" onClick={clear}>Clear filters</button></>}
@@ -244,11 +253,12 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
               ))}
             </div>
           )}
+        {afterShelf?.(filters)}
       </section>
 
       {shown && (
         <div className={switching ? 'pv-switching' : undefined} aria-busy={switching}>
-          {DetailView ? <DetailView key={shown.id} meta={shown} onExit={exit} /> : (
+          {DetailView ? <DetailView key={shown.id} meta={shown} onExit={exit} shelf={shelf} part={place.part} filters={filters} /> : (
             <PosterViewer
               key={shown.id}
               meta={shown}

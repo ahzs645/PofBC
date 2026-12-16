@@ -79,6 +79,7 @@ import { GALLERY_PLACE_KEYS } from '../gallery/galleryPlace.js'
 import { FLAG_PLACE_KEYS } from '../flags/flagPlace.js'
 import { COURTS_PLACE_KEYS } from '../courts/courtsPlaceKeys.js'
 import { retiredPatchUrl } from '../patches/retiredPatches.js'
+import { movedPinPlace, movedPinUrl } from '../pins/photoRecords.js'
 import { movedStickerPlace, movedStickerUrl } from '../stickers/stickerPlace.js'
 import { movedIdentificationUrl } from '../cards/cardPlace.js'
 import { SunGlyph, ThemeIcon } from './icons.jsx'
@@ -181,7 +182,7 @@ const initialView = () => {
   // history entry is needed, and the entry's return/focus metadata remains attached to it.
   // A link to a design no longer offered as a patch opens the place that holds it now.
   const href = globalThis.location?.href
-  const migrated = href ? movedGalleryUrl(href) ?? legacyInitiativeUrl(href) ?? retiredPatchUrl(href) ?? movedStickerUrl(href) ?? movedIdentificationUrl(href) : null
+  const migrated = href ? movedPinUrl(href) ?? movedGalleryUrl(href) ?? legacyInitiativeUrl(href) ?? retiredPatchUrl(href) ?? movedStickerUrl(href) ?? movedIdentificationUrl(href) : null
   if (migrated) globalThis.history?.replaceState(globalThis.history.state, '', migrated)
   const view = new URLSearchParams(migrated?.search ?? globalThis.location?.search ?? '').get('view')
   return VIEW_IDS.includes(view) ? view : 'generator'
@@ -193,7 +194,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash) || url.hash === '#objects-title') url.hash = ''
@@ -250,7 +251,7 @@ export const App = () => {
   // A link from one view to a place in another: the posters to the emblem they carry, the emblem to
   // the posters, either to the body in the government diagram.
   const navigate = (requested) => {
-    const params = movedGalleryPlace(requested) ?? movedStickerPlace(requested) ?? requested
+    const params = movedPinPlace(requested) ?? movedGalleryPlace(requested) ?? movedStickerPlace(requested) ?? requested
     const next = VIEW_IDS.includes(params.view) ? params.view : 'generator'
     const url = new URL(globalThis.location.href)
     url.search = searchFor({ ...params, view: next === 'generator' ? null : next })

@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { dimensions, SizeDrawing, SizePanel, OutlineStats } from './Physical.jsx'
+import { searchFor, SiteLink, useNavigate } from '../site/navigation.jsx'
+import { objectPlace, reviewStatus, searchWords } from './photoRecords.js'
+import { linksFor } from './objectLinks.js'
 import './pins.css'
 
 const ModelView = lazy(() => import('./ModelView.jsx'))
@@ -9,20 +12,10 @@ const base = import.meta.env.BASE_URL + 'pins/'
 const url = (file) => (portable ? portable.files[file] : base + file)
 const vector = (id) => 'svg/' + id + '.svg'
 const model = (id) => 'models/' + id + '.glb'
-const readId = () => (portable ? location.hash.slice(1) : new URLSearchParams(location.search).get('pin'))
-const itemHref = (id) => (portable ? '#' + id : '?view=pins&pin=' + id)
+const readId = () => location.hash.slice(1)
+const itemHref = (id) => (portable ? '#' + id : searchFor(objectPlace(id)))
 const groups = ['Public services', 'Provincial marks & events', 'Campaigns', 'Places & travel', '1989 display']
 const modes = ['Vector', 'Outline', 'Overlay', 'Edges', 'Size', '3D']
-// Board thumbnails are visual only. Use the clearer display photograph
-// for the review queue, and keep all uploaded views accessible.
-function reviewStatus(item) {
-  const checks = item.board
-    ? [item.listing]
-    : [...item.views.map((v) => v.outline), item.listing, item.otherCopy].filter(Boolean)
-  return ['Review outline', 'Low contrast', 'Visual only', 'Mixed support'].find((status) =>
-    checks.some((o) => o.status === status)
-  )
-}
 const percentage = (n) => (n == null ? '—' : n + '%')
 
 function FileLink({ file, children }) {
@@ -68,7 +61,25 @@ function Maker({ data, item }) {
   )
 }
 
-function Study({ data, item, go, onClose, start, sequence }) {
+// The live record receives its order and return action from the shelf that
+// opened it. Only the self-contained export maintains its own list and history.
+export function PhotoStudy({ data, item, shelf, onExit, backLabel, onOpen, start }) {
+  const navigate = useNavigate()
+  const go = (id, event, mode) => {
+    if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
+    event?.preventDefault()
+    if (shelf.list.some(o => o.id === id)) return onOpen(id, mode)
+    navigate(objectPlace(id))
+  }
+  return (
+    <section className="pin-archive" aria-label={item.title}>
+      <Study key={item.id} data={data} item={item} go={go} onClose={onExit} start={start}
+        sequence={shelf.list} backLabel={backLabel} />
+    </section>
+  )
+}
+
+function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collection' }) {
   const [mode, setMode] = useState(
     modes.includes(start) || (start === 'Comparisons' && item.comparisons.length) ? start : 'Vector'
   )
@@ -92,7 +103,7 @@ function Study({ data, item, go, onClose, start, sequence }) {
     edges = mode === 'Edges',
     modelled = mode === '3D'
   const info = overlay && comp ? comp : view
-  const index = sequence.indexOf(item)
+  const index = sequence.findIndex(o => o.id === item.id)
   const picture =
     mode === 'Back' ? item.back : mode === 'Detail' ? item.detail : mode === 'Display' ? data.boardPhoto : null
   const tabs = [
@@ -109,6 +120,7 @@ function Study({ data, item, go, onClose, start, sequence }) {
     setZoom(1)
   }
   useEffect(() => {
+    if (!portable) return
     window.scrollTo(0, 0)
     const onKey = (e) => {
       if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
@@ -117,6 +129,7 @@ function Study({ data, item, go, onClose, start, sequence }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+  const connections = linksFor(item.id)
   const related = data.items.filter(
     (o) =>
       !(series && series.members[o.id]) &&
@@ -125,16 +138,12 @@ function Study({ data, item, go, onClose, start, sequence }) {
   return (
     <article className="pin-study">
       <nav className="pin-tools pin-nav">
-        <button onClick={onClose}>← Collection</button>
-        <span>
-          {index + 1} of {sequence.length}
-        </span>
-        <button disabled={!index} onClick={() => go(sequence[index - 1].id, null, mode)}>
-          Previous
-        </button>
-        <button disabled={index === sequence.length - 1} onClick={() => go(sequence[index + 1].id, null, mode)}>
-          Next
-        </button>
+        <button data-initial-focus onClick={onClose}>← {backLabel}</button>
+        {sequence.length > 1 && <>
+          <span>{index + 1} of {sequence.length}</span>
+          <button disabled={!index} onClick={() => go(sequence[index - 1].id, null, mode)}>Previous</button>
+          <button disabled={index === sequence.length - 1} onClick={() => go(sequence[index + 1].id, null, mode)}>Next</button>
+        </>}
       </nav>
       <div className="pin-columns">
         <section className="pin-work">
@@ -338,6 +347,15 @@ function Study({ data, item, go, onClose, start, sequence }) {
           </div>
           <h2>{item.title}</h2>
           <p className="pin-org">{item.org}</p>
+          {connections.length > 0 && (
+            <nav className="pin-connections" aria-label="Explore related artwork">
+              {connections.map(({ label, to }) => portable ? (
+                <a key={label} href={'https://projects.ahmadjalil.com/PofBC/' + searchFor(to)}>{label} ↗</a>
+              ) : (
+                <SiteLink key={label} to={to}>{label} →</SiteLink>
+              ))}
+            </nav>
+          )}
           {series && (
             <div className="pin-variants">
               <div className="pin-eyebrow">
@@ -433,13 +451,6 @@ function Study({ data, item, go, onClose, start, sequence }) {
           {item.imprint && mode !== 'Back' && (
             <button onClick={() => select('Back')}>Compare printer’s marks →</button>
           )}
-          {item.link && (
-            <p>
-              <a href={(portable ? 'https://projects.ahmadjalil.com/PofBC/' : '') + item.link}>
-                Related artwork in {item.link.includes('patches') ? 'Patches' : 'Logos'} ↗
-              </a>
-            </p>
-          )}
           {related.length > 0 && (
             <div className="pin-block">
               <h3>{item.board ? 'Related pieces and display pins' : 'Related designs'}</h3>
@@ -524,8 +535,7 @@ function Catalogue({ data }) {
     event?.preventDefault()
     if (!item) setScroll(window.scrollY)
     const target = new URL(location.href)
-    if (portable) target.hash = next || ''
-    else target.searchParams.set('pin', next || 'collection')
+    target.hash = next || ''
     history.pushState(null, '', target)
     setStart(mode || (review ? 'Outline' : 'Vector'))
     setId(next)
@@ -548,31 +558,7 @@ function Catalogue({ data }) {
         .trim()
         .toLowerCase()
         .split(/\s+/)
-        .every((q) =>
-          [
-            d.title,
-            d.series,
-            d.edition,
-            d.review.shape,
-            d.review.finding,
-            ...d.comparisons.map((c) => c.title),
-            d.profile.construction,
-            d.profile.fastening,
-            d.size + ' mm',
-            d.org,
-            d.family,
-            d.id,
-            d.era,
-            d.quality,
-            d.maker,
-            d.kind,
-            d.notes,
-            ...d.views.map((v) => '#' + v.ref[0])
-          ]
-            .join(' ')
-            .toLowerCase()
-            .includes(q)
-        )
+        .every((q) => searchWords(d).includes(q))
   )
   const rows = families ? [...data.series.map((s) => s.name), '1989 display', 'Other designs'] : groups
   function inRow(row) {
@@ -598,7 +584,6 @@ function Catalogue({ data }) {
     <>
       <header className="pin-header">
         <div>
-          {!portable && <a href="?view=pins">← Pins gallery</a>}
           <div className="pin-eyebrow">British Columbia · Collector photographs</div>
           <h2>Pins, badges &amp; patches</h2>
           <p>
@@ -733,22 +718,9 @@ function Catalogue({ data }) {
 }
 
 export default function CollectorPins() {
-  const [data, setData] = useState(portable?.catalogue)
-  const [error, fail] = useState(false)
-  useEffect(() => {
-    if (!portable)
-      fetch(url('catalogue.json'))
-        .then((r) => r.json())
-        .then(setData)
-        .catch(() => fail(true))
-  }, [])
   return (
     <section className="pin-archive" aria-label="Pins, badges and patches">
-      {data ? (
-        <Catalogue data={data} />
-      ) : (
-        <p role="status">{error ? 'Unable to load the catalogue.' : 'Opening the collection…'}</p>
-      )}
+      <Catalogue data={portable.catalogue} />
     </section>
   )
 }

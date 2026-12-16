@@ -1,6 +1,10 @@
 // One entry in a series supplies the shelf card, drawing, model and story.
 // The shelf loads only thumbnails. Three.js and the drawing load on opening a piece.
-import { lazy } from 'react'
+import { lazy, useMemo } from 'react'
+import { Modal } from '../posters/ui/Modal.jsx'
+import { Photographs } from './Photographs.jsx'
+import { photoPinShelf } from './photoRecords.js'
+import { PinFilters, PinReferences, matchesPin } from './PinFilters.jsx'
 import { ShelfView } from '../posters/ShelfView.jsx'
 import { PINS, PIN_SERIES, PIN_RECORDS, pinIds } from './catalogue.js'
 import { eTeamPinPhoto, eTeamPinReverse } from '../initiatives/environmentYouthTeamArtwork.js'
@@ -85,25 +89,64 @@ const loadPin = async (id) => {
 const LOADERS = Object.fromEntries(pinIds().map((id) => [id, () => loadPin(id)]))
 const pinsOf = (series) => series.pins
 
-const CollectorPins = lazy(() => import('./CollectorPins.jsx'))
+function combinedShelf(data) {
+  const photos = photoPinShelf(data, BASE)
+  const items = { ...photos.items }
+  const loaders = { ...LOADERS }
+  for (const series of PIN_SERIES) {
+    for (const id of series.pins) {
+      const pin = PINS[id]
+      const recipe = PIN_RECORDS[id].construction
+      const measured = (recipe.sizeStatus ?? recipe.diameterStatus) === 'measured'
+      const size = recipe.widthMm ?? recipe.diameterMm * (recipe.aspect ?? 1)
+      items[id] = {
+        ...pin, size, topic: series.title, construction: recipe.kind === 'enamel-pin' ? 'Metal relief' : 'Domed pinback',
+        evidence: measured ? 'With size evidence' : 'Illustrative width',
+        search: [id, pin.title, pin.blurb, pin.format, pin.when, series.title, size + ' mm'].join(' ').toLowerCase()
+      }
+    }
+  }
+  for (const [id, card] of Object.entries(photos.items)) {
+    card.alternate = { text: '3D', label: 'View ' + card.title + ' in 3D', params: { '3d': '1' } }
+    loaders[id] = async () => {
+      const { PhotoStudy } = await import('./CollectorPins.jsx')
+      function DetailView({ shelf, part, filters, onExit }) {
+        const model = new URLSearchParams(location.search).get('3d')
+        const start = part !== 'overview' ? part : model === '1' ? '3D' :
+          filters.outline === 'Review outline' ? 'Outline' : 'Vector'
+        return (
+          <Modal className="photo-dialog" onDismiss={onExit} aria-label={card.title}>
+            <PhotoStudy data={data} item={card.photo} start={start} onExit={onExit} backLabel="Pins"
+              shelf={shelf} onOpen={(next, mode) => shelf.open(next, items[next].photo ? mode : 'overview')} />
+          </Modal>
+        )
+      }
+      return { DetailView }
+    }
+  }
+  return {
+    series: [...PIN_SERIES, ...photos.series], items, loaders,
+    thumbnails: { ...THUMBNAILS, ...photos.thumbnails }
+  }
+}
 
-export const PinsView = () => {
-  const id = new URLSearchParams(globalThis.location?.search ?? '').get('pin')
-  if (id && !Object.hasOwn(PINS, id)) return <CollectorPins />
+function PinShelf({ data }) {
+  const shelf = useMemo(() => combinedShelf(data), [data])
   return (
     <ShelfView
       view="pins"
       param="pin"
       title="Pins"
       noun="pin"
-      intro={<a href="?view=pins&pin=collection">Explore 60 more pins, badges and patches with photo overlays and 3D models →</a>}
-      series={PIN_SERIES}
+      {...shelf}
       itemsOf={pinsOf}
-      items={PINS}
-      loaders={LOADERS}
-      thumbnails={THUMBNAILS}
       facets={[{ key: 'format', label: 'Format' }]}
+      FilterTools={PinFilters}
+      matchesItem={matchesPin}
+      afterShelf={(filters) => <PinReferences data={data} filters={filters} />}
       storyLinks
     />
   )
 }
+
+export const PinsView = () => <Photographs>{data => <PinShelf data={data} />}</Photographs>

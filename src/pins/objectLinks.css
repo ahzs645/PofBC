@@ -1,0 +1,32 @@
+.object-links {
+  margin: 16px 0;
+  color: inherit;
+  font-size: 14px;
+}
+.object-links > strong {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.object-links > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.object-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 10px 5px 5px;
+  background: var(--surface);
+  border: 1px solid var(--mid);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.object-links a:hover { border-color: currentColor; text-decoration: underline; }
+.object-links img { width: 34px; height: 34px; object-fit: contain; }
+.object-links span { overflow-wrap: anywhere; }

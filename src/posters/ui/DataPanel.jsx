@@ -2,6 +2,7 @@
 // for posters whose parts are described in a data file (see forest-service/posters.js).
 
 import { useState } from 'react'
+import { RelatedObjects } from '../../pins/Photographs.jsx'
 import { SiteLink } from '../../site/navigation.jsx'
 import { Disclosure } from '../../site/Disclosure.jsx'
 import { Facts, Item, Reveal } from './Reveal.jsx'
@@ -193,6 +194,7 @@ export function DataPanel({ partId, parts, order, onSelect, poster, variation, c
         </>
       )}
       {blocks.slice(tail).map((block, i) => <Block key={tail + i} block={block} figures={figures} brief={!open} />)}
+      {partId === 'overview' && poster && <RelatedObjects place={{ piece: poster }} />}
       {partId === 'overview' && poster && <Connections poster={poster} brief={!open} />}
     </Reveal>
   )
