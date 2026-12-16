@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
+import { Select } from '../site/ui/Select.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { areaById, areaLabel, areasForRecord, SERVICE_AREAS } from './serviceAreas.js'
 import { POLICE_BOUNDARY_REFERENCE } from './catalogue.js'
@@ -20,18 +21,18 @@ export function PoliceMap({ areaId, onSelect }) {
   const source = tribal ? 'indian-reserves-and-band-names-administrative-boundaries' : 'municipalities-legally-defined-administrative-areas-of-bc'
   const select = (id) => onSelect(id || (tribal ? 'reserves' : ''))
   return <section className="police-map police__browse" aria-label="Service map">
-    <div className="police__toolbar">
-      <label className="police__filter">Map layer
-        <select value={layer} onChange={(e) => onSelect(e.target.value === 'reserves' ? 'reserves' : '')}>
+    <div className="panel directory-tools">
+      <label className="police__filter"><span id="police-layer">Map layer</span>
+        <Select aria-labelledby="police-layer" value={layer} onChange={(value) => onSelect(value === 'reserves' ? 'reserves' : '')}>
           <option value="municipalities">Municipalities</option>
           <option value="reserves">Stl’atl’imx reserve schedule</option>
-        </select>
+        </Select>
       </label>
-      <label className="police__search">{tribal ? 'Reserve name or number' : 'Municipality'}
-        <select value={selected?.id ?? ''} onChange={(e) => select(e.target.value)}>
+      <label className="police__search"><span id="police-place">{tribal ? 'Reserve name or number' : 'Municipality'}</span>
+        <Select aria-labelledby="police-place" value={selected?.id ?? ''} onChange={select}>
           <option value="">{tribal ? 'All scheduled reserves' : 'All municipalities'} ({options.length})</option>
           {options.map((area) => <option key={area.id} value={area.id}>{areaLabel(area)}</option>)}
-        </select>
+        </Select>
       </label>
     </div>
     <p className="police-map__scope">{tribal

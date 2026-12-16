@@ -61,7 +61,14 @@ try {
 
   assert.match(render('police-art=vector'), /7 entries/)
   assert.match(servicePages.get('abbotsford-police'), /Download SVG/)
-  assert.match(servicePages.get('delta-police'), /Heraldry only/)
+  // The shared Select only renders its options when opened. Check the actual selected
+  // filter and the badge in the record, independently of the menu contents.
+  const heraldry = render('police-art=heraldry')
+  assert.match(heraldry, /Heraldry only/)
+  assert.match(heraldry, /data-record="delta-police"/)
+  assert.match(servicePages.get('delta-police'), /Heraldic badge · reconstructed SVG/)
+  assert.doesNotMatch(render(''), /Directory coverage/)
+  assert.match(render('police-mode=history'), /id="police-tab-history"[^>]*aria-selected="true"/)
   assert.match(servicePages.get('vancouver-police'), /mark=vancouver-police-department-2018/)
   assert.match(servicePages.get('rcmp-hope'), /Shared RCMP identity/)
   assert.ok(hasLink(render('police-mode=map&area=m-119'), serviceHref('surrey-police')))

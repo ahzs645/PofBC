@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
+import { Select } from '../site/ui/Select.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import {
   POLICE_EVENTS, POLICE_FAMILIES, POLICE_EVENT_TYPES, POLICE_EVENT_STATUSES,
@@ -95,19 +96,25 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
       <p>{family?.description ?? 'Follow the services involved in an amalgamation, separation, name change or transfer of responsibility. Each transition carries its own date and evidence, and appears on every participating service’s page.'}</p>
       <p className="police__muted">{POLICE_EVENTS.length} sourced events. These are documented histories, not a complete census of every former department. A transfer of local service does not establish the creation of its new provider.</p>
     </header>
-    <div className="police__toolbar police-history__toolbar">
+    <div className="panel directory-tools police-history__toolbar">
       <label className="police__search">Search history<input type="search" value={place.query} placeholder="Name, place, change or year" onChange={(e) => filter({ query: e.target.value })} /></label>
-      <label className="police__filter">Connected history<select value={place.family} onChange={(e) => filter({ family: e.target.value })}>
-        <option value="all">All connected histories</option>{POLICE_FAMILIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
-      </select></label>
-      <label className="police__filter">Type of change<select value={place.change} onChange={(e) => filter({ change: e.target.value })}>
-        <option value="all">All changes</option>{POLICE_EVENT_TYPES.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
-      </select></label>
-      <label className="police__filter">Status<select value={place.historyStatus} onChange={(e) => filter({ historyStatus: e.target.value })}>
-        <option value="all">All statuses</option>{Object.entries(POLICE_EVENT_STATUSES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select></label>
+      <label className="police__filter"><span id="police-family">Connected history</span>
+        <Select aria-labelledby="police-family" value={place.family} onChange={(family) => filter({ family })}>
+          <option value="all">All connected histories</option>{POLICE_FAMILIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+        </Select>
+      </label>
+      <label className="police__filter"><span id="police-change">Type of change</span>
+        <Select aria-labelledby="police-change" value={place.change} onChange={(change) => filter({ change })}>
+          <option value="all">All changes</option>{POLICE_EVENT_TYPES.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
+        </Select>
+      </label>
+      <label className="police__filter"><span id="police-historyStatus">Status</span>
+        <Select aria-labelledby="police-historyStatus" value={place.historyStatus} onChange={(historyStatus) => filter({ historyStatus })}>
+          <option value="all">All statuses</option>{Object.entries(POLICE_EVENT_STATUSES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </Select>
+      </label>
     </div>
-    <div className="police__filter-summary">
+    <div className="directory-status">
       <p role="status">{focused ? 'One shared transition' : `${exportEvents.length} ${exportEvents.length === 1 ? 'event' : 'events'}`}</p>
       {(place.query || place.family !== 'all' || place.change !== 'all' || place.historyStatus !== 'all' || place.event) && <button className="police__text-button" type="button" onClick={() => filter({ query: '', family: 'all', change: 'all', historyStatus: 'all' })}>Show all history</button>}
       <div className="police__exports"><button className="button button--ghost" type="button" disabled={!exportEvents.length} onClick={() => download('csv')}>History CSV</button><button className="button button--ghost" type="button" disabled={!exportEvents.length} onClick={() => download('json')}>History JSON</button></div>

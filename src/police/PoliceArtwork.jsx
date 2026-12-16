@@ -1,14 +1,28 @@
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
+import { useSiteTheme } from '../site/useTheme.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { artworkKind, artworkLabel, logoForRecord, reconstructionFor } from './artwork.js'
 import deltaBadge from '../arms/artwork/cha-2322-badge-2.webp'
 
 const sourcePath = (file) => `${import.meta.env.BASE_URL}${file}`
+// Use the gallery's contrast-adjusted signatures without loading the gallery catalogue.
+// Keep the source files and untrimmed comparison layers for downloads and overlays.
+const signatures = {
+  'abbotsford-police': 'abbotsford-police-reverse-signature',
+  'bc-rcmp': 'bc-rcmp-bilingual-signature',
+  'police-cfseu-bc': 'redrawn-police-cfseu-bc-white-badge',
+  'sub-independent-investigations-office': 'iio-colour-2026',
+  'surrey-police': 'redrawn-surrey-police-reverse-signature',
+  'victoria-police': 'redrawn-victoria-police-wordmark'
+}
+
 export const Preview = ({ record }) => {
+  const { name: theme } = useSiteTheme()
+  const signature = signatures[record.category === 'rcmp' ? 'bc-rcmp' : record.id]
   const logo = logoForRecord(record)
-  const file = reconstructionFor(record) ?? logo?.file
-  return file && <span className="police-art__preview" data-ground={logo?.sourceGround}>
+  const file = signature ? `identity-display/${signature}.${theme}.svg` : reconstructionFor(record) ?? logo?.file
+  return file && <span className="police-art__preview" data-mark={record.id}>
     <img loading="lazy" src={sourcePath(file)} alt="" />
   </span>
 }

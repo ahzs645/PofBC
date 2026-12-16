@@ -147,3 +147,26 @@
   padding-block: 6px;
   font-size: 13px;
 }
+
+.certificates__date {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.certificates__date input { min-width: 0; padding-inline: 8px; }
+.certificates__reset { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
+.certificates__reset .button { font-size: 13px; padding-inline: 6px; }
+.certificates__plate > p { padding: 20px; color: #222720; }
+.certificates__actions [role='alert'] { margin: 0; color: var(--danger); font-size: 13px; }
+
+@media (max-width: 540px) {
+  .certificates .ui-tabs { flex-wrap: wrap; gap: 0 2.8vw; }
+  .certificates .ui-tabs > button[role='tab'] { min-height: 42px; padding-block: 10px; font-size: clamp(12px, 3.2vw, 14px); }
+}
+
+@media (max-width: 365px) {
+  .certificates .ui-tabs { column-gap: 18px; }
+  .certificates .ui-tabs > button[role='tab'] { font-size: 14px; }
+}

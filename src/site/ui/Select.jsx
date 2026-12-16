@@ -23,6 +23,8 @@ import { Children, Fragment, isValidElement, useCallback, useEffect, useId, useL
 import { holdScroll } from '../holdScroll.js'
 import './ui.css'
 
+// Server-rendered directory checks have no menu to measure.
+const useMenuLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const SUPPORTS_POPOVER = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
 // A list this long is easier to filter than to scroll.
 const SEARCH_FROM = 15
@@ -262,7 +264,7 @@ export const Select = ({
   }
 
   // Opening: lift the list into the top layer, place it, and hand the keyboard to the filter.
-  useLayoutEffect(() => {
+  useMenuLayoutEffect(() => {
     const element = list.current
     if (!open || !element) return undefined
     if (SUPPORTS_POPOVER) { try { element.showPopover() } catch { /* already open */ } }

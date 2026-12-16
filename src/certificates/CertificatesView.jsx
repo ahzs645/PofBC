@@ -4,6 +4,8 @@ import { SiteLink } from '../site/navigation.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
 import { TabList } from '../site/ui/TabList.jsx'
 import { generateBorder } from './bc-guilloche-generator.mjs'
+import { CertificateEditor, fontUrl } from './CertificateEditor.jsx'
+import { SAMPLE } from './certificate.js'
 import './certificates.css'
 
 const asset = (file) => `${import.meta.env.BASE_URL}certificates/${file}`
@@ -12,6 +14,7 @@ const reconstructedCertificate = asset('certificate-of-training-1961-reconstruct
 const borderPdf = asset('bc-training-border.pdf')
 
 const TABS = [
+  { id: 'edit', label: 'Personalize' },
   { id: 'reconstruction', label: 'Reconstruction' },
   { id: 'specimen', label: 'Specimen' },
   { id: 'lettering', label: 'Lettering' },
@@ -75,7 +78,9 @@ const LetteringStudy = () => (
     <section className="panel certificates__details" aria-labelledby="certificate-lettering-details">
       <h3 id="certificate-lettering-details">Lettering study</h3>
       <p className="panel__hint">The study fitted nine printed lines to the specimen. QT Linoscroll had the closest fit for the blackletter headings, and Lato Bold for the sans-serif lines. The historical typefaces remain unidentified.</p>
+      <p className="panel__hint">The name and date were traced as outlines. Victoria Pen redraws those letters and adds the rest of the alphabet for the editable form.</p>
       <div className="certificates__actions">
+        <a href={fontUrl} download>Download Victoria Pen (TTF)</a>
         <a href={studyAsset('modulated-lettering.svg')} download className="button button--primary">Download fitted lettering SVG</a>
         <a href={studyAsset('blackletter-overlap.png')} target="_blank" rel="noreferrer" className="button">Open blackletter comparison</a>
         <a href={studyAsset('sans-overlap.png')} target="_blank" rel="noreferrer" className="button">Open sans-serif comparison</a>
@@ -135,9 +140,11 @@ const BorderGenerator = ({ settings, setSettings }) => {
 }
 
 export const CertificatesView = () => {
-  const [view, setView] = useState('reconstruction')
+  const [view, setView] = useState('edit')
+  const [values, setValues] = useState(SAMPLE)
   const [settings, setSettings] = useState(DEFAULT_BORDER)
   const panels = {
+    edit: <CertificateEditor templateUrl={reconstructedCertificate} values={values} setValues={setValues} />,
     reconstruction: <CertificateArtwork reconstruction />,
     specimen: <CertificateArtwork />,
     lettering: <LetteringStudy />,

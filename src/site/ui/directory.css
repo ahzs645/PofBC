@@ -1,0 +1,56 @@
+/* The Careers and Police directories use the same tabs, filters and result count. */
+.directory-tools {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.directory-tools label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.directory-tools :is(input[type='search'], .ui-select) {
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.directory-tools input[type='search'] {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--hover);
+  font-family: inherit;
+}
+
+.directory-tools input[type='search']:hover { border-color: var(--mid); }
+.directory-tools input[type='search']:focus-visible { outline: 2px solid var(--focus); }
+
+.directory-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 16px 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.directory-status > p { margin: 0; }
+.directory-status > time { margin-inline-start: auto; }
+.directory-status > .button { padding: 4px 8px; min-height: 28px; font-size: inherit; }
+
+@media (max-width: 800px) {
+  .directory-tools :is(input[type='search'], .ui-select) { font-size: 16px; }
+  .directory-tools.panel { padding: 14px; }
+  .directory-status { font-size: 12px; }
+}

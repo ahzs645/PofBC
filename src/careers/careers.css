@@ -1,18 +1,36 @@
-.careers { max-width: 70rem; margin: 0 auto; color: var(--ink); }
-.careers__filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px) 112px; gap: 12px; }
-.careers__filters label { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; font-size: .85rem; font-weight: 600; }
-.careers__filters input, .careers__filters .ui-select { width: 100%; min-width: 0; min-height: 44px; padding: .6rem .8rem; font: inherit; font-size: 1rem; font-weight: 400; background: var(--surface); color: var(--ink); border: 1px solid var(--ink-faint); border-radius: var(--radius-sm); }
-.careers__status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: 1.5rem 0 .5rem; color: var(--ink-muted); font-size: .85rem; }
-.careers__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; list-style: none; margin: 0; padding: 0; }
-.careers__row { padding: .8rem 0; border-top: 1px solid var(--mid); overflow-wrap: anywhere; }
-.careers__destinations { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; margin: .35rem 0; font-size: .9rem; }
-.careers__row > a { font-weight: 600; }
-.careers__row small, .careers__row .disclosure { display: block; margin-top: .25rem; color: var(--ink-muted); font-size: .82rem; }
-.careers__row .disclosure ul { margin: .5rem 0; padding-inline-start: 1.2rem; }
-@media (max-width: 650px) {
-  .careers__list { grid-template-columns: minmax(0, 1fr); }
-  .careers__filters { grid-template-columns: minmax(0, 1fr) 90px; gap: 10px; }
-  .careers__filters label:first-child { grid-column: 1 / -1; }
-  .careers__filters .ui-select { padding-inline: 10px; font-size: 14px; }
-  .careers__status { margin-top: 14px; font-size: 12px; }
+.careers { max-width: 1300px; margin: 0 auto; color: var(--ink); }
+.careers [role="tabpanel"] { padding-top: 20px; }
+.careers__search { flex: 1 1 150px; }
+.careers__initial { flex: 0 1 clamp(80px, 16vw, 160px); }
+
+.careers__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
+
+.careers__row { margin: 0; overflow-wrap: anywhere; }
+.careers__row h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; }
+.careers__row h3 a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; }
+.careers__row h3 svg { flex: none; margin-top: 4px; color: var(--ink-muted); }
+.careers__row a { color: inherit; text-underline-offset: 3px; }
+.careers__row a:hover { text-decoration: underline; }
+.careers__row small, .careers__row .disclosure { display: block; margin-top: 5px; color: var(--ink-muted); font-size: 13px; }
+.careers__row .disclosure ul { margin: .5rem 0; padding-inline-start: 1.2rem; }
+.careers__destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--outline);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.careers__destinations a { text-decoration: none; }
+.careers__destinations svg { margin-inline-start: 3px; }
