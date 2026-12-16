@@ -12,3 +12,5 @@ Open the relevant specimen at `?view=parties`. Switch between Original and Vecto
 - The 2009 BC Liberal sun and 2013 horizontal logo retain original outlines from hybrid files. Gradients replace the raster fills. The 2013 stacked drawing reuses the horizontal paths with the printed arrangement.
 - The small publisher line on the CCF advertisement and parts of the 1923 and 1924 Provincial Party specimens use fitted Liberation Sans or Liberation Serif outlines. The 1924 address is indistinct. Do not rely on the drawing for transcription.
 - Acquisition and publication dates describe evidence of use. No new adoption date follows from making an SVG.
+
+The [party and police review](../../identity/party-police-logos-2026-12-16/README.md) includes the illustrated catalogue and an offline gallery.

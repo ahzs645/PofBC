@@ -106,6 +106,8 @@ The 15 December review counted 22 files across 17 police and oversight collectio
 
 ### Reconstructed artwork
 
+The [party and police review](../../research/identity/party-police-logos-2026-12-16/README.md) includes a PDF and offline gallery. The police illustrations start on page 14.
+
 The table above counts the sources as collected. Use `?view=police&police-art=reconstruction` to see the ten directory entries with newly drawn versions of their published raster logos, plus Delta’s heraldic badge. The Saanich horizontal signature is a twelfth reconstruction, linked from the Saanich record and its gallery. Saanich retains its original vector crest as the main artwork. The RCMP directory rows share the same national signature.
 
 Use Original, Vector and Overlay in a record to compare the specimens at a common scale. Small inscriptions, metallic shading on the CN badges and fine heraldic detail are approximate. The Nelson website crest is 122 pixels wide. Its ring, shield and inscriptions were redrawn using fitted Liberation Serif Bold outlines for the text. Delta follows [David Farrar’s register illustration](https://www.gg.ca/en/heraldry/public-register/project/2322) in `src/arms/artwork/cha-2322-badge-2.webp`. It is classified as heraldry, with no claim about operational use.
