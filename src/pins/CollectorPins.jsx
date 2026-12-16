@@ -63,7 +63,7 @@ function Maker({ data, item }) {
 
 // The live record receives its order and return action from the shelf that
 // opened it. Only the self-contained export maintains its own list and history.
-export function PhotoStudy({ data, item, shelf, onExit, backLabel, onOpen, start }) {
+export function PhotoStudy({ data, item, shelf, onExit, backLabel, onOpen, start, embedded = false }) {
   const navigate = useNavigate()
   const go = (id, event, mode) => {
     if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
@@ -74,12 +74,12 @@ export function PhotoStudy({ data, item, shelf, onExit, backLabel, onOpen, start
   return (
     <section className="pin-archive" aria-label={item.title}>
       <Study key={item.id} data={data} item={item} go={go} onClose={onExit} start={start}
-        sequence={shelf.list} backLabel={backLabel} />
+        sequence={shelf.list} backLabel={backLabel} embedded={embedded} />
     </section>
   )
 }
 
-function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collection' }) {
+function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collection', embedded }) {
   const [mode, setMode] = useState(
     modes.includes(start) || (start === 'Comparisons' && item.comparisons.length) ? start : 'Vector'
   )
@@ -107,7 +107,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
   const picture =
     mode === 'Back' ? item.back : mode === 'Detail' ? item.detail : mode === 'Display' ? data.boardPhoto : null
   const tabs = [
-    ...modes,
+    ...modes.filter(name => !embedded || (name !== 'Vector' && (name !== 'Overlay' || item.views.some(v => v.tests.length)))),
     ...(item.comparisons.length ? ['Comparisons'] : []),
     ...(item.back ? ['Back'] : []),
     ...(item.detail ? ['Detail'] : []),
@@ -129,7 +129,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-  const connections = linksFor(item.id)
+  const connections = embedded ? [] : linksFor(item.id)
   const related = data.items.filter(
     (o) =>
       !(series && series.members[o.id]) &&
@@ -137,14 +137,14 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
   )
   return (
     <article className="pin-study">
-      <nav className="pin-tools pin-nav">
+      {!embedded && <nav className="pin-tools pin-nav">
         <button data-initial-focus onClick={onClose}>← {backLabel}</button>
         {sequence.length > 1 && <>
           <span>{index + 1} of {sequence.length}</span>
           <button disabled={!index} onClick={() => go(sequence[index - 1].id, null, mode)}>Previous</button>
           <button disabled={index === sequence.length - 1} onClick={() => go(sequence[index + 1].id, null, mode)}>Next</button>
         </>}
-      </nav>
+      </nav>}
       <div className="pin-columns">
         <section className="pin-work">
           <div className="pin-tools" aria-label="Views">

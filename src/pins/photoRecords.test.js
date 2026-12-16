@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { PINS, pinIds } from './catalogue.js'
 import { addPhotoInsignia, movedPinPlace, movedPinUrl, objectPlace, photoPinShelf, searchWords, widthBand } from './photoRecords.js'
@@ -99,4 +100,24 @@ test('Cross-links lead to existing records and the target links back to each pho
       }
     }
   }
+})
+
+test('photographed cloth patches use their own SVGs for embroidery and their registered photos for comparison', () => {
+  const sectors = addPhotoInsignia([], 'patches', data, '/PofBC/')
+  const patches = sectors.flatMap(s => s.orgs.flatMap(o => o.patches))
+  assert.equal(patches.length, 13)
+  for (const patch of patches) {
+    assert.equal(patch.medium, 'Cloth patch')
+    assert.equal(patch.fileUrl, patch.previewUrl)
+    assert.equal(patch.fileUrl, '/PofBC/pins/svg/' + patch.id + '.svg')
+    const svg = readFileSync(new URL('../../public/pins/svg/' + patch.id + '.svg', import.meta.url))
+    assert.equal(createHash('sha256').update(svg).digest('hex'), patch.sha256, patch.id)
+    assert.ok(patch.sources.length && patch.sources.length === patch.photo.views.length)
+    for (const source of patch.sources) {
+      assert.ok(source.size.every(n => n > 0))
+      assert.equal(source.crop, 'pins/photos/' + source.id + '.jpg')
+      assert.ok(readFileSync(new URL('../../public/' + source.crop, import.meta.url)).length)
+    }
+  }
+  assert.deepEqual(linksFor('prince-rupert').map(link => link.to.view).sort(), ['flags', 'gallery'])
 })

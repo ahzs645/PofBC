@@ -113,6 +113,9 @@ PARTS = {
     18: "identity-collected/reconstructions/west-vancouver-police-website-crest.svg",
     20: "src/arms/artwork/province-shield-fry1989.svg",
     19: "identity-municipal/prince-rupert/prince-rupert-website-black.svg",
+    "rupert-arch": "identity-municipal/prince-rupert/community-assessment-2024-logo.svg",
+    "quesnel": "pins/svg/quesnel.svg",
+    "spirit": "pins/svg/spirit.svg",
 }
 
 
@@ -381,6 +384,23 @@ AUTHORS = {
 
 def attribution(n):
     file = PARTS[n]
+    if file.startswith("pins/"):
+        return dict(
+            credit="PofBC pin artwork · " + master(n).findtext("{*}title"),
+            sourceUrl="https://projects.ahmadjalil.com/PofBC/?view=pins&pin=" + n,
+            license="Rights in the original design are retained.",
+            file=file,
+            sha256=hashlib.sha256((PUBLIC / file).read_bytes()).hexdigest(),
+        )
+    if n in (19, "rupert-arch"):
+        page = 118 if n == 19 else 1
+        return dict(
+            credit=f"City of Prince Rupert · Complete Community Assessment & Plan, page {page}",
+            sourceUrl=f"https://princerupert.ca/sites/7/files/2024-12/PR%20Complete%20Community%20Assessment%20%26%20Plan.pdf#page={page}",
+            license="Rights in the original design are retained.",
+            file=file,
+            sha256=hashlib.sha256((PUBLIC / file).read_bytes()).hexdigest(),
+        )
     if file in COMPONENTS:
         return {k: COMPONENTS[file].get(k) for k in ["credit", "sourceUrl", "license", "licenseUrl"]}
     if n == 2:
@@ -1220,22 +1240,7 @@ def civic():
         art + text("City of Powell River", 500, 525, 524, 46, K, BOLD),
         "Estimate from the fabric photograph. Arms, animal supporters, motto, lettering and proportions are interpretive.",
     )
-    art = p("M0 0H1000V132L896 231L837 184L576 350H424L163 184L104 231L0 132Z", W)
-    for j, c in enumerate(["#e91b32", "#f9c500", "#00c4ad"]):
-        q = 186 - j * 39
-        art += line(f"M{500-.866*q} {384-.5*q}A{q} {q} 0 0 1 {500+.866*q} {384-.5*q}", c, 33)
-    art += rect(0, 358, 1000, 142, "#00c4ad") + line("M500 189V319M369 247L428 305M631 247L572 305", W, 5)
-    art += native(19, (162, 69, 319, 48), (3.15, 9.93, 105.1, 15.51), range(8, 14)) + native(
-        19, (504, 69, 340, 48), (0.5, 27.16, 112, 15.3), range(2, 8)
-    )
-    save(
-        42,
-        "#004957",
-        art,
-        "Segmented rainbow, mountains and sea. Re-set the two words using the city website’s own outlines.",
-        h=500,
-        parts=[19],
-    )
+    prince_rupert()
     quesnel()
     beaver = p(
         "M-62 5Q-112-38-56-43L-39-34Q13-85 47-19L56 4Q98-27 116-12Q115 16 31 15L-12 19L-51 9L-83 18Z", Y, K, 3
@@ -1321,47 +1326,67 @@ def civic():
     )
 
 
+def prince_rupert():
+    # The flag has three concentric arches. Only the outside one occurs
+    # on the city logo. Give the two smaller bands their own radii and cuts.
+    sea = "#01c6b4"
+    art = native("rupert-arch", (638, 517, 886, 374), (3.98, 0.48, 138.5, 58.62), [23])
+    for radius, colour in [(362, "#f8d700"), (276, sea)]:
+        inner = radius - 75
+        ring = p(f"M{-radius} 0A{radius} {radius} 0 0 1 {radius} 0H{inner}A{inner} {inner} 0 0 0 {-inner} 0Z", colour)
+        cut = p(f"M-30 {-radius-2}H30Q4 {-radius} 4 {-radius+27}V{-inner-10}H-4V{-radius+27}Q-4 {-radius} -30 {-radius-2}Z", W)
+        art += at(ring + "".join(at(cut, 0, 0, 1, angle) for angle in (-45, 0, 45)), 1081, 965)
+    art += p("M0 385L230 619L366 520L950 884H1214L1804 520L1936 620L2160 391V970H0Z", "#004f5c")
+    art += rect(0, 884, 2160, 306, sea)
+    art += native(19, (355, 260, 690, 98), (3.15, 9.93, 105.1, 15.51), range(8, 14))
+    art += native(19, (1095, 256, 734, 99), (0.5, 27.16, 112, 15.3), range(2, 8))
+    save(
+        42,
+        W,
+        art,
+        "The city logo supplies the red arch and the wordmark supplies the letters, rearranged on one line. "
+        "The two inner arches, mountains, water and spacing follow the published flag image.",
+        w=2160,
+        h=1190,
+        parts=["rupert-arch", 19],
+    )
+
+
+def pin_artwork(pin):
+    # Only the painted design belongs on the flag. Exclude stock, hardware and die clipping.
+    return master(pin).find(".//*[@data-part='Artwork']")
+
+
 def quesnel():
-    art = (
-        circle(496, 299, 234, "#058067", K, 7)
-        + p("M344 164L553 64L646 116L719 199L608 162L566 174L499 159Z", "#7fb7e9", K, 5)
-        + p("M539 100L562 66L609 105L585 94L575 105Z", W)
-    )
-    art += p("M487 161L606 198L645 179L707 208L606 244L582 366L454 327Z", A, K, 5) + p(
-        "M455 369L639 208L602 299L684 213L598 384Z", S, K, 6
-    )
-    art += "".join(at(fir(V), x, 155 - abs(x - 380) * -0.42, 0.83) for x in [301, 345, 386, 434, 478])
-    art += at(
-        ellipse(0, 0, 82, 114, "#b97628", K, 8) + repeat(line("M0 0V-96", K, 6), 12) + circle(0, 0, 17, S, K, 5),
-        318,
-        259,
-        0.88,
-    )
-    pan = (
-        ellipse(0, 0, 174, 78, W, K, 9)
-        + ellipse(24, 20, 110, 41, W, K, 3)
-        + text("GOLDPAN CITY", 0, -24, 234, 24, K, radius=197)
-    )
-    art += at(pan, 440, 243, 1, -44) + star(411, 318, 32, Y, 10, 0.62, K)
-    art += "".join(
-        at(flower(c), x, y, 0.51) for x, y, c in [(302, 409, R), (370, 448, Y), (443, 461, W), (517, 481, R)]
-    )
-    ribbon = p(
-        "M266 31Q193 117 95 96Q-47 81-104 22Q-188-34-255-26Q-198-117-87-75Q39-30 131 9Q197 36 266 31Z", W, K, 6
-    )
-    ribbon += at(
-        text("QUESNEL", 0, 0, 284, 42, K, "Liberation Serif:style=Bold Italic")
-        + text("BRITISH COLUMBIA • CANADA", 0, 29, 365, 17, K, BOLD),
-        -3,
-        0,
-        1,
-        21,
-    )
+    emblem = pin_artwork("quesnel")
+    assert {e.get("data-part") for e in emblem.iter()} >= {
+        "Waterwheel",
+        "Gold pan",
+        "GOLDPAN CITY",
+        "Logs",
+        "Scroll",
+        "QUESNEL",
+    }
+    # The cloth depiction has a more steeply sloping scroll and brighter colours.
+    # The second flower is yellow in the flat drawing and white on the brooch.
+    flower = emblem.find("./*[@transform='translate(82 154) scale(0.65 0.65)']")
+    drawing = xml(emblem).replace(xml(flower), xml(flower).replace("#fffdf2", "#ffda25"))
+    drawing = drawing.replace("#fffdf2", W).replace("#fff9e7", W)
+    for old, new in [
+        ("#648c34", "#00805a"),
+        ("#5094bd", "#7bbbf5"),
+        ("#d6581b", "#c50c28"),
+        ("#d1510c", "#eee7dc"),
+        ("#3193b1", "#ca0930"),
+    ]:
+        drawing = drawing.replace(old, new)
+    art = group(drawing, "translate(503 300) rotate(11) scale(2.48 2.64) translate(-115 -86)")
     save(
         43,
         "#fff51e",
-        art + at(ribbon, 532, 374),
-        "Gold Pan City seal with waterwheel, mountains, mining pan, flowers and ribbon. Small scenery and lettering are approximate.",
+        art,
+        "The Goldpan City emblem shares the Quesnel pin’s waterwheel, mountains, pan, logs and hand-drawn lettering. Colours and angle follow the flag reference. Small details differ between the two depictions.",
+        parts=["quesnel"],
     )
 
 
@@ -1795,21 +1820,20 @@ def tourism():
         "Anniversary seal, sailboat and dated scroll. Reconstructed outlines and approximate type.",
         h=500,
     )
-    colors = ["#d40708", "#029b08", "#f9cb00", "#0801df"]
-    art = ""
-    for i, c in enumerate(colors):
-        burst = p(
-            "M-3-6Q-15-49-68-128L-60-94L-96-124Q-79-87-31-38Q-43-48-119-94L-86-61L-132-69Q-48-43-8-4Z",
-            c,
-        ) + circle(-112, -112, 15, c)
-        art += at(burst, 208, 270, (-1 if i % 2 else 1) * 0.8, 0, -0.62 if i >= 2 else 0.88)
+    design = pin_artwork("spirit")
+    symbol = design[1]
+    assert len(symbol.findall(".//{*}ellipse")) == 4
+    art = fit(xml(symbol), (66, 16, 68, 73), (110, 146, 195, 195))
+    for old, new in [
+        ("#c72030", "#d40708"),
+        ("#188336", "#029b08"),
+        ("#ecac18", "#f9cb00"),
+        ("#174490", "#0801df"),
+    ]:
+        art = art.replace(old, new)
+    words = "".join(xml(design.find(f"./*[@data-part='{name}']")) for name in ("Spirit", "of", "BC"))
     for n in [73, 74]:
-        y = 286 if n == 74 else 249
-        lettering = (
-            text("Spirit", 457, y, 252, 89, K, "Liberation Serif", tracking=-3)
-            + text("of", 657, y, 99, 90, K, "Liberation Serif:style=Italic")
-            + text("BC", 821, y, 158, 89, K, "Liberation Serif", tracking=-4)
-        )
+        lettering = fit(words.replace("#13255c", K), (27, 110, 147, 33), (332, 149 if n == 73 else 190, 570, 134))
         if n == 73:
             lettering += line("M334 301H895", K, 4) + text(
                 "COMMUNITY COMMITTEES", 614, 342, 566, 23, K, BOLD, tracking=9
@@ -1818,9 +1842,10 @@ def tourism():
             n,
             W,
             art + lettering,
-            "Rebuilt the four-colour people symbol and set outlined substitute lettering from the campaign reference."
+            "The people symbol and lettering use the Spirit of BC pin artwork, rearranged horizontally and recoloured for the flag."
             + (" Includes the committee subtitle." if n == 73 else ""),
             h=500,
+            parts=["spirit"],
         )
     travel()
 

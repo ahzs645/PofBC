@@ -16,6 +16,7 @@ import '../posters/shelfTools.css'
 import { Select } from '../site/ui/Select.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { EXPO_86_PLACE } from '../events/eventPlaces.js'
+import { Disclosure } from '../site/Disclosure.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 // Browsing needs only metadata and previews. Load the digitizer and export tools when a patch opens.
@@ -113,11 +114,11 @@ const Catalogue = ({ collection, data }) => {
   useEffect(() => { if (!openCard) return; globalThis.scrollTo?.({ top: 0 }) }, [openCard])
 
   useEffect(() => {
-    if (!open?.photo) return
+    if (!open?.photo || collection !== 'badges') return
     const escape = e => { if (e.key === 'Escape' && !e.defaultPrevented) close() }
     window.addEventListener('keydown', escape)
     return () => window.removeEventListener('keydown', escape)
-  }, [open, close])
+  }, [open, close, collection])
 
   if (open && openOrg) {
     // Preserve organization-based stepping, scoped to the current filters when the open card is
@@ -128,7 +129,7 @@ const Catalogue = ({ collection, data }) => {
       ? visibleSiblings
       : allCards.filter(({ org }) => org.id === openOrg.id)
     const at = siblings.findIndex(({ patch }) => patch.id === cardId)
-    if (open.photo) {
+    if (open.photo && collection === 'badges') {
       const list = siblings.map(({ selected }) => selected)
       return (
         <Suspense fallback={<p role="status">Loading {open.label}…</p>}>
@@ -144,9 +145,6 @@ const Catalogue = ({ collection, data }) => {
         <Breadcrumbs label={collection === 'badges' ? 'Badges' : 'Patches'} steps={[{ label: `All ${copy.noun}`, onClick: close }, { label: openOrg.name }]} />
         <p role="status">Loading the {collection === 'badges' ? 'badge' : 'patch'} viewer…</p>
       </section>}>
-        {!open.added && (collection === 'badges' || open.sourceUrl || open.group) && <ReviewLink collection={collection} patch={open} />}
-        {openOrg.id === 'expo-86' && <SiteLink className="gallery__graph-link" to={{ ...EXPO_86_PLACE, section: 'patches' }}>Expo 86 collection →</SiteLink>}
-        <RelatedObjects place={{ view: collection, patch: open.id, org: openOrg.id }} />
         <Viewer
           key={cardId}
           patch={open}
@@ -158,6 +156,15 @@ const Catalogue = ({ collection, data }) => {
           onClose={close}
           noun={copy.noun}
         />
+        {open.photo && <Disclosure key={`study-${open.id}`} className="patch-study" summary="Outline, measurements and 3D model">
+          {() => <Suspense fallback={<p role="status">Loading photographs…</p>}>
+            <PhotoStudy embedded data={data} item={open.photo} shelf={{ list: siblings.map(({ selected }) => selected) }}
+              start="Outline" onOpen={id => go({ patch: id })} />
+          </Suspense>}
+        </Disclosure>}
+        {!open.added && (collection === 'badges' || open.sourceUrl || open.group) && <ReviewLink collection={collection} patch={open} />}
+        {openOrg.id === 'expo-86' && <SiteLink className="gallery__graph-link" to={{ ...EXPO_86_PLACE, section: 'patches' }}>Expo 86 collection →</SiteLink>}
+        <RelatedObjects place={{ view: collection, patch: open.id, org: openOrg.id }} />
       </Suspense>
     )
   }

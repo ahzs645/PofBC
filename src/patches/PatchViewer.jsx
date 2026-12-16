@@ -15,6 +15,8 @@ import { plainLabel, splitLabel } from './patchCatalogue.js'
 import { VIEW_DEFAULTS, exportScale, exportSize, loadView, modeFor, saveView } from './patchView.js'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
+import { linksFor } from '../pins/objectLinks.js'
+import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 /** Patcher's own site, which opens a library patch with every digitizing setting exposed. */
@@ -122,13 +124,17 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
   const ready = phase === 'ready' && Boolean(result)
   const busy = !ready && phase !== 'failed-source' && phase !== 'failed-sewing'
 
-  const showSourceReview = patch.collection === 'patches'
+  const showSourceReview = patch.collection === 'patches' && !patch.photo
+  const hasSources = showSourceReview || Boolean(patch.photo && patch.sources?.length)
+  const connections = patch.photo ? linksFor(patch.id) : []
   const review = showSourceReview ? reviewIndex.data?.patches.find((entry) => entry.id === patch.id) ?? null : null
   const reviewIsCurrent = !review?.svgSha256 || review.svgSha256 === patch.sha256
   const candidateChanges = Array.isArray(review?.candidateChanges)
     ? review.candidateChanges.filter((change) => typeof change === 'string' && change.trim())
     : []
-  const sources = Array.isArray(review?.sources) ? review.sources : []
+  const sources = patch.photo ? patch.sources.map(({ id, crop, size, medium }) => ({
+    occurrenceId: id, cropUrl: crop, width: size[0], height: size[1], medium
+  })) : Array.isArray(review?.sources) ? review.sources : []
   const source = sources.find((entry) => sourceSelection?.patchId === patch.id && entry.occurrenceId === sourceSelection.occurrenceId) ?? sources[0] ?? null
   const sourceCropUrl = reviewAssetUrl(source?.cropUrl)
   const sourceKey = `${patch.id}:${source?.occurrenceId ?? ''}:${sourceCropUrl ?? ''}`
@@ -136,14 +142,16 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
   // A selected occurrence must link to its own full source, never another specimen's image.
   const sourceUrl = source ? source.url : patch.sourceUrl || photosOf(patch).find((photo) => photo.sourceUrl)?.sourceUrl
   const sourceTitle = source?.sourceKind === 'vector' ? 'Vector reference' : 'Source reference'
-  const reference = sourceCrops[patch.id]
+  const reference = patch.photo && source
+    ? { sources: patch.sources.filter(entry => entry.id === source.occurrenceId) }
+    : sourceCrops[patch.id]
   const textile = ['Cloth patch', 'Cloth rocker', 'Cloth embroidery'].includes(patch.medium)
   const [adaptation, setAdaptation] = useState(null)
   const preferredMode = !textile && view.mode === 'embroidery' && adaptation !== patch.id ? 'vector' : view.mode
-  const mode = modeFor(preferredMode, showSourceReview, Boolean(reference))
+  const mode = modeFor(preferredMode, hasSources, Boolean(reference))
   const sew = mode === 'embroidery' || mode === 'compare'
   const options = Object.entries(MODE_LABELS)
-    .filter(([id]) => id === 'overlay' ? Boolean(reference) : showSourceReview || (id !== 'source' && id !== 'compare'))
+    .filter(([id]) => id === 'overlay' ? Boolean(reference) : hasSources || (id !== 'source' && id !== 'compare'))
     .map(([value, label]) => ({ value, label, title: value === 'embroidery' && !textile ? 'An embroidery adaptation of a design that was not sewn' : MODE_TITLES[value] }))
   const modeSwitch = <Segmented ariaLabel="View" options={options} value={mode} onChange={(value) => {
     if (!textile && value === 'embroidery') setAdaptation(patch.id)
@@ -237,7 +245,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
     return () => globalThis.removeEventListener('keydown', onKey)
   }, [onClose, onOpen, previous, next])
 
-  const name = `${patch.id}-${org.id}`
+  const name = patch.photo ? patch.id : `${patch.id}-${org.id}`
   // A variant is shown under its card's label, and named in full where it stands alone.
   const variants = variantsOf(patch)
   const title = plainLabel(patch.variant ? `${cardLabel(patch)} · ${patch.variant}` : patch.label)
@@ -253,7 +261,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
     label: sourceTitle,
     node: sourceAvailable
       ? <img key={sourceKey} src={sourceCropUrl} width={source.width || undefined} height={source.height || undefined} alt={`${title}, source occurrence ${source.occurrenceId}`} draggable={false} onError={() => setFailedSource(sourceKey)} />
-      : <p className="patch__status" role="status">{reviewIndex.status === 'loading' ? 'Loading source…' : sourceCropUrl ? 'This source image could not be loaded.' : 'No source crop is available for this design.'}</p>
+      : <p className="patch__status" role="status">{showSourceReview && reviewIndex.status === 'loading' ? 'Loading source…' : sourceCropUrl ? 'This source image could not be loaded.' : 'No source crop is available for this design.'}</p>
   }
   const vectorPane = {
     key: 'vector',
@@ -307,7 +315,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
             <SourceOverlay key={patch.id} record={reference} drawing={drawing} title={title} />
           </div> : <PatchStage
             resetKey={`${patch.id}:${mode}`}
-            panes={[sourcePane, vectorPane, simulationPane].filter((pane) => (mode === 'compare' ? pane.key !== 'source' || showSourceReview : pane.key === mode))}
+            panes={[sourcePane, vectorPane, simulationPane].filter((pane) => (mode === 'compare' ? pane.key !== 'source' || hasSources : pane.key === mode))}
             toolbar={modeSwitch}
           />}
         </div>
@@ -366,10 +374,21 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
               ? <a className="button" href={drawing.url} download={`${name}.svg`}>SVG</a>
               : <button type="button" className="button" disabled>SVG</button>}
           </div>
-          <p className="patch__more">
+          {patch.photo ? <>
+            {sources.length > 1 && (mode === 'source' || mode === 'overlay' || mode === 'compare') && <label className="patch__source-select">
+              <span>Photograph</span>
+              <Select keepPlace value={source.occurrenceId} onChange={value => setSourceSelection({ patchId: patch.id, occurrenceId: value })}>
+                {sources.map(entry => <option key={entry.occurrenceId} value={entry.occurrenceId}>{entry.medium}</option>)}
+              </Select>
+            </label>}
+            <p className="patch__source">{patch.photo.scale} · {patch.photo.size} mm wide. {patch.photo.notes}</p>
+            {connections.length > 0 && <nav className="patch__connections" aria-label="Related artwork">
+              {connections.map(({ label, to }) => <SiteLink key={label} to={to}>{label} →</SiteLink>)}
+            </nav>}
+          </> : <p className="patch__more">
             <a href={`${PATCHER_URL}?patch=${encodeURIComponent(patch.id)}`} target="_blank" rel="noreferrer">Open in Patcher</a> for
             stitch density, thread charts and the sew-out.
-          </p>
+          </p>}
 
           <PatchHistory patch={patch} />
           {!showSourceReview && patch.limitations && (

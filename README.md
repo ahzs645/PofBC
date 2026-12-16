@@ -74,21 +74,18 @@ directory and all 27 party pages render.
 
 ## Flags
 
-The **Flags** view (`?view=flags`) starts a sourced collection of **106 flag records**:
-31 complete SVG drawings and 75 raster references, with a separate collection of
-20 reusable SVG pieces. The complete vectors comprise one source vector, 27 community
-drawings and three labelled reconstructions. Original illustrations, source dates,
-credits and reuse terms stay with each record; 11 flag records link to relevant pieces.
-The Travel InfoCentre and BC150 records combine documented raster references with
-matching native components. The SFU banner demonstrates a reconstruction using native
-heraldic charges. Reviewed matches retain original sources and working alternate IDs.
+The **Flags** view (`?view=flags`) groups 106 designs into 95 collections. Each design has a
+standalone SVG. Choose a thumbnail on a flag page to switch designs, or follow a link to
+the relevant logo, coat of arms, pin or patch. Each design keeps its own address, evidence,
+artwork credits and original reference. Open `?view=flags&flag=bc-ferries-geometric-dogwood`
+to compare the two BC Ferries flags.
 
-Open a flag with `?view=flags&flag=cha-1393-flag-2`, or browse pieces with
-`?view=flags&flag-tab=pieces`. Download individual artwork, the selected catalogue,
-complete-flag SVG bundles or separate piece bundles with attribution. See the
+The ZIP includes the selected SVGs with a catalogue and attribution. Individual components
+appear under **Related artwork** on the flags that use them. Existing
+`?view=flags&flag-tab=pieces` links still open the 20 source components. See the
 [flags research and contribution guide](research/flags/README.md) for coverage,
-source distinctions, matching rules and the full check sequence. Rebuild the catalogue
-with `npm run build:flags`; validate its data, routes and exports with `npm run check:flags`.
+matching rules and verification. Run `npm run build:flags` to regenerate the catalogue
+and reverse links, then `npm run check:flags` to validate the data, routes and exports.
 
 ## Salary data and coverage
 
@@ -821,6 +818,12 @@ The [pin artwork workflow](scripts/pins/imagegen.md) preserves the three ImageGe
 reference order and review steps for future reconstructions.
 
 ## Patches
+
+Photographed cloth patches such as `?view=patches&patch=prince-rupert` open in the same
+embroidery viewer as `?view=patches&patch=S30-O03`. The viewer digitizes the photographed
+collection’s SVG on demand. Source and Compare show the registered photographs.
+The disclosure below the viewer contains the outline study, size observations and 3D model.
+The selected simulation width is independent of the specimen’s estimated width.
 
 **Patches** in the title menu (`?view=patches`) is the patch library of
 [Patcher](https://github.com/ahzs645/patcher), a git submodule at `vendor/patcher`. Its 125 cards cover

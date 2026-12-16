@@ -109,7 +109,7 @@ const drawings = new Map()
 
 /** The drawing: a redrawn or added design's own SVG, otherwise the library's joined and checked drawing. */
 export function loadPatchSvg(patch) {
-  const override = OVERRIDES.get(patch.id) ?? ADDED.get(patch.id)
+  const override = patch.photo && patch.fileUrl ? patch : OVERRIDES.get(patch.id) ?? ADDED.get(patch.id)
   if (!override) return library.loadPatchSvg(patch)
   if (!drawings.has(patch.id)) {
     drawings.set(patch.id, fetch(override.fileUrl).then((res) => {

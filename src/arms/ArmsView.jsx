@@ -3,6 +3,7 @@
 //
 // The place is in the address (`?view=arms&holder=british-columbia`), so a holder can be linked to.
 
+import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { ARMS } from '../assets/crestMark.js'
@@ -450,6 +451,7 @@ const Detail = ({ holder, onBack, titleRef }) => (
         )}
       </div>
     </header>
+    <RelatedFlags view="arms" id={holder.id} />
     {holder.id === PROVINCE.id
       ? <Story />
       : holder.artwork?.length > 0 && <Artwork items={holder.artwork} />}

@@ -57,6 +57,8 @@ import { galleryHistoryOf, hasGalleryHistory } from './galleryHistory.js'
 import { identitySubjectById, subjectsForCollection } from './identityCoverage.js'
 import { CNC_SUBJECT } from './cncIdentity.js'
 import { CncIdentityCard, IdentityCollectionLinks, IdentityCoverageBrowser, IdentityCoverageOverview, IdentitySearchResults, IdentitySubjectDetail, RegionalDistrictMembers, SubjectLink } from './IdentityCoverage.jsx'
+import { CollectionTile } from '../site/CollectionTile.jsx'
+import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { movedGalleryPlace } from './movedGalleryPlaces.js'
@@ -528,19 +530,16 @@ export const CollectionCard = ({ collection, onOpen, theme, href, coverEntry, ch
   const Control = href ? 'a' : 'button'
   const controlProps = href ? { href } : { type: 'button', id: `collection-card-${collection.id}` }
   return (
-    <Control {...controlProps} className="gallery__collection" onClick={(event) => {
+    <CollectionTile as={Control} {...controlProps} label={collection.label} onClick={(event) => {
       if (href && !isPlainClick(event)) return
       if (href) event.preventDefault()
       onOpen()
-    }} aria-label={`Open ${collection.label}`} title={collectionProvenance(collection)}>
-      <span
+    }} aria-label={`Open ${collection.label}`} title={collectionProvenance(collection)} cover={<span
         className="gallery__art gallery__art--cover"
         data-ground="page"
         // Built by this project's own renderers; every value is escaped where written.
         dangerouslySetInnerHTML={{ __html: tileArt(cover, theme, { cover: true }) }}
-      />
-      <span className="gallery__collection-text">
-        <span className="gallery__collection-title">{collection.label}</span>
+      />}>
         <span className="gallery__note">{collection.body}</span>
         {specimen && <span className="gallery__note gallery__specimen">{specimen.label} · {specimen.years}</span>}
         {/* A collection holding only secondary marks shows one, and says what it is. */}
@@ -550,8 +549,7 @@ export const CollectionCard = ({ collection, onOpen, theme, href, coverEntry, ch
           {collection.eras ? ` · ${collection.eras.length} ${collection.eras.length === 1 ? 'era' : 'eras'}` : ''}
         </span>
         {children}
-      </span>
-    </Control>
+    </CollectionTile>
   )
 }
 
@@ -1239,6 +1237,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         {!markTimeline && timeline}
         <UnbcOriginsTeaser owner={open.owner} />
         <OpenMark entry={open} openId={openId} onChooseVersion={(id) => go(collectionId, id)} />
+        <RelatedFlags view="gallery" id={collection?.id} mark={open.id} />
         <RelatedObjects place={{ view: 'gallery', logos: collection?.id, mark: open.id }} />
         {markTimeline && (
           <section className="gallery__history" aria-labelledby="mark-history">
@@ -1350,6 +1349,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       {crumbs}
       <CollectionHead collection={collection} onOpenGovernment={onOpenGovernment} />
       <p className="gallery__intro">{collection.intro}</p>
+      <RelatedFlags view="gallery" id={collection.id} />
       <RelatedObjects place={{ view: 'gallery', logos: collection.id }} />
       {councilTimeline && <a className="gallery__graph-link" href="#council-timeline-heading">Organization and logo timeline ↓</a>}
       {collection.relatedGenerator && onOpenInGenerator && (

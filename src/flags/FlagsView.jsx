@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { CollectionTile } from '../site/CollectionTile.jsx'
+import { familyOf, groupFlags, shortTitle } from './relationships.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { SourceList, ExternalLink } from '../site/SourceList.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
@@ -7,11 +9,11 @@ import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
 import { writeHistory } from '../site/browserHistory.js'
 import {
   FLAGS, COMPONENTS, FLAG_CATEGORIES, ARTWORK_LABELS, EVIDENCE_LABELS, RECONSTRUCTION_LABELS,
-  rasterReference, flagById, componentById, categoryLabel, collectionCounts, filterFlags, isVector
+  rasterReference, flagById, componentById, categoryLabel, relatedFlags, filterFlags, isVector
 } from './catalogue.js'
 import { assetUrl } from './assets.js'
 import { readFlagPlace, flagPlaceParams, flagPlaceUrl } from './flagPlace.js'
-import { downloadCatalogue, downloadVectorBundle, downloadPieceBundle } from './downloads.js'
+import { downloadVectorBundle, downloadPieceBundle } from './downloads.js'
 import './flags.css'
 
 const DESCRIPTION = 'British Columbia’s flags, downloadable SVG artwork and original references.'
@@ -22,11 +24,11 @@ const adoptionLabel = (flag) => flag.adoption?.date ? `Adopted ${flag.adoption.d
 const FlagImage = ({ file, title = '', className = '', eager = false, darkBackground = false }) => {
   const [failed, setFailed] = useState(false)
   const url = assetUrl(file)
-  return <div className={`flags__image ${className}`} style={darkBackground ? { background: '#333b45' } : undefined}>
+  return <span className={`flags__image ${className}`} style={darkBackground ? { background: '#333b45' } : undefined}>
     {url && !failed
       ? <img src={url} alt={title} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
       : <span className="flags__missing">Preview unavailable — use the linked source.</span>}
-  </div>
+  </span>
 }
 
 const ArtworkCredit = ({ artwork }) => <div className="flags__credit">
@@ -46,26 +48,21 @@ const CollectionLink = ({ item }) => {
   return <ExternalLink href={url}>{item.label}</ExternalLink>
 }
 
-const FlagCard = ({ flag, place }) => <li className="flags__card">
-  <SiteLink to={flagPlaceParams({ ...place, id: flag.id })} className="flags__card-link">
-    <FlagImage file={flag.artwork.file} />
-    <div className="flags__card-copy">
-      <div className="flags__card-meta"><span>{categoryLabel(flag.category)}</span><span className="flags__format" data-vector={isVector(flag.artwork) || undefined}>{formatLabel(flag.artwork)}</span></div>
-      <h3>{flag.title}</h3>
-      <p>{ARTWORK_LABELS[flag.artwork.kind] ?? 'Reference artwork'}{flag.components?.length ? ' · Pieces available' : ''}</p>
-      {adoptionLabel(flag) && <p className="flags__date">{adoptionLabel(flag)}</p>}
-    </div>
-  </SiteLink>
+const FlagCard = ({ flag, place, family }) => <li className="flags__card">
+  <CollectionTile as={SiteLink} to={flagPlaceParams({ ...place, id: flag.id })}
+    label={family?.title ?? shortTitle(flag)} cover={<FlagImage file={flag.artwork.file} />}>
+    <span className="flags__card-meta">
+      {categoryLabel(flag.category)}
+      {family && <span>{family.designs.length} designs</span>}
+    </span>
+  </CollectionTile>
 </li>
 
 const PieceCard = ({ piece, place }) => <li className="flags__card flags__card--piece">
-  <SiteLink to={flagPlaceParams({ ...place, id: null, tab: 'pieces', component: piece.id })} className="flags__card-link">
-    <FlagImage file={piece.file} darkBackground={piece.darkBackground} />
-    <div className="flags__card-copy">
-      <div className="flags__card-meta"><span>Reusable artwork</span><span className="flags__format" data-vector={piece.format === 'svg' || undefined}>{piece.format?.toUpperCase()}</span></div>
-      <h3>{piece.title}</h3><p>{ARTWORK_LABELS[piece.kind] ?? 'Reusable vector'}</p><p>{piece.summary}</p>
-    </div>
-  </SiteLink>
+  <CollectionTile as={SiteLink} to={flagPlaceParams({ ...place, id: null, tab: 'pieces', component: piece.id })}
+    label={piece.title} cover={<FlagImage file={piece.file} darkBackground={piece.darkBackground} />}>
+    <span className="flags__card-meta">{piece.summary}</span>
+  </CollectionTile>
 </li>
 
 const DownloadSelection = ({ flags = [], pieces }) => {
@@ -88,7 +85,6 @@ const DownloadSelection = ({ flags = [], pieces }) => {
   return <div className="flags__export">
     <div className="flags__actions">
       <button type="button" className="button" disabled={!vectorCount || busy} onClick={download}>{busy ? 'Preparing…' : `Download ${pieces ? 'pieces' : 'SVGs'} (${vectorCount})`}</button>
-      {!pieces && <button type="button" className="button button--ghost" onClick={() => downloadCatalogue(flags)}>Export catalogue</button>}
     </div>
     {status && <p className="flags__download-status" role="status">{status}</p>}
   </div>
@@ -96,47 +92,54 @@ const DownloadSelection = ({ flags = [], pieces }) => {
 
 const FlagsIndex = ({ place, onFilter }) => {
   const filtered = useMemo(() => filterFlags(FLAGS, place), [place.query, place.category, place.format])
-  const counts = collectionCounts()
+  const groups = groupFlags(filtered)
   const pieceQuery = place.query.toLocaleLowerCase().trim()
   const pieces = COMPONENTS.filter((piece) => `${piece.title} ${piece.summary ?? ''}`.toLocaleLowerCase().includes(pieceQuery))
   const isPieces = place.tab === 'pieces'
   return <main className="flags" aria-label="Flags of British Columbia">
-    {!isPieces && <header className="flags__header">
-      <dl className="flags__counts">
-        <div><dt>Flags</dt><dd>{counts.flags}</dd></div>
-        <div><dt>Vectors</dt><dd>{counts.vectors}</dd></div>
-        <div><dt>Reconstructions</dt><dd>{counts.reconstructions}</dd></div>
-      </dl>
+    {isPieces && <header className="flags__header">
+      <SiteLink to={{ view: 'flags' }}>← Flags</SiteLink>
+      <h2>Source artwork</h2>
+      <p>Individual symbols, lettering and coats of arms. Open an item to see its sources and related flags.</p>
     </header>}
-    <nav className="flags__tabs" aria-label="Flag collection sections">
-      <SiteLink className={!isPieces ? 'is-active' : undefined} aria-current={!isPieces ? 'page' : undefined} to={flagPlaceParams({ tab: 'flags' })}>Flags{isPieces && <span>{counts.flags}</span>}</SiteLink>
-      <SiteLink className={isPieces ? 'is-active' : undefined} aria-current={isPieces ? 'page' : undefined} to={flagPlaceParams({ tab: 'pieces' })}>Artwork pieces <span>{COMPONENTS.length}</span></SiteLink>
-    </nav>
-    {isPieces && <p className="flags__section-note">Symbols and lettering used on the flags, with sources.</p>}
     <div className="flags__filters">
-      <label className="flags__search">Search {isPieces ? 'pieces' : 'flags'}<input type="search" value={place.query} onChange={(event) => onFilter({ query: event.target.value })} placeholder={isPieces ? 'Symbol or organization' : 'Name, place or organization'} /></label>
+      <label className="flags__search">Search {isPieces ? 'artwork' : 'flags'}<input type="search" value={place.query} onChange={(event) => onFilter({ query: event.target.value })} placeholder={isPieces ? 'Symbol or organization' : 'Name, place or organization'} /></label>
       {!isPieces && <>
         <label>Type<select value={place.category} onChange={(event) => onFilter({ category: event.target.value })}>
           <option value="all">All types</option>{FLAG_CATEGORIES.map((category) => {
-            const count = FLAGS.filter((flag) => flag.category === category.id).length
+            const count = groupFlags(FLAGS.filter((flag) => flag.category === category.id)).length
             return <option key={category.id} value={category.id} disabled={!count}>{category.label} ({count})</option>
           })}
         </select></label>
-        <label>Artwork<select value={place.format} onChange={(event) => onFilter({ format: event.target.value })}>
-          <option value="all">All artwork</option><option value="vector">Vectors available</option><option value="raster">With raster reference</option><option value="reconstruction">Reconstructed vectors</option><option value="pieces">With reusable pieces</option>
-        </select></label>
+        {place.format !== 'all' && <button type="button" className="button" onClick={() => onFilter({ format: 'all' })}>Clear artwork filter</button>}
       </>}
     </div>
-    <div className="flags__results-bar"><p role="status">{isPieces ? `${pieces.length} artwork pieces` : filtered.length === FLAGS.length ? '' : `${filtered.length} of ${FLAGS.length} flags`}</p>{isPieces ? <DownloadSelection pieces={pieces} /> : <DownloadSelection flags={filtered} />}</div>
-    {(isPieces ? pieces.length : filtered.length) ? <ul className="flags__grid">
-      {isPieces ? pieces.map((piece) => <PieceCard key={piece.id} piece={piece} place={place} />) : filtered.map((flag) => <FlagCard key={flag.id} flag={flag} place={place} />)}
+    <div className="flags__results-bar">
+      <p role="status">{isPieces ? `${pieces.length} items` :
+        `${groups.length} ${groups.length === 1 ? 'collection' : 'collections'} · ${filtered.length} ${filtered.length === 1 ? 'design' : 'designs'}`}</p>
+      {isPieces ? <DownloadSelection pieces={pieces} /> : <DownloadSelection flags={filtered} />}
+    </div>
+    {(isPieces ? pieces.length : groups.length) ? <ul className="flags__grid">
+      {isPieces ? pieces.map((piece) => <PieceCard key={piece.id} piece={piece} place={place} />) :
+        groups.map(({ key, cover, family }) => <FlagCard key={key} flag={cover} place={place} family={family} />)}
     </ul> : <div className="flags__empty"><h3>No matches</h3><p>Try a broader name or clear the filters.</p><button type="button" className="button" onClick={() => onFilter({ query: '', category: 'all', format: 'all' })}>Clear filters</button></div>}
-    <footer className="flags__footer"><p>Source vectors, community drawings and reconstructions are identified separately. Open a flag to compare its SVG with the available source images. Grant and publication dates describe their sources.</p></footer>
   </main>
 }
 
+const Designs = ({ flag, place }) => {
+  const family = familyOf(flag.id)
+  if (!family) return null
+  return <nav className="flags__designs" aria-label={family.title + ' designs'}>
+    {family.designs.map(([id, label]) => <SiteLink key={id} to={flagPlaceParams({ ...place, id })}
+      aria-current={flag.id === id ? 'page' : undefined}>
+      <FlagImage file={flagById(id).artwork.file} />
+      <span>{label}</span>
+    </SiteLink>)}
+  </nav>
+}
+
 const Components = ({ flag, place }) => !flag.components?.length ? null : <section className="panel flags__pieces" aria-labelledby="flag-pieces-title">
-  <h3 id="flag-pieces-title">Pieces for this flag</h3>
+  <h3 id="flag-pieces-title">Related artwork</h3>
   <ul>{flag.components.map((reference, index) => {
     const component = componentById(reference.id)
     const piece = { ...component, ...reference }
@@ -163,16 +166,20 @@ const FlagPreview = ({ flag }) => {
         <button type="button" aria-pressed={!showReference} onClick={() => setShowReference(false)}>Vector</button>
         <button type="button" aria-pressed={showReference} onClick={() => setShowReference(true)}>Reference</button>
       </div>}
-      <div aria-live="polite">
-        {showReference ? reference.label ?? reference.title : ARTWORK_LABELS[artwork.kind]} · {formatLabel(artwork)}
+      <details key={artwork.file}>
+        <summary>Artwork credits and usage</summary>
+        <strong>{showReference ? reference.label ?? reference.title : ARTWORK_LABELS[artwork.kind]}</strong>
         <ArtworkCredit artwork={artwork} />
-      </div>
+        {artwork.method && <p>{artwork.method}</p>}
+        {!showReference && flag.reconstruction?.status === 'rebuilt' && <p>{flag.reconstruction.notes}</p>}
+      </details>
     </figcaption>
   </figure>
 }
 
 const FlagDetail = ({ flag, place }) => {
   const current = useRef(null)
+  const connected = relatedFlags(flag)
   useEffect(() => { current.current?.focus({ preventScroll: true }) }, [flag.id])
   return <main className="flags flags--detail" aria-labelledby="flag-title">
     <Breadcrumbs label="Flags" currentRef={current} steps={[{ label: 'Flags', to: indexParams(place) }, { label: flag.title }]} />
@@ -181,21 +188,27 @@ const FlagDetail = ({ flag, place }) => {
       <header className="flags__detail-intro">
         <p className="flags__eyebrow">{categoryLabel(flag.category)} · {EVIDENCE_LABELS[flag.evidence]}</p>
         <h2 id="flag-title">{flag.title}</h2>
+        <Designs flag={flag} place={place} />
         {adoptionLabel(flag) && <p className="flags__date">{adoptionLabel(flag)}{flag.adoption?.source && <> · <ExternalLink href={flag.adoption.source.url}>{flag.adoption.source.title}</ExternalLink></>}</p>}
         {flag.dateNote && <p className="flags__date">{flag.dateNote}</p>}
         <p>{flag.summary}</p>
-        <RelatedObjects place={{ view: 'flags', flag: flag.id }} />
-        <div className="flags__actions"><FileLink item={flag.artwork} className="button button--primary" filename={`${flag.id}.${flag.artwork.format}`} /><button type="button" className="button" onClick={() => downloadCatalogue([flag])}>Download record</button></div>
-        {flag.artwork.method && <p className="flags__method">{flag.artwork.method}</p>}
+        <RelatedObjects place={{ view: 'flags', flag: flag.id }}
+          label={flag.artwork.elements?.some((item) => item.file?.startsWith('pins/')) ? 'Shared pin artwork' : undefined} />
+        <div className="flags__actions"><FileLink item={flag.artwork} className="button button--primary" filename={`${flag.id}.${flag.artwork.format}`} /></div>
         {flag.related?.length > 0 && <nav className="flags__related" aria-label="Related collection records">{flag.related.map((item, index) => <CollectionLink key={`${item.url}-${index}`} item={item} />)}</nav>}
       </header>
     </div>
+    {connected.length > 0 && <section className="flags__connected">
+      <h3>Related flags</h3>
+      <ul className="flags__grid">{connected.map((item) => <FlagCard key={item.id} flag={item} place={place} />)}</ul>
+    </section>}
     <div className="flags__detail-columns">
       <div>
-        {flag.reconstruction && <section className="panel flags__reconstruction" aria-labelledby="flag-reconstruction-title">
+        {flag.reconstruction?.missing?.length > 0 && <section className="panel flags__reconstruction" aria-labelledby="flag-reconstruction-title">
           <h3 id="flag-reconstruction-title">{RECONSTRUCTION_LABELS[flag.reconstruction.status] ?? 'Reconstruction notes'}</h3>
           <p>{flag.reconstruction.notes}</p>
-          {flag.reconstruction.missing?.length > 0 && <><h4>Still needed</h4><ul>{flag.reconstruction.missing.map((item) => <li key={item}>{item}</li>)}</ul></>}
+          <h4>Still needed</h4>
+          <ul>{flag.reconstruction.missing.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>}
         <Components flag={flag} place={place} />
       </div>
@@ -217,7 +230,7 @@ const ComponentDetail = ({ component, place }) => {
   const current = useRef(null)
   useEffect(() => { current.current?.focus({ preventScroll: true }) }, [component.id])
   return <main className="flags flags--detail" aria-labelledby="piece-title">
-    <Breadcrumbs label="Artwork pieces" currentRef={current} steps={[{ label: 'Artwork pieces', to: flagPlaceParams({ tab: 'pieces', query: place.query }) }, { label: component.title }]} />
+    <Breadcrumbs label="Source artwork" currentRef={current} steps={[{ label: 'Source artwork', to: flagPlaceParams({ tab: 'pieces', query: place.query }) }, { label: component.title }]} />
     <div className="flags__detail-top">
       <figure className="flags__hero"><FlagImage file={component.file} title={component.title} eager darkBackground={component.darkBackground} /><figcaption><ArtworkCredit artwork={component} /></figcaption></figure>
       <header className="flags__detail-intro"><p className="flags__eyebrow">{ARTWORK_LABELS[component.kind] ?? 'Reusable artwork'} · {component.format?.toUpperCase()}</p><h2 id="piece-title">{component.title}</h2><p>{component.summary}</p>
@@ -227,7 +240,7 @@ const ComponentDetail = ({ component, place }) => {
         {component.related?.length > 0 && <nav className="flags__related" aria-label="Related artwork">{component.related.map((item, index) => <CollectionLink key={`${item.url}-${index}`} item={item} />)}</nav>}
       </header>
     </div>
-    {flags.length > 0 && <section className="flags__component-flags"><h3>Flags with this piece</h3><ul className="flags__grid">{flags.map((flag) => <FlagCard key={flag.id} flag={flag} place={{}} />)}</ul></section>}
+    {flags.length > 0 && <section className="flags__component-flags"><h3>Related flags</h3><ul className="flags__grid">{flags.map((flag) => <FlagCard key={flag.id} flag={flag} place={{}} />)}</ul></section>}
     <section className="panel flags__sources"><h3>Sources</h3><SourceList sources={component.sources ?? [{ title: 'Artwork source', url: component.sourceUrl }].filter((source) => source.url)} /></section>
   </main>
 }

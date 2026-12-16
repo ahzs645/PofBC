@@ -110,8 +110,13 @@ export function photoPinShelf(data, base) {
   return { series: [...groups.values()], items, thumbnails }
 }
 
-// Only the public browsing layer gets these records. They have no digitizer
-// recipe or stitch data, so the Patcher library and artwork studio stay intact.
+// The photo catalogue owns the vector and registered crops. The patch viewer
+// digitizes that same drawing on demand, without a second copy in Patcher.
+export const photoSources = item => item.views.map(({ name, ref, width, height }) => ({
+  id: name, size: [width, height], crop: 'pins/photos/' + name + '.jpg',
+  kind: 'photo', medium: 'Frame ' + ref[0]
+}))
+
 export function addPhotoInsignia(sectors, collection, data, base) {
   const result = sectors.map(({ sector, orgs }) => ({
     sector, orgs: orgs.map(o => ({ ...o, patches: [...o.patches] }))
@@ -132,10 +137,12 @@ export function addPhotoInsignia(sectors, collection, data, base) {
       owner = { id: orgId, name: org, patches: [] }
       section.orgs.push(owner)
     }
+    const previewUrl = base + 'pins/svg/' + id + '.svg'
     owner.patches.push({
       id, orgId, collection, label: title.replace(' • ', ' — '),
       medium: photoFormat(item), finish: item.quality, search: searchWords(item),
-      previewUrl: base + 'pins/svg/' + id + '.svg', photo: item
+      previewUrl, photo: item,
+      ...(collection === 'patches' && { fileUrl: previewUrl, sha256: item.hash, sources: photoSources(item) })
     })
   }
   return result

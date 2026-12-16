@@ -25,6 +25,12 @@ before rebuilding on a different system.
   paths or full badges, retains local drawing definitions and credits the
   source inside the SVG. `college.py` records path selections and coordinate
   bounds for Kwantlen and UNBC. Review these selections if either source changes.
+- Quesnel and both Spirit of BC flags share named groups from the pin SVGs.
+  The flag drawings leave out pin borders and hardware. Prince Rupert uses the
+  city logo’s red arch from the cover of the 2024 Complete Community Assessment
+  & Plan and the wordmark from page 118. The letters are rearranged in one line.
+  Recheck the group and path selections if a source changes. Each shared input
+  has a SHA-256 in the generated drawing record.
 - No bitmap is traced or embedded. Text is composed with glyph outlines or
   custom lettering. The originals and references keep their own terms.
   See the [catalogue documentation](../../research/flags/README.md) for the

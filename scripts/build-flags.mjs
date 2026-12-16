@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { shortTitle } from '../src/flags/relationships.js'
 import { FLAGS, COMPONENTS, catalogueExport, collectionCounts } from '../src/flags/catalogue.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -36,7 +37,25 @@ const assetText = [
   "  return BASE + file.split('/').map(encodeURIComponent).join('/')",
   '}', ''
 ].join('\n')
+// Reverse links for other collections without importing the full flag register.
+const backlinks = {}
+const fields = { gallery: 'logos', arms: 'holder', police: 'police' }
+for (const flag of FLAGS) {
+  for (const { url } of flag.related) {
+    const params = new URLSearchParams(url.slice(1))
+    const view = params.get('view')
+    if (!fields[view]) continue
+    const id = params.get(fields[view])
+    if (!id) continue
+    const key = view + '/' + id
+    const mark = params.get('mark')
+    const links = backlinks[key] ??= []
+    links.push({ id: flag.id, title: shortTitle(flag), file: flag.artwork.file, ...(mark && { mark }) })
+  }
+}
+
 const outputs = [
+  [resolve(root, 'src/flags/backlinks.json'), JSON.stringify(backlinks, null, 2) + '\n'],
   [target, assetText],
   [resolve(root, 'public/flags/catalogue.json'), JSON.stringify({ ...catalogueExport(), components: COMPONENTS }, null, 2) + '\n']
 ]

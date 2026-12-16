@@ -38,12 +38,12 @@ export function Photographs({ children }) {
 
 // A reverse link goes directly to the correct record, including from a
 // different site section. No catalogue download on unrelated pages.
-export function RelatedObjects({ place }) {
+export function RelatedObjects({ place, label = 'Related objects' }) {
   const ids = objectsFor(place)
   if (!ids.length) return null
   return <Photographs>{data => data.items.length > 0 && (
-    <nav className="object-links" aria-label="Related objects">
-      <strong>Related objects</strong>
+    <nav className="object-links" aria-label={label}>
+      <strong>{label}</strong>
       <div>
         {ids.map(id => {
           const item = data.items.find(o => o.id === id)

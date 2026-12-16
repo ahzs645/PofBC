@@ -71,9 +71,10 @@ const checkVector = (item, context) => {
 
 try {
   const { FlagsView } = await server.ssrLoadModule('/src/flags/FlagsView.jsx')
+  const { groupFlags, shortTitle } = await server.ssrLoadModule('/src/flags/relationships.js')
   const model = await server.ssrLoadModule('/src/flags/catalogue.js')
   const { assetUrl } = await server.ssrLoadModule('/src/flags/assets.js')
-  const { FLAGS, COMPONENTS, ARTWORK_LABELS, EVIDENCE_LABELS, categoryLabel, componentById, isVector, collectionCounts } = model
+  const { FLAGS, COMPONENTS, ARTWORK_LABELS, EVIDENCE_LABELS, categoryLabel, componentById, isVector, relatedFlags } = model
   for (const item of [...COMPONENTS, ...FLAGS.flatMap((flag) => [flag.artwork, ...(flag.references ?? []), ...(flag.components ?? [])])]) {
     if (item.file) filesByUrl.set(assetUrl(item.file), item.file)
   }
@@ -122,20 +123,18 @@ try {
 
   check('Flag catalogue', () => {
     const page = render({})
-    const counts = collectionCounts()
-    const shownCounts = elements(byClass(page, 'flags__counts')[0], 'dd').map((node) => Number(text(node)))
-    assert.deepEqual(shownCounts, [counts.flags, counts.vectors, counts.reconstructions], 'headline counts do not match the catalogue')
+    const groups = groupFlags(FLAGS)
+    containsText(page, `${groups.length} collections · ${FLAGS.length} designs`, 'coverage')
     const cards = byClass(page, 'flags__card')
-    assert.equal(cards.length, FLAGS.length, 'catalogue omits or duplicates a record')
-    for (const flag of FLAGS) {
-      const card = cards.find((item) => elements(item, 'a').some((link) => new URL(link.getAttribute('href'), origin).searchParams.get('flag') === flag.id))
-      assert.ok(card, `${flag.id}: catalogue card missing`)
-      containsText(card, flag.title, flag.id)
-      containsText(card, ARTWORK_LABELS[flag.artwork.kind], `${flag.id} artwork classification`)
-      assertImage(card, flag.artwork.file, flag.id)
-      const format = byClass(card, 'flags__format')[0]
-      assert.equal(text(format), flag.artwork.format.toUpperCase(), `${flag.id}: wrong file format badge`)
-      assert.equal(format.hasAttribute('data-vector'), isVector(flag.artwork), `${flag.id}: incorrect vector badge`)
+    assert.equal(cards.length, groups.length, 'one card per reviewed group')
+    assert.doesNotMatch(text(page), /Export catalogue|Artwork pieces|Community vector|Reconstructed vector/i)
+    for (const { cover, family } of groups) {
+      const card = cards.find((item) => linkTo(item, '?view=flags&flag=' + cover.id))
+      assert.ok(card, `${cover.id}: cover missing`)
+      containsText(card, family?.title ?? shortTitle(cover), cover.id)
+      assertImage(card, cover.artwork.file, cover.id)
+      assert.doesNotMatch(text(card), /SVG|vector|pieces available/i)
+      if (family) containsText(card, `${family.designs.length} designs`, cover.id)
     }
   })
 
@@ -144,8 +143,9 @@ try {
     ['reconstruction', FLAGS.filter((flag) => flag.artwork.kind === 'reconstruction')]]) {
     check(`${filter} catalogue`, () => {
       const page = render({ 'flag-format': filter })
-      assert.equal(byClass(page, 'flags__card').length, expected.length, `${filter}: rendered count differs from actual artwork formats`)
-      for (const flag of expected) assertImage(page, flag.artwork.file, flag.id)
+      const groups = groupFlags(expected)
+      assert.equal(byClass(page, 'flags__card').length, groups.length, `${filter}: wrong number of collections`)
+      for (const { cover } of groups) assertImage(page, cover.artwork.file, cover.id)
     })
   }
 
@@ -159,7 +159,18 @@ try {
     containsText(intro, EVIDENCE_LABELS[flag.evidence], 'evidence classification')
     if (flag.dateLabel) containsText(intro, flag.dateLabel, 'source date')
     containsText(hero, ARTWORK_LABELS[flag.artwork.kind], 'artwork classification')
-    containsText(hero, flag.artwork.format.toUpperCase(), 'artwork format')
+    if (flag.variants) {
+      const designs = byClass(page, 'flags__designs')[0]
+      assert.equal(elements(designs, 'a').length, flag.variants.length)
+      for (const id of flag.variants) {
+        const link = linkTo(designs, '?view=flags&flag=' + id)
+        assert.ok(link, id)
+        assert.equal(link.getAttribute('aria-current') === 'page', id === flag.id)
+        assertImage(link, model.flagById(id).artwork.file, id)
+      }
+    }
+    for (const record of flag.related) assert.ok(linkTo(intro, record.url), record.url)
+    for (const related of relatedFlags(flag)) assert.ok(linkTo(page, '?view=flags&flag=' + related.id))
     assertImage(hero, flag.artwork.file, flag.id)
     assertCredit(hero, flag.artwork, flag.id)
     assertDownload(intro, flag.artwork, flag.id, `${flag.id}.${flag.artwork.format}`)

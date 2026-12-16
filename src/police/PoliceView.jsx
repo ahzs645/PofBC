@@ -1,3 +1,4 @@
+import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
@@ -132,6 +133,7 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
           {record.website && <ExternalLink href={record.website}>{record.status === 'historical' ? 'Reference website' : 'Official website'}</ExternalLink>}
         </div>
       </header>
+      <RelatedFlags view="police" id={record.id} />
       <PoliceArtwork record={record} />
 
       <section className="police__detail-section" aria-labelledby="police-service-area-title">

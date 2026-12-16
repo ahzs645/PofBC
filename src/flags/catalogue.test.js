@@ -27,7 +27,7 @@ test('each catalogue entry has distinct identity, artwork provenance and a publi
 
 test('every preview, original and reusable piece resolves to a real local file with a matching hash', () => {
   const items = [...COMPONENTS]
-  for (const flag of FLAGS) items.push(flag.artwork, ...(flag.references ?? []), ...(flag.components ?? []))
+  for (const flag of FLAGS) items.push(flag.artwork, ...(flag.artwork.elements ?? []), ...(flag.references ?? []), ...(flag.components ?? []))
   for (const item of items.filter((item) => item.file)) {
     assert.ok(!item.file.startsWith('/') && !item.file.includes('..') && !/^[a-z]+:/i.test(item.file), item.file)
     assert.ok(existsSync(filePath(item.file)), `Missing ${item.file}`)

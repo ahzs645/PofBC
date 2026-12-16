@@ -2,23 +2,24 @@
 
 The Flags collection brings together documented flags, their best held artwork,
 and reusable vector pieces. Open it at [`?view=flags`](https://projects.ahmadjalil.com/PofBC/?view=flags)
-or open the separate [artwork pieces tab](https://projects.ahmadjalil.com/PofBC/?view=flags&flag-tab=pieces).
+and open an individual flag to see its variants, sources and related artwork.
 The first collection snapshot was prepared on **6 December 2026**.
 
 ## Coverage and artwork
 
 | Collection measure | Count | Meaning |
 | --- | ---: | --- |
-| Flag records | 106 | Distinct catalogue records after reviewed matches; historical and documented variants remain separate. |
+| Collections | 95 | Ten groups have multiple designs. Each design retains its own link. |
+| Flag records | 106 | Distinct designs after reviewed source matches. |
 | Complete SVG drawings | 106 | One source vector, 27 community vectors and 78 labelled reconstructions. |
 | Flags with a raster comparison | 86 | These entries retain scans, drawings or photographs alongside the SVG. |
 | Reusable SVG pieces | 20 | Separately catalogued symbols, heraldic artwork and isolated charges. |
-| Flag records linked to pieces | 11 | Records with relevant held artwork to support further work. |
+| Flag records linked to pieces | 13 | Records with relevant held artwork to support further work. |
 
 The current catalogue retains 31 previous SVGs and adds 75 reconstructions.
 The artwork selector on the flag page switches between a drawing and its
-reference. The “With raster reference” filter includes flags with an archived
-image even when the SVG is the primary download. White fields belong to the
+reference. A saved raster filter finds flags with an archived image.
+White fields belong to the
 flag design. The gallery adds no paper surround.
 
 Artwork format and flag evidence are separate fields.
@@ -181,25 +182,35 @@ be recovered deliberately with `python3 scripts/import-flag-sources.py --restore
 see [recovery details](IMPORTED.md#verification-and-recovery) for the hash gate and
 conversion requirements.
 
-The implementation pass verified source-artwork comparisons and automated
-render/export behavior. **Interactive browser and responsive-layout review was
-not completed**: the local browser executable could not be installed and the
-available cloud browser could not reach localhost. SSR coverage is not a visual
-browser pass. Perform that review when a reachable preview is available.
+## Browsing and shared artwork
+
+The reviewed groups in `src/flags/relationships.js` list their cover first. Filtering
+runs before grouping, so searching for Pride opens the matching design with the
+community flag still accessible. The cover does not assert a date of use.
+Only the source-matching process combines records.
+
+Eighty-six designs link to logo collections. Links to individual marks indicate
+a more specific match. Quesnel and the two Spirit of BC designs reuse pin paths.
+Prince Rupert borrows its arch and lettering from two city SVGs. Its fire department
+patch shares the municipal subject and keeps its own lettering. Rebuild
+`src/flags/backlinks.json` with `npm run build:flags` after changing the links.
+The bindings in `src/pins/objectLinks.js` connect photographed objects in both directions.
+
+Browser checks on the production build covered desktop and mobile layouts, variant
+navigation, search history, cross-collection links and downloaded ZIP contents.
 
 ## Downloads and stable links
 
-The interface provides an individual artwork download, a JSON catalogue for the
-current flag selection, a complete-flag SVG ZIP for that selection, and a separate
-SVG-piece ZIP. ZIPs include attribution and machine-readable metadata; the flag
-bundle contains complete flag drawings, while the piece bundle contains the
-selected reusable artwork. Raster sources remain available from the detail
-records. The static `flags/catalogue.json` also includes all 20 reusable pieces.
+Each flag offers an individual drawing and the original reference when available.
+The gallery offers a ZIP of the selected designs with attribution and a JSON catalogue.
+The static `flags/catalogue.json` includes all 20 reusable pieces. Existing bookmarks
+to [source artwork](https://projects.ahmadjalil.com/PofBC/?view=flags&flag-tab=pieces)
+still open the component index and its separate ZIP.
 
 Links use `?view=flags&flag=<id>` for a flag and
 `?view=flags&flag-component=<id>` for a piece. For example, the
 [SFU banner](https://projects.ahmadjalil.com/PofBC/?view=flags&flag=cha-1393-flag-2)
 and its [native strawberry flower](https://projects.ahmadjalil.com/PofBC/?view=flags&flag-component=piece-sfu-strawberry-flower)
-have separate detail pages. Category, artwork-format and text filters are also
-stored in the URL. Reviewed alternate IDs continue to resolve to the retained
+have separate detail pages. The URL stores category and text filters and continues
+to accept older format filters. Reviewed alternate IDs continue to resolve to the retained
 record.
