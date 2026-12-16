@@ -111,8 +111,22 @@ Both readings are kept, the record's in the item's `check`, so nothing is silent
   filled paths, no bitmap. Extracted with `scripts/pdf_vector_region.py`, region [414, 15, 590, 86].
   The back cover (p. 17) reprints it as a small bitmap. Seen 2015 (the PDF's creation date). This is
   not an adoption date.
+  - The logo is also on the cover of the **2003 Annual Report** (InDesign 2.0.2, created 2004-02-17):
+    <https://www.fpbc.ca/wp-content/uploads/2022/10/FPBC-AR_2003.pdf>. That is the earliest sighting
+    held.
+  - The report's p. 7 says the new name and identity meant "mov[ing] away from the stylized 'RPF' logo"
+    and that "Following a survey of ABCFP members and ASTTBC forest technologists, the new blue and
+    green logo was approved in November."
+  - It adds that "Online voting was also used to select the association's new logo design", and that
+    "the name change occurred at the end of the year".
+  - November is a month without a day, so it stays in `dateNote` and in a month-precision timeline item.
+    It is not an adoption record.
+  - The *BC Gazette* of January 15, 2004 already says "ABCFP, formerly the Association of B.C.
+    Professional Foresters" (a sighting):
+    <https://free.bcpublications.ca/civix/document/id/bcgaz1/bcgaz1/408933355>.
 - **Forest Professionals British Columbia.** The website's 425 × 140 PNG, served from
-  `wp-content/uploads/2022/08/`. The gallery shows the source vector in its place, with the PNG kept
+  `wp-content/uploads/2022/08/`. WordPress records its upload on August 29, 2022, before the name
+  was announced. The gallery shows the source vector in its place, with the PNG kept
   as a version (`preferredVector`).
   - **Source vector:** FPBC, *Competence Standards: Prescribed Fire*, dated October 31, 2025 on its cover:
     <https://www.fpbc.ca/wp-content/uploads/2026/06/2025-FPBC-Prescribed-Fire-Competence-Standards.pdf>
@@ -135,13 +149,44 @@ Both readings are kept, the record's in the item's `check`, so nothing is silent
   - Fourteen other recent FPBC PDFs carry the logo only as a bitmap, or have no logo. These include
     the 2025 Annual Report, the 2026 bylaws, board governance and the sponsorship prospectus.
 
+## The Forest Professionals BC name and logo (checked 2026-12-16)
+
+No record found gives the day the business name or the new logo was adopted. Both stay dated by
+sightings. The record, in order:
+
+| Date | Record | What it says | Kind |
+|---|---|---|---|
+| 2022-08-29 | WordPress media, `2022/08/logo.png` | Upload of the website logo | sighting |
+| 2022-12-02 | WordPress media, `2022/12/Forest-Professionals-BC-logo-horizontal-colour@1x.png` (again 2023-01-12) | Upload | sighting |
+| Jan. 2023 | [BC Forest Professional, Winter 2023, p. 7](https://www.fpbc.ca/wp-content/uploads/2023/01/2023-BCFP-Winter.pdf#page=7) (PDF created 2022-12-20) | "This year, 2023 … we will drop the word 'association' from our name and transition to a new name: Forest Professionals British Columbia." | announcement, no day |
+| 2023-01-30? | Treefrog reprint of the CEO's column | Search snippets quote "Next month, we will operate under a new name". The page now returns 404, so it was not read. | unverified |
+| 2023-02-08 | [Minutes of the 75th AGM, p. 2](https://www.fpbc.ca/wp-content/uploads/2023/05/2023-05-05-FPBC-75th-AGM-Minutes-Approved-by-Council.pdf#page=2) | "the CEO explained the rationale for the change of organizational name". The magazine and the follow-up webinar page say February 9. | meeting record of an explanation, not a decision |
+| 2023-02-13 | [Award release](https://www.fpbc.ca/wp-content/uploads/2023/02/2023-ABCFP-award-winners-general.pdf) | Still "ABCFP" | sighting of the old name |
+| 2023-03-30 | [BC Forest Professional, Spring 2023, pp. 7–8](https://www.fpbc.ca/wp-content/uploads/2023/04/2023-BCFP-Spring.pdf#page=7) | "The launch last month of our new website, fpbc.ca, completes one of the largest steps towards rebranding the ABCFP as Forest Professionals British Columbia." Its AGM Q&A adds: "Transition to the new name and logo will be phased in." | sighting; month relative |
+| 2023-06-05 | [Superintendent's s. 38 declaration of June 2, 2023](https://professionalgovernancebc.ca/app/uploads/sites/498/2023/06/Bylaw-s.38-Declaration-by-Superintendent-and-Bylaws-FPBC-2023-06-02.pdf) | "these bylaws are in force effective June 5, 2023". Bylaw 1-1 defines "FPBC" or "Forest Professionals British Columbia". The bylaws of October 26, 2022 still define "ABCFP". | exact day, but it puts the name in the bylaws; it does not adopt it, and does not cover the logo |
+| 2023 | [2023 Annual Report, p. 28](https://www.fpbc.ca/wp-content/uploads/2024/02/2023-FPBC-Annual-Report-final-w.pdf#page=28) | "In 2023, the Association of BC Forest Professionals (ABCFP) rebranded as Forest Professionals British Columbia" | year only |
+
+- Post dates on fpbc.ca do not date the name. Posts from 2019–2021 were edited later to read "FPBC".
+  The award post's text was changed on 2026-09-16.
+- The names card now dates the business name as in use by 2023-03-30, from the Spring 2023 magazine.
+  This replaces the earlier "news centre by February 2023".
+- The timeline has items for the January announcement, the February 8 AGM, the website and rebrand,
+  and the June 5 bylaws. The gallery eras now run 2003–2023 and 2023–.
+
 ## Open leads
 
 - The B.C. Reg. number and deposit date of OIC 127/1994, which would fix the day the 1993 amendments
   took effect. They are in the 1994 *British Columbia Gazette*, Part II, held in print at UBC, UVic or
   the Legislative Library. Gazette Part II is online only from 2001.
-- A dated announcement of the Forest Professionals BC business name and logo. FPBC's news centre
-  uses the name by February 2023.
+- A council record or announcement giving the day either logo was adopted:
+  - council minutes of November 2003, for the blue and green logo;
+  - council minutes of late 2022, for the new name and logo (the graphic design cost about $11,000);
+  - the original of the CEO's column of about January 30, 2023 (the Treefrog reprint is gone);
+  - the 2023 AGM recording;
+  - Increment newsletters before 2024.
+- The stylized "RPF" logo that the arched tree replaced in 2003 is not yet held. The green "RPF"
+  mark beside "RFT" on the 2003 annual report cover (both small CMYK bitmaps) may be it, or a
+  designation mark; earlier annual reports and the FORUM magazine would show which.
 - The summary's own 1980s history ("publishing the ABCPF history") and the Professional Forester and
   FORUM magazines, as further dated sources and logo specimens.
 - Other bodies continued under the Professional Governance Act could use the same record shape and

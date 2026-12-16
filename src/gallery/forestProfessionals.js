@@ -7,7 +7,7 @@ import { FPBC_ID, FPBC_RELATED_BODY as body, FPBC_SOURCES as sources } from '../
 
 const dir = `identity-collected/${FPBC_ID}/`
 const note = 'The regulatory body for registered professional foresters and forest technologists in British Columbia, incorporated by the British Columbia Foresters Act in 1947. Its legal name has been the Association of British Columbia Forest Professionals since November 5, 2003. It works as Forest Professionals BC.'
-const nextAction = 'Find an announcement or council record dating either logo.'
+const nextAction = 'Find a council record or announcement giving the day either logo was adopted: council minutes of November 2003 and late 2022, or the original of the CEO’s January 2023 column.'
 
 export const FPBC_SUBJECT = {
   id: FPBC_ID, name: body.name, label: body.shortName, graphNode: FPBC_ID,
@@ -39,12 +39,12 @@ export const FPBC_COLLECTION = {
   current: true, from: 1947, to: null, status: 'asset-collected', notes: note, nextAction,
   cover: 'abcfp-arched-tree',
   eras: [
-    { id: 'abcfp-name', label: 'Association of BC Forest Professionals', years: '2003–2022',
-      note: 'The association took this name on November 5, 2003, when forest technologists joined it. Its Historical Summary prints the arched-tree logo and the line “Ensuring BC’s Forests Are In Good Hands.” on its cover.',
-      marks: ['abcfp-arched-tree'], sources: [sources.summary, sources.act2003PointInTime] },
-    { id: 'fpbc-name', label: 'Forest Professionals British Columbia', years: '2022–',
-      note: 'Forest Professionals BC is the association’s business name. Its website logo redraws the tree under a dark arch, with the new name in lower-case letters. The file sits in the site’s August 2022 uploads.',
-      marks: ['fpbc-website'], sources: [sources.about, sources.news, fireStandards] }
+    { id: 'abcfp-name', label: 'Association of BC Forest Professionals', years: '2003–2023',
+      note: 'The association took this name on November 5, 2003, when forest technologists joined it. Its 2003 annual report says the new blue and green logo, chosen by an online vote, was approved that November in place of the stylized “RPF” logo. The Historical Summary prints the arched tree and the line “Ensuring BC’s Forests Are In Good Hands.” on its cover.',
+      marks: ['abcfp-arched-tree'], sources: [sources.annual2003, sources.summary, sources.act2003PointInTime] },
+    { id: 'fpbc-name', label: 'Forest Professionals British Columbia', years: '2023–',
+      note: 'Forest Professionals BC is the association’s business name. The CEO announced it in January 2023 and explained it to the annual general meeting on February 8, and the new website launched as part of the rebrand that spring. FPBC said the new name and logo would be phased in. The logo redraws the tree under a dark arch, with the new name in lower-case letters.',
+      marks: ['fpbc-website'], sources: [sources.magazineWinter2023, sources.agm2023, sources.magazineSpring2023, sources.annual2023, sources.about, fireStandards] }
   ],
   assets: [
     {
@@ -57,7 +57,8 @@ export const FPBC_COLLECTION = {
       notes: 'A blue arch rises over a green tree on a green hill. The two lines of blue lettering read ASSOCIATION OF and BC FOREST PROFESSIONALS. The back cover reprints it as a small bitmap.',
       fidelityNote: 'The 36 filled paths of the logo (35 in blue #0079c1, the tree and hill in green #7ac142) were kept unchanged by MuPDF’s SVG export of the cover with scripts/pdf_vector_region.py. Region [414, 15, 590, 86] in PDF points. The page’s rules and titles are left out. No bitmap.',
       extraction: { method: 'MuPDF SVG export of the 36 logo paths (scripts/pdf_vector_region.py)', page: 1, pdfBounds: [416.3, 17.4, 586.3, 83.5] },
-      dateNote: 'The date is the PDF’s creation date (InDesign CS5, June 9, 2015). The file was uploaded in October 2022. Neither dates the logo’s adoption.',
+      alsoSeen: [{ label: 'Association of BC Forest Professionals, 2003 Annual Report, cover (PDF created February 17, 2004)', source: sources.annual2003.url.replace('#page=7', '#page=1'), date: '2004-02-17' }],
+      dateNote: 'The date is the PDF’s creation date (InDesign CS5, June 9, 2015). The file was uploaded in October 2022. The logo is also on the cover of the 2003 annual report, made on February 17, 2004. That report says the logo was approved in November 2003 but gives no day, so the design is dated by sightings.',
       sha256: 'e91db6f433b77c655b803d5fe4ac71575eeb0f9e406260af158bd9e77c7d1fea'
     },
     {
@@ -69,7 +70,7 @@ export const FPBC_COLLECTION = {
       sourceLocator: 'fpbc.ca site header, wp-content/uploads/2022/08/logo.png',
       notes: 'A dark blue arch over a green tree, beside “Forest Professionals” in blue and BRITISH COLUMBIA in grey capitals.',
       fidelityNote: 'The original 425 × 140 pixel PNG from the website. The full-colour vector from FPBC’s prescribed fire standards matches it: the same arch, tree, lettering and layout in the same three colours.',
-      dateNote: 'The month is the upload folder in the file’s address, not an adoption date. The site still served the file on December 16, 2026.',
+      dateNote: 'The month is the upload folder in the file’s address, not an adoption date. WordPress records the upload on August 29, 2022, before the name was announced in January 2023. The site still served the file on December 16, 2026.',
       sha256: '04e8367969f4ecd2b908bc98b1aa7054a075bb51cc3ca2db53ccbf1ec01352c2'
     },
     {

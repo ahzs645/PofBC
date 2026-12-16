@@ -44,7 +44,13 @@ export const FPBC_SOURCES = {
   about: { title: 'Forest Professionals BC — About FPBC', url: 'https://www.fpbc.ca/about-fpbc/' },
   pgaPage: { title: 'Forest Professionals BC — Professional Governance Act', url: 'https://www.fpbc.ca/about-fpbc/governance/professional-governance-act/' },
   news: { title: 'Forest Professionals BC — News centre', url: 'https://www.fpbc.ca/public-interest/news-centre/' },
-  contact: { title: 'Forest Professionals BC — Contact', url: 'https://www.fpbc.ca/contact/' }
+  contact: { title: 'Forest Professionals BC — Contact', url: 'https://www.fpbc.ca/contact/' },
+  annual2003: { title: 'Association of BC Forest Professionals, 2003 Annual Report, p. 7 (PDF created February 17, 2004)', url: 'https://www.fpbc.ca/wp-content/uploads/2022/10/FPBC-AR_2003.pdf#page=7' },
+  magazineWinter2023: { title: 'BC Forest Professional, Winter 2023, p. 7, CEO’s column', url: 'https://www.fpbc.ca/wp-content/uploads/2023/01/2023-BCFP-Winter.pdf#page=7' },
+  agm2023: { title: 'Minutes of the 75th Annual General Meeting, February 8, 2023 (approved by council May 5, 2023), p. 2', url: 'https://www.fpbc.ca/wp-content/uploads/2023/05/2023-05-05-FPBC-75th-AGM-Minutes-Approved-by-Council.pdf#page=2' },
+  magazineSpring2023: { title: 'BC Forest Professional, Spring 2023, pp. 7–8 (PDF created March 30, 2023)', url: 'https://www.fpbc.ca/wp-content/uploads/2023/04/2023-BCFP-Spring.pdf#page=7' },
+  bylaws2023: { title: 'Superintendent of Professional Governance, bylaws of Forest Professionals BC in force June 5, 2023 (s. 38 declaration of June 2, 2023)', url: 'https://professionalgovernancebc.ca/app/uploads/sites/498/2023/06/Bylaw-s.38-Declaration-by-Superintendent-and-Bylaws-FPBC-2023-06-02.pdf' },
+  annual2023: { title: 'Forest Professionals BC, 2023 Annual Report, p. 28', url: 'https://www.fpbc.ca/wp-content/uploads/2024/02/2023-FPBC-Annual-Report-final-w.pdf#page=28' }
 }
 
 const S = FPBC_SOURCES
@@ -76,7 +82,7 @@ export const FPBC_NAMES = [
   { name: 'Association of British Columbia Foresters', from: '1947-04-03', to: '1970-04-03', basis: 'Incorporated by s. 3(1) of the British Columbia Foresters Act, assented to April 3, 1947.', source: S.act1947 },
   { name: 'Association of British Columbia Professional Foresters', short: 'ABCPF', from: '1970-04-03', to: '2003-11-05', basis: 'Section 3(1) of the British Columbia Professional Foresters Act continued the association under this name. The Act was assented to on April 3, 1970 and has no commencement section.', source: S.act1970 },
   { name: 'Association of British Columbia Forest Professionals', short: 'ABCFP', from: '2003-11-05', to: null, basis: 'Section 35 of the Foresters Act, 2003 amended s. 3(1), in force November 5, 2003 by B.C. Reg. 389/2003. The summary dates the change to December 2003. The name continued under s. 84(5) of the Professional Governance Act in 2021.', source: S.act2003Changes },
-  { name: 'Forest Professionals British Columbia', short: 'FPBC', business: true, from: null, to: null, seen: '2023-02', basis: 'A business name. FPBC states it is “the business name for the Association of BC Forest Professionals”. Its news centre uses the name by February 2023. No dated announcement of the change was found.', source: S.about }
+  { name: 'Forest Professionals British Columbia', short: 'FPBC', business: true, from: null, to: null, seen: '2023-03-30', basis: 'A business name. FPBC states it is “the business name for the Association of BC Forest Professionals”. The CEO’s column in the Winter 2023 magazine said the association would “drop the word ‘association’” and take this name in 2023. The CEO explained the change at the annual general meeting on February 8, 2023. The Spring 2023 magazine (March 30, 2023) uses the name and reports that the new website completed “one of the largest steps” of the rebrand. The bylaws in force June 5, 2023 define the name. No record gives the day the name was adopted.', source: S.magazineSpring2023 }
 ]
 
 // ── Legislation ──────────────────────────────────────────────────────────────────────────────────
@@ -295,12 +301,22 @@ export const FPBC_TIMELINE = [
     [P.assembly(2003), { label: 'Foresters Act', to: act('act-foresters-act') }], { check: 'The summary says it was passed in June 2003. It was assented on April 10, 2003 and came into force on June 20, 2003 (B.C. Reg. 239/2003).' }),
   item('2003-11-05', 'day', 'law', 'Association of BC Forest Professionals', 'The association took its new name because its members now included forest technologists. In late 2003, council approved the first practice guidelines for forest technologists.', 16,
     [{ label: 'Foresters Act', to: act('act-foresters-act') }], { check: 'The summary says December 2003. Section 35 of the Act made the change in law on November 5, 2003 (B.C. Reg. 389/2003).' }),
+  item('2003-11', 'month', 'public', 'Blue and green logo', 'The new name needed a new identity. The association moved away from its stylized “RPF” logo to one that took in all membership classes. After a survey of members and ASTTBC forest technologists, and an online vote on the design, the new blue and green logo was approved in November 2003.', null,
+    [], { source: S.annual2003 }),
   item('2004', 'year', 'standards', 'Self-assessments', 'The first phase of a three-phase continuing competence program, self-assessment, was developed and tested.', 16),
   item('2005-11-30', 'day', 'law', 'RFT practice rights enforceable', 'The marketing plan aimed to have most forest technologists join before RFT practice rights became enforceable.', 16),
   item('2018-11-27', 'day', 'law', 'Professional Governance Act assented', 'One Act for five professions, with a Superintendent of Professional Governance. It came into force in stages from June 1, 2019.', null,
     [P.assembly(2018), { label: 'Professional Governance Act', to: act('act-professional-governance-act') }], { source: S.pga }),
   item('2021-02-05', 'day', 'law', 'Continued under the Professional Governance Act', 'The Foresters Act was repealed. The association continued as a regulatory body, with its board, registrar and registrants. New bylaws and the Forest Professionals Regulation took effect.', null,
     [P.attorneyGeneral(2021), { label: 'Professional Governance Act', to: act('act-professional-governance-act') }], { source: S.pgaChanges }),
+  item('2023-01', 'month', 'public', 'A new name announced', 'The CEO’s column in the Winter 2023 magazine said that in 2023 the association would drop the word “association” and become Forest Professionals British Columbia, with more to follow at the annual general meeting.', null,
+    [], { source: S.magazineWinter2023 }),
+  item('2023-02-08', 'day', 'public', 'The name explained to the AGM', 'At the 75th annual general meeting the CEO explained why the association was changing its name to Forest Professionals BC. The legal name stays the Association of British Columbia Forest Professionals.', null,
+    [], { source: S.agm2023, check: 'The Winter 2023 magazine announced the meeting for February 9. The approved minutes date it February 8, 2023.' }),
+  item('2023', 'year', 'public', 'New name, new website', 'The launch of the new website, fpbc.ca, completed one of the largest steps in the rebrand. The magazine’s AGM questions said the new name and logo would be phased in as materials were replaced. The 2023 annual report says the association rebranded that year.', null,
+    [], { source: S.magazineSpring2023 }),
+  item('2023-06-05', 'day', 'governance', 'Bylaws define Forest Professionals BC', 'New bylaws, in force on June 5, 2023 by the Superintendent of Professional Governance’s order of June 2, define “FPBC” or “Forest Professionals British Columbia” as the association continued under s. 84(5) of the Professional Governance Act.', null,
+    [], { source: S.bylaws2023 }),
   item('2024-02', 'month', 'governance', 'Lay board members appointed', 'Order in Council 68/2024 reappointed one lay board member and appointed two more under s. 27 of the Professional Governance Act.', null,
     [P.postSecondary(2024)], { source: S.oic2024 })
 ].map((entry, index) => ({ id: `fpbc-${String(index + 1).padStart(2, '0')}`, ...entry }))
