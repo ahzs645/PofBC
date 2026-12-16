@@ -18,7 +18,7 @@
 .initiative__hero-stats span { display: grid; gap: 5px; }
 .initiative__hero-stats strong { color: var(--ink); font-size: 21px; font-weight: 500; }
 .initiative__hero-art { margin: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-/* The artwork's ground (initiatives.css): light for a logo made for a light page, dark for reverse artwork. */
+/* Hero and directory use the same theme artwork and background. */
 .initiative__hero-art .initiatives__art { flex: 1; padding: 28px; }
 .initiative__hero-art img { width: 100%; max-width: 300px; height: 195px; object-fit: contain; }
 .initiative__hero-art figcaption { color: var(--ink-muted); font-size: 12px; text-align: center; line-height: 1.6; }
@@ -47,7 +47,6 @@
 .initiative__card--featured .initiative__unrecovered { height: 242px; }
 .initiative__card--featured + .initiative__card .initiative__visual img, .initiative__card--featured + .initiative__card .initiative__unrecovered { height: 242px; }
 .initiative__card--mark .initiative__visual img { height: 180px; padding: 28px; }
-.initiative__visual[data-themed] { background: var(--hover); }
 .initiative__visual--dark { background: var(--initiative-artwork-dark) !important; }
 .initiative__unrecovered { height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; color: var(--ink-muted); background: var(--hover); padding: 20px; text-align: center; }
 .initiative__unrecovered svg { margin-bottom: 4px; opacity: .65; }
@@ -118,11 +117,16 @@
 .initiative__visual--large img { max-height: 360px; height: auto; min-height: 120px; padding: 20px; }
 .initiative__visual--large figcaption { font-size: 12px; line-height: 1.7; padding: 12px 18px; background: var(--hover); color: var(--ink-muted); }
 .initiative__comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 561px) {
+  .initiative__comparison > section { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .initiative__comparison .initiative__download { justify-self: start; align-self: start; }
+}
 .initiative__comparison .initiative__visual--large { margin-top: 0; }
 .initiative__comparison .initiative__visual--large img { height: clamp(160px, 36vh, 330px); }
 .initiative__dialog .initiative__comparison .initiative__download { margin-top: 12px; }
 @media (max-width: 560px) {
-  .initiative__comparison { grid-template-columns: 1fr; gap: 6px; }
+  .initiative__comparison { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .initiative__comparison .initiative__visual--large img { height: min(70vw, 290px); }
 }
 
 .initiative__specimen-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }

@@ -5,14 +5,29 @@ import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink, SourceList } from '../site/SourceList.jsx'
 import { EVENTS } from './events.js'
-import { EVENTS_PLACE } from './eventPlaces.js'
+import { COLLECTED_DISPLAY } from '../gallery/collectedDisplay.js'
+import { ObjectComparison } from '../gallery/DesignSpecimens.jsx'
+import { useSiteTheme } from '../site/useTheme.js'
+import { ExpoCollection } from './ExpoCollection.jsx'
+import { EVENTS_PLACE, EXPO_86_PLACE } from './eventPlaces.js'
 import './events.css'
 
-const description = 'British Columbia’s commemorations and the artwork made for them.'
+const description = 'British Columbia’s world’s fair, commemorations and the artwork made for them.'
 
-const EventDate = ({ event }) => (
-  <p className="events__date"><time dateTime={event.dateTime}>{event.date}</time> <span aria-hidden="true">·</span> {event.location}</p>
+const EventDate = ({ event, compact }) => (
+  <p className="events__date"><time dateTime={event.dateTime}>{event.date}</time> <span aria-hidden="true">·</span> {compact ? event.location.split(',')[0] : event.location}</p>
 )
+
+const EventArt = ({ artwork, card = false }) => {
+  const { name: theme } = useSiteTheme()
+  const display = COLLECTED_DISPLAY[artwork.displayId]?.[theme]
+  return (
+    <span className={card ? 'events__art events__art--card' : 'events__art'}>
+      <img src={display ? import.meta.env.BASE_URL + display.file : artwork.svg} alt={card ? '' : artwork.alt}
+        width={artwork.width} height={artwork.height} data-reverse={artwork.monochrome && theme === 'dark' ? true : undefined} />
+    </span>
+  )
+}
 
 const EventIndex = () => (
   <main className="events" aria-label="Events">
@@ -20,11 +35,11 @@ const EventIndex = () => (
       {EVENTS.map((event) => (
         <li key={event.id}>
           <SiteLink to={event.place} className="events__card">
-            <span className="events__art events__art--card"><img src={event.artwork.svg} alt="" width={event.artwork.width} height={event.artwork.height} /></span>
+            <EventArt artwork={event.artwork} card />
             <div className="events__card-copy">
-              <EventDate event={event} />
+              <EventDate event={event} compact />
               <h2>{event.title} <span aria-hidden="true">→</span></h2>
-              <p>{event.summary}</p>
+              <p>{event.teaser ?? event.summary}</p>
             </div>
           </SiteLink>
         </li>
@@ -43,21 +58,26 @@ const EventDetail = ({ event }) => (
         <p className="events__summary">{event.summary}</p>
         <nav className="events__downloads" aria-label="Event artwork downloads">
           <a className="button button--primary" href={event.artwork.svg} download={event.artwork.filename + '.svg'}>Download SVG</a>
-          <a className="button" href={event.artwork.pdf} download={event.artwork.filename + '.pdf'}>Download PDF</a>
+          {event.artwork.pdf && <a className="button" href={event.artwork.pdf} download={event.artwork.filename + '.pdf'}>Download PDF</a>}
         </nav>
       </header>
-      <figure className="events__figure">
-        <div className="events__art"><img src={event.artwork.svg} alt={event.artwork.alt} width={event.artwork.width} height={event.artwork.height} /></div>
-        <figcaption>
-          {event.artwork.caption}{' '}
-          {event.artwork.published && <ExternalLink href={event.artwork.published.url}>{event.artwork.published.title}</ExternalLink>}
-          {event.artwork.gallery && <SiteLink to={event.artwork.gallery}>See all versions in Logos →</SiteLink>}
-        </figcaption>
-      </figure>
+      {event.artwork.object ? (
+        <div className="events__comparison"><ObjectComparison items={[event.artwork.object]} /></div>
+      ) : (
+        <figure className="events__figure">
+          <EventArt artwork={event.artwork} />
+          <figcaption>
+            {event.artwork.caption}{' '}
+            {event.artwork.published && <ExternalLink href={event.artwork.published.url}>{event.artwork.published.title}</ExternalLink>}
+            {event.artwork.gallery && <SiteLink to={event.artwork.gallery}>See all versions in Logos →</SiteLink>}
+          </figcaption>
+        </figure>
+      )}
     </div>
+    {event.id === EXPO_86_PLACE.event && <ExpoCollection />}
     <div className="events__body">
       <section className="panel events__context" aria-labelledby="event-context">
-        <h3 id="event-context">How the centenary was marked</h3>
+        <h3 id="event-context">{event.context ?? 'How the centenary was marked'}</h3>
         <HistoryTimeline level={4} events={event.timeline.map(({ description: text, references, ...entry }) => ({
           ...entry,
           body: <p>{text}</p>,

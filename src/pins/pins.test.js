@@ -5,6 +5,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { EVENTS } from '../events/events.js'
 import { PINS, PIN_RECORDS, PIN_SERIES, pinIds } from './catalogue.js'
 import { INTERIOR_UNIVERSITY_PINS } from './interior-university/pins.js'
 import { NOVELTY_PINS } from './novelty/pins.js'
@@ -124,6 +125,7 @@ test('every link lands somewhere that exists, and no text has an em dash', () =>
       for (const block of panel.blocks ?? []) {
         for (const { to } of block.links ?? []) {
           if (to.view === 'initiatives') assert.ok(initiativeById(to.initiative), `${id}/${partId}: no initiative ${to.initiative}`)
+          else if (to.view === 'events') assert.ok(EVENTS.some(({ id }) => id === to.event), `${id}/${partId}: no event ${to.event}`)
           else if (to.view === 'posters') assert.ok(POSTERS[to.poster], `${id}/${partId}: no poster ${to.poster}`)
           else if (to.view === 'signs') assert.ok(SIGNS[to.sign], `${id}/${partId}: no sign ${to.sign}`)
           else if (to.view === 'cards') assert.ok(CARDS[to.card], `${id}/${partId}: no card ${to.card}`)

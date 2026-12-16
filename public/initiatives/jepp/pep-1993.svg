@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 210" width="1480" height="420" role="img" aria-labelledby="title description">
+  <title id="title">Provincial Emergency Program · 1993 signature</title>
+  <desc id="description">Reconstructed from the July 1993 Joint Emergency Preparedness Program guidelines, PDF page 2. The lighter slanted name, band spacing and ink are approximations. https://www.publicsafety.gc.ca/lbrr/archives/ua%20929.c2%20b75%201993-eng.pdf#page=2</desc>
+  <defs>
+    <pattern id="bands" patternUnits="userSpaceOnUse" width="220" height="9.55" y="2.5">
+      <path fill="#161c68" d="M0 0H220V3.6H0Z"/>
+    </pattern>
+    <clipPath id="cuts">
+      <path d="M90 17H470V20H90ZM90 24H470V29H90ZM90 33H470V38H90ZM90 42H470V47H90ZM90 51H470V56H90ZM90 60H470V65H90ZM90 69H470V74H90ZM90 78H470V83H90ZM90 87H470V92H90ZM90 96H470V164H90Z"/>
+    </clipPath>
+    <path id="o" d="M3 23C3 5 23 5 23 23S3 41 3 23Z"/>
+    <path id="r" d="M3 10V36M3 20Q6 9 16 10"/>
+    <path id="n" d="M3 10V36M3 20C5 7 22 6 22 18V36"/>
+    <path id="c" d="M23 18C21 5 3 8 3 23C3 38 20 41 23 28"/>
+    <path id="a" d="M4 17C5 7 22 7 22 16C22 24 3 17 3 29C3 40 21 38 22 27M22 16V33Q22 36 26 35"/>
+    <path id="e" d="M3 22H23C23 6 3 5 3 23C3 38 19 40 23 29"/>
+    <path id="g" d="M23 10V36C23 49 5 49 4 41M23 23C23 6 3 5 3 23S23 40 23 23Z"/>
+    <path id="y" d="M1 10L12 36M22 10L10 40Q8 46 2 45"/>
+    <path id="m" d="M3 10V36M3 19C5 7 20 7 20 17V36M20 19C22 7 37 7 37 17V36"/>
+    <path id="capital-p" d="M3 36V2H20C33 2 32 20 20 20H3"/>
+    <path id="i" d="M3 10V36M3 0V5"/>
+  </defs>
+  <g id="emblem" fill="#161c68" transform="translate(2 0)">
+    <path fill="url(#bands)" fill-rule="evenodd" d="M0 105a108 104 0 1 0 216 0a108 104 0 1 0-216 0M108 6L16 161H200Z"/>
+    <g clip-path="url(#cuts)" fill-rule="evenodd">
+      <path d="M95 162L180 17H233C269 17 281 54 254 83Q231 106 204 106H167L135 162Z
+        M199 50L183 77H205C223 77 228 50 218 50Z"/>
+      <path d="M194 160L278 17H365L347 47H297L280 77H330L315 103H265L249 131H300L283 160Z"/>
+      <path d="M286 160L363 17H426C461 17 472 57 442 83Q416 104 377 104H357L326 160Z
+        M394 49L379 77H402C419 77 423 49 412 49Z"/>
+      <path d="M206 17H232Q250 17 266 34L279 17H403V47H206ZM160 78H416L405 96H150Z"/>
+    </g>
+    <path d="M180 17H184L137 96H133ZM363 17H367L324 96H320Z"/>
+    <g stroke="#161c68" fill="none" stroke-width="2.4">
+      <circle cx="211" cy="177" r="12"/>
+      <path d="M207 183V171H212C218 171 218 177 212 177H207M212 177L216 183"/>
+    </g>
+  </g>
+  <g id="wordmark" stroke="#161c68" stroke-width="4.55" fill="none" stroke-linejoin="round">
+    <g aria-label="Provincial" transform="translate(504 14) skewX(-28) scale(1.02 1)">
+      <use href="#capital-p"/><use href="#r" x="34"/><use href="#o" x="51"/>
+      <path d="M80 10L90 36L101 10"/>
+      <use href="#i" x="105"/><use href="#n" x="115"/><use href="#c" x="143"/>
+      <use href="#i" x="171"/><use href="#a" x="181"/><path d="M213 0V36"/>
+    </g>
+    <g aria-label="Emergency" transform="translate(477 66) skewX(-28) scale(1.012 1)">
+      <path d="M30 2H3V36H30M3 18H28"/>
+      <use href="#m" x="34"/><use href="#e" x="77"/><use href="#r" x="106"/>
+      <use href="#g" x="124"/><use href="#e" x="153"/><use href="#n" x="182"/>
+      <use href="#c" x="210"/><use href="#y" x="237"/>
+    </g>
+    <g aria-label="Program" transform="translate(448 118) skewX(-28) scale(1.02 1)">
+      <use href="#capital-p"/><use href="#r" x="34"/><use href="#o" x="51"/>
+      <use href="#g" x="80"/><use href="#r" x="109"/><use href="#a" x="126"/><use href="#m" x="155"/>
+    </g>
+  </g>
+</svg>

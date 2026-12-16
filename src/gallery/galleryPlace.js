@@ -33,7 +33,7 @@ export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = fa
   if (url.hash.startsWith('#era-')) url.hash = ''
   if (/^#railway-(history|connections|evidence)$/.test(url.hash)) url.hash = ''
   if (/^#unbc-origins(?:-(campaign|timeline|sources))?$/.test(url.hash)) url.hash = ''
-  if (url.hash === '#council-timeline-heading') url.hash = ''
+  if (url.hash === '#council-timeline-heading' || url.hash === '#hydro-title') url.hash = ''
   if (/^#tourism-/.test(url.hash)) url.hash = ''
   return url
 }

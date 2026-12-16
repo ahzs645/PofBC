@@ -11,6 +11,7 @@
 // trail's first step differs: Departmental Logos, not All logos.
 
 import { useEffect, useRef } from 'react'
+import { ProvincialHistory } from '../gallery/DesignHistory.jsx'
 import { AboutCollection, AboutMark, CollectionHead, EraSection, GalleryHistory, OpenMark, Tile, Timeline } from '../gallery/GalleryView.jsx'
 import { IdentityCollectionLinks } from '../gallery/IdentityCoverage.jsx'
 import { collectionById, entriesOf, findGalleryEntry } from '../gallery/collections.js'
@@ -64,7 +65,7 @@ export function DepartmentTiles({ id }) {
   )
 }
 
-export default function DepartmentCollection({ id, markId }) {
+export default function DepartmentCollection({ id, markId, onOpenInGenerator }) {
   const { name: theme } = useSiteTheme()
   const navigate = useNavigate()
   const heading = useRef(null)
@@ -142,6 +143,7 @@ export default function DepartmentCollection({ id, markId }) {
       <CollectionHead collection={collection} onOpenGovernment={openGovernment} headingRef={heading} />
       <p className="gallery__intro">{collection.intro}</p>
       {links}
+      {id === 'bc-mark' && <a className="gallery__graph-link" href="#province-title">Provincial logo history and variants ↓</a>}
       {SHARED_HERE[collection.id] && (
         <p className="gallery__intro">
           Also in Departmental Logos:{' '}
@@ -170,6 +172,7 @@ export default function DepartmentCollection({ id, markId }) {
             {sectionList(sections.filter(({ secondary }) => secondary))}
           </>
           )}
+      {id === 'bc-mark' && <ProvincialHistory onOpenInGenerator={onOpenInGenerator} />}
       <AboutCollection collection={collection} />
     </section>
   )

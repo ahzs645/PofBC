@@ -15,6 +15,7 @@ import './patches.css'
 import '../posters/shelfTools.css'
 import { Select } from '../site/ui/Select.jsx'
 import { holdScroll } from '../site/holdScroll.js'
+import { EXPO_86_PLACE } from '../events/eventPlaces.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 // Browsing needs only metadata and previews. Load the digitizer and export tools when a patch opens.
@@ -144,6 +145,7 @@ const Catalogue = ({ collection, data }) => {
         <p role="status">Loading the {collection === 'badges' ? 'badge' : 'patch'} viewer…</p>
       </section>}>
         {!open.added && (collection === 'badges' || open.sourceUrl || open.group) && <ReviewLink collection={collection} patch={open} />}
+        {openOrg.id === 'expo-86' && <SiteLink className="gallery__graph-link" to={{ ...EXPO_86_PLACE, section: 'patches' }}>Expo 86 collection →</SiteLink>}
         <RelatedObjects place={{ view: collection, patch: open.id, org: openOrg.id }} />
         <Viewer
           key={cardId}

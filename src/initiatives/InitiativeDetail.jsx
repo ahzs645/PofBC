@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { COLLECTED_DISPLAY } from '../gallery/collectedDisplay.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import { BrandGuide } from './BrandGuide.jsx'
 import { SiteLink } from '../site/navigation.jsx'
@@ -7,7 +6,7 @@ import { TabList } from '../site/ui/TabList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { fileOf, imagesOf, resolveInitiativeSelection } from './initiativeModel.js'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
-import { InitiativeParts, RelatedLinks, openLabel } from './InitiativeParts.jsx'
+import { InitiativeParts, RelatedLinks, coverFile, openLabel } from './InitiativeParts.jsx'
 import './initiativeDetail.css'
 
 const InitiativeContext = createContext(null)
@@ -71,9 +70,8 @@ const Status = ({ item, textOnly }) => <span className={`initiative__status ${im
 
 const Visual = ({ item, image = imagesOf(item)[0], large = false }) => {
   const { theme } = useInitiative()
-  const display = COLLECTED_DISPLAY[image?.displayId]?.[theme]
-  return image ? <figure data-themed={display ? true : undefined} className={`initiative__visual ${large ? 'initiative__visual--large' : ''} ${image.darkBackground ? 'initiative__visual--dark' : ''}`}>
-      <img src={assetUrl(display?.file ?? fileOf(image))} alt={image.alt ?? item.title} width={image.width} height={image.height} loading="lazy" />
+  return image ? <figure className={`initiative__visual ${large ? 'initiative__visual--large' : ''} ${image.darkBackground ? 'initiative__visual--dark' : ''}`}>
+      <img src={assetUrl(coverFile(image, theme) ?? fileOf(image))} alt={image.alt ?? item.title} width={image.width} height={image.height} loading="lazy" />
       {large && <figcaption>{image.caption ?? image.label ?? 'Published specimen; see the source record below.'}</figcaption>}
     </figure>
   : <div className="initiative__unrecovered">
@@ -247,7 +245,6 @@ export const InitiativeDetail = ({ initiative, entry, parent, parts = [], place,
   const context = useMemo(() => ({ initiative, theme, sourceMap: new Map(initiative.sources.map((source) => [source.id, source])) }), [initiative, theme])
   const sections = initiative.sections
   const hero = initiative.hero
-  const heroDisplay = COLLECTED_DISPLAY[hero.image?.displayId]?.[theme]
   return <InitiativeContext.Provider value={context}><section className="initiative-detail" aria-label={`${initiative.title} initiative`}>
     <div className={`initiative__hero ${!hero.image ? 'initiative__hero--text' : ''}`}>
       <div className="initiative__hero-copy"><p className="initiative__eyebrow">{hero.eyebrow}</p><h2>{hero.title}</h2>
@@ -255,7 +252,7 @@ export const InitiativeDetail = ({ initiative, entry, parent, parts = [], place,
         <p>{hero.description}</p>
         {initiative.stats?.length > 0 && <div className="initiative__hero-stats">{initiative.stats.map((stat) => <span key={stat.label}><strong>{stat.value}</strong>{stat.label}</span>)}</div>}
       </div>
-      {hero.image && <figure className="initiative__hero-art"><span className="initiatives__art" data-dark={hero.image.darkBackground ? true : undefined} data-themed={heroDisplay ? true : undefined}><img src={assetUrl(heroDisplay?.file ?? fileOf(hero.image))} alt={hero.image.alt ?? initiative.title} /></span>{hero.caption && <figcaption>{hero.caption}</figcaption>}</figure>}
+      {hero.image && <figure className="initiative__hero-art"><span className="initiatives__art" data-dark={hero.image.darkBackground ? true : undefined}><img src={assetUrl(coverFile(hero.image, theme) ?? fileOf(hero.image))} alt={hero.image.alt ?? initiative.title} /></span>{hero.caption && <figcaption>{hero.caption}</figcaption>}</figure>}
     </div>
     {entry && <InitiativeParts program={entry} parts={parts} theme={theme} />}
     <TabList idPrefix="initiative" label={`${initiative.title} initiative sections`} tabs={sections} selected={current?.id} onChange={onChange} />

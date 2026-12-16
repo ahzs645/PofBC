@@ -12,6 +12,8 @@ import { spanOf, undash } from './timeline.js'
 import { Checkbox } from '../site/ui/Checkbox.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
+import { EXPO_86_PLACE } from '../events/eventPlaces.js'
+import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 
 /** A fresh serial, keeping the fields a format marks as appearance (finish, decal, palette…). */
@@ -149,6 +151,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
 
         <aside className="plate__panel">
           <h2>{format.label}</h2>
+          {format.id.startsWith('events-expo86-') && <SiteLink to={{ ...EXPO_86_PLACE, section: 'plates' }}>Expo 86 collection →</SiteLink>}
           <p className="plate__meta">
             {format.period && formatPeriod(format.period)}
             {/* "1–4 digits · syntax only": the note on how far the serial is checked is with the

@@ -4,6 +4,15 @@ The July 1993 *Joint Emergency Preparedness Program Guidelines* has two organiza
 
 The 2003 *Risk Management for Outdoor Programs* guide reproduces the heavier lettering in the supplied black and blue examples. Neither publication identifies the original typeface, designer or adoption date. [1993 guidelines, PDF page 2](https://www.publicsafety.gc.ca/lbrr/archives/ua%20929.c2%20b75%201993-eng.pdf#page=2) · [2003 guide, PDF pages 1–2](https://www.nic.bc.ca/_resources/pdf/adventure-guiding-risk-guide.pdf#page=1)
 
+## July 1993 cover
+
+The [JEPP initiative](https://projects.ahmadjalil.com/PofBC/?view=initiatives&initiative=jepp) pairs each reconstruction with its crop from page 2 of the [scanned guidelines](https://www.publicsafety.gc.ca/lbrr/archives/ua%20929.c2%20b75%201993-eng.pdf#page=2).
+The [JEPP drawing](../../../public/initiatives/jepp/jepp-1993.svg) uses graduated bands for the four initials and a repeating dot pattern for the frame.
+The [1993 PEP drawing](../../../public/initiatives/jepp/pep-1993.svg) uses paths for the slanted monogram and lighter three-line lettering.
+The screen spacing, ink colours and letterforms are estimates from the scan. Neither file needs a local font.
+
+## Heavier signature
+
 The editable SVG contains an ellipse with a triangular opening, 23 horizontal bands, separate slanted P–E–P initials, connecting bands, and a drawn registration symbol. Each of the 26 letters in the three-line name has its own outline. The black and dark-blue versions use the same geometry. Their screen ink values follow the supplied examples and carry no claim about an official spot colour.
 
 ## Type comparison

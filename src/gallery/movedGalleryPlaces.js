@@ -126,6 +126,16 @@ export function movedGalleryPlace({ view, logos, mark, subject, coverage }) {
 
 export function movedGalleryUrl(href) {
   const url = new URL(href)
+  // Bookmarks for the former combined feature open the relevant collection.
+  if (url.searchParams.get('view') === 'gallery' && url.searchParams.get('story') === 'design-history') {
+    const place = url.hash === '#objects-title' ? { view: 'events' }
+      : ['#province-title', '#variant-title'].includes(url.hash) ? departmentalPlace('bc-mark')
+        : { view: 'gallery', logos: 'bc-hydro' }
+    url.searchParams.delete('story')
+    url.hash = ''
+    for (const [key, value] of Object.entries(place)) url.searchParams.set(key, value)
+    return url
+  }
   const dest = movedGalleryPlace(Object.fromEntries(url.searchParams))
   if (!dest) return null
   for (const key of ['view', 'logos', 'mark']) url.searchParams.delete(key)

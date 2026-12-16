@@ -4,6 +4,20 @@ const sources = [
   { id: 'outdoor-guide', title: 'Risk Management for Outdoor Programs: A Guide for Students', publisher: 'Centre for Curriculum, Transfer and Technology and BC Adventure Tourism Programs Articulation Committee', date: '2003', url: 'https://www.nic.bc.ca/_resources/pdf/adventure-guiding-risk-guide.pdf' }
 ]
 
+const coverPair = (id, alt, caption) => {
+  const source = { alt, sourceId: 'bc-guidelines', sourcePage: 2, date: '1993-07' }
+  return {
+    artworkNote: 'Compare the SVG with the 1993 cover',
+    compareSpecimens: true,
+    images: [
+      { ...source, file: 'initiatives/jepp/' + id + '-1993.svg', label: 'Vector reconstruction', caption,
+        evidenceType: 'vector-reconstruction', dateLabel: 'Printed reference' },
+      { ...source, file: 'initiatives/jepp/' + id + '-1993-cover.png', label: 'Original scan',
+        caption: 'Detail from the July 1993 guidelines, PDF page 2.', evidenceType: 'printed-source-crop' }
+    ]
+  }
+}
+
 export const jeppDetail = (entry) => ({
   id: entry.id, title: entry.title, sources,
   hero: { title: entry.title, eyebrow: entry.subtitle, description: entry.summary, image: entry.cover, caption: entry.cover.caption },
@@ -12,11 +26,12 @@ export const jeppDetail = (entry) => ({
     { id: 'marks', label: 'Logos', type: 'records', layout: 'marks', title: 'Two marks on the 1993 cover', records: [
       { id: 'jepp-cover', title: 'Joint Emergency Preparedness Program', kind: 'program-identity',
         description: 'Four upright, striped initials sit inside a screened square frame. The cover identifies the joint funding program above the provincial ministry and PEP signatures.',
-        image: { ...entry.cover, sourceId: 'bc-guidelines', sourcePage: 2, date: '1993-07', evidenceType: 'printed-source-crop' },
+        ...coverPair('jepp', entry.cover.alt, 'The graduated stripes and halftone frame are redrawn in vector form. The dot spacing and blue ink are approximate.'),
         sourceRefs: [{ sourceId: 'bc-guidelines', page: 2 }] },
       { id: 'pep-cover', title: 'Provincial Emergency Program', kind: 'program-identity',
         description: 'PEP’s slanted initials cross a striped disc. The July 1993 cover has lighter lettering than the 2003 guide. The gallery reconstruction follows the heavier design.',
-        image: { file: 'initiatives/jepp/pep-1993-cover.png', alt: 'PEP monogram beside the three-line Provincial Emergency Program name', caption: 'Provincial signature from the same July 1993 cover', sourceId: 'bc-guidelines', sourcePage: 2, date: '1993-07', evidenceType: 'printed-source-crop' },
+        ...coverPair('pep', 'PEP monogram beside the three-line Provincial Emergency Program name',
+          'The lighter 1993 lettering was drawn by hand. Its slant, spacing and ink are approximate.'),
         sourceRefs: [{ sourceId: 'bc-guidelines', page: 2 }, { sourceId: 'outdoor-guide', page: 1 }] }
     ] },
     { id: 'history', label: 'History', type: 'timeline', title: 'How the joint program operated', records: [

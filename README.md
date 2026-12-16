@@ -583,15 +583,17 @@ cannot be compared at all: its arms are an embedded raster in the source file. A
 
 ---
 
-## Design history in Logos
+## Design history and events
 
-[BC Hydro & the Province](https://projects.ahmadjalil.com/PofBC/?view=gallery&story=design-history) compares three Hydro marks and
-five provincial examples with the images that help date them. Select a mark to open its studio.
-Select an archival image for a larger view, use the arrow keys to compare examples and press
-Escape to close. The 41 provincial variants are grouped by language and use.
+[BC Hydro](https://projects.ahmadjalil.com/PofBC/?view=gallery&logos=bc-hydro) traces the H through three identities.
+[On the BC mark](https://projects.ahmadjalil.com/PofBC/?view=internal&internal=bc-mark) compares five provincial marks,
+two government web headers and 41 variants grouped by language and use. Select a mark to open its studio.
+Select an archival image for a larger view, use the arrow keys to compare examples and press Escape to close.
 
-[British Columbia in miniature](https://projects.ahmadjalil.com/PofBC/?view=gallery&story=design-history#objects-title)
-compares the reconstructed 1971 stamp, Expo 86 pinback button and enamel lapel pin with
+[Expo 86](https://projects.ahmadjalil.com/PofBC/?view=events&event=expo-86) brings together the posters, logos, pins,
+patches and licence plates. Each section links to the individual records and their original viewers.
+Compare the Expo 86 pinback button and enamel lapel pin or the seven-cent stamp from the
+[1971 Confederation centennial](https://projects.ahmadjalil.com/PofBC/?view=events&event=bc-centennial-1971) with
 Canada Modern’s photographs. Download a drawing as SVG or open the
 [button](https://projects.ahmadjalil.com/PofBC/?view=pins&pin=expo-86-button) or
 [lapel pin](https://projects.ahmadjalil.com/PofBC/?view=pins&pin=expo-86-lapel-pin)

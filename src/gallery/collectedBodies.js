@@ -1,3 +1,4 @@
+import { initiativeArtwork } from '../initiatives/initiativeArtwork.js'
 import { DOCUMENT_COLLECTIONS } from './documentCollections.js'
 import { RURAL_HEALTH_COLLECTIONS } from './ruralHealth.js'
 import { ASI_COLLECTION } from './advancedSystemsInstitute.js'
@@ -115,6 +116,6 @@ export const allCollectedAssets = () => [...ALL_COLLECTED_BODIES, ...ALL_COLLECT
   .flatMap((record) => record.assets)
 
 // Initiatives can use the same display pipeline for artwork held only in Initiatives.
-export const allCollectedDisplayAssets = () => [...allCollectedAssets(), educationProvinceWordmark, ...[
+export const allCollectedDisplayAssets = () => [...allCollectedAssets(), educationProvinceWordmark, ...initiativeArtwork, ...[
   'drc-dogwood-oval-1970', 'drc-fw-oval-1973', 'drc-fw-lockup-1973'
 ].map((id) => ({ id, format: 'svg', file: `identity-recreation-conservation/${id}.svg` }))]

@@ -18900,6 +18900,157 @@ export const COLLECTED_DISPLAY = {
    "palette": true
   }
  },
+ "initiative-achieve-bc-sun-and-mountains-2005": {
+  "light": {
+   "file": "identity-display/initiative-achieve-bc-sun-and-mountains-2005.light.svg",
+   "aspect": 5.2693,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-achieve-bc-sun-and-mountains-2005.dark.svg",
+   "aspect": 5.2693,
+   "recoloured": true
+  }
+ },
+ "initiative-asdt-asdt-2015-16-progress-report": {
+  "light": {
+   "file": "identity-display/initiative-asdt-asdt-2015-16-progress-report.light.svg",
+   "aspect": 3.2562,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-asdt-asdt-2015-16-progress-report.light.svg",
+   "aspect": 3.2562,
+   "recoloured": false
+  }
+ },
+ "initiative-asdt-asc-2019-strategic-plan": {
+  "light": {
+   "file": "identity-display/initiative-asdt-asc-2019-strategic-plan.light.svg",
+   "aspect": 8.455,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-asdt-asc-2019-strategic-plan.dark.svg",
+   "aspect": 8.455,
+   "recoloured": true
+  }
+ },
+ "initiative-bc-21-period-punctuation": {
+  "light": {
+   "file": "identity-display/initiative-bc-21-period-punctuation.light.svg",
+   "aspect": 0.6134,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-bc-21-period-punctuation.dark.svg",
+   "aspect": 0.6134,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "initiative-bc-21-standard": {
+  "light": {
+   "file": "identity-display/initiative-bc-21-standard.light.svg",
+   "aspect": 0.6134,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-bc-21-standard.dark.svg",
+   "aspect": 0.6134,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "initiative-bc-21-monochrome": {
+  "light": {
+   "file": "identity-display/initiative-bc-21-monochrome.light.svg",
+   "aspect": 0.6134,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-bc-21-monochrome.dark.svg",
+   "aspect": 0.6134,
+   "recoloured": true
+  }
+ },
+ "initiative-dfam-dfam": {
+  "light": {
+   "file": "identity-display/initiative-dfam-dfam.light.svg",
+   "aspect": 1.9639,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-dfam-dfam.dark.svg",
+   "aspect": 1.9639,
+   "recoloured": true
+  }
+ },
+ "initiative-handle-with-care-bc-handle-with-care-stacked": {
+  "light": {
+   "file": "identity-display/initiative-handle-with-care-bc-handle-with-care-stacked.light.svg",
+   "aspect": 1.2298,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-handle-with-care-bc-handle-with-care-stacked.dark.svg",
+   "aspect": 1.2298,
+   "recoloured": true
+  }
+ },
+ "initiative-handle-with-care-bc-handle-with-care-horizontal": {
+  "light": {
+   "file": "identity-display/initiative-handle-with-care-bc-handle-with-care-horizontal.light.svg",
+   "aspect": 4.2672,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-handle-with-care-bc-handle-with-care-horizontal.dark.svg",
+   "aspect": 4.2672,
+   "recoloured": true
+  }
+ },
+ "initiative-jepp-jepp-1993": {
+  "light": {
+   "file": "identity-display/initiative-jepp-jepp-1993.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-jepp-jepp-1993.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "initiative-jepp-pep-1993": {
+  "light": {
+   "file": "identity-display/initiative-jepp-pep-1993.light.svg",
+   "aspect": 3.5787,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/initiative-jepp-pep-1993.dark.svg",
+   "aspect": 3.5787,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "initiative-spirit-of-2010-spirit-of-2010": {
+  "light": {
+   "file": "identity-display/initiative-spirit-of-2010-spirit-of-2010.light.svg",
+   "aspect": 1.0013,
+   "recoloured": false,
+   "dropsGround": true
+  },
+  "dark": {
+   "file": "identity-display/initiative-spirit-of-2010-spirit-of-2010.dark.svg",
+   "aspect": 1.0013,
+   "recoloured": true,
+   "palette": true,
+   "dropsGround": true
+  }
+ },
  "drc-dogwood-oval-1970": {
   "light": {
    "file": "identity-display/drc-dogwood-oval-1970.light.svg",

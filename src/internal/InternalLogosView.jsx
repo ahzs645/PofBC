@@ -71,14 +71,14 @@ const placeInAddress = () => {
   return resolveInternalPlace(Object.fromEntries(new URLSearchParams(globalThis.location?.search ?? '')))
 }
 
-export const InternalLogosView = () => {
+export const InternalLogosView = ({ onOpenInGenerator }) => {
   // Read once: the App opens this view afresh for every page.
   const [{ department, mark, variant, mode, chapter }] = useState(placeInAddress)
   if (department === FORESTS) {
     return <Suspense fallback={<p className="gallery__intro" role="status">Loading forests…</p>}><ForestsCollection logoId={mark} variantId={variant} mode={mode} chapterId={chapter} /></Suspense>
   }
   if (department) {
-    return <Suspense fallback={<p className="gallery__intro" role="status">Loading logos…</p>}><DepartmentCollection id={department} markId={mark} /></Suspense>
+    return <Suspense fallback={<p className="gallery__intro" role="status">Loading logos…</p>}><DepartmentCollection id={department} markId={mark} onOpenInGenerator={onOpenInGenerator} /></Suspense>
   }
   return <DepartmentIndex />
 }

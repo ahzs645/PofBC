@@ -11,6 +11,7 @@
 // one of this collection's own records (records.js), opened in place. `certainty` is one of
 // CERTAINTY's keys: what the relationship rests on, not how interesting it is.
 
+import { EXPO_86_PLACE } from '../events/eventPlaces.js'
 import { ASHTRAY_REGULATIONS, ASHTRAY_ROAD_MARKER } from './forest-service/ashtray.js'
 import { FIRE_NOTICE_ARMS_SOURCE, FIRE_NOTICE_SOURCE } from './forest-service/fire-notice.js'
 import { NEWSPAPER_NOTICE_ARMS_SOURCE, NEWSPAPER_NOTICE_SOURCES } from './forest-service/newspaper-notices.js'
@@ -132,6 +133,11 @@ const companion = (poster, note) => ({
   to: piece(poster),
   certainty: 'printed'
 })
+const EXPO_EVENT = {
+  group: 'context', rel: 'Created for', label: 'Expo 86',
+  note: 'Events · See the posters alongside the fair’s symbols, souvenirs and service patches.',
+  to: EXPO_86_PLACE, certainty: 'documented'
+}
 const EXPO_MARKS = {
   group: 'marks',
   rel: 'Uses mark',
@@ -784,8 +790,8 @@ const BY_POSTER = {
     },
     { ...companion('go-bc-ferries', 'Stickers · the Toll Authority’s decal for the whole system'), rel: 'Also a decal', certainty: 'thematic' }
   ],
-  // Unlisted on the shelf (catalogue.js): the Expo 86 pieces point only to one another.
   'expo-86-davidson': [
+    EXPO_EVENT,
     {
       group: 'issuer',
       rel: 'Issued by',
@@ -799,6 +805,7 @@ const BY_POSTER = {
     expoPiece('our-british-columbia', 'Posters · the British Columbia Pavilion’s poster for its film', 'thematic')
   ],
   'expo-86-fiorucci': [
+    EXPO_EVENT,
     {
       group: 'issuer',
       rel: 'Issued by',
@@ -812,6 +819,7 @@ const BY_POSTER = {
     expoPiece('our-british-columbia', 'Posters · the British Columbia Pavilion’s poster for its film', 'thematic')
   ],
   'our-british-columbia': [
+    EXPO_EVENT,
     {
       group: 'issuer',
       rel: 'Presented by',

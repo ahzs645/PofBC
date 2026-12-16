@@ -122,7 +122,7 @@ export const InitiativesView = () => {
         const expanded = searching || expandedPrograms.includes(id)
         return <article key={id} className="initiatives__row" aria-labelledby={`title-${id}`}>
           <SiteLink className="initiatives__card" to={{ view: 'initiatives', initiative: id }} ref={linkRef(id)} onClick={(event) => open(event, id)}>
-            {cover && <span className="initiatives__art" data-themed={cover.displayId ? true : undefined} data-dark={cover.darkBackground ? true : undefined}>
+            {cover && <span className="initiatives__art" data-dark={cover.darkBackground ? true : undefined}>
               <img src={coverUrl(coverFile(cover, theme))} alt="" />
             </span>}
             <div className="initiatives__card-copy">

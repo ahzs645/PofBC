@@ -1,6 +1,9 @@
 # BC Hydro and provincial design history
 
-The Logos comparison opens at `?view=gallery&story=design-history`. The [image register](design-history.tsv)
+The Hydro comparison opens at `?view=gallery&logos=bc-hydro`. Provincial examples are in
+Departmental Logos at `?view=internal&internal=bc-mark`. The stamp is in Events at
+`?view=events&event=bc-centennial-1971` and both Expo pins are at `?view=events&event=expo-86&section=pins`.
+The [image register](design-history.tsv)
 records the SHA-256 digest and origin of each of the 53 reading copies in
 [`public/design-history/`](../../public/design-history/). Sources checked 15 December 2026.
 

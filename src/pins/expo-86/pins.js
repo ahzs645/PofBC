@@ -1,3 +1,4 @@
+import { EXPO_86_PLACE } from '../../events/eventPlaces.js'
 import { definePin, pinSeries } from '../pinRecord.js'
 import { diameterWords, enamelPin, roundButton } from '../construction.js'
 import { objects } from '../../gallery/designObjects.js'
@@ -51,6 +52,7 @@ function expoPin({ id, title, blurb, construction, story, details }) {
             { figure: 'front-photo', alt: title + ' photographed from the front', caption: source.title + ' · Archive photograph' },
             { sources: [credit] },
             { links: [
+              { label: 'Expo 86', note: 'Browse the event collection.', to: { ...EXPO_86_PLACE, section: 'pins' } },
               { label: 'Expo 86 Corporation', note: 'Compare the symbols and wordmarks.', to: { view: 'gallery', logos: 'collected-expo-86-corporation' } },
               { label: 'The Expo 86 poster', note: 'See the mark on a larger scale.', to: { view: 'posters', poster: 'expo-86-davidson' } }
             ] }

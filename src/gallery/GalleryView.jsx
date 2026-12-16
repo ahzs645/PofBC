@@ -18,7 +18,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { formatEventDate } from '../government/events.js'
 import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
 import { withOrganizationLinks } from '../government/organizationLinks.js'
-import { DesignHistory, HistoryLink } from './DesignHistory.jsx'
+import { HydroHistory } from './DesignHistory.jsx'
+import { EXPO_86_PLACE } from '../events/eventPlaces.js'
 import { ColourField } from '../site/ColourField.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
@@ -1056,11 +1057,9 @@ const BrowseResults = ({ query, type, theme, onChooseCollection, onOpenMark, onO
   )
 }
 
-export const GalleryView = (props) => readParam('story') === 'design-history'
-  ? <DesignHistory onOpenInGenerator={props.onOpenInGenerator} />
-  : <LogoGallery {...props} />
+const ExpoLink = () => <SiteLink className="gallery__graph-link" to={{ ...EXPO_86_PLACE, section: 'logos' }}>Explore the Expo 86 collection →</SiteLink>
 
-const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
+export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const { name: theme } = useSiteTheme()
   const [collectionId, setCollectionId] = useState(readCollection)
   const [openId, setOpenId] = useState(readMark)
@@ -1247,7 +1246,8 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
             {markTimeline.eras.map(eraSection)}
           </section>
         )}
-        {(collection?.id === 'bc-hydro' || open.id === 'best-place-on-earth') && <HistoryLink />}
+        {open.id === 'best-place-on-earth' && <SiteLink className="gallery__graph-link" to={{ view: 'internal', internal: 'bc-mark' }}>Provincial logo history and variants →</SiteLink>}
+        {collection?.id === 'collected-expo-86-corporation' && <ExpoLink />}
         <RailwayHistory history={collection?.railwayHistory} compact />
         {collection?.shelf === 'events' && <p><SiteLink to={{ view: 'events', event: collection.id }}>Explore the {collection.label} event →</SiteLink></p>}
         {initiativeId && <InitiativeLink id={initiativeId} />}
@@ -1282,7 +1282,6 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
             value={organizationType} onChange={selectCategory} searchable={false} />
           {mode === 'timeline' && !query.trim() && <TimelineScrubber sections={sections} year={year} onYear={pickYear} />}
         </div>
-        {!query.trim() && !organizationType && !mode && <HistoryLink />}
         {query.trim()
           ? <BrowseResults query={query} type={organizationType} theme={theme} onChooseCollection={choose} onOpenMark={openFound} onOpenSubject={openSubject} />
           : mode === 'all'
@@ -1364,7 +1363,8 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
 
       {collection.initiativeId && <InitiativeLink id={collection.initiativeId} />}
       <GalleryHistory id={collection.historyId ?? collection.graphNode} theme={theme} onChooseCollection={choose} onOpenSubject={openSubject} hasTimeline={Boolean(eras)} showPreviews />
-      {['bc-hydro', 'bc-mark'].includes(collection.id) && <HistoryLink />}
+      {collection.id === 'collected-expo-86-corporation' && <ExpoLink />}
+      {collection.id === 'bc-hydro' && <a className="gallery__graph-link" href="#hydro-title">BC Hydro in print, on the road and online ↓</a>}
 
       {timeline}
       {collection.eras
@@ -1396,6 +1396,7 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
       <SupportProvided onChooseCollection={choose} id={collection.graphNode} />
       <RuralHealthConnections id={collection.graphNode} />
       {collection.fundingHistory && <FundingHistory rows={collection.fundingHistory} />}
+      {collection.id === 'bc-hydro' && <HydroHistory onOpen={openMark} />}
       <AboutCollection collection={collection} />
     </div>
   )

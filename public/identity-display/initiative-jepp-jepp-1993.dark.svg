@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.854 -0.854 821.708 821.708" width="821.71" height="821.71" role="img" aria-labelledby="title description" fill="#000000">
+  <title id="title">Joint Emergency Preparedness Program · JEPP</title>
+  <desc id="description">Vector reconstruction from the July 1993 British Columbia guidelines, PDF page 2. The blue ink, corner radii and halftone screen are estimates. https://www.publicsafety.gc.ca/lbrr/archives/ua%20929.c2%20b75%201993-eng.pdf#page=2</desc>
+  <defs>
+    <pattern id="screen" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path fill="#a8bbff" d="M4 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0M8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/>
+    </pattern>
+    <g id="p">
+      <path d="M0 0H94Q108 0 120 12Q109 7 94 7H0Z
+        M0 27H94Q114 27 128 45Q110 37 94 37H0Z
+        M0 55H99Q121 55 133 80Q120 72 101 71H0Z
+        M0 84H101Q129 84 141 119Q122 104 103 104H0Z"/>
+      <path fill-rule="evenodd" d="M0 116H96C137 116 154 136 154 188S135 265 94 265H62V357H0Z
+        M62 156V220H73Q100 220 100 188T73 156Z"/>
+      <path d="M0 371H62V391H0ZM0 406H62V422H0ZM0 436H62V448H0ZM0 469H62V477H0Z"/>
+    </g>
+  </defs>
+  <path id="frame" fill="url(#screen)" fill-rule="evenodd" d="M83 0H737Q820 0 820 56V764Q820 820 737 820H83Q0 820 0 764V56Q0 0 83 0Z
+    M145 72H675Q748 72 748 123V697Q748 748 675 748H145Q72 748 72 697V123Q72 72 145 72Z"/>
+  <g id="initials" transform="translate(114 175)" fill="#a8bbff">
+    <path id="j" d="M61 0H121V7H61ZM61 27H121V38H61ZM61 55H121V72H61ZM61 84H121V105H61Z
+      M61 116H121V321Q121 367 61 367Q0 367 0 313V283H45V313Q45 325 55 325Q61 325 61 316Z
+      M2 350Q22 376 62 376Q103 376 121 350Q115 392 62 392Q12 392 2 350Z
+      M4 386Q23 411 63 411Q101 411 121 386Q113 424 63 424Q14 424 4 386Z
+      M7 417Q26 438 64 438Q101 438 118 417Q112 449 64 449Q16 449 7 417Z
+      M12 447Q24 470 64 470Q103 470 116 447Q111 479 64 479Q18 479 12 447Z"/>
+    <path id="e" d="M137 0H269V7H137ZM137 27H269V38H137ZM137 55H269V72H137ZM137 84H269V105H137Z
+      M137 116H269V164H196V212H269V258H196V311H269V357H137Z
+      M137 371H269V391H137ZM137 406H269V422H137ZM137 436H269V448H137ZM137 469H269V477H137Z"/>
+    <use href="#p" x="280"/>
+    <use href="#p" x="443"/>
+  </g>
+</svg>

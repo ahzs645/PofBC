@@ -11,16 +11,13 @@
 .initiatives__search { margin-left: auto; position: relative; flex: 0 1 340px; }
 .initiatives__search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
 .initiatives__search input { min-height: 45px; width: 100%; border: 1px solid var(--mid); border-radius: 8px; padding: 11px 13px 11px 42px; font-size: 14px; background: var(--surface); color: var(--ink); }
-/* Artwork grounds. A logo made for a light page keeps a light ground in both themes (dimmed a little
-   in the dark one); reverse artwork keeps the dark ground it was made for; a gallery display copy
-   drawn for the current theme sits on the theme's own panel. Everything else uses the site's tokens. */
-.initiatives, .initiatives__teaser { --initiative-artwork: #f7f5ef; --initiative-artwork-dark: #23211d; --initiative-artwork-line: transparent; --initiative-held: #3f7a4f; --initiative-sought: #a17a34; }
-:root[data-theme='dark'] :is(.initiatives, .initiatives__teaser) { --initiative-artwork: #ddd8cd; --initiative-artwork-dark: #0f0d0b; --initiative-artwork-line: var(--mid); --initiative-held: #7dbb8e; --initiative-sought: #d9a957; }
+/* Display copies use the site surface. Only artwork supplied in reverse needs its own dark ground. */
+.initiatives, .initiatives__teaser { --initiative-artwork: var(--hover); --initiative-artwork-dark: #23211d; --initiative-held: #3f7a4f; --initiative-sought: #a17a34; }
+:root[data-theme='dark'] :is(.initiatives, .initiatives__teaser) { --initiative-artwork-dark: var(--hover); --initiative-held: #7dbb8e; --initiative-sought: #d9a957; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) :is(.initiatives, .initiatives__teaser) { --initiative-artwork: #ddd8cd; --initiative-artwork-dark: #0f0d0b; --initiative-artwork-line: var(--mid); --initiative-held: #7dbb8e; --initiative-sought: #d9a957; }
+  :root:not([data-theme='light']) :is(.initiatives, .initiatives__teaser) { --initiative-artwork-dark: var(--hover); --initiative-held: #7dbb8e; --initiative-sought: #d9a957; }
 }
-.initiatives__art { display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--initiative-artwork); box-shadow: inset 0 0 0 1px var(--initiative-artwork-line); min-width: 0; }
-.initiatives__art[data-themed] { background: var(--hover); box-shadow: none; }
+.initiatives__art { display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--initiative-artwork); min-width: 0; }
 .initiatives__art[data-dark] { background: var(--initiative-artwork-dark); }
 
 /* Directory rows keep the artwork, name and program disclosure in fixed columns. */
@@ -51,8 +48,7 @@
 .initiatives__parts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
 .initiatives__part { display: flex; align-items: center; gap: 12px; height: 100%; padding: 8px; border: 1px solid var(--mid); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; transition: background-color .12s; }
 .initiatives__part:hover { background: var(--hover); }
-.initiatives__part-art { flex: none; display: flex; align-items: center; justify-content: center; width: 84px; height: 56px; border-radius: 6px; background: var(--initiative-artwork); box-shadow: inset 0 0 0 1px var(--initiative-artwork-line); }
-.initiatives__part-art[data-themed] { background: var(--hover); box-shadow: none; }
+.initiatives__part-art { flex: none; display: flex; align-items: center; justify-content: center; width: 84px; height: 56px; border-radius: 6px; background: var(--initiative-artwork); }
 .initiatives__part-art[data-dark] { background: var(--initiative-artwork-dark); }
 .initiatives__part-art[data-empty] { background: none; box-shadow: none; border: 1px dashed var(--mid); font-size: 11px; line-height: 1.2; color: var(--ink-muted); text-align: center; padding: 4px; }
 .initiatives__part-art img { width: 100%; height: 100%; padding: 5px; object-fit: contain; }

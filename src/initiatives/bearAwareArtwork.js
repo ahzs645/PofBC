@@ -28,9 +28,10 @@ export const bearAwareIndex = {
   id: bearAwareId, title: bearAwareTitle, subtitle: 'Revelstoke · 1997',
   summary: 'Revelstoke’s Bear Awareness Program used window signs, checklists and newspaper ads to help residents and businesses keep bear attractants off their properties.',
   cover: {
-    file: bearAwareWindowScan,
-    alt: 'We Are Bear Aware lettering and a five-clawed paw in a black oval, with sponsor logos below',
-    caption: 'Original window-sign scan from the 1997 final report'
+    file: bearAwareFolder + 'components/be-bear-aware-paw-lockup.svg',
+    displayId: bearAwareMarkId + '-reconstruction',
+    alt: 'Be Bear Aware paw emblem',
+    caption: 'Vector reconstruction from the business checklist in the 1997 final report'
   },
   tags: ['Wildlife', 'Signs', 'Newspaper advertising'],
   searchTerms: ['Be Bear Aware', 'We Are Bear Aware', 'Times Review', 'Unique', 'Columbia Basin Fish & Wildlife Compensation Program'],

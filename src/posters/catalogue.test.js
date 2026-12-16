@@ -4,6 +4,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
+import { EVENTS } from '../events/events.js'
 import { FACETS, POSTERS, SERIES, listedPosterIds, neighbours, posterIds, seriesOf } from './catalogue.js'
 import { RECORDS } from './records.js'
 import { STORIES } from './stories.js'
@@ -92,6 +93,8 @@ const assertPlace = (to, where) => {
   if (to.view === 'posters') {
     assert.ok(POSTERS[to.poster], `${where}: no poster ${to.poster}`)
     assert.ok(DEFINITIONS[to.poster].parts[to.part ?? 'overview'], `${where}: ${to.poster} has no part ${to.part}`)
+  } else if (to.view === 'events') {
+    assert.ok(EVENTS.some(({ id }) => id === to.event), where)
   } else if (to.view === 'stickers') {
     assert.ok(STICKERS[to.sticker], `${where}: no sticker ${to.sticker}`)
     assert.ok(DEFINITIONS[to.sticker]?.parts[to.part ?? 'overview'], `${where}: ${to.sticker} has no part ${to.part}`)

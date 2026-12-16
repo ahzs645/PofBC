@@ -1,4 +1,6 @@
-import { BC_CENTENARY_PLACE, FOREST_SERVICE_CENTENARY_PLACE } from './eventPlaces.js'
+import { objects } from '../gallery/designObjects.js'
+import { expo86 } from './expo86.js'
+import { BC_CENTENARY_PLACE, CONFEDERATION_CENTENNIAL_PLACE, FOREST_SERVICE_CENTENARY_PLACE } from './eventPlaces.js'
 
 const centenarySvg = new URL('./bc-forest-service-centenary-1912-2012.svg', import.meta.url).href
 const centenaryPdf = new URL('./bc-forest-service-centenary-1912-2012.pdf', import.meta.url).href
@@ -69,6 +71,18 @@ const centenaryPrints = {
   note: 'Three undated print samples supplied to the collection show the emblem in black, gold and colour.'
 }
 
+const stamp = objects.find(({ event }) => event === CONFEDERATION_CENTENNIAL_PLACE.event)
+const confederation = {
+  title: 'UNBC Archives · Tourism special events',
+  url: 'https://libguides.unbc.ca/archives/tourism/events',
+  note: 'The 1971 celebrations marked a century since British Columbia joined Canada.'
+}
+const medal = {
+  title: 'Langley Centennial Museum · British Columbia Centennial ’71 pioneer medal',
+  url: 'https://collections.tol.ca/museum/ViewRecord.aspx?record=19762d52-8242-43f6-ac99-bef5bae7be3d&template=Object',
+  locator: 'Object 1998.011.016'
+}
+
 export const EVENTS = [
   {
     id: FOREST_SERVICE_CENTENARY_PLACE.event,
@@ -77,6 +91,7 @@ export const EVENTS = [
     date: '27 February 2012',
     dateTime: '2012-02-27',
     location: 'Victoria, British Columbia',
+    teaser: 'The Forest Service marked a century of work with its tree oval and a green anniversary ribbon.',
     summary: 'The Forest Service marked 100 years at the Parliament Buildings in Victoria. Its anniversary emblem paired the familiar tree oval with a green ribbon carrying the years 1912 and 2012.',
     artwork: {
       svg: centenarySvg,
@@ -134,6 +149,38 @@ export const EVENTS = [
     ],
     sources: [forestAct, newsletter, celebration, societyArchive, materials, ovalPaths, lookouts]
   },
+  expo86,
+  {
+    id: CONFEDERATION_CENTENNIAL_PLACE.event,
+    place: CONFEDERATION_CENTENNIAL_PLACE,
+    title: 'B.C. Confederation Centennial',
+    date: '1971',
+    dateTime: '1971',
+    location: 'British Columbia',
+    teaser: 'Paper streamers inspired a seven-cent stamp celebrating a century since B.C. joined Canada.',
+    summary: 'British Columbia joined Canada in 1871. A century later, a postage stamp and a commemorative medal marked the anniversary.',
+    artwork: {
+      svg: (import.meta.env?.BASE_URL ?? '/') + stamp.art,
+      filename: 'bc-centennial-stamp-1971',
+      width: 820, height: 500,
+      alt: 'The seven-cent stamp for British Columbia’s Confederation centennial.',
+      object: { ...stamp, note: 'Vector reconstruction of Edward R. C. Bethune’s design. Compare it with the original stamp in Canada Modern’s photograph.' }
+    },
+    context: 'Two designs for the centennial',
+    timeline: [
+      { key: 'stamp', date: '1971', dateTime: '1971', title: 'Streamers on a postage stamp',
+        description: 'The coloured stripes on the 41 × 25 mm stamp recall the paper streamers on bicycles in the parades Bethune watched as a child.',
+        references: [stamp.source, confederation] },
+      { key: 'medal', date: '1971', dateTime: '1971', title: 'A dogwood and three Cs',
+        description: 'A centennial medal in the Langley collection pairs a dogwood with three Cs. A later illustration of the centennial flag shows the same motif.',
+        references: [medal, { title: 'Centennial flags', url: 'https://www.crwflags.com/fotw/flags/ca_bc100.html' }] }
+    ],
+    related: [
+      { title: '1971 centennial flag', section: 'Flags', to: { view: 'flags', flag: 'bc-confederation-centennial-1971' } },
+      { title: 'B.C. Centenary of 1958', section: 'Events', to: BC_CENTENARY_PLACE }
+    ],
+    sources: [stamp.source, confederation, medal]
+  },
   {
     id: BC_CENTENARY_PLACE.event,
     place: BC_CENTENARY_PLACE,
@@ -141,11 +188,13 @@ export const EVENTS = [
     date: '1958',
     dateTime: '1958',
     location: 'British Columbia',
+    teaser: 'Two firs frame the provincial shield on the emblem for the centenary of the mainland colony.',
     summary: 'The centenary marked 100 years since the creation of the mainland colony of British Columbia. On the anniversary emblem, the dates 1858 and 1958 interrupt the branches of two firs framing the provincial shield.',
     artwork: {
       svg: new URL('../../artwork/events/bc-centenary-1958/bc-centenary-1958-black.svg', import.meta.url).href,
       pdf: new URL('../../artwork/events/bc-centenary-1958/bc-centenary-1958-black.pdf', import.meta.url).href,
       filename: 'bc-centenary-1958-black',
+      monochrome: true,
       width: 346,
       height: 407,
       alt: 'B.C. above the shield, with two firs, the dates 1858 and 1958, a harbour and the word CENTENARY.',
@@ -182,6 +231,7 @@ export const EVENTS = [
       { title: 'Black, gold and colour versions', section: 'Logos', to: { view: 'gallery', mark: BC_CENTENARY_PLACE.event } },
       { title: 'BC Women’s Institute and its centennial cookbook', section: 'Government · Related organizations', to: { view: 'government', mode: 'related', node: 'bc-womens-institute' } },
       { title: 'Legislative Assembly, 1956', section: 'Government', to: { view: 'government', node: 'legislative-assembly', year: 1956 } },
+      { title: 'B.C. Confederation Centennial', section: 'Events', to: CONFEDERATION_CENTENNIAL_PLACE },
       { title: 'BC Forest Service Centenary', section: 'Events', to: FOREST_SERVICE_CENTENARY_PLACE }
     ],
     sources: [colonyAct, centennialAct, centenaryPrints, womensInstitute]

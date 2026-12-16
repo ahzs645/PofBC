@@ -20,6 +20,7 @@ const gamesenseLogo = {
 }
 const tourismCover = {
   file: 'tourism/marks/super-natural-canada-stacked-spot-2005.svg',
+  darkFile: 'tourism/marks/super-natural-canada-stacked-reverse-2005.svg',
   alt: 'Super, Natural British Columbia Canada — published 2005 identity',
   caption: 'From the published 2005 graphic standards'
 }
@@ -92,7 +93,7 @@ export const INITIATIVES = [
   {
     id: 'jepp', title: 'Joint Emergency Preparedness Program', subtitle: 'Governments of Canada and British Columbia · 1980–2013',
     summary: 'JEPP helped provinces, territories and local governments fund emergency planning, training and equipment. British Columbia’s Provincial Emergency Program handled applications and claims.',
-    cover: { file: 'initiatives/jepp/jepp-1993-cover.png', alt: 'Blue JEPP initials inside a screened square frame', caption: 'Cover of British Columbia’s revised July 1993 guidelines' },
+    cover: { file: 'initiatives/jepp/jepp-1993.svg', alt: 'Blue JEPP initials inside a screened square frame', caption: 'Vector reconstruction from British Columbia’s July 1993 guidelines' },
     exploreLabel: 'Explore the 1993 guidelines and the two program marks',
     tags: ['Emergency preparedness', 'Program funding', 'Logos'],
     searchTerms: ['JEPP', 'PEP', 'Provincial Emergency Program', 'Emergency Preparedness Canada', 'Ministry of Attorney General']
@@ -176,6 +177,7 @@ export const INITIATIVES = [
     summary: 'Destination BC’s Rainforest to Rockies brand connects routes from Vancouver’s Pacific coast to the Canadian Rockies. Its 2024 industry guide pairs a rainforest tree with a mountain peak in a symbol called the Wander Mark.',
     cover: {
       file: 'initiatives/rainforest-to-rockies/partner-canopy-green-toolkit.png',
+      darkFile: 'initiatives/rainforest-to-rockies/partner-white-toolkit.png',
       alt: 'Rainforest to Rockies with a tree and mountain symbol above the words British Columbia, Canada',
       caption: 'Partner logo from the March 2024 industry toolkit'
     },
@@ -203,7 +205,7 @@ export const INITIATIVES = [
     title: 'Achieve BC',
     subtitle: 'Office of the Premier · from 2003',
     summary: 'Achieve BC brought education, training and career advice together in 2003. Its website, guides and travelling exhibition used a family of marks built around the V in ACHIEVE.',
-    cover: { file: 'initiatives/achieve-bc/bringing-out-the-best-2004.gif', alt: 'Achieve BC sunburst with the words Bringing Out the Best', caption: 'Colour signature from a February 2004 Ministry of Education release' },
+    cover: { file: 'initiatives/achieve-bc/sun-and-mountains-2005.svg', alt: 'Provincial sun and mountains beside AchieveBC', caption: 'Source vector from Reading for Families, September 2005' },
     tags: ['Education', 'Employment', 'Logos', 'Timeline'],
     searchTerms: ['AchieveBC', 'Bringing Out the Best', 'Skills & Learning', 'Jobs & Opportunities', 'A Celebration of Excellence', 'Gordon Campbell', 'Deceive BC'],
     relatedBodyIds: ['office-of-the-premier', 'premier', 'ministry-of-education-1998', 'ministry-of-advanced-education-2001']

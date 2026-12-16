@@ -1,38 +1,24 @@
-/* The gallery's comparison page. Source images keep their own light or reverse ground. */
-.design-link {
-  display: flex;
-  gap: 8px 18px;
-  align-items: baseline;
-  padding: 14px 20px;
-  text-decoration: none;
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.design-link:hover { background: var(--hover); }
-.design-link span:first-child, .design__date {
+/* Archival comparisons in the collections that hold the original records. */
+.design__date {
   font-size: 12px;
   letter-spacing: .06em;
   font-weight: 650;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
-.design-link span:last-child { margin-left: auto; }
 .design { min-width: 0; }
-.design header { padding: clamp(16px, 3vw, 36px) 4px; }
-.design h2, .design h3, .design h4 {
+.design h3, .design h4 {
   margin: 0;
   letter-spacing: -.04em;
   font-weight: 620;
   line-height: 1.08;
   text-wrap: balance;
 }
-.design h2 { font-size: clamp(36px, 5.6vw, 76px); }
-.design h3 { font-size: clamp(26px, 3.1vw, 42px); }
+.design h3 { font-size: clamp(22px, 2.2vw, 30px); scroll-margin-top: 36px; }
 .design h4 { margin-top: 36px; font-size: 22px; letter-spacing: -.02em; }
 .design p { margin: 10px 0 0; max-width: 86ch; color: var(--ink-2); text-wrap: pretty; }
-.design header p { font-size: clamp(16px, 1.6vw, 21px); max-width: 65ch; }
 .design__section {
-  padding: clamp(18px, 3.5vw, 44px);
+  padding: clamp(16px, 2.7vw, 30px);
   background: var(--surface);
   border-radius: var(--radius);
 }
@@ -46,7 +32,8 @@
 .design__grid figure { margin: 0; min-width: 0; }
 .design__province { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .design__road, .design__variants:is([data-count="4"], [data-count="8"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.design__headers { grid-template-columns: 1fr 1fr; }
+.design__headers, .design__objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.design__objects[data-count="1"] { grid-template-columns: 1fr; }
 .design__pick, .design__plate {
   padding: 0;
   border: 0;
@@ -70,7 +57,7 @@
   background: #fff;
   border-radius: var(--radius-sm);
 }
-.design__mark { margin: 12px 0 15px; height: clamp(130px, 12vw, 174px); padding: 18px; }
+.design__mark { background: var(--hover); margin: 12px 0 15px; height: clamp(130px, 12vw, 174px); padding: 18px; }
 .design__mark svg, .design__plate img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .design__name, .design figcaption strong { display: block; font-size: 16px; font-weight: 650; line-height: 1.3; }
 .design__pick:hover .design__name { text-decoration: underline; text-underline-offset: 3px; }
@@ -84,13 +71,12 @@
   padding: 18px;
   cursor: zoom-in;
 }
+.design__road .design__plate { background: var(--hover); }
 .design__plate[data-reverse="true"] { background: #234075; }
 .design__plate::after { position: absolute; inset: 0; content: ''; box-shadow: inset 0 0 0 1px #18141020; border-radius: inherit; }
 button.design__plate:hover::after { box-shadow: inset 0 0 0 2px var(--ink); }
 .design__print .design__plate, .design__headers .design__plate { height: clamp(108px, 10vw, 136px); }
 .design__headers img, .design__print figure:last-child img { max-width: 164px; }
-#objects-title { scroll-margin-top: 30px; }
-.design__jump { display: inline-block; margin-top: 16px; font-weight: 550; }
 .design__objects .design__plate, .design__viewer .design__plate:has(.design__pair) {
   height: auto;
   padding: 0;
@@ -99,6 +85,8 @@ button.design__plate:hover::after { box-shadow: inset 0 0 0 2px var(--ink); }
 .design__pair { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
 .design__piece { background: #202020; display: grid; place-items: center; position: relative; aspect-ratio: 1300 / 953; }
 .design__piece img { position: absolute; inset: 0; margin: auto; }
+.design__piece:first-child { background: var(--hover); }
+.design__piece:first-child > span { color: var(--ink); }
 .design__piece:first-child img { width: 78%; height: 76%; filter: drop-shadow(2px 5px 6px #0006); }
 .design__piece:first-child img[src*="stamp"] { width: 64%; }
 .design__piece:first-child img[src*="lapel"] { height: 69%; }
@@ -159,8 +147,6 @@ body:has(.design__viewer[open]) { overflow: hidden; }
   .design__road, .design__grid.design__variants { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .design-link { display: grid; grid-template-columns: 1fr auto; gap: 2px; }
-  .design-link span:first-child { grid-column: 1 / -1; }
   .design__grid { grid-template-columns: 1fr; gap: 20px 12px; }
   .design__road, .design__province { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .design__road .design__plate, .design__province .design__mark { height: 108px; padding: 8px; }
