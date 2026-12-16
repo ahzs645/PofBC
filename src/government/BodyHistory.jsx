@@ -78,6 +78,7 @@ const LegislationChain = ({ legislation, administration }) => (
             <span className="gov-events__note">{entry.effect}</span>
             <span className="gov-events__sources">
               <Source source={entry.source} />
+              {entry.commencementSource && <> · <Source source={entry.commencementSource} /></>}
               {entry.legislature && <> · <SiteLink to={{ view: 'government', node: 'legislative-assembly', year: entry.legislature }}>Legislative Assembly, {entry.legislature}</SiteLink></>}
               {entry.summaryPage && <span className="gov-muted"> · summary p. {entry.summaryPage}</span>}
             </span>

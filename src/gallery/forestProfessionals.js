@@ -7,7 +7,7 @@ import { FPBC_ID, FPBC_RELATED_BODY as body, FPBC_SOURCES as sources } from '../
 
 const dir = `identity-collected/${FPBC_ID}/`
 const note = 'The regulatory body for registered professional foresters and forest technologists in British Columbia, incorporated by the British Columbia Foresters Act in 1947. Its legal name has been the Association of British Columbia Forest Professionals since November 5, 2003. It works as Forest Professionals BC.'
-const nextAction = 'Find an announcement or council record dating either logo, and a source vector for the Forest Professionals BC logo.'
+const nextAction = 'Find an announcement or council record dating either logo.'
 
 export const FPBC_SUBJECT = {
   id: FPBC_ID, name: body.name, label: body.shortName, graphNode: FPBC_ID,
@@ -20,6 +20,20 @@ export const FPBC_SUBJECT = {
 
 const observed = { observedDate: '2026-12-16', reconstruction: false }
 
+// FPBC's prescribed-fire competence standards draw both colourways of the current logo as paths:
+// white on the navy cover and full colour in the page footer.
+const fireStandards = {
+  title: 'Forest Professionals BC, Competence Standards: Prescribed Fire (October 31, 2025)',
+  url: 'https://www.fpbc.ca/wp-content/uploads/2026/06/2025-FPBC-Prescribed-Fire-Competence-Standards.pdf'
+}
+const fireVector = {
+  ...observed, format: 'svg', isVector: true, evidenceType: 'native-pdf-vector-extraction',
+  publisher: 'Forest Professionals BC', designLabel: 'Forest Professionals British Columbia', sourceDate: '2025-10-31',
+  sourceUrl: fireStandards.url,
+  downloads: [{ file: dir + 'fpbc-prescribed-fire-standards-2025.pdf', label: 'Download the prescribed fire standards (PDF)' }],
+  dateNote: 'The date is the one printed on the standards’ cover. Acrobat made the PDF on June 30, 2026, and it was uploaded the same month. Neither dates the logo’s adoption.'
+}
+
 export const FPBC_COLLECTION = {
   id: FPBC_ID, name: body.shortName, graphNode: null, historyId: FPBC_ID, kind: 'professional-regulator',
   current: true, from: 1947, to: null, status: 'asset-collected', notes: note, nextAction,
@@ -30,7 +44,7 @@ export const FPBC_COLLECTION = {
       marks: ['abcfp-arched-tree'], sources: [sources.summary, sources.act2003PointInTime] },
     { id: 'fpbc-name', label: 'Forest Professionals British Columbia', years: '2022–',
       note: 'Forest Professionals BC is the association’s business name. Its website logo redraws the tree under a dark arch, with the new name in lower-case letters. The file sits in the site’s August 2022 uploads.',
-      marks: ['fpbc-website'], sources: [sources.about, sources.news] }
+      marks: ['fpbc-website'], sources: [sources.about, sources.news, fireStandards] }
   ],
   assets: [
     {
@@ -47,16 +61,36 @@ export const FPBC_COLLECTION = {
       sha256: 'e91db6f433b77c655b803d5fe4ac71575eeb0f9e406260af158bd9e77c7d1fea'
     },
     {
-      ...observed, id: 'fpbc-website', label: 'Forest Professionals British Columbia',
+      ...observed, id: 'fpbc-website', preferredVector: 'fpbc-prescribed-fire-colour', label: 'Forest Professionals British Columbia',
       designLabel: 'Forest Professionals British Columbia', versionLabel: 'Website (PNG)',
       format: 'png', isVector: false, evidenceType: 'official-website-raster',
       publisher: 'Forest Professionals BC', file: dir + 'fpbc-website-2022.png', sourceDate: '2022-08',
       sourcePage: 'https://www.fpbc.ca/', sourceUrl: 'https://www.fpbc.ca/wp-content/uploads/2022/08/logo.png',
       sourceLocator: 'fpbc.ca site header, wp-content/uploads/2022/08/logo.png',
       notes: 'A dark blue arch over a green tree, beside “Forest Professionals” in blue and BRITISH COLUMBIA in grey capitals.',
-      fidelityNote: 'The original 425 × 140 pixel PNG from the website. No source vector has been found.',
+      fidelityNote: 'The original 425 × 140 pixel PNG from the website. The full-colour vector from FPBC’s prescribed fire standards matches it: the same arch, tree, lettering and layout in the same three colours.',
       dateNote: 'The month is the upload folder in the file’s address, not an adoption date. The site still served the file on December 16, 2026.',
       sha256: '04e8367969f4ecd2b908bc98b1aa7054a075bb51cc3ca2db53ccbf1ec01352c2'
+    },
+    {
+      ...fireVector, id: 'fpbc-prescribed-fire-colour', variantOf: 'fpbc-website', label: 'Forest Professionals British Columbia',
+      versionLabel: 'Full colour (SVG)', sourceGround: 'light', file: dir + 'fpbc-prescribed-fire-2025.svg',
+      sourcePage: fireStandards.url + '#page=2',
+      sourceLocator: 'Competence Standards: Prescribed Fire, page footer (PDF pp. 2–9), lower left',
+      notes: 'A dark blue arch over a green tree, beside “Forest Professionals” in blue and BRITISH COLUMBIA in grey capitals. FPBC prints it in the footer of each page of its prescribed fire competence standards.',
+      fidelityNote: 'The 36 filled paths of the logo were kept unchanged: the arch and “Forest Professionals” in blue #1c465d, the tree in green #478b41 and BRITISH COLUMBIA in grey #646b69. These are within one step per channel of the website PNG’s colours. The PDF holds no images. The logo is about 108 points wide on the page.',
+      extraction: { method: 'MuPDF SVG export of the 36 logo paths (scripts/pdf_vector_region.py)', page: 2, pdfBounds: [55.19, 742.94, 163.38, 776.67] },
+      sha256: '3fa2c4e030a7481b281fdfd4b85078334834242b347f79e27a6a2a610f6a04ea'
+    },
+    {
+      ...fireVector, id: 'fpbc-prescribed-fire-white', variantOf: 'fpbc-website', label: 'White Forest Professionals British Columbia',
+      versionLabel: 'White (SVG)', sourceGround: 'dark', darkBackground: true, file: dir + 'fpbc-prescribed-fire-2025-white.svg',
+      sourcePage: fireStandards.url + '#page=1',
+      sourceLocator: 'Competence Standards: Prescribed Fire, cover (PDF p. 1), upper left, on navy #284252',
+      notes: 'The same logo in white, on the navy cover of FPBC’s prescribed fire competence standards. The website serves a white horizontal PNG of it, uploaded in September 2026.',
+      fidelityNote: 'The 36 filled paths of the logo, all white #ffffff, kept unchanged. The cover’s navy ground, title and tree are left out. The PDF holds no images.',
+      extraction: { method: 'MuPDF SVG export of the 36 logo paths (scripts/pdf_vector_region.py)', page: 1, pdfBounds: [38.35, 93.66, 313.15, 179.34] },
+      sha256: '07f3059c428b6f6c8a94eb093892d99e54bfab0519ca62e6bb9de189f48837e4'
     }
   ]
 }

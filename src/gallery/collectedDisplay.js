@@ -6776,6 +6776,30 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "fpbc-prescribed-fire-colour": {
+  "light": {
+   "file": "identity-display/fpbc-prescribed-fire-colour.light.svg",
+   "aspect": 3.3599,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/fpbc-prescribed-fire-colour.dark.svg",
+   "aspect": 3.3599,
+   "recoloured": true
+  }
+ },
+ "fpbc-prescribed-fire-white": {
+  "light": {
+   "file": "identity-display/fpbc-prescribed-fire-white.light.svg",
+   "aspect": 3.3592,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/fpbc-prescribed-fire-white.dark.svg",
+   "aspect": 3.3592,
+   "recoloured": false
+  }
+ },
  "bcgs-centennial-vector-1995": {
   "light": {
    "file": "identity-display/bcgs-centennial-vector-1995.light.svg",

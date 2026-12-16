@@ -95,3 +95,10 @@ test('the identity register opens it from its gallery record', () => {
   assert.equal(subject.graphNode, FPBC_ID)
   assert.deepEqual(subject.collectionIds, [`collected-${FPBC_ID}`])
 })
+
+test('the 1993 amendment cites the order that brought it into force, without inventing its day', () => {
+  const act = FPBC_LEGISLATION.find((entry) => entry.id === 'act-1993')
+  assert.equal(act.inForce, null)
+  assert.match(act.commencementSource.url, /arc_oic\/0127_1994$/)
+  assert.match(act.inForceNote, /127\/1994/)
+})

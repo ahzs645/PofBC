@@ -35,6 +35,7 @@ export const FPBC_SOURCES = {
   pga: { title: 'Professional Governance Act, S.B.C. 2018, c. 47', url: STATREG + '18047' },
   pgaChanges: { title: 'Professional Governance Act, table of legislative changes (3rd edition)', url: STATREG + 'e3tlc18047' },
   regulation: { title: 'Forest Professionals Regulation, B.C. Reg. 15/2021', url: STATREG + '15_2021' },
+  oic1994: { title: 'Order in Council 127/1994, bringing the Foresters Amendment Act, 1993 into force (approved and ordered January 27, 1994)', url: OIC + '0127_1994' },
   oic2019: { title: 'Orders in Council 250 and 253/2019 (Resumé, vol. 46, no. 20)', url: OIC + '2019resume20' },
   oic2017: { title: 'Order in Council 213/2017 (Resumé 2017, no. 28)', url: OIC + '2017resume28' },
   oic2022: { title: 'Order in Council 658/2022 (Resumé 2022, no. 49)', url: OIC + '2022resume49' },
@@ -108,7 +109,8 @@ export const FPBC_LEGISLATION = [
   { id: 'rs-1979', title: 'Foresters Act', citation: 'R.S.B.C. 1979, c. 141', revision: true, role: 'Statute revision', effect: 'The 1979 revision gave the Act its short title, Foresters Act.', source: S.rs1979 },
   {
     id: 'act-1993', title: 'Foresters Amendment Act, 1993', citation: 'S.B.C. 1993, c. 17', assented: '1993-06-18', inForce: null,
-    inForceNote: 'Section 12 brings the Act into force by regulation. The summary says the Act (Bill 34) was proclaimed in January 1994. The commencement regulation has not been located.',
+    inForceNote: 'Section 12 brings the Act into force by regulation. Order in Council 127/1994, approved and ordered on January 27, 1994, brought the whole Act into force “by this regulation”. The order names no day and carries no B.C. Reg. number, so the day the Act took effect is not settled. The summary says it was proclaimed in January 1994.',
+    commencementSource: S.oic1994,
     role: 'Reserved the practice, added lay councillors',
     effect: 'Redefined the practice of professional forestry and, in s. 21, made it an offence to practise without registration or a permit. Section 5(1) let the Lieutenant Governor in Council appoint up to two lay councillors. The first two were named in 1995.',
     source: S.act1993, summaryPage: 12, legislature: 1993
@@ -273,7 +275,7 @@ export const FPBC_TIMELINE = [
   item('1991', 'year', 'standards', 'New Code of Ethics', 'Members replaced the Code of Ethics with 93.6 per cent approval. It came with an interpretive guide. A PHSP task force advised RPFs who sign pre-harvest silviculture prescriptions.', 11),
   item('1993', 'year', 'partners', 'Memorandum with ASTTBC', 'A memorandum of understanding with the Applied Science Technologists and Technicians of BC set up a committee on special permits for its members.', 12),
   item('1993-06-18', 'day', 'law', 'Foresters Amendment Act, 1993', 'The amendment, which the summary calls Bill 34, strengthened foresters’ responsibilities for planning forest roads, harvesting and assessing environmental impacts. It let council delegate investigation and adjudication.', 12,
-    [P.assembly(1993)], { check: 'Assented June 18, 1993 (S.B.C. 1993, c. 17). The summary says it was proclaimed in January 1994.' }),
+    [P.assembly(1993)], { check: 'Assented June 18, 1993 (S.B.C. 1993, c. 17). Order in Council 127/1994, approved and ordered January 27, 1994, brought it into force by regulation, which agrees with the summary’s January 1994.' }),
   item('1994', 'year', 'governance', 'Council becomes a board of directors', 'The council moved from a working committee to a managing board of directors.', 11),
   item('1994', 'decade', 'policy', 'Code of Forest Practice and land use', 'The critical issues portfolio responded to the Ministry of Forests’ Code of Forest Practice discussion paper, the Protected Areas Strategy, smoke management and freedom of information law. With 37 other groups the association agreed principles for a land and water use strategy.', 12, [P.forests1988(1994)]),
   item('1995', 'year', 'governance', 'First lay council members', 'The Province appointed two lay members to council, Norma Wilson and Tim Toman. Van Scoffield, RPF, became executive director and Jerome Marburg, LLB, registrar.', 13),
