@@ -1,12 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import {
   ACKNOWLEDGMENTS_PHOTO, ADVENTURES_IN_COOKING, BCWI_ADMINISTRATION, BCWI_ID, BCWI_LEGISLATION, BCWI_NAMES,
   BCWI_OFFICE_HOLDERS, BCWI_RELATED_BODY, BCWI_THEMES, BCWI_TIMELINE
 } from './bcWomensInstitute.js'
 import { governmentIn } from './snapshot.js'
+import { BCWI_COLLECTION, BCWI_SUBJECT } from '../gallery/bcWomensInstitute.js'
+import { collectionById } from '../gallery/collections.js'
 import { instrumentById } from './instruments.js'
 import { reciprocalConnectionsTo, relatedBodyById } from './relatedBodies.js'
 import { EVENTS } from '../events/events.js'
@@ -109,4 +112,19 @@ test('the people run in order, and the Legislature and the floral emblem are in 
   assert.equal(emblem.date, '1956-03-02')
   assert.match(emblem.source.url, /hstats\/1820945826$/)
   assert.ok(BCWI_TIMELINE.some((entry) => entry.theme === 'legislature' && entry.links.some((link) => link.to.node === 'legislative-assembly')))
+})
+
+test('its logos are the website’s rasters as served, each dated by a sighting, and reach the gallery', () => {
+  for (const asset of BCWI_COLLECTION.assets) {
+    const bytes = readFileSync(fileURLToPath(new URL(`../../public/${asset.file}`, import.meta.url)))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256, asset.id)
+    assert.equal(asset.isVector, false, asset.id)
+    assert.match(asset.sourceUrl, /^https:\/\//, asset.id)
+    assert.ok(asset.dateNote && !asset.adoption && !asset.adoptionDate, `${asset.id} is dated only by a sighting`)
+  }
+  const marks = BCWI_COLLECTION.eras.flatMap((era) => era.marks)
+  assert.deepEqual([...marks].sort(), BCWI_COLLECTION.assets.map((asset) => asset.id).sort())
+  assert.ok(marks.includes(BCWI_COLLECTION.cover))
+  assert.equal(BCWI_SUBJECT.graphNode, BCWI_ID)
+  assert.ok(collectionById(`collected-${BCWI_ID}`), 'the gallery holds the collection')
 })

@@ -1,7 +1,8 @@
 # British Columbia Women’s Institute
 
 The record is in `src/government/bcWomensInstitute.js`. The related-body page shows it at
-`?view=government&mode=related&node=bc-womens-institute`. Checked 16 December 2026.
+`?view=government&mode=related&node=bc-womens-institute`, and its logos at
+`?view=gallery&logos=collected-bc-womens-institute` (`src/gallery/bcWomensInstitute.js`). Checked 16 December 2026.
 
 ## Starting point
 
@@ -126,32 +127,25 @@ corrects the Public Trustee Act (RSBC 1996, c. 390) and the Workers Compensation
   reached from this session, so its publisher statement (Evergreen Press Limited) and any scan are not
   confirmed.
 - **Mrs. Clyde White and Ethel White:** whether these are one person is not confirmed.
-- **Legislative Library holdings:** the LLBC lists 64 items by the institute, 1912–2024, among them the
-  *B.C. Women’s Institute bulletin*. The repository returned 504 throughout this session. The
-  Superintendent’s reports in the Department of Agriculture’s annual reports (Sessional Papers) are not
-  yet read; UBC Open Collections refused automated access.
-- **Laura Rose’s 1909 tour:** the Saanich Archives exhibit “Making an Impact” (2020) gives 30 meetings
-  and 15 institutes. A *Daily Colonist* notice of 26 September 1909 is reported to schedule her Gordon
-  Head meeting for 27 September, while Saanich sources date that institute to the 28th. The scan’s
-  text did not show the notice here, so neither date is in the record.
+- **Legislative Library holdings:** still open. The LLBC lists 64 items by the institute, 1912–2024,
+  among them the *B.C. Women’s Institute bulletin*. On 16 December 2026 its repository
+  (`digitalcollectionsrepository.llbc.leg.bc.ca`) returned 504 throughout: a retry every 90 seconds
+  for about 50 minutes never got through. Its catalogue (`llbc.ent.sirsidynix.net`) sits behind a
+  Cloudflare bot check, and the Wayback Machine could not be reached. The Superintendent’s reports in
+  the Department of Agriculture’s annual reports (Sessional Papers) are not yet read; UBC Open
+  Collections refused automated access. To finish this lead, run
+  `discover/search/objects?f.author=British Columbia Women's Institute,equals&size=100` against the
+  repository API once it answers.
 - **Madge Robertson Watt:** the sources differ on her birth date (4 or 5 June 1868), her death date
   (29 or 30 November 1948), and whether she joined the Metchosin institute in 1909 or 1910. Linda M.
   Ambrose, *A Great Rural Sisterhood* (2015), is the full study. It has not been consulted.
-- **Corporate status:** the provincial body is a corporation by statute (s. 27), not a registry
-  entity, and OrgBook has no record of it. Seventeen local institutes appear in OrgBook as “PA” entities
-  (PA0000455–PA0000471, registered 4 June 2026). CanadaHelps lists the registered charity “British
-  Columbia Provincial Women’s Institute”, BN 119217255RR0001, PO Box 36, Barriere. This was not checked
-  against the CRA listing.
-- **Logos:** bcwi.ca has only raster artwork:
-  - a header logo uploaded 15 September 2020;
-  - a “wi B.C.” mark;
-  - a low-resolution “For Home and Country” crest;
-  - a 2009 centennial pin.
-  Each upload date is a sighting, not an adoption. No source vector was found, and no gallery entry has
-  been made.
-- **The identity sweep:** `research/identity/missing-orgs-2026-11-29/` paired the LLBC heading
-  “British Columbia Women’s Institute” with `sub-bc-womens-hospital` as a “maybe”. The triage file
-  already marks this as false. The body is now the related body `bc-womens-institute`.
+- **The 1909 founding day:** the *Daily Colonist* notice gives the day Rose was due at Gordon Head
+  (27 September), and the institute’s Colwood history gives 28 September for the Gordon Head institute
+  (see below). A report of the meeting, or Rose’s report to the Farmers’ Institutes (1910), would
+  settle it.
+- **The logos:** no source vector has been found for any of the three designs. The crest’s monogram
+  is not identified, and no surviving 1912 badge has been found to compare it with.
+
 - **The Centennial Committee:** it is held on the event page, not in the government chronology. The
   order dissolving it under s. 20 has not been found; the City of Vancouver Archives reports that it
   ceased operation in 1961. Its 1959 *Report of the British Columbia Centennial Committee* (Mitchell
@@ -160,3 +154,60 @@ corrects the Public Trustee Act (RSBC 1996, c. 390) and the Workers Compensation
   administration listing.
 - **Other amendments:** Miscellaneous Statutes Amendment Act, 1978, c. 28 (board size) and
   2023-10-261 (s. 16) are not yet in the chain.
+
+## Resolved leads (16 December 2026)
+
+- **Laura Rose’s Saanich meetings.**
+  - The *Daily Colonist* of 26 September 1909 ([archive.org](https://archive.org/details/dailycolonist19090926uvic)),
+    under “Institute Meetings”, announces Victoria Farmers’ Institute meetings at which “Miss Laura
+    Rose” would speak on women’s institutes and domestic science:
+    - Gordon Head, Monday evening, 27 September;
+    - the North Dairy school, the 28th;
+    - the South Saanich Temperance Hall, Wednesday evening, 29 September.
+  - The editorial of 7 October 1909 ([archive.org](https://archive.org/details/dailycolonist19091007uvic))
+    says: “The success of Miss Rose in organizing Women’s Institutes on Vancouver Island is a matter of
+    congratulation.”
+  - The issues of 28 September to 3 October carry no report of the meetings.
+  - BCWI’s [Colwood Women’s Institute](https://www.bcwi.ca/blog/colwood-womens-institute) post dates
+    the first institute, at Gordon Head, to 28 September 1909. A Saanich News article, cited in search
+    results but no longer online, gives the same day for Gordon Head and Lake Hill. The North Dairy
+    school stood in the Lake Hill district.
+  - The Saanich Archives exhibit “Making an Impact” (22 September 2020) gives only “Gordon Head in
+    1909”, with Rose’s totals of 30 meetings, 15 institutes and 7 committees. It does not give
+    28 September.
+  - The record keeps the notice as timeline item `1909-09-26`, with the difference noted.
+- **Corporate status.**
+  - The Canada Revenue Agency’s *List of charities 2025* identification file
+    ([Open Government Portal](https://open.canada.ca/data/en/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8),
+    updated 3 December 2026) lists BN 119217255RR0001, “BRITISH COLUMBIA PROVINCIAL WOMEN’S INSTITUTE”:
+    - designation C (charitable organization);
+    - category 0160 (Community Resource), sub-category 0099 (Other);
+    - PO Box 36, Barriere, BC V0E 1E0.
+  - Its 2025 directors’ file gives a fiscal period ending 31 January 2025.
+  - The CRA’s own search page would not load without JavaScript and redirected to an error page, so
+    the open data is the check used.
+  - The name matches the statutory one, which s. 27 of the Act continues. OrgBook has no entry for it.
+  - Seventeen local institutes appear in OrgBook as “PA” entities (PA0000455–PA0000471, registered
+    4 June 2026).
+- **Logos: a gallery entry from the website’s rasters.**
+  - AGENTS.md says to show the best documented raster when no vector is verified. The gallery entry
+    (`src/gallery/bcWomensInstitute.js`, files in `public/identity-collected/bc-womens-institute/`)
+    holds three designs:
+    - **“wi” mark** (cover): `WI-LOGO.jpg`, 300 × 237, uploaded 1 November 2020. The site’s
+      1,200-pixel square PNG of it has an opaque dark ground and looks enlarged, so it was not used.
+    - **Website header**: `bcwi-header1.png`, 382 × 80 with a transparent ground, uploaded
+      15 September 2020. It is still the site header.
+    - **For Home and Country crest**: `BCWI-CREST-21.jpg`, 400 × 263, the head image of the blog post
+      “January Trivia” (24 January 2012). It was re-uploaded on 1 November 2020 when the blog moved; the
+      address in the post redirects to a byte-identical file on the image CDN.
+  - Each file is stored as served, with its sha256.
+  - Each date is a sighting, from the upload time in the file address or the post date, never an
+    adoption.
+  - The 2009 centennial pin is a photograph of an object and was left out.
+  - `scripts/build_collected_display.py` leaves rasters unchanged, so these files have no display
+    copies. They show on their own plate in both themes.
+- **The 1912 badge** is described in Bulletin No. 43 (see above). It is in the gallery entry’s note,
+  not drawn.
+- **The identity sweep:** `research/identity/missing-orgs-2026-11-29/` paired the LLBC heading
+  “British Columbia Women’s Institute” with `sub-bc-womens-hospital` as a “maybe”. The triage file
+  already marks this as false. The body is now the related body `bc-womens-institute`.

@@ -34,6 +34,7 @@ import { CLEANBC_BODY } from './cleanbc.js'
 import { LEGISLATIVE_ASSEMBLY_BODY } from './legislativeAssembly.js'
 import { FORREX_COLLECTION, SIFERP_COLLECTION } from './forrex.js'
 import { FPBC_COLLECTION } from './forestProfessionals.js'
+import { BCWI_COLLECTION } from './bcWomensInstitute.js'
 import { FOREST_GENETICS_BODIES } from './forestGenetics.js'
 import { ACQUIRED_VECTORS } from './acquiredVectorData.js'
 import { COLLECTED_VECTOR_VARIANTS } from './collectedVectorVariants.js'
@@ -60,6 +61,7 @@ const additionalBodies = [
   SIFERP_COLLECTION,
   FORREX_COLLECTION,
   FPBC_COLLECTION,
+  BCWI_COLLECTION,
   ...SURVEY_AND_LIBRARY_BODIES,
   CLEANBC_BODY, ENDORSED_2019,
   LEGISLATIVE_ASSEMBLY_BODY,

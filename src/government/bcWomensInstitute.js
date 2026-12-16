@@ -52,6 +52,9 @@ export const BCWI_SOURCES = {
   moversShakers: { title: 'BC Women’s Institute, “BC Women’s Institutes Movers and Shakers”', url: 'https://www.bcwi.ca/blog/bc-womens-institutes-movers-and-shakers' },
   dogwood: { title: 'Stella Gummow Welch, “The Dogwood Flower – British Columbia’s Emblem” (BCWI News, March 1979, reprinted on the BCWI blog)', url: 'https://www.bcwi.ca/blog/61k37ewkvwvkc86s7qph8qtg7i0ypg' },
   lookBack: { title: 'BC Women’s Institute, “A Tribute and a Look Back”', url: 'https://www.bcwi.ca/blog/ph3m9350v6swk7ure1udyn8buq49fq' },
+  colonist1909: { title: 'Daily Colonist (Victoria), September 26, 1909, “Institute Meetings”', url: 'https://archive.org/details/dailycolonist19090926uvic' },
+  colwood: { title: 'BC Women’s Institute, “Colwood Women’s Institute”', url: 'https://www.bcwi.ca/blog/colwood-womens-institute' },
+  charities2025: { title: 'Canada Revenue Agency, List of charities 2025, identification file (Open Government Portal, updated December 3, 2026)', url: 'https://open.canada.ca/data/en/dataset/4b60228a-2b78-45d3-8e05-f7150b8fe8d8' },
   gummow: { title: 'Ruth Fenner, BCWI Provincial Historian, “Stella Gummow Welch”', url: 'https://bcwi.squarespace.com/blog/88hahtad3vexm6lq9diq1q4zqsvp0q' },
   bookListing: { title: 'RareNonFiction.com listing of Adventures in Cooking (1958), Antiqbook no. 613h2072', url: 'https://www.antiqbook.com/boox/nort/613h2072.shtml' },
   recreation1957: { title: 'Department of Recreation and Conservation, Annual Report 1957 (UBC Library, BC Sessional Papers)', url: 'https://open.library.ubc.ca/collections/bcsessional/items/1.0354514' },
@@ -86,7 +89,7 @@ const P = BCWI_PLACES
 /** The names the statutes gave the provincial body, and the name it works under. */
 export const BCWI_NAMES = [
   { name: 'Provincial Women’s Institute', from: '1924-12-19', to: '1961-03-27', basis: 'Section 10B, added to the Agricultural Act by s. 2 of the Agricultural Act Amendment Act, 1924: “There shall be a Provincial Women’s Institute”, its members the members of the local institutes. Carried into the Farmers’ and Women’s Institutes Act in 1936, 1948 and 1956.', source: S.act1924 },
-  { name: 'British Columbia Provincial Women’s Institute', from: '1961-03-27', to: null, basis: 'Section 5 of the 1961 amendment made it “an incorporated body known as the British Columbia Provincial Women’s Institute”. Section 27(1) of the current Act continues “the corporation known as the British Columbia Provincial Women’s Institute”.', source: S.act1961 },
+  { name: 'British Columbia Provincial Women’s Institute', from: '1961-03-27', to: null, basis: 'Section 5 of the 1961 amendment made it “an incorporated body known as the British Columbia Provincial Women’s Institute”. Section 27(1) of the current Act continues “the corporation known as the British Columbia Provincial Women’s Institute”. The Canada Revenue Agency lists it under this name as a registered charity, BN 119217255RR0001.', source: S.act1961 },
   { name: 'British Columbia Women’s Institute', short: 'BCWI', business: true, from: null, to: null, seen: '2021', basis: 'The name its website and its archive use. The 1958 cookbook signs as the “Provincial Board of B.C.W.I.’s”.', source: S.findingAid }
 ]
 
@@ -222,6 +225,8 @@ const item = (date, precision, theme, title, text, source, links = [], extra = {
 export const BCWI_TIMELINE = [
   item('1909', 'year', 'government', 'First institutes', 'Laura Rose, invited by the provincial government to extend her organizing work in Ontario and Alberta, organized the first fifteen institutes, from Gordon Head and Metchosin to Nelson and Cranbrook.', findingAid(3),
     [P.financeAndAgriculture(1909)]),
+  item('1909-09-26', 'day', 'work', 'Laura Rose on the Saanich peninsula', 'The Daily Colonist announced meetings of the Victoria Farmers’ Institute at which Laura Rose would speak on women’s institutes and domestic science: at Gordon Head on Monday, September 27, at the North Dairy school on the 28th and at the South Saanich Temperance Hall on Wednesday, the 29th. On October 7 the paper congratulated her on organizing institutes on Vancouver Island.', S.colonist1909,
+    [P.financeAndAgriculture(1909)], { check: 'The institute’s history of its Colwood branch dates the Gordon Head institute, the first in the province, to September 28, 1909. The notice puts Rose’s Gordon Head meeting on the 27th and the North Dairy school, at Lake Hill, on the 28th. No report of the meetings themselves has been found.' }),
   item('1911-03-01', 'day', 'law', 'Legal standing as associations', 'Section 35 of the Agricultural Associations Act let women’s institutes form under it as associations. The Deputy Minister wrote the next year that this “ipso facto, legalized” the institutes already formed, which until then had “no legal status”.', S.act1911,
     [assembly(1911), P.financeAndAgriculture(1911)]),
   item('1911-08-14', 'day', 'government', 'Advisory Board meets', 'The institutes were grouped into four districts under an Advisory Board appointed by the Department of Agriculture. Its first meeting, August 14–15, 1911, adopted the motto “For Home and Country”.', findingAid(3),
@@ -279,7 +284,7 @@ export const BCWI_RELATED_BODY = {
   description: 'The provincial body of British Columbia’s Women’s Institutes, rural women’s organizations begun in 1909 and given legal standing as associations in 1911. Created in law in 1924 and incorporated in 1961, it is continued as the British Columbia Provincial Women’s Institute by s. 27 of the Farmers and Womens Institutes Act, which the Minister of Agriculture and Food administers. It belongs to the Federated Women’s Institutes of Canada and is based in Barriere.',
   historyNote: 'Provincial Women’s Institute, December 19, 1924. British Columbia Provincial Women’s Institute, incorporated March 27, 1961. Read from the Acts on BC Laws, the finding aid for its records at UBC Okanagan, the Department of Agriculture’s 1912 bulletin and the acknowledgments page of its 1958 centennial cookbook.',
   checked: '2026-12-16',
-  sources: [S.rs1996, S.act1911, S.act1924, S.act1956, S.act1961, S.findingAid, S.bulletin43, S.zacharias, S.province, S.about],
+  sources: [S.rs1996, S.act1911, S.act1924, S.act1956, S.act1961, S.findingAid, S.bulletin43, S.zacharias, S.province, S.about, S.charities2025],
   relationships: connections,
   history: {
     summary: S.findingAid,
