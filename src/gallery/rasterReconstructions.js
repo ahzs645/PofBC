@@ -21,7 +21,7 @@ export const withRasterReconstructions = (body) => {
       versionLabel: drawing.versionLabel ?? 'SVG reconstruction',
       derivedFrom: source.id,
       reconstruction: true,
-      reconstructionDate: '2026-12-13',
+      reconstructionDate: drawing.reconstructionDate ?? '2026-12-13',
       provenance: 'reconstructed',
       evidenceType: 'raster-reconstruction',
       // Keep the original inks on their intended ground and adapt the opposite preview.

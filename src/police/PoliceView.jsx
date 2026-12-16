@@ -11,7 +11,7 @@ import {
 } from './catalogue.js'
 import { PoliceHistory, PoliceEventCard } from './PoliceHistory.jsx'
 import { policePlaceForRecord } from './place.js'
-import { ARTWORK_LABELS, artworkKind } from './artwork.js'
+import { ARTWORK_FILTERS, artworkLabel } from './artwork.js'
 import { PoliceArtwork, ArtworkIndex, Preview } from './PoliceArtwork.jsx'
 import { areasForRecord, areaById } from './serviceAreas.js'
 import { PoliceMap } from './PoliceMap.jsx'
@@ -41,7 +41,7 @@ const readPlace = () => {
     query: params.get('police-query') ?? '',
     category: categoryLabels.has(category) ? category : 'all',
     mode: ['history', 'map'].includes(mode) ? mode : 'directory',
-    art: Object.hasOwn(ARTWORK_LABELS, art) ? art : 'all',
+    art: Object.hasOwn(ARTWORK_FILTERS, art) ? art : 'all',
     area: params.get('area') ?? '',
     family: POLICE_FAMILIES.some((entry) => entry.id === family) ? family : 'all',
     event: params.get('police-event') ?? '',
@@ -338,7 +338,7 @@ export const PoliceView = () => {
           <label className="police__filter">Artwork
             <select value={place.art} onChange={(event) => updateFilters({ art: event.target.value })}>
               <option value="all">All artwork</option>
-              {Object.entries(ARTWORK_LABELS).map(([kind, label]) => <option key={kind} value={kind}>{label}</option>)}
+              {Object.entries(ARTWORK_FILTERS).map(([kind, label]) => <option key={kind} value={kind}>{label}</option>)}
             </select>
           </label>
           <div className="police__exports" aria-label="Download the filtered directory">
@@ -362,7 +362,7 @@ export const PoliceView = () => {
                 {record.category !== 'rcmp' && <Preview record={record} />}
                 <span className="police__record-type">{categoryLabels.get(record.category) ?? record.category}{record.category === 'rcmp' && record.recordKind ? ` · ${recordKindLabels[record.recordKind] ?? record.recordKind}` : ''}{record.status === 'historical' && record.category !== 'historical' ? ' · Historical' : ''}</span>
                 <strong>{record.name} <span aria-hidden="true">→</span></strong>
-                <span className="police__record-art">{ARTWORK_LABELS[artworkKind(record)]}</span>
+                <span className="police__record-art">{artworkLabel(record)}</span>
                 <span className="police__record-area">{record.jurisdictionSummary}</span>
               </RecordLink>
             </li>)}</ul> : <div className="police__empty">

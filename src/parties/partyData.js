@@ -1129,6 +1129,14 @@ export const PARTY_DATA = {
         252
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bc-ccf-wordmark-1949-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "The Summerland Review — 26 May 1949",
+        "sourceUrl": "https://static1.squarespace.com/static/5995f4e96b8f5b9ef7c7355f/t/61fdcaf1da4a664cf88701e6/1644022539124/1949%2BMAY.pdf",
+        "locator": "May 1949 PDF bundle, PDF page 46, printed page SIX; CCF Campaign Committee sales-tax advertisement, bottom lettering; PDF clip points (596,739,1114,827)",
+        "method": "The campaign lettering follows the scan. The banner edges are simplified and the small publisher line uses outlined Liberation Sans Bold."
+      },
       "bytes": 56629,
       "sha256": "049157e8ba167a2bbe22e3954291afc1ae12853ced75f2391aa1e439b52248b8",
       "assetClass": "source-extraction",
@@ -1161,6 +1169,14 @@ export const PARTY_DATA = {
         124
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcp-historic-block-mountains-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "The Tyee, How the BC Conservatives Rebuilt Their Brand, 1 November 2024",
+        "sourceUrl": "https://thetyee.ca/News/2024/11/01/How-BC-Conservatives-Rebuilt-Brand/",
+        "locator": "Logo-only crop from embedded image https://thetyee.ca/News/2024/10/31/BCConservativeLogos.png; pixel crop [35, 44, 365, 168]",
+        "method": "The lettering follows the scan, with a redrawn ridgeline, gradient and rule."
+      },
       "bytes": 36308,
       "sha256": "17af4385af7e4f65e3bb8dcbbd1ba270c9953813235282f01b8c9698931dbba1",
       "assetClass": "source-extraction",
@@ -1193,6 +1209,14 @@ export const PARTY_DATA = {
         126
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcp-historic-green-peaks-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "The Tyee, How the BC Conservatives Rebuilt Their Brand, 1 November 2024",
+        "sourceUrl": "https://thetyee.ca/News/2024/11/01/How-BC-Conservatives-Rebuilt-Brand/",
+        "locator": "Logo-only crop from embedded image https://thetyee.ca/News/2024/10/31/BCConservativeLogos.png; pixel crop [402, 44, 756, 170]",
+        "method": "The peaks, script and initials are separated into two inks from the archived image."
+      },
       "bytes": 36176,
       "sha256": "f47288f503dbbc27d528bea7227e246b0bfdaad596f4e7223a9ebc6cd670780e",
       "assetClass": "source-extraction",
@@ -1225,6 +1249,14 @@ export const PARTY_DATA = {
         227
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcp-common-sense-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons file and image revision archive",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Columbia_Conservative_Party_logo.png",
+        "locator": "Image-history links on file page; original source attributed to BC Conservative Party",
+        "method": "Colour layers and fitted paths follow the original specimen. Fine details are approximate."
+      },
       "bytes": 80455,
       "sha256": "a06de5990586111b51862899b8066bd01119fa0bed411f636f7141d33bbffb7c",
       "assetClass": "archival-raster",
@@ -1257,6 +1289,14 @@ export const PARTY_DATA = {
         434
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcp-2020-wordmark-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons file and image revision archive",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Columbia_Conservative_Party_logo.png",
+        "locator": "Image-history links on file page; original source attributed to BC Conservative Party",
+        "method": "Colour layers and fitted paths follow the original specimen. Fine details are approximate."
+      },
       "bytes": 99776,
       "sha256": "07386daeff335f86bee9089a8734aa4b982c3ccb3fe442797b7e7988a3f41cb8",
       "assetClass": "archival-raster",
@@ -1289,6 +1329,14 @@ export const PARTY_DATA = {
         375
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcp-made-in-bc-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons file and image revision archive",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Columbia_Conservative_Party_logo.png",
+        "locator": "Image-history links on file page; original source attributed to BC Conservative Party",
+        "method": "Colour layers and fitted paths follow the original specimen. Fine details are approximate."
+      },
       "bytes": 341186,
       "sha256": "8aeb802610388b099e96ed5334145b35f2bd27c2d13fdde5c3c3622a3ccbb1fe",
       "assetClass": "archival-raster",
@@ -1483,6 +1531,14 @@ export const PARTY_DATA = {
         150
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcp-2020-guide-specimen-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Conservative Party of British Columbia Branding Guide (September 2022)",
+        "sourceUrl": "https://assets.nationbuilder.com/bcconservative/pages/657/attachments/original/1663095960/Branding_Guide_%283%29_compressed_%282%29.pdf?1663095960=",
+        "locator": "PDF p10 / printed p7, example H; embedded image xref235",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 61979,
       "sha256": "5a359ed66fb129e5e124ad5b03a661d3790afa9891723ffa718f4666f815dca7",
       "assetClass": "source-extraction",
@@ -1515,6 +1571,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "JPG",
+      "vector": {
+        "file": "parties/vectors/drbc-dogwood-logo-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "English Wikipedia file record, citing drbc.ca/home",
+        "sourceUrl": "https://en.wikipedia.org/wiki/File:Democratic_Reform_British_Columbia_(logo).jpg",
+        "locator": "Image file",
+        "method": "The red and olive fields and six petals are redrawn. The lettering follows the small JPEG."
+      },
       "bytes": 9228,
       "sha256": "81a63edf80a466b2de0e547d6726894550b87ebfb14ea22491146e4414839548",
       "assetClass": "archival-raster",
@@ -1547,6 +1611,14 @@ export const PARTY_DATA = {
         288
       ],
       "format": "JPG",
+      "vector": {
+        "file": "parties/vectors/bc-green-sunflower-2010-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons: BCGreenlogo.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BCGreenlogo.jpg",
+        "locator": "File uploaded 2010-09-02; description gives source Jodi Emery, author BC Green Party, image date unknown",
+        "method": "Two ink layers follow the archived JPEG, preserving the petal divisions and lower line."
+      },
       "bytes": 83239,
       "sha256": "1620f2e9cbc9294e5ceb831cf0242270d6e105104731732566c72abff389c87b",
       "assetClass": "archival-raster",
@@ -1659,6 +1731,14 @@ export const PARTY_DATA = {
         281
       ],
       "format": "JPG",
+      "vector": {
+        "file": "parties/vectors/bc-greens-logo-black.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1rInL84EqGWyFoXw7aeWikKljS-zco9DF/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_black.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG."
+      },
       "bytes": 626302,
       "sha256": "d6c5af756cb434a20d9f76f72a8b70f2d4e80899645b9e134f3d85671714a775",
       "assetClass": "official-original",
@@ -1771,6 +1851,14 @@ export const PARTY_DATA = {
         281
       ],
       "format": "JPG",
+      "vector": {
+        "file": "parties/vectors/bc-greens-logo-green.svg",
+        "provenance": "published",
+        "publisher": "BC Green Party",
+        "sourceUrl": "https://drive.google.com/file/d/1HFY9pWEPyO4bxQy1c1qZltt8xaaxoo_h/view",
+        "locator": "Official media page https://bcgreens.ca/media-kit/ → Logo Suite and Fonts folder 18ZC1Haehu2yGRreedMnaT2nQbNg8vGXh → BC Greens logo_green.eps",
+        "method": "Party EPS outlines with the RGB fill from the matching media-kit PNG."
+      },
       "bytes": 653921,
       "sha256": "d8888fce6cadf3132ba7955ceb5f86aba7a1364f4ef2e79d45b62cfea2005f2e",
       "assetClass": "official-original",
@@ -2167,6 +2255,14 @@ export const PARTY_DATA = {
         134
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcl-1996-striped-badge-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Gulf Islands Driftwood, 22 May 1996",
+        "sourceUrl": "https://saltspringarchives.com/driftwood/1996/v37n21May22-1996.pdf",
+        "locator": "Printed/PDF p13, Murray Coell advertisement; original scanned image xref48, pixel crop [653,2174,1118,2308]",
+        "method": "Colour layers and fitted paths follow the original specimen. Fine details are approximate."
+      },
       "bytes": 63537,
       "sha256": "3d3e3d30ceea62e111ae5d4ec0d04081c2f0d4395a4faa9f16181f602e944d6c",
       "assetClass": "archival-raster",
@@ -2283,6 +2379,14 @@ export const PARTY_DATA = {
         326
       ],
       "format": "SVG",
+      "vector": {
+        "file": "parties/vectors/bcl-2009-sun-hybrid-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons; ChristianBier SVG based on the party 2009 platform",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Columbia_Liberal_Party_2009.svg",
+        "locator": "Original upload log: 13 May 2009; source given as http://www.bcliberals.com/media/FULLPLATFORM.pdf",
+        "method": "The source lettering and ray outlines are preserved. A radial gradient replaces the embedded bitmap."
+      },
       "vectorContent": "mixed",
       "bytes": 20037,
       "sha256": "47d2d448b1a99ed8c74a6aa542b52a188a9a9fa9c91167eb6be3ee0aeda3dd82",
@@ -2316,6 +2420,14 @@ export const PARTY_DATA = {
         228
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcl-2013-todays-stacked-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikipedia file archive of party logo",
+        "sourceUrl": "https://en.wikipedia.org/wiki/File:BC_Liberals_2013.png",
+        "locator": "File page identifies party source http://www.bcliberals.com/media/gre7102_final_bcl_logo_%281%29.jpg",
+        "method": "The horizontal source outlines are arranged to match the stacked PNG. The emblem colours and spacing are approximate."
+      },
       "bytes": 65820,
       "sha256": "a65d595a5006ec4957a31a30eef3eb816395c2f1421afcbd338d76f4355bc763",
       "assetClass": "archival-raster",
@@ -2348,6 +2460,14 @@ export const PARTY_DATA = {
         256
       ],
       "format": "SVG",
+      "vector": {
+        "file": "parties/vectors/bcl-2013-todays-horizontal-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "BC Liberal Party, Strong Economy. Secure Tomorrow. (2013 platform), Poltext archived copy",
+        "sourceUrl": "https://web.archive.org/web/20240702230746id_/http://poltext.org/sites/poltext.org/files/plateformesV2/Colombie-Britannique/BC_PL_2013_LIB_en.pdf",
+        "locator": "PDF p2 (printed ii), bottom logo; source vector crop [89,488,204,509]",
+        "method": "Original paths and clipping geometry with four SVG gradients reconstructed from the companion PDF’s shading functions."
+      },
       "vectorContent": "mixed",
       "bytes": 11288,
       "sha256": "32c6f033391a86ab1c554545ee3118d9110ac647fc7defcf27c48d48db5a5957",
@@ -2383,6 +2503,14 @@ export const PARTY_DATA = {
         162
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bcl-2018-opportunity-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikipedia file archive of party logo; 2018 launch corroborated by contemporary reporting",
+        "sourceUrl": "https://en.wikipedia.org/wiki/File:British_Columbia_Liberal_Party_logo_2018.png",
+        "locator": "Original official source given as https://www.bcliberals.com/; launch coverage https://globalnews.ca/news/4627676/bc-liberals-new-brand/",
+        "method": "Colour layers and fitted paths follow the original specimen. Fine details are approximate."
+      },
       "bytes": 76356,
       "sha256": "abd675801e324ec0fb5721f1dd3274692838f27b04f9624297d533106c272688",
       "assetClass": "archival-raster",
@@ -2415,6 +2543,14 @@ export const PARTY_DATA = {
         291
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bc-ndp-riding-lockup-1983-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Gulf Islands Driftwood — 4 May 1983",
+        "sourceUrl": "https://www.saltspringarchives.com/driftwood/1983/v24n18p1May4-1983.pdf",
+        "locator": "PDF/printed page 19; John Mika provincial campaign advertisement, lower-left mark; PDF clip points (225,977,390,1058)",
+        "method": "The lettering follows the riding advertisement. The flower outline is partly redrawn."
+      },
       "bytes": 208344,
       "sha256": "8857b0bd9478f7071b7e51b2b13264eb5ff49a0c9182d28165288a58fe3d4e0a",
       "assetClass": "source-extraction",
@@ -2447,6 +2583,14 @@ export const PARTY_DATA = {
         135
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bc-ndp-flag-specimen-1996-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Gulf Islands Driftwood — 22 May 1996",
+        "sourceUrl": "https://saltspringarchives.com/driftwood/1996/v37n21May22-1996.pdf",
+        "locator": "PDF/printed page 12; Lynda Laushway campaign advertisement, bottom mark; PDF clip points (516,1138,611,1167)",
+        "method": "The screened flag and sun are drawn as solid shapes. Their edges and relative tones are approximate."
+      },
       "bytes": 36123,
       "sha256": "9c6caa7530e279c27141b9cfdc806fee454445b2006c462b7a83b72ca08f13ef",
       "assetClass": "source-extraction",
@@ -2519,6 +2663,14 @@ export const PARTY_DATA = {
         177
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bc-ndp-bc-flag-specimen-2005-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Similkameen News Leader — 10 May 2005",
+        "sourceUrl": "https://princetonbcmuseum.com/wp-content/uploads/2023/11/SNL20050510.pdf",
+        "locator": "PDF/printed page 2; Harry Lali “Bring Lali Back!” advertisement; PDF clip points (135,204,310,247)",
+        "method": "Separate grey fill and dark outlines follow this monochrome printing."
+      },
       "bytes": 106015,
       "sha256": "f0bd309859d8889c62902659e2c523b65f61ce8e1146336b5c899bc78baf61a1",
       "assetClass": "source-extraction",
@@ -2591,6 +2743,15 @@ export const PARTY_DATA = {
         168
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/bc-ndp-italic-specimen-2017-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "The Valley Voice — 20 April 2017",
+        "sourceUrl": "https://www.valleyvoice.ca/_PDF_2016/ValleyVoice170420web.pdf",
+        "locator": "PDF/printed page 2; Katrine Conroy campaign advertisement at lower left; PDF clip points (350,739,453,779)",
+        "method": "The white mark follows the printed specimen. The photograph behind it is omitted.",
+        "ground": "dark"
+      },
       "bytes": 81010,
       "sha256": "624dca673abab17c11024cc2ae623ed1325651edce7f2d1056f9fad5137e7392",
       "assetClass": "source-extraction",
@@ -2784,6 +2945,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/reform-bc-web-logo-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "English Wikipedia file provenance, citing reformbc.net",
+        "sourceUrl": "https://en.wikipedia.org/wiki/File:Reformbclogo.png",
+        "locator": "Image file",
+        "method": "The flag, wordmark and slogan are separated into flat inks. The soft drop shadow is omitted."
+      },
       "bytes": 26518,
       "sha256": "25d4f79372c7a423afb8a85e3f92763cc81ca2b980f22f39908be318f4bfbee0",
       "assetClass": "archival-raster",
@@ -2856,6 +3025,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/centrebc-2025-stacked-earlier-upload-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Wikimedia Commons file history",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CentreBC_Logo.png",
+        "locator": "Image file",
+        "method": "Colour layers and fitted paths follow the original specimen. Fine details are approximate."
+      },
       "bytes": 59091,
       "sha256": "a91a5e1b93286a8e93407381287f9d43ed0f5484e0d6fb40168a1aea0e3f2503",
       "assetClass": "archival-raster",
@@ -2928,6 +3105,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/centrebc-2026-letterhead-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "CentreBC response to the BC Wildlife Federation",
+        "sourceUrl": "https://bcwf.bc.ca/wp-content/uploads/2026/10/BC-Wildlife-Federation-Response-CentreBC.docx-1.pdf",
+        "locator": "PDF page 1, image xref 7 (also reused on page 2)",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 10249,
       "sha256": "a36e3ff929fabf79116411a188569c1214891f49332941344626b830b83e026e",
       "assetClass": "source-extraction",
@@ -3243,6 +3428,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/provincial-1923-name-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Harropian Books, Provincial Party of British Columbia ephemera, item 4301",
+        "sourceUrl": "https://www.harropianbooks.com/pages/books/4301/the-provincial-party-of-british-columbia-general-alexander-duncan-mcrae/bc-conserative-party-mudslinging-propaganda-pub-for-1924-provincal-election",
+        "locator": "First catalog photograph (4301.jpg), upper-left platform cover",
+        "method": "The heading follows the specimen. The smaller line uses fitted Liberation Serif outlines."
+      },
       "bytes": 22419,
       "sha256": "54eaf7ffc346b6a7d31237aeb9ba3868e0d8493d2a0ec7a97b759cabc454f5ff",
       "assetClass": "source-extraction",
@@ -3275,6 +3468,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/provincial-1924-letterhead-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Harropian Books, Provincial Party of British Columbia ephemera, item 4301",
+        "sourceUrl": "https://www.harropianbooks.com/pages/books/4301/the-provincial-party-of-british-columbia-general-alexander-duncan-mcrae/bc-conserative-party-mudslinging-propaganda-pub-for-1924-provincal-election",
+        "locator": "Second catalog photograph (4301_2.jpg), upper-centre letter dated April 26, 1924",
+        "method": "The heading uses fitted Liberation Sans outlines. The address follows the low-resolution source and is indistinct."
+      },
       "bytes": 15837,
       "sha256": "af92cb6335fe0d7b938d82de7b836c2a7a0cd066ee59235b8e901aa0e2a5c978",
       "assetClass": "source-extraction",
@@ -3307,6 +3508,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/socred-1937-name-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Social Credit League of British Columbia, Official Manual, 1937",
+        "sourceUrl": "https://www.aberhartfoundation.ca/PDF%20Documents/SC%20OtherProvinces/BC%201937%20SC%20Manual.pdf",
+        "locator": "PDF page 1 (cover), upper title/name area",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 1934029,
       "sha256": "bf960226849a789a4894c4c97692ab6af46dbd40fa408bf1424ee27b2c1763cf",
       "assetClass": "source-extraction",
@@ -3339,6 +3548,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/socred-1950-circle-cross-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "The British Columbia Social Credit League, Constitution and By-Laws",
+        "sourceUrl": "https://www.aberhartfoundation.ca/PDF%20Documents/Premier%20PDF%27s/BC%20Socred/BC%20Socred%20Const%20-%201950.pdf",
+        "locator": "PDF page 1 cover; effective date on PDF page 2",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 1495654,
       "sha256": "daedc660ff38103d9f4120a188d1ddcdbd26c334cf618817e9f543565f921736",
       "assetClass": "source-extraction",
@@ -3371,6 +3588,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/socred-1969-campaign-box-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Gulf Islands Driftwood, August 21, 1969",
+        "sourceUrl": "https://saltspringarchives.com/driftwood/1969/Aug21-1969.pdf",
+        "locator": "Printed page 7 / PDF page 7, Premier Bennett pledges campaign advertisement, lower signature",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 377300,
       "sha256": "58c39c56422f3c3c12f0e2abb6bd9e3e0ee8777e5ed4cd6074ffe7f03da465a1",
       "assetClass": "source-extraction",
@@ -3403,6 +3628,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/socred-1979-profile-stacked-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Gulf Islands Driftwood, April 18, 1979",
+        "sourceUrl": "https://saltspringarchives.com/driftwood/1979/v20n16April18p1-1979.pdf",
+        "locator": "Printed page 6 / PDF page 6, Bill Bennett and Hugh Curtis campaign advertisement, lower lockup",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 225318,
       "sha256": "24077055398cd74736b98b1f3aec389cae4dd6e5700234af0133b9b460df34cd",
       "assetClass": "source-extraction",
@@ -3435,6 +3668,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/socred-1983-profile-horizontal-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Gulf Islands Driftwood, May 4, 1983",
+        "sourceUrl": "https://www.saltspringarchives.com/driftwood/1983/v24n18p1May4-1983.pdf",
+        "locator": "Printed page 17 / PDF page 17, A Clear Choice campaign advertisement, lower lockup",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 219040,
       "sha256": "e231ab38fdf3214f3e23bb5047d1a6e2094019651a8aa5a9ef18dbeea10d7f03",
       "assetClass": "source-extraction",
@@ -3467,6 +3708,14 @@ export const PARTY_DATA = {
         null
       ],
       "format": "PNG",
+      "vector": {
+        "file": "parties/vectors/socred-1986-campaign-reconstruction.svg",
+        "provenance": "reconstruction",
+        "publisher": "Gulf Islands Driftwood, October 15, 1986",
+        "sourceUrl": "https://saltspringarchives.com/driftwood/1986/v27n42Oct15p1-1986.pdf",
+        "locator": "Printed page 16 / PDF page 16, Bill Vander Zalm campaign advertisement, lower lockup",
+        "method": "Fitted outlines isolate the printed ink from the scan. Worn edges and small lettering are approximate."
+      },
       "bytes": 289259,
       "sha256": "8cf8c4b20b4996941ce930e7e7e7ab816abfcc898e259ab81cd31060bf851709",
       "assetClass": "source-extraction",

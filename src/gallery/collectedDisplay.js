@@ -16982,6 +16982,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-saanich-police-horizontal": {
+  "light": {
+   "file": "identity-display/redrawn-saanich-police-horizontal.light.svg",
+   "aspect": 2.3387,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-saanich-police-horizontal.dark.svg",
+   "aspect": 2.3387,
+   "recoloured": true
+  }
+ },
  "vancouver-police-badge-monochrome-native": {
   "light": {
    "file": "identity-display/vancouver-police-badge-monochrome-native.light.svg",
@@ -17007,6 +17019,102 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-central-saanich-police-colour-crest": {
+  "light": {
+   "file": "identity-display/redrawn-central-saanich-police-colour-crest.light.svg",
+   "aspect": 0.7513,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-central-saanich-police-colour-crest.light.svg",
+   "aspect": 0.7513,
+   "recoloured": false
+  }
+ },
+ "redrawn-nelson-police-website-crest": {
+  "light": {
+   "file": "identity-display/redrawn-nelson-police-website-crest.light.svg",
+   "aspect": 0.8812,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-nelson-police-website-crest.light.svg",
+   "aspect": 0.8812,
+   "recoloured": false
+  }
+ },
+ "redrawn-oak-bay-police-website-crest": {
+  "light": {
+   "file": "identity-display/redrawn-oak-bay-police-website-crest.light.svg",
+   "aspect": 0.7456,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-oak-bay-police-website-crest.light.svg",
+   "aspect": 0.7456,
+   "recoloured": false
+  }
+ },
+ "redrawn-port-moody-police-colour-crest": {
+  "light": {
+   "file": "identity-display/redrawn-port-moody-police-colour-crest.light.svg",
+   "aspect": 0.8715,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-port-moody-police-colour-crest.light.svg",
+   "aspect": 0.8715,
+   "recoloured": false
+  }
+ },
+ "redrawn-surrey-police-reverse-signature": {
+  "light": {
+   "file": "identity-display/redrawn-surrey-police-reverse-signature.light.svg",
+   "aspect": 2.5741,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-surrey-police-reverse-signature.dark.svg",
+   "aspect": 2.5741,
+   "recoloured": false
+  }
+ },
+ "redrawn-victoria-police-wordmark": {
+  "light": {
+   "file": "identity-display/redrawn-victoria-police-wordmark.light.svg",
+   "aspect": 4.296,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-victoria-police-wordmark.dark.svg",
+   "aspect": 4.296,
+   "recoloured": true
+  }
+ },
+ "redrawn-west-vancouver-police-website-crest": {
+  "light": {
+   "file": "identity-display/redrawn-west-vancouver-police-website-crest.light.svg",
+   "aspect": 0.8696,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-west-vancouver-police-website-crest.light.svg",
+   "aspect": 0.8696,
+   "recoloured": false
+  }
+ },
+ "redrawn-stlatlimx-tribal-police-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-stlatlimx-tribal-police-emblem.light.svg",
+   "aspect": 0.8866,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-stlatlimx-tribal-police-emblem.light.svg",
+   "aspect": 0.8866,
+   "recoloured": false
+  }
+ },
  "bc-rcmp-bilingual-signature": {
   "light": {
    "file": "identity-display/bc-rcmp-bilingual-signature.light.svg",
@@ -17017,6 +17125,30 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bc-rcmp-bilingual-signature.dark.svg",
    "aspect": 5.6804,
    "recoloured": true
+  }
+ },
+ "redrawn-police-cfseu-bc-white-badge": {
+  "light": {
+   "file": "identity-display/redrawn-police-cfseu-bc-white-badge.light.svg",
+   "aspect": 0.8641,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-police-cfseu-bc-white-badge.dark.svg",
+   "aspect": 0.8641,
+   "recoloured": false
+  }
+ },
+ "redrawn-police-cn-badges": {
+  "light": {
+   "file": "identity-display/redrawn-police-cn-badges.light.svg",
+   "aspect": 1.0601,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-police-cn-badges.light.svg",
+   "aspect": 1.0601,
+   "recoloured": false
   }
  },
  "vector-bc-public-service-where-ideas-work-2023-reverse": {

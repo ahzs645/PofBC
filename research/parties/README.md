@@ -14,7 +14,9 @@ B.C.'s provincial parties, their logos and their organizational history, for the
 
 - [2 December vector review](vector-recovery-2026-12-02/README.md) adds sourced and reconstructed SVGs and a 2020 platform-cover specimen.
 
-`scripts/build-parties.mjs` combines the filed catalogue and this review into `src/parties/partyData.js` and
+- [Specimen reconstructions](specimen-reconstructions/README.md) documents the additional SVGs and how to compare them with the originals.
+
+`scripts/build-parties.mjs` combines the filed catalogue and these reviews into `src/parties/partyData.js` and
 `public/parties/catalogue.json`. To add a party, a design or an event,
 extend the catalogue records with sources and rebuild. Keep three kinds of date apart: dated use,
 file observations and political events. Leave a gap as a gap.

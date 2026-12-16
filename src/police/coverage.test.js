@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { ALL_COLLECTED_BODIES } from '../gallery/collectedBodies.js'
-import { ARTWORK_LABELS, POLICE_LOGOS, artworkKind, logoForRecord } from './artwork.js'
+import { ARTWORK_LABELS, POLICE_LOGOS, artworkKind, logoForRecord, reconstructionFor } from './artwork.js'
 import { POLICE_RECORDS, policeRecordById, searchPoliceRecords, policeCsv } from './catalogue.js'
 import { areaById, areasForRecord, SERVICE_AREAS } from './serviceAreas.js'
 import links from './data/municipalLinks.json' with { type: 'json' }
@@ -89,4 +89,28 @@ test('shared scheduled reserves retain all references and five-digit identifiers
   assert.equal(areas.flatMap((a) => a.communities).length, 79)
   assert.equal(areaById.get('r-08117').communities.length, 2)
   assert.equal(areaById.get('r-00017').number, '00017')
+})
+
+test('police reconstructions correspond to gallery downloads while Delta stays heraldic', () => {
+  const drawings = POLICE_RECORDS.filter(reconstructionFor)
+  assert.equal(drawings.length, 11)
+  assert.deepEqual(searchPoliceRecords({ art: 'reconstruction' }), drawings)
+  for (const record of drawings) {
+    const path = reconstructionFor(record)
+    const svg = file(path).toString()
+    assert.match(svg, /<path\b/)
+    assert.doesNotMatch(svg, /<(?:image|script|text|foreignObject)\b|data:image/i)
+    if (record.id === 'delta-police') {
+      assert.equal(artworkKind(record), 'heraldry')
+      continue
+    }
+    const original = logoForRecord(record)
+    const body = ALL_COLLECTED_BODIES.find((item) => item.id === record.id)
+    const drawing = body.assets.find((item) => item.file === path)
+    assert.equal(drawing.derivedFrom, original.id)
+    assert.ok(drawing.reconstruction)
+  }
+  const cover = file('identity-collected/police/port-moody-plan.svg').toString()
+  assert.match(cover, /<radialGradient/)
+  assert.doesNotMatch(cover, /<image|data:image/i)
 })

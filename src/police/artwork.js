@@ -36,6 +36,9 @@ export const ARTWORK_LABELS = {
   missing: 'No artwork held'
 }
 
+// The reconstruction filter also includes the heraldic drawing, without changing its source.
+export const ARTWORK_FILTERS = { reconstruction: 'Reconstructed SVG', ...ARTWORK_LABELS }
+
 export function artworkKind(record) {
   const logo = POLICE_LOGOS.get(record.id)
   if (logo) return logo.isVector ? 'vector' : 'raster'
@@ -45,3 +48,16 @@ export function artworkKind(record) {
 }
 
 export const logoForRecord = (record) => POLICE_LOGOS.get(record.category === 'rcmp' ? 'bc-rcmp' : record.id)
+
+// Keep the source classification used by the directory, filters and exports intact.
+// A redrawn badge is never counted as a published vector or an operational logo.
+export function reconstructionFor(record) {
+  if (record.id === 'delta-police') return 'identity-collected/police/delta-police-badge.svg'
+  const logo = logoForRecord(record)
+  return logo && !logo.isVector ? `identity-collected/reconstructions/${logo.id}.svg` : null
+}
+
+export function artworkLabel(record) {
+  if (reconstructionFor(record)) return record.id === 'delta-police' ? 'Heraldic badge · reconstructed SVG' : 'Reconstructed SVG'
+  return ARTWORK_LABELS[artworkKind(record)]
+}

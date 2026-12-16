@@ -1313,7 +1313,11 @@ const LogoGallery = ({ onOpenGovernment, onOpenInGenerator }) => {
                             preview={!organizationType} onCategory={selectCategory}
                             onChooseCollection={choose} onOpenSubject={openSubject} />
                         ))}
-                        {!organizationType && <p className="gallery__intro"><SiteLink to={{ view: 'parties' }}>Political party logos →</SiteLink></p>}
+                        {!organizationType && <p className="gallery__intro">
+                          <SiteLink to={{ view: 'parties' }}>Political party logos →</SiteLink>
+                          {' · '}
+                          <SiteLink to={{ view: 'police' }}>Police logos and badges →</SiteLink>
+                        </p>}
                       </>}
       </div>
     )

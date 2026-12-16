@@ -35,9 +35,11 @@ test('pure vectors and mixed SVG sources remain distinguishable', () => {
   for (const party of PARTIES) for (const design of party.designs) for (const asset of design.assets) {
     if (asset.vectorContent === 'mixed') {
       assert.match(readFileSync(resolve(publicDir, asset.file), 'utf8'), /<image\b/i)
-      assert.equal(asset.vector, undefined)
+      assert.equal(asset.vector.provenance, 'reconstruction')
+      assert.notEqual(asset.vector.file, asset.file)
     }
-    if (asset.vector) vectors.set(asset.vector.file, asset.vector)
+    assert.ok(asset.vector, asset.id)
+    vectors.set(asset.vector.file, asset.vector)
   }
   for (const vector of vectors.values()) {
     const svg = readFileSync(resolve(publicDir, vector.file), 'utf8')
@@ -94,9 +96,11 @@ test('vector browsing returns designs and their matching colourway', () => {
   const every = browseParties({ scope: 'designs' }).designs
   assert.equal(every.length, PARTY_COUNTS.designs)
   const vectors = browseParties({ scope: 'vectors' }).designs
-  assert.ok(vectors.length > 0 && vectors.length < every.length)
+  assert.equal(vectors.length, every.length)
   assert.ok(vectors.every(({ asset }) => asset.vector))
-  assert.ok(!vectors.some(({ asset }) => asset.vectorContent === 'mixed'))
+  const drawings = browseParties({ scope: 'reconstructions' }).designs
+  assert.ok(drawings.length > 0 && drawings.length < every.length)
+  assert.ok(drawings.every(({ asset }) => asset.vector.provenance === 'reconstruction'))
   const [result] = browseParties({ scope: 'vectors', query: 'OneBC reversed' }).designs
   assert.equal(result.asset.variant, 'reversed')
 })

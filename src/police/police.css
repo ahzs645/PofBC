@@ -233,6 +233,8 @@
 .police-art { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .police-art > div { flex: 1 1 240px; }
 .police-art .police-art__preview { width: 138px; height: 145px; padding: 12px; border: 1px solid var(--outline); }
+.police-art > .art-comparison { flex: 1 0 100%; }
+.police-art .art-comparison__viewport { height: clamp(260px, 30vw, 360px); }
 .police-art h4 { margin-bottom: 8px; }
 .police-art .police__actions { margin-top: 10px; }
 .police-art-index h3 { font-size: 1.35rem; margin: 0 0 5px; letter-spacing: -.025em; }

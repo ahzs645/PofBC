@@ -6,6 +6,7 @@
 // the research left open. The data is the filed package in research/parties (scripts/build-parties.mjs).
 
 import { useEffect, useState } from 'react'
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { SiteLink } from '../site/navigation.jsx'
@@ -21,7 +22,7 @@ import { Disclosure } from '../site/Disclosure.jsx'
 
 const assetUrl = (file) => `${import.meta.env.BASE_URL}${file.replace(/^\//, '')}`
 const External = ({ children, ...props }) => <a {...props} target="_blank" rel="noreferrer">{children}<span aria-hidden="true"> ↗</span></a>
-const SCOPES = ['artwork', 'designs', 'vectors', 'gaps', 'all']
+const SCOPES = ['artwork', 'designs', 'vectors', 'reconstructions', 'gaps', 'all']
 const readPlace = () => {
   const params = new URLSearchParams(globalThis.location?.search ?? '')
   const scope = params.get('party-scope')
@@ -117,7 +118,10 @@ const DesignDetail = ({ party, design, place, onFileChange }) => {
       { label: design.title }
     ]} />
     <article className="parties__design">
-      <Preview asset={asset} className="parties__design-image" />
+      {vector?.provenance === 'reconstruction'
+        ? <ArtworkComparison key={asset.id} title={asset.title} drawing={assetUrl(vector.file)}
+            reference={assetUrl(asset.file)} reverse={vector.ground === 'dark'} />
+        : <Preview asset={asset} className="parties__design-image" />}
       <div className="parties__design-copy">
         <p className="parties__eyebrow">{party.name} · {kindLabel(asset)}</p>
         <h2>{design.title}</h2>
@@ -128,7 +132,7 @@ const DesignDetail = ({ party, design, place, onFileChange }) => {
         </label>}
         <p><strong>{asset.dateLabel}</strong> · {assetClassLabel(asset)}</p>
         {asset.dateBasis && <p className="parties__muted">{asset.dateBasis} ({asset.confidence} confidence)</p>}
-        {asset.notes && <p>{asset.notes}</p>}
+        {asset.notes && <p>{vector?.provenance === 'reconstruction' && <strong>Original file · </strong>}{asset.notes}</p>}
         {asset.vectorContent === 'mixed' && <p>This source SVG contains bitmap artwork.</p>}
         <div className="parties__file-links">
           {vector && <a href={assetUrl(vector.file)} download>{vector.provenance === 'reconstruction' ? 'Download reconstructed SVG' : vector.provenance === 'third-party' ? 'Download third-party SVG' : 'Download SVG'}</a>}
@@ -265,7 +269,7 @@ export const PartiesView = () => {
   if (selected) return <main className="parties"><PartyDetail party={selected} place={place} /></main>
 
   const { parties, designs } = browseParties(place)
-  const showDesigns = ['designs', 'vectors'].includes(place.scope)
+  const showDesigns = ['designs', 'vectors', 'reconstructions'].includes(place.scope)
   const count = showDesigns ? designs.length : parties.length
   return (
     <main className="parties">
@@ -281,6 +285,7 @@ export const PartiesView = () => {
             <option value="artwork">Parties with artwork</option>
             <option value="designs">All designs</option>
             <option value="vectors">Designs with SVGs</option>
+            <option value="reconstructions">Reconstructed SVGs</option>
             <option value="gaps">Parties without artwork</option>
             <option value="all">All parties and labels</option>
           </select>

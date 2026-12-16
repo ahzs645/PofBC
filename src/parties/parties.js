@@ -163,10 +163,11 @@ export const browseParties = ({ query = '', scope = 'artwork' } = {}) => {
     const name = fold([party.name, party.id, ...party.aliases].join(' '))
     const matching = party.designs.flatMap((design) => {
       const asset = design.assets.find((entry) => (scope !== 'vectors' || entry.vector) &&
+        (scope !== 'reconstructions' || entry.vector?.provenance === 'reconstruction') &&
         matches(fold([name, design.title, entry.title, entry.dateLabel, design.sortDate, entry.variant, entry.vector?.provenance].join(' '))))
       return asset ? [{ party, design, asset }] : []
     })
-    if (matching.length || (scope !== 'vectors' && matches(name))) parties.push(party)
+    if (matching.length || (!['vectors', 'reconstructions'].includes(scope) && matches(name))) parties.push(party)
     designs.push(...matching)
   }
   return { parties, designs }

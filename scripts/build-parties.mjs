@@ -36,6 +36,23 @@ catalogue.stats.formats[extra.format] += 1
 catalogue.stats.asset_classes[extra.asset_class] += 1
 catalogue.stats.specimen_types[extra.specimen_type] += 1
 
+// Attach the new drawings separately from the filed catalogue and earlier recovery.
+const drawings = JSON.parse(readFileSync(resolve(root, 'research/parties/specimen-reconstructions/methods.json'), 'utf8'))
+for (const [id, method] of Object.entries(drawings)) {
+  const source = catalogue.assets.find((row) => row.asset_id === id)
+  if (!source) throw new Error(`Unknown specimen: ${id}`)
+  vectors.push({
+    assets: [id], file: `vectors/${id}-reconstruction.svg`, provenance: 'reconstruction',
+    publisher: source.source_title, sourceUrl: source.source_url, locator: source.source_locator, method,
+    ...(id === 'bc-ndp-italic-specimen-2017' && { ground: 'dark' })
+  })
+}
+// The JPEGs are the same two lockups as the media kit’s EPS and PNG pairs.
+for (const ink of ['black', 'green']) {
+  const stem = `bc-greens-logo-${ink}`
+  vectors.find((entry) => entry.assets.includes(`${stem}-eps`)).assets.push(`${stem}-jpg`)
+}
+
 const rowsById = new Map(catalogue.assets.map((row) => [row.asset_id, row]))
 for (const { assets: ids, ...vector } of vectors) {
   for (const id of ids) {

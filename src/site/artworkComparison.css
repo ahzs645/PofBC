@@ -1,0 +1,12 @@
+.art-comparison { display: grid; min-width: 0; gap: 12px; }
+.art-comparison__viewport { height: clamp(240px, 32vw, 420px); overflow: auto; background: #fff; border-radius: var(--radius-sm); border: 1px solid var(--outline); }
+.art-comparison__viewport[data-reverse] { background: #1d3048; }
+.art-comparison__canvas { width: calc(100% * var(--magnification)); height: calc(100% * var(--magnification)); position: relative; }
+.art-comparison__canvas img { position: absolute; inset: 5%; width: 90%; height: 90%; object-fit: contain; }
+.art-comparison__controls, .art-comparison__controls label, .art-comparison__blend { display: flex; align-items: center; gap: 8px; color: var(--ink-muted); font-size: 13px; }
+.art-comparison__controls { flex-wrap: wrap; justify-content: space-between; }
+.art-comparison__controls .field { margin: 0; flex: 1 0 auto; }
+.art-comparison__controls label { white-space: nowrap; }
+.art-comparison__controls label select { width: auto; padding: 6px; color: var(--ink); background: var(--surface); border: 1px solid var(--mid); border-radius: 6px; font: inherit; }
+.art-comparison__blend input { flex: 1; min-width: 60px; accent-color: var(--ink); }
+.art-comparison__blend output { min-width: 4ch; font-variant-numeric: tabular-nums; text-align: right; }

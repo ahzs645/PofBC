@@ -1,7 +1,7 @@
 // Police organizations and their published service responsibilities. The RCMP directory is a
 // separate kind of record: its regional units, satellite offices and referrals are not independent
 // police departments. Sources are resolved here so every export carries its evidence with it.
-import { POLICE_LOGOS, artworkKind, ARTWORK_LABELS } from './artwork.js'
+import { POLICE_LOGOS, artworkKind, ARTWORK_LABELS, reconstructionFor } from './artwork.js'
 import municipal from './data/municipal.json' with { type: 'json' }
 import specialist from './data/specialized-history.json' with { type: 'json' }
 import directory from './data/rcmp.json' with { type: 'json' }
@@ -294,7 +294,7 @@ const indexed = new Map(POLICE_RECORDS.map((record) => [record.id, fold([
 export function searchPoliceRecords({ query = '', category = 'all', art = 'all' } = {}) {
   const words = fold(query).split(/\s+/).filter(Boolean)
   return POLICE_RECORDS.filter((record) => (!category || category === 'all' || record.category === category)
-    && (art === 'all' || artworkKind(record) === art)
+    && (art === 'all' || (art === 'reconstruction' ? reconstructionFor(record) : artworkKind(record) === art))
     && words.every((word) => indexed.get(record.id).includes(word)))
 }
 
