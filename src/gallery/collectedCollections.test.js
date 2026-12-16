@@ -176,13 +176,18 @@ test('Fort St. John features the stacked vector and preserves each documented sp
   }
 })
 
-test('the gallery can feature a dated native specimen while preserving the current design link', () => {
+test('a reconstructed current signature keeps its published image and dated native alternative', () => {
   const goldTrail = collectionById('collected-school-district-74')
   assert.equal(goldTrail.cover, 'school-district-74-logo-current')
-  const featured = findGalleryEntry(goldTrail.shelfSpecimen)
+  assert.equal(goldTrail.shelfSpecimen, undefined)
+  const current = findGalleryEntry(goldTrail.cover)
+  assert.equal(current.asset.reconstruction, true)
+  assert.equal(current.asset.format, 'svg')
+  assert.equal(current.versions.find(asset => asset.id === goldTrail.cover).format, 'png')
+  const featured = findGalleryEntry('school-district-74-strategic-plan-gold-trail')
   assert.equal(featured.id, 'school-district-74-strategic-plan-gold-trail')
   assert.equal(featured.years, 'Seen 2021')
-  assert.equal(findGalleryEntry(goldTrail.cover).asset.format, 'png')
+  assert.ok(featured.asset.isVector && !featured.asset.reconstruction)
 
   for (const collection of GALLERY_COLLECTIONS.filter((each) => each.shelfSpecimen)) {
     const entry = entriesOf(collection).find((each) => each.id === collection.shelfSpecimen)

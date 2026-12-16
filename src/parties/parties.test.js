@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PARTIES, browseParties, PARTY_COUNTS, PARTY_GROUPS, partyAsset, partyById, partyHistory, partyIdFor, partySources, searchParties } from './parties.js'
+import { PARTY_DISPLAY } from './partyDisplay.js'
 import { PREMIERS } from '../government/timelineData.js'
 import { ELECTION_RESULTS_2026 } from '../government/atlasData.js'
 
@@ -103,4 +104,19 @@ test('vector browsing returns designs and their matching colourway', () => {
   assert.ok(drawings.every(({ asset }) => asset.vector.provenance === 'reconstruction'))
   const [result] = browseParties({ scope: 'vectors', query: 'OneBC reversed' }).designs
   assert.equal(result.asset.variant, 'reversed')
+})
+
+test('transparent print variants omit only the paper and keep the source available', () => {
+  for (const id of ['bc-ndp-official-orange-eps', 'bc-ndp-official-white-eps', '2001-bcl-monogram-source']) {
+    const { file } = PARTIES.flatMap(party => party.designs.flatMap(design => design.assets))
+      .find(asset => asset.id === id).vector
+    const { clear, light, dark } = PARTY_DISPLAY[file]
+    const read = path => readFileSync(resolve(publicDir, path), 'utf8')
+    assert.notEqual(clear, file)
+    const original = read(file)
+    const removed = original.match(/<path\b[^>]*\/>/g).filter(tag => !read(clear).includes(tag))
+    assert.equal(removed.length, 1)
+    assert.equal(read(clear), original.replace(removed[0], ''))
+    for (const path of [light, dark]) assert.ok(!read(path).includes(removed[0]))
+  }
 })

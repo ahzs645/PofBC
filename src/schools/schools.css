@@ -46,6 +46,8 @@
 .schools__artwork { margin: 0; border: 1px solid var(--mid); border-radius: 8px; overflow: hidden; }
 .schools__artwork-image { height: 210px; display: flex; align-items: center; justify-content: center; background: #fff; padding: 30px; }
 .schools__artwork-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.schools__artwork .art-comparison { padding: 14px; }
+.schools__artwork .art-comparison__viewport { height: 210px; border: 0; }
 .schools__artwork figcaption { padding: 18px; border-top: 1px solid var(--mid); }
 .schools__artwork-meta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .schools__artwork-meta strong { font-size: 15px; }

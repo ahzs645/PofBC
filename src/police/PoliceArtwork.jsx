@@ -14,20 +14,35 @@ const signatures = {
   'police-cfseu-bc': 'redrawn-police-cfseu-bc-white-badge',
   'sub-independent-investigations-office': 'iio-colour-2026',
   'surrey-police': 'redrawn-surrey-police-reverse-signature',
+  'vancouver-police': 'vancouver-police-badge-monochrome-native',
   'victoria-police': 'redrawn-victoria-police-wordmark'
 }
 
-export const Preview = ({ record }) => {
-  const { name: theme } = useSiteTheme()
+const displayFile = (record, theme) => {
+  if (record.id === 'sub-independent-investigations-office' && theme === 'dark') {
+    return 'identity-display/iio-white-2013.dark.svg'
+  }
   const signature = signatures[record.category === 'rcmp' ? 'bc-rcmp' : record.id]
+  if (signature) return `identity-display/${signature}.${theme}.svg`
   const logo = logoForRecord(record)
-  const file = signature ? `identity-display/${signature}.${theme}.svg` : reconstructionFor(record) ?? logo?.file
+  if (!logo) return reconstructionFor(record)
+  // The remaining crests use the same trimmed artwork on both grounds.
+  const id = !logo.isVector ? `redrawn-${logo.id}`
+    : record.id === 'new-westminster-police' ? 'new-westminster-police-official-crest-vector'
+      : logo.id ?? logo.file.split('/').pop().replace(/\.svg$/, '')
+  return `identity-display/${id}.light.svg`
+}
+
+export const Preview = ({ record }) => {
+  const { name } = useSiteTheme()
+  const file = displayFile(record, name)
   return file && <span className="police-art__preview" data-mark={record.id}>
     <img loading="lazy" src={sourcePath(file)} alt="" />
   </span>
 }
 
 export function PoliceArtwork({ record }) {
+  const { name } = useSiteTheme()
   const art = record.artwork
   const logo = logoForRecord(record)
   const drawing = reconstructionFor(record)
@@ -36,7 +51,7 @@ export function PoliceArtwork({ record }) {
   return <section className="police__detail-section police-art" aria-labelledby="police-identity-title">
     {drawing
       ? <ArtworkComparison key={drawing} title={record.name} drawing={sourcePath(drawing)}
-          reference={original} reverse={logo?.sourceGround === 'dark'} />
+          preview={sourcePath(displayFile(record, name))} reference={original} reverse={logo?.sourceGround === 'dark'} />
       : <Preview record={record} />}
     <div>
       <h4 id="police-identity-title">Identity and artwork · {label}</h4>

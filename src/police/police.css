@@ -174,10 +174,7 @@
 
 .police__record, .police-history__events > li { scroll-margin-top: 90px; }
 .police__record-art { font-size: .74rem; font-weight: 550; }
-.police-art__preview { display: grid; place-items: center; overflow: hidden; background: var(--surface); border-radius: var(--radius); }
-/* Reverse the two inks together so the badge keeps its fine internal detail. */
-:root[data-theme='dark'] .police-art__preview[data-mark='vancouver-police'] img { filter: grayscale(1) invert(1); }
-:root[data-theme='dark'] .police-art__preview[data-mark='sub-independent-investigations-office'] img { filter: brightness(2.7); }
+.police-art__preview { display: grid; place-items: center; overflow: hidden; background: transparent; border-radius: var(--radius); }
 .police-art__preview img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .police__record .police-art__preview { display: none; }
 .police-art { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }

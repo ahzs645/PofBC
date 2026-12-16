@@ -735,25 +735,35 @@
   "lrb-symbol-site-2023": { "dark": "all", "note": "Two navy forms too dark for the dark page: redraw every ink too faint for it." },
   "rd-bulkley-nechako-navy-native-2025": { "dark-palette": { "#0a2242": "#adc9e7" }, "note": "Lighten the complete navy seal for the dark preview; the source download retains its published navy ink." },
   "rd-strathcona-housing-native": { "dark-palette": { "#1f7abf": "#63b4ec" }, "note": "Lighten the blue wordmark and water on dark surfaces; preserve the green landscape and the unchanged source download." },
-  "vancouver-police-badge-monochrome-native": { "dark": "plate", "preserve-ink": true, "note": "The source badge includes white internal fills. Preserve the whole navy-and-white drawing on a light plate in the dark theme so the ribbon and outlines remain legible without losing their contrast." },
+  "vancouver-police-badge-monochrome-native": {"dark-palette": {"#00274c": "#edf5ff", "#ffffff": "#00274c"}, "note": "Reverse both inks so the lettering and outlines remain distinct."},
   "cos-badge-native": {"preserve-ink": true, "light": false, "dark": false, "note": "Keep the publisher’s full-colour badge, white edge border and internal white details unchanged in both themes; these already provide separation from light and dark surfaces."},
   "sd20-values-2020": {
     "preserve-ink": true,
     "preserve-canvas": true
   },
-  "sd33-mountain-reconstruction": {
-    "preserve-ink": true,
-    "preserve-canvas": true,
-    "dark": "plate"
-  },
-  "sd48-sea-to-sky-reconstruction": {
-    "preserve-ink": true,
-    "preserve-canvas": true,
-    "dark": "plate"
-  },
-  "sd53-people-circle-reconstruction": {
-    "preserve-ink": true,
-    "preserve-canvas": true,
-    "dark": "plate"
-  }
+  "sd33-mountain-reconstruction": {"dark-region-palette": [{"region": [0.4, 0, 1, 1], "map": {"#241f21": "#ffffff"}}]},
+  "sd48-sea-to-sky-reconstruction": {"dark": "all"},
+  "sd53-people-circle-reconstruction": {"dark": "all"},
+  "school-district-23-partners-inclusive-education": {"dark-palette": {"#3460b3": "#89b3fb", "#3562b5": "#89b3fb", "#3461b3": "#89b3fb"}},
+  "school-district-68-accessibility-plan-2026": {"dark-palette": {"#848154": "#d6d099"}},
+  "redrawn-school-district-10-logo-current": {"dark-palette": {"#346734": "#8acc95", "#6d9d32": "#9fca64"}},
+  "redrawn-sd10-tree-slogan-2017": {"dark-palette": {"#346734": "#8acc95", "#6d9d32": "#9fca64", "#5b7b31": "#b2d589"}},
+  "redrawn-school-district-44-logo-current": {"dark-palette": {"#766340": "#ebd6ae", "#76a821": "#ace24c"}},
+  "redrawn-sd45-1991-lighthouse": {"dark-palette": {"#282828": "#eceae6", "#ffffff": "#211e1a"}},
+  "redrawn-school-district-53-logo-current": {"dark-palette": {"#3e3d40": "#f4f3ee", "#006a8f": "#4bbbe3", "#567f50": "#94c785"}},
+  "redrawn-sd57-primary-black": {"dark-palette": {"#00203d": "#acd3f8"}},
+  "redrawn-school-district-72-logo-current": {"dark-palette": {"#363638": "#f3f0eb", "#ffffff": "#241f1f"}},
+  "redrawn-sd72-current-vertical": {"dark-palette": {"#191718": "#f3f0eb", "#ffffff": "#241f1f"}},
+  "redrawn-school-district-74-logo-current": {"dark-palette": {"#164572": "#a6d3f9", "#0d528b": "#73afde"}},
+  "redrawn-school-district-75-logo-current": {"dark-palette": {"#004b91": "#78b9fa", "#79a32b": "#a0c561"}},
+  "redrawn-sd75-1991-mountain-ring": {"dark-palette": {"#282828": "#f6f3ef", "#ffffff": "#211e1a"}},
+  "redrawn-school-district-33-logo-current": {"light-region-palette": [{"region": [0.42, 0, 1, 1], "map": {"#ffffff": "#241f21"}}]},
+  "redrawn-school-district-87-logo-current": {"dark-palette": {"#050505": "#ffffff", "#000000": "#edece7", "#ffffff": "#151515"}},
+  "redrawn-sd54-plain-feather-emblem-observed-2013": {"dark-palette": {"#000000": "#edece7", "#ffffff": "#171717"}},
+  "redrawn-sd53-learning-today": {"dark": false},
+  "redrawn-sd64-historical-landscape-2023": {"dark-palette": {"#666666": "#eeeae7"}},
+  "redrawn-sd64-historical-landscape-colour-2021": {"dark-palette": {"#472715": "#eeeae7"}},
+  "redrawn-sd72-two-people-emblem-2009": {"dark-palette": {"#c9cacc": "#eeeae7"}},
+  "redrawn-sd50-primary-2023-banner": {"light-palette": {"#ffffff": "#171717"}},
+  "redrawn-sd57-primary-reverse": {"light-palette": {"#ffffff": "#00203d"}}
 }

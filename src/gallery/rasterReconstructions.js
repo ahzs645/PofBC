@@ -12,6 +12,7 @@ export const withRasterReconstructions = (body) => {
     if (!source || source.isVector || (source.variantOf ?? source.id) !== asset.id) {
       throw new Error(`Missing raster source for ${asset.id}`)
     }
+    const reverse = asset.darkVariant && assets.find((version) => version.id === asset.darkVariant)
     const id = `redrawn-${asset.id}`
     versions.push({
       ...drawing,
@@ -20,6 +21,7 @@ export const withRasterReconstructions = (body) => {
       variantOf: asset.id,
       versionLabel: drawing.versionLabel ?? 'SVG reconstruction',
       derivedFrom: source.id,
+      ...(reverse?.isVector && !reverse.containsRaster && { darkVariant: reverse.id }),
       reconstruction: true,
       reconstructionDate: drawing.reconstructionDate ?? '2026-12-13',
       provenance: 'reconstructed',
