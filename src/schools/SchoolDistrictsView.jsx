@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { Lineage } from '../site/Lineage.jsx'
@@ -131,10 +132,14 @@ const DrawnLogo = ({ district, entry, collection }) => {
   const shown = entry.asset ?? design
   const source = shown.sourcePage ?? shown.sourceUrl ?? design.sourcePage ?? design.sourceUrl
   return <figure className="schools__artwork">
-    <div className="schools__artwork-image schools__artwork-image--art" data-ground={entry.ground}><Art entry={entry} /></div>
+    {shown.reconstruction && design.file && !design.isVector
+      ? <ArtworkComparison key={shown.id} title={entry.label} drawing={assetUrl(shown.file)}
+          preview={entry.preview && assetUrl(entry.preview)} reference={assetUrl(design.file)}
+          reverse={shown.darkBackground} aligned={Boolean(shown.alignedWithSource)} />
+      : <div className="schools__artwork-image schools__artwork-image--art" data-ground={entry.ground}><Art entry={entry} /></div>}
     <figcaption><div className="schools__artwork-meta"><strong>{entry.label}</strong><span className="schools__badge">{entry.kind} · {shown.format.toUpperCase()}{entry.versions > 1 ? ` · ${entry.versions} versions` : ''}</span></div>
       <p>{design.notes ?? entry.note}</p>
-      {entry.kind === 'Reconstruction' && <p className="schools__muted">Redrawn as a vector from the published image, which is kept with it. It is not the district’s own file.</p>}
+      {entry.kind === 'Reconstruction' && <p className="schools__muted">Independent reconstruction. {shown.fidelityNote}</p>}
       <p className="schools__muted">{entry.years}{design.adoptionSource && <> · <External href={design.adoptionSource}>Announcement</External></>}</p>
       {design.sourcePeriod && <p className="schools__muted">Documented in the {design.sourcePeriod} report.</p>}
       {design.rightsReview && <p className="schools__muted">{design.rightsReview.note} <External href={design.rightsReview.sourceUrl}>Source terms</External></p>}
@@ -163,7 +168,7 @@ const DistrictLogos = ({ district }) => {
       <div className="schools__artwork-links"><a href={assetUrl(asset.file)} download>Download {asset.format.toUpperCase()}</a><External href={asset.sourcePage ?? asset.sourceUrl}>{asset.sourceKind === 'district-recruitment-profile' ? 'District employer profile' : asset.reconstruction ? 'Source reference' : 'Official source'}</External></div>
     </figcaption>
   </figure>)}</div> : <p className="schools__empty">{district.logoNotes || 'An original logo or seal has not yet been collected for this district.'}</p>}
-  <p className="schools__caption">Each design is shown as the Logos gallery shows it: its source vector where one is held, otherwise a labelled reconstruction or the published image, in the page’s theme. Each file links to its source. Website capture dates record when artwork was observed; introduction dates come from published evidence.</p>
+  <p className="schools__caption">Each design opens with the same SVG as the Logos gallery. Some preview colours change with the page theme. Downloads keep the original inks. Website capture dates record when the artwork was seen.</p>
 </section>
 }
 

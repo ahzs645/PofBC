@@ -14108,6 +14108,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-school-district-10-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-10-logo-current.light.svg",
+   "aspect": 0.9999,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-10-logo-current.dark.svg",
+   "aspect": 0.9999,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-sd10-tree-slogan-2017": {
+  "light": {
+   "file": "identity-display/redrawn-sd10-tree-slogan-2017.light.svg",
+   "aspect": 1.4408,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd10-tree-slogan-2017.dark.svg",
+   "aspect": 1.4408,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "redrawn-school-district-19-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-19-logo-current.light.svg",
@@ -14144,6 +14170,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-school-district-20-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-20-logo-current.light.svg",
+   "aspect": 6.0106,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-20-logo-current.dark.svg",
+   "aspect": 6.0106,
+   "recoloured": true
+  }
+ },
  "school-district-22-ripple-strategic-plan": {
   "light": {
    "file": "identity-display/school-district-22-ripple-strategic-plan.light.svg",
@@ -14165,7 +14203,8 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/school-district-23-partners-inclusive-education.dark.svg",
    "aspect": 3.4843,
-   "recoloured": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "school-district-27-logo-current": {
@@ -14195,14 +14234,27 @@ export const COLLECTED_DISPLAY = {
  "sd33-mountain-reconstruction": {
   "light": {
    "file": "identity-display/sd33-mountain-reconstruction.light.svg",
-   "aspect": 2.4915,
+   "aspect": 2.7606,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/sd33-mountain-reconstruction.light.svg",
-   "aspect": 2.4915,
-   "recoloured": false,
-   "plate": true
+   "file": "identity-display/sd33-mountain-reconstruction.dark.svg",
+   "aspect": 2.7606,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-school-district-33-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-33-logo-current.light.svg",
+   "aspect": 2.5791,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-33-logo-current.dark.svg",
+   "aspect": 2.5791,
+   "recoloured": false
   }
  },
  "school-district-34-logo-current": {
@@ -14388,6 +14440,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-sd41-1991-letterhead": {
+  "light": {
+   "file": "identity-display/redrawn-sd41-1991-letterhead.light.svg",
+   "aspect": 4.1407,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd41-1991-letterhead.dark.svg",
+   "aspect": 4.1407,
+   "recoloured": true
+  }
+ },
  "school-district-42-growth-plan-white-signature": {
   "light": {
    "file": "identity-display/school-district-42-growth-plan-white-signature.light.svg",
@@ -14412,6 +14476,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-school-district-43-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-43-logo-current.light.svg",
+   "aspect": 1.4492,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-43-logo-current.dark.svg",
+   "aspect": 1.4492,
+   "recoloured": true
+  }
+ },
  "school-district-44-stacked-leaf-signature": {
   "light": {
    "file": "identity-display/school-district-44-stacked-leaf-signature.light.svg",
@@ -14421,6 +14497,19 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/school-district-44-stacked-leaf-signature.dark.svg",
    "aspect": 1.7904,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-school-district-44-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-44-logo-current.light.svg",
+   "aspect": 4.5235,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-44-logo-current.dark.svg",
+   "aspect": 4.5235,
    "recoloured": true,
    "palette": true
   }
@@ -14435,6 +14524,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-45-strategic-plan-lighthouse.dark.svg",
    "aspect": 2.3282,
    "recoloured": true
+  }
+ },
+ "redrawn-sd45-1991-lighthouse": {
+  "light": {
+   "file": "identity-display/redrawn-sd45-1991-lighthouse.light.svg",
+   "aspect": 4.4436,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd45-1991-lighthouse.dark.svg",
+   "aspect": 4.4436,
+   "recoloured": true,
+   "palette": true
   }
  },
  "school-district-46-strategic-plan-raven": {
@@ -14536,14 +14638,13 @@ export const COLLECTED_DISPLAY = {
  "sd48-sea-to-sky-reconstruction": {
   "light": {
    "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
-   "aspect": 2.3857,
+   "aspect": 2.2497,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/sd48-sea-to-sky-reconstruction.light.svg",
-   "aspect": 2.3857,
-   "recoloured": false,
-   "plate": true
+   "file": "identity-display/sd48-sea-to-sky-reconstruction.dark.svg",
+   "aspect": 2.2497,
+   "recoloured": true
   }
  },
  "redrawn-school-district-49-logo-current": {
@@ -14580,6 +14681,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/redrawn-sd50-primary-2022.dark.svg",
    "aspect": 2.605,
    "recoloured": true
+  }
+ },
+ "redrawn-sd50-primary-2023-banner": {
+  "light": {
+   "file": "identity-display/redrawn-sd50-primary-2023-banner.light.svg",
+   "aspect": 2.3754,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd50-primary-2023-banner.dark.svg",
+   "aspect": 2.3754,
+   "recoloured": false
   }
  },
  "redrawn-sd50-primary-2024": {
@@ -14633,14 +14747,38 @@ export const COLLECTED_DISPLAY = {
  "sd53-people-circle-reconstruction": {
   "light": {
    "file": "identity-display/sd53-people-circle-reconstruction.light.svg",
-   "aspect": 1.8963,
+   "aspect": 2.1175,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/sd53-people-circle-reconstruction.light.svg",
-   "aspect": 1.8963,
-   "recoloured": false,
-   "plate": true
+   "file": "identity-display/sd53-people-circle-reconstruction.dark.svg",
+   "aspect": 2.1175,
+   "recoloured": true
+  }
+ },
+ "redrawn-school-district-53-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-53-logo-current.light.svg",
+   "aspect": 2.0716,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-53-logo-current.dark.svg",
+   "aspect": 2.0716,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-sd53-learning-today": {
+  "light": {
+   "file": "identity-display/redrawn-sd53-learning-today.light.svg",
+   "aspect": 1.9877,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd53-learning-today.light.svg",
+   "aspect": 1.9877,
+   "recoloured": false
   }
  },
  "redrawn-school-district-54-logo-current": {
@@ -14679,6 +14817,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-sd54-plain-feather-emblem-observed-2013": {
+  "light": {
+   "file": "identity-display/redrawn-sd54-plain-feather-emblem-observed-2013.light.svg",
+   "aspect": 0.8113,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd54-plain-feather-emblem-observed-2013.dark.svg",
+   "aspect": 0.8113,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "redrawn-school-district-57-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-57-logo-current.light.svg",
@@ -14703,6 +14854,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-sd57-primary-black": {
+  "light": {
+   "file": "identity-display/redrawn-sd57-primary-black.light.svg",
+   "aspect": 0.8464,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd57-primary-black.dark.svg",
+   "aspect": 0.8464,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-sd57-primary-reverse": {
+  "light": {
+   "file": "identity-display/redrawn-sd57-primary-reverse.light.svg",
+   "aspect": 0.8486,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd57-primary-reverse.dark.svg",
+   "aspect": 0.8486,
+   "recoloured": false
+  }
+ },
  "school-district-58-logo-current": {
   "light": {
    "file": "identity-display/school-district-58-logo-current.light.svg",
@@ -14725,6 +14902,18 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/school-district-59-logo-current.light.svg",
    "aspect": 2.6406,
    "recoloured": false
+  }
+ },
+ "redrawn-sd59-peace-river-south-1991": {
+  "light": {
+   "file": "identity-display/redrawn-sd59-peace-river-south-1991.light.svg",
+   "aspect": 5.7001,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd59-peace-river-south-1991.dark.svg",
+   "aspect": 5.7001,
+   "recoloured": true
   }
  },
  "redrawn-school-district-60-logo-current": {
@@ -14883,6 +15072,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-sd64-historical-landscape-2023": {
+  "light": {
+   "file": "identity-display/redrawn-sd64-historical-landscape-2023.light.svg",
+   "aspect": 2.6746,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd64-historical-landscape-2023.dark.svg",
+   "aspect": 2.6746,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-sd64-historical-landscape-colour-2021": {
+  "light": {
+   "file": "identity-display/redrawn-sd64-historical-landscape-colour-2021.light.svg",
+   "aspect": 2.6491,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd64-historical-landscape-colour-2021.dark.svg",
+   "aspect": 2.6491,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "school-district-67-strategic-plan-shield": {
   "light": {
    "file": "identity-display/school-district-67-strategic-plan-shield.light.svg",
@@ -14916,7 +15131,8 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/school-district-68-accessibility-plan-2026.dark.svg",
    "aspect": 2.0951,
-   "recoloured": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "redrawn-school-district-69-logo-current": {
@@ -15027,6 +15243,45 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "redrawn-school-district-72-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-72-logo-current.light.svg",
+   "aspect": 3.8992,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-72-logo-current.dark.svg",
+   "aspect": 3.8992,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-sd72-two-people-emblem-2009": {
+  "light": {
+   "file": "identity-display/redrawn-sd72-two-people-emblem-2009.light.svg",
+   "aspect": 1.403,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd72-two-people-emblem-2009.dark.svg",
+   "aspect": 1.403,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-sd72-current-vertical": {
+  "light": {
+   "file": "identity-display/redrawn-sd72-current-vertical.light.svg",
+   "aspect": 1.6742,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd72-current-vertical.dark.svg",
+   "aspect": 1.6742,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "school-district-73-budget-process-mountain": {
   "light": {
    "file": "identity-display/school-district-73-budget-process-mountain.light.svg",
@@ -15051,6 +15306,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-school-district-74-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-74-logo-current.light.svg",
+   "aspect": 0.9792,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-74-logo-current.dark.svg",
+   "aspect": 0.9792,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "sd75-mission-2012-black": {
   "light": {
    "file": "identity-display/sd75-mission-2012-black.light.svg",
@@ -15061,6 +15329,32 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/sd75-mission-2012-black.dark.svg",
    "aspect": 4.5249,
    "recoloured": true
+  }
+ },
+ "redrawn-school-district-75-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-75-logo-current.light.svg",
+   "aspect": 4.4865,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-75-logo-current.dark.svg",
+   "aspect": 4.4865,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-sd75-1991-mountain-ring": {
+  "light": {
+   "file": "identity-display/redrawn-sd75-1991-mountain-ring.light.svg",
+   "aspect": 0.9787,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd75-1991-mountain-ring.dark.svg",
+   "aspect": 0.9787,
+   "recoloured": true,
+   "palette": true
   }
  },
  "redrawn-school-district-78-logo-current": {
@@ -15102,25 +15396,145 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-79-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-79-logo-current.light.svg",
-   "aspect": 1.3308,
+   "aspect": 1.3392,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-school-district-79-logo-current.dark.svg",
-   "aspect": 1.3308,
+   "aspect": 1.3392,
    "recoloured": true
   }
  },
  "redrawn-sd79-full-colour-landscape-2022": {
   "light": {
    "file": "identity-display/redrawn-sd79-full-colour-landscape-2022.light.svg",
-   "aspect": 4.1091,
+   "aspect": 4.0304,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-sd79-full-colour-landscape-2022.dark.svg",
-   "aspect": 4.1091,
+   "aspect": 4.0304,
    "recoloured": true
+  }
+ },
+ "redrawn-sd79-approved-variant-p12-1": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-1.light.svg",
+   "aspect": 3.9508,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-1.dark.svg",
+   "aspect": 3.9508,
+   "recoloured": true
+  }
+ },
+ "redrawn-sd79-approved-variant-p12-2": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-2.light.svg",
+   "aspect": 1.3405,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-2.dark.svg",
+   "aspect": 1.3405,
+   "recoloured": true
+  }
+ },
+ "redrawn-sd79-approved-variant-p12-3": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-3.light.svg",
+   "aspect": 1.3405,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-3.dark.svg",
+   "aspect": 1.3405,
+   "recoloured": true
+  }
+ },
+ "redrawn-sd79-approved-variant-p12-4": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-4.light.svg",
+   "aspect": 3.9547,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-4.dark.svg",
+   "aspect": 3.9547,
+   "recoloured": true
+  }
+ },
+ "redrawn-sd79-approved-variant-p12-5": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-5.light.svg",
+   "aspect": 3.9508,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-5.dark.svg",
+   "aspect": 3.9508,
+   "recoloured": false
+  }
+ },
+ "redrawn-sd79-approved-variant-p12-6": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-6.light.svg",
+   "aspect": 1.3405,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p12-6.dark.svg",
+   "aspect": 1.3405,
+   "recoloured": false
+  }
+ },
+ "redrawn-sd79-approved-variant-p13-1": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-1.light.svg",
+   "aspect": 1.333,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-1.dark.svg",
+   "aspect": 1.333,
+   "recoloured": false
+  }
+ },
+ "redrawn-sd79-approved-variant-p13-2": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-2.light.svg",
+   "aspect": 4.0304,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-2.dark.svg",
+   "aspect": 4.0304,
+   "recoloured": false
+  }
+ },
+ "redrawn-sd79-approved-variant-p13-3": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-3.light.svg",
+   "aspect": 1.333,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-3.dark.svg",
+   "aspect": 1.333,
+   "recoloured": false
+  }
+ },
+ "redrawn-sd79-approved-variant-p13-4": {
+  "light": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-4.light.svg",
+   "aspect": 4.0304,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd79-approved-variant-p13-4.dark.svg",
+   "aspect": 4.0304,
+   "recoloured": false
   }
  },
  "redrawn-school-district-81-logo-current": {
@@ -15208,6 +15622,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "redrawn-school-district-84-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-84-logo-current.light.svg",
+   "aspect": 0.7415,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-84-logo-current.dark.svg",
+   "aspect": 0.7415,
+   "recoloured": true
+  }
+ },
  "redrawn-school-district-85-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-85-logo-current.light.svg",
@@ -15217,6 +15643,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/redrawn-school-district-85-logo-current.light.svg",
    "aspect": 1.6147,
+   "recoloured": false
+  }
+ },
+ "redrawn-sd85-flat-oval-2022": {
+  "light": {
+   "file": "identity-display/redrawn-sd85-flat-oval-2022.light.svg",
+   "aspect": 1.6038,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sd85-flat-oval-2022.light.svg",
+   "aspect": 1.6038,
    "recoloured": false
   }
  },
@@ -15243,6 +15681,19 @@ export const COLLECTED_DISPLAY = {
    "aspect": 1.2409,
    "recoloured": true,
    "field": true
+  }
+ },
+ "redrawn-school-district-87-logo-current": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-87-logo-current.light.svg",
+   "aspect": 1.2491,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-87-logo-current.dark.svg",
+   "aspect": 1.2491,
+   "recoloured": true,
+   "palette": true
   }
  },
  "school-district-91-logo-current": {
@@ -15340,6 +15791,18 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/sd93-colour-signature-reverse-2025.dark.svg",
    "aspect": 5.0152,
    "recoloured": false
+  }
+ },
+ "redrawn-school-district-93-sd093-observed-2010-2011": {
+  "light": {
+   "file": "identity-display/redrawn-school-district-93-sd093-observed-2010-2011.light.svg",
+   "aspect": 5.6314,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-school-district-93-sd093-observed-2010-2011.dark.svg",
+   "aspect": 5.6314,
+   "recoloured": true
   }
  },
  "redrawn-sd9-castlegar-1991": {
@@ -17001,10 +17464,10 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/vancouver-police-badge-monochrome-native.light.svg",
+   "file": "identity-display/vancouver-police-badge-monochrome-native.dark.svg",
    "aspect": 0.8502,
-   "recoloured": false,
-   "plate": true
+   "recoloured": true,
+   "palette": true
   }
  },
  "abbotsford-police-reverse-signature": {

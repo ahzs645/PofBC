@@ -1,3 +1,5 @@
+import { useSiteTheme } from '../site/useTheme.js'
+import { COLLECTED_DISPLAY } from '../gallery/collectedDisplay.js'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
@@ -5,15 +7,27 @@ import { artworkKind, artworkLabel, logoForRecord, reconstructionFor } from './a
 import deltaBadge from '../arms/artwork/cha-2322-badge-2.webp'
 
 const sourcePath = (file) => `${import.meta.env.BASE_URL}${file}`
-export const Preview = ({ record }) => {
+const displayFile = (record, theme) => {
   const logo = logoForRecord(record)
-  const file = reconstructionFor(record) ?? logo?.file
-  return file && <span className="police-art__preview" data-ground={logo?.sourceGround}>
+  const drawing = reconstructionFor(record)
+  if (record.id === 'sub-independent-investigations-office' && theme === 'dark') {
+    return COLLECTED_DISPLAY['iio-white-2013'].dark.file
+  }
+  const id = drawing ? `redrawn-${logo?.id}`
+    : record.id === 'new-westminster-police' ? 'new-westminster-police-official-crest-vector'
+      : logo?.id ?? logo?.file.split('/').pop().replace(/\.svg$/, '')
+  return COLLECTED_DISPLAY[id]?.[theme].file ?? drawing ?? logo?.file
+}
+export const Preview = ({ record }) => {
+  const { name } = useSiteTheme()
+  const file = displayFile(record, name)
+  return file && <span className="police-art__preview">
     <img loading="lazy" src={sourcePath(file)} alt="" />
   </span>
 }
 
 export function PoliceArtwork({ record }) {
+  const { name } = useSiteTheme()
   const art = record.artwork
   const logo = logoForRecord(record)
   const drawing = reconstructionFor(record)
@@ -22,7 +36,7 @@ export function PoliceArtwork({ record }) {
   return <section className="police__detail-section police-art" aria-labelledby="police-identity-title">
     {drawing
       ? <ArtworkComparison key={drawing} title={record.name} drawing={sourcePath(drawing)}
-          reference={original} reverse={logo?.sourceGround === 'dark'} />
+          preview={sourcePath(displayFile(record, name))} reference={original} reverse={logo?.sourceGround === 'dark'} />
       : <Preview record={record} />}
     <div>
       <h4 id="police-identity-title">Identity and artwork · {label}</h4>

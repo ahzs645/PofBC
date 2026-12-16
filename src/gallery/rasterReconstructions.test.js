@@ -25,7 +25,10 @@ test('reviewed reconstructions open first on cards and detail pages while retain
     assert.ok(original?.versionLabel && !original.isVector && !original.reconstruction, drawing.id)
     assert.equal(findGalleryEntry(original.id), entry)
     for (const theme of ['light', 'dark']) {
-      assert.equal(defaultCollectedAsset(entry, theme), drawing)
+      const shown = theme === 'dark' && drawing.darkVariant
+        ? entry.versions.find((version) => version.id === original.darkVariant)
+        : drawing
+      assert.equal(defaultCollectedAsset(entry, theme), shown)
       const { file } = COLLECTED_DISPLAY[drawing.id][theme]
       const preview = collectedDetailPreview(drawing, theme)
       assert.equal(preview.file, file)
@@ -33,7 +36,7 @@ test('reviewed reconstructions open first on cards and detail pages while retain
       assert.equal(collectedDetailPreview(drawing, theme, true).ground, undefined, drawing.id)
       for (const cover of [false, true]) {
         const html = tileArt(entry, theme, { cover })
-        assert.ok(html.includes(file), drawing.id)
+        assert.ok(html.includes(COLLECTED_DISPLAY[shown.id][theme].file), drawing.id)
         assert.doesNotMatch(html, /data-plate/, drawing.id)
       }
     }

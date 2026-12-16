@@ -16,6 +16,8 @@ import {
   PARTY_COUNTS, PARTY_GROUPS, PARTY_SOURCES, PARTIES_AS_OF, assetClassLabel, eventLabel, formatPartyDate,
   kindLabel, lineageOf, partyAsset, partyById, partyHistory, partyPlace, partySources, browseParties, statusLabel
 } from './parties.js'
+import { useSiteTheme } from '../site/useTheme.js'
+import { PARTY_DISPLAY } from './partyDisplay.js'
 import './parties.css'
 import { SourceList } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -50,11 +52,14 @@ const shortDate = (event) => {
 const year = (date) => (date ? String(date).slice(0, 4) : '')
 const kilobytes = (bytes) => (bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`)
 
-const Preview = ({ asset, alt, className = '' }) => (
-  <div className={`parties__preview ${className}`} data-reverse={asset.vector?.ground === 'dark' || undefined}>
-    <img src={assetUrl(asset.vector?.file ?? asset.preview)} alt={alt ?? asset.title} width={asset.previewSize[0]} height={asset.previewSize[1]} loading="lazy" />
+const Preview = ({ asset, alt, className = '', source = false }) => {
+  const { name } = useSiteTheme()
+  const file = asset.vector?.file ?? asset.preview
+  const preview = !source && PARTY_DISPLAY[file]?.[name]
+  return <div className={`parties__preview ${className}`} data-ground={source ? asset.vector?.ground ?? 'light' : undefined}>
+    <img src={assetUrl(preview || file)} alt={alt ?? asset.title} width={asset.previewSize[0]} height={asset.previewSize[1]} loading="lazy" />
   </div>
-)
+}
 
 const yearsOf = (party) => [...new Set([year(party.designs[0]?.sortDate), year(party.designs.at(-1)?.sortDate)].filter(Boolean))].join('–')
 const PartyCard = ({ party, place }) => (
@@ -111,6 +116,11 @@ const DesignCard = ({ party, design, asset = design.representative, place }) => 
 const DesignDetail = ({ party, design, place, onFileChange }) => {
   const asset = design.assets.find((entry) => entry.id === place.file) ?? design.representative
   const vector = asset.vector
+  const { name } = useSiteTheme()
+  const [originalInks, setOriginalInks] = useState(false)
+  const clear = PARTY_DISPLAY[vector?.file]?.clear
+  const display = PARTY_DISPLAY[vector?.file]?.[name]
+  const source = Boolean(display && originalInks)
   return <>
     <Breadcrumbs label="Political parties" steps={[
       { label: 'All parties', to: partyPlace(null, preserved(place)) },
@@ -120,8 +130,9 @@ const DesignDetail = ({ party, design, place, onFileChange }) => {
     <article className="parties__design">
       {vector?.provenance === 'reconstruction'
         ? <ArtworkComparison key={asset.id} title={asset.title} drawing={assetUrl(vector.file)}
-            reference={assetUrl(asset.file)} reverse={vector.ground === 'dark'} />
-        : <Preview asset={asset} className="parties__design-image" />}
+            reference={assetUrl(asset.file)} reverse={vector.ground === 'dark'}
+            preview={display && !source ? assetUrl(display) : undefined} source={source} />
+        : <Preview asset={asset} source={source} className="parties__design-image" />}
       <div className="parties__design-copy">
         <p className="parties__eyebrow">{party.name} · {kindLabel(asset)}</p>
         <h2>{design.title}</h2>
@@ -134,7 +145,12 @@ const DesignDetail = ({ party, design, place, onFileChange }) => {
         {asset.dateBasis && <p className="parties__muted">{asset.dateBasis} ({asset.confidence} confidence)</p>}
         {asset.notes && <p>{vector?.provenance === 'reconstruction' && <strong>Original file · </strong>}{asset.notes}</p>}
         {asset.vectorContent === 'mixed' && <p>This source SVG contains bitmap artwork.</p>}
+        {display && <label className="parties__ink-choice">
+          <input type="checkbox" checked={originalInks} onChange={event => setOriginalInks(event.target.checked)} />
+          {clear ? 'Show published background' : 'Show original colours · downloads keep these inks'}
+        </label>}
         <div className="parties__file-links">
+          {clear && <a href={assetUrl(clear)} download>Download transparent SVG</a>}
           {vector && <a href={assetUrl(vector.file)} download>{vector.provenance === 'reconstruction' ? 'Download reconstructed SVG' : vector.provenance === 'third-party' ? 'Download third-party SVG' : 'Download SVG'}</a>}
           {vector?.file !== asset.file && <a href={assetUrl(asset.file)} download>Download original {asset.format}</a>}
           {asset.companions.map((file) => <a key={file} href={assetUrl(file)} download>Download cropped PDF</a>)}

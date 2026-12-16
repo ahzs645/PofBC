@@ -37,7 +37,15 @@ try {
       assert.ok(html.includes(`logos=collected-${district.id}`), district.id)
       const collection = COLLECTED_COLLECTIONS.find(({ id }) => id === `collected-${district.id}`)
       assert.equal(collection.cover, primaryDistrictDesign(district).id)
-      assert.equal(collection.entries[0].asset.id, primaryDistrictLogo(district).id)
+      const cover = collection.entries.find(({ id }) => id === collection.cover)
+      const published = primaryDistrictLogo(district)
+      assert.equal(cover.asset.format, 'svg', district.id)
+      if (cover.asset.reconstruction) {
+        assert.equal(cover.asset.variantOf, published.id, district.id)
+        assert.ok(cover.versions.some(({ file }) => file === published.file), district.id)
+      } else {
+        assert.equal(cover.asset.id, published.id, district.id)
+      }
       assert.ok(html.includes(`src="/PofBC/${primaryDistrictLogo(district).file}"`), district.id)
     }
     for (const entry of collectedEntriesOf(district.id)) {

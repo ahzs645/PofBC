@@ -27,8 +27,24 @@ test('the School districts view shows the gallery’s artwork, not the raw publi
       if (COLLECTED_DISPLAY[entry.asset.id]) assert.match(entry.html, /identity-display\//, `${district.id}: ${entry.id}`)
     }
   }
-  // Most districts' cover logos are drawn as vectors: source vectors, or reconstructions labelled as such.
-  assert.ok(covers['Source vector'] + covers.Reconstruction > covers['Published image'] * 3, JSON.stringify(covers))
+  assert.equal(covers['Published image'], 0)
+})
+
+test('every archived school design has a standalone vector and an unbacked preview on both themes', () => {
+  for (const district of withLogos) {
+    for (const theme of ['light', 'dark']) {
+      const { entries } = districtLogos(district.id, theme)
+      for (const { id, asset, html, ground, preview, label } of entries) {
+        assert.ok(label, id)
+        assert.equal(asset.format, 'svg', id)
+        assert.equal(asset.isVector, true, id)
+        assert.ok(!asset.containsRaster, id)
+        assert.equal(ground, 'page', id)
+        assert.ok(preview && html.includes(preview), id)
+        assert.doesNotMatch(html, /data-plate/, id)
+      }
+    }
+  }
 })
 
 test('a dark page gets the dark display copy where one is drawn for it', () => {

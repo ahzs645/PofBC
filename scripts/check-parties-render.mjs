@@ -14,6 +14,8 @@ const server = await createServer({ root, configFile: false, plugins: [react()],
 const previousLocation = globalThis.location
 try {
   const { PartiesView } = await server.ssrLoadModule('/src/parties/PartiesView.jsx')
+  const { PARTY_DISPLAY } = await server.ssrLoadModule('/src/parties/partyDisplay.js')
+  const preview = (asset) => PARTY_DISPLAY[asset.vector?.file]?.light ?? asset.vector?.file ?? asset.preview
   const { PARTIES } = await server.ssrLoadModule('/src/parties/parties.js')
   const render = (params) => {
     globalThis.location = new URL(`https://example.test/PofBC/?${new URLSearchParams({ view: 'parties', ...params })}`)
@@ -31,6 +33,10 @@ try {
   }
   const directory = render({})
   checkImages(directory, 'directory')
+  assert.doesNotMatch(directory, /class="parties__preview[^"]*" data-ground=/)
+  for (const { logo } of PARTIES) {
+    if (logo) assert.ok(directory.includes(`src="/PofBC/${preview(logo)}"`), logo.id)
+  }
   assert.equal((directory.match(/class="gallery__collection"/g) ?? []).length, PARTIES.filter((party) => party.files).length)
   assert.ok(directory.indexOf('Search party logos') < directory.indexOf('Explore party lineages'))
   assert.equal((render({ 'party-scope': 'all' }).match(/class="gallery__collection"/g) ?? []).length, PARTIES.length)
@@ -43,14 +49,14 @@ try {
       const detail = render({ party: party.id, 'party-design': design.id })
       assert.ok(detail.includes('class="parties__design"'), design.id)
       assert.ok(detail.includes(`href="/PofBC/${design.representative.file}"`), design.id)
-      if (design.representative.vector) assert.ok(detail.includes(`src="/PofBC/${design.representative.vector.file}"`), design.id)
+      if (design.representative.vector) assert.ok(detail.includes(`src="/PofBC/${preview(design.representative)}"`), design.id)
       checkImages(detail, design.id)
       for (const asset of design.assets) {
         const variant = render({ party: party.id, 'party-design': design.id, 'party-file': asset.id })
         for (const file of [asset.file, asset.vector?.file, ...asset.companions].filter(Boolean)) {
           assert.ok(variant.includes(`href="/PofBC/${file}"`), asset.id)
         }
-        assert.ok(variant.includes(`src="/PofBC/${asset.vector?.file ?? asset.preview}"`), asset.id)
+        assert.ok(variant.includes(`src="/PofBC/${preview(asset)}"`), asset.id)
       }
     }
   }

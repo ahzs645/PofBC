@@ -5,7 +5,7 @@
 // would vanish on a dark page). Loaded on demand, like galleryLogos.js for the government panel.
 
 import { collectionById, entriesOf } from './collections.js'
-import { defaultCollectedAsset, onPage, tileArt } from './tileArt.js'
+import { collectedDisplay, defaultCollectedAsset, onPage, tileArt } from './tileArt.js'
 
 const kindOf = (asset) => asset.reconstruction ? 'Reconstruction' : asset.isVector ? 'Source vector' : 'Published image'
 
@@ -26,10 +26,11 @@ export const districtLogos = (districtId, theme = 'light') => {
       const asset = entry.kind === 'collected' ? defaultCollectedAsset(entry, theme) : entry.asset
       return {
         id: entry.id,
-        label: entry.label,
+        label: entry.label ?? asset?.label,
         years: entry.years,
         note: entry.note,
         asset,
+        preview: asset && collectedDisplay(asset, theme)?.file,
         kind: asset ? kindOf(asset) : null,
         versions: entry.versions?.length ?? 1,
         ground: onPage(entry, theme) ? 'page' : 'own',

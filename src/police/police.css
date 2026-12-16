@@ -226,8 +226,7 @@
 .police__toolbar input[type="search"] { padding-inline-end: 12px; }
 .police__record, .police-history__events > li { scroll-margin-top: 90px; }
 .police__record-art { font-size: .74rem; font-weight: 550; }
-.police-art__preview { display: grid; place-items: center; overflow: hidden; background: #fff; border-radius: 5px; }
-.police-art__preview[data-ground="dark"] { background: #1d3453; }
+.police-art__preview { display: grid; place-items: center; overflow: hidden; background: transparent; border-radius: 5px; }
 .police-art__preview img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .police__record .police-art__preview { display: none; }
 .police-art { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
