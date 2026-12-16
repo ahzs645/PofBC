@@ -88,7 +88,7 @@ export const FPBC_COLLECTION = {
       versionLabel: 'White (SVG)', sourceGround: 'dark', darkBackground: true, file: dir + 'fpbc-prescribed-fire-2025-white.svg',
       sourcePage: fireStandards.url + '#page=1',
       sourceLocator: 'Competence Standards: Prescribed Fire, cover (PDF p. 1), upper left, on navy #284252',
-      notes: 'The same logo in white, on the navy cover of FPBC’s prescribed fire competence standards. The website serves a white horizontal PNG of it, uploaded in September 2026.',
+      notes: 'The same logo in white, on the navy cover of FPBC’s prescribed fire competence standards. The fpbc.ca home page shows a 300 × 128 pixel PNG of it, served from the dev.fpbc.ca media library, where it was uploaded in September 2026.',
       fidelityNote: 'The 36 filled paths of the logo, all white #ffffff, kept unchanged. The cover’s navy ground, title and tree are left out. The PDF holds no images.',
       extraction: { method: 'MuPDF SVG export of the 36 logo paths (scripts/pdf_vector_region.py)', page: 1, pdfBounds: [38.35, 93.66, 313.15, 179.34] },
       sha256: '07f3059c428b6f6c8a94eb093892d99e54bfab0519ca62e6bb9de189f48837e4'

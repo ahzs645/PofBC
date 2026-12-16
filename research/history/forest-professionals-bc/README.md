@@ -144,7 +144,9 @@ Both readings are kept, the record's in the item's `check`, so nothing is silent
   - Both were exported with MuPDF via `scripts/pdf_vector_region.py`, with no paths changed.
   - Other colourways seen only as rasters:
     - full colour, `wp-content/uploads/2023/01/Forest-Professionals-BC-logo-horizontal-colour@1x.png`;
-    - white, `wp-content/uploads/2026/09/Forest-Professionals-BC-logo-horizontal-white@1x.png`.
+    - white, <https://dev.fpbc.ca/wp-content/uploads/2026/09/Forest-Professionals-BC-logo-horizontal-white@1x.png>.
+      It is on the dev site's media library only (404 on www). The www home page shows its 300 × 128
+      thumbnail, served from dev.fpbc.ca.
   - The WordPress media library holds no SVG, EPS or AI files.
   - Fourteen other recent FPBC PDFs carry the logo only as a bitmap, or have no logo. These include
     the 2025 Annual Report, the 2026 bylaws, board governance and the sponsorship prospectus.
