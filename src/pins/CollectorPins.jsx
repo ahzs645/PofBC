@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { Disclosure } from '../site/Disclosure.jsx'
 import { dimensions, SizeDrawing, SizePanel, OutlineStats } from './Physical.jsx'
 import './pins.css'
 
@@ -304,8 +305,7 @@ function Study({ data, item, go, onClose, start, sequence }) {
                       {view.tolerance} px.
                     </div>
                   )}
-                  <details>
-                    <summary>How to read this comparison</summary>
+                  <Disclosure summary="How to read this comparison">
                     <p>
                       The photograph is aligned to the drawing using its bounds, angle or four corners. The check
                       uses colour contrast along edges inside the silhouette, excluding the outer margin. The
@@ -318,7 +318,7 @@ function Study({ data, item, go, onClose, start, sequence }) {
                         fitted to the same photograph. The edge map always shows the reconstruction.
                       </p>
                     )}
-                  </details>
+                  </Disclosure>
                 </>
               )}
             </>
@@ -471,8 +471,7 @@ function Study({ data, item, go, onClose, start, sequence }) {
             </section>
           )}
           {construction.length > 0 && (
-            <details>
-              <summary>Modern construction references</summary>
+            <Disclosure summary="Modern construction references">
               {construction.map((s) => (
                 <p key={s.url}>
                   {s.note}{' '}
@@ -481,10 +480,9 @@ function Study({ data, item, go, onClose, start, sequence }) {
                   </a>
                 </p>
               ))}
-            </details>
+            </Disclosure>
           )}
-          <details>
-            <summary>Source files</summary>
+          <Disclosure summary="Source files">
             {Object.entries(data.frames)
               .filter(([, v]) => v.some((o) => o.id === item.id))
               .map(([key]) => (
@@ -494,7 +492,7 @@ function Study({ data, item, go, onClose, start, sequence }) {
                   <small>{data.files[key].file}</small>
                 </p>
               ))}
-          </details>
+          </Disclosure>
         </aside>
       </div>
     </article>

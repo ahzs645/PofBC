@@ -274,14 +274,10 @@
 .pin-legend span:nth-child(3):before {
   background: #fa7056;
 }
-.pin-archive details {
+.pin-archive .disclosure {
   margin-top: 16px;
   font-size: 14px;
   overflow-wrap: anywhere;
-}
-.pin-archive summary {
-  cursor: pointer;
-  font-weight: 600;
 }
 .pin-study aside {
   padding: clamp(16px, 2.2vw, 34px);
@@ -443,7 +439,7 @@
   position: absolute;
   inset: 0 5%;
 }
-.pin-work:has(details[open]) {
+.pin-work:has(.disclosure[open]) {
   position: static;
 }
 .pin-shadow {

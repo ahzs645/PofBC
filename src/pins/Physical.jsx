@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Disclosure } from '../site/Disclosure.jsx'
 import { heightAt, scaleModel, sizedSvg, sizeOptions } from './size.js'
 
 export const mm = (value) => +value.toFixed(2)
@@ -59,8 +60,7 @@ export function OutlineStats({ item, url, view, opacity, onOpacity }) {
           </div>
         </div>
       ))}
-      <details>
-        <summary>How the rim is checked</summary>
+      <Disclosure summary="How the rim is checked">
         <p>
           At 256 evenly spaced positions, the check looks across the outline for the nearest distinct change of
           colour within {o.range} px. Coral marks a change beyond the tolerance. Cream means the edge is faint,
@@ -70,7 +70,7 @@ export function OutlineStats({ item, url, view, opacity, onOpacity }) {
           The photo is aligned by its bounds or corners. Shadows, printed rings and embroidery can also produce
           edges. This check cannot verify physical size or the identity of a die.
         </p>
-      </details>
+      </Disclosure>
     </>
   )
 }
@@ -229,8 +229,7 @@ export function SizePanel({ item, width, setWidth, vector, model, on3D }) {
         </button>
       </div>
       {error && <p role="alert">Could not prepare this download. Try the original in the object record.</p>}
-      <details>
-        <summary>Scale and construction</summary>
+      <Disclosure summary="Scale and construction">
         <p>{item.review.dimension}</p>
         <p>
           The outline has a 0.5 mm margin. Its centreline follows the cut. Scaling preserves the aspect ratio. The
@@ -258,7 +257,7 @@ export function SizePanel({ item, width, setWidth, vector, model, on3D }) {
             . The larger previews retain this piece’s mounting.
           </p>
         )}
-      </details>
+      </Disclosure>
     </div>
   )
 }

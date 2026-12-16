@@ -22,6 +22,7 @@ for (const f of readdirSync(dir, { recursive: true })) {
 const result = await build({
   stdin: {
     contents: `import {createRoot} from 'react-dom/client'
+  import './src/site/site.css'
   import CollectorPins from './src/pins/CollectorPins.jsx'
   createRoot(document.getElementById('pins')).render(<CollectorPins/>)`,
     resolveDir: process.cwd(),
@@ -40,7 +41,7 @@ const compiled = (ext) => result.outputFiles.find((f) => f.path.endsWith(ext)).t
 const licenses = ['three', 'react', 'react-dom']
   .map((name) => readFileSync('node_modules/' + name + '/LICENSE', 'utf8'))
   .join('\n')
-const html = `<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
+const html = `<!doctype html><html lang="en-CA" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,"><title>British Columbia · Pins, badges &amp; patches</title>
 <style>body{margin:0;background:#ecece6;color:#202a25}#pins{margin:auto;max-width:1480px;padding:clamp(12px,3.6vw,54px)}${compiled('.css')}</style>
