@@ -177,3 +177,16 @@
 .gov-history__members strong { text-align: right; font-variant-numeric: tabular-nums; }
 .gov-history__bar { height: 10px; border-radius: 0 3px 3px 0; background: linear-gradient(to right, var(--gov-chip-established) var(--share), transparent var(--share)); }
 .gov-history__list { margin-top: 12px; }
+.gov-history__publication + .gov-history__publication { margin-top: 20px; }
+.gov-history__publication cite { font-style: italic; }
+.gov-history__page { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: start; margin: 12px 0; }
+.gov-history__page-image { display: block; }
+.gov-history__page-image img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent); }
+.gov-history__page-heading { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: var(--gov-ink-2); }
+.gov-history__credits { margin: 0; padding-left: 0; }
+.gov-history__credits .gov-events__item { grid-template-columns: minmax(0, 1fr); }
+.gov-history__credits q { quotes: none; }
+@media (max-width: 640px) {
+  .gov-history__page { grid-template-columns: minmax(0, 1fr); }
+  .gov-history__page-image { max-width: 240px; }
+}

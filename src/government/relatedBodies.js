@@ -5,6 +5,7 @@
 import { RURAL_HEALTH_BODIES, ruralConnectionsOf } from './ruralHealth.js'
 import { FORREX_RELATED_BODY } from './forrex.js'
 import { FPBC_RELATED_BODY } from './forestProfessionals.js'
+import { BCWI_RELATED_BODY } from './bcWomensInstitute.js'
 import { SCHOOL_RELATED_BODIES } from '../schools/integration.js'
 import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { REGIONAL_DISTRICT_RELATED_BODIES } from '../gallery/regionalDistricts.js'
@@ -54,6 +55,7 @@ export const RELATED_BODY_KINDS = {
   'joint-committee': 'Joint committee',
   'professional-association': 'Professional association',
   'professional-regulator': 'Professional regulatory body',
+  'rural-institute': 'Rural institute continued by statute',
   'medical-division': 'Division of family practice',
   'clinical-network': 'Clinical network',
   'health-research-network': 'Health research network',
@@ -96,6 +98,7 @@ export const RELATED_BODY_GROUPS = [
   { id: 'rural-health', label: 'Rural health and medical practice', kinds: ['nonprofit-society', 'joint-committee', 'professional-association', 'medical-division', 'clinical-network', 'health-research-network'] },
   { id: 'funded', label: 'Provincially funded research and grant-makers', kinds: ['research-funder', 'research-institute', 'grant-making-society', 'program-delivery-society', 'statutory-trust', 'charitable-foundation'] },
   { id: 'professions', label: 'Professional regulators', kinds: ['professional-regulator'] },
+  { id: 'rural', label: 'Rural and farm institutes', kinds: ['rural-institute'] },
   { id: 'learning', label: 'Education and science', kinds: ['public-university', 'public-college', 'public-institute', 'charitable-society', 'members-society'] }
 ]
 
@@ -123,6 +126,7 @@ export const RELATED_BODIES = [
   ...REGIONAL_DISTRICT_RELATED_BODIES,
   FORREX_RELATED_BODY,
   FPBC_RELATED_BODY,
+  BCWI_RELATED_BODY,
   ...RURAL_HEALTH_BODIES,
   ...PUBLIC_ACCOUNTS_RELATED_BODIES,
   ...POST_SECONDARY_RELATED_BODIES,

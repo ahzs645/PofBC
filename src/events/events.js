@@ -52,6 +52,17 @@ const colonyAct = {
   locator: '21 & 22 Victoria, c. 99, 2 August 1858',
   note: 'The British Parliament set out the territory and government of the mainland colony.'
 }
+const centennialAct = {
+  title: 'Centennial Celebration Act, S.B.C. 1956, c. 56',
+  url: 'https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstatspsl/869902928',
+  locator: 'Assented to 2 March 1956; ss. 2, 10(k), 17 and 19',
+  note: 'Created the British Columbia Centennial Committee, gave it sole custody and use of an emblem and let the Province proclaim a centenary holiday.'
+}
+const womensInstitute = {
+  title: 'Adventures in Cooking (1958), British Columbia Women’s Institutes (bookseller’s listing)',
+  url: 'https://www.antiqbook.com/boox/nort/613h2072.shtml',
+  note: 'The acknowledgments page, kept with the BC Women’s Institute record, thanks the B.C. Centennial Committee first.'
+}
 const centenaryPrints = {
   title: 'B.C. Centenary print samples and reconstruction notes',
   url: 'https://github.com/ahzs645/PofBC/tree/main/artwork/events/bc-centenary-1958',
@@ -149,16 +160,30 @@ export const EVENTS = [
         references: [colonyAct]
       },
       {
+        key: 'committee', date: '2 March 1956', dateTime: '1956-03-02',
+        title: 'A committee in law, and its emblem',
+        description: 'The Centennial Celebration Act created the British Columbia Centennial Committee to organize the celebration. It could select an emblem and have sole custody and use of it; anyone using the emblem without its written authorization could be fined up to fifty dollars.',
+        references: [centennialAct]
+      },
+      {
         key: 'emblem', date: '1958', dateTime: '1958',
         title: 'One anniversary, several emblems',
         description: 'The black print spells out CENTENARY below the harbour. The gold print puts waves in its place. A colour version on an Evergreen Press piece omits the lettering and dates.',
         references: [centenaryPrints]
+      },
+      {
+        key: 'cookbook', date: '1958', dateTime: '1958',
+        title: 'The Women’s Institutes’ centennial project',
+        description: 'Adventures in Cooking, a cookbook of recipes from institutes across the province, printed by the Evergreen Press. Its acknowledgments thank the B.C. Centennial Committee, the Department of Agriculture and the Travel Bureau’s photographers.',
+        references: [womensInstitute]
       }
     ],
     related: [
       { title: 'Black, gold and colour versions', section: 'Logos', to: { view: 'gallery', mark: BC_CENTENARY_PLACE.event } },
+      { title: 'BC Women’s Institute and its centennial cookbook', section: 'Government · Related organizations', to: { view: 'government', mode: 'related', node: 'bc-womens-institute' } },
+      { title: 'Legislative Assembly, 1956', section: 'Government', to: { view: 'government', node: 'legislative-assembly', year: 1956 } },
       { title: 'BC Forest Service Centenary', section: 'Events', to: FOREST_SERVICE_CENTENARY_PLACE }
     ],
-    sources: [colonyAct, centenaryPrints]
+    sources: [colonyAct, centennialAct, centenaryPrints, womensInstitute]
   }
 ]

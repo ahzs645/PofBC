@@ -40,7 +40,7 @@ const ORDER_PATTERNS = [
 ]
 // An Act's short title: capitalized words ending in "Act", with an optional year that is part of the
 // title ("Budget Measures Implementation Act, 2002"). "The Act" or "1916 Act" names nothing.
-const ACT = /\b((?:[A-Z][\w’'.-]*)(?:\s+(?:[A-Z][\w’'.-]*|of|and|the|for|on|in|to|de|des|du))*?\s+Act\b(?:\s+Amendment\s+Act\b)?(?:\s+\(No\.\s*\d+\))?)(?:,?\s+(\d{4})\b)?(?:\s*\(?\[?(?:SBC|S\.B\.C\.|RSBC|R\.S\.B\.C\.)\s*(\d{4})\]?,?\s*c\.\s*(\d+)\)?)?/g
+const ACT = /\b((?:[A-Z][\w’'.-]*)(?:\s+(?:[A-Z][\w’'.-]*|of|and|the|for|on|in|to|de|des|du))*?\s+Act\b(?:\s+Amendment\s+Act\b)?(?:\s+\(No\.\s*\d+\))?)(?:,?\s+(\d{4})\b)?(?:\s*\(?\[?(SBC|S\.B\.C\.|RSBC|R\.S\.B\.C\.)\s*(\d{4})\]?,?\s*c\.\s*(\d+)\)?)?/g
 const NOT_A_TITLE = /^(The|This|That|An?|Its|New|Modern|Former|Federal|Provincial)\s+Act$/
 
 /** The instruments a piece of text names, each once. */
@@ -59,7 +59,8 @@ export const readInstruments = (text) => {
     // A year that is part of the short title stays in it; a chapter citation is kept as a citation.
     const titled = match[2] ? `${name}, ${match[2]}` : name
     const id = `act-${slug(titled)}`
-    const citation = match[3] ? `SBC ${match[3]}, c. ${match[4]}` : null
+    // A revised statute (RSBC) keeps its prefix: R.S.B.C. 1996, c. 133 is not an Act of the 1996 session.
+    const citation = match[4] ? `${/^R/.test(match[3]) ? 'RSBC' : 'SBC'} ${match[4]}, c. ${match[5]}` : null
     const entry = found.get(id) ?? { id, type: 'act', title: titled, citations: [] }
     if (citation && !entry.citations.includes(citation)) entry.citations.push(citation)
     found.set(id, entry)
