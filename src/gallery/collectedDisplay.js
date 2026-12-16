@@ -6764,6 +6764,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "abcfp-arched-tree": {
+  "light": {
+   "file": "identity-display/abcfp-arched-tree.light.svg",
+   "aspect": 2.6187,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/abcfp-arched-tree.light.svg",
+   "aspect": 2.6187,
+   "recoloured": false
+  }
+ },
  "bcgs-centennial-vector-1995": {
   "light": {
    "file": "identity-display/bcgs-centennial-vector-1995.light.svg",

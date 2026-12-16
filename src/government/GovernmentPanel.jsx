@@ -32,6 +32,7 @@ import { initiativesForBody } from '../initiatives/initiatives.js'
 import { commissionById } from '../gallery/commissionHistory.js'
 import { CARDS } from '../cards/catalogue.js'
 import { SiteLink } from '../site/navigation.jsx'
+import { reciprocalConnectionsTo, relatedBodyPlace } from './relatedBodies.js'
 import { partyPlaceFor } from '../parties/partyLinks.js'
 import { areaById, healthMapLink } from '../health/healthStoryData.js'
 import { courtPlaceForGovernmentBody } from '../courts/courtBodyLinks.js'
@@ -882,6 +883,13 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
         <h2 className="gov-card__heading">Cards</h2>
         <ul>{cards.map((card) => <li key={card.id}>
           <SiteLink to={{ view: 'cards', card: card.id }}>{card.title}</SiteLink>
+        </li>)}</ul>
+      </section>}
+      {reciprocalConnectionsTo(node.id).length > 0 && <section className="gov-card">
+        <h2 className="gov-card__heading">Connected organizations outside government</h2>
+        <ul className="gov-related__connections">{reciprocalConnectionsTo(node.id).map(({ body, connection }) => <li key={body.id}>
+          <SiteLink to={relatedBodyPlace(body.id)}>{body.shortName ?? body.name}</SiteLink>
+          <span className="gov-muted">{connection.period && connection.period + ' · '}{connection.description}</span>
         </li>)}</ul>
       </section>}
       {tourism.length > 0 && <section className="gov-card">

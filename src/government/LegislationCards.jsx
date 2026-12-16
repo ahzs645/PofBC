@@ -7,6 +7,8 @@ import { bodiesOfInstrument, instrumentsOfBody, TYPES } from './instruments.js'
 import { FIRST_YEAR, lifeOf, PRESENT_YEAR } from './snapshot.js'
 import { plainLocator, SourceLink } from './AtlasCards.jsx'
 import { AdministeredByCard } from './AmrCards.jsx'
+import { relatedBodyById, relatedBodyPlace } from './relatedBodies.js'
+import { SiteLink } from '../site/navigation.jsx'
 
 const dateOf = (value) => (value ? formatEventDate({ start: String(value) }) : null)
 const clampYear = (year) => Math.min(PRESENT_YEAR, Math.max(FIRST_YEAR, year))
@@ -80,7 +82,11 @@ export const LegislationCard = ({ node, onOpen }) => {
 /** An instrument's own page: what it is, the bodies it stands in a relationship to, and its dated events. */
 export const InstrumentCard = ({ instrument, onGo, onClose }) => {
   const groups = bodiesOfInstrument(instrument)
-  const name = (id) => lifeOf(id)?.name ?? id
+  const name = (id) => lifeOf(id)?.name ?? relatedBodyById(id)?.name ?? id
+  // A body outside government opens in the related bodies catalogue, not on the timeline.
+  const bodyLink = (id, from) => relatedBodyById(id)
+    ? <SiteLink to={relatedBodyPlace(id)}>{name(id)}</SiteLink>
+    : <button type="button" className="gov-link-button" onClick={() => onGo(yearFor(id, from), id)}>{name(id)}</button>
   return (
     <>
     <section className="gov-card">
@@ -97,7 +103,7 @@ export const InstrumentCard = ({ instrument, onGo, onClose }) => {
                 <span className="gov-events__date">{relation.from ? dateOf(relation.from) : relation.asOf ? 'Today' : ''}</span>
                 <span className="gov-events__body">
                   <span className="gov-events__title">
-                    <button type="button" className="gov-link-button" onClick={() => onGo(yearFor(relation.body, relation.from), relation.body)}>{name(relation.body)}</button>
+                    {bodyLink(relation.body, relation.from)}
                     <Provisions provisions={relation.provisions} />
                   </span>
                   {relation.note && !relation.evidence && <span className="gov-events__note">{relation.note}</span>}

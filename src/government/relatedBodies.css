@@ -166,3 +166,14 @@
 @media (min-width: 1024px) {
   .gov.gov-related { grid-template-columns: minmax(400px, 40%) minmax(0, 1fr); }
 }
+
+/* A related body's own history (BodyHistory.jsx). */
+.gov-history__links { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin-left: 12px; }
+.gov-history__check { font-size: 13px; color: var(--gov-ink-2); border-left: 3px solid var(--gov-chip-renamed); padding-left: 8px; margin-top: 4px; }
+.gov-history__timeline { margin-top: 14px; }
+.gov-history__acts .gov-events__item[data-revision] { opacity: 0.8; }
+.gov-history__members { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 6px; }
+.gov-history__members li { display: grid; grid-template-columns: 3.5em minmax(0, 1fr) 4.5em 3em; align-items: center; gap: 10px; }
+.gov-history__members strong { text-align: right; font-variant-numeric: tabular-nums; }
+.gov-history__bar { height: 10px; border-radius: 0 3px 3px 0; background: linear-gradient(to right, var(--gov-chip-established) var(--share), transparent var(--share)); }
+.gov-history__list { margin-top: 12px; }

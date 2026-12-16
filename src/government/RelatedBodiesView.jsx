@@ -8,6 +8,8 @@ import { FundingHistory, SupportProvided } from './FundingHistory.jsx'
 import { LogoCard } from './LogoCard.jsx'
 import { SurveyMarkersCard } from '../survey-markers/SurveyMarkersCard.jsx'
 import { PayTotals } from './PayTotals.jsx'
+import { BodyHistory } from './BodyHistory.jsx'
+import { instrumentsOfBody } from './instruments.js'
 import { initiativesForBody } from '../initiatives/initiatives.js'
 import {
   RELATED_BODIES, RELATED_BODIES_AS_OF, RELATED_BODY_KINDS, groupRelatedBodies, relatedBodyById, relatedBodyPlace, searchRelatedBodies
@@ -17,6 +19,26 @@ import './relatedBodies.css'
 const Money = lazy(() => import('./Money.jsx').then((module) => ({ default: module.Money })))
 
 const LIST_PLACE = { view: 'government', mode: 'related' }
+
+/** The Acts and orders the legislation catalogue relates this body to, each opening its own page. */
+const RelatedLegislation = ({ id }) => {
+  const { groups } = instrumentsOfBody(id)
+  if (!groups.length) return null
+  return (
+    <section className="gov-card" aria-labelledby="related-legislation">
+      <h2 className="gov-card__heading" id="related-legislation">Legislation</h2>
+      {groups.map((group) => <div key={group.kind}>
+        <h3 className="gov-card__subheading">{group.label}</h3>
+        <ul className="gov-related__connections">
+          {group.rows.map(({ instrument, relation }, index) => <li key={instrument.id + index}>
+            <SiteLink to={{ view: 'government', instrument: instrument.id }}>{instrument.title}</SiteLink>
+            <span className="gov-muted">{[relation.from, ...relation.provisions].filter(Boolean).join(' · ')}</span>
+          </li>)}
+        </ul>
+      </div>)}
+    </section>
+  )
+}
 // What gives way, in order, when the breadcrumb is too narrow for the page's own name.
 const FOLD_STEPS = ['list', 'view', 'sun', 'site']
 
@@ -147,6 +169,9 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
             </ul>
           </section>}
 
+          <BodyHistory body={selected} />
+          {!selected.history?.legislation && <RelatedLegislation id={selected.id} />}
+
           {selected.lineage?.length > 0 && <section className="gov-card" aria-labelledby="related-lineage">
             <h2 className="gov-card__heading" id="related-lineage">Earlier names and predecessors</h2>
             <p className="gov-muted">Each opens in the identity register, with its own sources and artwork.</p>
@@ -184,7 +209,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
 
           <section className="gov-card" aria-labelledby="related-sources">
             <h2 className="gov-card__heading" id="related-sources">Sources</h2>
-            <p className="gov-muted">Organization descriptions checked {selected.checked}. The provincial timeline does not yet reconstruct the history of these bodies.</p>
+            <p className="gov-muted">Organization descriptions checked {selected.checked}. {selected.history ? 'Its history above is read from these sources; each row names its own.' : 'The provincial timeline does not yet reconstruct the history of these bodies.'}</p>
             <ul className="gov-related__sources">
               {selected.sources.map((item) => <li key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a></li>)}
             </ul>

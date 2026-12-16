@@ -33,6 +33,7 @@ import { ENDORSED_2019 } from './endorsed2019.js'
 import { CLEANBC_BODY } from './cleanbc.js'
 import { LEGISLATIVE_ASSEMBLY_BODY } from './legislativeAssembly.js'
 import { FORREX_COLLECTION, SIFERP_COLLECTION } from './forrex.js'
+import { FPBC_COLLECTION } from './forestProfessionals.js'
 import { FOREST_GENETICS_BODIES } from './forestGenetics.js'
 import { ACQUIRED_VECTORS } from './acquiredVectorData.js'
 import { COLLECTED_VECTOR_VARIANTS } from './collectedVectorVariants.js'
@@ -58,6 +59,7 @@ const additionalBodies = [
   ...FOREST_GENETICS_BODIES,
   SIFERP_COLLECTION,
   FORREX_COLLECTION,
+  FPBC_COLLECTION,
   ...SURVEY_AND_LIBRARY_BODIES,
   CLEANBC_BODY, ENDORSED_2019,
   LEGISLATIVE_ASSEMBLY_BODY,

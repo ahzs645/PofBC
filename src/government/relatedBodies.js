@@ -4,6 +4,7 @@
 
 import { RURAL_HEALTH_BODIES, ruralConnectionsOf } from './ruralHealth.js'
 import { FORREX_RELATED_BODY } from './forrex.js'
+import { FPBC_RELATED_BODY } from './forestProfessionals.js'
 import { SCHOOL_RELATED_BODIES } from '../schools/integration.js'
 import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { REGIONAL_DISTRICT_RELATED_BODIES } from '../gallery/regionalDistricts.js'
@@ -52,6 +53,7 @@ export const RELATED_BODY_KINDS = {
   'nonprofit-society': 'Nonprofit society',
   'joint-committee': 'Joint committee',
   'professional-association': 'Professional association',
+  'professional-regulator': 'Professional regulatory body',
   'medical-division': 'Division of family practice',
   'clinical-network': 'Clinical network',
   'health-research-network': 'Health research network',
@@ -93,6 +95,7 @@ export const RELATED_BODY_GROUPS = [
   { id: 'development', label: 'Economic development', kinds: ['development-trust', 'development-society'] },
   { id: 'rural-health', label: 'Rural health and medical practice', kinds: ['nonprofit-society', 'joint-committee', 'professional-association', 'medical-division', 'clinical-network', 'health-research-network'] },
   { id: 'funded', label: 'Provincially funded research and grant-makers', kinds: ['research-funder', 'research-institute', 'grant-making-society', 'program-delivery-society', 'statutory-trust', 'charitable-foundation'] },
+  { id: 'professions', label: 'Professional regulators', kinds: ['professional-regulator'] },
   { id: 'learning', label: 'Education and science', kinds: ['public-university', 'public-college', 'public-institute', 'charitable-society', 'members-society'] }
 ]
 
@@ -119,6 +122,7 @@ export const RELATED_BODIES = [
   ...TOURISM_RELATED_BODIES,
   ...REGIONAL_DISTRICT_RELATED_BODIES,
   FORREX_RELATED_BODY,
+  FPBC_RELATED_BODY,
   ...RURAL_HEALTH_BODIES,
   ...PUBLIC_ACCOUNTS_RELATED_BODIES,
   ...POST_SECONDARY_RELATED_BODIES,
@@ -248,6 +252,20 @@ export const RELATED_BODIES = [
 
 const BY_ID = new Map(RELATED_BODIES.map((body) => [body.id, body]))
 export const relatedBodyById = (id) => BY_ID.get(id) ?? null
+
+/**
+ * Related bodies that list a government node among their connections and ask for it to be shown back
+ * there (`reciprocal`), with each connection as the body records it.
+ */
+const RECIPROCAL = new Map()
+for (const body of RELATED_BODIES) {
+  for (const connection of body.relationships) {
+    if (!connection.reciprocal) continue
+    if (!RECIPROCAL.has(connection.id)) RECIPROCAL.set(connection.id, [])
+    RECIPROCAL.get(connection.id).push({ body, connection })
+  }
+}
+export const reciprocalConnectionsTo = (id) => RECIPROCAL.get(id) ?? []
 
 /** Existing government deep links resolve these IDs to the current catalogue, never to an old year. */
 export const relatedBodyPlace = (id) => relatedBodyById(id) ? { view: 'government', mode: 'related', node: id } : null
