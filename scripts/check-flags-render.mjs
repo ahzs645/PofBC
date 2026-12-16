@@ -124,7 +124,7 @@ try {
     const page = render({})
     const counts = collectionCounts()
     const shownCounts = elements(byClass(page, 'flags__counts')[0], 'dd').map((node) => Number(text(node)))
-    assert.deepEqual(shownCounts, [counts.flags, counts.vectors, counts.rasters], 'headline counts do not match the catalogue')
+    assert.deepEqual(shownCounts, [counts.flags, counts.vectors, counts.reconstructions], 'headline counts do not match the catalogue')
     const cards = byClass(page, 'flags__card')
     assert.equal(cards.length, FLAGS.length, 'catalogue omits or duplicates a record')
     for (const flag of FLAGS) {
@@ -139,7 +139,9 @@ try {
     }
   })
 
-  for (const [filter, expected] of [['vector', FLAGS.filter((flag) => isVector(flag.artwork))], ['raster', FLAGS.filter((flag) => !isVector(flag.artwork))]]) {
+  for (const [filter, expected] of [['vector', FLAGS.filter((flag) => isVector(flag.artwork))], ['raster', FLAGS.filter((flag) =>
+    !isVector(flag.artwork) || flag.references?.some((item) => /\.(webp|png|gif|jpe?g)$/i.test(item.file ?? '')))],
+    ['reconstruction', FLAGS.filter((flag) => flag.artwork.kind === 'reconstruction')]]) {
     check(`${filter} catalogue`, () => {
       const page = render({ 'flag-format': filter })
       assert.equal(byClass(page, 'flags__card').length, expected.length, `${filter}: rendered count differs from actual artwork formats`)

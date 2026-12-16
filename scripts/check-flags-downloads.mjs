@@ -95,7 +95,8 @@ try {
     assertAttribution(strFromU8(pieceZip['ATTRIBUTION.md']), piece)
   }
 
-  const raster = FLAGS.find((flag) => !isVector(flag.artwork))
+  const rebuilt = FLAGS.find((flag) => flag.reconstruction?.status === 'rebuilt')
+  const raster = { ...rebuilt, artwork: rebuilt.references.find((item) => item.kind === 'raster') }
   await downloadVectorBundle([vectors[0], raster])
   const selectionZip = unzipSync(await readSaved('pofbc-flags-svg.zip'))
   assert.equal(Object.keys(selectionZip).filter((name) => name.endsWith('.svg')).length, 1, 'Filtered download included a raster or unrelated vector')

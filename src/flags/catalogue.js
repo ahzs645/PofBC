@@ -5,6 +5,7 @@ import existing from './data/existing.json' with { type: 'json' }
 import imported from './data/imported.json' with { type: 'json' }
 import tourism from './data/tourism.json' with { type: 'json' }
 import pieces from './data/components.json' with { type: 'json' }
+import rebuilt from './data/rebuilt.json' with { type: 'json' }
 import matches from './data/matches.json' with { type: 'json' }
 
 export const FLAG_CATEGORIES = [
@@ -29,7 +30,7 @@ export const EVIDENCE_LABELS = {
   official: 'Official record', documented: 'Documented depiction', reported: 'Reported use', proposed: 'Proposal'
 }
 export const RECONSTRUCTION_LABELS = {
-  'not-needed': 'Vector available', ready: 'Pieces available', partial: 'Some pieces available',
+  rebuilt: 'About this reconstruction', 'not-needed': 'Vector available', ready: 'Pieces available', partial: 'Some pieces available',
   'needs-reference': 'Further reference needed'
 }
 
@@ -71,8 +72,45 @@ export const combineFlagRecords = (records, reviewedMatches = []) => {
   return [...byId.values()]
 }
 
+// Keep each source file intact. A changed reference needs review before reusing its drawing.
+const withReconstruction = (flag) => {
+  const drawing = rebuilt[flag.id]
+  const original = flag.artwork
+  if (!drawing || isVector(original)) return flag
+  const { referenceSha256, elements = [], ...geometry } = drawing
+  if (referenceSha256 !== original.sha256) throw new Error(`Changed flag reference for ${flag.id}`)
+  const shareAlike = [...elements, original].find((item) => item.license?.startsWith('CC BY-SA'))
+  const credits = ['PofBC reconstruction', ...elements.map((item) => item.credit)].join(' · ')
+  const extraSources = elements.map((item) => ({
+    title: `Vector artwork · ${item.credit}`, url: item.sourceUrl, type: 'artwork'
+  }))
+  const reference = {
+    ...original, label: flag.heraldryId ? 'Register illustration' : 'Original reference',
+    notes: original.method
+  }
+  return {
+    ...flag,
+    summary: flag.id === 'commons-powell-river-flag-5653240331'
+      ? 'A photograph documents this civic arms flag. Folds obscure portions of the arms and lettering.'
+      : flag.summary,
+    artwork: {
+      ...geometry, file: `flags/reconstructed/${flag.id}.svg`, format: 'svg', kind: 'reconstruction',
+      containsRaster: false, sourceUrl: original.sourceUrl, credit: credits,
+      license: shareAlike?.license ?? 'Underlying artwork retains its original rights. See the reference credits.',
+      licenseUrl: shareAlike?.licenseUrl ?? null, elements
+    },
+    sources: unique([...flag.sources, ...extraSources], (item) => item.url),
+    references: unique([reference, ...(flag.references ?? [])], (item) => item.file),
+    reconstruction: {
+      status: 'rebuilt', missing: [],
+      notes: 'This independent drawing interprets the published reference. Colours, proportions and fine details may differ from the original flag.'
+    }
+  }
+}
+
 const categoryOrder = (id) => FLAG_CATEGORIES.findIndex((category) => category.id === id)
 export const FLAGS = combineFlagRecords([...existing, ...imported, ...tourism], matches)
+  .map(withReconstruction)
   .sort((a, b) => categoryOrder(a.category) - categoryOrder(b.category) || a.title.localeCompare(b.title, 'en-CA'))
 export const COMPONENTS = pieces
 export const flagById = (id) => FLAGS.find((flag) => flag.id === id || flag.aliases?.includes(id)) ?? null
@@ -84,12 +122,15 @@ const searchText = (item) => searchable([
   ...(item.tags ?? []), ...(item.sources ?? []).map((source) => source.title)
 ].filter(Boolean).join(' '))
 
+export const rasterReference = (flag) => flag.references?.find((item) =>
+  /\.(webp|png|gif|jpe?g)$/i.test(item.file ?? ''))
+
 export const filterFlags = (flags, { query = '', category = 'all', format = 'all' } = {}) => {
   const terms = searchable(query).trim().split(/\s+/).filter(Boolean)
   return flags.filter((flag) => {
     if (category !== 'all' && flag.category !== category) return false
     if (format === 'vector' && !isVector(flag.artwork)) return false
-    if (format === 'raster' && isVector(flag.artwork)) return false
+    if (format === 'raster' && isVector(flag.artwork) && !rasterReference(flag)) return false
     if (format === 'reconstruction' && flag.artwork.kind !== 'reconstruction') return false
     if (format === 'pieces' && !(flag.components?.length)) return false
     return terms.every((term) => searchText(flag).includes(term))
@@ -100,6 +141,7 @@ export const collectionCounts = (flags = FLAGS) => ({
   flags: flags.length,
   vectors: flags.filter((flag) => isVector(flag.artwork)).length,
   rasters: flags.filter((flag) => !isVector(flag.artwork)).length,
+  reconstructions: flags.filter((flag) => flag.artwork.kind === 'reconstruction').length,
   withPieces: flags.filter((flag) => flag.components?.length).length
 })
 

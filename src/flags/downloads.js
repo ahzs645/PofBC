@@ -50,6 +50,9 @@ export const downloadVectorBundle = async (flags, onProgress = () => {}) => {
   files['ATTRIBUTION.md'] = strToU8('# Flags of British Columbia\n\nEach drawing retains the terms of its source. Community drawings and reconstructions are identified in catalogue.json.\n\n' + selected.map((flag) => [
     `## ${flag.title}`, `File: artwork/${flag.id}.svg`, `Credit: ${flag.artwork.credit}`, `Reuse: ${flag.artwork.license}`,
     flag.artwork.licenseUrl ? `Terms: ${flag.artwork.licenseUrl}` : '', `Source: ${flag.artwork.sourceUrl}`,
+    flag.artwork.method,
+    ...(flag.references ?? []).map((item) => [item.label ?? item.title, item.credit, item.license, item.licenseUrl, item.sourceUrl].filter(Boolean).join(' · ')),
+    ...(flag.artwork.elements ?? []).map((item) => [item.credit, item.license, item.licenseUrl, item.sourceUrl].filter(Boolean).join(' · ')),
     ...flag.sources.map((source) => `- ${source.title}: ${source.url}`)
   ].filter(Boolean).join('\n\n')).join('\n\n'))
   saveBlob(new Blob([zipSync(files, { level: 6 })], { type: 'application/zip' }), 'pofbc-flags-svg.zip')

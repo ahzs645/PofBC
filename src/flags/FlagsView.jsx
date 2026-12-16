@@ -7,14 +7,14 @@ import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
 import { writeHistory } from '../site/browserHistory.js'
 import {
   FLAGS, COMPONENTS, FLAG_CATEGORIES, ARTWORK_LABELS, EVIDENCE_LABELS, RECONSTRUCTION_LABELS,
-  flagById, componentById, categoryLabel, collectionCounts, filterFlags, isVector
+  rasterReference, flagById, componentById, categoryLabel, collectionCounts, filterFlags, isVector
 } from './catalogue.js'
 import { assetUrl } from './assets.js'
 import { readFlagPlace, flagPlaceParams, flagPlaceUrl } from './flagPlace.js'
 import { downloadCatalogue, downloadVectorBundle, downloadPieceBundle } from './downloads.js'
 import './flags.css'
 
-const DESCRIPTION = 'British Columbia’s flags, their source artwork, and the pieces available to reconstruct them.'
+const DESCRIPTION = 'British Columbia’s flags, downloadable SVG artwork and original references.'
 const formatLabel = (artwork) => artwork?.format?.toUpperCase() ?? 'Reference'
 const indexParams = (place) => flagPlaceParams({ ...place, id: null, component: null })
 const adoptionLabel = (flag) => flag.adoption?.date ? `Adopted ${flag.adoption.date}` : flag.dateLabel
@@ -105,7 +105,7 @@ const FlagsIndex = ({ place, onFilter }) => {
       <dl className="flags__counts">
         <div><dt>Flags</dt><dd>{counts.flags}</dd></div>
         <div><dt>Vectors</dt><dd>{counts.vectors}</dd></div>
-        <div><dt>Raster references</dt><dd>{counts.rasters}</dd></div>
+        <div><dt>Reconstructions</dt><dd>{counts.reconstructions}</dd></div>
       </dl>
     </header>}
     <nav className="flags__tabs" aria-label="Flag collection sections">
@@ -123,7 +123,7 @@ const FlagsIndex = ({ place, onFilter }) => {
           })}
         </select></label>
         <label>Artwork<select value={place.format} onChange={(event) => onFilter({ format: event.target.value })}>
-          <option value="all">All artwork</option><option value="vector">Vectors available</option><option value="raster">Raster references</option><option value="reconstruction">Reconstructed vectors</option><option value="pieces">With reusable pieces</option>
+          <option value="all">All artwork</option><option value="vector">Vectors available</option><option value="raster">With raster reference</option><option value="reconstruction">Reconstructed vectors</option><option value="pieces">With reusable pieces</option>
         </select></label>
       </>}
     </div>
@@ -131,7 +131,7 @@ const FlagsIndex = ({ place, onFilter }) => {
     {(isPieces ? pieces.length : filtered.length) ? <ul className="flags__grid">
       {isPieces ? pieces.map((piece) => <PieceCard key={piece.id} piece={piece} place={place} />) : filtered.map((flag) => <FlagCard key={flag.id} flag={flag} place={place} />)}
     </ul> : <div className="flags__empty"><h3>No matches</h3><p>Try a broader name or clear the filters.</p><button type="button" className="button" onClick={() => onFilter({ query: '', category: 'all', format: 'all' })}>Clear filters</button></div>}
-    <footer className="flags__footer"><p>Source vectors, community drawings and reconstructions are identified separately. Raster references remain available where a matching vector has not been recovered. Grant and publication dates describe their sources.</p></footer>
+    <footer className="flags__footer"><p>Source vectors, community drawings and reconstructions are identified separately. Open a flag to compare its SVG with the available source images. Grant and publication dates describe their sources.</p></footer>
   </main>
 }
 
@@ -152,16 +152,32 @@ const Components = ({ flag, place }) => !flag.components?.length ? null : <secti
   })}</ul>
 </section>
 
+const FlagPreview = ({ flag }) => {
+  const [showReference, setShowReference] = useState(false)
+  const reference = rasterReference(flag)
+  const artwork = showReference && reference ? reference : flag.artwork
+  return <figure className="flags__hero">
+    <FlagImage key={artwork.file} file={artwork.file} title={flag.title} eager darkBackground={artwork.darkBackground} />
+    <figcaption>
+      {reference && isVector(flag.artwork) && <div className="flags__compare" role="group" aria-label="Compare artwork">
+        <button type="button" aria-pressed={!showReference} onClick={() => setShowReference(false)}>Vector</button>
+        <button type="button" aria-pressed={showReference} onClick={() => setShowReference(true)}>Reference</button>
+      </div>}
+      <div aria-live="polite">
+        {showReference ? reference.label ?? reference.title : ARTWORK_LABELS[artwork.kind]} · {formatLabel(artwork)}
+        <ArtworkCredit artwork={artwork} />
+      </div>
+    </figcaption>
+  </figure>
+}
+
 const FlagDetail = ({ flag, place }) => {
   const current = useRef(null)
   useEffect(() => { current.current?.focus({ preventScroll: true }) }, [flag.id])
   return <main className="flags flags--detail" aria-labelledby="flag-title">
     <Breadcrumbs label="Flags" currentRef={current} steps={[{ label: 'Flags', to: indexParams(place) }, { label: flag.title }]} />
     <div className="flags__detail-top">
-      <figure className="flags__hero">
-        <FlagImage file={flag.artwork.file} title={flag.title} eager />
-        <figcaption>{ARTWORK_LABELS[flag.artwork.kind]} · {formatLabel(flag.artwork)}<ArtworkCredit artwork={flag.artwork} /></figcaption>
-      </figure>
+      <FlagPreview key={flag.id} flag={flag} />
       <header className="flags__detail-intro">
         <p className="flags__eyebrow">{categoryLabel(flag.category)} · {EVIDENCE_LABELS[flag.evidence]}</p>
         <h2 id="flag-title">{flag.title}</h2>

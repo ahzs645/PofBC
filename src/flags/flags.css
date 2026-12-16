@@ -25,7 +25,7 @@
 .flags__card { background: var(--surface); border-radius: var(--radius); min-width: 0; overflow: hidden; }
 .flags__card-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
 .flags__card-link:hover { background: var(--hover); }
-.flags__image { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; background: #f9f8f5; }
+.flags__image { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; background: transparent; }
 .flags__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .flags__card .flags__image { height: 178px; margin: 12px 12px 0; padding: 20px; border-radius: 7px; }
 .flags__card .flags__image img { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 12%)); }
@@ -44,6 +44,12 @@
 .flags__detail-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 30px; align-items: start; margin: 25px 0; }
 .flags__hero { margin: 0; min-width: 0; }
 .flags__hero > .flags__image { min-height: 280px; height: min(42vw, 430px); border-radius: var(--radius); padding: clamp(20px, 4vw, 50px); }
+.flags__hero .flags__image img { filter: drop-shadow(0 1px 3px rgb(0 0 0 / 14%)); }
+.flags__compare { display: inline-flex; border: 1px solid var(--mid); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; }
+.flags__compare button { background: transparent; color: var(--ink); padding: 9px 16px; font: inherit; font-size: 13px; border: 0; cursor: pointer; }
+.flags__compare button:hover { background: var(--hover); }
+.flags__compare button:focus-visible { outline-offset: -3px; }
+.flags__compare button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .flags__hero figcaption { font-size: 11px; line-height: 1.6; color: var(--ink-muted); padding: 12px 2px 0; }
 .flags__credit p { margin: 4px 0 0; }
 .flags__detail-intro { padding: 14px 0; }
@@ -80,8 +86,7 @@
 .flags__reference-grid p { margin: 8px 0; }
 .flags__reference-grid figcaption > a { margin: 8px 16px 0 0; }
 .flags__component-flags { margin: 28px 0; }
-:root[data-theme='dark'] .flags__image { background: #e9e6df; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .flags__image { background: #e9e6df; } }
+
 @media (min-width: 1600px) { .flags__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 850px) {
   .flags__detail-top, .flags__detail-columns { grid-template-columns: 1fr; gap: 16px; }

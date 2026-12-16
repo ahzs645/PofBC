@@ -93,3 +93,26 @@ test('counts reconcile and exported records keep provenance and needed component
   assert.deepEqual(exported.records[0].sources, withPieces.sources)
   for (const reference of withPieces.components.filter((piece) => piece.id)) assert.ok(exported.components.some((piece) => piece.id === reference.id))
 })
+
+test('the reviewed redraws retain their exact references and contain standalone, outlined geometry', () => {
+  const drawings = JSON.parse(readFileSync(root + 'src/flags/data/rebuilt.json', 'utf8'))
+  const byReference = new Set(filterFlags(FLAGS, { format: 'raster' }).map((flag) => flag.id))
+  assert.equal(collectionCounts().rasters, 0)
+  assert.ok(Object.keys(drawings).length > 0)
+  for (const [id, drawing] of Object.entries(drawings)) {
+    const flag = flagById(id)
+    assert.equal(flag.artwork.kind, 'reconstruction', id)
+    assert.equal(flag.references[0].sha256, drawing.referenceSha256, id)
+    assert.equal(flag.references[0].kind, 'raster', id)
+    assert.ok(byReference.has(id), id)
+    const svg = readFileSync(filePath(flag.artwork.file), 'utf8')
+    assert.ok(svg.includes(`viewBox="0 0 ${drawing.width} ${drawing.height}"`), id)
+    assert.doesNotMatch(svg, /<(?:[\w-]+:)?(?:image|text|foreignObject|script)\b|data:image/i, id)
+    const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1])
+    const uniqueIds = new Set(ids)
+    assert.equal(uniqueIds.size, ids.length, id)
+    for (const [, target] of svg.matchAll(/(?:href="|url\()#([^)"]+)/g)) {
+      assert.ok(uniqueIds.has(target), `${id} has a broken reference to #${target}`)
+    }
+  }
+})

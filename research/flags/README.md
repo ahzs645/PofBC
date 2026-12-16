@@ -10,17 +10,18 @@ The first collection snapshot was prepared on **6 December 2026**.
 | Collection measure | Count | Meaning |
 | --- | ---: | --- |
 | Flag records | 106 | Distinct catalogue records after reviewed matches; historical and documented variants remain separate. |
-| Complete SVG drawings | 31 | One source vector, 27 community vectors and three reconstructions. |
-| Raster references used as primary artwork | 75 | The best held depiction where a complete matching vector has not been verified. |
+| Complete SVG drawings | 106 | One source vector, 27 community vectors and 78 labelled reconstructions. |
+| Flags with a raster comparison | 86 | These entries retain scans, drawings or photographs alongside the SVG. |
 | Reusable SVG pieces | 20 | Separately catalogued symbols, heraldic artwork and isolated charges. |
 | Flag records linked to pieces | 11 | Records with relevant held artwork to support further work. |
 
-The 75 raster-primary records are not a count of every raster file. Original
-official illustrations, photographs and scans also remain attached to records
-whose preferred artwork is now SVG. This is an initial collection, not a claim
-to have recovered every B.C. flag or every vector master.
+The current catalogue retains 31 previous SVGs and adds 75 reconstructions.
+The artwork selector on the flag page switches between a drawing and its
+reference. The “With raster reference” filter includes flags with an archived
+image even when the SVG is the primary download. White fields belong to the
+flag design. The gallery adds no paper surround.
 
-Artwork format and flag evidence are separate fields:
+Artwork format and flag evidence are separate fields.
 
 - **Source vector** retains native geometry from a publisher's own artwork.
   The complete example here is the Franco-Columbian Pride flag, converted from
@@ -29,11 +30,12 @@ Artwork format and flag evidence are separate fields:
   source and terms. The 27 drawings include Commons artwork and existing
   holdings; they are not described as official manufacturing masters.
 - **Reconstructed vector** identifies a new composition or interpretation. The
-  three complete reconstructions are the Simon Fraser University banner and
-  the two BC Ferries dogwood house-flag treatments.
-- **Raster reference** preserves a source illustration or photograph. A file
-  without a verified matching vector remains raster. An SVG containing an
-  image does not qualify as a complete vector.
+  original three drawings cover the Simon Fraser University banner and two
+  BC Ferries house flags. The [additional 75 drawings](../../artwork/flags)
+  are built from independent geometry, typeset outlines and documented vector
+  elements. They include estimated colours, small charges and lettering.
+- **Raster reference** preserves a source illustration or photograph. Each source
+  remains available with its own authorship, file hash and reuse terms.
 
 Official records, documented depictions, reported use and proposals also retain
 their own evidence labels. A contributor's SVG can illustrate an officially
@@ -47,15 +49,15 @@ The supplied Mr. PG photograph shows the **Travel InfoCentre** identity on the
 building and the flag. The matching official mark is retained from the
 government's 2002 *Trade-marks Journal*: it is a native **649 × 234 raster**, not
 vector artwork. The existing **Spirit of BC waving provincial flag** SVG is a
-verified useful motif. The complete Travel InfoCentre lettering, extended
-bands, layout and colours still need further reference. The flag is therefore
-listed with raster artwork and a component link. See the [tourism research](tourism.md)
+verified useful motif. The reconstructed flag uses separately drawn lettering and
+folded bands from the journal example. The photograph does not resolve the
+exact colourway, dimensions or placement. See the [tourism research](tourism.md)
 for the original PDF page, extraction method and limits on dating the photograph.
 
 The **BC150** flag likewise has a photographed reference and a matching native
 anniversary-mark component. Its held mark has blue lettering, whereas the
-photographed flag has light lettering on blue. The collection does not promote
-that different colourway to a completed flag. The components tab also keeps
+photographed flag has light lettering on blue. The reconstructed flag reverses
+the lettering to white and estimates the blue field and placement. The components tab also keeps
 flag-shaped logos distinct from evidence that a physical flag was flown.
 
 The **SFU banner** demonstrates a documented reconstruction using existing
@@ -82,6 +84,7 @@ their source files.
 | [`src/flags/data/imported.json`](../../src/flags/data/imported.json) | Imported complete flag drawings and raster references. |
 | [`src/flags/data/tourism.json`](../../src/flags/data/tourism.json) | Travel InfoCentre, BC150, 1971 centennial and Olympic-era Spirit of BC records. |
 | [`src/flags/data/components.json`](../../src/flags/data/components.json) | The separate reusable-piece catalogue. Generated alongside existing records. |
+| [`src/flags/data/rebuilt.json`](../../src/flags/data/rebuilt.json) | Generated reconstruction hashes, reference hashes, methods and element credits. |
 | [`src/flags/data/matches.json`](../../src/flags/data/matches.json) | Explicit reviewed primary/alternate pairs and their reasons. |
 | [`public/flags/catalogue.json`](../../public/flags/catalogue.json) | Generated merged catalogue, provenance and complete component register. |
 | [`src/flags/assets.js`](../../src/flags/assets.js) | Generated asset imports; existing artwork is reused without duplicate copies. |
@@ -152,6 +155,8 @@ library and the retained files; they do not refetch source websites.
 # Rebuild source-derived artwork and records in dependency order.
 python3 scripts/build-reconstructed-flags.py
 python3 scripts/build-existing-flags.py
+# Optional when editing the 75 drawings. See artwork/flags/README.md for dependencies.
+python3 artwork/flags/flags.py
 npm run build:flags
 
 # Check the frozen source imports and all generated output without rewriting it.
