@@ -29,6 +29,7 @@ that body stood in 1958.
 
 | Instrument | Assent | What it did | Source |
 | --- | --- | --- | --- |
+| Agricultural Associations Act, S.B.C. 1911, c. 2 | 1 Mar 1911 | s. 35 lets women’s institutes form as associations under the Act; the 1912 bulletin says this “ipso facto, legalized” those already formed | [hstats 656209795](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/656209795) |
 | Agricultural Act Amendment Act, 1924, S.B.C. 1924, c. 3 | 19 Dec 1924 | s. 2 adds ss. 10, 10A and 10B to the Agricultural Act (R.S.B.C. 1924, c. 8). Section 10B creates the Provincial Women’s Institute, with a board of five directors to advise the Minister | [hstats 621345697](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/621345697) |
 | Farmers’ and Women’s Institutes Act, R.S.B.C. 1936, c. 94 | revision | s. 11 Provincial Women’s Institute (“1924, c. 3, s. 2 (part)”) | [hstats 1566943269](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1566943269) |
 | Farmers’ and Women’s Institutes Act, R.S.B.C. 1948, c. 117 | revision | s. 7 Superintendent of *Farmers’* Institutes only; s. 11 Provincial Women’s Institute | [hstats 1113306207](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1113306207) |
@@ -36,9 +37,11 @@ that body stood in 1958.
 | Farmers’ and Women’s Institutes Act Amendment Act, 1961, S.B.C. 1961, c. 18 | 27 Mar 1961 | s. 4 removes the women’s superintendent from s. 24; s. 5 makes the institute an incorporated body, the British Columbia Provincial Women’s Institute, with eight directors and a ministerial grant | [hstats 636288449](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/636288449) |
 | Farmers and Womens Institutes Act, R.S.B.C. 1979, c. 125 | revision | s. 27(1) “The corporation … shall continue” | [hstats 531046698](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/531046698) |
 | Farmers and Womens Institutes Act, R.S.B.C. 1996, c. 133 | current | s. 27 continues the corporation; s. 28 sets its objects and allows a grant; s. 24 Superintendent of Farmers’ Institutes | [statreg 96133_01](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96133_01) |
+| Floral Emblem Act, S.B.C. 1956, c. 19 | 2 Mar 1956 | s. 2 adopts the flowering dogwood (*Cornus nuttallii*) as the floral emblem. Later: R.S.B.C. 1960, c. 152; Emblem and Tartan Act, R.S.B.C. 1979, c. 105, s. 4; Provincial Symbols and Honours Act, S.B.C. 1989, c. 10 and R.S.B.C. 1996, c. 380, s. 3 | [hstats 1820945826](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/1820945826) |
 | Centennial Celebration Act, S.B.C. 1956, c. 56 | 2 Mar 1956 | s. 2 creates the British Columbia Centennial Committee; s. 10(k) gives it sole custody and use of an emblem; s. 17 fines unauthorized use of the emblem; s. 19 provides for a centenary holiday; s. 20 provides for its dissolution | [hstatspsl 869902928](https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstatspsl/869902928) |
 
-None of the 1924, 1956 or 1961 Acts has a commencement section, so each took effect on assent.
+The 1911 Act and the Floral Emblem Act are in the record’s chain and timeline only. They are not in the
+instrument catalogue, because neither made, continued or ended the provincial body. None of the 1924, 1956 or 1961 Acts has a commencement section, so each took effect on assent.
 `research/legislation/instrument-decisions.json` records four relations for `bc-womens-institute`:
 established by the 1924 Act, continued under the 1956 Act, reorganized by the 1961 Act, and the 1996
 Act as its legal basis today. The 1956 Act is listed in `distinct`, because it is a separate enactment
@@ -48,6 +51,36 @@ The instrument build used to read “[RSBC 1996] c. 133” as “SBC 1996”. It
 corrects the Public Trustee Act (RSBC 1996, c. 390) and the Workers Compensation Act (RSBC 1979, c. 437).
 
 ## Other sources
+
+- Advisory Board of Women’s Institutes, *Women’s Institute Work in British Columbia*, Department of
+  Agriculture Bulletin No. 43 (1912), [archive.org](https://archive.org/details/womensinstitutew00britrich).
+  - The covering letter is dated 22 March 1912, from William E. Scott, Deputy Minister and
+    “Superintendent of Institutes”, to the Minister, Price Ellison.
+  - The board: Mrs. W. V. Davies, Chilliwack, Chairman; Mrs. R. L. Lipsett, Summerland;
+    Mrs. J. P. Kilby, Nelson; Mrs. A. T. Watt, William Head, Secretary.
+  - 24 institutes, with about 800 members.
+  - Legal standing came from the 1911 Act.
+  - Motto, colours and badge: an oval pin with the initials B.C.W.I. in gold and a border of green and
+    white enamel bearing the motto in gold.
+- Alexandra Zacharias, “British Columbia Women’s Institute in the Early Years: Time to Remember”, *In
+  Her Own Right* (1980), pp. 55–78 ([Camosun repository](https://cc.arcabc.ca/her-own-right-selected-essays-womens-history-bc/04-british-columbia-womens-institute-early-years)).
+  - Scott’s office ran the institutes’ work for their first year and a half.
+  - MacLachlan became secretary in 1919 and the first woman superintendent in 1926, until 1946.
+  - Gummow (written as Stella Dynes, Mrs. J. Welch) retired in 1958 and “was not replaced”.
+  - The first provincial convention was in Vancouver in 1924; the first elected Provincial Board was in 1925.
+- Hansard, 23 February 2012 (afternoon), p. 9403. Katrine Conroy’s members’ statement for Women’s
+  Institute Week says the institutes “were instrumental in naming the Pacific dogwood as a provincial
+  flower”.
+- BCWI blog, history posts:
+  - “Taking Care of Our Own” (SRC-085): the 1922 letter; the 1923 committee and fund; the hospital opened
+    in 1928 at 8264 Hudson Street, Point Grey, with 16 beds.
+  - “Movers and Shakers”: MacLachlan was secretary from 1919 and Superintendent 1926–1946.
+  - “A Tribute and a Look Back”: William MacGillivary’s grant arrangement, Frances Decker as president,
+    and the 1960 convention vote for self-government.
+  - Stella Gummow Welch, “The Dogwood Flower” (BCWI News, March 1979): her newsletter of 1 June 1954, the
+    Board’s resolution, and Minister Kenneth Kiernan’s approval. She recalls an Order in Council; the
+    emblem was in fact adopted by statute. Kiernan was Minister of Agriculture from 1 August 1952 to
+    27 September 1956 (`historyData.js`).
 
 - UBC Okanagan Special Collections, *British Columbia Women’s Institute fonds* (OSC ARC 08), finding aid
   2021–2022 ([PDF](https://rbscarchives.library.ubc.ca/downloads/british-columbia-womens-institute-fonds.pdf)).
@@ -93,8 +126,32 @@ corrects the Public Trustee Act (RSBC 1996, c. 390) and the Workers Compensation
   reached from this session, so its publisher statement (Evergreen Press Limited) and any scan are not
   confirmed.
 - **Mrs. Clyde White and Ethel White:** whether these are one person is not confirmed.
-- **The dogwood floral emblem:** the statute that adopted it, and the institutes’ part in it, are not yet
-  linked.
+- **Legislative Library holdings:** the LLBC lists 64 items by the institute, 1912–2024, among them the
+  *B.C. Women’s Institute bulletin*. The repository returned 504 throughout this session. The
+  Superintendent’s reports in the Department of Agriculture’s annual reports (Sessional Papers) are not
+  yet read; UBC Open Collections refused automated access.
+- **Laura Rose’s 1909 tour:** the Saanich Archives exhibit “Making an Impact” (2020) gives 30 meetings
+  and 15 institutes. A *Daily Colonist* notice of 26 September 1909 is reported to schedule her Gordon
+  Head meeting for 27 September, while Saanich sources date that institute to the 28th. The scan’s
+  text did not show the notice here, so neither date is in the record.
+- **Madge Robertson Watt:** the sources differ on her birth date (4 or 5 June 1868), her death date
+  (29 or 30 November 1948), and whether she joined the Metchosin institute in 1909 or 1910. Linda M.
+  Ambrose, *A Great Rural Sisterhood* (2015), is the full study. It has not been consulted.
+- **Corporate status:** the provincial body is a corporation by statute (s. 27), not a registry
+  entity, and OrgBook has no record of it. Seventeen local institutes appear in OrgBook as “PA” entities
+  (PA0000455–PA0000471, registered 4 June 2026). CanadaHelps lists the registered charity “British
+  Columbia Provincial Women’s Institute”, BN 119217255RR0001, PO Box 36, Barriere. This was not checked
+  against the CRA listing.
+- **Logos:** bcwi.ca has only raster artwork:
+  - a header logo uploaded 15 September 2020;
+  - a “wi B.C.” mark;
+  - a low-resolution “For Home and Country” crest;
+  - a 2009 centennial pin.
+  Each upload date is a sighting, not an adoption. No source vector was found, and no gallery entry has
+  been made.
+- **The identity sweep:** `research/identity/missing-orgs-2026-11-29/` paired the LLBC heading
+  “British Columbia Women’s Institute” with `sub-bc-womens-hospital` as a “maybe”. The triage file
+  already marks this as false. The body is now the related body `bc-womens-institute`.
 - **The Centennial Committee:** it is held on the event page, not in the government chronology. The
   order dissolving it under s. 20 has not been found; the City of Vancouver Archives reports that it
   ceased operation in 1961. Its 1959 *Report of the British Columbia Centennial Committee* (Mitchell

@@ -53,7 +53,7 @@ test('its statutory names run end to end from the 1924 Act', () => {
 
 test('the chain of Acts is in order and each Act page states what it did for the institute', () => {
   const dated = BCWI_LEGISLATION.filter((entry) => entry.assented)
-  assert.deepEqual(dated.map((entry) => entry.assented), ['1924-12-19', '1956-03-02', '1961-03-27'])
+  assert.deepEqual(dated.map((entry) => entry.assented), ['1911-03-01', '1924-12-19', '1956-03-02', '1961-03-27'])
   for (const entry of BCWI_LEGISLATION) assertSource(entry.source, entry.id)
   const stated = BCWI_LEGISLATION.filter((entry) => entry.instrument).map((entry) => {
     const relation = instrumentById(entry.instrument).relations.find((row) => row.body === BCWI_ID)
@@ -96,4 +96,17 @@ test('the departments it worked with list it back, and the centenary event links
   const centenary = EVENTS.find((event) => event.id === BC_CENTENARY_PLACE.event)
   assert.ok(centenary.related.some((item) => item.to.node === BCWI_ID))
   assert.ok(centenary.timeline.some((entry) => entry.dateTime === '1956-03-02'))
+})
+
+test('the people run in order, and the Legislature and the floral emblem are in the history', () => {
+  const started = (row) => String(row.from ?? row.seen)
+  for (let index = 1; index < BCWI_OFFICE_HOLDERS.length; index += 1) {
+    assert.ok(started(BCWI_OFFICE_HOLDERS[index]) >= started(BCWI_OFFICE_HOLDERS[index - 1]), BCWI_OFFICE_HOLDERS[index].name)
+  }
+  const superintendents = BCWI_OFFICE_HOLDERS.filter((row) => row.office === 'Superintendent of Women’s Institutes')
+  assert.deepEqual(superintendents.map((row) => [row.name, row.from, row.to]), [['Evangeline MacLachlan', '1926', '1946'], ['Stella E. Gummow', '1946', '1958']])
+  const emblem = BCWI_TIMELINE.find((entry) => entry.title === 'The dogwood, floral emblem')
+  assert.equal(emblem.date, '1956-03-02')
+  assert.match(emblem.source.url, /hstats\/1820945826$/)
+  assert.ok(BCWI_TIMELINE.some((entry) => entry.theme === 'legislature' && entry.links.some((link) => link.to.node === 'legislative-assembly')))
 })
