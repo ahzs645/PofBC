@@ -94,3 +94,18 @@
   .schools__amalgamations .disclosure__body > ul > li { grid-template-columns: 1fr 18px 1fr; gap: 10px; }
   .schools__merger-predecessors, .schools__merger-successor { font-size: 12px; overflow-wrap: anywhere; }
 }
+
+/* Logos drawn by the gallery's tile renderer (gallery/districtLogos.js): display copies sit on the
+   card without a plate, as in the gallery; a raster without one keeps its own ground. */
+.schools__logo--art { background: none; }
+.schools__logo--art[data-ground='own'] { padding: 8px 12px; }
+.schools__art.gallery__art { width: 100%; height: 100%; min-height: 0; padding: 0; background: none; }
+.schools__art svg { width: 100%; max-height: 72px; }
+.schools__art .gallery__collected-image { height: 100%; max-height: 88px; padding: 6px; }
+.schools__art .gallery__collected-image--clean { --logo-max: 72px; height: calc(var(--logo-max) * var(--logo-scale, 1)); max-height: none; padding: 0; }
+.schools__hero-logo.schools__logo--art { background: var(--hover); }
+.schools__hero-logo .schools__art .gallery__collected-image--clean { --logo-max: 130px; }
+.schools__hero-logo .schools__art .gallery__collected-image { max-height: 150px; }
+.schools__artwork-image--art { background: var(--hover); padding: 24px; }
+.schools__artwork-image--art .schools__art .gallery__collected-image--clean { --logo-max: 150px; }
+.schools__artwork-image--art .schools__art .gallery__collected-image { max-height: 170px; }

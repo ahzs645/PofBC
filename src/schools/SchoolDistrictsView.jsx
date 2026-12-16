@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { Lineage } from '../site/Lineage.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { useSiteTheme } from '../site/useTheme.js'
 import { CURRENT_DISTRICTS, SCHOOL_DIRECTORY_SOURCE, SCHOOL_DISTRICTS_AS_OF, DISTRICT_COUNTS, districtById, districtPlace, searchDistricts, connectionsOf, districtHistory, districtSources, formatHistoryDate, establishmentLabel, primaryDistrictLogo } from './districts.js'
 import './schools.css'
 import { SourceList } from '../site/SourceList.jsx'
@@ -18,7 +19,34 @@ const readPlace = () => {
 }
 const preserved = (place) => ({ ...(place.query ? { 'school-query': place.query } : {}), ...(place.scope !== 'current' ? { 'school-scope': place.scope } : {}) })
 const sourceLink = (event) => event.sourceUrl && <External href={event.sourceUrl}>{event.sourceTitle ?? 'Source'}{event.locator ? ` · ${event.locator}` : ''}</External>
+// The gallery's own drawing of each district's logos (gallery/districtLogos.js), loaded once with the
+// view: the same preferred vector or labelled reconstruction, and the same display copy for the page's
+// theme, that the gallery shows. Until it loads, or for a district it holds no collection for, the
+// district's primary file is shown as found.
+const GalleryLogos = createContext(() => null)
+const useGalleryLogos = (theme) => {
+  const [draw, setDraw] = useState(null)
+  useEffect(() => {
+    let live = true
+    import('../gallery/districtLogos.js').then(({ districtLogos }) => { if (live) setDraw(() => districtLogos) }, () => {})
+    return () => { live = false }
+  }, [])
+  return useMemo(() => {
+    const drawn = new Map()
+    return (district) => {
+      if (!draw) return null
+      if (!drawn.has(district.id)) drawn.set(district.id, draw(district.id, theme))
+      return drawn.get(district.id)
+    }
+  }, [draw, theme])
+}
+const Art = ({ entry }) => <span className="gallery__art schools__art" data-ground={entry.ground} data-image={entry.image || undefined}
+  // Built by the gallery's tile renderer; every value is escaped where written.
+  dangerouslySetInnerHTML={{ __html: entry.html }} />
+
 const Logo = ({ district, className = '' }) => {
+  const drawn = useContext(GalleryLogos)(district)?.entries[0]
+  if (drawn) return <div className={`schools__logo schools__logo--art ${className}`} data-ground={drawn.ground} title={drawn.kind === 'Reconstruction' ? 'Vector reconstruction' : undefined}><Art entry={drawn} /></div>
   const asset = primaryDistrictLogo(district)
   return <div className={`schools__logo ${className}`} data-dark={asset?.darkBackground || asset?.displayBackground || undefined} data-empty={asset ? undefined : ''}>
     {asset ? <img src={assetUrl(asset.previewFile ?? asset.file)} alt={`${district.name} logo`} loading="lazy" /> : <span className="schools__number" aria-label="Logo not yet collected">SD<span>{district.number}</span></span>}
@@ -97,9 +125,34 @@ const DistrictTimeline = ({ district }) => {
   </section>
 }
 
-const DistrictLogos = ({ district }) => <section className="schools__section" id="district-logos" aria-labelledby="district-logos-title">
+/** A design as the gallery draws it, with the record of the file it was collected as. */
+const DrawnLogo = ({ district, entry, collection }) => {
+  const design = district.assets.find((asset) => asset.id === entry.id) ?? entry.asset
+  const shown = entry.asset ?? design
+  const source = shown.sourcePage ?? shown.sourceUrl ?? design.sourcePage ?? design.sourceUrl
+  return <figure className="schools__artwork">
+    <div className="schools__artwork-image schools__artwork-image--art" data-ground={entry.ground}><Art entry={entry} /></div>
+    <figcaption><div className="schools__artwork-meta"><strong>{entry.label}</strong><span className="schools__badge">{entry.kind} · {shown.format.toUpperCase()}{entry.versions > 1 ? ` · ${entry.versions} versions` : ''}</span></div>
+      <p>{design.notes ?? entry.note}</p>
+      {entry.kind === 'Reconstruction' && <p className="schools__muted">Redrawn as a vector from the published image, which is kept with it. It is not the district’s own file.</p>}
+      <p className="schools__muted">{entry.years}{design.adoptionSource && <> · <External href={design.adoptionSource}>Announcement</External></>}</p>
+      {design.sourcePeriod && <p className="schools__muted">Documented in the {design.sourcePeriod} report.</p>}
+      {design.rightsReview && <p className="schools__muted">{design.rightsReview.note} <External href={design.rightsReview.sourceUrl}>Source terms</External></p>}
+      <div className="schools__artwork-links">
+        <SiteLink to={{ view: 'gallery', logos: collection, mark: entry.id }}>Open in Logos →</SiteLink>
+        <a href={assetUrl(shown.file)} download>Download {shown.format.toUpperCase()}</a>
+        {design !== shown && design.file && <a href={assetUrl(design.file)} download>Published {design.format.toUpperCase()}</a>}
+        {source && <External href={source}>{design.sourceKind === 'district-recruitment-profile' ? 'District employer profile' : shown.reconstruction ? 'Source reference' : 'Official source'}</External>}
+      </div>
+    </figcaption>
+  </figure>
+}
+
+const DistrictLogos = ({ district }) => {
+  const drawn = useContext(GalleryLogos)(district)
+  return <section className="schools__section" id="district-logos" aria-labelledby="district-logos-title">
   <div className="schools__section-heading"><h3 id="district-logos-title">Logos</h3>{district.assets.length > 0 && <SiteLink to={{ view: 'gallery', logos: `collected-${district.id}` }}>Open in Logos →</SiteLink>}</div>
-  {district.assets.length ? <div className="schools__artworks">{district.assets.map((asset) => <figure key={asset.id} className="schools__artwork">
+  {drawn ? <div className="schools__artworks">{drawn.entries.map((entry) => <DrawnLogo key={entry.id} district={district} entry={entry} collection={drawn.collection} />)}</div> : district.assets.length ? <div className="schools__artworks">{district.assets.map((asset) => <figure key={asset.id} className="schools__artwork">
     <div className="schools__artwork-image" data-dark={asset.darkBackground || asset.displayBackground || undefined}><img src={assetUrl(asset.previewFile ?? asset.file)} alt={asset.label} loading="lazy" /></div>
     <figcaption><div className="schools__artwork-meta"><strong>{asset.label}</strong><span className="schools__badge">{asset.reconstruction ? 'Reconstruction' : asset.isVector ? 'Source vector' : 'Published image'} · {asset.format.toUpperCase()}</span></div>
       <p>{asset.notes}</p>
@@ -110,8 +163,9 @@ const DistrictLogos = ({ district }) => <section className="schools__section" id
       <div className="schools__artwork-links"><a href={assetUrl(asset.file)} download>Download {asset.format.toUpperCase()}</a><External href={asset.sourcePage ?? asset.sourceUrl}>{asset.sourceKind === 'district-recruitment-profile' ? 'District employer profile' : asset.reconstruction ? 'Source reference' : 'Official source'}</External></div>
     </figcaption>
   </figure>)}</div> : <p className="schools__empty">{district.logoNotes || 'An original logo or seal has not yet been collected for this district.'}</p>}
-  <p className="schools__caption">Each file links to its source. Website capture dates record when artwork was observed. Introduction dates come from published evidence.</p>
+  <p className="schools__caption">Each design is shown as the Logos gallery shows it: its source vector where one is held, otherwise a labelled reconstruction or the published image, in the page’s theme. Each file links to its source. Website capture dates record when artwork was observed; introduction dates come from published evidence.</p>
 </section>
+}
 
 const DistrictDetail = ({ district, place }) => <article className="schools__detail">
   <Breadcrumbs label="School Districts" steps={[{ label: 'All school districts', to: districtPlace(null, preserved(place)) }, { label: district.name }]} />
@@ -127,6 +181,11 @@ const DistrictDetail = ({ district, place }) => <article className="schools__det
 </article>
 
 export const SchoolDistrictsView = () => {
+  const drawLogos = useGalleryLogos(useSiteTheme().name)
+  return <GalleryLogos.Provider value={drawLogos}><SchoolDistricts /></GalleryLogos.Provider>
+}
+
+const SchoolDistricts = () => {
   const [place, setPlace] = useState(readPlace)
   const selected = districtById(place.district)
   useEffect(() => {
