@@ -32,6 +32,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { SiteLink, searchFor } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
+import { SearchButton } from '../site/search/SearchButton.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -1002,6 +1003,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
         <span className="gov-muted" aria-hidden="true">/</span>
         <span className="gov-breadcrumb__page" aria-current="page">Money flows</span>
         <span className="gov-breadcrumb__tools">
+          <SearchButton className="gov-button gov-button--icon" />
           <button className="gov-button gov-button--icon" type="button" onClick={onToggleTheme} aria-label={`Switch to ${themeName === 'dark' ? 'light' : 'dark'} mode`}>
             <ThemeIcon name={themeName} />
           </button>

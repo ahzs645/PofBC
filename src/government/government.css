@@ -442,6 +442,15 @@
 .gov-button:hover:not(:disabled) { background: var(--gov-hover); }
 .gov-button:disabled { color: var(--gov-ink-4); cursor: default; }
 .gov-button--icon { padding: 0; width: 36px; font-size: 16px; }
+/* The search of the whole site (site/search). The government view has a magnifier of its own for its
+   own search, so this one reads its shortcut where there is a keyboard, and is an icon on a phone. */
+.gov-search-all { padding: 0 10px; font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--gov-ink-3); }
+.gov-search-all .search-trigger__icon { display: none; }
+@media (max-width: 720px), (pointer: coarse) {
+  .gov-search-all { padding: 0; width: 36px; }
+  .gov-search-all .search-trigger__shortcut { display: none; }
+  .gov-search-all .search-trigger__icon { display: inline-grid; }
+}
 /* A card's own action: the page's quiet grey in both themes, not an inverted block that turns
    into a white pill on dark. */
 .gov-button--primary {

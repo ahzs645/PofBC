@@ -139,6 +139,13 @@ export const browseGallery = (query, type) => {
   }
 }
 
-/** Whether a key event is the search shortcut: Cmd-K on a Mac, Ctrl-K elsewhere. */
-export const isSearchShortcut = (event) =>
-  (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && String(event.key).toLowerCase() === 'k'
+// Cmd-K (Ctrl-K elsewhere) opens the search of the whole site (site/search), from the gallery as
+// from anywhere. The gallery's own box answers the slash key.
+export { isSearchShortcut } from '../site/search/searchModel.js'
+
+/** Whether a key event asks for this page's own search box: a bare "/" pressed outside a field. */
+export const isPageSearchShortcut = (event) => {
+  if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return false
+  const target = event.target
+  return !(target?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName))
+}

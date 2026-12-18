@@ -1,0 +1,152 @@
+/* The site-wide search (CommandPalette.jsx): a dialog near the top of the page, the width of a
+   reading column, in the site's own surface and ink so it follows the light and dark themes. */
+.command-palette {
+  width: min(680px, calc(100vw - 24px));
+  max-width: none;
+  max-height: none;
+  margin: min(12vh, 96px) auto auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+.command-palette::backdrop { background: rgba(20, 18, 15, 0.42); }
+.command-palette__box {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  max-height: min(640px, calc(100dvh - min(12vh, 96px) - 24px));
+  border: 1px solid var(--outline);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--menu-shadow-token);
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.command-palette__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 18px;
+  border-bottom: 1px solid var(--mid);
+  color: var(--ink-faint);
+}
+.command-palette__field input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+.command-palette__field input::placeholder { color: var(--ink-faint); }
+.command-palette__close { display: grid; place-items: center; min-width: 44px; height: 36px; padding: 0 6px; border: 0; border-radius: var(--radius-sm); background: transparent; cursor: pointer; }
+.command-palette__close:hover { background: var(--hover); }
+.command-palette kbd {
+  display: inline-block;
+  min-width: 1.2em;
+  padding: 2px 6px;
+  border: 1px solid var(--mid);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+}
+/* The kinds wrap rather than run off the side, where a mouse without a sideways wheel could not
+   reach them. Two rows show; the rest scroll under them. */
+.command-palette__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 86px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mid);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.command-palette__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--mid);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.command-palette__type:hover { background: var(--hover); }
+.command-palette__type[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.command-palette__type span { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .75; }
+.command-palette__results { min-height: 120px; padding: 4px 8px 8px; overflow-y: auto; overscroll-behavior: contain; }
+.command-palette__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: -4px;
+  padding: 12px 10px 6px;
+  background: var(--surface);
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.command-palette__heading span + span { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 12px; }
+.command-palette__heading button { padding: 0; border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.command-palette__heading button:hover { color: var(--ink); }
+.command-palette__option {
+  display: grid;
+  gap: 1px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+  scroll-margin: 34px 0 6px;
+}
+.command-palette__option[aria-selected='true'] { background: var(--hover); box-shadow: inset 2px 0 0 var(--ink); }
+.command-palette__title { font-weight: 500; overflow-wrap: anywhere; }
+.command-palette__subtitle { color: var(--ink-muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.command-palette__empty { margin: 0; padding: 28px 12px; color: var(--ink-muted); text-align: center; }
+.command-palette__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--mid);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.command-palette__keys { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.command-palette__keys kbd + kbd { margin-left: -2px; }
+.command-palette :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.command-palette__field input:focus-visible { outline: 0; }
+@media (max-width: 560px) {
+  .command-palette { width: calc(100vw - 12px); margin-top: 6px; }
+  .command-palette__box { max-height: calc(100dvh - 12px); }
+  .command-palette__keys { display: none; }
+  .command-palette__types { max-height: 98px; }
+  .command-palette__type { min-height: 36px; }
+  .command-palette__option { padding: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .command-palette[open] .command-palette__box { animation: command-palette-in .12s ease-out; }
+}
+@keyframes command-palette-in { from { opacity: 0; transform: translateY(-6px); } }

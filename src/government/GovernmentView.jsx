@@ -23,6 +23,7 @@ import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
+import { SearchButton } from '../site/search/SearchButton.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { layoutGovernment } from './layout.js'
 import { FIRST_YEAR, governmentIn, lifeOf, lifespanOf, PRESENT_YEAR } from './snapshot.js'
@@ -313,9 +314,12 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
   // On a phone the theme toggle ends the breadcrumb, as it ends every other view's; on a wide screen
   // it is with the diagram's tools.
   const themeButton = (
-    <button type="button" className="gov-button gov-button--icon" onClick={toggle} aria-label={`Switch to ${themeName === 'dark' ? 'light' : 'dark'} mode`}>
-      <ThemeIcon name={themeName} />
-    </button>
+    <>
+      <SearchButton className="gov-button gov-search-all" shortcut />
+      <button type="button" className="gov-button gov-button--icon" onClick={toggle} aria-label={`Switch to ${themeName === 'dark' ? 'light' : 'dark'} mode`}>
+        <ThemeIcon name={themeName} />
+      </button>
+    </>
   )
 
   // An instrument's page replaces the body's card (on a phone, its sheet); choosing a body from it closes it.

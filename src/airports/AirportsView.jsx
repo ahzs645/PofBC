@@ -88,12 +88,22 @@ const DirectoryRow = ({ facility }) => {
   )
 }
 
+/**
+ * The facility a link names (`?view=airports&airport=CYXX`, from the site-wide search), by its
+ * identifier or, for one without, its inventory id. It opens the directory already narrowed to it.
+ */
+const requestedFacility = () => {
+  const wanted = new URLSearchParams(globalThis.location?.search ?? '').get('airport')
+  return wanted ? facilities.find(({ code, id }) => code === wanted || id === wanted) ?? null : null
+}
+
 export const AirportsView = () => {
   const { name: theme } = useSiteTheme()
-  const [tab, setTab] = useState('artwork')
-  const [query, setQuery] = useState('')
+  const [requested] = useState(requestedFacility)
+  const [tab, setTab] = useState(requested ? 'directory' : 'artwork')
+  const [query, setQuery] = useState(requested ? requested.code || requested.title : '')
   const [type, setType] = useState('')
-  const [includeLeads, setIncludeLeads] = useState(false)
+  const [includeLeads, setIncludeLeads] = useState(Boolean(requested?.lead))
   const [limit, setLimit] = useState(pageSize)
   const update = (setter) => (value) => {
     setter(value)

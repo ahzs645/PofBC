@@ -50,7 +50,7 @@ import { Lineage } from '../site/Lineage.jsx'
 import { InitiativeLink } from '../initiatives/InitiativeLink.jsx'
 import { UnbcOriginsTeaser } from './UnbcOrigins.jsx'
 import { defaultCollectedAsset, generatorArt, onPage, tileArt } from './tileArt.js'
-import { GALLERY_TYPE_OPTIONS, browseGallery, gallerySections, isSearchShortcut } from './gallerySearch.js'
+import { GALLERY_TYPE_OPTIONS, browseGallery, gallerySections, isPageSearchShortcut } from './gallerySearch.js'
 import { CouncilTimeline } from './CouncilTimeline.jsx'
 import { COUNCIL_TIMELINE_OWNERS } from './scienceCouncilHistory.js'
 import { galleryHistoryOf, hasGalleryHistory } from './galleryHistory.js'
@@ -921,7 +921,6 @@ const hasPage = (collection) => collection.shelf === 'regional-districts' || Boo
  * @param {(patch: object) => void} [props.onOpenInGenerator]  Loads a patch into the generator and
  *   shows it — how a mark remade in the current identity opens.
  */
-const IS_MAC = /Mac|iPhone|iPad/.test(globalThis.navigator?.platform ?? globalThis.navigator?.userAgent ?? '')
 
 /** The gallery's search box, with its shortcut shown where there is a keyboard to press it on. */
 const GallerySearch = ({ query, onChange, inputRef }) => (
@@ -932,7 +931,7 @@ const GallerySearch = ({ query, onChange, inputRef }) => (
       value={query}
       placeholder="Search logos"
       aria-label="Search the logos"
-      aria-keyshortcuts={IS_MAC ? 'Meta+K' : 'Control+K'}
+      aria-keyshortcuts="/"
       onChange={(event) => onChange(event.target.value)}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && query) { event.preventDefault(); onChange('') }
@@ -949,7 +948,7 @@ const GallerySearch = ({ query, onChange, inputRef }) => (
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 3.5l7 7m0-7l-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
         </button>
         )
-      : <kbd className="gallery__search-key" aria-hidden="true">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>}
+      : <kbd className="gallery__search-key" aria-hidden="true">/</kbd>}
   </div>
 )
 
@@ -1128,7 +1127,8 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const openSubject = (id) => go(null, null, id)
   const openRegister = (filters) => go(null, null, null, true, filters)
 
-  // Search, on the first page. Cmd-K (Ctrl-K elsewhere) reaches it from any page of the gallery.
+  // Search, on the first page. The slash key reaches it from any page of the gallery; Cmd-K (Ctrl-K
+  // elsewhere) is the search of the whole site.
   const [query, setQuery] = useState('')
   const [organizationType, setOrganizationType] = useState(readCategory)
   const sections = useMemo(() => gallerySections(organizationType), [organizationType])
@@ -1156,7 +1156,8 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const [focusSearch, setFocusSearch] = useState(false)
   useEffect(() => {
     const onKey = (event) => {
-      if (!isSearchShortcut(event)) return
+      // The site-wide search is a modal dialog; while it is open the slash is its own to type.
+      if (!isPageSearchShortcut(event) || document.querySelector('dialog[open]')) return
       event.preventDefault()
       if (collectionId || openId || subjectId || showCoverage) go(null, null)
       setFocusSearch(true)

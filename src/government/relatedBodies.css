@@ -141,6 +141,10 @@
 /* ── Wide screen ── */
 
 @media (min-width: 900px) {
+  /* The breadcrumb shares a narrow column and carries two tools, the site search and the theme. They
+     are a little narrower here, so "Government" stays a word on a laptop; narrower still, the trail
+     folds as it always has. */
+  .gov-related .gov-breadcrumb__tools .gov-button--icon { width: 32px; min-width: 32px; }
   .gov.gov-related {
     grid-template-columns: minmax(340px, 38%) minmax(0, 1fr);
     grid-template-rows: auto 1fr;

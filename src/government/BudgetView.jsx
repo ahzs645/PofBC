@@ -10,6 +10,7 @@ import { SiteLink } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
+import { SearchButton } from '../site/search/SearchButton.jsx'
 import { BUDGET_CHECKED, BUDGET_SOURCES } from './budgetData.js'
 import {
   BALANCE, BUDGET_YEARS, axisTicks, flowColumns, formatBillions, formatFigure, formatMillions, formatShare, layoutFlow,
@@ -409,6 +410,7 @@ export const BudgetView = ({ onChangeView, themeName, onToggleTheme }) => {
         <span className="gov-muted" aria-hidden="true">/</span>
         <span className="gov-breadcrumb__page" aria-current="page">Budget</span>
         <span className="gov-breadcrumb__tools">
+          <SearchButton className="gov-button gov-button--icon" />
           <button className="gov-button gov-button--icon" type="button" onClick={onToggleTheme} aria-label={`Switch to ${themeName === 'dark' ? 'light' : 'dark'} mode`}>
             <ThemeIcon name={themeName} />
           </button>

@@ -83,6 +83,8 @@ import { movedPinPlace, movedPinUrl } from '../pins/photoRecords.js'
 import { movedStickerPlace, movedStickerUrl } from '../stickers/stickerPlace.js'
 import { movedIdentificationUrl } from '../cards/cardPlace.js'
 import { SunGlyph, ThemeIcon } from './icons.jsx'
+import { SearchHost } from './search/SearchHost.jsx'
+import { SearchButton } from './search/SearchButton.jsx'
 import { useSiteTheme } from './useTheme.js'
 import { useAgentTools } from './useAgentTools.js'
 import { useLockupState } from './useLockupState.js'
@@ -194,7 +196,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash) || ['#hydro-title', '#province-title'].includes(url.hash)) url.hash = ''
@@ -322,6 +324,10 @@ export const App = () => {
 
   // The government diagram takes the whole page, as the site it is modelled on does, and carries
   // the view switch in its own breadcrumb.
+  // The site-wide search (Cmd-K), mounted once whichever view has the page. A ministry chosen from it
+  // opens in the generator in the identity the generator is already showing.
+  const search = <SearchHost navigate={navigate} onOpenInGenerator={({ name }) => openInGenerator({ era: state.era, name })} />
+
   if (view === 'government') {
     // Its links to other views go through `navigate` like every other view's, not a page reload.
     return (
@@ -329,6 +335,7 @@ export const App = () => {
         <Suspense fallback={<p className="gallery__intro">Loading the government…</p>}>
           <GovernmentView key={visit} onOpenInGenerator={openInGenerator} onChangeView={showView} />
         </Suspense>
+        {search}
       </NavigationContext.Provider>
     )
   }
@@ -345,6 +352,8 @@ export const App = () => {
           <span className="masthead__slash" aria-hidden="true">/</span>
           <ViewSwitcher view={view} onChange={showView} />
         </h1>
+        <span className="masthead__tools">
+        <SearchButton className="search-trigger" labelled />
         <button
           type="button"
           className="icon-button"
@@ -354,7 +363,9 @@ export const App = () => {
         >
           <ThemeIcon name={theme.name} />
         </button>
+        </span>
       </header>
+      {search}
 
       {view === 'internal' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading departmental logos…</p>}>

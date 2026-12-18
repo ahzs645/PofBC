@@ -33,3 +33,10 @@ export const SunIcon = () => (
 
 /** The toggle's icon shows where it goes, not where the page is: a moon on light, a sun on dark. */
 export const ThemeIcon = ({ name }) => (name === 'dark' ? <SunIcon /> : <MoonIcon />)
+
+export const SearchIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <circle cx="7" cy="7" r="4.6" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M10.5 10.5 14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+)

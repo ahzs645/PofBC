@@ -4,6 +4,7 @@ import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { SiteLink } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
+import { SearchButton } from '../site/search/SearchButton.jsx'
 import { FundingHistory, SupportProvided } from './FundingHistory.jsx'
 import { LogoCard } from './LogoCard.jsx'
 import { SurveyMarkersCard } from '../survey-markers/SurveyMarkersCard.jsx'
@@ -128,6 +129,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
           <span className="gov-breadcrumb__page" aria-current="page" title={selected.name}>{selected.shortName ?? selected.name}</span>
         </> : <span className="gov-breadcrumb__page" aria-current="page">Related bodies</span>}
         <span className="gov-breadcrumb__tools">
+          <SearchButton className="gov-button gov-button--icon" />
           <button className="gov-button gov-button--icon" type="button" onClick={onToggleTheme} aria-label={`Switch to ${themeName === 'dark' ? 'light' : 'dark'} mode`}>
             <ThemeIcon name={themeName} />
           </button>
