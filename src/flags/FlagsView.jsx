@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { CollectionTile } from '../site/CollectionTile.jsx'
 import { familyOf, groupFlags, shortTitle } from './relationships.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { Disclosure } from '../site/Disclosure.jsx'
 import { SourceList, ExternalLink } from '../site/SourceList.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
 import { SiteLink } from '../site/navigation.jsx'
@@ -166,13 +167,12 @@ const FlagPreview = ({ flag }) => {
         <button type="button" aria-pressed={!showReference} onClick={() => setShowReference(false)}>Vector</button>
         <button type="button" aria-pressed={showReference} onClick={() => setShowReference(true)}>Reference</button>
       </div>}
-      <details key={artwork.file}>
-        <summary>Artwork credits and usage</summary>
+      <Disclosure key={artwork.file} summary="Artwork credits and usage">
         <strong>{showReference ? reference.label ?? reference.title : ARTWORK_LABELS[artwork.kind]}</strong>
         <ArtworkCredit artwork={artwork} />
         {artwork.method && <p>{artwork.method}</p>}
         {!showReference && flag.reconstruction?.status === 'rebuilt' && <p>{flag.reconstruction.notes}</p>}
-      </details>
+      </Disclosure>
     </figcaption>
   </figure>
 }
