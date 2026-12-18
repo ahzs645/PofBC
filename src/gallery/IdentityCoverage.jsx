@@ -27,6 +27,7 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { UnbcOrigins, UnbcOriginsLink, hasUnbcOrigins, useUnbcOriginsRequested } from './UnbcOrigins.jsx'
 import { IdentityHistoricalArtifacts } from './IdentityHistoricalArtifacts.jsx'
+import { OKANAGAN_THEMES, OKANAGAN_TIMELINE_NOTE, okanaganTimelineFor } from '../government/okanaganInstitutions.js'
 
 const Status = ({ subject }) => (
   <span className="identity-status" data-held={subject.hasArtwork || undefined} title={COVERAGE_STATES[subject.state].description}>
@@ -262,7 +263,11 @@ const connectionGroups = (subject) => {
   // A relation's own label is a description ("Provincial department responsible for public health in
   // 1961"), not a short lead-in like "Part of", so a link that puts the name after it needs a colon.
   const described = new Set()
-  const add = (label, relation) => groups.set(label, [...(groups.get(label) ?? []), relation])
+  // Both ends of a split or a renaming may record it; the same subject is listed once under a label.
+  const add = (label, relation) => {
+    const listed = groups.get(label) ?? []
+    if (!listed.some((other) => other.target.id === relation.target.id)) groups.set(label, [...listed, relation])
+  }
   for (const relation of outgoing) {
     if (relation.label) described.add(relation.label)
     add(relation.label ?? IDENTITY_RELATION_LABELS[relation.type] ?? relation.type.replace(/-/g, ' '), relation)
@@ -443,6 +448,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
   const kind = IDENTITY_KIND_LABELS[subject.kind] ?? subject.kind.replace(/-/g, ' ')
   const SHOWN = 16
   const story = useUnbcOriginsRequested()
+  const chronology = okanaganTimelineFor(subject.id)
   return (
     <article className="identity-detail">
       {/* The register is a page of the gallery, so the trail starts where the gallery's others do. */}
@@ -518,6 +524,29 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
           </section>
 
           <IdentityHistoricalArtifacts artifacts={subject.artifacts} />
+
+          {chronology.length > 0 && <section className="identity-card" aria-labelledby="identity-chronology">
+            <h3 id="identity-chronology">History <span className="identity-muted">{chronology.length}</span></h3>
+            <p className="identity-chronology__note">{OKANAGAN_TIMELINE_NOTE} Where another record dates an event differently, both are given.</p>
+            <ol className="identity-chronology">
+              {chronology.map((row) => (
+                <li key={row.id}>
+                  <span className="identity-chronology__date">{row.dateLabel}</span>
+                  <div className="identity-chronology__body">
+                    <span className="identity-chronology__theme">{OKANAGAN_THEMES[row.theme]}</span>
+                    <strong>{row.title}</strong>
+                    <p>{row.text}</p>
+                    {row.check && <p className="identity-chronology__check">{row.check}</p>}
+                    <p className="identity-chronology__links">
+                      <External href={row.source.url}>{row.source.title}</External>
+                      {/* Every record the chronology names is a register subject, so its links stay in the register. */}
+                      {row.links.map((link) => <SubjectLink key={link.label} id={link.to.subject ?? link.to.node} onOpen={onOpenSubject}>{link.label} →</SubjectLink>)}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>}
 
           {(subject.sources?.length > 0 || (heldEntries.length > 0 && subject.nextAction)) && (
             <Disclosure className="identity-research" summary="Research notes" hint={[heldEntries.length > 0 && subject.nextAction ? 'next step' : null, subject.sources?.length ? `${subject.sources.length} ${subject.sources.length === 1 ? 'source' : 'sources'}` : null].filter(Boolean).join(' · ')}>

@@ -8,6 +8,8 @@
 // Earlier names and predecessors stay register subjects (`lineage`); only bodies the site holds are
 // connections. A date is given only where a cited instrument, statement or history page states it.
 
+import { OKANAGAN_SOURCES, okanaganHistoryFor } from './okanaganInstitutions.js'
+
 export const POST_SECONDARY_BODIES_CHECKED = '2026-11-27'
 
 const source = (title, url) => ({ title, url })
@@ -229,13 +231,15 @@ export const POST_SECONDARY_RELATED_BODIES = [
     id: 'okanagan-college', name: 'Okanagan College', shortName: 'Okanagan College', aliases: ['OC', 'Okanagan University College', 'OUC'],
     kind: 'public-college', act: COLLEGE_ACT, officialUrl: 'https://www.okanagan.bc.ca/',
     description: describe('public-college', COLLEGE_ACT, 'in Kelowna, Vernon, Penticton and Salmon Arm'),
-    historyNote: 'The original Okanagan College was established under an instruction approved on 6 May 1965 and opened in 1968. Order in Council 46/1995 designated it Okanagan University College. Order in Council 1123/2004 designated a new Okanagan College, effective 26 November 2004. Okanagan University College’s accounts record its operations passing to the new college and to UBC’s Okanagan campus effective 1 July 2005. This was a split, not a rename.',
+    historyNote: 'The college began as the B.C. Vocational School in Kelowna, opened in 1963. The original Okanagan College was established under an instruction approved on 6 May 1965 and took that name in 1968. Order in Council 2968/1978 designated it, effective 1 December 1978. Order in Council 46/1995 designated it Okanagan University College, effective 15 January 1995. On 17 March 2004 the Province announced that the university college would become two institutions. Order in Council 1123/2004 designated a new Okanagan College, effective 26 November 2004. Okanagan University College’s accounts record its operations passing to the new college and to UBC’s Okanagan campus effective 1 July 2005, and its own operations ceasing on 1 April 2006. This was a split, not a rename.',
     lineage: [
-      lineage('okanagan-college-original', 'Okanagan College (original institution)', 'Earlier name of its predecessor', 'from 1965'),
-      lineage('okanagan-university-college', 'Okanagan University College', 'Split into this college and UBC Okanagan', 'to 1 July 2005')
+      lineage('okanagan-college-original', 'Okanagan College (original institution)', 'Earlier name of its predecessor', '1968 to 15 January 1995'),
+      lineage('okanagan-university-college', 'Okanagan University College', 'Split into this college and UBC Okanagan', '15 January 1995 to 1 July 2005'),
+      lineage('ubc-okanagan-campus', 'UBC Okanagan', 'The other institution formed from Okanagan University College', 'from 1 July 2005')
     ],
-    connections: [link('university-of-british-columbia', 'University of British Columbia', 'Took Okanagan University College’s other work, as UBC Okanagan, on 1 July 2005', { source: source('Okanagan University College, audited accounts 2006–07, notes 1 and 3 (PDF pages 7–8)', 'https://www.okanagancollege.ca/sites/default/files/2020-02/audit_2006_2007_ouc_states.pdf#page=7') })],
-    sources: [statements('okan_fs_2526_signed.pdf', 'Okanagan College'), oic(1123, 2004, 'Okanagan College designated, effective 26 November 2004'), oic(693, 2005, 'Okanagan College region set, approved 22 September 2005'), source('Okanagan University College, audited accounts 2006–07, notes 1 and 3 (PDF pages 7–8)', 'https://www.okanagancollege.ca/sites/default/files/2020-02/audit_2006_2007_ouc_states.pdf#page=7'), BCCAT],
+    connections: [link('university-of-british-columbia', 'University of British Columbia', 'Took Okanagan University College’s North Kelowna campus and degree programs, as UBC Okanagan, on 1 July 2005', { source: OKANAGAN_SOURCES.accounts })],
+    history: okanaganHistoryFor('okanagan-college'),
+    sources: [statements('okan_fs_2526_signed.pdf', 'Okanagan College'), OKANAGAN_SOURCES.oic1978, OKANAGAN_SOURCES.oic1995, OKANAGAN_SOURCES.release2004, OKANAGAN_SOURCES.oic2004, oic(693, 2005, 'Okanagan College region set, approved 22 September 2005'), OKANAGAN_SOURCES.accounts, OKANAGAN_SOURCES.keys, OKANAGAN_SOURCES.registrar, OKANAGAN_SOURCES.release2013, OKANAGAN_SOURCES.wikipedia, BCCAT],
     salary: 'okanagan-college'
   }),
   institution({

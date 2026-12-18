@@ -11,6 +11,7 @@ import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { REGIONAL_DISTRICT_RELATED_BODIES } from '../gallery/regionalDistricts.js'
 import { PUBLIC_ACCOUNTS_RELATED_BODIES } from './publicAccountsBodies.js'
 import { POST_SECONDARY_RELATED_BODIES } from './postSecondaryBodies.js'
+import { OKANAGAN_SOURCES, okanaganHistoryFor } from './okanaganInstitutions.js'
 import { FUNDED_RELATED_BODIES } from './fundedBodies.js'
 import { withOrganizationLinks } from './organizationLinks.js'
 import { POLICE_RELATED_BODIES } from '../police/integration.js'
@@ -236,7 +237,18 @@ export const RELATED_BODIES = [
     description: 'Science World is a charitable non-profit science centre in Vancouver with learning programs across British Columbia. Its registered organization is ASTC Science World Society.',
     sources: [source('Science World — About us', 'https://www.scienceworld.ca/about/')], salaryEmployers: [], relationships: []
   },
-  university('university-of-british-columbia', 'University of British Columbia', 'UBC', 'https://www.ubc.ca/', 'university-of-bc'),
+  {
+    ...university('university-of-british-columbia', 'University of British Columbia', 'UBC', 'https://www.ubc.ca/', 'university-of-bc'),
+    checked: '2026-12-18',
+    historyNote: 'UBC has two campuses with a senate each. Its Okanagan campus, in Kelowna, was formed from Okanagan University College. The Province announced the plan on 17 March 2004. The University Amendment Act, 2004 enlarged UBC’s board from 1 April 2005 and created the Okanagan senate from 1 September 2005. The North Kelowna campus and most of the university college’s degree programs passed to UBC effective 1 July 2005, and the rest of it became the new Okanagan College.',
+    history: okanaganHistoryFor('university-of-british-columbia'),
+    relationships: [
+      { id: 'ubc-okanagan-campus', label: 'UBC Okanagan', register: true, period: 'from 1 July 2005', description: 'Its Okanagan campus in Kelowna, with its own senate.', source: OKANAGAN_SOURCES.ubcMilestones },
+      { id: 'okanagan-university-college', label: 'Okanagan University College', register: true, period: '1989 to 1 July 2005', description: 'Offered degrees with UBC from 1989. Its North Kelowna campus and degree programs became UBC Okanagan.', source: OKANAGAN_SOURCES.accounts },
+      { id: 'okanagan-college', label: 'Okanagan College', period: 'from 1 July 2005', description: 'Took the rest of Okanagan University College when UBC took the North Kelowna campus.', source: OKANAGAN_SOURCES.keys }
+    ],
+    sources: [POSTSECONDARY, OKANAGAN_SOURCES.release2004, OKANAGAN_SOURCES.ubcMessage2004, OKANAGAN_SOURCES.universityAct, OKANAGAN_SOURCES.ubcCalendar, OKANAGAN_SOURCES.accounts, OKANAGAN_SOURCES.keys, OKANAGAN_SOURCES.opening2005, OKANAGAN_SOURCES.ubcMilestones, OKANAGAN_SOURCES.wikipedia]
+  },
   university('simon-fraser-university', 'Simon Fraser University', 'SFU', 'https://www.sfu.ca/', 'simon-fraser-university'),
   university('university-of-victoria', 'University of Victoria', 'UVic', 'https://www.uvic.ca/', 'university-of-victoria'),
   {
