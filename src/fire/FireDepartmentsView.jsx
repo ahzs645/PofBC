@@ -6,6 +6,7 @@ import { ExternalLink, SourceList } from '../site/SourceList.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { assetUrl } from '../site/assetUrl.js'
+import { useSiteTheme } from '../site/useTheme.js'
 import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
 import '../site/ui/directory.css'
 import './fire.css'
@@ -41,11 +42,16 @@ const MalteseCross = () => (
     <path d="M32 26c-3-6-8-13-13-18 8-4 18-4 26 0-5 5-10 12-13 18Zm6 6c6-3 13-8 18-13 4 8 4 18 0 26-5-5-12-10-18-13Zm-6 6c3 6 8 13 13 18-8 4-18 4-26 0 5-5 10-12 13-18Zm-6-6c-6 3-13 8-18 13-4-8-4-18 0-26 5 5 12 10 18 13Z" fill="currentColor" />
   </svg>
 )
+// A drawn emblem is shown by its display copy for the page's theme, with no ground of its own, as the
+// gallery shows its vectors; a raster keeps a ground, since its own background cannot be recoloured.
+const emblemSrc = (logo, theme) => assetUrl(logo.display ? logo.display[theme].file : logo.previewFile)
+
 const Logo = ({ department, className = '' }) => {
   const logo = primaryFireLogo(department)
-  return <div className={`fire__logo ${className}`} data-empty={logo ? undefined : ''}>
+  const theme = useSiteTheme().name
+  return <div className={`fire__logo ${className}`} data-empty={logo ? undefined : ''} data-drawn={logo?.display ? '' : undefined}>
     {logo
-      ? <img src={assetUrl(logo.previewFile)} alt={`${department.name} ${logo.kindLabel.toLowerCase()}`} loading="lazy" />
+      ? <img src={emblemSrc(logo, theme)} alt={`${department.name} ${logo.kindLabel.toLowerCase()}`} loading="lazy" />
       : <span role="img" aria-label="Emblem not yet collected"><MalteseCross /></span>}
   </div>
 }
@@ -61,16 +67,19 @@ const DepartmentCard = ({ department, place }) => <SiteLink className="fire__car
 
 const sourceBadge = (logo) => `${logo.isVector ? 'Source vector' : 'Published image'} · ${logo.format.toUpperCase()}${logo.width ? ` · ${logo.width} × ${logo.height}` : ''}`
 
-const Emblems = ({ department }) => <section className="fire__section" id="department-emblems" aria-labelledby="department-emblems-title">
+const Emblems = ({ department }) => {
+  const theme = useSiteTheme().name
+  return <section className="fire__section" id="department-emblems" aria-labelledby="department-emblems-title">
   <div className="fire__section-heading"><h3 id="department-emblems-title">Emblems</h3>{department.operatorCollection && <SiteLink to={{ view: 'gallery', logos: department.operatorCollection }}>{department.operator.name} in Logos →</SiteLink>}</div>
   {department.logos.length
     ? <div className="fire__artworks">{department.logos.map((logo) => <figure key={logo.id} className="fire__artwork">
-        <div className="fire__artwork-image"><img src={assetUrl(logo.previewFile)} alt={logo.label} loading="lazy" /></div>
+        <div className="fire__artwork-image" data-drawn={logo.display ? '' : undefined}><img src={emblemSrc(logo, theme)} alt={logo.label} loading="lazy" /></div>
         <figcaption>
           <div className="fire__artwork-meta"><strong>{logo.kindLabel}</strong><span className="fire__badge">{sourceBadge(logo)}</span></div>
           <p>{logo.description}</p>
           {logo.notes && <p className="fire__muted">{logo.notes}</p>}
           {logo.derivation && <p className="fire__muted">{logo.derivation}</p>}
+          {logo.display?.[theme].recoloured && <p className="fire__muted">Shown here with ink that would disappear into the {theme} page {theme === 'dark' ? 'lightened' : 'darkened'}; the download keeps the published colours.</p>}
           <p className="fire__muted">Seen {formatDate(logo.observedDate)} · published by {logo.publisher}{logo.sourceLocator ? ` · ${logo.sourceLocator}` : ''}</p>
           <div className="fire__artwork-links">
             <a href={assetUrl(logo.file)} download>Download {logo.format.toUpperCase()}</a>
@@ -84,6 +93,7 @@ const Emblems = ({ department }) => <section className="fire__section" id="depar
     <ul>{department.leads.map((lead, at) => <li key={at}>{lead}</li>)}</ul>
   </Disclosure>}
 </section>
+}
 
 const Halls = ({ department }) => <section className="fire__section" id="department-halls" aria-labelledby="department-halls-title">
   <div className="fire__section-heading"><h3 id="department-halls-title">Halls</h3><span className="fire__muted">As listed by the Province, {formatDate(FIRE_ROSTER_AS_OF)}</span></div>

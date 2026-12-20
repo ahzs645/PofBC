@@ -42,8 +42,17 @@
 .fire__artwork { margin: 0; border: 1px solid var(--mid); border-radius: 8px; overflow: hidden; }
 .fire__artwork-image { height: 260px; display: flex; align-items: center; justify-content: center; background: #fff; padding: 26px; }
 .fire__artwork-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
-/* SVGs lifted from PDFs keep the page's small point size; let them fill the frame. Rasters stay at most their own size. */
-.fire__logo img[src$='.svg'], .fire__artwork-image img[src$='.svg'] { width: 100%; height: 100%; }
+/* A drawn emblem is shown by its display copy (scripts/build_collected_display.py --fire), trimmed and
+   drawn for the page, so like the gallery's vectors it needs no ground of its own and fills its frame.
+   A raster keeps a ground, at most its own size; on the dark page that ground is the gallery's soft
+   light well rather than a glaring white plate. */
+.fire__logo[data-drawn] { background: none; }
+.fire__hero-logo[data-drawn], .fire__artwork-image[data-drawn] { background: var(--hover); }
+.fire__logo[data-drawn] img, .fire__artwork-image[data-drawn] img { width: 100%; height: 100%; }
+:root[data-theme='dark'] :is(.fire__logo, .fire__artwork-image):not([data-drawn]):not([data-empty]) { background: #eceae4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.fire__logo, .fire__artwork-image):not([data-drawn]):not([data-empty]) { background: #eceae4; }
+}
 .fire__artwork figcaption { padding: 18px; border-top: 1px solid var(--mid); }
 .fire__artwork-meta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .fire__artwork-meta strong { font-size: 15px; }

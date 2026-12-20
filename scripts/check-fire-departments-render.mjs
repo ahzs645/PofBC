@@ -44,7 +44,8 @@ try {
     assert.ok(html.includes('catalogue.data.gov.bc.ca/dataset/first-responders'), `${department.id}: roster source`)
     const logo = primaryFireLogo(department)
     if (logo) {
-      assert.ok(html.includes(`src="/PofBC/${logo.previewFile}"`), `${department.id}: preview`)
+      // A drawn emblem shows its display copy for the page (light when rendered without a theme).
+      assert.ok(html.includes(`src="/PofBC/${logo.display?.light.file ?? logo.previewFile}"`), `${department.id}: preview`)
       assert.ok(html.includes(`href="/PofBC/${logo.file}" download`), `${department.id}: download`)
     } else {
       assert.ok(html.includes('aria-label="Emblem not yet collected"'), `${department.id}: empty plate`)

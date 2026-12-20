@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, extname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { imageSize } from 'image-size'
+import { FIRE_DISPLAY } from '../src/fire/fireDisplay.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const area = resolve(root, 'research/fire/departments')
@@ -105,12 +106,20 @@ const logoRecord = (department, logo, index) => {
   let size = {}
   try { const { width, height } = imageSize(readFileSync(path)); size = { width, height } } catch { size = {} }
   const previewFile = format === 'svg' ? file : `fire-departments/previews/${logo.file.replace(/\.[a-z]+$/, '')}.webp`
+  // A drawn emblem is shown, as the gallery shows its vectors, by display copies for the light and dark page
+  // (scripts/build_collected_display.py --fire); the file itself stays the download.
+  const shown = format === 'svg' && !containsRaster ? FIRE_DISPLAY[logo.file] : null
+  if (format === 'svg' && !containsRaster) {
+    if (shown?.source !== hash) fail(`${where}: display copies missing or out of date; run npm run build:fire-departments`)
+    for (const theme of ['light', 'dark']) if (!existsSync(resolve(root, 'public', shown[theme].file))) fail(`${where}: ${shown[theme].file} missing`)
+  }
   if (!existsSync(resolve(root, 'public', previewFile))) fail(`${where}: preview missing; run npm run build:fire-previews`)
   return {
     id: `${department.id}-${logo.kind}${index ? `-${index + 1}` : ''}`,
     label: logo.label ?? `${department.name} ${KINDS[logo.kind].toLowerCase()}`,
     kind: logo.kind, kindLabel: KINDS[logo.kind], description: logo.description,
     file, previewFile, format, isVector, containsRaster, bytes: statSync(path).size, sha256: hash, ...size,
+    ...(shown ? { display: { light: { file: shown.light.file, aspect: shown.light.aspect, recoloured: shown.light.recoloured }, dark: { file: shown.dark.file, aspect: shown.dark.aspect, recoloured: shown.dark.recoloured } } } : {}),
     publisher: logo.publisher, sourceUrl: logo.sourceUrl, sourcePage: logo.pageUrl,
     ...(logo.locator ? { sourceLocator: logo.locator } : {}), observedDate: logo.retrieved,
     ...(logo.notes ? { notes: logo.notes } : {}),
