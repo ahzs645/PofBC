@@ -27,6 +27,7 @@ export const VIEWS = [
   { id: 'parties', label: 'Political Parties', group: 'government', description: 'Provincial parties’ logos over time, with their formations and renamings' },
   { id: 'school-districts', label: 'School Districts', group: 'government', description: 'District histories, predecessor connections, original logos and salary records' },
   { id: 'police', label: 'Police Services', group: 'government', description: 'Police departments, RCMP service areas, specialized mandates and documented predecessors' },
+  { id: 'fire-departments', label: 'Fire Departments', group: 'government', description: 'Fire departments across British Columbia, with their operators, halls and published emblems' },
   { id: 'health-map', label: 'Health Maps', group: 'government', description: 'Historical health areas and their modern boundary comparisons' },
   { id: 'posters', label: 'Posters', group: 'objects', description: 'Posters by series, with details and historical sources' },
   { id: 'publications', label: 'Publications', group: 'objects', description: 'Books, handbooks and reports, turned over in 3D' },

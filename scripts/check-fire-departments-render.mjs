@@ -1,0 +1,60 @@
+// Render the directory and every department page. This verifies data and links, not browser interaction or visual layout.
+import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer } from 'vite'
+import react from '@vitejs/plugin-react'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const server = await createServer({ root, configFile: false, plugins: [react()], base: '/PofBC/',
+  optimizeDeps: { noDiscovery: true, entries: [] }, server: { middlewareMode: true }, appType: 'custom' })
+const previousLocation = globalThis.location
+try {
+  const { FireDepartmentsView } = await server.ssrLoadModule('/src/fire/FireDepartmentsView.jsx')
+  const { FIRE_DEPARTMENTS, FIRE_REGIONS, primaryFireLogo } = await server.ssrLoadModule('/src/fire/departments.js')
+  const render = (params) => {
+    globalThis.location = new URL(`https://example.test/PofBC/?${new URLSearchParams({ view: 'fire-departments', ...params })}`)
+    return renderToStaticMarkup(React.createElement(FireDepartmentsView))
+  }
+  const cards = (html) => (html.match(/class="fire__card"/g) ?? []).length
+  const served = (html, label) => {
+    assert.ok(!html.includes('src="undefined"'), label)
+    for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
+      assert.ok(src.startsWith('/PofBC/'), `${label}: base path ${src}`)
+      assert.ok(existsSync(resolve(root, 'public', src.slice('/PofBC/'.length))), `${label}: ${src}`)
+    }
+    for (const [, href] of html.matchAll(/href="([^"]+)" download/g)) {
+      assert.ok(existsSync(resolve(root, 'public', href.slice('/PofBC/'.length))), `${label}: download ${href}`)
+    }
+  }
+  const directory = render({})
+  assert.equal(cards(directory), FIRE_DEPARTMENTS.length)
+  served(directory, 'directory')
+  const withEmblem = FIRE_DEPARTMENTS.filter((department) => department.logos.length).length
+  assert.equal(cards(render({ 'fire-show': 'emblem' })), withEmblem)
+  assert.equal(cards(render({ 'fire-show': 'open' })), FIRE_DEPARTMENTS.length - withEmblem)
+  assert.equal(FIRE_REGIONS.reduce((sum, region) => sum + cards(render({ 'fire-region': region })), 0), FIRE_DEPARTMENTS.length)
+  for (const department of FIRE_DEPARTMENTS) {
+    const html = render({ fire: department.id })
+    for (const section of ['emblems', 'halls', 'sources']) assert.ok(html.includes(`id="department-${section}"`), `${department.id}: ${section}`)
+    served(html, department.id)
+    assert.ok(html.includes('catalogue.data.gov.bc.ca/dataset/first-responders'), `${department.id}: roster source`)
+    const logo = primaryFireLogo(department)
+    if (logo) {
+      assert.ok(html.includes(`src="/PofBC/${logo.previewFile}"`), `${department.id}: preview`)
+      assert.ok(html.includes(`href="/PofBC/${logo.file}" download`), `${department.id}: download`)
+    } else {
+      assert.ok(html.includes('aria-label="Emblem not yet collected"'), `${department.id}: empty plate`)
+    }
+    for (const hall of department.halls) assert.ok(html.includes(`>${hall.name.replace(/&/g, '&amp;').replace(/'/g, '&#x27;')}<`), `${department.id}: ${hall.name}`)
+  }
+  assert.ok(render({ fire: 'not-a-department' }).includes('Department not found'))
+  assert.ok(render({ 'fire-query': 'zzzz-no-such-place' }).includes('No matching departments'))
+  console.log(`Rendered the directory and ${FIRE_DEPARTMENTS.length} department pages; ${withEmblem} show an emblem.`)
+} finally {
+  globalThis.location = previousLocation
+  await server.close()
+}

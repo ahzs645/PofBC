@@ -54,6 +54,24 @@ Rebuild offline with `npm run build:school-districts`; run `npm run check:school
 check source dates, predecessor identities, original asset hashes, salary links and rendered pages.
 The same catalogue supplies the Logos register and Government’s related-bodies directory.
 
+## Fire departments and their logos
+
+The **Fire Departments** view (`?view=fire-departments`) lists every fire department in B.C.,
+built from the 583 fire halls in the Province's First Responders data and grouped into
+379 departments. Open one with `?view=fire-departments&fire=kamloops-fire-rescue`. Each page
+gives the department's operator, its halls, the emblems collected from the department or its
+operator, and the sources. Search, region and emblem filters narrow the directory, and Cmd+K
+finds any department. 190 departments have an emblem (205 files). The rest record
+what was checked: an operator's logo only, nothing found, or a site that refused automated
+requests.
+
+The [catalogue](research/fire/departments/CATALOGUE.md) lists every department by region. The
+[research notes](research/fire/departments/README.md) explain the roster, the corrections, the
+first-party and byte-exact rules for emblems, and how emblems were lifted out of published PDFs.
+Dates on emblems are sightings, not adoptions. Rebuild with `npm run build:fire-departments`;
+run `npm run check:fire-departments` to check that the previews and data are current and that
+every page renders.
+
 ## Political parties
 
 The **Political Parties** view (`?view=parties`) shows B.C.'s provincial parties through the marks

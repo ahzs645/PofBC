@@ -225,6 +225,16 @@ export const SEARCH_SOURCES = [
     }
   },
   {
+    id: 'fire-departments', label: 'Fire departments', view: 'fire-departments',
+    load: async () => {
+      const { FIRE_DEPARTMENTS, fireDepartmentPlace, fireDepartmentPlaceLine } = await import('../../fire/departments.js')
+      return FIRE_DEPARTMENTS.map((department) => ({
+        id: department.id, title: department.name, subtitle: joined(department.operator.name !== department.name && department.operator.name, fireDepartmentPlaceLine(department)),
+        keywords: list(department.rosterNames, department.region, department.municipalities, department.communities), to: fireDepartmentPlace(department)
+      }))
+    }
+  },
+  {
     id: 'police-events', label: 'Police history', view: 'police',
     load: async () => {
       const { POLICE_EVENTS } = await import('../../police/catalogue.js')

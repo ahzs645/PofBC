@@ -1,0 +1,723 @@
+[
+ {
+  "rosterName": "Arras Volunteer Fire Dept",
+  "officialName": "Arras Volunteer Fire Brigade",
+  "operator": {
+   "name": "Arras Volunteer Fire Brigade (registered non-profit society)",
+   "type": "society"
+  },
+  "operatorSource": {
+   "title": "Fire Protection | Peace River Regional District",
+   "url": "https://www.prrd.bc.ca/emergency-services/fire-protection/"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [
+   "Facebook page linked from the PRRD fire directory (third-party platform, not inspected, nothing downloaded): https://www.facebook.com/ArrasFire/"
+  ],
+  "notes": "PRRD directory: \"A registered non-profit society, the Arras Volunteer Fire Brigade serves the Arras area.\" No website of its own was found; the PRRD page links only to the brigade's Facebook page and shows no emblem. Checked: PRRD fire protection page, PRRD volunteer firefighters page, one web search."
+ },
+ {
+  "rosterName": "Beryl Prairie Vol Fire Dept",
+  "officialName": "Hudson's Hope Fire Rescue (Beryl Prairie Fire Hall)",
+  "operator": {
+   "name": "District of Hudson's Hope",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Protection - District of Hudson's Hope",
+   "url": "https://hudsonshope.ca/residents/emergency-services/fire-protection/"
+  },
+  "website": "https://hudsonshope.ca/residents/emergency-services/fire-protection/",
+  "status": "merged",
+  "statusNote": "Not a separate department: Beryl Prairie is the second hall of the District of Hudson's Hope's fire department (Hudson's Hope Fire Rescue). The District's page says the department \"operates from two stations within the District\", and its 2026 application form asks applicants to choose \"Beryl Prairie Fire Hall\" or \"Downtown Fire Hall\".",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "No emblem specific to the Beryl Prairie hall was found on hudsonshope.ca; the hall falls under the Hudson's Hope Fire Rescue crest collected on the \"Hudsons Hope Fire Dept\" row. Application form: https://hudsonshope.ca/wp-content/uploads/2026/01/Fire-Fighter-Application-Form.pdf"
+ },
+ {
+  "rosterName": "Burns Lake Fire Dept",
+  "officialName": "Burns Lake Fire Rescue",
+  "operator": {
+   "name": "Village of Burns Lake",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department | Village of Burns Lake",
+   "url": "https://www.burnslake.ca/resident-services/emergency-preparedness/fire-department"
+  },
+  "website": "https://www.burnslake.ca/resident-services/emergency-preparedness/fire-department",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "The Village fire department page carries only the Village of Burns Lake logo and photographs; the linked firefighter application PDF (https://www.burnslake.ca/media/file/2020-application, headed \"Burns Lake Fire/Rescue Application\") has no emblem. The RDBN Rural Area B page shows only a photo of the hall. The Village writes the name both \"Burns Lake Fire Rescue\" and \"Burns Lake Fire & Rescue\" (RDBN)."
+ },
+ {
+  "rosterName": "Charlie Lake Vol Fire Dept",
+  "officialName": "Charlie Lake Fire Department",
+  "operator": {
+   "name": "Peace River Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Charlie Lake Fire Department | Peace River Regional District",
+   "url": "https://www.prrd.bc.ca/emergency-services/fire-protection/charlie-lake-fire-department/"
+  },
+  "website": "https://www.prrd.bc.ca/emergency-services/fire-protection/charlie-lake-fire-department/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "charlie-lake-fire-department--crest.svg",
+    "kind": "crest",
+    "description": "Red Maltese cross outlined in grey over two crossed fire axes, a Canadian flag in the centre roundel; arms lettered CHARLIE LAKE (top), FIRE (left), RESCUE (right), EST. 1980 (bottom)",
+    "sourceUrl": "https://www.prrd.bc.ca/media/soyncsfp/clfd_recruit_manual-f.pdf",
+    "pageUrl": "https://www.prrd.bc.ca/emergency-services/fire-protection/charlie-lake-fire-department/",
+    "publisher": "Peace River Regional District",
+    "locator": "PDF \"Charlie Lake Fire Department New Recruit Guide\", page 1 (cover), top right, beside the PRRD logo; the crest is drawn as vector paths (the only raster on the page is the cover photograph)",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": true,
+    "sourceDocument": {
+     "sha256": "eb91f17778495b2c57e5b97f28d0143b213180a47bd874bb21e9d3d760c35483",
+     "bytes": 12181272,
+     "page": 1
+    },
+    "derivation": "The 18 drawn paths of the emblem on page 1 of the published PDF, converted to SVG with pdftocairo and kept as drawn; the rest of the page was removed.",
+    "sha256": "f0aa29193845f97c524d499ae984172fe18adfeadcdc8ab308ccafa50dee5ec3",
+    "bytes": 78561
+   }
+  ],
+  "leads": [],
+  "notes": "PRRD: \"The Charlie Lake Fire Department (CLFD) is run by the Peace River Regional District.\" The crest itself is lettered \"EST. 1980\" (a statement on the emblem, not an adoption date for the emblem). The whole 18-page, 12 MB guide is saved because the crest is vector artwork inside it."
+ },
+ {
+  "rosterName": "Chetwynd Fire Dept",
+  "officialName": "Chetwynd Fire Department",
+  "operator": {
+   "name": "District of Chetwynd",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department – District of Chetwynd",
+   "url": "https://www.gochetwynd.com/municipal-office/departments/protective-services/fire-department/"
+  },
+  "website": "https://www.gochetwynd.com/municipal-office/departments/protective-services/fire-department/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "chetwynd-fire-department--crest.jpg",
+    "kind": "crest",
+    "description": "Red and grey Maltese cross with a yellow ribbon across the centre lettered FIRE DEPT.; top arm lettered CHETWYND, bottom arm FIRE/RESCUE",
+    "sourceUrl": "https://www.gochetwynd.com/wp-content/uploads/2020/10/Fire-Dept-Safety-Plan.pdf",
+    "pageUrl": "https://www.gochetwynd.com/municipal-office/departments/protective-services/fire-department/",
+    "publisher": "District of Chetwynd",
+    "locator": "published PDF \"Chetwynd Fire Department Pandemic Response Guidelines for COVID-19\" (revised July 15, 2020), page 1 (cover); embedded raster, 474 × 395 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 474 × 395 JPEG lifted unchanged from page 1 of the published PDF with pdfimages.",
+    "sourceDocument": {
+     "sha256": "812c7fdc133ea9855ca096d629af07553dc233e42caeedfe454e6d19e06332ed",
+     "bytes": 1171383,
+     "page": 1
+    },
+    "sha256": "652af5384c11ed0153dca1fb91eb0ba807e44299984ff78bb170dcb3e9e0879e",
+    "bytes": 23014
+   }
+  ],
+  "leads": [],
+  "notes": "The fire department web page itself shows no emblem (District coat of arms in the site header, a photo of the hall sign and a 2026 recruitment poster without the crest); the PDF was found through the site's public media library. District page: \"The Chetwynd Fire Department was established in 1962, the same year the District of Chetwynd was incorporated.\" (https://www.gochetwynd.com/municipal-office/departments/protective-services/fire-department/). The page also uses \"Chetwynd Volunteer Fire Department\" (CVFD) as a heading. The emblem file is the 474 × 395 px JPEG lifted unchanged from the cover of that PDF; the 2020 date is a sighting only."
+ },
+ {
+  "rosterName": "Dawson Creek Fire Dept",
+  "officialName": "City of Dawson Creek Fire Rescue",
+  "operator": {
+   "name": "City of Dawson Creek",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue | City of Dawson Creek",
+   "url": "https://www.dawsoncreek.ca/home-property-utilities/emergency-and-protective-services/fire-rescue/"
+  },
+  "website": "https://www.dawsoncreek.ca/home-property-utilities/emergency-and-protective-services/fire-rescue/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "dawson-creek-fire-rescue--patch.jpg",
+    "kind": "patch",
+    "description": "Black shield-shaped shoulder patch edged in gold, lettered CITY OF DAWSON CREEK across the top; red Maltese cross lettered FIRE and RESCUE with a red maple leaf and a white post (apparently the Mile 0 post) over crossed tools in the centre; \"Est. 1938\" below and a Canadian flag at the base",
+    "sourceUrl": "https://www.dawsoncreek.ca/media/k42px5d5/q35-attachment-dcfd-master-plan-january-2012-2-final.pdf",
+    "pageUrl": "https://www.dawsoncreek.ca/home-property-utilities/emergency-and-protective-services/fire-rescue/",
+    "publisher": "City of Dawson Creek",
+    "locator": "published PDF \"Dawson Creek Fire Department Master Fire Plan\" (Dave Mitchell & Associates Ltd., January 2012), page 1 (cover); embedded raster, 349 × 426 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 349 × 426 JPEG lifted unchanged from page 1 of the published PDF with pdfimages.",
+    "sourceDocument": {
+     "sha256": "31b0522c791a47bc4406cab92f65974f1eac34b1f95a98d0f2600365810e1511",
+     "bytes": 1167055,
+     "page": 1
+    },
+    "sha256": "d967dca299052124f9290846f8be8a6c5dbccb8a66427352e5616f2e36e5f4bb",
+    "bytes": 24929
+   }
+  ],
+  "leads": [],
+  "notes": "The City writes both \"City of Dawson Creek Fire Rescue\" and \"Dawson Creek Fire Department\" on the same page. The patch is lettered \"Est. 1938\" (a statement on the emblem). The emblem file is the 349 × 426 px JPEG lifted unchanged from the cover of a 2012 consultant-prepared plan that the City publishes and links from the fire page; the 2012 date is a sighting only. No larger or vector copy was found on dawsoncreek.ca."
+ },
+ {
+  "rosterName": "Fort Fraser Vol Fire Dept",
+  "officialName": "Fort Fraser Volunteer Fire Department",
+  "operator": {
+   "name": "Fort Fraser Volunteer Fire Department (local society; fire protection service funded by the Regional District of Bulkley-Nechako)",
+   "type": "society"
+  },
+  "operatorSource": {
+   "title": "Rural Area D Fire Protection | Regional District of Bulkley-Nechako",
+   "url": "https://www.rdbn.bc.ca/departments/protective-services/rural-fire-services/rural-area-d"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "RDBN: \"The Fort Fraser Volunteer Fire Department is operated by a local society. The Regional District of Bulkley-Nechako provides annual funding to support operations and capital purchases.\" The exact legal name of the society was not confirmed. No website of its own was found. Checked: RDBN Rural Area D page (group photo of members only) and the RDBN press release of 4 November 2022 on the new fire engine (RDBN logo only: https://www.rdbn.bc.ca/application/files/1316/6760/2021/Fort_Fraser_Fire_Engine_Press_Release-20221104SOnilPND.pdf)."
+ },
+ {
+  "rosterName": "Fort Nelson Fire Dept",
+  "officialName": "Northern Rockies Fire Rescue",
+  "operator": {
+   "name": "Northern Rockies Regional Municipality",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue | Northern Rockies Regional Municipality",
+   "url": "https://www.northernrockies.ca/community-safety/fire-rescue"
+  },
+  "website": "https://www.northernrockies.ca/community-safety/fire-rescue",
+  "status": "renamed",
+  "statusNote": "The NRRM history page says \"Northern Rockies Fire Rescue—formerly Fort Nelson Fire & Rescue—has proudly served the community since 1944\" (https://www.northernrockies.ca/node/1119). The department has also moved: NRRM gives its address as 5013 Cordova Way, not the roster's 5404 48th Ave (https://www.northernrockies.ca/community-safety/fire-rescue/fire-rescues-new-location).",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [
+   "The department crest (black shield edged in yellow, lettered NORTHERN ROCKIES over a red and yellow Maltese cross reading FIRE / AT YOUR SERVICE FOR YOUR SAFETY / RESCUE around a bear, Canadian flag at the base) appears on northernrockies.ca only as a small overlay inside composed graphics, not as a standalone file: https://www.northernrockies.ca/sites/default/files/2026-01/News-Fire-Rescue-recruits.png (640 x 480 news graphic, crest about 100 px wide) and https://www.northernrockies.ca/sites/default/files/2025-12/thank-You.png (1080 x 1080 open-house graphic). Not downloaded as an emblem.",
+   "A clean copy would have to come from NRRM directly, or from an NRRM annual report or council package (nr.civicweb.net), which were not searched."
+  ],
+  "notes": "Checked the fire rescue page and its history, training, prevention, contact and new-location subpages and the rescue-region map PDF; all carry only the NRRM logo, photographs and the composed graphics above. The careers page /our-government/careers/paid-call-firefighters returned 403."
+ },
+ {
+  "rosterName": "Fort St James Vol Fire Dept",
+  "officialName": "Fort St. James Volunteer Fire Department",
+  "operator": {
+   "name": "District of Fort St. James",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire | Fort St James District",
+   "url": "https://www.fortstjames.ca/services/emergency-services/fire"
+  },
+  "website": "https://www.fortstjames.ca/services/emergency-services/fire",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "fort-st-james-volunteer-fire-department--crest.jpg",
+    "kind": "crest",
+    "description": "Red and gold Maltese cross filled with flames, a central gold roundel holding a red helmet over crossed ladder, axe, pike pole, nozzle and hydrant wrench, and a gold ribbon across the bottom lettered FT. ST. JAMES Fire Dept.",
+    "sourceUrl": "https://www.fortstjames.ca/sites/default/files/2021-09/2006FDLOGO.jpg",
+    "pageUrl": "https://www.fortstjames.ca/services/emergency-services/fire",
+    "publisher": "District of Fort St. James",
+    "locator": "image in the body of the Fire page (served there as a resized style; this is the 1419 x 1200 original)",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "3582ea81e4b6285c60418f6a67c970ee0218235aa45e59ab4cf47f3a229da1a0",
+    "bytes": 332505
+   }
+  ],
+  "leads": [],
+  "notes": "District page: \"The Fort St. James Volunteer Fire Department has a long history of serving the community since the mid 1940's ... Fire Chief Carnell, the Department's first Fire Chief, led the group in 1949\" (https://www.fortstjames.ca/services/emergency-services/fire). The RDBN Rural Area C page calls it \"Fort St. James Fire Rescue\". The file name \"2006FDLOGO\" and the 2021-09 upload folder are sightings only."
+ },
+ {
+  "rosterName": "Fort St John Fire Dept",
+  "officialName": "Fort St. John Fire Department",
+  "operator": {
+   "name": "City of Fort St. John",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department | City of Fort St. John",
+   "url": "https://www.fortstjohn.ca/municipal-services/fire-department"
+  },
+  "website": "https://www.fortstjohn.ca/municipal-services/fire-department",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "fort-st-john-fire-department--crest.svg",
+    "kind": "crest",
+    "description": "Red Maltese cross edged in gold and black, lettered FIRE (top arm) and RESCUE (bottom arm), a hydrant on the left arm and a Star of Life on the right; black centre roundel with the City coat of arms (moose crest, shield with maple leaf and oil derrick, motto OPPORTUNITY) lettered CITY OF FORT ST JOHN",
+    "sourceUrl": "https://www.fortstjohn.ca/media/file/after-fire-brochure",
+    "pageUrl": "https://www.fortstjohn.ca/municipal-services/fire-department/careers-fire-services",
+    "publisher": "City of Fort St. John",
+    "locator": "PDF \"After the Fire\" brochure, page 1, bottom of the cover panel (right-hand third of the sheet); the crest is drawn as vector paths",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": true,
+    "sourceDocument": {
+     "sha256": "9116dcc58a45054ef329ee8cfc6123d55e11d06f220b7c3def9e3389e2a38848",
+     "bytes": 737278,
+     "page": 1
+    },
+    "derivation": "The 349 drawn paths of the emblem on page 1 of the published PDF, converted to SVG with pdftocairo and kept as drawn; the rest of the page was removed.",
+    "sha256": "b5dc878a0cf80a36c3411e8dcab47748f2b21af851e3241e0072148ddebc83c8",
+    "bytes": 280295
+   }
+  ],
+  "leads": [],
+  "notes": "City page: \"At-a-glance: Established in 1942\" (https://www.fortstjohn.ca/municipal-services/fire-department). The PRRD directory and the hall sign use \"Fort St. John Fire Rescue\"; the City's pages use \"Fort St. John Fire Department\". The fire department web pages themselves show only the City logo; the crest was found in the brochure linked from the fire pages. The City also links a department Facebook page (facebook.com/FortStJohnFireDepartment), not used."
+ },
+ {
+  "rosterName": "Fraser Lake Fire Dept",
+  "officialName": "Fraser Lake Fire Rescue",
+  "operator": {
+   "name": "Village of Fraser Lake",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Rural Area D Fire Protection | Regional District of Bulkley-Nechako",
+   "url": "https://www.rdbn.bc.ca/departments/protective-services/rural-fire-services/rural-area-d"
+  },
+  "website": "https://www.fraserlake.ca/community/emergency-services",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "RDBN: \"The Village of Fraser Lake operates the Fraser Lake Fire Rescue\". The Village's Emergency Services page (the only fire content found on fraserlake.ca) is text with the Village logo; it also calls the department \"Fraser Lake Volunteer Fire Department\". The RDBN page shows only a photograph. No department emblem found on a first-party source."
+ },
+ {
+  "rosterName": "Granisle Fire Dept",
+  "officialName": "Granisle Volunteer Fire Department",
+  "operator": {
+   "name": "Village of Granisle",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Rural Area G Fire Protection | Regional District of Bulkley-Nechako",
+   "url": "https://www.rdbn.bc.ca/departments/protective-services/rural-fire-services/rural-area-g"
+  },
+  "website": "https://villageofgranisle.ca/emergency-services/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "RDBN: \"The Village of Granisle operates the Granisle Fire Department\" (the same page also says \"Granisle Fire Rescue\"); the Village's own page says \"Granisle Volunteer Fire Department\". The Village Emergency Services page and its media library hold only a crew photograph (granisle-fire-dep.jpg); no department emblem found on a first-party source."
+ },
+ {
+  "rosterName": "Houston Fire Dept",
+  "officialName": "Houston Volunteer Fire Department",
+  "operator": {
+   "name": "District of Houston",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department - District of Houston, BC",
+   "url": "https://houston.ca/community/fire-department/"
+  },
+  "website": "https://houston.ca/community/fire-department/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [
+   "A shield-shaped department crest is visible on the fire hall wall in first-party photographs only (e.g. https://houston.ca/wp-content/uploads/2026/05/Fire-Department.webp); no artwork file of it is published on houston.ca."
+  ],
+  "notes": "District page history: \"Bylaw #5 was passed on September 21, 1957 to form a fire department to serve the village\" (https://houston.ca/community/fire-department/). The page and the site media library carry only the District logo and photographs. houston.ca timed out on the first two attempts and answered on the third."
+ },
+ {
+  "rosterName": "Hudsons Hope Fire Dept",
+  "officialName": "Hudson's Hope Fire Rescue",
+  "operator": {
+   "name": "District of Hudson's Hope",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Protection - District of Hudson's Hope",
+   "url": "https://hudsonshope.ca/residents/emergency-services/fire-protection/"
+  },
+  "website": "https://hudsonshope.ca/residents/emergency-services/fire-protection/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "hudsons-hope-fire-rescue--crest.jpg",
+    "kind": "crest",
+    "description": "Red Maltese cross outlined in grey with a silver centre disc, crossed by a yellow-green ribbon lettered FIRE RESCUE; top arm lettered HUDSON'S, bottom arm HOPE",
+    "sourceUrl": "https://hudsonshope.ca/wp-content/uploads/2021/02/Application_Information_Manual.pdf",
+    "pageUrl": "https://hudsonshope.ca/residents/emergency-services/fire-protection/recruitment/",
+    "publisher": "District of Hudson's Hope",
+    "locator": "published PDF \"Hudson's Hope Fire Rescue Volunteer Firefighter Recruitment Information Manual\", page 1 (cover), bottom right beside the District logo; embedded raster, 377 × 274 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 377 × 274 JPEG lifted unchanged from page 1 of the published PDF with pdfimages.",
+    "sourceDocument": {
+     "sha256": "8169758f262ef28e2ef45a112e4e2aec91879c9c1b661c4e53cddd3ceb5d51d2",
+     "bytes": 1041160,
+     "page": 1
+    },
+    "sha256": "091afa6b1f00ffcce1cf2eacddae87b3eb5761873ca16b3d5ae18c150e9569b8",
+    "bytes": 20573
+   }
+  ],
+  "leads": [],
+  "notes": "The District writes the name three ways: \"Hudson's Hope Fire and Rescue Service\" (fire protection page), \"Hudson's Hope Fire Rescue\" (recruitment page, manual, application form and the crest) and \"Hudson's Hope Fire Department\" (PRRD directory). The department runs two halls; the roster's \"Beryl Prairie Vol Fire Dept\" is its second hall. The emblem file is the 377 × 274 px JPEG lifted unchanged from the cover of the recruitment manual PDF; the 2021 upload date is a sighting only."
+ },
+ {
+  "rosterName": "Moberly Lake Fire Dept",
+  "officialName": "Moberly Lake Fire Department",
+  "operator": {
+   "name": "Peace River Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Moberly Lake Fire Department | Peace River Regional District",
+   "url": "https://www.prrd.bc.ca/emergency-services/fire-protection/moberly-lake-fire-department/"
+  },
+  "website": "https://www.prrd.bc.ca/emergency-services/fire-protection/moberly-lake-fire-department/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "moberly-lake-fire-department--crest.png",
+    "kind": "crest",
+    "description": "Red, white and black Maltese cross outlined in white on black, lettered MOBERLY LAKE (top) and FIRE DEPARTMENT (bottom), with a feather on the left arm, a stylized bird on the right arm, and a white centre roundel holding a helmet over crossed axes and a nozzle, a red maple leaf and \"EST. 1982\"",
+    "sourceUrl": "https://ehq-production-canada.imgix.net/6646f83e66d7deab4f46993e96f988f35ac9a6e3/original/1773874413/c48416634895bd38eba41d10f6ab2557_MLFD%20HYS%20Banner.png",
+    "pageUrl": "https://haveyoursay.prrd.bc.ca/mlfd",
+    "publisher": "Peace River Regional District",
+    "locator": "project banner at the top of the PRRD \"Join the Moberly Lake Fire Department\" engagement page (5750 × 1465 px original, fetched from the image CDN without resize parameters); the crest is at the left end of the banner, cropped here to 1193 × 1194 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Cropped from the 5750 × 1465 px banner PNG at its sourceUrl (box x 291–1484, y 136–1330, keeping the banner's black background) with Pillow; the wordmark and tagline to the right were left out.",
+    "sourceDocument": {
+     "sha256": "3e0ef544a93a425aaf3f7059d28de3cf39faa282c9cb2022e459032f4b4bb28d",
+     "bytes": 178435
+    },
+    "sha256": "b4e321ca9ce1250f0ea859d06eb34c8325e5509affc9fcea3b244aa4cfda6ad3",
+    "bytes": 81836
+   }
+  ],
+  "leads": [],
+  "notes": "PRRD: \"The Moberly Lake Fire Department is run by the Peace River Regional District\" (the PRRD directory entry still says \"Moberly Lake Volunteer Fire Department\"). The banner the crest was cropped from is lettered \"Serving the Moberly Lake Community Since 1982\" and the crest \"EST. 1982\" (statements on the artwork, not an emblem adoption date). No standalone crest file was found, so the file is the crest cropped from the wide banner lockup (crest plus white wordmark on black); the black background is the banner's own. The MLFD New Recruit Guide is published only on issuu.com/prrdofficial and was not used."
+ },
+ {
+  "rosterName": "Pouce Coupe Vol Fire Dept",
+  "officialName": "Pouce Coupe Volunteer Fire Department",
+  "operator": {
+   "name": "Village of Pouce Coupe",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department - Village of Pouce Coupe",
+   "url": "https://poucecoupe.ca/government/fire-department/"
+  },
+  "website": "https://poucecoupe.ca/government/fire-department/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "pouce-coupe-volunteer-fire-department--crest.jpeg",
+    "kind": "crest",
+    "description": "Black Maltese cross edged in gold: helmet on the top arm, hydrant on the left, ladder and pike pole on the right, Canadian flag on the bottom arm; centre ring lettered POUCE COUPE FIRE DEPT in red around two firefighters in breathing apparatus holding a hose",
+    "sourceUrl": "https://poucecoupe.ca/wp-content/uploads/2022/08/pouce-coupe-fire-dept.jpeg",
+    "pageUrl": "https://poucecoupe.ca/government/fire-department/",
+    "publisher": "Village of Pouce Coupe",
+    "locator": "header of the Fire Department page (image alt text \"Pouce Coupe Fire Department\"); 814 x 814 px original",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "b5c88b0e8dc07ea29d5cd20235cd28efdb0bf97c96da19a88cd2cb1f6d420397",
+    "bytes": 339989
+   }
+  ],
+  "leads": [],
+  "notes": "The Village page links a department Facebook page (facebook.com/poucecoupefirerescue), not used. The 2022-08 upload folder is a sighting only."
+ },
+ {
+  "rosterName": "Saik'uz Fire Dept",
+  "officialName": "Saik'uz Fire Department",
+  "operator": {
+   "name": "Saik'uz First Nation",
+   "type": "first-nation"
+  },
+  "operatorSource": {
+   "title": "Fire :: Saik'uz First Nation",
+   "url": "https://www.saikuz.com/departments/sfn-firefighters"
+  },
+  "website": "https://www.saikuz.com/departments/sfn-firefighters",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "saikuz-fire-department--logo.jpg",
+    "kind": "logo",
+    "description": "Crossed fire axe and hose nozzle behind a ladder, topped by a red fire helmet with an eagle feather hanging below; lettered SAIK'UZ in an arc above and FIRE DEPT below in dark purple with gold shadow",
+    "sourceUrl": "https://www.saikuz.com/application/files/5815/5673/3210/Logo.jpg",
+    "pageUrl": "https://www.saikuz.com/departments/sfn-firefighters",
+    "publisher": "Saik'uz First Nation",
+    "locator": "image in the body of the Saik'uz First Nation \"Fire\" department page; 500 x 500 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "6d69f6423dacb635f521be6f7dc4a177161546cbf56bbf8404dfa4c74257b63d",
+    "bytes": 39939
+   }
+  ],
+  "leads": [],
+  "notes": "The department page on the Nation's website lists the fire chief and members under the heading \"The Fire Department\"; the emblem itself is lettered SAIK'UZ FIRE DEPT. The page footer is dated 2019 (a sighting only)."
+ },
+ {
+  "rosterName": "Smithers Fire Dept",
+  "officialName": "Smithers Fire Rescue",
+  "operator": {
+   "name": "Town of Smithers",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | Town of Smithers",
+   "url": "https://www.smithers.ca/public-safety/fire-rescue-services"
+  },
+  "website": "https://www.smithers.ca/public-safety/fire-rescue-services",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "smithers-fire-rescue--crest.png",
+    "kind": "crest",
+    "description": "Red Maltese cross edged in gold on black, lettered SMITHERS (top arm) and FIRE RESCUE (bottom arm), a ladder on the left arm and a pike pole on the right; centre roundel with a gold coat of arms (shield, helm and mantling; apparently the Town of Smithers arms)",
+    "sourceUrl": "https://www.smithers.ca/sites/default/files/2026-09/Application%20Form%20-%20SFR_2026.pdf",
+    "pageUrl": "https://www.smithers.ca/public-safety/fire-rescue-services/volunteer-firefighter-recruitment",
+    "publisher": "Town of Smithers",
+    "locator": "published PDF \"Smithers Fire Rescue Volunteer Firefighter Application\", header of pages 1 and 2; embedded raster, 165 × 165 px with a soft mask",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 165 × 165 JPEG image and its soft mask lifted from page 1 of the published PDF with pdfimages; colour image and soft mask combined into a PNG.",
+    "sourceDocument": {
+     "sha256": "34f08a7316e4f03f117d14911b9b2c96ccd913c13a8578661f1b75bdfd2ac208",
+     "bytes": 233132,
+     "page": 1
+    },
+    "sha256": "04044573f3cf7b78dad294efc963ea6baf8dac616a8cc24bc2767b491bf01e8f",
+    "bytes": 53231
+   }
+  ],
+  "leads": [],
+  "notes": "Town page: \"The Fire Department was established by the Town of Smithers in 1914.\" (https://www.smithers.ca/public-safety/fire-rescue-services). The web pages show only the Town logo; the crest was found in the application form, where it is very small (165 px); the file is that image combined with its soft mask. The mask leaves the white lettering (SMITHERS, FIRE RESCUE) and some fine detail transparent, so on a dark background the lettering takes the background colour. A better copy should be requested from the Town. The 2026-09 upload folder is a sighting only."
+ },
+ {
+  "rosterName": "Southside Fire Dept",
+  "officialName": "Southside Volunteer Fire Department",
+  "operator": {
+   "name": "Southside Volunteer Fire Department (local society; fire protection service funded by the Regional District of Bulkley-Nechako)",
+   "type": "society"
+  },
+  "operatorSource": {
+   "title": "Rural Area E Fire Protection | Regional District of Bulkley-Nechako",
+   "url": "https://www.rdbn.bc.ca/departments/protective-services/rural-fire-services/rural-area-e"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "RDBN: \"The Southside Rural Fire Protection Area service is provided by Southside Volunteer Fire Department. The Southside Volunteer Fire Department is operated by a local society\". The exact legal name of the society was not confirmed. No website of its own was found; the RDBN Rural Area E page shows only a photograph (southsideFireDept.jpg). Checked: RDBN page and one web search."
+ },
+ {
+  "rosterName": "Taylor Fire Dept",
+  "officialName": "Taylor Fire Rescue",
+  "operator": {
+   "name": "District of Taylor",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Taylor Fire & Rescue | Firefighting Jobs | Volunteer Firefighters",
+   "url": "https://districtoftaylor.com/fire-department/"
+  },
+  "website": "https://districtoftaylor.com/fire-department/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "taylor-fire-rescue--crest.jpg",
+    "kind": "crest",
+    "description": "Red Maltese-cross badge edged in gold over two crossed axes, a Canadian flag at the top and the British Columbia flag (setting sun over waves) at the base; white ribbons lettered TAYLOR and FIRE RESCUE above and below the District of Taylor coat of arms; a tower-like device on the left arm and a Star of Life on the right",
+    "sourceUrl": "https://districtoftaylor.com/wp-content/uploads/2022/02/Taylor-Fire-Press-Release-2.pdf",
+    "pageUrl": "https://districtoftaylor.com/fire-department/",
+    "publisher": "District of Taylor",
+    "locator": "published PDF news release \"District of Taylor Fire Rescue Level of Service Change\" (February 24, 2022), page 1, top right of the letterhead; embedded raster, 202 × 200 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 202 × 200 JPEG lifted unchanged from page 1 of the published PDF with pdfimages.",
+    "sourceDocument": {
+     "sha256": "ef5a0d177b8c1c689dff10436b8a56c466dca03ce06a405d217b2a7dbbc51f6e",
+     "bytes": 179383,
+     "page": 1
+    },
+    "sha256": "5ab1b4f1f807d1c86e62724c4b3e305e18a02d91c17642dae8c8da8317a0f810",
+    "bytes": 14021
+   }
+  ],
+  "leads": [
+   "The same crest appears, slightly larger (about 250 px wide), at the top of the District's recruitment flyer image https://districtoftaylor.com/wp-content/uploads/2021/02/Fire_Recruitment_Ad.jpg (1275 x 1650 px full-page flyer), not saved."
+  ],
+  "notes": "The fire department page shows only the District logo and a crew photograph; the crest was found in documents in the site's public media library. The PRRD directory calls it \"Taylor Fire Department\". The emblem file is the 202 × 200 px JPEG lifted unchanged from the 2022 news release PDF; the 2022 date is a sighting only."
+ },
+ {
+  "rosterName": "Telkwa Vol Fire Dept",
+  "officialName": "Telkwa Fire Rescue",
+  "operator": {
+   "name": "Village of Telkwa",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Telkwa Fire Department | Telkwa",
+   "url": "https://www.telkwa.ca/emergency-info"
+  },
+  "website": "https://www.telkwa.ca/emergency-info",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "telkwa-fire-rescue--crest.jpg",
+    "kind": "crest",
+    "description": "The Village's \"Telkwa\" script wordmark above a black and white Maltese cross over two crossed red-headed axes; arms lettered FIRE (top) and RESCUE (bottom) with a hydrant on the left and a ladder on the right; centre roundel with a red helmet over crossed ladder, axe and pike pole",
+    "sourceUrl": "https://static.wixstatic.com/media/a93d86_bb953436312c4a6c81f044099525e372~mv2.jpg",
+    "pageUrl": "https://www.telkwa.ca/emergency-info",
+    "publisher": "Village of Telkwa",
+    "locator": "image on the Village's Telkwa Fire Rescue page (original file name \"VOT Fire Dept 2_jfif.jpg\"), fetched from the site's Wix media host without resize parameters; original is only 225 x 225 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "fc39c324c8ca999a8c66e1b5787e6a504a2a8b8bc071334bfebb942f7ec9ef8b",
+    "bytes": 11801
+   }
+  ],
+  "leads": [],
+  "notes": "Village page: \"The Village of Telkwa Fire Rescue Department provides fire protection within the Village boundaries\". The RDBN Rural Area A page calls it \"Telkwa & District Fire Rescue\". Only a 225 px raster is published."
+ },
+ {
+  "rosterName": "Tomslake And District Fire Dept",
+  "officialName": "Tomslake & District Volunteer Fire Department",
+  "operator": {
+   "name": "Tomslake & District Volunteer Fire Department (registered non-profit society, under contract with the Peace River Regional District)",
+   "type": "society"
+  },
+  "operatorSource": {
+   "title": "Fire Protection | Peace River Regional District",
+   "url": "https://www.prrd.bc.ca/emergency-services/fire-protection/"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "PRRD directory: \"A registered non-profit society, the Tomslake & District Fire Department serves areas within Tomslake under contract with the Peace River Regional District.\" No website of its own was found and the PRRD page shows no emblem. Checked: PRRD fire protection and volunteer firefighters pages, one web search."
+ },
+ {
+  "rosterName": "Topley Vol Fire Dept",
+  "officialName": "Topley Volunteer Fire Department",
+  "operator": {
+   "name": "Topley Volunteer Fire Department (local society; fire protection service funded by the Regional District of Bulkley-Nechako)",
+   "type": "society"
+  },
+  "operatorSource": {
+   "title": "Rural Area B Fire Protection | Regional District of Bulkley-Nechako",
+   "url": "https://www.rdbn.bc.ca/departments/protective-services/rural-fire-services/rural-area-b"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [
+   "A round emblem is visible on the wall of the Topley fire hall in the RDBN's photograph https://www.rdbn.bc.ca/application/files/3717/9667/4304/Topley_FD_2026.jpg (468 x 204 px photo, emblem illegible); no artwork file found."
+  ],
+  "notes": "RDBN: \"The Topley Volunteer Fire Department is operated by a local society. The Regional District of Bulkley-Nechako provides annual funding\". The Topley fire protection area spans RDBN Electoral Areas B and G. The exact legal name of the society was not confirmed. No website of its own was found. Checked: RDBN Rural Area B and G pages, one web search."
+ },
+ {
+  "rosterName": "Tumbler Ridge Fire Dept",
+  "officialName": "Tumbler Ridge Fire Department",
+  "operator": {
+   "name": "District of Tumbler Ridge",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Tumbler Ridge - Fire Protection",
+   "url": "https://www.districtoftumblerridge.ca/p/fire-protection"
+  },
+  "website": "https://www.districtoftumblerridge.ca/p/fire-protection",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "tumbler-ridge-fire-department--crest.png",
+    "kind": "crest",
+    "description": "Round black and red badge: Maltese cross and two crossed red axes with mountain silhouettes on the blades, a hydrant on the left and a fire-service scramble on the right, the District of Tumbler Ridge coat of arms (caribou and bear supporters, motto INVITATIO PROSPERITATI) in the centre; lettered TUMBLER RIDGE above and FIRE RESCUE below",
+    "sourceUrl": "http://districtoftumblerridge.ca/Home/DownloadDocument?docId=815e53e5-df3e-47b2-bee0-0137b28791fd",
+    "pageUrl": "https://www.districtoftumblerridge.ca/p/fire-protection",
+    "publisher": "District of Tumbler Ridge",
+    "locator": "published PDF \"District of Tumbler Ridge Fire Services Review & Master Plan 2021\" (FireWise Consulting), page 1 (cover), left column below the District logo; embedded raster, 292 × 292 px with a soft mask",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 292 × 292 Flate-compressed RGB image and its soft mask lifted from page 1 of the published PDF with pdfimages; colour image and soft mask combined into a PNG.",
+    "sourceDocument": {
+     "sha256": "a7a8aeb8bdd9ac03e88563e5a7f2c3226832369d30e83f81f82e922068d82f26",
+     "bytes": 5693683,
+     "page": 1
+    },
+    "sha256": "cd7407fc196b729d9571ccb517a6f22762376ae426021c6cd1d2a535103dff97",
+    "bytes": 110258
+   }
+  ],
+  "leads": [],
+  "notes": "PRRD directory: \"The Tumbler Ridge Fire Department is owned and operated by the District of Tumbler Ridge\". The District's pages say \"Tumbler Ridge Fire Department\" (TRFD); the badge and a 2026 recruiting poster say \"Tumbler Ridge Fire Rescue\". CAUTION on the second file: it is the only high-resolution copy of the badge on the District site, but it carries the lettering of the Tumbler Ridge Firefighters Association (the members' association), so it should not be shown as the department's own mark without that label. The department-lettered version (FIRE RESCUE) exists first-party only as a 292 px raster in the 2021 master plan (the first file, lifted from the plan's cover with its soft mask) and inside a recruiting poster (https://tumblerridgedist.municipalwebsites.ca/UploadFiles/Public/462e73993b53cacfdbe12a9af146ea863c6bdf61.png). The 2021 date is a sighting only. The Tumbler Ridge Firefighters Association also publishes its own badge (lettered FIREFIGHTERS ASSOCIATION); it is the association's, not the department's, so it is not collected here."
+ },
+ {
+  "rosterName": "Vanderhoof Fire Dept",
+  "officialName": "District of Vanderhoof Fire Department",
+  "operator": {
+   "name": "District of Vanderhoof",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department : Vanderhoof",
+   "url": "https://vanderhoof.ca/municipal-hall/fire-department/"
+  },
+  "website": "https://vanderhoof.ca/municipal-hall/fire-department/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "District page: \"The District of Vanderhoof Fire Department is made up of paid on-call firefighters\"; the same page says \"Join the Vanderhoof Fire Rescue\", and the RDBN Rural Area F page says \"Vanderhoof Volunteer Fire Department\". The page, the site media library (crew photographs) and a 2022 Assistant Fire Chief posting PDF carry only the District of Vanderhoof logo; no department emblem found on a first-party source."
+ }
+]

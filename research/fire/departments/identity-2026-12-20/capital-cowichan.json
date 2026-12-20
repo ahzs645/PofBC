@@ -1,0 +1,1202 @@
+[
+ {
+  "rosterName": "Central Saanich Fire Dept",
+  "officialName": "Central Saanich Fire Department",
+  "operator": {
+   "name": "District of Central Saanich",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire | District of Central Saanich",
+   "url": "https://www.centralsaanich.ca/fire"
+  },
+  "website": "https://www.centralsaanich.ca/fire",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "The District's Fire, Fire Services and Join our Team (paid-on-call) pages show only the District of Central Saanich corporate logo; photos on the Fire page show a department shoulder patch on uniforms, but no standalone emblem file was found. Checked: Fire page, Fire Services page, Join our Team page."
+ },
+ {
+  "rosterName": "Cfb Esquimalt Fire Rescue",
+  "officialName": "CFB Esquimalt Fire Rescue (Base Fire Hall and Emergency Response Centre)",
+  "operator": {
+   "name": "Department of National Defence (Canadian Forces Base Esquimalt)",
+   "type": "federal"
+  },
+  "operatorSource": {
+   "title": "Minister Findlay announces opening of Base Fire Hall & Emergency Response Centre at Canadian Forces Base Esquimalt (NR 13.189, June 7, 2013)",
+   "url": "https://www.canada.ca/en/news/archive/2013/06/minister-findlay-announces-opening-base-fire-hall-emergency-response-centre-canadian-forces-base-esquimalt.html"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "Federal fire service of CFB Esquimalt (DND). No first-party web page of the base fire service with an emblem was found; the canada.ca news archive (2013) records the opening of the base fire hall. The Esquimalt Fire Rescue Services page lists CFB Esquimalt as a community it assists, confirming it is a separate department. Checked: two web searches, canada.ca results, CAF badge gallery listing (no fire-service badge listed)."
+ },
+ {
+  "rosterName": "City of Duncan Fire Dept",
+  "officialName": "City of Duncan Fire Department",
+  "operator": {
+   "name": "City of Duncan",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://duncan.ca/city-hall/fire/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [
+   "City of Duncan fire page https://duncan.ca/city-hall/fire/ returned HTTP 509 \"Bandwidth Limit Exceeded\" / 500 on three attempts on 2026-12-20 (server outage, not a bot challenge); re-check it for a department crest."
+  ],
+  "notes": "The CVRD fire directory lists \"City of Duncan ... Duncan Fire Department: 250.746.5211\" and links duncan.ca/city-hall/fire/. A search-engine summary of that page describes a paid-on-call department originally known as the Alderlea Fire Company (1902); not verified first-hand because the site was down."
+ },
+ {
+  "rosterName": "Colwood Fire & Rescue",
+  "officialName": "Colwood Fire Rescue",
+  "operator": {
+   "name": "City of Colwood",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire | City of Colwood",
+   "url": "https://www.colwood.ca/community-services/safety/fire"
+  },
+  "website": "https://www.colwood.ca/community-services/safety/fire",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "colwood-fire-rescue--crest.svg",
+    "kind": "crest",
+    "description": "Round crest: a grey stone castle tower with a red pennant on a light-blue sky, encircled by a white ribbon lettered COLWOOD FIRE DEPARTMENT in red, with a lower white scroll lettered Established 1946 in gold.",
+    "sourceUrl": "https://www.colwood.ca/sites/default/files/fire/documents/volunteer-fire-brochure.pdf",
+    "pageUrl": "https://www.colwood.ca/sites/default/files/fire/documents/volunteer-fire-brochure.pdf",
+    "publisher": "City of Colwood",
+    "locator": "page 1 (outer panels of the volunteer firefighter brochure), lower right of the cover panel, beside the COLWOOD FIRE RESCUE heading",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": true,
+    "sourceDocument": {
+     "sha256": "0e86ca1cafd3c72bb28d89691b72c2e0ad57dad6b21de8c1d98f1d35cea8f39e",
+     "bytes": 382351,
+     "page": 1
+    },
+    "derivation": "The 3248 drawn paths of the emblem on page 1 of the published PDF, converted to SVG with pdftocairo and kept as drawn; the rest of the page was removed. The soft grey drop shadow behind the crest on the page is a separate bitmap and was left out.",
+    "sha256": "ec3716bd73f5cf22ab3b191dd2f0258f92daa0b2ef98355b790179221a0274f5",
+    "bytes": 1025834
+   }
+  ],
+  "leads": [],
+  "notes": "Fire page: \"Colwood's Fire Department has been protecting Colwood residents since 1946\" (https://www.colwood.ca/community-services/safety/fire); the crest's \"Established 1946\" matches. The brochure was located by web search on colwood.ca and is not linked from the current Fire page."
+ },
+ {
+  "rosterName": "Cowichan Bay Fire Rescue",
+  "officialName": "Cowichan Bay Fire Rescue",
+  "operator": {
+   "name": "Cowichan Bay Improvement District",
+   "type": "improvement-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://www.cbvfr.com/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "cowichan-bay-fire-rescue--crest.png",
+    "kind": "crest",
+    "description": "Blue-and-grey Maltese cross with white outline; a ring lettered COWICHAN BAY · FIRE RESCUE around a yellow fire helmet over crossed axes, a white ladder on the left arm and a red hydrant on the right; transparent background.",
+    "sourceUrl": "https://www.cbvfr.com/wp-content/uploads/2024/02/CBVFR_lrg_crest.png",
+    "pageUrl": "https://www.cbvfr.com/",
+    "publisher": "Cowichan Bay Fire Rescue (Cowichan Bay Improvement District)",
+    "locator": "original upload of the site icon (cropped-CBVFR_lrg_crest), 1833 x 1792 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "aded713920e4738f9a944d89346c0f61698b7dd7d4f34e52d35c5563121067f7",
+    "bytes": 307758
+   }
+  ],
+  "leads": [],
+  "notes": "CVRD directory: \"Cowichan Bay Improvement District — Cowichan Bay Volunteer Fire Rescue\". The site also holds CBVFR_LRG_LOGO.png, a horizontal lockup of the same crest with the words Cowichan Bay Volunteer Fire Rescue (not a different design; not saved)."
+ },
+ {
+  "rosterName": "East Sooke Vol Fire Dept",
+  "officialName": "East Sooke Fire Rescue",
+  "operator": {
+   "name": "Capital Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://www.eastsookefire.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "east-sooke-fire-rescue--crest.png",
+    "kind": "crest",
+    "description": "Red Maltese cross on a white disc with a yellow rim, lettered EAST SOOKE above and FIRE RESCUE below; the white centre shows four linked hands, a hydrant on the left arm and a ladder on the right; transparent background.",
+    "sourceUrl": "https://images.squarespace-cdn.com/content/v1/6a39508db2adb9197ef404c2/1782141103290-E0LPQ6X9GHD40AVIX9D0/ESVFD.png",
+    "pageUrl": "https://www.eastsookefire.ca/",
+    "publisher": "East Sooke Fire Rescue",
+    "locator": "site header logo, 840 x 840 px; the Squarespace CDN serves this original PNG when the request accepts image/png (a plain request receives a WebP re-encode)",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "edcc407707a781042d3b9db58d08eec3573e1374adabcfe2b16207f62c48c0c2",
+    "bytes": 183540
+   }
+  ],
+  "leads": [],
+  "notes": "CRD: East Sooke Volunteer Fire Department is a CRD service with a CRD advisory commission. Site: \"It has been in continuous operation since 1985.\" (https://www.eastsookefire.ca/)"
+ },
+ {
+  "rosterName": "Esquimalt Fire Dept",
+  "officialName": "Esquimalt Fire Rescue Services",
+  "operator": {
+   "name": "Corporation of the Township of Esquimalt",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Esquimalt Fire Rescue Services | Corporation of the Township of Esquimalt",
+   "url": "https://www.esquimalt.ca/municipal-services/esquimalt-fire-rescue-services"
+  },
+  "website": "https://www.esquimalt.ca/municipal-services/esquimalt-fire-rescue-services",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "esquimalt-fire-rescue-services--crest.svg",
+    "kind": "crest",
+    "description": "Black Maltese cross outlined in gold, lettered ESQUIMALT (red) at top and Nətsəmat (red) at the foot; a red hydrant on the left arm and a red ladder on the right; the black centre roundel reads FIRE RESCUE SERVICES around the Esquimalt coat of arms over blue waves.",
+    "sourceUrl": "https://www.esquimalt.ca/sites/default/files/docs/public-safety/Fire/Esquimalt-fire-rescue-strategic-plan-2023.pdf",
+    "pageUrl": "https://www.esquimalt.ca/municipal-services/esquimalt-fire-rescue-services",
+    "publisher": "Corporation of the Township of Esquimalt",
+    "locator": "page 1 (cover of the Esquimalt Fire Rescue Services Strategic Plan 2022-2026), upper left",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": true,
+    "sourceDocument": {
+     "sha256": "2106dab22514747b3fce98261444839e12011638ac21a1bc8a6ea420664b1184",
+     "bytes": 1186208,
+     "page": 1
+    },
+    "derivation": "The 430 drawn paths of the emblem on page 1 of the published PDF, converted to SVG with pdftocairo and kept as drawn; the rest of the page was removed.",
+    "sha256": "ee9c44eeddfa968404b3ad5a9ac88d334d02439599df0fd32654b153e19b6421",
+    "bytes": 2091216
+   }
+  ],
+  "leads": [],
+  "notes": "The same crest appears as a small raster on page 2 of the 2026 joint firefighter application guide (victoria.ca)."
+ },
+ {
+  "rosterName": "Galiano Island Volunteer Fire Department",
+  "officialName": "Galiano Island Volunteer Fire Department (Galiano Fire Rescue)",
+  "operator": {
+   "name": "Capital Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://gvfd.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "galiano-island-volunteer-fire-department--logo.svg",
+    "kind": "crest",
+    "description": "Red Maltese cross with black border and white keyline; a black ring lettered GALIANO above and FIRE RESCUE below in white around a yellow-orange disc with a crossed axe and pike pole over a Star-of-Life staff.",
+    "sourceUrl": "https://gvfd.ca/wp-content/uploads/2023/03/Galiano_Fire_Department.svg",
+    "pageUrl": "https://gvfd.ca/",
+    "publisher": "Galiano Fire Departments (gvfd.ca)",
+    "locator": "site header logo (SVG with drawn paths, no embedded bitmap)",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": true,
+    "sha256": "19e18021151347af8d37623da4b3e835a40fb767023670c36f49328f624dbb4b",
+    "bytes": 49267
+   }
+  ],
+  "leads": [
+   "Earlier crests of the two predecessor departments (North Galiano Fire Rescue: blue Maltese cross with a sailing ship; South Galiano Fire Rescue: red Maltese cross with an eagle) appear side by side in https://gvfd.ca/wp-content/uploads/2025/02/blog-joint-logos.jpg on https://gvfd.ca/galiano-fire-departments-unite-for-a-stronger-future/ (not saved: a composite banner)."
+  ],
+  "notes": "CRD: \"This fire department is operated by a CRD committee\" (North Galiano Bylaw 1852, South Galiano Bylaw 2148). gvfd.ca, 6 February 2025: \"The North and South Galiano Volunteer Fire Departments are officially merging to form the Galiano Island Volunteer Fire Department (GIVFD) ... The merger is expected to be completed by 2026.\" The roster row (three halls: South, Retreat Cove, Cook) matches the merged department."
+ },
+ {
+  "rosterName": "Highlands Vol Fire Dept",
+  "officialName": "Highlands Volunteer Fire Department",
+  "operator": {
+   "name": "District of Highlands",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Services | District of Highlands, BC",
+   "url": "https://www.highlands.ca/community-services/protective-services/fire-services"
+  },
+  "website": "https://www.highlands.ca/community-services/protective-services/fire-services",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "The District's Fire Services page shows only the Highlands corporate logo and photos; the one linked document (highlands.ca/media/1565) is a scanned form. Checked: Fire Services page, District home page, linked document."
+ },
+ {
+  "rosterName": "Honeymoon Bay Fire Dept",
+  "officialName": "Honeymoon Bay Volunteer Fire Department",
+  "operator": {
+   "name": "Cowichan Valley Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "CVRD service (listed among CVRD volunteer fire departments, 10056 S Shore Road). No website of its own; the CVRD fire page shows no department emblem. Checked: CVRD Fire Rescue Services and Fire Services pages, one web search."
+ },
+ {
+  "rosterName": "Ladysmith Fire Dept",
+  "officialName": "Ladysmith Fire/Rescue",
+  "operator": {
+   "name": "Town of Ladysmith",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Ladysmith Fire/Rescue",
+   "url": "https://www.ladysmith.ca/public-safety/ladysmith-fire-rescue"
+  },
+  "website": "https://www.ladysmith.ca/public-safety/ladysmith-fire-rescue",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "Town page: \"Established in 1904, LFR is made up of highly trained and dedicated individuals\" (https://www.ladysmith.ca/public-safety/ladysmith-fire-rescue); history page: \"Since 1904, Ladysmith Fire/Rescue has been protecting property and saving lives.\" The pages carry only the Town of Ladysmith logo and a photo banner of apparatus. Checked: fire page, history page."
+ },
+ {
+  "rosterName": "Lake Cowichan Fire Dept",
+  "officialName": "Lake Cowichan Fire Department",
+  "operator": {
+   "name": "Town of Lake Cowichan",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://lakecowichanfire.com/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "lake-cowichan-fire-department--logo.png",
+    "kind": "logo",
+    "description": "Arched grey lettering LAKE COWICHAN over crossed red axes and a yellow fire helmet set on a blue lake silhouette, with FIRE DEPT. below; transparent background.",
+    "sourceUrl": "https://lakecowichanfire.com/wp-content/uploads/2016/01/LOGO-SM.png",
+    "pageUrl": "https://lakecowichanfire.com/",
+    "publisher": "Lake Cowichan Fire Department",
+    "locator": "site header logo, 264 x 153 px (largest version found; no larger original in the site media library)",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "ea63806840ba240f7b102fa5ac29ffb47cc1d7d57b24c6f5e4f4b4b578a34f7c",
+    "bytes": 136266
+   }
+  ],
+  "leads": [],
+  "notes": "CVRD directory lists \"Town of Lake Cowichan — Lake Cowichan Fire Department\". Site title: \"Lake Cowichan Fire Department – Since 1947\" (https://lakecowichanfire.com/about-us-lcfd/)."
+ },
+ {
+  "rosterName": "Langford Fire Rescue",
+  "officialName": "Langford Fire Rescue",
+  "operator": {
+   "name": "City of Langford",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Langford Fire Rescue - City of Langford",
+   "url": "https://langford.ca/residents/public-health-and-safety/fire-rescue/"
+  },
+  "website": "https://langford.ca/residents/public-health-and-safety/fire-rescue/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "langford-fire-rescue--patch.jpg",
+    "kind": "patch",
+    "description": "Navy shoulder patch with an arched top, lettered LANGFORD in white; a Canadian flag above a blue-outlined Maltese cross with the City of Langford coat of arms in the centre, a hydrant on the left and a ladder on the right, FIRE RESCUE below. The JPEG has a grey-and-white checkerboard (a flattened transparency grid) baked into its background.",
+    "sourceUrl": "https://langford.ca/wp-content/uploads/2025/10/langford-fire-rescue.jpg",
+    "pageUrl": "https://langford.ca/residents/public-health-and-safety/wildfire-mitigation-program/",
+    "publisher": "City of Langford",
+    "locator": "WordPress media library item 61914, attached to the Wildfire Mitigation Program page; not displayed on that page as fetched on 2026-12-20; 388 x 404 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "258b2f55bdcd4490eca8bf3002d588cc22070813236c7a140424cc1cef682aee",
+    "bytes": 50846
+   }
+  ],
+  "leads": [
+   "The Langford Fire Rescue Fire Master Plan (2022, by Emergency Management Group Inc.) shows the department crest small on its cover; source URL of that PDF not re-established in this pass."
+  ],
+  "notes": "Langford Fire Rescue page: \"Langford Fire Rescue has been the City of Langford's primary fire and rescue organization since 1947.\""
+ },
+ {
+  "rosterName": "Malachan IR Fire Dept",
+  "officialName": "Nitinaht (Ditidaht First Nation) Fire Department",
+  "operator": {
+   "name": "Ditidaht First Nation",
+   "type": "first-nation"
+  },
+  "operatorSource": {
+   "title": "Ditidaht First Nation | hishuk Ish ts'awalk, everything is one",
+   "url": "https://nitinaht.com/"
+  },
+  "website": null,
+  "status": "unverified",
+  "statusNote": "No first-party page of the fire department was found; a 2023 FNESS article (third party) reports the Ditidaht community rebuilding a volunteer Nitinaht Fire Department at Malachan IR 11.",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [
+   "FNESS (third party, not used as a source): https://www.fness.bc.ca/12-ditidaht-first-nation-members-join-fire-department/"
+  ],
+  "notes": "Malachan IR 11 at the head of Nitinat Lake is the main Ditidaht village. The Ditidaht First Nation site carries fire-restriction notices (e.g. https://nitinaht.com/category-1-fire-restrictions-in-place-nitinaht-village/) but no fire department page or emblem. Checked: nitinaht.com home and site search for \"fire\", two web searches."
+ },
+ {
+  "rosterName": "Malahat Vol Fire Dept",
+  "officialName": "Malahat Fire Rescue (Malahat Volunteer Fire Department)",
+  "operator": {
+   "name": "Cowichan Valley Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://www.malahatfirerescue.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "malahat-volunteer-fire-department--logo.png",
+    "kind": "crest",
+    "description": "White Maltese cross with a black outline, lettered MALAHAT at top and FIRE RESCUE at the foot; the round centre shows a painted view of a forested inlet; a firefighting-tools emblem (helmet, axe, ladder, nozzle) on the left arm and a blue Star of Life on the right; transparent background.",
+    "sourceUrl": "https://www.malahatfirerescue.ca/wp-content/uploads/2025/07/Logo-White-Transparent-edited.png",
+    "pageUrl": "https://www.malahatfirerescue.ca/",
+    "publisher": "Malahat Fire Rescue",
+    "locator": "site header logo (custom-logo), 1440 x 1080 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "c9a01a2890b46a026443878da90b524d936e99614f576fc41cca65b28b6478ff",
+    "bytes": 572548
+   }
+  ],
+  "leads": [],
+  "notes": "CVRD lists Malahat among the CVRD volunteer fire departments (935 Whittaker Road); the CRD contracts with the CVRD for fire protection of the Malahat area (CRD Fire Protection Services page). The site describes \"a proud 100% volunteer fire department serving residents of the Malahat within the Cowichan Valley Regional District\"."
+ },
+ {
+  "rosterName": "Mayne Island Fire Dept",
+  "officialName": "Mayne Island Fire Rescue",
+  "operator": {
+   "name": "Mayne Island Improvement District",
+   "type": "improvement-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://mayneislandfire.com/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "mayne-island-fire-rescue--logo.png",
+    "kind": "crest",
+    "description": "Round badge with a yellow rim: a white lighthouse lettered FIRE RESCUE stands over a red Maltese cross on navy, with MAYNE ISLAND in black on a yellow band, a rope ring, a fire helmet at the top and crossed axes with a red maple leaf at the foot; transparent background.",
+    "sourceUrl": "https://mayneislandfire.com/wp-content/uploads/2020/05/Mayne-Island-Fire-Rescue-Logo_14inch.png",
+    "pageUrl": "https://mayneislandfire.com/",
+    "publisher": "Mayne Island Fire Rescue",
+    "locator": "original upload of the logo shown on the home page (the page uses a 100 px edit, Mayne-Island-Fire-Rescue-Logo_14inch-e1588615175938.png); 4193 x 4204 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "ad88f69613210b0ca98ba4b832232cc943a8c9280cd063179483eacd412149cf",
+    "bytes": 941121
+   }
+  ],
+  "leads": [],
+  "notes": "CRD: \"This department is operated by the Mayne Island Improvement District.\""
+ },
+ {
+  "rosterName": "Mesachie Lake Fire Dept",
+  "officialName": "Mesachie Lake Volunteer Fire Department",
+  "operator": {
+   "name": "Cowichan Valley Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "CVRD service (9295 Carlton Road). No website of its own (the Youbou site carries a \"Mesachie Group Photos\" page). Checked: CVRD fire pages, Youbou site, one web search."
+ },
+ {
+  "rosterName": "Metchosin Vol Fire Dept",
+  "officialName": "Metchosin Fire Department",
+  "operator": {
+   "name": "District of Metchosin",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "The Metchosin Fire Department | District of Metchosin",
+   "url": "https://www.metchosin.ca/fire-department"
+  },
+  "website": "https://www.metchosin.ca/fire-department",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [
+   "The department crest (black Maltese cross outlined in yellow, METCHOSIN / FIRE DEPT., a sunrise over water with an orca) is baked into banner images only: https://www.metchosin.ca/sites/7/files/2026-05/banner%202.jpg (District fire pages) and https://www.metchosinfire.ca/wp-content/uploads/2013/03/cropped-header7.jpg (old site header). No standalone file found."
+  ],
+  "notes": "History page: \"It began in October 1958 as the Metchosin Mutual Fire Protection Society ... In 1961, the Society transitioned into the Metchosin Fire Protection District, and by 1988, the department was formally established as a municipal entity under Bylaw 73\" (https://www.metchosin.ca/municipal-hall/fire-protection/proposed-firehall-project/metchosin-fire-department-history-and). The old site metchosinfire.ca says it is being decommissioned. Checked: District fire and history pages, metchosinfire.ca and its media library."
+ },
+ {
+  "rosterName": "Mill Bay Vol Fire Dept",
+  "officialName": "Mill Bay Fire Department",
+  "operator": {
+   "name": "Mill Bay Fire Protection District",
+   "type": "improvement-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://mbfd.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "mill-bay-fire-department--logo.png",
+    "kind": "crest",
+    "description": "Red Maltese cross with white hydrants on the side arms and crossed axes above a white roundel holding a gold nozzle, a wagon wheel at the top; yellow ribbons lettered MILL BAY and FIRE DEPT. curve above and a ribbon lettered Est. 1948 below; transparent background.",
+    "sourceUrl": "https://mbfd.ca/wp-content/uploads/MBFD-Logo-512px-1.png",
+    "pageUrl": "https://mbfd.ca/",
+    "publisher": "Mill Bay Fire Department",
+    "locator": "home page crest (shown as the 150 px thumbnail MBFD-Logo-512px-1-150x150.png); original 512 x 511 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "efba1355bc3f932ec6b18ffc96843eba8ff6734791d079b5669ebc58de6ec38e",
+    "bytes": 88755
+   }
+  ],
+  "leads": [],
+  "notes": "CVRD directory: \"Mill Bay Fire Protection District — Mill Bay Fire Department\". Site title: \"Mill Bay Fire Department – Serving the community since 1948\"."
+ },
+ {
+  "rosterName": "North Cowichan Fire Dept",
+  "officialName": "North Cowichan Fire Department",
+  "operator": {
+   "name": "Municipality of North Cowichan",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Services | Municipality of North Cowichan",
+   "url": "https://www.northcowichan.ca/municipal-services/public-safety/fire-services"
+  },
+  "website": "https://www.northcowichan.ca/municipal-services/public-safety/fire-services",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "north-cowichan-fire-department--crest.png",
+    "kind": "crest",
+    "description": "Black Maltese cross with a red maple leaf in a grey centre disc, its arms lettered CHEMAINUS, MAPLE BAY, SOUTH END and CROFTON (the four halls), set over crossed red-headed axes, with gold ribbons lettered NORTH COWICHAN above and FIRE DEPARTMENT below; transparent background.",
+    "sourceUrl": "https://www.northcowichan.ca/media/1798",
+    "pageUrl": "https://www.northcowichan.ca/municipal-services/public-safety/fire-services",
+    "publisher": "Municipality of North Cowichan",
+    "locator": "page 1 (title slide of the North Cowichan Fire Department 2025 Annual Report, Regular Council Meeting March 4, 2026), upper right; embedded 418 x 395 px image with a soft mask",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 418 × 395 colour image and soft mask combined into a PNG, from page 1 of the published PDF with pdfimages.",
+    "sourceDocument": {
+     "sha256": "b8f8357e65c9bf7c183e541012f74a986c305259904e1c38cfd10073b772ca7d",
+     "bytes": 676697,
+     "page": 1
+    },
+    "sha256": "0ba3904d205b24ebaac55c3106d8759f1ddd02324f51a9afe8c1fc3b551bd031",
+    "bytes": 85967
+   }
+  ],
+  "leads": [],
+  "notes": "The roster's four halls (Chemainus, Crofton, Maple Bay, South End) match the crest. The Fire Services page links the annual report as /media/1798."
+ },
+ {
+  "rosterName": "North Oyster Fire Dept",
+  "officialName": "North Oyster Fire Rescue (North Oyster Volunteer Fire Department)",
+  "operator": {
+   "name": "Cowichan Valley Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://www.novfd.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "north-oyster-volunteer-fire-department--crest.png",
+    "kind": "crest",
+    "description": "Red Maltese cross outlined in gold with a Canadian flag in the top arm and 19 / 57 on the side arms; a navy roundel lettered NORTH OYSTER above and FIRE RESCUE below around a small Maltese cross with a flame; the British Columbia flag's sunset and waves fill the lower arm.",
+    "sourceUrl": "https://static.wixstatic.com/media/3e230b_3c62acdb9db749fcbe07e8c6966553f1.png",
+    "pageUrl": "https://www.novfd.ca/",
+    "publisher": "North Oyster Fire Rescue",
+    "locator": "site header logo (Wix media original without resize parameters), 225 x 225 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "6b9b19fb0433b853b937bedb75f1c28d2be38ffdb63c79510cb06443626b73c1",
+    "bytes": 46348
+   }
+  ],
+  "leads": [],
+  "notes": "CVRD service (4821 Yellow Point Road), linked from the CVRD fire directory. The crest reads 19 / 57."
+ },
+ {
+  "rosterName": "North Saanich Vol Fire Dept",
+  "officialName": "North Saanich Fire Department",
+  "operator": {
+   "name": "District of North Saanich",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Hall | District of North Saanich",
+   "url": "https://www.northsaanich.ca/resident-services/fire-hall"
+  },
+  "website": "https://www.northsaanich.ca/resident-services/fire-hall",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "Fire Hall page: \"Established in 1972 ... 6 career firefighters ... Approximately 35 volunteers ... 2 fire halls.\" The Fire Hall and recruitment pages show only the District of North Saanich logo. Checked: Fire Hall page, Fire Department Recruitment page."
+ },
+ {
+  "rosterName": "Oak Bay Fire Dept",
+  "officialName": "Oak Bay Fire Department",
+  "operator": {
+   "name": "The Corporation of the District of Oak Bay",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department - District of Oak Bay",
+   "url": "https://www.oakbay.ca/council-administration/departments/fire/"
+  },
+  "website": "https://www.oakbay.ca/council-administration/departments/fire/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "oak-bay-fire-department--logo.jpg",
+    "kind": "crest",
+    "description": "Red Maltese cross with black and white borders, lettered OAK BAY at top and FIRE at the foot, a ladder and pike on the left arm and a blue Star of Life on the right; the white centre roundel holds the Oak Bay arms (red battlemented wall with a wreath, a gold lion on blue) with the motto SUB QUERCU FELICITAS, flanked by oak leaves and maple leaves; white background.",
+    "sourceUrl": "https://www.oakbay.ca/wp-content/uploads/2025/08/OB-Fire-Logo-FINAL.jpg",
+    "pageUrl": "https://www.oakbay.ca/council-administration/departments/fire/",
+    "publisher": "District of Oak Bay",
+    "locator": "Fire Department page, main image (srcset of OB-Fire-Logo-FINAL); original 3606 x 3606 px JPEG",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "8c835122d6fe6dfe87623273b721696aa21321571b5cc523c3cadf0a30a8b629",
+    "bytes": 778294
+   },
+   {
+    "file": "oak-bay-fire-department--patch.png",
+    "kind": "patch",
+    "description": "Navy shoulder patch with a rounded top, lettered OAK BAY above and FIRE below in white, with the Oak Bay arms (battlemented wall with wreath, gold lion on blue, SUB QUERCU FELICITAS) in the centre; transparent background.",
+    "sourceUrl": "https://www.oakbay.ca/wp-content/uploads/2024/09/OB-fire.png",
+    "pageUrl": "https://www.oakbay.ca/?attachment_id=1841",
+    "publisher": "District of Oak Bay",
+    "locator": "WordPress media library attachment 1841 (uploaded September 2024); not shown on the current Fire page; 141 x 168 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "50e395b4f948aeec2378b149b39b98ab170b49baa0878bb0b0dbe2be8d7a5afb",
+    "bytes": 19383
+   }
+  ],
+  "leads": [],
+  "notes": "The Fire page also uses a 5000 px transparent PNG (elementor thumbnail of OB-Fire-Final-Transparent.png) that is an upscale of a 1300 px original of the same crest; the 3606 px JPEG original was kept as the largest original."
+ },
+ {
+  "rosterName": "Otter Point Vol Fire Dept",
+  "officialName": "Otter Point Volunteer Fire Department",
+  "operator": {
+   "name": "Capital Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://otterpointfire.bc.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "otter-point-volunteer-fire-department--crest.png",
+    "kind": "crest",
+    "description": "Round black badge with a yellow rim and a yellow-outlined Maltese cross, lettered OTTERPOINT above and FIRE DEPT. below; centre shows a red helmet over a ladder with crossed axes and pike poles, a red hydrant on the left arm and a blue Star of Life on the right; transparent background.",
+    "sourceUrl": "https://otterpointfire.bc.ca/wp-content/uploads/2020/04/OPVFD-Crest.png",
+    "pageUrl": "https://otterpointfire.bc.ca/",
+    "publisher": "Otter Point Volunteer Fire Department",
+    "locator": "original upload of the site icon (cropped-OPVFD-Crest); 738 x 704 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "3d371741fff96e0e9e8bf942cbde2bc640303b827e09645dc8c1dbdc63ea230e",
+    "bytes": 586214
+   }
+  ],
+  "leads": [],
+  "notes": "CRD service with a CRD advisory commission (Otter Point Fire Protection and Emergency Response Service Commission). The site's media library also holds badge_colbg.gif, a photo of the embroidered patch of the same design (not saved)."
+ },
+ {
+  "rosterName": "Pender Island Fire Dept",
+  "officialName": "Pender Island Fire Rescue",
+  "operator": {
+   "name": "Pender Islands Fire Protection Society",
+   "type": "society"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://penderfire.org/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "pender-island-fire-rescue--logo.png",
+    "kind": "crest",
+    "description": "Red Maltese cross with a yellow silhouette map of the Pender Islands across it, a grey ring lettered FIRE and RESCUE in the centre, PENDER on the top arm and ISLAND on the lower arm in white, a white maple leaf on the right arm; transparent background.",
+    "sourceUrl": "https://penderfire.org/images/PIFR_logo_442x442.png",
+    "pageUrl": "https://penderfire.org/",
+    "publisher": "Pender Island Fire Rescue (Pender Islands Fire Protection Society)",
+    "locator": "home page logo, 442 x 442 px (largest version found)",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "cadedb1cbdb3ce4bababcf5dc8f2e5c3cd09f6c3710db5c8cc1886237bf96f3f",
+    "bytes": 124938
+   }
+  ],
+  "leads": [],
+  "notes": "CRD: \"The CRD contracts with the Pender Islands Fire Protection Society to provide service through a five-year agreement.\""
+ },
+ {
+  "rosterName": "Piers Island Vol Fire Dept",
+  "officialName": "Piers Island Volunteer Fire Department",
+  "operator": {
+   "name": "Piers Island Improvement District",
+   "type": "improvement-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://www.piersisland.ca/pivfd.html",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "piers-island-volunteer-fire-department--crest.jpg",
+    "kind": "crest",
+    "description": "Orange-red Maltese cross outlined in green, lettered PIERS ISLAND, VOLUNTEER and FIRE DEPT.; a blue oval centre shows an eagle flying over a forested island with an orange sun, ladders and pike poles on the side arms.",
+    "sourceUrl": "https://www.piersisland.ca/uploads/3/1/9/6/31961209/9831277_orig.jpg",
+    "pageUrl": "https://www.piersisland.ca/pivfd.html",
+    "publisher": "Piers Island Improvement District",
+    "locator": "PIVFD page image (published/9831277.jpg); original upload 811 x 800 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "ea24dc946290a0e81f0797b8f380d8a91d7ed96252278b90b520b4d104356d4e",
+    "bytes": 291461
+   }
+  ],
+  "leads": [],
+  "notes": "CRD: \"This department is operated by the Piers Island Improvement District.\""
+ },
+ {
+  "rosterName": "Port Renfrew Vol Fire Dept",
+  "officialName": "Port Renfrew Volunteer Fire Department",
+  "operator": {
+   "name": "Capital Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "CRD service with the Port Renfrew Fire Protection and Emergency Response Service Commission; the CRD lists no department website. No emblem on CRD pages. Checked: CRD fire protection page, CRD commission page, one web search (only third-party wiki/news results)."
+ },
+ {
+  "rosterName": "Saanich Fire Dept",
+  "officialName": "Saanich Fire Department",
+  "operator": {
+   "name": "The Corporation of the District of Saanich",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department | District of Saanich",
+   "url": "https://www.saanich.ca/EN/main/local-government/departments/fire-department.html"
+  },
+  "website": "https://www.saanich.ca/EN/main/local-government/departments/fire-department.html",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "saanich-fire-department--crest.jpg",
+    "kind": "crest",
+    "description": "The District of Saanich coat of arms (shield with an oak tree and a figure on green, supported by a stag and a cougar, eagle crest) with the motto scroll and a lower scroll lettered SAANICH FIRE; white background.",
+    "sourceUrl": "https://www.saanich.ca/assets/Local~Government/Images/dept-landing-fire-coat-of-arms-th.jpg",
+    "pageUrl": "https://www.saanich.ca/EN/main/local-government/departments/fire-department.html",
+    "publisher": "District of Saanich",
+    "locator": "Fire Department landing page, coat-of-arms tile; 170 x 170 px (largest version found)",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "bea71a45124b1bb65dd6db6c93abd90ee32a47aec3c19ca2d83615f9d5c49fd4",
+    "bytes": 31349
+   }
+  ],
+  "leads": [],
+  "notes": "Fire Department page: \"Established in 1919\". The same arms appear as a small raster in the 2026 joint firefighter application guide (victoria.ca)."
+ },
+ {
+  "rosterName": "Sahtlam Vol Fire Dept",
+  "officialName": "Sahtlam Volunteer Fire Department",
+  "operator": {
+   "name": "Cowichan Valley Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "CVRD service (4384 Cowichan Lake Road). No website of its own; a third-party directory echoes a Facebook page. No emblem on CVRD pages. Checked: CVRD fire pages, one web search."
+ },
+ {
+  "rosterName": "Salt Spring Island Fire Dept",
+  "officialName": "Salt Spring Island Fire Rescue",
+  "operator": {
+   "name": "Salt Spring Island Fire Protection District",
+   "type": "improvement-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://saltspringfire.com/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "salt-spring-island-fire-rescue--crest.png",
+    "kind": "crest",
+    "description": "Scalloped round badge in navy with a light-blue border, lettered SALT SPRING ISLAND above and FIRE - RESCUE below in white; a blue silhouette map of Salt Spring Island with red dots over a yellow ladder with crossed axe and pike pole, a Canadian flag on the left and BC in red on the right; transparent background.",
+    "sourceUrl": "https://saltspringfire.com/wp-content/uploads/2017/08/SSIFR-Crest-Transparent-2.png",
+    "pageUrl": "https://saltspringfire.com/",
+    "publisher": "Salt Spring Island Fire Rescue",
+    "locator": "original upload of the site icon (cropped-SSIFR-Crest-Transparent-2), found through the site's WordPress media library; 940 x 788 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "2de42e133883fa52a55d3d919bcab61bc418512ddf1f68795912c841254d6947",
+    "bytes": 235067
+   }
+  ],
+  "leads": [],
+  "notes": "CRD: Salt Spring Island Fire Rescue \"is operated by Salt Spring Island Fire Protection Improvement District.\""
+ },
+ {
+  "rosterName": "Saturna Island Vol Fire Dept",
+  "officialName": "Saturna Island Volunteer Fire Department",
+  "operator": {
+   "name": "Saturna Island Fire Protection Society",
+   "type": "society"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://saturnafirerescue.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "saturna-island-volunteer-fire-department--crest.gif",
+    "kind": "crest",
+    "description": "Light-blue cross pattée lettered SATURNA ISLAND above and V.F.D. below in gold, with a goat's head wearing a yellow fire helmet against a red-orange disc in the centre.",
+    "sourceUrl": "https://saturnafirerescue.ca/wp-content/uploads/2024/05/VFD.gif",
+    "pageUrl": "https://saturnafirerescue.ca/",
+    "publisher": "Saturna Fire Rescue (Saturna Island Fire Protection Society)",
+    "locator": "home page image and site logo (cropped-VFD.gif); 433 x 434 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "6efaddd84fb9e9e9c6bb4b27450c7594825f94325c7e681d02601264a4fbf544",
+    "bytes": 45809
+   }
+  ],
+  "leads": [],
+  "notes": "CRD: the CRD levies a tax and \"gives the funds to the Saturna Island Volunteer Fire Protection Society as a contribution\"; the CRD links sifps.ca, which now resolves to saturnafirerescue.ca. Site: the department \"operate[s] under the auspices of the Saturna Island Fire Protection Society\"."
+ },
+ {
+  "rosterName": "Shawnigan Lake Fire Dept",
+  "officialName": "Shawnigan Lake Fire Department",
+  "operator": {
+   "name": "Shawnigan Improvement District",
+   "type": "improvement-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://www.shawniganfire.com/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "shawnigan-lake-fire-department--logo.png",
+    "kind": "crest",
+    "description": "Blue shield lettered SHAWNIGAN LAKE above and FIRE DEPT. below in white; a red Maltese cross on yellow carries a white silhouette of Shawnigan Lake, a white Star of Life on the left and a ladder on the right, and a red hydrant at the foot; transparent background.",
+    "sourceUrl": "https://www.shawniganfire.com/wp-content/uploads/2018/10/SLFD-Logo-Square.png",
+    "pageUrl": "https://www.shawniganfire.com/",
+    "publisher": "Shawnigan Lake Fire Department",
+    "locator": "original upload of the site logo/icon (cropped-SLFD-Logo-Square-e1543079176559); 5214 x 5214 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "255c882e7b36506f9f2a240fd50c4e64d0112091fc9e39ed2a279eb593165b57",
+    "bytes": 1706049
+   }
+  ],
+  "leads": [],
+  "notes": "CVRD directory: \"Shawnigan Improvement District — Shawnigan Lake Fire Department\". The site connection was reset on some requests but the file downloaded on retry."
+ },
+ {
+  "rosterName": "Shirley Vol Fire Dept",
+  "officialName": "Shirley Volunteer Fire Department",
+  "operator": {
+   "name": "Capital Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "https://shirleyfire.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "shirley-volunteer-fire-department--crest.png",
+    "kind": "crest",
+    "description": "Gold-outlined white Maltese cross lettered SHIRLEY at top, FIRE with a flame on the left arm, RESCUE with a blue staff of Asclepius on the right arm and B.C. at the foot; a red-and-orange phoenix in the round centre; white background.",
+    "sourceUrl": "https://content.app-sources.com/s/98770636202916095/uploads/SHIRLEY_fire_hall_/Screen_Shot_2022-12-09_at_10.42.29_AM-0611413.png",
+    "pageUrl": "https://shirleyfire.ca/",
+    "publisher": "Shirley Volunteer Fire Department",
+    "locator": "home page image (served from the site builder's asset host content.app-sources.com); 1175 x 1200 px; the file is a screenshot of the crest, as its name says",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "c4f2d63b3c1d5b6e0bac7eecfb88443360837a01d32714be5d813cc6bae4fcc2",
+    "bytes": 923489
+   }
+  ],
+  "leads": [],
+  "notes": "CRD service with a CRD advisory commission (Shirley Fire Protection and Emergency Response Service Commission)."
+ },
+ {
+  "rosterName": "Sidney Fire Dept",
+  "officialName": "Sidney Fire Department",
+  "operator": {
+   "name": "Town of Sidney",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Services | Town of Sidney",
+   "url": "https://www.sidney.ca/services/emergency-services/fire-services/"
+  },
+  "website": "https://www.sidney.ca/services/emergency-services/fire-services/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "sidney-fire-department--crest.jpg",
+    "kind": "crest",
+    "description": "Shield-shaped badge with a grey border lettered TOWN OF SIDNEY in a blue band, a red-and-black torch crest above; the centre shows the Sidney arms (a sailing ship over waves, gold field) with a motto scroll, and a red banner lettered FIRE DEPARTMENT at the foot; white background.",
+    "sourceUrl": "https://www.sidney.ca/wp-content/uploads/Fire-Department-Town-Crest_Silver-Small.jpg",
+    "pageUrl": "https://www.sidney.ca/services/emergency-services/fire/firerecruitment/",
+    "publisher": "Town of Sidney",
+    "locator": "WordPress media library item 8106, attached to the Fire Recruitment page; not displayed on that page as fetched on 2026-12-20; 170 x 220 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "a833dfbfe691be0514cb4feeef2da7047a29370390b23cdf4dd76129cc3bcfc4",
+    "bytes": 11543
+   }
+  ],
+  "leads": [],
+  "notes": "Fire Services page: \"Since 1914 a dedicated group of volunteers have had a singular mission ... For over one hundred years Sidney firefighters have worn a patch on their sleeve\"."
+ },
+ {
+  "rosterName": "Sooke Fire Dept",
+  "officialName": "Sooke Fire Rescue",
+  "operator": {
+   "name": "District of Sooke",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue | District of Sooke",
+   "url": "https://www.sooke.ca/programs-services/fire-rescue/"
+  },
+  "website": "https://www.sooke.ca/programs-services/fire-rescue/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "operator-logo-only",
+  "logos": [],
+  "leads": [],
+  "notes": "Fire Rescue page: \"Established in 1913, Sooke Fire Rescue has a proud history of community service and volunteerism.\" The page carries only the District of Sooke logo. Checked: Fire Rescue page."
+ },
+ {
+  "rosterName": "Thetis Island Vol Fire Dept",
+  "officialName": "Thetis Island Volunteer Fire Department",
+  "operator": {
+   "name": "Thetis Island Improvement District",
+   "type": "improvement-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://www.thetisislandfire.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "thetis-island-volunteer-fire-department--crest.jpg",
+    "kind": "crest",
+    "description": "Navy square with a white Maltese cross outlined in navy, lettered THETIS at top, ISLAND at the foot and F / D on the side arms, with crossed axes over a firefighting tool emblem in the centre.",
+    "sourceUrl": "https://www.thetisislandfire.ca/images/tivfd-logo.jpg",
+    "pageUrl": "https://www.thetisislandfire.ca/",
+    "publisher": "Thetis Island Volunteer Fire Department",
+    "locator": "home page logo (alt \"THETIS ISLAND VOLUNTEER FIRE DEPARTMENT logo and badge\"); 197 x 200 px",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "fd0986c63b1e620fa4c4b2262ddec9b9fc4ad348b37df3d73bf825176ad95052",
+    "bytes": 10838
+   }
+  ],
+  "leads": [],
+  "notes": "CVRD directory: \"Thetis Island Improvement District — Thetis Island Volunteer Fire Department\". A separate charity, the Thetis Island Volunteer Firefighters' Society, helps fund it."
+ },
+ {
+  "rosterName": "Victoria Airport Authority Fire Dept",
+  "officialName": "Victoria Airport Authority Airport Fire Service",
+  "operator": {
+   "name": "Victoria Airport Authority",
+   "type": "airport-authority"
+  },
+  "operatorSource": {
+   "title": "Working with Victoria Airport Authority - Victoria Airport Authority",
+   "url": "https://yyj.ca/en/careers-employment/working-at-yyj/"
+  },
+  "website": null,
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [],
+  "notes": "Airport fire service of Victoria International Airport (YYJ). The VAA careers page lists \"Airport Fire Fighters\" among its operations roles; a VAA job description refers to the \"Chief, Airport Fire Service\". No fire-service emblem found on yyj.ca. Checked: yyj.ca home and careers pages, one web search."
+ },
+ {
+  "rosterName": "Victoria Fire Dept",
+  "officialName": "Victoria Fire Department",
+  "operator": {
+   "name": "The Corporation of the City of Victoria",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "Fire Department | City of Victoria",
+   "url": "https://www.victoria.ca/community-culture/safety-wellbeing/fire-department"
+  },
+  "website": "https://www.victoria.ca/community-culture/safety-wellbeing/fire-department",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "victoria-fire-department--seal.svg",
+    "kind": "seal",
+    "description": "Round seal with a blue saw-tooth border, lettered VICTORIA FIRE DEPARTMENT V.I. around the rim; a red hose cart with ladder and hooks on a red-striped field above the royal arms with lion and unicorn and the mottoes DIEU ET MON DROIT and HONI SOIT QUI MAL Y PENSE, and a gold scroll lettered Founded AUG. 5th 1858.",
+    "sourceUrl": "https://www.victoria.ca/media/file/2026-firefighter-application-guide",
+    "pageUrl": "https://www.victoria.ca/community-culture/safety-wellbeing/fire-department/recruitment",
+    "publisher": "City of Victoria",
+    "locator": "page 2 of the 2026 Joint Firefighter Recruitment Application Guide (Esquimalt, Oak Bay, Saanich and Victoria), fourth emblem in the row above the table of contents",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": true,
+    "sourceDocument": {
+     "sha256": "0409527497a56c222528826b6de455140ff8baa8bd911485e00a611d69c2277e",
+     "bytes": 844045,
+     "page": 2
+    },
+    "derivation": "The 302 drawn paths of the emblem on page 2 of the published PDF, converted to SVG with pdftocairo and kept as drawn; the rest of the page was removed.",
+    "sha256": "6b1abe6548146cc3fce66d79784f23473df1a9665e0fe275ccb83dd828a097d1",
+    "bytes": 368568
+   }
+  ],
+  "leads": [],
+  "notes": "The seal itself reads \"Founded AUG. 5th 1858\" (the department's founding, not an emblem adoption date)."
+ },
+ {
+  "rosterName": "View Royal Fire And Rescue",
+  "officialName": "View Royal Fire Rescue",
+  "operator": {
+   "name": "Town of View Royal",
+   "type": "municipality"
+  },
+  "operatorSource": {
+   "title": "View Royal - Fire Department",
+   "url": "https://www.viewroyal.ca/EN/main/municipal/emergency-services/fire-department.html"
+  },
+  "website": "https://www.viewroyal.ca/EN/main/municipal/emergency-services/fire-department.html",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "view-royal-fire-rescue--crest.jpg",
+    "kind": "crest",
+    "description": "White Maltese cross outlined in gold, lettered FIRE at top and RESCUE at the foot in red, a blue Star of Life on the left arm and a red flame on the right; the navy centre roundel shows the View Royal emblem (three white sails over water under a crown, laurel sprays, VIEW ROYAL scroll).",
+    "sourceUrl": "https://www.viewroyal.ca/assets/Municipal~Services/POC%20Application%20Guide%202027.pdf",
+    "pageUrl": "https://www.viewroyal.ca/EN/main/municipal/emergency-services/fire-department/paid_on_call_firefighters.html",
+    "publisher": "Town of View Royal",
+    "locator": "page 1 (cover of the View Royal Fire Rescue POC Application Guide 2027), lower left; embedded 420 x 415 px JPEG",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "derivation": "Embedded 420 × 415 JPEG lifted unchanged from page 1 of the published PDF with pdfimages.",
+    "sourceDocument": {
+     "sha256": "ef02980d079dd916c9796b4a7d2f77553a75763d54f2fb251b1184dbb48791c7",
+     "bytes": 996596,
+     "page": 1
+    },
+    "sha256": "a407b9191bdd2efca763405f4d0f5a19cf4985469235db4203bac262295adf1d",
+    "bytes": 32369
+   }
+  ],
+  "leads": [
+   "The Paid On Call Firefighters page and the guide cover also show a \"View Royal Firefighters\" bulldog logo (https://www.viewroyal.ca/assets/Municipal~Services/Emergency~Services/View~Royal~Fire/VRFFA.png), which belongs to the View Royal Fire Fighters Association, not the department; not saved."
+  ],
+  "notes": ""
+ },
+ {
+  "rosterName": "Willis Point Vol Fire Dept",
+  "officialName": "Willis Point Volunteer Fire Department",
+  "operator": {
+   "name": "Capital Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Protection Services | Capital Regional District",
+   "url": "https://www.crd.ca/programs-services/fire-emergency/fire-protection-services"
+  },
+  "website": "http://www.willispoint.ca/fire/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "collected",
+  "logos": [
+   {
+    "file": "willis-point-volunteer-fire-department--crest.jpg",
+    "kind": "patch",
+    "description": "Scan of an embroidered shoulder patch with a gold border, lettered WILLIS POINT across the top and VOLUNTEER / FIRE DEPT. down the sides; the centre shows evergreen trees, a winding river and a yellow sun on blue, with a Star of Life at the foot.",
+    "sourceUrl": "http://www.willispoint.ca/wp-content/uploads/2007/11/willis-point-vfd.jpg",
+    "pageUrl": "http://www.willispoint.ca/fire/",
+    "publisher": "Willis Point community (willispoint.ca)",
+    "locator": "Fire Department page image (alt \"willis point vfd\"); 116 x 126 px display of the 52 KB original",
+    "retrieved": "2026-12-20",
+    "emblemIsVector": false,
+    "sha256": "0d171c85cd75bf3766b0225b0a52c678ae622ce1b4ae913358ed8dcebeffd997",
+    "bytes": 52884
+   }
+  ],
+  "leads": [],
+  "notes": "CRD service with a CRD commission (Willis Point Fire Protection and Recreation Facilities Commission). The willispoint.ca HTTPS certificate does not match the www host; the page and image were fetched over HTTP as the CRD link gives them."
+ },
+ {
+  "rosterName": "Youbou Vol Fire Dept",
+  "officialName": "Youbou Volunteer Fire Rescue",
+  "operator": {
+   "name": "Cowichan Valley Regional District",
+   "type": "regional-district"
+  },
+  "operatorSource": {
+   "title": "Fire Rescue Services | CVRD",
+   "url": "https://cvrd.ca/services/fire-services/fire-rescue-services/"
+  },
+  "website": "https://yvfd.ca/",
+  "status": "active",
+  "statusNote": "",
+  "logoStatus": "not-found",
+  "logos": [],
+  "leads": [
+   "The department crest (red Maltese cross with a vintage fire truck, lettered YOUBOU above, FIRE / RESCUE on the cross and VOLUNTEER below) appears only inside the site header banner https://yvfd.ca/wp-content/uploads/2013/03/firehall-header-image2.jpg (1050 x 288 photo of the hall); no standalone file in the site media library."
+  ],
+  "notes": "CVRD service (10704 Youbou Road), linked from the CVRD fire directory. Checked: yvfd.ca home, history and contact pages, WordPress media search (crest/logo/patch)."
+ }
+]
