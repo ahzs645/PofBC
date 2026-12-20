@@ -8849,6 +8849,7 @@ export const RECOVERED_IDENTITY_BODIES = [
         "sourceLocator": "Supplied 813 × 810 px badge, compared with the 407 × 405 px PNG on the BCEHS service page.",
         "format": "svg",
         "isVector": false,
+        "containsRaster": true,
         "reconstruction": true,
         "supplied": false,
         "evidenceType": "mixed-media-reconstruction",

@@ -196,7 +196,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash) || ['#hydro-title', '#province-title'].includes(url.hash)) url.hash = ''
@@ -332,7 +332,7 @@ export const App = () => {
     // Its links to other views go through `navigate` like every other view's, not a page reload.
     return (
       <NavigationContext.Provider value={navigate}>
-        <Suspense fallback={<p className="gallery__intro">Loading the government…</p>}>
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the government…</p>}>
           <GovernmentView key={visit} onOpenInGenerator={openInGenerator} onChangeView={showView} />
         </Suspense>
         {search}
@@ -518,7 +518,7 @@ export const App = () => {
       )}
 
       {view === 'gallery' && (
-        <Suspense fallback={<p className="gallery__intro">Loading the gallery…</p>}>
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the gallery…</p>}>
           <GalleryView
             onOpenGovernment={openInGovernment}
             onOpenInGenerator={openLogoInGenerator}

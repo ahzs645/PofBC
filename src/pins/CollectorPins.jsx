@@ -156,7 +156,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
           </div>
           <div className={'pin-stage' + (edges ? ' pin-ink' : '')}>
             {modelled ? (
-              <Suspense fallback={<p>Loading 3D…</p>}>
+              <Suspense fallback={<p role="status">Loading 3D…</p>}>
                 <ModelView url={url(model(item.id))} title={item.title} ratio={width / item.size} />
               </Suspense>
             ) : sizing ? (

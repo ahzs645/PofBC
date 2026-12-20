@@ -74,7 +74,7 @@ export const foundationStudySections = groups.map(({ label, studies }) => ({
 export const foundationStudyAssets = groups.flatMap(({ source, reference, studies }) =>
   studies.map(([id, label, notes]) => ({
     id: 'bcpf-study-' + id, label, notes, file: directory + '/' + id + '.svg', sha256: digests[id],
-    format: 'svg', isVector: !photographic.has(id), reconstruction: true, evidenceType: 'vector-reconstruction',
+    format: 'svg', isVector: !photographic.has(id), ...(photographic.has(id) && { containsRaster: true }), reconstruction: true, evidenceType: 'vector-reconstruction',
     publisher: 'BC Parks Foundation', creator: 'PofBC reconstruction', observedDate: '2026-11-25',
     specimenDate: '2025-09-18', dateNote: 'The date identifies the published launch reference.',
     sourcePage: 'https://bcparksfoundation.ca/updates/bc-parks-foundation-launches-a-bold-new-visual-identity/',

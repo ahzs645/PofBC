@@ -479,7 +479,7 @@ export const BudgetView = ({ onChangeView, themeName, onToggleTheme }) => {
           <p className="gov-muted">Expense by function, $ millions. Under each function are the bodies the Public Accounts list under that sector.</p>
           <LinesTable lines={statement.expense.lines} total={statement.expense.total} whole={statement.expense.total.actual} caption={`Expense by function, ${year}`} swatches />
           {error && <p className="gov-money__warning">The bodies for {year} could not be loaded. The totals above are complete.</p>}
-          {!bodies && !error && <p className="gov-muted">Loading the bodies…</p>}
+          {!bodies && !error && <p className="gov-muted" role="status">Loading the bodies…</p>}
           {bodies && statement.expense.lines.map((line) => (
             <div key={line.key} className="gov-budget__function" id={`budget-function-${line.key}`}>
               <h3 className="gov-budget__function-title"><Swatch line={line} /> {line.heading}</h3>

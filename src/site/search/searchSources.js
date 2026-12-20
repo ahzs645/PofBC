@@ -7,7 +7,7 @@
 // `to` is the same place object the section's own links use, so a result opens exactly the page a
 // card in that section would. `needs` says where a source can run: 'vite' for catalogues built with
 // Vite features (vendor TypeScript, import.meta.glob), 'browser' for those fetched at runtime.
-// searchSources.test.js loads every other source under Node; scripts/check-command-palette.mjs
+// search.test.js loads every other source under Node; scripts/check-command-palette.mjs
 // drives all of them in a browser.
 
 const list = (...parts) => parts.flat().filter(Boolean)
