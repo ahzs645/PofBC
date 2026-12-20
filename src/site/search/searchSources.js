@@ -7,7 +7,7 @@
 // `to` is the same place object the section's own links use, so a result opens exactly the page a
 // card in that section would. `needs` says where a source can run: 'vite' for catalogues built with
 // Vite features (vendor TypeScript, import.meta.glob), 'browser' for those fetched at runtime.
-// searchSources.test.js loads every other source under Node; scripts/check-command-palette.mjs
+// search.test.js loads every other source under Node; scripts/check-command-palette.mjs
 // drives all of them in a browser.
 
 const list = (...parts) => parts.flat().filter(Boolean)
@@ -221,6 +221,16 @@ export const SEARCH_SOURCES = [
       return POLICE_RECORDS.map((service) => ({
         id: service.id, title: service.name, subtitle: service.jurisdictionSummary,
         keywords: list(service.aliases, service.municipalities, service.communities, service.boardName), to: { view: 'police', police: service.id }
+      }))
+    }
+  },
+  {
+    id: 'fire-departments', label: 'Fire departments', view: 'fire-departments',
+    load: async () => {
+      const { FIRE_DEPARTMENTS, fireDepartmentPlace, fireDepartmentPlaceLine } = await import('../../fire/departments.js')
+      return FIRE_DEPARTMENTS.map((department) => ({
+        id: department.id, title: department.name, subtitle: joined(department.operator.name !== department.name && department.operator.name, fireDepartmentPlaceLine(department)),
+        keywords: list(department.rosterNames, department.region, department.municipalities, department.communities), to: fireDepartmentPlace(department)
       }))
     }
   },

@@ -21,8 +21,8 @@ import { PARTY_DISPLAY } from './partyDisplay.js'
 import './parties.css'
 import { SourceList } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { assetUrl } from '../site/assetUrl.js'
 
-const assetUrl = (file) => `${import.meta.env.BASE_URL}${file.replace(/^\//, '')}`
 const External = ({ children, ...props }) => <a {...props} target="_blank" rel="noreferrer">{children}<span aria-hidden="true"> ↗</span></a>
 const SCOPES = ['artwork', 'designs', 'vectors', 'reconstructions', 'gaps', 'all']
 const readPlace = () => {
@@ -122,7 +122,7 @@ const DesignDetail = ({ party, design, place, onFileChange }) => {
   const display = PARTY_DISPLAY[vector?.file]?.[name]
   const source = Boolean(display && originalInks)
   return <>
-    <Breadcrumbs label="Political parties" steps={[
+    <Breadcrumbs label="Political Parties" steps={[
       { label: 'All parties', to: partyPlace(null, preserved(place)) },
       { label: party.name, to: partyPlace(party, preserved(place)) },
       { label: design.title }

@@ -21,6 +21,7 @@ const InitiativesView = lazyView('initiatives', 'InitiativesView')
 const EventsView = lazyView('events', 'EventsView')
 const SchoolDistrictsView = lazyView('school-districts', 'SchoolDistrictsView')
 const PoliceView = lazyView('police', 'PoliceView')
+const FireDepartmentsView = lazyView('fire-departments', 'FireDepartmentsView')
 const CourtsView = lazyView('courts', 'CourtsView')
 const PartiesView = lazyView('parties', 'PartiesView')
 const GovernmentView = lazyView('government', 'GovernmentView')
@@ -78,6 +79,7 @@ import { movedGalleryPlace, movedGalleryUrl } from '../gallery/movedGalleryPlace
 import { GALLERY_PLACE_KEYS } from '../gallery/galleryPlace.js'
 import { FLAG_PLACE_KEYS } from '../flags/flagPlace.js'
 import { COURTS_PLACE_KEYS } from '../courts/courtsPlaceKeys.js'
+import { FIRE_PLACE_KEYS } from '../fire/firePlace.js'
 import { retiredPatchUrl } from '../patches/retiredPatches.js'
 import { movedPinPlace, movedPinUrl } from '../pins/photoRecords.js'
 import { movedStickerPlace, movedStickerUrl } from '../stickers/stickerPlace.js'
@@ -196,9 +198,10 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status']) url.searchParams.delete(key)
+  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
+  for (const key of FIRE_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash) || ['#hydro-title', '#province-title'].includes(url.hash)) url.hash = ''
   if (view !== 'generator') url.searchParams.set('view', view)
   writeHistory(url)
@@ -225,7 +228,7 @@ export const App = () => {
   }, [])
   // Detail views that own their metadata also name the selected page in the tab.
   useEffect(() => {
-    if (view === 'salaries' || view === 'initiatives' || view === 'events' || view === 'school-districts' || view === 'police' || view === 'courts' || view === 'parties' || view === 'publications' || view === 'flags') return
+    if (view === 'salaries' || view === 'initiatives' || view === 'events' || view === 'school-districts' || view === 'police' || view === 'fire-departments' || view === 'courts' || view === 'parties' || view === 'publications' || view === 'flags') return
     const entry = [...VIEWS, ...HIDDEN_VIEWS].find(({ id }) => id === view)
     setDocumentMeta({
       title: view === 'generator' || !entry ? DEFAULT_TITLE : documentTitle(entry.label),
@@ -332,7 +335,7 @@ export const App = () => {
     // Its links to other views go through `navigate` like every other view's, not a page reload.
     return (
       <NavigationContext.Provider value={navigate}>
-        <Suspense fallback={<p className="gallery__intro">Loading the government…</p>}>
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the government…</p>}>
           <GovernmentView key={visit} onOpenInGenerator={openInGenerator} onChangeView={showView} />
         </Suspense>
         {search}
@@ -394,6 +397,12 @@ export const App = () => {
       {view === 'police' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading police services…</p>}>
           <PoliceView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'fire-departments' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the fire departments…</p>}>
+          <FireDepartmentsView key={visit} />
         </Suspense>
       )}
 
@@ -518,7 +527,7 @@ export const App = () => {
       )}
 
       {view === 'gallery' && (
-        <Suspense fallback={<p className="gallery__intro">Loading the gallery…</p>}>
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading the gallery…</p>}>
           <GalleryView
             onOpenGovernment={openInGovernment}
             onOpenInGenerator={openLogoInGenerator}

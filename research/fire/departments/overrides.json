@@ -1,0 +1,74 @@
+{
+  "note": "Corrections to the grouped roster and the identity research, keyed by roster name. `region` places a department whose halls fall outside every regional district; `partOf` folds a roster row into the department it belongs to, with a reason and a source.",
+  "departments": {
+    "Fort Nelson Fire Dept": {
+      "region": "Northern Rockies Regional Municipality"
+    },
+    "Tla'amin Fire Dept": {
+      "region": "qathet Regional District"
+    },
+    "Canyon-Lister Fire Dept": {
+      "partOf": "Creston Fire Dept",
+      "reason": "One of the four halls of the Town of Creston's unified Creston Valley Fire Service: \"operating as a unified fire service with four fire halls located in West Creston, Wynndel-Lakeview, Canyon Lister, and the Town of Creston\".",
+      "source": {
+        "title": "Creston Valley Fire Master Plan | Town of Creston",
+        "url": "https://www.creston.ca/creston-valley-fire-master-plan"
+      }
+    },
+    "Wynndel-Lakeview Fire Dept": {
+      "partOf": "Creston Fire Dept",
+      "reason": "One of the four halls of the Town of Creston's unified Creston Valley Fire Service: \"operating as a unified fire service with four fire halls located in West Creston, Wynndel-Lakeview, Canyon Lister, and the Town of Creston\".",
+      "source": {
+        "title": "Creston Valley Fire Master Plan | Town of Creston",
+        "url": "https://www.creston.ca/creston-valley-fire-master-plan"
+      }
+    },
+    "Lavington Fire Dept": {
+      "partOf": "Coldstream Fire Dept",
+      "keepLogos": true,
+      "reason": "The District of Coldstream says \"The Coldstream Fire Department provides fire protection services through two Fire Halls: Lavington Hall, Coldstream Hall\". The Lavington hall has its own crest, kept here.",
+      "source": {
+        "title": "Fire Protection | District of Coldstream",
+        "url": "https://www.coldstream.ca/community-services/protective-services/fire-protection"
+      }
+    },
+    "Beryl Prairie Vol Fire Dept": {
+      "partOf": "Hudsons Hope Fire Dept",
+      "reason": "The second hall of the District of Hudson's Hope's department, which \"operates from two stations within the District\"; its application form asks applicants to choose \"Beryl Prairie Fire Hall\" or \"Downtown Fire Hall\".",
+      "source": {
+        "title": "Fire Protection - District of Hudson's Hope",
+        "url": "https://hudsonshope.ca/residents/emergency-services/fire-protection/"
+      }
+    },
+    "Bella Coola Vol Fire Dept": {
+      "partOf": "Hagensborg Fire Dept",
+      "reason": "Hall #2 (613 Cliff St) of the Bella Coola Valley Volunteer Fire Department, the Central Coast Regional District service formed by merging the Bella Coola and Hagensborg departments.",
+      "source": {
+        "title": "The Future of Fire Services in the Bella Coola Valley (Central Coast Regional District, 2025)",
+        "url": "https://www.ccrd.ca/wp-content/uploads/2025/10/CCRD_TriFold_Fire%20Service_webview.pdf"
+      }
+    },
+    "Hagensborg Fire Dept": {
+      "name": "Bella Coola Valley Volunteer Fire Department",
+      "status": "merged",
+      "statusNote": "Formed by merging two Central Coast Regional District services: the Bella Coola Fire Department (founded 1944, a CCRD service from 1992) and the Hagensborg Fire Department (founded 1964, a CCRD service from 2021). Hall #1 is in Hagensborg and Hall #2 in Bella Coola."
+    },
+    "Fanny Bay Vol Fire Dept": {
+      "partOf": "Union Bay Dist Fire Dept",
+      "keepLogos": true,
+      "reason": "The Comox Valley Regional District announced that from July 1, 2023 the Union Bay Fire Rescue chief manages both halls; the department now calls itself Union Bay / Fanny Bay Fire Rescue. The Fanny Bay hall stays in service, and its crest is kept here.",
+      "source": {
+        "title": "Union Bay Fire and Fanny Bay Fire Join Forces | CVRD",
+        "url": "https://www.comoxvalleyrd.ca/connect/news/union-bay-fire-and-fanny-bay-fire-join-forces"
+      }
+    },
+    "Merville Fire Station": {
+      "partOf": "Oyster River Fire Dept",
+      "reason": "The Comox Valley Regional District lists the Greater Merville Fire Protection Service Area as served by Oyster River Fire Rescue; Merville is its auxiliary hall, not a separate department.",
+      "source": {
+        "title": "Fire Service Administration | Comox Valley Regional District",
+        "url": "https://www.comoxvalleyrd.ca/services/fire/fire-service-administration"
+      }
+    }
+  }
+}

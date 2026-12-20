@@ -14,9 +14,9 @@ Start with the [illustrated catalogue](CATALOGUE.md), the [November 25 vector re
 | Original-OIC-supported 1996 amalgamations | 15, creating 31 predecessor-to-successor connections |
 | Historical predecessor records | 31 immediate predecessors abolished by those orders |
 | Original 1946 archival district index | 74 numbered districts with original names and Gazette page locators |
-| Current primary logos | 60: 29 vector and 31 raster |
-| Additional logo assets | 6 earlier designs and 30 alternate files |
-| Total logo files | 96 |
+| Current primary logos | 60: 31 vector and 29 raster |
+| Additional logo assets | 111: 106 further files for current districts (alternates, variants, earlier designs and related programme artwork) and 5 former-district marks |
+| Total logo files | 171 |
 | Brand-history events | 12 sourced events in the logo research records |
 | Recruitment-profile logo fallbacks | 2, explicitly labelled for SD50 and SD85 |
 
@@ -60,7 +60,7 @@ Every current district has a captured primary logo with its source URL, publishe
 
 The selected current logos include 40 website captures, 18 based on district publications and two from **Make a Future** recruitment profiles for SD50 Haida Gwaii and SD85 Vancouver Island North. Those two fallbacks are identified in the data and catalogue.
 
-The collection contains **29 vector primary marks and 31 raster primary marks**. An SVG that contains only bitmap artwork is classified as raster. Extracted source vectors preserve their native geometry. The data records each publication, page, extraction bounds and method. The gallery keeps the existing design links and provides the published images and source colourways through the version selector. The **12 brand-history events** retain their source and distinguish announcements, adoption, observed use, and related name changes.
+The collection contains **31 vector primary marks and 29 raster primary marks**. An SVG that contains only bitmap artwork is classified as raster. Extracted source vectors preserve their native geometry. The data records each publication, page, extraction bounds and method. The gallery keeps the existing design links and provides the published images and source colourways through the version selector. The **12 brand-history events** retain their source and distinguish announcements, adoption, observed use, and related name changes.
 
 White artwork is shown on a dark background in the application. The Markdown catalogue labels those marks so they remain identifiable when a document viewer uses a white canvas.
 

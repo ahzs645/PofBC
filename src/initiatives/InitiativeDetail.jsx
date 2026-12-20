@@ -8,10 +8,10 @@ import { fileOf, imagesOf, resolveInitiativeSelection } from './initiativeModel.
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { InitiativeParts, RelatedLinks, coverFile, openLabel } from './InitiativeParts.jsx'
 import './initiativeDetail.css'
+import { assetUrl } from '../site/assetUrl.js'
 
 const InitiativeContext = createContext(null)
 const useInitiative = () => useContext(InitiativeContext)
-const assetUrl = (file) => `${import.meta.env.BASE_URL}${file.replace(/^\//, '')}`
 const sourceUrl = (source, reference) => {
   const url = new URL(reference.url ?? source.url)
   if (reference.page && (/\.pdf$/i.test(url.pathname) || url.pathname.includes('/hmo/'))) url.hash = `page=${reference.page}`

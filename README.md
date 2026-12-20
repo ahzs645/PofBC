@@ -42,7 +42,7 @@ The **School Districts** view (`?view=school-districts`) connects all 60 current
 to their original logos, sourced histories, documented predecessors and existing salary records.
 Open a district directly with `?view=school-districts&district=school-district-57`.
 The collection includes 31 immediate predecessors of the 1996 amalgamations, clickable succession
-links, 67 artwork files and the separate source evidence behind dates and identity changes.
+links, 171 artwork files and the separate source evidence behind dates and identity changes.
 
 The [district catalogue](research/education/school-districts/CATALOGUE.md) shows every current
 district and its collected logo. The [research notes](research/education/school-districts/README.md)
@@ -53,6 +53,24 @@ open to further documented additions.
 Rebuild offline with `npm run build:school-districts`; run `npm run check:school-districts` to
 check source dates, predecessor identities, original asset hashes, salary links and rendered pages.
 The same catalogue supplies the Logos register and Government’s related-bodies directory.
+
+## Fire departments and their logos
+
+The **Fire Departments** view (`?view=fire-departments`) lists every fire department in B.C.,
+built from the 583 fire halls in the Province's First Responders data and grouped into
+379 departments. Open one with `?view=fire-departments&fire=kamloops-fire-rescue`. Each page
+gives the department's operator, its halls, the emblems collected from the department or its
+operator, and the sources. Search, region and emblem filters narrow the directory, and Cmd+K
+finds any department. 190 departments have an emblem (205 files). The rest record
+what was checked: an operator's logo only, nothing found, or a site that refused automated
+requests.
+
+The [catalogue](research/fire/departments/CATALOGUE.md) lists every department by region. The
+[research notes](research/fire/departments/README.md) explain the roster, the corrections, the
+first-party and byte-exact rules for emblems, and how emblems were lifted out of published PDFs.
+Dates on emblems are sightings, not adoptions. Rebuild with `npm run build:fire-departments`;
+run `npm run check:fire-departments` to check that the previews and data are current and that
+every page renders.
 
 ## Political parties
 
@@ -66,8 +84,8 @@ Government, the premiers' parties and the 2026 standings link to their party pag
 
 The research package (22 November 2026) is filed whole in
 [`research/parties/bc-political-party-logos-2026-11-22`](research/parties/bc-political-party-logos-2026-11-22/README.md):
-its data, notes, PDF catalogue and contact sheet. Its 68 original files (65 artwork records and 3
-cropped PDF companions) and 65 display previews are served from `public/parties/assets/` and
+its data, notes, PDF catalogue and contact sheet. Its 69 original files (66 artwork records and 3
+cropped PDF companions) and 66 display previews are served from `public/parties/assets/` and
 `public/parties/previews/`. Rebuild with `npm run build:parties`. Run `npm run check:parties` to
 check that the generated data is current, every file is served, designs are in order, and the
 directory and all 27 party pages render.
@@ -1391,7 +1409,7 @@ the licensed artwork fonts; add `-- --build` for a standalone production preview
 
 ## Requirements
 
-**Node 20.19+ or 22.12+**, **a copy of Helvetica**, and four git submodules. A copy of **Adobe
+**Node 20.19+ or 22.12+**, **a copy of Helvetica**, and eight git submodules. A copy of **Adobe
 Garamond Pro** is optional and widens the current era's alphabet.
 
 ### The submodules
@@ -1424,6 +1442,20 @@ share link. It gitignores its own `dist/`, and every entry in its package `expor
 so it has to be built before Vite can resolve the import. `npm run vendor:build` does that, and
 `prepare`, `dev` and `build` all run it for you. It is a no-op once built, so the dev loop pays
 nothing for it.
+
+[`vendor/geo-toolkit`](https://github.com/ahzs645/geo-toolkit) is the map toolkit behind **Health
+Maps** (above). Its source is TypeScript with Tailwind-processed CSS, so the site imports its built
+`dist/`: `npm run build:geo-toolkit` (part of `build:assets`) builds it, and only again when the
+pinned commit or its lockfile changes.
+
+[`vendor/packcad`](https://github.com/ahzs645/packcad) is the fold-up model viewer behind **Paper
+Models** (above), and [`vendor/atelier`](https://github.com/ahzs645/atelier) is the engine it
+depends on by the sibling path `../atelier`. `npm run build:packcad` (part of `build:assets`)
+builds the viewer into `public/packcad/`.
+
+[`vendor/template-printer`](https://github.com/ahzs645/template-printer) is the card editor and
+laminated 3D preview behind **Cards** (above). `npm run build:template-printer` (part of
+`build:assets`) builds the editor at `identification-editor/`.
 
 ### Helvetica
 
@@ -1492,6 +1524,10 @@ vendor/brandkit/             submodule — the manual library and BC manual page
 brandkit/                    every era as a brandkit brand: sources, generators, and the pack script
 vendor/patcher/              submodule — the patch library and embroidery digitizer
 vendor/plateforge/           submodule — licence plates: the B.C. region data and its SVG renderer
+vendor/geo-toolkit/          submodule — the map toolkit the health maps are drawn with
+vendor/packcad/              submodule — the paper models' fold-up viewer
+vendor/atelier/              submodule — the engine PackCAD is built on
+vendor/template-printer/     submodule — the identification cards' editor and laminated preview
 src/
   assets/                    generated artwork: the mark, the flag, the arms, the Parks frame
   logo/                      the framework-free core: layouts, measurement, colour, rendering
@@ -1769,7 +1805,7 @@ be passed straight back in.
 ### WebMCP
 
 Where the browser implements [`navigator.modelContext`](https://webmachinelearning.github.io/webmcp/docs/proposal.html),
-the page registers six typed tools, so an agent calls them instead of hunting for the right button:
+the page registers seven typed tools, so an agent calls them instead of hunting for the right button:
 
 | Tool | |
 |---|---|
@@ -1778,6 +1814,7 @@ the page registers six typed tools, so an agent calls them instead of hunting fo
 | `set_colours` | Mark, type and background, independently |
 | `export_lockup` | Downloads in any supported format, optionally with the type outlined |
 | `get_share_link` | A URL reproducing the current lockup exactly |
+| `list_current_marks` | The Province’s ministries and the official wording of their marks, in English and French, with the code to pass to `set_lockup` |
 | `find_ministry` | Searches the listed ministries, ignoring case and punctuation |
 
 Their JSON Schemas enumerate their options from `LAYOUT_ORDER`, `EXPORT_FORMAT_ORDER` and the rest,
@@ -1835,8 +1872,8 @@ generator in that identity.
   in the source are keyed by name, and a name can run three times: bound by name, the 2022 Ministry
   of Forests would appear to have become Forests and Lands, which the 1976 one did in 1986.
 - **Every year has its people.** Who held each ministry comes from the Legislative Library's
-  *Executive Council Appointments 1871–1986* and its cabinet lists since (1,236 terms, matched to
-  241 of the 242 ministry episodes). The Speaker, the officers of the Legislature and the three
+  *Executive Council Appointments 1871–1986* and its cabinet lists since (1,254 terms, matched to
+  all 252 ministry episodes). The Speaker, the officers of the Legislature and the three
   chief justices are those in office that year. Crown corporations and agencies appear in the
   years they stood, including the ones since wound up — the Provincial Police, the PGE, BCRIC,
   Expo 86, BC Ferries as a Crown corporation — each with what it came from and became. Which
@@ -1870,14 +1907,14 @@ The diagram's outline is the government's own shape. Each branch is one territor
 centre to the rim, separated from the next by a seam of constant width; each ministry's family of
 Crown corporations and agencies packs beyond it, up to three deep, and a family that needs more
 room than the band gives pushes a tooth out of the rim to hold it — so the cog changes with the
-year. Beyond their parents sit **sub-agencies** as dots, as the model draws its own: 239 of them
+year. Beyond their parents sit **sub-agencies** as dots, as the model draws its own: 243 of them
 today, from ministries' divisions (BC Wildfire Service, BC Parks, Service BC) and the
 administrative tribunals to the Crowns' subsidiaries (Powerex, BC Cancer), researched into the same
 build as the rest of the history.
 
 Most were collected from 2026 sources and have no start date, so before today they are drawn only
 when "Undated bodies" is on. A reviewed tranche (`research/history/sub-agencies-researched.json`,
-2026-09-26) dates 26 of them and adds three that are gone, as claims rather than a finished history:
+2026-09-26) dates 52 of them and adds 40 that are gone, as claims rather than a finished history:
 each start says what it dates (the Civil Resolution Tribunal's 2016 commencement, not its 2012
 assent), an end is exclusive (GPEB stands until the day IGCO replaced it), and a name or parent is a
 period only where a source gives one — a single sighting places it in that year alone. Where the
@@ -1981,6 +2018,26 @@ Two things make this workflow unusual:
 The base path comes from the repository's own name via `BASE_PATH`, so renaming the repository
 cannot leave every asset URL pointing at a path that no longer exists. Locally, `npm run deploy`
 still works for a one-off publish from your own machine.
+
+---
+
+## Further documentation
+
+Notes kept beside the code and research, for the views and rules this page does not cover in full:
+
+- [Police services and jurisdictions](docs/police/README.md): the **Police Services** view
+  (`?view=police`), its directory, history, artwork and map sources.
+- [Courts and tribunals](docs/courts-and-tribunals.md): source policy, scope and how to extend the
+  route graph.
+- [Initiatives](docs/initiatives.md): how programs, campaigns and their identities are recorded.
+- [Identity coverage](docs/identity-coverage.md): the gallery's subject register and its reviews.
+- [Forest Service identity story](docs/forest-service-identity-story.md): evidence and editorial
+  decisions behind the forestry Story and Timeline.
+- [Public Utilities Commission and motor-carrier history](docs/motor-carrier-history.md).
+- [Salary name search](docs/salary-name-search.md): the discovery directory behind the name search.
+- [Publications](src/publications/README.md): adding a book to `?view=publications`.
+- [Guide templates](src/guides/README.md) and [adding a pin or button](src/pins/README.md).
+- [`AGENTS.md`](AGENTS.md): the project's rules for gallery artwork and logo dates.
 
 ---
 

@@ -2104,6 +2104,7 @@ export const COLLECTED_BODIES = [
         "file": "identity-collected/innovate-bc/innovate-bc-2024-colour.svg",
         "format": "svg",
         "isVector": false,
+        "containsRaster": true,
         "supplied": false,
         "reconstruction": false,
         "publisher": "Innovate BC",
