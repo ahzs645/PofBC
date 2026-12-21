@@ -162,7 +162,7 @@ export const TIMELINES = {
         label: 'The Best Place on Earth',
         note: 'The sun rising behind mountains over the sea, “British Columbia” in Garamond, a gold keyline, ' +
           'and the slogan beneath it.',
-        applicability: { kind: 'documented_adoption', years: '2005–2011', note: TAGLINE_YEARS },
+        applicability: { kind: 'sighting', years: '2005–2011', note: TAGLINE_YEARS },
         sources: [TYEE_2011, GLOBAL_2011, header2005]
       },
       {
@@ -174,7 +174,7 @@ export const TIMELINES = {
           '2005. The landscape also appears with French, bilingual and international wordmarks.',
         generator: { era: 'current' },
         applicability: {
-          kind: 'documented_adoption',
+          kind: 'reported',
           years: '2011–present',
           note: '2011 dates the retirement of the slogan. It is unclear when the sun went flat or when each variant appeared.'
         },
@@ -433,7 +433,7 @@ export const TIMELINES = {
         label: 'State of Environment reporting',
         note: 'Before the program had a name, the Province published five State of Environment reports, ' +
           'from 1993 to 2007, under its ministries’ and the government’s marks.',
-        applicability: { kind: 'documented_adoption', years: '1993–2012', note: 'The reports’ years are the Province’s own account of them.' },
+        applicability: { kind: 'reported', years: '1993–2012', note: 'The reports’ years are the Province’s own account of them.' },
         sources: [
           source('Environmental Reporting BC, previous reports', 'https://www2.gov.bc.ca/gov/content/environment/research-monitoring-reporting/reporting/environmental-reporting-bc/previous-reports-indicators',
             '“five State of Environment Reports for B.C. from 1993 to 2007”')
@@ -486,7 +486,7 @@ export const TIMELINES = {
         note: 'The BC Public Service’s employer brand, launched in 2007: “BC Public Service” under the mark ' +
           'and the slogan beside it.',
         applicability: {
-          kind: 'documented_adoption',
+          kind: 'reported',
           years: 'from 2007',
           note: 'The brand’s launch year is the Public Service’s own; when this lockup gave way to the next ' +
             'is not recorded.'
@@ -632,7 +632,7 @@ export const TIMELINES = {
           'Rupert on 20 September 2011: a logo of stacked shipping containers. The gallery holds the flat ' +
           'artwork printed in the BC Jobs Plan of September 2012, alone and with the plan’s name, not the ' +
           'three-dimensional containers of the launch photographs.',
-        applicability: { kind: 'documented_adoption', years: 'from 2011', note: 'Its reveal is reported to the day.' },
+        applicability: { kind: 'reported', years: 'from 2011', note: 'Its reveal is reported to the day.' },
         sources: [
           TYEE_2011, GLOBAL_2011,
           source('BC Jobs Plan, 11 Sep 2012 (hosted by AMSSA)', 'https://www.amssa.org/wp-content/uploads/2015/05/BC-Jobs-Plan.pdf',
@@ -655,7 +655,7 @@ export const TIMELINES = {
           'January 2021 give the “StrongerBC for everyone” word mark, set with the BC mark or on its own, for ' +
           'government use.',
         applicability: {
-          kind: 'documented_adoption',
+          kind: 'sighting',
           years: '2020–2022',
           note: 'The plan’s release is documented to the day; the word mark to its guidelines’ month.'
         },
@@ -676,7 +676,7 @@ export const TIMELINES = {
         label: 'StrongerBC, the core brand',
         note: 'The 2022 economic plan and brand matrix place CleanBC, WorkBC, ChildCareBC and Buy BC in the wider StrongerBC campaign. The March 2024 guide shows the plain and “for everyone” layouts side by side. It reserves the latter for provincial government use.',
         applicability: {
-          kind: 'documented_adoption',
+          kind: 'sighting',
           years: '2022–present',
           note: 'The plan and brand matrix date to 2022. The guide documents these layouts in March 2024.'
         },
@@ -703,7 +703,7 @@ export const TIMELINES = {
           'of 2007 to 2010 carried a photographic banner with the branch’s name beside the Province’s own ' +
           'mark, and no mark of its own.',
         applicability: {
-          kind: 'documented_adoption',
+          kind: 'reported',
           years: '1978–2010',
           note: 'The names’ years are from a published history of the service; the banner is seen from 2007.'
         },
@@ -902,6 +902,15 @@ const BCF_SOURCES = {
   S5: source('British Columbia Ferry Authority Act, S.B.C. 1964, c. 57 [S5]',
     'https://www.bclaws.gov.bc.ca/civix/document/id/hstats/hstats/490475398',
     'ss. 1–5: the Toll Highways and Bridges Authority renamed the British Columbia Ferry Authority, from 1 April 1964')
+}
+
+/** The company's own release of the day it took over, which announces the wave in place of the old logo. */
+export const BC_FERRIES_WAVE_ADOPTION = {
+  kind: 'documented_adoption',
+  date: '2003-04-02',
+  years: '2 April 2003',
+  note: 'BC Ferries announced the wave on this day. It is on the cover of its investor overview of September 2026.',
+  source: BCF_SOURCES.S1
 }
 
 // WorkSafeBC's sources, from the research package in research/identity/worksafebc (27 September 2026).
@@ -1526,7 +1535,7 @@ export const COLLECTION_ERAS = {
         'Original colour and white vectors from the 2009 service plan update and 2010/11 annual report ' +
         'show the older palette, with and without the tagline.',
       applicability: {
-        kind: 'documented_adoption',
+        kind: 'sighting',
         years: '2008–by 2022',
         note: 'The new identity was reported on 13 August 2008, and is on the next year’s service plan. ' +
           'The older palette is still on a report of 2022, which is not an end date.'
@@ -1610,11 +1619,7 @@ export const COLLECTION_ERAS = {
       note: 'A stylised wave running into “BCFerries” in a slanted sans, in blue, introduced with BC Ferry ' +
         'Services Inc., the company that took over from the Crown corporation, and phased onto the fleet ' +
         'over the following year.',
-      applicability: {
-        kind: 'documented_adoption',
-        years: '2003–present',
-        note: 'Announced on 2 April 2003, and on the cover of BC Ferries’ investor overview of September 2026.'
-      },
+      applicability: BC_FERRIES_WAVE_ADOPTION,
       sources: [BCF_SOURCES.S1, BCF_SOURCES.S3]
     }
   ],
@@ -1631,7 +1636,7 @@ export const COLLECTION_ERAS = {
       note: 'The board’s history describes a new design in 1968 built on protecting the worker. No ' +
         'picture of it has been found, so it is not drawn.',
       applicability: {
-        kind: 'documented_adoption',
+        kind: 'reported',
         years: '1968–1983',
         note: 'The board’s own history dates the design to 1968 and the next one to 1983; when this one ' +
           'actually went out of use, or whether the two overlapped, is not recorded.'
@@ -1647,7 +1652,7 @@ export const COLLECTION_ERAS = {
         'worker’s head, beside the Workers’ Compensation Board’s name. The board, renamed from ' +
         '“Workmen’s” in 1974, added the province to its mark in 1983.',
       applicability: {
-        kind: 'documented_adoption',
+        kind: 'reported',
         years: 'from 1983',
         note: 'The board’s history dates the redesign to 1983. The lockup drawn here comes from undated ' +
           'specimens and belongs to it by likeness, not by a dated example; when it was retired is not known, ' +

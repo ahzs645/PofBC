@@ -28,6 +28,18 @@ test('every era says what it is, what its dates rest on, and where they come fro
   }
 })
 
+// AGENTS.md, "Logo dates": anything less is a sighting or a report.
+test('an adoption gives the exact day and links its record', () => {
+  const records = [...everyEra.map(({ era }) => era.applicability), ...GALLERY_COLLECTIONS.flatMap((collection) =>
+    [...entriesOf(collection).map((entry) => entry.identity?.applicability), ...(collection.eras ?? []).map((era) => era.applicability)])]
+    .filter((record) => record?.kind === 'documented_adoption')
+  assert.ok(records.length > 0)
+  for (const record of records) {
+    assert.match(record.date ?? '', /^\d{4}-\d{2}-\d{2}$/, record.note)
+    assert.match(record.source?.url ?? '', /^https:\/\//, record.note)
+  }
+})
+
 test('era ids are unique, since the page scrolls to them', () => {
   const ids = timelineEras.map(({ era }) => era.id)
   const collectionIds = GALLERY_COLLECTIONS.flatMap((collection) => (collection.eras ?? []).map((era) => era.id))

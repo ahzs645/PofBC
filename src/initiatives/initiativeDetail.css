@@ -1,6 +1,6 @@
 .initiative-detail { margin: 8px 0 20px; min-width: 0; }
 .initiative-detail *, .initiative-detail *::before, .initiative-detail *::after { box-sizing: border-box; }
-.initiative-detail button, .initiative-detail input, .initiative-detail select { font: inherit; }
+.initiative-detail button, .initiative-detail input, .initiative-detail .ui-select { font: inherit; }
 .initiative-detail button, .initiative-detail a { -webkit-tap-highlight-color: transparent; }
 .initiative-detail a { text-underline-offset: 3px; }
 .initiative__link-icon { display: inline-block; flex-shrink: 0; margin-left: 6px; vertical-align: baseline; }
@@ -34,7 +34,7 @@
 .initiative__search { flex: 0 1 270px; min-width: 180px; }
 .initiative__search input { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--mid); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 14px; }
 .initiative__select { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-muted); }
-.initiative__select select { min-height: 42px; border: 1px solid var(--mid); background: var(--surface); color: var(--ink); border-radius: 7px; padding: 7px 30px 7px 10px; }
+.initiative__select .ui-select { min-height: 42px; border: 1px solid var(--mid); background: var(--surface); color: var(--ink); border-radius: 7px; padding: 7px 30px 7px 10px; }
 .initiative__small { color: var(--ink-muted); font-size: 12px; line-height: 1.65; }
 .initiative__result-count { margin: 0 0 14px; }
 .initiative__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }

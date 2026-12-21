@@ -164,6 +164,10 @@ const paletteMaster = (asset, versions) => {
   return master
 }
 
+/** Whether a redraw came from someone else: its record says so, or it was published on Commons. */
+const redrawnElsewhere = (asset) => /^third-party/.test(asset.evidenceType ?? '') || /third-party/i.test(asset.dateNote ?? '') ||
+  asset.publisher === 'Wikimedia Commons'
+
 /**
  * The record that dates a design by its adoption, or nothing. Only two kinds of record count, and
  * each must give an exact day and a source to open (AGENTS.md, "Logo dates"):
@@ -228,13 +232,15 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
     ...(COLLECTED_PALETTES[design.id] ? { paletteGroup: COLLECTED_PALETTES[design.id] } : {}),
     ...(versions.length > 1 ? { versions: orderedVersions } : {}),
     identity: {
-      provenance: asset.reconstruction ? (asset.provenance ?? 'third_party_reconstruction') : asset.supplied ? 'original_supplied'
+      provenance: asset.reconstruction ? (asset.provenance ?? (redrawnElsewhere(asset) ? 'third_party_reconstruction' : 'reconstructed')) : asset.supplied ? 'original_supplied'
         : asset.isVector && ['native-pdf-vector-extraction', 'native-pdf-vector-extraction-with-converted-gradients', 'website-colours-on-source-vector', 'publication-colours-on-source-vector', 'official-vector-master-conversion', 'official-inline-vector-extraction', 'adaptation-of-source-vector'].includes(asset.evidenceType)
           ? 'extracted_from_official_vector' : asset.isVector ? 'published_vector' : 'published_raster',
       fidelity: asset.fidelity ?? 'source compared',
       fidelityNote: asset.fidelityNote,
       applicability: adoption ? {
         kind: 'documented_adoption',
+        date: adoption.date,
+        source: adoption.source,
         years: adoption.label,
         note: [adoption.note, adoption.source && `Source: ${adoption.source.title}.`,
           seenDates(versions) && `Its files here are dated ${seenDates(versions)}.`].filter(Boolean).join(' ')

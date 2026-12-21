@@ -10,6 +10,7 @@ import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { InitiativeParts, RelatedLinks, coverFile, openLabel } from './InitiativeParts.jsx'
 import './initiativeDetail.css'
 import { assetUrl } from '../site/assetUrl.js'
+import { Select } from '../site/ui/Select.jsx'
 
 const InitiativeContext = createContext(null)
 const useInitiative = () => useContext(InitiativeContext)
@@ -225,7 +226,7 @@ const AddressInventory = ({ inventory }) => {
   const rows = useMemo(() => inventory.entries.filter((entry) => (kind === 'all' || entry.kind === kind) && `${entry.value} ${entry.family ?? ''} ${entry.note ?? ''}`.toLowerCase().includes(query.trim().toLowerCase())), [inventory, query, kind])
   return <>
     <div className="initiative__register-heading"><div><h4>{inventory.title}</h4><p>{datesInText(inventory.description)}</p></div><button type="button" className="initiative__download" onClick={() => downloadInventory(inventory, sourceMap)}>Download inventory <span aria-hidden="true">↓</span></button></div>
-    <div className="initiative__toolbar"><label className="initiative__search"><span className="initiative__sr-only">Search the address inventory</span><input type="search" placeholder="Search the original inventory" value={query} onChange={(event) => setQuery(event.target.value)} /></label><label className="initiative__select">Type<select value={kind} onChange={(event) => setKind(event.target.value)}><option value="all">All entries</option><option value="domain">Domains</option><option value="subdomain">Subdomains</option><option value="email">Email addresses</option></select></label></div>
+    <div className="initiative__toolbar"><label className="initiative__search"><span className="initiative__sr-only">Search the address inventory</span><input type="search" placeholder="Search the original inventory" value={query} onChange={(event) => setQuery(event.target.value)} /></label><label className="initiative__select">Type<Select value={kind} onChange={setKind}><option value="all">All entries</option><option value="domain">Domains</option><option value="subdomain">Subdomains</option><option value="email">Email addresses</option></Select></label></div>
     <p className="initiative__small" aria-live="polite">{rows.length} matching entries{inventory.matchingNote && ` · ${inventory.matchingNote}`}</p>
     <div className="initiative__table-wrap" role="region" aria-label={inventory.title} tabIndex={0}><table><thead><tr><th scope="col">{inventory.dateLabel ?? 'Listed address'}</th><th scope="col">Type</th><th scope="col">Source page</th><th scope="col">Context</th></tr></thead><tbody>{rows.map((entry) => <tr key={entry.id}><td><code>{entry.printedValue ?? entry.value}</code>{entry.duplicateOf && <small>Repeated in source</small>}</td><td>{entry.kind}</td><td>{entry.page}</td><td>{entry.note || entry.family}</td></tr>)}</tbody></table>{!rows.length && <p className="initiative__empty">No matching inventory entries.</p>}</div>
   </>

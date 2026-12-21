@@ -25,6 +25,7 @@ import './parties.css'
 import { SourceList } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { assetUrl } from '../site/assetUrl.js'
+import { Select } from '../site/ui/Select.jsx'
 
 const External = ({ children, ...props }) => <a {...props} target="_blank" rel="noreferrer">{children}<span aria-hidden="true"> ↗</span></a>
 const SCOPES = ['artwork', 'designs', 'vectors', 'reconstructions', 'gaps', 'all']
@@ -140,9 +141,9 @@ const DesignDetail = ({ party, design, place, onFileChange }) => {
         <p className="parties__eyebrow">{party.name} · {kindLabel(asset)}</p>
         <h2>{design.title}</h2>
         {design.assets.length > 1 && <label className="parties__picker">Colourway or source file
-          <select value={asset.id} onChange={(event) => onFileChange(event.target.value)}>
+          <Select value={asset.id} onChange={onFileChange}>
             {design.assets.map((entry) => <option key={entry.id} value={entry.id}>{entry.title} · {entry.format} · {kilobytes(entry.bytes)}</option>)}
-          </select>
+          </Select>
         </label>}
         <p><strong>{datesInText(asset.dateLabel)}</strong> · {assetClassLabel(asset)}</p>
         {asset.dateBasis && <p className="parties__muted">{datesInText(asset.dateBasis)} ({asset.confidence} confidence)</p>}

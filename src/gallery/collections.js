@@ -20,7 +20,7 @@ import { HANDLE_WITH_CARE } from './handleWithCare.js'
 import { handleWithCareSources } from '../initiatives/handleWithCareSources.js'
 import { hydroCatalogue, hydroDates, hydroHeader, hydroHistory, hydroLogos } from './designSources.js'
 import { BCTS_ENTRIES, ONE_OFFS } from './oneOffs.js'
-import { COLLECTION_ERAS, TIMELINES, timelineKeyOf } from './timelines.js'
+import { BC_FERRIES_WAVE_ADOPTION, COLLECTION_ERAS, TIMELINES, timelineKeyOf } from './timelines.js'
 import { LOGO_BRAND_GUIDELINES } from './logoBrandGuidelines.js'
 import { CURRENT_VARIANTS } from '../hydro/hydroMarks.js'
 import { PROGRAM_ENTRY_OWNERS } from './reconciledSubjects.js'
@@ -59,7 +59,11 @@ export const FIDELITY = {
 
 /** What a mark's dates rest on. */
 export const APPLICABILITY = {
-  documented_adoption: 'Date documented',
+  // Only a cited record of the adoption that gives the exact day (AGENTS.md, "Logo dates").
+  documented_adoption: 'Adoption documented',
+  // Seen in dated material, or only reported by a source that shows no dated example.
+  sighting: 'Dates seen',
+  reported: 'Dates reported',
   first_observation: 'Date first seen',
   dated_specimen: 'Dated specimen',
   estimated_era: 'Date estimated',
@@ -181,13 +185,13 @@ const ONE_OFF_IDENTITY = {
   },
   'best-place-on-earth': {
     ...PUBLISHED,
-    applicability: DATED_BY_TIMELINE('documented_adoption', '2005–2011',
+    applicability: DATED_BY_TIMELINE('sighting', '2005–2011',
       'The slogan and the sun mark were launched in 2005, and the slogan dropped in 2011; neither is dated ' +
       'to the month.')
   },
   'stronger-bc': {
     ...PUBLISHED,
-    applicability: DATED_BY_TIMELINE('documented_adoption', 'from 2020',
+    applicability: DATED_BY_TIMELINE('sighting', 'from 2020',
       'The recovery plan it names was released in September 2020, and its guidelines give this word mark in ' +
       'January 2021.')
   },
@@ -540,7 +544,7 @@ const BCLC_ENTRIES = {
       fidelityNote: 'The supplied present-day letters, recoloured in the grey, red, orange and green of BCLC’s ' +
         'digital design system. No 2008 master was available to compare the letters with, and the palette is ' +
         'the design system’s, not a 2008 print specification. The launch tagline is not set.',
-      applicability: DATED_BY_TIMELINE('documented_adoption', '2008–by 2022', 'Reported on 13 August 2008; the palette is still on a report of 2022.'),
+      applicability: DATED_BY_TIMELINE('sighting', '2008–by 2022', 'Reported on 13 August 2008; the palette is still on a report of 2022.'),
       rights: BCLC_RIGHTS
     })({
       id: 'bclc-2008',
@@ -669,7 +673,7 @@ const BCF_ENTRIES = {
       ...SUPPLIED_PATHS('Every path is the supplied file’s own; its page background and clips were removed. ' +
         'The blue is sampled from a supplied picture, not an official colour value, and the document the file ' +
         'came from is not identified.'),
-      applicability: DATED_BY_TIMELINE('documented_adoption', '2003–present', 'Announced on 2 April 2003.'),
+      applicability: BC_FERRIES_WAVE_ADOPTION,
       rights: BCF_RIGHTS
     })({
       id: 'bcf-wave',

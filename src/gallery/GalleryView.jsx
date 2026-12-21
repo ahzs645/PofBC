@@ -216,7 +216,7 @@ const PROVENANCE_SENTENCES = {
   published_vector: 'Vector artwork recovered from a published source, with that source recorded.',
   published_raster: 'An image recovered from a published source, with that source recorded.',
   third_party_reconstruction: 'An existing third-party redraw, retained with its attribution. It is not an original historical master.',
-  reconstructed: 'The project redrew this mark from reference images or documented design rules.',
+  reconstructed: 'Redrawn from reference images or documented design rules.',
   synthetic_name_variant: 'A generated interpretation (a name set in a style it never had), and not an ' +
     'authentic historical mark.'
 }
@@ -231,6 +231,8 @@ const FIDELITY_SENTENCES = {
 // An unknown date is said to be unknown, never left to read as "did not exist" (QA_CASES 19).
 const DATE_SENTENCES = {
   documented_adoption: (years) => `${years}, from a record of its adoption.`,
+  sighting: (years) => `Seen ${years}. No record of its adoption gives the day.`,
+  reported: (years) => `Reported ${years}. No record of its adoption gives the day.`,
   first_observation: (years) => `First seen ${years}.`,
   dated_specimen: (years) => `Seen in the cited specimen dated ${years}.`,
   estimated_era: (years) => `Estimated: ${years}.`,
