@@ -64,7 +64,7 @@ const SourceMarkView = ({ entry }) => {
   const downloadLabel = colourSource ? `Download ${colourSource}-colour` : asset.reconstruction ? 'Download reconstruction'
     : vectorAdaptation ? 'Download' : extractedArtwork ? 'Download source artwork' : 'Download original'
   const downloadNote = colourSource ? `The SVG download uses the ${colourSource} colours.` : asset.reconstruction
-    ? 'The SVG download contains the reconstructed artwork.'
+    ? 'The download is the reconstruction, not original artwork.'
     : vectorAdaptation ? 'The SVG download uses this version’s inks on a transparent canvas.'
     : extractedArtwork ? `The source artwork is available to download as ${asset.format.toUpperCase()}.` : 'The original file is available to download as published.'
   const preview = (
