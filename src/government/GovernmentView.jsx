@@ -34,6 +34,8 @@ import { search } from './governmentSearch.js'
 import { relatedBodyById, relatedBodyPlace } from './relatedBodies.js'
 import { readGovernmentPlace } from './governmentPlace.js'
 import { MONEY_NODES } from './moneyIndex.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import './government.css'
 
 // The Budget mode is its own page, loaded when it is opened.
@@ -171,6 +173,14 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
   const selected = mode === 'related' ? relatedBodyById(selectedId) : government.nodes.find((node) => node.id === selectedId) ?? null
   // The chosen body's whole life, kept while the years move through ones it did not exist in.
   const life = useMemo(() => lifeOf(selectedId), [selectedId])
+  // Read from the first address, before the effect below takes a body it cannot show out of it.
+  const [missing] = useState(() => Boolean(initial.node) && !['money', 'budget'].includes(initial.mode)
+    && !(initial.mode === 'related' ? relatedBodyById(initial.node) : lifeOf(initial.node)))
+  const notFound = missing && (selectedId === initial.node || !selected)
+  usePageTitle(mode === 'money' ? null : mode === 'budget' ? 'Budget'
+    : notFound ? 'Organization not found'
+      : mode === 'related' ? [selected?.name, 'Related bodies']
+        : [selected?.name, year !== PRESENT_YEAR && String(year)])
   // The toolbar's Money flows link follows the Money card's rule (moneyAvailability): a chosen body
   // the explorer holds anything for, payments or records only, opens in a perspective and year that
   // hold it; anything else opens the province overview for the year on screen. The rule's module
@@ -352,7 +362,7 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
         {selected?.branch && <span className="gov-muted gov-breadcrumb__branch">/ {selected.branch[0].toUpperCase() + selected.branch.slice(1)}</span>}
         {narrow && <span className="gov-breadcrumb__tools">{themeButton}</span>}
       </nav>
-      <div className="gov__stage">
+      <main className="gov__stage">
         <div className="gov__overlay gov__overlay--top">
           <Search onPick={pick} />
           <div className="gov__tools">
@@ -408,9 +418,9 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
         </div>
 
         <TimelineBar year={year} onYear={changeYear} playing={playing} onPlay={play} life={life} />
-      </div>
+      </main>
       <div className="gov__panel">
-
+        {notFound && !selected && <RecordNotFound noun="Organization">Choose one in the diagram, or search for it by name.</RecordNotFound>}
         {instrument && !selected
           ? <InstrumentCard instrument={instrument} onGo={goFromInstrument} onClose={() => setInstrumentId(null)} />
           : selected

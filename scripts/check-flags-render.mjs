@@ -87,7 +87,7 @@ try {
       onError: (level, message) => { throw new Error(`Invalid rendered markup (${level}): ${message}`) }
     }).parseFromString(html, 'application/xml')
     renders++
-    assert.equal(elements(document, 'main').length, 1, 'view must render one main landmark')
+    assert.equal(elements(document, 'main').length, 0, 'the site draws the main landmark, not the view')
     assert.equal(byClass(document, 'flags__missing').length, 0, 'held artwork renders the unavailable fallback')
     for (const image of elements(document, 'img')) {
       checkLocalUrl(image.getAttribute('src'), 'image')
@@ -244,9 +244,9 @@ try {
     assert.equal(byClass(page, 'flags__card').length, related.length, 'piece-to-flag links omit or duplicate a record')
   })
 
-  for (const params of [{ flag: 'missing-record-for-render-check' }, { 'flag-component': 'missing-piece-for-render-check' }]) check(`Unknown ${Object.keys(params)[0]} route`, () => {
+  for (const [params, notice] of [[{ flag: 'missing-record-for-render-check' }, 'Flag not found'], [{ 'flag-component': 'missing-piece-for-render-check' }, 'Artwork piece not found']]) check(`Unknown ${Object.keys(params)[0]} route`, () => {
     const page = render(params)
-    containsText(page, 'Record not found', 'unknown record state')
+    containsText(page, notice, 'unknown record state')
     assert.equal(elements(page, 'img').length, 0, 'unknown route must not display unrelated artwork')
     assert.ok(linkTo(page, '?view=flags'), 'unknown route lacks a collection return link')
   })

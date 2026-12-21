@@ -6,6 +6,9 @@
 import { datesInText } from '../site/dates.js'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText } from '../site/useAddressText.js'
 import { useEffect, useRef, useState } from 'react'
 import { ARMS } from '../assets/crestMark.js'
 import { SiteLink, searchFor } from '../site/navigation.jsx'
@@ -479,6 +482,8 @@ export const ArmsView = () => {
   const title = useRef(null)
   const last = useRef(null)
   const holder = holderById(holderId)
+  const missing = !holder && Boolean(readAddressText('holder'))
+  usePageTitle(holder?.name ?? (missing && 'Coat of arms not found'))
 
   useEffect(() => {
     if (holder) {
@@ -510,6 +515,7 @@ export const ArmsView = () => {
 
   return (
     <section className="arms" aria-label="Coats of Arms">
+      {missing && <RecordNotFound noun="Coat of arms" />}
       {holder ? <Detail holder={holder} onBack={back} titleRef={title} /> : <Index onOpen={open} />}
     </section>
   )

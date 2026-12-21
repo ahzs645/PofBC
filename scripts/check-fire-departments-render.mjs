@@ -30,6 +30,9 @@ try {
       assert.ok(existsSync(resolve(root, 'public', href.slice('/PofBC/'.length))), `${label}: download ${href}`)
     }
   }
+  assert.equal(cards(render({})), 36, 'the first page of the list')
+  // As the list stands once "Show more" has opened all of it.
+  globalThis.history = { state: { directoryLimit: Infinity } }
   const directory = render({})
   assert.equal(cards(directory), FIRE_DEPARTMENTS.length)
   served(directory, 'directory')
@@ -52,10 +55,11 @@ try {
     }
     for (const hall of department.halls) assert.ok(html.includes(`>${hall.name.replace(/&/g, '&amp;').replace(/'/g, '&#x27;')}<`), `${department.id}: ${hall.name}`)
   }
-  assert.ok(render({ fire: 'not-a-department' }).includes('Department not found'))
+  assert.ok(render({ fire: 'not-a-department' }).includes('Fire department not found'))
   assert.ok(render({ 'fire-query': 'zzzz-no-such-place' }).includes('No matching departments'))
   console.log(`Rendered the directory and ${FIRE_DEPARTMENTS.length} department pages; ${withEmblem} show an emblem.`)
 } finally {
   globalThis.location = previousLocation
+  delete globalThis.history
   await server.close()
 }

@@ -11,6 +11,9 @@
 import { datesInText } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText } from '../site/useAddressText.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
@@ -29,7 +32,9 @@ const LAYOUTS = [
   { value: 'split', label: 'Both', title: 'The 3D model beside the flat sheet' }
 ]
 
-const readModel = () => modelById(new URLSearchParams(globalThis.location?.search ?? '').get('model'))
+const readModel = () => modelById(readAddressText('model'))
+// A link to a model that is not there opens the first one, and says so.
+const readMissing = () => Boolean(readAddressText('model')) && readModel().id !== readAddressText('model')
 
 const PlayIcon = ({ playing }) => (
   <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -41,6 +46,8 @@ const PlayIcon = ({ playing }) => (
 
 export const PaperModelsView = () => {
   const [model, setModel] = useState(readModel)
+  const [missing, setMissing] = useState(readMissing)
+  usePageTitle(missing ? 'Paper model not found' : model.title)
   const [layout, setLayout] = useState('3d')
   const files = filesOf(model)
   const { name: theme } = useSiteTheme()
@@ -68,7 +75,7 @@ export const PaperModelsView = () => {
 
   // Back and Forward move between models.
   useEffect(() => {
-    const restore = () => setModel(readModel())
+    const restore = () => { setModel(readModel()); setMissing(readMissing()) }
     globalThis.addEventListener('popstate', restore)
     return () => globalThis.removeEventListener('popstate', restore)
   }, [])
@@ -77,7 +84,8 @@ export const PaperModelsView = () => {
   useEffect(() => { setLayout('3d') }, [model.id])
 
   const choose = (next) => {
-    if (next.id === model.id) return
+    if (next.id === model.id && !missing) return
+    setMissing(false)
     const url = new URL(globalThis.location.href)
     url.searchParams.set('view', 'paper-models')
     url.searchParams.set('model', next.id)
@@ -92,6 +100,7 @@ export const PaperModelsView = () => {
 
   return (
     <section className="paper-models" aria-label="Paper models">
+      {missing && <RecordNotFound noun="Paper model">The first model is shown instead.</RecordNotFound>}
       {PAPER_MODEL_SERIES.map((series) => (
         <div key={series.id} className="paper-models__series" role="group" aria-label={series.label}>
           <div className="paper-models__series-head">

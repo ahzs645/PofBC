@@ -1,7 +1,7 @@
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
-import { Select } from '../site/ui/Select.jsx'
+import { DirectoryTools, DirectorySearch, DirectoryFilter, DirectoryStatus } from '../site/ui/Directory.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import {
   POLICE_EVENTS, POLICE_FAMILIES, POLICE_EVENT_TYPES, POLICE_EVENT_STATUSES,
@@ -92,29 +92,22 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
       <p>{family?.description ?? 'Follow the services involved in an amalgamation, separation, name change or transfer of responsibility. Each transition carries its own date and evidence, and appears on every participating service’s page.'}</p>
       <p className="police__muted">{POLICE_EVENTS.length} sourced events. These are documented histories, not a complete census of every former department. A transfer of local service does not establish the creation of its new provider.</p>
     </header>
-    <div className="panel directory-tools police-history__toolbar">
-      <label className="police__search">Search history<input type="search" value={place.query} placeholder="Name, place, change or year" onChange={(e) => filter({ query: e.target.value })} /></label>
-      <label className="police__filter"><span id="police-family">Connected history</span>
-        <Select aria-labelledby="police-family" value={place.family} onChange={(family) => filter({ family })}>
-          <option value="all">All connected histories</option>{POLICE_FAMILIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
-        </Select>
-      </label>
-      <label className="police__filter"><span id="police-change">Type of change</span>
-        <Select aria-labelledby="police-change" value={place.change} onChange={(change) => filter({ change })}>
-          <option value="all">All changes</option>{POLICE_EVENT_TYPES.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
-        </Select>
-      </label>
-      <label className="police__filter"><span id="police-historyStatus">Status</span>
-        <Select aria-labelledby="police-historyStatus" value={place.historyStatus} onChange={(historyStatus) => filter({ historyStatus })}>
-          <option value="all">All statuses</option>{Object.entries(POLICE_EVENT_STATUSES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-        </Select>
-      </label>
-    </div>
-    <div className="directory-status">
-      <p role="status">{focused ? 'One shared transition' : `${exportEvents.length} ${exportEvents.length === 1 ? 'event' : 'events'}`}</p>
-      {(place.query || place.family !== 'all' || place.change !== 'all' || place.historyStatus !== 'all' || place.event) && <button className="police__text-button" type="button" onClick={() => filter({ query: '', family: 'all', change: 'all', historyStatus: 'all' })}>Show all history</button>}
+    <DirectoryTools label="Find transitions">
+      <DirectorySearch label="Search history" value={place.query} placeholder="Name, place, change or year" onChange={(query) => filter({ query })} />
+      <DirectoryFilter label="Connected history" value={place.family} onChange={(family) => filter({ family })}>
+        <option value="all">All connected histories</option>{POLICE_FAMILIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+      </DirectoryFilter>
+      <DirectoryFilter label="Type of change" value={place.change} onChange={(change) => filter({ change })}>
+        <option value="all">All changes</option>{POLICE_EVENT_TYPES.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
+      </DirectoryFilter>
+      <DirectoryFilter label="Status" value={place.historyStatus} onChange={(historyStatus) => filter({ historyStatus })}>
+        <option value="all">All statuses</option>{Object.entries(POLICE_EVENT_STATUSES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </DirectoryFilter>
+    </DirectoryTools>
+    <DirectoryStatus count={focused ? 'One shared transition' : `${exportEvents.length} ${exportEvents.length === 1 ? 'event' : 'events'}`}
+      onClear={(place.query || place.family !== 'all' || place.change !== 'all' || place.historyStatus !== 'all' || place.event) && (() => filter({ query: '', family: 'all', change: 'all', historyStatus: 'all' }))}>
       <div className="police__exports"><button className="button button--ghost" type="button" disabled={!exportEvents.length} onClick={() => download('csv')}>History CSV</button><button className="button button--ghost" type="button" disabled={!exportEvents.length} onClick={() => download('json')}>History JSON</button></div>
-    </div>
+    </DirectoryStatus>
     {notice && <p className="police__download-notice" role="status">{notice}</p>}
     {place.event && !focused ? <div className="police__empty"><h4>Transition not found</h4><p>This address does not identify a documented transition. Choose a connected history or clear the filters.</p></div>
       : shown.length ? <ol ref={listRef} className="police-history__events">{shown.map((event) => <li key={event.id} tabIndex={-1}><PoliceEventCard event={event} onSelect={onSelect} onFocus={focused ? undefined : onFocus} /></li>)}</ol>

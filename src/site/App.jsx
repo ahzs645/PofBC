@@ -71,8 +71,9 @@ import { ShareLink } from './ShareLink.jsx'
 import { HIDDEN_VIEWS, ViewSwitcher, VIEWS } from './ViewSwitcher.jsx'
 import { VIEW_LOADERS } from './viewLoaders.js'
 import { NavigationContext, searchFor } from './navigation.jsx'
+import { SEARCH_KEY } from './useAddressText.js'
 import { GOVERNMENT_MODE_PLACE_KEYS, writeHistory } from './browserHistory.js'
-import { GUIDE_TOOL_PLACE_KEYS } from '../guides/guideTools.js'
+import { GUIDE_TOOL_PLACE_KEYS, readGuideTool } from '../guides/guideTools.js'
 import { salaryPlaceUrl } from '../salaries/viewState.js'
 import { legacyInitiativeUrl } from '../initiatives/initiativePlace.js'
 import { movedGalleryPlace, movedGalleryUrl } from '../gallery/movedGalleryPlaces.js'
@@ -90,6 +91,7 @@ import { SearchButton } from './search/SearchButton.jsx'
 import { useSiteTheme } from './useTheme.js'
 import { useAgentTools } from './useAgentTools.js'
 import { useLockupState } from './useLockupState.js'
+import { ViewContext } from './pageTitle.js'
 import { DEFAULT_TITLE, documentTitle, setDocumentMeta } from './documentMeta.js'
 import { Checkbox } from './ui/Checkbox.jsx'
 import { holdScroll, holdScrollFrom } from './holdScroll.js'
@@ -178,7 +180,8 @@ const BACKDROP_OPTIONS = [
 ]
 
 const GENERATOR_DESCRIPTION = 'Explore British Columbia identity artwork and historical layout studies, with SVG, PDF, PNG, WebP and JPEG export.'
-const VIEW_IDS = [...VIEWS, ...HIDDEN_VIEWS].map(({ id }) => id)
+const VIEW_ENTRIES = [...VIEWS, ...HIDDEN_VIEWS]
+const VIEW_IDS = VIEW_ENTRIES.map(({ id }) => id)
 
 /** The view in the address bar, so a link to the gallery or the diagram opens it. */
 const initialView = () => {
@@ -198,7 +201,7 @@ const initialView = () => {
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
+  for (const key of ['view', SEARCH_KEY, 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of FIRE_PLACE_KEYS) url.searchParams.delete(key)
@@ -226,15 +229,15 @@ export const App = () => {
     globalThis.addEventListener('popstate', restore)
     return () => globalThis.removeEventListener('popstate', restore)
   }, [])
-  // Detail views that own their metadata also name the selected page in the tab.
-  useEffect(() => {
-    if (view === 'salaries' || view === 'initiatives' || view === 'events' || view === 'school-districts' || view === 'police' || view === 'fire-departments' || view === 'courts' || view === 'parties' || view === 'publications' || view === 'flags') return
-    const entry = [...VIEWS, ...HIDDEN_VIEWS].find(({ id }) => id === view)
+  // The tab names the view as soon as it is chosen; a view with a record open then names that too
+  // (usePageTitle), in an effect of its own that runs after this one.
+  const entry = VIEW_ENTRIES.find(({ id }) => id === view)
+  useLayoutEffect(() => {
     setDocumentMeta({
-      title: view === 'generator' || !entry ? DEFAULT_TITLE : documentTitle(entry.label),
-      description: view === 'generator' || !entry ? GENERATOR_DESCRIPTION : `${entry.description}.`
+      title: view === 'generator' ? DEFAULT_TITLE : documentTitle(entry.label),
+      description: view === 'generator' ? GENERATOR_DESCRIPTION : `${entry.description}.`
     })
-  }, [view])
+  }, [view, visit, entry])
   // On the generator, the current identity is fetched once the page has settled, so choosing it
   // does not wait on the network. The other views never ask for it.
   useEffect(() => {
@@ -331,13 +334,17 @@ export const App = () => {
   // opens in the generator in the identity the generator is already showing.
   const search = <SearchHost navigate={navigate} onOpenInGenerator={({ name }) => openInGenerator({ era: state.era, name })} />
 
+  const Landmark = view === 'guides' && readGuideTool() ? 'div' : 'main'
+
   if (view === 'government') {
     // Its links to other views go through `navigate` like every other view's, not a page reload.
     return (
       <NavigationContext.Provider value={navigate}>
-        <Suspense fallback={<p className="gallery__intro" role="status">Loading the government…</p>}>
-          <GovernmentView key={visit} onOpenInGenerator={openInGenerator} onChangeView={showView} />
-        </Suspense>
+        <ViewContext.Provider value={entry}>
+          <Suspense fallback={<p className="gallery__intro" role="status">Loading the government…</p>}>
+            <GovernmentView key={visit} onOpenInGenerator={openInGenerator} onChangeView={showView} />
+          </Suspense>
+        </ViewContext.Provider>
         {search}
       </NavigationContext.Provider>
     )
@@ -345,6 +352,7 @@ export const App = () => {
 
   return (
     <NavigationContext.Provider value={navigate}>
+    <ViewContext.Provider value={entry}>
     <div className="app">
       {/* A breadcrumb card, as the government view has: the site, then the view, which opens the
           menu of the others. The heading is kept so the page still has one. */}
@@ -370,6 +378,8 @@ export const App = () => {
       </header>
       {search}
 
+      {/* The one main landmark, for every view. The guide tools bring their own. */}
+      <Landmark className="app__view">
       {view === 'internal' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading departmental logos…</p>}>
           <InternalLogosView key={visit} onOpenInGenerator={openLogoInGenerator} />
@@ -929,8 +939,9 @@ export const App = () => {
         </div>
       </div>
       )}
-
+      </Landmark>
     </div>
+    </ViewContext.Provider>
     </NavigationContext.Provider>
   )
 }

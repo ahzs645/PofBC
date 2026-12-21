@@ -21,6 +21,7 @@ import { HydroDownload, saveText } from '../hydro/HydroDownload.jsx'
 import { downloadBlob } from '../export/exportLogo.js'
 import { objectsForLogo } from '../posters/connections.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { FOREST_SERVICE_CENTENARY_PLACE } from '../events/eventPlaces.js'
@@ -278,6 +279,7 @@ export default function ForestsCollection({ logoId, variantId, mode = 'artwork',
   const heading = useRef(null)
   const versions = useRef(null)
   const logo = FOREST_LOGOS.find(({ id }) => id === logoId)
+  usePageTitle([logo ? logo.name : ({ story: 'Story', timeline: 'Timeline' })[mode], 'Forests'])
   // A page opens at its name, so a screen reader starts there; a version chosen on a design's page
   // opens with its own button focused, where the choice was made.
   useEffect(() => {

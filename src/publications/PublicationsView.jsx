@@ -17,7 +17,9 @@ import { datesInText } from '../site/dates.js'
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
 import { NavigationContext, SiteLink, useNavigate } from '../site/navigation.jsx'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText, SEARCH_KEY, writeAddressText } from '../site/useAddressText.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import { holdScroll } from '../site/holdScroll.js'
 import { Select } from '../site/ui/Select.jsx'
@@ -54,7 +56,7 @@ const readOpen = () => {
   return PUBLICATIONS[id] ? id : null
 }
 // A link to a book taken down opens the shelf, whatever layout was last used.
-const readBrowse = () => ({ ...BROWSE_DEFAULTS, ...(globalThis.history?.state?.publicationsIndex ?? {}), ...(readOpen() ? { layout: 'shelf' } : {}) })
+const readBrowse = () => ({ ...BROWSE_DEFAULTS, ...(globalThis.history?.state?.publicationsIndex ?? {}), query: readAddressText(), ...(readOpen() ? { layout: 'shelf' } : {}) })
 
 const kindLine = (record) => [record.kind, BINDINGS[record.binding]?.label, record.when].filter(Boolean).join(' · ')
 const ratio = (value) => value.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')
@@ -82,8 +84,9 @@ export const PublicationsView = () => {
     writeHistory(url, { replace: true })
   }, [])
 
-  // How the index is being browsed lives with this history entry, not in the address.
+  // How the index is being browsed lives with this history entry; its search is in the address too.
   const changeBrowse = useCallback((patch) => {
+    if ('query' in patch) writeAddressText(patch.query)
     setBrowse((before) => {
       const next = { ...before, ...patch }
       const state = { ...(globalThis.history?.state ?? {}), publicationsIndex: next }
@@ -99,6 +102,7 @@ export const PublicationsView = () => {
     if (next) url.searchParams.set(PARAM, next)
     else url.searchParams.delete(PARAM)
     url.searchParams.delete(OPEN)
+    url.searchParams.delete(SEARCH_KEY)
     setOpenId(null)
     writeHistory(url)
     globalThis.scrollTo?.({ top: 0 })
@@ -111,15 +115,13 @@ export const PublicationsView = () => {
   }, [go, parentNavigate])
 
   const record = id ? PUBLICATIONS[id] : null
-  useEffect(() => {
-    setDocumentMeta({
-      title: documentTitle(record?.title, 'Publications'),
-      description: record ? `${record.title}${record.blurb ? `: ${record.blurb}` : ''}` : `${DESCRIPTION}.`
-    })
-  }, [record])
+  const missing = !record && Boolean(readAddressText(PARAM))
+  usePageTitle(record?.title ?? (missing && 'Publication not found'),
+    record ? `${record.title}${record.blurb ? `: ${record.blurb}` : ''}` : `${DESCRIPTION}.`)
 
   return (
     <NavigationContext.Provider value={navigate}>
+      {missing && <RecordNotFound noun="Publication" />}
       {record
         ? <PublicationPage key={record.id} record={record} />
         : <PublicationIndex browse={browse} onBrowse={changeBrowse} openId={openId} onOpen={openOnShelf} />}

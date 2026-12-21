@@ -12,7 +12,9 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
 import {
   PARTY_COUNTS, PARTY_GROUPS, PARTY_SOURCES, PARTIES_AS_OF, assetClassLabel, eventLabel, formatPartyDate,
   kindLabel, lineageOf, partyAsset, partyById, partyHistory, partyPlace, partySources, browseParties, statusLabel
@@ -256,10 +258,8 @@ export const PartiesView = () => {
     globalThis.addEventListener('popstate', restore)
     return () => globalThis.removeEventListener('popstate', restore)
   }, [])
-  useEffect(() => setDocumentMeta({
-    title: documentTitle(design ? `${design.title} · Political parties` : selected ? `${selected.name} · Political parties` : 'Political parties'),
-    description: 'British Columbia’s provincial political parties: their logos over time, name changes and formations, with sources and open gaps.'
-  }), [selected, design])
+  usePageTitle(design ? [design.title, selected.name] : selected ? selected.name : place.party && 'Party not found',
+    'British Columbia’s provincial political parties: their logos over time, name changes and formations, with sources and open gaps.')
   const changeFilters = (patch) => {
     const next = { ...place, ...patch }
     setPlace(next)
@@ -279,36 +279,37 @@ export const PartiesView = () => {
   }
 
   if (place.party && !selected) {
-    return <main className="parties"><div className="parties__empty"><h2>Party not found</h2><p>This address does not identify a party in the collection.</p><SiteLink to={partyPlace()}>Browse all parties →</SiteLink></div></main>
+    return <div className="parties"><RecordNotFound noun="Party"><SiteLink to={partyPlace()}>Browse all parties →</SiteLink></RecordNotFound></div>
   }
-  if (selected && design) return <main className="parties"><DesignDetail key={design.id} party={selected} design={design} place={place} onFileChange={changeFile} /></main>
-  if (selected && designId) return <main className="parties"><h2>Design not found</h2><SiteLink to={partyPlace(selected, preserved(place))}>Browse {selected.name}</SiteLink></main>
-  if (selected) return <main className="parties"><PartyDetail party={selected} place={place} /></main>
+  if (selected && design) return <div className="parties"><DesignDetail key={design.id} party={selected} design={design} place={place} onFileChange={changeFile} /></div>
+  if (selected && designId) return <div className="parties"><RecordNotFound noun="Design"><SiteLink to={partyPlace(selected, preserved(place))}>Browse {selected.name} →</SiteLink></RecordNotFound></div>
+  if (selected) return <div className="parties"><PartyDetail party={selected} place={place} /></div>
 
   const { parties, designs } = browseParties(place)
   const showDesigns = ['designs', 'vectors', 'reconstructions'].includes(place.scope)
   const count = showDesigns ? designs.length : parties.length
   return (
-    <main className="parties">
+    <div className="parties">
       <header className="parties__intro">
         <h2>Political party logos</h2>
         <p>{PARTY_COUNTS.designs} designs · {PARTY_COUNTS.withArtwork} collections · {PARTY_COUNTS.parties} parties and labels</p>
       </header>
 
-      <div className="parties__toolbar" role="search" aria-label="Find party artwork">
-        <label className="parties__search"><span>Search party logos</span><input type="search" value={place.query} onChange={(event) => changeFilters({ query: event.target.value })} placeholder="Party, former name, design or year" /></label>
-        <label className="parties__scope"><span>Show</span>
-          <select value={place.scope} onChange={(event) => changeFilters({ scope: event.target.value })}>
-            <option value="artwork">Parties with artwork</option>
-            <option value="designs">All designs</option>
-            <option value="vectors">Designs with SVGs</option>
-            <option value="reconstructions">Reconstructed SVGs</option>
-            <option value="gaps">Parties without artwork</option>
-            <option value="all">All parties and labels</option>
-          </select>
-        </label>
-        <p role="status">{count} {showDesigns ? (count === 1 ? 'design' : 'designs') : (count === 1 ? 'party' : 'parties')}</p>
-      </div>
+      <DirectoryTools label="Find party artwork">
+        <DirectorySearch label="Search party logos" value={place.query} placeholder="Party, former name, design or year" onChange={(query) => changeFilters({ query })} />
+        <DirectoryFilter label="Show" value={place.scope} onChange={(scope) => changeFilters({ scope })}>
+          <option value="artwork">Parties with artwork</option>
+          <option value="designs">All designs</option>
+          <option value="vectors">Designs with SVGs</option>
+          <option value="reconstructions">Reconstructed SVGs</option>
+          <option value="gaps">Parties without artwork</option>
+          <option value="all">All parties and labels</option>
+        </DirectoryFilter>
+      </DirectoryTools>
+      <DirectoryStatus count={`${count} ${showDesigns ? (count === 1 ? 'design' : 'designs') : (count === 1 ? 'party' : 'parties')}`}
+        onClear={(place.query || place.scope !== 'artwork') && (() => changeFilters({ query: '', scope: 'artwork' }))}>
+        <time dateTime={PARTIES_AS_OF}>Collected {formatPartyDate(PARTIES_AS_OF)}</time>
+      </DirectoryStatus>
       <div className="gallery__collections">{showDesigns
         ? designs.map((match) => <DesignCard key={match.design.id} {...match} place={place} />)
         : parties.map((party) => <PartyCard key={party.id} party={party} place={place} />)}</div>
@@ -321,7 +322,7 @@ export const PartiesView = () => {
         <div>
           <h3>About the collection</h3>
           <p>Each design groups its colourways and source files. Dated specimens show when a mark appeared. Party histories record formations and registered name changes.</p>
-          <p className="parties__muted">Collected {formatPartyDate(PARTIES_AS_OF)}. Party marks are shown for identification and research.</p>
+          <p className="parties__muted">Party marks are shown for identification and research.</p>
         </div>
         <div className="parties__about-links">
           <SiteLink to={{ view: 'gallery' }}>Logo gallery →</SiteLink>
@@ -329,6 +330,6 @@ export const PartiesView = () => {
           <SiteLink to={{ view: 'government' }}>Premiers and seats in Government →</SiteLink>
         </div>
       </footer>
-    </main>
+    </div>
   )
 }

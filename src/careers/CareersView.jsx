@@ -1,11 +1,11 @@
 import { formatDate } from '../site/dates.js'
 import { useState } from 'react'
+import { useAddressText } from '../site/useAddressText.js'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
-import { Select } from '../site/ui/Select.jsx'
 import { TabList } from '../site/ui/TabList.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { CAREERS_CHECKED, CAREER_PAGES, JOB_SEARCHES, matchingPages } from './directory.js'
-import '../site/ui/directory.css'
 import './careers.css'
 
 const initialOf = (page) => page.title[0].toLocaleUpperCase('en-CA')
@@ -44,49 +44,50 @@ const CareerPage = ({ page }) => {
 }
 
 export const CareersView = () => {
-  const [query, setQuery] = useState('')
-  const [kind, setKind] = useState('pages')
+  const [query, setQuery] = useAddressText()
+  // A shared search opens on the list that answers it.
+  const [kind, setKind] = useState(() => query && !matchingPages(CAREER_PAGES, query).length ? 'searches' : 'pages')
   const [initial, setInitial] = useState('')
   const searches = kind === 'searches'
   const matches = matchingPages(searches ? JOB_SEARCHES : CAREER_PAGES, query)
   const results = initial ? matches.filter((page) => initialOf(page) === initial) : matches
-  const clear = () => { setInitial(''); setQuery('') }
+  const page = useShowMore(results)
+  const narrow = (change) => (value) => { change(value); page.reset() }
+  const clear = () => { setInitial(''); setQuery(''); page.reset() }
   const changeKind = (value) => {
     if (value === kind) return
     setKind(value)
     setInitial('')
+    page.reset()
   }
   const noun = searches ? 'job search' : 'career page'
   return (
-    <main className="careers" aria-label="Careers">
+    <div className="careers" role="region" aria-label="Careers">
       <TabList idPrefix="careers" label="Link type" tabs={TABS} selected={kind} onChange={changeKind} />
       {TABS.map(({ id }) => (
         <div key={id} role="tabpanel" id={`careers-panel-${id}`} aria-labelledby={`careers-tab-${id}`} hidden={kind !== id}>
           {kind === id && <>
-            <div className="panel directory-tools" role="search" aria-label="Find career pages">
-              <label className="careers__search">Organization or recruiter
-                <input type="search" placeholder="Name or keyword" value={query} onChange={(event) => setQuery(event.target.value)} />
-              </label>
-              <label className="careers__initial"><span id="career-initial">Starts with</span>
-                <Select aria-labelledby="career-initial" value={initial} onChange={setInitial} searchable={false}>
-                  <option value="">A–Z</option>
-                  {(searches ? SEARCH_INITIALS : PAGE_INITIALS).map((letter) => <option key={letter} value={letter}>{letter}</option>)}
-                </Select>
-              </label>
-            </div>
-            <div className="directory-status">
-              <span role="status">{results.length} {noun}{results.length === 1 ? '' : searches ? 'es' : 's'}</span>
-              {(query || initial) && <button type="button" className="button button--ghost" onClick={clear}>Clear filters</button>}
+            <DirectoryTools label="Find career pages">
+              <DirectorySearch label="Search organizations and recruiters" value={query} placeholder="Name or keyword" onChange={narrow(setQuery)} />
+              <DirectoryFilter label="Starts with" value={initial} onChange={narrow(setInitial)} searchable={false}>
+                <option value="">A–Z</option>
+                {(searches ? SEARCH_INITIALS : PAGE_INITIALS).map((letter) => <option key={letter} value={letter}>{letter}</option>)}
+              </DirectoryFilter>
+            </DirectoryTools>
+            <DirectoryStatus count={`${results.length} ${noun}${results.length === 1 ? '' : searches ? 'es' : 's'}`} onClear={(query || initial) && clear}>
               <time dateTime={CAREERS_CHECKED}>Checked {checkedDate}</time>
-            </div>
-            {results.length ? (
-              <ul className="careers__list">{results.map((page) => <CareerPage key={page.url} page={page} />)}</ul>
-            ) : (
+            </DirectoryStatus>
+            <h2 className="visually-hidden">{searches ? 'CivicInfo BC searches' : 'Career pages'}</h2>
+            {results.length ? <>
+              <ul className="careers__list" ref={page.list}>{page.shown.map((each) => <CareerPage key={each.url} page={each} />)}</ul>
+              <ShowMore page={page} noun={searches ? 'searches' : 'career pages'} />
+            </>
+            : (
               <p className="panel">No matches. Try another name or starting letter.</p>
             )}
           </>}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

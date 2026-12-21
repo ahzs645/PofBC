@@ -65,6 +65,9 @@ import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { movedGalleryPlace } from './movedGalleryPlaces.js'
 import { galleryPlaceUrl } from './galleryPlace.js'
 import { writeHistory } from '../site/browserHistory.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText, useAddressText } from '../site/useAddressText.js'
 import {
   AllLogos, CurrentOrganizations, FormerOrganizations, GalleryModeSwitch, GallerySources, GalleryTimeline, LogoChanges, TimelineScrubber
 } from './GalleryModes.jsx'
@@ -885,6 +888,14 @@ const writePlace = (collection, mark, subject, coverage, filters, browse) => {
   if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { collection, mark, subject, coverage, filters, browse }))
 }
 
+/** What the address names that is not in the gallery: a mark, an organization or a collection. */
+const readMissing = () => {
+  const [mark, subject, logos] = ['mark', 'subject', 'logos'].map(readParam)
+  if (mark && !findGalleryEntry(mark)) return 'Logo'
+  if (subject && !identitySubjectById(subject)) return 'Organization'
+  return logos && !collectionById(logos) ? 'Collection' : null
+}
+
 /** The first page's way through the logos, and the timeline's year, as the address bar has them. */
 const readMode = () => (isGalleryMode(readParam('gallery-mode')) ? readParam('gallery-mode') : '')
 const readYear = () => {
@@ -1065,10 +1076,18 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const [showCoverage, setShowCoverage] = useState(() => readParam('coverage') === '1')
   const [mode, setMode] = useState(readMode)
   const [year, setYear] = useState(readYear)
+  const [query, setQuery] = useAddressText()
+  const [organizationType, setOrganizationType] = useState(readCategory)
   const open = openId && findGalleryEntry(openId)
   const editorVersion = open?.editorVersions?.find((version) => version.id === openId) ?? open?.editorVersions?.[0]
   const collection = collectionById(collectionId)
   const subject = identitySubjectById(subjectId)
+  const [missing, setMissing] = useState(readMissing)
+  usePageTitle(missing ? `${missing} not found`
+    : subject ? subject.name
+      : showCoverage ? 'Identity register'
+        : [open && open.label !== collection?.label && open.label, collection?.label])
+  const notice = missing && <RecordNotFound noun={missing} />
 
   const navigate = useNavigate()
 
@@ -1090,7 +1109,8 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
     setOpenId(nextMark)
     setSubjectId(nextSubject)
     setShowCoverage(coverage)
-    writePlace(nextCollection, nextMark, nextSubject, coverage, filters, { mode, year, category: organizationType })
+    setMissing(null)
+    writePlace(nextCollection, nextMark, nextSubject, coverage, filters, { query, mode, year, category: organizationType })
     setArrival({ from: collectionId, key: pageKey(nextCollection, nextMark, nextSubject, coverage) })
   }
   // App remounts views on history navigation; the listener also makes the standalone review work.
@@ -1099,6 +1119,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       setCollectionId(readCollection()); setOpenId(readMark())
       setSubjectId(readParam('subject')); setShowCoverage(readParam('coverage') === '1')
       setMode(readMode()); setYear(readYear()); setOrganizationType(readCategory())
+      setMissing(readMissing()); setQuery(readAddressText())
     }
     globalThis.addEventListener?.('popstate', restore)
     return () => globalThis.removeEventListener?.('popstate', restore)
@@ -1128,14 +1149,12 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const openSubject = (id) => go(null, null, id)
   const openRegister = (filters) => go(null, null, null, true, filters)
 
-  // Search, on the first page. The slash key reaches it from any page of the gallery; Cmd-K (Ctrl-K
+  // Search, on the first page and in its address. The slash key reaches it from any page of the gallery; Cmd-K (Ctrl-K
   // elsewhere) is the search of the whole site.
-  const [query, setQuery] = useState('')
-  const [organizationType, setOrganizationType] = useState(readCategory)
   const sections = useMemo(() => gallerySections(organizationType), [organizationType])
   // The mode and year change the page in place, so they replace the address rather than add to it.
   const replaceBrowse = useCallback((browse) => {
-    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { browse: { category: organizationType, ...browse } }), { replace: true })
+    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { browse: { query: readAddressText(), category: organizationType, ...browse } }), { replace: true })
   }, [organizationType])
   const pickYear = useCallback((value) => {
     setYear(value)
@@ -1229,7 +1248,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       {councilTimeline}
     </IdentitySubjectDetail>
   </div>
-  if (showCoverage || subjectId) return <div className="gallery"><IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
+  if (showCoverage || subjectId) return <div className="gallery">{notice}<IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
 
   if (open) {
     return (
@@ -1267,6 +1286,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   if (!collection) {
     return (
       <div className="gallery" ref={browsePage}>
+        {notice}
         <div className="gallery__mode-bar">
           <GalleryModeSwitch value={mode} onChange={(value) => {
             if (value === mode) return
@@ -1348,6 +1368,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
 
   return (
     <div className="gallery">
+      {notice}
       {crumbs}
       <CollectionHead collection={collection} onOpenGovernment={onOpenGovernment} />
       <p className="gallery__intro">{collection.intro}</p>

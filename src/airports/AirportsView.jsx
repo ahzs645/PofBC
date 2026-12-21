@@ -1,4 +1,9 @@
 import { useState } from 'react'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
+import { readAddressText, writeAddressText } from '../site/useAddressText.js'
+import { Checkbox } from '../site/ui/Checkbox.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import priorityResearch from '../../research/identity/airports-2026-11-25/branding-sources.json'
 import communityResearch from '../../research/identity/airports-2026-11-25/community-branding-sources.json'
 import inventory from './facilities.json'
@@ -26,7 +31,6 @@ const statusLabels = {
   'no-separate-mark-found': 'Separate mark unverified',
   'branding-in-development': 'Branding in development'
 }
-const pageSize = 36
 const fold = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 
 const facilities = inventory.map(({ code, name, iata, locality, ...site }) => {
@@ -44,6 +48,12 @@ const tabs = [
   { id: 'artwork', label: `Artwork (${published.length})` },
   { id: 'directory', label: `Directory (${listed.length})` }
 ]
+
+/** Whether a facility answers a search: every word of it, in its names, place or codes. */
+const matcher = (query) => {
+  const words = fold(query).trim().split(/\s+/)
+  return ({ search }) => words.every((word) => search.includes(word))
+}
 
 const galleryLink = ({ code }) => ({ view: 'gallery', logos: airportCollectionId(code) })
 
@@ -99,59 +109,65 @@ const requestedFacility = () => {
 
 export const AirportsView = () => {
   const { name: theme } = useSiteTheme()
-  const [requested] = useState(requestedFacility)
-  const [tab, setTab] = useState(requested ? 'directory' : 'artwork')
-  const [query, setQuery] = useState(requested ? requested.code || requested.title : '')
+  const [requested, setRequested] = useState(requestedFacility)
+  const [query, setQuery] = useState(() => readAddressText() || (requested ? requested.code || requested.title : ''))
+  // A shared search opens on the list that answers it.
+  const [tab, setTab] = useState(() => requested || (query && !published.some(matcher(query))) ? 'directory' : 'artwork')
   const [type, setType] = useState('')
   const [includeLeads, setIncludeLeads] = useState(Boolean(requested?.lead))
-  const [limit, setLimit] = useState(pageSize)
+  const missing = !requested && Boolean(readAddressText('airport'))
+  usePageTitle(requested?.title ?? (missing && 'Airport not found'))
   const update = (setter) => (value) => {
     setter(value)
-    setLimit(pageSize)
+    page.reset()
   }
-  const words = fold(query).trim().split(/\s+/)
+  // Searching leaves the airport a link opened on: the address then names the search instead.
+  const search = update((value) => {
+    writeAddressText('', 'airport')
+    writeAddressText(value)
+    setRequested(null)
+    setQuery(value)
+  })
+  const found = matcher(query)
   const candidates = tab === 'artwork' ? published : includeLeads ? facilities : listed
-  const matches = candidates.filter(({ search, group }) => (!type || group === type) && words.every((word) => search.includes(word)))
-  const visible = matches.slice(0, limit)
+  const matches = candidates.filter(({ search, group }) => (!type || group === type) && found({ search }))
+  const page = useShowMore(matches)
+  const visible = page.shown
 
   return (
-    <main className="airports" aria-label="British Columbia airports">
+    <div className="airports" role="region" aria-label="British Columbia airports">
+      {missing && <RecordNotFound noun="Airport" />}
       <TabList idPrefix="airport-view" label="Airport collection" tabs={tabs} selected={tab} onChange={update(setTab)} />
       <section role="tabpanel" id={`airport-view-panel-${tab}`} aria-labelledby={`airport-view-tab-${tab}`}>
-        <div className="airports__tools">
-          <label>Search airports
-            <input type="search" placeholder="Name, place or code" value={query} onChange={(event) => update(setQuery)(event.target.value)} />
-          </label>
-          <label>Facility type
-            <select value={type} onChange={(event) => update(setType)(event.target.value)}>
-              <option value="">All types</option>
-              {Object.entries(types).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
-            </select>
-          </label>
+        <DirectoryTools label="Find airports">
+          <DirectorySearch label="Search airports" value={query} placeholder="Name, place or code" onChange={search} />
+          <DirectoryFilter label="Facility type" value={type} onChange={update(setType)}>
+            <option value="">All types</option>
+            {Object.entries(types).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
+          </DirectoryFilter>
           {tab === 'directory' && hasLead && (
             <label className="airports__supplement">
-              <input type="checkbox" checked={includeLeads} onChange={(event) => update(setIncludeLeads)(event.target.checked)} />
+              <Checkbox checked={includeLeads} onChange={update(setIncludeLeads)} />
               Include supplemental listings
             </label>
           )}
-          <p role="status">{matches.length} {matches.length === 1 ? 'facility' : 'facilities'}</p>
-        </div>
+        </DirectoryTools>
+        <DirectoryStatus count={`${matches.length} ${matches.length === 1 ? 'facility' : 'facilities'}`} onClear={(query || type) && (() => { search(''); setType('') })} />
+        <h2 className="visually-hidden">{tab === 'artwork' ? 'Airport artwork' : 'Airport directory'}</h2>
         {visible.length ? (tab === 'artwork'
-          ? <div className="airports__grid">{visible.map((facility) => <AirportCard key={facility.code} facility={facility} theme={theme} />)}</div>
+          ? <div className="airports__grid" ref={page.list}>{visible.map((facility) => <AirportCard key={facility.code} facility={facility} theme={theme} />)}</div>
           : <div className="airports__table-wrap">
             <table className="airports__table">
               <thead><tr><th scope="col">Facility</th><th scope="col">Codes</th><th scope="col">Type</th><th scope="col">Branding</th></tr></thead>
-              <tbody>{visible.map((facility) => <DirectoryRow key={facility.code} facility={facility} />)}</tbody>
+              <tbody ref={page.list}>{visible.map((facility) => <DirectoryRow key={facility.code} facility={facility} />)}</tbody>
             </table>
           </div>) : <p className="airports__empty">No airports match these filters.</p>}
-        {visible.length < matches.length && (
-          <button className="button button--ghost airports__more" type="button" onClick={() => setLimit(limit + pageSize)}>Show more airports</button>
-        )}
+        <ShowMore page={page} noun="airports" />
       </section>
       <footer className="airports__source">
         Facility records from the <a href="https://catalogue.data.gov.bc.ca/dataset/bc-airports">BC Airports data catalogue</a>.
         Supplemental listings from <a href="https://ourairports.com/data/">OurAirports</a> may include duplicate locations.
       </footer>
-    </main>
+    </div>
   )
 }

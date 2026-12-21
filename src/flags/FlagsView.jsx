@@ -7,7 +7,9 @@ import { Disclosure } from '../site/Disclosure.jsx'
 import { SourceList, ExternalLink } from '../site/SourceList.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
 import { SiteLink } from '../site/navigation.jsx'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {
   FLAGS, COMPONENTS, FLAG_CATEGORIES, ARTWORK_LABELS, EVIDENCE_LABELS, RECONSTRUCTION_LABELS,
@@ -98,34 +100,32 @@ const FlagsIndex = ({ place, onFilter }) => {
   const pieceQuery = place.query.toLocaleLowerCase().trim()
   const pieces = COMPONENTS.filter((piece) => `${piece.title} ${piece.summary ?? ''}`.toLocaleLowerCase().includes(pieceQuery))
   const isPieces = place.tab === 'pieces'
-  return <main className="flags" aria-label="Flags of British Columbia">
+  return <div className="flags" role="region" aria-label="Flags of British Columbia">
     {isPieces && <header className="flags__header">
       <SiteLink to={{ view: 'flags' }}>← Flags</SiteLink>
       <h2>Source artwork</h2>
       <p>Individual symbols, lettering and coats of arms. Open an item to see its sources and related flags.</p>
     </header>}
-    <div className="flags__filters">
-      <label className="flags__search">Search {isPieces ? 'artwork' : 'flags'}<input type="search" value={place.query} onChange={(event) => onFilter({ query: event.target.value })} placeholder={isPieces ? 'Symbol or organization' : 'Name, place or organization'} /></label>
-      {!isPieces && <>
-        <label>Type<select value={place.category} onChange={(event) => onFilter({ category: event.target.value })}>
-          <option value="all">All types</option>{FLAG_CATEGORIES.map((category) => {
-            const count = groupFlags(FLAGS.filter((flag) => flag.category === category.id)).length
-            return <option key={category.id} value={category.id} disabled={!count}>{category.label} ({count})</option>
-          })}
-        </select></label>
-        {place.format !== 'all' && <button type="button" className="button" onClick={() => onFilter({ format: 'all' })}>Clear artwork filter</button>}
-      </>}
-    </div>
-    <div className="flags__results-bar">
-      <p role="status">{isPieces ? `${pieces.length} items` :
-        `${groups.length} ${groups.length === 1 ? 'collection' : 'collections'} · ${filtered.length} ${filtered.length === 1 ? 'design' : 'designs'}`}</p>
+    <DirectoryTools label={isPieces ? 'Find artwork' : 'Find flags'}>
+      <DirectorySearch label={isPieces ? 'Search artwork' : 'Search flags'} value={place.query} placeholder={isPieces ? 'Symbol or organization' : 'Name, place or organization'} onChange={(query) => onFilter({ query })} />
+      {!isPieces && <DirectoryFilter label="Type" value={place.category} onChange={(category) => onFilter({ category })}>
+        <option value="all">All types</option>{FLAG_CATEGORIES.map((category) => {
+          const count = groupFlags(FLAGS.filter((flag) => flag.category === category.id)).length
+          return <option key={category.id} value={category.id} disabled={!count}>{category.label} ({count})</option>
+        })}
+      </DirectoryFilter>}
+    </DirectoryTools>
+    <DirectoryStatus count={isPieces ? `${pieces.length} items`
+      : `${groups.length} ${groups.length === 1 ? 'collection' : 'collections'} · ${filtered.length} ${filtered.length === 1 ? 'design' : 'designs'}`}
+      onClear={(place.query || (!isPieces && (place.category !== 'all' || place.format !== 'all'))) && (() => onFilter({ query: '', category: 'all', format: 'all' }))}>
       {isPieces ? <DownloadSelection pieces={pieces} /> : <DownloadSelection flags={filtered} />}
-    </div>
+    </DirectoryStatus>
+    {!isPieces && <h2 className="visually-hidden">Flags</h2>}
     {(isPieces ? pieces.length : groups.length) ? <ul className="flags__grid">
       {isPieces ? pieces.map((piece) => <PieceCard key={piece.id} piece={piece} place={place} />) :
         groups.map(({ key, cover, family }) => <FlagCard key={key} flag={cover} place={place} family={family} />)}
     </ul> : <div className="flags__empty"><h3>No matches</h3><p>Try a broader name or clear the filters.</p><button type="button" className="button" onClick={() => onFilter({ query: '', category: 'all', format: 'all' })}>Clear filters</button></div>}
-  </main>
+  </div>
 }
 
 const Designs = ({ flag, place }) => {
@@ -182,7 +182,7 @@ const FlagDetail = ({ flag, place }) => {
   const current = useRef(null)
   const connected = relatedFlags(flag)
   useEffect(() => { current.current?.focus({ preventScroll: true }) }, [flag.id])
-  return <main className="flags flags--detail" aria-labelledby="flag-title">
+  return <div className="flags flags--detail" role="region" aria-labelledby="flag-title">
     <Breadcrumbs label="Flags" currentRef={current} steps={[{ label: 'Flags', to: indexParams(place) }, { label: flag.title }]} />
     <div className="flags__detail-top">
       <FlagPreview key={flag.id} flag={flag} />
@@ -223,14 +223,14 @@ const FlagDetail = ({ flag, place }) => {
         <figcaption><h4>{reference.label ?? reference.title}</h4>{reference.notes && <p>{datesInText(reference.notes)}</p>}{(reference.credit || reference.license) && <ArtworkCredit artwork={reference} />}{reference.sourceUrl && <ExternalLink href={reference.sourceUrl}>Source</ExternalLink>}{reference.file && <FileLink item={reference} label="Download reference" className="flags__text-link" />}</figcaption>
       </figure>)}</div>
     </section>}
-  </main>
+  </div>
 }
 
 const ComponentDetail = ({ component, place }) => {
   const flags = FLAGS.filter((flag) => flag.components?.some((piece) => piece.id === component.id))
   const current = useRef(null)
   useEffect(() => { current.current?.focus({ preventScroll: true }) }, [component.id])
-  return <main className="flags flags--detail" aria-labelledby="piece-title">
+  return <div className="flags flags--detail" role="region" aria-labelledby="piece-title">
     <Breadcrumbs label="Source artwork" currentRef={current} steps={[{ label: 'Source artwork', to: flagPlaceParams({ tab: 'pieces', query: place.query }) }, { label: component.title }]} />
     <div className="flags__detail-top">
       <figure className="flags__hero"><FlagImage file={component.file} title={component.title} eager darkBackground={component.darkBackground} /><figcaption><ArtworkCredit artwork={component} /></figcaption></figure>
@@ -243,16 +243,14 @@ const ComponentDetail = ({ component, place }) => {
     </div>
     {flags.length > 0 && <section className="flags__component-flags"><h3>Related flags</h3><ul className="flags__grid">{flags.map((flag) => <FlagCard key={flag.id} flag={flag} place={{}} />)}</ul></section>}
     <section className="panel flags__sources"><h3>Sources</h3><SourceList sources={component.sources ?? [{ title: 'Artwork source', url: component.sourceUrl }].filter((source) => source.url)} /></section>
-  </main>
+  </div>
 }
 
 export const FlagsView = () => {
   const [place, setPlace] = useState(readFlagPlace)
   const flag = flagById(place.id)
   const component = componentById(place.component)
-  useEffect(() => {
-    setDocumentMeta({ title: documentTitle(flag?.title ?? component?.title, 'Flags'), description: flag?.summary ?? component?.summary ?? DESCRIPTION })
-  }, [flag, component])
+  usePageTitle(flag?.title ?? component?.title ?? ((place.id || place.component) && 'Flag not found'), flag?.summary ?? component?.summary ?? DESCRIPTION)
   // App remounts the view for Back/Forward and SiteLink transitions; edits to filters replace
   // the current entry, so Back returns to the collection with its filters intact.
   const changeFilter = (patch) => {
@@ -262,6 +260,6 @@ export const FlagsView = () => {
   }
   if (flag) return <FlagDetail flag={flag} place={place} />
   if (component) return <ComponentDetail component={component} place={place} />
-  if (place.id || place.component) return <main className="flags flags__empty"><h2>Record not found</h2><p>This address does not identify a flag or artwork piece in the collection.</p><SiteLink to={{ view: 'flags' }} className="button">Browse the flags collection</SiteLink></main>
+  if (place.id || place.component) return <div className="flags"><RecordNotFound noun={place.component ? 'Artwork piece' : 'Flag'}><SiteLink to={{ view: 'flags' }}>Browse all flags →</SiteLink></RecordNotFound></div>
   return <FlagsIndex place={place} onFilter={changeFilter} />
 }

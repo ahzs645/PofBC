@@ -52,7 +52,7 @@ try {
     servicePages.set(record.id, html)
   }
   assert.equal((render('police-category=municipal').match(/class="police__record"/g) ?? []).length, 12)
-  assert.equal((render('').match(/class="police__record"/g) ?? []).length, 30)
+  assert.equal((render('').match(/class="police__record"/g) ?? []).length, 36)
   assert.ok(render('police=unknown').includes('Service not found'))
   assert.ok(render('police-query=zzzznonexistent').includes('No services match'))
   assert.ok(render('police=stlatlimx-tribal-police').includes('00017'))

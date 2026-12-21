@@ -1,7 +1,7 @@
 import { datesInText } from '../site/dates.js'
-import { useEffect } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink, SourceList } from '../site/SourceList.jsx'
@@ -30,8 +30,9 @@ const EventArt = ({ artwork, card = false }) => {
   )
 }
 
-const EventIndex = () => (
-  <main className="events" aria-label="Events">
+const EventIndex = ({ missing }) => (
+  <div className="events" role="region" aria-label="Events">
+    {missing && <RecordNotFound noun="Event" />}
     <ul className="events__list">
       {EVENTS.map((event) => (
         <li key={event.id}>
@@ -46,11 +47,11 @@ const EventIndex = () => (
         </li>
       ))}
     </ul>
-  </main>
+  </div>
 )
 
 const EventDetail = ({ event }) => (
-  <main className="events" aria-labelledby="event-title">
+  <div className="events" role="region" aria-labelledby="event-title">
     <Breadcrumbs label="Events" steps={[{ label: 'Events', to: EVENTS_PLACE }, { label: event.title }]} />
     <div className="events__hero">
       <header className="events__intro">
@@ -103,14 +104,12 @@ const EventDetail = ({ event }) => (
       <h3 id="event-sources">Sources</h3>
       <SourceList sources={event.sources} />
     </section>
-  </main>
+  </div>
 )
 
 export const EventsView = () => {
   const id = new URLSearchParams(globalThis.location?.search).get('event')
   const event = EVENTS.find((entry) => entry.id === id)
-  useEffect(() => {
-    setDocumentMeta({ title: documentTitle(event?.title, 'Events'), description: event?.summary ?? description })
-  }, [event])
-  return event ? <EventDetail event={event} /> : <EventIndex />
+  usePageTitle(event?.title ?? (id && 'Event not found'), event?.summary ?? description)
+  return event ? <EventDetail event={event} /> : <EventIndex missing={Boolean(id)} />
 }

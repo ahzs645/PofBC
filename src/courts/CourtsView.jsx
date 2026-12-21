@@ -5,7 +5,8 @@ import { ExternalLink } from '../site/SourceList.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { writeHistory } from '../site/browserHistory.js'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { REVIEWED_AT, SOURCES, COURT_BODIES, COURT_ROUTES, COURT_SCENARIOS } from './courtsData.js'
 import { ROUTE_TYPE_LABELS, getFilteredBodies, getScenarioGraph, getBodyGraph, readCourtsPlace, courtsPlaceUrl, makeCourtsExport } from './courtsModel.js'
 import { CourtsGraph } from './CourtsGraph.jsx'
@@ -102,9 +103,8 @@ export const CourtsView = () => {
     return () => globalThis.removeEventListener?.('popstate', restore)
   }, [])
 
-  useEffect(() => {
-    setDocumentMeta({ title: documentTitle(selectedRoute?.label || selectedBody?.label, 'Courts and tribunals'), description: selectedRoute?.summary || selectedBody?.summary || 'Explore British Columbia courts and tribunals, with sourced appeal routes, judicial review and internal review pathways.' })
-  }, [selectedBody, selectedRoute])
+  usePageTitle(selectedRoute?.label || selectedBody?.label || (notFound && 'Court or route not found'),
+    selectedRoute?.summary || selectedBody?.summary || 'Explore British Columbia courts and tribunals, with sourced appeal routes, judicial review and internal review pathways.')
 
   const changePlace = (patch, replace = false) => {
     const url = courtsPlaceUrl({ ...place, ...patch }, globalThis.location?.href)
@@ -143,7 +143,7 @@ export const CourtsView = () => {
   }
   const graphTitle = restricted ? scenario.label : bodyGraphFocus ? `Connections: ${bodyGraphFocus.shortLabel || bodyGraphFocus.label}` : selectedRoute ? `Route: ${selectedRoute.label}` : place.scenario === 'overview' && place.scope !== 'bc' ? scopeLabels[place.scope] : scenario?.label || 'All documented routes'
 
-  return <main className="courts">
+  return <div className="courts">
     <h2 className="courts__sr-only">Courts &amp; tribunals</h2>
 
     <section className="courts__controls" aria-label="Explore court pathways">
@@ -156,7 +156,7 @@ export const CourtsView = () => {
 
     <div className="courts__workspace">
       <aside className="courts__sidebar" aria-label="Court and route details">
-        {notFound ? <article className="courts__detail"><h3>Selection not found</h3><p className="courts__muted">This link refers to a body or route that is not in the current catalogue.</p><button type="button" className="courts__text-button" onClick={closeDetail}>Return to the pathway</button></article> : selectedRoute ? <RouteDetail route={selectedRoute} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} onSelectBody={selectBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : selectedBody ? <BodyDetail body={selectedBody} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} restricted={restricted} onExploreAll={exploreBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : <Overview />}
+        {notFound ? <RecordNotFound noun="Court or route"><button type="button" className="courts__text-button" onClick={closeDetail}>Return to the pathway</button></RecordNotFound> : selectedRoute ? <RouteDetail route={selectedRoute} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} onSelectBody={selectBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : selectedBody ? <BodyDetail body={selectedBody} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} restricted={restricted} onExploreAll={exploreBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : <Overview />}
         <section className="courts__directory" aria-labelledby="courts-directory-title">
           <div className="courts__directory-heading"><h3 id="courts-directory-title">Find a body</h3><span>{directory.length}</span></div>
           <label className="courts__search"><span className="courts__sr-only">Search courts and tribunals</span><input type="search" placeholder="Name, abbreviation or subject…" value={place.query} onChange={(event) => changePlace({ query: event.target.value }, true)} /></label>
@@ -174,5 +174,5 @@ export const CourtsView = () => {
       </section>
     </div>
     <footer className="courts__footer"><p>This is an educational map of selected pathways. The linked legislation and official guidance give the eligibility rules, time limits and procedures for a particular decision. Sources checked {formatDate(REVIEWED_AT)}.</p><p>Tribunals are shown by their review routes. Their position in the diagram does not place them under a court’s administration.</p><SiteLink to={{ view: 'government' }}>Explore the government graph <span aria-hidden="true">↗</span></SiteLink></footer>
-  </main>
+  </div>
 }

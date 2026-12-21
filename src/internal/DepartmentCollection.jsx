@@ -19,6 +19,7 @@ import { galleryHistoryOf } from '../gallery/galleryHistory.js'
 import { tileArt } from '../gallery/tileArt.js'
 import { DEPARTMENTAL_ROOT, departmentalPlace, FOREST_SERVICE_COLLECTION } from '../gallery/movedGalleryPlaces.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
 import { searchFor, SiteLink, useNavigate } from '../site/navigation.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 
@@ -104,6 +105,8 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
       eraWanted.current = null
     } else heading.current?.focus({ preventScroll: true })
   }, [markId, open])
+
+  usePageTitle([open && open.label !== collection.label && open.label, collection.label])
 
   const timeline = collection.eras && (
     <Timeline eras={collection.eras} collectionId={collection.id} history={history} opensCollection={Boolean(open)}

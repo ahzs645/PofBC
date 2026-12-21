@@ -152,7 +152,7 @@ export const CertificatesView = () => {
   }
 
   return (
-    <main className="certificates" aria-labelledby="certificate-heading">
+    <div className="certificates" role="region" aria-labelledby="certificate-heading">
       <header className="certificates__header">
         <h2 id="certificate-heading">Certificate of Training</h2>
         <p>Fish and Game Branch · Department of Recreation and Conservation</p>
@@ -164,6 +164,6 @@ export const CertificatesView = () => {
           {view === id && panels[id]}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

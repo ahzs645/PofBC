@@ -102,9 +102,7 @@ const spanOf = (mark) => (mark.from === mark.to ? `${mark.from}` : mark.open ? `
 const ModeSelect = ({ label, value, options, onChange }) => (
   <label className="gallery__sort">
     <span>{label}</span>
-    <select value={value} onChange={(event) => onChange(event.target.value)}>
-      {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-    </select>
+    <Select keepPlace value={value} onChange={onChange} options={options} />
   </label>
 )
 

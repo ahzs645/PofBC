@@ -1,17 +1,9 @@
 .flags { width: 100%; margin: 0 auto; }
 .flags__eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
-.flags__filters { display: flex; gap: 12px; align-items: flex-end; }
-.flags__filters label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-muted); min-width: 160px; }
-.flags__filters .flags__search { flex: 1; }
-.flags__filters input, .flags__filters select { width: 100%; min-height: 42px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--mid); border-radius: var(--radius-sm); color: var(--ink); font: inherit; font-size: 14px; }
-.flags__filters input::placeholder { color: var(--ink-faint); }
-.flags__results-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; }
-.flags__results-bar > p { font-size: 12px; color: var(--ink-muted); margin: 0; }
-.flags__results-bar > p:empty { display: none; }
 .flags__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .flags__actions .button { font-size: 12px; }
 .flags__actions a.button { display: inline-flex; align-items: center; width: auto; text-decoration: none; }
-.flags__export { text-align: right; }
+.flags__export { margin-inline-start: auto; text-align: right; }
 .flags__download-status { margin: 7px 0 0; font-size: 12px; color: var(--ink-muted); max-width: 420px; }
 .flags__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
 .flags__card { min-width: 0; }
@@ -90,13 +82,6 @@
   .flags__hero > .flags__image { height: 330px; }
 }
 @media (max-width: 560px) {
-  .flags__filters { flex-wrap: wrap; gap: 10px; }
-  .flags__filters .flags__search { flex-basis: 100%; }
-  .flags__filters label { min-width: 0; flex: 1; }
-  .flags__filters select { font-size: 14px; padding: 9px 7px; }
-  .flags__filters input { font-size: 16px; }
-  .flags__results-bar { flex-wrap: wrap; gap: 8px; }
-  .flags__export { text-align: left; }
   .flags__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .flags__card .flags__image { height: 105px; padding: 8px; }
   .flags__card-meta { font-size: 11px; }

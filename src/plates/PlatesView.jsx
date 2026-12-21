@@ -18,6 +18,9 @@ import { writeHistory } from '../site/browserHistory.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
 import { searchFor } from '../site/navigation.jsx'
 import { holdScroll } from '../site/holdScroll.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText } from '../site/useAddressText.js'
 import { PlateViewer } from './PlateViewer.jsx'
 import { YearTimeline } from './PlatesTimeline.jsx'
 import { inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
@@ -197,6 +200,9 @@ export const PlatesView = () => {
 
   useEffect(() => { if (!open) return; globalThis.scrollTo?.({ top: 0 }) }, [open])
 
+  const missing = !open && Boolean(readAddressText('plate'))
+  usePageTitle(open ? [open.label, openFamily?.label] : missing ? 'Plate not found' : [mode === 'year' && String(place.year), chosen?.label])
+
   if (open) {
     const at = order.findIndex((entry) => entry.format === open)
     return (
@@ -219,6 +225,7 @@ export const PlatesView = () => {
 
   return (
     <section className="plates" aria-label="Licence plates">
+      {missing && <RecordNotFound noun="Plate" />}
       {/* The same toolbar as the posters' and patches' (shelfTools.css). */}
       <div className="shelf-tools" role="group" aria-label="Browse the licence plates" ref={tools}>
         <div className="shelf-tools__toggle" role="group" aria-label="Arrange the plates">
@@ -257,6 +264,7 @@ export const PlatesView = () => {
         </p>
       </div>
 
+      <h2 className="visually-hidden">Licence plates</h2>
       {mode === 'year' && (
         <>
           <section className="plates__family plates__timeline" aria-label="Timeline" ref={timeline}>

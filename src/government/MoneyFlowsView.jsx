@@ -28,6 +28,7 @@
 //   * Suppliers and grants — an organization's schedules of payments to suppliers and of grants, and
 //     the schedules of others that list it.
 
+import { usePageTitle } from '../site/pageTitle.js'
 import { datesInText } from '../site/dates.js'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink, searchFor } from '../site/navigation.jsx'
@@ -670,6 +671,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
   const logo = useLogo(node, themeName)
   const orgName = node ? nameOf(node, data) : null
   const orgType = node ? typeOf(node, data) : null
+  usePageTitle([place.unknownNode ? 'Organization not found' : orgName, 'Money flows'])
 
   /** Goes to an organization (or the overview): one history entry, the place left added to the trail. */
   const go = useCallback((patch) => {
