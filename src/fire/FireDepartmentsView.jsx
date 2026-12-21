@@ -1,14 +1,15 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink, SourceList } from '../site/SourceList.jsx'
-import { Select } from '../site/ui/Select.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { assetUrl } from '../site/assetUrl.js'
 import { useSiteTheme } from '../site/useTheme.js'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
-import '../site/ui/directory.css'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import './fire.css'
 import {
   FIRE_COUNTS, FIRE_REGIONS, FIRE_ROSTER_AS_OF, FIRE_ROSTER_SOURCE, FIRE_SHOW_OPTIONS, LOGO_STATUS_NOTES,
@@ -16,7 +17,6 @@ import {
 } from './departments.js'
 
 const DESCRIPTION = 'British Columbia’s fire departments, from the Province’s roster of fire halls, with their operators, halls and published emblems.'
-const formatDate = (date) => new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
 
 const readPlace = () => {
@@ -76,8 +76,8 @@ const Emblems = ({ department }) => {
         <div className="fire__artwork-image" data-drawn={logo.display ? '' : undefined}><img src={emblemSrc(logo, theme)} alt={logo.label} loading="lazy" /></div>
         <figcaption>
           <div className="fire__artwork-meta"><strong>{logo.kindLabel}</strong><span className="fire__badge">{sourceBadge(logo)}</span></div>
-          <p>{logo.description}</p>
-          {logo.notes && <p className="fire__muted">{logo.notes}</p>}
+          <p>{datesInText(logo.description)}</p>
+          {logo.notes && <p className="fire__muted">{datesInText(logo.notes)}</p>}
           {logo.derivation && <p className="fire__muted">{logo.derivation}</p>}
           {logo.display?.[theme].recoloured && <p className="fire__muted">Shown here with ink that would disappear into the {theme} page {theme === 'dark' ? 'lightened' : 'darkened'}; the download keeps the published colours.</p>}
           <p className="fire__muted">Seen {formatDate(logo.observedDate)} · published by {logo.publisher}{logo.sourceLocator ? ` · ${logo.sourceLocator}` : ''}</p>
@@ -103,7 +103,7 @@ const Halls = ({ department }) => <section className="fire__section" id="departm
     <span className="fire__muted">{[hall.municipality, hall.regionalDistrict].filter(Boolean).join(' · ')}</span>
   </li>)}</ul>
   {department.folded.length > 0 && <ul className="fire__folded">{department.folded.map((row) => <li key={row.rosterName}>
-    The Province lists “{row.rosterName}” separately. {row.reason} <ExternalLink href={row.source.url}>{row.source.title ?? 'Source'}</ExternalLink>
+    The Province lists “{row.rosterName}” separately. {datesInText(row.reason)} <ExternalLink href={row.source.url}>{row.source.title ?? 'Source'}</ExternalLink>
   </li>)}</ul>}
 </section>
 
@@ -145,43 +145,39 @@ export const FireDepartmentsView = () => {
     globalThis.addEventListener('popstate', restore)
     return () => globalThis.removeEventListener('popstate', restore)
   }, [])
-  useEffect(() => setDocumentMeta({ title: documentTitle(selected ? `${selected.name} · Fire departments` : 'Fire departments'), description: DESCRIPTION }), [selected])
+  usePageTitle(selected?.name ?? (place.fire && 'Fire department not found'), DESCRIPTION)
   const changeFilters = (patch) => {
-    const next = { ...place, ...patch }; setPlace(next)
+    const next = { ...place, ...patch }; setPlace(next); page.reset()
     const url = new URL(globalThis.location.href); url.search = new URLSearchParams(fireDepartmentPlace(null, preserved(next))).toString(); url.hash = ''
     writeHistory(url, { replace: true })
   }
-  if (place.fire && !selected) return <main className="fire"><div className="fire__empty"><h2>Department not found</h2><p>This address does not identify a fire department in the collection.</p><SiteLink to={fireDepartmentPlace()}>Browse all fire departments →</SiteLink></div></main>
-  if (selected) return <main className="fire"><DepartmentDetail department={selected} place={place} /></main>
   const results = searchFireDepartments(place)
+  const page = useShowMore(results)
+  if (place.fire && !selected) return <div className="fire"><RecordNotFound noun="Fire department"><SiteLink to={fireDepartmentPlace()}>Browse all fire departments →</SiteLink></RecordNotFound></div>
+  if (selected) return <div className="fire"><DepartmentDetail department={selected} place={place} /></div>
   const filtered = Boolean(place.query || place.region || place.show !== 'all')
-  return <main className="fire">
-    <div className="panel directory-tools" role="search" aria-label="Find fire departments">
-      <label className="fire__search">Search departments and places
-        <input type="search" value={place.query} placeholder="Name, community or operator" onChange={(event) => changeFilters({ query: event.target.value })} />
-      </label>
-      <label className="fire__filter"><span id="fire-region">Region</span>
-        <Select aria-labelledby="fire-region" value={place.region} onChange={(region) => changeFilters({ region })}>
-          <option value="">All regions</option>
-          {FIRE_REGIONS.map((region) => <option key={region} value={region}>{region}</option>)}
-        </Select>
-      </label>
-      <label className="fire__filter"><span id="fire-show">Emblem</span>
-        <Select aria-labelledby="fire-show" value={place.show} onChange={(show) => changeFilters({ show })}>
-          {FIRE_SHOW_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-        </Select>
-      </label>
-    </div>
-    <div className="directory-status">
-      <p role="status">{plural(results.length, 'department')}{place.query ? ` matching “${place.query}”` : ''}</p>
-      {filtered && <button type="button" className="button button--ghost" onClick={() => changeFilters({ query: '', region: '', show: 'all' })}>Clear filters</button>}
+  return <div className="fire">
+    <DirectoryTools label="Find fire departments">
+      <DirectorySearch label="Search departments and places" value={place.query} placeholder="Name, community or operator" onChange={(query) => changeFilters({ query })} />
+      <DirectoryFilter label="Region" value={place.region} onChange={(region) => changeFilters({ region })}>
+        <option value="">All regions</option>
+        {FIRE_REGIONS.map((region) => <option key={region} value={region}>{region}</option>)}
+      </DirectoryFilter>
+      <DirectoryFilter label="Emblem" value={place.show} onChange={(show) => changeFilters({ show })}>
+        {FIRE_SHOW_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+      </DirectoryFilter>
+    </DirectoryTools>
+    <DirectoryStatus count={`${plural(results.length, 'department')}${place.query ? ` matching “${place.query}”` : ''}`}
+      onClear={filtered && (() => changeFilters({ query: '', region: '', show: 'all' }))}>
       <time dateTime={FIRE_ROSTER_AS_OF}>Roster updated {formatDate(FIRE_ROSTER_AS_OF)}</time>
-    </div>
-    <div className="fire__grid">{results.map((department) => <DepartmentCard key={department.id} department={department} place={place} />)}</div>
+    </DirectoryStatus>
+    <h2 className="visually-hidden">Fire departments</h2>
+    <div className="fire__grid" ref={page.list}>{page.shown.map((department) => <DepartmentCard key={department.id} department={department} place={place} />)}</div>
+    <ShowMore page={page} noun="departments" />
     {!results.length && <div className="fire__empty"><h3>No matching departments</h3><p>Try a community, a regional district or the name of the local government that runs the department.</p></div>}
     <footer className="fire__about">
       <p className="fire__muted">{FIRE_COUNTS.departments} departments, grouped from the {FIRE_COUNTS.halls} fire halls in the Province’s First Responders data. {FIRE_COUNTS.withLogos} have an emblem collected from a first-party source; the rest record what was checked.</p>
       <div className="fire__about-links"><ExternalLink href={FIRE_ROSTER_SOURCE.url}>Provincial First Responders data</ExternalLink><a href={assetUrl('fire-departments/catalogue.json')} download>Download the sourced catalogue</a></div>
     </footer>
-  </main>
+  </div>
 }

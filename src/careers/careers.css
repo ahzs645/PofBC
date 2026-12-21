@@ -1,7 +1,5 @@
 .careers { max-width: 1300px; margin: 0 auto; color: var(--ink); }
 .careers [role="tabpanel"] { padding-top: 20px; }
-.careers__search { flex: 1 1 150px; }
-.careers__initial { flex: 0 1 clamp(80px, 16vw, 160px); }
 
 .careers__list {
   display: grid;

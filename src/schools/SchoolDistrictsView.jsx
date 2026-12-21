@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -5,7 +6,9 @@ import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { Lineage } from '../site/Lineage.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { CURRENT_DISTRICTS, SCHOOL_DIRECTORY_SOURCE, SCHOOL_DISTRICTS_AS_OF, DISTRICT_COUNTS, districtById, districtPlace, searchDistricts, connectionsOf, districtHistory, districtSources, formatHistoryDate, establishmentLabel, primaryDistrictLogo } from './districts.js'
 import './schools.css'
@@ -117,12 +120,12 @@ const DistrictTimeline = ({ district }) => {
       dateNote: DATE_NOTES[event.precision] ?? (event.evidenceType?.includes('financial-statement') ? 'District-reported date' : undefined),
       title: event.title,
       body: <>
-        {event.detail && <p>{event.detail}</p>}
+        {event.detail && <p>{datesInText(event.detail)}</p>}
         {event.notes && <p className="history-timeline__muted">{Array.isArray(event.notes) ? event.notes.join(' ') : event.notes}</p>}
       </>,
       sources: sourceLink(event)
     }))} /> : <p className="schools__empty">No establishment date verified yet. The sources below are the starting points.</p>}
-    {district.notes.length > 0 && <Disclosure className="schools__notes" summary="Research notes and remaining questions"><ul>{district.notes.map((note, i) => <li key={i}>{note}</li>)}</ul></Disclosure>}
+    {district.notes.length > 0 && <Disclosure className="schools__notes" summary="Research notes and remaining questions"><ul>{district.notes.map((note, i) => <li key={i}>{datesInText(note)}</li>)}</ul></Disclosure>}
   </section>
 }
 
@@ -138,11 +141,11 @@ const DrawnLogo = ({ district, entry, collection }) => {
           reverse={shown.darkBackground} aligned={Boolean(shown.alignedWithSource)} />
       : <div className="schools__artwork-image schools__artwork-image--art" data-ground={entry.ground}><Art entry={entry} /></div>}
     <figcaption><div className="schools__artwork-meta"><strong>{entry.label}</strong><span className="schools__badge">{entry.kind} · {shown.format.toUpperCase()}{entry.versions > 1 ? ` · ${entry.versions} versions` : ''}</span></div>
-      <p>{design.notes ?? entry.note}</p>
-      {entry.kind === 'Reconstruction' && <p className="schools__muted">Independent reconstruction. {shown.fidelityNote}</p>}
-      <p className="schools__muted">{entry.years}{design.adoptionSource && <> · <External href={design.adoptionSource}>Announcement</External></>}</p>
+      <p>{datesInText(design.notes ?? entry.note)}</p>
+      {entry.kind === 'Reconstruction' && <p className="schools__muted">Independent reconstruction. {datesInText(shown.fidelityNote)}</p>}
+      <p className="schools__muted">{datesInText(entry.years)}{design.adoptionSource && <> · <External href={design.adoptionSource}>Announcement</External></>}</p>
       {design.sourcePeriod && <p className="schools__muted">Documented in the {design.sourcePeriod} report.</p>}
-      {design.rightsReview && <p className="schools__muted">{design.rightsReview.note} <External href={design.rightsReview.sourceUrl}>Source terms</External></p>}
+      {design.rightsReview && <p className="schools__muted">{datesInText(design.rightsReview.note)} <External href={design.rightsReview.sourceUrl}>Source terms</External></p>}
       <div className="schools__artwork-links">
         <SiteLink to={{ view: 'gallery', logos: collection, mark: entry.id }}>Open in Logos →</SiteLink>
         <a href={assetUrl(shown.file)} download>Download {shown.format.toUpperCase()}</a>
@@ -160,11 +163,11 @@ const DistrictLogos = ({ district }) => {
   {drawn ? <div className="schools__artworks">{drawn.entries.map((entry) => <DrawnLogo key={entry.id} district={district} entry={entry} collection={drawn.collection} />)}</div> : district.assets.length ? <div className="schools__artworks">{district.assets.map((asset) => <figure key={asset.id} className="schools__artwork">
     <div className="schools__artwork-image" data-dark={asset.darkBackground || asset.displayBackground || undefined}><img src={assetUrl(asset.previewFile ?? asset.file)} alt={asset.label} loading="lazy" /></div>
     <figcaption><div className="schools__artwork-meta"><strong>{asset.label}</strong><span className="schools__badge">{asset.reconstruction ? 'Reconstruction' : asset.isVector ? 'Source vector' : 'Published image'} · {asset.format.toUpperCase()}</span></div>
-      <p>{asset.notes}</p>
+      <p>{datesInText(asset.notes)}</p>
       {asset.adoptionDate && <p>{asset.adoptionDatePrecision === 'announcement' ? 'Announced' : 'Introduced'} {formatHistoryDate(asset.adoptionDate)}{asset.adoptionSource && <> · <External href={asset.adoptionSource}>Announcement</External></>}</p>}
       {asset.sourceDate && <p className="schools__muted">Source date: {asset.sourceDate}</p>}
       {asset.sourcePeriod && <p className="schools__muted">Documented in the {asset.sourcePeriod} report.</p>}
-      {asset.rightsReview && <p className="schools__muted">{asset.rightsReview.note} <External href={asset.rightsReview.sourceUrl}>Source terms</External></p>}
+      {asset.rightsReview && <p className="schools__muted">{datesInText(asset.rightsReview.note)} <External href={asset.rightsReview.sourceUrl}>Source terms</External></p>}
       <div className="schools__artwork-links"><a href={assetUrl(asset.file)} download>Download {asset.format.toUpperCase()}</a><External href={asset.sourcePage ?? asset.sourceUrl}>{asset.sourceKind === 'district-recruitment-profile' ? 'District employer profile' : asset.reconstruction ? 'Source reference' : 'Official source'}</External></div>
     </figcaption>
   </figure>)}</div> : <p className="schools__empty">{district.logoNotes || 'An original logo or seal has not yet been collected for this district.'}</p>}
@@ -198,20 +201,32 @@ const SchoolDistricts = () => {
     globalThis.addEventListener('popstate', restore)
     return () => globalThis.removeEventListener('popstate', restore)
   }, [])
-  useEffect(() => setDocumentMeta({ title: documentTitle(selected ? `${selected.title} · School districts` : 'School districts'), description: 'Explore B.C. school districts through their formation, predecessor connections, original logos and public salary disclosures.' }), [selected])
+  usePageTitle(selected?.title ?? (place.district && 'District not found'), 'Explore B.C. school districts through their formation, predecessor connections, original logos and public salary disclosures.')
   const changeFilters = (patch) => {
-    const next = { ...place, ...patch }; setPlace(next)
+    const next = { ...place, ...patch }; setPlace(next); page.reset()
     const url = new URL(globalThis.location.href); url.search = new URLSearchParams(districtPlace(null, preserved(next))).toString(); url.hash = ''
     writeHistory(url, { replace: true })
   }
-  if (place.district && !selected) return <main className="schools"><div className="schools__empty"><h2>District not found</h2><p>This address does not identify a district in the collection.</p><SiteLink to={districtPlace()}>Browse all districts →</SiteLink></div></main>
-  if (selected) return <main className="schools"><DistrictDetail district={selected} place={place} /></main>
   const results = searchDistricts(place)
-  return <main className="schools">
-    <div className="schools__toolbar"><label className="schools__search"><span>Find a district</span><input type="search" value={place.query} onChange={(event) => changeFilters({ query: event.target.value })} placeholder="Name, district number or earlier name" /></label><label className="schools__scope"><span>Show</span><select value={place.scope} onChange={(event) => changeFilters({ scope: event.target.value })}><option value="current">Current districts</option><option value="historical">Former districts</option><option value="all">All districts</option></select></label><p role="status">{results.length} {results.length === 1 ? 'district' : 'districts'}</p></div>
-    <div className="schools__grid">{results.map((district) => <DistrictCard key={district.id} district={district} place={place} />)}</div>
+  const page = useShowMore(results)
+  if (place.district && !selected) return <div className="schools"><RecordNotFound noun="District"><SiteLink to={districtPlace()}>Browse all districts →</SiteLink></RecordNotFound></div>
+  if (selected) return <div className="schools"><DistrictDetail district={selected} place={place} /></div>
+  return <div className="schools">
+    <DirectoryTools label="Find school districts">
+      <DirectorySearch label="Search districts" value={place.query} placeholder="Name, district number or earlier name" onChange={(query) => changeFilters({ query })} />
+      <DirectoryFilter label="Show" value={place.scope} onChange={(scope) => changeFilters({ scope })}>
+        <option value="current">Current districts</option><option value="historical">Former districts</option><option value="all">All districts</option>
+      </DirectoryFilter>
+    </DirectoryTools>
+    <DirectoryStatus count={`${results.length} ${results.length === 1 ? 'district' : 'districts'}`}
+      onClear={(place.query || place.scope !== 'current') && (() => changeFilters({ query: '', scope: 'current' }))}>
+      <time dateTime={SCHOOL_DISTRICTS_AS_OF}>Checked {formatHistoryDate(SCHOOL_DISTRICTS_AS_OF)}</time>
+    </DirectoryStatus>
+    <h2 className="visually-hidden">School districts</h2>
+    <div className="schools__grid" ref={page.list}>{page.shown.map((district) => <DistrictCard key={district.id} district={district} place={place} />)}</div>
+    <ShowMore page={page} noun="districts" />
     {!results.length && <div className="schools__empty"><h3>No matching districts</h3><p>Try an earlier name or district number, or include former districts.</p><button type="button" onClick={() => changeFilters({ query: '', scope: 'all' })}>Show all districts</button></div>}
     <AmalgamationOverview place={place} />
-    <footer className="schools__about"><div><p className="schools__muted">Current directory checked {formatHistoryDate(SCHOOL_DISTRICTS_AS_OF)}. All {CURRENT_DISTRICTS.length} current districts link to existing salary disclosures.</p></div><div className="schools__about-links"><External href={SCHOOL_DIRECTORY_SOURCE}>Provincial district directory</External><a href={assetUrl('education/school-districts/catalogue.json')} download>Download the sourced catalogue</a><SiteLink to={{ view: 'gallery', coverage: '1', 'identity-family': 'school-districts' }}>School district identity register →</SiteLink></div></footer>
-  </main>
+    <footer className="schools__about"><div><p className="schools__muted">All {CURRENT_DISTRICTS.length} current districts link to existing salary disclosures.</p></div><div className="schools__about-links"><External href={SCHOOL_DIRECTORY_SOURCE}>Provincial district directory</External><a href={assetUrl('education/school-districts/catalogue.json')} download>Download the sourced catalogue</a><SiteLink to={{ view: 'gallery', coverage: '1', 'identity-family': 'school-districts' }}>School district identity register →</SiteLink></div></footer>
+  </div>
 }

@@ -1,3 +1,4 @@
+import { datesInText } from './dates.js'
 import { useId, useState } from 'react'
 import { renderDocumentArmsSvg } from '../documentArms/renderDocumentArmsSvg.js'
 import { documentArmsReferences, DOCUMENT_ARMS_RESEARCH_URL } from '../documentArms/evidence.js'
@@ -82,12 +83,12 @@ export function DocumentArmsReference({ layout }) {
         </div>
         <div className="document-arms-source__record" data-specimen={reference.id}>
           <p className="document-arms-source__status">{reference.status}</p>
-          <p className="document-arms-source__date">{reference.date}</p>
+          <p className="document-arms-source__date">{datesInText(reference.date)}</p>
           <figure data-whole-page={showPage || undefined}>
             <a href={image} target="_blank" rel="noreferrer" aria-label="Open full reference image">
               <img src={image} alt={showPage ? reference.fullAlt : reference.alt} loading="lazy" />
             </a>
-            <figcaption>{reference.description}</figcaption>
+            <figcaption>{datesInText(reference.description)}</figcaption>
           </figure>
           <p>{reference.limitation}</p>
           {reference.sourceUrl && <a href={reference.sourceUrl} target="_blank" rel="noreferrer">{reference.sourceLabel}</a>}

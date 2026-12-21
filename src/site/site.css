@@ -17,8 +17,8 @@
   --ink: #1c1917;
   --ink-2: #383633;
   --ink-muted: #57534e;
-  /* Quieter still, for what is not chosen. 4.6:1 on white, since it carries text. */
-  --ink-faint: #736e67;
+  /* Quieter still, for what is not chosen. 4.7:1 on the page and 5.7:1 on white, since it carries text. */
+  --ink-faint: #6b665f;
   --hover: #f4f2ef;
   --mid: #dddbd5;
   --outline: #edece9;
@@ -2706,10 +2706,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__mode-intro { margin-top: 14px; }
 .gallery__sort { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
 .gallery__sort > span { white-space: nowrap; }
-.gallery__sort select {
-  min-height: 34px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--surface); color: var(--ink); font: inherit; font-size: 13px;
-}
+.gallery__sort .ui-select { min-height: 34px; font-size: 13px; }
 .gallery__check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); cursor: pointer; }
 .gallery__count { font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .gallery__owner { display: block; font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--ink-muted); margin-bottom: 2px; }
@@ -2792,3 +2789,9 @@ button.gallery__collecting-status, .gallery__collecting-graph {
   min-width: 0;
 }
 .artwork-review small { color: var(--ink-muted); }
+
+/* A phone zooms the page into any box it types in whose text is under 16px, and stays zoomed. Every
+   box in every view is at least that on a phone, whatever its own view sets. */
+@media (max-width: 800px) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), textarea, select { font-size: 16px !important; }
+}

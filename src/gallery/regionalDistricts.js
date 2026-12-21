@@ -1,3 +1,4 @@
+import { formatDate } from '../site/dates.js'
 import districts from '../../research/identity/regional-districts-2026-11-25/districts.json' with { type: 'json' }
 import artwork from '../../research/identity/regional-districts-2026-11-25/artwork.json' with { type: 'json' }
 import { EXPANDED_IDENTITY_BODIES } from './expandedIdentityData.js'
@@ -24,7 +25,7 @@ const putDistrict = ({ id, name, incorporated, dissolved, website, label = name,
     salaryEmployers: id === metro.id ? [id] : [],
     collectionIds: assets.length ? [`collected-${id}`] : [],
     regionalDistrict: { incorporated, dissolved, current: !dissolved },
-    note: history ?? `Incorporated on ${new Date(incorporated).toLocaleDateString('en-CA', { dateStyle: 'long', timeZone: 'UTC' })}.`,
+    note: history ?? `Incorporated on ${formatDate(incorporated)}.`,
     sources: [
       ...(website ? [{ title: 'Official district website', url: website }, { title: 'Provincial incorporation register', url: incorporationSource }] : []),
       ...historySources,

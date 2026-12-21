@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { DOMParser } from '@xmldom/xmldom'
 import { createServer } from 'vite'
 import react from '@vitejs/plugin-react'
+import { datesInText } from '../src/site/dates.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const base = '/PofBC/'
@@ -86,7 +87,7 @@ try {
       onError: (level, message) => { throw new Error(`Invalid rendered markup (${level}): ${message}`) }
     }).parseFromString(html, 'application/xml')
     renders++
-    assert.equal(elements(document, 'main').length, 1, 'view must render one main landmark')
+    assert.equal(elements(document, 'main').length, 0, 'the site draws the main landmark, not the view')
     assert.equal(byClass(document, 'flags__missing').length, 0, 'held artwork renders the unavailable fallback')
     for (const image of elements(document, 'img')) {
       checkLocalUrl(image.getAttribute('src'), 'image')
@@ -157,7 +158,7 @@ try {
     containsText(intro, flag.title, 'title')
     containsText(intro, categoryLabel(flag.category), 'category')
     containsText(intro, EVIDENCE_LABELS[flag.evidence], 'evidence classification')
-    if (flag.dateLabel) containsText(intro, flag.dateLabel, 'source date')
+    if (flag.dateLabel) containsText(intro, datesInText(flag.dateLabel), 'source date')
     containsText(hero, ARTWORK_LABELS[flag.artwork.kind], 'artwork classification')
     if (flag.variants) {
       const designs = byClass(page, 'flags__designs')[0]
@@ -243,9 +244,9 @@ try {
     assert.equal(byClass(page, 'flags__card').length, related.length, 'piece-to-flag links omit or duplicate a record')
   })
 
-  for (const params of [{ flag: 'missing-record-for-render-check' }, { 'flag-component': 'missing-piece-for-render-check' }]) check(`Unknown ${Object.keys(params)[0]} route`, () => {
+  for (const [params, notice] of [[{ flag: 'missing-record-for-render-check' }, 'Flag not found'], [{ 'flag-component': 'missing-piece-for-render-check' }, 'Artwork piece not found']]) check(`Unknown ${Object.keys(params)[0]} route`, () => {
     const page = render(params)
-    containsText(page, 'Record not found', 'unknown record state')
+    containsText(page, notice, 'unknown record state')
     assert.equal(elements(page, 'img').length, 0, 'unknown route must not display unrelated artwork')
     assert.ok(linkTo(page, '?view=flags'), 'unknown route lacks a collection return link')
   })

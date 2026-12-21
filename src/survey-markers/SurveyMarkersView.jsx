@@ -20,6 +20,7 @@ export const SurveyMarkersView = () => (
     param="marker"
     title="Survey markers"
     noun="face"
+    record="Survey marker"
     series={SURVEY_SERIES}
     itemsOf={markersOf}
     items={MARKERS}

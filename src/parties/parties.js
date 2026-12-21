@@ -5,6 +5,7 @@
 // organizational event, not a logo change. Parties without recovered artwork stay in the roster with
 // their gaps, so an absence reads as unresearched or unfound rather than as never having had a logo.
 
+import { formatDate } from '../site/dates.js'
 import { PARTY_DATA } from './partyData.js'
 export { partyIdFor, partyPlace, partyPlaceFor } from './partyLinks.js'
 
@@ -185,11 +186,5 @@ export const PARTY_COUNTS = {
 }
 
 /** A date as precise as its source: a year stays a year. */
-export const formatPartyDate = (date) => {
-  if (!date) return 'Date unknown'
-  if (/^\d{4}$/.test(date)) return date
-  if (/^\d{4}-\d{2}$/.test(date)) return new Intl.DateTimeFormat('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}-01T00:00:00Z`))
-  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
-  return date
-}
+export const formatPartyDate = (date) => formatDate(date, { missing: 'Date unknown' })
 

@@ -5,8 +5,12 @@
 // `?view=signs&sign=lookout`), so a link to a part of a piece opens it there, from anywhere on the
 // site.
 
+import { datesInText } from '../site/dates.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
+import { readAddressText, SEARCH_KEY, writeAddressText } from '../site/useAddressText.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
 import { Modal } from './ui/Modal.jsx'
 import { NavigationContext, SiteLink, useNavigate } from '../site/navigation.jsx'
@@ -23,6 +27,7 @@ import { holdScroll } from '../site/holdScroll.js'
  * @param {string} props.title       The shelf's heading, and the viewer's way back to it.
  * @param {string} [props.intro]     A heading and one line over the shelf; left out, the shelf starts with its series.
  * @param {string} props.noun        What one piece is called (`poster`, `sign`).
+ * @param {string} [props.record]    What a missing address is said to name, where it is not the noun.
  * @param {Array}  props.series      [{ id, title, kind, unlisted? }], in the order shown. An unlisted
  *                                   series is left off the shelf, out of the shelf's stepping order and
  *                                   the filters, but its pieces still open from their address and step
@@ -42,12 +47,12 @@ import { holdScroll } from '../site/holdScroll.js'
  * @param {object} [props.aliases]   Old ids of pieces that were merged into another, by the id they
  *                                   now open: an address with an old id opens the piece it became.
  */
-export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, storyLinks = false, facets, FilterTools, matchesItem, afterShelf, detailParams, aliases = {} }) => {
+export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, storyLinks = false, facets, FilterTools, matchesItem, afterShelf, detailParams, aliases = {}, record = `${noun[0].toUpperCase()}${noun.slice(1)}` }) => {
   const known = (id) => (items[id] ? id : items[aliases[id]] ? aliases[id] : null)
   const read = () => {
     const params = new URLSearchParams(globalThis.location?.search ?? '')
     const id = known(params.get(param))
-    return { id, part: id ? params.get('part') || 'overview' : 'overview' }
+    return { id, part: id ? params.get('part') || 'overview' : 'overview', missing: Boolean(params.get(param)) && !id }
   }
   const [place, setPlace] = useState(read)
   const [module, setModule] = useState(null)
@@ -58,7 +63,9 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   // How the shelf is laid out, and what it is narrowed to: by series, or every piece in one grid.
   const savedShelf = globalThis.history?.state?.catalogueIndex
   const [layout, setLayout] = useState(() => savedShelf?.view === view ? savedShelf.layout ?? 'series' : 'series')
-  const [filters, setFilters] = useState(() => savedShelf?.view === view ? savedShelf.filters ?? {} : {})
+  // A shelf with a search (the pins) keeps it in the address, as every other view does.
+  const [filters, setFilters] = useState(() => ({ ...(savedShelf?.view === view ? savedShelf.filters : {}), search: FilterTools ? readAddressText() : '' }))
+  useEffect(() => { if (FilterTools && !place.id) writeAddressText(filters.search ?? '') }, [FilterTools, filters.search, place.id])
   const parentNavigate = useNavigate()
   // The shelf's own series and pieces; an unlisted one is reached only by its address.
   const shelved = (entry) => itemsOf(entry).filter((id) => !items[id].unlisted && !items[id].variantOf)
@@ -84,6 +91,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     }
     if (id) url.searchParams.set(param, id)
     else url.searchParams.delete(param)
+    if (id) url.searchParams.delete(SEARCH_KEY)
     if (id && part && part !== 'overview') url.searchParams.set('part', part)
     else url.searchParams.delete('part')
     if (story) url.searchParams.set('story', '1')
@@ -128,6 +136,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   }, [closeCard, go, cardIdOf, place.id])
 
   const meta = place.id ? items[place.id] : null
+  usePageTitle(meta?.title ?? (place.missing && `${record} not found`), meta?.blurb)
   // What's on screen: the piece asked for once it has loaded, until then the one before it.
   const shown = meta && module ? items[module.id] : null
   const switching = Boolean(shown && shown.id !== meta.id)
@@ -175,7 +184,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
         </span>
         <span className="posters__card-text">
           <span className="posters__title">{item.title}</span>
-          <span className="posters__dated">{[item.format, item.when].filter(Boolean).join(' · ')}</span>
+          <span className="posters__dated">{datesInText([item.format, item.when].filter(Boolean).join(' · '))}</span>
         </span>
       </SiteLink>
     )
@@ -185,7 +194,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
         {link}
         {item.alternate ? (
           <SiteLink className="posters__story-link" to={{ ...to, ...item.alternate.params }} aria-label={item.alternate.label}>
-            {item.alternate.text}
+            {datesInText(item.alternate.text)}
           </SiteLink>
         ) : <SiteLink className="posters__story-link" to={{ ...to, story: '1' }} aria-label={`Read the story of ${item.title}`}>
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
@@ -205,6 +214,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
             <p>{intro}</p>
           </div>
         )}
+        {place.missing && <RecordNotFound noun={record} />}
         {/* Every shelf opens with the same toolbar as the other catalogues (shelfTools.css): the
             layout, any filters, and the count. */}
         <div className="shelf-tools" role="group" aria-label={`Browse the ${title.toLowerCase()}`} ref={tools}>
@@ -230,6 +240,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
             {narrowed && <> · <button type="button" className="shelf-tools__clear" onClick={clear}>Clear filters</button></>}
           </p>
         </div>
+        <h2 className="visually-hidden">{narrowed ? `Matching ${noun}s` : `All ${noun}s`}</h2>
         {layout === 'all' || narrowed
           ? (
             <section className="posters__series" aria-label={narrowed ? `Matching ${noun}s` : `All ${noun}s`}>

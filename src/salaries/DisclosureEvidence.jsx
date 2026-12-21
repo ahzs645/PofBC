@@ -1,3 +1,4 @@
+import { formatDate } from '../site/dates.js'
 import { SalaryDialog } from './SalaryDialog.jsx'
 import { coverageStatus, disclosurePeriod, materialSourceQualifications, readerNotes, scopeLabel, sourceHref, thresholdLabel } from './coverage.js'
 
@@ -10,7 +11,7 @@ export const SourceLink = ({ sourceId, sources = {}, pdfPage, label, url }) => {
     : null
 }
 
-const month = (value) => new Intl.DateTimeFormat('en-CA', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`))
+const month = (value) => formatDate(value.slice(0, 7), { short: true })
 
 /** A source's reader caveats as plain notes, for a source dialog. */
 export const SourceNotes = ({ sourceIds, sources }) => readerNotes(sourceIds, sources).map((warning) => (

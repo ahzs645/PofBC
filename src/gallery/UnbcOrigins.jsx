@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { assetUrl } from './collectedCollections.js'
 import { IUS_ASSETS, IUS_COLLECTION_ID, IUS_HIGHLIGHTS, IUS_ID, UNBC_ID } from './iusCollectionData.js'
@@ -72,7 +73,7 @@ const Artifact = ({ asset }) => (
     <figcaption>
       <span className="unbc-origins__status">{asset.status}</span>
       <h4>{asset.label}</h4>
-      <p>{asset.note}</p>
+      <p>{datesInText(asset.note)}</p>
       <div className="unbc-origins__asset-links">
         <a href={kitUrl(asset.svg)} download aria-label={`Download ${asset.label} as SVG`}>SVG</a>
         <a href={kitUrl(asset.pdf)} download aria-label={`Download ${asset.label} as PDF`}>PDF</a>
@@ -114,7 +115,7 @@ export const UnbcOrigins = ({ contextId = UNBC_ID, onOpenSubject, onChooseCollec
           <p className="unbc-origins__eyebrow">UNBC origins / A public campaign</p>
           <h2 id="unbc-origins-heading">{UNBC_HISTORY.title}</h2>
           <p className="unbc-origins__subtitle">{UNBC_HISTORY.subtitle}</p>
-          <p className="unbc-origins__lead">{UNBC_HISTORY.lead}</p>
+          <p className="unbc-origins__lead">{datesInText(UNBC_HISTORY.lead)}</p>
           <nav className="unbc-origins__navigation" aria-label="UNBC origins sections">
             <a href="#unbc-origins-campaign" onClick={followSection}>Campaign artwork</a>
             <a href="#unbc-origins-timeline" onClick={followSection}>1987–1994 timeline</a>
@@ -130,7 +131,7 @@ export const UnbcOrigins = ({ contextId = UNBC_ID, onOpenSubject, onChooseCollec
       <div className="unbc-origins__narrative">
         {UNBC_HISTORY.paragraphs.map((paragraph) => <section key={paragraph.id}>
           <h3>{paragraph.heading}</h3>
-          <p>{paragraph.text}</p>
+          <p>{datesInText(paragraph.text)}</p>
           <Sources sources={paragraph.sources} />
         </section>)}
       </div>
@@ -147,7 +148,7 @@ export const UnbcOrigins = ({ contextId = UNBC_ID, onOpenSubject, onChooseCollec
           {UNBC_HISTORY.connections.map((connection) => <li key={connection.id}>
             <p className="unbc-origins__connection-type">{connection.relationship}</p>
             <h4>{connection.from} <span aria-hidden="true">→</span> {connection.to}</h4>
-            <p>{connection.description}</p>
+            <p>{datesInText(connection.description)}</p>
             <Sources sources={connection.sources} />
           </li>)}
         </ul>
@@ -178,8 +179,8 @@ export const UnbcOrigins = ({ contextId = UNBC_ID, onOpenSubject, onChooseCollec
         <h3 id="unbc-origins-timeline-heading">How UNBC came into being</h3>
         <ol>
           {UNBC_HISTORY.events.map((event) => <li key={event.id}>
-            <p className="unbc-origins__event-date">{event.date}</p>
-            <div><h4>{event.title}</h4><p>{event.description}</p><Sources sources={event.sources} /></div>
+            <p className="unbc-origins__event-date">{datesInText(event.date)}</p>
+            <div><h4>{event.title}</h4><p>{datesInText(event.description)}</p><Sources sources={event.sources} /></div>
           </li>)}
         </ol>
       </section>
@@ -188,7 +189,7 @@ export const UnbcOrigins = ({ contextId = UNBC_ID, onOpenSubject, onChooseCollec
         <h3 id="unbc-origins-sources-heading">Sources and further reading</h3>
         <ul>{UNBC_HISTORY.sources.map((source) => <li key={source.id}>
           <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
-          <p>{source.locator}</p>
+          <p>{datesInText(source.locator)}</p>
         </li>)}</ul>
         <p>The artwork dates follow the objects: the invitation bears 8 June 1988. Archive accession 1992.2 identifies a collection; it does not date the design of the logo. Historical campaign wording and original designs retain their respective ownership.</p>
       </section>

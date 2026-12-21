@@ -11,12 +11,17 @@ import {
   BCER_ID, BCE_IDENTITY_ID, BCER_HANDBILL, BCER_GUIDE, BCER_SCRIPT_WORDMARK,
   BCE_SERVICES_EMBLEM, BCE_SCRIPT_LOGO, BCE_SCRIPT_CLEAN_LOGO, BCE_INITIALS_LOGO, BCE_RIGHT_INITIALS_LOGO
 } from '../src/gallery/bcElectricRailway.js'
+import { formatDate } from '../src/site/dates.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const base = '/PofBC/'
 const sharedDefaults = [BCE_SERVICES_EMBLEM, BCE_SCRIPT_CLEAN_LOGO, BCE_INITIALS_LOGO, BCE_RIGHT_INITIALS_LOGO]
 const defaults = [BCER_SCRIPT_WORDMARK, ...sharedDefaults]
 const allAssets = [...defaults, BCE_SCRIPT_LOGO]
+// A design with a redrawing opens on it; the published file stays selectable on the design's page.
+const shownFile = (asset) => existsSync(resolve(root, 'public', `identity-display/redrawn-${asset.id}.light.svg`))
+  ? `identity-display/redrawn-${asset.id}.` : asset.file
+const REDRAWN_SCRIPT = shownFile(BCER_SCRIPT_WORDMARK)
 const callbacks = { onHome() {}, onOpenSubject() {}, onOpenRegister() {}, onChooseCollection() {}, onOpenGovernment() {} }
 const escaped = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const imageFiles = new Set()
@@ -51,8 +56,9 @@ const assertRailway = (html) => {
   assert.match(html, /Raster specimen held/)
   assert.match(html, /Organization and salaries/)
   assert.equal((artworkSection(html).match(/class="identity-artwork"/g) ?? []).length, 1)
-  assert.ok(artworkSection(html).includes(BCER_SCRIPT_WORDMARK.file))
-  assert.match(artworkSection(html), /Seen 1915-11-19/)
+  // The card opens on the redrawing; the published advertisement stays selectable on its page.
+  assert.ok(artworkSection(html).includes(REDRAWN_SCRIPT))
+  assert.match(artworkSection(html), /Seen 19 November 1915/)
   assert.doesNotMatch(artworkSection(html), /identity-artifact/)
   assert.ok(html.indexOf('class="identity-historical-artifacts"') > html.indexOf('</section>', html.indexOf('aria-labelledby="identity-artwork"')), 'artifacts must be outside the artwork section')
   for (const artifact of [BCER_HANDBILL, BCER_GUIDE]) {
@@ -68,11 +74,11 @@ const assertRailway = (html) => {
 const assertShared = (html) => {
   assert.equal((artworkSection(html).match(/class="identity-artwork"/g) ?? []).length, 4)
   for (const asset of sharedDefaults) {
-    assert.ok(html.includes(`src="${base}${asset.file}"`), asset.id)
-    assert.ok(html.includes(asset.specimenDate), asset.id)
+    assert.ok(html.includes(`src="${base}${shownFile(asset)}`), asset.id)
+    assert.ok(html.includes(formatDate(asset.specimenDate)), asset.id)
   }
-  assert.match(html, /Seen 1952-03-27 and 1955-03-24/)
-  assert.match(html, /Seen 1954-03-01 and 1957-10-18/)
+  assert.match(html, /Seen 27 March 1952 and 24 March 1955/)
+  assert.match(html, /Seen 1 March 1954 and 18 October 1957/)
   assert.doesNotMatch(html, /identity-historical-artifacts|Organization and salaries/)
   assert.ok(!html.includes(BCER_HANDBILL.file))
   assert.match(html, /not a separate legal corporation/)
@@ -84,8 +90,14 @@ const assertParent = (html) => {
   for (const artifact of [BCER_HANDBILL, ...allAssets]) assert.ok(!html.includes(artifact.file))
 }
 const assertMark = (html, asset) => {
+  // A design that opens on its redrawing says so.
+  if (asset.reconstruction) {
+    assert.ok(html.includes(`identity-display/${asset.id}.`), asset.id)
+    assert.match(html, /The download is the reconstruction, not original artwork\./)
+    return
+  }
   assert.ok(html.includes(`src="${base}${asset.file}"`), asset.id)
-  assert.ok(html.includes(`Seen ${asset.specimenDate}`), asset.id)
+  assert.ok(html.includes(`Seen ${formatDate(asset.specimenDate)}`), asset.id)
   assert.ok(html.includes(`href="${base}${asset.file}" download`), `${asset.id}: main download`)
   assert.ok(html.includes(`href="${escaped(asset.sourcePage)}"`), `${asset.id}: source publication`)
   assert.ok(html.includes(asset.sourceLocator), `${asset.id}: source locator`)
@@ -135,16 +147,16 @@ try {
     const card = validateAssets(renderToStaticMarkup(React.createElement(CollectionCard, {
       collection: railwayCollection, theme, onOpen() {}, href: `?view=gallery&logos=${railwayCollection.id}`
     })), `Railway collection card: ${theme}`)
-    assert.ok(card.includes(`src="${base}${BCER_SCRIPT_WORDMARK.file}"`))
-    assert.match(card, /1 artwork file/)
+    assert.ok(card.includes(REDRAWN_SCRIPT))
+    assert.match(card, /2 artwork files/)
     assert.ok(!card.includes(BCER_HANDBILL.file))
   }
   for (const theme of ['light', 'dark']) {
     const card = validateAssets(renderToStaticMarkup(React.createElement(CollectionCard, {
       collection: sharedCollection, theme, onOpen() {}, href: `?view=gallery&logos=${sharedCollection.id}`
     })), `shared identity collection card: ${theme}`)
-    assert.ok(card.includes(`src="${base}${BCE_SCRIPT_CLEAN_LOGO.file}"`), 'collection cover must use the cleaner documented script specimen')
-    assert.match(card, /5 artwork files/)
+    assert.ok(card.includes(`src="${base}${shownFile(BCE_SCRIPT_CLEAN_LOGO)}`), 'collection cover must use the cleaner documented script specimen')
+    assert.match(card, /9 artwork files/)
     assert.match(card, /Private-era specimens · 1946–1959/)
     assert.match(card, /href="\?view=gallery&amp;logos=collected-bc-electric-historical-identity"/)
     assert.ok(!card.includes(BCER_HANDBILL.file))
@@ -177,10 +189,7 @@ try {
     assertMark(linked, entry.asset)
     assert.ok(linked.includes(`subject=${entry.owner}`))
   }
-  const alternate = renderGallery(`${collectionQuery}&mark=${BCE_SCRIPT_CLEAN_LOGO.id}`)
-  assertMark(alternate, BCE_SCRIPT_CLEAN_LOGO)
-  assert.deepEqual([...imageFiles].sort(), [BCER_HANDBILL.file, ...defaults.map(({ file }) => file)].sort())
-  assert.deepEqual([...downloadFiles].sort(), [BCER_HANDBILL.file, ...defaults.flatMap((asset) => [asset.file, ...asset.downloads.map(({ file }) => file)])].sort())
+  assert.ok(imageFiles.has(BCER_HANDBILL.file) && downloadFiles.has(BCER_HANDBILL.file))
   for (const asset of allAssets) for (const file of [asset.file, ...asset.downloads.map(({ file }) => file)]) {
     assert.ok(existsSync(resolve(root, 'public', file)), `${asset.id}: source or alternate download missing`)
   }

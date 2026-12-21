@@ -3,6 +3,7 @@
 //
 // Each event has its date on the left, with a short line saying what kind of date it is ("Year
 // recorded", "Logo seen in use"), and on the right its title, what happened, and its sources.
+import { datesInText } from './dates.js'
 
 /**
  * @typedef {object} TimelineEvent
@@ -28,12 +29,12 @@ export const HistoryTimeline = ({ events, level = 4 }) => {
       {events.map((event) => (
         <li key={event.key} data-quiet={event.quiet || undefined}>
           <div className="history-timeline__date">
-            <time dateTime={event.dateTime}>{event.date}</time>
-            {event.dateNote && <span>{event.dateNote}</span>}
+            <time dateTime={event.dateTime}>{datesInText(event.date)}</time>
+            {event.dateNote && <span>{datesInText(event.dateNote)}</span>}
           </div>
           <div className="history-timeline__event">
             {event.title && <Heading className="history-timeline__title">{event.title}</Heading>}
-            {event.body}
+            {datesInText(event.body)}
             {event.sources && <div className="history-timeline__sources">{event.sources}</div>}
           </div>
         </li>

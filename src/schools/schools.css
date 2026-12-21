@@ -1,10 +1,5 @@
 .schools { width: 100%; margin: 0 0 48px; }
 .schools__eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 10px; }
-.schools__toolbar { display: flex; align-items: end; gap: 16px; margin: 8px 0 16px; }
-.schools__toolbar label { display: flex; flex-direction: column; gap: 7px; font-size: 12px; font-weight: 600; }
-.schools__toolbar input, .schools__toolbar select { border: 1px solid var(--mid); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; min-height: 44px; padding: 10px 12px; }
-.schools__search { flex: 1; max-width: 600px; }
-.schools__toolbar p { margin: 0 0 11px auto; font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
 .schools__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 .schools__card { display: block; background: var(--surface); border: 1px solid transparent; border-radius: 12px; overflow: hidden; text-decoration: none; transition: border-color .12s; }
 .schools__card:hover { border-color: var(--ink-muted); }
@@ -61,10 +56,6 @@
   .schools__hero-logo { padding: 22px; height: 200px; }
 }
 @media (max-width: 620px) {
-  .schools__toolbar { flex-wrap: wrap; gap: 10px; margin-top: 23px; }
-  .schools__search { flex-basis: 100%; min-width: 0; }
-  .schools__scope { flex: 1; }
-  .schools__toolbar p { margin-left: 10px; }
   .schools__card { display: grid; grid-template-columns: 96px 1fr; align-items: stretch; }
   .schools__logo { height: 100%; min-height: 88px; padding: 12px; }
   .schools__card-copy { border-top: 0; border-left: 1px solid var(--outline); padding: 11px 13px; }

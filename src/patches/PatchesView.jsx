@@ -1,6 +1,7 @@
 // The Patcher catalogue can be browsed by organization or by an explicitly assigned template
 // family. Related templates retain separate designs, variants, source records and stable links.
 
+import { datesInText } from '../site/dates.js'
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { TEMPLATE_FAMILIES, cardLabel, cardOf, findPatch, isCard, orgsBySector, templateFamilyOf, variantsOf } from './library.js'
 import { Photographs, RelatedObjects } from '../pins/Photographs.jsx'
@@ -18,6 +19,9 @@ import { holdScroll } from '../site/holdScroll.js'
 import { EXPO_86_PLACE } from '../events/eventPlaces.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText } from '../site/useAddressText.js'
 
 // Browsing needs only metadata and previews. Load the digitizer and export tools when a patch opens.
 const PatchViewer = lazy(() => import('./PatchViewer.jsx').then((module) => ({ default: module.PatchViewer })))
@@ -27,8 +31,8 @@ const BadgeViewer = lazy(() => import('../badges/BadgeViewer.jsx').then((module)
 const PhotoStudy = lazy(() => import('../pins/CollectorPins.jsx').then(module => ({ default: module.PhotoStudy })))
 
 const COLLECTIONS = {
-  patches: { view: 'patches', title: 'Patches', placeholder: 'Sheriff, rocker, Parks…', noun: 'patches', one: 'patch' },
-  badges: { view: 'badges', title: 'Badges', placeholder: 'Park Ranger, cap badge…', noun: 'badges', one: 'badge' }
+  patches: { view: 'patches', title: 'Patches', placeholder: 'Sheriff, rocker, Parks…', noun: 'patches', one: 'patch', record: 'Patch' },
+  badges: { view: 'badges', title: 'Badges', placeholder: 'Park Ranger, cap badge…', noun: 'badges', one: 'badge', record: 'Badge' }
 }
 
 const isPlainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
@@ -99,6 +103,9 @@ const Catalogue = ({ collection, data }) => {
   const templates = useMemo(() => groupCatalogueByTemplate(shown, TEMPLATE_FAMILIES), [shown])
   const open = place.patch ? lookup(place.patch) : null
   const openOrg = open ? organizations.find((org) => org.id === open.orgId) : null
+  // The address still names a patch that is not in the catalogue until another is opened.
+  const missing = !open && Boolean(readAddressText('patch'))
+  usePageTitle(open ? [open.label, openOrg?.name] : missing && `${copy.record} not found`)
   const filtering = Boolean(place.org || place.family || place.study || deferredQuery.trim())
 
   const close = useCallback(() => {
@@ -207,7 +214,7 @@ const Catalogue = ({ collection, data }) => {
           {place.group === 'template' && <span className="patches__owner">{org.name}</span>}
           {/* The library's "Wording — what it is" as a title over a smaller line. */}
           <span className="patches__title">{name.title}</span>
-          {name.detail && <span className="patches__detail">{name.detail}</span>}
+          {name.detail && <span className="patches__detail">{datesInText(name.detail)}</span>}
           {selectedVariant && <span className="patches__matched">Showing {selected.variant || plainLabel(selected.label)}</span>}
           {metadata && <span className="patches__medium">{metadata}</span>}
         </span>
@@ -217,6 +224,7 @@ const Catalogue = ({ collection, data }) => {
 
   return (
     <section className="patches" aria-label={copy.title}>
+      {missing && <RecordNotFound noun={copy.record} />}
       {/* The same toolbar as the posters' (shelfTools.css): grouping, filters, search, count. */}
       <div className="shelf-tools" role="group" aria-label={`Browse the ${copy.noun}`} ref={tools}>
         <div className="shelf-tools__toggle" role="group" aria-label="Group by">
@@ -256,6 +264,7 @@ const Catalogue = ({ collection, data }) => {
         </p>
       </div>
 
+      <h2 className="visually-hidden">{copy.title}</h2>
       {place.org && <RelatedObjects place={{ view: collection, org: place.org }} />}
       {shown.length === 0 && <p className="patches__empty" role="status">No {copy.noun} match these filters.</p>}
 
@@ -265,7 +274,7 @@ const Catalogue = ({ collection, data }) => {
             <header className="patches__family-head">
               <h3 id={`template-${family.id}`}>{family.label}</h3>
               <span className="patches__count">{cards.length}</span>
-              {family.description && <p>{family.description}</p>}
+              {family.description && <p>{datesInText(family.description)}</p>}
             </header>
             <div className="patches__grid">{cards.map(renderCard)}</div>
           </section>

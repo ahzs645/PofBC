@@ -8,6 +8,6 @@
 .art-comparison__controls { flex-wrap: wrap; justify-content: space-between; }
 .art-comparison__controls .field { margin: 0; flex: 1 0 auto; }
 .art-comparison__controls label { white-space: nowrap; }
-.art-comparison__controls label select { width: auto; padding: 6px; color: var(--ink); background: var(--surface); border: 1px solid var(--mid); border-radius: 6px; font: inherit; }
+.art-comparison__controls label .ui-select { width: auto; padding: 6px; color: var(--ink); background: var(--surface); border: 1px solid var(--mid); border-radius: 6px; font: inherit; }
 .art-comparison__blend input { flex: 1; min-width: 60px; accent-color: var(--ink); }
 .art-comparison__blend output { min-width: 4ch; font-variant-numeric: tabular-nums; text-align: right; }

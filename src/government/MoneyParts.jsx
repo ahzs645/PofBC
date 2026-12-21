@@ -9,6 +9,7 @@
 //
 // Figures are shown as their sources print them. Nothing is added across bodies.
 
+import { datesInText } from '../site/dates.js'
 import { useId, useMemo, useState } from 'react'
 
 export const CATEGORY_LABELS = {
@@ -255,7 +256,7 @@ export const BudgetActual = ({ records, calendarYear }) => {
             {record.votes.map((vote) => (
               <tr key={`${vote.vote}-${vote.ministry}`}>
                 <th scope="row">
-                  <a href={`${record.url}#page=${vote.page.pdf}`} target="_blank" rel="noreferrer" title={pageText(vote.page)}>{vote.vote}</a> {vote.description}
+                  <a href={`${record.url}#page=${vote.page.pdf}`} target="_blank" rel="noreferrer" title={pageText(vote.page)}>{vote.vote}</a> {datesInText(vote.description)}
                   {vote.shared && <span className="gov-money__tag">shared vote: this ministry’s part</span>}
                 </th>
                 <td>{whole(vote.estimates)}</td>

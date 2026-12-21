@@ -1,5 +1,6 @@
 // Documentary sources and qualified relationships; these links do not create artwork entries.
 
+import { datesInText } from '../site/dates.js'
 import { FOREST_ARCHIVE, archiveSourcesForLogo } from './forestArchive.js'
 import { FOREST_LOGOS } from './forestLogos.js'
 import { forestPlace } from './internalPlaces.js'
@@ -43,9 +44,9 @@ export function ForestArchiveSources({ logoId = null }) {
                 <li key={record.id}>
                   <h3>{record.title}</h3>
                   <p className="gallery__note">
-                    Gallery item {record.id} · {JURISDICTIONS[record.jurisdiction]} · Credit: {record.credit}
+                    Gallery item {record.id} · {JURISDICTIONS[record.jurisdiction]} · Credit: {datesInText(record.credit)}
                   </p>
-                  <p><strong>{record.dateEvidence.label}.</strong> {record.dateEvidence.note}</p>
+                  <p><strong>{record.dateEvidence.label}.</strong> {datesInText(record.dateEvidence.note)}</p>
                   {note && <p>{note}</p>}
                   <p>
                     <a href={record.source.url} target="_blank" rel="noreferrer">Source record and caption</a>
@@ -73,13 +74,13 @@ export function ForestArchiveSources({ logoId = null }) {
                           <SiteLink to={forestPlace(link.id)}>
                             {FOREST_LOGOS.find((logo) => logo.id === link.id)?.name ?? link.id}
                           </SiteLink>
-                          {': '}{link.note}
+                          {': '}{datesInText(link.note)}
                         </li>
                       ))}
                       {record.relatedPatches.map((link) => (
                         <li key={link.id}>
                           <SiteLink to={{ view: 'badges', patch: link.id }}>Related badge {link.id}</SiteLink>
-                          {': '}{link.note}
+                          {': '}{datesInText(link.note)}
                         </li>
                       ))}
                     </ul>

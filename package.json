@@ -2,7 +2,7 @@
   "name": "pofbc-logo",
   "private": true,
   "version": "0.1.0",
-  "description": "Province of British Columbia logo generator \u2014 four lockups, colour variants, and SVG/PDF/PNG/WebP/JPEG export.",
+  "description": "Province of British Columbia logo generator \u2014 five identities, colour variants, and SVG/PDF/PNG/WebP/JPEG export.",
   "type": "module",
   "license": "UNLICENSED",
   "engines": {
@@ -130,6 +130,8 @@
     "build:salary-search": "node scripts/build-salary-search.mjs",
     "build:salary-browse-index": "node scripts/build-salary-browse-index.mjs",
     "check:salary-search": "npm run build:salary-search --silent && node scripts/check-salary-search.mjs",
+    "build:check-assets": "npm run build:cleanbc-artwork --silent && npm run vendor:build --silent && node scripts/build-mark.mjs && CI= node scripts/build-fonts.mjs && node scripts/build-current-extras.mjs && node scripts/build-capabilities.mjs",
+    "check:views": "NODE_ENV=production node scripts/check-views.mjs",
     "check:record-links": "node scripts/check-record-links.mjs",
     "build:finance": "node scripts/build-finance.mjs",
     "check:finance": "node scripts/build-finance.mjs --check && node --test scripts/finance.test.mjs",

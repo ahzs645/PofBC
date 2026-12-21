@@ -1,8 +1,10 @@
+import { datesInText } from '../site/dates.js'
 import { useState } from 'react'
 import { assetUrl } from './collectedCollections.js'
 import { collectedDisplay } from './tileArt.js'
 import { checkPlacement } from './programPlacement.js'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { Select } from '../site/ui/Select.jsx'
 import './programPlacement.css'
 
 export function ProgramPlacement({ asset }) {
@@ -52,18 +54,18 @@ function PlacementControls({ asset, rule }) {
     <div className="program-placement__body">
       <div className="program-placement__fields">
         <label>Medium
-          <select value={medium} onChange={(e) => setMedium(e.target.value)}>
+          <Select value={medium} onChange={setMedium}>
             <option value="screen">Screen</option><option value="print">Print</option>
-          </select>
+          </Select>
         </label>
         <label>Visible artwork height ({unit})
           <input type="number" min="0" step="any" value={height[medium]}
             onChange={(e) => setHeight({ ...height, [medium]: e.target.value })} />
         </label>
         {rule.spacing != null && <label>Clear space
-          <select value={manual ? 'measured' : 'guide'} onChange={(e) => setManual(e.target.value === 'measured')}>
+          <Select value={manual ? 'measured' : 'guide'} onChange={(value) => setManual(value === 'measured')}>
             <option value="guide">Use guide margin</option><option value="measured">Check measured margin</option>
-          </select>
+          </Select>
         </label>}
         {manual && <label>Smallest margin on any side ({unit})
           <input type="number" min="0" step="any" value={margins[medium]}
@@ -91,10 +93,10 @@ function PlacementControls({ asset, rule }) {
         </>}
       </div>
       {rule.companion && <label>Provincial mark elsewhere in this communication
-        <select value={companion} onChange={(e) => setCompanion(e.target.value)}>
+        <Select value={companion} onChange={setCompanion}>
           <option value="">Check placement</option><option value="visible">Visible elsewhere</option>
           <option value="missing">Missing</option>
-        </select>
+        </Select>
         {companion === 'missing' && <span role="status">Place the provincial mark elsewhere or use the endorsed layout.</span>}
       </label>}
       {rule.companion && companion === 'visible' && <label>Location of the provincial mark
@@ -108,7 +110,7 @@ function PlacementControls({ asset, rule }) {
         <a href={asset.sourceUrl}>Download provincial print kit (ZIP)</a><br />
         CMYK EPS · <span className="program-placement__member">{asset.printMember}</span>
       </p>}
-      <p className="gallery__note">Inspect the lettering and symbol against the intended background. Measurements use visible artwork before padding. <a href={rule.guide} target="_blank" rel="noreferrer">{rule.citation}</a></p>
+      <p className="gallery__note">Inspect the lettering and symbol against the intended background. Measurements use visible artwork before padding. <a href={rule.guide} target="_blank" rel="noreferrer">{datesInText(rule.citation)}</a></p>
     </div>
   )
 }

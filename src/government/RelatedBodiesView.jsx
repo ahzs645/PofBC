@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { OrganizationLinks } from './OrganizationLinks.jsx'
 import { courtPlaceForGovernmentBody } from '../courts/courtBodyLinks.js'
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -143,8 +144,8 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
             <p className="gov-eyebrow">{RELATED_BODY_KINDS[selected.kind]} · {selected.historical ? 'historical record' : 'current record'}</p>
             <h1 className="gov-title" id="related-body-title">{selected.name}</h1>
             {selected.shortName !== selected.name && <p className="gov-muted">{selected.shortName}</p>}
-            <p className="gov-description">{selected.description}</p>
-            {selected.historyNote && <p className="gov-muted">{selected.historyNote}</p>}
+            <p className="gov-description">{datesInText(selected.description)}</p>
+            {selected.historyNote && <p className="gov-muted">{datesInText(selected.historyNote)}</p>}
             {selected.schoolDistrict && <p className="gov-links"><SiteLink to={{ view: 'school-districts', district: selected.schoolDistrict }}>Open in School Districts →</SiteLink></p>}
             {selected.policeService && <p className="gov-links"><SiteLink to={{ view: 'police', police: selected.policeService }}>Police service and jurisdiction →</SiteLink></p>}
             {selected.policeHistoryFamily && <p className="gov-links"><SiteLink to={{ view: 'police', 'police-mode': 'history', 'police-family': selected.policeHistoryFamily }}>Connected police history →</SiteLink></p>}
@@ -166,7 +167,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
                   : relatedBodyById(connection.id)
                   ? <SiteLink to={relatedBodyPlace(connection.id)}>{connection.label}</SiteLink>
                   : <SiteLink to={{ view: 'government', node: connection.id, year: connection.year, mode: connection.mode }}>{connection.label}</SiteLink>}
-                <span className="gov-muted">{connection.period && connection.period + ' · '}{connection.description} {connection.source && <a href={connection.source.url} target="_blank" rel="noreferrer">{connection.source.title}</a>}</span>
+                <span className="gov-muted">{connection.period && connection.period + ' · '}{datesInText(connection.description)} {connection.source && <a href={connection.source.url} target="_blank" rel="noreferrer">{connection.source.title}</a>}</span>
               </li>)}
             </ul>
           </section>}
@@ -211,13 +212,13 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
 
           <section className="gov-card" aria-labelledby="related-sources">
             <h2 className="gov-card__heading" id="related-sources">Sources</h2>
-            <p className="gov-muted">Organization descriptions checked {selected.checked}. {selected.history ? 'Its history above is read from these sources; each row names its own.' : 'The provincial timeline does not yet reconstruct the history of these bodies.'}</p>
+            <p className="gov-muted">Organization descriptions checked {formatDate(selected.checked)}. {selected.history ? 'Its history above is read from these sources; each row names its own.' : 'The provincial timeline does not yet reconstruct the history of these bodies.'}</p>
             <ul className="gov-related__sources">
               {selected.sources.map((item) => <li key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a></li>)}
             </ul>
           </section>
         </> : <header className="gov-card gov-related__intro">
-          <p className="gov-eyebrow">Current catalogue · checked {RELATED_BODIES_AS_OF}</p>
+          <p className="gov-eyebrow">Current catalogue · checked {formatDate(RELATED_BODIES_AS_OF)}</p>
           <h1 className="gov-title">Related public bodies</h1>
           <p className="gov-description">Regional authorities, operating companies, public institutions and independent organizations connected to the identity collection. Each record describes its own role and governance.</p>
           <p className="gov-links"><SiteLink to={{ view: 'government' }}>Open the provincial government timeline →</SiteLink></p>

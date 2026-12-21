@@ -97,10 +97,3 @@ export function relatedAreas(area) {
   return groups
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-export function formatDate(value) {
-  if (!value) return null
-  const [year, month, day] = value.split('-').map(Number)
-  if (!month) return String(year)
-  return day ? `${day} ${MONTHS[month - 1]} ${year}` : `${MONTHS[month - 1]} ${year}`
-}

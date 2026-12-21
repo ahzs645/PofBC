@@ -1,5 +1,6 @@
 // A reviewed design's colour choices use one original SVG. Preview and download share the
 // resulting bytes; source files and their provenance remain separately available below.
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useState } from 'react'
 import { assetUrl } from './collectedCollections.js'
 import { paletteFor, renderCollectedPalette } from './collectedPalettes.js'
@@ -78,7 +79,7 @@ export const CollectedPaletteView = ({ entry }) => {
       <header className="gallery__head">
         <div>
           <h2>{entry.label}</h2>
-          <p className="gallery__note">{entry.years}</p>
+          <p className="gallery__note">{datesInText(entry.years)}</p>
         </div>
         <span className="gallery__asset-format">SVG · Vector artwork</span>
       </header>
@@ -113,10 +114,10 @@ export const CollectedPaletteView = ({ entry }) => {
         ))}
       </div>
       <ProgramPlacement asset={sourceVersion ?? master} />
-      <p>{group.note}</p>
+      <p>{datesInText(group.note)}</p>
       <dl className="gallery__asset-source">
         <div><dt>Source</dt><dd>{master.publisher}{master.sourceFile ? ` · ${master.sourceFile}` : ''}</dd></div>
-        <div><dt>Collected</dt><dd>{master.observedDate}</dd></div>
+        <div><dt>Collected</dt><dd>{formatDate(master.observedDate)}</dd></div>
         {palette.sourceUrl && <div><dt>Colour reference</dt><dd><a href={palette.sourceUrl} target="_blank" rel="noreferrer">
           {palette.sourceLabel || 'Published colour version'}</a></dd></div>}
         {master.sourcePage && <div><dt>Publication</dt><dd><a href={master.sourcePage} target="_blank" rel="noreferrer">

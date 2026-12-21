@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useState } from 'react'
 import { HydroDownload } from '../hydro/HydroDownload.jsx'
 import { BRAND_COLORS, TRANSPARENT, contrastRatio } from '../logo/logoColors.js'
@@ -28,8 +29,8 @@ export const ReconstructionView = ({ entry }) => {
     <div className="hydro">
       <div className="gallery__head hydro__head">
         <div>
-          <h2>{entry.label} <span className="gallery__years">{entry.years}</span></h2>
-          <p className="gallery__note">{entry.note}</p>
+          <h2>{entry.label} <span className="gallery__years">{datesInText(entry.years)}</span></h2>
+          <p className="gallery__note">{datesInText(entry.note)}</p>
         </div>
       </div>
       <div className="layout">

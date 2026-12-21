@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 // One patch: its vector drawing beside the same drawing sewn by Patcher's digitizer, with the size,
 // edge and thread finish to sew it at, and the machine files to download.
@@ -293,7 +294,7 @@ export const StudyViewer = ({ patch, org, position, previous, next, onOpen, onCl
             </div>
           )}
           <Segmented label="Profile" options={available ? STUDY_PROFILES : PROFILES} value={profile} onChange={setProfile} compact />
-          {study && <p className="review-patch__more"><strong>{study.tentative ? 'Unverified wording.' : 'Experimental study.'}</strong> {study.note} {fabric && 'The background is preview only. Downloads omit the fabric and outer edge.'}</p>}
+          {study && <p className="review-patch__more"><strong>{study.tentative ? 'Unverified wording.' : 'Experimental study.'}</strong> {datesInText(study.note)} {fabric && 'The background is preview only. Downloads omit the fabric and outer edge.'}</p>}
           {profile !== 'classic' && hasLettering && <Segmented label="Lettering" options={TYPE} value={type} onChange={setType} compact />}
           <Segmented label="Width" options={SIZES} value={widthMm} onChange={setWidthMm} compact />
           {!fabric && <Segmented label="Edge" options={BORDERS} value={border} onChange={setBorder} compact />}

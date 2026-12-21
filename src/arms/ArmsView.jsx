@@ -3,8 +3,12 @@
 //
 // The place is in the address (`?view=arms&holder=british-columbia`), so a holder can be linked to.
 
+import { datesInText } from '../site/dates.js'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText } from '../site/useAddressText.js'
 import { useEffect, useRef, useState } from 'react'
 import { ARMS } from '../assets/crestMark.js'
 import { SiteLink, searchFor } from '../site/navigation.jsx'
@@ -89,7 +93,7 @@ const HolderCard = ({ holder, onOpen, feature = false }) => (
       <span className="arms__art"><HolderImage holder={holder} /></span>
       <span className="arms__card-text">
         <span className="arms__card-name">{holder.name}</span>
-        {holder.motto?.text && <span className="arms__card-motto">{holder.motto.text}</span>}
+        {holder.motto?.text && <span className="arms__card-motto">{datesInText(holder.motto.text)}</span>}
         <span className="arms__card-meta">
           {feature ? `${PROVINCE_ENTRY_COUNT} dated specimens, 1850 to 2023` : [yearOf(holder), holder.registered?.join(', ')].filter(Boolean).join(' · ')}
         </span>
@@ -222,7 +226,7 @@ const ArtworkItem = ({ item, shared = [] }) => {
         <figcaption>
           <span className="arms__specimen-class">{[KINDS[item.kind] ?? item.kind, item.historical && 'historical', item.vector && 'vector'].filter(Boolean).join(' · ')}</span>
           <strong>{item.title}</strong>
-          {item.date && <span className="arms__specimen-date">{item.date}</span>}
+          {item.date && <span className="arms__specimen-date">{datesInText(item.date)}</span>}
           <p className="arms__credit">
             {item.author}
             {item.licence && <> · {item.licenceUrl ? <External href={item.licenceUrl}>{short ?? item.licence}</External> : short ?? item.licence}</>}
@@ -312,7 +316,7 @@ const Copies = ({ entry }) => (
             {file.vector && ' · vector'}
           </span>
           <span className="arms__copy-meta">
-            {file.date}
+            {datesInText(file.date)}
             {(file.credit || file.author) && <> · <FileCredit file={file} /></>}
           </span>
           <ul className="arms__copy-links"><FileLinks file={file} /></ul>
@@ -337,9 +341,9 @@ const StoryEntry = ({ entry }) => {
         <figcaption>
           {entry.number && <span className="arms__specimen-number">No. {entry.number}</span>}
           <strong>{entry.title}</strong>
-          <span className="arms__specimen-date">{entry.date}</span>
+          <span className="arms__specimen-date">{datesInText(entry.date)}</span>
           <span className="arms__specimen-class">{[entry.classification ?? kind, entry.lead.vector && 'vector'].filter(Boolean).join(' · ')}</span>
-          {entry.description && <p>{entry.description}</p>}
+          {entry.description && <p>{datesInText(entry.description)}</p>}
           {isCrest && <p>{entry.dating}</p>}
           {/* The generator reads a shared configuration on page load. */}
           {isCrest && (
@@ -349,7 +353,7 @@ const StoryEntry = ({ entry }) => {
           )}
           {entry.follows && <p className="arms__credit">Redrawn from no. {entry.follows}; a reconstruction, not original artwork.</p>}
           {/* The entry's credit is its own file's; when another copy is shown, the copies list credits each. */}
-          {entry.credit && entry.lead.id === entry.id && <p className="arms__credit">{entry.credit}</p>}
+          {entry.credit && entry.lead.id === entry.id && <p className="arms__credit">{datesInText(entry.credit)}</p>}
           {single?.from === 'artwork' && (
             <>
               <p className="arms__credit"><FileCredit file={single} /></p>
@@ -361,7 +365,7 @@ const StoryEntry = ({ entry }) => {
             <Disclosure summary="Sources and print examples">
               <ul className="arms__sources">
                 {entry.printEvidence.map((item) => (
-                  <li key={item.title}><cite>{item.title}</cite>, {item.publisher}, {item.imprint}, {item.locator}</li>
+                  <li key={item.title}><cite>{item.title}</cite>, {item.publisher}, {item.imprint}, {datesInText(item.locator)}</li>
                 ))}
               </ul>
               <CardSources sources={entry.sources} />
@@ -388,8 +392,8 @@ const Story = () => (
           {section.title}
           <span className="arms__era-period">{section.period}</span>
         </h3>
-        {section.stage && <p className="arms__era-text"><strong>{section.stage.title}.</strong> {section.stage.text}</p>}
-        {section.text && <p className="arms__era-text">{section.text}</p>}
+        {section.stage && <p className="arms__era-text"><strong>{section.stage.title}.</strong> {datesInText(section.stage.text)}</p>}
+        {section.text && <p className="arms__era-text">{datesInText(section.text)}</p>}
         <CardSources sources={section.sources} />
         {section.groups.map((group, index) => (
           <div key={group.title ?? index} className="arms__specimen-section">
@@ -423,30 +427,30 @@ const Detail = ({ holder, onBack, titleRef }) => (
         </div>
         {holder.motto?.text && (
           <p className="arms__motto">
-            <em>{holder.motto.text}</em>
+            <em>{datesInText(holder.motto.text)}</em>
             {holder.motto.translation && <> ({holder.motto.translation})</>}
           </p>
         )}
-        {holder.motto?.note && <p className="arms__note">{holder.motto.note}</p>}
+        {holder.motto?.note && <p className="arms__note">{datesInText(holder.motto.note)}</p>}
         <dl className="arms__facts">
           {holder.granted && <div><dt>{holder.grantedLabel ?? 'Granted'}</dt><dd>{holder.granted}</dd></div>}
           {holder.registeredInCanada && <div><dt>In Canada</dt><dd>{holder.registeredInCanada}</dd></div>}
           {holder.registered?.length > 0 && <div><dt>Registered</dt><dd>{holder.registered.join(', ')}</dd></div>}
           {holder.register?.volume && <div><dt>Register</dt><dd>{holder.register.volume}</dd></div>}
         </dl>
-        {holder.description && <p className="arms__description">{holder.description}</p>}
+        {holder.description && <p className="arms__description">{datesInText(holder.description)}</p>}
         {holder.id === PROVINCE.id && (
           <SiteLink className="arms__jump" to={{ view: 'arms', holder: holder.id, specimen: STYLIZED_ARMS }}>
             See the 1977 Stylized Coat of Arms (Crest) <span aria-hidden="true">↓</span>
           </SiteLink>
         )}
-        {holder.note && <p className="arms__note">{holder.note}</p>}
+        {holder.note && <p className="arms__note">{datesInText(holder.note)}</p>}
         <Elements record={holder.blazon} title="Blazon" />
         <Elements record={holder.symbolism} title="Symbolism, from the register" fold />
         {holder.image?.credit && (
           <p className="arms__credit">
             {holder.image.alt ? `${holder.image.alt}: ` : 'Image: '}
-            {holder.image.page ? <External href={holder.image.page}>{holder.image.credit}</External> : holder.image.credit}
+            {holder.image.page ? <External href={holder.image.page}>{datesInText(holder.image.credit)}</External> : holder.image.credit}
           </p>
         )}
       </div>
@@ -478,6 +482,8 @@ export const ArmsView = () => {
   const title = useRef(null)
   const last = useRef(null)
   const holder = holderById(holderId)
+  const missing = !holder && Boolean(readAddressText('holder'))
+  usePageTitle(holder?.name ?? (missing && 'Coat of arms not found'))
 
   useEffect(() => {
     if (holder) {
@@ -509,6 +515,7 @@ export const ArmsView = () => {
 
   return (
     <section className="arms" aria-label="Coats of Arms">
+      {missing && <RecordNotFound noun="Coat of arms" />}
       {holder ? <Detail holder={holder} onBack={back} titleRef={title} /> : <Index onOpen={open} />}
     </section>
   )

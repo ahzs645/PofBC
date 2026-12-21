@@ -2,6 +2,7 @@
 // and its source evidence a tab away or side by side. Source images retain their proportions; no
 // unregistered overlay is implied.
 
+import { datesInText } from '../site/dates.js'
 import { useDeferredValue, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createDigitizer, profileOf, renderTextured, threadColor, threadColors, writeDst, writeExp } from 'patcher'
 import { LIBRARY, cardLabel, loadPatchSvg, variantsOf } from './library.js'
@@ -321,7 +322,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
         </div>
 
         <aside className="patch__panel">
-          <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{heading.detail}</span>}</h2>
+          <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{datesInText(heading.detail)}</span>}</h2>
           <p className="patch__meta">{[patch.medium, patch.finish, patch.quality].filter(Boolean).join(' · ')}</p>
 
           {variants && (
@@ -381,7 +382,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
                 {sources.map(entry => <option key={entry.occurrenceId} value={entry.occurrenceId}>{entry.medium}</option>)}
               </Select>
             </label>}
-            <p className="patch__source">{patch.photo.scale} · {patch.photo.size} mm wide. {patch.photo.notes}</p>
+            <p className="patch__source">{patch.photo.scale} · {patch.photo.size} mm wide. {datesInText(patch.photo.notes)}</p>
             {connections.length > 0 && <nav className="patch__connections" aria-label="Related artwork">
               {connections.map(({ label, to }) => <SiteLink key={label} to={to}>{label} →</SiteLink>)}
             </nav>}
@@ -443,7 +444,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
           <div className="patch__source-caption">
             {source && <p><strong>{source.occurrenceId}</strong>{Number.isFinite(source.width) && Number.isFinite(source.height) && <> · {source.width} × {source.height} {source.sourceKind === 'vector' ? 'reference units' : 'source pixels'}</>}</p>}
             {source?.medium && <p>{source.medium}</p>}
-            {source?.note && <p>{source.note}</p>}
+            {source?.note && <p>{datesInText(source.note)}</p>}
             {sourceUrl && <a href={sourceUrl} target="_blank" rel="noreferrer">Open full source</a>}
           </div>
           {patch.merged.length > 0 && (

@@ -25,6 +25,24 @@ matches; no asset or body id is duplicated; every `preferredVector` resolves to 
 | Unlinked documents | Six `docs/` files and three section READMEs were linked from nowhere | README has a "Further documentation" list |
 | Stale comment | `searchSources.js` cited a test file that does not exist | It names `search.test.js` |
 
+## Settled on 21 December 2026
+
+These numbers refer to the list below, which is kept as it was written.
+
+| Item | Outcome |
+| --- | --- |
+| 1 | Year-only adoptions are sightings or reported dates. BC Ferries keeps its adoption (2 April 2003, the company's own release). The other three with a day in their notes do not: BCLC's is a press report, and Pacific Gateway's and StrongerBC's records do not give the day the logo was adopted |
+| 2 | Redraws keep opening first; `AGENTS.md` now says when and how |
+| 7 | "Third-party" is said only where the record credits someone else |
+| 11 | Every pull request runs `npm test`, `npm run check:views` and the two research drift checks |
+| 13 | The tab names the open record in every view that has records |
+| 16 | The README, `package.json` and comments say five |
+| 17 | The README describes each section and its present contents |
+| 21 | Every date goes through `src/site/dates.js`, as "2 December 1996" |
+
+Also settled then: bad links say so in every view, searches stay in the address, directories share one
+search panel and "Show more", and `src/site/viewStandards.test.js` holds views to it.
+
 ## Needs a decision
 
 ### Logo dates and defaults

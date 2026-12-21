@@ -11,6 +11,8 @@
 // The same rows are the History card of the Okanagan College and UBC records (BodyHistory.jsx) and of
 // the four register subjects (IdentityCoverage.jsx), each showing the rows that concern it.
 
+import { formatDate } from '../site/dates.js'
+
 export const OKANAGAN_HISTORY_READ = '2026-12-18'
 
 const source = (title, url) => ({ title, url })
@@ -65,13 +67,6 @@ export const OKANAGAN_THEMES = {
   degrees: 'Degrees',
   campus: 'Campuses',
   transition: 'The 2005 split'
-}
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-/** A date as precisely as the record gives it: "1963", "May 2004", "17 March 2004". */
-const dateLabel = (date) => {
-  const [year, month, day] = date.split('-').map(Number)
-  return day ? `${day} ${MONTHS[month - 1]} ${year}` : month ? `${MONTHS[month - 1]} ${year}` : String(year)
 }
 
 const ALL = [OC, FIRST_OC, OUC, UBCO, UBC]
@@ -210,7 +205,7 @@ const ROWS = [
   }
 ]
 
-export const OKANAGAN_TIMELINE = ROWS.map((row) => ({ ...row, dateLabel: dateLabel(row.date) }))
+export const OKANAGAN_TIMELINE = ROWS.map((row) => ({ ...row, dateLabel: formatDate(row.date) }))
 
 const SUBJECTS = new Set(ALL)
 

@@ -1,33 +1,30 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef } from 'react'
 import { writeHistory } from './browserHistory.js'
+import { SEARCH_KEY, useAddressText } from './useAddressText.js'
 
-/** An index and its detail pages share one return target, including the search and focused card. */
+/**
+ * An index and its detail pages share one return target: the search stays in the index's address,
+ * and the card opened is focused again on the way back.
+ */
 export const useCatalogueIndex = (view) => {
   const cards = useRef({})
   const saved = globalThis.history?.state?.catalogueIndex
-  const [query, updateQuery] = useState(() => saved?.view === view ? saved.query : '')
+  const [query, setQuery] = useAddressText()
   const returnCard = useRef(saved?.view === view ? saved.card : null)
 
   useLayoutEffect(() => {
     if (returnCard.current) cards.current[returnCard.current]?.focus()
   }, [])
 
-  const setQuery = (next) => {
-    updateQuery(next)
-    // If this index was restored with Back, keep its saved search current for the next visit.
-    if (history.state?.catalogueIndex?.view === view) {
-      writeHistory(location.href, { replace: true, state: {
-        ...history.state, catalogueIndex: { view, query: next, card: null }
-      } })
-    }
-  }
-
   const openCard = useCallback((url, card, indexState) => {
     writeHistory(location.href, { replace: true, state: {
-      ...history.state, catalogueIndex: { ...indexState, view, query, card }
+      ...history.state, catalogueIndex: { ...indexState, view, card }
     } })
-    writeHistory(url, { state: { catalogueFrom: view } })
-  }, [query, view])
+    // The search is the index's, not the record's.
+    const record = new URL(url, location.href)
+    record.searchParams.delete(SEARCH_KEY)
+    writeHistory(record, { state: { catalogueFrom: view } })
+  }, [view])
 
   const closeCard = useCallback((card, fallback) => {
     if (history.state?.catalogueFrom === view) {

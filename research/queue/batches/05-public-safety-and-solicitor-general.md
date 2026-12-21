@@ -18,7 +18,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 
 | Parent today | 2025 | 2020 | 2015 | 2010 | 2005 | 2002 |
 |---|---|---|---|---|---|---|
-| Ministry of Public Safety and Solicitor General | Ministry of Public Safety and Solicitor General | Ministry of Public Safety and Solicitor General | Ministry of Justice | Ministry of Attorney General | Ministry of Attorney General | Ministry of Attorney General |
+| Ministry of Public Safety and Solicitor General | Ministry of Public Safety and Solicitor General | Ministry of Public Safety and Solicitor General | Ministry of Public Safety and Solicitor General | Ministry of Attorney General | Ministry of Attorney General | Ministry of Attorney General |
 
 **Sources that work** (checked 2026-09-30): Estimates `https://www.bcbudget.gov.bc.ca/<year>/pdf/<year>_Estimates.pdf` (2020 onward) or `https://www.bcbudget.gov.bc.ca/<year>/estimates/<year>_Estimates.pdf` (2010–2019); for 2002–2009 start at `https://www.bcbudget.gov.bc.ca/<year>/default.htm` (per-ministry service plans at `<year>/sp/<ministry>/<ministry>.pdf`, Estimates under `<year>/est/toc.htm`). Service plans from 2010 are at `https://www.bcbudget.gov.bc.ca/<year>/sp/pdf/ministry/<abbr>.pdf`, where the abbreviation varies by year; find it from the year's `default.htm`. Beyond these: BC Laws for Acts and orders in council, news.gov.bc.ca for announcements (2001 onward), BC Archives authority records, and the Wayback Machine for old gov.bc.ca pages.
 

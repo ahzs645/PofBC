@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { SafetyAuthorityHistory } from './SafetyAuthorityHistory.jsx'
 // The gallery: marks the generator does not make, grouped by whose they are.
 //
@@ -64,6 +65,9 @@ import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { movedGalleryPlace } from './movedGalleryPlaces.js'
 import { galleryPlaceUrl } from './galleryPlace.js'
 import { writeHistory } from '../site/browserHistory.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText, useAddressText } from '../site/useAddressText.js'
 import {
   AllLogos, CurrentOrganizations, FormerOrganizations, GalleryModeSwitch, GallerySources, GalleryTimeline, LogoChanges, TimelineScrubber
 } from './GalleryModes.jsx'
@@ -212,7 +216,7 @@ const PROVENANCE_SENTENCES = {
   published_vector: 'Vector artwork recovered from a published source, with that source recorded.',
   published_raster: 'An image recovered from a published source, with that source recorded.',
   third_party_reconstruction: 'An existing third-party redraw, retained with its attribution. It is not an original historical master.',
-  reconstructed: 'The project redrew this mark from reference images or documented design rules.',
+  reconstructed: 'Redrawn from reference images or documented design rules.',
   synthetic_name_variant: 'A generated interpretation (a name set in a style it never had), and not an ' +
     'authentic historical mark.'
 }
@@ -227,6 +231,8 @@ const FIDELITY_SENTENCES = {
 // An unknown date is said to be unknown, never left to read as "did not exist" (QA_CASES 19).
 const DATE_SENTENCES = {
   documented_adoption: (years) => `${years}, from a record of its adoption.`,
+  sighting: (years) => `Seen ${years}. No record of its adoption gives the day.`,
+  reported: (years) => `Reported ${years}. No record of its adoption gives the day.`,
   first_observation: (years) => `First seen ${years}.`,
   dated_specimen: (years) => `Seen in the cited specimen dated ${years}.`,
   estimated_era: (years) => `Estimated: ${years}.`,
@@ -326,11 +332,11 @@ export const AboutCollection = ({ collection }) => {
       groups.set(sentence, [...(groups.get(sentence) ?? []), entry])
     }
     const detail = groups.size === 1
-      ? [...groups.keys()][0]
+      ? datesInText([...groups.keys()][0])
       : (
         <ul className="gallery__facts-groups">
           {[...groups].map(([sentence, group]) => (
-            <li key={sentence}><span className="gallery__facts-who">{whoOf(collection, group)}.</span> {sentence}</li>
+            <li key={sentence}><span className="gallery__facts-who">{whoOf(collection, group)}.</span> {datesInText(sentence)}</li>
           ))}
         </ul>
         )
@@ -370,7 +376,7 @@ const Detail = ({ entry, onClose }) => {
         <h2>{entry.label}</h2>
         {onClose && <button type="button" className="button button--ghost" onClick={onClose}>Back</button>}
       </div>
-      <p className="gallery__note">{entry.note}</p>
+      <p className="gallery__note">{datesInText(entry.note)}</p>
 
       <div className="gallery__editor">
         <PreviewBackground white={white} onToggle={() => setWhite(!white)}>
@@ -483,12 +489,12 @@ const OneOffEntry = ({ entry, onOpen, theme, onOpenGovernment, said = [] }) => (
       <h2>{entry.label}</h2>
       <span className="gallery__years">
         {entry.markRole && `${MARK_ROLE_LABELS[entry.markRole]} · `}
-        {entry.years}
+        {datesInText(entry.years)}
         {timelineOf(entry) && ` · ${timelineOf(entry).eras.length} eras`}
       </span>
     </div>
     {/* Two lines here; the mark's own page has the rest. */}
-    <p className="gallery__note gallery__note--clamped" title={entry.note}>{entry.note}</p>
+    <p className="gallery__note gallery__note--clamped" title={entry.note}>{datesInText(entry.note)}</p>
     {/* A collected file's dates are the line above, so its card does not say them twice; nor does a
         card repeat a chip every card in its collection carries. */}
     <Chips
@@ -541,7 +547,7 @@ export const CollectionCard = ({ collection, onOpen, theme, href, coverEntry, ch
         dangerouslySetInnerHTML={{ __html: tileArt(cover, theme, { cover: true }) }}
       />}>
         <span className="gallery__note">{collection.body}</span>
-        {specimen && <span className="gallery__note gallery__specimen">{specimen.label} · {specimen.years}</span>}
+        {specimen && <span className="gallery__note gallery__specimen">{specimen.label} · {datesInText(specimen.years)}</span>}
         {/* A collection holding only secondary marks shows one, and says what it is. */}
         {!specimen && cover?.markRole && <span className="gallery__note gallery__specimen">{MARK_ROLE_LABELS[cover.markRole]}</span>}
         <span className="gallery__years">
@@ -618,7 +624,7 @@ const Sources = ({ sources }) => sources?.length > 0 && (
         {/* A printed source not found online is named, with no link. */}
         {source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : <cite>{source.title}</cite>}
         {source.archive && <> (<a href={source.archive} target="_blank" rel="noreferrer">archived copy</a>)</>}
-        {source.locator && <span className="gallery__sources-locator">, {source.locator}</span>}
+        {source.locator && <span className="gallery__sources-locator">, {datesInText(source.locator)}</span>}
       </span>
     ))}
   </p>
@@ -627,7 +633,7 @@ const Sources = ({ sources }) => sources?.length > 0 && (
 const TimelineRenames = ({ rows, direction, onChooseCollection }) => rows.filter(isTimelineRename).map((row) => (
   <li key={row.id}>
     <HistoryCollectionLink className="gallery__timeline-link" row={row} onChooseCollection={onChooseCollection}>
-      <span className="gallery__timeline-years">{row.collection.years}</span>
+      <span className="gallery__timeline-years">{datesInText(row.collection.years)}</span>
       <span className="gallery__timeline-label">{row.label}</span>
       <span className="gallery__timeline-count">{direction === 'predecessors' ? 'Previous name' : 'Next name'}</span>
     </HistoryCollectionLink>
@@ -656,7 +662,7 @@ export const Timeline = ({ eras, current, onPick, history, onChooseCollection, c
                 event.preventDefault()
                 onPick(era.id)
               }}>
-              <span className="gallery__timeline-years">{era.years}</span>
+              <span className="gallery__timeline-years">{datesInText(era.years)}</span>
               <span className="gallery__timeline-label">{era.shortLabel ?? era.label}</span>
               <span className="gallery__timeline-count">{STATUS_COUNT[eraStatus(era)](era.entries.length)}</span>
             </a>
@@ -745,7 +751,7 @@ const hostOf = (url) => {
 /** What an era's dates rest on, in a sentence, for an era the identity records do not cover. */
 const EraDates = ({ era }) => era.applicability && (
   <p className="gallery__era-dates">
-    {APPLICABILITY[era.applicability.kind]}: {era.applicability.years}. {era.applicability.note}
+    {APPLICABILITY[era.applicability.kind]}: {datesInText(era.applicability.years)}. {datesInText(era.applicability.note)}
   </p>
 )
 
@@ -786,9 +792,9 @@ export const EraSection = ({ era, theme, onOpen, openId, onOpenInGenerator, href
       <div className="gallery__era-text">
         <div className="gallery__head">
           <h2 id={`${era.id}-heading`} tabIndex={-1}>{era.label}</h2>
-          <span className="gallery__years">{era.years}</span>
+          <span className="gallery__years">{datesInText(era.years)}</span>
         </div>
-        <p className="gallery__note">{era.note}</p>
+        <p className="gallery__note">{datesInText(era.note)}</p>
         <Chips labels={said} title={fidelities.size === 1 ? FIDELITY[[...fidelities][0]] : undefined} />
         <EraMore era={era} />
       </div>
@@ -882,6 +888,14 @@ const readMark = () => {
  */
 const writePlace = (collection, mark, subject, coverage, filters, browse) => {
   if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { collection, mark, subject, coverage, filters, browse }))
+}
+
+/** What the address names that is not in the gallery: a mark, an organization or a collection. */
+const readMissing = () => {
+  const [mark, subject, logos] = ['mark', 'subject', 'logos'].map(readParam)
+  if (mark && !findGalleryEntry(mark)) return 'Logo'
+  if (subject && !identitySubjectById(subject)) return 'Organization'
+  return logos && !collectionById(logos) ? 'Collection' : null
 }
 
 /** The first page's way through the logos, and the timeline's year, as the address bar has them. */
@@ -1064,10 +1078,18 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const [showCoverage, setShowCoverage] = useState(() => readParam('coverage') === '1')
   const [mode, setMode] = useState(readMode)
   const [year, setYear] = useState(readYear)
+  const [query, setQuery] = useAddressText()
+  const [organizationType, setOrganizationType] = useState(readCategory)
   const open = openId && findGalleryEntry(openId)
   const editorVersion = open?.editorVersions?.find((version) => version.id === openId) ?? open?.editorVersions?.[0]
   const collection = collectionById(collectionId)
   const subject = identitySubjectById(subjectId)
+  const [missing, setMissing] = useState(readMissing)
+  usePageTitle(missing ? `${missing} not found`
+    : subject ? subject.name
+      : showCoverage ? 'Identity register'
+        : [open && open.label !== collection?.label && open.label, collection?.label])
+  const notice = missing && <RecordNotFound noun={missing} />
 
   const navigate = useNavigate()
 
@@ -1089,7 +1111,8 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
     setOpenId(nextMark)
     setSubjectId(nextSubject)
     setShowCoverage(coverage)
-    writePlace(nextCollection, nextMark, nextSubject, coverage, filters, { mode, year, category: organizationType })
+    setMissing(null)
+    writePlace(nextCollection, nextMark, nextSubject, coverage, filters, { query, mode, year, category: organizationType })
     setArrival({ from: collectionId, key: pageKey(nextCollection, nextMark, nextSubject, coverage) })
   }
   // App remounts views on history navigation; the listener also makes the standalone review work.
@@ -1098,6 +1121,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       setCollectionId(readCollection()); setOpenId(readMark())
       setSubjectId(readParam('subject')); setShowCoverage(readParam('coverage') === '1')
       setMode(readMode()); setYear(readYear()); setOrganizationType(readCategory())
+      setMissing(readMissing()); setQuery(readAddressText())
     }
     globalThis.addEventListener?.('popstate', restore)
     return () => globalThis.removeEventListener?.('popstate', restore)
@@ -1127,14 +1151,12 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const openSubject = (id) => go(null, null, id)
   const openRegister = (filters) => go(null, null, null, true, filters)
 
-  // Search, on the first page. The slash key reaches it from any page of the gallery; Cmd-K (Ctrl-K
+  // Search, on the first page and in its address. The slash key reaches it from any page of the gallery; Cmd-K (Ctrl-K
   // elsewhere) is the search of the whole site.
-  const [query, setQuery] = useState('')
-  const [organizationType, setOrganizationType] = useState(readCategory)
   const sections = useMemo(() => gallerySections(organizationType), [organizationType])
   // The mode and year change the page in place, so they replace the address rather than add to it.
   const replaceBrowse = useCallback((browse) => {
-    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { browse: { category: organizationType, ...browse } }), { replace: true })
+    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { browse: { query: readAddressText(), category: organizationType, ...browse } }), { replace: true })
   }, [organizationType])
   const pickYear = useCallback((value) => {
     setYear(value)
@@ -1228,7 +1250,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       {councilTimeline}
     </IdentitySubjectDetail>
   </div>
-  if (showCoverage || subjectId) return <div className="gallery"><IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
+  if (showCoverage || subjectId) return <div className="gallery">{notice}<IdentityCoverageBrowser onHome={home} onOpenSubject={openSubject} /></div>
 
   if (open) {
     return (
@@ -1266,6 +1288,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   if (!collection) {
     return (
       <div className="gallery" ref={browsePage}>
+        {notice}
         <div className="gallery__mode-bar">
           <GalleryModeSwitch value={mode} onChange={(value) => {
             if (value === mode) return
@@ -1298,7 +1321,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
                       ? <>
                         {!organizationType && <IdentityCoverageOverview onOpenRegister={openRegister} />}
                         {!organizationType && WANTED.length > 0 && (
-                          <Disclosure summary="Missing artwork" hint={`No verified artwork found as of ${WANTED_AS_OF}`}>
+                          <Disclosure summary="Missing artwork" hint={`No verified artwork found as of ${formatDate(WANTED_AS_OF)}`}>
                             {() => <div className="gallery__collections">
                               {WANTED.map((item) => <WantedCard key={item.id} item={item} onOpenGovernment={onOpenGovernment} />)}
                             </div>}
@@ -1347,6 +1370,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
 
   return (
     <div className="gallery">
+      {notice}
       {crumbs}
       <CollectionHead collection={collection} onOpenGovernment={onOpenGovernment} />
       <p className="gallery__intro">{collection.intro}</p>

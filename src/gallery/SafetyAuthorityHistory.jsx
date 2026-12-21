@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { Fragment } from 'react'
 
 const former = 'collected-bc-safety-authority'
@@ -47,7 +48,7 @@ export function SafetyAuthorityHistory({ onChooseCollection }) {
     <section className="gallery__shelf" key={title} aria-label={title}>
       <h2 className="gallery__shelf-title">{title}</h2>
       <ul className="gallery__history-records">{rows.map(([heading, note, links]) =>
-        <li key={heading}><strong>{heading}</strong><p>{note}</p>
+        <li key={heading}><strong>{datesInText(heading)}</strong><p>{datesInText(note)}</p>
           <p className="gallery__sources">{links.map((item, i) => <Fragment key={item.label}>{i > 0 && ' · '}{link(item)}</Fragment>)}</p>
         </li>
       )}</ul>

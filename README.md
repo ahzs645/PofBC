@@ -1,7 +1,7 @@
 # Province of British Columbia — logo generator
 
-A Vite app that builds the Province's lockups — four identities' worth, spanning the crest era to
-the marks in use today — for any ministry, in any colourway, and exports them as SVG, PDF, PNG,
+A Vite app that builds the Province's lockups — five identities' worth, from the
+historic arms and the crest era to the marks in use today — for any ministry, in any colourway, and exports them as SVG, PDF, PNG,
 WebP or JPEG. The rendering core underneath it is plain JavaScript with no framework dependency, so
 it can be reused from another app, a build script or a server.
 
@@ -195,7 +195,7 @@ adds five original employee schedules with source controls and a documented repl
 
 ---
 
-## Four identities
+## Five identities
 
 **Departmental Logos** is a separate view in the title menu (`?view=internal`). It
 opens on Forests and the Department of Travel Industry. Travel Industry opens its
@@ -235,14 +235,14 @@ the lettering editor or its options.
 An **Identity** switch at the top of the controls chooses between them. They have almost nothing in
 common, so most of the panel changes with it.
 
-| | Crest | Flag | Arms | Current |
-|---|---|---|---|---|
-| What it is | The crest lockups, from the supplied artwork | BC beside the waving provincial flag | The coat of arms with the BRITISH COLUMBIA wordmark | The Province's published ministry marks |
-| Wording | Any ministry, any second line, any wrapping | Any, plus an optional province line and a third line | Any, plus a trailing line | Any, typeset in the marks' own alphabet |
-| Lockups | Four | Three symbols × two placements | Three arrangements × two placements | One per ministry |
-| Colour | Anything, mark and type independently | Three flag palettes, plus ink | Anything | Four official colourways |
-| Language | — | — | — | English and French |
-| How it is made | Drawn from parts on every render | Drawn from parts | Drawn from parts | Published mark, typeset wording |
+| | Crest | Flag | Arms | Historic | Current |
+|---|---|---|---|---|---|
+| What it is | The crest lockups, from the supplied artwork | BC beside the waving provincial flag | The coat of arms with the BRITISH COLUMBIA wordmark | Fixed headings from old documents ([below](#historic-document-arms)) | The Province's published ministry marks |
+| Wording | Any ministry, any second line, any wrapping | Any, plus an optional province line and a third line | Any, plus a trailing line | Fixed | Any, typeset in the marks' own alphabet |
+| Lockups | Four | Three symbols × two placements | Three arrangements × two placements | Four layouts | One per ministry |
+| Colour | Anything, mark and type independently | Three flag palettes, plus ink | Anything | Arms and lettering independently | Four official colourways |
+| Language | — | — | — | — | English and French |
+| How it is made | Drawn from parts on every render | Drawn from parts | Drawn from parts | A traced arms with outlined stand-in lettering | Published mark, typeset wording |
 
 Every era keeps its **own background and ink**, because their palettes have nothing to do with each
 other. Switching identity leaves each side as you had it. Sharing them was a bug twice over: the
@@ -284,8 +284,8 @@ today, orange. BCLC's runs from the sun-and-waves lockup to the lowercase `bclc`
 its later purple, coral and yellow palette. **BC Ferries**, from a third package, runs from its
 first name, the British Columbia Toll Authority Ferry System (three wordmarks, 1960 to 1964, rebuilt in
 substitute lettering, in [`artwork/bc-ferries/toll-authority/`](artwork/bc-ferries/toll-authority)), through
-the dogwood flag of the 1960s and the geometric dogwood beside "BC FERRIES" (about 1978) to the wave of
-2 April 2003, which came in with the company that replaced the Crown corporation. **WorkSafeBC**, from
+the dogwood flag of the 1960s and the geometric dogwood beside "BC FERRIES" (about 1978) to the wave the
+company announced on 2 April 2003, which came in with the company that replaced the Crown corporation. **WorkSafeBC**, from
 a fourth, has the 1983 province-and-worker mark and today's black-and-orange wordmark, both rebuilt,
 with its documented 1968 design kept as an empty era until a picture of it turns up. **BC Transit**,
 from a fifth, has its blue-and-green loop (by 2009), with its earlier flag lockups kept as an empty
@@ -464,7 +464,7 @@ same logo — all handled by the extraction rather than papered over.
 
 ## The four lockups
 
-These are the **Crest** identity's, the first of the four. The first three are reconstructed from
+These are the **Crest** identity's, one of the five identities above. The first three are reconstructed from
 the supplied Illustrator exports in [`artwork/`](artwork),
 and each keeps that file's own type size, leading and tracking — they were set individually and do
 not agree with each other, so the differences are preserved rather than averaged away.
@@ -783,8 +783,11 @@ its SVG, method, basis asset ID and note. Use `dark` for white artwork. Run
 ## Signs
 
 **Signs** in the title menu (`?view=signs`) works as Posters does, on the same stage: signs grouped by
-series, each opening with hidden hotspots, a panel per part, a tour and export. The first is the
-British Columbia Forest Service's triangular **LOOKOUT** sign: click the red wordmark, BRITISH
+series, each opening with hidden hotspots, a panel per part, a tour and export. The series
+are the Forest Service's fire signs, fire danger rating boards (1960s to 2025, in 2D and 3D), the *Entering
+British Columbia* highway signs, the Province's caution, warning and danger templates and welcome signs, a
+Fish & Wildlife Branch angling notice, the Provincial Parks Branch's proposed park symbols, and the Revelstoke bear
+awareness window sign. One to start with is the British Columbia Forest Service's triangular **LOOKOUT** sign: click the red wordmark, BRITISH
 COLUMBIA up its slopes, FOREST SERVICE along the base, or its two green frames. The wordmark's panel
 says what fire lookouts were, from the Province's 2012 release on restoring them; the service's
 links on to its marks in Departmental Logos and to its posters and badges.
@@ -844,8 +847,8 @@ The disclosure below the viewer contains the outline study, size observations an
 The selected simulation width is independent of the specimen’s estimated width.
 
 **Patches** in the title menu (`?view=patches`) is the patch library of
-[Patcher](https://github.com/ahzs645/patcher), a git submodule at `vendor/patcher`. Its 125 cards cover
-149 patch designs and variants from the BC Forestry Patch Atlas, grouped by organization under sectors. The atlas
+[Patcher](https://github.com/ahzs645/patcher), a git submodule at `vendor/patcher`. Its cards cover
+the patch designs and variants from the BC Forestry Patch Atlas, grouped by organization under sectors. The atlas
 lists a design once per photograph it appears in; Patcher merges those into one patch (the Parks scenic
 arch, seen in five photographs, is one card), and the viewer links every photograph. Some designs use a better drawing supplied to Patcher in
 place of the atlas's (the Parks Branch elk roundel, the Recreation and Conservation arch, the scenic
@@ -1163,7 +1166,8 @@ put both under `public/paper-models/<series>/`, and add it to `src/paper-models/
 
 ## Identification cards
 
-**Cards** in the Objects menu (`?view=cards`) includes four historical Conservation Officer card
+**Cards** in the Objects menu (`?view=cards`) holds the Forest Service's *England Expects* fire-prevention
+card, the standard and gold CareCards, and four historical Conservation Officer card
 studies: Leighton, Sinclair, Lenfesty and Fowkes. Each retains its
 original scan, a reproducible authored SVG layout, an outlined export, an editable Template
 Printer package and explicit source/uncertainty notes. The Leighton drawing contains no raster
@@ -1326,13 +1330,20 @@ kept in the address — `?view=posters&poster=dont-drop-it&part=credit` — so a
 | Series | Posters |
 |---|---|
 | Ministry of Environment | **Coastal Forest** (1979–86), with its live crest-lockup studio |
-| British Columbia Forest Service | **REWARD — A Living Forest**, **Enjoy & Protect our Forests** |
+| British Columbia Forest Service | Thirteen notices, campaign posters and advertisements, among them **FIRE NOTICE!**, **REWARD — A Living Forest** and **Enjoy & Protect our Forests** |
 | B. C. Forest Service fire prevention | **DON’T DROP IT!**, **Don’t gamble with FIRE** and **Be Careful** (the two decals appear in Protection Bulletin No. 3, 1960) |
 | Ministry of Forests, Forest Practices Branch | **Wildlife Trees** (about 2001, from the artist’s mark), told as a story too |
 | Noxious Weeds, the same branch’s campaign | **Shattering the Environment** and **Explosion in Slow Motion** (posters, March 2000), each told as a story |
+| Department of Public Works | **Rule of the Road** (1920 and 1921) |
+| Ministry of Health | **BC’s New CareCard.** |
+| Super, Natural British Columbia | Three tourism advertisements |
+| British Columbia Aviation Council | **Air Facilities Map** cover |
+| Expo 86 | Two art posters and **Our British Columbia**, a pavilion film poster |
+| Revelstoke Bear Awareness Program | **We Are Bear Aware** (1997) |
 
 **Stickers** (`?view=stickers`) uses the same viewer. It includes the B.C. Forest Service
-**Prevent Forest Fires** sticker, **I ♥ BC PARKS**, and both BC Ferries car decals.
+**Prevent Forest Fires** sticker, its Airtanker Operations and Wildfire Management decals,
+**I ♥ BC PARKS**, and both BC Ferries car decals.
 Old poster links for the ferry decals open their sticker pages and retain the selected part.
 
 The panels link on: the emblem on either Forest Service poster opens the evergreen emblem in
@@ -1384,6 +1395,28 @@ across it), `hit: 'shape'` makes the drawn shapes of the layer the hotspot inste
 series is one more entry in `SERIES`. `src/posters/catalogue.test.js` checks that every part sits on
 its drawing, names layers the drawing has, and that every link lands somewhere that exists. The
 supplied reconstruction packages are in [`artwork/posters/`](artwork/posters/README.md).
+
+---
+
+## Airports, arms, publications, certificates and careers
+
+Five smaller sections, each a view in the title menu:
+
+- **Airports** (`?view=airports`): the province's land airports, water aerodromes and heliports, with
+  the artwork found for the ones that have a mark. `airport` opens one; the research
+  is in [`research/identity/airports-2026-11-25/`](research/identity/airports-2026-11-25).
+- **Coats of Arms** (`?view=arms`): the Province's arms with their dated specimens from the 1895 design on,
+  and the arms of universities, colleges, public bodies and municipalities. `holder` opens one.
+- **Publications** (`?view=publications`): Provincial Museum handbooks, Recreation and Conservation annual
+  reports, forest and outdoor-safety guides, turned over as books in 3D. Adding a book is a
+  folder: see [`src/publications/README.md`](src/publications/README.md).
+- **Certificates** (`?view=certificates`): a 1961 Certificate of Training as a specimen, a reconstruction and
+  a form to fill in, with a guilloché border generator (`src/certificates/bc-guilloche-generator.mjs`).
+- **Careers** (`?view=careers`): the career pages of public bodies and local governments, and saved
+  CivicInfo BC job searches. The links come from
+  `src/government/organizationLinks.json`.
+
+Police Services has [its own guide](docs/police/README.md).
 
 ---
 
@@ -1856,7 +1889,7 @@ a verified recruiting page, `careersSearch` opens CivicInfo BC with the employer
 Beneath it, a **timeline** runs from Confederation in 1871 to today. Moving it carries every body
 from where it stood to where it stands in the new year, so a reorganisation can be watched rather
 than inferred. The strip shows the premiers by party, each election, how many ministries changed
-each year, and the four identities this generator draws. That last strip is the point of putting
+each year, and the four government-wide identities this generator draws. That last strip is the point of putting
 the two together: a ministry chosen on the timeline is shown in **the lockup of its own year**
 (the flag for 1986, the arms for 2003, the sun and mountains since 2005) and opens in the
 generator in that identity.
@@ -1981,6 +2014,26 @@ says whom the franchise left out.
 
 The year and the chosen body are in the address bar (`?view=government&year=1986&node=…`), so a
 view can be shared. The view loads only when opened, as the gallery does.
+
+## What every view shares
+
+These are each kept in one place, so changing it there changes the whole site.
+`src/site/viewStandards.test.js` fails when a view goes its own way, and when a new view is not listed in it.
+
+| What | Where |
+|---|---|
+| How a date reads ("2 December 1996") | `DATE_ORDER` in `src/site/dates.js`; `'month-first'` turns the whole site to "December 2, 1996" |
+| The browser tab's title, naming the open record | `usePageTitle` in `src/site/pageTitle.js` |
+| What a link to a missing record says | `src/site/RecordNotFound.jsx` |
+| Search kept in the address (`q`) | `src/site/useAddressText.js` |
+| Search box, filters, result count and "Show more" | `src/site/ui/Directory.jsx`; `DIRECTORY_PAGE` is how many a list shows first |
+| Dropdowns | `src/site/ui/Select.jsx` |
+| Phone text no smaller than 16px in fields, so iPhones do not zoom in | the last rule in `src/site/site.css` |
+
+Every pull request runs the full test suite, a render of the catalogue pages (`npm run check:views`), and a check
+that the generated government and salary research is current (`.github/workflows/pull-request.yml`).
+
+---
 
 ## Updating the ministry list
 

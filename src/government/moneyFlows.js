@@ -9,6 +9,7 @@
 // as "paid nobody". The five data rules in the feature's contract are the brief; each function says
 // which one it serves.
 
+import { formatDate as formatSiteDate, monthName } from '../site/dates.js'
 import { MONEY_NODES, MONEY_RELEASE, MONEY_YEARS } from './moneyIndex.js'
 import { FINANCE_INDEX, FINANCE_TABLE_YEARS } from './financeIndex.js'
 import { episodeById, predecessorsOf, successorsOf } from './episodes.js'
@@ -356,19 +357,10 @@ export const formatCompact = (value) => {
   return `${sign}$${whole.format(Math.round(size))}`
 }
 /** "12 April 2024", from an ISO date. */
-export const formatDate = (iso) => {
-  if (!iso) return '—'
-  const [year, month, day] = iso.split('-').map(Number)
-  return `${day} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1]} ${year}`
-}
+export const formatDate = (iso) => formatSiteDate(iso, { missing: '—' })
 export const periodText = (period) => `${period.label} (${formatDate(period.start)} to ${formatDate(period.end)})`
-const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 /** "1 Apr 2024", from an ISO date: for the short labels on a total. */
-export const formatShortDate = (iso) => {
-  if (!iso) return '—'
-  const [year, month, day] = iso.split('-').map(Number)
-  return `${day} ${MONTHS_SHORT[month - 1]} ${year}`
-}
+export const formatShortDate = (iso) => formatSiteDate(iso, { short: true, missing: '—' })
 /** "1 Apr 2024 – 31 Mar 2025": a schedule's real dates, whatever its label. */
 export const periodRange = (period) => `${formatShortDate(period.start)} – ${formatShortDate(period.end)}`
 
@@ -462,7 +454,6 @@ export const coverageSummary = (node, id = null) => {
   if (!parts.length && node.f) return 'Financial records only: no payment relationship matched'
   return parts.join(' · ').replace(/^./, (first) => first.toUpperCase())
 }
-const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 /**
  * An organization's own schedules of a kind (`supplierPayment` or `grant` in MONEY_YEARS) by their own
  * labels, with their period where it is not April to March or a calendar year: "2024-25, 2025-26 (2
@@ -475,7 +466,7 @@ export const ownScheduleText = (id, key, index = MONEY_YEARS) => {
   const shapes = [...new Set(list.map((schedule) => `${schedule.start.slice(5)}|${schedule.end.slice(5)}`))]
   const [start, end] = shapes[0].split('|')
   const usual = (start === '04-01' && end === '03-31') || (start === '01-01' && end === '12-31')
-  const period = shapes.length === 1 && !usual ? `, ${labels.length === 1 ? '' : 'each '}${MONTH_NAMES[Number(start.slice(0, 2)) - 1]} to ${MONTH_NAMES[Number(end.slice(0, 2)) - 1]}` : ''
+  const period = shapes.length === 1 && !usual ? `, ${labels.length === 1 ? '' : 'each '}${monthName(Number(start.slice(0, 2)))} to ${monthName(Number(end.slice(0, 2)))}` : ''
   return `${labels.join(', ')} (${labels.length} ${labels.length === 1 ? 'schedule' : 'schedules'}${period})`
 }
 

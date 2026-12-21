@@ -3,6 +3,7 @@
 // year. Each is styled in site.css (.salaries-strip, .salaries-picker, .salaries-chart) with the
 // government view's colours where it sits inside that view.
 
+import { datesInText } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { formatMoney } from './money.js'
 import { labelPlan } from './labelPlan.js'
@@ -203,7 +204,7 @@ export const PeriodRange = ({ years, counts, value, onChange, single = false, on
           </div>}
           {groups.map((group) => (
             <section key={group.kind} className="salaries-range__group" aria-label={group.title}>
-              <h3 className="salaries-range__group-title">{group.title} <span>{group.note}</span></h3>
+              <h3 className="salaries-range__group-title">{group.title} <span>{datesInText(group.note)}</span></h3>
               <div className="salaries-range__chips" onPointerLeave={() => setHover(null)}>
                 {group.indexes.map((at) => (
                   <button

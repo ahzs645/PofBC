@@ -7,7 +7,8 @@ import { indexGroups, searchInitiatives } from './initiativeModel.js'
 import { InitiativeParts, coverFile, coverUrl } from './InitiativeParts.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { SiteLink } from '../site/navigation.jsx'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import './initiatives.css'
@@ -50,12 +51,7 @@ export const InitiativesView = () => {
     return () => { cancelled = true }
   }, [initiative, attempt])
 
-  useEffect(() => {
-    setDocumentMeta({
-      title: documentTitle(initiative?.title, 'Initiatives'),
-      description: initiative?.summary ?? INDEX_DESCRIPTION
-    })
-  }, [initiative])
+  usePageTitle(initiative?.title ?? (place.initiative && 'Initiative not found'), initiative?.summary ?? INDEX_DESCRIPTION)
 
   const open = (event, id) => {
     if (!plainClick(event)) return
@@ -81,17 +77,20 @@ export const InitiativesView = () => {
     setPlace(readInitiativePlace())
   }
 
-  if (place.initiative) return <main className="initiatives">
+  if (place.initiative && !initiative) return <div className="initiatives">
+    <RecordNotFound noun="Initiative"><SiteLink to={{ view: 'initiatives' }}>Browse all initiatives →</SiteLink></RecordNotFound>
+  </div>
+
+  if (place.initiative) return <div className="initiatives">
     <Breadcrumbs label="Initiatives" steps={[
       { label: 'All initiatives', href: '?view=initiatives', onClick: back },
       ...ancestors.map((program) => ({ label: program.title, to: { view: 'initiatives', initiative: program.id } })),
-      { label: initiative?.title ?? 'Unknown initiative' }
+      { label: initiative.title }
     ]} />
-    {!initiative ? <div className="initiatives__empty"><h2>Initiative not found</h2><p>This initiative is not in the catalogue. Browse the available initiatives using the link above.</p></div>
-      : error ? <div className="initiatives__empty" role="alert"><h2>The initiative could not load</h2><p>Please try again.</p><button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button></div>
+    {error ? <div className="initiatives__empty" role="alert"><h2>The initiative could not load</h2><p>Please try again.</p><button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button></div>
         : detail?.id === initiative.id ? <InitiativeDetail key={detail.id} initiative={detail} entry={initiative} parent={ancestors.at(-1)} parts={initiativeParts(initiative.id)} place={place} onChange={changeSection} />
           : <p className="initiatives__loading" role="status">Loading {initiative.title}…</p>}
-  </main>
+  </div>
 
   const results = searchInitiatives(query, INITIATIVES)
   const groups = indexGroups(results, INITIATIVES)
@@ -102,7 +101,7 @@ export const InitiativesView = () => {
   const toggle = (id) => setExpandedPrograms((current) => current.includes(id)
     ? current.filter((item) => item !== id) : [...current, id])
 
-  return <main className="initiatives">
+  return <div className="initiatives">
     <div className="initiatives__toolbar">
       <h2 aria-live="polite">{results.length} {results.length === 1 ? 'initiative' : 'initiatives'}</h2>
       {!searching && programs.length > 0 &&
@@ -145,5 +144,5 @@ export const InitiativesView = () => {
       })}
     </div>}
     {!results.length && <div className="initiatives__empty"><h3>No matching initiatives</h3><p>Try a program, campaign or organization name.</p><button type="button" onClick={() => setQuery('')}>Show all initiatives</button></div>}
-  </main>
+  </div>
 }

@@ -1,3 +1,4 @@
+import { formatDate } from '../site/dates.js'
 import { SCHOOL_DISTRICT_DATA } from './districtData.js'
 import { currentDistrictId } from './districtIds.js'
 export { currentDistrictId, formerDistrictId } from './districtIds.js'
@@ -57,14 +58,7 @@ export const searchDistricts = ({ query = '', scope = 'current' } = {}) => {
     return words.every((word) => text.includes(word))
   })
 }
-export const formatHistoryDate = (date) => {
-  if (!date) return 'Date unconfirmed'
-  if (/^\d{4}$/.test(date)) return date
-  if (/^\d{4}-\d{4}$/.test(date)) return date.replace('-', '–')
-  if (/^\d{4}-\d{2}$/.test(date)) return new Intl.DateTimeFormat('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}-01T00:00:00Z`))
-  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
-  return date
-}
+export const formatHistoryDate = (date) => /^\d{4}-\d{4}$/.test(date ?? '') ? date.replace('-', '–') : formatDate(date, { missing: 'Date unconfirmed' })
 export const districtHistory = (record) => {
   const establishmentEvent = record.events.some((event) => ['established', 'amalgamation'].includes(event.type) && event.date === record.established?.date)
   return [

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { RelatedLinks } from './InitiativeParts.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { Select } from '../site/ui/Select.jsx'
 import './brandGuide.css'
 
 const PageText = ({ base, page }) => {
@@ -49,12 +50,12 @@ export const BrandGuide = ({ guide, source, requestedPage, onPage }) => {
     <div className="brand-guide__reader">
       <header><h4>{chapter.title}</h4><p>{chapter.description}</p></header>
       <div className="brand-guide__controls">
-        <label>Page <select value={page} onChange={(event) => select(Number(event.target.value))} aria-label="Guide page">
+        <label>Page <Select value={page} onChange={(value) => select(Number(value))} aria-label="Guide page">
           {guide.chapters.map((group) => <optgroup key={group.title} label={group.title}>{group.pages.map((name, i) => {
             const n = firstPage(group) + i
             return <option key={n} value={n}>{n}. {name}</option>
           })}</optgroup>)}
-        </select></label>
+        </Select></label>
         <div><button type="button" aria-label="Previous guide page" disabled={page === 1} onClick={() => select(page - 1)}>←</button>
           <button type="button" aria-label="Next guide page" disabled={page === pages.length} onClick={() => select(page + 1)}>→</button></div>
       </div>
@@ -71,9 +72,9 @@ export const BrandGuide = ({ guide, source, requestedPage, onPage }) => {
         {showText && <PageText base={base} page={page} />}
       </Disclosure>
       {showPalette && <section className="brand-guide__palette"><h4>Colour specifications</h4>
-        <label className="brand-guide__format">Colour values <select value={colourFormat} onChange={(event) => setColourFormat(event.target.value)}>
+        <label className="brand-guide__format">Colour values <Select value={colourFormat} onChange={setColourFormat}>
           <option value="screen">Screen (hex)</option><option value="process">CMYK</option><option value="spot">Pantone</option>
-        </select></label>
+        </Select></label>
         <ul>{guide.colours.map(([role, name, colour, process, spot]) => {
           const screen = guide.printOnly?.includes(name) ? 'Print only in guide' : colour
           const values = { screen, process, spot }

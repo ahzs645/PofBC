@@ -1,5 +1,6 @@
 // A sourced reading of Forest Service identity. Chapters and timeline share one evidence record;
 // the route carries the selected chapter so each stop can be bookmarked or opened in a new tab.
+import { datesInText } from '../site/dates.js'
 import { useEffect, useRef } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { ForestLogo } from './ForestArtwork.jsx'
@@ -42,8 +43,8 @@ function SourceList({ ids, compact = false }) {
   return <ul className={`forest-story__sources${compact ? ' forest-story__sources--compact' : ''}`}>
     {sources.map((source) => <li key={source.id}>
       <External href={source.url}>{source.title}</External>
-      {source.locator && <span className="forest-story__locator">{source.locator}</span>}
-      {!compact && source.note && <p>{source.note}</p>}
+      {source.locator && <span className="forest-story__locator">{datesInText(source.locator)}</span>}
+      {!compact && source.note && <p>{datesInText(source.note)}</p>}
     </li>)}
   </ul>
 }
@@ -73,7 +74,7 @@ function ChapterArtwork({ chapter }) {
         <div className="forest-story__image-well"><img src={media.src} alt={media.alt} loading="eager" decoding="async" /></div>
         <figcaption>
           <span className="forest-story__artifact-label">Archival source</span>
-          {media.caption && <p>{media.caption}</p>}
+          {media.caption && <p>{datesInText(media.caption)}</p>}
           {mediaSource && <External href={mediaSource.url}>{mediaSource.title}{mediaSource.locator ? ` · ${mediaSource.locator}` : ''}</External>}
         </figcaption>
       </figure>
@@ -86,8 +87,8 @@ function ChapterArtwork({ chapter }) {
       {related.length > 0 && <div className="forest-story__collection"><p className="forest-story__eyebrow">Related reconstructions</p>{related.map((logo) => <CollectionLink key={logo.id} logo={logo} small />)}</div>}
     </> : <div className="forest-story__document-card">
       <span className="forest-story__eyebrow">From the documentary record</span>
-      <p className="forest-story__document-date">{chapter.dateLabel}</p>
-      <p>{chapter.summary}</p>
+      <p className="forest-story__document-date">{datesInText(chapter.dateLabel)}</p>
+      <p>{datesInText(chapter.summary)}</p>
       <SourceList ids={chapter.sourceIds} compact />
     </div>}
   </aside>
@@ -107,7 +108,7 @@ function ChapterNavigation({ selectedId }) {
       {FOREST_STORY_CHAPTERS.map((chapter, index) => <li key={chapter.id}>
         <SiteLink ref={chapter.id === selectedId ? selected : undefined} to={forestStoryPlace(chapter.id)} aria-current={chapter.id === selectedId ? 'step' : undefined}>
           <span className="forest-story__chapter-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <span className="forest-story__chapter-date">{chapter.dateLabel}</span>
+          <span className="forest-story__chapter-date">{datesInText(chapter.dateLabel)}</span>
           <span className="forest-story__chapter-name">{chapter.title}</span>
         </SiteLink>
       </li>)}
@@ -124,9 +125,9 @@ function Chapter({ chapter, index }) {
     <ChapterNavigation selectedId={chapter.id} />
     <article className="forest-story__chapter" aria-labelledby="forest-story-chapter-title">
       <div className="forest-story__copy">
-        <p className="forest-story__eyebrow">Chapter {index + 1} of {FOREST_STORY_CHAPTERS.length}<span aria-hidden="true"> / </span><span>{chapter.dateLabel}</span></p>
+        <p className="forest-story__eyebrow">Chapter {index + 1} of {FOREST_STORY_CHAPTERS.length}<span aria-hidden="true"> / </span><span>{datesInText(chapter.dateLabel)}</span></p>
         <h3 id="forest-story-chapter-title" ref={heading} tabIndex={-1}>{chapter.title}</h3>
-        <p className="forest-story__summary">{chapter.summary}</p>
+        <p className="forest-story__summary">{datesInText(chapter.summary)}</p>
         <div className="forest-story__prose">{chapter.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}</div>
         {chapter.status && <Roles {...chapter.status} />}
         {chapter.relatedLinks?.length > 0 && <nav className="forest-story__related" aria-label="Related collection pages">
@@ -156,9 +157,9 @@ function Timeline() {
     </header>
     <ol className="forest-story__events">
       {FOREST_STORY_MILESTONES.map((event) => <li key={event.id} className="forest-story__event">
-        <div className="forest-story__event-date"><span>{event.dateLabel}</span><span className="forest-story__precision" data-precision={event.precision}>{PRECISION_LABELS[event.precision] ?? event.precision}</span></div>
+        <div className="forest-story__event-date"><span>{datesInText(event.dateLabel)}</span><span className="forest-story__precision" data-precision={event.precision}>{PRECISION_LABELS[event.precision] ?? event.precision}</span></div>
         <article className="forest-story__event-body" aria-labelledby={`forest-story-event-${event.id}`}>
-          <div className="forest-story__event-summary"><h4 id={`forest-story-event-${event.id}`}>{event.title}</h4><p>{event.detail}</p></div>
+          <div className="forest-story__event-summary"><h4 id={`forest-story-event-${event.id}`}>{event.title}</h4><p>{datesInText(event.detail)}</p></div>
           <Roles official={event.official} staff={event.staff} compact />
           <div className="forest-story__event-evidence"><SourceList ids={event.sourceIds} compact /><SiteLink className="forest-story__read-chapter" to={forestStoryPlace(event.chapterId)}>Read this chapter <span aria-hidden="true">→</span></SiteLink></div>
         </article>
@@ -174,7 +175,7 @@ export default function ForestStory({ mode = 'story', chapterId = null }) {
     <header className="forest-story__header">
       <p className="forest-story__eyebrow">{FOREST_STORY.kicker}</p>
       <h2>{FOREST_STORY.title}</h2>
-      <p>{FOREST_STORY.intro}</p>
+      <p>{datesInText(FOREST_STORY.intro)}</p>
     </header>
     {mode === 'timeline' ? <Timeline /> : chapter ? <Chapter chapter={chapter} index={index} /> : null}
     <aside className="forest-story__reading-note" aria-label="How to read the artwork dates">

@@ -1,8 +1,9 @@
+import { datesInText } from '../site/dates.js'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
-import { artworkKind, artworkLabel, logoForRecord, reconstructionFor } from './artwork.js'
+import { artworkLabel, logoForRecord, reconstructionFor } from './artwork.js'
 import deltaBadge from '../arms/artwork/cha-2322-badge-2.webp'
 
 const sourcePath = (file) => `${import.meta.env.BASE_URL}${file}`
@@ -55,7 +56,7 @@ export function PoliceArtwork({ record }) {
       : <Preview record={record} />}
     <div>
       <h4 id="police-identity-title">Identity and artwork · {label}</h4>
-      <p className="police__muted">{art.note}</p>
+      <p className="police__muted">{datesInText(art.note)}</p>
       {drawing && <p className="police__muted">{record.id === 'nelson-police'
         ? 'The crest is 122 pixels wide in the source. The shield and lettering are approximations.'
         : 'The drawing follows the original image. Small details and shading are approximate.'}</p>}
@@ -73,29 +74,6 @@ export function PoliceArtwork({ record }) {
         The <ExternalLink href="https://www.portmoodypolice.com/media/kgbo3an1/2024-2026-port-moody-police-strategic-plan.pdf#page=1">strategic plan cover</ExternalLink> uses a different colour treatment.{' '}
         <a download href={sourcePath('identity-collected/police/port-moody-plan.svg')}>Download the cover crest SVG</a>
       </p>}
-    </div>
-  </section>
-}
-
-export function ArtworkIndex({ results, onSelect }) {
-  const records = results.filter((record) => record.artwork.armsHolder || record.artwork.file)
-  const shared = results.find((record) => record.category === 'rcmp')
-  if (!records.length) return shared ? <section className="police-art-index">
-    <h3>Shared RCMP identity</h3>
-    <p>RCMP directory entries share one national signature.</p>
-    <PoliceArtwork record={shared} />
-  </section> : null
-  const vectors = records.filter((record) => artworkKind(record) === 'vector').length
-  const drawings = records.filter(reconstructionFor).length
-  return <section className="police-art-index" aria-label="Artwork in these results">
-    <h3>Police artwork</h3>
-    <p>{records.length} {records.length === 1 ? 'record' : 'records'} with artwork · {vectors} with source vectors · {drawings} with reconstructions</p>
-    <div className="police-art-index__grid">
-      {records.map((record) => <button type="button" key={record.id} onClick={() => onSelect(record.id)}>
-        <Preview record={record} />
-        <strong>{record.shortName || record.name}</strong>
-        <span>{artworkLabel(record)}</span>
-      </button>)}
     </div>
   </section>
 }

@@ -1,9 +1,13 @@
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { readAddressText, useAddressText } from '../site/useAddressText.js'
+import { datesInText, formatDate } from '../site/dates.js'
 import { useCallback, useMemo, useState } from 'react'
 import { HealthAtlasMap } from './HealthAtlasMap.jsx'
 import { useHealthGeography } from './useHealthGeography.js'
 import {
   AREAS, BOUNDARIES, CONSOLIDATION_SOURCE, FRAMEWORKS, OVERLAY_MAP, SOURCE_REPORT, STATCAN_MAP,
-  areaById, areasIn, assetUrl, filterAreas, formatDate, frameworkById, readHealthPlace, relatedAreas,
+  areaById, areasIn, assetUrl, filterAreas, frameworkById, readHealthPlace, relatedAreas,
 } from './healthStoryData.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -65,7 +69,7 @@ function AreaDetails({ area, onSelect }) {
       <p><b>{area.areaKm2.toLocaleString('en-CA')} km²</b> · made of {area.lhaCodes.length} local health area{area.lhaCodes.length === 1 ? '' : 's'}</p>
       <ul className="hm-lha-list">{area.lhaNames.map((name, index) => <li key={area.lhaCodes[index]}>{name}</li>)}</ul>
       <p className={`hm-fit hm-fit--${area.confidence}`}>{area.framework !== 'authorities-2001' && <span>{area.confidence === 'high' ? 'Close fit' : 'Approximate fit'}</span>}{fitLabel(area)}</p>
-      {area.note && <p className="hm-note">{area.note}</p>}
+      {area.note && <p className="hm-note">{datesInText(area.note)}</p>}
     </div>
     {groups.map((group) => <div className="hm-related" key={group.label}>
       <p className="hm-kicker">{group.label}</p>
@@ -101,17 +105,20 @@ export function HealthStoryView() {
   const [selectedId, setSelectedId] = useState(initial.area)
   const [overlayOn, setOverlayOn] = useState(false)
   const [opacity, setOpacity] = useState(.8)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useAddressText()
+  const [missing, setMissing] = useState(() => Boolean(readAddressText('area')) && !areaById(readAddressText('area')))
   const [chosenFilter, setFilter] = useState(null)
   const overlayMap = OVERLAY_MAP[framework]
   const geo = useHealthGeography(framework, overlayOn && overlayMap ? overlayMap : null)
   const selected = areaById(selectedId)
   const current = frameworkById(framework)
+  usePageTitle(missing ? 'Health area not found' : [selected?.framework === framework && selected.name, current.label])
   // The list follows the map on screen until the reader picks a filter.
   const filter = chosenFilter ?? (query ? 'all' : framework)
   const results = useMemo(() => filterAreas(query, filter), [query, filter])
 
   const writePlace = useCallback((nextFramework, nextArea) => {
+    setMissing(false)
     if (!globalThis.history?.replaceState) return
     const url = new URL(globalThis.location.href)
     url.searchParams.set('view', 'health-map')
@@ -145,7 +152,8 @@ export function HealthStoryView() {
     document.getElementById('hm-atlas')?.scrollIntoView({ block: 'start', behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 
-  return <main className="health-story hm">
+  return <div className="health-story hm">
+    {missing && <RecordNotFound noun="Health area" />}
     <section id="hm-atlas" className="hm-atlas" aria-labelledby="hm-atlas-title">
       <h2 id="hm-atlas-title" className="hm-visually-hidden">Map of historical health organizations</h2>
       <div className="hm-tabs" role="group" aria-label="Choose a historical map">
@@ -229,7 +237,7 @@ export function HealthStoryView() {
         <li><External href="https://catalogue.data.gov.bc.ca/dataset/local-health-area-boundaries">BC Ministry of Health local health area boundaries</External> via <External href="https://github.com/ahzs645/PGMaps">PGMaps</External>, under the Open Government Licence – British Columbia.</li>
       </ul>
     </section>
-  </main>
+  </div>
 }
 
 export default HealthStoryView

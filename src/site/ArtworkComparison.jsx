@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Segmented } from './Segmented.jsx'
+import { Select } from './ui/Select.jsx'
 import './artworkComparison.css'
 
 const modes = [
@@ -33,9 +34,9 @@ export function ArtworkComparison({ drawing, reference, title, reverse, preview,
       <div className="art-comparison__controls">
         <Segmented ariaLabel="Compare artwork" compact options={aligned ? modes : modes.slice(0, 2)} value={mode} onChange={setMode} />
         <label>Zoom
-          <select value={zoom} onChange={(event) => setZoom(Number(event.target.value))}>
+          <Select value={zoom} onChange={(value) => setZoom(Number(value))}>
             {[1, 2, 4].map((n) => <option key={n} value={n}>{n}×</option>)}
-          </select>
+          </Select>
         </label>
       </div>
       {mode === 'overlay' && <label className="art-comparison__blend">Vector opacity

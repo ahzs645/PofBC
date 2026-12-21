@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { geoContains } from 'd3-geo'
 import {
-  AREAS, DEFAULT_AREA_ID, areaById, areasIn, readHealthPlace, healthMapLink, filterAreas, assetUrl, relatedAreas, formatDate,
+  AREAS, DEFAULT_AREA_ID, areaById, areasIn, readHealthPlace, healthMapLink, filterAreas, assetUrl, relatedAreas,
 } from './healthStoryData.js'
 import { featureBounds, isInside, isSmall, padBounds } from './mapGeometry.js'
 
@@ -76,8 +76,6 @@ test('search spans names, earlier names and LHA places, and respects the layer f
   ])
   assert.ok(filterAreas('Vancouver Health Board').some((area) => area.id === 'vancouver-richmond-health-board'))
   assert.deepEqual(filterAreas('missing health area'), [])
-  assert.equal(formatDate('1994-11-17'), '17 November 1994')
-  assert.equal(formatDate('1997-03'), 'March 1997')
 })
 
 test('every boundary file is a valid collection whose features match the generated index', () => {

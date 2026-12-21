@@ -87,7 +87,7 @@ export const applyUpdate = (current, patch) => {
     next.flagPalette = recommendedPalette(patch.flagBackground) ?? next.flagPalette
   }
 
-  // The ministry is one choice across all four identities. Picking from the list, typing a name,
+  // The ministry is one choice across all five identities. Picking from the list, typing a name,
   // or switching between the two modes therefore reaches the current era's wording as well — it
   // was the one era holding its own copy, so switching into it lost whatever had been typed.
   //

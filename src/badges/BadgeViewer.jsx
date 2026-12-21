@@ -10,6 +10,7 @@
 // compared Medal Forge and Luster on S51-O01 and preferred Medal Forge for metal badges with raised
 // lettering. Size, relief, finish and curvature are illustrative choices, not measurements.
 
+import { datesInText } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { cardLabel, loadPatchSvg, variantsOf } from '../patches/library.js'
 import { Segmented } from '../site/Segmented.jsx'
@@ -350,7 +351,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
         </div>
 
         <aside className="patch__panel">
-          <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{heading.detail}</span>}</h2>
+          <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{datesInText(heading.detail)}</span>}</h2>
           <p className="patch__meta">{[patch.medium, patch.finish, patch.quality].filter(Boolean).join(' · ')}</p>
 
           {variants && (
@@ -453,7 +454,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
           {source && <div className="patch__source-caption">
             <p><strong>{source.occurrenceId}</strong> · {source.width} × {source.height} source pixels</p>
             {source.medium && <p>{source.medium}</p>}
-            {source.note && <p>{source.note}</p>}
+            {source.note && <p>{datesInText(source.note)}</p>}
             <a href={source.url} target="_blank" rel="noreferrer">Open full source</a>
           </div>}
           {review && <p className="patch__review-date">Evidence record: {review.reviewedAt ?? reviewIndex.data.reviewedAt}. Source images keep their original proportions.</p>}

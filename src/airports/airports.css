@@ -5,56 +5,10 @@
 
 .airports .ui-tabs { margin-top: 0; }
 
-.airports__tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 12px;
-  padding: 16px 0;
-}
-
-.airports__tools label {
-  display: grid;
-  min-width: 0;
-  gap: 6px;
-  font-size: .85rem;
-  font-weight: 550;
-}
-
-.airports__tools label:first-child { flex: 1 1 270px; }
-
-.airports__tools input[type="search"], .airports__tools select {
-  width: 100%;
-  min-height: 42px;
-  border: 1px solid var(--mid);
-  border-radius: var(--radius-sm);
-  padding: 0 12px;
-  font: inherit;
-  color: var(--ink);
-  background: var(--surface);
-}
-
-.airports__tools select {
-  appearance: none;
-  padding-inline-end: 30px;
-  background:
-    linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%) right 15px center / 5px 5px no-repeat,
-    linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%) right 10px center / 5px 5px no-repeat,
-    var(--surface);
-}
-
-.airports__tools .airports__supplement {
+.airports .airports__supplement {
   display: flex;
   align-items: center;
   min-height: 42px;
-}
-
-.airports__tools p {
-  margin: 0;
-  padding: 0 4px 12px;
-  color: var(--ink-muted);
-  font-size: .85rem;
-  white-space: nowrap;
 }
 
 .airports__grid {
@@ -119,13 +73,10 @@
 .airports__table tbody tr { border-top: 1px solid var(--outline); }
 .airports__table thead th { color: var(--ink-muted); font-size: .8rem; }
 .airports__table a, .airports__source a { color: inherit; text-underline-offset: 3px; }
-.airports__more { margin-top: 16px; }
 .airports__empty, .airports__source { color: var(--ink-muted); }
 .airports__source { margin-top: 24px; font-size: .85rem; line-height: 1.5; }
 
 @media (max-width: 600px) {
-  .airports__tools input[type="search"], .airports__tools select { min-height: 44px; font-size: 16px; }
-  .airports__tools label { max-width: 100%; }
   .airports__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .airport-card__art { height: 110px; padding: 12px; }
   .airport-card__art img { height: 85px; min-width: 0; }

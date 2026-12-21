@@ -1,5 +1,6 @@
 // Downloaded artwork and supplied originals retain their own format and source.
 // A date on a report is a sighting, never an inferred logo adoption date.
+import { formatDate } from '../site/dates.js'
 import { ALL_COLLECTED_BODIES, ALL_COLLECTED_SPECIMENS } from './collectedBodies.js'
 import { COLLECTED_DISPLAY } from './collectedDisplay.js'
 import { withScienceCouncilHistory } from './scienceCouncilHistory.js'
@@ -131,7 +132,7 @@ const seenDates = (versions) => {
   // A bare year another date already covers says nothing more (1982/83 and 1983).
   const dates = all.filter((date) => !/^\d{4}$/.test(date.label) || !all.some((other) => other !== date && other.firstYear <= date.firstYear && other.lastYear >= date.lastYear))
     .sort((a, b) => a.firstYear - b.firstYear)
-  if (dates.length < 3) return dates.map((date) => date.label).join(' and ')
+  if (dates.length < 3) return dates.map((date) => formatDate(date.label)).join(' and ')
   const [first, last] = [dates[0].firstYear, Math.max(...dates.map((date) => date.lastYear))]
   return first === last ? String(first) : `${first}–${last}`
 }
@@ -163,11 +164,9 @@ const paletteMaster = (asset, versions) => {
   return master
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const dayLabel = (date) => {
-  const [year, month, day] = date.split('-').map(Number)
-  return `${day} ${MONTHS[month - 1]} ${year}`
-}
+/** Whether a redraw came from someone else: its record says so, or it was published on Commons. */
+const redrawnElsewhere = (asset) => /^third-party/.test(asset.evidenceType ?? '') || /third-party/i.test(asset.dateNote ?? '') ||
+  asset.publisher === 'Wikimedia Commons'
 
 /**
  * The record that dates a design by its adoption, or nothing. Only two kinds of record count, and
@@ -188,7 +187,7 @@ export const adoptionOf = (asset) => {
     source: { title: asset.adoptionDatePrecision === 'announcement' ? 'Announcement of the new logo' : 'Record of the logo’s introduction', url: asset.adoptionSource }
   } : null)
   if (!record || !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || !/^https:\/\//.test(record.source?.url ?? '')) return undefined
-  return { ...record, label: record.label ?? dayLabel(record.date), verb: record.announced ? 'Announced' : 'Adopted' }
+  return { ...record, label: record.label ?? formatDate(record.date), verb: record.announced ? 'Announced' : 'Adopted' }
 }
 
 /**
@@ -223,7 +222,7 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
     note: firstSentence(asset.evidenceType === 'raster-reconstruction' ? design.notes : asset.notes),
     // A publication reproducing historical artwork is dated as such, beside the use it records.
     years: adoption ? `${adoption.verb} ${adoption.label}` : asset.sourceReproduction && asset.historicalDateLabel && parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
-      ? `${asset.historicalDateLabel} · reproduced ${parseSpecimenDate(asset.specimenDate ?? asset.sourceDate).label}`
+      ? `${asset.historicalDateLabel} · reproduced ${formatDate(parseSpecimenDate(asset.specimenDate ?? asset.sourceDate).label)}`
       : seenDates(versions) ? `Seen ${seenDates(versions)}` : 'Logo dates unestablished',
     // A design can retain an EPS source ID while using its original SVG for the web viewer.
     // Palette choices share this geometry; the other source files remain available as evidence.
@@ -233,13 +232,15 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
     ...(COLLECTED_PALETTES[design.id] ? { paletteGroup: COLLECTED_PALETTES[design.id] } : {}),
     ...(versions.length > 1 ? { versions: orderedVersions } : {}),
     identity: {
-      provenance: asset.reconstruction ? (asset.provenance ?? 'third_party_reconstruction') : asset.supplied ? 'original_supplied'
+      provenance: asset.reconstruction ? (asset.provenance ?? (redrawnElsewhere(asset) ? 'third_party_reconstruction' : 'reconstructed')) : asset.supplied ? 'original_supplied'
         : asset.isVector && ['native-pdf-vector-extraction', 'native-pdf-vector-extraction-with-converted-gradients', 'website-colours-on-source-vector', 'publication-colours-on-source-vector', 'official-vector-master-conversion', 'official-inline-vector-extraction', 'adaptation-of-source-vector'].includes(asset.evidenceType)
           ? 'extracted_from_official_vector' : asset.isVector ? 'published_vector' : 'published_raster',
       fidelity: asset.fidelity ?? 'source compared',
       fidelityNote: asset.fidelityNote,
       applicability: adoption ? {
         kind: 'documented_adoption',
+        date: adoption.date,
+        source: adoption.source,
         years: adoption.label,
         note: [adoption.note, adoption.source && `Source: ${adoption.source.title}.`,
           seenDates(versions) && `Its files here are dated ${seenDates(versions)}.`].filter(Boolean).join(' ')
@@ -251,7 +252,7 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
               ? 'This dates the publication reproducing the historical artwork. The historical use is described separately; the reproduction date does not date the design’s adoption. '
               : 'This is the date of the cited specimen, not a verified first use or adoption date. ') + (asset.dateNote || '')
           : [asset.sourceDate ? `Source-date context: ${asset.sourceDate}. This does not establish a dated specimen.` : null,
-              `Collected on ${asset.observedDate}. A retrieval date does not establish when the design was adopted.`, asset.dateNote].filter(Boolean).join(' '),
+              `Collected on ${formatDate(asset.observedDate)}. A retrieval date does not establish when the design was adopted.`, asset.dateNote].filter(Boolean).join(' '),
       },
       rights: asset.rights ?? {
         status: 'unresolved',

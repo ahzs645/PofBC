@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useState } from 'react'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
@@ -207,11 +208,11 @@ export const IdentityCoverageBrowser = ({ onHome, onOpenSubject }) => {
         <p role="status">{summary.subjects} subjects · {summary.held} with artwork · {summary.sources} source leads</p>
         {Object.values(recordFilters).some(Boolean) && <button type="button" className="gallery__back" onClick={(event) => { holdScroll(event.currentTarget.parentElement); update({ query: '', family: '', state: '', scope: '', region: '' }) }}>Clear filters</button>}
       </div>
-      {(family?.note || family?.description) && <p className="gallery__note">{family.note || family.description}{family.id === 'municipalities' && ` Registry as of ${MUNICIPAL_AS_OF}; filter by regional district with Region.`}</p>}
+      {(family?.note || family?.description) && <p className="gallery__note">{family.note || family.description}{family.id === 'municipalities' && ` Registry as of ${formatDate(MUNICIPAL_AS_OF)}; filter by regional district with Region.`}</p>}
       {!subjects.length && <p className="identity-empty">No subjects match these filters. Try another name or clear the filters.</p>}
       {commissionsSelected && <Disclosure className="identity-research" summary="Where to find other commissions">
         <ul className="identity-sources">{COMMISSION_DIRECTORIES.map((entry) => <li key={entry.url}>
-          <External href={entry.url}>{entry.title}</External><p>{entry.note}</p>
+          <External href={entry.url}>{entry.title}</External><p>{datesInText(entry.note)}</p>
         </li>)}</ul>
       </Disclosure>}
       {groups.map((group) => (
@@ -227,7 +228,7 @@ export const IdentityCoverageBrowser = ({ onHome, onOpenSubject }) => {
               const record = commissionById.get(subject.id)
               return <li key={subject.id}>
                 <strong><SubjectLink id={subject.id} onOpen={onOpenSubject}>{record.name}</SubjectLink></strong>
-                {' · '}{record.period}<p>{record.outcome}</p>
+                {' · '}{record.period}<p>{datesInText(record.outcome)}</p>
               </li>
             })}</ul>
           ) : group.id === 'municipalities' && !filters.region
@@ -341,7 +342,7 @@ const ArtworkSource = ({ item }) => {
     <strong>{item.label}</strong>
     <p>{[POSTSECONDARY_ARTWORK_FORMAT[item.format], POSTSECONDARY_ARTWORK_SCOPE[item.scope], item.publisher, item.publicationDate, item.locator].filter(Boolean).join(' · ')}</p>
     <External href={item.url} className="identity-action">{action}<span className="visually-hidden">: {item.label}</span></External>
-    {item.note && <p>{item.note}</p>}
+    {item.note && <p>{datesInText(item.note)}</p>}
     {item.rightsNote && <p>{item.rightsNote} {item.rightsUrl && <External href={item.rightsUrl}>See source terms</External>}</p>}
   </>
 }
@@ -352,9 +353,9 @@ const PublicationSpecimens = ({ items }) => (
       <img src={item.src ?? assetUrl(item.file)} width={item.width} height={item.height} loading="lazy" decoding="async" alt={item.alt} />
       <figcaption>
         {item.label && <strong>{item.label}</strong>}
-        {item.caption && <p>{item.caption}</p>}
+        {item.caption && <p>{datesInText(item.caption)}</p>}
         {item.format && <p className="identity-muted">{item.format}</p>}
-        <External href={item.url}>{item.credit}</External>
+        <External href={item.url}>{datesInText(item.credit)}</External>
       </figcaption>
     </figure>
   ))}</div>
@@ -403,10 +404,10 @@ const PostsecondaryArtworkReview = ({ review, subjectId, onOpenSubject }) => {
         <ol className="identity-sources identity-history" role="list">
           {history.map((event) => (
             <li key={event.specimenId ?? event.url}>
-              <time dateTime={event.date} className="identity-history__date">{event.dateLabel}</time>
+              <time dateTime={event.date} className="identity-history__date">{datesInText(event.dateLabel)}</time>
               {event.type === 'legal' ? <>
                 <strong>{event.label}</strong>
-                <p>{event.note}</p>
+                <p>{datesInText(event.note)}</p>
                 <External href={event.url} className="identity-action">Open signed designation order</External>
               </> : <ArtworkSource item={byId.get(event.specimenId)} />}
             </li>
@@ -415,7 +416,7 @@ const PostsecondaryArtworkReview = ({ review, subjectId, onOpenSubject }) => {
       )}
       {shared && <div className="identity-artwork-review__shared">
         <strong>Shared branding{sharedSubject && <> with <SubjectLink id={sharedSubject.id} onOpen={onOpenSubject}>{sharedSubject.label}</SubjectLink></>}</strong>
-        <p>{shared.note} <External href={shared.url}>{shared.label}</External></p>
+        <p>{datesInText(shared.note)} <External href={shared.url}>{shared.label}</External></p>
       </div>}
       {otherSpecimens.length > 0 && <>
         {history.length > 0 && <h5>Other artwork leads</h5>}
@@ -467,7 +468,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
             {subject.aliases?.filter((alias) => alias !== subject.name).length > 0 && <span className="identity-muted">Also {subject.aliases.filter((alias) => alias !== subject.name).join(' · ')}</span>}
           </p>
         )}
-        <p className="identity-hero__note">{subject.note}</p>
+        <p className="identity-hero__note">{datesInText(subject.note)}</p>
         <OrganizationLinks
           body={links}
           className="identity-hero__note"
@@ -496,8 +497,8 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
           {commission && <section className="identity-card" aria-labelledby="commission-history">
             <h3 id="commission-history">Commission history</h3>
             <strong>{commission.period}</strong>
-            {subject.note !== commission.history && <p>{commission.history}</p>}
-            <p>{commission.outcome}</p>
+            {subject.note !== commission.history && <p>{datesInText(commission.history)}</p>}
+            <p>{datesInText(commission.outcome)}</p>
             {commission.later && <p>{commission.later}</p>}
             {relatedCommissionSubject && <SubjectLink id={relatedCommissionSubject.id} onOpen={onOpenSubject}>See {relatedCommissionSubject.name} →</SubjectLink>}
             {commission.artifacts?.length > 0 && <p>{commission.artifacts.map((artifact) => <SiteLink key={artifact.to.specimen} to={artifact.to}>{artifact.label} →</SiteLink>)}</p>}
@@ -509,7 +510,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
               ? <div className="identity-artworks">{heldEntries.map(({ entry, collection }) => (
                 <button key={entry.id} type="button" className="identity-artwork" onClick={() => onChooseCollection(collection.id, null, entry.id)}>
                   <span className="identity-artwork__image" dangerouslySetInnerHTML={{ __html: tileArt(entry, theme) }} />
-                  <span className="identity-artwork__label">{entry.label}</span><span className="identity-muted">{entry.years}</span>
+                  <span className="identity-artwork__label">{entry.label}</span><span className="identity-muted">{datesInText(entry.years)}</span>
                 </button>
               ))}</div>
               : subject.id !== CNC_SUBJECT && <div className="identity-empty">
@@ -531,12 +532,12 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
             <ol className="identity-chronology">
               {chronology.map((row) => (
                 <li key={row.id}>
-                  <span className="identity-chronology__date">{row.dateLabel}</span>
+                  <span className="identity-chronology__date">{datesInText(row.dateLabel)}</span>
                   <div className="identity-chronology__body">
                     <span className="identity-chronology__theme">{OKANAGAN_THEMES[row.theme]}</span>
                     <strong>{row.title}</strong>
-                    <p>{row.text}</p>
-                    {row.check && <p className="identity-chronology__check">{row.check}</p>}
+                    <p>{datesInText(row.text)}</p>
+                    {row.check && <p className="identity-chronology__check">{datesInText(row.check)}</p>}
                     <p className="identity-chronology__links">
                       <External href={row.source.url}>{row.source.title}</External>
                       {/* Every record the chronology names is a register subject, so its links stay in the register. */}
@@ -554,7 +555,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
               <ul className="identity-sources">{subject.sources.map((source, index) => (
                 <li key={`${source.url ?? source.title}-${index}`}>
                   {source.url ? <External href={source.url}>{source.title}</External> : <span>{source.title}</span>}
-                  {(source.note || source.citation) && <p>{source.note ?? source.citation}</p>}
+                  {(source.note || source.citation) && <p>{datesInText(source.note ?? source.citation)}</p>}
                 </li>
               ))}</ul>
             </Disclosure>

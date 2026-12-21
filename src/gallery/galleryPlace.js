@@ -1,4 +1,6 @@
 // Gallery pages and register filters are shareable without carrying another page's selection.
+import { SEARCH_KEY } from '../site/useAddressText.js'
+
 const COVERAGE_FILTERS = ['family', 'state', 'scope', 'query', 'region', 'category']
 export const GALLERY_PLACE_KEYS = ['logos', 'mark', 'subject', 'coverage', 'gallery-mode', 'gallery-year', 'gallery-category', ...COVERAGE_FILTERS.map((key) => `identity-${key}`)]
 
@@ -8,7 +10,7 @@ export const readCoverageFilters = (search = globalThis.location?.search ?? '') 
 }
 
 /**
- * The gallery's address for a place. `browse` is the first page's category, mode and timeline year,
+ * The gallery's address for a place. `browse` is the first page's search, category, mode and timeline year,
  * kept only on the first page: a collection, mark or register link carries none.
  */
 export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = false, filters = {}, browse = {} } = {}) => {
@@ -16,6 +18,7 @@ export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = fa
   GALLERY_PLACE_KEYS.forEach((key) => url.searchParams.delete(key))
   for (const key of ['year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', 'initiative', 'section', 'record']) url.searchParams.delete(key)
   url.searchParams.delete('colour')
+  url.searchParams.delete(SEARCH_KEY)
   url.searchParams.set('view', 'gallery')
   if (subject) url.searchParams.set('subject', subject)
   else if (coverage) {
@@ -24,6 +27,7 @@ export const galleryPlaceUrl = (href, { collection, mark, subject, coverage = fa
   } else {
     if (collection) url.searchParams.set('logos', collection)
     if (mark) url.searchParams.set('mark', mark)
+    if (!collection && !mark && browse.query?.trim()) url.searchParams.set(SEARCH_KEY, browse.query)
     if (!collection && !mark && browse.category) url.searchParams.set('gallery-category', browse.category)
     if (!collection && !mark && browse.mode) {
       url.searchParams.set('gallery-mode', browse.mode)

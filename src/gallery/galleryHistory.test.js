@@ -113,7 +113,7 @@ test('ITAC’s official vector leads the collection and reconstructions keep the
   const spiral = commission.entries.find((entry) => entry.id === 'source-recovered-itac-letterhead-2003')
   assert.equal(spiral.asset.id, 'itac-spiral-black-reconstruction')
   assert.equal(spiral.versions[0], spiral.asset)
-  assert.equal(spiral.identity.provenance, 'third_party_reconstruction')
+  assert.equal(spiral.identity.provenance, 'reconstructed')
   assert.deepEqual(spiral.versions.filter((asset) => !asset.reconstruction).map((asset) => asset.sourceDate).sort(),
     ['2003-06-10', '2004-04-08', 'June 2001'])
   assert.ok(spiral.versions.filter((asset) => !asset.reconstruction).every((asset) => !asset.isVector))

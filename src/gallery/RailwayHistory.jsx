@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useEffect, useRef } from 'react'
 import { assetUrl } from './collectedCollections.js'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -39,7 +40,7 @@ const Sources = ({ sources }) => sources?.length > 0 && (
       <span key={`${source.url}-${index}`}>
         {index > 0 && '; '}
         <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
-        {source.locator && <span className="gallery__sources-locator">, {source.locator}</span>}
+        {source.locator && <span className="gallery__sources-locator">, {datesInText(source.locator)}</span>}
       </span>
     ))}
   </p>
@@ -63,12 +64,12 @@ const HistoryContent = ({ history, containerRef }) => (
         {history.events.map((event) => (
           <li key={event.id}>
             <div className="gallery__railway-event-date">
-              <span>{event.date}</span>
+              <span>{datesInText(event.date)}</span>
               <span className="gallery__railway-kind">{event.kind.replace(/[_-]/g, ' ')}</span>
             </div>
             <div>
               <h3>{event.title}</h3>
-              <p>{event.description}</p>
+              <p>{datesInText(event.description)}</p>
               <Sources sources={event.sources} />
             </div>
           </li>
@@ -89,9 +90,9 @@ const HistoryContent = ({ history, containerRef }) => (
               </p>
               <p className="gallery__railway-connection-type">
                 <span>{connection.relationship}</span>
-                {connection.date && <span>{connection.date}</span>}
+                {connection.date && <span>{datesInText(connection.date)}</span>}
               </p>
-              <p>{connection.description}</p>
+              <p>{datesInText(connection.description)}</p>
               <Sources sources={connection.sources} />
             </li>
           ))}
@@ -111,10 +112,10 @@ const HistoryContent = ({ history, containerRef }) => (
               <figcaption>
                 <span className="gallery__railway-kind">{EVIDENCE_LABELS[item.role] ?? 'Historical context'}</span>
                 <h3>{item.label}</h3>
-                <p>{item.caption}</p>
+                <p>{datesInText(item.caption)}</p>
                 <p className="gallery__sources">
                   <a href={item.sourceUrl} target="_blank" rel="noreferrer" aria-label={`View source for ${item.label}`}>View source publication</a>
-                  {item.sourceLocator && <span className="gallery__sources-locator"> · {item.sourceLocator}</span>}
+                  {item.sourceLocator && <span className="gallery__sources-locator"> · {datesInText(item.sourceLocator)}</span>}
                 </p>
                 <a className="gallery__railway-download" href={assetUrl(item.file)} download aria-label={`Download ${item.label}`}>Download image</a>
               </figcaption>

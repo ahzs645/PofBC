@@ -1,5 +1,6 @@
 // What the patch and badge viewers both show beside a design: where it was seen, and its history.
 
+import { datesInText } from '../site/dates.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { historyOf } from './patchHistory.js'
 import { CERTAINTY, postersForPatch } from '../posters/connections.js'
@@ -49,7 +50,7 @@ export function PatchHistory({ patch }) {
           <ul>
             {specimens.map((specimen) => (
               <li key={specimen.id}>
-                <span className="patch__era">{specimen.era}</span> {specimen.text}{' '}
+                <span className="patch__era">{specimen.era}</span> {datesInText(specimen.text)}{' '}
                 <a href={specimen.source.url} target="_blank" rel="noreferrer">{specimen.source.title}</a>
               </li>
             ))}
@@ -66,7 +67,7 @@ export function PatchHistory({ patch }) {
           <ul>
             {relatedSpecimens.map((specimen) => (
               <li key={specimen.id}>
-                <span className="patch__era">{specimen.era}</span> {specimen.text}{' '}
+                <span className="patch__era">{specimen.era}</span> {datesInText(specimen.text)}{' '}
                 <a href={specimen.source.url} target="_blank" rel="noreferrer">{specimen.source.title}</a>
               </li>
             ))}

@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { renderLockupSvg } from '../logo/renderLogoSvg.js'
@@ -43,7 +44,7 @@ const Mark = ({ era, caption, onOpen, onOpenInGenerator }) => {
   const svg = id ? tileArt(findGalleryEntry(id), theme, { cover: true }) : provinceArt(era.generator, theme)
   const content = (
     <>
-      <span className="design__date">{era.years}</span>
+      <span className="design__date">{datesInText(era.years)}</span>
       <span className="design__mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
       <span className="design__name">{era.label} <span aria-hidden="true">→</span></span>
       <span className="design__text">{caption}</span>
@@ -85,7 +86,7 @@ const Variants = ({ onInspect }) => {
         ))}
       </div>
       <div aria-live="polite">
-        <p>{chosen.note}</p>
+        <p>{datesInText(chosen.note)}</p>
         <Specimens kind="variants" items={chosen.items} onInspect={onInspect} />
       </div>
       <p className="design__sources"><ArchiveLink source={provincialLogos} /> · <Citation source={governmentMarks} /></p>

@@ -9,6 +9,7 @@
 // became a city keeps one page) and which picture leads its page. This file adds only what neither
 // can: a short name and id, and the holder's pages elsewhere on this site.
 
+import { formatDate } from '../site/dates.js'
 import register from '../../research/identity/arms-register-2026-11-16/register.json' with { type: 'json' }
 import acquisition from './artwork.json' with { type: 'json' }
 import { MUNICIPAL_PROFILE_BY_REGISTER } from '../salaries/municipalProfiles.js'
@@ -90,15 +91,6 @@ const EXTRAS = {
 
 const PROVINCE_NAME = 'Province of British Columbia'
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-/** 2015-10-15 → 15 October 2015. */
-export const longDate = (iso) => {
-  const [year, month, day] = String(iso ?? '').split('-').map(Number)
-  if (!year) return null
-  if (!month) return String(year)
-  return `${day ? `${day} ` : ''}${MONTHS[month - 1]} ${year}`
-}
-
 const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1)
 
 // The register's element names, as this site's blazon rows call them.
@@ -179,7 +171,7 @@ const holder = (entry) => {
     year: String(firstYear(entry)),
     registered: entry.registered.map(capital),
     grantedLabel: 'In the register',
-    granted: `${entry.letters_patent}, ${longDate(entry.date)}`,
+    granted: `${entry.letters_patent}, ${formatDate(entry.date)}`,
     motto: motto(entry),
     description: entry.description ?? null,
     // The register's own notes; the research notes stay in register.json.
@@ -188,7 +180,7 @@ const holder = (entry) => {
     symbolism: byElement(entry.register_symbolism),
     register: { url: entry.register_url, volume: entry.register?.text ?? null },
     related: (entry.related_register_entries ?? []).map((related) => ({
-      title: `${related.register_name}: ${related.letters_patent}, ${longDate(related.date)}`,
+      title: `${related.register_name}: ${related.letters_patent}, ${formatDate(related.date)}`,
       url: related.register_url,
       relation: related.relation ?? null
     })),
@@ -205,7 +197,7 @@ const entries = register.entries
 export const PROVINCE_REGISTER = (() => {
   const entry = entries.find(({ name }) => name === PROVINCE_NAME)
   return entry
-    ? { blazon: byElement(entry.blazon), symbolism: byElement(entry.register_symbolism), register: { url: entry.register_url, volume: entry.register?.text ?? null }, granted: `${entry.letters_patent}, ${longDate(entry.date)}`, note: entry.register_notes }
+    ? { blazon: byElement(entry.blazon), symbolism: byElement(entry.register_symbolism), register: { url: entry.register_url, volume: entry.register?.text ?? null }, granted: `${entry.letters_patent}, ${formatDate(entry.date)}`, note: entry.register_notes }
     : null
 })()
 
@@ -268,7 +260,7 @@ const municipalHolder = (held) => {
     artwork: [...base.artwork, ...municipalShield(held.id)],
     year: String(Math.min(...records.map(firstYear))),
     related: records.filter((entry) => entry !== main).map((entry) => ({
-      title: `${placeName(entry.name)}: ${entry.letters_patent}, ${longDate(entry.date)}`,
+      title: `${placeName(entry.name)}: ${entry.letters_patent}, ${formatDate(entry.date)}`,
       url: entry.register_url,
       relation: null
     })),

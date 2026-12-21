@@ -1,3 +1,4 @@
+import { formatDate } from '../site/dates.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -216,7 +217,7 @@ test('NVIT rider and eagle specimens retain the newspaper dates and distinct PDF
     assert.match(asset.notes, new RegExp(`PDF page ${pdfPage}, printed page ${printedPage}\\b`), id)
     assert.equal(entry.identity.provenance, provenance, id)
     assert.equal(entry.identity.applicability.kind, 'dated_specimen', id)
-    assert.equal(entry.identity.applicability.years, date, id)
+    assert.equal(entry.identity.applicability.years, formatDate(date), id)
     assert.match(entry.identity.applicability.note, /not a verified first use or adoption date/, id)
   }
   assert.equal(identitySubjectById('nicola-valley-institute-of-technology').state, 'raster-held')

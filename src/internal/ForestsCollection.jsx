@@ -8,6 +8,7 @@
 // history follows documented events and sightings, independently of the order of its artwork.
 // Each version is a page of its own (internalPlaces.js), so Back returns to the one before.
 
+import { datesInText } from '../site/dates.js'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { FOREST_LOGOS, variantsFor } from './forestLogos.js'
 import { ForestLogo, standaloneSvg } from './ForestArtwork.jsx'
@@ -20,6 +21,7 @@ import { HydroDownload, saveText } from '../hydro/HydroDownload.jsx'
 import { downloadBlob } from '../export/exportLogo.js'
 import { objectsForLogo } from '../posters/connections.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { usePageTitle } from '../site/pageTitle.js'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { FOREST_SERVICE_CENTENARY_PLACE } from '../events/eventPlaces.js'
@@ -62,7 +64,7 @@ const ForestsPage = ({ headingRef }) => (
         <SiteLink key={logo.id} to={forestPlace(logo.id)} className="gallery__pick gallery__pick--tile" aria-label={`Open ${logo.name}`}>
           <span className="gallery__art" data-ground="page"><ForestLogo item={logo} name={logo.name} decorative /></span>
           <span className="gallery__label">{logo.name}</span>
-          <span className="gallery__note">{logo.description}</span>
+          <span className="gallery__note">{datesInText(logo.description)}</span>
         </SiteLink>
       ))}
     </div>
@@ -112,7 +114,7 @@ const SeenOn = ({ logo }) => {
         {rows.map(({ key, to, title, note }) => (
           <li key={key}>
             <SiteLink to={to}>{title} <span aria-hidden="true">→</span></SiteLink>
-            <p className="gallery__note">{note}</p>
+            <p className="gallery__note">{datesInText(note)}</p>
           </li>
         ))}
       </ul>
@@ -133,9 +135,9 @@ const AboutForestMark = ({ logo }) => (
           <dd>
             <p><b>{logo.article.title}</b></p>
             <blockquote className="internal-logos__quote">“{logo.article.excerpt}”</blockquote>
-            <p>{logo.article.context}</p>
-            <p>{logo.article.qualification}</p>
-            <p>{logo.article.citation}</p>
+            <p>{datesInText(logo.article.context)}</p>
+            <p>{datesInText(logo.article.qualification)}</p>
+            <p>{datesInText(logo.article.citation)}</p>
           </dd>
         </div>
       )}
@@ -180,7 +182,7 @@ const LiveDownload = ({ drawn, fileName }) => {
     <section className="panel">
       <h2>Download</h2>
       <Segmented label="Format" options={LIVE_FORMATS} value={format} onChange={setFormat} />
-      <p className="field__note">{spec.note}</p>
+      <p className="field__note">{datesInText(spec.note)}</p>
       <div className="field">
         <button type="button" className="button button--primary" onClick={download}>Download {spec.label}</button>
         <p className="field__note" style={{ wordBreak: 'break-all' }}>{fileName(format)}</p>
@@ -210,7 +212,7 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
         <div className="gallery__head hydro__head">
           <div>
             <h2>{logo.name} <span className="gallery__years">{logo.evidence}</span></h2>
-            <p className="gallery__note">{logo.description}</p>
+            <p className="gallery__note">{datesInText(logo.description)}</p>
           </div>
         </div>
         <div className="layout">
@@ -225,7 +227,7 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
               <p className="contrast" data-level="pass">
                 <span className="contrast__surface">Reconstruction · {version.name}</span>
                 <span className="contrast__message">
-                  {version.note}
+                  {datesInText(version.note)}
                   {version.source && <> <a href={version.source.url} target="_blank" rel="noreferrer">{version.source.title}</a></>}
                 </span>
               </p>
@@ -255,7 +257,7 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
             {logo.events.map(({ title, note, to }) => (
               <li key={title}>
                 <SiteLink to={to}>{title} <span aria-hidden="true">→</span></SiteLink>
-                <p className="gallery__note">{note}</p>
+                <p className="gallery__note">{datesInText(note)}</p>
               </li>
             ))}
           </ul>
@@ -277,6 +279,7 @@ export default function ForestsCollection({ logoId, variantId, mode = 'artwork',
   const heading = useRef(null)
   const versions = useRef(null)
   const logo = FOREST_LOGOS.find(({ id }) => id === logoId)
+  usePageTitle([logo ? logo.name : ({ story: 'Story', timeline: 'Timeline' })[mode], 'Forests'])
   // A page opens at its name, so a screen reader starts there; a version chosen on a design's page
   // opens with its own button focused, where the choice was made.
   useEffect(() => {

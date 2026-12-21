@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { dimensions, SizeDrawing, SizePanel, OutlineStats } from './Physical.jsx'
@@ -237,7 +238,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
                 </div>
               </div>
               <p>
-                {study.note} This flat drawing interprets the listing photo. It has no verified physical scale.
+                {datesInText(study.note)} This flat drawing interprets the listing photo. It has no verified physical scale.
               </p>
               <div className="pin-tools">
                 <FileLink file={study.file}>Comparison SVG ↓</FileLink>
@@ -417,7 +418,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
               </dd>
             </div>
           </dl>
-          <p>{item.notes}</p>
+          <p>{datesInText(item.notes)}</p>
           <div className="pin-review">
             <h3>Shape &amp; size evidence</h3>
             <p>{item.review.finding}</p>
@@ -473,7 +474,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
                       {s.role === 'comparable' ? 'Comparable example' : 'Listing evidence'}
                     </small>
                   )}
-                  <p>{s.note}</p>
+                  <p>{datesInText(s.note)}</p>
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {s.title} ↗
                   </a>
@@ -485,7 +486,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
             <Disclosure summary="Modern construction references">
               {construction.map((s) => (
                 <p key={s.url}>
-                  {s.note}{' '}
+                  {datesInText(s.note)}{' '}
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {s.title} ↗
                   </a>

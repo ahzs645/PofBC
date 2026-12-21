@@ -1,0 +1,72 @@
+// What every view shares is kept in one place, so a change there changes all of them. This reads the
+// views' source and names any that has gone its own way:
+//
+//   dates                 src/site/dates.js (its own test covers the views)
+//   tab title             src/site/pageTitle.js
+//   a link gone wrong     src/site/RecordNotFound.jsx
+//   search in the address src/site/useAddressText.js
+//   directories           src/site/ui/Directory.jsx
+//   dropdowns             src/site/ui/Select.jsx
+
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+
+const src = new URL('../', import.meta.url)
+const read = (file) => readFileSync(new URL(file, src), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
+const files = readdirSync(src, { recursive: true }).filter((file) => file.endsWith('.jsx') && !file.includes('node_modules'))
+
+/** The views with records of their own, by the file that reads the record from the address. */
+const RECORD_VIEWS = [
+  'airports/AirportsView.jsx', 'arms/ArmsView.jsx', 'courts/CourtsView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx',
+  'flags/FlagsView.jsx', 'gallery/GalleryView.jsx', 'government/GovernmentView.jsx', 'guides/GuidesView.jsx', 'health/HealthStoryView.jsx',
+  'initiatives/InitiativesView.jsx', 'internal/InternalLogosView.jsx', 'paper-models/PaperModelsView.jsx', 'parties/PartiesView.jsx',
+  'patches/PatchesView.jsx', 'plates/PlatesView.jsx', 'police/PoliceView.jsx', 'posters/ShelfView.jsx',
+  'publications/PublicationsView.jsx', 'schools/SchoolDistrictsView.jsx'
+]
+/** Built on ShelfView, or with no record of their own to open. */
+const COVERED = [
+  'posters/PostersView.jsx', 'signs/SignsView.jsx', 'cards/CardsView.jsx', 'stickers/StickersView.jsx', 'pins/PinsView.jsx',
+  'survey-markers/SurveyMarkersView.jsx', 'careers/CareersView.jsx', 'certificates/CertificatesView.jsx', 'stationery/StationeryView.jsx',
+  // Loads its records a file at a time, and says what it could not find beside its own search.
+  'salaries/SalariesView.jsx'
+]
+const DIRECTORIES = ['airports/AirportsView.jsx', 'careers/CareersView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
+  'parties/PartiesView.jsx', 'police/PoliceView.jsx', 'police/PoliceHistory.jsx', 'police/PoliceMap.jsx', 'schools/SchoolDistrictsView.jsx']
+
+test('every view is listed here, so a new one is held to the same standard', () => {
+  const loaded = [...new Set([...read('site/viewLoaders.js').matchAll(/import\('\.\.\/([^']+)'\)/g)].map((match) => match[1]))]
+  assert.deepEqual(loaded.filter((file) => ![...RECORD_VIEWS, ...COVERED].includes(file)), [])
+})
+
+test('a view with records names the open one in the tab, and says when an address matches none', () => {
+  for (const file of RECORD_VIEWS) {
+    assert.match(read(file), /usePageTitle\(/, `${file}: the tab does not name the record`)
+    assert.match(read(file), /<RecordNotFound /, `${file}: a wrong address is not reported`)
+  }
+})
+
+test('only the shared title sets the tab', () => {
+  const own = files.filter((file) => /setDocumentMeta\(/.test(read(file)))
+  assert.deepEqual(own.sort(), ['salaries/SalariesView.jsx', 'site/App.jsx'])
+})
+
+test('the site draws the one main landmark, but for the government pages, which fill the window', () => {
+  const own = files.filter((file) => /<main\b/.test(read(file)) && !file.startsWith('government/'))
+  assert.deepEqual(own, [])
+})
+
+test('directories take their search, filters and counts from one place', () => {
+  for (const file of DIRECTORIES) {
+    assert.match(read(file), /from '\.\.\/site\/ui\/Directory\.jsx'/, file)
+    assert.doesNotMatch(read(file), /className="[^"]*directory-(tools|status)/, `${file}: draws its own panel`)
+  }
+})
+
+test('a dropdown is the site’s own; only the editors and the money tables keep the browser’s', () => {
+  const native = files.filter((file) => /<select\b/.test(read(file)))
+  assert.deepEqual(native.sort(), [
+    'badges/BadgeViewer.jsx', 'government/MoneyFlowsView.jsx', 'government/MoneyParts.jsx', 'patches/BadgeStudio.jsx',
+    'patches/SourceOverlay.jsx', 'patches/StudyReview.jsx', 'pins/CollectorPins.jsx', 'site/ArtworkReview.jsx'
+  ])
+})

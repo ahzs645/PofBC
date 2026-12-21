@@ -1,4 +1,4 @@
-// One ministry, four identities.
+// One ministry, five identities.
 //
 // The generator used to hold two ministry choices: a list-or-typed name for the three drawn eras,
 // and a separate code for the current one. They are the same decision. The current era's mark is
@@ -6,7 +6,7 @@
 // two of them meant switching identity quietly changed the name on the lockup, and a name typed by
 // hand was lost the moment you went to look at the published mark.
 //
-// These are the rules that keep the one choice in step across all four.
+// These are the rules that keep the one choice in step across all of them.
 
 import { MINISTRIES, findMinistry } from '../current/ministries.js'
 

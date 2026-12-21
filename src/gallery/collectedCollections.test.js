@@ -302,7 +302,7 @@ test('the BCEC prospectus link leads to the fixed-spacing reconstruction with th
   assert.deepEqual(entriesOf(collection), [entry])
   assert.equal(entry.id, vector)
   assert.equal(entry.asset.reconstructionOf, published)
-  assert.equal(entry.identity.provenance, 'third_party_reconstruction')
+  assert.equal(entry.identity.provenance, 'reconstructed')
   assert.deepEqual(entry.versions.map(({ id, format }) => [id, format]), [[vector, 'svg'], [published, 'png']])
 })
 

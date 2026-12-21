@@ -1,10 +1,12 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { writeHistory } from '../site/browserHistory.js'
-import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
+import { usePageTitle } from '../site/pageTitle.js'
+import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { REVIEWED_AT, SOURCES, COURT_BODIES, COURT_ROUTES, COURT_SCENARIOS } from './courtsData.js'
 import { ROUTE_TYPE_LABELS, getFilteredBodies, getScenarioGraph, getBodyGraph, readCourtsPlace, courtsPlaceUrl, makeCourtsExport } from './courtsModel.js'
 import { CourtsGraph } from './CourtsGraph.jsx'
@@ -14,7 +16,6 @@ const bodiesById = new Map(COURT_BODIES.map((body) => [body.id, body]))
 const routesById = new Map(COURT_ROUTES.map((route) => [route.id, route]))
 const kindLabels = { court: 'Court', tribunal: 'Tribunal', 'administrative-body': 'Decision / review body' }
 const scopeLabels = { bc: 'British Columbia', federal: 'Federal context', all: 'BC and federal context' }
-const dateLabel = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const readPlace = () => readCourtsPlace(globalThis.location?.search || '')
 
 const Sources = ({ sourceIds = [] }) => {
@@ -32,7 +33,7 @@ const RouteCard = ({ route, onSelect, selected = false, compact = false }) => (
     <RouteTag type={route.type} />
     <strong>{route.label}</strong>
     <span className="courts__route-endpoints">{bodiesById.get(route.from)?.shortLabel || bodiesById.get(route.from)?.label}<span aria-hidden="true"> → </span><span className="courts__sr-only"> to </span>{bodiesById.get(route.to)?.shortLabel || bodiesById.get(route.to)?.label}</span>
-    {!compact && <span className="courts__route-summary">{route.summary}</span>}
+    {!compact && <span className="courts__route-summary">{datesInText(route.summary)}</span>}
     <span className="courts__route-read">Read conditions and sources <span aria-hidden="true">↗</span></span>
   </button>
 )
@@ -45,7 +46,7 @@ const RouteDetail = ({ route, visibleRoutes = COURT_ROUTES, onSelectBody, onSele
     <div className="courts__detail-top"><RouteTag type={route.type} /><button type="button" onClick={onClose} className="courts__text-button">Close</button></div>
     <h3 id="court-detail-title" tabIndex={-1} ref={headingRef}>{route.label}</h3>
     <div className="courts__route-chain"><button type="button" onClick={() => onSelectBody(from.id)}>{from.label}</button><span aria-hidden="true">↓</span><span className="courts__sr-only">To</span><button type="button" onClick={() => onSelectBody(to.id)}>{to.label}</button></div>
-    <p className="courts__detail-summary">{route.summary}</p>
+    <p className="courts__detail-summary">{datesInText(route.summary)}</p>
     <section className="courts__detail-section"><h4>When this route applies</h4><ul className="courts__conditions">{route.conditions.map((condition, index) => <li key={index}>{condition}</li>)}</ul></section>
     <section className="courts__detail-section"><h4>Sources for this route</h4><Sources sourceIds={route.sourceIds} /></section>
     {siblings.length > 0 && <section className="courts__detail-section"><h4>Other routes between these bodies</h4><div className="courts__route-cards">{siblings.map((entry) => <RouteCard key={entry.id} route={entry} compact onSelect={onSelectRoute} />)}</div></section>}
@@ -58,7 +59,7 @@ const BodyDetail = ({ body, visibleRoutes = COURT_ROUTES, restricted = false, on
   return <article className="courts__detail" aria-labelledby="court-detail-title">
     <div className="courts__detail-top"><p className="courts__eyebrow">{kindLabels[body.kind]}</p><button type="button" onClick={onClose} className="courts__text-button">Close</button></div>
     <h3 id="court-detail-title" tabIndex={-1} ref={headingRef}>{body.label}</h3>
-    <p className="courts__detail-summary">{body.summary}</p>
+    <p className="courts__detail-summary">{datesInText(body.summary)}</p>
     {body.topics?.length > 0 && <ul className="courts__topics">{body.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>}
     <div className="courts__detail-links">{body.website && <ExternalLink href={body.website}>Official website</ExternalLink>}{body.relatedBodyId && <SiteLink to={{ view: 'government', node: body.relatedBodyId }}>Government record</SiteLink>}</div>
     {restricted && <p className="courts__stop-note">Connections here are limited to the selected pathway. <button type="button" className="courts__text-button" onClick={() => onExploreAll(body.id)}>Explore all routes for this body</button></p>}
@@ -102,9 +103,8 @@ export const CourtsView = () => {
     return () => globalThis.removeEventListener?.('popstate', restore)
   }, [])
 
-  useEffect(() => {
-    setDocumentMeta({ title: documentTitle(selectedRoute?.label || selectedBody?.label, 'Courts and tribunals'), description: selectedRoute?.summary || selectedBody?.summary || 'Explore British Columbia courts and tribunals, with sourced appeal routes, judicial review and internal review pathways.' })
-  }, [selectedBody, selectedRoute])
+  usePageTitle(selectedRoute?.label || selectedBody?.label || (notFound && 'Court or route not found'),
+    selectedRoute?.summary || selectedBody?.summary || 'Explore British Columbia courts and tribunals, with sourced appeal routes, judicial review and internal review pathways.')
 
   const changePlace = (patch, replace = false) => {
     const url = courtsPlaceUrl({ ...place, ...patch }, globalThis.location?.href)
@@ -143,7 +143,7 @@ export const CourtsView = () => {
   }
   const graphTitle = restricted ? scenario.label : bodyGraphFocus ? `Connections: ${bodyGraphFocus.shortLabel || bodyGraphFocus.label}` : selectedRoute ? `Route: ${selectedRoute.label}` : place.scenario === 'overview' && place.scope !== 'bc' ? scopeLabels[place.scope] : scenario?.label || 'All documented routes'
 
-  return <main className="courts">
+  return <div className="courts">
     <h2 className="courts__sr-only">Courts &amp; tribunals</h2>
 
     <section className="courts__controls" aria-label="Explore court pathways">
@@ -156,7 +156,7 @@ export const CourtsView = () => {
 
     <div className="courts__workspace">
       <aside className="courts__sidebar" aria-label="Court and route details">
-        {notFound ? <article className="courts__detail"><h3>Selection not found</h3><p className="courts__muted">This link refers to a body or route that is not in the current catalogue.</p><button type="button" className="courts__text-button" onClick={closeDetail}>Return to the pathway</button></article> : selectedRoute ? <RouteDetail route={selectedRoute} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} onSelectBody={selectBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : selectedBody ? <BodyDetail body={selectedBody} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} restricted={restricted} onExploreAll={exploreBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : <Overview />}
+        {notFound ? <RecordNotFound noun="Court or route"><button type="button" className="courts__text-button" onClick={closeDetail}>Return to the pathway</button></RecordNotFound> : selectedRoute ? <RouteDetail route={selectedRoute} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} onSelectBody={selectBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : selectedBody ? <BodyDetail body={selectedBody} visibleRoutes={restricted ? graph.routes : COURT_ROUTES} restricted={restricted} onExploreAll={exploreBody} onSelectRoute={selectRoute} onClose={closeDetail} headingRef={headingRef} /> : <Overview />}
         <section className="courts__directory" aria-labelledby="courts-directory-title">
           <div className="courts__directory-heading"><h3 id="courts-directory-title">Find a body</h3><span>{directory.length}</span></div>
           <label className="courts__search"><span className="courts__sr-only">Search courts and tribunals</span><input type="search" placeholder="Name, abbreviation or subject…" value={place.query} onChange={(event) => changePlace({ query: event.target.value }, true)} /></label>
@@ -173,6 +173,6 @@ export const CourtsView = () => {
         {place.mode === 'graph' ? <CourtsGraph nodes={graph.nodes} routes={graph.routes} selectedBodyId={place.bodyId} selectedRouteId={place.routeId} onSelectBody={selectBody} onSelectRoute={selectRoute} onShowRoutes={() => changePlace({ mode: 'list' })} /> : <div className="courts__route-list" aria-label="Documented routes">{graph.routes.length ? graph.routes.map((route) => <RouteCard key={route.id} route={route} selected={route.id === place.routeId} onSelect={selectRoute} />) : <p className="courts__empty">No routes are documented in this selection.</p>}</div>}
       </section>
     </div>
-    <footer className="courts__footer"><p>This is an educational map of selected pathways. The linked legislation and official guidance give the eligibility rules, time limits and procedures for a particular decision. Sources checked {dateLabel(REVIEWED_AT)}.</p><p>Tribunals are shown by their review routes. Their position in the diagram does not place them under a court’s administration.</p><SiteLink to={{ view: 'government' }}>Explore the government graph <span aria-hidden="true">↗</span></SiteLink></footer>
-  </main>
+    <footer className="courts__footer"><p>This is an educational map of selected pathways. The linked legislation and official guidance give the eligibility rules, time limits and procedures for a particular decision. Sources checked {formatDate(REVIEWED_AT)}.</p><p>Tribunals are shown by their review routes. Their position in the diagram does not place them under a court’s administration.</p><SiteLink to={{ view: 'government' }}>Explore the government graph <span aria-hidden="true">↗</span></SiteLink></footer>
+  </div>
 }

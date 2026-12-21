@@ -22,6 +22,9 @@ try {
     globalThis.location = new URL(`https://example.test/PofBC/?${new URLSearchParams({ view: 'school-districts', ...params })}`)
     return renderToStaticMarkup(React.createElement(SchoolDistrictsView))
   }
+  assert.equal((render({}).match(/class="schools__card"/g) ?? []).length, 36, 'the first page of the list')
+  // As the list stands once "Show more" has opened all of it.
+  globalThis.history = { state: { directoryLimit: Infinity } }
   const directory = render({})
   assert.equal((directory.match(/class="schools__card"/g) ?? []).length, 60)
   for (const district of SCHOOL_DISTRICTS) {
