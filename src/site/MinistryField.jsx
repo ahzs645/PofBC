@@ -13,7 +13,7 @@ import { holdScrollFrom } from './holdScroll.js'
 /**
  * Today's ministries, then every ministry there has been.
  *
- * Three of the four identities here are historical, and a list of the ministries that exist now
+ * Four of the five identities here are historical, and a list of the ministries that exist now
  * could not name any of them: there was no way to put the right name on a 1986 lockup. The older
  * names carry the years they ran, which is what says which lockup they belong on.
  */

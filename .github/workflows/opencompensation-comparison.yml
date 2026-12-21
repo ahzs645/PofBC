@@ -1,7 +1,7 @@
 name: Compare saved OpenCompensation coverage
 
-# Manual only: Actions → Compare saved OpenCompensation coverage → Run workflow, or `gh workflow run opencompensation-comparison.yml`.
-# Reproduces the saved comparison; run it after changing salary data or the matching code.
+# Manual: Actions → Compare saved OpenCompensation coverage → Run workflow. Every pull request runs
+# the same check (pull-request.yml); this one also publishes the comparison as a run summary.
 on:
   workflow_dispatch:
 

@@ -12,7 +12,7 @@ export const currentMarkFor = (name) => CURRENT_MARKS.find((entry) => fold(entry
 /**
  * The patch that opens `name` in the generator in `era`.
  *
- * The generator holds one ministry choice for all four identities (src/site/ministryLink.js), so the
+ * The generator holds one ministry choice for all five identities (src/site/ministryLink.js), so the
  * name goes in through that choice rather than into any one era's field. A ministry with a
  * published mark is chosen from the list, which brings its official wording, French and line
  * breaks with it; anything else is set as a typed name, the way a person would enter it, which

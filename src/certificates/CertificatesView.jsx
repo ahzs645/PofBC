@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { formatDate } from '../site/dates.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
@@ -50,7 +51,7 @@ const CertificateArtwork = ({ reconstruction = false }) => (
       <h3 id="certificate-details">Certificate details</h3>
       <dl>
         <dt>Issued</dt>
-        <dd><time dateTime="1961-05-18">May 18, 1961</time> · Victoria, B.C.</dd>
+        <dd><time dateTime="1961-05-18">{formatDate('1961-05-18')}</time> · Victoria, B.C.</dd>
         <dt>Recipient</dt>
         <dd>J. P. Gibault</dd>
         <dt>Course</dt>

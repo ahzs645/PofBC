@@ -1,6 +1,6 @@
 // What the ministry history is for, here.
 //
-// Three of this generator's four identities are historical, and its ministry list was not: it held
+// Four of this generator's five identities are historical, and its ministry list was not: it held
 // the ministries that exist today, so the only names you could set on a 1986 flag lockup were ones
 // that did not exist in 1986. The episodes make the older names available, with the years that say
 // which lockup they belong on.

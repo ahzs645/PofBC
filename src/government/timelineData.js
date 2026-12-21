@@ -138,7 +138,8 @@ export const ELECTIONS = [
 export const PENDING_ELECTION = null
 
 /**
- * When each of the generator's four identities was the Province's, as far as it can be dated.
+ * When each of the generator's four government-wide identities was the Province's, as far as it can be
+ * dated. The fifth, Historic (headings from old documents), has no span of its own to draw.
  *
  * The ids are the generator's own era ids. None of the changeovers is known to the month, the eras
  * overlapped in practice, and the first is barely dated at all, so these are the years a lockup for

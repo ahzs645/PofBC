@@ -1,3 +1,4 @@
+import { formatDate } from '../site/dates.js'
 import { assetUrl } from './collectedCollections.js'
 import { foundationSources as sources } from './bcParksFoundation.js'
 import { baselClassicSpecimen, baselGroteskSpecimen } from './foundationDesignStudies.js'
@@ -21,7 +22,7 @@ const Source = ({ href, children }) => <a href={href} target="_blank" rel="noref
 export const ParksFoundationHistory = () => <div className="foundation-history">
   <section aria-labelledby="foundation-identity">
     <h2 id="foundation-identity">The 2025 visual identity</h2>
-    <p>The Foundation published its refreshed identity on September 18, 2025. Burnkit kept the existing logo and built a system of type, colour, photography and infographics around it. The logo lettering is preserved as outlines in the downloadable SVGs. <Source href={sources.launch}>Foundation announcement</Source> · <Source href={sources.designer}>Burnkit case study</Source></p>
+    <p>The Foundation published its refreshed identity on {formatDate('2025-09-18')}. Burnkit kept the existing logo and built a system of type, colour, photography and infographics around it. The logo lettering is preserved as outlines in the downloadable SVGs. <Source href={sources.launch}>Foundation announcement</Source> · <Source href={sources.designer}>Burnkit case study</Source></p>
     <div className="foundation-figures">
       <figure>
         <img src={files('signature-clear-space.svg')} alt="A band around the signature measures one BC letter-pair wide on all four sides."/>

@@ -44,3 +44,14 @@ test('no view formats dates on its own', () => {
     .filter((name) => /toLocaleDateString|DateTimeFormat|\['January'|\['Jan'|month: '(?:long|short)'/.test(readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')))
   assert.deepEqual(own, [], 'use src/site/dates.js')
 })
+
+test('a date written into a page goes through the shared setting', () => {
+  const written = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\b/
+  const own = readdirSync(new URL('../', import.meta.url), { recursive: true })
+    .filter((name) => name.endsWith('.jsx'))
+    .filter((name) => {
+      const source = readFileSync(new URL(`../${name}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
+      return written.test(source) && !source.includes('datesInText(')
+    })
+  assert.deepEqual(own, [], 'use formatDate or datesInText from src/site/dates.js')
+})
