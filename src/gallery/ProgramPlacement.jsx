@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useState } from 'react'
 import { assetUrl } from './collectedCollections.js'
 import { collectedDisplay } from './tileArt.js'
@@ -108,7 +109,7 @@ function PlacementControls({ asset, rule }) {
         <a href={asset.sourceUrl}>Download provincial print kit (ZIP)</a><br />
         CMYK EPS · <span className="program-placement__member">{asset.printMember}</span>
       </p>}
-      <p className="gallery__note">Inspect the lettering and symbol against the intended background. Measurements use visible artwork before padding. <a href={rule.guide} target="_blank" rel="noreferrer">{rule.citation}</a></p>
+      <p className="gallery__note">Inspect the lettering and symbol against the intended background. Measurements use visible artwork before padding. <a href={rule.guide} target="_blank" rel="noreferrer">{datesInText(rule.citation)}</a></p>
     </div>
   )
 }

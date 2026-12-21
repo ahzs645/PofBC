@@ -3,6 +3,7 @@
 // connection rests on. A connection to one of the collection's own records (../records.js) opens
 // the record in place.
 
+import { datesInText } from '../../site/dates.js'
 import { SiteLink } from '../../site/navigation.jsx'
 import { CERTAINTY, groupedConnections, piece, pieceTitle } from '../connections.js'
 import { RECORDS } from '../records.js'
@@ -12,7 +13,7 @@ const Head = ({ entry, mark, brief }) => (
   <>
     <span className="pv-connection-rel">{entry.rel} <i data-certainty={entry.certainty}>{CERTAINTY[entry.certainty]}</i></span>
     <b>{entry.label}{mark && <> <span aria-hidden="true">{mark}</span></>}</b>
-    {entry.note && !brief && <span>{entry.note}</span>}
+    {entry.note && !brief && <span>{datesInText(entry.note)}</span>}
   </>
 )
 
@@ -24,7 +25,7 @@ const Record = ({ entry, brief }) => {
       <summary><Head entry={entry} mark="+" brief={brief} /></summary>
       <div className="pv-record-body">
         <p className="pv-eyebrow">{record.kind}</p>
-        <p>{record.summary}</p>
+        <p>{datesInText(record.summary)}</p>
         <dl className="pv-facts">
           {record.facts.map(([k, v]) => [<dt key={`${k}-k`}>{k}</dt>, <dd key={`${k}-v`}>{v}</dd>])}
         </dl>

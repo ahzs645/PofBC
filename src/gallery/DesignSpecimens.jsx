@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import './designHistory.css'
@@ -69,7 +70,7 @@ export const Viewer = ({ items, initial, onClose, mode, onChange }) => {
         </div>
         <div aria-live="polite">
           <h3 id="specimen-label">{item.label}</h3>
-          <p>{item.note}</p>
+          <p>{datesInText(item.note)}</p>
           <Citation source={item.source} />
           {item.art && <ObjectLinks item={item} />}
         </div>
@@ -88,7 +89,7 @@ export const Specimens = ({ items, kind, onInspect, mode }) => (
         </button>
         <figcaption>
           <strong>{item.label}</strong>
-          {kind !== 'variants' && <span className="design__text">{item.note}</span>}
+          {kind !== 'variants' && <span className="design__text">{datesInText(item.note)}</span>}
           {(kind === 'objects' || kind === 'headers') && <Citation source={item.source} />}
           {item.art && <ObjectLinks item={item} />}
         </figcaption>

@@ -3,6 +3,7 @@
 // accounting) behind the one fold, built only when it is first opened. The history's sources alone
 // are some 1,250 links that almost no visit reads.
 
+import { formatDate } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { Coverage, HistoricalRosters, ImportAccounting } from './AtlasCards.jsx'
 import { AMR_ATTRIBUTION, AMR_COLLECTION, AMR_LICENCE } from './amrLicence.js'
@@ -24,9 +25,9 @@ export const SourcesCard = () => (
     <h2 id="gov-sources-title" className="gov-card__heading">Sources and caveats</h2>
     <ul className="gov-sources__points">
       <li><strong>Ministries and their lineage:</strong> the BC Archives’ ministry history diagram (to December 2024), corrected where it leaves ends open and extended since.</li>
-      <li><strong>Ministers:</strong> the Legislative Library’s Executive Council Appointments 1871–1986 and its cabinet lists since. Cabinet appointments and portfolio transfers checked on {CURRENT_AS_OF}.</li>
-      <li><strong>Other bodies and office-holders:</strong> former Crown corporations and agencies, and past Speakers, officers and chief justices, from BC Archives, the Library, Orders in Council and Wikipedia. Other agency leadership checked on {BODY_CHECKED}.</li>
-      <li><strong>Official websites and careers:</strong> organization links reviewed on {ORGANIZATION_LINKS_CHECKED}.{' '}
+      <li><strong>Ministers:</strong> the Legislative Library’s Executive Council Appointments 1871–1986 and its cabinet lists since. Cabinet appointments and portfolio transfers checked on {formatDate(CURRENT_AS_OF)}.</li>
+      <li><strong>Other bodies and office-holders:</strong> former Crown corporations and agencies, and past Speakers, officers and chief justices, from BC Archives, the Library, Orders in Council and Wikipedia. Other agency leadership checked on {formatDate(BODY_CHECKED)}.</li>
+      <li><strong>Official websites and careers:</strong> organization links reviewed on {formatDate(ORGANIZATION_LINKS_CHECKED)}.{' '}
         <a href={organizationLinksUrl} download="organization-links.json">Download the link directory (JSON)</a>.
       </li>
       <li><strong>Staff:</strong> 2025/26 full-time equivalents from the Public Accounts.</li>

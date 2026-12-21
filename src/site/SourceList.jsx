@@ -1,6 +1,7 @@
 // The sources a record rests on, listed the same way at the foot of every detail page that has
 // them: the parties, the school districts and the coats of arms. Each is a link out (marked ↗), with
 // where in it to look and what it supports, where the record says.
+import { datesInText } from './dates.js'
 
 /** A link to a page outside the site, opened in a new tab and marked as such. */
 export const ExternalLink = ({ href, className, children }) => (
@@ -22,8 +23,8 @@ export const SourceList = ({ sources }) => (
         {source.id && <span className="source-list__id">{source.id}</span>}
         <div className="source-list__text">
           <ExternalLink href={source.url}>{source.title ?? source.url}</ExternalLink>
-          {source.locator && <span className="source-list__locator">{source.locator}</span>}
-          {source.note && <p className="source-list__note">{source.note}</p>}
+          {source.locator && <span className="source-list__locator">{datesInText(source.locator)}</span>}
+          {source.note && <p className="source-list__note">{datesInText(source.note)}</p>}
         </div>
       </li>
     ))}

@@ -2,6 +2,7 @@
 // it went into, generation by generation (bodyFamily.js) — and,
 // for a ministry, its mark as it would have been set in the year on screen.
 
+import { datesInText, formatDate } from '../site/dates.js'
 import { OrganizationLinks } from './OrganizationLinks.jsx'
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { bodyFamily, elsewhereLine, relationLabel } from './bodyFamily.js'
@@ -61,14 +62,6 @@ export const usePreloadSalaries = () => {
 const BRANCH_LABELS = { legislative: 'Legislative', executive: 'Executive', judicial: 'Judicial' }
 
 const years = (episode) => (episode.to ? `${episode.from}–${episode.to}` : `${episode.from}–`)
-
-const formatDate = (day) => {
-  if (!day) return null
-  const [y, m, d] = String(day).split('-').map(Number)
-  if (!m) return String(y)
-  const month = new Date(Date.UTC(y, m - 1, d || 1)).toLocaleString('en-CA', { month: 'long', timeZone: 'UTC' })
-  return d ? `${d} ${month} ${y}` : `${month} ${y}`
-}
 
 /** A party's name, linked to its page in the Parties view where it has one. */
 const PartyName = ({ party }) => {
@@ -889,7 +882,7 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
         <h2 className="gov-card__heading">Connected organizations outside government</h2>
         <ul className="gov-related__connections">{reciprocalConnectionsTo(node.id).map(({ body, connection }) => <li key={body.id}>
           <SiteLink to={relatedBodyPlace(body.id)}>{body.shortName ?? body.name}</SiteLink>
-          <span className="gov-muted">{connection.period && connection.period + ' · '}{connection.description}</span>
+          <span className="gov-muted">{connection.period && connection.period + ' · '}{datesInText(connection.description)}</span>
         </li>)}</ul>
       </section>}
       {tourism.length > 0 && <section className="gov-card">

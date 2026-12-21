@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { DOMParser } from '@xmldom/xmldom'
 import { createServer } from 'vite'
 import react from '@vitejs/plugin-react'
+import { datesInText } from '../src/site/dates.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const base = '/PofBC/'
@@ -157,7 +158,7 @@ try {
     containsText(intro, flag.title, 'title')
     containsText(intro, categoryLabel(flag.category), 'category')
     containsText(intro, EVIDENCE_LABELS[flag.evidence], 'evidence classification')
-    if (flag.dateLabel) containsText(intro, flag.dateLabel, 'source date')
+    if (flag.dateLabel) containsText(intro, datesInText(flag.dateLabel), 'source date')
     containsText(hero, ARTWORK_LABELS[flag.artwork.kind], 'artwork classification')
     if (flag.variants) {
       const designs = byClass(page, 'flags__designs')[0]

@@ -3,6 +3,7 @@
 // diagram never draws, such as board appointments and funding. Each with its terms, its dates and
 // the evidence for it, the way the Evidence card lists a claim.
 
+import { datesInText } from '../site/dates.js'
 import { useState } from 'react'
 import { EVIDENCE_KINDS } from './bodyLinks.js'
 import { SourceLink, plainLocator } from './AtlasCards.jsx'
@@ -25,7 +26,7 @@ const Evidence = ({ items }) => (
         <SourceLink source={item.source} />
         {item.locator && <span className="gov-muted"> · {plainLocator(item.locator)}</span>}
         {item.quote && <q className="gov-links-card__quote">{item.quote}</q>}
-        {item.note && <span className="gov-muted"> {item.note}</span>}
+        {item.note && <span className="gov-muted"> {datesInText(item.note)}</span>}
       </li>
     ))}
   </ul>
@@ -40,7 +41,7 @@ const Link = ({ link, onSelect }) => {
         {link.other.drawn && link.other.id
           ? <button type="button" className="gov-link-button" onClick={() => onSelect(link.other.id)}>{link.other.name}</button>
           : <strong>{link.other.name}</strong>}
-        <span className="gov-muted"> · {link.years}{link.drawnAs ? '' : ' · listed, not drawn'}</span>
+        <span className="gov-muted"> · {datesInText(link.years)}{link.drawnAs ? '' : ' · listed, not drawn'}</span>
       </p>
       {link.terms && <p className="gov-links-card__terms">{link.terms}</p>}
       <button type="button" className="gov-show-more" aria-expanded={open} onClick={() => setOpen((value) => !value)}>

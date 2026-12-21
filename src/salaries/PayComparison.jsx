@@ -1,3 +1,4 @@
+import { formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useState } from 'react'
 import { Segmented } from '../site/Segmented.jsx'
 import { Checkbox } from '../site/ui/Checkbox.jsx'
@@ -22,7 +23,7 @@ const measures = {
 const palette = ['var(--salaries-ink)', 'var(--ink)', 'var(--sun)']
 const colour = (i) => ({ '--series': palette[i] })
 const sample = ['fraser-health', 'interior-health']
-const displayDate = (date) => new Date(date + 'T00:00Z').toLocaleDateString('en-CA', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+const displayDate = (date) => formatDate(date.slice(0, 7), { short: true })
 const bands = edges.map((edge, i) => i ? '$' + edges[i - 1] / 1000 + '–' + edge / 1000 + 'k' : 'Under $75k').concat('$250k+')
 const percent = (v) => v > 0 && v < .001 ? '<0.1%' : (v * 100).toFixed(1) + '%'
 

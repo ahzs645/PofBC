@@ -14,6 +14,7 @@
 // (nothing is traced through an organization), each schedule keeps its own period and printed
 // names, and what is not collected or not matched is said in words and never drawn as a band.
 
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -538,7 +539,7 @@ const EvidenceHead = ({ onClose, backLabel, name }) => {
 /** The hand decision a join rests on: its reason, its dates, its source, and where it is recorded. */
 const Decision = ({ decision }) => (
   <span className="gov-flows__decision">
-    <span className="gov-flows__how">Decision: {decision.note}{decisionDates(decision) ? ` Holds ${decisionDates(decision)}.` : ''}</span>
+    <span className="gov-flows__how">Decision: {datesInText(decision.note)}{decisionDates(decision) ? ` Holds ${decisionDates(decision)}.` : ''}</span>
     <span className="gov-flows__how">
       Recorded in <code>research/finance/{decision.file}</code>
       {decision.source && <> · <a href={decision.source.url} target="_blank" rel="noreferrer">{decision.source.title}<span aria-hidden="true"> ↗</span></a></>}
@@ -607,7 +608,7 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
           <dt>Dates</dt>
           <dd>
             <span className="gov-chip">{REVIEW_LABELS[edge.review.status] ?? edge.review.status}</span>
-            <span className="gov-flows__how">{edge.review.note} <a href={edge.review.source.url} target="_blank" rel="noreferrer">{edge.review.source.title}<span aria-hidden="true"> ↗</span></a></span>
+            <span className="gov-flows__how">{datesInText(edge.review.note)} <a href={edge.review.source.url} target="_blank" rel="noreferrer">{edge.review.source.title}<span aria-hidden="true"> ↗</span></a></span>
           </dd>
         </>}
         <dt>Period</dt>
@@ -617,7 +618,7 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
         <dt>Threshold</dt>
         <dd>{thresholdText(schedule)}</dd>
         <dt>Read by</dt>
-        <dd>{schedule.method}{schedule.checked ? `, checked ${schedule.checked}` : ''}{data.release ? ` · data release ${data.release}` : ''}{data.checked ? `, checked ${data.checked}` : ''}</dd>
+        <dd>{schedule.method}{schedule.checked ? `, checked ${formatDate(schedule.checked)}` : ''}{data.release ? ` · data release ${data.release}` : ''}{data.checked ? `, checked ${formatDate(data.checked)}` : ''}</dd>
         {schedule.source.version && <>
           <dt>File read</dt>
           <dd>
@@ -647,7 +648,7 @@ export const EdgeEvidence = ({ edge, schedule, data, row, focusId, focusName, pl
       )}
       {schedule.note && (
         <Disclosure className="gov-flows__note" summary="The schedule’s note" hint="As recorded in the research, with the document’s own words on its basis">
-          <p>{schedule.note}</p>
+          <p>{datesInText(schedule.note)}</p>
         </Disclosure>
       )}
       <p className="gov-flows__caveat">One reported relationship: not traced onward, and not added into any total of government spending.</p>
@@ -685,7 +686,7 @@ export const LineEvidence = ({ line, side, breakdown, focusName, onClose, inShee
       <dt>Line as printed</dt><dd><q>{line.label}</q></dd>
       {side === 'revenue' && <><dt>Category</dt><dd>{CATEGORY_LABELS[line.category] ?? line.category} <span className="gov-flows__how">This site’s grouping of the statement’s lines; the statement’s own label is kept above.</span></dd></>}
       <dt>Statement</dt><dd>{breakdown.title || 'Statement of operations'}, fiscal year {breakdown.year}</dd>
-      {breakdown.checked && <><dt>Checked</dt><dd>{breakdown.checked}</dd></>}
+      {breakdown.checked && <><dt>Checked</dt><dd>{formatDate(breakdown.checked)}</dd></>}
     </dl>
     <p className="gov-flows__caveat">An accounting category of one organization’s accrual statement, not a payment to or from any organization. Revenue recognized need not equal the cash ministries paid it in the year.</p>
   </section>

@@ -1,3 +1,4 @@
+import { formatDate } from '../site/dates.js'
 import { useState } from 'react'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { Select } from '../site/ui/Select.jsx'
@@ -16,9 +17,7 @@ const TABS = [
   { id: 'pages', label: 'Career pages' },
   { id: 'searches', label: 'CivicInfo BC searches' }
 ]
-const checkedDate = new Date(CAREERS_CHECKED).toLocaleDateString('en-CA', {
-  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
-})
+const checkedDate = formatDate(CAREERS_CHECKED)
 
 const CareerPage = ({ page }) => {
   const { title, url, organizations } = page

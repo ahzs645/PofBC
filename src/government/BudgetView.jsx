@@ -5,6 +5,7 @@
 // The statements ship with the page (budgetData.js); a year's bodies are fetched when it is shown
 // (public/budget/<year>.json). Both are built by scripts/build-budget.mjs.
 
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
@@ -300,7 +301,7 @@ const LinesTable = ({ lines, total, caption, whole, swatches = false }) => (
       <tbody>
         {lines.map((line) => (
           <tr key={line.key}>
-            <th scope="row">{swatches && <><Swatch line={line} />{' '}</>}{line.heading}<Restated line={line} />{line.note && <span className="gov-money__tag">{line.note}</span>}</th>
+            <th scope="row">{swatches && <><Swatch line={line} />{' '}</>}{line.heading}<Restated line={line} />{line.note && <span className="gov-money__tag">{datesInText(line.note)}</span>}</th>
             <td>{formatFigure(line.actual)}</td>
             <td>{formatFigure(line.estimate)}</td>
             <td>{formatShare(line.actual, whole)}</td>
@@ -514,7 +515,7 @@ export const BudgetView = ({ onChangeView, themeName, onToggleTheme }) => {
               {bodies?.source && <li><a href={bodies.source.url} target="_blank" rel="noreferrer">{bodies.source.title}, {year}</a></li>}
               <li><a href={BUDGET_SOURCES.sectors.url} target="_blank" rel="noreferrer">{BUDGET_SOURCES.sectors.title}</a></li>
             </ul>
-            <p className="gov-muted">Read from the PDFs on {BUDGET_CHECKED}. Every printed subtotal was checked against its lines.</p>
+            <p className="gov-muted">Read from the PDFs on {formatDate(BUDGET_CHECKED)}. Every printed subtotal was checked against its lines.</p>
           </div>
         </section>
       </main>

@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { SafetyAuthorityHistory } from './SafetyAuthorityHistory.jsx'
 // The gallery: marks the generator does not make, grouped by whose they are.
 //
@@ -326,11 +327,11 @@ export const AboutCollection = ({ collection }) => {
       groups.set(sentence, [...(groups.get(sentence) ?? []), entry])
     }
     const detail = groups.size === 1
-      ? [...groups.keys()][0]
+      ? datesInText([...groups.keys()][0])
       : (
         <ul className="gallery__facts-groups">
           {[...groups].map(([sentence, group]) => (
-            <li key={sentence}><span className="gallery__facts-who">{whoOf(collection, group)}.</span> {sentence}</li>
+            <li key={sentence}><span className="gallery__facts-who">{whoOf(collection, group)}.</span> {datesInText(sentence)}</li>
           ))}
         </ul>
         )
@@ -370,7 +371,7 @@ const Detail = ({ entry, onClose }) => {
         <h2>{entry.label}</h2>
         {onClose && <button type="button" className="button button--ghost" onClick={onClose}>Back</button>}
       </div>
-      <p className="gallery__note">{entry.note}</p>
+      <p className="gallery__note">{datesInText(entry.note)}</p>
 
       <div className="gallery__editor">
         <PreviewBackground white={white} onToggle={() => setWhite(!white)}>
@@ -483,12 +484,12 @@ const OneOffEntry = ({ entry, onOpen, theme, onOpenGovernment, said = [] }) => (
       <h2>{entry.label}</h2>
       <span className="gallery__years">
         {entry.markRole && `${MARK_ROLE_LABELS[entry.markRole]} · `}
-        {entry.years}
+        {datesInText(entry.years)}
         {timelineOf(entry) && ` · ${timelineOf(entry).eras.length} eras`}
       </span>
     </div>
     {/* Two lines here; the mark's own page has the rest. */}
-    <p className="gallery__note gallery__note--clamped" title={entry.note}>{entry.note}</p>
+    <p className="gallery__note gallery__note--clamped" title={entry.note}>{datesInText(entry.note)}</p>
     {/* A collected file's dates are the line above, so its card does not say them twice; nor does a
         card repeat a chip every card in its collection carries. */}
     <Chips
@@ -541,7 +542,7 @@ export const CollectionCard = ({ collection, onOpen, theme, href, coverEntry, ch
         dangerouslySetInnerHTML={{ __html: tileArt(cover, theme, { cover: true }) }}
       />}>
         <span className="gallery__note">{collection.body}</span>
-        {specimen && <span className="gallery__note gallery__specimen">{specimen.label} · {specimen.years}</span>}
+        {specimen && <span className="gallery__note gallery__specimen">{specimen.label} · {datesInText(specimen.years)}</span>}
         {/* A collection holding only secondary marks shows one, and says what it is. */}
         {!specimen && cover?.markRole && <span className="gallery__note gallery__specimen">{MARK_ROLE_LABELS[cover.markRole]}</span>}
         <span className="gallery__years">
@@ -618,7 +619,7 @@ const Sources = ({ sources }) => sources?.length > 0 && (
         {/* A printed source not found online is named, with no link. */}
         {source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : <cite>{source.title}</cite>}
         {source.archive && <> (<a href={source.archive} target="_blank" rel="noreferrer">archived copy</a>)</>}
-        {source.locator && <span className="gallery__sources-locator">, {source.locator}</span>}
+        {source.locator && <span className="gallery__sources-locator">, {datesInText(source.locator)}</span>}
       </span>
     ))}
   </p>
@@ -627,7 +628,7 @@ const Sources = ({ sources }) => sources?.length > 0 && (
 const TimelineRenames = ({ rows, direction, onChooseCollection }) => rows.filter(isTimelineRename).map((row) => (
   <li key={row.id}>
     <HistoryCollectionLink className="gallery__timeline-link" row={row} onChooseCollection={onChooseCollection}>
-      <span className="gallery__timeline-years">{row.collection.years}</span>
+      <span className="gallery__timeline-years">{datesInText(row.collection.years)}</span>
       <span className="gallery__timeline-label">{row.label}</span>
       <span className="gallery__timeline-count">{direction === 'predecessors' ? 'Previous name' : 'Next name'}</span>
     </HistoryCollectionLink>
@@ -656,7 +657,7 @@ export const Timeline = ({ eras, current, onPick, history, onChooseCollection, c
                 event.preventDefault()
                 onPick(era.id)
               }}>
-              <span className="gallery__timeline-years">{era.years}</span>
+              <span className="gallery__timeline-years">{datesInText(era.years)}</span>
               <span className="gallery__timeline-label">{era.shortLabel ?? era.label}</span>
               <span className="gallery__timeline-count">{STATUS_COUNT[eraStatus(era)](era.entries.length)}</span>
             </a>
@@ -745,7 +746,7 @@ const hostOf = (url) => {
 /** What an era's dates rest on, in a sentence, for an era the identity records do not cover. */
 const EraDates = ({ era }) => era.applicability && (
   <p className="gallery__era-dates">
-    {APPLICABILITY[era.applicability.kind]}: {era.applicability.years}. {era.applicability.note}
+    {APPLICABILITY[era.applicability.kind]}: {datesInText(era.applicability.years)}. {datesInText(era.applicability.note)}
   </p>
 )
 
@@ -786,9 +787,9 @@ export const EraSection = ({ era, theme, onOpen, openId, onOpenInGenerator, href
       <div className="gallery__era-text">
         <div className="gallery__head">
           <h2 id={`${era.id}-heading`} tabIndex={-1}>{era.label}</h2>
-          <span className="gallery__years">{era.years}</span>
+          <span className="gallery__years">{datesInText(era.years)}</span>
         </div>
-        <p className="gallery__note">{era.note}</p>
+        <p className="gallery__note">{datesInText(era.note)}</p>
         <Chips labels={said} title={fidelities.size === 1 ? FIDELITY[[...fidelities][0]] : undefined} />
         <EraMore era={era} />
       </div>
@@ -1298,7 +1299,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
                       ? <>
                         {!organizationType && <IdentityCoverageOverview onOpenRegister={openRegister} />}
                         {!organizationType && WANTED.length > 0 && (
-                          <Disclosure summary="Missing artwork" hint={`No verified artwork found as of ${WANTED_AS_OF}`}>
+                          <Disclosure summary="Missing artwork" hint={`No verified artwork found as of ${formatDate(WANTED_AS_OF)}`}>
                             {() => <div className="gallery__collections">
                               {WANTED.map((item) => <WantedCard key={item.id} item={item} onOpenGovernment={onOpenGovernment} />)}
                             </div>}

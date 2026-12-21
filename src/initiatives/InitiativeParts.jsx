@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { VIEWS } from '../site/ViewSwitcher.jsx'
 import { initiativeDisplayId } from './initiativeArtwork.js'
@@ -24,7 +25,7 @@ export const InitiativeParts = ({ program, parts, theme, headingLevel = 3, onOpe
   return <section className="initiatives__parts" aria-label={meta.label ?? `Parts of ${program.title}`}>
     {!compact && <div className="initiatives__parts-head">
       <Heading>{meta.label ?? `Within ${program.title}`}</Heading>
-      {meta.note && <p>{meta.note}{meta.source && <> <a href={meta.source.url} target="_blank" rel="noreferrer">{meta.source.title}<span aria-hidden="true"> ↗</span></a></>}</p>}
+      {meta.note && <p>{datesInText(meta.note)}{meta.source && <> <a href={meta.source.url} target="_blank" rel="noreferrer">{meta.source.title}<span aria-hidden="true"> ↗</span></a></>}</p>}
     </div>}
     <ul>
       {parts.map((part) => <li key={part.id}>

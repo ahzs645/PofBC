@@ -6,6 +6,7 @@
 // its source gives; a scheduled event is labelled as scheduled; every claim links to its source,
 // and what only the present records says when it was checked; an unknown is reported as unknown.
 
+import { datesInText, formatDate } from '../site/dates.js'
 import { HISTORICAL_CENSUSES, IMPORT_COUNTS } from './researchData.js'
 import { Fragment, useMemo, useState } from 'react'
 import { compareYears } from './compare.js'
@@ -52,7 +53,7 @@ const EventDetail = ({ event }) => (
             {entry.sources.map((index) => <SourceLink key={index} source={EVENT_SOURCES[index]} />)}
             {entry.locator && <span className="gov-muted"> · {plainLocator(entry.locator)}</span>}
             {entry.date && <span className="gov-muted"> · Source date precision: {formatEventDate(entry.date)}</span>}
-            <span className="gov-muted"> · {entry.reviewed ? `Reviewed ${entry.reviewed}` : 'Review date not supplied'}</span>
+            <span className="gov-muted"> · {entry.reviewed ? `Reviewed ${formatDate(entry.reviewed)}` : 'Review date not supplied'}</span>
             {entry.title && entry.title !== event.title && <span className="gov-muted"> · {entry.title}</span>}
             {note && !long && <span className="gov-muted"> · {note}</span>}
           </span>
@@ -60,7 +61,7 @@ const EventDetail = ({ event }) => (
         </Fragment>
       )
     })}
-    {(event.decisions ?? []).map((decision) => <span key={decision.id} className="gov-events__note">Reviewed {decision.decided}: {decision.reason}</span>)}
+    {(event.decisions ?? []).map((decision) => <span key={decision.id} className="gov-events__note">Reviewed {formatDate(decision.decided)}: {datesInText(decision.reason)}</span>)}
     {(event.competingEvents ?? []).map((id) => {
       const rival = EVENTS.find((candidate) => candidate.id === id)
       return rival && <span key={id} className="gov-events__note">Competing claim: <a href={`#event-${id}`}>{rival.title} ({formatEventDate(rival.date)})</a></span>
@@ -70,7 +71,7 @@ const EventDetail = ({ event }) => (
       return related && <span key={id} className="gov-events__note">Related event: <a href={`#event-${id}`}>{related.title} ({formatEventDate(related.date)})</a></span>
     })}
     {(event.legalReferences ?? []).map((reference) => <span key={reference.source_url} className="gov-events__sources"><SourceLink source={{ url: reference.source_url, title: reference.title }} /> · {plainLocator(reference.locator)}</span>)}
-    {(event.unresolvedRelated ?? []).map((reference) => <span key={reference.supplied_id} className="gov-events__note">Related organization awaiting a matched record: {reference.label}. {reference.reason}</span>)}
+    {(event.unresolvedRelated ?? []).map((reference) => <span key={reference.supplied_id} className="gov-events__note">Related organization awaiting a matched record: {reference.label}. {datesInText(reference.reason)}</span>)}
   </>
 )
 
@@ -158,7 +159,7 @@ export const EvidenceCard = ({ node }) => {
         <span aria-hidden="true">{open ? '−' : '+'}</span>
       </button>
       {caveats.map((text) => <p key={text} className="gov-notice">{text}</p>)}
-      {open && research && <p className="gov-muted gov-evidence__note"><StoryText text={research} label="Research note" lead={`Research note${node.checked ? ` (${node.checked})` : ''}: `} /></p>}
+      {open && research && <p className="gov-muted gov-evidence__note"><StoryText text={research} label="Research note" lead={`Research note${node.checked ? ` (${formatDate(node.checked)})` : ''}: `} /></p>}
       {open && (
         <ul className="gov-evidence__list">
           {claims.map((entry, index) => (
@@ -166,7 +167,7 @@ export const EvidenceCard = ({ node }) => {
               <span>{entry.claim}</span>
               <span className="gov-muted">
                 <SourceLink source={entry.source} />
-                {entry.checked && ` · checked ${entry.checked}`}
+                {entry.checked && ` · checked ${formatDate(entry.checked)}`}
                 {entry.note && ` · ${plainLocator(entry.note)}`}
               </span>
             </li>
@@ -360,7 +361,7 @@ export const Coverage = () => {
           <span className="gov-coverage__bar" style={{ '--share': `${(row.value / Math.max(1, row.of)) * 100}%` }} aria-hidden="true" />
           <span>{row.label}</span>
           <strong>{Math.round((row.value / Math.max(1, row.of)) * 100)}%</strong>
-          <span className="gov-muted">{row.value.toLocaleString('en-CA')} of {row.of.toLocaleString('en-CA')} · {row.note}</span>
+          <span className="gov-muted">{row.value.toLocaleString('en-CA')} of {row.of.toLocaleString('en-CA')} · {datesInText(row.note)}</span>
         </li>
       ))}
     </ul>
@@ -439,7 +440,7 @@ export const ParliamentCard = ({ parliament }) => {
           <li key={party}><strong>{count}</strong> {PARTY_SHORT[party] ?? party}</li>
         ))}
       </ul>
-      <p className="gov-muted gov-standings__note">{parliament.standings?.note}</p>
+      <p className="gov-muted gov-standings__note">{datesInText(parliament.standings?.note)}</p>
       <h3 className="gov-card__subheading">{open ? 'Every seat' : `Seats that changed after the election`} <span className="gov-muted">{shown.length}</span></h3>
       <ul className="gov-seats-list">
         {shown.map((seat) => (
@@ -451,7 +452,7 @@ export const ParliamentCard = ({ parliament }) => {
             <span className="gov-muted">Elected as {PARTY_SHORT[seat.partyAtElection] ?? seat.partyAtElection}{seat.share ? ` with ${seat.share}%` : ''}</span>
             {seat.changes.map((change, index) => (
               <span key={index} className="gov-seats-list__change">
-                {change.date} · {change.change.replace(/_/g, ' ')}{change.to ? ` → ${change.to}` : ''}
+                {datesInText(change.date)} · {change.change.replace(/_/g, ' ')}{change.to ? ` → ${change.to}` : ''}
                 {change.status === 'conflicting' ? ' (sources conflict)' : ''}
                 {change.source && <> · <SourceLink source={{ url: change.source }} /></>}
               </span>

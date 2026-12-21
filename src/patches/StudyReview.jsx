@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { cardLabel, cardOf, findPatch, isCard, loadPatchSvg, orgsBySector, variantsOf } from './studyLibrary.js'
 import { searchFor, SiteLink } from '../site/navigation.jsx'
@@ -280,7 +281,7 @@ export const StudyReview = ({ collection = 'patches' }) => {
                 </h4>
                 <span className="review-patches__count">{patches.length === org.patches.filter(isCard).length ? patches.length : `${patches.length} of ${org.patches.filter(isCard).length}`}</span>
                 {/* The organization's description is written for its patches. */}
-                {org.description && copy.view === 'patches' && <p>{org.description}</p>}
+                {org.description && copy.view === 'patches' && <p>{datesInText(org.description)}</p>}
               </header>
               <div className="review-patches__grid">
                 {patches.map((patch) => (

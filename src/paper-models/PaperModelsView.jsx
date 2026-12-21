@@ -8,6 +8,7 @@
 //
 // The place is kept in the address bar (`?view=paper-models&model=bc-transit`).
 
+import { datesInText } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
 import { SiteLink } from '../site/navigation.jsx'
@@ -177,7 +178,7 @@ export const PaperModelsView = () => {
 
           <ul className="paper-models__notes">
             {model.instructions.map((line) => <li key={line}>{line}</li>)}
-            <li>{model.series.note}</li>
+            <li>{datesInText(model.series.note)}</li>
           </ul>
 
           <div className="paper-models__downloads">

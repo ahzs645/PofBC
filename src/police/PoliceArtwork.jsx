@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { SiteLink } from '../site/navigation.jsx'
@@ -55,7 +56,7 @@ export function PoliceArtwork({ record }) {
       : <Preview record={record} />}
     <div>
       <h4 id="police-identity-title">Identity and artwork · {label}</h4>
-      <p className="police__muted">{art.note}</p>
+      <p className="police__muted">{datesInText(art.note)}</p>
       {drawing && <p className="police__muted">{record.id === 'nelson-police'
         ? 'The crest is 122 pixels wide in the source. The shield and lettering are approximations.'
         : 'The drawing follows the original image. Small details and shading are approximate.'}</p>}

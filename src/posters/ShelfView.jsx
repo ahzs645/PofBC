@@ -5,6 +5,7 @@
 // `?view=signs&sign=lookout`), so a link to a part of a piece opens it there, from anywhere on the
 // site.
 
+import { datesInText } from '../site/dates.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
@@ -175,7 +176,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
         </span>
         <span className="posters__card-text">
           <span className="posters__title">{item.title}</span>
-          <span className="posters__dated">{[item.format, item.when].filter(Boolean).join(' · ')}</span>
+          <span className="posters__dated">{datesInText([item.format, item.when].filter(Boolean).join(' · '))}</span>
         </span>
       </SiteLink>
     )
@@ -185,7 +186,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
         {link}
         {item.alternate ? (
           <SiteLink className="posters__story-link" to={{ ...to, ...item.alternate.params }} aria-label={item.alternate.label}>
-            {item.alternate.text}
+            {datesInText(item.alternate.text)}
           </SiteLink>
         ) : <SiteLink className="posters__story-link" to={{ ...to, story: '1' }} aria-label={`Read the story of ${item.title}`}>
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">

@@ -1,6 +1,7 @@
 // What the salary records are, where they come from, how personal information is handled and how to
 // ask for a correction. Available in More from each salary section.
 
+import { datesInText } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { connectRelatedSalaryBodies } from '../government/relatedBodies.js'
 import { loadSalaryIndexes } from './browseIndex.js'
@@ -36,7 +37,7 @@ const CouncilSources = () => {
       )}
       {held.length > 0 && (
         <SalaryDialog title={`Held for verification (${held.length})`}>
-          <ul>{held.map((entry, at) => <li key={at}><strong>{entry.municipality ? `${entry.municipality}, ` : ''}{entry.year}.</strong> {entry.reason} {councilSourceUrl(entry.evidenceUrl) && <a href={councilSourceUrl(entry.evidenceUrl)} target="_blank" rel="noreferrer">Correction evidence</a>}</li>)}</ul>
+          <ul>{held.map((entry, at) => <li key={at}><strong>{entry.municipality ? `${entry.municipality}, ` : ''}{entry.year}.</strong> {datesInText(entry.reason)} {councilSourceUrl(entry.evidenceUrl) && <a href={councilSourceUrl(entry.evidenceUrl)} target="_blank" rel="noreferrer">Correction evidence</a>}</li>)}</ul>
         </SalaryDialog>
       )}
       <SalaryDialog title={`All ${data.sources.length} sources`}>

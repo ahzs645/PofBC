@@ -2,6 +2,7 @@
 // continued, reorganized or ended, and the dated events that cite it. A relationship is shown only as
 // its evidence states it; today's legal basis is never presented as a founding.
 
+import { datesInText } from '../site/dates.js'
 import { formatEventDate } from './events.js'
 import { bodiesOfInstrument, instrumentsOfBody, TYPES } from './instruments.js'
 import { FIRST_YEAR, lifeOf, PRESENT_YEAR } from './snapshot.js'
@@ -30,7 +31,7 @@ const Evidence = ({ relation }) => (relation.evidence ?? [{ ...relation, note: n
     {entry.source && <SourceLink source={entry.source} />}
     {(entry.date ?? relation.from) && relation.evidence && <span className="gov-muted"> · {dateOf(entry.date)}</span>}
     {entry.locator && <span className="gov-muted"> · {plainLocator(entry.locator)}</span>}
-    {entry.note && <span className="gov-muted"> · {entry.note}</span>}
+    {entry.note && <span className="gov-muted"> · {datesInText(entry.note)}</span>}
   </span>
 ))
 
@@ -45,7 +46,7 @@ export const LegislationCard = ({ node, onOpen }) => {
       {groups.map((group) => (
         <div key={group.kind}>
           <h3 className="gov-card__subheading">{group.label}</h3>
-          {group.note && <p className="gov-muted">{group.note}</p>}
+          {group.note && <p className="gov-muted">{datesInText(group.note)}</p>}
           <ul className="gov-events">
             {group.rows.map(({ instrument, relation }, index) => (
               <li key={`${instrument.id}-${index}`} className="gov-events__item">
@@ -56,7 +57,7 @@ export const LegislationCard = ({ node, onOpen }) => {
                     <Provisions provisions={relation.provisions} />
                     <span className="gov-muted"> · {TYPES[instrument.type]}</span>
                   </span>
-                  {relation.note && !relation.evidence && <span className="gov-events__note">{relation.note}</span>}
+                  {relation.note && !relation.evidence && <span className="gov-events__note">{datesInText(relation.note)}</span>}
                   <Evidence relation={relation} />
                 </span>
               </li>
@@ -96,7 +97,7 @@ export const InstrumentCard = ({ instrument, onGo, onClose }) => {
       {groups.map((group) => (
         <div key={group.kind}>
           <h3 className="gov-card__subheading">{group.reverse} <span className="gov-muted">{group.rows.length}</span></h3>
-          {group.note && <p className="gov-muted">{group.note}</p>}
+          {group.note && <p className="gov-muted">{datesInText(group.note)}</p>}
           <ul className="gov-events">
             {group.rows.map((relation, index) => (
               <li key={`${relation.body}-${index}`} className="gov-events__item">
@@ -106,7 +107,7 @@ export const InstrumentCard = ({ instrument, onGo, onClose }) => {
                     {bodyLink(relation.body, relation.from)}
                     <Provisions provisions={relation.provisions} />
                   </span>
-                  {relation.note && !relation.evidence && <span className="gov-events__note">{relation.note}</span>}
+                  {relation.note && !relation.evidence && <span className="gov-events__note">{datesInText(relation.note)}</span>}
                   <Evidence relation={relation} />
                 </span>
               </li>

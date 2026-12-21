@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { assetUrl } from './collectedCollections.js'
 
 /** Dated objects are context; they do not count as accepted corporate logo artwork. */
@@ -11,9 +12,9 @@ export const IdentityHistoricalArtifacts = ({ artifacts = [] }) => {
       </a>
       <figcaption>
         <h4>{artifact.label}</h4>
-        <p className="identity-artifact__date"><time dateTime={artifact.date}>{artifact.dateLabel}</time> · {artifact.period}</p>
-        <p>{artifact.note}</p>
-        <p className="identity-muted">{artifact.credit}</p>
+        <p className="identity-artifact__date"><time dateTime={artifact.date}>{datesInText(artifact.dateLabel)}</time> · {artifact.period}</p>
+        <p>{datesInText(artifact.note)}</p>
+        <p className="identity-muted">{datesInText(artifact.credit)}</p>
         <div className="identity-actions">
           <a className="identity-action" href={artifact.sourceUrl} target="_blank" rel="noreferrer">Open archival record</a>
           <a className="identity-action" href={assetUrl(artifact.file)} download>Download original {artifact.format.toUpperCase()}</a>

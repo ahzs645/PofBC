@@ -13,6 +13,7 @@
 // from a book finds the index as it was left. The page follows the site's light or dark theme
 // throughout; the covers keep their own printed colours in both.
 
+import { datesInText } from '../site/dates.js'
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
 import { NavigationContext, SiteLink, useNavigate } from '../site/navigation.jsx'
@@ -329,7 +330,7 @@ const PublicationPage = ({ record }) => {
             <p className="pub__eyebrow">{[record.kind, record.when].filter(Boolean).join(' · ')}</p>
             <h2 id="pub-title">{record.title}</h2>
             {(record.subtitle || record.edition) && <p className="pub__subtitle">{[record.subtitle, record.edition].filter(Boolean).join(' · ')}</p>}
-            {record.blurb && <p className="pub__lede">{record.blurb}</p>}
+            {record.blurb && <p className="pub__lede">{datesInText(record.blurb)}</p>}
           </header>
 
           <dl className="pub__facts">
@@ -358,13 +359,13 @@ const PublicationPage = ({ record }) => {
             {record.when && (
               <div>
                 <dt>Date</dt>
-                <dd>{record.when}{record.dateNote && <span className="pub__small">{record.dateNote}</span>}</dd>
+                <dd>{datesInText(record.when)}{record.dateNote && <span className="pub__small">{datesInText(record.dateNote)}</span>}</dd>
               </div>
             )}
             {record.pageCount && <div><dt>Pages</dt><dd>{record.pageCount}</dd></div>}
             <div>
               <dt>Binding</dt>
-              <dd>{binding?.label ?? 'Not recorded'}{binding && <span className="pub__small">{binding.detail}</span>}</dd>
+              <dd>{binding?.label ?? 'Not recorded'}{binding && <span className="pub__small">{datesInText(binding.detail)}</span>}</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -387,7 +388,7 @@ const PublicationPage = ({ record }) => {
                     {member === record
                       ? <span aria-current="page">{memberLabel(member)}</span>
                       : <SiteLink to={linkTo(member.id)}>{memberLabel(member)}</SiteLink>}
-                    {member.when && <span className="pub__small">{member.when}</span>}
+                    {member.when && <span className="pub__small">{datesInText(member.when)}</span>}
                   </li>
                 ))}
               </ol>
@@ -431,7 +432,7 @@ const PublicationPage = ({ record }) => {
                           />
                         </span>
                       )}
-                      {surface.note && <span className="pub__small">{surface.note}</span>}
+                      {surface.note && <span className="pub__small">{datesInText(surface.note)}</span>}
                       {original && <a className="pub__download" href={original} download={`${record.id}-${name}.${surface.file.split('.').at(-1)}`}>Download {extensionOf(surface.file)}</a>}
                       {(surface.downloads ?? []).map((item) => {
                         const url = assetUrl(record, item.file)
@@ -445,7 +446,7 @@ const PublicationPage = ({ record }) => {
             {wrap && (
               <p className="pub__wrap">
                 <a className="pub__download" href={wrap} download={`${record.id}-wrap.${record.wrap.file.split('.').at(-1)}`}>Download the flattened cover ({extensionOf(record.wrap.file)})</a>
-                {record.wrap.note && <span className="pub__small"> {record.wrap.note}</span>}
+                {record.wrap.note && <span className="pub__small"> {datesInText(record.wrap.note)}</span>}
               </p>
             )}
           </section>

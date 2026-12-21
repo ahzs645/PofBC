@@ -54,8 +54,8 @@ try {
   assert.match(vectorLead, /recovered-official-camosun-college-vector/)
   const cnc = renderSubject('college-of-new-caledonia')
   assert.match(cnc, /Identity history and official sources/)
-  assert.match(cnc, /<time[^>]*datetime="1978-12-01"[^>]*>December 1, 1978/i)
-  assert.match(cnc, /<time[^>]*datetime="1996-06-04"[^>]*>June 4, 1996/i)
+  assert.match(cnc, /<time[^>]*datetime="1978-12-01"[^>]*>1 December 1978/i)
+  assert.match(cnc, /<time[^>]*datetime="1996-06-04"[^>]*>4 June 1996/i)
   assert.match(cnc, /Open signed designation order/)
   assert.match(cnc, /Open heraldic register/)
   assert.equal((cnc.match(/Open official vector source/g) ?? []).length, 3)
@@ -99,7 +99,7 @@ try {
     'BCIT 20th-anniversary emblem', 'Italic striped acronym without a swoosh', 'Striped acronym with orbital swoosh',
     'Outgoing Eras full-name lockup', 'Incoming Trade Gothic full-name lockup', 'Early 2017 visual identity refresh'
   ]) assert.ok(bcit.includes(label), `BCIT subject missing: ${label}`)
-  assert.match(bcit, /<time[^>]*datetime="1996-02-29"[^>]*>February 29, 1996/i)
+  assert.match(bcit, /<time[^>]*datetime="1996-02-29"[^>]*>29 February 1996/i)
   assert.match(bcit, /Open heraldic register/)
   assert.equal((bcit.match(/Open official vector source/g) ?? []).length, 2)
   assert.match(bcit, /research reconstruction is an approximation/)

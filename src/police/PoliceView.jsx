@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
@@ -88,11 +89,6 @@ const changeAddress = (place, replace = false) => {
   writeHistory(url, { replace })
 }
 
-const formatDate = (date) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) return date
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-}
-
 const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
 const RecordLink = ({ record, place, onSelect, className, children }) => (
@@ -125,7 +121,7 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
           {record.shortName && <span>{record.shortName}</span>}
           {record.district && <span>{record.district}</span>}
         </div>
-        <p className="police__lead">{record.jurisdictionSummary}</p>
+        <p className="police__lead">{datesInText(record.jurisdictionSummary)}</p>
         <div className="police__actions">
           {mapped.length > 0 && <SiteLink to={{ view: 'police', 'police-mode': 'map', area: mapped[0].number ? 'reserves' : mapped[0].id }}>
             {mapped[0].number ? 'Map scheduled reserves' : 'View on service map'}
@@ -148,13 +144,13 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
             {mapped.map((area) => <SiteLink key={area.id} to={{ view: 'police', 'police-mode': 'map', area: area.id }}>{area.name}</SiteLink>)}
           </dd></div>}
           {mapped.filter((area) => area.source).map((area) => <div key={area.id}><dt>Municipal source</dt>
-            <dd><ExternalLink href={area.source.url}>{area.name}</ExternalLink> · {area.source.note}</dd></div>)}
+            <dd><ExternalLink href={area.source.url}>{area.name}</ExternalLink> · {datesInText(area.source.note)}</dd></div>)}
           {record.boardName && <div><dt>Governance</dt><dd>{record.boardName}</dd></div>}
           {record.aliases?.length > 0 && <div><dt>Also recorded as</dt><dd>{record.aliases.join(' · ')}</dd></div>}
         </dl>
         <p className="police__authority-note">The listed places describe service responsibility. They are not a legal limit on every officer’s powers. Specialized and supporting services can overlap the local police service.</p>
         {record.verification === 'directory-only' && <p className="police__muted">The official directory confirms this entry; its complete service area has not yet been verified.</p>}
-        {record.jurisdictionNotes?.length > 0 && <ul className="police__notes">{record.jurisdictionNotes.map((note, index) => <li key={`${record.id}-note-${index}`}>{note}</li>)}</ul>}
+        {record.jurisdictionNotes?.length > 0 && <ul className="police__notes">{record.jurisdictionNotes.map((note, index) => <li key={`${record.id}-note-${index}`}>{datesInText(note)}</li>)}</ul>}
         {record.reserveSchedule?.length > 0 && <Disclosure summary="Designated reserve schedule" hint="10 communities · source band names and reserve identifiers">
           <p>The identifiers below are transcribed from the regulation. They identify designated reserves, not the whole traditional territory.</p>
           <dl className="police__reserve-schedule">{record.reserveSchedule.map((entry) => <div key={entry.bandNumber}>
@@ -169,7 +165,7 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
         <p className="police__muted">{record.history.length ? 'Selected sourced events. Shared transitions appear on every participating service’s page; the historical account remains open to further research.' : 'A dated organizational history has not yet been documented for this entry. This does not imply that it had no predecessors or changes.'}</p>
         {families.length > 0 && <div className="police__actions police-history__family-links">{families.map((family) => <a key={family.id} href={`?view=police&police-mode=history&police-family=${family.id}`} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onHistory(family.id) } }}>Follow {family.title}</a>)}</div>}
         {record.history.length > 0 && <ol className="police-history__events police-history__events--detail">{record.history.map((event) => <li key={event.id}><PoliceEventCard event={event} currentId={record.id} onSelect={onSelect} onFocus={onFocusEvent} compact /></li>)}</ol>}
-        {record.historyGaps.length > 0 && <Disclosure summary="History gaps and source disagreements"><ul className="police__notes">{record.historyGaps.map((note, index) => <li key={index}>{note}</li>)}</ul></Disclosure>}
+        {record.historyGaps.length > 0 && <Disclosure summary="History gaps and source disagreements"><ul className="police__notes">{record.historyGaps.map((note, index) => <li key={index}>{datesInText(note)}</li>)}</ul></Disclosure>}
       </section>
 
       {related.length > 0 && <section className="police__detail-section" aria-labelledby="police-connections-title">
@@ -186,7 +182,7 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
         <p className="police__source-date">Directory checked {formatDate(POLICE_AS_OF)}. Source dates and the periods they describe may differ.</p>
         {sources.length > 0 ? <ol className="police__sources">{sources.map((source, index) => <li key={`${source.id ?? source.url}-${index}`}>
           <ExternalLink href={source.url}>{source.title || source.url}</ExternalLink>
-          {(source.note || source.supports) && <p>{source.note || source.supports}</p>}
+          {(source.note || source.supports) && <p>{datesInText(source.note || source.supports)}</p>}
         </li>)}</ol> : <p className="police__muted">Source details are not yet available for this entry.</p>}
       </section>
     </article>
@@ -370,7 +366,7 @@ export const PoliceView = () => {
                   <span className="police__record-type">{categoryLabels.get(record.category) ?? record.category}{record.category === 'rcmp' && record.recordKind ? ` · ${recordKindLabels[record.recordKind] ?? record.recordKind}` : ''}{record.status === 'historical' && record.category !== 'historical' ? ' · Historical' : ''}</span>
                   <strong>{record.name} <span aria-hidden="true">→</span></strong>
                   <span className="police__record-art">{artworkLabel(record)}</span>
-                  <span className="police__record-area">{record.jurisdictionSummary}</span>
+                  <span className="police__record-area">{datesInText(record.jurisdictionSummary)}</span>
                 </RecordLink>
               </li>)}</ul> : <div className="police__empty">
                 <h4>No services match these filters</h4>
@@ -395,7 +391,7 @@ export const PoliceView = () => {
           <p>The directory covers {POLICE_COUNTS.municipal} municipal departments serving {POLICE_COUNTS.municipalities} municipalities, {POLICE_COUNTS.indigenous} self-administered Indigenous police service, {POLICE_COUNTS.rcmpDirectory} RCMP directory entries and {POLICE_COUNTS.historical} historical examples.</p>
           <p>Service descriptions in this directory are sourced records, not certified boundaries or an address lookup.</p>
           <p><ExternalLink href={POLICE_BOUNDARY_REFERENCE.url}>{POLICE_BOUNDARY_REFERENCE.title}</ExternalLink>{POLICE_BOUNDARY_REFERENCE.serviceUrl && <> · <ExternalLink href={POLICE_BOUNDARY_REFERENCE.serviceUrl}>View the source map service</ExternalLink></>}</p>
-          <ul>{(POLICE_BOUNDARY_REFERENCE.notes ?? []).map((note, index) => <li key={index}>{note}</li>)}</ul>
+          <ul>{(POLICE_BOUNDARY_REFERENCE.notes ?? []).map((note, index) => <li key={index}>{datesInText(note)}</li>)}</ul>
           <p><ExternalLink href={POLICE_BOUNDARY_REFERENCE.licenceUrl}>Provincial dataset licence guidance</ExternalLink></p>
           <p>The historical entries are documented examples, not a complete list of every former police organization in B.C.</p>
         </Disclosure>

@@ -5,6 +5,7 @@
 // organizational history — formations, registered names, mergers that were not mergers — and the gaps
 // the research left open. The data is the filed package in research/parties (scripts/build-parties.mjs).
 
+import { datesInText } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -82,7 +83,7 @@ const Lineage = ({ group, place }) => {
     <section className="parties__lineage" aria-labelledby={`lineage-${group.id}`}>
       <div className="parties__lineage-head">
         <h3 id={`lineage-${group.id}`}>{group.title}</h3>
-        <p>{group.intro}</p>
+        <p>{datesInText(group.intro)}</p>
       </div>
       <ol className="parties__strip">
         {group.designs.map((design) => {
@@ -141,9 +142,9 @@ const DesignDetail = ({ party, design, place, onFileChange }) => {
             {design.assets.map((entry) => <option key={entry.id} value={entry.id}>{entry.title} · {entry.format} · {kilobytes(entry.bytes)}</option>)}
           </select>
         </label>}
-        <p><strong>{asset.dateLabel}</strong> · {assetClassLabel(asset)}</p>
-        {asset.dateBasis && <p className="parties__muted">{asset.dateBasis} ({asset.confidence} confidence)</p>}
-        {asset.notes && <p>{vector?.provenance === 'reconstruction' && <strong>Original file · </strong>}{asset.notes}</p>}
+        <p><strong>{datesInText(asset.dateLabel)}</strong> · {assetClassLabel(asset)}</p>
+        {asset.dateBasis && <p className="parties__muted">{datesInText(asset.dateBasis)} ({asset.confidence} confidence)</p>}
+        {asset.notes && <p>{vector?.provenance === 'reconstruction' && <strong>Original file · </strong>}{datesInText(asset.notes)}</p>}
         {asset.vectorContent === 'mixed' && <p>This source SVG contains bitmap artwork.</p>}
         {display && <label className="parties__ink-choice">
           <input type="checkbox" checked={originalInks} onChange={event => setOriginalInks(event.target.checked)} />
@@ -176,7 +177,7 @@ const PartyDetail = ({ party, place }) => {
           <p className="parties__eyebrow">British Columbia · {statusLabel(party)}</p>
           <h2>{party.name}</h2>
           {party.aliases.length > 0 && <p className="parties__detail-subtitle">Also {party.aliases.join(' · ')}</p>}
-          <p>{party.summary}</p>
+          <p>{datesInText(party.summary)}</p>
           <div className="parties__facts">
             <div><span>Designs</span><strong>{party.designs.length || 'None recovered'}</strong></div>
             <div><span>Logo files</span><strong>{party.files || '—'}</strong></div>
@@ -214,9 +215,9 @@ const PartyDetail = ({ party, place }) => {
             // A logo seen in use is an observation, not something the party did.
             quiet: Boolean(event.visual),
             body: <>
-              <p>{event.description}</p>
-              {shortDate(event) !== event.dateLabel && event.dateLabel && <p className="history-timeline__muted">Date: {event.dateLabel}</p>}
-              {event.qualification && <p className="history-timeline__muted">{event.qualification}</p>}
+              <p>{datesInText(event.description)}</p>
+              {shortDate(event) !== event.dateLabel && event.dateLabel && <p className="history-timeline__muted">Date: {datesInText(event.dateLabel)}</p>}
+              {event.qualification && <p className="history-timeline__muted">{datesInText(event.qualification)}</p>}
               {event.parties.length > 1 && (
                 <p className="history-timeline__muted">Also concerns {event.parties.filter((id) => id !== party.id).map((id, i) => {
                   const other = partyById(id)
@@ -231,9 +232,9 @@ const PartyDetail = ({ party, place }) => {
 
       <section className="parties__section" id="party-gaps" aria-labelledby="party-gaps-title">
         <div className="parties__section-heading"><div><p className="parties__eyebrow">What is still open</p><h3 id="party-gaps-title">Gaps</h3></div></div>
-        {party.notes && <p>{party.notes}</p>}
-        {party.datesNote && <p className="parties__muted">{party.datesNote}</p>}
-        {party.gaps.length ? <ul className="parties__gaps">{party.gaps.map((gap) => <li key={gap}>{gap}</li>)}</ul> : <p className="parties__muted">No gaps are recorded.</p>}
+        {party.notes && <p>{datesInText(party.notes)}</p>}
+        {party.datesNote && <p className="parties__muted">{datesInText(party.datesNote)}</p>}
+        {party.gaps.length ? <ul className="parties__gaps">{party.gaps.map((gap) => <li key={gap}>{datesInText(gap)}</li>)}</ul> : <p className="parties__muted">No gaps are recorded.</p>}
         <p className="parties__caption">An absence here means no authenticated artwork was found, not that the party never used a logo.</p>
       </section>
 

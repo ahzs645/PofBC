@@ -5,6 +5,7 @@
 // reversed version too, which of the two. What the file says of itself is shown beside it, since
 // the packages' files each say whether they are supplied paths, a recolour or a reconstruction.
 
+import { datesInText } from '../site/dates.js'
 import { PreviewBackground } from '../gallery/PreviewBackground.jsx'
 import { useMemo, useState } from 'react'
 import { ColourField } from '../site/ColourField.jsx'
@@ -75,8 +76,8 @@ export const SuppliedMarkView = ({ entry, family, onChooseVersion }) => {
     <div className="hydro">
       <div className="gallery__head hydro__head">
         <div>
-          <h2>{family?.label ?? entry.label} <span className="gallery__years">{entry.years}</span></h2>
-          <p className="gallery__note">{entry.note}</p>
+          <h2>{family?.label ?? entry.label} <span className="gallery__years">{datesInText(entry.years)}</span></h2>
+          <p className="gallery__note">{datesInText(entry.note)}</p>
         </div>
       </div>
 
@@ -101,9 +102,9 @@ export const SuppliedMarkView = ({ entry, family, onChooseVersion }) => {
               <span className="contrast__surface">{followsTheme ? 'Reconstruction' : 'As supplied'}</span>
               <span className="contrast__message">
                 {followsTheme
-                  ? <>{mark.description} {previewFile && shownOn === 'dark' && entry.darkPreviewNote}</>
+                  ? <>{datesInText(mark.description)} {previewFile && shownOn === 'dark' && entry.darkPreviewNote}</>
                   : <>Drawn exactly as the research package’s file has it, so it is not recoloured here. The file
-                    calls itself “{mark.title}”. {mark.description}</>}
+                    calls itself “{mark.title}”. {datesInText(mark.description)}</>}
               </span>
             </p>
           </div>

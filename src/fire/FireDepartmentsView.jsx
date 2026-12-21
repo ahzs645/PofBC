@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -16,7 +17,6 @@ import {
 } from './departments.js'
 
 const DESCRIPTION = 'British Columbia’s fire departments, from the Province’s roster of fire halls, with their operators, halls and published emblems.'
-const formatDate = (date) => new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
 
 const readPlace = () => {
@@ -76,8 +76,8 @@ const Emblems = ({ department }) => {
         <div className="fire__artwork-image" data-drawn={logo.display ? '' : undefined}><img src={emblemSrc(logo, theme)} alt={logo.label} loading="lazy" /></div>
         <figcaption>
           <div className="fire__artwork-meta"><strong>{logo.kindLabel}</strong><span className="fire__badge">{sourceBadge(logo)}</span></div>
-          <p>{logo.description}</p>
-          {logo.notes && <p className="fire__muted">{logo.notes}</p>}
+          <p>{datesInText(logo.description)}</p>
+          {logo.notes && <p className="fire__muted">{datesInText(logo.notes)}</p>}
           {logo.derivation && <p className="fire__muted">{logo.derivation}</p>}
           {logo.display?.[theme].recoloured && <p className="fire__muted">Shown here with ink that would disappear into the {theme} page {theme === 'dark' ? 'lightened' : 'darkened'}; the download keeps the published colours.</p>}
           <p className="fire__muted">Seen {formatDate(logo.observedDate)} · published by {logo.publisher}{logo.sourceLocator ? ` · ${logo.sourceLocator}` : ''}</p>
@@ -103,7 +103,7 @@ const Halls = ({ department }) => <section className="fire__section" id="departm
     <span className="fire__muted">{[hall.municipality, hall.regionalDistrict].filter(Boolean).join(' · ')}</span>
   </li>)}</ul>
   {department.folded.length > 0 && <ul className="fire__folded">{department.folded.map((row) => <li key={row.rosterName}>
-    The Province lists “{row.rosterName}” separately. {row.reason} <ExternalLink href={row.source.url}>{row.source.title ?? 'Source'}</ExternalLink>
+    The Province lists “{row.rosterName}” separately. {datesInText(row.reason)} <ExternalLink href={row.source.url}>{row.source.title ?? 'Source'}</ExternalLink>
   </li>)}</ul>}
 </section>
 

@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CollectionTile } from '../site/CollectionTile.jsx'
 import { familyOf, groupFlags, shortTitle } from './relationships.js'
@@ -20,7 +21,7 @@ import './flags.css'
 const DESCRIPTION = 'British Columbia’s flags, downloadable SVG artwork and original references.'
 const formatLabel = (artwork) => artwork?.format?.toUpperCase() ?? 'Reference'
 const indexParams = (place) => flagPlaceParams({ ...place, id: null, component: null })
-const adoptionLabel = (flag) => flag.adoption?.date ? `Adopted ${flag.adoption.date}` : flag.dateLabel
+const adoptionLabel = (flag) => flag.adoption?.date ? `Adopted ${formatDate(flag.adoption.date)}` : datesInText(flag.dateLabel)
 
 const FlagImage = ({ file, title = '', className = '', eager = false, darkBackground = false }) => {
   const [failed, setFailed] = useState(false)
@@ -33,7 +34,7 @@ const FlagImage = ({ file, title = '', className = '', eager = false, darkBackgr
 }
 
 const ArtworkCredit = ({ artwork }) => <div className="flags__credit">
-  <p>{artwork.credit}</p>
+  <p>{datesInText(artwork.credit)}</p>
   <p>{artwork.licenseUrl ? <ExternalLink href={artwork.licenseUrl}>{artwork.license}</ExternalLink> : artwork.license}</p>
 </div>
 
@@ -62,7 +63,7 @@ const FlagCard = ({ flag, place, family }) => <li className="flags__card">
 const PieceCard = ({ piece, place }) => <li className="flags__card flags__card--piece">
   <CollectionTile as={SiteLink} to={flagPlaceParams({ ...place, id: null, tab: 'pieces', component: piece.id })}
     label={piece.title} cover={<FlagImage file={piece.file} darkBackground={piece.darkBackground} />}>
-    <span className="flags__card-meta">{piece.summary}</span>
+    <span className="flags__card-meta">{datesInText(piece.summary)}</span>
   </CollectionTile>
 </li>
 
@@ -147,7 +148,7 @@ const Components = ({ flag, place }) => !flag.components?.length ? null : <secti
     return <li key={reference.id ?? `${reference.file}-${index}`}>
       {piece.file && <FlagImage file={piece.file} darkBackground={piece.darkBackground} />}
       <div><h4>{component ? <SiteLink to={flagPlaceParams({ ...place, id: null, tab: 'pieces', component: component.id })}>{reference.label ?? component.title}</SiteLink> : reference.label ?? reference.title}</h4>
-        <p>{reference.notes ?? component?.summary}</p>
+        <p>{datesInText(reference.notes ?? component?.summary)}</p>
         {piece.file && <FileLink item={piece} className="flags__text-link" label={`Download ${piece.format?.toUpperCase() ?? (piece.file.split('.').at(-1).toUpperCase())}`} />}
         {piece.sourceUrl && <span className="flags__piece-source"><ExternalLink href={piece.sourceUrl}>Source</ExternalLink></span>}
         {(piece.credit || piece.license) && <ArtworkCredit artwork={piece} />}
@@ -171,7 +172,7 @@ const FlagPreview = ({ flag }) => {
         <strong>{showReference ? reference.label ?? reference.title : ARTWORK_LABELS[artwork.kind]}</strong>
         <ArtworkCredit artwork={artwork} />
         {artwork.method && <p>{artwork.method}</p>}
-        {!showReference && flag.reconstruction?.status === 'rebuilt' && <p>{flag.reconstruction.notes}</p>}
+        {!showReference && flag.reconstruction?.status === 'rebuilt' && <p>{datesInText(flag.reconstruction.notes)}</p>}
       </Disclosure>
     </figcaption>
   </figure>
@@ -190,8 +191,8 @@ const FlagDetail = ({ flag, place }) => {
         <h2 id="flag-title">{flag.title}</h2>
         <Designs flag={flag} place={place} />
         {adoptionLabel(flag) && <p className="flags__date">{adoptionLabel(flag)}{flag.adoption?.source && <> · <ExternalLink href={flag.adoption.source.url}>{flag.adoption.source.title}</ExternalLink></>}</p>}
-        {flag.dateNote && <p className="flags__date">{flag.dateNote}</p>}
-        <p>{flag.summary}</p>
+        {flag.dateNote && <p className="flags__date">{datesInText(flag.dateNote)}</p>}
+        <p>{datesInText(flag.summary)}</p>
         <RelatedObjects place={{ view: 'flags', flag: flag.id }}
           label={flag.artwork.elements?.some((item) => item.file?.startsWith('pins/')) ? 'Shared pin artwork' : undefined} />
         <div className="flags__actions"><FileLink item={flag.artwork} className="button button--primary" filename={`${flag.id}.${flag.artwork.format}`} /></div>
@@ -206,7 +207,7 @@ const FlagDetail = ({ flag, place }) => {
       <div>
         {flag.reconstruction?.missing?.length > 0 && <section className="panel flags__reconstruction" aria-labelledby="flag-reconstruction-title">
           <h3 id="flag-reconstruction-title">{RECONSTRUCTION_LABELS[flag.reconstruction.status] ?? 'Reconstruction notes'}</h3>
-          <p>{flag.reconstruction.notes}</p>
+          <p>{datesInText(flag.reconstruction.notes)}</p>
           <h4>Still needed</h4>
           <ul>{flag.reconstruction.missing.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>}
@@ -219,7 +220,7 @@ const FlagDetail = ({ flag, place }) => {
         {reference.file && <a href={assetUrl(reference.file)} target="_blank" rel="noreferrer">{/\.(svg|png|webp|gif|jpe?g)$/i.test(reference.file)
           ? <FlagImage file={reference.file} title={reference.label ?? reference.title} darkBackground={reference.darkBackground} />
           : <div className="flags__document"><span>{reference.file.split('.').at(-1).toUpperCase()}</span><strong>{reference.label ?? reference.title ?? 'Source document'}</strong><span>Open document ↗</span></div>}</a>}
-        <figcaption><h4>{reference.label ?? reference.title}</h4>{reference.notes && <p>{reference.notes}</p>}{(reference.credit || reference.license) && <ArtworkCredit artwork={reference} />}{reference.sourceUrl && <ExternalLink href={reference.sourceUrl}>Source</ExternalLink>}{reference.file && <FileLink item={reference} label="Download reference" className="flags__text-link" />}</figcaption>
+        <figcaption><h4>{reference.label ?? reference.title}</h4>{reference.notes && <p>{datesInText(reference.notes)}</p>}{(reference.credit || reference.license) && <ArtworkCredit artwork={reference} />}{reference.sourceUrl && <ExternalLink href={reference.sourceUrl}>Source</ExternalLink>}{reference.file && <FileLink item={reference} label="Download reference" className="flags__text-link" />}</figcaption>
       </figure>)}</div>
     </section>}
   </main>
@@ -233,7 +234,7 @@ const ComponentDetail = ({ component, place }) => {
     <Breadcrumbs label="Source artwork" currentRef={current} steps={[{ label: 'Source artwork', to: flagPlaceParams({ tab: 'pieces', query: place.query }) }, { label: component.title }]} />
     <div className="flags__detail-top">
       <figure className="flags__hero"><FlagImage file={component.file} title={component.title} eager darkBackground={component.darkBackground} /><figcaption><ArtworkCredit artwork={component} /></figcaption></figure>
-      <header className="flags__detail-intro"><p className="flags__eyebrow">{ARTWORK_LABELS[component.kind] ?? 'Reusable artwork'} · {component.format?.toUpperCase()}</p><h2 id="piece-title">{component.title}</h2><p>{component.summary}</p>
+      <header className="flags__detail-intro"><p className="flags__eyebrow">{ARTWORK_LABELS[component.kind] ?? 'Reusable artwork'} · {component.format?.toUpperCase()}</p><h2 id="piece-title">{component.title}</h2><p>{datesInText(component.summary)}</p>
         <div className="flags__actions"><FileLink item={component} className="button button--primary" /></div>
         {component.method && <p className="flags__method">{component.method}</p>}
         <p className="flags__section-note">Use this artwork with the layout and colours documented for the particular flag. A component alone does not establish a flag design.</p>

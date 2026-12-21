@@ -154,11 +154,11 @@ test('publication, report, edition and photograph dates remain sightings rather 
     assert.deepEqual([row.sourceDate.date, row.sourceDate.kind], [date, kind], asset.id)
   }
   const expectedLabels = new Map([
-    [BCER_SCRIPT_WORDMARK.id, 'Seen 1915-11-19'],
-    [BCE_SERVICES_EMBLEM.id, 'Seen 1946-03-21'],
-    [BCE_SCRIPT_LOGO.id, 'Seen 1952-03-27 and 1955-03-24'],
-    [BCE_INITIALS_LOGO.id, 'Seen 1954-03-01 and 1957-10-18'],
-    [BCE_RIGHT_INITIALS_LOGO.id, 'Seen 1959-02-23']
+    [BCER_SCRIPT_WORDMARK.id, 'Seen 19 November 1915'],
+    [BCE_SERVICES_EMBLEM.id, 'Seen 21 March 1946'],
+    [BCE_SCRIPT_LOGO.id, 'Seen 27 March 1952 and 24 March 1955'],
+    [BCE_INITIALS_LOGO.id, 'Seen 1 March 1954 and 18 October 1957'],
+    [BCE_RIGHT_INITIALS_LOGO.id, 'Seen 23 February 1959']
   ])
   for (const entry of artworkBodies.flatMap(({ id }) => collectedEntriesOf(id))) {
     assert.equal(entry.years, expectedLabels.get(entry.id), entry.id)

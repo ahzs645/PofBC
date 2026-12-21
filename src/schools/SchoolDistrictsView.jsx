@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -117,12 +118,12 @@ const DistrictTimeline = ({ district }) => {
       dateNote: DATE_NOTES[event.precision] ?? (event.evidenceType?.includes('financial-statement') ? 'District-reported date' : undefined),
       title: event.title,
       body: <>
-        {event.detail && <p>{event.detail}</p>}
+        {event.detail && <p>{datesInText(event.detail)}</p>}
         {event.notes && <p className="history-timeline__muted">{Array.isArray(event.notes) ? event.notes.join(' ') : event.notes}</p>}
       </>,
       sources: sourceLink(event)
     }))} /> : <p className="schools__empty">No establishment date verified yet. The sources below are the starting points.</p>}
-    {district.notes.length > 0 && <Disclosure className="schools__notes" summary="Research notes and remaining questions"><ul>{district.notes.map((note, i) => <li key={i}>{note}</li>)}</ul></Disclosure>}
+    {district.notes.length > 0 && <Disclosure className="schools__notes" summary="Research notes and remaining questions"><ul>{district.notes.map((note, i) => <li key={i}>{datesInText(note)}</li>)}</ul></Disclosure>}
   </section>
 }
 
@@ -138,11 +139,11 @@ const DrawnLogo = ({ district, entry, collection }) => {
           reverse={shown.darkBackground} aligned={Boolean(shown.alignedWithSource)} />
       : <div className="schools__artwork-image schools__artwork-image--art" data-ground={entry.ground}><Art entry={entry} /></div>}
     <figcaption><div className="schools__artwork-meta"><strong>{entry.label}</strong><span className="schools__badge">{entry.kind} · {shown.format.toUpperCase()}{entry.versions > 1 ? ` · ${entry.versions} versions` : ''}</span></div>
-      <p>{design.notes ?? entry.note}</p>
-      {entry.kind === 'Reconstruction' && <p className="schools__muted">Independent reconstruction. {shown.fidelityNote}</p>}
-      <p className="schools__muted">{entry.years}{design.adoptionSource && <> · <External href={design.adoptionSource}>Announcement</External></>}</p>
+      <p>{datesInText(design.notes ?? entry.note)}</p>
+      {entry.kind === 'Reconstruction' && <p className="schools__muted">Independent reconstruction. {datesInText(shown.fidelityNote)}</p>}
+      <p className="schools__muted">{datesInText(entry.years)}{design.adoptionSource && <> · <External href={design.adoptionSource}>Announcement</External></>}</p>
       {design.sourcePeriod && <p className="schools__muted">Documented in the {design.sourcePeriod} report.</p>}
-      {design.rightsReview && <p className="schools__muted">{design.rightsReview.note} <External href={design.rightsReview.sourceUrl}>Source terms</External></p>}
+      {design.rightsReview && <p className="schools__muted">{datesInText(design.rightsReview.note)} <External href={design.rightsReview.sourceUrl}>Source terms</External></p>}
       <div className="schools__artwork-links">
         <SiteLink to={{ view: 'gallery', logos: collection, mark: entry.id }}>Open in Logos →</SiteLink>
         <a href={assetUrl(shown.file)} download>Download {shown.format.toUpperCase()}</a>
@@ -160,11 +161,11 @@ const DistrictLogos = ({ district }) => {
   {drawn ? <div className="schools__artworks">{drawn.entries.map((entry) => <DrawnLogo key={entry.id} district={district} entry={entry} collection={drawn.collection} />)}</div> : district.assets.length ? <div className="schools__artworks">{district.assets.map((asset) => <figure key={asset.id} className="schools__artwork">
     <div className="schools__artwork-image" data-dark={asset.darkBackground || asset.displayBackground || undefined}><img src={assetUrl(asset.previewFile ?? asset.file)} alt={asset.label} loading="lazy" /></div>
     <figcaption><div className="schools__artwork-meta"><strong>{asset.label}</strong><span className="schools__badge">{asset.reconstruction ? 'Reconstruction' : asset.isVector ? 'Source vector' : 'Published image'} · {asset.format.toUpperCase()}</span></div>
-      <p>{asset.notes}</p>
+      <p>{datesInText(asset.notes)}</p>
       {asset.adoptionDate && <p>{asset.adoptionDatePrecision === 'announcement' ? 'Announced' : 'Introduced'} {formatHistoryDate(asset.adoptionDate)}{asset.adoptionSource && <> · <External href={asset.adoptionSource}>Announcement</External></>}</p>}
       {asset.sourceDate && <p className="schools__muted">Source date: {asset.sourceDate}</p>}
       {asset.sourcePeriod && <p className="schools__muted">Documented in the {asset.sourcePeriod} report.</p>}
-      {asset.rightsReview && <p className="schools__muted">{asset.rightsReview.note} <External href={asset.rightsReview.sourceUrl}>Source terms</External></p>}
+      {asset.rightsReview && <p className="schools__muted">{datesInText(asset.rightsReview.note)} <External href={asset.rightsReview.sourceUrl}>Source terms</External></p>}
       <div className="schools__artwork-links"><a href={assetUrl(asset.file)} download>Download {asset.format.toUpperCase()}</a><External href={asset.sourcePage ?? asset.sourceUrl}>{asset.sourceKind === 'district-recruitment-profile' ? 'District employer profile' : asset.reconstruction ? 'Source reference' : 'Official source'}</External></div>
     </figcaption>
   </figure>)}</div> : <p className="schools__empty">{district.logoNotes || 'An original logo or seal has not yet been collected for this district.'}</p>}

@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { Select } from '../site/ui/Select.jsx'
@@ -11,11 +12,6 @@ import { policeEventSides } from './historyModel.js'
 
 const typeLabels = new Map(POLICE_EVENT_TYPES.map((type) => [type.id, type.label]))
 const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-export const formatPoliceDate = (date) => {
-  if (!/^\d{4}-\d{2}(?:-\d{2})?$/.test(date ?? '')) return date
-  const options = { month: 'long', year: 'numeric', timeZone: 'UTC', ...(date.length === 10 ? { day: 'numeric' } : {}) }
-  return new Date(`${date.length === 7 ? `${date}-15` : date}T12:00:00Z`).toLocaleDateString('en-CA', options)
-}
 
 const Service = ({ participant, onSelect, currentId }) => {
   const record = policeRecordById(participant.id)
@@ -36,7 +32,7 @@ export const PoliceEventCard = ({ event, onSelect, onFocus, currentId, compact =
   const involved = flow ? others : event.participants
   return <article className={`police-history__event${compact ? ' police-history__event--compact' : ''}`} data-event-id={event.id} data-event-status={event.status}>
     <div className="police-history__event-meta">
-      <time dateTime={event.date}>{formatPoliceDate(event.date)}</time>
+      <time dateTime={event.date}>{formatDate(event.date)}</time>
       <span>{typeLabels.get(event.type) ?? event.type}</span>
       <span className="police-history__status" data-status={event.status}>{POLICE_EVENT_STATUSES[event.status]}</span>
     </div>
@@ -48,9 +44,9 @@ export const PoliceEventCard = ({ event, onSelect, onFocus, currentId, compact =
       <span className="police-history__arrow" aria-label={event.status === 'completed' ? 'changed to' : 'proposed or planned change'}>→</span>
       <div className="police-history__side"><span className="police-history__role">{event.status === 'completed' ? afterLabel : 'Proposed or planned arrangement'}</span>{after.map((p) => <Service key={p.id} participant={p} onSelect={onSelect} currentId={currentId} />)}</div>
     </div>}
-    <p className="police-history__summary">{event.summary}</p>
-    {event.reason && <p className="police-history__reason"><strong>Recorded reason.</strong> {event.reason}</p>}
-    {event.outcomeNote && <p className="police-history__reason"><strong>Recorded outcome.</strong> {event.outcomeNote}{event.resolvedBy && <>{' '}<a href={`?view=police&police-mode=history&police-event=${encodeURIComponent(event.resolvedBy)}`} onClick={(e) => { if (onFocus && plainClick(e)) { e.preventDefault(); onFocus(event.resolvedBy) } }}>View the decision</a>.</>}</p>}
+    <p className="police-history__summary">{datesInText(event.summary)}</p>
+    {event.reason && <p className="police-history__reason"><strong>Recorded reason.</strong> {datesInText(event.reason)}</p>}
+    {event.outcomeNote && <p className="police-history__reason"><strong>Recorded outcome.</strong> {datesInText(event.outcomeNote)}{event.resolvedBy && <>{' '}<a href={`?view=police&police-mode=history&police-event=${encodeURIComponent(event.resolvedBy)}`} onClick={(e) => { if (onFocus && plainClick(e)) { e.preventDefault(); onFocus(event.resolvedBy) } }}>View the decision</a>.</>}</p>}
     {event.notes?.length > 0 && <ul className="police-history__notes">{event.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>}
     {involved.length > 0 && <div className="police-history__participants" aria-label="Other participants">{involved.map((p) => <Service key={p.id} participant={p} onSelect={onSelect} currentId={currentId} />)}</div>}
     <div className="police__event-sources">{sources.map((source) => <ExternalLink key={source.id} href={source.url}>{source.title}</ExternalLink>)}</div>
@@ -128,7 +124,7 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
       <dl className="police__scope-guide">{POLICE_EVENT_TYPES.map((type) => <div key={type.id}><dt>{type.label}</dt><dd>{type.description}</dd></div>)}</dl>
       <p>Year-only and month-only dates retain their source’s precision. An appointment, legal designation, operational start and later artwork sighting can be different events. Planned and proposed changes do not establish completed successors.</p>
       <p>Historical badges and logos remain attached to their own service records and source dates. A service transition alone does not date the adoption of an identity.</p>
-      {gaps.length > 0 && <><h4>Documented gaps and disagreements</h4><ul className="police__notes">{gaps.map((gap, index) => <li key={`${gap.serviceId}-${index}`}><strong>{policeRecordById(gap.serviceId)?.name ?? gap.serviceId}.</strong> {gap.note}{gap.sourceIds?.length > 0 && <div className="police__event-sources">{policeEventSources(gap).map((source) => <ExternalLink key={source.id} href={source.url}>{source.title}</ExternalLink>)}</div>}</li>)}</ul></>}
+      {gaps.length > 0 && <><h4>Documented gaps and disagreements</h4><ul className="police__notes">{gaps.map((gap, index) => <li key={`${gap.serviceId}-${index}`}><strong>{policeRecordById(gap.serviceId)?.name ?? gap.serviceId}.</strong> {datesInText(gap.note)}{gap.sourceIds?.length > 0 && <div className="police__event-sources">{policeEventSources(gap).map((source) => <ExternalLink key={source.id} href={source.url}>{source.title}</ExternalLink>)}</div>}</li>)}</ul></>}
     </Disclosure>
   </section>
 }

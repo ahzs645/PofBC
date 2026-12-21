@@ -5,6 +5,7 @@
 // recorded on. Scheduled events (the 2026 election's milestones) are kept apart from past ones:
 // before their day they are shown as scheduled, and nothing is inferred from them.
 
+import { formatDateRange } from '../site/dates.js'
 import { EVENTS, EVENT_SOURCES } from './eventsData.js'
 
 export { EVENTS, EVENT_SOURCES }
@@ -116,29 +117,13 @@ const plain = (type) => {
 export const typeOf = (event) => EVENT_TYPES[event.type] ??
   { label: plain(event.type), kind: KIND_BY_NAME.find(([pattern]) => pattern.test(event.type))?.[1] ?? 'other' }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
 const part = (value) => {
   const [year, month, day] = String(value).split('-').map(Number)
   return { year, month: month || null, day: day || null }
 }
 
-const one = (value) => {
-  const { year, month, day } = part(value)
-  if (day) return `${day} ${MONTHS[month - 1]} ${year}`
-  if (month) return `${MONTHS[month - 1]} ${year}`
-  return String(year)
-}
-
 /** A date as precisely as it is known, and no more precisely: "1957", "March 1911", "16–21 October 2026". */
-export const formatEventDate = ({ start, end }) => {
-  if (!end) return one(start)
-  const a = part(start)
-  const b = part(end)
-  if (a.year === b.year && a.month && a.month === b.month && a.day && b.day) return `${a.day}–${b.day} ${MONTHS[a.month - 1]} ${a.year}`
-  if (a.year === b.year && a.month && b.month && !a.day && !b.day) return `${MONTHS[a.month - 1]}–${MONTHS[b.month - 1]} ${a.year}`
-  return `${one(start)} – ${one(end)}`
-}
+export const formatEventDate = ({ start, end }) => formatDateRange(start, end)
 
 export const yearOfEvent = (event) => part(event.date.start).year
 

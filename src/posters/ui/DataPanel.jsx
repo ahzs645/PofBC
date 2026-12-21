@@ -1,6 +1,7 @@
 // A part's panel, drawn from data: the same voice as the coastal poster's hand-written panels,
 // for posters whose parts are described in a data file (see forest-service/posters.js).
 
+import { datesInText } from '../../site/dates.js'
 import { useState } from 'react'
 import { RelatedObjects } from '../../pins/Photographs.jsx'
 import { SiteLink } from '../../site/navigation.jsx'
@@ -17,10 +18,10 @@ const Links = ({ links, brief }) => (
       <li key={link.label + (link.note ?? '')}>
         {link.href ? <a href={link.href} className="pv-link-card" target="_blank" rel="noopener noreferrer">
           <b>{link.label} <span aria-hidden="true">↗</span></b>
-          {link.note && !brief && <span>{link.note}</span>}
+          {link.note && !brief && <span>{datesInText(link.note)}</span>}
         </a> : <SiteLink to={link.to} className="pv-link-card">
           <b>{link.label} <span aria-hidden="true">→</span></b>
-          {link.note && !brief && <span>{link.note}</span>}
+          {link.note && !brief && <span>{datesInText(link.note)}</span>}
         </SiteLink>}
       </li>
     ))}
@@ -81,7 +82,7 @@ const Block = ({ block, figures, brief }) => {
   if (typeof block === 'string') return <Item as="p">{block}</Item>
   if (block.h) return <Item as="h3">{block.h}</Item>
   if (block.facts) return <Facts rows={block.facts} />
-  if (block.note) return <Item as="div" className="pv-note"><p>{block.note}</p></Item>
+  if (block.note) return <Item as="div" className="pv-note"><p>{datesInText(block.note)}</p></Item>
   if (block.palette) return <Palette colours={block.palette} />
   if (block.links) return <Links links={block.links} brief={brief} />
   if (block.downloads) return <Downloads files={block.downloads} />
@@ -96,7 +97,7 @@ const Block = ({ block, figures, brief }) => {
     return (
       <Item as="figure" className="pv-figure">
         <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={block.alt} loading="lazy" /></a>
-        <figcaption>{block.caption}</figcaption>
+        <figcaption>{datesInText(block.caption)}</figcaption>
       </Item>
     )
   }
@@ -168,7 +169,7 @@ export function DataPanel({ partId, parts, order, onSelect, poster, variation, c
                   <span>{Math.round(compare.opacity * 100)}%</span>
                 </label>
               )}
-              <p className="pv-muted">{compare.reference.caption}</p>
+              <p className="pv-muted">{datesInText(compare.reference.caption)}</p>
             </Item>
           )}
           {pages && (

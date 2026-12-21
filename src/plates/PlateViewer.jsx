@@ -2,6 +2,7 @@
 // edit, its era and sources, and SVG and PNG downloads. Editing here is for looking; the full editor
 // (lettering, decals, batches) is a link away in PlateForge.
 
+import { datesInText } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   PlateView, SpecimenEvidence, createRng, download, exportName, exportPlate, formatPeriod, makePlate, plateforgeLink,
@@ -192,7 +193,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
           {section?.summary && (
             <div className="plate__era">
               <h3>{section.label}{section.period && <span className="plate__era-period">{section.period}</span>}</h3>
-              <p>{section.summary}</p>
+              <p>{datesInText(section.summary)}</p>
             </div>
           )}
           {format.references?.length > 0 && (
@@ -214,7 +215,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
               PlateForge’s earlier dies. The traced letters are candidates, not yet validated.
             </p>
             {format.pattern?.endsWith('syntax only') && <p>The serial is checked for its form only, not against a verified range.</p>}
-            {region.notes && <p>{region.notes}</p>}
+            {region.notes && <p>{datesInText(region.notes)}</p>}
           </section>
         </aside>
       </div>

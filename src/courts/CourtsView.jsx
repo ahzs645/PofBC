@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
@@ -14,7 +15,6 @@ const bodiesById = new Map(COURT_BODIES.map((body) => [body.id, body]))
 const routesById = new Map(COURT_ROUTES.map((route) => [route.id, route]))
 const kindLabels = { court: 'Court', tribunal: 'Tribunal', 'administrative-body': 'Decision / review body' }
 const scopeLabels = { bc: 'British Columbia', federal: 'Federal context', all: 'BC and federal context' }
-const dateLabel = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const readPlace = () => readCourtsPlace(globalThis.location?.search || '')
 
 const Sources = ({ sourceIds = [] }) => {
@@ -32,7 +32,7 @@ const RouteCard = ({ route, onSelect, selected = false, compact = false }) => (
     <RouteTag type={route.type} />
     <strong>{route.label}</strong>
     <span className="courts__route-endpoints">{bodiesById.get(route.from)?.shortLabel || bodiesById.get(route.from)?.label}<span aria-hidden="true"> → </span><span className="courts__sr-only"> to </span>{bodiesById.get(route.to)?.shortLabel || bodiesById.get(route.to)?.label}</span>
-    {!compact && <span className="courts__route-summary">{route.summary}</span>}
+    {!compact && <span className="courts__route-summary">{datesInText(route.summary)}</span>}
     <span className="courts__route-read">Read conditions and sources <span aria-hidden="true">↗</span></span>
   </button>
 )
@@ -45,7 +45,7 @@ const RouteDetail = ({ route, visibleRoutes = COURT_ROUTES, onSelectBody, onSele
     <div className="courts__detail-top"><RouteTag type={route.type} /><button type="button" onClick={onClose} className="courts__text-button">Close</button></div>
     <h3 id="court-detail-title" tabIndex={-1} ref={headingRef}>{route.label}</h3>
     <div className="courts__route-chain"><button type="button" onClick={() => onSelectBody(from.id)}>{from.label}</button><span aria-hidden="true">↓</span><span className="courts__sr-only">To</span><button type="button" onClick={() => onSelectBody(to.id)}>{to.label}</button></div>
-    <p className="courts__detail-summary">{route.summary}</p>
+    <p className="courts__detail-summary">{datesInText(route.summary)}</p>
     <section className="courts__detail-section"><h4>When this route applies</h4><ul className="courts__conditions">{route.conditions.map((condition, index) => <li key={index}>{condition}</li>)}</ul></section>
     <section className="courts__detail-section"><h4>Sources for this route</h4><Sources sourceIds={route.sourceIds} /></section>
     {siblings.length > 0 && <section className="courts__detail-section"><h4>Other routes between these bodies</h4><div className="courts__route-cards">{siblings.map((entry) => <RouteCard key={entry.id} route={entry} compact onSelect={onSelectRoute} />)}</div></section>}
@@ -58,7 +58,7 @@ const BodyDetail = ({ body, visibleRoutes = COURT_ROUTES, restricted = false, on
   return <article className="courts__detail" aria-labelledby="court-detail-title">
     <div className="courts__detail-top"><p className="courts__eyebrow">{kindLabels[body.kind]}</p><button type="button" onClick={onClose} className="courts__text-button">Close</button></div>
     <h3 id="court-detail-title" tabIndex={-1} ref={headingRef}>{body.label}</h3>
-    <p className="courts__detail-summary">{body.summary}</p>
+    <p className="courts__detail-summary">{datesInText(body.summary)}</p>
     {body.topics?.length > 0 && <ul className="courts__topics">{body.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>}
     <div className="courts__detail-links">{body.website && <ExternalLink href={body.website}>Official website</ExternalLink>}{body.relatedBodyId && <SiteLink to={{ view: 'government', node: body.relatedBodyId }}>Government record</SiteLink>}</div>
     {restricted && <p className="courts__stop-note">Connections here are limited to the selected pathway. <button type="button" className="courts__text-button" onClick={() => onExploreAll(body.id)}>Explore all routes for this body</button></p>}
@@ -173,6 +173,6 @@ export const CourtsView = () => {
         {place.mode === 'graph' ? <CourtsGraph nodes={graph.nodes} routes={graph.routes} selectedBodyId={place.bodyId} selectedRouteId={place.routeId} onSelectBody={selectBody} onSelectRoute={selectRoute} onShowRoutes={() => changePlace({ mode: 'list' })} /> : <div className="courts__route-list" aria-label="Documented routes">{graph.routes.length ? graph.routes.map((route) => <RouteCard key={route.id} route={route} selected={route.id === place.routeId} onSelect={selectRoute} />) : <p className="courts__empty">No routes are documented in this selection.</p>}</div>}
       </section>
     </div>
-    <footer className="courts__footer"><p>This is an educational map of selected pathways. The linked legislation and official guidance give the eligibility rules, time limits and procedures for a particular decision. Sources checked {dateLabel(REVIEWED_AT)}.</p><p>Tribunals are shown by their review routes. Their position in the diagram does not place them under a court’s administration.</p><SiteLink to={{ view: 'government' }}>Explore the government graph <span aria-hidden="true">↗</span></SiteLink></footer>
+    <footer className="courts__footer"><p>This is an educational map of selected pathways. The linked legislation and official guidance give the eligibility rules, time limits and procedures for a particular decision. Sources checked {formatDate(REVIEWED_AT)}.</p><p>Tribunals are shown by their review routes. Their position in the diagram does not place them under a court’s administration.</p><SiteLink to={{ view: 'government' }}>Explore the government graph <span aria-hidden="true">↗</span></SiteLink></footer>
   </main>
 }

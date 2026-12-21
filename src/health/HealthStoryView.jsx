@@ -1,9 +1,10 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { useCallback, useMemo, useState } from 'react'
 import { HealthAtlasMap } from './HealthAtlasMap.jsx'
 import { useHealthGeography } from './useHealthGeography.js'
 import {
   AREAS, BOUNDARIES, CONSOLIDATION_SOURCE, FRAMEWORKS, OVERLAY_MAP, SOURCE_REPORT, STATCAN_MAP,
-  areaById, areasIn, assetUrl, filterAreas, formatDate, frameworkById, readHealthPlace, relatedAreas,
+  areaById, areasIn, assetUrl, filterAreas, frameworkById, readHealthPlace, relatedAreas,
 } from './healthStoryData.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -65,7 +66,7 @@ function AreaDetails({ area, onSelect }) {
       <p><b>{area.areaKm2.toLocaleString('en-CA')} km²</b> · made of {area.lhaCodes.length} local health area{area.lhaCodes.length === 1 ? '' : 's'}</p>
       <ul className="hm-lha-list">{area.lhaNames.map((name, index) => <li key={area.lhaCodes[index]}>{name}</li>)}</ul>
       <p className={`hm-fit hm-fit--${area.confidence}`}>{area.framework !== 'authorities-2001' && <span>{area.confidence === 'high' ? 'Close fit' : 'Approximate fit'}</span>}{fitLabel(area)}</p>
-      {area.note && <p className="hm-note">{area.note}</p>}
+      {area.note && <p className="hm-note">{datesInText(area.note)}</p>}
     </div>
     {groups.map((group) => <div className="hm-related" key={group.label}>
       <p className="hm-kicker">{group.label}</p>

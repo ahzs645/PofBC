@@ -1,3 +1,4 @@
+import { datesInText, formatDate } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { useState } from 'react'
 import { adoptionOf, assetUrl, parseSpecimenDate } from './collectedCollections.js'
@@ -48,11 +49,11 @@ const SourceMarkView = ({ entry }) => {
   const study = !entry.asset.isVector && vectorOptions[asset.id]
   const specimenDate = parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
   const adoption = adoptionOf(asset) ?? entry.versions?.map(adoptionOf).find(Boolean)
-  const dateLabel = adoption ? `${adoption.verb} ${adoption.label}${specimenDate ? ` · this file ${specimenDate.label}` : ''}`
+  const dateLabel = adoption ? `${adoption.verb} ${adoption.label}${specimenDate ? ` · this file ${formatDate(specimenDate.label)}` : ''}`
     : !specimenDate ? 'Logo dates unestablished'
-    : asset.reconstructionDate ? `Reconstructed ${asset.reconstructionDate} · specimen dated ${specimenDate.label}`
-    : asset.sourceReproduction && asset.historicalDateLabel ? `${asset.historicalDateLabel} · reproduced ${specimenDate.label}`
-    : `Seen ${specimenDate.label}`
+    : asset.reconstructionDate ? `Reconstructed ${formatDate(asset.reconstructionDate)} · specimen dated ${formatDate(specimenDate.label)}`
+    : asset.sourceReproduction && asset.historicalDateLabel ? `${asset.historicalDateLabel} · reproduced ${formatDate(specimenDate.label)}`
+    : `Seen ${formatDate(specimenDate.label)}`
   const { display, file, ground, themed } = collectedDetailPreview(asset, theme, Boolean(version))
   const artworkType = asset.isVector ? 'Vector artwork' : asset.format === 'svg' ? 'Contains bitmap artwork' : 'Image'
   const vectorAdaptation = asset.evidenceType === 'adaptation-of-source-vector'
@@ -116,7 +117,7 @@ const SourceMarkView = ({ entry }) => {
           </figure>
         </div>
       ) : preview}
-      <p>{asset.notes}</p>
+      <p>{datesInText(asset.notes)}</p>
       <div className="row gallery__asset-downloads">
         <a className="button" href={assetUrl(asset.file)} download>{downloadLabel} {asset.format.toUpperCase()}</a>
         {display && !display.plate && (
@@ -131,7 +132,7 @@ const SourceMarkView = ({ entry }) => {
       </div>
       {study && (
         <p className="gallery__note">
-          <a href={assetUrl(study.file)} download>Download vector study (SVG)</a> · {study.note}
+          <a href={assetUrl(study.file)} download>Download vector study (SVG)</a> · {datesInText(study.note)}
         </p>
       )}
       <ProgramPlacement asset={asset} />
@@ -143,7 +144,7 @@ const SourceMarkView = ({ entry }) => {
           <dl className="gallery__asset-source">
             {entry.documentedLogoSources.map(({ label, relation, date, format, note, url, downloadFile }) => (
               <div key={url}>
-                <dt>{relation}{date && ` · ${date}`}</dt>
+                <dt>{relation}{date && ` · ${datesInText(date)}`}</dt>
                 <dd><a href={url} target="_blank" rel="noreferrer">{label}</a> · {format}<br />{note}{downloadFile && <><br /><a href={assetUrl(downloadFile)} download>Download existing SVG</a></>}</dd>
               </div>
             ))}
@@ -152,9 +153,9 @@ const SourceMarkView = ({ entry }) => {
       )}
       <dl className="gallery__asset-source">
         <div><dt>Source</dt><dd>{asset.publisher}{asset.sourceFile ? ` · ${asset.sourceFile}` : ''}</dd></div>
-        <div><dt>Collected</dt><dd>{asset.observedDate}</dd></div>
+        <div><dt>Collected</dt><dd>{formatDate(asset.observedDate)}</dd></div>
         {!specimenDate && asset.sourceDate && <div><dt>Source-date context</dt><dd>{asset.sourceDate}</dd></div>}
-        <div><dt>Artwork</dt><dd>{asset.reconstruction && 'Reconstruction. '}{asset.fidelityNote}</dd></div>
+        <div><dt>Artwork</dt><dd>{asset.reconstruction && 'Reconstruction. '}{datesInText(asset.fidelityNote)}</dd></div>
         {asset.sourceCreator && <div><dt>Original artwork</dt><dd>{asset.sourceCreator}</dd></div>}
         {asset.creator && <div><dt>Credit</dt><dd>{asset.creator}</dd></div>}
         {asset.license && <div><dt>Source licence</dt><dd>{asset.license_url ? <a href={asset.license_url} target="_blank" rel="noreferrer">{asset.license}</a> : asset.license}</dd></div>}

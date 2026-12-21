@@ -3,6 +3,7 @@
 // issued with the credits printed in them, its people, members and ballots. Every row keeps its source and, for a publication, the page; every link opens the
 // government node, related body or Act page it connects to.
 
+import { datesInText } from '../site/dates.js'
 import { useMemo, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
@@ -51,7 +52,7 @@ const NamesCard = ({ names }) => (
           <span className="gov-events__date">{entry.business ? `In use by ${day(entry.seen)}` : `${day(entry.from)} – ${entry.to ? day(entry.to) : 'today'}`}</span>
           <span className="gov-events__body">
             <span className="gov-events__title">{entry.name}{entry.short && <span className="gov-muted"> · {entry.short}</span>}{entry.business && <span className="gov-muted"> · business name</span>}</span>
-            <span className="gov-events__note">{entry.basis}</span>
+            <span className="gov-events__note">{datesInText(entry.basis)}</span>
             <span className="gov-events__sources"><Source source={entry.source} /></span>
           </span>
         </li>
@@ -71,7 +72,7 @@ const LegislationChain = ({ legislation, administration, note }) => (
           <span className="gov-events__body">
             <span className="gov-events__title">
               {entry.instrument ? <SiteLink to={{ view: 'government', instrument: entry.instrument }}>{entry.title}</SiteLink> : entry.title}
-              <span className="gov-muted"> · {entry.citation} · {entry.role}</span>
+              <span className="gov-muted"> · {datesInText(entry.citation)} · {entry.role}</span>
             </span>
             {(entry.inForce || entry.inForceNote || entry.repealed) && (
               <span className="gov-events__note gov-muted">
@@ -80,7 +81,7 @@ const LegislationChain = ({ legislation, administration, note }) => (
                 {entry.repealed ? `Repealed ${day(entry.repealed)}.` : ''}
               </span>
             )}
-            <span className="gov-events__note">{entry.effect}</span>
+            <span className="gov-events__note">{datesInText(entry.effect)}</span>
             <span className="gov-events__sources">
               <Source source={entry.source} />
               {entry.commencementSource && <> · <Source source={entry.commencementSource} /></>}
@@ -99,7 +100,7 @@ const LegislationChain = ({ legislation, administration, note }) => (
             <span className="gov-events__date">{row.from ? day(row.from) : row.fromNote} – {row.to ? day(row.to) : row.toNote ?? 'today'}</span>
             <span className="gov-events__body">
               <span className="gov-events__title">{row.act} · <SiteLink to={row.place.to}>{row.place.label}</SiteLink></span>
-              {row.note && <span className="gov-events__note">{row.note}</span>}
+              {row.note && <span className="gov-events__note">{datesInText(row.note)}</span>}
               <span className="gov-events__sources"><Source source={row.source} /></span>
             </span>
           </li>
@@ -130,8 +131,8 @@ const Timeline = ({ timeline, themes, summary, note }) => {
             <span className="gov-events__body">
               <span className="gov-events__type">{themes[entry.theme]}</span>
               <span className="gov-events__title">{entry.title}</span>
-              <span className="gov-events__note">{entry.text}</span>
-              {entry.check && <span className="gov-history__check">{entry.check}</span>}
+              <span className="gov-events__note">{datesInText(entry.text)}</span>
+              {entry.check && <span className="gov-history__check">{datesInText(entry.check)}</span>}
               <span className="gov-events__sources">
                 <Source source={entry.source} />
                 <Links links={entry.links} />
@@ -154,7 +155,7 @@ const Founders = ({ founders }) => (
           <span className="gov-events__body">
             <span className="gov-events__title">{member.name}</span>
             <span className="gov-events__note gov-muted">{member.post}</span>
-            {member.note && <span className="gov-events__note">{member.note}</span>}
+            {member.note && <span className="gov-events__note">{datesInText(member.note)}</span>}
             {member.actReads && <span className="gov-history__check">{member.actReads}</span>}
           </span>
         </li>
@@ -189,7 +190,7 @@ const OfficeHolders = ({ rows, appointments, title = 'Registrars and staff' }) =
             <span className="gov-events__date">{day(row.year)}</span>
             <span className="gov-events__body">
               <span className="gov-events__title">{row.names.join(', ')}</span>
-              <span className="gov-events__note">{row.note} Under {row.authority}.</span>
+              <span className="gov-events__note">{datesInText(row.note)} Under {row.authority}.</span>
               <span className="gov-events__sources"><Source source={row.source} />{row.place && <> · <SiteLink to={row.place.to}>{row.place.label}</SiteLink></>}</span>
             </span>
           </li>
@@ -244,7 +245,7 @@ const Publications = ({ publications }) => (
           <cite>{book.title}</cite>{book.subtitle && <span className="gov-muted"> · {book.subtitle}</span>}
         </h3>
         <p className="gov-events__note gov-muted">{[book.date, book.publisher, book.printer && `printed by ${book.printer}`].filter(Boolean).join(' · ')}</p>
-        <p className="gov-events__note">{book.description}</p>
+        <p className="gov-events__note">{datesInText(book.description)}</p>
         <div className="gov-history__page">
           {book.page?.file && (
             <a href={fileUrl(book.page.file)} target="_blank" rel="noreferrer" className="gov-history__page-image">
@@ -257,10 +258,10 @@ const Publications = ({ publications }) => (
               {book.credits.map((credit) => (
                 <li key={credit.text} className="gov-events__item">
                   <span className="gov-events__body">
-                    <span className="gov-events__title"><q>{credit.text}</q></span>
+                    <span className="gov-events__title"><q>{datesInText(credit.text)}</q></span>
                     {credit.who && <span className="gov-events__type">{credit.who}</span>}
-                    {credit.note && <span className="gov-events__note">{credit.note}</span>}
-                    {credit.check && <span className="gov-history__check">{credit.check}</span>}
+                    {credit.note && <span className="gov-events__note">{datesInText(credit.note)}</span>}
+                    {credit.check && <span className="gov-history__check">{datesInText(credit.check)}</span>}
                     <span className="gov-events__sources">
                       <Source source={credit.source} />
                       <Links links={credit.links} />

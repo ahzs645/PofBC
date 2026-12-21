@@ -72,8 +72,8 @@ test('magazine reproductions retain their publication date and supporting images
     assert.equal(entry.identity.applicability.kind, 'dated_specimen', entry.id)
     assert.equal(entry.asset.isVector, false, entry.id)
     assert.match(entry.asset.sourceLocator, /page|p\./i, entry.id)
-    assert.equal(entry.years, `${entry.asset.historicalDateLabel} · reproduced 1991-01`, entry.id)
-    assert.equal(entry.identity.applicability.years, '1991-01', entry.id)
+    assert.equal(entry.years, `${entry.asset.historicalDateLabel} · reproduced January 1991`, entry.id)
+    assert.equal(entry.identity.applicability.years, 'January 1991', entry.id)
     assert.match(entry.identity.applicability.note, /publication reproducing/, entry.id)
   }
   assert.ok(RAILWAY_HISTORY.evidence.some((item) => item.role === 'decorative-context'))

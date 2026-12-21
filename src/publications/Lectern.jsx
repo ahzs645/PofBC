@@ -11,6 +11,7 @@
 // The inside is not scanned for any book yet, so the opened cover shows the inside board in the
 // paper colour and a title page lettered from the record, and says so.
 
+import { datesInText } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { BINDINGS, EVIDENCE, proportionsOf, wrapRegions } from './catalogue.js'
@@ -59,7 +60,7 @@ export const OpenableBook = ({ record, surfaces, open, side }) => {
             <span className="ob__page-title">{record.title}</span>
             {record.subtitle && <span className="ob__page-sub">{record.subtitle}</span>}
             {issuer && <span className="ob__page-issuer">{issuer}</span>}
-            {record.when && <span className="ob__page-when">{record.when}</span>}
+            {record.when && <span className="ob__page-when">{datesInText(record.when)}</span>}
             <span className="ob__page-note">Title page lettered from the record; the inside has not been scanned.</span>
           </div>
           <div className="ob__cover">
@@ -167,7 +168,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
             {record.title}{record.edition ? <span className="lectern__edition"> · {record.edition}</span> : null}
           </h3>
           {record.issuers[0] && <p className="lectern__issuer">{record.issuers[0].name}</p>}
-          {record.blurb && <p className="lectern__blurb">{record.blurb}</p>}
+          {record.blurb && <p className="lectern__blurb">{datesInText(record.blurb)}</p>}
           <div className="lectern__actions" role="group" aria-label="Handle the book">
             <button type="button" aria-pressed={inside} onClick={() => { setSide('front'); setOpen((value) => side === 'back' ? true : !value) }}>
               {inside ? 'Close the cover' : 'Open the cover'}

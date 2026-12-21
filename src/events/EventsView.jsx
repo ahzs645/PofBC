@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { useEffect } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { documentTitle, setDocumentMeta } from '../site/documentMeta.js'
@@ -15,7 +16,7 @@ import './events.css'
 const description = 'British Columbia’s world’s fair, commemorations and the artwork made for them.'
 
 const EventDate = ({ event, compact }) => (
-  <p className="events__date"><time dateTime={event.dateTime}>{event.date}</time> <span aria-hidden="true">·</span> {compact ? event.location.split(',')[0] : event.location}</p>
+  <p className="events__date"><time dateTime={event.dateTime}>{datesInText(event.date)}</time> <span aria-hidden="true">·</span> {compact ? event.location.split(',')[0] : event.location}</p>
 )
 
 const EventArt = ({ artwork, card = false }) => {
@@ -55,7 +56,7 @@ const EventDetail = ({ event }) => (
       <header className="events__intro">
         <EventDate event={event} />
         <h2 id="event-title">{event.title}</h2>
-        <p className="events__summary">{event.summary}</p>
+        <p className="events__summary">{datesInText(event.summary)}</p>
         <nav className="events__downloads" aria-label="Event artwork downloads">
           <a className="button button--primary" href={event.artwork.svg} download={event.artwork.filename + '.svg'}>Download SVG</a>
           {event.artwork.pdf && <a className="button" href={event.artwork.pdf} download={event.artwork.filename + '.pdf'}>Download PDF</a>}
@@ -67,7 +68,7 @@ const EventDetail = ({ event }) => (
         <figure className="events__figure">
           <EventArt artwork={event.artwork} />
           <figcaption>
-            {event.artwork.caption}{' '}
+            {datesInText(event.artwork.caption)}{' '}
             {event.artwork.published && <ExternalLink href={event.artwork.published.url}>{event.artwork.published.title}</ExternalLink>}
             {event.artwork.gallery && <SiteLink to={event.artwork.gallery}>See all versions in Logos →</SiteLink>}
           </figcaption>

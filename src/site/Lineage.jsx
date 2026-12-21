@@ -4,6 +4,7 @@
 // Two columns, Predecessors and Successors, each a list of records. A record names the other body
 // (a link to its page), says how the two are joined and when, and cites the source that says so.
 // The page around it supplies the section and its heading ("Predecessors and successors").
+import { datesInText } from './dates.js'
 
 /**
  * @typedef {object} LineageRecord
@@ -23,8 +24,8 @@ const Record = ({ record }) => (
     <div className="lineage__text">
       {record.eyebrow && <span className="lineage__eyebrow">{record.eyebrow}</span>}
       <strong className="lineage__name">{record.name}</strong>
-      <span className="lineage__relation">{record.relation}{record.date && <> · {record.date}</>}</span>
-      {record.note && <p className="lineage__note">{record.note}</p>}
+      <span className="lineage__relation">{record.relation}{record.date && <> · {datesInText(record.date)}</>}</span>
+      {record.note && <p className="lineage__note">{datesInText(record.note)}</p>}
       {record.source && (
         <a className="lineage__source" href={record.source.url} target="_blank" rel="noreferrer">
           {record.source.title}{record.source.locator ? ` · ${record.source.locator}` : ''}

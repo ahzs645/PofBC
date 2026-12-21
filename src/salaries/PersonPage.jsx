@@ -2,6 +2,7 @@
 // absent from folded into runs that give the reason. Names that only may be the same — a surname with
 // compatible initials — are kept apart, below. None of this is a verified employment history.
 
+import { datesInText } from '../site/dates.js'
 import { careerTimeline } from './careerTimeline.js'
 import { CareerTimeline } from './CareerTimeline.jsx'
 import { displayName, nameMatch, nameOnly, personKey, withoutCompiledRepeats } from './people.js'
@@ -302,7 +303,7 @@ export const PersonPage = ({ chosen: named, dollars = 'nominal', setDollars, tra
           </div>
         )}
         <SourceNotes sourceIds={chosen.rows.map((row) => row[6])} sources={index.sources} />
-        {[...new Map(chosen.rows.map((row) => personAnnotation(row, index)).filter(Boolean).map((annotation) => [annotation.id, annotation])).values()].map((annotation) => <p className="salaries__hint salaries__hint--small" key={annotation.id}>{annotation.note}</p>)}
+        {[...new Map(chosen.rows.map((row) => personAnnotation(row, index)).filter(Boolean).map((annotation) => [annotation.id, annotation])).values()].map((annotation) => <p className="salaries__hint salaries__hint--small" key={annotation.id}>{datesInText(annotation.note)}</p>)}
       </SalaryDialog>
     </section>
   )

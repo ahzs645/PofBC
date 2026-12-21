@@ -28,6 +28,7 @@
 //   * Suppliers and grants — an organization's schedules of payments to suppliers and of grants, and
 //     the schedules of others that list it.
 
+import { datesInText } from '../site/dates.js'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink, searchFor } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
@@ -501,7 +502,7 @@ const Holdings = ({ node, fy, measure, dir, onOpen, folded }) => {
           : targets.length
             ? targets.map((target) => (
               <button key={`${target.fy}-${target.text}`} type="button" className="gov-link-button" onClick={() => onOpen(item.measure, item.dir, target.fy)} aria-label={`${target.text}${target.note ? `, ${target.note}` : ''} (none for ${fy})`}>
-                <Years text={target.text} />{target.note && <span className="gov-muted"> · {target.note}</span>} →
+                <Years text={target.text} />{target.note && <span className="gov-muted"> · {datesInText(target.note)}</span>} →
               </button>
             ))
             : item.measure
@@ -909,7 +910,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
             per100={per100} bases={compareBases}
             all={all} onToggleAll={() => update({ all: !all })}
             focusNote={compareGaps.length
-              ? compareGaps.map((gap, at) => <p key={at} className="gov-notice" data-gap={gap.state}>{gap.text}</p>)
+              ? compareGaps.map((gap, at) => <p key={at} className="gov-notice" data-gap={gap.state}>{datesInText(gap.text)}</p>)
               : identityB && !identityB.same && (
               identityB.chosen
                 ? <p className="gov-notice">In {vs} this {orgType === 'ministry' ? 'ministry' : 'organization'} paid or was paid under a different identity: <strong>{nameOf(identityB.chosen.id, dataB)}</strong> (<code>{identityB.chosen.id}</code>), which the atlas’s lineage joins to {orgName}. {identityB.options.length > 1 ? `The lineage also leads to ${identityB.options.slice(1).map((option) => nameOf(option.id, dataB)).join(', ')}; the largest is compared, the others are not merged into it.` : 'The two are compared side by side, not merged.'}</p>
@@ -1039,7 +1040,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
 
       {(place.stale || place.unknownNode || year.error || other.error) && (
         <div className="gov-flows__notices">
-          {place.stale && <p className="gov-notice" role="note">This link was made with data {/^\d{4}-\d{2}-\d{2}$/.test(place.data) ? `checked ${place.data}` : `release ${place.data}`}. The data has changed since (release {MONEY_RELEASE}, checked {MONEY_CHECKED}), so figures may differ from when it was shared.</p>}
+          {place.stale && <p className="gov-notice" role="note">This link was made with data {/^\d{4}-\d{2}-\d{2}$/.test(place.data) ? `checked ${formatDate(place.data)}` : `release ${place.data}`}. The data has changed since (release {MONEY_RELEASE}, checked {MONEY_CHECKED}), so figures may differ from when it was shared.</p>}
           {place.unknownNode && <p className="gov-notice" role="note">The link named an organization this view does not hold (“{place.unknownNode}”). Choose one from the toolbar.</p>}
           {year.error && <p className="gov-notice gov-money__warning" role="alert">The {fy} relationships could not be loaded. <button type="button" className="gov-link-button" onClick={year.retry}>Retry</button></p>}
           {other.error && <p className="gov-notice gov-money__warning" role="alert">The {vs} relationships could not be loaded for the comparison. <button type="button" className="gov-link-button" onClick={other.retry}>Retry</button></p>}
@@ -1185,7 +1186,7 @@ const Estimates = ({ estimates, other, vs }) => {
       {single
         ? (
           <p className="gov-flows__foot gov-flows__vote-line">
-            Vote <a href={`${estimates.url}#page=${single.page?.pdf ?? 1}`} target="_blank" rel="noreferrer">{single.vote}</a>, {single.description}
+            Vote <a href={`${estimates.url}#page=${single.page?.pdf ?? 1}`} target="_blank" rel="noreferrer">{single.vote}</a>, {datesInText(single.description)}
             {single.shared && <span className="gov-money__tag">shared vote: this ministry’s part</span>}
           </p>
           )
@@ -1198,7 +1199,7 @@ const Estimates = ({ estimates, other, vs }) => {
                 {estimates.votes.map((vote) => (
                   <tr key={`${vote.vote}-${vote.ministry}`}>
                     <th scope="row">
-                      <a href={`${estimates.url}#page=${vote.page?.pdf ?? 1}`} target="_blank" rel="noreferrer">{vote.vote}</a> {vote.description}
+                      <a href={`${estimates.url}#page=${vote.page?.pdf ?? 1}`} target="_blank" rel="noreferrer">{vote.vote}</a> {datesInText(vote.description)}
                       {vote.shared && <span className="gov-money__tag">shared vote: this ministry’s part</span>}
                     </th>
                     {ESTIMATE_COLUMNS.map(([key, label]) => <td key={key} data-label={label}>{inThousands(vote[key])}</td>)}

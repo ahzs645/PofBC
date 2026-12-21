@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { lazy, Suspense } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { Select } from '../site/ui/Select.jsx'
@@ -59,9 +60,9 @@ export function PoliceMap({ areaId, onSelect }) {
           {selected.communities && <p>Listed under {selected.communities.map((c) => c.currentName).join(' and ')} in the service schedule.</p>}
           {record ? <>
             <SiteLink className="police-map__service" to={{ view: 'police', police: record.id }}>{record.name} →</SiteLink>
-            <p>{record.jurisdictionSummary}</p>
+            <p>{datesInText(record.jurisdictionSummary)}</p>
             {selected.evidence && <p>Listed as “{selected.evidence}” in the service record.</p>}
-            {selected.source && <p>{selected.source.note}{' '}<ExternalLink href={selected.source.url}>Municipal source</ExternalLink></p>}
+            {selected.source && <p>{datesInText(selected.source.note)}{' '}<ExternalLink href={selected.source.url}>Municipal source</ExternalLink></p>}
             {record.website && <ExternalLink href={record.website}>Official website</ExternalLink>}
             {others.length > 0 && <div className="police-map__others">Other municipalities served
               {others.map((area) => <button key={area.id} className="police__text-button" onClick={() => select(area.id)}>{area.name}</button>)}

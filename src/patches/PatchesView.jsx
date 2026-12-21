@@ -1,6 +1,7 @@
 // The Patcher catalogue can be browsed by organization or by an explicitly assigned template
 // family. Related templates retain separate designs, variants, source records and stable links.
 
+import { datesInText } from '../site/dates.js'
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { TEMPLATE_FAMILIES, cardLabel, cardOf, findPatch, isCard, orgsBySector, templateFamilyOf, variantsOf } from './library.js'
 import { Photographs, RelatedObjects } from '../pins/Photographs.jsx'
@@ -207,7 +208,7 @@ const Catalogue = ({ collection, data }) => {
           {place.group === 'template' && <span className="patches__owner">{org.name}</span>}
           {/* The library's "Wording — what it is" as a title over a smaller line. */}
           <span className="patches__title">{name.title}</span>
-          {name.detail && <span className="patches__detail">{name.detail}</span>}
+          {name.detail && <span className="patches__detail">{datesInText(name.detail)}</span>}
           {selectedVariant && <span className="patches__matched">Showing {selected.variant || plainLabel(selected.label)}</span>}
           {metadata && <span className="patches__medium">{metadata}</span>}
         </span>
@@ -265,7 +266,7 @@ const Catalogue = ({ collection, data }) => {
             <header className="patches__family-head">
               <h3 id={`template-${family.id}`}>{family.label}</h3>
               <span className="patches__count">{cards.length}</span>
-              {family.description && <p>{family.description}</p>}
+              {family.description && <p>{datesInText(family.description)}</p>}
             </header>
             <div className="patches__grid">{cards.map(renderCard)}</div>
           </section>

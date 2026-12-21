@@ -1,3 +1,4 @@
+import { datesInText } from '../site/dates.js'
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useSiteTheme } from '../site/useTheme.js'
 import { BrandGuide } from './BrandGuide.jsx'
@@ -52,8 +53,8 @@ const SPECIMEN_TYPES = {
 const SpecimenProvenance = ({ image }) => image && typeof image !== 'string' && (
   <section className="initiative__specimen-provenance" aria-label="Selected specimen provenance">
     <p className="initiative__small"><strong>{SPECIMEN_TYPES[image.evidenceType] ?? 'Published specimen'}</strong>
-      {image.date && <><br /><time dateTime={image.date}>{image.date}</time>{image.dateLabel && <> · {image.dateLabel}</>}</>}
-      {!image.date && image.dateLabel && <><br />{image.dateLabel}</>}
+      {image.date && <><br /><time dateTime={image.date}>{datesInText(image.date)}</time>{image.dateLabel && <> · {datesInText(image.dateLabel)}</>}</>}
+      {!image.date && image.dateLabel && <><br />{datesInText(image.dateLabel)}</>}
     </p>
     <Sources label="Selected specimen source" references={[{
       sourceId: image.sourceId,
@@ -89,7 +90,7 @@ const Links = ({ links = [] }) => links.length > 0 && <ul className="initiative_
     ? <a href={link.url}>{link.label}</a>
     : <a href={href} target={link.url.startsWith('#') ? undefined : '_blank'} rel="noreferrer">{link.label}<Arrow /></a>}
     {place && <small>{openLabel(place)} <span aria-hidden="true">→</span></small>}
-    {link.note && <small>{link.note}</small>}</li>
+    {link.note && <small>{datesInText(link.note)}</small>}</li>
 })}</ul>
 
 const SpecimenDownload = ({ image }) => (
@@ -139,9 +140,9 @@ const SpecimenDialog = ({ item, requestedRecord, onClose, textOnly }) => {
           <button key={fileOf(specimen)} type="button" aria-pressed={selected === index} title={specimen.title ?? specimen.label} onClick={() => setSelected(index)}>{specimen.shortLabel ?? (specimen.label ?? specimen.title ?? specimen.date ?? `Specimen ${index + 1}`).slice(commonPrefix.length)}</button>
         )}</div>}
       </>}
-      <p className="initiative__dialog-description">{item.description}</p>
+      <p className="initiative__dialog-description">{datesInText(item.description)}</p>
       {item.current && <section><h3>Current status</h3><p className="initiative__date-note">{item.current}</p></section>}
-      {item.dateNote && <p className="initiative__date-note">{item.dateNote}</p>}
+      {item.dateNote && <p className="initiative__date-note">{datesInText(item.dateNote)}</p>}
       {item.domains?.length > 0 && <section><h3>Documented addresses</h3><ul className="initiative__domain-chips">{item.domains.map((domain) => <li key={domain}><code>{domain}</code></li>)}</ul>{initiative.domainNote && <p className="initiative__small">{initiative.domainNote}</p>}</section>}
       {item.registrations?.length > 0 && <section className="initiative__record-details"><h3>Trademark and registration evidence</h3><ul>{item.registrations.map((entry, index) => <li key={`${entry.number}-${index}`}>{entry.territory} · {entry.type} {entry.number}{entry.page ? ` · PDF page ${entry.page}` : ''}</li>)}</ul></section>}
       {textOnly && <Links links={item.links} />}
@@ -156,7 +157,7 @@ const RecordCard = ({ item, onOpen, mark = false, featured = false, textOnly }) 
   {!textOnly && <button type="button" className="initiative__card-image" onClick={() => onOpen(item)} aria-label={`Explore ${item.title}`}><Visual item={item} /></button>}
   <div className="initiative__card-copy"><div className="initiative__card-meta"><span>{item.kind?.replaceAll('-', ' ') ?? (mark ? 'Identity' : 'Record')}</span><Status item={item} textOnly={textOnly} /></div>
     <h3><button type="button" onClick={() => onOpen(item)}>{item.title}<Arrow /></button></h3>
-    <p>{item.description}</p>
+    <p>{datesInText(item.description)}</p>
     {item.domains?.[0] && <code className="initiative__card-domain">{item.domains[0]}</code>}
     {mark && <span className="initiative__small">{item.artworkNote ?? (imagesOf(item).length > 1 ? `${imagesOf(item).length} published specimens` : item.artworkStatus === 'native-vector-held' ? 'Original vector paths' : 'Source and date documented')}</span>}
   </div>
@@ -165,7 +166,7 @@ const RecordCard = ({ item, onOpen, mark = false, featured = false, textOnly }) 
 const SectionHeading = ({ section }) => <div className="initiative__section-heading"><div>
   {section.eyebrow && <p className="initiative__eyebrow">{section.eyebrow}</p>}
   <h3>{section.title ?? section.label}</h3>
-  {section.description && <p>{section.description}</p>}
+  {section.description && <p>{datesInText(section.description)}</p>}
 </div></div>
 
 const Records = ({ section, onOpen }) => {
@@ -198,13 +199,13 @@ const Timeline = ({ section }) => <HistoryTimeline events={(section.records ?? [
   date: item.date,
   dateNote: item.dateRole?.replaceAll('-', ' ').replace(/^./, (letter) => letter.toUpperCase()),
   title: item.title,
-  body: <p>{item.description}</p>,
+  body: <p>{datesInText(item.description)}</p>,
   sources: <Sources references={item.sourceRefs} />
 }))} />
 
 const Publications = ({ section, onOpen }) => <>
-  <div className="initiative__publication-grid">{(section.records ?? []).map((item) => <article key={item.id} className="initiative__publication"><p className="initiative__eyebrow">{item.kind?.replaceAll('-', ' ') ?? 'Publication'}</p><h4>{item.title}</h4><p>{item.description}</p><Sources references={item.sourceRefs} /><Links links={item.links} />{imagesOf(item).length > 0 && <button type="button" className="initiative__text-button" onClick={() => onOpen(item)}>View specimen <Arrow /></button>}</article>)}</div>
-  {section.leads?.length > 0 && <section className="initiative__leads"><h4>Further research</h4><p>Names and commissioning records to follow up; artwork is not inferred from a name.</p>{section.leads.map((item) => <div key={item.id} className="initiative__lead"><h5>{item.title}</h5><p>{item.description}</p><Sources references={item.sourceRefs} /></div>)}</section>}
+  <div className="initiative__publication-grid">{(section.records ?? []).map((item) => <article key={item.id} className="initiative__publication"><p className="initiative__eyebrow">{item.kind?.replaceAll('-', ' ') ?? 'Publication'}</p><h4>{item.title}</h4><p>{datesInText(item.description)}</p><Sources references={item.sourceRefs} /><Links links={item.links} />{imagesOf(item).length > 0 && <button type="button" className="initiative__text-button" onClick={() => onOpen(item)}>View specimen <Arrow /></button>}</article>)}</div>
+  {section.leads?.length > 0 && <section className="initiative__leads"><h4>Further research</h4><p>Names and commissioning records to follow up; artwork is not inferred from a name.</p>{section.leads.map((item) => <div key={item.id} className="initiative__lead"><h5>{item.title}</h5><p>{datesInText(item.description)}</p><Sources references={item.sourceRefs} /></div>)}</section>}
 </>
 
 const downloadInventory = (inventory, sourceMap) => {
@@ -223,7 +224,7 @@ const AddressInventory = ({ inventory }) => {
   const [kind, setKind] = useState('all')
   const rows = useMemo(() => inventory.entries.filter((entry) => (kind === 'all' || entry.kind === kind) && `${entry.value} ${entry.family ?? ''} ${entry.note ?? ''}`.toLowerCase().includes(query.trim().toLowerCase())), [inventory, query, kind])
   return <>
-    <div className="initiative__register-heading"><div><h4>{inventory.title}</h4><p>{inventory.description}</p></div><button type="button" className="initiative__download" onClick={() => downloadInventory(inventory, sourceMap)}>Download inventory <span aria-hidden="true">↓</span></button></div>
+    <div className="initiative__register-heading"><div><h4>{inventory.title}</h4><p>{datesInText(inventory.description)}</p></div><button type="button" className="initiative__download" onClick={() => downloadInventory(inventory, sourceMap)}>Download inventory <span aria-hidden="true">↓</span></button></div>
     <div className="initiative__toolbar"><label className="initiative__search"><span className="initiative__sr-only">Search the address inventory</span><input type="search" placeholder="Search the original inventory" value={query} onChange={(event) => setQuery(event.target.value)} /></label><label className="initiative__select">Type<select value={kind} onChange={(event) => setKind(event.target.value)}><option value="all">All entries</option><option value="domain">Domains</option><option value="subdomain">Subdomains</option><option value="email">Email addresses</option></select></label></div>
     <p className="initiative__small" aria-live="polite">{rows.length} matching entries{inventory.matchingNote && ` · ${inventory.matchingNote}`}</p>
     <div className="initiative__table-wrap" role="region" aria-label={inventory.title} tabIndex={0}><table><thead><tr><th scope="col">{inventory.dateLabel ?? 'Listed address'}</th><th scope="col">Type</th><th scope="col">Source page</th><th scope="col">Context</th></tr></thead><tbody>{rows.map((entry) => <tr key={entry.id}><td><code>{entry.printedValue ?? entry.value}</code>{entry.duplicateOf && <small>Repeated in source</small>}</td><td>{entry.kind}</td><td>{entry.page}</td><td>{entry.note || entry.family}</td></tr>)}</tbody></table>{!rows.length && <p className="initiative__empty">No matching inventory entries.</p>}</div>
@@ -233,7 +234,7 @@ const AddressInventory = ({ inventory }) => {
 const SourceRegister = ({ section }) => {
   const { initiative } = useInitiative()
   return <>
-    <Disclosure className="initiative__source-list" summary={`Source library · ${initiative.sources.length} references`}><ol>{initiative.sources.map((source) => <li key={source.id}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}<Arrow /></a> : <strong>{source.title}</strong>}{source.date && <span>{source.date}</span>}{(source.description || source.note || source.citation) && <p>{source.description ?? source.note ?? source.citation}</p>}</li>)}</ol></Disclosure>
+    <Disclosure className="initiative__source-list" summary={`Source library · ${initiative.sources.length} references`}><ol>{initiative.sources.map((source) => <li key={source.id}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}<Arrow /></a> : <strong>{source.title}</strong>}{source.date && <span>{datesInText(source.date)}</span>}{(source.description || source.note || source.citation) && <p>{source.description ?? source.note ?? source.citation}</p>}</li>)}</ol></Disclosure>
     {section.inventory && <AddressInventory inventory={section.inventory} />}
   </>
 }
@@ -249,10 +250,10 @@ export const InitiativeDetail = ({ initiative, entry, parent, parts = [], place,
     <div className={`initiative__hero ${!hero.image ? 'initiative__hero--text' : ''}`}>
       <div className="initiative__hero-copy"><p className="initiative__eyebrow">{hero.eyebrow}</p><h2>{hero.title}</h2>
         {parent && <p className="initiative__part-of">Part of <SiteLink to={{ view: 'initiatives', initiative: parent.id }}>{parent.title}</SiteLink></p>}
-        <p>{hero.description}</p>
+        <p>{datesInText(hero.description)}</p>
         {initiative.stats?.length > 0 && <div className="initiative__hero-stats">{initiative.stats.map((stat) => <span key={stat.label}><strong>{stat.value}</strong>{stat.label}</span>)}</div>}
       </div>
-      {hero.image && <figure className="initiative__hero-art"><span className="initiatives__art" data-dark={hero.image.darkBackground ? true : undefined}><img src={assetUrl(coverFile(hero.image, theme) ?? fileOf(hero.image))} alt={hero.image.alt ?? initiative.title} /></span>{hero.caption && <figcaption>{hero.caption}</figcaption>}</figure>}
+      {hero.image && <figure className="initiative__hero-art"><span className="initiatives__art" data-dark={hero.image.darkBackground ? true : undefined}><img src={assetUrl(coverFile(hero.image, theme) ?? fileOf(hero.image))} alt={hero.image.alt ?? initiative.title} /></span>{hero.caption && <figcaption>{datesInText(hero.caption)}</figcaption>}</figure>}
     </div>
     {entry && <InitiativeParts program={entry} parts={parts} theme={theme} />}
     <TabList idPrefix="initiative" label={`${initiative.title} initiative sections`} tabs={sections} selected={current?.id} onChange={onChange} />

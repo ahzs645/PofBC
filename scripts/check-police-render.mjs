@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { POLICE_RECORDS, POLICE_EVENTS, POLICE_FAMILIES, POLICE_SOURCES } from '../src/police/catalogue.js'
+import { datesInText } from '../src/site/dates.js'
 
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[char]))
 const records = new Map(POLICE_RECORDS.map((record) => [record.id, record]))
@@ -91,7 +92,7 @@ try {
     const card = cards.get(event.id)
     assert.ok(card.includes(escapeHtml(event.title)), `${event.id}: title`)
     assert.ok(card.includes(escapeHtml(event.area)), `${event.id}: affected area`)
-    assert.ok(card.includes(escapeHtml(event.summary)), `${event.id}: explanation`)
+    assert.ok(card.includes(escapeHtml(datesInText(event.summary))), `${event.id}: explanation`)
     assert.equal(cardDate(card).date, event.date, `${event.id}: date precision must not be invented`)
     assert.ok(statusLabels[event.status], `${event.id}: review the visible status contract for ${event.status}`)
     assert.ok(card.includes(`data-status="${event.status}">${statusLabels[event.status]}</span>`), `${event.id}: visible status`)
@@ -125,7 +126,7 @@ try {
   for (const [id, expected] of [
     ['bc-colonial-police-origins-1858', { date: '1858', label: '1858' }],
     ['ocabc-incorporation-1999', { date: '1999-03', label: 'March 1999' }],
-    ['transit-police-operational-transfer-2005', { date: '2005-12-04', label: 'December 4, 2005' }]
+    ['transit-police-operational-transfer-2005', { date: '2005-12-04', label: '4 December 2005' }]
   ]) assert.deepEqual(cardDate(eventCards(eventPages.get(id)).get(id)), expected, `${id}: human-readable source precision`)
 
   // Every connected history must identify itself and contain only its own events. Small
