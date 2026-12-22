@@ -1309,9 +1309,12 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   top: 8px;
   z-index: 5;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(42%, 320px);
-  gap: 6px;
+  /* The cards' own columns and gap: the category picker is as wide as the last card of the first page's four. */
+  grid-template-columns: minmax(0, 1fr) calc((100% - 3 * var(--gap)) / 4);
+  gap: var(--gap);
 }
+/* Two cards across, so two halves. */
+@media (max-width: 900px) { .gallery__toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .gallery__toolbar::before {
   content: '';
   position: absolute;
@@ -1633,7 +1636,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
    the first page some 135 screens long; the account, dates and counts are on the collection's own
    page, one tap away. The tile's title keeps the full account in its tooltip and accessible name. */
 @media (max-width: 639px) {
-  .gallery__collections { grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: 10px; }
+  .gallery__collections { grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: var(--gap); }
   .gallery__collection { gap: 8px; padding: 8px 8px 10px; }
   .gallery__collection .gallery__art--cover { min-height: 0; aspect-ratio: 4 / 3; padding: 10px; }
   .gallery__collection .gallery__art--cover svg { max-height: 76px; }
@@ -2732,7 +2735,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 /* Two to a row on a phone, as the collections are: over a thousand logos, one to a screen, is a long way down. */
 @media (max-width: 600px) {
-  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
   :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile { grid-template-columns: minmax(0, 1fr); min-width: 0; padding: 12px; overflow-wrap: anywhere; }
   .gallery__tiles--all .gallery__chip { max-width: 100%; white-space: normal; }
   :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile .gallery__art { min-height: 120px; padding: 4px; }
