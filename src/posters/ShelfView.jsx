@@ -16,8 +16,8 @@ import { Modal } from './ui/Modal.jsx'
 import { NavigationContext, SiteLink, useNavigate } from '../site/navigation.jsx'
 import { PosterViewer } from './PosterViewer.jsx'
 import './posters.css'
-import './shelfTools.css'
-import { Select } from '../site/ui/Select.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
+import { Segmented } from '../site/Segmented.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 
 /**
@@ -205,6 +205,16 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     )
   }
 
+  const facetFilters = (facets ?? []).map(({ key, label }) => (
+    <DirectoryFilter key={key} label={label} value={filters[key] ?? ''} onChange={(value) => {
+      holdScroll(tools.current)
+      setFilters((before) => ({ ...before, [key]: value || null }))
+    }}>
+      <option value="">All</option>
+      {valuesOf(key).map((value) => <option key={value} value={value}>{value}</option>)}
+    </DirectoryFilter>
+  ))
+
   return (
     <NavigationContext.Provider value={navigate}>
       <section className="posters" aria-label={title} ref={shelfRef}>
@@ -215,38 +225,19 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
           </div>
         )}
         {place.missing && <RecordNotFound noun={record} />}
-        {/* Every shelf opens with the same toolbar as the other catalogues (shelfTools.css): the
-            layout, any filters, and the count. */}
-        <div className="shelf-tools" role="group" aria-label={`Browse the ${title.toLowerCase()}`} ref={tools}>
-          <div className="shelf-tools__toggle" role="group" aria-label="Layout">
-            <button type="button" aria-pressed={layout === 'series'} onClick={() => arrange('series')}>By series</button>
-            <button type="button" aria-pressed={layout === 'all'} onClick={() => arrange('all')}>All pieces</button>
-          </div>
-          {(facets ?? []).map(({ key, label }) => (
-            <label key={key} className="shelf-tools__filter">
-              <span>{label}</span>
-              <Select value={filters[key] ?? ''} onChange={(value) => {
-                holdScroll(tools.current)
-                setFilters((before) => ({ ...before, [key]: value || null }))
-              }}>
-                <option value="">All</option>
-                {valuesOf(key).map((value) => <option key={value} value={value}>{value}</option>)}
-              </Select>
-            </label>
-          ))}
-          {FilterTools && <FilterTools filters={filters} setFilters={setFilters} items={items} />}
-          <p className="shelf-tools__count" role="status">
-            {narrowed ? `${found.length} of ${order.length}` : order.length} {found.length === 1 ? noun : `${noun}s`}
-            {narrowed && <> · <button type="button" className="shelf-tools__clear" onClick={clear}>Clear filters</button></>}
-          </p>
-        </div>
+        <DirectoryTools label={`Find ${noun}s`} ref={tools}>
+          <Segmented compact ariaLabel="Layout" value={layout} onChange={arrange}
+            options={[{ value: 'series', label: 'By series' }, { value: 'all', label: 'All pieces' }]} />
+          {FilterTools ? <FilterTools filters={filters} setFilters={setFilters} items={items}>{facetFilters}</FilterTools> : facetFilters}
+        </DirectoryTools>
+        <DirectoryStatus count={`${narrowed ? `${found.length} of ${order.length}` : order.length} ${found.length === 1 ? noun : `${noun}s`}`} onClear={narrowed && clear} />
         <h2 className="visually-hidden">{narrowed ? `Matching ${noun}s` : `All ${noun}s`}</h2>
         {layout === 'all' || narrowed
           ? (
             <section className="posters__series" aria-label={narrowed ? `Matching ${noun}s` : `All ${noun}s`}>
               {found.length
                 ? <div className="posters__grid posters__grid--all">{found.map(card)}</div>
-                : <p className="posters__none">No matching {noun}s. <button type="button" className="shelf-tools__clear" onClick={clear}>Clear filters</button></p>}
+                : <p className="posters__none">No matching {noun}s.</p>}
             </section>
           )
           : (

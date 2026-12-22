@@ -13,8 +13,8 @@ import {
   patchPlaceParams, patchPlaceUrl, plainLabel, readPatchPlace, sourcePhotoCount, splitLabel, studyOptions
 } from './patchCatalogue.js'
 import './patches.css'
-import '../posters/shelfTools.css'
-import { Select } from '../site/ui/Select.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
+import { Segmented } from '../site/Segmented.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { EXPO_86_PLACE } from '../events/eventPlaces.js'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -225,44 +225,30 @@ const Catalogue = ({ collection, data }) => {
   return (
     <section className="patches" aria-label={copy.title}>
       {missing && <RecordNotFound noun={copy.record} />}
-      {/* The same toolbar as the posters' (shelfTools.css): grouping, filters, search, count. */}
-      <div className="shelf-tools" role="group" aria-label={`Browse the ${copy.noun}`} ref={tools}>
-        <div className="shelf-tools__toggle" role="group" aria-label="Group by">
-          <button type="button" aria-pressed={place.group !== 'template'} onClick={() => regroup('organization')}>Organization</button>
-          <button type="button" aria-pressed={place.group === 'template'} onClick={() => regroup('template')}>Template</button>
-        </div>
+      <DirectoryTools label={`Find ${copy.noun}`} ref={tools}>
+        <Segmented compact ariaLabel="Group by" value={place.group === 'template' ? 'template' : 'organization'} onChange={regroup}
+          options={[{ value: 'organization', label: 'By organization' }, { value: 'template', label: 'By template' }]} />
+        <DirectorySearch label={`Search the ${copy.noun}`} value={place.q} placeholder={copy.placeholder} onChange={(q) => selectFilter({ q })} />
+        <DirectoryFilter label="Organization" keepPlace value={place.org ?? ''} onChange={(value) => selectFilter({ org: value || null })}>
+          <option value="">All</option>
+          {sectors.map(({ sector, orgs }) => (
+            <optgroup key={sector.id} label={sector.name}>
+              {orgs.map((org) => <option key={org.id} value={org.id}>{org.name}</option>)}
+            </optgroup>
+          ))}
+        </DirectoryFilter>
+        <DirectoryFilter label="Template" keepPlace value={place.family ?? ''} onChange={(value) => selectFilter({ family: value || null })}>
+          <option value="">All</option>
+          {familySections.map(({ family }) => <option key={family.id} value={family.id}>{family.label}</option>)}
+        </DirectoryFilter>
+        {collection === 'patches' && <DirectoryFilter label="Photo study" keepPlace value={place.study ?? ''} onChange={(value) => selectFilter({ study: value || null })}>
+          <option value="">Any</option>
+          {Object.entries(studyOptions).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </DirectoryFilter>}
         <ReviewLink collection={collection} />
-        <label className="shelf-tools__filter">
-          <span>Organization</span>
-          <Select keepPlace value={place.org ?? ''} onChange={(value) => selectFilter({ org: value || null })}>
-            <option value="">All</option>
-            {sectors.map(({ sector, orgs }) => (
-              <optgroup key={sector.id} label={sector.name}>
-                {orgs.map((org) => <option key={org.id} value={org.id}>{org.name}</option>)}
-              </optgroup>
-            ))}
-          </Select>
-        </label>
-        <label className="shelf-tools__filter">
-          <span>Template</span>
-          <Select keepPlace value={place.family ?? ''} onChange={(value) => selectFilter({ family: value || null })}>
-            <option value="">All</option>
-            {familySections.map(({ family }) => <option key={family.id} value={family.id}>{family.label}</option>)}
-          </Select>
-        </label>
-        {collection === 'patches' && <label className="shelf-tools__filter">
-          <span>Photo study</span>
-          <Select keepPlace value={place.study ?? ''} onChange={(value) => selectFilter({ study: value || null })}>
-            <option value="">Any</option>
-            {Object.entries(studyOptions).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </Select>
-        </label>}
-        <input type="search" className="shelf-tools__search" aria-label={`Search the ${copy.noun}`} value={place.q} placeholder={copy.placeholder} onChange={(event) => selectFilter({ q: event.target.value })} />
-        <p className="shelf-tools__count" role="status">
-          {filtering ? `${shown.length} of ${catalogue.length}` : catalogue.length} {shown.length === 1 && filtering ? copy.one : copy.noun}
-          {filtering && <> · <button type="button" className="shelf-tools__clear" onClick={clear}>Clear filters</button></>}
-        </p>
-      </div>
+      </DirectoryTools>
+      <DirectoryStatus count={`${filtering ? `${shown.length} of ${catalogue.length}` : catalogue.length} ${shown.length === 1 && filtering ? copy.one : copy.noun}`}
+        onClear={filtering && clear} />
 
       <h2 className="visually-hidden">{copy.title}</h2>
       {place.org && <RelatedObjects place={{ view: collection, org: place.org }} />}

@@ -7,6 +7,7 @@
 //   search in the address src/site/useAddressText.js
 //   directories           src/site/ui/Directory.jsx
 //   dropdowns             src/site/ui/Select.jsx
+//   colours and sizes     every var(--name) is defined somewhere, or has a fallback
 //   title and heading sizes, eyebrows, page width   src/site/site.css
 
 import test from 'node:test'
@@ -34,6 +35,8 @@ const COVERED = [
 ]
 const DIRECTORIES = ['airports/AirportsView.jsx', 'careers/CareersView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
   'parties/PartiesView.jsx', 'police/PoliceView.jsx', 'police/PoliceHistory.jsx', 'police/PoliceMap.jsx', 'schools/SchoolDistrictsView.jsx']
+/** The shelves of artwork, which take the same toolbar as the directories. */
+const SHELVES = ['patches/PatchesView.jsx', 'pins/PinFilters.jsx', 'plates/PlatesView.jsx', 'posters/ShelfView.jsx', 'publications/PublicationsView.jsx']
 
 test('every view is listed here, so a new one is held to the same standard', () => {
   const loaded = [...new Set([...read('site/viewLoaders.js').matchAll(/import\('\.\.\/([^']+)'\)/g)].map((match) => match[1]))]
@@ -57,8 +60,8 @@ test('the site draws the one main landmark, but for the government pages, which 
   assert.deepEqual(own, [])
 })
 
-test('directories take their search, filters and counts from one place', () => {
-  for (const file of DIRECTORIES) {
+test('directories and shelves take their search, filters and counts from one place', () => {
+  for (const file of [...DIRECTORIES, ...SHELVES]) {
     assert.match(read(file), /from '\.\.\/site\/ui\/Directory\.jsx'/, file)
     assert.doesNotMatch(read(file), /className="[^"]*directory-(tools|status)/, `${file}: draws its own panel`)
   }
@@ -92,4 +95,15 @@ test('a directory runs the page’s full width, as the masthead above it does', 
     ['parties/parties.css', 'parties'], ['police/police.css', 'police'], ['schools/schools.css', 'schools']]) {
     assert.doesNotMatch(read(file), new RegExp(`(^|\\n)\\.${root} \\{[^}]*max-width`), file)
   }
+})
+
+test('every custom property a stylesheet uses is defined, so no rule quietly draws nothing', () => {
+  const sources = readdirSync(src, { recursive: true }).filter((file) => /\.(css|jsx)$/.test(file)).map((file) => [file, read(file)])
+  // A definition is `--name:` in a stylesheet, or a quoted '--name' set from a view.
+  const defined = new Set(sources.flatMap(([file, text]) => file.endsWith('.css')
+    ? [...text.matchAll(/(?:^|[{;\s])(--[\w-]+)\s*:/g)].map((match) => match[1])
+    : [...text.matchAll(/['"`](--[\w-]+)['"`]/g)].map((match) => match[1])))
+  const missing = sources.filter(([file]) => file.endsWith('.css')).flatMap(([file, text]) =>
+    [...text.matchAll(/var\((--[\w-]+)\s*\)/g)].filter((match) => !defined.has(match[1])).map((match) => `${file}: ${match[1]}`))
+  assert.deepEqual([...new Set(missing)], [])
 })

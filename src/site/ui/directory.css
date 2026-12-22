@@ -1,49 +1,63 @@
-/* What every directory page shares: its search and filters, result count and "show more" (Directory.jsx). */
+/* What every page that lists records shares: its toolbar, result count and "show more" (Directory.jsx).
+   Every control in the toolbar is the same height, so it reads as one line rather than a form. */
 .directory-tools {
+  --tool-h: 36px;
   display: flex;
-  align-items: end;
   flex-wrap: wrap;
-  gap: var(--gap);
+  align-items: center;
+  gap: 8px 16px;
 }
+.directory-tools.panel { padding: 12px 16px; }
+@media (pointer: coarse) { .directory-tools { --tool-h: 44px; } }
 
-.directory-tools__search { flex: 1 1 280px; }
-.directory-tools__filter { flex: 0 1 240px; }
+.directory-tools > .field.field--compact { margin: 0; max-width: 100%; }
+.directory-tools .segmented { min-height: var(--tool-h); border-radius: var(--radius-sm); }
+.directory-tools .segmented button { min-height: calc(var(--tool-h) - 6px); padding-inline: 12px; border-radius: 6px; font-size: 13.5px; white-space: nowrap; }
 
-.directory-tools label {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.directory-tools__search {
+  flex: 1 1 260px;
   min-width: 0;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 550;
-}
-
-.directory-tools :is(input[type='search'], .ui-select) {
-  min-height: 42px;
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.directory-tools input[type='search'] {
-  width: 100%;
-  min-width: 0;
-  padding: 7px 12px;
+  height: var(--tool-h);
+  padding: 0 12px;
   border: 1px solid var(--outline);
-  border-radius: var(--radius);
-  color: var(--ink);
+  border-radius: var(--radius-sm);
   background: var(--hover);
-  font-family: inherit;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
 }
+.directory-tools__search:hover { border-color: var(--mid); }
+.directory-tools__search:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
-.directory-tools input[type='search']:hover { border-color: var(--mid); }
-.directory-tools input[type='search']:focus-visible { outline: 2px solid var(--focus); }
+.directory-tools__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.directory-tools__filter > span { flex: none; }
+.directory-tools__filter .ui-select {
+  width: auto;
+  min-width: 0;
+  max-width: 260px;
+  height: var(--tool-h);
+  min-height: 0;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.directory-tools > .button { min-height: var(--tool-h); }
 
 .directory-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 14px;
-  margin: 16px 0;
+  margin: 12px 0;
   color: var(--ink-muted);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -64,11 +78,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 16px keeps iOS Safari from zooming the page when a field takes focus. */
+@media (max-width: 899px) { .directory-tools__search { font-size: 16px; } }
 @media (max-width: 800px) {
-  .directory-tools__search { flex-basis: 100%; }
-  .directory-tools__filter { flex: 1 1 140px; }
   .directory-more .button { min-height: 44px; }
-  .directory-tools :is(input[type='search'], .ui-select) { font-size: 16px; }
-  .directory-tools.panel { padding: 14px; }
   .directory-status { font-size: 12px; }
+}
+@media (max-width: 600px) {
+  .directory-tools { gap: 8px 12px; }
+  .directory-tools.panel { padding: 12px; }
+  /* The switch and the search each have a line; the filters share those below, filling them. */
+  .directory-tools > .field.field--compact, .directory-tools__search { flex: 1 1 100%; }
+  .directory-tools .segmented { flex: 1; }
+  .directory-tools .segmented button { white-space: normal; }
+  .directory-tools__filter { flex: 1 1 auto; }
+  .directory-tools__filter .ui-select { flex: 1; max-width: none; }
 }

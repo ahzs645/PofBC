@@ -2,7 +2,7 @@
 // like its categories: a few logos, and "View all" to the directory itself.
 //
 // The four logos of each are written out here, not read from the directory, so the gallery does not
-// load every party's and police service's records to draw eight tiles. siblingDirectories.test.js
+// load every party's, police service's and fire department's records to draw twelve tiles. siblingDirectories.test.js
 // keeps the names, addresses and files in step with the directories. `aspect` is the drawing's width
 // over its height, which sizes it as the gallery sizes its own (tileArt.js).
 
@@ -11,6 +11,9 @@ const party = (id, label, aspect, light, dark = light) => ({
 })
 const police = (id, label, aspect, file) => ({
   id, label, aspect, to: { view: 'police', police: id }, art: { light: `identity-display/${file}.light.svg`, dark: `identity-display/${file}.dark.svg` }
+})
+const fire = (id, label, aspect, light, dark = light) => ({
+  id, label, aspect, to: { view: 'fire-departments', fire: id }, art: { light: `fire-departments/display/${light}`, dark: `fire-departments/display/${dark}` }
 })
 
 export const SIBLING_DIRECTORIES = [
@@ -34,6 +37,17 @@ export const SIBLING_DIRECTORIES = [
       police('surrey-police', 'Surrey Police Service', 2.57, 'redrawn-surrey-police-reverse-signature'),
       police('vancouver-police', 'Vancouver Police Department', 0.85, 'vancouver-police-badge-monochrome-native'),
       police('victoria-police', 'Victoria Police Department', 4.3, 'redrawn-victoria-police-wordmark')
+    ]
+  },
+  {
+    id: 'fire-departments',
+    label: 'Fire departments',
+    to: { view: 'fire-departments' },
+    sample: [
+      fire('burnaby-fire-department', 'Burnaby Fire Department', 1, 'burnaby-fire-department--crest.light.svg'),
+      fire('fort-st-john-fire-department', 'Fort St. John Fire Department', 0.99, 'fort-st-john-fire-department--crest.light.svg'),
+      fire('kamloops-fire-rescue', 'Kamloops Fire Rescue', 0.99, 'kamloops-fire-rescue--crest.light.svg'),
+      fire('victoria-fire-department', 'Victoria Fire Department', 1, 'victoria-fire-department--seal.light.svg', 'victoria-fire-department--seal.dark.svg')
     ]
   }
 ]

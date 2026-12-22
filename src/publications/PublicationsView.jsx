@@ -23,6 +23,8 @@ import { readAddressText, SEARCH_KEY, writeAddressText } from '../site/useAddres
 import { useSiteTheme } from '../site/useTheme.js'
 import { holdScroll } from '../site/holdScroll.js'
 import { Select } from '../site/ui/Select.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
+import { Segmented } from '../site/Segmented.jsx'
 import {
   BINDINGS, EVIDENCE, GROUPINGS, MEASURE, RELATIONSHIPS, SORTS, SURFACES, SURFACE_LABELS,
   facetOptions, groupRecords, matchesFilters, matchesQuery, proportionsOf, seriesMembers, surfaceChoicesOf, surfacesOf, wrapRegions
@@ -31,7 +33,6 @@ import { LISTED, PUBLICATIONS } from './records.js'
 import { assetUrl, previewOf } from './assets.js'
 import { CssBook, FlatCover } from './CssBook.jsx'
 import { Lectern } from './Lectern.jsx'
-import '../posters/shelfTools.css'
 import './publications.css'
 
 const BookStage = lazy(() => import('./BookStage.jsx'))
@@ -149,53 +150,30 @@ const PublicationIndex = ({ browse, onBrowse, openId, onOpen }) => {
 
   return (
     <section className="pubs" aria-label="Publications">
-      <div className="shelf-tools" role="group" aria-label="Browse the publications" ref={tools}>
-        <div className="shelf-tools__toggle" role="group" aria-label="Layout">
-          {LAYOUTS.map(({ value, label }) => (
-            <button key={value} type="button" aria-pressed={layout === value} onClick={() => change({ layout: value })}>{label}</button>
-          ))}
-        </div>
-        <input
-          type="search"
-          className="shelf-tools__search"
-          aria-label="Search the publications"
-          placeholder="Title, issuer, series, year…"
-          value={query}
-          onChange={(event) => onBrowse({ query: event.target.value })}
-        />
+      <DirectoryTools label="Find publications" ref={tools}>
+        <Segmented compact ariaLabel="Layout" options={LAYOUTS} value={layout} onChange={(value) => change({ layout: value })} />
+        <DirectorySearch label="Search the publications" placeholder="Title, issuer, series or year" value={query} onChange={(value) => onBrowse({ query: value })} />
         {facets.map(({ key, label, values }) => (
-          <label key={key} className="shelf-tools__filter">
-            <span>{label}</span>
-            <Select keepPlace value={filters[key] ?? ''} onChange={(value) => change({ filters: { ...filters, [key]: value || null } })}>
-              <option value="">All</option>
-              {values.map((value) => <option key={value} value={value}>{value}</option>)}
-            </Select>
-          </label>
+          <DirectoryFilter key={key} label={label} keepPlace value={filters[key] ?? ''} onChange={(value) => change({ filters: { ...filters, [key]: value || null } })}>
+            <option value="">All</option>
+            {values.map((value) => <option key={value} value={value}>{value}</option>)}
+          </DirectoryFilter>
         ))}
         {layout === 'covers'
           ? (
-            <label className="shelf-tools__filter">
-              <span>Sort</span>
-              <Select keepPlace value={sort} onChange={(value) => change({ sort: value })}>
-                {Object.entries(SORTS).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
-              </Select>
-            </label>
+            <DirectoryFilter label="Sort" keepPlace value={sort} onChange={(value) => change({ sort: value })}>
+              {Object.entries(SORTS).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
+            </DirectoryFilter>
           )
           : (
-            <label className="shelf-tools__filter">
-              <span>Shelve by</span>
-              <Select keepPlace value={grouping} onChange={(value) => change({ grouping: value })}>
-                {Object.entries(GROUPINGS).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
-              </Select>
-            </label>
+            <DirectoryFilter label="Shelve by" keepPlace value={grouping} onChange={(value) => change({ grouping: value })}>
+              {Object.entries(GROUPINGS).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
+            </DirectoryFilter>
           )}
-        <p className="shelf-tools__count" role="status">
-          {narrowed ? `${found.length} of ${plural(LISTED.length)}` : plural(LISTED.length)}
-          {narrowed && <> · <button type="button" className="shelf-tools__clear" onClick={clear}>Clear</button></>}
-        </p>
-      </div>
+      </DirectoryTools>
+      <DirectoryStatus count={narrowed ? `${found.length} of ${plural(LISTED.length)}` : plural(LISTED.length)} onClear={narrowed && clear} />
       {!found.length
-        ? <div className="pubs__panel"><p className="pubs__none">No publication matches. <button type="button" className="shelf-tools__clear" onClick={clear}>Clear the search and filters</button></p></div>
+        ? <div className="pubs__panel"><p className="pubs__none">No publication matches.</p></div>
         : layout === 'shelf' ? <Shelves records={found} grouping={grouping} openId={openId} onOpen={onOpen} /> : <Covers records={found} />}
     </section>
   )

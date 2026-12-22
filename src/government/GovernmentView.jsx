@@ -43,6 +43,27 @@ const BudgetView = lazy(() => import('./BudgetView.jsx').then((module) => ({ def
 // So is the Money flows mode, which reads and writes its own place (moneyFlows.js).
 const MoneyFlowsView = lazy(() => import('./MoneyFlowsView.jsx').then((module) => ({ default: module.MoneyFlowsView })))
 
+// What the page shows while one of them loads: the bar it will have, and what is on its way.
+const ModeLoading = ({ mode, page, what, themeName, onChangeView, onToggleTheme }) => (
+  <div className="gov gov--loading" data-page={mode} data-theme={themeName}>
+    <nav className="gov-card gov-breadcrumb" aria-label="Breadcrumb">
+      <SunGlyph fill={themeName === 'dark' ? '#fcba19' : '#e8a412'} />
+      <strong className="gov-breadcrumb__site"><span className="masthead__prefix">Province of </span>BC</strong>
+      <span className="gov-muted" aria-hidden="true">/</span>
+      <ViewSwitcher view="government" onChange={onChangeView} className="gov-breadcrumb__views" compact={Boolean(globalThis.matchMedia?.('(max-width: 479px)').matches)} />
+      <span className="gov-muted" aria-hidden="true">/</span>
+      <span className="gov-breadcrumb__page" aria-current="page">{page}</span>
+      <span className="gov-breadcrumb__tools">
+        <SearchButton className="gov-button gov-button--icon" />
+        <button className="gov-button gov-button--icon" type="button" onClick={onToggleTheme} aria-label={`Switch to ${themeName === 'dark' ? 'light' : 'dark'} mode`}>
+          <ThemeIcon name={themeName} />
+        </button>
+      </span>
+    </nav>
+    <p className="gov-card gov-muted" role="status">Loading {what}…</p>
+  </div>
+)
+
 const readParams = () => readGovernmentPlace(globalThis.location?.search ?? '')
 
 /**
@@ -343,8 +364,9 @@ export const GovernmentView = ({ onOpenInGenerator, onChangeView }) => {
     <EntityCard node={selected} government={government} theme={themeName} onJumpBody={jumpBody} onGo={go} onSelect={setSelectedId} onJump={jump} onOpenInGenerator={onOpenInGenerator} onOpenInstrument={openInstrument} />
   )
 
-  if (mode === 'budget') return <Suspense fallback={null}><BudgetView onChangeView={onChangeView} themeName={themeName} onToggleTheme={toggle} /></Suspense>
-  if (mode === 'money') return <Suspense fallback={null}><MoneyFlowsView onChangeView={onChangeView} themeName={themeName} onToggleTheme={toggle} /></Suspense>
+  const shell = { onChangeView, themeName, onToggleTheme: toggle }
+  if (mode === 'budget') return <Suspense fallback={<ModeLoading mode={mode} page="Budget" what="the budget" {...shell} />}><BudgetView {...shell} /></Suspense>
+  if (mode === 'money') return <Suspense fallback={<ModeLoading mode={mode} page="Money flows" what="the money flows" {...shell} />}><MoneyFlowsView {...shell} /></Suspense>
 
   if (mode === 'related') return <RelatedBodiesView
     selectedId={selectedId} onChangeView={onChangeView} themeName={themeName} onToggleTheme={toggle}

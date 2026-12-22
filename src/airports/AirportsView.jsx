@@ -82,14 +82,14 @@ const DirectoryRow = ({ facility }) => {
   const shared = finding?.relatedLocationIdentifier
   const link = brand ? galleryLink(facility) : shared && brands.has(shared) ? galleryLink({ code: shared }) : null
   return (
-    <tr>
-      <th scope="row">
+    <tr role="row">
+      <th scope="row" role="rowheader">
         {link ? <SiteLink to={link}>{title}</SiteLink> : title}
         {locality && <span className="airports__location">{locality}</span>}
       </th>
-      <td className="airports__codes">{codes.join(' · ') || '—'}</td>
-      <td>{types[group]}{lead && <span className="airports__location">Supplemental listing</span>}</td>
-      <td>
+      <td role="cell" className="airports__codes" data-empty={codes.length ? undefined : ''}>{codes.join(' · ') || '—'}</td>
+      <td role="cell">{types[group]}{lead && <span className="airports__location">Supplemental listing</span>}</td>
+      <td role="cell" data-empty={link || finding ? undefined : ''}>
         {link ? <SiteLink to={link}>{statusLabels[finding?.brandingStatus] ?? 'Artwork'}</SiteLink>
           : finding ? <a href={finding.sourcePageUrl}>{statusLabels[finding.brandingStatus] ?? 'Source lead'}</a>
             : '—'}
@@ -157,9 +157,10 @@ export const AirportsView = () => {
         {visible.length ? (tab === 'artwork'
           ? <div className="airports__grid" ref={page.list}>{visible.map((facility) => <AirportCard key={facility.code} facility={facility} theme={theme} />)}</div>
           : <div className="airports__table-wrap">
-            <table className="airports__table">
-              <thead><tr><th scope="col">Facility</th><th scope="col">Codes</th><th scope="col">Type</th><th scope="col">Branding</th></tr></thead>
-              <tbody ref={page.list}>{visible.map((facility) => <DirectoryRow key={facility.code} facility={facility} />)}</tbody>
+            {/* Stacked on a phone (airports.css), where display: grid would drop a table's own roles; so they are written out. */}
+            <table className="airports__table" role="table">
+              <thead role="rowgroup"><tr role="row">{['Facility', 'Codes', 'Type', 'Branding'].map((name) => <th key={name} scope="col" role="columnheader">{name}</th>)}</tr></thead>
+              <tbody role="rowgroup" ref={page.list}>{visible.map((facility) => <DirectoryRow key={facility.code} facility={facility} />)}</tbody>
             </table>
           </div>) : <p className="airports__empty">No airports match these filters.</p>}
         <ShowMore page={page} noun="airports" />

@@ -97,6 +97,14 @@
   }
 }
 
+/* The Budget or Money flows page on its way, at the width each will have (GovernmentView.jsx). */
+.gov.gov--loading { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; align-content: start; max-width: 1120px; margin: 0 auto; }
+.gov.gov--loading[data-page='money'] { max-width: 1440px; }
+@media (max-width: 479px) { .gov.gov--loading[data-page='money'] { padding: 12px; gap: 10px; } }
+.gov--loading > * { min-width: 0; grid-column: auto; }
+.gov--loading .gov-breadcrumb > .gov-breadcrumb__page { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gov-ink-3); }
+.gov--loading > p.gov-card { margin: 0; padding: 20px; }
+
 /* ── Panel ────────────────────────────────────────────────────────────────────────────────────── */
 
 .gov__panel {

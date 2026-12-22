@@ -4,13 +4,14 @@ import { existsSync, readFileSync } from 'node:fs'
 import { SIBLING_DIRECTORIES } from './siblingDirectories.js'
 import { partyById, partyPlace } from '../parties/parties.js'
 import { PARTY_DISPLAY } from '../parties/partyDisplay.js'
+import { fireDepartmentById, fireDepartmentPlace, primaryFireLogo } from '../fire/departments.js'
 import { policeRecordById } from '../police/catalogue.js'
 
 const publicFile = (file) => new URL(`../../public/${file}`, import.meta.url)
-const [parties, police] = SIBLING_DIRECTORIES
+const [parties, police, fire] = SIBLING_DIRECTORIES
 
 test('each directory shows a full row of four, as the gallery’s categories do', () => {
-  assert.deepEqual(SIBLING_DIRECTORIES.map(({ id }) => id), ['parties', 'police'])
+  assert.deepEqual(SIBLING_DIRECTORIES.map(({ id }) => id), ['parties', 'police', 'fire-departments'])
   for (const { sample } of SIBLING_DIRECTORIES) assert.equal(new Set(sample.map(({ id }) => id)).size, 4)
 })
 
@@ -31,6 +32,15 @@ test('a police service’s tile has the name and signature the Police view gives
     assert.deepEqual(to, { view: 'police', police: id })
     const signature = art.light.match(/^identity-display\/(.+)\.light\.svg$/)[1]
     assert.ok(view.includes(`'${id}': '${signature}'`), `${id}: the Police view draws another signature`)
+  }
+})
+
+test('a fire department’s tile has the name, address and emblem the Fire departments view gives it', () => {
+  for (const { id, label, to, art } of fire.sample) {
+    const record = fireDepartmentById(id)
+    assert.equal(label, record?.name, id)
+    assert.deepEqual(to, fireDepartmentPlace(record), id)
+    for (const theme of ['light', 'dark']) assert.equal(art[theme], primaryFireLogo(record).display[theme].file, `${id} ${theme}`)
   }
 })
 

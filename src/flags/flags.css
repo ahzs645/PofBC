@@ -50,7 +50,7 @@
 .flags__related { display: flex; gap: 12px 18px; flex-wrap: wrap; font-size: 12px; margin-top: 24px; }
 .flags__detail-columns { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 20px; }
 .flags__detail-columns > div { display: grid; gap: 20px; }
-.flags .panel { padding: 22px; }
+.flags .panel:where(:not(.directory-tools)) { padding: 22px; }
 .flags .panel h3 { margin: 0 0 12px; font-size: 16px; }
 .flags .panel p, .flags__reconstruction li { font-size: 13px; line-height: 1.7; }
 .flags__reconstruction h4 { font-size: 12px; margin: 18px 0 4px; }
@@ -89,5 +89,5 @@
   .flags__card--piece { grid-column: 1 / -1; }
   .flags__card--piece .flags__image { height: 160px; }
   .flags__hero > .flags__image { height: 260px; min-height: 220px; padding: 24px; }
-  .flags .panel { padding: 18px; }
+  .flags .panel:where(:not(.directory-tools)) { padding: 18px; }
 }
