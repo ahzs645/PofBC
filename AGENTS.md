@@ -21,5 +21,6 @@
 - Write every date through `formatDate`, `formatDateRange` or `datesInText` in `src/site/dates.js`. Store dates as `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. The site's date style is `DATE_ORDER` there ("2 December 1996"); never format one in a view.
 - A view with records names the open one with `usePageTitle`, reports an address that matches nothing with `RecordNotFound`, and keeps its search in the address with `useAddressText`.
 - Directories take their search box, filters, count and "Show more" from `src/site/ui/Directory.jsx`, and dropdowns from `src/site/ui/Select.jsx`.
+- A record's name uses `--title-size` and a section heading `--section-size` (both in `src/site/site.css`), tabs use `src/site/ui/TabList.jsx`, and a view runs the full width of the page.
 - `src/site/viewStandards.test.js` checks these. Add a new view to its lists; change the shared part rather than making an exception.
 - Run `npm test` and `npm run check:views` before pushing. After changing government, gallery or salary data, also run `npm run check:government` and `npm run check:opencompensation`, and commit the files the first one rewrites; `node scripts/audit-opencompensation.mjs` rewrites the second.

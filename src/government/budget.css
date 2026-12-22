@@ -47,8 +47,8 @@
 .gov-budget .gov-title { font-size: clamp(24px, 6.4vw, 30px); }
 .gov-budget .gov-description { max-width: 70ch; margin-top: 14px; }
 .gov-budget .gov-card p.gov-muted { max-width: 75ch; }
-.gov-budget .gov-links a { color: var(--gov-link); text-decoration: none; }
-.gov-budget .gov-links a:hover { text-decoration: underline; }
+.gov-budget .gov-links a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; }
+.gov-budget .gov-links a:hover { text-decoration-color: currentColor; }
 .gov-budget a:focus-visible,
 .gov-budget button:focus-visible,
 .gov-budget input:focus-visible,
@@ -138,7 +138,7 @@
 .gov-budget__none { font-size: 13px; }
 .gov-budget__bodies { display: grid; gap: 4px; padding-top: 4px; }
 .gov-budget__group { margin: 14px 0 0; font-size: 13px; font-weight: 600; color: var(--gov-ink-2); }
-.gov-budget__body a, .gov-budget__names a { color: var(--gov-link); text-decoration: none; }
+.gov-budget__body a, .gov-budget__names a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; }
 .gov-budget__body a:hover, .gov-budget__names a:hover { text-decoration: underline; }
 .gov-budget__names { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
 

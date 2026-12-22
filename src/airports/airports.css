@@ -1,10 +1,3 @@
-.airports {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.airports .ui-tabs { margin-top: 0; }
-
 .airports .airports__supplement {
   display: flex;
   align-items: center;
@@ -53,7 +46,7 @@
 .airport-card__code, .airports__codes { font: .8rem ui-monospace, monospace; }
 .airport-card__code, .airport-card__detail, .airports__location { color: var(--ink-muted); }
 .airport-card__detail, .airports__location { font-size: .8rem; }
-.airports__location { display: block; margin-top: 4px; }
+.airports__location { display: block; margin-top: 4px; font-weight: 400; }
 
 .airports__table-wrap {
   overflow-x: auto;

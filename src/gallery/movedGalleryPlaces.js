@@ -35,7 +35,7 @@ export const PROGRAM_COLLECTIONS = ['bc-mark', 'collected-sub-cleanbc', 'collect
 export const isProgramCollection = (id) => PROGRAM_COLLECTIONS.includes(id)
 
 /** The first step of every trail in Departmental Logos. */
-export const DEPARTMENTAL_ROOT = { label: 'Departmental Logos', to: { view: 'internal' } }
+export const DEPARTMENTAL_ROOT = { label: 'All departmental logos', to: { view: 'internal' } }
 export const departmentOfMark = new Map(Object.entries(DEPARTMENTAL_MARKS).flatMap(([id, marks]) => marks.map((mark) => [mark, id])))
 
 // A department whose address is not its collection's id: the Department of Travel Industry had its

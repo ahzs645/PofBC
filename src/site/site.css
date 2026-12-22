@@ -53,6 +53,15 @@
   --gap: 12px;
   --page-padding: 16px;
 
+  /* What a record or collection is called at the top of its page, and the heading of each section
+     below it. Every view uses these, so opening a school district, a party or a flag reads the same
+     (viewStandards.test.js). */
+  --title-size: clamp(26px, 2.6vw, 30px);
+  --title-weight: 600;
+  --title-spacing: -.02em;
+  --section-size: clamp(17px, 2.3vw, 22px);
+  --section-weight: 650;
+
   /* The two-tone square a transparent export is shown against, so the transparency is
      unmistakable. */
   --checker-a: #e7e5df;
@@ -876,6 +885,9 @@ input.share__url {
 .button:hover:not(:disabled) { background: var(--mid); }
 .button:disabled { opacity: 0.55; cursor: default; }
 
+/* A link drawn as a button looks like one: centred, and not underlined. No weight, so a view's own rule wins. */
+:where(a.button:not(.button--inline)) { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
 .button--primary {
   width: 100%;
   min-height: 40px;
@@ -1376,7 +1388,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery__category { border-top: 1px solid var(--border); padding-top: 16px; }
 .gallery__category + .gallery__category { margin-top: 12px; }
 .gallery__category-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.gallery__category-title { margin: 0 4px; font-size: clamp(17px, 2.3vw, 22px); font-weight: 650; line-height: 1.25; }
+.gallery__category-title { margin: 0 4px; font-size: var(--section-size); font-weight: var(--section-weight); line-height: 1.25; }
 .gallery__category-records-link {
   display: inline-flex;
   flex: none;
@@ -1541,9 +1553,11 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery-preview { position: relative; min-width: 0; }
 .gallery-preview__background {
   position: absolute; top: 8px; right: 8px; z-index: 1;
-  display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px;
   background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+  color: var(--ink-muted); font: inherit; font-size: 12px;
 }
+.gallery-preview[data-white] > .gallery-preview__background { color: #57534e; }
 .gallery-preview__background span { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 3px; background: white; border: 1px solid #767676; }
 .gallery-preview__background[aria-pressed=true] span::after {
   content: ''; display: block; width: 4px; height: 8px; margin-bottom: 2px;
@@ -1673,16 +1687,18 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   background: var(--surface);
 }
 
-.gallery__collection-heading { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.gallery__collection-heading { margin: 0; font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 
 .gallery__graph-link {
   justify-self: start;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   box-sizing: border-box;
   padding: 4px 12px;
   min-height: 32px;
   text-align: left;
+  text-decoration: none;
   border: 1px solid var(--outline);
   border-radius: var(--radius);
   background: var(--hover);
@@ -2307,8 +2323,8 @@ button.gallery__collecting-status, .gallery__collecting-graph {
   .salaries .salaries-datatable__filter { min-height: 40px; font-size: 16px; }
   .salaries .salaries__rank input { min-height: 40px; font-size: 16px; }
   /* Beside the sections the switch is one button: it shows the layout a tap would change to. */
+  .salaries__browse-bar--sections .field--compact .segmented button { display: grid; place-items: center; min-width: 40px; background: var(--segment); box-shadow: var(--segment-shadow); }
   .salaries__browse-bar--sections .field--compact .segmented button[aria-pressed='true'] { display: none; }
-  .salaries__browse-bar--sections .field--compact .segmented button { min-width: 36px; }
 }
 
 .salaries__hint, .salaries__note { margin: 0; font-size: 14px; color: var(--ink-faint); }
@@ -2681,15 +2697,14 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__mode-bar .gallery__mode-picker { display: none; }
 .gallery__modes {
   display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px;
-  border-radius: 999px; background: var(--track);
-  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: 999px; background: var(--mid);
 }
 .gallery__mode {
   min-height: 34px; padding: 6px 14px; border: 0; border-radius: 999px;
   background: transparent; color: var(--ink-muted); font: inherit; font-size: 14px; cursor: pointer;
 }
 .gallery__mode:hover { color: var(--ink); }
-.gallery__mode[aria-pressed='true'] { background: var(--segment); color: var(--ink); box-shadow: var(--segment-shadow); font-weight: 600; }
+.gallery__mode[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--segment-shadow); font-weight: 600; }
 .gallery__mode:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 @media (max-width: 1010px) {
   .gallery__modes { display: none; }
@@ -2704,6 +2719,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
     border-radius: var(--radius-sm);
   }
 }
+@media (max-width: 640px) { .gallery__mode-bar .gallery__mode-picker { max-width: none; } }
 
 .gallery__mode-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 18px 4px 10px; }
 .gallery__mode-head .gallery__category-title { margin: 0; }
@@ -2717,6 +2733,14 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__status { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-faint); }
 .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+/* Two to a row on a phone, as the collections are: over a thousand logos, one to a screen, is a long way down. */
+@media (max-width: 600px) {
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile { grid-template-columns: minmax(0, 1fr); min-width: 0; padding: 12px; overflow-wrap: anywhere; }
+  .gallery__tiles--all .gallery__chip { max-width: 100%; white-space: normal; }
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile .gallery__art { min-height: 120px; padding: 4px; }
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile .gallery__label { font-size: 15px; overflow-wrap: anywhere; }
+}
 .gallery__more { display: flex; justify-content: center; padding: 20px 0 8px; }
 .gallery__more-count { color: var(--ink-muted); font-weight: 400; }
 .gallery__unconfirmed { margin-top: 20px; }

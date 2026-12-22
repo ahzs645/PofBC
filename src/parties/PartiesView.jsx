@@ -291,11 +291,7 @@ export const PartiesView = () => {
   const count = showDesigns ? designs.length : parties.length
   return (
     <div className="parties">
-      <header className="parties__intro">
-        <h2>Political party logos</h2>
-        <p>{PARTY_COUNTS.designs} designs · {PARTY_COUNTS.withArtwork} collections · {PARTY_COUNTS.parties} parties and labels</p>
-      </header>
-
+      <h2 className="visually-hidden">Political party logos</h2>
       <DirectoryTools label="Find party artwork">
         <DirectorySearch label="Search party logos" value={place.query} placeholder="Party, former name, design or year" onChange={(query) => changeFilters({ query })} />
         <DirectoryFilter label="Show" value={place.scope} onChange={(scope) => changeFilters({ scope })}>
@@ -322,7 +318,7 @@ export const PartiesView = () => {
       <footer className="parties__about">
         <div>
           <h3>About the collection</h3>
-          <p>Each design groups its colourways and source files. Dated specimens show when a mark appeared. Party histories record formations and registered name changes.</p>
+          <p>{PARTY_COUNTS.designs} designs from {PARTY_COUNTS.withArtwork} parties, of {PARTY_COUNTS.parties} parties and labels researched. Each design groups its colourways and source files. Dated specimens show when a mark appeared. Party histories record formations and registered name changes.</p>
           <p className="parties__muted">Party marks are shown for identification and research.</p>
         </div>
         <div className="parties__about-links">

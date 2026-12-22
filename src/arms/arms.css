@@ -1,7 +1,7 @@
 .arms { display: grid; gap: var(--gap); min-width: 0; }
 
 .arms__group { display: grid; gap: 8px; margin-top: 12px; }
-.arms__group :is(h2, h3) { margin: 0; padding: 0 4px; font-size: 18px; }
+.arms__group :is(h2, h3) { margin: 0; padding: 0 4px; font-size: var(--section-size); font-weight: var(--section-weight); letter-spacing: -.02em; line-height: 1.25; }
 .arms__group-description { margin: 0 0 4px; padding: 0 4px; max-width: 68ch; color: var(--ink-muted); line-height: 1.5; }
 
 .arms__grid {
@@ -69,7 +69,7 @@
   border-radius: var(--radius);
 }
 .arms__header-text { display: grid; gap: 10px; min-width: 0; }
-.arms__header h2 { margin: 0; font-size: 24px; }
+.arms__header h2 { margin: 0; font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 .arms__header h2:focus { outline: none; }
 .arms__motto { margin: 0; color: var(--ink-2); }
 .arms__facts { display: grid; gap: 4px; margin: 0; }

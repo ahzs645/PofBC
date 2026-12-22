@@ -7,6 +7,7 @@
 //   search in the address src/site/useAddressText.js
 //   directories           src/site/ui/Directory.jsx
 //   dropdowns             src/site/ui/Select.jsx
+//   title and heading sizes, eyebrows, page width   src/site/site.css
 
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -69,4 +70,26 @@ test('a dropdown is the site’s own; only the editors and the money tables keep
     'badges/BadgeViewer.jsx', 'government/MoneyFlowsView.jsx', 'government/MoneyParts.jsx', 'patches/BadgeStudio.jsx',
     'patches/SourceOverlay.jsx', 'patches/StudyReview.jsx', 'pins/CollectorPins.jsx', 'site/ArtworkReview.jsx'
   ])
+})
+
+test('a record’s name is one size in every view, at every width', () => {
+  const TITLES = {
+    'arms/arms.css': '.arms__header h2', 'certificates/certificates.css': '.certificates__header h2', 'events/events.css': '.events__intro h2',
+    'fire/fire.css': '.fire__detail-head h2', 'flags/flags.css': '.flags__detail-intro h2', 'gallery/identityCoverage.css': '.identity-hero h2',
+    'initiatives/initiativeDetail.css': '.initiative__hero h2', 'parties/parties.css': '.parties__detail-head h2', 'police/police.css': '.police__detail-header h3',
+    'publications/publications.css': '.pub__head h2', 'schools/schools.css': '.schools__detail-head h2', 'site/site.css': '.gallery__collection-heading'
+  }
+  for (const [file, selector] of Object.entries(TITLES)) {
+    const css = read(file)
+    const rules = css.split(`${selector} {`).slice(1).map((rest) => rest.slice(0, rest.indexOf('}')))
+    const sizes = rules.flatMap((rule) => rule.match(/font-size: [^;]+/g) ?? [])
+    assert.deepEqual(sizes, ['font-size: var(--title-size)'], `${file}: ${selector}`)
+  }
+})
+
+test('a directory runs the page’s full width, as the masthead above it does', () => {
+  for (const [file, root] of [['airports/airports.css', 'airports'], ['careers/careers.css', 'careers'], ['fire/fire.css', 'fire'], ['flags/flags.css', 'flags'],
+    ['parties/parties.css', 'parties'], ['police/police.css', 'police'], ['schools/schools.css', 'schools']]) {
+    assert.doesNotMatch(read(file), new RegExp(`(^|\\n)\\.${root} \\{[^}]*max-width`), file)
+  }
 })

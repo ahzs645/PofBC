@@ -1,21 +1,18 @@
 .certificates__header {
-  padding-top: clamp(8px, 2vw, 24px);
+  margin-bottom: 12px;
 }
 
 .certificates__header h2 {
   margin: 0;
-  font-size: clamp(24px, 4vw, 38px);
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-spacing);
   line-height: 1.15;
-  letter-spacing: -0.035em;
 }
 
 .certificates__header p {
   margin: 8px 0 0;
   color: var(--ink-muted);
-}
-
-.certificates__panel {
-  margin-top: var(--gap);
 }
 
 .certificates__layout {

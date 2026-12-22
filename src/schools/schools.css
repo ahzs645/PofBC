@@ -1,5 +1,5 @@
 .schools { width: 100%; margin: 0 0 48px; }
-.schools__eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 10px; }
+.schools__eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 10px; }
 .schools__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 .schools__card { display: block; background: var(--surface); border: 1px solid transparent; border-radius: 12px; overflow: hidden; text-decoration: none; transition: border-color .12s; }
 .schools__card:hover { border-color: var(--ink-muted); }
@@ -11,7 +11,7 @@
 .schools__number { display: flex; align-items: baseline; gap: 6px; color: #a5a29a; font-size: 15px; font-weight: 500; letter-spacing: .02em; }
 .schools__number span { font-size: 40px; font-weight: 450; letter-spacing: -.06em; }
 .schools__card-copy { padding: 12px 14px 13px; border-top: 1px solid var(--outline); }
-.schools__card-copy .schools__eyebrow { font-size: 10px; margin: 0; }
+.schools__card-copy .schools__eyebrow { margin: 0; }
 .schools__card-copy h3 { font-size: 16px; line-height: 1.3; letter-spacing: -.015em; margin: 4px 0 5px; font-weight: 600; overflow-wrap: anywhere; }
 .schools__card-copy p { color: var(--ink-muted); font-size: 12px; margin: 0; }
 .schools__about { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding: 18px 4px; margin-top: 8px; border-top: 1px solid var(--mid); font-size: 12px; }
@@ -19,7 +19,7 @@
 .schools__about-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .schools__muted { color: var(--ink-muted); }
 .schools__detail-head { padding: 34px; background: var(--surface); border-radius: 12px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 38px; align-items: center; }
-.schools__detail-head h2 { font-size: clamp(30px, 4.4vw, 50px); font-weight: 550; letter-spacing: -.04em; line-height: 1.14; margin: 0 0 8px; overflow-wrap: anywhere; }
+.schools__detail-head h2 { font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; margin: 0 0 8px; overflow-wrap: anywhere; }
 .schools__detail-subtitle { font-size: 17px; margin: 0 0 15px; color: var(--ink-muted); }
 .schools__detail-head > div > .schools__muted { font-size: 12px; }
 .schools__hero-logo { height: 190px; border-radius: 9px; padding: 28px; }
@@ -32,7 +32,7 @@
 .schools__section { background: var(--surface); padding: 28px 30px; margin: 16px 0; border-radius: 12px; scroll-margin-top: 18px; }
 .schools__section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 18px; font-size: 12px; }
 .schools__section-heading .schools__eyebrow { margin-bottom: 5px; }
-.schools__section-heading h3 { font-size: 22px; font-weight: 550; letter-spacing: -.035em; margin: 0; }
+.schools__section-heading h3 { font-size: var(--section-size); font-weight: var(--section-weight); letter-spacing: -.02em; line-height: 1.25; margin: 0; }
 .schools__caption { font-size: 11px; color: var(--ink-muted); margin: 23px 0 0; line-height: 1.6; }
 .schools__source { color: var(--ink-muted); font-size: 11px; overflow-wrap: anywhere; }
 .schools__notes.disclosure { border-top: 1px solid var(--mid); padding-top: 12px; margin-top: 24px; font-size: 12px; }
@@ -59,15 +59,12 @@
   .schools__card { display: grid; grid-template-columns: 96px 1fr; align-items: stretch; }
   .schools__logo { height: 100%; min-height: 88px; padding: 12px; }
   .schools__card-copy { border-top: 0; border-left: 1px solid var(--outline); padding: 11px 13px; }
-  .schools__card-copy .schools__eyebrow { font-size: 9px; letter-spacing: .07em; }
   .schools__detail-head { grid-template-columns: 1fr; padding: 24px 20px; }
-  .schools__detail-head h2 { font-size: 35px; }
   .schools__detail-facts { flex-wrap: wrap; gap: 16px 24px; }
   .schools__hero-logo { min-height: 0; height: 155px; grid-row: 1; padding: 20px; }
   .schools__section-nav { gap: 19px; padding-left: 2px; }
   .schools__section { padding: 24px 20px; }
   .schools__section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .schools__section-heading h3 { font-size: 20px; }
   .schools__artworks { grid-template-columns: 1fr; }
   .schools__artwork-image { height: 185px; padding: 23px; }
 }
@@ -102,3 +99,5 @@
 .schools__artwork-image--art { background: var(--hover); padding: 24px; }
 .schools__artwork-image--art .schools__art .gallery__collected-image--clean { --logo-max: 150px; }
 .schools__artwork-image--art .schools__art .gallery__collected-image { max-height: 170px; }
+/* A finger's height for the links along the top of a page, without moving the text. */
+@media (pointer: coarse) { :is(.schools__section-nav a, .schools__actions a, .schools__artwork-links a) { display: inline-block; padding-block: 11px; margin-block: -11px; } }

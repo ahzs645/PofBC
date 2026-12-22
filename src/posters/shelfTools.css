@@ -20,10 +20,10 @@
   display: inline-flex;
   flex: none;
   height: var(--tool-h);
-  padding: 2px;
+  padding: 3px;
   gap: 2px;
-  border: 1px solid var(--outline);
   border-radius: var(--radius-sm);
+  background: var(--track);
 }
 .shelf-tools__toggle button {
   border: 0;
@@ -36,8 +36,9 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.shelf-tools__toggle button:hover:not([aria-pressed='true']) { color: var(--ink); background: var(--hover); }
-.shelf-tools__toggle button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
+.shelf-tools__toggle button:hover:not([aria-pressed='true']) { color: var(--ink); }
+/* The chosen layout is lifted out of the track in white, as every other switch on the site is (.segmented). */
+.shelf-tools__toggle button[aria-pressed='true'] { background: var(--segment); color: var(--ink); box-shadow: var(--segment-shadow); font-weight: 600; }
 
 .shelf-tools__filter { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; font-size: 13px; color: var(--ink-muted); }
 .shelf-tools__filter > span { flex: none; }
@@ -84,7 +85,8 @@
   .shelf-tools__clear { min-height: 36px; }
   .shelf-tools > .button { padding-inline: 5px; min-height: var(--tool-h); }
   .shelf-tools__filter { gap: 5px; }
-  .shelf-tools__search { max-width: none; }
+  /* A line of its own, so the filters above it and the count below it do not wrap round it. */
+  .shelf-tools__search { flex-basis: 100%; max-width: none; }
   .shelf-tools .shelf-tools__filter .ui-select { max-width: 200px; }
 }
 
