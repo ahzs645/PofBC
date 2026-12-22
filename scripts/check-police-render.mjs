@@ -25,7 +25,7 @@ const cardDate = (html) => {
   return { date: match[1], label: match[2] }
 }
 const exportsDisabled = (html) => {
-  for (const label of ['History CSV', 'History JSON']) {
+  for (const label of ['Download CSV', 'Download JSON']) {
     assert.ok(new RegExp(`<button\\b[^>]*disabled[^>]*>${label}<\\/button>`).test(html), `${label} must be disabled when no event is displayed`)
   }
 }

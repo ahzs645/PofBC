@@ -183,7 +183,7 @@ const FlagDetail = ({ flag, place }) => {
   const connected = relatedFlags(flag)
   useEffect(() => { current.current?.focus({ preventScroll: true }) }, [flag.id])
   return <div className="flags flags--detail" role="region" aria-labelledby="flag-title">
-    <Breadcrumbs label="Flags" currentRef={current} steps={[{ label: 'Flags', to: indexParams(place) }, { label: flag.title }]} />
+    <Breadcrumbs label="Flags" currentRef={current} steps={[{ label: 'All flags', to: indexParams(place) }, { label: flag.title }]} />
     <div className="flags__detail-top">
       <FlagPreview key={flag.id} flag={flag} />
       <header className="flags__detail-intro">
@@ -231,7 +231,7 @@ const ComponentDetail = ({ component, place }) => {
   const current = useRef(null)
   useEffect(() => { current.current?.focus({ preventScroll: true }) }, [component.id])
   return <div className="flags flags--detail" role="region" aria-labelledby="piece-title">
-    <Breadcrumbs label="Source artwork" currentRef={current} steps={[{ label: 'Source artwork', to: flagPlaceParams({ tab: 'pieces', query: place.query }) }, { label: component.title }]} />
+    <Breadcrumbs label="Source artwork" currentRef={current} steps={[{ label: 'All source artwork', to: flagPlaceParams({ tab: 'pieces', query: place.query }) }, { label: component.title }]} />
     <div className="flags__detail-top">
       <figure className="flags__hero"><FlagImage file={component.file} title={component.title} eager darkBackground={component.darkBackground} /><figcaption><ArtworkCredit artwork={component} /></figcaption></figure>
       <header className="flags__detail-intro"><p className="flags__eyebrow">{ARTWORK_LABELS[component.kind] ?? 'Reusable artwork'} · {component.format?.toUpperCase()}</p><h2 id="piece-title">{component.title}</h2><p>{datesInText(component.summary)}</p>

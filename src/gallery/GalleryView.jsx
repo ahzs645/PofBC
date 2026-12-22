@@ -15,7 +15,7 @@ import { SafetyAuthorityHistory } from './SafetyAuthorityHistory.jsx'
 
 import { coverFirst } from './collectedCollections.js'
 import { PreviewBackground } from './PreviewBackground.jsx'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { formatEventDate } from '../government/events.js'
 import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
 import { withOrganizationLinks } from '../government/organizationLinks.js'
@@ -59,6 +59,8 @@ import { identitySubjectById, subjectsForCollection } from './identityCoverage.j
 import { CNC_SUBJECT } from './cncIdentity.js'
 import { CncIdentityCard, IdentityCollectionLinks, IdentityCoverageBrowser, IdentityCoverageOverview, IdentitySearchResults, IdentitySubjectDetail, RegionalDistrictMembers, SubjectLink } from './IdentityCoverage.jsx'
 import { CollectionTile } from '../site/CollectionTile.jsx'
+import { SiblingDirectory } from './SiblingDirectory.jsx'
+import { SIBLING_DIRECTORIES } from './siblingDirectories.js'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
@@ -1303,7 +1305,6 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
           }} />
           <Select className="gallery__category-picker" aria-label="Logo category" options={categoryOptions}
             value={organizationType} onChange={selectCategory} searchable={false} />
-          {mode === 'timeline' && !query.trim() && <TimelineScrubber sections={sections} year={year} onYear={pickYear} />}
         </div>
         {query.trim()
           ? <BrowseResults query={query} type={organizationType} theme={theme} onChooseCollection={choose} onOpenMark={openFound} onOpenSubject={openSubject} />
@@ -1314,7 +1315,11 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
               : mode === 'former'
                 ? <FormerOrganizations sections={sections} theme={theme} onChooseCollection={choose} />
                 : mode === 'timeline'
-                  ? <GalleryTimeline sections={sections} year={year} theme={theme} onOpenMark={openFound} />
+                  ? <div className="gallery__by-year">
+                    {/* First here, so the keyboard reaches it before the cards; drawn at the foot of the screen (site.css). */}
+                    <TimelineScrubber sections={sections} year={year} onYear={pickYear} />
+                    <GalleryTimeline sections={sections} year={year} theme={theme} onOpenMark={openFound} />
+                  </div>
                   : mode === 'changes'
                     ? <LogoChanges sections={sections} theme={theme} onOpenMark={openFound} />
                     : mode === 'sources'
@@ -1331,15 +1336,16 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
                       </>
                       : <>
                         {sections.map((section) => (
-                          <GalleryCategory key={section.value} section={section} theme={theme}
-                            preview={!organizationType} onCategory={selectCategory}
-                            onChooseCollection={choose} onOpenSubject={openSubject} />
+                          <Fragment key={section.value}>
+                            {/* The directories in views of their own come before the catch-all last category. */}
+                            {!organizationType && section.value === 'other' && SIBLING_DIRECTORIES.map((directory) => (
+                              <SiblingDirectory key={directory.id} directory={directory} theme={theme} />
+                            ))}
+                            <GalleryCategory section={section} theme={theme}
+                              preview={!organizationType} onCategory={selectCategory}
+                              onChooseCollection={choose} onOpenSubject={openSubject} />
+                          </Fragment>
                         ))}
-                        {!organizationType && <p className="gallery__intro">
-                          <SiteLink to={{ view: 'parties' }}>Political party logos →</SiteLink>
-                          {' · '}
-                          <SiteLink to={{ view: 'police' }}>Police logos and badges →</SiteLink>
-                        </p>}
                       </>}
       </div>
     )

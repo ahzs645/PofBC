@@ -7,6 +7,8 @@
 //   search in the address src/site/useAddressText.js
 //   directories           src/site/ui/Directory.jsx
 //   dropdowns             src/site/ui/Select.jsx
+//   colours and sizes     every var(--name) is defined somewhere, or has a fallback
+//   title and heading sizes, eyebrows, page width   src/site/site.css
 
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -33,6 +35,8 @@ const COVERED = [
 ]
 const DIRECTORIES = ['airports/AirportsView.jsx', 'careers/CareersView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
   'parties/PartiesView.jsx', 'police/PoliceView.jsx', 'police/PoliceHistory.jsx', 'police/PoliceMap.jsx', 'schools/SchoolDistrictsView.jsx']
+/** The shelves of artwork, which take the same toolbar as the directories. */
+const SHELVES = ['patches/PatchesView.jsx', 'pins/PinFilters.jsx', 'plates/PlatesView.jsx', 'posters/ShelfView.jsx', 'publications/PublicationsView.jsx']
 
 test('every view is listed here, so a new one is held to the same standard', () => {
   const loaded = [...new Set([...read('site/viewLoaders.js').matchAll(/import\('\.\.\/([^']+)'\)/g)].map((match) => match[1]))]
@@ -56,8 +60,8 @@ test('the site draws the one main landmark, but for the government pages, which 
   assert.deepEqual(own, [])
 })
 
-test('directories take their search, filters and counts from one place', () => {
-  for (const file of DIRECTORIES) {
+test('directories and shelves take their search, filters and counts from one place', () => {
+  for (const file of [...DIRECTORIES, ...SHELVES]) {
     assert.match(read(file), /from '\.\.\/site\/ui\/Directory\.jsx'/, file)
     assert.doesNotMatch(read(file), /className="[^"]*directory-(tools|status)/, `${file}: draws its own panel`)
   }
@@ -69,4 +73,37 @@ test('a dropdown is the site’s own; only the editors and the money tables keep
     'badges/BadgeViewer.jsx', 'government/MoneyFlowsView.jsx', 'government/MoneyParts.jsx', 'patches/BadgeStudio.jsx',
     'patches/SourceOverlay.jsx', 'patches/StudyReview.jsx', 'pins/CollectorPins.jsx', 'site/ArtworkReview.jsx'
   ])
+})
+
+test('a record’s name is one size in every view, at every width', () => {
+  const TITLES = {
+    'arms/arms.css': '.arms__header h2', 'certificates/certificates.css': '.certificates__header h2', 'events/events.css': '.events__intro h2',
+    'fire/fire.css': '.fire__detail-head h2', 'flags/flags.css': '.flags__detail-intro h2', 'gallery/identityCoverage.css': '.identity-hero h2',
+    'initiatives/initiativeDetail.css': '.initiative__hero h2', 'parties/parties.css': '.parties__detail-head h2', 'police/police.css': '.police__detail-header h3',
+    'publications/publications.css': '.pub__head h2', 'schools/schools.css': '.schools__detail-head h2', 'site/site.css': '.gallery__collection-heading'
+  }
+  for (const [file, selector] of Object.entries(TITLES)) {
+    const css = read(file)
+    const rules = css.split(`${selector} {`).slice(1).map((rest) => rest.slice(0, rest.indexOf('}')))
+    const sizes = rules.flatMap((rule) => rule.match(/font-size: [^;]+/g) ?? [])
+    assert.deepEqual(sizes, ['font-size: var(--title-size)'], `${file}: ${selector}`)
+  }
+})
+
+test('a directory runs the page’s full width, as the masthead above it does', () => {
+  for (const [file, root] of [['airports/airports.css', 'airports'], ['careers/careers.css', 'careers'], ['fire/fire.css', 'fire'], ['flags/flags.css', 'flags'],
+    ['parties/parties.css', 'parties'], ['police/police.css', 'police'], ['schools/schools.css', 'schools']]) {
+    assert.doesNotMatch(read(file), new RegExp(`(^|\\n)\\.${root} \\{[^}]*max-width`), file)
+  }
+})
+
+test('every custom property a stylesheet uses is defined, so no rule quietly draws nothing', () => {
+  const sources = readdirSync(src, { recursive: true }).filter((file) => /\.(css|jsx)$/.test(file)).map((file) => [file, read(file)])
+  // A definition is `--name:` in a stylesheet, or a quoted '--name' set from a view.
+  const defined = new Set(sources.flatMap(([file, text]) => file.endsWith('.css')
+    ? [...text.matchAll(/(?:^|[{;\s])(--[\w-]+)\s*:/g)].map((match) => match[1])
+    : [...text.matchAll(/['"`](--[\w-]+)['"`]/g)].map((match) => match[1])))
+  const missing = sources.filter(([file]) => file.endsWith('.css')).flatMap(([file, text]) =>
+    [...text.matchAll(/var\((--[\w-]+)\s*\)/g)].filter((match) => !defined.has(match[1])).map((match) => `${file}: ${match[1]}`))
+  assert.deepEqual([...new Set(missing)], [])
 })

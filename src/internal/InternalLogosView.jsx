@@ -31,7 +31,7 @@ const DepartmentCard = ({ id, title, note }) => (
         : <Suspense fallback={<span role="status">Loading logo…</span>}><DepartmentCover id={id} /></Suspense>}
     </span>
     <span className="gallery__collection-text">
-      <span className="gallery__collection-title">{title} <span aria-hidden="true">→</span></span>
+      <span className="gallery__collection-title">{title}</span>
       <span className="gallery__note">{note}</span>
     </span>
   </SiteLink>

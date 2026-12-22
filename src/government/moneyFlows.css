@@ -48,9 +48,8 @@
 .gov-flows__skip:focus { transform: none; outline: 2px solid var(--gov-link); outline-offset: 2px; }
 .gov-flows .gov-notice { max-width: 75ch; margin: 0; }
 .gov-flows code { font-size: 0.92em; overflow-wrap: anywhere; }
-.gov-flows .gov-link-button { color: var(--gov-link); }
-.gov-flows a { color: var(--gov-link); }
-.gov-flows .gov-card { padding: 20px; }
+.gov-flows a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; }
+.gov-flows .gov-card:where(:not(.gov-breadcrumb)) { padding: 20px; }
 .gov-flows__num { font-variant-numeric: tabular-nums; }
 .gov-flows__subheading { margin: 18px 0 8px; font-size: 14px; font-weight: 600; }
 .gov-flows .disclosure__summary { min-height: 32px; }
@@ -156,7 +155,7 @@
   background: none; color: var(--gov-ink); font: inherit; font-size: 14px; text-align: left; text-decoration: none; cursor: pointer;
 }
 .gov-flows__menu-item:hover { background: var(--gov-hover); }
-.gov-flows .gov-flows__menu a.gov-flows__menu-item { color: var(--gov-link); }
+.gov-flows .gov-flows__menu a.gov-flows__menu-item { text-decoration: none; }
 
 .gov-flows__notices { display: grid; gap: 8px; }
 
@@ -619,7 +618,7 @@ div.gov-flows__row-main { cursor: default; }
 /* ── Phones ── */
 
 @media (max-width: 639px) {
-  .gov-flows .gov-card { padding: 16px; }
+  .gov-flows .gov-card:where(:not(.gov-breadcrumb)) { padding: 16px; }
   .gov-flows__total strong { font-size: 20px; }
   .gov-flows__direction { max-width: none; }
 }
@@ -633,7 +632,7 @@ div.gov-flows__row-main { cursor: default; }
   .gov-flows__intro { gap: 4px; }
   .gov-flows__intro .gov-flows__org-name { font-size: 18px; }
   .gov-flows__intro-text { font-size: 14px; }
-  .gov-flows .gov-card { padding: 14px; }
+  .gov-flows .gov-card:where(:not(.gov-breadcrumb)) { padding: 14px; }
   .gov-flows__group .gov-flows__row-main { padding-left: 6px; }
 }
 /* The four perspectives share a 320px phone's row: equal shares, a little smaller. */

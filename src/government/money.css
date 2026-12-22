@@ -29,7 +29,7 @@
 .gov-money__table td { text-align: right; white-space: nowrap; color: var(--gov-ink); }
 .gov-money__table tbody th { font-weight: 500; white-space: nowrap; }
 .gov-money__table tbody tr:last-child > * { border-bottom: 0; }
-.gov-money__table a { color: var(--gov-link); text-decoration: none; }
+.gov-money__table a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; }
 .gov-money__table a:hover { text-decoration: underline; }
 .gov-money__current > * { background: var(--gov-hover); }
 .gov-money__tag { display: block; max-width: 11rem; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--gov-ink-4); white-space: normal; }
@@ -43,13 +43,13 @@
 .gov-money__statements { margin-top: 16px; }
 .gov-money__list { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; }
 .gov-money__list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.gov-money__list a { color: var(--gov-link); font-variant-numeric: tabular-nums; }
+.gov-money__list a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
 .gov-money__list .gov-muted { font-size: 12px; }
 .gov-money .gov-show-more { margin-top: 10px; }
 
 .gov-money__sources { margin-top: 14px; font-size: 13px; }
 .gov-money__sources .source-list { margin-top: 6px; --ink-muted: var(--gov-ink-4); }
-.gov-money__sources a { color: var(--gov-link); }
+.gov-money__sources a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; }
 
 /* The detailed parts (MoneyParts.jsx): budget and actual, revenue and expense, from ministries. */
 .gov-money__part { margin: 4px 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--gov-outline); }
@@ -63,7 +63,7 @@
 }
 .gov-money__select select:focus-visible { outline: 2px solid var(--gov-link); outline-offset: 1px; }
 .gov-money__visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.gov-money__about a, .gov-money__part a { color: var(--gov-link); }
+.gov-money__about a, .gov-money__part a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; }
 
 .gov-money__figure { margin: 10px 0 6px; }
 .gov-money__caption { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 12px; color: var(--gov-ink-3); font-variant-numeric: tabular-nums; }

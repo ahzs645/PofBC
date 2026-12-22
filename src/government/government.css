@@ -97,6 +97,14 @@
   }
 }
 
+/* The Budget or Money flows page on its way, at the width each will have (GovernmentView.jsx). */
+.gov.gov--loading { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; align-content: start; max-width: 1120px; margin: 0 auto; }
+.gov.gov--loading[data-page='money'] { max-width: 1440px; }
+@media (max-width: 479px) { .gov.gov--loading[data-page='money'] { padding: 12px; gap: 10px; } }
+.gov--loading > * { min-width: 0; grid-column: auto; }
+.gov--loading .gov-breadcrumb > .gov-breadcrumb__page { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gov-ink-3); }
+.gov--loading > p.gov-card { margin: 0; padding: 20px; }
+
 /* ── Panel ────────────────────────────────────────────────────────────────────────────────────── */
 
 .gov__panel {
@@ -443,9 +451,10 @@
 .gov-button:disabled { color: var(--gov-ink-4); cursor: default; }
 .gov-button--icon { padding: 0; width: 36px; font-size: 16px; }
 /* The search of the whole site (site/search). The government view has a magnifier of its own for its
-   own search, so this one reads its shortcut where there is a keyboard, and is an icon on a phone. */
+   own search, so this one says what it searches where there is a keyboard, and is an icon on a phone. */
 .gov-search-all { padding: 0 10px; font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--gov-ink-3); }
 .gov-search-all .search-trigger__icon { display: none; }
+.gov-search-all .search-trigger__shortcut { display: inline-flex; align-items: center; gap: 8px; }
 @media (max-width: 720px), (pointer: coarse) {
   .gov-search-all { padding: 0; width: 36px; }
   .gov-search-all .search-trigger__shortcut { display: none; }

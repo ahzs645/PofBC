@@ -199,8 +199,8 @@
   .pub__info { padding: 24px 28px; }
 }
 
-.pub__eyebrow { margin: 0 0 4px; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); }
-.pub__head h2 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; }
+.pub__eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); }
+.pub__head h2 { margin: 0 0 8px; font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 .pub__lede { margin: 0 0 18px; color: var(--ink-muted); line-height: 1.5; }
 .pub__small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink-faint); }
 
@@ -315,7 +315,8 @@
 }
 .pub-stage__zoom button { padding: 0; font-size: 18px; line-height: 1; }
 .pub-stage__views button:hover:not([aria-pressed='true']):not(:disabled), .pub-stage__zoom button:hover:not(:disabled) { color: var(--ink); background: var(--hover); }
-.pub-stage__views button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
+.pub-stage__views { background: var(--track); box-shadow: none; }
+.pub-stage__views button[aria-pressed='true'] { background: var(--segment); color: var(--ink); box-shadow: var(--segment-shadow); font-weight: 600; }
 .pub-stage__views button:disabled, .pub-stage__zoom button:disabled { cursor: default; opacity: 0.55; }
 .pub-stage__views button:focus-visible, .pub-stage__zoom button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 @media (pointer: coarse) {
@@ -413,7 +414,7 @@ a.pub__step:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px
   container-type: inline-size;
 }
 .lectern__info { display: grid; align-content: center; gap: 6px; min-width: 0; }
-.lectern__kind { margin: 0; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); }
+.lectern__kind { margin: 0; font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); }
 .lectern__info h3 { margin: 0; font-size: 21px; line-height: 1.2; outline: none; }
 .lectern__edition { font-weight: 400; color: var(--ink-muted); }
 .lectern__issuer { margin: 0; color: var(--ink-muted); font-size: 14px; }

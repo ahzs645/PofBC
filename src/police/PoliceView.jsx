@@ -338,13 +338,13 @@ export const PoliceView = () => {
                   <option value="all">All artwork</option>
                   {Object.entries(ARTWORK_FILTERS).map(([kind, label]) => <option key={kind} value={kind}>{label}</option>)}
                 </DirectoryFilter>
-                <div className="police__exports" role="group" aria-label="Download the filtered directory">
-                  <button className="button button--ghost" type="button" aria-label="Download filtered directory as CSV" disabled={!results.length} onClick={() => download('csv')}>CSV</button>
-                  <button className="button button--ghost" type="button" aria-label="Download filtered directory as JSON" disabled={!results.length} onClick={() => download('json')}>JSON</button>
-                </div>
               </DirectoryTools>
               <DirectoryStatus count={`${results.length} ${results.length === 1 ? 'entry' : 'entries'}${place.query ? ` matching “${place.query}”` : ''}`}
                 onClear={(place.query || place.category !== 'all' || place.art !== 'all') && clearFilters}>
+                <div className="police__exports" role="group" aria-label="Download the filtered directory">
+                  <button type="button" disabled={!results.length} onClick={() => download('csv')}>Download CSV</button>
+                  <button type="button" disabled={!results.length} onClick={() => download('json')}>Download JSON</button>
+                </div>
                 <time dateTime={POLICE_AS_OF}>Checked {formatDate(POLICE_AS_OF)}</time>
               </DirectoryStatus>
               {category?.description && <p className="police__category-note">{category.description}</p>}

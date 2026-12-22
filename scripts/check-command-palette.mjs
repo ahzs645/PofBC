@@ -22,7 +22,7 @@ try { ({ chromium } = require('playwright')) } catch { ({ chromium } = createReq
 const args = process.argv.slice(2)
 const shotsAt = args.indexOf('--shots')
 const shots = shotsAt >= 0 ? args[shotsAt + 1] : null
-const supplied = args.find((arg, at) => /^https?:/.test(arg) && at !== shotsAt + 1)
+const supplied = args.find((arg, at) => /^https?:/.test(arg) && (shotsAt === -1 || at !== shotsAt + 1))
 if (shots) mkdirSync(shots, { recursive: true })
 
 let server = null

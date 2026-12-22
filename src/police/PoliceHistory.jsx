@@ -106,7 +106,10 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
     </DirectoryTools>
     <DirectoryStatus count={focused ? 'One shared transition' : `${exportEvents.length} ${exportEvents.length === 1 ? 'event' : 'events'}`}
       onClear={(place.query || place.family !== 'all' || place.change !== 'all' || place.historyStatus !== 'all' || place.event) && (() => filter({ query: '', family: 'all', change: 'all', historyStatus: 'all' }))}>
-      <div className="police__exports"><button className="button button--ghost" type="button" disabled={!exportEvents.length} onClick={() => download('csv')}>History CSV</button><button className="button button--ghost" type="button" disabled={!exportEvents.length} onClick={() => download('json')}>History JSON</button></div>
+      <div className="police__exports" role="group" aria-label="Download the filtered history">
+        <button type="button" disabled={!exportEvents.length} onClick={() => download('csv')}>Download CSV</button>
+        <button type="button" disabled={!exportEvents.length} onClick={() => download('json')}>Download JSON</button>
+      </div>
     </DirectoryStatus>
     {notice && <p className="police__download-notice" role="status">{notice}</p>}
     {place.event && !focused ? <div className="police__empty"><h4>Transition not found</h4><p>This address does not identify a documented transition. Choose a connected history or clear the filters.</p></div>

@@ -1,4 +1,4 @@
-.initiative-detail { margin: 8px 0 20px; min-width: 0; }
+.initiative-detail { margin: 0 0 20px; min-width: 0; }
 .initiative-detail *, .initiative-detail *::before, .initiative-detail *::after { box-sizing: border-box; }
 .initiative-detail button, .initiative-detail input, .initiative-detail .ui-select { font: inherit; }
 .initiative-detail button, .initiative-detail a { -webkit-tap-highlight-color: transparent; }
@@ -8,9 +8,9 @@
 .initiative-detail button:focus-visible, .initiative-detail a:focus-visible, .initiative-detail input:focus-visible, .initiative-detail select:focus-visible, .initiative-detail [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .initiative__hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); overflow: hidden; background: var(--surface); color: var(--ink); border-radius: var(--radius); }
 .initiative__hero-copy { padding: clamp(26px, 3vw, 40px); }
-.initiative__eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; }
+.initiative__eyebrow { margin: 0 0 14px; font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; line-height: 1.6; }
 .initiative__hero .initiative__eyebrow { color: var(--ink-muted); }
-.initiative__hero h2 { margin: 0; font-size: clamp(32px, 3.5vw, 48px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; }
+.initiative__hero h2 { margin: 0; font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 .initiative__hero-copy > p:not(.initiative__eyebrow, .initiative__part-of) { max-width: 480px; color: var(--ink-muted); font-size: 16px; line-height: 1.7; margin: 20px 0 26px; }
 .initiative__part-of { margin: 12px 0 0; font-size: 14px; color: var(--ink-muted); }
 .initiative__part-of a { color: var(--ink); text-underline-offset: 3px; }
@@ -22,10 +22,11 @@
 .initiative__hero-art .initiatives__art { flex: 1; padding: 28px; }
 .initiative__hero-art img { width: 100%; max-width: 300px; height: 195px; object-fit: contain; }
 .initiative__hero-art figcaption { color: var(--ink-muted); font-size: 12px; text-align: center; line-height: 1.6; }
-.initiative__panel { padding: 29px 0 0; }
+.initiative-detail .ui-tabs { margin-top: 16px; }
+.initiative__panel { padding: 24px 0 0; }
 .initiative__section-heading { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 21px; }
 .initiative__section-heading .initiative__eyebrow { color: var(--ink-muted); margin-bottom: 8px; }
-.initiative__section-heading h3 { margin: 0 0 10px; font-size: 25px; font-weight: 500; letter-spacing: -.025em; line-height: 1.25; }
+.initiative__section-heading h3 { margin: 0 0 10px; font-size: var(--section-size); font-weight: var(--section-weight); letter-spacing: -.02em; line-height: 1.25; }
 .initiative__section-heading p:not(.initiative__eyebrow) { font-size: 16px; line-height: 1.7; color: var(--ink-muted); max-width: 620px; margin: 0; }
 .initiative__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; flex-wrap: wrap; }
 .initiative__filter { display: flex; padding: 3px; gap: 2px; border: 1px solid var(--mid); border-radius: 8px; }
@@ -151,7 +152,6 @@
 @media (max-width: 560px) {
   .initiative__hero { grid-template-columns: 1fr; }
   .initiative__hero-copy { padding: 25px; }
-  .initiative__hero h2 { font-size: 34px; }
   .initiative__hero-copy > p:not(.initiative__eyebrow, .initiative__part-of) { font-size: 16px; margin: 15px 0 18px; }
   .initiative__hero-art { margin: 0 17px 17px; gap: 8px; }
   .initiative__hero-art .initiatives__art { padding: 20px; }
@@ -160,7 +160,6 @@
   .initiative__hero-stats strong { font-size: 19px; }
   .initiative__hero-stats span { font-size: 12px; }
   .initiative__panel { padding-top: 23px; }
-  .initiative__section-heading h3 { font-size: 22px; }
   .initiative__cards, .initiative__publication-grid { grid-template-columns: minmax(0, 1fr); }
   .initiative__card-copy { padding: 18px; }
   .initiative__card-copy > p { font-size: 16px; }

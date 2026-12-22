@@ -53,6 +53,15 @@
   --gap: 12px;
   --page-padding: 16px;
 
+  /* What a record or collection is called at the top of its page, and the heading of each section
+     below it. Every view uses these, so opening a school district, a party or a flag reads the same
+     (viewStandards.test.js). */
+  --title-size: clamp(26px, 2.6vw, 30px);
+  --title-weight: 600;
+  --title-spacing: -.02em;
+  --section-size: clamp(17px, 2.3vw, 22px);
+  --section-weight: 650;
+
   /* The two-tone square a transparent export is shown against, so the transparency is
      unmistakable. */
   --checker-a: #e7e5df;
@@ -876,6 +885,9 @@ input.share__url {
 .button:hover:not(:disabled) { background: var(--mid); }
 .button:disabled { opacity: 0.55; cursor: default; }
 
+/* A link drawn as a button looks like one: centred, and not underlined. No weight, so a view's own rule wins. */
+:where(a.button:not(.button--inline)) { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
 .button--primary {
   width: 100%;
   min-height: 40px;
@@ -1234,7 +1246,6 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery__pick--tile { max-width: none; margin: 0; }
 
 /* An era of a collection: its name and years, what changed, and its marks. */
-.gallery__era + .gallery__era { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--border); }
 .gallery__era .gallery__tiles { margin-top: 14px; }
 .gallery__pick--tile .gallery__art { min-height: 130px; padding: 12px; }
 .gallery__pick--tile .gallery__art svg { width: 100%; max-height: 110px; }
@@ -1266,7 +1277,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .hydro input[type='number'] {
   width: 100%;
   padding: 10px 11px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--mid);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
@@ -1286,7 +1297,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .hydro__recipe div { display: flex; justify-content: space-between; gap: 8px; }
 .hydro__recipe dt { display: flex; align-items: center; gap: 6px; font-weight: 600; }
 .hydro__recipe dd { margin: 0; font-family: ui-monospace, monospace; font-size: 12px; }
-.hydro__recipe i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-strong); }
+.hydro__recipe i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--mid); }
 
 /* ── The gallery's shelves and collections ────────────────────────────────────────────────── */
 
@@ -1298,9 +1309,12 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   top: 8px;
   z-index: 5;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(42%, 320px);
-  gap: 6px;
+  /* The cards' own columns and gap: the category picker is as wide as the last card of the first page's four. */
+  grid-template-columns: minmax(0, 1fr) calc((100% - 3 * var(--gap)) / 4);
+  gap: var(--gap);
 }
+/* Two cards across, so two halves. */
+@media (max-width: 900px) { .gallery__toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .gallery__toolbar::before {
   content: '';
   position: absolute;
@@ -1310,15 +1324,14 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 }
 .gallery__search { position: relative; }
 .gallery__search input {
-  width: 100%; box-sizing: border-box; padding: 12px 64px 12px 16px; border: 1px solid var(--border);
+  width: 100%; box-sizing: border-box; padding: 12px 64px 12px 16px; border: 1px solid var(--mid);
   border-radius: 12px; background: var(--surface, var(--card, #fff)); color: inherit; font: inherit; font-size: 15px;
 }
-.gallery__toolbar > :nth-child(n + 3) { grid-column: 1 / -1; }
 .gallery__toolbar .gallery__category-picker {
   width: 100%;
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--mid);
   border-radius: 12px;
   background: var(--surface);
   font-size: 14px;
@@ -1328,6 +1341,9 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery__sample .gallery__collection-title { overflow-wrap: anywhere; }
 .gallery__sample .gallery__category-title { flex: 1; }
 .gallery__see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin-left: auto;
   min-height: 44px;
   border: 0;
@@ -1335,6 +1351,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   color: var(--ink);
   font: inherit;
   font-size: 14px;
+  text-decoration: none;
   background: none;
   cursor: pointer;
 }
@@ -1361,7 +1378,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery__search-clear:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .gallery__search-key {
   position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 2px 7px;
-  border: 1px solid var(--border); border-radius: 6px; font: 12px/1.4 inherit; color: var(--ink-muted); pointer-events: none;
+  border: 1px solid var(--mid); border-radius: 6px; font: 12px/1.4 inherit; color: var(--ink-muted); pointer-events: none;
 }
 /* No keyboard shortcut to show on a touch screen, nor room for one beside the placeholder on a narrow one. */
 @media (hover: none), (pointer: coarse), (max-width: 639px) {
@@ -1369,10 +1386,10 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   .gallery__search input:placeholder-shown { padding-right: 16px; }
 }
 .gallery__search-none { margin: 4px; }
-.gallery__category { border-top: 1px solid var(--border); padding-top: 16px; }
+.gallery__category { padding-top: 16px; }
 .gallery__category + .gallery__category { margin-top: 12px; }
 .gallery__category-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.gallery__category-title { margin: 0 4px; font-size: clamp(17px, 2.3vw, 22px); font-weight: 650; line-height: 1.25; }
+.gallery__category-title { margin: 0 4px; font-size: var(--section-size); font-weight: var(--section-weight); line-height: 1.25; }
 .gallery__category-records-link {
   display: inline-flex;
   flex: none;
@@ -1382,7 +1399,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   min-width: 36px;
   min-height: 36px;
   padding-inline: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--mid);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
@@ -1537,9 +1554,11 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery-preview { position: relative; min-width: 0; }
 .gallery-preview__background {
   position: absolute; top: 8px; right: 8px; z-index: 1;
-  display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px;
   background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+  color: var(--ink-muted); font: inherit; font-size: 12px;
 }
+.gallery-preview[data-white] > .gallery-preview__background { color: #57534e; }
 .gallery-preview__background span { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 3px; background: white; border: 1px solid #767676; }
 .gallery-preview__background[aria-pressed=true] span::after {
   content: ''; display: block; width: 4px; height: 8px; margin-bottom: 2px;
@@ -1567,7 +1586,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   min-height: 280px;
   padding: 40px;
   background: #fff;
-  border: 1px solid var(--border);
+  border: 1px solid var(--mid);
   border-radius: var(--radius);
 }
 .gallery__reference-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gap); }
@@ -1617,7 +1636,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
    the first page some 135 screens long; the account, dates and counts are on the collection's own
    page, one tap away. The tile's title keeps the full account in its tooltip and accessible name. */
 @media (max-width: 639px) {
-  .gallery__collections { grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: 10px; }
+  .gallery__collections { grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: var(--gap); }
   .gallery__collection { gap: 8px; padding: 8px 8px 10px; }
   .gallery__collection .gallery__art--cover { min-height: 0; aspect-ratio: 4 / 3; padding: 10px; }
   .gallery__collection .gallery__art--cover svg { max-height: 76px; }
@@ -1669,16 +1688,18 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   background: var(--surface);
 }
 
-.gallery__collection-heading { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.gallery__collection-heading { margin: 0; font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 
 .gallery__graph-link {
   justify-self: start;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   box-sizing: border-box;
   padding: 4px 12px;
   min-height: 32px;
   text-align: left;
+  text-decoration: none;
   border: 1px solid var(--outline);
   border-radius: var(--radius);
   background: var(--hover);
@@ -1695,13 +1716,12 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 
 /* Each era of a collection is a card of its own. */
 .gallery__era { padding: 20px; border-radius: var(--radius); background: var(--surface); }
-.gallery__era + .gallery__era { margin-top: 0; border-top: 0; }
 
 /* An era with no artwork: the empty slot a sought body's card has, then where its mark was seen. An
    era with no mark of its own gets a quieter slot, solid rather than dashed: nothing is missing. */
 .gallery__era-missing { display: grid; justify-items: start; gap: 4px; margin-top: 14px; max-width: 520px; }
 .gallery__era-missing .gallery__wanted-slot { justify-self: stretch; min-height: 96px; }
-.gallery__era-missing .gallery__wanted-slot[data-status='none'] { border-style: solid; border-color: var(--border); }
+.gallery__era-missing .gallery__wanted-slot[data-status='none'] { border-style: solid; border-color: var(--mid); }
 .gallery__era-missing .gallery__wanted-slot[data-status='generator'] { border-style: solid; color: var(--ink-muted); }
 .gallery__era-missing .gallery__graph-link { margin-top: 10px; }
 /* An identity the generator draws, shown as it draws it: the mark alone, sized like a tile's art. */
@@ -2303,8 +2323,8 @@ button.gallery__collecting-status, .gallery__collecting-graph {
   .salaries .salaries-datatable__filter { min-height: 40px; font-size: 16px; }
   .salaries .salaries__rank input { min-height: 40px; font-size: 16px; }
   /* Beside the sections the switch is one button: it shows the layout a tap would change to. */
+  .salaries__browse-bar--sections .field--compact .segmented button { display: grid; place-items: center; min-width: 40px; background: var(--segment); box-shadow: var(--segment-shadow); }
   .salaries__browse-bar--sections .field--compact .segmented button[aria-pressed='true'] { display: none; }
-  .salaries__browse-bar--sections .field--compact .segmented button { min-width: 36px; }
 }
 
 .salaries__hint, .salaries__note { margin: 0; font-size: 14px; color: var(--ink-faint); }
@@ -2391,7 +2411,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .salaries__hint--small { font-size: 13px; }
 .salaries__joins { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 2px; }
 .salaries-movers { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
-.salaries-movers li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.salaries-movers li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--mid); }
 .salaries-movers li:last-child { border-bottom: 0; }
 .salaries-movers__rate { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .salaries__head-tools { display: flex; align-items: center; gap: 10px; }
@@ -2399,7 +2419,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .salaries__layout-icon { display: block; width: 14px; height: 14px; fill: currentColor; }
 .segmented[aria-label='Layout'] button { padding-inline: 8px; }
 .salaries__matches + .salaries__about { margin-top: 0; }
-.salaries__about { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); }
+.salaries__about { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--mid); }
 .salaries__caveats.salary-dialog { margin-top: 4px; }
 
 /* How pay moved: the tip beside a heading, the measures as tiles, and charts side by side when there
@@ -2677,15 +2697,14 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__mode-bar .gallery__mode-picker { display: none; }
 .gallery__modes {
   display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px;
-  border-radius: 999px; background: var(--track);
-  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: 999px; background: var(--mid);
 }
 .gallery__mode {
   min-height: 34px; padding: 6px 14px; border: 0; border-radius: 999px;
   background: transparent; color: var(--ink-muted); font: inherit; font-size: 14px; cursor: pointer;
 }
 .gallery__mode:hover { color: var(--ink); }
-.gallery__mode[aria-pressed='true'] { background: var(--segment); color: var(--ink); box-shadow: var(--segment-shadow); font-weight: 600; }
+.gallery__mode[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--segment-shadow); font-weight: 600; }
 .gallery__mode:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 @media (max-width: 1010px) {
   .gallery__modes { display: none; }
@@ -2700,6 +2719,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
     border-radius: var(--radius-sm);
   }
 }
+@media (max-width: 640px) { .gallery__mode-bar .gallery__mode-picker { max-width: none; } }
 
 .gallery__mode-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 18px 4px 10px; }
 .gallery__mode-head .gallery__category-title { margin: 0; }
@@ -2713,19 +2733,37 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__status { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-faint); }
 .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+/* Two to a row on a phone, as the collections are: over a thousand logos, one to a screen, is a long way down. */
+@media (max-width: 600px) {
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile { grid-template-columns: minmax(0, 1fr); min-width: 0; padding: 12px; overflow-wrap: anywhere; }
+  .gallery__tiles--all .gallery__chip { max-width: 100%; white-space: normal; }
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile .gallery__art { min-height: 120px; padding: 4px; }
+  :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile .gallery__label { font-size: 15px; overflow-wrap: anywhere; }
+}
 .gallery__more { display: flex; justify-content: center; padding: 20px 0 8px; }
 .gallery__more-count { color: var(--ink-muted); font-weight: 400; }
 .gallery__unconfirmed { margin-top: 20px; }
 
-/* The scrubber sits in the sticky toolbar, so the year stays in reach while the cards scroll. */
+/* The scrubber stays at the foot of the screen, so the year is in reach while the cards scroll. The
+   timeline is always a screen tall, and runs to the very end of the page over .app's 48px of padding, so
+   neither a year with few logos nor the end of the list lifts the scrubber out from under the pointer. */
+.gallery__by-year { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin-bottom: -48px; }
+.gallery__by-year > * { flex: none; }
+.gallery__by-year > .gallery__shelf { padding-bottom: 20px; }
+/* A card the keyboard reaches is scrolled clear of the scrubber, and of the toolbar above. */
+.gallery__by-year .gallery__year-card { scroll-margin-block: 90px 110px; }
 .gallery__scrubber {
+  position: sticky; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 4; order: 1; margin-top: auto;
+  /* A ring of the page around it, as the toolbar has above, so no card shows in the gap under it. */
+  box-shadow: 0 0 0 8px var(--page), 0 calc(10px + env(safe-area-inset-bottom, 0px)) 0 8px var(--page);
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 16px;
-  padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  padding: 10px 14px; border: 1px solid var(--mid); border-radius: var(--radius); background: var(--surface);
 }
 .gallery__scrubber-controls { display: flex; align-items: center; gap: 4px; }
 .gallery__scrub-button {
   display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
-  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer;
+  border: 1px solid var(--mid); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer;
 }
 .gallery__scrub-button:hover:not(:disabled) { background: var(--hover); border-color: var(--mid); }
 .gallery__scrub-button:disabled { opacity: .35; cursor: default; }
@@ -2739,10 +2777,10 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .gallery__strip rect[data-active] { fill: var(--ink); }
 .gallery__scrub-track input[type='range'] { width: 100%; margin: 2px 0 0; accent-color: var(--ink); }
 .gallery__scrub-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-/* On a phone the toolbar stays sticky, so the scrubber keeps to one row: no strip, no end years. */
+/* On a phone the scrubber keeps to one row: no strip, no end years. */
 @media (max-width: 600px) {
   .gallery__scrubber { gap: 8px; padding: 6px 8px; }
-  .gallery__scrub-button { width: 30px; height: 30px; }
+  .gallery__scrub-button { width: 40px; height: 40px; }
   .gallery__scrub-year { min-width: 0; margin-left: 2px; font-size: 18px; }
   .gallery__strip, .gallery__scrub-ends { display: none; }
 }

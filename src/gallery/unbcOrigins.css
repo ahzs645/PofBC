@@ -6,7 +6,7 @@
 .unbc-origins a:focus-visible, .unbc-origins-teaser a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .unbc-origins__hero { display: grid; gap: 28px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: var(--radius); background: var(--surface); border-top: 5px solid #d95f21; }
 .unbc-origins__eyebrow { margin: 0 0 12px; color: var(--ink-muted); font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
-.unbc-origins__hero h2 { margin: 0; max-width: 17ch; font-size: clamp(30px, 4vw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -.035em; }
+.unbc-origins__hero h2 { margin: 0; max-width: 17ch; font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 .unbc-origins__subtitle { max-width: 40ch; margin: 18px 0 0; font-size: 19px; line-height: 1.4; }
 .unbc-origins__lead { max-width: 62ch; margin: 18px 0 0; color: var(--ink-muted); font-size: 14px; line-height: 1.75; }
 .unbc-origins__hero-art { margin: 0; padding: clamp(22px, 3vw, 38px); border-radius: var(--radius-sm); background: #f7f4ec; color: #5e5247; }
@@ -63,7 +63,6 @@
 @media (max-width: 540px) {
   .unbc-origins__artifacts { grid-template-columns: 1fr; }
   .unbc-origins__hero { padding: 24px 20px; }
-  .unbc-origins__hero h2 { font-size: 34px; }
   .unbc-origins__hero-art img { max-height: 170px; }
   .unbc-origins__artifact-image { height: 220px; }
 }

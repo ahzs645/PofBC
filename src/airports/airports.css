@@ -1,15 +1,4 @@
-.airports {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.airports .ui-tabs { margin-top: 0; }
-
-.airports .airports__supplement {
-  display: flex;
-  align-items: center;
-  min-height: 42px;
-}
+.airports__supplement { display: flex; align-items: center; gap: 8px; min-height: var(--tool-h); font-size: 13px; }
 
 .airports__grid {
   display: grid;
@@ -53,7 +42,7 @@
 .airport-card__code, .airports__codes { font: .8rem ui-monospace, monospace; }
 .airport-card__code, .airport-card__detail, .airports__location { color: var(--ink-muted); }
 .airport-card__detail, .airports__location { font-size: .8rem; }
-.airports__location { display: block; margin-top: 4px; }
+.airports__location { display: block; margin-top: 4px; font-weight: 400; }
 
 .airports__table-wrap {
   overflow-x: auto;
@@ -81,4 +70,17 @@
   .airport-card__art { height: 110px; padding: 12px; }
   .airport-card__art img { height: 85px; min-width: 0; }
   .airport-card__description { min-height: 0; padding: 12px; font-size: 14px; overflow-wrap: anywhere; }
+
+  /* The directory: a row's name and codes over its type and branding, not four columns to scroll across. */
+  .airports__table { display: block; min-width: 0; }
+  .airports__table tbody { display: block; }
+  .airports__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .airports__table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 12px 14px; }
+  .airports__table tbody tr:first-child { border-top: 0; }
+  .airports__table tbody :is(th, td) { padding: 0; overflow-wrap: anywhere; }
+  .airports__table tbody :is(td:nth-child(2), td:nth-child(4)) { text-align: right; }
+  .airports__table tbody :is(td:nth-child(3), td:nth-child(4)) { font-size: .8rem; }
+  /* Its column gone, a dash for "nothing" says nothing; it is still read out. */
+  .airports__table [data-empty] { opacity: 0; }
+  .airports__table tbody td:nth-child(3) { color: var(--ink-muted); }
 }

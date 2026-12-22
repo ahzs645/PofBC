@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { SiteLink } from '../site/navigation.jsx'
-import { Select } from '../site/ui/Select.jsx'
+import { DirectoryFilter, DirectorySearch } from '../site/ui/Directory.jsx'
 import { objectPlace, photoFields, widths, widthBand } from './photoRecords.js'
 
 const facets = [
@@ -19,26 +19,24 @@ export function matchesPin(item, filters) {
   })
 }
 
-export function PinFilters({ filters, setFilters, items }) {
+/** The pins' search and extra filters. `children` are the shelf's own filters, which sit between them. */
+export function PinFilters({ filters, setFilters, items, children }) {
   const active = facets.filter(([key]) => filters[key]).length
   const [more, setMore] = useState(active > 0)
   const change = (key, value) => setFilters(before => ({ ...before, [key]: value }))
   return <>
-    <input className="shelf-tools__search" type="search" aria-label="Search pins"
-      placeholder="Name, place, maker, year…" value={filters.search ?? ''}
-      onChange={event => change('search', event.target.value)} />
+    <DirectorySearch label="Search pins" placeholder="Name, place, maker or year"
+      value={filters.search ?? ''} onChange={value => change('search', value)} />
+    {children}
     <button type="button" className="button button--ghost" aria-expanded={more} onClick={() => setMore(!more)}>
       {more ? 'Fewer filters' : 'More filters'}{active ? ' (' + active + ')' : ''}
     </button>
     {more && facets.map(([key, label, options]) => (
-      <label className="shelf-tools__filter" key={key}>
-        <span>{label}</span>
-        <Select keepPlace value={filters[key] ?? ''} onChange={value => change(key, value)}>
-          <option value="">All</option>
-          {(options ?? [...new Set(Object.values(items).map(item => item[key]).filter(Boolean))]).map(value =>
-            <option key={value} value={value}>{value}</option>)}
-        </Select>
-      </label>
+      <DirectoryFilter key={key} label={label} keepPlace value={filters[key] ?? ''} onChange={value => change(key, value)}>
+        <option value="">All</option>
+        {(options ?? [...new Set(Object.values(items).map(item => item[key]).filter(Boolean))]).map(value =>
+          <option key={value} value={value}>{value}</option>)}
+      </DirectoryFilter>
     ))}
   </>
 }

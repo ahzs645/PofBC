@@ -1,8 +1,11 @@
-// The parts every directory page is made of: the panel of search and filters, the line that counts
-// the results, and "show more" for a list too long to draw at once. Schools, parties, police, fire
-// departments, airports, flags and careers all use these, so a change here changes all of them.
+// The parts every page that lists records is made of: the toolbar of layout switch, search and
+// filters, the line that counts the results, and "show more" for a list too long to draw at once.
+// The directories (schools, parties, police, fire departments, airports, flags, careers) and the
+// shelves (posters, signs, pins, patches, plates, publications) all use these, so a change here
+// changes all of them. The order in the toolbar is always the same: switch (Segmented.jsx), search,
+// filters, then anything of the page's own.
 
-import { useId, useRef, useState } from 'react'
+import { forwardRef, useId, useRef, useState } from 'react'
 import { writeHistory } from '../browserHistory.js'
 import { Select } from './Select.jsx'
 import './directory.css'
@@ -10,15 +13,16 @@ import './directory.css'
 /** How many records a directory draws before it asks. */
 export const DIRECTORY_PAGE = 36
 
-/** The panel holding a directory's search and filters. `label` says what it finds. */
-export const DirectoryTools = ({ label, className, children }) => (
-  <div className={['panel directory-tools', className].filter(Boolean).join(' ')} role="search" aria-label={label}>{children}</div>
-)
+/** The toolbar over a list. `label` says what it finds; a `ref` to it is what holdScroll holds. */
+export const DirectoryTools = forwardRef(({ label, className, children }, ref) => (
+  <div ref={ref} className={['panel directory-tools', className].filter(Boolean).join(' ')} role="search" aria-label={label}>{children}</div>
+))
+DirectoryTools.displayName = 'DirectoryTools'
 
+/** `label` is announced; what is seen is the `placeholder`, which says what the search looks in. */
 export const DirectorySearch = ({ label, value, onChange, placeholder }) => (
-  <label className="directory-tools__search">{label}
-    <input type="search" value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
-  </label>
+  <input className="directory-tools__search" type="search" aria-label={label} value={value} placeholder={placeholder}
+    onChange={(event) => onChange(event.target.value)} />
 )
 
 /** A filter: `children` are the <option>s, as a <select> takes them. */

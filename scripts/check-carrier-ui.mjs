@@ -76,10 +76,10 @@ try {
 
   const open = async (params) => {
     await page.goto(route(params), { waitUntil: 'domcontentloaded' })
-    await page.locator(params.view === 'plates' ? (params.plate ? '.plate__panel' : '.shelf-tools') : '.gov__panel').waitFor()
+    await page.locator(params.view === 'plates' ? (params.plate ? '.plate__panel' : '.directory-tools') : '.gov__panel').waitFor()
   }
   const chooseFilter = async (label, choice) => {
-    const field = page.locator('.shelf-tools__filter').filter({ has: page.getByText(label, { exact: true }) })
+    const field = page.locator('.directory-tools__filter').filter({ has: page.getByText(label, { exact: true }) })
     await field.getByRole('combobox').click()
     await page.getByRole('option', { name: choice, exact: true }).click()
   }

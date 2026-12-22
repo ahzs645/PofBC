@@ -26,8 +26,8 @@ import { YearTimeline } from './PlatesTimeline.jsx'
 import { inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
 import { readPlatePlace, plateUrl } from './platePlace.js'
 import './plates.css'
-import '../posters/shelfTools.css'
-import { Select } from '../site/ui/Select.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
+import { Segmented } from '../site/Segmented.jsx'
 
 const REGION = BRITISH_COLUMBIA
 const FAMILIES = regionFamilies(REGION)
@@ -226,43 +226,26 @@ export const PlatesView = () => {
   return (
     <section className="plates" aria-label="Licence plates">
       {missing && <RecordNotFound noun="Plate" />}
-      {/* The same toolbar as the posters' and patches' (shelfTools.css). */}
-      <div className="shelf-tools" role="group" aria-label="Browse the licence plates" ref={tools}>
-        <div className="shelf-tools__toggle" role="group" aria-label="Arrange the plates">
-          {MODES.map((option) => (
-            <button key={option.value} type="button" title={option.title} aria-pressed={mode === option.value}
-              onClick={() => { if (option.value === mode) return; holdScroll(tools.current); setPlaying(false); go({ ...place, year: option.value === 'year' ? Math.max(place.decade ?? SPAN[1], SPAN[0]) : null, decade: null }) }}>
-              {option.label}
-            </button>
-          ))}
-        </div>
-        <label className="shelf-tools__filter">
-          <span>Family</span>
-          <Select keepPlace value={place.family ?? ''} onChange={(value) => go({ ...place, family: value || null, subtype: null, plate: null, specimen: null })}>
-            <option value="">All</option>
-            {FAMILIES.map((family) => <option key={family.id} value={family.id}>{family.label}</option>)}
-          </Select>
-        </label>
-        {subtypes.length > 0 && <label className="shelf-tools__filter">
-          <span>Subtype</span>
-          <Select keepPlace value={place.subtype ?? ''} onChange={value => go({...place, subtype: value || null, plate: null, specimen: null})}>
-            <option value="">All</option>
-            {subtypes.map(subtype => <option key={subtype.id} value={subtype.id}>{subtype.label}</option>)}
-          </Select>
-        </label>}
-        {mode === 'family' && <label className="shelf-tools__filter">
-          <span>Decade</span>
-          <Select keepPlace value={place.decade ?? ''} onChange={(value) => go({ ...place, decade: value ? Number(value) : null })}>
-            <option value="">All</option>
-            {DECADES.map((decade) => <option key={decade} value={decade}>{decade}s</option>)}
-          </Select>
-        </label>}
-        <input type="search" className="shelf-tools__search" aria-label="Search the plates" value={query} placeholder="1953, flag, totem, Expo…" onChange={(event) => setQuery(event.target.value)} />
-        <p className="shelf-tools__count" role="status">
-          {mode === 'year' || place.family || place.subtype || place.decade || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates
-          {(place.family || place.subtype || place.decade || query) && <> · <button type="button" className="shelf-tools__clear" onClick={() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, subtype: null, decade: null }) }}>Clear filters</button></>}
-        </p>
-      </div>
+      <DirectoryTools label="Find licence plates" ref={tools}>
+        <Segmented compact ariaLabel="Arrange the plates" options={MODES} value={mode}
+          onChange={(value) => { if (value === mode) return; setPlaying(false); go({ ...place, year: value === 'year' ? Math.max(place.decade ?? SPAN[1], SPAN[0]) : null, decade: null }) }} />
+        <DirectorySearch label="Search the plates" value={query} placeholder="1953, flag, totem, Expo…" onChange={setQuery} />
+        <DirectoryFilter label="Family" keepPlace value={place.family ?? ''} onChange={(value) => go({ ...place, family: value || null, subtype: null, plate: null, specimen: null })}>
+          <option value="">All</option>
+          {FAMILIES.map((family) => <option key={family.id} value={family.id}>{family.label}</option>)}
+        </DirectoryFilter>
+        {subtypes.length > 0 && <DirectoryFilter label="Subtype" keepPlace value={place.subtype ?? ''} onChange={value => go({...place, subtype: value || null, plate: null, specimen: null})}>
+          <option value="">All</option>
+          {subtypes.map(subtype => <option key={subtype.id} value={subtype.id}>{subtype.label}</option>)}
+        </DirectoryFilter>}
+        {mode === 'family' && <DirectoryFilter label="Decade" keepPlace value={place.decade ?? ''} onChange={(value) => go({ ...place, decade: value ? Number(value) : null })}>
+          <option value="">All</option>
+          {DECADES.map((decade) => <option key={decade} value={decade}>{decade}s</option>)}
+        </DirectoryFilter>}
+      </DirectoryTools>
+      <DirectoryStatus
+        count={`${mode === 'year' || place.family || place.subtype || place.decade || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates`}
+        onClear={(place.family || place.subtype || place.decade || query) && (() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, subtype: null, decade: null }) })} />
 
       <h2 className="visually-hidden">Licence plates</h2>
       {mode === 'year' && (

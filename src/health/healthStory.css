@@ -163,7 +163,7 @@
 }
 @media (max-width: 600px) {
   .hm-svg, .hm-loading { height: auto; min-height: 0; aspect-ratio: 800 / 720; }
-  .hm-atlas { padding: 10px; border-radius: var(--radius-sm); margin: 0 -4px; }
+  .hm-atlas { padding: 10px; border-radius: var(--radius-sm); }
   .hm-map-tools button { min-width: 34px; min-height: 34px; padding: 0 8px; font-size: 12px; }
   .hm-filters { grid-template-columns: minmax(0, 1fr); }
   .hm-directory, .hm-method, .hm-sources { padding: 36px 0 0; }

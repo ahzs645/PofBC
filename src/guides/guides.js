@@ -4,6 +4,7 @@
 
 // A relative path rather than the 'brandkit' alias: this module is also loaded by Node's test
 // runner, which does not see Vite's aliases.
+import { formatDate } from '../site/dates.js'
 import { BC_BOOKS, BC_FAMILIES, BC_FOOTNOTE } from '../../vendor/brandkit/manuals/bc/index.js'
 
 const LINKS = {
@@ -48,7 +49,9 @@ const SITE_FAMILIES = [
   { id: 'bc-parks', title: 'BC Parks', kind: 'Proposed park symbols, 1971', books: ['park-symbols-1971'] }
 ]
 
-export const GUIDE_BOOKS = [...BC_BOOKS, ...SITE_BOOKS]
+// brandkit dates an edition as data ("1977-09"); the site writes it as it writes every other date.
+const editionOf = (edition) => /^\d{4}-\d{2}(-\d{2})?$/.test(edition ?? '') ? formatDate(edition) : edition
+export const GUIDE_BOOKS = [...BC_BOOKS.map((book) => ({ ...book, edition: editionOf(book.edition) })), ...SITE_BOOKS]
 export const GUIDE_FAMILIES = [...BC_FAMILIES, ...SITE_FAMILIES].map((family) => ({ ...family, links: LINKS[family.id] ?? [] }))
 export const GUIDE_FOOTNOTE = BC_FOOTNOTE
 export const GUIDE_LINKS = LINKS

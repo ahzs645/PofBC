@@ -40,7 +40,7 @@ const EventIndex = ({ missing }) => (
             <EventArt artwork={event.artwork} card />
             <div className="events__card-copy">
               <EventDate event={event} compact />
-              <h2>{event.title} <span aria-hidden="true">→</span></h2>
+              <h2>{event.title}</h2>
               <p>{event.teaser ?? event.summary}</p>
             </div>
           </SiteLink>
@@ -52,7 +52,7 @@ const EventIndex = ({ missing }) => (
 
 const EventDetail = ({ event }) => (
   <div className="events" role="region" aria-labelledby="event-title">
-    <Breadcrumbs label="Events" steps={[{ label: 'Events', to: EVENTS_PLACE }, { label: event.title }]} />
+    <Breadcrumbs label="Events" steps={[{ label: 'All events', to: EVENTS_PLACE }, { label: event.title }]} />
     <div className="events__hero">
       <header className="events__intro">
         <EventDate event={event} />
