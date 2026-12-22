@@ -1328,6 +1328,9 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
 .gallery__sample .gallery__collection-title { overflow-wrap: anywhere; }
 .gallery__sample .gallery__category-title { flex: 1; }
 .gallery__see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin-left: auto;
   min-height: 44px;
   border: 0;
@@ -1335,6 +1338,7 @@ a.gallery__pick, a.gallery__collection { text-decoration: none; }
   color: var(--ink);
   font: inherit;
   font-size: 14px;
+  text-decoration: none;
   background: none;
   cursor: pointer;
 }
