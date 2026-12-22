@@ -1305,7 +1305,6 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
           }} />
           <Select className="gallery__category-picker" aria-label="Logo category" options={categoryOptions}
             value={organizationType} onChange={selectCategory} searchable={false} />
-          {mode === 'timeline' && !query.trim() && <TimelineScrubber sections={sections} year={year} onYear={pickYear} />}
         </div>
         {query.trim()
           ? <BrowseResults query={query} type={organizationType} theme={theme} onChooseCollection={choose} onOpenMark={openFound} onOpenSubject={openSubject} />
@@ -1316,7 +1315,11 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
               : mode === 'former'
                 ? <FormerOrganizations sections={sections} theme={theme} onChooseCollection={choose} />
                 : mode === 'timeline'
-                  ? <GalleryTimeline sections={sections} year={year} theme={theme} onOpenMark={openFound} />
+                  ? <div className="gallery__by-year">
+                    {/* First here, so the keyboard reaches it before the cards; drawn at the foot of the screen (site.css). */}
+                    <TimelineScrubber sections={sections} year={year} onYear={pickYear} />
+                    <GalleryTimeline sections={sections} year={year} theme={theme} onOpenMark={openFound} />
+                  </div>
                   : mode === 'changes'
                     ? <LogoChanges sections={sections} theme={theme} onOpenMark={openFound} />
                     : mode === 'sources'
