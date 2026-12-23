@@ -1073,7 +1073,7 @@ A new photo alone cannot generate the underlying geometry.
 ## Licence plates
 
 **Licence Plates** in the title menu (`?view=plates`) shows British Columbia's licence plates from
-[PlateForge](https://github.com/ahzs645/plateforge), a git submodule at `vendor/plateforge`: 455
+[PlateForge](https://github.com/ahzs645/plateforge), a git submodule at `vendor/plateforge`: 533
 designs in 16 families (passenger, commercial, farm, trailer, motorcycle, trade, industrial,
 carrier, specialty, consular, amateur radio, official, events, municipal, bicycle and samples), each
 family laid out era by era from 1904 to today. Periods PlateForge documents but has not drawn are

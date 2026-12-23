@@ -24,7 +24,7 @@ import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { readAddressText } from '../site/useAddressText.js'
 import { PlateViewer } from './PlateViewer.jsx'
 import { YearTimeline } from './PlatesTimeline.jsx'
-import { inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
+import { dated, inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
 import { readPlatePlace, plateUrl } from './platePlace.js'
 import './plates.css'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
@@ -178,7 +178,7 @@ export const PlatesView = () => {
     .filter(family => family.formats.length), [chosen, place.subtype])
   const rows = useMemo(() => (chosen
     ? lanesOf(scopedFamilies[0]?.formats ?? []).map((formats, index) => ({ id: `lane-${index}`, label: '', formats }))
-    : scopedFamilies.map((family) => ({ id: family.id, label: family.label, formats: family.formats }))), [chosen, scopedFamilies])
+    : scopedFamilies.map((family) => ({ id: family.id, label: family.label, formats: dated(family.formats) }))), [chosen, scopedFamilies])
   const using = useMemo(() => {
     if (mode !== 'year') return []
     const words = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean)

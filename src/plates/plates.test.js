@@ -66,3 +66,13 @@ test('the timeline packs a family into lanes that never overlap, and steps betwe
   // A design's first year, and the year after its last, within the span.
   assert.deepEqual(changeYears(formats, [1913, 1930]), [1913, 1915, 1916, 1918, 1924, 1925])
 })
+
+test('a plate with no known date stays off the timeline without breaking it', async () => {
+  const { changeYears, inDecade, inUse, lanesOf, spanOf } = await import('./timeline.js')
+  const undated = { id: 'undated' }, formats = [undated, { id: 'a', period: [1913, 1917] }]
+  assert.deepEqual(spanOf(formats), [1913, 1917])
+  assert.deepEqual(lanesOf(formats).flat().map((f) => f.id), ['a'])
+  assert.deepEqual(changeYears(formats, [1913, 1917]), [1913])
+  assert.equal(inUse(undated, 1913), false)
+  assert.equal(inDecade(undated, 1910), false)
+})
