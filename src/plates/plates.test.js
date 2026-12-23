@@ -17,13 +17,23 @@ const checkedOut = existsSync(new URL('bc.ts', EMBED))
 test('the PlateForge submodule is checked out with its embed entry points', () => {
   assert.ok(checkedOut, 'vendor/plateforge is empty or too old: run `git submodule update --init --recursive`')
   assert.ok(existsSync(new URL('index.ts', EMBED)))
+  assert.ok(existsSync(new URL('model.ts', EMBED)))
 })
 
-test('vite.config.js aliases plateforge and plateforge/bc to those entry points', () => {
+test('vite.config.js aliases plateforge, plateforge/bc and plateforge/model to those entry points', () => {
   const config = readFileSync(new URL('../../vite.config.js', import.meta.url), 'utf8')
   assert.match(config, /vendor\/plateforge\/src\/embed\//)
   assert.match(config, /find: \/\^plateforge\\\/bc\$\/, replacement: plateforge\('bc\.ts'\)/)
   assert.match(config, /find: \/\^plateforge\$\/, replacement: plateforge\('index\.ts'\)/)
+  assert.match(config, /find: \/\^plateforge\\\/model\$\/, replacement: plateforge\('model\.ts'\)/)
+})
+
+test('three.js loads only when a plate is shown in 3D', () => {
+  const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
+  assert.match(read('PlateViewer.jsx'), /lazy\(\(\) => import\('\.\/PlateModel\.jsx'\)\)/)
+  for (const name of ['PlatesView.jsx', 'PlateViewer.jsx', 'PlatesTimeline.jsx']) {
+    assert.doesNotMatch(read(name), /from '(three|plateforge\/model|\.\.\/badges\/.*|\.\/PlateModel\.jsx)'/)
+  }
 })
 
 test('every font package the embed imports is installed at PlateForge’s pinned version', { skip: !checkedOut }, () => {

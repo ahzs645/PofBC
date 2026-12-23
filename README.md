@@ -1073,7 +1073,7 @@ A new photo alone cannot generate the underlying geometry.
 ## Licence plates
 
 **Licence Plates** in the title menu (`?view=plates`) shows British Columbia's licence plates from
-[PlateForge](https://github.com/ahzs645/plateforge), a git submodule at `vendor/plateforge`: 447
+[PlateForge](https://github.com/ahzs645/plateforge), a git submodule at `vendor/plateforge`: 455
 designs in 16 families (passenger, commercial, farm, trailer, motorcycle, trade, industrial,
 carrier, specialty, consular, amateur radio, official, events, municipal, bicycle and samples), each
 family laid out era by era from 1904 to today. Periods PlateForge documents but has not drawn are
@@ -1103,11 +1103,22 @@ PlateForge's earlier dies, as PlateForge's own inspector does. These are researc
 not issued registrations. PlateForge marks samples, prototypes, souvenirs and uncertain designs,
 and the cards carry those labels.
 
+**3D** on an open plate builds it as an object from the same drawing: a leather, porcelain, tin,
+cardboard, brass or pressed-metal body with the lettering raised or fixed on, and renewal tabs, strips
+and bolts as separate pieces (`src/plates/PlateModel.jsx`, on the badges' stage). It follows the
+edited serial, and **Pressed**, **Porcelain** and **Leather** remake any plate in another material,
+saying what the original was. The address keeps it: `?view=plates&plate=1953&model=made`,
+`&model=porcelain`. It downloads as PNG (the view on screen), GLB (the model in colour, in metres) and
+STL (one solid with a flat back, in millimetres, for 3D printing), beside the plate's SVG. The
+materials are the ones recorded for each design; thickness, relief and the back are typical of the
+material, not measured, and the viewer says so. three.js is loaded only when a plate is first shown
+in 3D.
+
 The view (`src/plates/`) is only the site's chrome. Everything else comes from PlateForge's embed
 entry points, documented in its [`docs/embed.md`](vendor/plateforge/docs/embed.md):
 `plateforge/bc` registers the B.C. region alone, and `plateforge` provides the renderer, the seeded
-samples, export, and the family → era grouping PlateForge's own gallery uses. Both are aliased
-in `vite.config.js` to the submodule's TypeScript source, which Vite compiles as it does Patcher's.
+samples, export, and the family → era grouping PlateForge's own gallery uses; `plateforge/model`
+builds the 3D. All are aliased in `vite.config.js` to the submodule's TypeScript source, which Vite compiles as it does Patcher's.
 The plates' fonts (Barlow Condensed, Noto Sans and Serif, Pinyon Script, Noto Sans Canadian
 Aboriginal) are `@fontsource` dependencies here, pinned to the versions PlateForge's font manifest
 records, since its export checks each face against that manifest. PlateForge keeps its Chinese,

@@ -19,7 +19,8 @@ const brandkit = (path) => fileURLToPath(new URL(`./vendor/brandkit/${path}`, im
 
 // PlateForge (licence plates, drawn as SVG from its region data) is a submodule too, aliased to its
 // embed entry points (vendor/plateforge/docs/embed.md): `plateforge/bc` registers British Columbia
-// alone, and `plateforge` is the renderer and gallery API. Its fonts come from the @fontsource
+// alone, `plateforge` is the renderer and gallery API, and `plateforge/model` builds a plate in 3D
+// with this app's three.js. Its fonts come from the @fontsource
 // packages this app installs at PlateForge's pinned versions.
 const plateforge = (entry) => fileURLToPath(new URL(`./vendor/plateforge/src/embed/${entry}`, import.meta.url))
 // Only the framework-independent physical preview: no second React, Fabric or printer app bundle.
@@ -48,6 +49,7 @@ export default defineConfig(({ command }) => ({
       { find: /^brandkit\/manuals$/, replacement: brandkit('src/manuals/index.js') },
       { find: /^brandkit$/, replacement: brandkit('src/engine/index.js') },
       { find: /^plateforge\/bc$/, replacement: plateforge('bc.ts') },
+      { find: /^plateforge\/model$/, replacement: plateforge('model.ts') },
       { find: /^plateforge$/, replacement: plateforge('index.ts') },
       { find: /^template-printer\/laminated$/, replacement: templatePrinter('laminated.ts') },
       { find: /^@pgmaps\/geo-toolkit\/styles\.css$/, replacement: geoToolkit('styles.css') },

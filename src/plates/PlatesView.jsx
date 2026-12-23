@@ -9,7 +9,8 @@
 // scrubbed or played like the government's, with the plates in use in the chosen year under it.
 //
 // The place is kept in the address bar (`?view=plates&family=commercial`, `?view=plates&plate=1953`,
-// `?view=plates&year=1953`), so a link to a family, a year or one plate opens it there.
+// `?view=plates&year=1953`), so a link to a family, a year or one plate opens it there. A plate shown in
+// 3D adds `model=made`, or the material it is remade in (`model=porcelain`).
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BRITISH_COLUMBIA } from 'plateforge/bc'
@@ -217,6 +218,8 @@ export const PlatesView = () => {
         next={order[at + 1]?.format ?? null}
         specimenId={place.specimen}
         onSpecimen={(specimen) => go({ ...place, specimen: specimen.id })}
+        model={place.model ?? null}
+        onModel={(model) => go({ ...place, model })}
         onOpen={(format) => go({ ...place, plate: format.id, specimen: null })}
         onClose={close}
       />
