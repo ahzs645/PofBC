@@ -20,6 +20,8 @@ import { RULE_OF_ROAD_POSTERS } from './rule-of-road/posters.js'
 import { WILDLIFE_TREES } from './wildlife-trees/posters.js'
 import { NOXIOUS_WEEDS_POSTERS } from './noxious-weeds/posters.js'
 import { EXPO_86_POSTERS } from './expo-86/posters.js'
+import { COAT_OF_ARMS_POSTERS } from './coat-of-arms/posters.js'
+import { holderById } from '../arms/armsData.js'
 import { GALLERY_COLLECTIONS } from '../gallery/collections.js'
 import { ORDER as COASTAL_ORDER, PARTS as COASTAL_PARTS, REGIONS as COASTAL_REGIONS } from './coastal-forest/parts.js'
 import { FOREST_LOGOS } from '../internal/forestLogos.js'
@@ -76,7 +78,10 @@ const DRAWINGS = {
   'explosion-in-slow-motion': read('./noxious-weeds/explosion-in-slow-motion.svg'),
   'expo-86-davidson': read('./expo-86/expo-86-davidson.svg'),
   'expo-86-fiorucci': read('./expo-86/expo-86-fiorucci.svg'),
-  'our-british-columbia': read('./expo-86/our-british-columbia.svg')
+  'our-british-columbia': read('./expo-86/our-british-columbia.svg'),
+  'coat-of-arms-1895': read('./coat-of-arms/coat-of-arms-1895.svg'),
+  'coat-of-arms-1906': read('./coat-of-arms/coat-of-arms-1906.svg'),
+  'coat-of-arms': read('./coat-of-arms/coat-of-arms.svg')
 }
 const GOVERNMENT = read('../government/historyData.js')
 
@@ -113,6 +118,8 @@ const assertPlace = (to, where) => {
     assert.ok(CARDS[to.card], `${where}: no card ${to.card}`)
   } else if (to.view === 'pins') {
     assert.ok(PINS[to.pin], `${where}: no pin ${to.pin}`)
+  } else if (to.view === 'arms') {
+    assert.ok(holderById(to.holder), `${where}: no holder of arms ${to.holder}`)
   } else if (to.view === 'patches' || to.view === 'badges') {
     // Without the submodule there is nothing to check these against.
     if (!LIBRARY) return
@@ -139,10 +146,11 @@ const DEFINITIONS = {
   ...RULE_OF_ROAD_POSTERS,
   'wildlife-trees': WILDLIFE_TREES,
   ...NOXIOUS_WEEDS_POSTERS,
-  ...EXPO_86_POSTERS
+  ...EXPO_86_POSTERS,
+  ...COAT_OF_ARMS_POSTERS
 }
 // The posters whose panels are data.
-const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker, [AIRTANKER_STICKER_ID]: airtankerSticker, [WILDFIRE_STICKER_ID]: wildfireSticker, ...RULE_OF_ROAD_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS }
+const DATA_POSTERS = { [bearAwareWindowId]: bearAwareDecal, 'air-facilities-map-1977': AIR_FACILITIES_POSTER, 'super-natural-spring': SPRING_POSTER, 'super-natural-ferries': FERRIES_POSTER, 'super-natural-lake': LAKE_POSTER, 'new-carecard': CARECARD_POSTER, ...FOREST_SERVICE_POSTERS, ...CAMPAIGN_POSTERS, ...BC_FERRIES_DECALS, [FOREST_FIRE_STICKER_ID]: forestFireSticker, [AIRTANKER_STICKER_ID]: airtankerSticker, [WILDFIRE_STICKER_ID]: wildfireSticker, ...RULE_OF_ROAD_POSTERS, 'wildlife-trees': WILDLIFE_TREES, ...NOXIOUS_WEEDS_POSTERS, ...EXPO_86_POSTERS, ...COAT_OF_ARMS_POSTERS }
 
 const idsIn = (selector) => [...selector.matchAll(/#([\w-]+)/g)].map((m) => m[1])
 const partsIn = (selector) => [...selector.matchAll(/\[data-part="([\w-]+)"\]/g)].map((m) => m[1])
@@ -440,7 +448,7 @@ test('the shelf can be filtered: every card names its issuer, subject and format
   }
   for (const { key } of FACETS) {
     const values = new Set(listedPosterIds().map((id) => POSTERS[id][key]))
-    const limit = { issuer: 12, subject: 10, format: 11 }[key]
+    const limit = { issuer: 12, subject: 11, format: 12 }[key]
     assert.ok(values.size > 1 && values.size <= limit, `${key}: ${values.size} values is no use as a filter`)
   }
 })
@@ -638,4 +646,39 @@ test('Bear Aware uses the decal alone in Posters and keeps the sponsor panel in 
   assert.equal(loaded.svgRaw, decal)
   assert.deepEqual(loaded.order, ['overview'])
   assert.equal(loaded.reference, undefined)
+})
+
+test('the coat of arms keeps its source drawing’s shapes, split into the parts the fact sheet names', () => {
+  const svg = DRAWINGS['coat-of-arms']
+  const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+  assert.ok(ids.length > 300 && ids.every((id) => /^coa-[a-z]+-\d+$/.test(id)), 'ids')
+  assert.equal(new Set(ids).size, ids.length, 'an id is used twice')
+  const others = Object.entries(DRAWINGS).filter(([id]) => id !== 'coat-of-arms').flatMap(([, other]) => [...other.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))
+  for (const id of ids) assert.ok(!others.includes(id), `${id} is already used by another drawing`)
+  // Every part's layer is a class of the drawing, and every class is some part's layer, but the
+  // signature, which stays hidden under the shield's silver in a group of its own.
+  const classes = new Set([...svg.matchAll(/class="(coa-[a-z]+)"/g)].map((m) => m[1]))
+  const { parts } = COAT_OF_ARMS_POSTERS['coat-of-arms']
+  const named = new Set(Object.values(parts).flatMap(({ layer }) => (layer ?? '').split(',').map((s) => s.trim().slice(1)).filter(Boolean)))
+  assert.deepEqual([...classes].filter((c) => !named.has(c)), ['coa-signature'])
+  assert.deepEqual([...named].filter((c) => !classes.has(c)), [])
+  assert.match(svg, /<g>\n(<path id="coa-signature-\d+"[^\n]*\n)+<path id="coa-waves-\d+" class="coa-waves" fill="#e5e5e5"/, 'the signature is not grouped under the silver')
+  assert.match(svg, /CC BY-SA 3\.0/, 'the drawing does not carry its licence')
+  assert.ok(!/—/.test(svg + JSON.stringify(parts) + JSON.stringify(POSTERS['coat-of-arms'])), 'an em dash')
+})
+
+test('the earlier arms are the catalogued reconstructions, ids prefixed, and tell what changed', () => {
+  for (const [id, prefix] of [['coat-of-arms-1895', 'b95-'], ['coat-of-arms-1906', 'a06-']]) {
+    const svg = DRAWINGS[id]
+    const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+    assert.ok(ids.length && ids.every((own) => own.startsWith(prefix)), `${id}: an id without ${prefix}`)
+    for (const ref of svg.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)) assert.ok(ids.includes(ref[1] ?? ref[2]), `${id}: #${ref[1] ?? ref[2]} leads nowhere`)
+    const others = Object.entries(DRAWINGS).filter(([other]) => other !== id).flatMap(([, other]) => [...other.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))
+    for (const own of ids) assert.ok(!others.includes(own), `${id}: ${own} is already used by another drawing`)
+    assert.ok(!/—/.test(svg.match(/<title[^>]*>[^<]*/)[0] + JSON.stringify(COAT_OF_ARMS_POSTERS[id].parts) + JSON.stringify(POSTERS[id])), `${id}: an em dash`)
+  }
+  // The flag moves from the foot of the shield to the top, and the crown at its centre is new.
+  assert.deepEqual(COAT_OF_ARMS_POSTERS['coat-of-arms-1895'].order.slice(2, 5), ['waves', 'sun', 'flag'])
+  assert.deepEqual(COAT_OF_ARMS_POSTERS['coat-of-arms-1906'].order.slice(2, 6), ['chief', 'antique-crown', 'waves', 'sun'])
+  assert.deepEqual(seriesOf('coat-of-arms').posters, ['coat-of-arms-1895', 'coat-of-arms-1906', 'coat-of-arms'])
 })

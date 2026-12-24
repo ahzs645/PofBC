@@ -229,6 +229,25 @@ const newspaperNoticeConnections = (id, other) => [
 
 // ── The connections, by piece ───────────────────────────────────────────────────────────────────
 
+// The Province's arms, one piece per design (coat-of-arms/), and what they share.
+const ARMS_HOLDER = {
+  group: 'issuer',
+  rel: 'Arms of',
+  label: 'Province of British Columbia',
+  note: 'Coats of Arms · the full blazon, the register’s reading of each symbol, and the arms from the 1895 design to the 1987 grant',
+  to: { view: 'arms', holder: 'british-columbia' },
+  certainty: 'documented'
+}
+const ARMS_HISTORY = {
+  group: 'context',
+  rel: 'Historical account',
+  label: 'British Columbia’s Coat of Arms, its history and use',
+  note: 'Government of British Columbia: Beanlands’ 1895 design, the 1897 objections, the 1906 Royal Warrant and the 1987 grant',
+  href: 'https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/symbols-of-bc/coat-of-arms',
+  certainty: 'documented'
+}
+const armsEra = (id, rel, note) => ({ group: 'objects', rel, label: POSTERS[id].title, note, to: piece(id), certainty: 'documented' })
+
 const BY_POSTER = {
   'paul-bunyan': newspaperNoticeConnections('paul-bunyan', 'hold-that-match'),
   'hold-that-match': newspaperNoticeConnections('hold-that-match', 'paul-bunyan'),
@@ -838,6 +857,63 @@ const BY_POSTER = {
     },
     expoPiece('expo-86-davidson', 'Posters · one of the fair’s art posters', 'thematic'),
     expoPiece('expo-86-fiorucci', 'Posters · another of the fair’s art posters', 'thematic')
+  ],
+  'coat-of-arms': [
+    ARMS_HOLDER,
+    {
+      group: 'context',
+      rel: 'Explained in',
+      label: 'The Coat of Arms of British Columbia, fact sheet',
+      note: 'Legislative Assembly of British Columbia, Parliamentary Education Office, June 2025: the ten callouts this piece’s parts follow, in English and French',
+      href: 'https://www.leg.bc.ca/sites/default/files/images/pdf/peo/The-Coat-of-Arms-Fact-Sheet-English.pdf',
+      certainty: 'documented'
+    },
+    {
+      group: 'context',
+      rel: 'Registered',
+      label: 'Canadian Heraldic Authority, public register',
+      note: 'Vol. II, p. 3: the arms and flag registered on 17 April 1990, with the blazon the panels quote',
+      href: 'https://www.gg.ca/en/heraldry/public-register/project/1406',
+      certainty: 'documented'
+    },
+    {
+      group: 'objects',
+      rel: 'The arms appear on',
+      label: POSTERS['coastal-forest'].title,
+      note: 'Posters · the arms in a rounded square beside the Ministry of Environment’s name',
+      to: piece('coastal-forest', 'logo'),
+      certainty: 'printed'
+    },
+    armsEra('coat-of-arms-1906', 'Earlier design', 'Posters · the shield granted in 1906, under the crest and supporters used without a grant until 1987'),
+    armsEra('coat-of-arms-1895', 'Earlier design', 'Posters · the Province’s first arms, with the flag under the sun and waves')
+  ],
+  'coat-of-arms-1906': [
+    ARMS_HOLDER,
+    ARMS_HISTORY,
+    {
+      group: 'context',
+      rel: 'Registered',
+      label: 'Canadian Heraldic Authority, public register',
+      note: 'Vol. II, p. 3: records the 1906 grant of the shield and motto, with their blazon',
+      href: 'https://www.gg.ca/en/heraldry/public-register/project/1406',
+      certainty: 'documented'
+    },
+    {
+      group: 'objects',
+      rel: 'The arms appear on',
+      label: POSTERS['rule-of-road-1920'].title,
+      note: 'Posters · the 1920 notice is headed by these arms: a stag and a ram beside the shield, the lion above, no dogwood. Its drawing reuses a 1960 engraving',
+      to: piece('rule-of-road-1920', 'arms'),
+      certainty: 'printed'
+    },
+    armsEra('coat-of-arms-1895', 'Earlier design', 'Posters · the design this shield replaced'),
+    armsEra('coat-of-arms', 'Later design', 'Posters · the complete arms granted in 1987')
+  ],
+  'coat-of-arms-1895': [
+    ARMS_HOLDER,
+    ARMS_HISTORY,
+    armsEra('coat-of-arms-1906', 'Later design', 'Posters · the shield granted in 1906, the flag moved to the top'),
+    armsEra('coat-of-arms', 'Later design', 'Posters · the complete arms granted in 1987')
   ]
 }
 

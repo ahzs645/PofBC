@@ -93,6 +93,7 @@ export const PROVINCE = {
     }
   ],
   links: [
+    { label: 'The arms part by part, as the Legislative Assembly’s fact sheet explains them (Posters, story mode)', to: { view: 'posters', poster: 'coat-of-arms' } },
     { label: 'The coat of arms lockup, in the generator (choose Arms)', to: { view: 'generator' } },
     { label: 'The 1919 cardboard licence plate, which carries the arms', to: { view: 'plates', plate: '1919-cardboard' } }
   ],

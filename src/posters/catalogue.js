@@ -62,6 +62,12 @@ export const SERIES = [
     kind: 'Aviation publications · Map covers', posters: ['air-facilities-map-1977']
   },
   {
+    id: 'provincial-symbols',
+    title: 'Provincial symbols',
+    kind: 'The coat of arms, part by part',
+    posters: ['coat-of-arms-1895', 'coat-of-arms-1906', 'coat-of-arms']
+  },
+  {
     id: 'expo-86',
     title: 'Expo 86',
     kind: 'Art posters and a pavilion film poster',
@@ -441,6 +447,49 @@ export const POSTERS = {
     view: { x: 0, y: 0, w: 1100, h: 1593.700787402 },
     // A dealer’s 635 × 920 mm for a matching copy, not a measurement of this one.
     page: { w: 25, h: 36.22 }
+  },
+  'coat-of-arms-1895': {
+    id: 'coat-of-arms-1895',
+    issuer: 'Province of British Columbia',
+    subject: 'Provincial symbols',
+    format: 'Coat of arms',
+    blurb: 'The Province’s first arms, with the Union Flag under the sun and waves, read part by part.',
+    series: 'provincial-symbols',
+    title: 'The Beanlands Arms, 1895',
+    when: 'Adopted 19 July 1895 · redrawn 2026 from an undated drawing',
+    made: 'vector',
+    view: { x: 0, y: 0, w: 1470, h: 1070 },
+    // An export size in the drawing's proportion; the arms have no printed size.
+    page: { w: 14.7, h: 10.7 },
+    // 1.3 MB of engraved linework.
+    prefetch: false
+  },
+  'coat-of-arms-1906': {
+    id: 'coat-of-arms-1906',
+    issuer: 'Province of British Columbia',
+    subject: 'Provincial symbols',
+    format: 'Coat of arms',
+    blurb: 'The shield granted in 1906 under the old crest and supporters, read part by part.',
+    series: 'provincial-symbols',
+    title: 'The Arms, 1906 to 1987',
+    when: 'Shield granted 31 March 1906, in use until 1987 · redrawn 2026',
+    made: 'vector',
+    view: { x: 0, y: 0, w: 1261, h: 1247 },
+    page: { w: 12.61, h: 12.47 }
+  },
+  'coat-of-arms': {
+    id: 'coat-of-arms',
+    issuer: 'Province of British Columbia',
+    subject: 'Provincial symbols',
+    format: 'Coat of arms',
+    blurb: 'The Province’s arms read part by part, as the Legislative Assembly’s fact sheet explains them.',
+    series: 'provincial-symbols',
+    title: 'The Coat of Arms of British Columbia',
+    when: 'Shield 1906, crest and supporters 1987 · drawn 2015',
+    made: 'vector',
+    view: { x: 0, y: 0, w: 715, h: 800 },
+    // An export size in the drawing's proportion; the arms have no printed size.
+    page: { w: 7.15, h: 8 }
   },
   'our-british-columbia': {
     id: 'our-british-columbia',

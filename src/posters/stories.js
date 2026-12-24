@@ -462,6 +462,128 @@ export const STORIES = {
       'At the lower right, the pavilion’s own badge: the provincial flag waving on yellow, and THE BRITISH COLUMBIA PAVILION EXPO 86.',
       'That is the poster: a film poster laid out like any other, whose title and colours are the province’s.'
     ]
+  },
+  'coat-of-arms-1895': {
+    overview: [
+      'British Columbia’s first coat of arms, adopted on 19 July 1895 and created by Canon Arthur Beanlands of Victoria.',
+      'Most of it is still on the arms today, but one thing is upside down. Read it from the top and see.'
+    ],
+    crest: [
+      'At the top, the Royal Crest: a gold lion, crowned, standing on a crown.',
+      'In Beanlands’ opinion it was the province’s expression of loyalty to the Crown.'
+    ],
+    waves: [
+      'The shield begins with the sea: wavy stripes of blue and white across its top.',
+      'Today the waves are at the bottom of the shield. Here they are the first thing on it.'
+    ],
+    sun: [
+      'Over the waves, a gold sun with pointed rays.',
+      'Beanlands meant the setting sun as the stability and glory of B.C. The motto at the foot is about it.'
+    ],
+    flag: [
+      'And under them, filling the lower shield, the Union Flag. It stood for unity with the British nation.',
+      'This is what undid the design. When the Province tried to register the arms at the College of Arms in 1897, one objection was the flag’s inferior position under the sun; the other was that the Union Jack was the Sovereign’s alone to use.'
+    ],
+    stag: [
+      'On the left, a wapiti stag rears up against the shield.',
+      'It is the stag of Vancouver Island, one of the two colonies united in 1866.'
+    ],
+    ram: [
+      'On the right, a bighorn ram, the animal of the Mainland, the other colony.',
+      'Together the two supporters stood for the union of 1866, and they still do.'
+    ],
+    motto: [
+      'At the foot, on a gold scroll with forked ends: SPLENDOR SINE OCCASU.',
+      'The motto has never changed. It was granted with the shield in 1906 and is on the arms today.'
+    ]
+  },
+  'coat-of-arms-1906': {
+    overview: [
+      'In 1906 the Province was granted arms, but only half of them.',
+      'A Royal Warrant of Edward VII granted the shield and the motto on 31 March 1906. The crest and the supporters went on being used without a grant for eighty years. These are the arms as they were printed in those years.'
+    ],
+    crest: [
+      'The lion on the crown is the same Royal Crest as in 1895, sitting straight on the shield.',
+      'It was not part of the 1906 grant. The Province kept using it, and the two supporters, without seeking a grant for them at the time.'
+    ],
+    chief: [
+      'The shield has been turned over. The Union Flag, at the foot in 1895, now runs across the top.',
+      'The College of Arms had objected to the flag’s inferior position beneath the sun; in the granted shield the sun and the flag are reversed.'
+    ],
+    'antique-crown': [
+      'At the centre of the flag sits a small gold crown, new in 1906.',
+      'The Legislative Assembly explains it: the crown reaffirms the rights of the monarch, to whom the Union Flag belongs.'
+    ],
+    waves: [
+      'Below the flag, the waves, moved down into the lower shield.',
+      'The register reads the blue bars as the Pacific Ocean.'
+    ],
+    sun: [
+      'And the sun, moved to the foot of the shield and setting into the waves.',
+      'From here on the sun sits at the bottom of the shield, and the motto speaks of it: setting, and never diminished.'
+    ],
+    stag: [
+      'The stag stands where it stood in 1895, on the left, drawn here in black and ivory.',
+      'Many drawings of these arms were printed in these years; the supporters vary from one to the next, but not their meaning.'
+    ],
+    ram: [
+      'The ram, on the right, is unchanged too: the Mainland colony beside the island one.',
+      'Neither animal had a grant yet. They would get one in 1987, standing on dogwood.'
+    ],
+    motto: [
+      'Under the shield, the motto, granted with it in 1906: SPLENDOR SINE OCCASU.',
+      'Eighty years later the 1987 grant completed the arms around this shield and this motto, and changed neither.'
+    ]
+  },
+  'coat-of-arms': {
+    overview: [
+      'The Coat of Arms of British Columbia, read part by part the way the Legislative Assembly’s fact sheet for students reads it.',
+      'The shield and the motto were granted in 1906; the lion, the animals and the dogwood were added in 1987. Start at the top.'
+    ],
+    crest: [
+      'At the very top stands the Royal Crest: a gold lion, crowned, standing on the royal crown and looking straight out.',
+      'It is the crest of the United Kingdom, Queen Victoria’s, taken whole. The register notes that the crowned lion had stood for the province for many years before 1987 made it part of the arms.'
+    ],
+    collar: [
+      'Look at the lion’s neck. A collar of white dogwood flowers, the provincial flower, is the only change made to the royal crest.',
+      'The fact sheet says why it is there: it sets B.C.’s Royal Crest apart from the original. Heraldry calls such a change a difference.'
+    ],
+    helmet: [
+      'Below the crown is a gold helmet, facing forward, its visor closed with bars.',
+      'The fact sheet calls it the Helmet of Sovereignty: it stands for B.C.’s co-sovereign place in Canada, a Crown that is Canada’s and is also held in the Province’s own right.'
+    ],
+    mantling: [
+      'Out of the helmet flows the mantling, red lined with white, curling to points on either side. The same two colours twist into a wreath under the crown.',
+      'Red and white are Canada’s official colours, and the fact sheet reads them as the British and the French.'
+    ],
+    chief: [
+      'Now the shield. Across its top runs the Royal Union Flag, a small gold crown at its centre.',
+      'It stands for B.C.’s past as a British colony. In the design the Province adopted in 1895 the flag was at the foot of the shield; the grant of 1906 put it on top.'
+    ],
+    sun: [
+      'At the foot of the shield, a gold half sun spreads its rays over the stripes.',
+      'It is a setting sun, and the fact sheet says what it marks: British Columbia as the westernmost province in Canada. Keep it in mind for the motto.'
+    ],
+    waves: [
+      'Behind the sun the field is white, crossed by three wavy blue stripes.',
+      'The fact sheet reads the white and blue together, B.C. between the Pacific Ocean and the snow-capped Rocky Mountains. The register reads the blue alone, as the Pacific.'
+    ],
+    elk: [
+      'Two animals hold up the shield. On the left, an elk, a wapiti stag, rears on its hind legs.',
+      'It stands for the former colony of Vancouver Island.'
+    ],
+    ram: [
+      'On the right, a white bighorn ram, its horns and hooves gold.',
+      'It stands for the former Colony of British Columbia, on the mainland. Facing each other across the shield, the two are the colonies that united in 1866.'
+    ],
+    motto: [
+      'Under the shield, on a scroll, the motto: SPLENDOR SINE OCCASU, splendour without diminishment.',
+      'Occasus is Latin for the setting of the sun, so the motto answers the sun above it: setting, and never diminished.'
+    ],
+    garland: [
+      'At the foot, Pacific dogwood: flowers under the animals’ hooves and a garland winding round the scroll.',
+      'It is the same flower that collars the lion at the top. The arms begin and end with the provincial flower.'
+    ]
   }
 }
 

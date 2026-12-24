@@ -33,12 +33,16 @@ import explosionThumb from './noxious-weeds/explosion-in-slow-motion.thumb.jpg'
 import expoDavidsonThumb from './expo-86/thumbnail.jpg'
 import expoFiorucciThumb from './expo-86/expo-86-fiorucci.thumb.jpg'
 import ourBritishColumbiaThumb from './expo-86/our-british-columbia.thumb.jpg'
+import coatOfArmsThumb from './coat-of-arms/coat-of-arms.thumb.webp'
+import coatOfArms1895Thumb from './coat-of-arms/coat-of-arms-1895.thumb.webp'
+import coatOfArms1906Thumb from './coat-of-arms/coat-of-arms-1906.thumb.webp'
 
 // Each poster's drawing and parts, fetched when it is opened.
 const forestService = (id) => () => import('./forest-service/index.js').then((module) => module.loaderFor(id)())
 const noxiousWeeds = (id) => () => import('./noxious-weeds/index.js').then((module) => module.loaderFor(id)())
 const expo86 = (id) => () => import('./expo-86/index.js').then((module) => module.loaderFor(id)())
 const campaign = (id) => () => import('./forest-service/campaign.js').then(({ loaders }) => loaders[id]())
+const coatOfArms = (id) => () => import('./coat-of-arms/index.js').then((module) => module.loaderFor(id)())
 const ruleOfRoad = (id) => () => import('./rule-of-road/index.js').then((module) => module.loaderFor(id)())
 const LOADERS = {
   'rule-of-road-1920': ruleOfRoad('rule-of-road-1920'),
@@ -71,7 +75,10 @@ const LOADERS = {
   'explosion-in-slow-motion': noxiousWeeds('explosion-in-slow-motion'),
   'expo-86-davidson': expo86('expo-86-davidson'),
   'expo-86-fiorucci': expo86('expo-86-fiorucci'),
-  'our-british-columbia': expo86('our-british-columbia')
+  'our-british-columbia': expo86('our-british-columbia'),
+  'coat-of-arms-1895': coatOfArms('coat-of-arms-1895'),
+  'coat-of-arms-1906': coatOfArms('coat-of-arms-1906'),
+  'coat-of-arms': coatOfArms('coat-of-arms')
 }
 
 const THUMBNAILS = {
@@ -105,7 +112,10 @@ const THUMBNAILS = {
   'explosion-in-slow-motion': explosionThumb,
   'expo-86-davidson': expoDavidsonThumb,
   'expo-86-fiorucci': expoFiorucciThumb,
-  'our-british-columbia': ourBritishColumbiaThumb
+  'our-british-columbia': ourBritishColumbiaThumb,
+  'coat-of-arms-1895': coatOfArms1895Thumb,
+  'coat-of-arms-1906': coatOfArms1906Thumb,
+  'coat-of-arms': coatOfArmsThumb
 }
 
 const postersOf = (series) => series.posters
