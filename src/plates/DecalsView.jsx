@@ -1,7 +1,7 @@
 // The renewal decals: a sticker a year on the plate's corner, in place of a new plate, from 1970 to the
 // end of decals. The list is a third way into the plates (PlatesView.jsx holds its toolbar and its
-// place in the address); each decal opens on a page of its own, with BCpl8s's photograph beside the
-// drawing and the plates that take it. The records, drawings and photographs are PlateForge's
+// place in the address); each decal opens on a page of its own, with the plates that take it, and
+// BCpl8s's photograph behind its "i". The records, drawings and photographs are PlateForge's
 // (vendor/plateforge/src/embed/decals.ts).
 
 import { useEffect, useState } from 'react'
@@ -114,25 +114,15 @@ export const DecalViewer = ({ decal, order, onOpen, onClose, onPlate }) => {
         <div className="ui-titled">
           <h2>{decal.label}</h2>
           <InfoDialog title="About this decal">
-            {specimen?.reviewNote && <p>{specimen.reviewNote}</p>}
+            {photo && <img className="plate__decal-photo" src={photo} alt={`Photograph of a ${decal.label} decal`} />}
             <p><a href={decal.image} target="_blank" rel="noreferrer">The photograph on BCpl8s</a></p>
+            {specimen?.reviewNote && <p>{specimen.reviewNote}</p>}
             <h3>The decals</h3>
             <AboutDecals />
           </InfoDialog>
         </div>
         <p className="plate__meta">{decal.colours}</p>
-        <div className="plate__decal-pair">
-          <figure>
-            <DecalDrawing decal={decal} className="plates__decal" />
-            <figcaption>Drawing</figcaption>
-          </figure>
-          {photo && (
-            <figure>
-              <img src={photo} alt={`Photograph of a ${decal.label} decal`} />
-              <figcaption>Photograph · BCpl8s</figcaption>
-            </figure>
-          )}
-        </div>
+        <DecalDrawing decal={decal} className="plates__decal" />
       </div>
 
       <section className="plate__decal-plates" aria-labelledby="decal-plates">
