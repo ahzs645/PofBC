@@ -17,13 +17,32 @@ const checkedOut = existsSync(new URL('bc.ts', EMBED))
 test('the PlateForge submodule is checked out with its embed entry points', () => {
   assert.ok(checkedOut, 'vendor/plateforge is empty or too old: run `git submodule update --init --recursive`')
   assert.ok(existsSync(new URL('index.ts', EMBED)))
+  assert.ok(existsSync(new URL('model.ts', EMBED)))
 })
 
-test('vite.config.js aliases plateforge and plateforge/bc to those entry points', () => {
+test('vite.config.js aliases plateforge, plateforge/bc and plateforge/model to those entry points', () => {
   const config = readFileSync(new URL('../../vite.config.js', import.meta.url), 'utf8')
   assert.match(config, /vendor\/plateforge\/src\/embed\//)
   assert.match(config, /find: \/\^plateforge\\\/bc\$\/, replacement: plateforge\('bc\.ts'\)/)
   assert.match(config, /find: \/\^plateforge\$\/, replacement: plateforge\('index\.ts'\)/)
+  assert.match(config, /find: \/\^plateforge\\\/model\$\/, replacement: plateforge\('model\.ts'\)/)
+})
+
+test('three.js loads only when a plate is shown in 3D', () => {
+  const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
+  assert.match(read('PlateViewer.jsx'), /lazy\(\(\) => import\('\.\/PlateModel\.jsx'\)\)/)
+  for (const name of ['PlatesView.jsx', 'PlateViewer.jsx', 'PlatesTimeline.jsx']) {
+    assert.doesNotMatch(read(name), /from '(three|plateforge\/model|\.\.\/badges\/.*|\.\/PlateModel\.jsx)'/)
+  }
+})
+
+test('the plate page, the cards and the photograph comparison show the drawing embossed by the 3D shape', { skip: !checkedOut }, () => {
+  const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
+  for (const name of ['PlatesView.jsx', 'PlateViewer.jsx', 'RelatedPlateCards.jsx']) assert.match(read(name), /<PlateDrawing /, name)
+  assert.match(readFileSync(new URL('src/ui/SpecimenOverlay.tsx', PLATEFORGE), 'utf8'), /<PlateDrawing /)
+  // The light's code comes with the first plate lit, and needs no three.js.
+  assert.match(readFileSync(new URL('src/ui/PlateDrawing.tsx', PLATEFORGE), 'utf8'), /import\('\.\/emboss'\)/)
+  for (const name of ['src/ui/emboss.ts', 'src/model3d/light.ts', 'src/model3d/prepare.ts']) assert.doesNotMatch(readFileSync(new URL(name, PLATEFORGE), 'utf8'), /from '(three|.*\/three)'/)
 })
 
 test('every font package the embed imports is installed at PlateForge’s pinned version', { skip: !checkedOut }, () => {
@@ -55,4 +74,14 @@ test('the timeline packs a family into lanes that never overlap, and steps betwe
   assert.ok(inUse(formats[0], 1913) && inUse(formats[0], 1917) && !inUse(formats[0], 1918))
   // A design's first year, and the year after its last, within the span.
   assert.deepEqual(changeYears(formats, [1913, 1930]), [1913, 1915, 1916, 1918, 1924, 1925])
+})
+
+test('a plate with no known date stays off the timeline without breaking it', async () => {
+  const { changeYears, inDecade, inUse, lanesOf, spanOf } = await import('./timeline.js')
+  const undated = { id: 'undated' }, formats = [undated, { id: 'a', period: [1913, 1917] }]
+  assert.deepEqual(spanOf(formats), [1913, 1917])
+  assert.deepEqual(lanesOf(formats).flat().map((f) => f.id), ['a'])
+  assert.deepEqual(changeYears(formats, [1913, 1917]), [1913])
+  assert.equal(inUse(undated, 1913), false)
+  assert.equal(inDecade(undated, 1910), false)
 })

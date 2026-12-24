@@ -1073,7 +1073,7 @@ A new photo alone cannot generate the underlying geometry.
 ## Licence plates
 
 **Licence Plates** in the title menu (`?view=plates`) shows British Columbia's licence plates from
-[PlateForge](https://github.com/ahzs645/plateforge), a git submodule at `vendor/plateforge`: 447
+[PlateForge](https://github.com/ahzs645/plateforge), a git submodule at `vendor/plateforge`: 533
 designs in 16 families (passenger, commercial, farm, trailer, motorcycle, trade, industrial,
 carrier, specialty, consular, amateur radio, official, events, municipal, bicycle and samples), each
 family laid out era by era from 1904 to today. Periods PlateForge documents but has not drawn are
@@ -1098,16 +1098,38 @@ tab, decal, finish, lettering and whatever else the format offers. **New serial*
 valid serial, keeping the appearance choices. The viewer shows the plate's era, PlateForge's
 description and caveats, and its sources (BCpl8s chapters, mostly). It downloads the plate as SVG
 or PNG, with its fonts embedded, and links to the same design in the full PlateForge editor.
+The drawing is embossed by the plate's own 3D shape, not by drawn shading: PlateForge lights the same height
+map the 3D view is cut from and lays that light over the flat artwork, on the cards, the open plate, its
+PNG and SVG, and **Compare overlay** beside a photographed specimen, where **Show only the differences**
+leaves what the photograph and the reconstruction disagree on. **Embossed drawing** turns it off.
 **Research lettering** switches between the letters traced from source photographs and
 PlateForge's earlier dies, as PlateForge's own inspector does. These are research reconstructions,
 not issued registrations. PlateForge marks samples, prototypes, souvenirs and uncertain designs,
 and the cards carry those labels.
 
+**3D** on an open plate builds it as an object from the same drawing: a leather, porcelain, tin,
+cardboard, brass or pressed-metal body with the lettering raised or fixed on, and renewal tabs, strips
+and bolts as separate pieces (`src/plates/PlateModel.jsx`, on the badges' stage). It follows the
+edited serial, and **Pressed**, **Porcelain** and **Leather** remake any plate in another material,
+saying what the original was. The address keeps it: `?view=plates&plate=1953&model=made`,
+`&model=porcelain`. It downloads as PNG (the view on screen), GLB (the model in colour, in metres) and
+STL (one solid with a flat back, in millimetres, for 3D printing), beside the plate's SVG. The
+materials are the ones recorded for each design; thickness, relief and the back are typical of the
+material, not measured, and the viewer says so. three.js is loaded only when a plate is first shown
+in 3D.
+
+A plate with raised lettering also shows how it was pressed. **Into steel** strikes the letters between
+matched dies, with crisp edges; **Into rubber** strikes them against a rubber pad, with soft edges. Each
+plate opens the way BCpl8s records its dies being used, and says so when that isn't recorded and steel
+is assumed. **Dies** shows the blocks themselves: the letter dies, and above them the hollow dies turned
+over (they read backwards) or the rubber pad. They download as GLB and STL too. The letters are the
+plate's own; block sizes, depths and edge slopes are estimates. Addresses: `&press=rubber`, `&show=dies`.
+
 The view (`src/plates/`) is only the site's chrome. Everything else comes from PlateForge's embed
 entry points, documented in its [`docs/embed.md`](vendor/plateforge/docs/embed.md):
 `plateforge/bc` registers the B.C. region alone, and `plateforge` provides the renderer, the seeded
-samples, export, and the family → era grouping PlateForge's own gallery uses. Both are aliased
-in `vite.config.js` to the submodule's TypeScript source, which Vite compiles as it does Patcher's.
+samples, export, and the family → era grouping PlateForge's own gallery uses; `plateforge/model`
+builds the 3D. All are aliased in `vite.config.js` to the submodule's TypeScript source, which Vite compiles as it does Patcher's.
 The plates' fonts (Barlow Condensed, Noto Sans and Serif, Pinyon Script, Noto Sans Canadian
 Aboriginal) are `@fontsource` dependencies here, pinned to the versions PlateForge's font manifest
 records, since its export checks each face against that manifest. PlateForge keeps its Chinese,

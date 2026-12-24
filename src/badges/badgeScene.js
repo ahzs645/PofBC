@@ -59,7 +59,10 @@ const LIGHTING = {
   enamel: { exposure: 0.8, environment: 0.6, lights: 0.45 },
   // Painted boards and timber outdoors (src/signs/fire-danger/SignModel.jsx): brighter than a
   // printed button, so a sign's colours read at a distance, without the room's reflections.
-  sign: { exposure: 0.75, environment: 0.7, lights: 0.75 }
+  sign: { exposure: 0.75, environment: 0.7, lights: 0.75 },
+  // Licence plates (src/plates/PlateModel.jsx): paint keeps the drawing's own colours, so the tone
+  // curve is the neutral one, which leaves mid-tones alone; polished metal still has the room.
+  plate: { exposure: 0.8, environment: 0.62, lights: 0.62, neutral: true }
 }
 
 export class BadgeScene {
@@ -115,6 +118,7 @@ export class BadgeScene {
     this.reach = 65
     this.viewName = 'oblique'
     this.fitWidth = false
+    this.frame = null
   }
 
   /**
@@ -123,10 +127,11 @@ export class BadgeScene {
    * polished metal, a diffuse surface washes out. A model that is not `bendable` skips the
    * curvature's preparation, and `bend` leaves it as it is.
    */
-  setModel (group, { metal = 'gold', bendable = true, study = false, surfaces, view = this.viewName } = {}) {
+  setModel (group, { metal = 'gold', bendable = true, study = false, surfaces, view = this.viewName, frame = false } = {}) {
     this.clearModel()
     const light = LIGHTING[metal] ?? LIGHTING.metal
     this.renderer.toneMappingExposure = light.exposure * (study ? 0.85 : 1)
+    this.renderer.toneMapping = light.neutral ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping
     const silver = study && metal === 'silver'
     if (silver) this.studio ??= silverStudio(this.renderer)
     // Camera moves leave the badge and its lights fixed. Reuse the study's
@@ -135,7 +140,7 @@ export class BadgeScene {
     this.renderer.shadowMap.needsUpdate = true
     this.scene.environment = silver ? this.studio.texture : this.environment
     const pin = metal === 'printed' || metal === 'enamel'
-    this.reverseLight.intensity = pin ? 1.35 : 0
+    this.reverseLight.intensity = pin || frame ? 1.35 : 0
     this.scene.environmentRotation.y = pin ? 0.65 : 0
     this.scene.environmentIntensity = light.environment
     this.lights.forEach((one, i) => { one.intensity = [3.4, 1.7, 1.3][i] * light.lights })
@@ -145,6 +150,9 @@ export class BadgeScene {
     const box = new THREE.Box3().setFromObject(group)
     const size = box.getSize(new THREE.Vector3())
     this.reach = Math.max(size.x, size.y)
+    // A licence plate is twice as wide as it is tall: framed by its longer side alone, it would sit
+    // small in a wide pane.
+    this.frame = frame ? { width: size.x, height: size.y } : null
     group.traverse((o) => {
       if (!o.isMesh) return
       o.castShadow = true
@@ -163,7 +171,7 @@ export class BadgeScene {
     shadow.updateProjectionMatrix()
     this.curvature = bendable ? new PreparedBadgeCurvature(group, { maxEdgeLength: Math.max(0.8, this.reach / 36), maxVertices: 2_400_000, surfaces }) : null
     this.controls.minDistance = this.reach * 0.9
-    this.controls.maxDistance = this.reach * 3.6
+    this.controls.maxDistance = this.reach * this.stand * 2.06
     this.setView(view)
   }
 
@@ -223,6 +231,12 @@ export class BadgeScene {
     return result
   }
 
+  /**
+   * How far the presets stand from the object, in lengths of its longer side. A framed object is seen
+   * from further back through a longer lens, so its near end stays in the picture when it is turned.
+   */
+  get stand () { return this.frame ? 2.8 : 1.75 }
+
   setView (name) {
     this.stopFlight()
     if (this.reach) this.controls.minDistance = this.reach * 0.9
@@ -230,7 +244,7 @@ export class BadgeScene {
     // The pin photos show the reverse straight on, including the fastening.
     const [x, y, z] = this.fitWidth && this.viewName === 'back' ? [0, 0, -1] : VIEWS[this.viewName]
     // At the side of a square pin the near edge is half a width closer.
-    const distance = this.reach * (this.fitWidth && this.viewName === 'side' ? 2 : 1.75)
+    const distance = this.reach * (this.fitWidth && !this.frame && this.viewName === 'side' ? 2 : this.stand)
     this.camera.position.set(x, y, z).normalize().multiplyScalar(distance)
     this.camera.up.set(0, 1, 0)
     if (this.viewName === 'top') this.camera.up.set(0, 0, -1)
@@ -298,7 +312,11 @@ export class BadgeScene {
     // The story panel and phone orientation can change the pane after a preset
     // is selected. Widen the lens to keep the object in frame while preserving
     // the reader's orbit, zoom and point of focus.
-    if (this.fitWidth) this.camera.zoom = Math.min(1, this.camera.aspect / 0.95)
+    if (this.frame) {
+      // What the lens sees at the presets' distance, over the size of the object with a margin round it.
+      const seen = 2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * this.reach * this.stand
+      this.camera.zoom = Math.min(seen / this.frame.height, seen * this.camera.aspect / this.frame.width) / 1.2
+    } else if (this.fitWidth) this.camera.zoom = Math.min(1, this.camera.aspect / 0.95)
     // A clip range local to the badge keeps the depth precision its thin layers need.
     const distance = this.camera.position.distanceTo(this.controls.target)
     this.camera.near = Math.max(1, distance - this.reach)

@@ -30,3 +30,5 @@
 .object-links a:hover { border-color: currentColor; text-decoration: underline; }
 .object-links img { width: 34px; height: 34px; object-fit: contain; }
 .object-links span { overflow-wrap: anywhere; }
+.object-links__plate { width: 96px; flex: none; }
+.object-links__plate svg { display: block; width: 100%; height: auto; }

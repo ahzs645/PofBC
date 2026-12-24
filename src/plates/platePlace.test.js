@@ -57,3 +57,18 @@ test('decade filtering includes designs in use at either boundary', () => {
   }
   for (const period of [[1940, 1949], [1960, 1965]]) assert.equal(inDecade({period}, 1950), false)
 })
+
+test('a plate shown in 3D keeps its material in the address, and only while it is open', () => {
+  const place = {family: 'carrier', subtype: null, plate: 'carrier-mc-1972', specimen: null, year: null, model: 'porcelain'}
+  const url = plateUrl('https://example.test/PofBC/?view=plates', place)
+  assert.equal(url.searchParams.get('model'), 'porcelain')
+  assert.deepEqual(readPlatePlace(url.search, catalogue), place)
+  assert.equal(plateUrl(url, {...place, model: null}).searchParams.has('model'), false)
+  assert.equal(plateUrl(url, {...place, plate: null}).searchParams.has('model'), false)
+  assert.equal('model' in readPlatePlace('?plate=carrier-mc-1972&model=marble', catalogue), false)
+  assert.equal('model' in readPlatePlace('?model=made', catalogue), false)
+  const dies = {...place, model: 'made', press: 'rubber', show: 'dies'}, link = plateUrl(url, dies)
+  assert.deepEqual(readPlatePlace(link.search, catalogue), dies)
+  assert.equal(/press|show/.test(plateUrl(link, {...dies, model: null}).search), false)
+  assert.equal('press' in readPlatePlace('?plate=carrier-mc-1972&press=rubber&show=dies', catalogue), false)
+})

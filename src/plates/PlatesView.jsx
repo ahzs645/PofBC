@@ -9,11 +9,13 @@
 // scrubbed or played like the government's, with the plates in use in the chosen year under it.
 //
 // The place is kept in the address bar (`?view=plates&family=commercial`, `?view=plates&plate=1953`,
-// `?view=plates&year=1953`), so a link to a family, a year or one plate opens it there.
+// `?view=plates&year=1953`), so a link to a family, a year or one plate opens it there. A plate shown in
+// 3D adds `model=made`, or the material it is remade in (`model=porcelain`); `show=dies` shows the dies
+// that pressed it, and `press=rubber` or `press=steel` what they pushed it into, when not as made.
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BRITISH_COLUMBIA } from 'plateforge/bc'
-import { PlateView, formatSearchText, formatsForFamily, regionFamilies, regionSections, regionSubtypes, samplePlate, setupPlates, statusBadge } from 'plateforge'
+import { PlateDrawing, formatSearchText, formatsForFamily, regionFamilies, regionSections, regionSubtypes, samplePlate, setupPlates, statusBadge } from 'plateforge'
 import { writeHistory } from '../site/browserHistory.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
 import { searchFor } from '../site/navigation.jsx'
@@ -23,7 +25,7 @@ import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { readAddressText } from '../site/useAddressText.js'
 import { PlateViewer } from './PlateViewer.jsx'
 import { YearTimeline } from './PlatesTimeline.jsx'
-import { inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
+import { dated, inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
 import { readPlatePlace, plateUrl } from './platePlace.js'
 import './plates.css'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
@@ -71,7 +73,7 @@ const LazyPlate = ({ format }) => {
   }, [shown])
   return (
     <span ref={box} className="plates__thumb">
-      {shown && <PlateView plate={samplePlate(REGION, format)} className="plates__art" />}
+      {shown && <PlateDrawing plate={samplePlate(REGION, format)} detail={600} className="plates__art" />}
     </span>
   )
 }
@@ -177,7 +179,7 @@ export const PlatesView = () => {
     .filter(family => family.formats.length), [chosen, place.subtype])
   const rows = useMemo(() => (chosen
     ? lanesOf(scopedFamilies[0]?.formats ?? []).map((formats, index) => ({ id: `lane-${index}`, label: '', formats }))
-    : scopedFamilies.map((family) => ({ id: family.id, label: family.label, formats: family.formats }))), [chosen, scopedFamilies])
+    : scopedFamilies.map((family) => ({ id: family.id, label: family.label, formats: dated(family.formats) }))), [chosen, scopedFamilies])
   const using = useMemo(() => {
     if (mode !== 'year') return []
     const words = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean)
@@ -217,7 +219,11 @@ export const PlatesView = () => {
         next={order[at + 1]?.format ?? null}
         specimenId={place.specimen}
         onSpecimen={(specimen) => go({ ...place, specimen: specimen.id })}
-        onOpen={(format) => go({ ...place, plate: format.id, specimen: null })}
+        model={place.model ?? null}
+        press={place.press ?? null}
+        show={place.show ?? 'plate'}
+        onModel={(change) => go({ ...place, ...change })}
+        onOpen={(format) => go({ ...place, plate: format.id, specimen: null, press: null })}
         onClose={close}
       />
     )

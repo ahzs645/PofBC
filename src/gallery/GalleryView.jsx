@@ -63,6 +63,7 @@ import { SiblingDirectory } from './SiblingDirectory.jsx'
 import { SIBLING_DIRECTORIES } from './siblingDirectories.js'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
+import { RelatedPlates } from '../plates/RelatedPlates.jsx'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { movedGalleryPlace } from './movedGalleryPlaces.js'
 import { galleryPlaceUrl } from './galleryPlace.js'
@@ -1264,6 +1265,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         <OpenMark entry={open} openId={openId} onChooseVersion={(id) => go(collectionId, id)} />
         <RelatedFlags view="gallery" id={collection?.id} mark={open.id} />
         <RelatedObjects place={{ view: 'gallery', logos: collection?.id, mark: open.id }} />
+        <RelatedPlates collection={collection?.id} mark={open.id} />
         {markTimeline && (
           <section className="gallery__history" aria-labelledby="mark-history">
             <h2 id="mark-history" className="gallery__shelf-title">{markTimeline.label} through time</h2>
@@ -1382,6 +1384,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       <p className="gallery__intro">{collection.intro}</p>
       <RelatedFlags view="gallery" id={collection.id} />
       <RelatedObjects place={{ view: 'gallery', logos: collection.id }} />
+      <RelatedPlates collection={collection.id} />
       {councilTimeline && <a className="gallery__graph-link" href="#council-timeline-heading">Organization and logo timeline ↓</a>}
       {collection.relatedGenerator && onOpenInGenerator && (
         <button type="button" className="gallery__graph-link" onClick={() => onOpenInGenerator({ era: collection.relatedGenerator.era })}>
