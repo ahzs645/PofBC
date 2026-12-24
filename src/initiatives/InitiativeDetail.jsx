@@ -4,12 +4,12 @@ import { useSiteTheme } from '../site/useTheme.js'
 import { BrandGuide } from './BrandGuide.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { TabList } from '../site/ui/TabList.jsx'
-import { Disclosure } from '../site/Disclosure.jsx'
 import { fileOf, imagesOf, resolveInitiativeSelection } from './initiativeModel.js'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { InitiativeParts, RelatedLinks, coverFile, openLabel } from './InitiativeParts.jsx'
 import './initiativeDetail.css'
 import { assetUrl } from '../site/assetUrl.js'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { Select } from '../site/ui/Select.jsx'
 
 const InitiativeContext = createContext(null)
@@ -234,9 +234,13 @@ const AddressInventory = ({ inventory }) => {
 
 const SourceRegister = ({ section }) => {
   const { initiative } = useInitiative()
+  const list = <ol className="initiative__source-list">{initiative.sources.map((source) => <li key={source.id}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}<Arrow /></a> : <strong>{source.title}</strong>}{source.date && <span>{datesInText(source.date)}</span>}{(source.description || source.note || source.citation) && <p>{source.description ?? source.note ?? source.citation}</p>}</li>)}</ol>
+  // The list is what the tab was opened for; where the tab also holds an inventory to work with, it is behind an "i".
+  if (!section.inventory) return list
+  const title = `Source library · ${initiative.sources.length} references`
   return <>
-    <Disclosure className="initiative__source-list" summary={`Source library · ${initiative.sources.length} references`}><ol>{initiative.sources.map((source) => <li key={source.id}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}<Arrow /></a> : <strong>{source.title}</strong>}{source.date && <span>{datesInText(source.date)}</span>}{(source.description || source.note || source.citation) && <p>{source.description ?? source.note ?? source.citation}</p>}</li>)}</ol></Disclosure>
-    {section.inventory && <AddressInventory inventory={section.inventory} />}
+    <InfoDialog title={title} label={title}>{list}</InfoDialog>
+    <AddressInventory inventory={section.inventory} />
   </>
 }
 

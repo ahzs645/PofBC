@@ -47,13 +47,9 @@
 .gov-money__list .gov-muted { font-size: 12px; }
 .gov-money .gov-show-more { margin-top: 10px; }
 
-.gov-money__sources { margin-top: 14px; font-size: 13px; }
-.gov-money__sources .source-list { margin-top: 6px; --ink-muted: var(--gov-ink-4); }
-.gov-money__sources a { color: inherit; text-decoration: underline; text-decoration-color: var(--gov-mid); text-underline-offset: 3px; }
-
 /* The detailed parts (MoneyParts.jsx): budget and actual, revenue and expense, from ministries. */
 .gov-money__part { margin: 4px 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--gov-outline); }
-.gov-money__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.gov-money__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .gov-money__head .gov-card__subheading { margin: 0; }
 .gov-money__table-heading { margin-top: 4px; }
 .gov-money__year { font-size: 13px; color: var(--gov-ink-3); font-variant-numeric: tabular-nums; }

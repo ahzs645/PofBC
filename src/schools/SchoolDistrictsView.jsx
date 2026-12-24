@@ -8,6 +8,7 @@ import { SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { CURRENT_DISTRICTS, SCHOOL_DIRECTORY_SOURCE, SCHOOL_DISTRICTS_AS_OF, DISTRICT_COUNTS, districtById, districtPlace, searchDistricts, connectionsOf, districtHistory, districtSources, formatHistoryDate, establishmentLabel, primaryDistrictLogo } from './districts.js'
@@ -112,7 +113,10 @@ const DATE_NOTES = { year: 'Year recorded', month: 'Month recorded', 'report-per
 const DistrictTimeline = ({ district }) => {
   const events = districtHistory(district)
   return <section className="schools__section" id="district-history" aria-labelledby="district-history-title">
-    <div className="schools__section-heading"><h3 id="district-history-title">History</h3></div>
+    <div className="schools__section-heading"><div className="ui-titled">
+      <h3 id="district-history-title">History</h3>
+      {district.notes.length > 0 && <InfoDialog title="Research notes and remaining questions"><ul className="schools__notes">{district.notes.map((note, i) => <li key={i}>{datesInText(note)}</li>)}</ul></InfoDialog>}
+    </div></div>
     {events.length ? <HistoryTimeline events={events.map((event, i) => ({
       key: `${event.type}-${event.date}-${i}`,
       date: formatHistoryDate(event.date),
@@ -125,7 +129,6 @@ const DistrictTimeline = ({ district }) => {
       </>,
       sources: sourceLink(event)
     }))} /> : <p className="schools__empty">No establishment date verified yet. The sources below are the starting points.</p>}
-    {district.notes.length > 0 && <Disclosure className="schools__notes" summary="Research notes and remaining questions"><ul>{district.notes.map((note, i) => <li key={i}>{datesInText(note)}</li>)}</ul></Disclosure>}
   </section>
 }
 
@@ -159,7 +162,12 @@ const DrawnLogo = ({ district, entry, collection }) => {
 const DistrictLogos = ({ district }) => {
   const drawn = useContext(GalleryLogos)(district)
   return <section className="schools__section" id="district-logos" aria-labelledby="district-logos-title">
-  <div className="schools__section-heading"><h3 id="district-logos-title">Logos</h3>{district.assets.length > 0 && <SiteLink to={{ view: 'gallery', logos: `collected-${district.id}` }}>Open in Logos →</SiteLink>}</div>
+  <div className="schools__section-heading"><div className="ui-titled">
+    <h3 id="district-logos-title">Logos</h3>
+    <InfoDialog title="About these logos">
+      <p>Each design opens with the same SVG as the Logos gallery. Some preview colours change with the page theme. Downloads keep the original inks. Website capture dates record when the artwork was seen.</p>
+    </InfoDialog>
+  </div>{district.assets.length > 0 && <SiteLink to={{ view: 'gallery', logos: `collected-${district.id}` }}>Open in Logos →</SiteLink>}</div>
   {drawn ? <div className="schools__artworks">{drawn.entries.map((entry) => <DrawnLogo key={entry.id} district={district} entry={entry} collection={drawn.collection} />)}</div> : district.assets.length ? <div className="schools__artworks">{district.assets.map((asset) => <figure key={asset.id} className="schools__artwork">
     <div className="schools__artwork-image" data-dark={asset.darkBackground || asset.displayBackground || undefined}><img src={assetUrl(asset.previewFile ?? asset.file)} alt={asset.label} loading="lazy" /></div>
     <figcaption><div className="schools__artwork-meta"><strong>{asset.label}</strong><span className="schools__badge">{asset.reconstruction ? 'Reconstruction' : asset.isVector ? 'Source vector' : 'Published image'} · {asset.format.toUpperCase()}</span></div>
@@ -171,7 +179,6 @@ const DistrictLogos = ({ district }) => {
       <div className="schools__artwork-links"><a href={assetUrl(asset.file)} download>Download {asset.format.toUpperCase()}</a><External href={asset.sourcePage ?? asset.sourceUrl}>{asset.sourceKind === 'district-recruitment-profile' ? 'District employer profile' : asset.reconstruction ? 'Source reference' : 'Official source'}</External></div>
     </figcaption>
   </figure>)}</div> : <p className="schools__empty">{district.logoNotes || 'An original logo or seal has not yet been collected for this district.'}</p>}
-  <p className="schools__caption">Each design opens with the same SVG as the Logos gallery. Some preview colours change with the page theme. Downloads keep the original inks. Website capture dates record when the artwork was seen.</p>
 </section>
 }
 

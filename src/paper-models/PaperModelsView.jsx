@@ -17,6 +17,7 @@ import { readAddressText } from '../site/useAddressText.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { PACKCAD_EDITOR_URL, PAPER_MODEL_SERIES, filesOf, modelById, sheetWords } from './catalogue.js'
 import { PackcadFrame, usePackcadViewer } from './PackcadFrame.jsx'
 import { STAGE_GROUND, stagesOf, viewerSrc } from './packcadFrame.js'
@@ -185,19 +186,20 @@ export const PaperModelsView = () => {
             <div><dt>Board</dt><dd>{model.board}</dd></div>
           </dl>
 
-          <ul className="paper-models__notes">
-            {model.instructions.map((line) => <li key={line}>{line}</li>)}
-            <li>{datesInText(model.series.note)}</li>
-          </ul>
-
           <div className="paper-models__downloads">
             <a className="paper-models__download" href={`${BASE}${files.pdf}`} download>Printable PDF</a>
             <a href={`${BASE}${files.json}`} download>PackCAD project (.json)</a>
             <a href={PACKCAD_EDITOR_URL} target="_blank" rel="noreferrer">Open PackCAD</a>
           </div>
-          <p className="paper-models__fineprint">
-            The PDF carries the editable project: drop it onto PackCAD to reopen the model with its folding stages.
-          </p>
+          <div>
+            <InfoDialog title="Printing and folding" label="Printing and folding">
+              <ul className="paper-models__notes">
+                {model.instructions.map((line) => <li key={line}>{line}</li>)}
+                <li>{datesInText(model.series.note)}</li>
+              </ul>
+              <p>The PDF carries the editable project: drop it onto PackCAD to reopen the model with its folding stages.</p>
+            </InfoDialog>
+          </div>
 
           {model.related.length > 0 && (
             <p className="paper-models__related">

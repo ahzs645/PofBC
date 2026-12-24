@@ -2,7 +2,7 @@ import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { DirectoryTools, DirectorySearch, DirectoryFilter, DirectoryStatus } from '../site/ui/Directory.jsx'
-import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import {
   POLICE_EVENTS, POLICE_FAMILIES, POLICE_EVENT_TYPES, POLICE_EVENT_STATUSES,
   POLICE_HISTORY_GAPS, policeRecordById, policeEventById, policeEventSources,
@@ -54,6 +54,15 @@ export const PoliceEventCard = ({ event, onSelect, onFocus, currentId, compact =
   </article>
 }
 
+/** What the transitions are, how their dates read and what is still open, for the "i" beside the heading. */
+export const HistoryGuide = ({ gaps }) => <>
+  <p>{POLICE_EVENTS.length} sourced events. These are documented histories, not a complete census of every former department. A transfer of local service does not establish the creation of its new provider.</p>
+  <dl className="police__scope-guide">{POLICE_EVENT_TYPES.map((type) => <div key={type.id}><dt>{type.label}</dt><dd>{type.description}</dd></div>)}</dl>
+  <p>Year-only and month-only dates retain their source’s precision. An appointment, legal designation, operational start and later artwork sighting can be different events. Planned and proposed changes do not establish completed successors.</p>
+  <p>Historical badges and logos remain attached to their own service records and source dates. A service transition alone does not date the adoption of an identity.</p>
+  {gaps.length > 0 && <><h3>Documented gaps and disagreements</h3><ul className="police__notes">{gaps.map((gap, index) => <li key={`${gap.serviceId}-${index}`}><strong>{policeRecordById(gap.serviceId)?.name ?? gap.serviceId}.</strong> {datesInText(gap.note)}{gap.sourceIds?.length > 0 && <div className="police__event-sources">{policeEventSources(gap).map((source) => <ExternalLink key={source.id} href={source.url}>{source.title}</ExternalLink>)}</div>}</li>)}</ul></>}
+</>
+
 export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }) => {
   const [limit, setLimit] = useState(24)
   const [notice, setNotice] = useState('')
@@ -88,9 +97,11 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
   return <section className="police-history" aria-labelledby="police-history-heading">
     <header className="police-history__header">
       <p className="police__eyebrow">Organizations through time</p>
-      <h3 id="police-history-heading" ref={headingRef} tabIndex={-1}>{focused?.title ?? family?.title ?? 'Connected police history'}</h3>
+      <div className="ui-titled">
+        <h3 id="police-history-heading" ref={headingRef} tabIndex={-1}>{focused?.title ?? family?.title ?? 'Connected police history'}</h3>
+        <InfoDialog title="How to read the connections">{() => <HistoryGuide gaps={gaps} />}</InfoDialog>
+      </div>
       <p>{family?.description ?? 'Follow the services involved in an amalgamation, separation, name change or transfer of responsibility. Each transition carries its own date and evidence, and appears on every participating service’s page.'}</p>
-      <p className="police__muted">{POLICE_EVENTS.length} sourced events. These are documented histories, not a complete census of every former department. A transfer of local service does not establish the creation of its new provider.</p>
     </header>
     <DirectoryTools label="Find transitions">
       <DirectorySearch label="Search history" value={place.query} placeholder="Name, place, change or year" onChange={(query) => filter({ query })} />
@@ -116,11 +127,5 @@ export const PoliceHistory = ({ place, onChange, onSelect, onFocus, headingRef }
       : shown.length ? <ol ref={listRef} className="police-history__events">{shown.map((event) => <li key={event.id} tabIndex={-1}><PoliceEventCard event={event} onSelect={onSelect} onFocus={focused ? undefined : onFocus} /></li>)}</ol>
         : <div className="police__empty"><h4>No transitions match these filters</h4><p>Try a service name, another change type, or all connected histories.</p></div>}
     {!place.event && shown.length < results.length && <button className="button button--ghost police__more" type="button" onClick={showMore}>Show {Math.min(24, results.length - shown.length)} more events</button>}
-    <Disclosure summary="How to read the connections" hint="Types, dates and unresolved history">
-      <dl className="police__scope-guide">{POLICE_EVENT_TYPES.map((type) => <div key={type.id}><dt>{type.label}</dt><dd>{type.description}</dd></div>)}</dl>
-      <p>Year-only and month-only dates retain their source’s precision. An appointment, legal designation, operational start and later artwork sighting can be different events. Planned and proposed changes do not establish completed successors.</p>
-      <p>Historical badges and logos remain attached to their own service records and source dates. A service transition alone does not date the adoption of an identity.</p>
-      {gaps.length > 0 && <><h4>Documented gaps and disagreements</h4><ul className="police__notes">{gaps.map((gap, index) => <li key={`${gap.serviceId}-${index}`}><strong>{policeRecordById(gap.serviceId)?.name ?? gap.serviceId}.</strong> {datesInText(gap.note)}{gap.sourceIds?.length > 0 && <div className="police__event-sources">{policeEventSources(gap).map((source) => <ExternalLink key={source.id} href={source.url}>{source.title}</ExternalLink>)}</div>}</li>)}</ul></>}
-    </Disclosure>
   </section>
 }

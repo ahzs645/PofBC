@@ -1,7 +1,6 @@
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
-import { Disclosure } from '../site/Disclosure.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink, SourceList } from '../site/SourceList.jsx'
 import { writeHistory } from '../site/browserHistory.js'
@@ -9,6 +8,7 @@ import { assetUrl } from '../site/assetUrl.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import './fire.css'
 import {
@@ -70,7 +70,13 @@ const sourceBadge = (logo) => `${logo.isVector ? 'Source vector' : 'Published im
 const Emblems = ({ department }) => {
   const theme = useSiteTheme().name
   return <section className="fire__section" id="department-emblems" aria-labelledby="department-emblems-title">
-  <div className="fire__section-heading"><h3 id="department-emblems-title">Emblems</h3>{department.operatorCollection && <SiteLink to={{ view: 'gallery', logos: department.operatorCollection }}>{department.operator.name} in Logos →</SiteLink>}</div>
+  <div className="fire__section-heading"><div className="ui-titled">
+    <h3 id="department-emblems-title">Emblems</h3>
+    {(department.logos.length > 0 || department.leads.length > 0) && <InfoDialog title="About these emblems">
+      {department.logos.length > 0 && <p>Each file is kept as its publisher served it. The date is when the file was seen on the source, not when the emblem was adopted.</p>}
+      {department.leads.length > 0 && <><h3>Leads for further research</h3><ul className="fire__notes">{department.leads.map((lead, at) => <li key={at}>{lead}</li>)}</ul></>}
+    </InfoDialog>}
+  </div>{department.operatorCollection && <SiteLink to={{ view: 'gallery', logos: department.operatorCollection }}>{department.operator.name} in Logos →</SiteLink>}</div>
   {department.logos.length
     ? <div className="fire__artworks">{department.logos.map((logo) => <figure key={logo.id} className="fire__artwork">
         <div className="fire__artwork-image" data-drawn={logo.display ? '' : undefined}><img src={emblemSrc(logo, theme)} alt={logo.label} loading="lazy" /></div>
@@ -88,10 +94,6 @@ const Emblems = ({ department }) => {
         </figcaption>
       </figure>)}</div>
     : <p className="fire__empty">{LOGO_STATUS_NOTES[department.logoStatus]}</p>}
-  {department.logos.length > 0 && <p className="fire__caption">Each file is kept as its publisher served it. The date is when the file was seen on the source, not when the emblem was adopted.</p>}
-  {department.leads.length > 0 && <Disclosure className="fire__notes" summary="Leads for further research" hint={plural(department.leads.length, 'lead')}>
-    <ul>{department.leads.map((lead, at) => <li key={at}>{lead}</li>)}</ul>
-  </Disclosure>}
 </section>
 }
 
@@ -131,9 +133,11 @@ const DepartmentDetail = ({ department, place }) => <article className="fire__de
   <nav className="fire__section-nav" aria-label="Department sections"><a href="#department-emblems">Emblems</a><a href="#department-halls">Halls</a><a href="#department-sources">Sources</a></nav>
   <Emblems department={department} /><Halls department={department} />
   <section className="fire__section" id="department-sources" aria-labelledby="department-sources-title">
-    <div className="fire__section-heading"><h3 id="department-sources-title">Sources</h3></div>
+    <div className="fire__section-heading"><div className="ui-titled">
+      <h3 id="department-sources-title">Sources</h3>
+      {department.notes.length > 0 && <InfoDialog title="Research notes"><ul className="fire__notes">{department.notes.map((note, at) => <li key={at}>{note}</li>)}</ul></InfoDialog>}
+    </div></div>
     <SourceList sources={fireDepartmentSources(department)} />
-    {department.notes.length > 0 && <Disclosure className="fire__notes" summary="Research notes"><ul>{department.notes.map((note, at) => <li key={at}>{note}</li>)}</ul></Disclosure>}
   </section>
 </article>
 

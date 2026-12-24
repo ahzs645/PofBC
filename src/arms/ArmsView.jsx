@@ -19,6 +19,7 @@ import {
 import './arms.css'
 import { SourceList } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 
 const SPECIMEN_IMAGES = import.meta.glob('../../research/identity/arms-variants-2026-11-14/reference/*', { eager: true, query: '?url', import: 'default' })
 const HOLDER_IMAGES = import.meta.glob('./images/*', { eager: true, query: '?url', import: 'default' })
@@ -362,14 +363,14 @@ const StoryEntry = ({ entry }) => {
           )}
           {!single && <Copies entry={entry} />}
           {entry.printEvidence ? (
-            <Disclosure summary="Sources and print examples">
+            <InfoDialog title="Sources and print examples" label="Sources and print examples">
               <ul className="arms__sources">
                 {entry.printEvidence.map((item) => (
                   <li key={item.title}><cite>{item.title}</cite>, {item.publisher}, {item.imprint}, {datesInText(item.locator)}</li>
                 ))}
               </ul>
               <CardSources sources={entry.sources} />
-            </Disclosure>
+            </InfoDialog>
           ) : <CardSources sources={entry.sources} />}
         </figcaption>
       </figure>
@@ -379,13 +380,17 @@ const StoryEntry = ({ entry }) => {
 
 const Story = () => (
   <>
-    <p className="arms__story-note">
-      Each design, object or treatment appears once, oldest first; where several copies of one drawing are held, the
-      best is shown and the rest are listed with it. Numbers are the{' '}
-      <External href={`${REPOSITORY}/${PROVINCE.catalogue.readme}`}>arms catalogue</External>’s{' '}
-      (<External href={`${REPOSITORY}/${PROVINCE.catalogue.pdf}`}>PDF</External>). A specimen’s date shows when it
-      was printed or seen, not when its drawing was made.
-    </p>
+    <InfoDialog title="How the designs are listed" label="How the designs are listed" className="arms__story-info">
+      <p>
+        Each design, object or treatment appears once, oldest first; where several copies of one drawing are held, the
+        best is shown and the rest are listed with it.
+      </p>
+      <p>
+        Numbers are the <External href={`${REPOSITORY}/${PROVINCE.catalogue.readme}`}>arms catalogue</External>’s{' '}
+        (<External href={`${REPOSITORY}/${PROVINCE.catalogue.pdf}`}>PDF</External>).
+      </p>
+      <p>A specimen’s date shows when it was printed or seen, not when its drawing was made.</p>
+    </InfoDialog>
     {PROVINCE_STORY.map((section) => (
       <section key={section.id} className={`arms__section arms__era${section.renderings ? ' arms__era--renderings' : ''}`} aria-labelledby={`arms-era-${section.id}`}>
         <h3 id={`arms-era-${section.id}`}>

@@ -10,6 +10,7 @@ import { formatWorkforceNumber, formatWorkforceSalary, loadWorkforce, normalizeW
 import { loadProfiles, numericColumns, profileAssetUrl, profileNumber, profileParts, PROFILE_KINDS, withMinistryNames } from './workforceProfiles.js'
 import { CPI_LATEST, inDollarsOf } from './inflation.js'
 import { formatRate } from './growth.js'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import './workforce.css'
 
 function MeasureChart({ rows, measure, label, format }) {
@@ -64,7 +65,16 @@ function HeadcountSalary({ data, populationId, layout }) {
   return (
     <section aria-labelledby="workforce-foi">
       <div className="salaries__head">
-        <h3 id="workforce-foi" className="salaries__title">{population.label}</h3>
+        <div className="ui-titled">
+          <h3 id="workforce-foi" className="salaries__title">{population.label}</h3>
+          <InfoDialog title="How to read these figures">
+            <ul className="workforce__notes">
+              <li>“Average HeadCount” and “Average Salary” are the release’s own labels; it does not explain how they were calculated, or when each year starts and ends.</li>
+              <li>{populationId === 'victoria' ? 'Victoria-office employees are also counted in the all-employees figures; do not add the two populations.' : 'The population is the B.C. Public Service only, not the wider public sector.'} Page 1 of the release has the all-employees table and page 3 the Victoria-office table.</li>
+              <li>These aggregates are separate from the named payment records, which only list people above the $75,000 threshold, and cannot be compared directly with an average of them. Dollars adjusted to {CPI_LATEST} use the B.C. consumer price index.</li>
+            </ul>
+          </InfoDialog>
+        </div>
         <p className="salaries__meta"><a href={`${data.source.url}#page=${population.sourcePage}`} target="_blank" rel="noreferrer">FOI {data.source.id}, PDF p. {population.sourcePage}</a> · <a href={workforceAssetUrl('csv')} download="bc-public-service-workforce.csv">CSV</a> · <a href={workforceAssetUrl('json')} download="bc-public-service-workforce.json">JSON</a></p>
       </div>
       {layout === 'table'
@@ -74,14 +84,7 @@ function HeadcountSalary({ data, populationId, layout }) {
           <MeasureChart rows={rows} measure="averageSalary" label="Average Salary, as published" format={formatWorkforceSalary} />
           <MeasureChart rows={rows} measure="realSalary" label={`Average Salary in ${CPI_LATEST} dollars (B.C. CPI)`} format={formatWorkforceSalary} />
         </div>}
-      <section className="salaries__about" aria-labelledby="workforce-figures-notes">
-        <h3 id="workforce-figures-notes" className="salaries__title">How to read these figures</h3>
-        <ul className="salaries__hint salaries__hint--small workforce__notes">
-          <li>“Average HeadCount” and “Average Salary” are the release’s own labels; it does not explain how they were calculated, or when each year starts and ends. Year labels are as printed, and 2024 may not be a complete year.</li>
-          <li>{populationId === 'victoria' ? 'Victoria-office employees are also counted in the all-employees figures; do not add the two populations.' : 'The population is the B.C. Public Service only, not the wider public sector.'} Page 1 of the release has the all-employees table and page 3 the Victoria-office table.</li>
-          <li>These aggregates are separate from the named payment records, which only list people above the $75,000 threshold, and cannot be compared directly with an average of them. Dollars adjusted to {CPI_LATEST} use the B.C. consumer price index.</li>
-        </ul>
-      </section>
+      <p className="salaries__meta">Year labels are as printed, and 2024 may not be a complete year.</p>
     </section>
   )
 }
@@ -133,20 +136,21 @@ function Profiles({ data, edition, kind, query, layout, onEdition, onKind }) {
       <Chips label="Profile edition" value={edition} onChange={onEdition} options={editions.map((value) => ({ value, label: value }))} />
       <Chips label="Profile table" value={chosenKind} onChange={onKind} options={kinds.map((value) => ({ value, label: PROFILE_KINDS[value] ?? value.replaceAll('_', ' '), count: data.tables.find((each) => each.name === `WP${edition}_${value}`).rowCount }))} />
       <div className="salaries__head">
-        <h3 id="workforce-profiles" className="salaries__title">{PROFILE_KINDS[chosenKind] ?? chosenKind}, {edition}</h3>
-        <p className="salaries__meta">{count(rows.length, 'row', 'rows')}{words.length ? ` matching “${query.trim()}”` : ''} · <a href={raw.url} target="_blank" rel="noreferrer">BC Stats CSV</a> · <a href={profileAssetUrl()} download="bc-workforce-profiles.json">every table (JSON)</a></p>
+        <div className="ui-titled">
+          <h3 id="workforce-profiles" className="salaries__title">{PROFILE_KINDS[chosenKind] ?? chosenKind}, {edition}</h3>
+          <InfoDialog title="How to read these tables">
+            <ul className="workforce__notes">
+              <li>Aggregate statistics from BC Stats corporate surveys, not a list of people. Cells keep their published text: “S” (suppressed), “NA” and blanks are not zero.</li>
+              <li>Tables use different units and denominators, and groups overlap, so rows should not be added together. Comparison columns can refer to earlier years than the edition.</li>
+              <li>Ministry names come from each edition’s own ministry key, since keys change between editions.</li>
+            </ul>
+          </InfoDialog>
+        </div>
+        <p className="salaries__meta">{count(rows.length, 'row', 'rows')}{words.length ? ` matching “${query.trim()}”` : ''} · <a href={raw.url} target="_blank" rel="noreferrer">BC Stats CSV</a> · <a href={profileAssetUrl()} download="bc-workforce-profiles.json">every table (JSON)</a> · <a href={data.catalogueUrl} target="_blank" rel="noreferrer">BC Stats catalogue and methods</a> · {data.license}</p>
       </div>
       {layout === 'cards' && chosenKind === 'EmpCounts' && !words.length
         ? <MinistryBars table={table} />
         : <DataTable key={table.name} data={rows} columns={columns} label={`${table.name} source rows`} />}
-      <section className="salaries__about" aria-labelledby="workforce-tables-notes">
-        <h3 id="workforce-tables-notes" className="salaries__title">How to read these tables</h3>
-        <ul className="salaries__hint salaries__hint--small workforce__notes">
-          <li>Aggregate statistics from BC Stats corporate surveys, not a list of people. Cells keep their published text: “S” (suppressed), “NA” and blanks are not zero.</li>
-          <li>Tables use different units and denominators, and groups overlap, so rows should not be added together. Comparison columns can refer to earlier years than the edition.</li>
-          <li>Ministry names come from each edition’s own ministry key, since keys change between editions. <a href={data.catalogueUrl} target="_blank" rel="noreferrer">BC Stats catalogue and methods</a> · {data.license}.</li>
-        </ul>
-      </section>
     </section>
   )
 }

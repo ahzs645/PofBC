@@ -121,7 +121,7 @@ try {
   ]) assert.ok(register.includes(wording), `missing post-secondary count: ${wording}`)
   const overview = renderToStaticMarkup(React.createElement(components.IdentityCoverageOverview, callbacks))
   assert.ok(overview.includes('Browse the register'), 'register is not reachable from overview')
-  const { CollectedMarkView } = await server.ssrLoadModule('/src/gallery/CollectedMarkView.jsx')
+  const { AboutArtwork, CollectedMarkView } = await server.ssrLoadModule('/src/gallery/CollectedMarkView.jsx')
   const { collectedEntriesOf } = await server.ssrLoadModule('/src/gallery/collectedCollections.js')
   const keremeos = collectedEntriesOf('municipality-keremeos')
     .find(({ id }) => id === 'keremeos-development-guide-2011')
@@ -146,7 +146,10 @@ try {
   assert.match(tradeHtml, /SVG · Reconstruction · Vector artwork/)
   assert.match(tradeHtml, /Download reconstruction SVG/)
   assert.match(tradeHtml, /Download 1991 back-cover scan/)
-  assert.match(tradeHtml, /The exact typeface is not identified/)
+  // Labelled a reconstruction on the page; how it was drawn is behind the "i", built when it is opened.
+  assert.match(tradeHtml, /<button[^>]*aria-haspopup="dialog"[^>]*aria-label="About this artwork"/)
+  assert.match(renderToStaticMarkup(React.createElement(AboutArtwork, { asset: trade.asset, theme: 'light' })),
+    /Reconstruction\. .*The exact typeface is not identified/)
   assert.match(tradeHtml, /The download is the reconstruction, not original artwork/)
   assert.doesNotMatch(tradeHtml, /The download is the file as published/)
   const { findGalleryEntry } = await server.ssrLoadModule('/src/gallery/collections.js')

@@ -33,10 +33,9 @@
 .schools__section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 18px; font-size: 12px; }
 .schools__section-heading .schools__eyebrow { margin-bottom: 5px; }
 .schools__section-heading h3 { font-size: var(--section-size); font-weight: var(--section-weight); letter-spacing: -.02em; line-height: 1.25; margin: 0; }
-.schools__caption { font-size: 11px; color: var(--ink-muted); margin: 23px 0 0; line-height: 1.6; }
 .schools__source { color: var(--ink-muted); font-size: 11px; overflow-wrap: anywhere; }
-.schools__notes.disclosure { border-top: 1px solid var(--mid); padding-top: 12px; margin-top: 24px; font-size: 12px; }
-.schools__notes ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-muted); line-height: 1.7; }
+.schools__notes { padding-left: 18px; }
+.schools__notes li + li { margin-top: 8px; }
 .schools__artworks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .schools__artwork { margin: 0; border: 1px solid var(--mid); border-radius: 8px; overflow: hidden; }
 .schools__artwork-image { height: 210px; display: flex; align-items: center; justify-content: center; background: #fff; padding: 30px; }

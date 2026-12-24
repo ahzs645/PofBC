@@ -2,7 +2,7 @@
 .identity-eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-muted); }
 .identity-overview { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px; border-radius: var(--radius); background: var(--surface); white-space: nowrap; }
 .identity-overview .identity-primary { flex: none; min-height: var(--control); padding: 0 14px; gap: 8px; }
-.identity-register__head h2, .identity-detail__head h2 { margin: 0; max-width: 28ch; color: var(--ink); font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
+.identity-register__head .ui-titled > h2, .identity-detail__head h2 { margin: 0; max-width: 28ch; color: var(--ink); font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 .identity-register__head > p:not(.identity-eyebrow), .identity-detail__head > p:not(.identity-eyebrow) { max-width: 76ch; font-size: 14px; line-height: 1.65; color: var(--ink-muted); }
 .identity-primary { display: inline-flex; align-items: center; gap: 16px; padding: 11px 15px; border: 0; border-radius: var(--radius-sm); background: var(--primary); color: var(--primary-ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .identity-primary:hover { background: var(--primary-hover); }
@@ -43,11 +43,6 @@
 .identity-status[data-held] { border-style: solid; background: var(--hover); }
 .identity-empty { padding: 25px; border: 1px dashed var(--mid); border-radius: var(--radius-sm); color: var(--ink-muted); font-size: 14px; line-height: 1.6; }
 .identity-empty p { margin: 8px 0 0; }
-.identity-method { margin: 36px 0 0; padding: 20px 0; border-top: 1px solid var(--mid); font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
-.identity-method h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
-.identity-method dl { display: grid; gap: 12px; }
-.identity-method dt { font-weight: 600; color: var(--ink); }
-.identity-method dd { margin: 3px 0 0; }
 .identity-artworks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; }
 .identity-artwork { display: grid; align-content: start; gap: 8px; padding: 12px; min-width: 0; border: 1px solid transparent; border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
 .identity-artwork:hover { border-color: var(--mid); }
@@ -74,7 +69,6 @@ a.identity-subject-link, .identity-relations a, .identity-collection-links a { t
 @media (min-width: 760px) {
   .identity-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .identity-filters__query { grid-column: 1 / -1; }
-  .identity-method dl > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 15px; }
 }
 @media (min-width: 1100px) {
   .identity-filters { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); }

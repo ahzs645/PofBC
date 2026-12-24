@@ -24,6 +24,7 @@ import { CNC_BRAND_RESOURCES, CNC_CURRENT_MARKS, CNC_HISTORICAL_MARKS, CNC_SUBJE
 import { POSTSECONDARY_ARTWORK_FORMAT, POSTSECONDARY_ARTWORK_SCOPE, summarizePostsecondaryArtwork } from './postsecondaryArtwork.js'
 import './identityCoverage.css'
 import { Select } from '../site/ui/Select.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { UnbcOrigins, UnbcOriginsLink, hasUnbcOrigins, useUnbcOriginsRequested } from './UnbcOrigins.jsx'
@@ -191,7 +192,15 @@ export const IdentityCoverageBrowser = ({ onHome, onOpenSubject }) => {
       <Breadcrumbs label="Gallery" steps={[{ label: 'All logos', onClick: onHome }, { label: title }]} />
       <header className="identity-register__head">
         <p className="identity-eyebrow">{section ? 'Identity records' : 'Coverage and acquisition'}</p>
-        <h2>{title}</h2>
+        <div className="ui-titled">
+          <h2>{title}</h2>
+          <InfoDialog title="What the register measures">
+            <p>Each subject has its own evidence. A parent’s logo does not fill its services’ gaps, and a collected file does not establish a complete history.</p>
+            <p>This is a researched collection scope, not a census of every BC institution. It retains the earlier Crown corporation and health-authority queue and adds explicit agencies, regional bodies, officers and service identities. Named wider institutions can be filtered separately.</p>
+            <p>Evidence states describe the files actually held. They do not imply permission to reuse a mark, an adoption date, or complete coverage of every historical era. Those questions remain attached to each specimen and its sources.</p>
+            <dl className="gallery__facts">{Object.entries(COVERAGE_STATES).map(([id, state]) => <div key={id}><dt>{state.label}</dt><dd>{state.description}</dd></div>)}</dl>
+          </InfoDialog>
+        </div>
       </header>
       {/* On a phone the four choices fold behind one button, so the list starts on the first screen. */}
       <div className="identity-filters" role="search" aria-label="Filter identity subjects" data-open={filtersOpen || undefined}>
@@ -236,12 +245,6 @@ export const IdentityCoverageBrowser = ({ onHome, onOpenSubject }) => {
             : <IdentitySubjectLinks subjects={group.subjects} onOpen={onOpenSubject} />}
         </section>
       ))}
-      <section className="identity-method" aria-labelledby="identity-method-title"><h3 id="identity-method-title">What the register measures</h3>
-        <p>Each subject has its own evidence. A parent’s logo does not fill its services’ gaps, and a collected file does not establish a complete history.</p>
-        <p>This is a researched collection scope, not a census of every BC institution. It retains the earlier Crown corporation and health-authority queue and adds explicit agencies, regional bodies, officers and service identities. Named wider institutions can be filtered separately.</p>
-        <p>Evidence states describe the files actually held. They do not imply permission to reuse a mark, an adoption date, or complete coverage of every historical era. Those questions remain attached to each specimen and its sources.</p>
-        <dl>{Object.entries(COVERAGE_STATES).map(([id, state]) => <div key={id}><dt>{state.label}</dt><dd>{state.description}</dd></div>)}</dl>
-      </section>
     </div>
   )
 }

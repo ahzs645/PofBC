@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { DirectoryFilter, DirectorySearch } from '../site/ui/Directory.jsx'
 import { objectPlace, photoFields, widths, widthBand } from './photoRecords.js'
@@ -58,11 +58,11 @@ export function PinReferences({ data, filters }) {
         <span>{item.title}</span>
       </SiteLink>)}</div>
     </nav>}
-    <Disclosure summary="Photographs, measurements and source data">
+    <div><InfoDialog title="Photographs, measurements and source data" label="Photographs, measurements and source data">
       <p>These tables cover photographed pins, <SiteLink to={{ view: 'patches' }}>patches</SiteLink> and{' '}
         <SiteLink to={{ view: 'badges' }}>badges</SiteLink>. Model widths include estimates and illustrative sizes.</p>
       <div className="object-links"><div>{downloads.map(([file, label]) =>
         <a key={file} download href={import.meta.env.BASE_URL + 'pins/' + file + '.csv'}>{label} ↓</a>)}</div></div>
-    </Disclosure>
+    </InfoDialog></div>
   </>
 }

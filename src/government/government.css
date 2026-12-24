@@ -190,6 +190,9 @@
   flex-wrap: wrap;
 }
 
+/* A card's heading with its "i" (ui/InfoDialog.jsx), no taller than the heading alone. */
+.gov-card > .ui-titled { margin: -6px 0 6px; }
+
 .gov-card__subheading {
   margin: 20px 0 8px;
   font-size: 14px;
@@ -415,19 +418,17 @@
 .gov-feed__item > .gov-chip { max-width: 100%; white-space: normal; }
 .gov-feed__names .gov-link-button { text-align: left; }
 
-.gov-sources ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--gov-ink-3); }
+/* What the card's "i" opens (SourcesCard.jsx). */
+.gov-sources ul { margin: 0 0 10px; padding-left: 18px; }
 .gov-sources__points li + li { margin-top: 4px; }
-.gov-card p.gov-sources__caveats { margin-top: 10px; font-size: 13px; line-height: 1.5; }
-.gov-sources__points strong { color: var(--gov-ink-2); font-weight: 600; }
-.gov-sources .disclosure__body > h3 { margin-top: 18px; }
-.gov-sources .disclosure__body > h3:first-child { margin-top: 4px; }
-.gov-sources .disclosure__body p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--gov-ink-3); }
+.gov-sources__points strong { color: var(--gov-ink); font-weight: 600; }
+.gov-sources ul.gov-sources__list { font-size: 13px; }
 /* Long lists scroll in a framed box, so it is plain they hold more than shows. */
-.gov-sources ul.gov-sources__list--scroll, .gov-sources ul.gov-roster__rows { max-height: 240px; overflow: auto; overscroll-behavior: contain; padding: 8px 10px 8px 26px; border: 1px solid var(--gov-mid); border-radius: 8px; }
-.gov-sources__list--scroll:focus-visible, .gov-roster__rows:focus-visible { outline: 2px solid var(--focus, #1a73e8); outline-offset: 2px; }
+.gov-sources ul.gov-roster__rows { max-height: 240px; overflow: auto; overscroll-behavior: contain; padding: 8px 10px 8px 26px; border: 1px solid var(--gov-mid); border-radius: 8px; }
+.gov-roster__rows:focus-visible { outline: 2px solid var(--focus, #1a73e8); outline-offset: 2px; }
 .gov-rosters h4 { margin: 14px 0 0; font-size: 13px; font-weight: 600; color: var(--gov-ink-2); }
 .gov-roster { margin-top: 10px; }
-.gov-roster ul.gov-roster__rows { margin-top: 6px; max-height: 200px; }
+.gov-roster ul.gov-roster__rows { margin-top: 6px; max-height: 200px; font-size: 13px; }
 
 /* ── Buttons ──────────────────────────────────────────────────────────────────────────────────── */
 
@@ -1052,7 +1053,7 @@
 .gov-holders li[aria-current='true'] { background: var(--gov-hover); font-weight: 500; }
 .gov-holders li > span:last-child { flex: none; font-size: 12px; font-variant-numeric: tabular-nums; }
 .gov-holders__title { font-size: 12px; font-weight: 400; color: var(--gov-ink-3); }
-.gov-card p.gov-sources__licence { margin-top: 12px; font-size: 12px; overflow-wrap: anywhere; }
+.gov-card p.gov-sources__licence { margin-top: 0; font-size: 12px; overflow-wrap: anywhere; }
 
 /* ── A ministry's lineage, as a small chart ──────────────────────────────────────────────── */
 

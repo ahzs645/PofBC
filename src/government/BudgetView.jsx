@@ -10,6 +10,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 import { SiteLink } from '../site/navigation.jsx'
 import { ViewSwitcher } from '../site/ViewSwitcher.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { SunGlyph, ThemeIcon } from '../site/icons.jsx'
 import { SearchButton } from '../site/search/SearchButton.jsx'
 import { BUDGET_CHECKED, BUDGET_SOURCES } from './budgetData.js'
@@ -421,11 +422,32 @@ export const BudgetView = ({ onChangeView, themeName, onToggleTheme }) => {
       <main className="gov-budget__main">
         <header className="gov-card gov-budget__intro">
           <p className="gov-eyebrow">Public Accounts · {BUDGET_YEARS[0]} to {BUDGET_YEARS.at(-1)}</p>
-          <h1 className="gov-title">Where the Province's money comes from and goes</h1>
+          <div className="ui-titled">
+            <h1 className="gov-title">Where the Province's money comes from and goes</h1>
+            <InfoDialog title="What these numbers are">
+              <ul className="gov-budget__about">
+                <li>They are the Province's consolidated summary: ministries, Crown corporations and agencies, school districts, universities, colleges and health authorities together.</li>
+                <li>Money that moves between these bodies is removed before the totals are made. This is called an inter-entity elimination. The bodies' own figures are before that step, so they do not add up to a function's total.</li>
+                <li>Amounts are in millions of nominal dollars. They are not adjusted for inflation.</li>
+                <li>The figures are actual results, not the plan. The Estimates column is the plan the year began with. The first year, {BUDGET_YEARS[0]}, prints no Estimates.</li>
+                <li>Each year is shown as first published. Where the next year's statements restated a line, the restated figure is given beside it.</li>
+                <li>Self-supported Crown corporations, such as BC Hydro and ICBC, count only by their net income, under revenue.</li>
+                <li>The headings are the Province's own. They change slightly over the years, for example "Fees and licenses" from 2013-14 to 2019-20.</li>
+              </ul>
+              <h3>Sources for {year}</h3>
+              <ul className="gov-budget__sources">
+                <li><a href={source.url} target="_blank" rel="noreferrer">Public Accounts {year}, Summary Financial Statements: {source.title}</a> <span className="gov-muted">{pageNote}</span></li>
+                {bodies?.source && <li><a href={bodies.source.url} target="_blank" rel="noreferrer">{bodies.source.title}, {year}</a></li>}
+                <li><a href={BUDGET_SOURCES.sectors.url} target="_blank" rel="noreferrer">{BUDGET_SOURCES.sectors.title}</a></li>
+              </ul>
+              <p>Read from the PDFs on {formatDate(BUDGET_CHECKED)}. Every printed subtotal was checked against its lines.</p>
+            </InfoDialog>
+          </div>
           <p className="gov-description">
             Total revenue by source and total expense by function, year by year. The figures are the actual results in the
-            Province's consolidated Summary Financial Statements.
+            Province's consolidated Summary Financial Statements, in nominal dollars.
           </p>
+          <p className="gov-muted">Do not add the bodies' own figures together: money that moves between them is removed from these totals.</p>
           <div className="gov-budget__year">
             <label className="gov-budget__year-label" htmlFor="budget-year">Fiscal year</label>
             <div className="gov-budget__year-row">
@@ -495,28 +517,6 @@ export const BudgetView = ({ onChangeView, themeName, onToggleTheme }) => {
               <BodiesTable rows={unsectored} figures={[['revenue', 'Revenue'], ['expense', 'Expense']]} label="Bodies with no sector" />
             </div>
           )}
-        </section>
-
-        <section className="gov-card" aria-labelledby="budget-about-title">
-          <h2 className="gov-card__heading" id="budget-about-title">What these numbers are</h2>
-          <ul className="gov-budget__about">
-            <li>They are the Province's consolidated summary: ministries, Crown corporations and agencies, school districts, universities, colleges and health authorities together.</li>
-            <li>Money that moves between these bodies is removed before the totals are made. This is called an inter-entity elimination. The bodies' own figures are before that step, so they do not add up to a function's total.</li>
-            <li>Amounts are in millions of nominal dollars. They are not adjusted for inflation.</li>
-            <li>The figures are actual results, not the plan. The Estimates column is the plan the year began with. The first year, {BUDGET_YEARS[0]}, prints no Estimates.</li>
-            <li>Each year is shown as first published. Where the next year's statements restated a line, the restated figure is given beside it.</li>
-            <li>Self-supported Crown corporations, such as BC Hydro and ICBC, count only by their net income, under revenue.</li>
-            <li>The headings are the Province's own. They change slightly over the years, for example "Fees and licenses" from 2013-14 to 2019-20.</li>
-          </ul>
-          <div className="gov-money__sources">
-            <strong>Sources</strong>
-            <ul className="gov-budget__sources">
-              <li><a href={source.url} target="_blank" rel="noreferrer">Public Accounts {year}, Summary Financial Statements: {source.title}</a> <span className="gov-muted">{pageNote}</span></li>
-              {bodies?.source && <li><a href={bodies.source.url} target="_blank" rel="noreferrer">{bodies.source.title}, {year}</a></li>}
-              <li><a href={BUDGET_SOURCES.sectors.url} target="_blank" rel="noreferrer">{BUDGET_SOURCES.sectors.title}</a></li>
-            </ul>
-            <p className="gov-muted">Read from the PDFs on {formatDate(BUDGET_CHECKED)}. Every printed subtotal was checked against its lines.</p>
-          </div>
         </section>
       </main>
     </div>

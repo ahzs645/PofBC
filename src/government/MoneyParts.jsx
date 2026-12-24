@@ -10,6 +10,7 @@
 // Figures are shown as their sources print them. Nothing is added across bodies.
 
 import { datesInText } from '../site/dates.js'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { useId, useMemo, useState } from 'react'
 
 export const CATEGORY_LABELS = {
@@ -90,12 +91,18 @@ export const Breakdown = ({ records, calendarYear }) => {
   return (
     <section className="gov-money__part" aria-labelledby={heading}>
       <div className="gov-money__head">
-        <h3 id={heading} className="gov-card__subheading">Revenue and expense</h3>
+        <div className="ui-titled">
+          <h3 id={heading} className="gov-card__subheading">Revenue and expense</h3>
+          <InfoDialog title="About revenue and expense">
+            <p>Lines are as the statement prints them.</p>
+            <p>The categories are this site’s grouping of the statement’s own lines. “Province” is the ministries’ funding the statement recognizes as revenue; “Capital grants recognized” is earlier capital funding recognized over time.</p>
+          </InfoDialog>
+        </div>
         <YearSelect years={years} value={record.year} onChange={setYear} label="Fiscal year of the statement" />
       </div>
       <p className="gov-money__about">
         From its audited <PageLink url={record.url} page={record.page}>{record.title || 'statement of operations'}</PageLink>, {pageText(record.page)}, fiscal year {fyLabel(record.year)}.
-        {' '}Lines are as the statement prints them, in <strong>{UNIT_LABEL[record.unit]}</strong>.
+        {' '}In <strong>{UNIT_LABEL[record.unit]}</strong>.
       </p>
 
       <figure className="gov-money__figure">
@@ -149,7 +156,7 @@ export const Breakdown = ({ records, calendarYear }) => {
           <tr className="gov-money__total"><th scope="row">{record.surplus.label}</th><td className="gov-money__category" /><td>{printed(record.surplus.amount)}</td></tr>
         </tbody>
       </table>
-      <p className="gov-muted gov-money__note">The categories are this site’s grouping of the statement’s own lines. “Province” is the ministries’ funding the statement recognizes as revenue; “Capital grants recognized” is earlier capital funding recognized over time.{record.note ? ` ${record.note}` : ''}</p>
+      {record.note && <p className="gov-muted gov-money__note">{record.note}</p>}
     </section>
   )
 }
@@ -186,12 +193,21 @@ export const FromMinistries = ({ records, calendarYear, statementProvince }) => 
   return (
     <section className="gov-money__part" aria-labelledby={heading}>
       <div className="gov-money__head">
-        <h3 id={heading} className="gov-card__subheading">From ministries</h3>
+        <div className="ui-titled">
+          <h3 id={heading} className="gov-card__subheading">From ministries</h3>
+          <InfoDialog title="About the payments from ministries">
+            <p>Cash paid need not equal the revenue the body recognizes: capital grants, for one, are recognized over the life of what they buy.</p>
+            <p>
+              Paid to {payees.map((payee) => `“${payee}”`).join(', ')}, as the schedule spells it.
+              {recognized ? ` Its statement for the same year recognizes $${recognized.toLocaleString('en-CA')} as revenue from the Province (the lines marked “Province” above).` : ''}
+            </p>
+          </InfoDialog>
+        </div>
         <YearSelect years={years} value={record.year} onChange={setYear} label="Fiscal year of the payments" />
       </div>
       <p className="gov-money__about">
         Cash the Province’s ministries paid it in fiscal year {fyLabel(record.year)}, from the <a href={record.url} target="_blank" rel="noreferrer">Government Transfers schedule for the year ended 31 March {record.fye}</a>.
-        {' '}The schedule lists only payees paid <strong>$25,000 or more</strong> in the year. Cash paid need not equal the revenue the body recognizes: capital grants, for one, are recognized over the life of what they buy.
+        {' '}The schedule lists only payees paid <strong>$25,000 or more</strong> in the year.
       </p>
       {records.length > 1 && <YearBars
         points={chronological.map((each) => ({ year: each.year, values: [each.total], titles: [`$${each.total.toLocaleString('en-CA')}`] }))}
@@ -208,10 +224,6 @@ export const FromMinistries = ({ records, calendarYear, statementProvince }) => 
           {record.rows.length > 1 && <tr className="gov-money__total"><th scope="row">Total paid</th><td>{record.total.toLocaleString('en-CA')}</td></tr>}
         </tbody>
       </table>
-      <p className="gov-muted gov-money__note">
-        Paid to {payees.map((payee) => `“${payee}”`).join(', ')}, as the schedule spells it.
-        {recognized ? ` Its statement for the same year recognizes $${recognized.toLocaleString('en-CA')} as revenue from the Province (the lines marked “Province” above).` : ''}
-      </p>
     </section>
   )
 }
@@ -228,12 +240,22 @@ export const BudgetActual = ({ records, calendarYear }) => {
   return (
     <section className="gov-money__part" aria-labelledby={heading}>
       <div className="gov-money__head">
-        <h3 id={heading} className="gov-card__subheading">Budget and actual</h3>
+        <div className="ui-titled">
+          <h3 id={heading} className="gov-card__subheading">Budget and actual</h3>
+          <InfoDialog title="About budget and actual">
+            <p>Each vote it spent from in the fiscal year: the Estimates the Legislative Assembly voted, the total appropriation after other authorizations, and the actual expense.</p>
+            <p>
+              {record.names.length ? `Printed as “${record.names.join('”, “')}”. ` : ''}
+              Votes only: statutory appropriations and special accounts are not in this schedule. Other authorizations include contingencies and supplementary estimates.
+              {shared ? ' After a reorganization several ministries can spend from one vote; a shared vote shows only this ministry’s row.' : ''}
+              {' '}Blank cells are blank in the schedule. A negative variance is spending under the appropriation.
+            </p>
+          </InfoDialog>
+        </div>
         <YearSelect years={years} value={record.year} onChange={setYear} label="Fiscal year of the votes" />
       </div>
       <p className="gov-money__about">
-        Each vote it spent from in fiscal year {fyLabel(record.year)}: the Estimates the Legislative Assembly voted, the total appropriation after other authorizations, and the actual expense.
-        {' '}From the Public Accounts’ <PageLink url={record.url} page={record.votes[0].page}>Schedule of Voted Appropriations by Ministry</PageLink>, PDF page{pages.length > 1 ? 's' : ''} {pages.join(', ')}, in <strong>$ thousands</strong>.
+        Votes only, fiscal year {fyLabel(record.year)}, from the Public Accounts’ <PageLink url={record.url} page={record.votes[0].page}>Schedule of Voted Appropriations by Ministry</PageLink>, PDF page{pages.length > 1 ? 's' : ''} {pages.join(', ')}, in <strong>$ thousands</strong>.
       </p>
       {records.length > 1 && <>
         <YearBars
@@ -272,12 +294,6 @@ export const BudgetActual = ({ records, calendarYear }) => {
           </tbody>
         </table>
       </div>
-      <p className="gov-muted gov-money__note">
-        {record.names.length ? `Printed as “${record.names.join('”, “')}”. ` : ''}
-        Votes only: statutory appropriations and special accounts are not in this schedule. Other authorizations include contingencies and supplementary estimates.
-        {shared ? ' After a reorganization several ministries can spend from one vote; a shared vote shows only this ministry’s row.' : ''}
-        {' '}Blank cells are blank in the schedule. A negative variance is spending under the appropriation.
-      </p>
     </section>
   )
 }

@@ -1924,7 +1924,7 @@ the model's warm stone; the branch colours are taken from the BC identity palett
 already draws with, and the people are the sun.
 
 Current organization records link to official websites, profiles and careers in Government, Related
-bodies and the Gallery. The Government **Sources and caveats** card offers a JSON download keyed by
+bodies and the Gallery. The “i” on the Government **Sources and caveats** card offers a JSON download keyed by
 the atlas, Related bodies and gallery record IDs. An organization can have a dedicated careers
 page, a role-specific recruiting page, or a named shared recruiter such as the BC Public Service
 or PHSA. The file records the review date and source URLs. A null link marks a page that could

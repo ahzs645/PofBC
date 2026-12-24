@@ -32,10 +32,9 @@
 .fire__section-nav { display: flex; flex-wrap: wrap; gap: 25px; padding: 21px 5px; font-size: 13px; border-bottom: 1px solid var(--mid); margin-bottom: 18px; }
 .fire__section { background: var(--surface); padding: 28px 30px; margin: 16px 0; border-radius: 12px; scroll-margin-top: 18px; }
 .fire__section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 18px; font-size: 12px; }
-.fire__section-heading h3 { font-size: var(--section-size); font-weight: var(--section-weight); letter-spacing: -.02em; line-height: 1.25; margin: 0; }
-.fire__caption { font-size: 11px; color: var(--ink-muted); margin: 23px 0 0; line-height: 1.6; }
-.fire__notes.disclosure { border-top: 1px solid var(--mid); padding-top: 12px; margin-top: 24px; font-size: 12px; }
-.fire__notes ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-muted); line-height: 1.7; overflow-wrap: anywhere; }
+.fire__section-heading > h3, .fire__section-heading > .ui-titled > h3 { font-size: var(--section-size); font-weight: var(--section-weight); letter-spacing: -.02em; line-height: 1.25; margin: 0; }
+.fire__notes { padding-left: 18px; }
+.fire__notes li + li { margin-top: 8px; }
 .fire__artworks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .fire__artwork { margin: 0; border: 1px solid var(--mid); border-radius: 8px; overflow: hidden; }
 .fire__artwork-image { height: 260px; display: flex; align-items: center; justify-content: center; background: #fff; padding: 26px; }

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { CollectionTile } from '../site/CollectionTile.jsx'
 import { familyOf, groupFlags, shortTitle } from './relationships.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
-import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { SourceList, ExternalLink } from '../site/SourceList.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
 import { SiteLink } from '../site/navigation.jsx'
@@ -161,6 +161,7 @@ const FlagPreview = ({ flag }) => {
   const [showReference, setShowReference] = useState(false)
   const reference = rasterReference(flag)
   const artwork = showReference && reference ? reference : flag.artwork
+  const rebuilt = !showReference && flag.reconstruction?.status === 'rebuilt'
   return <figure className="flags__hero">
     <FlagImage key={artwork.file} file={artwork.file} title={flag.title} eager darkBackground={artwork.darkBackground} />
     <figcaption>
@@ -168,12 +169,15 @@ const FlagPreview = ({ flag }) => {
         <button type="button" aria-pressed={!showReference} onClick={() => setShowReference(false)}>Vector</button>
         <button type="button" aria-pressed={showReference} onClick={() => setShowReference(true)}>Reference</button>
       </div>}
-      <Disclosure key={artwork.file} summary="Artwork credits and usage">
+      {/* What the drawing is, whose it is and its terms stay under it; how it was made is behind the "i". */}
+      <div className="ui-titled">
         <strong>{showReference ? reference.label ?? reference.title : ARTWORK_LABELS[artwork.kind]}</strong>
-        <ArtworkCredit artwork={artwork} />
-        {artwork.method && <p>{artwork.method}</p>}
-        {!showReference && flag.reconstruction?.status === 'rebuilt' && <p>{datesInText(flag.reconstruction.notes)}</p>}
-      </Disclosure>
+        {(artwork.method || rebuilt) && <InfoDialog title="How this artwork was made">
+          {artwork.method && <p>{artwork.method}</p>}
+          {rebuilt && <p>{datesInText(flag.reconstruction.notes)}</p>}
+        </InfoDialog>}
+      </div>
+      <ArtworkCredit artwork={artwork} />
     </figcaption>
   </figure>
 }

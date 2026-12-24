@@ -114,7 +114,7 @@
   pointer-events: none;
 }
 .pubs__book:hover .pubs__book-label, .pubs__book:focus-visible .pubs__book-label { opacity: 1; transform: none; }
-.pubs__shelf-note { margin: 14px 0 0; font-size: 13px; color: var(--ink-faint); }
+.pubs__shelf-info { margin: 8px 0 0; }
 
 /* ── A book in CSS 3D (CssBook.jsx) ── */
 .css-book {

@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from 'react'
 import { cardLabel, loadPatchSvg, variantsOf } from '../patches/library.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { SourceOverlay } from '../patches/SourceOverlay.jsx'
 import { BadgeRelief } from '../patches/BadgeRelief.jsx'
@@ -351,7 +352,30 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
         </div>
 
         <aside className="patch__panel">
-          <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{datesInText(heading.detail)}</span>}</h2>
+          <div className="ui-titled">
+            <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{datesInText(heading.detail)}</span>}</h2>
+            <InfoDialog title="How the badge is built">
+              <p>{leather
+                ? 'Shown as tooled leather from the catalogue attribution. Material, size, relief and curvature have not been measured from the specimen.'
+                : 'An illustrative 3D view: size, relief, finish and curvature are modelling choices, not measurements.'}</p>
+              <p>
+                The drawing goes through the <a href={`${MEDAL_FORGE.repository}/tree/${MEDAL_FORGE.commit}`} target="_blank" rel="noreferrer">Medal Forge</a> geometry
+                core: the silhouette, rim, lettering and emblems form layers of bevelled relief.
+                {leather ? ' Leather uses a matte finish and shallower tooling, following the catalogue attribution rather than a verified material measurement.' : ' Metal surfaces use raised lettering and emblems above a lower field, with enamel where the drawing records it.'}
+                {' '}The lighting makes its own shadows. The curve bends the whole object,
+                front, back and sides, so it stays in the GLB.
+              </p>
+              {modelReady && <p>{built.stats.pieces} modelled regions · {Math.round(applied?.triangles ?? built.stats.triangles).toLocaleString()} triangles.</p>}
+              <p>
+                The size, depths, finish and curvature are not measured from a specimen, and the reverse has no pin, clutch
+                or maker’s marks. Fine detail in the drawing (letter shapes, the arms) is its reconstruction, not the die’s.
+              </p>
+              {patch.limitations && <>
+                <h3>Limitations of the drawing</h3>
+                <p>{patch.limitations}</p>
+              </>}
+            </InfoDialog>
+          </div>
           <p className="patch__meta">{[patch.medium, patch.finish, patch.quality].filter(Boolean).join(' · ')}</p>
 
           {variants && (
@@ -418,27 +442,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
             </p>
           )}
 
-          <Disclosure className="patch__limits" summary="How the badge is built">
-            <p>{leather
-              ? 'Shown as tooled leather from the catalogue attribution. Material, size, relief and curvature have not been measured from the specimen.'
-              : 'An illustrative 3D view: size, relief, finish and curvature are modelling choices, not measurements.'}</p>
-            <p>
-              The drawing goes through the <a href={`${MEDAL_FORGE.repository}/tree/${MEDAL_FORGE.commit}`} target="_blank" rel="noreferrer">Medal Forge</a> geometry
-              core: the silhouette, rim, lettering and emblems form layers of bevelled relief.
-              {leather ? ' Leather uses a matte finish and shallower tooling, following the catalogue attribution rather than a verified material measurement.' : ' Metal surfaces use raised lettering and emblems above a lower field, with enamel where the drawing records it.'}
-              {' '}The lighting makes its own shadows. The curve bends the whole object,
-              front, back and sides, so it stays in the GLB.
-            </p>
-            {modelReady && <p>{built.stats.pieces} modelled regions · {Math.round(applied?.triangles ?? built.stats.triangles).toLocaleString()} triangles.</p>}
-            <p>
-              The size, depths, finish and curvature are not measured from a specimen, and the reverse has no pin, clutch
-              or maker’s marks. Fine detail in the drawing (letter shapes, the arms) is its reconstruction, not the die’s.
-            </p>
-          </Disclosure>
           <PatchHistory patch={patch} />
-          {patch.limitations && (
-            <p className="patch__limits"><strong>Limitations of the drawing:</strong> {patch.limitations}</p>
-          )}
           {photosOf(patch).length <= 1 && patch.sourceUrl && <p className="patch__source"><a href={patch.sourceUrl} target="_blank" rel="noreferrer">Source image</a></p>}
         </aside>
 

@@ -22,7 +22,8 @@
 .forest-story-modes a[aria-current='page'] { color: var(--ink); background: var(--segment); box-shadow: var(--segment-shadow); }
 
 .forest-story__header { max-width: 960px; padding: 25px 4px 30px; }
-.forest-story__header h2 { max-width: 840px; margin: 8px 0 15px; font-size: clamp(32px, 4.3vw, 52px); font-weight: 600; letter-spacing: -.045em; line-height: 1.09; text-wrap: balance; }
+.forest-story__header .ui-titled { margin: 8px 0 15px; }
+.forest-story__header .ui-titled > h2 { max-width: 840px; font-size: clamp(32px, 4.3vw, 52px); font-weight: 600; letter-spacing: -.045em; line-height: 1.09; text-wrap: balance; }
 .forest-story__header > p:last-child { max-width: 830px; color: var(--ink-2); font-size: 17px; line-height: 1.65; }
 
 .forest-story__chapters { min-width: 0; margin-bottom: 16px; }
@@ -114,11 +115,8 @@
 .forest-story__event-evidence { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px 24px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--mid); }
 .forest-story__event-evidence .forest-story__sources { font-size: 11px; }
 .forest-story__read-chapter { align-self: end; padding: 6px 0; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.forest-story__reading-note { margin-top: 24px; padding: 22px 4px 10px; border-top: 1px solid var(--mid); }
-.forest-story__reading-note h3 { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
-.forest-story__reading-note p { max-width: 840px; color: var(--ink-muted); font-size: 13px; line-height: 1.65; }
-.forest-story__reading-note p + p { margin-top: 8px; }
-.forest-story__reading-note > a { display: inline-block; margin-top: 10px; padding: 5px 0; font-size: 13px; font-weight: 550; }
+.forest-story__more { margin-top: 24px; padding: 14px 4px 10px; border-top: 1px solid var(--mid); font-size: 13px; }
+.forest-story__more > a { display: inline-block; padding: 5px 0; font-weight: 550; }
 
 :root[data-theme='dark'] :is(.forest-story, .forest-story-modes) { --forest-green: #a4c9ae; --forest-green-wash: #26392d; --forest-gold: #d6b67b; --forest-gold-wash: #3b3020; }
 @media (prefers-color-scheme: dark) {

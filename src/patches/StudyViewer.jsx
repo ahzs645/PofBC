@@ -1,5 +1,6 @@
 import { datesInText } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 // One patch: its vector drawing beside the same drawing sewn by Patcher's digitizer, with the size,
 // edge and thread finish to sew it at, and the machine files to download.
 
@@ -278,7 +279,21 @@ export const StudyViewer = ({ patch, org, position, previous, next, onOpen, onCl
         </div>
 
         <aside className="review-patch__panel">
-          <h2>{study?.title || (patch.variant ? patch.label : cardLabel(patch))}</h2>
+          <div className="ui-titled">
+            <h2>{study?.title || (patch.variant ? patch.label : cardLabel(patch))}</h2>
+            <InfoDialog title="How this is stitched">
+              {fineThread(profile, patch.id) && <p>This study uses fine thread and closer rows. Check the small openings in the logo on a test sew-out.</p>}
+              <p>{profile === 'classic' ? 'Original Patcher settings and thread shading.' :
+                'Detailed keeps smaller thread regions and samples the edge at regular intervals to preserve corners. Flat keeps lettering level with the fill. Raised stitches marked letters above it.'}</p>
+              {ready && profile !== 'classic' && <p>{border !== 'none' && result.settings.borderWidthMm.toFixed(2) + ' mm edge · '}
+                {hasLettering ? (result.blocks.some((b) => b.raised) ? 'Raised lettering' : 'Flat lettering') : 'No separate lettering layer'} · {result.settings.pxPerMm} pixels/mm</p>}
+              <p>The PNG and machine files use this stitch plan. Test on scrap fabric before production.</p>
+              {patch.limitations && <>
+                <h3>Limitations</h3>
+                <p>{patch.limitations}</p>
+              </>}
+            </InfoDialog>
+          </div>
           {study?.title && <p className="review-patch__meta">Filed as {patch.label}</p>}
           <p className="review-patch__meta">{patch.medium} · {patch.quality}</p>
 
@@ -330,20 +345,7 @@ export const StudyViewer = ({ patch, org, position, previous, next, onOpen, onCl
             stitch density, thread charts and the sew-out.
           </p>
 
-          <Disclosure className="review-patch__limits" summary="How this is stitched">
-            {fineThread(profile, patch.id) && <p>This study uses fine thread and closer rows. Check the small openings in the logo on a test sew-out.</p>}
-            <p>{profile === 'classic' ? 'Original Patcher settings and thread shading.' :
-              'Detailed keeps smaller thread regions and samples the edge at regular intervals to preserve corners. Flat keeps lettering level with the fill. Raised stitches marked letters above it.'}</p>
-            {ready && profile !== 'classic' && <p>{border !== 'none' && result.settings.borderWidthMm.toFixed(2) + ' mm edge · '}
-              {hasLettering ? (result.blocks.some((b) => b.raised) ? 'Raised lettering' : 'Flat lettering') : 'No separate lettering layer'} · {result.settings.pxPerMm} pixels/mm</p>}
-            <p>The PNG and machine files use this stitch plan. Test on scrap fabric before production.</p>
-          </Disclosure>
           <PatchHistory patch={patch} />
-          {patch.limitations && (
-            <Disclosure className="review-patch__limits" summary="Limitations">
-              <p>{patch.limitations}</p>
-            </Disclosure>
-          )}
           <p className="review-patch__source">
             {patch.supplied
               ? <>{patch.id}, a supplied drawing rather than an atlas entry</>

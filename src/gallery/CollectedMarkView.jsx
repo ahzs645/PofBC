@@ -1,5 +1,6 @@
 import { datesInText, formatDate } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { useState } from 'react'
 import { adoptionOf, assetUrl, parseSpecimenDate } from './collectedCollections.js'
 import { collectedDetailPreview, defaultCollectedAsset } from './tileArt.js'
@@ -34,6 +35,29 @@ const PublishedSources = ({ designId }) => {
 export const CollectedMarkView = ({ entry }) => entry.paletteGroup
   ? <CollectedPaletteView entry={entry} />
   : <SourceMarkView entry={entry} />
+
+/** How the file was made and what the preview does to it, for the "i" beside the name. */
+export const AboutArtwork = ({ asset, display, theme }) => (
+  <dl className="gallery__facts">
+    <div><dt>Artwork</dt><dd>{asset.reconstruction && 'Reconstruction. '}{datesInText(asset.fidelityNote)}</dd></div>
+    {asset.previewNote && <div><dt>Preview</dt><dd>{asset.previewNote}</dd></div>}
+    {display && (
+      <div><dt>Shown</dt><dd>{display.preserveCanvas
+        ? 'The full artwork is shown with its original margins.'
+        : display.fillsHoles
+        ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, with the openings knocked out of it filled in, as the publisher prints them, rather than showing the page through.`
+        : asset.pose && display.palette
+        ? 'The dark preview keeps the original colours and adds a fine edge around the darkest shapes.'
+        : display.palette
+        ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, redrawn in colours that keep the parts distinct.`
+        : display.recoloured
+        ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, with ink that would disappear into it reversed or ${theme === 'dark' ? 'lightened' : 'darkened'}.`
+        : display.plate
+          ? 'Trimmed to the logo and shown in its own colours on a plate, as its overlapping parts cannot be recoloured apart.'
+          : 'Trimmed to the logo, in its own colours.'}{display.dropsGround ? ' The filled background behind it is left out; the original file keeps it.' : ''}{display.field ? ' Parts that would vanish into the page are set on a white field cut to the logo’s own outline, standing in for the paper it was printed on.' : ''}</dd></div>
+    )}
+  </dl>
+)
 
 const SourceMarkView = ({ entry }) => {
   const [version, setVersion] = useState(() => {
@@ -81,7 +105,12 @@ const SourceMarkView = ({ entry }) => {
     <section className="gallery__recovered">
       <header className="gallery__head">
         <div>
-          <h2>{entry.label}</h2>
+          <div className="ui-titled">
+            <h2>{entry.label}</h2>
+            <InfoDialog title="About this artwork">
+              <AboutArtwork asset={asset} display={display} theme={theme} />
+            </InfoDialog>
+          </div>
           <p className="gallery__note">{dateLabel}</p>
         </div>
         <span className="gallery__asset-format">{asset.format.toUpperCase()} · {asset.reconstruction ? 'Reconstruction · ' : ''}{artworkType}</span>
@@ -130,6 +159,7 @@ const SourceMarkView = ({ entry }) => {
           <a className="button button--ghost" href={assetUrl(asset.preview)} download>Download PNG preview</a>
         )}
       </div>
+      {display && <p className="gallery__note">{downloadNote}</p>}
       {study && (
         <p className="gallery__note">
           <a href={assetUrl(study.file)} download>Download vector study (SVG)</a> · {datesInText(study.note)}
@@ -155,26 +185,9 @@ const SourceMarkView = ({ entry }) => {
         <div><dt>Source</dt><dd>{asset.publisher}{asset.sourceFile ? ` · ${asset.sourceFile}` : ''}</dd></div>
         <div><dt>Collected</dt><dd>{formatDate(asset.observedDate)}</dd></div>
         {!specimenDate && asset.sourceDate && <div><dt>Source-date context</dt><dd>{asset.sourceDate}</dd></div>}
-        <div><dt>Artwork</dt><dd>{asset.reconstruction && 'Reconstruction. '}{datesInText(asset.fidelityNote)}</dd></div>
         {asset.sourceCreator && <div><dt>Original artwork</dt><dd>{asset.sourceCreator}</dd></div>}
         {asset.creator && <div><dt>Credit</dt><dd>{asset.creator}</dd></div>}
         {asset.license && <div><dt>Source licence</dt><dd>{asset.license_url ? <a href={asset.license_url} target="_blank" rel="noreferrer">{asset.license}</a> : asset.license}</dd></div>}
-        {asset.previewNote && <div><dt>Preview</dt><dd>{asset.previewNote}</dd></div>}
-        {display && (
-          <div><dt>Shown</dt><dd>{display.preserveCanvas
-            ? 'The full artwork is shown with its original margins.'
-            : display.fillsHoles
-            ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, with the openings knocked out of it filled in, as the publisher prints them, rather than showing the page through.`
-            : asset.pose && display.palette
-            ? 'The dark preview keeps the original colours and adds a fine edge around the darkest shapes.'
-            : display.palette
-            ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, redrawn in colours that keep the parts distinct.`
-            : display.recoloured
-            ? `Trimmed to the logo and, for the ${theme === 'dark' ? 'dark' : 'light'} preview, with ink that would disappear into it reversed or ${theme === 'dark' ? 'lightened' : 'darkened'}.`
-            : display.plate
-              ? 'Trimmed to the logo and shown in its own colours on a plate, as its overlapping parts cannot be recoloured apart.'
-              : 'Trimmed to the logo, in its own colours.'}{display.dropsGround ? ' The filled background behind it is left out; the original file keeps it.' : ''}{display.field ? ' Parts that would vanish into the page are set on a white field cut to the logo’s own outline, standing in for the paper it was printed on.' : ''} {downloadNote}</dd></div>
-        )}
         {asset.sourcePage && <div><dt>Publication</dt><dd><a href={asset.sourcePage} target="_blank" rel="noreferrer">View source publication or page</a>{asset.sourceLocator ? ` · ${asset.sourceLocator}` : ''}</dd></div>}
         {entry.brandGuidelines && <div><dt>Brand guidelines</dt><dd><a href={entry.brandGuidelines.url} target="_blank" rel="noreferrer">{entry.brandGuidelines.title}</a></dd></div>}
         {(asset.alsoSeen ?? []).filter((seen) => seen.label && seen.source).map((seen) => (

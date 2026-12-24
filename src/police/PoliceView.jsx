@@ -8,6 +8,7 @@ import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import {
   POLICE_AS_OF, POLICE_COUNTS, POLICE_CATEGORIES, POLICE_BOUNDARY_REFERENCE,
   policeRecordById, policeSources, searchPoliceRecords, policeCsv, policeExport,
@@ -163,11 +164,16 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
       </section>
 
       <section className="police__detail-section" aria-labelledby="police-history-title">
-        <h4 id="police-history-title">History and transitions</h4>
-        <p className="police__muted">{record.history.length ? 'Selected sourced events. Shared transitions appear on every participating service’s page; the historical account remains open to further research.' : 'A dated organizational history has not yet been documented for this entry. This does not imply that it had no predecessors or changes.'}</p>
+        <div className="ui-titled">
+          <h4 id="police-history-title">History and transitions</h4>
+          {(record.history.length > 0 || record.historyGaps.length > 0) && <InfoDialog title="About this history">
+            {record.history.length > 0 && <p>Selected sourced events. Shared transitions appear on every participating service’s page; the historical account remains open to further research.</p>}
+            {record.historyGaps.length > 0 && <><h3>Gaps and source disagreements</h3><ul className="police__notes">{record.historyGaps.map((note, index) => <li key={index}>{datesInText(note)}</li>)}</ul></>}
+          </InfoDialog>}
+        </div>
+        {!record.history.length && <p className="police__muted">A dated organizational history has not yet been documented for this entry. This does not imply that it had no predecessors or changes.</p>}
         {families.length > 0 && <div className="police__actions police-history__family-links">{families.map((family) => <a key={family.id} href={`?view=police&police-mode=history&police-family=${family.id}`} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onHistory(family.id) } }}>Follow {family.title}</a>)}</div>}
         {record.history.length > 0 && <ol className="police-history__events police-history__events--detail">{record.history.map((event) => <li key={event.id}><PoliceEventCard event={event} currentId={record.id} onSelect={onSelect} onFocus={onFocusEvent} compact /></li>)}</ol>}
-        {record.historyGaps.length > 0 && <Disclosure summary="History gaps and source disagreements"><ul className="police__notes">{record.historyGaps.map((note, index) => <li key={index}>{datesInText(note)}</li>)}</ul></Disclosure>}
       </section>
 
       {related.length > 0 && <section className="police__detail-section" aria-labelledby="police-connections-title">
@@ -369,14 +375,14 @@ export const PoliceView = () => {
       </div>
 
       <footer className="police__footer">
-        <Disclosure summary="About jurisdiction boundaries" hint="Official references, coverage changes and reuse limits">
+        <InfoDialog title="About jurisdiction boundaries" label="About jurisdiction boundaries">
           <p>The directory covers {POLICE_COUNTS.municipal} municipal departments serving {POLICE_COUNTS.municipalities} municipalities, {POLICE_COUNTS.indigenous} self-administered Indigenous police service, {POLICE_COUNTS.rcmpDirectory} RCMP directory entries and {POLICE_COUNTS.historical} historical examples.</p>
           <p>Service descriptions in this directory are sourced records, not certified boundaries or an address lookup.</p>
           <p><ExternalLink href={POLICE_BOUNDARY_REFERENCE.url}>{POLICE_BOUNDARY_REFERENCE.title}</ExternalLink>{POLICE_BOUNDARY_REFERENCE.serviceUrl && <> · <ExternalLink href={POLICE_BOUNDARY_REFERENCE.serviceUrl}>View the source map service</ExternalLink></>}</p>
           <ul>{(POLICE_BOUNDARY_REFERENCE.notes ?? []).map((note, index) => <li key={index}>{datesInText(note)}</li>)}</ul>
           <p><ExternalLink href={POLICE_BOUNDARY_REFERENCE.licenceUrl}>Provincial dataset licence guidance</ExternalLink></p>
           <p>The historical entries are documented examples, not a complete list of every former police organization in B.C.</p>
-        </Disclosure>
+        </InfoDialog>
       </footer>
     </div>
   )

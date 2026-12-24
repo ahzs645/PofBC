@@ -29,10 +29,9 @@
 .parties__strip-title { font-size: 11px; overflow-wrap: anywhere; line-height: 1.4; color: var(--ink-muted); padding: 0 10px 10px; }
 .parties__empty { background: var(--hover); padding: 24px; border-radius: 8px; font-size: 13px; line-height: 1.6; }
 .parties__empty button { background: var(--primary); color: var(--primary-ink); border: 0; border-radius: 6px; padding: 10px 15px; font: inherit; cursor: pointer; }
-.parties__about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; padding: 28px 6px; margin-top: 20px; border-top: 1px solid var(--mid); }
-.parties__about h3 { font-size: 18px; margin: 0 0 10px; }
-.parties__about p { font-size: 13px; line-height: 1.6; max-width: 670px; }
-.parties__about-links { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 13px; font-size: 13px; }
+.parties__about { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px 6px; margin-top: 20px; border-top: 1px solid var(--mid); font-size: 13px; }
+.parties__about > p { margin: 0; }
+.parties__about-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
 
 .parties__detail-head { padding: 34px; background: var(--surface); border-radius: 12px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 38px; align-items: center; }
 .parties__detail-head h2 { font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; margin: 0 0 8px; overflow-wrap: anywhere; }
@@ -76,7 +75,7 @@
   .parties__strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; }
   .parties__strip li { flex: 0 0 140px; scroll-snap-align: start; }
   .parties .gallery__art--cover { height: 108px; }
-  .parties__about { grid-template-columns: 1fr; gap: 12px; }
+  .parties__about-links { margin-left: 0; }
   .parties__detail-head { grid-template-columns: 1fr; padding: 24px 20px; }
   .parties__hero { grid-row: 1; height: 160px; }
   .parties__section { padding: 24px 18px; }

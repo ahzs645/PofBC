@@ -18,6 +18,7 @@ import { SourceList } from '../site/SourceList.jsx'
 import { Breakdown, BudgetActual, FromMinistries, fiscalYearEnding } from './MoneyParts.jsx'
 import { moneyAvailability } from './moneyFlows.js'
 import { SiteLink } from '../site/navigation.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import './money.css'
 
 const fetched = new Map()
@@ -122,11 +123,37 @@ export const Money = ({ node, year }) => {
   const twice = new Set(rows.filter((row, at) => rows.findIndex((other) => other.year === row.year) !== at).map((row) => row.year))
   const sector = SECTOR_KINDS[node.kind]
   const shownStatements = allStatements ? statements : statements.slice(0, STATEMENTS_SHOWN)
+  // What it reports of its own money, which a payment to or from another body is also part of.
+  const counted = rows.length > 0 || breakdowns.length > 0 || transfers.length > 0
   const onScreen = (row) => Number(row.year.slice(0, 4)) + 1 === Number(year)
 
   return (
     <section className="gov-card gov-money" aria-labelledby={heading}>
-      <h2 id={heading} className="gov-card__heading">Money</h2>
+      <div className="ui-titled">
+        <h2 id={heading} className="gov-card__heading">Money</h2>
+        {state.status === 'ready' && <InfoDialog title="About these figures">
+          {counted && <p>These are this body’s own figures. Money passing between government bodies — a ministry’s grant, or one body paying another — is counted in each body’s figures, so they must not be added across bodies. The Province’s Summary Financial Statements remove those transfers; these figures do not.</p>}
+          {rows.length > 0 && <>
+            <h3>Adjusted Net Income table</h3>
+            <p>As published in the Public Accounts’ table <em>Adjusted Net Income of Crown Corporations, Agencies and the SUCH Sector</em>.</p>
+            <p>Each year links to its page in the Public Accounts. Blank cells are blank in the table. Expense is printed in brackets, as the table prints it. {rows[0].basis === 'self-supported' ? 'Self-supported Crown corporations are recorded on a modified equity basis; their net income, not their revenue, enters the Province’s accounts.' : ''}</p>
+          </>}
+          {statements.length > 0 && <>
+            <h3>Financial statements</h3>
+            <p>Audited statements the Province lists with each year’s Public Accounts. A statement’s own year end can differ from 31 March; the statement says which.</p>
+          </>}
+          <h3>Sources</h3>
+          <SourceList sources={[
+            ...(estimates.length ? [{ ...FINANCE_SOURCES.votes, locator: 'Each year’s CRF Supplementary Schedules PDF; every vote links to its page' }] : []),
+            ...(breakdowns.length ? breakdowns.map((record) => ({ key: record.url, url: `${record.url}#page=${record.page.pdf}`, title: `${record.title || 'Statement of operations'}, ${fyLabel(record.year)}`, locator: `PDF page ${record.page.pdf}${record.page.printed ? `, printed page ${record.page.printed}` : ''}` })) : []),
+            ...(transfers.length ? [{ ...FINANCE_SOURCES.transfers, locator: 'One CSV per fiscal year; payees matched to this body by name' }] : []),
+            ...(rows.length ? [{ ...FINANCE_SOURCES.table, locator: 'Each year’s Supplementary Information PDF; every figure links to its page' }] : []),
+            ...(statements.length ? [{ ...FINANCE_SOURCES.statements, locator: 'Financial statements of the government reporting entity, by sector' }] : []),
+            ...(statements.some((statement) => statement.hosted === 'ministry page') ? [FINANCE_SOURCES.postSecondary] : [])
+          ]} />
+        </InfoDialog>}
+      </div>
+      {counted && <p className="gov-muted gov-money__note">This body’s own figures. Do not add them across bodies.</p>}
       {flows && <p className="gov-links gov-money__flows-link">
         {/* This body in the government view's Money flows mode: its payments, or its accounts where no payment is matched. */}
         <SiteLink to={flows.to}>{FLOWS_LINK[flows.measure]}</SiteLink>
@@ -142,8 +169,7 @@ export const Money = ({ node, year }) => {
         {rows.length > 0 && <h3 className="gov-card__subheading gov-money__table-heading">Adjusted Net Income table</h3>}
         {rows.length > 0 ? <>
           <p className="gov-money__about">
-            As published in the Public Accounts’ table <em>Adjusted Net Income of Crown Corporations, Agencies and the SUCH Sector</em>:
-            {' '}<strong>$ millions</strong>, fiscal years ending 31 March, unaudited, {rows.length === 1 ? 'one year' : `${rows.length} years`} from {fyLabel(rows.at(-1).year)} to {fyLabel(rows[0].year)}.
+            <strong>$ millions</strong>, fiscal years ending 31 March, unaudited, {rows.length === 1 ? 'one year' : `${rows.length} years`} from {fyLabel(rows.at(-1).year)} to {fyLabel(rows[0].year)}. Expense in brackets, as printed.
           </p>
           {rows.length > 1 && <figure className="gov-money__chart">
             <Bars rows={rows} />
@@ -182,7 +208,6 @@ export const Money = ({ node, year }) => {
             </table>
           </div>
           {showFifth && runs.length > 1 && <p className="gov-muted gov-money__note">* The fifth column is printed as {runs.map((run) => `“${run.label}” (${fyLabel(run.from)}${run.to !== run.from ? `–${fyLabel(run.to)}` : ''})`).join(', ')}.</p>}
-          <p className="gov-muted gov-money__note">Each year links to its page in the Public Accounts. Blank cells are blank in the table. Expense is printed in brackets, as the table prints it. {rows[0].basis === 'self-supported' ? 'Self-supported Crown corporations are recorded on a modified equity basis; their net income, not their revenue, enters the Province’s accounts.' : ''}</p>
           {notes.length > 0 && <ul className="gov-money__notes">
             {notes.map(([text, years]) => <li key={text}><span className="gov-muted">{years.join(', ')}:</span> {text}</li>)}
           </ul>}
@@ -190,11 +215,8 @@ export const Money = ({ node, year }) => {
           The Public Accounts’ <em>Adjusted Net Income</em> table has no row of its own for this body{sector ? `: it reports ${sector} only as a sector total, which is not divided among them here` : ''}. Its published financial statements are listed below.
         </p>}
 
-        {(rows.length > 0 || breakdowns.length > 0 || transfers.length > 0) && <p className="gov-money__warning">These are this body’s own figures. Money passing between government bodies — a ministry’s grant, or one body paying another — is counted in each body’s figures, so they must not be added across bodies. The Province’s Summary Financial Statements remove those transfers; these figures do not.</p>}
-
         {statements.length > 0 && <div className="gov-money__statements">
           <h3 className="gov-card__subheading">Financial statements <span className="gov-muted">{statements.length}</span></h3>
-          <p className="gov-muted gov-money__note">Audited statements the Province lists with each year’s Public Accounts. A statement’s own year end can differ from 31 March; the statement says which.</p>
           <ul className="gov-money__list">
             {shownStatements.map((statement, at) => (
               <li key={`${statement.year}-${statement.url}`}>
@@ -210,17 +232,6 @@ export const Money = ({ node, year }) => {
             {allStatements ? 'Show fewer' : `Show all ${statements.length}`}
           </button>}
         </div>}
-        <div className="gov-money__sources">
-          <h3 className="gov-card__subheading">Sources</h3>
-          <SourceList sources={[
-            ...(estimates.length ? [{ ...FINANCE_SOURCES.votes, locator: 'Each year’s CRF Supplementary Schedules PDF; every vote links to its page' }] : []),
-            ...(breakdowns.length ? breakdowns.map((record) => ({ key: record.url, url: `${record.url}#page=${record.page.pdf}`, title: `${record.title || 'Statement of operations'}, ${fyLabel(record.year)}`, locator: `PDF page ${record.page.pdf}${record.page.printed ? `, printed page ${record.page.printed}` : ''}` })) : []),
-            ...(transfers.length ? [{ ...FINANCE_SOURCES.transfers, locator: 'One CSV per fiscal year; payees matched to this body by name' }] : []),
-            ...(rows.length ? [{ ...FINANCE_SOURCES.table, locator: 'Each year’s Supplementary Information PDF; every figure links to its page' }] : []),
-            ...(statements.length ? [{ ...FINANCE_SOURCES.statements, locator: 'Financial statements of the government reporting entity, by sector' }] : []),
-            ...(statements.some((statement) => statement.hosted === 'ministry page') ? [FINANCE_SOURCES.postSecondary] : [])
-          ]} />
-        </div>
       </>}
     </section>
   )

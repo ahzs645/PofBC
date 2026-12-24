@@ -25,6 +25,7 @@ import { ColourField } from '../site/ColourField.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { renderFlagSvg } from '../flag/renderFlagSvg.js'
 import { FLAG_PALETTE_HINTS, FLAG_PALETTE_LABELS, FLAG_PALETTE_ORDER, FLAG_SWATCHES } from '../flag/flagPalettes.js'
@@ -292,13 +293,25 @@ const Facts = ({ rows }) => (
   </dl>
 )
 
-/** The fuller account, under a mark that is open, with how this page draws it where that is said. */
-export const AboutMark = ({ identity, drawing }) => identity && (
-  <section className="panel gallery__about" aria-labelledby="about-mark">
-    <h2 id="about-mark">About this mark</h2>
-    <Facts rows={[...Object.entries(sentencesOf(identity)), ...(drawing ? [['Drawing', drawing]] : [])]} />
-  </section>
-)
+/**
+ * Under a mark that is open: where it came from in a few words, its dates and its rights. The fuller
+ * account of the drawing, and how this page draws it where that is said, is behind the "i".
+ */
+export const AboutMark = ({ identity, drawing }) => {
+  if (!identity) return null
+  const { Provenance, Fidelity, Dates, Rights } = sentencesOf(identity)
+  return (
+    <section className="panel gallery__about" aria-labelledby="about-mark">
+      <div className="ui-titled">
+        <h2 id="about-mark">About this mark</h2>
+        <InfoDialog title="Provenance and fidelity">
+          <Facts rows={[['Provenance', Provenance], ['Fidelity', Fidelity], ...(drawing ? [['Drawing', drawing]] : [])]} />
+        </InfoDialog>
+      </div>
+      <Facts rows={[['Source', PROVENANCE[identity.provenance]], ['Dates', Dates], ['Rights', Rights]]} />
+    </section>
+  )
+}
 
 const listOf = (names) => names.length < 3
   ? names.join(' and ')
@@ -345,15 +358,9 @@ export const AboutCollection = ({ collection }) => {
         )
     return [term, detail]
   })
-  // Closed at first: the cards already carry the short form, and this is the long one.
-  return (
-    <section className="panel gallery__about" aria-labelledby="gallery-about-title">
-      <h2 id="gallery-about-title">{entries.length === 1 ? 'About this mark' : 'About these marks'}</h2>
-      <Disclosure summary="Provenance, fidelity, dates and rights">
-        <Facts rows={rows} />
-      </Disclosure>
-    </section>
-  )
+  // Behind an "i": the cards already carry the short form, and this is the long one.
+  const title = entries.length === 1 ? 'About this mark' : 'About these marks'
+  return <div><InfoDialog title={title} label={title}><Facts rows={rows} /></InfoDialog></div>
 }
 
 /**

@@ -38,8 +38,8 @@ dialog.identification-dialog {
 .identification-editor__flat img { display: block; width: 100%; max-width: 720px; max-height: 540px; object-fit: contain; filter: drop-shadow(0 6px 12px #0002); }
 .identification-editor__flat p { color: var(--ink-muted); font-size: 11px; margin: 0; }
 .identification__downloads { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
-.identification button:not(:where(.segmented button)), .identification__downloads button { font: inherit; font-size: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--mid); padding: 9px 12px; border-radius: 7px; cursor: pointer; line-height: 1.4; }
-.identification button:hover:not(:disabled) { background: var(--hover); }
+.identification button:not(:where(.segmented button, .ui-info)), .identification__downloads button { font: inherit; font-size: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--mid); padding: 9px 12px; border-radius: 7px; cursor: pointer; line-height: 1.4; }
+.identification button:hover:not(:disabled, .ui-info) { background: var(--hover); }
 .identification button:disabled { opacity: .5; cursor: default; }
 .identification button.identification__primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .identification button.identification__primary:hover:not(:disabled) { background: var(--primary-hover); }
@@ -63,8 +63,8 @@ dialog.identification-dialog {
 .identification__details { font-size: 12px; color: var(--ink-muted); margin: 16px 0 0; }
 .identification__details p { line-height: 1.6; }
 .identification-evidence { display: grid; grid-template-columns: 1fr 230px; gap: 28px; border-top: 1px solid var(--mid); padding: 24px 4px; margin-top: 24px; }
-.identification-evidence p, .identification-evidence li { font-size: 12px; line-height: 1.7; color: var(--ink-muted); }
-.identification-evidence ul { margin: 16px 0 0; padding-left: 16px; }
+.identification-evidence > div > p { font-size: 12px; line-height: 1.7; color: var(--ink-muted); }
+.identification-evidence ul { padding-left: 16px; }
 .identification-evidence li + li { margin-top: 7px; }
 .identification-evidence__scan img { width: 100%; display: block; border-radius: 6px; }
 .identification-compare__paper { max-width: 760px; position: relative; margin: 0 auto; overflow: hidden; background: white; }

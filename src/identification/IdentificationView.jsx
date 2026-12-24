@@ -8,6 +8,7 @@ import { writeHistory } from '../site/browserHistory.js'
 import { downloadBlob, renderPdf } from '../export/exportLogo.js'
 import './identification.css'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { Modal } from '../posters/ui/Modal.jsx'
 
@@ -180,12 +181,16 @@ function CardEditor({ card, mode, onModeChange }) {
       <p className="identification__notice" role="status">{busy ? 'Preparing your download…' : notice}</p>
       <p className="identification__hint">SVG and PDF export the insert at the study size. Film artwork is a separate download. {card.id !== 'leighton' && 'Portraits remain raster images inside the vector layout.'}</p>
       <section className="identification-evidence" aria-label="Source and reconstruction notes">
-        <div><h3>Source and reconstruction</h3><p>{card.description}</p>
+        <div>
+          <div className="ui-titled">
+            <h3>Source and reconstruction</h3>
+            <InfoDialog title="Artwork sources and reconstruction choices">
+              <ul>{card.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
+              <p><a href={`https://github.com/ahzs645/PofBC/blob/main/${card.armsSource.path}`} target="_blank" rel="noreferrer">View the reused provincial arms artwork</a></p>
+            </InfoDialog>
+          </div>
+          <p>{card.description}</p>
           <a href={assetUrl(card.reference.path)} target="_blank" rel="noreferrer">Open original scan</a>
-          <Disclosure className="identification__details" summary="Artwork sources and reconstruction choices">
-            <p><a href={`https://github.com/ahzs645/PofBC/blob/main/${card.armsSource.path}`} target="_blank" rel="noreferrer">View the reused provincial arms artwork</a></p>
-            <ul>{card.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
-          </Disclosure>
         </div>
         <a className="identification-evidence__scan" href={assetUrl(card.reference.path)} target="_blank" rel="noreferrer"><img src={assetUrl(card.reference.path)} alt={`${card.title}, original scan`} loading="lazy" /></a>
       </section>

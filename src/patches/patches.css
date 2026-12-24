@@ -154,7 +154,7 @@
 .patch-stage__content .patch__vector { width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18)); }
 
 .patch__panel { grid-area: panel; padding: 18px 20px 22px; border-left: 1px solid var(--outline); display: grid; align-content: start; gap: 12px; }
-.patch__panel h2 { margin: 0; font-size: 19px; line-height: 1.3; }
+.patch__panel > .ui-titled > h2 { margin: 0; font-size: 19px; line-height: 1.3; }
 .patch__subtitle { display: block; margin-top: 2px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .patch__meta { margin: -6px 0 2px; font-size: 13px; color: var(--ink-muted); }
 .patch__panel .field--compact { justify-content: space-between; }
@@ -175,10 +175,7 @@
 .patch__exports { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .patch__exports .button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding-inline: 8px; }
 .patch__exports .button--primary { width: auto; min-height: var(--control); }
-.patch__limits strong { color: var(--ink-2); font-weight: 600; }
-.patch__limits.disclosure { margin: 0; }
-.patch__limits p { margin: 6px 0 0; }
-.patch__more, .patch__limits, .patch__source { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+.patch__more, .patch__source { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
 .patch-study { margin: 16px 0; }
 .patch__connections { display: grid; gap: 8px; font-size: 14px; }
 .patch__connections a, .patch__more a, .patch__source a { color: var(--ink); }

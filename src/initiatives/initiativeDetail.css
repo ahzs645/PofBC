@@ -80,8 +80,8 @@
 .initiative__leads h4 { font-size: 20px; font-weight: 500; margin: 0; }
 .initiative__lead { padding: 17px 0; border-top: 1px solid var(--mid); font-size: 16px; }
 .initiative__lead h5 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.6; }
-.initiative__source-list.disclosure { background: var(--surface); border-radius: 9px; padding: 10px 20px; margin: 0 0 25px; font-size: 16px; }
-.initiative__source-list ol { padding-left: 20px; margin: 12px 0 8px; display: grid; gap: 18px; }
+.initiative__source-list { padding-left: 20px; display: grid; gap: 18px; }
+.initiative__panel > .initiative__source-list { max-width: 85ch; margin: 0 0 25px; font-size: 16px; }
 .initiative__source-list li { padding-left: 6px; }
 .initiative__source-list a { color: var(--ink); }
 .initiative__source-list li > span { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 4px; }

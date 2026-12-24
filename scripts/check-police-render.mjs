@@ -38,6 +38,7 @@ const server = await createServer({
 const previousLocation = Object.getOwnPropertyDescriptor(globalThis, 'location')
 try {
   const { PoliceView } = await server.ssrLoadModule('/src/police/PoliceView.jsx')
+  const { HistoryGuide } = await server.ssrLoadModule('/src/police/PoliceHistory.jsx')
   const render = (query) => {
     const url = new URL(`https://example.invalid/PofBC/?view=police&${query}`)
     Object.defineProperty(globalThis, 'location', { configurable: true, value: { href: url.href, search: url.search } })
@@ -144,7 +145,9 @@ try {
 
   const history = render('police-mode=history')
   assert.ok(history.includes('Connected police history'))
-  assert.ok(history.includes('Year-only and month-only dates retain their source'))
+  // How the dates read is behind the "i" beside the heading, built when it is opened.
+  assert.match(history, /<button[^>]*aria-haspopup="dialog"[^>]*aria-label="How to read the connections"/)
+  assert.ok(renderToStaticMarkup(createElement(HistoryGuide, { gaps: [] })).includes('Year-only and month-only dates retain their source'))
   assert.match(history, /Show \d+ more events/)
   const initialEvents = [...eventCards(history).keys()]
   assert.ok(initialEvents.length > 0 && initialEvents.length < POLICE_EVENTS.length)

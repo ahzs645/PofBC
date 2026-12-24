@@ -119,7 +119,8 @@
 .hm-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--mid); font-size: 14px; font-weight: 600; }
 
 .hm-section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
-.hm-section-heading h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
+/* Child selectors: a heading's "i" keeps its dialog, and that dialog's own title, inside this row. */
+.hm-section-heading > div > h2, .hm-section-heading .ui-titled > h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
 .hm-count { color: var(--ink-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .hm-directory, .hm-method, .hm-sources { padding: 48px 8px 0; }
 .hm-filters { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; margin-bottom: 8px; }
@@ -137,7 +138,7 @@
 .hm-card-meta { color: var(--ink-muted); font-size: 12px; }
 .hm-link-button { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; }
 
-.hm-steps { max-width: 860px; margin: 0 0 24px; padding-left: 20px; font-size: 15px; line-height: 1.65; }
+.hm-steps { margin: 0 0 24px; padding-left: 20px; }
 .hm-steps li { margin: 0 0 12px; padding-left: 4px; }
 .hm-figure { max-width: 860px; margin: 0; }
 .hm-figure figcaption { padding-bottom: 8px; color: var(--ink-muted); font-size: 13px; line-height: 1.5; }
@@ -146,8 +147,6 @@
 .hm-table th, .hm-table td { padding: 8px 10px; border-bottom: 1px solid var(--mid); text-align: right; white-space: nowrap; }
 .hm-table th[scope="row"], .hm-table thead th:first-child { text-align: left; font-weight: 500; white-space: normal; }
 .hm-table thead th { color: var(--ink-muted); font-size: 12px; font-weight: 600; }
-.hm-method__fold .hm-small { max-width: 860px; margin: 14px 0 0; }
-.hm-method__fold.disclosure { margin-top: 0; }
 /* The method's heading stands above its fold (Disclosure.jsx). */
 .hm-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 20px; font-size: 14px; }
 .hm-button { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--primary); border-radius: 8px; background: var(--primary); color: var(--primary-ink); font-size: 14px; font-weight: 600; text-decoration: none; }

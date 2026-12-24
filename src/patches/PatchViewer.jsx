@@ -8,6 +8,7 @@ import { createDigitizer, profileOf, renderTextured, threadColor, threadColors, 
 import { LIBRARY, cardLabel, loadPatchSvg, variantsOf } from './library.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { PatchHistory, photosOf } from './PatchDetails.jsx'
 import sourceCrops from './sourceCrops.json'
 import { SourceOverlay } from './SourceOverlay.jsx'
@@ -322,7 +323,10 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
         </div>
 
         <aside className="patch__panel">
-          <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{datesInText(heading.detail)}</span>}</h2>
+          <div className="ui-titled">
+            <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{datesInText(heading.detail)}</span>}</h2>
+            {!showSourceReview && patch.limitations && <InfoDialog title="Limitations of the drawing"><p>{patch.limitations}</p></InfoDialog>}
+          </div>
           <p className="patch__meta">{[patch.medium, patch.finish, patch.quality].filter(Boolean).join(' · ')}</p>
 
           {variants && (
@@ -392,9 +396,6 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
           </p>}
 
           <PatchHistory patch={patch} />
-          {!showSourceReview && patch.limitations && (
-            <p className="patch__limits"><strong>Limitations:</strong> {patch.limitations}</p>
-          )}
           {photosOf(patch).length <= 1 && patch.sourceUrl && <p className="patch__source"><a href={patch.sourceUrl} target="_blank" rel="noreferrer">Source image</a></p>}
           {photosOf(patch).length > 1 && (
             <p className="patch__source">

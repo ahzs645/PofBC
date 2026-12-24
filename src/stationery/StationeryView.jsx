@@ -12,6 +12,7 @@ import { SiteLink } from '../site/navigation.jsx'
 import { createStationeryBrand, ministryLines, PANTONE_462 } from './bcStationery.js'
 import { createHelveticaProvider, loadHelveticaProvider } from './helveticaFonts.js'
 import './stationery.css'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { Select } from '../site/ui/Select.jsx'
 
 const STORE = 'pofbc-stationery'
@@ -43,7 +44,12 @@ export const StationeryView = () => {
   return (
     <section className="stationery" aria-label="Stationery">
       <div className="stationery__intro">
-        <h2>1977 stationery</h2>
+        <div className="ui-titled">
+          <h2>1977 stationery</h2>
+          <InfoDialog title="Type and ink">
+            <p>Bold type stands in for Helvetica Medium. Italics use slanted regular type. Confirm Pantone 462 with your printer.</p>
+          </InfoDialog>
+        </div>
         <SiteLink to={{ view: 'guides', guide: 'reproduction', page: 'R08' }}>Original specifications</SiteLink>
       </div>
       <TemplateStudio
@@ -77,9 +83,6 @@ export const StationeryView = () => {
             ))}
           </div>
         </div>
-        <p className="stationery__about">
-          Bold type stands in for Helvetica Medium. Italics use slanted regular type. Confirm Pantone 462 with your printer.
-        </p>
       </TemplateStudio>
     </section>
   )

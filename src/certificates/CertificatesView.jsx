@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { formatDate } from '../site/dates.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { SiteLink } from '../site/navigation.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
 import { TabList } from '../site/ui/TabList.jsx'
 import { generateBorder } from './bc-guilloche-generator.mjs'
@@ -77,9 +78,14 @@ const LetteringStudy = () => (
       <figcaption>Detail from the supplied font-overlap study.</figcaption>
     </figure>
     <section className="panel certificates__details" aria-labelledby="certificate-lettering-details">
-      <h3 id="certificate-lettering-details">Lettering study</h3>
-      <p className="panel__hint">The study fitted nine printed lines to the specimen. QT Linoscroll had the closest fit for the blackletter headings, and Lato Bold for the sans-serif lines. The historical typefaces remain unidentified.</p>
-      <p className="panel__hint">The name and date were traced as outlines. Victoria Pen redraws those letters and adds the rest of the alphabet for the editable form.</p>
+      <div className="ui-titled">
+        <h3 id="certificate-lettering-details">Lettering study</h3>
+        <InfoDialog title="About the lettering study">
+          <p>The study fitted nine printed lines to the specimen. QT Linoscroll had the closest fit for the blackletter headings, and Lato Bold for the sans-serif lines.</p>
+          <p>The name and date were traced as outlines. Victoria Pen redraws those letters and adds the rest of the alphabet for the editable form.</p>
+        </InfoDialog>
+      </div>
+      <p className="panel__hint">The historical typefaces remain unidentified.</p>
       <div className="certificates__actions">
         <a href={fontUrl} download>Download Victoria Pen (TTF)</a>
         <a href={studyAsset('modulated-lettering.svg')} download className="button button--primary">Download fitted lettering SVG</a>

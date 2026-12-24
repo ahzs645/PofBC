@@ -3,6 +3,7 @@
 import { datesInText } from '../site/dates.js'
 import { useEffect, useRef } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { ForestLogo } from './ForestArtwork.jsx'
 import { FOREST_LOGOS } from './forestLogos.js'
 import { FORESTS_PLACE, forestPlace, forestStoryPlace } from './internalPlaces.js'
@@ -174,15 +175,16 @@ export default function ForestStory({ mode = 'story', chapterId = null }) {
   return <div className="forest-story">
     <header className="forest-story__header">
       <p className="forest-story__eyebrow">{FOREST_STORY.kicker}</p>
-      <h2>{FOREST_STORY.title}</h2>
+      <div className="ui-titled">
+        <h2>{FOREST_STORY.title}</h2>
+        <InfoDialog title="Reading the dates">
+          <p>The timeline dates records and documented changes. A photographed colourway, a reconstruction or the year an organization was founded does not by itself date a design’s adoption. Each artwork page keeps its own provenance and any remaining uncertainty.</p>
+          <p>The yellow-sky and green-and-gold ovals remain undated design variations here. Their position in the artwork collection is not a sequence of adoption.</p>
+        </InfoDialog>
+      </div>
       <p>{datesInText(FOREST_STORY.intro)}</p>
     </header>
     {mode === 'timeline' ? <Timeline /> : chapter ? <Chapter chapter={chapter} index={index} /> : null}
-    <aside className="forest-story__reading-note" aria-label="How to read the artwork dates">
-      <h3>Reading the dates</h3>
-      <p>The timeline dates records and documented changes. A photographed colourway, a reconstruction or the year an organization was founded does not by itself date a design’s adoption. Each artwork page keeps its own provenance and any remaining uncertainty.</p>
-      <p>The yellow-sky and green-and-gold ovals remain undated design variations here. Their position in the artwork collection is not a sequence of adoption.</p>
-      <SiteLink to={FORESTS_PLACE}>Browse all Forests artwork <span aria-hidden="true">→</span></SiteLink>
-    </aside>
+    <p className="forest-story__more"><SiteLink to={FORESTS_PLACE}>Browse all Forests artwork <span aria-hidden="true">→</span></SiteLink></p>
   </div>
 }

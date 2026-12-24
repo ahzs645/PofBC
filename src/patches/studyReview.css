@@ -124,7 +124,7 @@
 .review-patch__status { color: var(--ink-muted); font-size: 14px; text-align: center; }
 
 .review-patch__panel { padding: 18px 20px 22px; border-left: 1px solid var(--outline); display: grid; align-content: start; gap: 12px; }
-.review-patch__panel h2 { margin: 0; font-size: 19px; line-height: 1.3; }
+.review-patch__panel > .ui-titled > h2 { margin: 0; font-size: 19px; line-height: 1.3; }
 .review-patch__meta { margin: -6px 0 2px; font-size: 13px; color: var(--ink-muted); }
 .review-patch__panel .field--compact { justify-content: space-between; }
 .review-patch__variants .field { margin: 0; }
@@ -139,8 +139,7 @@
 .review-patch__exports { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .review-patch__exports .button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding-inline: 8px; }
 .review-patch__exports .button--primary { width: auto; min-height: var(--control); }
-.review-patch__limits p { margin: 6px 0 0; }
-.review-patch__more, .review-patch__limits, .review-patch__source { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+.review-patch__more, .review-patch__source { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
 .review-patch__more a, .review-patch__source a { color: var(--ink); }
 .review-patch__history { display: grid; gap: 6px; }
 .review-patch__history h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }

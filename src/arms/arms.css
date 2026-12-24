@@ -134,8 +134,7 @@
 .arms__specimen-class { color: var(--ink-faint); font-size: 13px; }
 
 /* The Province's account (ArmsView.jsx Story): one section per period, oldest first. */
-.arms__story-note { margin: 0; padding: 0 4px; max-width: 72ch; color: var(--ink-muted); font-size: 14px; line-height: 1.5; }
-.arms__story-note a { color: var(--ink-2); }
+.arms__story-info { justify-self: start; }
 .arms__era h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .arms__era-period { color: var(--ink-muted); font-size: 14px; font-weight: 500; }
 .arms__era-text { margin: 0 0 8px; max-width: 72ch; color: var(--ink-2); line-height: 1.55; }

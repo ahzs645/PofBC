@@ -24,6 +24,7 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { usePageTitle } from '../site/pageTitle.js'
 import { SiteLink, useNavigate } from '../site/navigation.jsx'
 import { Segmented } from '../site/Segmented.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { FOREST_SERVICE_CENTENARY_PLACE } from '../events/eventPlaces.js'
 
 // The Forest Service's marks held as published are the gallery's own records, so they load with it.
@@ -42,7 +43,18 @@ const ForestsPage = ({ headingRef }) => (
     <Breadcrumbs label="Departmental Logos" steps={[DEPARTMENTAL_ROOT, { label: 'Forests' }]} />
     <div className="gallery__collection-head">
       <div>
-        <h2 className="gallery__collection-heading" ref={headingRef} tabIndex={-1}>Forests</h2>
+        <div className="ui-titled">
+          <h2 className="gallery__collection-heading" ref={headingRef} tabIndex={-1}>Forests</h2>
+          <InfoDialog title="About these marks">
+            <dl className="gallery__facts">
+              <div><dt>Provenance</dt><dd>Reconstructions, not original artwork. Three of the ovals are reconstructed in Forest Oval and drawn by its engine from supplied references. The Lands Department seal, the evergreen emblem and the yellow-sky, one-ink and green-and-gold Forest Service ovals are separate vector reconstructions from supplied images.</dd></div>
+              <div><dt>Fidelity</dt><dd>Each is a reconstruction: its colours are flat approximations of the references, not verified ink specifications, and small details are interpreted.</dd></div>
+              <div><dt>Dates</dt><dd>The designs are grouped by family. Their order is not a sequence of adoption: the oval predates the 1969 tree-and-map emblem. The story and timeline distinguish documented changes, dated sightings and unresolved dates for individual variants.</dd></div>
+              <div><dt>Versions</dt><dd>The colourways and studies offered on each design’s page are display variations. They do not establish historical adoption or official approval.</dd></div>
+              <div><dt>Sources</dt><dd>Each design’s history, dating and sources are on its own page.</dd></div>
+            </dl>
+          </InfoDialog>
+        </div>
         <p className="gallery__note">The Forest Service and the forests ministries · artwork and its history</p>
       </div>
     </div>
@@ -55,9 +67,7 @@ const ForestsPage = ({ headingRef }) => (
       {' · '}<SiteLink to={FOREST_SERVICE_CENTENARY_PLACE}>See the 2012 centenary</SiteLink>
     </p>
     <p className="gallery__intro">
-      The designs below are reconstructions. Three of the ovals are reconstructed in Forest Oval from supplied references; the Lands
-      Department seal, the evergreen emblem and the yellow-sky, one-ink and green-and-gold Forest Service ovals are
-      separate vector reconstructions from supplied images. Each design’s history, dating and sources are on its own page.
+      The designs below are reconstructions.
     </p>
     <div className="gallery__tiles">
       {FOREST_LOGOS.map((logo) => (
@@ -69,25 +79,20 @@ const ForestsPage = ({ headingRef }) => (
       ))}
     </div>
     <section className="gallery__shelf" aria-labelledby="forests-published">
-      <h2 id="forests-published" className="gallery__shelf-title">As published</h2>
-      <p className="gallery__intro gallery__shelf-intro">
-        Three Forest Service marks held as they were printed, from publications in the Legislative Library’s
-        collection: the evergreen emblem on a publication reprinted in 1973, the emblem over the government’s name
-        on an undated leaflet of late 1971 or after, and the tree oval on a 2002 burn plan. Each date is a sighting.
-        These are archival images, not reconstructions.
-      </p>
+      <div className="ui-titled">
+        <h2 id="forests-published" className="gallery__shelf-title">As published</h2>
+        <InfoDialog title="The marks as published">
+          <p>
+            Three Forest Service marks held as they were printed, from publications in the Legislative Library’s
+            collection: the evergreen emblem on a publication reprinted in 1973, the emblem over the government’s name
+            on an undated leaflet of late 1971 or after, and the tree oval on a 2002 burn plan. Each date is a sighting.
+          </p>
+        </InfoDialog>
+      </div>
+      <p className="gallery__intro gallery__shelf-intro">Archival images, not reconstructions.</p>
       <Suspense fallback={<p className="gallery__intro" role="status">Loading logos…</p>}><DepartmentTiles id={FOREST_SERVICE_COLLECTION} /></Suspense>
     </section>
     <ForestArchiveSources />
-    <section className="panel gallery__about" aria-labelledby="forests-about-title">
-      <h2 id="forests-about-title">About these marks</h2>
-      <dl className="gallery__facts">
-        <div><dt>Provenance</dt><dd>Reconstructions, not original artwork. The three Forest Oval designs are drawn by its engine from supplied references; the others are separate vector reconstructions from supplied images.</dd></div>
-        <div><dt>Fidelity</dt><dd>Each is a reconstruction: its colours are flat approximations of the references, not verified ink specifications, and small details are interpreted.</dd></div>
-        <div><dt>Dates</dt><dd>The designs are grouped by family. Their order is not a sequence of adoption: the oval predates the 1969 tree-and-map emblem. The story and timeline distinguish documented changes, dated sightings and unresolved dates for individual variants.</dd></div>
-        <div><dt>Versions</dt><dd>The colourways and studies offered on each design’s page are display variations. They do not establish historical adoption or official approval.</dd></div>
-      </dl>
-    </section>
   </section>
 )
 

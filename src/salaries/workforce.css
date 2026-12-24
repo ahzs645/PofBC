@@ -68,7 +68,7 @@
 .workforce__pagination button:disabled { opacity: .4; cursor: default; }
 .workforce__foi-heading { border-top: 1px solid var(--mid); padding-top: 26px; }
 
-.workforce__notes { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; }
+.workforce__notes { padding-left: 18px; }
 .workforce__notes li + li { margin-top: 6px; }
 .workforce__ministries li { grid-template-columns: minmax(0, 280px) minmax(48px, 1fr) 56px; }
 .workforce__ministries .salaries-bands__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }

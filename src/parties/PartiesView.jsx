@@ -25,6 +25,7 @@ import './parties.css'
 import { SourceList } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { assetUrl } from '../site/assetUrl.js'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { Select } from '../site/ui/Select.jsx'
 
 const External = ({ children, ...props }) => <a {...props} target="_blank" rel="noreferrer">{children}<span aria-hidden="true"> ↗</span></a>
@@ -201,11 +202,18 @@ const PartyDetail = ({ party, place }) => {
       <nav className="parties__section-nav" aria-label="Party sections"><a href="#party-logos">Logos</a><a href="#party-history">History</a><a href="#party-gaps">Gaps</a><a href="#party-sources">Sources</a></nav>
 
       <section className="parties__section" id="party-logos" aria-labelledby="party-logos-title">
-        <div className="parties__section-heading"><div><p className="parties__eyebrow">Oldest first</p><h3 id="party-logos-title">Logos and designs</h3></div></div>
+        <div className="parties__section-heading"><div><p className="parties__eyebrow">Oldest first</p>
+          <div className="ui-titled">
+            <h3 id="party-logos-title">Logos and designs</h3>
+            <InfoDialog title="How the designs are dated and grouped">
+              <p>A dated specimen proves use on that day, not adoption. A Commons upload, a file’s metadata or a year in its name dates the file, not the design.</p>
+              <p>Colourways and formats of one arrangement are grouped as one design.</p>
+            </InfoDialog>
+          </div>
+        </div></div>
         {party.designs.length
           ? <div className="gallery__collections">{party.designs.map((entry) => <DesignCard key={entry.id} party={party} design={entry} place={place} />)}</div>
           : <p className="parties__empty">No artwork has been authenticated for this party. {party.gaps[0] ?? ''}</p>}
-        <p className="parties__caption">A dated specimen proves use on that day, not adoption. A Commons upload, a file’s metadata or a year in its name dates the file, not the design. Colourways and formats of one arrangement are grouped as one design.</p>
       </section>
 
       <section className="parties__section" id="party-history" aria-labelledby="party-history-title">
@@ -316,11 +324,10 @@ export const PartiesView = () => {
         {() => PARTY_GROUPS.map((group) => <Lineage key={group.id} group={group} place={place} />)}
       </Disclosure>
       <footer className="parties__about">
-        <div>
-          <h3>About the collection</h3>
+        <p className="parties__muted">Party marks are shown for identification and research.</p>
+        <InfoDialog title="About the collection" label="About the collection">
           <p>{PARTY_COUNTS.designs} designs from {PARTY_COUNTS.withArtwork} parties, of {PARTY_COUNTS.parties} parties and labels researched. Each design groups its colourways and source files. Dated specimens show when a mark appeared. Party histories record formations and registered name changes.</p>
-          <p className="parties__muted">Party marks are shown for identification and research.</p>
-        </div>
+        </InfoDialog>
         <div className="parties__about-links">
           <SiteLink to={{ view: 'gallery' }}>Logo gallery →</SiteLink>
           <a href={assetUrl('parties/catalogue.json')} download>Download the sourced catalogue</a>

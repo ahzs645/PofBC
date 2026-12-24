@@ -349,8 +349,8 @@ const measureCoverage = () => {
 }
 
 /**
- * How much of the history the data covers, as shares. Measured when shown: it is shown only inside
- * the sources card's fold, which is built when first opened (SourcesCard.jsx).
+ * How much of the history the data covers, as shares. Measured when shown: it is shown only in the
+ * sources card's dialog, which is built when it is opened (SourcesCard.jsx).
  */
 export const Coverage = () => {
   const rows = useMemo(measureCoverage, [])

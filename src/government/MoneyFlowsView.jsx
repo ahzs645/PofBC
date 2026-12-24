@@ -38,6 +38,7 @@ import { SearchButton } from '../site/search/SearchButton.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { holdScrollFrom } from '../site/holdScroll.js'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { InfoTip } from './InfoTip.jsx'
 import { csvText, saveText } from '../salaries/exportCsv.js'
 import { MONEY_CHECKED, MONEY_RELEASE } from './moneyIndex.js'
@@ -440,8 +441,9 @@ const Overview = ({ data, fy, dataB, vs, per100 = false, onHop, onHopMeasure }) 
 
 // ── About the figures (said once) ───────────────────────────────────────────────────────────────
 
-const About = () => (
-  <Disclosure className="gov-flows__about" summary="About these figures">
+/** Beside the title on the landing page; under an organization's figures, where nothing names it, with a label. */
+const About = ({ label }) => (
+  <InfoDialog title="About these figures" label={label && 'About these figures'}>
     <ul className="gov-budget__about">
       <li><strong>Transfers</strong> are cash ministries paid in the fiscal year, from the Province’s Government Transfers schedule; <strong>supplier payments</strong> are what a body lists in its own schedule for that schedule’s period: cash paid where the document says so or its words show it, and otherwise what the document says (one college lists “payments made and/or invoices received”; two grants lists do not say whether their amounts were paid). <strong>Grants and contributions</strong> a body prints as a schedule of their own are shown apart from its supplier payments. None is expense or revenue recognized; each figure line names its measure, and the evidence says where it comes from.</li>
       <li><strong>Organization accounts</strong> are accrual lines of one audited statement: revenue recognized and expense recorded. They are categories, not organizations.</li>
@@ -450,8 +452,8 @@ const About = () => (
       <li>What is published but not matched, under the threshold, or not collected is stated with each perspective and never drawn as a recipient.</li>
       <li>Figures are as first published. A restatement would be a separate, labelled record.</li>
     </ul>
-    <p className="gov-muted">Research: <code>research/finance/README.md</code>, sections A, B, D and E. Data release <code>{MONEY_RELEASE}</code> (a fingerprint of the data, cited in shared links and exports), checked {MONEY_CHECKED}.</p>
-  </Disclosure>
+    <p>Research: <code>research/finance/README.md</code>, sections A, B, D and E. Data release <code>{MONEY_RELEASE}</code> (a fingerprint of the data, cited in shared links and exports), checked {MONEY_CHECKED}.</p>
+  </InfoDialog>
 )
 
 // ── The organization (panel on a wide screen, header on a phone) ───────────────────────────────
@@ -872,9 +874,11 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
     <section className="gov-card gov-flows__intro" aria-labelledby="money-title">
       <Trail trail={trail} compact={!wide} />
       <p className="gov-eyebrow">Reported payments · {FISCAL_YEARS[0]} to {FISCAL_YEARS.at(-1)}</p>
-      {wide ? <h2 className="gov-flows__org-name">Money flows</h2> : <h1 className="gov-flows__org-name" id="money-title">Money flows</h1>}
+      <div className="ui-titled">
+        {wide ? <h2 className="gov-flows__org-name">Money flows</h2> : <h1 className="gov-flows__org-name" id="money-title">Money flows</h1>}
+        <About />
+      </div>
       <p className="gov-flows__intro-text">Follow an organization’s reported payments, one printed row of a published schedule at a time. Start below, or choose an organization above.</p>
-      {wide && <About />}
     </section>
   )
 
@@ -1064,7 +1068,7 @@ export const MoneyFlowsView = ({ onChangeView, themeName, onToggleTheme }) => {
           {!landing && accounts}
           {!landing && estimatesCard}
           {holdingsCard}
-          {!wide && <section className="gov-card gov-flows__about-card"><About /></section>}
+          {!landing && <div className="gov-flows__about"><About label /></div>}
         </main>
         {wide && (
           <aside className="gov-flows__panel" aria-label={evidencePanel ? 'Evidence' : landing ? 'About Money flows' : 'Organization'}>

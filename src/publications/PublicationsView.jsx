@@ -22,6 +22,7 @@ import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { readAddressText, SEARCH_KEY, writeAddressText } from '../site/useAddressText.js'
 import { useSiteTheme } from '../site/useTheme.js'
 import { holdScroll } from '../site/holdScroll.js'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
 import { Segmented } from '../site/Segmented.jsx'
@@ -259,7 +260,11 @@ const Shelves = ({ records, grouping, openId, onOpen }) => {
           </section>
         )
       })}
-      <p className="pubs__shelf-note">Each book stands at its own proportions, and a measured one at its true height. Select a spine to take the book down: open its cover, turn it over, or step along the shelf, then put it back. Its record and 3D view are a link away.</p>
+      <div className="pubs__shelf-info">
+        <InfoDialog title="How the shelf works" label="How the shelf works">
+          <p>Each book stands at its own proportions, and a measured one at its true height. Select a spine to take the book down: open its cover, turn it over, or step along the shelf, then put it back. Its record and 3D view are a link away.</p>
+        </InfoDialog>
+      </div>
     </div>
   )
 }
