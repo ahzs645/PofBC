@@ -3578,19 +3578,6 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
- "redrawn-bce-thunderbird-script-report-1955": {
-  "light": {
-   "file": "identity-display/redrawn-bce-thunderbird-script-report-1955.light.svg",
-   "aspect": 0.9232,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/redrawn-bce-thunderbird-script-report-1955.dark.svg",
-   "aspect": 0.9232,
-   "recoloured": true,
-   "palette": true
-  }
- },
  "redrawn-bce-thunderbird-initials-guide-1957": {
   "light": {
    "file": "identity-display/redrawn-bce-thunderbird-initials-guide-1957.light.svg",

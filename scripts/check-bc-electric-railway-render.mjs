@@ -157,7 +157,7 @@ try {
       collection: sharedCollection, theme, onOpen() {}, href: `?view=gallery&logos=${sharedCollection.id}`
     })), `shared identity collection card: ${theme}`)
     assert.ok(card.includes(`src="${base}${shownFile(BCE_SCRIPT_CLEAN_LOGO)}`), 'collection cover must use the cleaner documented script specimen')
-    assert.match(card, /10 artwork files/)
+    assert.match(card, /9 artwork files/)
     assert.match(card, /Private-era specimens · 1946–1959/)
     assert.match(card, /href="\?view=gallery&amp;logos=collected-bc-electric-historical-identity"/)
     assert.ok(!card.includes(BCER_HANDBILL.file))

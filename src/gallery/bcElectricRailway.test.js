@@ -84,12 +84,11 @@ test('six original raster specimens form five designs in two separately attribut
   assert.equal(new Set(artworkAssets.map(({ file }) => file)).size, 6)
   const versions = entries.flatMap((entry) => entry.versions)
   assert.equal(versions.filter((asset) => !asset.reconstruction).length, 6)
-  assert.equal(versions.filter((asset) => asset.reconstruction).length, 6)
+  assert.equal(versions.filter((asset) => asset.reconstruction).length, 5)
   for (const entry of entries) {
     assert.equal(entry.identity.provenance, 'reconstructed')
     const drawings = entry.versions.filter((asset) => asset.reconstruction)
-    // The script oval holds two: the supplied study leads, and the gallery’s own redraw follows it.
-    assert.equal(drawings.length, entry.id === BCE_SCRIPT_LOGO.id ? 2 : 1)
+    assert.equal(drawings.length, 1)
     assert.equal(entry.asset, drawings[0])
     assert.equal(drawings[0].derivedFrom, entry.versions.find((asset) => !asset.reconstruction).id)
     assert.equal(drawings[0].isVector, true)
@@ -115,11 +114,9 @@ test('the script-oval reconstruction is the default, with the 1955 and 1952 spec
   assert.equal(entry.asset.derivedFrom, BCE_SCRIPT_CLEAN_LOGO.id)
   assert.equal(findGalleryEntry(BCE_SCRIPT_CLEAN_LOGO.id), entry)
   assert.equal(findGalleryEntry(BCE_SCRIPT_RECONSTRUCTION.id), entry)
-  assert.deepEqual(entry.versions.map(({ id }) => id), [
-    BCE_SCRIPT_RECONSTRUCTION.id, BCE_SCRIPT_CLEAN_LOGO.id, BCE_SCRIPT_LOGO.id, `redrawn-${BCE_SCRIPT_CLEAN_LOGO.id}`
-  ])
+  assert.deepEqual(entry.versions.map(({ id }) => id), [BCE_SCRIPT_RECONSTRUCTION.id, BCE_SCRIPT_CLEAN_LOGO.id, BCE_SCRIPT_LOGO.id])
   assert.deepEqual(entry.versions.map(({ versionLabel }) => versionLabel), [
-    'Vector reconstruction · from the 1955 specimen', '1955 report · cleaner specimen', '1952 report · earlier specimen', 'SVG reconstruction'
+    'Vector reconstruction · from the 1955 specimen', '1955 report · cleaner specimen', '1952 report · earlier specimen'
   ])
   const earlier = entry.versions.find(({ id }) => id === BCE_SCRIPT_LOGO.id)
   assert.equal(earlier.file, BCE_SCRIPT_LOGO.file)
