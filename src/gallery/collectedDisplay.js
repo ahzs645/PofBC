@@ -3615,6 +3615,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "bce-thunderbird-script-reconstruction": {
+  "light": {
+   "file": "identity-display/bce-thunderbird-script-reconstruction.light.svg",
+   "aspect": 0.8689,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bce-thunderbird-script-reconstruction.dark.svg",
+   "aspect": 0.8689,
+   "recoloured": true
+  }
+ },
  "iaf-curled-leaves": {
   "light": {
    "file": "identity-display/iaf-curled-leaves.light.svg",

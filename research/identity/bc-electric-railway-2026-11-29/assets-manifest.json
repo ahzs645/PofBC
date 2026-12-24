@@ -573,6 +573,56 @@
         "pdfPageIndex": 13,
         "transformations": "Direct source-page render for context or date proof; no content edits."
       }
+    },
+    {
+      "file": "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-reconstruction.svg",
+      "sha256": "b75f26b3077e0b5a19e3a6f0ddb14167cff7de064cdbd83bc4b2520d8dfcfaca",
+      "bytes": 10924,
+      "width": 437,
+      "height": 500,
+      "mediaType": "image/svg+xml",
+      "role": "reconstruction",
+      "sourceId": "mcgill-bc-power-1954-report",
+      "artworkType": "vector-reconstruction",
+      "identitySubjectId": "bc-electric-historical-identity",
+      "sourceDate": {
+        "date": "1955-03-24",
+        "kind": "report-date",
+        "note": "Date of the specimen it reconstructs (president's report, printed page 12). Not an adoption date; the reconstruction was made on 29 November 2026."
+      },
+      "reconstructedFrom": "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-report-1955.png",
+      "reconstruction": {
+        "date": "2026-11-29",
+        "supplied": true,
+        "method": "Hand-built Bézier geometry and custom letter outlines fitted to a 604 × 613 screenshot of the 1955 specimen; no tracing, fonts or embedded raster.",
+        "package": "research/identity/bc-electric-railway-2026-11-29/reconstruction/"
+      },
+      "vectorStatus": "Reconstruction, not a recovered master: one black compound path with transparent openings."
+    },
+    {
+      "file": "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-reconstruction-printed.svg",
+      "sha256": "e6a1548a69b03941e290b410a120dc69a7dcb839f636e57c59877fd3adb6833a",
+      "bytes": 12493,
+      "width": 604,
+      "height": 613,
+      "mediaType": "image/svg+xml",
+      "role": "reconstruction-download",
+      "sourceId": "mcgill-bc-power-1954-report",
+      "artworkType": "vector-reconstruction",
+      "identitySubjectId": "bc-electric-historical-identity",
+      "sourceDate": {
+        "date": "1955-03-24",
+        "kind": "report-date",
+        "note": "Date of the specimen it reconstructs (president's report, printed page 12). Not an adoption date; the reconstruction was made on 29 November 2026."
+      },
+      "reconstructedFrom": "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-report-1955.png",
+      "reconstruction": {
+        "date": "2026-11-29",
+        "supplied": true,
+        "method": "Hand-built Bézier geometry and custom letter outlines fitted to a 604 × 613 screenshot of the 1955 specimen; no tracing, fonts or embedded raster.",
+        "package": "research/identity/bc-electric-railway-2026-11-29/reconstruction/"
+      },
+      "vectorStatus": "Reconstruction on approximated paper (#FFFFE2) with the blue printed rule (#0164AB)."
     }
   ],
   "identitySubjectIds": [

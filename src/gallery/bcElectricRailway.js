@@ -209,6 +209,7 @@ export const BCE_SCRIPT_CLEAN_LOGO = {
   "id": "bce-thunderbird-script-report-1955",
   "designId": "bce-thunderbird-script-report-1952",
   "designLabel": "Thunderbird with B.C. Electric script oval",
+  "preferredReconstruction": "bce-thunderbird-script-reconstruction",
   "label": "Thunderbird with B.C. Electric script oval",
   "versionLabel": "1955 report · cleaner specimen",
   "file": "identity-collected/bc-electric-historical-identity/bce-thunderbird-script-report-1955.png",
@@ -245,6 +246,41 @@ export const BCE_SCRIPT_CLEAN_LOGO = {
   }
 }
 
+
+// A supplied vector study of the cleaner 1955 specimen. It is a reconstruction, not a recovered
+// master: it shows the design by default and keeps both scanned specimens as its sources.
+export const BCE_SCRIPT_RECONSTRUCTION = {
+  id: 'bce-thunderbird-script-reconstruction',
+  variantOf: BCE_SCRIPT_CLEAN_LOGO.id,
+  derivedFrom: BCE_SCRIPT_CLEAN_LOGO.id,
+  versionLabel: 'Vector reconstruction · from the 1955 specimen',
+  label: 'Thunderbird with B.C. Electric script oval',
+  file: `${ARTWORK_PATH}/bce-thunderbird-script-reconstruction.svg`,
+  format: 'svg',
+  isVector: true,
+  containsRaster: false,
+  reconstruction: true,
+  supplied: true,
+  provenance: 'reconstructed',
+  reconstructionDate: '2026-11-29',
+  publisher: 'Supplied B.C. Electric reconstruction study',
+  sourceFile: BCE_SCRIPT_CLEAN_LOGO.file,
+  sourcePage: BCE_SCRIPT_CLEAN_LOGO.sourcePage,
+  sourceUrl: BCE_SCRIPT_CLEAN_LOGO.sourceUrl,
+  sourceLocator: `Redrawn from a 604 × 613 pixel screenshot of the same specimen: ${BCE_SCRIPT_CLEAN_LOGO.sourceLocator}`,
+  specimenDate: BCE_SCRIPT_CLEAN_LOGO.specimenDate,
+  sourceDate: BCE_SCRIPT_CLEAN_LOGO.sourceDate,
+  observedDate: '2026-11-29',
+  evidenceType: 'vector-reconstruction',
+  sourceGround: 'light',
+  notes: 'The thunderbird and script oval redrawn as one black compound path, with the bird’s face details, the crown posts and the B.C. Electric script cut out of it, so the ground shows through. It reconstructs the 1955 specimen; the paper, the blue printed rule and the scan streaks are left out.',
+  dateNote: BCE_SCRIPT_CLEAN_LOGO.dateNote,
+  fidelityNote: 'Hand-built cubic Bézier geometry and custom letter outlines fitted to the screenshot in its own coordinates, with no tracing, font or registration transform. Silhouette overlap with the specimen: bird 95.5%, oval 99.3%, lettering 94.8%, whole emblem 97.3%. The small E, l and e joins are a little fuller and smoother than the scan, and fine brush-edge detail cannot be established from a softened print. The original typeface and master artwork are not identified.',
+  bytes: 10924,
+  sha256: 'b75f26b3077e0b5a19e3a6f0ddb14167cff7de064cdbd83bc4b2520d8dfcfaca',
+  downloads: [{ file: `${ARTWORK_PATH}/bce-thunderbird-script-reconstruction-printed.svg`, label: 'Download reconstruction as printed, on its paper with the blue rule (SVG)' }],
+  rights: { status: 'unresolved', note: 'A reconstruction of company-issued artwork, made for historical research. No permission to reproduce the design has been sought or documented. The repository’s code licence does not license the design.' }
+}
 
 export const BCE_SCRIPT_LOGO = {
   id: 'bce-thunderbird-script-report-1952',
@@ -415,5 +451,5 @@ export const BCE_IDENTITY_BODY = {
   observedDate: '2026-11-29',
   notes: BCE_IDENTITY_SUBJECT.note,
   cover: BCE_SCRIPT_LOGO.id,
-  assets: [BCE_SERVICES_EMBLEM, BCE_SCRIPT_CLEAN_LOGO, BCE_SCRIPT_LOGO, BCE_INITIALS_LOGO, BCE_RIGHT_INITIALS_LOGO]
+  assets: [BCE_SERVICES_EMBLEM, BCE_SCRIPT_CLEAN_LOGO, BCE_SCRIPT_RECONSTRUCTION, BCE_SCRIPT_LOGO, BCE_INITIALS_LOGO, BCE_RIGHT_INITIALS_LOGO]
 }

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import {
   BCER_ID, BCE_IDENTITY_ID, BCER_BODY, BCER_SUBJECT, BCER_HANDBILL, BCER_GUIDE,
   BCER_SCRIPT_WORDMARK, BCE_IDENTITY_BODY, BCE_SERVICES_EMBLEM, BCE_SCRIPT_LOGO,
-  BCE_SCRIPT_CLEAN_LOGO, BCE_INITIALS_LOGO, BCE_RIGHT_INITIALS_LOGO
+  BCE_SCRIPT_CLEAN_LOGO, BCE_SCRIPT_RECONSTRUCTION, BCE_INITIALS_LOGO, BCE_RIGHT_INITIALS_LOGO
 } from './bcElectricRailway.js'
 import { IDENTITY_COVERAGE, identitySubjectById, searchIdentitySubjects } from './identityCoverage.js'
 import { adoptionOf, collectedEntriesOf } from './collectedCollections.js'
@@ -18,7 +18,9 @@ import { governmentIn } from '../government/snapshot.js'
 const parentId = 'bc-electric-company-crown'
 const manifest = JSON.parse(readFileSync(new URL('../../research/identity/bc-electric-railway-2026-11-29/assets-manifest.json', import.meta.url), 'utf8'))
 const artworkBodies = [BCER_BODY, BCE_IDENTITY_BODY]
-const artworkAssets = artworkBodies.flatMap(({ assets }) => assets)
+// The scanned specimens; the supplied vector reconstruction is held beside them, not counted among them.
+const heldAssets = artworkBodies.flatMap(({ assets }) => assets)
+const artworkAssets = heldAssets.filter(({ reconstruction }) => !reconstruction)
 const expectedDates = new Map([
   [BCER_SCRIPT_WORDMARK.id, ['1915-11-19', 'publication-date']],
   [BCE_SERVICES_EMBLEM.id, ['1946-03-21', 'report-date']],
@@ -82,13 +84,14 @@ test('six original raster specimens form five designs in two separately attribut
   assert.equal(new Set(artworkAssets.map(({ file }) => file)).size, 6)
   const versions = entries.flatMap((entry) => entry.versions)
   assert.equal(versions.filter((asset) => !asset.reconstruction).length, 6)
-  assert.equal(versions.filter((asset) => asset.reconstruction).length, 5)
+  assert.equal(versions.filter((asset) => asset.reconstruction).length, 6)
   for (const entry of entries) {
     assert.equal(entry.identity.provenance, 'reconstructed')
     const drawings = entry.versions.filter((asset) => asset.reconstruction)
-    assert.equal(drawings.length, 1)
+    // The script oval holds two: the supplied study leads, and the gallery’s own redraw follows it.
+    assert.equal(drawings.length, entry.id === BCE_SCRIPT_LOGO.id ? 2 : 1)
     assert.equal(entry.asset, drawings[0])
-    assert.equal(drawings[0].derivedFrom, entry.versions[1].id)
+    assert.equal(drawings[0].derivedFrom, entry.versions.find((asset) => !asset.reconstruction).id)
     assert.equal(drawings[0].isVector, true)
     for (const asset of entry.versions.filter((asset) => !asset.reconstruction)) {
       assert.equal(asset.isVector, false, asset.id)
@@ -102,21 +105,31 @@ test('six original raster specimens form five designs in two separately attribut
   }
 })
 
-test('the reconstruction uses the cleaner 1955 script without losing the 1952 route or source version', () => {
+test('the script-oval reconstruction is the default, with the 1955 and 1952 specimens kept as its sources', () => {
   const entry = findGalleryEntry(BCE_SCRIPT_LOGO.id)
   assert.equal(entry.id, BCE_SCRIPT_LOGO.id, 'the established design URL is stable')
+  assert.equal(entry.asset.id, BCE_SCRIPT_RECONSTRUCTION.id)
+  assert.equal(entry.asset.reconstruction, true)
+  assert.equal(entry.asset.isVector, true)
+  assert.equal(entry.asset.supplied, true)
   assert.equal(entry.asset.derivedFrom, BCE_SCRIPT_CLEAN_LOGO.id)
-  assert.equal(entry.versions[1].file, BCE_SCRIPT_CLEAN_LOGO.file)
   assert.equal(findGalleryEntry(BCE_SCRIPT_CLEAN_LOGO.id), entry)
-  assert.deepEqual(entry.versions.map(({ id }) => id), [`redrawn-${BCE_SCRIPT_CLEAN_LOGO.id}`, BCE_SCRIPT_CLEAN_LOGO.id, BCE_SCRIPT_LOGO.id])
+  assert.equal(findGalleryEntry(BCE_SCRIPT_RECONSTRUCTION.id), entry)
+  assert.deepEqual(entry.versions.map(({ id }) => id), [
+    BCE_SCRIPT_RECONSTRUCTION.id, BCE_SCRIPT_CLEAN_LOGO.id, BCE_SCRIPT_LOGO.id, `redrawn-${BCE_SCRIPT_CLEAN_LOGO.id}`
+  ])
   assert.deepEqual(entry.versions.map(({ versionLabel }) => versionLabel), [
-    'SVG reconstruction', '1955 report · cleaner specimen', '1952 report · earlier specimen'
+    'Vector reconstruction · from the 1955 specimen', '1955 report · cleaner specimen', '1952 report · earlier specimen', 'SVG reconstruction'
   ])
   const earlier = entry.versions.find(({ id }) => id === BCE_SCRIPT_LOGO.id)
   assert.equal(earlier.file, BCE_SCRIPT_LOGO.file)
   assert.equal(earlier.sourceUrl, BCE_SCRIPT_LOGO.sourceUrl)
   assert.equal(earlier.variantOf, BCE_SCRIPT_CLEAN_LOGO.id)
+  assert.equal(BCE_SCRIPT_RECONSTRUCTION.variantOf, BCE_SCRIPT_CLEAN_LOGO.id)
+  assert.equal(BCE_SCRIPT_RECONSTRUCTION.sourceFile, BCE_SCRIPT_CLEAN_LOGO.file)
   assert.equal(collectionById(`collected-${BCE_IDENTITY_ID}`).cover, entry.id)
+  const svg = readFileSync(new URL(`../../public/${BCE_SCRIPT_RECONSTRUCTION.file}`, import.meta.url), 'utf8')
+  assert.doesNotMatch(svg, /<image\b|data:image\//, 'the reconstruction holds no bitmap')
 })
 
 test('left- and right-facing initials stay distinct, with the guide detail kept as a download', () => {
@@ -178,10 +191,12 @@ test('publication, report, edition and photograph dates remain sightings rather 
 test('schema 2 provenance covers every held specimen, download and proof with matching hashes', () => {
   assert.equal(manifest.schemaVersion, 2)
   assert.deepEqual([...manifest.identitySubjectIds].sort(), [BCER_ID, BCE_IDENTITY_ID].sort())
-  assert.equal(manifest.assets.length, 19)
-  assert.equal(new Set(manifest.assets.map(({ file }) => file)).size, 19)
+  assert.equal(manifest.assets.length, 21)
+  assert.equal(new Set(manifest.assets.map(({ file }) => file)).size, 21)
+  assert.deepEqual(manifest.assets.filter(({ role }) => role.startsWith('reconstruction')).map(({ file }) => file).sort(),
+    [BCE_SCRIPT_RECONSTRUCTION.file, ...BCE_SCRIPT_RECONSTRUCTION.downloads.map(({ file }) => file)].map((file) => `public/${file}`).sort())
   const publicRows = manifest.assets.filter(({ file }) => file.startsWith('public/'))
-  const expectedFiles = artworkAssets.flatMap((asset) => [asset.file, ...asset.downloads.map(({ file }) => file)])
+  const expectedFiles = heldAssets.flatMap((asset) => [asset.file, ...asset.downloads.map(({ file }) => file)])
   assert.deepEqual(publicRows.map(({ file }) => file).sort(), expectedFiles.map((file) => `public/${file}`).sort())
   assert.deepEqual([...manifest.acceptedSpecimenFiles].sort(), artworkAssets.map(({ file }) => `public/${file}`).sort())
   assert.deepEqual(manifest.assets.filter(({ role }) => role === 'accepted-specimen').map(({ file }) => file).sort(), [...manifest.acceptedSpecimenFiles].sort())
@@ -196,7 +211,7 @@ test('schema 2 provenance covers every held specimen, download and proof with ma
     assert.equal(row.sha256, asset.sha256)
     assert.equal(row.bytes, asset.bytes)
     assert.equal(row.identitySubjectId, body.id)
-    assert.deepEqual([row.width, row.height], [asset.previewWidth, asset.previewHeight])
+    if (!asset.reconstruction) assert.deepEqual([row.width, row.height], [asset.previewWidth, asset.previewHeight])
   }
   assert.equal(BCER_GUIDE.sha256, BCE_INITIALS_LOGO.sha256)
 })

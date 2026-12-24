@@ -32,6 +32,17 @@ The 1898 handbill remains a historical artifact outside these artwork counts. Re
 the records; they are not independently established publication days, first-use dates or adoption
 dates. Newspaper and guide dates likewise establish sightings.
 
+## Vector reconstruction of the script-oval design
+
+A supplied vector reconstruction of the cleaner 1955 script-oval specimen was added on
+**29 November 2026** (`reconstruction/`, with its README, fitting scripts, letter sources and
+overlap metrics). It is the design's default preview through `preferredReconstruction`, labelled
+as a reconstruction. The 1955 and 1952 scans stay as its source versions, and it is not counted
+among the six specimens above. The gallery shows `bce-thunderbird-script-reconstruction.svg`, a
+black compound path with transparent openings. `bce-thunderbird-script-reconstruction-printed.svg`
+is a download that keeps the approximated paper and the blue printed rule. Silhouette overlap with
+the specimen is 97.3% for the whole emblem. No original master or typeface was identified.
+
 ## Company scope and ownership
 
 The [five-company audit](../../history/bc-power-five-company-audit-2026-11-29.md) explains the

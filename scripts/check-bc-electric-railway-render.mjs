@@ -19,7 +19,8 @@ const sharedDefaults = [BCE_SERVICES_EMBLEM, BCE_SCRIPT_CLEAN_LOGO, BCE_INITIALS
 const defaults = [BCER_SCRIPT_WORDMARK, ...sharedDefaults]
 const allAssets = [...defaults, BCE_SCRIPT_LOGO]
 // A design with a redrawing opens on it; the published file stays selectable on the design's page.
-const shownFile = (asset) => existsSync(resolve(root, 'public', `identity-display/redrawn-${asset.id}.light.svg`))
+// A design that names its own reconstruction opens on that one.
+const shownFile = (asset) => asset.preferredReconstruction ? `identity-display/${asset.preferredReconstruction}.` : existsSync(resolve(root, 'public', `identity-display/redrawn-${asset.id}.light.svg`))
   ? `identity-display/redrawn-${asset.id}.` : asset.file
 const REDRAWN_SCRIPT = shownFile(BCER_SCRIPT_WORDMARK)
 const callbacks = { onHome() {}, onOpenSubject() {}, onOpenRegister() {}, onChooseCollection() {}, onOpenGovernment() {} }
@@ -156,7 +157,7 @@ try {
       collection: sharedCollection, theme, onOpen() {}, href: `?view=gallery&logos=${sharedCollection.id}`
     })), `shared identity collection card: ${theme}`)
     assert.ok(card.includes(`src="${base}${shownFile(BCE_SCRIPT_CLEAN_LOGO)}`), 'collection cover must use the cleaner documented script specimen')
-    assert.match(card, /9 artwork files/)
+    assert.match(card, /10 artwork files/)
     assert.match(card, /Private-era specimens · 1946–1959/)
     assert.match(card, /href="\?view=gallery&amp;logos=collected-bc-electric-historical-identity"/)
     assert.ok(!card.includes(BCER_HANDBILL.file))

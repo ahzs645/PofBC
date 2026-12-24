@@ -18,13 +18,17 @@ test('reviewed reconstructions open first on cards and detail pages while retain
   for (const drawing of additions) {
     const entry = findGalleryEntry(drawing.id)
     assert.equal(entry, findGalleryEntry(entry.id))
-    assert.equal(entry.asset, drawing)
-    assert.equal(entry.versions[0], drawing)
-    assert.equal(entry.identity.provenance, 'reconstructed')
     const original = entry.versions.find((v) => v.id === drawing.variantOf)
+    // A design may name another reconstruction to open first; this drawing is then a further version.
+    const leads = original.preferredReconstruction === drawing.id
+    assert.equal(entry.asset.id, original.preferredReconstruction)
+    assert.equal(entry.asset.reconstruction, true)
+    assert.equal(entry.versions[0], entry.asset)
+    assert.ok(entry.versions.includes(drawing))
+    assert.equal(entry.identity.provenance, 'reconstructed')
     assert.ok(original?.versionLabel && !original.isVector && !original.reconstruction, drawing.id)
     assert.equal(findGalleryEntry(original.id), entry)
-    for (const theme of ['light', 'dark']) {
+    for (const theme of leads ? ['light', 'dark'] : []) {
       const shown = theme === 'dark' && drawing.darkVariant
         ? entry.versions.find((version) => version.id === original.darkVariant)
         : drawing
