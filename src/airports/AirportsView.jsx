@@ -7,6 +7,7 @@ import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, Show
 import priorityResearch from '../../research/identity/airports-2026-11-25/branding-sources.json'
 import communityResearch from '../../research/identity/airports-2026-11-25/community-branding-sources.json'
 import inventory from './facilities.json'
+import airportCareers from './airportCareers.json'
 import { AIRPORT_BODIES, airportCollectionId } from './airportArtwork.js'
 import { assetUrl, collectedEntriesOf } from '../gallery/collectedCollections.js'
 import { collectedDisplay, defaultCollectedAsset } from '../gallery/tileArt.js'
@@ -78,7 +79,7 @@ const AirportCard = ({ facility, theme }) => {
 }
 
 const DirectoryRow = ({ facility }) => {
-  const { codes, finding, brand, group, lead, locality, title } = facility
+  const { code, codes, finding, brand, group, lead, locality, title } = facility
   const shared = finding?.relatedLocationIdentifier
   const link = brand ? galleryLink(facility) : shared && brands.has(shared) ? galleryLink({ code: shared }) : null
   return (
@@ -86,6 +87,7 @@ const DirectoryRow = ({ facility }) => {
       <th scope="row" role="rowheader">
         {link ? <SiteLink to={link}>{title}</SiteLink> : title}
         {locality && <span className="airports__location">{locality}</span>}
+        {airportCareers[code] && <span className="airports__location"><SiteLink to={{ view: 'careers', q: airportCareers[code] }} aria-label={`Careers, ${title}`}>Careers →</SiteLink></span>}
       </th>
       <td role="cell" className="airports__codes" data-empty={codes.length ? undefined : ''}>{codes.join(' · ') || '—'}</td>
       <td role="cell">{types[group]}{lead && <span className="airports__location">Supplemental listing</span>}</td>

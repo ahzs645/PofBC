@@ -1,6 +1,9 @@
 import { objects } from '../gallery/designObjects.js'
 import { expo86 } from './expo86.js'
-import { BC_CENTENARY_PLACE, CONFEDERATION_CENTENNIAL_PLACE, FOREST_SERVICE_CENTENARY_PLACE } from './eventPlaces.js'
+import { bc150 } from './bc150.js'
+import { royalTours } from './royalTours.js'
+import { winterGames2010 } from './winterGames2010.js'
+import { BC150_PLACE, BC_CENTENARY_PLACE, CONFEDERATION_CENTENNIAL_PLACE, FOREST_SERVICE_CENTENARY_PLACE, ROYAL_TOURS_PLACE } from './eventPlaces.js'
 
 const centenarySvg = new URL('./bc-forest-service-centenary-1912-2012.svg', import.meta.url).href
 const centenaryPdf = new URL('./bc-forest-service-centenary-1912-2012.pdf', import.meta.url).href
@@ -83,10 +86,20 @@ const medal = {
   locator: 'Object 1998.011.016'
 }
 
+/** What an event was, for the list's filter. Every event has one as its `type`. */
+export const EVENT_TYPES = [
+  { id: 'anniversary', label: 'Anniversaries' },
+  { id: 'fair', label: 'World’s fairs' },
+  { id: 'games', label: 'Games' },
+  { id: 'royal', label: 'Royal visits' }
+]
+
 export const EVENTS = [
+  royalTours,
   {
     id: FOREST_SERVICE_CENTENARY_PLACE.event,
     place: FOREST_SERVICE_CENTENARY_PLACE,
+    type: 'anniversary',
     title: 'BC Forest Service Centenary',
     date: '27 February 2012',
     dateTime: '2012-02-27',
@@ -149,10 +162,13 @@ export const EVENTS = [
     ],
     sources: [forestAct, newsletter, celebration, societyArchive, materials, ovalPaths, lookouts]
   },
+  winterGames2010,
+  bc150,
   expo86,
   {
     id: CONFEDERATION_CENTENNIAL_PLACE.event,
     place: CONFEDERATION_CENTENNIAL_PLACE,
+    type: 'anniversary',
     title: 'B.C. Confederation Centennial',
     date: '1971',
     dateTime: '1971',
@@ -177,6 +193,8 @@ export const EVENTS = [
     ],
     related: [
       { title: '1971 centennial flag', section: 'Flags', to: { view: 'flags', flag: 'bc-confederation-centennial-1971' } },
+      { title: 'Royal tours', section: 'Events', to: ROYAL_TOURS_PLACE },
+      { title: 'BC150', section: 'Events', to: BC150_PLACE },
       { title: 'B.C. Centenary of 1958', section: 'Events', to: BC_CENTENARY_PLACE }
     ],
     sources: [stamp.source, confederation, medal]
@@ -184,6 +202,7 @@ export const EVENTS = [
   {
     id: BC_CENTENARY_PLACE.event,
     place: BC_CENTENARY_PLACE,
+    type: 'anniversary',
     title: 'B.C. Centenary',
     date: '1958',
     dateTime: '1958',
@@ -201,6 +220,7 @@ export const EVENTS = [
       caption: 'Vector reconstruction of the black print. The small buildings and shoreline are approximate.',
       gallery: { view: 'gallery', mark: BC_CENTENARY_PLACE.event }
     },
+    platesNote: 'The province’s plates for 1958 read 1858 CENTENARY 1958 below the number.',
     timeline: [
       {
         key: 'colony', date: '2 August 1858', dateTime: '1858-08-02',
@@ -232,8 +252,22 @@ export const EVENTS = [
       { title: 'BC Women’s Institute and its centennial cookbook', section: 'Government · Related organizations', to: { view: 'government', mode: 'related', node: 'bc-womens-institute' } },
       { title: 'Legislative Assembly, 1956', section: 'Government', to: { view: 'government', node: 'legislative-assembly', year: 1956 } },
       { title: 'B.C. Confederation Centennial', section: 'Events', to: CONFEDERATION_CENTENNIAL_PLACE },
+      { title: 'BC150', section: 'Events', to: BC150_PLACE },
       { title: 'BC Forest Service Centenary', section: 'Events', to: FOREST_SERVICE_CENTENARY_PLACE }
     ],
     sources: [colonyAct, centennialAct, centenaryPrints, womensInstitute]
   }
 ]
+
+const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const LABELS = Object.fromEntries(EVENT_TYPES.map(({ id, label }) => [id, label]))
+const searchable = new Map(EVENTS.map((event) => [event.id, fold([
+  event.title, event.date, event.location, event.teaser, event.summary, LABELS[event.type],
+  ...event.timeline.flatMap(({ title, description }) => [title, description]), ...event.related.filter(({ section }) => section !== 'Events').map(({ title }) => title)
+].join(' '))]))
+
+/** The events of a type that hold every word of a search. An empty search or type asks for all. */
+export const matchingEvents = (query = '', type = '') => {
+  const words = fold(query).split(/\s+/).filter(Boolean)
+  return EVENTS.filter((event) => (!type || event.type === type) && words.every((word) => searchable.get(event.id).includes(word)))
+}

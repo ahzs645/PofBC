@@ -20,6 +20,7 @@ import { tileArt } from '../gallery/tileArt.js'
 import { DEPARTMENTAL_ROOT, departmentalPlace, FOREST_SERVICE_COLLECTION } from '../gallery/movedGalleryPlaces.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { usePageTitle } from '../site/pageTitle.js'
+import { EventLinks } from '../events/EventLinks.jsx'
 import { searchFor, SiteLink, useNavigate } from '../site/navigation.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 
@@ -133,6 +134,7 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
             : [DEPARTMENTAL_ROOT, { label: TRAIL_LABEL[collection.id] ?? collection.label, to: place }, { label: open.label }]} />
         {timeline}
         <OpenMark entry={open} openId={markId} onChooseVersion={openMark} />
+        <EventLinks kind="marks" id={open.id} className="gallery__graph-link" />
         {links}
         <GalleryHistory hasTimeline={Boolean(collection.eras)} id={historyId} theme={theme} onChooseCollection={openCollection} onOpenSubject={openSubject} successorsOnly />
         <AboutMark identity={open.identity} drawing={open.caveat} />

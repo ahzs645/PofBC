@@ -17,6 +17,9 @@
 .fire__about { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding: 18px 4px; margin-top: 20px; border-top: 1px solid var(--mid); font-size: 12px; }
 .fire__about p { margin: 0; max-width: 640px; line-height: 1.6; }
 .fire__about-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+/* Links that stand on their own are at least 24px tall to press, drawn in the same place. */
+.fire__about-links a { padding-block: 4px; }
+:is(.fire__actions, .fire__section-nav, .fire__section-heading, .fire__artwork-links) > a { padding-block: 4px; margin-block: -4px; }
 .fire__detail-head { padding: 34px; background: var(--surface); border-radius: 12px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 38px; align-items: center; }
 .fire__detail-head h2 { font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; margin: 0 0 8px; overflow-wrap: anywhere; }
 .fire__detail-subtitle { font-size: 17px; margin: 0 0 15px; color: var(--ink-muted); }

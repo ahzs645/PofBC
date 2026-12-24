@@ -33,7 +33,7 @@ const COVERED = [
   // Loads its records a file at a time, and says what it could not find beside its own search.
   'salaries/SalariesView.jsx'
 ]
-const DIRECTORIES = ['airports/AirportsView.jsx', 'careers/CareersView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
+const DIRECTORIES = ['airports/AirportsView.jsx', 'careers/CareersView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
   'parties/PartiesView.jsx', 'police/PoliceView.jsx', 'police/PoliceHistory.jsx', 'police/PoliceMap.jsx', 'schools/SchoolDistrictsView.jsx']
 /** The shelves of artwork, which take the same toolbar as the directories. */
 const SHELVES = ['patches/PatchesView.jsx', 'pins/PinFilters.jsx', 'plates/PlatesView.jsx', 'posters/ShelfView.jsx', 'publications/PublicationsView.jsx']

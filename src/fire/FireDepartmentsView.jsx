@@ -12,7 +12,7 @@ import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import './fire.css'
 import {
-  FIRE_COUNTS, FIRE_REGIONS, FIRE_ROSTER_AS_OF, FIRE_ROSTER_SOURCE, FIRE_SHOW_OPTIONS, LOGO_STATUS_NOTES,
+  FIRE_COUNTS, FIRE_REGIONS, FIRE_ROSTER_AS_OF, FIRE_ROSTER_SOURCE, FIRE_SHOW_OPTIONS, FIRE_SORT_OPTIONS, LOGO_STATUS_NOTES,
   fireDepartmentById, fireDepartmentPlace, fireDepartmentPlaceLine, fireDepartmentSources, primaryFireLogo, searchFireDepartments
 } from './departments.js'
 
@@ -22,17 +22,19 @@ const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one :
 const readPlace = () => {
   const params = new URLSearchParams(globalThis.location?.search ?? '')
   const show = params.get('fire-show')
+  const sort = params.get('fire-sort')
   const region = params.get('fire-region') ?? ''
   return {
     fire: params.get('fire') ?? '', query: params.get('fire-query') ?? '',
     region: FIRE_REGIONS.includes(region) ? region : '',
-    show: FIRE_SHOW_OPTIONS.some((option) => option.value === show) ? show : 'all'
+    show: FIRE_SHOW_OPTIONS.some((option) => option.value === show) ? show : 'all',
+    sort: FIRE_SORT_OPTIONS.some((option) => option.value === sort) ? sort : 'emblem'
   }
 }
 // The directory's filters travel with a department's address, so the way back keeps them.
 const preserved = (place) => ({
   ...(place.query ? { 'fire-query': place.query } : {}), ...(place.region ? { 'fire-region': place.region } : {}),
-  ...(place.show !== 'all' ? { 'fire-show': place.show } : {})
+  ...(place.show !== 'all' ? { 'fire-show': place.show } : {}), ...(place.sort !== 'emblem' ? { 'fire-sort': place.sort } : {})
 })
 
 // A published emblem keeps its own colours on a white plate in either theme: most are full-colour
@@ -159,6 +161,8 @@ export const FireDepartmentsView = () => {
   const page = useShowMore(results)
   if (place.fire && !selected) return <div className="fire"><RecordNotFound noun="Fire department"><SiteLink to={fireDepartmentPlace()}>Browse all fire departments →</SiteLink></RecordNotFound></div>
   if (selected) return <div className="fire"><DepartmentDetail department={selected} place={place} /></div>
+  const withEmblem = results.filter(({ logos }) => logos.length).length
+  const emblemsFirst = place.sort === 'emblem' && withEmblem > 0 && withEmblem < results.length
   const filtered = Boolean(place.query || place.region || place.show !== 'all')
   return <div className="fire">
     <DirectoryTools label="Find fire departments">
@@ -170,8 +174,12 @@ export const FireDepartmentsView = () => {
       <DirectoryFilter label="Emblem" value={place.show} onChange={(show) => changeFilters({ show })}>
         {FIRE_SHOW_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
       </DirectoryFilter>
+      {/* With only emblems, or only departments without one, both orders are the same. */}
+      <DirectoryFilter label="Sort" value={place.sort} disabled={place.show !== 'all'} onChange={(sort) => changeFilters({ sort })}>
+        {FIRE_SORT_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+      </DirectoryFilter>
     </DirectoryTools>
-    <DirectoryStatus count={`${plural(results.length, 'department')}${place.query ? ` matching “${place.query}”` : ''}`}
+    <DirectoryStatus count={`${plural(results.length, 'department')}${place.query ? ` matching “${place.query}”` : ''}${emblemsFirst ? ` · ${withEmblem} with an emblem, shown first` : ''}`}
       onClear={filtered && (() => changeFilters({ query: '', region: '', show: 'all' }))}>
       <time dateTime={FIRE_ROSTER_AS_OF}>Roster updated {formatDate(FIRE_ROSTER_AS_OF)}</time>
     </DirectoryStatus>

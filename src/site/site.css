@@ -1001,7 +1001,7 @@ input.share__url {
   white-space: normal;
 }
 
-/* Two balanced columns keep all four groups within reach. */
+/* Two balanced columns keep every group within reach. */
 .view-switcher__columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

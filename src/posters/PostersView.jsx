@@ -132,5 +132,6 @@ export const PostersView = () => (
     loaders={LOADERS}
     thumbnails={THUMBNAILS}
     facets={FACETS}
+    search="Title, issuer, subject or year"
   />
 )

@@ -8,8 +8,9 @@ import { preloadView } from './viewLoaders.js'
 export const VIEW_GROUPS = [
   { id: 'identity', label: 'Logos and identity', column: 1 },
   { id: 'government', label: 'Government', column: 1 },
+  { id: 'pay', label: 'Work and pay', column: 1 },
   { id: 'objects', label: 'Objects', column: 2 },
-  { id: 'pay', label: 'Work and pay', column: 2 }
+  { id: 'history', label: 'History and places', column: 2 }
 ]
 
 export const VIEWS = [
@@ -17,8 +18,6 @@ export const VIEWS = [
   { id: 'gallery', label: 'Logos', group: 'identity', description: 'BC Hydro, BC Timber Sales, BC Parks, and the Province’s one-off marks' },
   { id: 'internal', label: 'Departmental Logos', group: 'identity', description: 'Logos of the Province’s departments, branches, programs and services, and its one-offs on the BC mark' },
   { id: 'initiatives', label: 'Initiatives', group: 'identity', description: 'Programs, campaigns and their websites, identities and publications' },
-  { id: 'events', label: 'Events', group: 'identity', description: 'World’s fairs, commemorations and their artwork' },
-  { id: 'airports', label: 'Airports', group: 'identity', description: 'British Columbia’s airports, aviation facilities and their published artwork' },
   { id: 'arms', label: 'Coats of Arms', group: 'identity', description: 'The Province’s arms and its dated drawings, and the arms of public bodies and universities' },
   { id: 'guides', label: 'Visual Guides', group: 'identity', description: 'Identity manuals, rebuilt page by page' },
   { id: 'stationery', label: 'Stationery', group: 'identity', description: 'The 1977 calling card, letterhead and envelope, filled in' },
@@ -28,7 +27,8 @@ export const VIEWS = [
   { id: 'school-districts', label: 'School Districts', group: 'government', description: 'District histories, predecessor connections, original logos and salary records' },
   { id: 'police', label: 'Police Services', group: 'government', description: 'Police departments, RCMP service areas, specialized mandates and documented predecessors' },
   { id: 'fire-departments', label: 'Fire Departments', group: 'government', description: 'Fire departments across British Columbia, with their operators, halls and published emblems' },
-  { id: 'health-map', label: 'Health Maps', group: 'government', description: 'Historical health areas and their modern boundary comparisons' },
+  { id: 'careers', label: 'Careers', group: 'pay', description: 'Career pages, shared recruiters and local government job searches' },
+  { id: 'salaries', label: 'Salaries', group: 'pay', description: 'Public-sector pay by name, followed across the years' },
   { id: 'posters', label: 'Posters', group: 'objects', description: 'Posters by series, with details and historical sources' },
   { id: 'publications', label: 'Publications', group: 'objects', description: 'Books, handbooks and reports, turned over in 3D' },
   { id: 'signs', label: 'Signs', group: 'objects', description: 'Signs by series, with details and historical sources' },
@@ -42,8 +42,9 @@ export const VIEWS = [
   { id: 'badges', label: 'Badges', group: 'objects', description: 'Metal badges by organization' },
   { id: 'paper-models', label: 'Paper Models', group: 'objects', description: 'Fold-up models to print, folded step by step in PackCAD' },
   { id: 'plates', label: 'Licence Plates', group: 'objects', description: 'B.C. licence plates since 1904, by family and era, from PlateForge' },
-  { id: 'careers', label: 'Careers', group: 'pay', description: 'Career pages, shared recruiters and local government job searches' },
-  { id: 'salaries', label: 'Salaries', group: 'pay', description: 'Public-sector pay by name, followed across the years' }
+  { id: 'events', label: 'Events', group: 'history', description: 'Expo 86, the 2010 Games, anniversaries and royal visits, and their artwork' },
+  { id: 'airports', label: 'Airports', group: 'history', description: 'British Columbia’s airports, aviation facilities and their published artwork' },
+  { id: 'health-map', label: 'Health Maps', group: 'history', description: 'Historical health areas and their modern boundary comparisons' }
 ]
 
 // Each view's column in the wide menu, for the left and right arrows.

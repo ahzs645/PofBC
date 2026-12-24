@@ -1,3 +1,5 @@
+import { eventsFor } from '../events/eventLinks.js'
+
 // These are browsing groups, not alternate sources for the same flag. The first
 // design is the cover. Order does not imply an adoption or retirement date.
 export const families = [
@@ -192,6 +194,7 @@ export const collectionLinks = (flag) => {
   }
   const arms = links.find((link) => link.url.startsWith('?view=arms&'))
   const police = arms && new URLSearchParams(arms.url.slice(1)).get('holder')
+  links.push(...eventsFor('flags', flag.id).map(({ title, to }) => ({ label: `Event: ${title}`, url: `?${new URLSearchParams(to)}` })))
   if (police?.endsWith('-police')) links.push({ label: 'Police directory', url: `?view=police&police=${police}` })
   return links
 }

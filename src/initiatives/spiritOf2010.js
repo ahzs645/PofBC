@@ -1,3 +1,5 @@
+import { WINTER_GAMES_2010_PLACE } from '../events/eventPlaces.js'
+
 const folder = 'initiatives/spirit-of-2010/'
 const sources = [
   { id: 'resort', title: 'British Columbia Resort Strategy and Action Plan', publisher: 'Government of British Columbia', date: '2004', url: 'https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/actionplan.pdf' },
@@ -18,7 +20,7 @@ const sources = [
 export const spiritOf2010Detail = (entry) => ({
   id: entry.id, title: entry.title, sources,
   hero: { title: entry.title, eyebrow: entry.subtitle, description: entry.summary, image: entry.cover, caption: entry.cover.caption },
-  relatedLinks: [{ label: 'Tourism campaigns and publications', to: { view: 'initiatives', initiative: 'tourism' } }],
+  relatedLinks: [{ label: '2010 Olympic and Paralympic Winter Games', to: WINTER_GAMES_2010_PLACE }, { label: 'Tourism campaigns and publications', to: { view: 'initiatives', initiative: 'tourism' } }],
   sections: [
     { id: 'marks', label: 'Logos', type: 'records', layout: 'marks', title: 'The square emblem and the Business Summit lettering', records: [
       { id: 'square', title: 'Spirit of 2010 square', kind: 'campaign-identity',

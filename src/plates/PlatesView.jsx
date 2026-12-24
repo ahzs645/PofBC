@@ -5,7 +5,8 @@
 // gallery uses.
 //
 // Three ways in. By family lists every design
-// family by family and era by era; By year is a timeline of the families on one axis (PlatesTimeline),
+// family by family and era by era, each family's first few until it is opened or the plates are
+// searched or filtered; By year is a timeline of the families on one axis (PlatesTimeline),
 // scrubbed or played like the government's, with the plates in use in the chosen year under it;
 // Decals lists the yearly renewal decals (DecalsView.jsx).
 //
@@ -32,7 +33,8 @@ import { YearTimeline } from './PlatesTimeline.jsx'
 import { dated, inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
 import { readPlatePlace, plateUrl } from './platePlace.js'
 import './plates.css'
-import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowAll, useOpenGroups } from '../site/ui/Directory.jsx'
+import { previewSections } from '../site/ui/groupPreview.js'
 import { Segmented } from '../site/Segmented.jsx'
 
 const REGION = BRITISH_COLUMBIA
@@ -42,6 +44,7 @@ const SPAN = spanOf(REGION.formats)
 const FIRST_DECADE = Math.floor(SPAN[0] / 10) * 10
 const DECADES = Array.from({ length: Math.floor((SPAN[1] - FIRST_DECADE) / 10) + 1 }, (_, i) => FIRST_DECADE + i * 10)
 
+const countOf = (sections) => sections.reduce((count, section) => count + section.cards.length, 0)
 const familyOf = (format) => FAMILIES.find((family) => family.formats.includes(format))
 
 const MODES = [
@@ -65,6 +68,7 @@ const periodText = ([from, to]) => (from === to ? String(from) : `${from}–${to
 export const PlatesView = () => {
   const [place, setPlace] = useState(read)
   const { query, setQuery, cards, openCard, closeCard } = useCatalogueIndex('plates')
+  const groups = useOpenGroups()
   const [playing, setPlaying] = useState(false)
   const deferredQuery = useDeferredValue(query)
   const timeline = useRef(null)
@@ -111,7 +115,7 @@ export const PlatesView = () => {
     })
     .filter(({ sections }) => sections.some((section) => section.cards.length || section.gap)),
   [place.family, place.subtype, place.decade, deferredQuery])
-  const shown = families.reduce((n, { sections }) => n + sections.reduce((m, s) => m + s.cards.length, 0), 0)
+  const shown = families.reduce((n, { sections }) => n + countOf(sections), 0)
 
   const open = place.plate ? REGION.formats.find((f) => f.id === place.plate) : null
   const openFamilyId = open && place.family && formatsForFamily(REGION, place.family).includes(open) ? place.family : open ? familyOf(open)?.id : null
@@ -123,6 +127,10 @@ export const PlatesView = () => {
       ? entries.filter(({ format }) => inDecade(format, place.decade))
       : entries
   }, [openFamily, openSubtype, open, place.decade])
+
+  // Unfiltered, a long family shows its first few until it is opened.
+  const filtering = Boolean(place.family || place.subtype || place.decade || deferredQuery.trim())
+  const shownOf = (family, sections) => (filtering || groups.isOpen(family.id) ? sections : previewSections(sections))
 
   // The year timeline: a strip per family, or, with one family chosen, a lane per design.
   const chosen = FAMILIES.find((family) => family.id === place.family)
@@ -151,10 +159,15 @@ export const PlatesView = () => {
   const decals = useMemo(() => (mode === 'decals' ? findDecals(deferredQuery, place.decade) : []), [mode, deferredQuery, place.decade])
   const openDecal = place.section ? decalById(place.decal) : null
 
-  // Back from a plate, or a decal, lands on its card.
-  const close = useCallback(() => {
-    closeCard(place.plate, () => go({ ...place, plate: null, specimen: null, decal: null }))
-  }, [closeCard, go, place])
+  // Back from a plate, or a decal, lands on its card. A plate opened from a link may be one its
+  // family does not show at first.
+  const close = () => {
+    closeCard(place.plate, () => {
+      go({ ...place, plate: null, specimen: null, decal: null })
+      const listed = families.find(({ family }) => family === familyOf(open))
+      if (listed && !shownOf(listed.family, listed.sections).some(({ cards: some }) => some.some(({ format }) => format === open))) groups.reveal(listed.family.id)
+    })
+  }
   const closeDecal = useCallback(() => closeCard(place.decal, () => go({ ...place, decal: null })), [closeCard, go, place])
   const stepDecal = useCallback((decal) => go({ ...place, decal: decal.id }), [go, place])
   const dress = useCallback((format, parts) => (place.decal ? applyDecal(format, parts, decalById(place.decal)) : parts), [place.decal])
@@ -235,7 +248,7 @@ export const PlatesView = () => {
         </DirectoryFilter>}
       </DirectoryTools>
       <DirectoryStatus
-        count={mode === 'decals' ? `${decals.length < DECALS.length ? `${decals.length} of ` : ''}${DECALS.length} decals` : `${mode === 'year' || place.family || place.subtype || place.decade || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates`}
+        count={mode === 'decals' ? `${decals.length < DECALS.length ? `${decals.length} of ` : ''}${DECALS.length} decals` : `${mode === 'year' || filtering ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates`}
         onClear={(place.family || place.subtype || place.decade || query) && (() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, subtype: null, decade: null }) })} />
 
       <h2 className="visually-hidden">Licence plates</h2>
@@ -297,54 +310,59 @@ export const PlatesView = () => {
 
       {mode === 'family' && shown === 0 && <p className="plates__empty" role="status">No plates match {query.trim() ? `“${query}”` : 'these filters'}.</p>}
 
-      {mode === 'family' && families.map(({ family, sections }) => (
-        <section key={family.id} className="plates__family" aria-labelledby={`plates-${family.id}`}>
-          <header className="plates__family-head">
-            <h3 id={`plates-${family.id}`}>
-              <a
-                href={searchFor({ view: 'plates', family: family.id, subtype: place.subtype, decade: place.decade })}
-                // Narrows the plates to this family: the ones above it go, and its heading stays under
-                // the finger as far as the page allows (holdScroll.js).
-                onClick={onPlainClick((event) => { holdScroll(event.currentTarget); go({ ...place, family: family.id, plate: null, specimen: null }) })}
-              >
-                {family.label}
-              </a>
-            </h3>
-            <span className="plates__count">{sections.reduce((count, section) => count + section.cards.length, 0)}</span>
-            {family.summary && <p>{undash(family.summary)}</p>}
-          </header>
-          {sections.map((section) => (
-            <section key={section.id} className="plates__era" aria-label={section.label}>
-              <div className="plates__era-head">
-                {section.period && <span className="plates__period">{section.period}</span>}
-                <h4>{section.label}</h4>
-                {section.summary && <p>{undash(section.summary)}</p>}
-              </div>
-              {section.gap ? (
-                <p className="plates__gap">
-                  Documented, but not reconstructed yet.{' '}
-                  {section.gap.sources.map((source, index) => (
-                    <span key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></span>
-                  ))}
-                </p>
-              ) : (
-                <div className="plates__grid">
-                  {section.cards.map(({ format, meta }) => (
-                    <PlateCard
-                      key={format.id}
-                      format={format}
-                      meta={meta}
-                      href={searchFor({ view: 'plates', family: place.family, subtype: place.subtype, decade: place.decade, plate: format.id })}
-                      onOpen={() => go({ ...place, plate: format.id, specimen: null }, format.id)}
-                      cardRef={(element) => { cards.current[format.id] = element }}
-                    />
-                  ))}
+      {mode === 'family' && families.map(({ family, sections }) => {
+        const total = countOf(sections)
+        const listed = shownOf(family, sections)
+        return (
+          <section key={family.id} className="plates__family" aria-labelledby={`plates-${family.id}`}>
+            <header className="plates__family-head">
+              <h3 id={`plates-${family.id}`}>
+                <a
+                  href={searchFor({ view: 'plates', family: family.id, subtype: place.subtype, decade: place.decade })}
+                  // Narrows the plates to this family: the ones above it go, and its heading stays under
+                  // the finger as far as the page allows (holdScroll.js).
+                  onClick={onPlainClick((event) => { holdScroll(event.currentTarget); go({ ...place, family: family.id, plate: null, specimen: null }) })}
+                >
+                  {family.label}
+                </a>
+              </h3>
+              <span className="plates__count">{total}</span>
+              {family.summary && <p>{undash(family.summary)}</p>}
+            </header>
+            {listed.map((section) => (
+              <section key={section.id} className="plates__era" aria-label={section.label}>
+                <div className="plates__era-head">
+                  {section.period && <span className="plates__period">{section.period}</span>}
+                  <h4>{section.label}</h4>
+                  {section.summary && <p>{undash(section.summary)}</p>}
                 </div>
-              )}
-            </section>
-          ))}
-        </section>
-      ))}
+                {section.gap ? (
+                  <p className="plates__gap">
+                    Documented, but not reconstructed yet.{' '}
+                    {section.gap.sources.map((source, index) => (
+                      <span key={source.url}>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></span>
+                    ))}
+                  </p>
+                ) : (
+                  <div className="plates__grid">
+                    {section.cards.map(({ format, meta }) => (
+                      <PlateCard
+                        key={format.id}
+                        format={format}
+                        meta={meta}
+                        href={searchFor({ view: 'plates', family: place.family, subtype: place.subtype, decade: place.decade, plate: format.id })}
+                        onOpen={() => go({ ...place, plate: format.id, specimen: null }, format.id)}
+                        cardRef={(element) => { cards.current[format.id] = element }}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))}
+            {!filtering && <ShowAll groups={groups} id={family.id} name={family.label} noun="plates" shown={countOf(listed)} total={total} />}
+          </section>
+        )
+      })}
     </section>
   )
 }

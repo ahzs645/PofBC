@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { FIRE_DEPARTMENT_DATA } from './departmentData.js'
 import {
-  FIRE_COUNTS, FIRE_DEPARTMENTS, FIRE_PLACE_KEYS, FIRE_REGIONS, LOGO_STATUS_NOTES, fireDepartmentById, fireDepartmentPlace,
+  FIRE_COUNTS, FIRE_DEPARTMENTS, FIRE_PLACE_KEYS, FIRE_REGIONS, FIRE_SORT_OPTIONS, LOGO_STATUS_NOTES, fireDepartmentById, fireDepartmentPlace,
   fireDepartmentSources, primaryFireLogo, searchFireDepartments
 } from './departments.js'
 
@@ -102,4 +102,18 @@ test('every department page cites the provincial roster first', () => {
     assert.equal(new Set(sources.map((source) => `${source.url}:${source.locator ?? ''}`)).size, sources.length, department.id)
     for (const source of sources) assert.ok(https(source.url), `${department.id}: ${source.url}`)
   }
+})
+
+test('departments with an emblem come first, A to Z, then the rest A to Z; by name is one run of names', () => {
+  const byName = (departments) => departments.every(({ name }, at) => !at || departments[at - 1].name.localeCompare(name, 'en-CA', { numeric: true }) <= 0)
+  const listed = searchFireDepartments()
+  const emblems = listed.slice(0, FIRE_COUNTS.withLogos)
+  const rest = listed.slice(FIRE_COUNTS.withLogos)
+  assert.ok(emblems.every(({ logos }) => logos.length) && rest.every(({ logos }) => !logos.length))
+  assert.ok(byName(emblems) && byName(rest))
+  const named = searchFireDepartments({ sort: 'name' })
+  assert.ok(byName(named))
+  assert.deepEqual(new Set(named), new Set(listed), 'no department is lost by sorting')
+  assert.deepEqual(FIRE_SORT_OPTIONS.map(({ value }) => value), ['emblem', 'name'])
+  assert.ok(FIRE_PLACE_KEYS.includes('fire-sort'))
 })

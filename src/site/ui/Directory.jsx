@@ -1,5 +1,6 @@
 // The parts every page that lists records is made of: the toolbar of layout switch, search and
-// filters, the line that counts the results, and "show more" for a list too long to draw at once.
+// filters, the line that counts the results, "show more" for a list too long to draw at once, and
+// "show all" for a long group on a page of groups.
 // The directories (schools, parties, police, fire departments, airports, flags, careers) and the
 // shelves (posters, signs, pins, patches, plates, publications) all use these, so a change here
 // changes all of them. The order in the toolbar is always the same: switch (Segmented.jsx), search,
@@ -7,6 +8,8 @@
 
 import { forwardRef, useId, useRef, useState } from 'react'
 import { writeHistory } from '../browserHistory.js'
+import { holdScroll } from '../holdScroll.js'
+import { previewCount } from './groupPreview.js'
 import { Select } from './Select.jsx'
 import './directory.css'
 
@@ -74,3 +77,50 @@ export const ShowMore = ({ page, noun }) => page.shown.length < page.total && (
     <span>{page.shown.length} of {page.total}</span>
   </p>
 )
+
+/**
+ * Which of a page's long groups are open, by id. Like the length of a list, it is kept with the
+ * history entry, so Back from a record finds its group still open. `reveal` opens a group for a
+ * record that is not among the few it shows first. A view that adds a history entry for its own
+ * index passes `state` with it.
+ */
+export const useOpenGroups = () => {
+  const [open, setOpen] = useState(() => globalThis.history?.state?.directoryOpen ?? [])
+  const keep = (next) => {
+    setOpen(next)
+    if (globalThis.location) writeHistory(globalThis.location.href, { replace: true, state: { ...globalThis.history?.state, directoryOpen: next } })
+  }
+  const isOpen = (id) => open.includes(id)
+  return {
+    isOpen,
+    state: { directoryOpen: open },
+    reveal: (id) => { if (!isOpen(id)) keep([...open, id]) },
+    toggle: (id) => keep(isOpen(id) ? open.filter((other) => other !== id) : [...open, id])
+  }
+}
+
+/**
+ * The button under a group with more than it shows first (groupPreview.js). It goes inside the
+ * group's own <section>. `name` is the group's, for a screen reader; `noun` is plural: "plates".
+ */
+export const ShowAll = ({ groups, id, name, noun, shown, total }) => {
+  if (previewCount(total) === total) return null
+  const open = groups.isOpen(id)
+  const words = open ? 'Show fewer' : `Show all ${total} ${noun}`
+  const toggle = (event) => {
+    const button = event.currentTarget
+    const group = button.closest('section')
+    const before = new Set(group.querySelectorAll('a'))
+    // Closing takes away what is above the button, so the button is held where it was pressed.
+    if (open) holdScroll(button)
+    groups.toggle(id)
+    // The keyboard carries on from the first record just added.
+    if (!open) requestAnimationFrame(() => [...group.querySelectorAll('a')].find((link) => !before.has(link))?.focus({ preventScroll: true }))
+  }
+  return (
+    <p className="directory-more">
+      <button type="button" className="button button--ghost" aria-label={`${words}, ${name}`} aria-expanded={open} onClick={toggle}>{words}</button>
+      {!open && <span>{shown} of {total}</span>}
+    </p>
+  )
+}

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import directory from '../government/organizationLinks.json' with { type: 'json' }
+import { readFileSync } from 'node:fs'
+import { careerLinkFiles } from '../../scripts/build-career-links.mjs'
+import airportCareers from '../airports/airportCareers.json' with { type: 'json' }
+import { hereOf, sharedSalariesOf } from './places.js'
 import { CAREER_PAGES, JOB_SEARCHES, matchingPages } from './directory.js'
 
 test('all collected recruiting destinations appear once and retain each linked organization', () => {
@@ -57,4 +61,29 @@ test('posting boards are stable, employer-linked routes and keep the source reac
   }
   const ubc = CAREER_PAGES.find((page) => page.title === 'University of British Columbia')
   assert.ok(['Staff postings', 'Faculty postings', 'Student postings'].every((label) => ubc.links.some((link) => link.label === label)))
+})
+
+test('the links from Careers to the rest of the site are up to date', () => {
+  for (const [file, text] of Object.entries(careerLinkFiles())) {
+    assert.ok(readFileSync(new URL('../../' + file, import.meta.url), 'utf8') === text, `${file}: run npm run build:career-links`)
+  }
+})
+
+test('every organization with a career page opens its own page here, under a name that says which', () => {
+  for (const { organizations } of [...CAREER_PAGES, ...JOB_SEARCHES]) {
+    for (const { id } of organizations) assert.ok(hereOf(id)?.page && hereOf(id).label, id)
+  }
+  const salariesFor = (name) => sharedSalariesOf(CAREER_PAGES.find(({ title }) => title === name).organizations)
+  assert.equal(salariesFor('BC Public Service'), 'public-service')
+  assert.equal(salariesFor('City of Abbotsford'), 'city-of-abbotsford')
+  assert.equal(salariesFor('Columbia Basin Trust'), null)
+  assert.equal(sharedSalariesOf([{ id: 'no-such-body' }]), null)
+})
+
+test('an airport and its career page link to each other', () => {
+  for (const [code, name] of Object.entries(airportCareers)) {
+    const found = matchingPages(CAREER_PAGES, name)
+    assert.equal(found.length, 1, name)
+    assert.ok(found[0].organizations.some(({ id }) => hereOf(id).page.airport === code), name)
+  }
 })

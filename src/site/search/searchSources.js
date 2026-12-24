@@ -100,8 +100,9 @@ export const SEARCH_SOURCES = [
   {
     id: 'events', label: 'Events', view: 'events',
     load: async () => {
-      const { EVENTS } = await import('../../events/events.js')
-      return EVENTS.map((event) => ({ id: event.id, title: event.title, subtitle: joined(event.date, event.location), keywords: list(event.teaser), to: { view: 'events', event: event.id } }))
+      const { EVENTS, EVENT_TYPES } = await import('../../events/events.js')
+      const kinds = new Map(EVENT_TYPES.map(({ id, label }) => [id, label]))
+      return EVENTS.map((event) => ({ id: event.id, title: event.title, subtitle: joined(event.date, event.location), keywords: list(event.teaser, kinds.get(event.type)), to: { view: 'events', event: event.id } }))
     }
   },
   {

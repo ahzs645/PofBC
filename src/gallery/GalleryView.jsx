@@ -20,7 +20,7 @@ import { formatEventDate } from '../government/events.js'
 import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
 import { withOrganizationLinks } from '../government/organizationLinks.js'
 import { HydroHistory } from './DesignHistory.jsx'
-import { EXPO_86_PLACE } from '../events/eventPlaces.js'
+import { EventLinks } from '../events/EventLinks.jsx'
 import { ColourField } from '../site/ColourField.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Segmented } from '../site/Segmented.jsx'
@@ -1078,8 +1078,6 @@ const BrowseResults = ({ query, type, theme, onChooseCollection, onOpenMark, onO
   )
 }
 
-const ExpoLink = () => <SiteLink className="gallery__graph-link" to={{ ...EXPO_86_PLACE, section: 'logos' }}>Explore the Expo 86 collection →</SiteLink>
-
 export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const { name: theme } = useSiteTheme()
   const [collectionId, setCollectionId] = useState(readCollection)
@@ -1280,7 +1278,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
           </section>
         )}
         {open.id === 'best-place-on-earth' && <SiteLink className="gallery__graph-link" to={{ view: 'internal', internal: 'bc-mark' }}>Provincial logo history and variants →</SiteLink>}
-        {collection?.id === 'collected-expo-86-corporation' && <ExpoLink />}
+        <EventLinks kind="collections" id={collection?.id} className="gallery__graph-link" />
         <RailwayHistory history={collection?.railwayHistory} compact />
         {collection?.shelf === 'events' && <p><SiteLink to={{ view: 'events', event: collection.id }}>Explore the {collection.label} event →</SiteLink></p>}
         {initiativeId && <InitiativeLink id={initiativeId} />}
@@ -1404,7 +1402,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
 
       {collection.initiativeId && <InitiativeLink id={collection.initiativeId} />}
       <GalleryHistory id={collection.historyId ?? collection.graphNode} theme={theme} onChooseCollection={choose} onOpenSubject={openSubject} hasTimeline={Boolean(eras)} showPreviews />
-      {collection.id === 'collected-expo-86-corporation' && <ExpoLink />}
+      <EventLinks kind="collections" id={collection.id} className="gallery__graph-link" />
       {collection.id === 'bc-hydro' && <a className="gallery__graph-link" href="#hydro-title">BC Hydro in print, on the road and online ↓</a>}
 
       {timeline}

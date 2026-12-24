@@ -132,5 +132,6 @@ export const SignsView = () => (
     loaders={LOADERS}
     thumbnails={THUMBNAILS}
     aliases={MERGED_INTO}
+    search="Wording, series or year"
   />
 )

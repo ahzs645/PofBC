@@ -614,6 +614,12 @@ Canada Modern’s photographs. Download a drawing as SVG or open the
 [lapel pin](https://projects.ahmadjalil.com/PofBC/?view=pins&pin=expo-86-lapel-pin)
 in Pins for a 3D view, story and export. The backs and fittings are illustrative.
 
+[Events](https://projects.ahmadjalil.com/PofBC/?view=events) also covers royal tours, the 2010 Winter Games, BC150, the 1958
+centenary and the Forest Service's hundred years, with a search and a filter by type. The events are in `src/events/events.js`.
+What each one is connected to (government pages, flags, logos, campaigns, licence plates) is in `src/events/eventLinks.js`, which
+those pages read to link back; a test checks that both ends exist and link to each other. `npm run build:event-artwork` redraws
+the 1987 royal plate from PlateForge.
+
 See the [sources and reconstruction notes](research/identity/design-history.md),
 [offline comparison](research/identity/design-history/BC-design-history.html) and
 [illustrated PDF](research/identity/design-history/BC-design-history.pdf).
@@ -1445,7 +1451,8 @@ Five smaller sections, each a view in the title menu:
   a form to fill in, with a guilloché border generator (`src/certificates/bc-guilloche-generator.mjs`).
 - **Careers** (`?view=careers`): the career pages of public bodies and local governments, and saved
   CivicInfo BC job searches. The links come from
-  `src/government/organizationLinks.json`.
+  `src/government/organizationLinks.json`. Each organization also links to its page here and, where its
+  employer is known, its salaries; run `npm run build:career-links` after changing the links or the employers.
 
 Police Services has [its own guide](docs/police/README.md).
 
@@ -2076,6 +2083,7 @@ These are each kept in one place, so changing it there changes the whole site.
 | What a link to a missing record says | `src/site/RecordNotFound.jsx` |
 | Search kept in the address (`q`) | `src/site/useAddressText.js` |
 | Search box, filters, result count and "Show more" | `src/site/ui/Directory.jsx`; `DIRECTORY_PAGE` is how many a list shows first |
+| "Show all" under a long group (a family of plates, an organization's patches) | `useOpenGroups` and `ShowAll` in `src/site/ui/Directory.jsx`; `groupPreview.js` says how many show first |
 | Dropdowns | `src/site/ui/Select.jsx` |
 | Phone text no smaller than 16px in fields, so iPhones do not zoom in | the last rule in `src/site/site.css` |
 

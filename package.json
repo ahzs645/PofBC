@@ -30,6 +30,8 @@
     "build:school-districts": "node scripts/build-school-districts.mjs",
     "build:fire-previews": "python3 scripts/build_fire_previews.py",
     "build:fire-departments": "npm run build:fire-previews --silent && python3 scripts/build_collected_display.py --fire && node scripts/build-fire-departments.mjs",
+    "build:event-artwork": "node scripts/build-event-artwork.mjs",
+    "build:career-links": "node scripts/build-career-links.mjs",
     "build:parties": "node scripts/build-parties.mjs",
     "build:publication-thumbs": "python3 scripts/build_publication_thumbs.py",
     "check:parties": "node scripts/build-parties.mjs --check && node --test src/parties/*.test.js && node scripts/check-parties-render.mjs",

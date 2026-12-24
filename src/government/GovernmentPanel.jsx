@@ -29,6 +29,7 @@ import { ActsAdministeredCard } from './AmrCards.jsx'
 import { electionStages, eventsInYear, formatEventDate, typeOf } from './events.js'
 import { PENDING_ELECTION, PREMIERS } from './timelineData.js'
 import { partyColour } from './theme.js'
+import { eventsFor } from '../events/eventLinks.js'
 import { initiativesForBody } from '../initiatives/initiatives.js'
 import { commissionById } from '../gallery/commissionHistory.js'
 import { CARDS } from '../cards/catalogue.js'
@@ -896,6 +897,12 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
         <h2 className="gov-card__heading">Related initiatives</h2>
         <ul>{initiatives.map((entry) => <li key={entry.id}>
           <SiteLink to={{ view: 'initiatives', initiative: entry.id }}>{entry.title}</SiteLink>
+        </li>)}</ul>
+      </section>}
+      {eventsFor('nodes', node.id).length > 0 && <section className="gov-card">
+        <h2 className="gov-card__heading">Related events</h2>
+        <ul>{eventsFor('nodes', node.id).map(({ title, to }) => <li key={to.event}>
+          <SiteLink to={to}>{title}</SiteLink>
         </li>)}</ul>
       </section>}
       {artifacts.length > 0 && <section className="gov-card">

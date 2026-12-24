@@ -5,6 +5,8 @@ import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, Show
 import { Disclosure } from '../site/Disclosure.jsx'
 import { TabList } from '../site/ui/TabList.jsx'
 import { ExternalLink } from '../site/SourceList.jsx'
+import { SiteLink } from '../site/navigation.jsx'
+import { hereOf, sharedSalariesOf } from './places.js'
 import { CAREERS_CHECKED, CAREER_PAGES, JOB_SEARCHES, matchingPages } from './directory.js'
 import './careers.css'
 
@@ -19,11 +21,15 @@ const TABS = [
 ]
 const checkedDate = formatDate(CAREERS_CHECKED)
 
+const salariesPlace = (employer) => ({ view: 'salaries', employer })
+
 const CareerPage = ({ page }) => {
   const { title, url, organizations } = page
   const first = organizations[0]
   const note = page.label ?? (first.label !== title ? first.label : null)
   const boards = page.links?.filter((link) => link.url !== url) ?? []
+  const own = organizations.length === 1 ? hereOf(first.id) : null
+  const salaries = sharedSalariesOf(organizations)
   const detail = [organizations.length === 1 && first.name !== title && first.name, note || new URL(url).hostname.replace(/^www\./, '')].filter(Boolean).join(' · ')
   return (
     <li className="panel careers__row">
@@ -32,11 +38,21 @@ const CareerPage = ({ page }) => {
       {boards.length > 0 && <ul className="careers__destinations">
         {boards.map((link) => <li key={link.url}><ExternalLink href={link.url}>{link.label}</ExternalLink></li>)}
       </ul>}
+      {(own?.page || salaries) && <ul className="careers__here" aria-label={`${title} on this site`}>
+        {own?.page && <li><SiteLink to={own.page}>{own.label} <span aria-hidden="true">→</span></SiteLink></li>}
+        {salaries && <li><SiteLink to={salariesPlace(salaries)}>Salaries <span aria-hidden="true">→</span></SiteLink></li>}
+      </ul>}
       {organizations.length > 1 && (
         <Disclosure summary={`${organizations.length} linked organizations`}>
-          <ul>{organizations.map(({ id, name, label }) => (
-            <li key={id}>{name}{label && label !== title && ` · ${label}`}</li>
-          ))}</ul>
+          <ul>{organizations.map(({ id, name, label }) => {
+            const here = hereOf(id)
+            return (
+              <li key={id}>
+                {here?.page ? <SiteLink to={here.page}>{name}</SiteLink> : name}{label && label !== title && ` · ${label}`}
+                {here?.salaries && !salaries && <>{' · '}<SiteLink to={salariesPlace(here.salaries)} aria-label={`${name}, salaries`}>Salaries</SiteLink></>}
+              </li>
+            )
+          })}</ul>
         </Disclosure>
       )}
     </li>

@@ -2,18 +2,19 @@
 // family. Related templates retain separate designs, variants, source records and stable links.
 
 import { datesInText } from '../site/dates.js'
-import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { TEMPLATE_FAMILIES, cardLabel, cardOf, findPatch, isCard, orgsBySector, templateFamilyOf, variantsOf } from './library.js'
 import { Photographs, RelatedObjects } from '../pins/Photographs.jsx'
 import { addPhotoInsignia } from '../pins/photoRecords.js'
 import { searchFor, SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {
-  catalogueCards, filterCatalogue, groupCatalogueByTemplate,
+  OTHER_TEMPLATES, catalogueCards, filterCatalogue, groupCatalogueByTemplate,
   patchPlaceParams, patchPlaceUrl, plainLabel, readPatchPlace, sourcePhotoCount, splitLabel, studyOptions
 } from './patchCatalogue.js'
 import './patches.css'
-import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
+import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowAll, useOpenGroups } from '../site/ui/Directory.jsx'
+import { previewCount } from '../site/ui/groupPreview.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { EXPO_86_PLACE } from '../events/eventPlaces.js'
@@ -80,12 +81,13 @@ const Catalogue = ({ collection, data }) => {
   const deferredQuery = useDeferredValue(place.q)
   const cardElements = useRef({})
   const tools = useRef(null)
+  const groups = useOpenGroups()
 
-  const go = useCallback((update, { replace = false } = {}) => {
+  const go = useCallback((update, { replace = false, state } = {}) => {
     const next = { ...currentPlace.current, ...update }
     currentPlace.current = next
     setPlace(next)
-    if (globalThis.location?.href) writeHistory(patchPlaceUrl(globalThis.location.href, copy.view, next), { replace })
+    if (globalThis.location?.href) writeHistory(patchPlaceUrl(globalThis.location.href, copy.view, next), { replace, state })
   }, [copy.view])
 
   useEffect(() => {
@@ -108,13 +110,31 @@ const Catalogue = ({ collection, data }) => {
   usePageTitle(open ? [open.label, openOrg?.name] : missing && `${copy.record} not found`)
   const filtering = Boolean(place.org || place.family || place.study || deferredQuery.trim())
 
-  const close = useCallback(() => {
+  // Unfiltered, a long organization or template shows its first few until it is opened.
+  const groupIdOf = (entry) => (place.group === 'template' ? `template-${entry.template?.id ?? OTHER_TEMPLATES}` : `org-${entry.org.id}`)
+  const listedOf = (id, cards) => (filtering || groups.isOpen(id) ? cards : cards.slice(0, previewCount(cards.length)))
+
+  const close = () => {
     const selected = lookup(currentPlace.current.patch)
     setStart('Vector')
     const id = selected ? cardOf(selected).id : currentPlace.current.patch
-    go({ patch: null })
+    go({ patch: null }, { state: groups.state })
+    // A patch opened from a link may be one its group does not show at first.
+    const card = shown.find(({ patch }) => patch.id === id)
+    const group = card && groupIdOf(card)
+    if (group && !listedOf(group, shown.filter((entry) => groupIdOf(entry) === group)).includes(card)) groups.reveal(group)
     requestAnimationFrame(() => cardElements.current[id]?.focus())
-  }, [go, lookup])
+  }
+
+  // The browser's Back to the catalogue lands on the card that was opened.
+  useLayoutEffect(() => {
+    const returning = globalThis.history?.state?.catalogueCard
+    if (!currentPlace.current.patch && returning) cardElements.current[returning]?.focus()
+  }, [])
+  const openPatch = (id, card) => {
+    if (globalThis.location?.href) writeHistory(globalThis.location.href, { replace: true, state: { ...globalThis.history?.state, catalogueCard: card } })
+    go({ patch: id })
+  }
 
   // Opening a patch starts at its top; switching between a card's variants stays where it is.
   const openCard = open ? cardOf(open).id : null
@@ -186,6 +206,16 @@ const Catalogue = ({ collection, data }) => {
     holdScroll(tools.current)
     selectFilter({ org: null, family: null, study: null, q: '' })
   }
+  // One group's cards, and the button for the rest of them.
+  const renderGroup = (id, name, cards) => {
+    const listed = listedOf(id, cards)
+    return <>
+      <div className="patches__grid">{listed.map(renderCard)}</div>
+      {!filtering && <ShowAll groups={groups} id={id} name={name} noun={copy.noun} shown={listed.length} total={cards.length} />}
+    </>
+  }
+  // A group is as wide as the cards it shows need (--n of them), so small ones share a row.
+  const across = (id, cards) => ({ '--n': listedOf(id, cards).length })
   const renderCard = (entry) => {
     const { patch, selected, org, members, label, template } = entry
     const name = splitLabel(label)
@@ -205,7 +235,7 @@ const Catalogue = ({ collection, data }) => {
         // card says them only when asked.
         title={[place.group !== 'template' && template?.label, sourceCount > 1 && `seen in ${sourceCount} sources`].filter(Boolean).join(' · ') || undefined}
         href={hrefFor({ patch: selected.id })}
-        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); setStart(place.study === 'review' ? 'Outline' : 'Vector'); go({ patch: selected.id }) } }}
+        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); setStart(place.study === 'review' ? 'Outline' : 'Vector'); openPatch(selected.id, patch.id) } }}
       >
         <span className="patches__thumb">
           {selected.previewUrl && <img src={selected.previewUrl} alt="" loading="lazy" decoding="async" />}
@@ -255,35 +285,41 @@ const Catalogue = ({ collection, data }) => {
       {shown.length === 0 && <p className="patches__empty" role="status">No {copy.noun} match these filters.</p>}
 
       {place.group === 'template'
-        ? templates.map(({ family, cards }) => (
-          <section key={family.id} className="patches__sector" aria-labelledby={`template-${family.id}`}>
-            <header className="patches__family-head">
-              <h3 id={`template-${family.id}`}>{family.label}</h3>
-              <span className="patches__count">{cards.length}</span>
-              {family.description && <p>{datesInText(family.description)}</p>}
-            </header>
-            <div className="patches__grid">{cards.map(renderCard)}</div>
-          </section>
-        ))
+        ? (
+          <div className="patches__shelf">
+            {templates.map(({ family, cards }) => (
+              <section key={family.id} className="patches__sector" style={across(`template-${family.id}`, cards)} aria-labelledby={`template-${family.id}`}>
+                <header className="patches__family-head">
+                  <h3 id={`template-${family.id}`}>{family.label}</h3>
+                  <span className="patches__count">{cards.length}</span>
+                  {family.description && <p>{datesInText(family.description)}</p>}
+                </header>
+                {renderGroup(`template-${family.id}`, family.label, cards)}
+              </section>
+            ))}
+          </div>
+        )
         : sectors.map(({ sector, orgs }) => {
           const visibleOrgs = orgs.map((org) => ({ org, cards: shown.filter((entry) => entry.org.id === org.id) })).filter(({ cards }) => cards.length)
           if (!visibleOrgs.length) return null
           return (
             <section key={sector.id} className="patches__sector" aria-labelledby={`sector-${sector.id}`}>
               <h3 id={`sector-${sector.id}`} className="patches__sector-name">{sector.name}</h3>
-              {visibleOrgs.map(({ org, cards }) => (
-                <section key={org.id} className="patches__org" aria-labelledby={`org-${org.id}`}>
-                  <header className="patches__org-head">
-                    <h4 id={`org-${org.id}`}>
-                      {/* Narrows the catalogue to this organization: the ones above it go, and its
-                          heading stays under the finger as far as the page allows (holdScroll.js). */}
-                      <a href={hrefFor({ org: org.id, patch: null })} onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); holdScroll(event.currentTarget); selectFilter({ org: org.id }) } }}>{org.name}</a>
-                    </h4>
-                    <span className="patches__count">{cards.length}</span>
-                  </header>
-                  <div className="patches__grid">{cards.map(renderCard)}</div>
-                </section>
-              ))}
+              <div className="patches__orgs">
+                {visibleOrgs.map(({ org, cards }) => (
+                  <section key={org.id} className="patches__org" style={across(`org-${org.id}`, cards)} aria-labelledby={`org-${org.id}`}>
+                    <header className="patches__org-head">
+                      <h4 id={`org-${org.id}`}>
+                        {/* Narrows the catalogue to this organization: the ones above it go, and its
+                            heading stays under the finger as far as the page allows (holdScroll.js). */}
+                        <a href={hrefFor({ org: org.id, patch: null })} onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); holdScroll(event.currentTarget); selectFilter({ org: org.id }) } }}>{org.name}</a>
+                      </h4>
+                      <span className="patches__count">{cards.length}</span>
+                    </header>
+                    {renderGroup(`org-${org.id}`, org.name, cards)}
+                  </section>
+                ))}
+              </div>
             </section>
           )
         })}

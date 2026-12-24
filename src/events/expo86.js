@@ -1,7 +1,7 @@
 import { objects } from '../gallery/designObjects.js'
 import { RESWEST_SOURCES } from '../gallery/resWest.js'
 import { SERIES } from '../posters/catalogue.js'
-import { EXPO_86_PLACE } from './eventPlaces.js'
+import { EXPO_86_PLACE, ROYAL_TOURS_PLACE } from './eventPlaces.js'
 
 const fair = {
   title: 'Bureau International des Expositions · Vancouver 1986',
@@ -46,6 +46,7 @@ const logoCollection = { view: 'gallery', logos: 'collected-expo-86-corporation'
 export const expo86 = {
   id: EXPO_86_PLACE.event,
   place: EXPO_86_PLACE,
+  type: 'fair',
   title: 'Expo 86',
   date: '2 May – 13 October 1986',
   dateTime: '1986-05-02',
@@ -90,6 +91,7 @@ export const expo86 = {
     { title: 'BC Place and the False Creek site', section: 'Government', to: { view: 'government', year: 1986, node: 'bc-place-ltd' } },
     { title: 'ResWest reservations', section: 'Logos', to: { view: 'gallery', logos: 'reswest' } },
     { title: 'SuperHost hospitality training', section: 'Logos', to: { view: 'gallery', logos: 'superhost' } },
+    { title: 'Royal tours', section: 'Events', to: ROYAL_TOURS_PLACE },
     { title: 'Welcome to B.C. · Jim Pattison', section: 'Pins · Possible connection, undated', to: { view: 'pins', pin: 'welcome-bc-pattison' } }
   ],
   sources: [fair, corporation, trademark, accommodation, leaflet, symbol, ...expoPins.map(({ source }) => source), plates]

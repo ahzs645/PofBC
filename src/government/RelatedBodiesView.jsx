@@ -12,6 +12,7 @@ import { SurveyMarkersCard } from '../survey-markers/SurveyMarkersCard.jsx'
 import { PayTotals } from './PayTotals.jsx'
 import { BodyHistory } from './BodyHistory.jsx'
 import { instrumentsOfBody } from './instruments.js'
+import { eventsFor } from '../events/eventLinks.js'
 import { initiativesForBody } from '../initiatives/initiatives.js'
 import {
   RELATED_BODIES, RELATED_BODIES_AS_OF, RELATED_BODY_KINDS, groupRelatedBodies, relatedBodyById, relatedBodyPlace, searchRelatedBodies
@@ -193,6 +194,13 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
                 <SiteLink to={{ view: 'initiatives', initiative: entry.id }}>{entry.title}</SiteLink>
                 {entry.subtitle && <span className="gov-muted">{entry.subtitle}</span>}
               </li>)}
+            </ul>
+          </section>}
+
+          {eventsFor('related', selected.id).length > 0 && <section className="gov-card" aria-labelledby="related-events">
+            <h2 className="gov-card__heading" id="related-events">Related events</h2>
+            <ul className="gov-related__connections">
+              {eventsFor('related', selected.id).map(({ title, to }) => <li key={to.event}><SiteLink to={to}>{title}</SiteLink></li>)}
             </ul>
           </section>}
 

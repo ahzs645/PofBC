@@ -118,6 +118,10 @@
 .events__collection [role="tabpanel"] { padding-top: 18px; }
 .events__collection [role="tabpanel"] > p { margin: 0; color: var(--ink-muted); }
 .events__collection .events__pieces + p { margin-top: 18px; font-size: .9rem; }
+/* The Expo collection has tabs at its top edge; a section with a heading has the panels' own padding. */
+.events .events__plates { padding: clamp(16px, 2.7vw, 27px); }
+.events .events__plates > h3 { margin: 0 0 6px; font-size: 1.18rem; }
+.events .events__plates > p { margin: 0 0 16px; color: var(--ink-muted); }
 .events__pieces {
   list-style: none;
   padding: 0;

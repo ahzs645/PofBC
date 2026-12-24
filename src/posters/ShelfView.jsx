@@ -6,7 +6,7 @@
 // site.
 
 import { datesInText } from '../site/dates.js'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { usePageTitle } from '../site/pageTitle.js'
@@ -19,6 +19,7 @@ import './posters.css'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools } from '../site/ui/Directory.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { holdScroll } from '../site/holdScroll.js'
+import { matchesText, shelfText } from './shelfSearch.js'
 
 /**
  * @param {object} props
@@ -40,14 +41,15 @@ import { holdScroll } from '../site/holdScroll.js'
  * @param {object} props.thumbnails  Each piece's card image URL.
  * @param {boolean} [props.storyLinks] Offer direct story links on a shelf where every piece has chapters.
  * @param {Array}  [props.facets]    [{ key, label }]: card fields the shelf can be filtered by.
+ * @param {string} [props.search]    Gives the shelf a search box; what it says it looks in ("Title, issuer or year").
  * @param {Function} [props.FilterTools] Shelf-specific filters with the same history as the standard facets.
- * @param {Function} [props.matchesItem] Match a card against the active filters, including the standard facets.
+ * @param {Function} [props.matchesItem] Match a card against the active filters, including the standard facets; with `FilterTools`.
  * @param {Function} [props.afterShelf] Additional results or references below the shelf.
  * @param {Array}  [props.detailParams] URL keys to clear when changing pieces.
  * @param {object} [props.aliases]   Old ids of pieces that were merged into another, by the id they
  *                                   now open: an address with an old id opens the piece it became.
  */
-export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, storyLinks = false, facets, FilterTools, matchesItem, afterShelf, detailParams, aliases = {}, record = `${noun[0].toUpperCase()}${noun.slice(1)}` }) => {
+export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, items, loaders, thumbnails, storyLinks = false, facets, search, FilterTools, matchesItem, afterShelf, detailParams, aliases = {}, record = `${noun[0].toUpperCase()}${noun.slice(1)}` }) => {
   const known = (id) => (items[id] ? id : items[aliases[id]] ? aliases[id] : null)
   const read = () => {
     const params = new URLSearchParams(globalThis.location?.search ?? '')
@@ -63,15 +65,18 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
   // How the shelf is laid out, and what it is narrowed to: by series, or every piece in one grid.
   const savedShelf = globalThis.history?.state?.catalogueIndex
   const [layout, setLayout] = useState(() => savedShelf?.view === view ? savedShelf.layout ?? 'series' : 'series')
-  // A shelf with a search (the pins) keeps it in the address, as every other view does.
-  const [filters, setFilters] = useState(() => ({ ...(savedShelf?.view === view ? savedShelf.filters : {}), search: FilterTools ? readAddressText() : '' }))
-  useEffect(() => { if (FilterTools && !place.id) writeAddressText(filters.search ?? '') }, [FilterTools, filters.search, place.id])
+  // A shelf with a search keeps it in the address, as every other view does.
+  const searchable = Boolean(search || FilterTools)
+  const [filters, setFilters] = useState(() => ({ ...(savedShelf?.view === view ? savedShelf.filters : {}), search: searchable ? readAddressText() : '' }))
+  useEffect(() => { if (searchable && !place.id) writeAddressText(filters.search ?? '') }, [searchable, filters.search, place.id])
   const parentNavigate = useNavigate()
   // The shelf's own series and pieces; an unlisted one is reached only by its address.
   const shelved = (entry) => itemsOf(entry).filter((id) => !items[id].unlisted && !items[id].variantOf)
   const listed = series.filter((entry) => !entry.unlisted && shelved(entry).length)
   const order = listed.flatMap(shelved)
-  const matches = (id) => matchesItem ? matchesItem(items[id], filters) : Object.entries(filters).every(([key, value]) => !value || items[id][key] === value)
+  const texts = useMemo(() => new Map(!search ? [] : series.flatMap((entry) => itemsOf(entry).map((id) => [id, shelfText(id, items, entry)]))), [search, series, itemsOf, items])
+  const matches = (id) => matchesItem ? matchesItem(items[id], filters) : Object.entries(filters).every(([key, value]) =>
+    !value || (key === 'search' ? matchesText(texts.get(id), value) : items[id][key] === value))
   const found = order.filter(matches)
   const seriesOf = (id) => series.find((entry) => itemsOf(entry).includes(id)) ?? null
   const cardIdOf = useCallback((id) => items[id]?.variantOf ?? id, [items])
@@ -172,7 +177,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     holdScroll(tools.current)
     setFilters({})
   }
-  const narrowed = Object.values(filters).some(Boolean)
+  const narrowed = Object.values(filters).some((value) => String(value ?? '').trim())
   const valuesOf = (key) => [...new Set(order.map((id) => items[id][key]).filter(Boolean))]
   const card = (id) => {
     const item = items[id]
@@ -228,6 +233,8 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
         <DirectoryTools label={`Find ${noun}s`} ref={tools}>
           <Segmented compact ariaLabel="Layout" value={layout} onChange={arrange}
             options={[{ value: 'series', label: 'By series' }, { value: 'all', label: 'All pieces' }]} />
+          {search && <DirectorySearch label={`Search the ${noun}s`} value={filters.search ?? ''} placeholder={search}
+            onChange={(value) => setFilters((before) => ({ ...before, search: value }))} />}
           {FilterTools ? <FilterTools filters={filters} setFilters={setFilters} items={items}>{facetFilters}</FilterTools> : facetFilters}
         </DirectoryTools>
         <DirectoryStatus count={`${narrowed ? `${found.length} of ${order.length}` : order.length} ${found.length === 1 ? noun : `${noun}s`}`} onClear={narrowed && clear} />

@@ -21,7 +21,7 @@ import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { OptionsMenu } from '../site/ui/OptionsMenu.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
-import { EXPO_86_PLACE } from '../events/eventPlaces.js'
+import { EventLinks } from '../events/EventLinks.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { Segmented } from '../site/Segmented.jsx'
@@ -335,7 +335,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
               )}
             </InfoDialog>
           </div>
-          {format.id.startsWith('events-expo86-') && <SiteLink to={{ ...EXPO_86_PLACE, section: 'plates' }}>Expo 86 collection →</SiteLink>}
+          <EventLinks kind="plates" id={format.id} />
           <p className="plate__meta">
             {format.period && formatPeriod(format.period)}
             {/* "1–4 digits · syntax only": the note on how far the serial is checked is with the

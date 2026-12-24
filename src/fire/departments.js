@@ -16,6 +16,11 @@ export const FIRE_SHOW_OPTIONS = [
   { value: 'emblem', label: 'With an emblem' },
   { value: 'open', label: 'Emblem not yet collected' }
 ]
+// Every order is A to Z; by default the departments with an emblem come before the rest.
+export const FIRE_SORT_OPTIONS = [
+  { value: 'emblem', label: 'Emblems first' },
+  { value: 'name', label: 'Name, A to Z' }
+]
 
 // What the research found where no emblem file is held, in the reader's terms.
 export const LOGO_STATUS_NOTES = {
@@ -39,14 +44,16 @@ const searchText = new Map(FIRE_DEPARTMENTS.map((department) => [department.id, 
   ...department.municipalities, ...department.communities, ...department.halls.map((hall) => hall.name)
 ].join(' '))]))
 
-export const searchFireDepartments = ({ query = '', region = '', show = 'all' } = {}) => {
+export const searchFireDepartments = ({ query = '', region = '', show = 'all', sort = 'emblem' } = {}) => {
   const words = fold(query).trim().split(/\s+/).filter(Boolean)
-  return FIRE_DEPARTMENTS.filter((department) => {
+  const found = FIRE_DEPARTMENTS.filter((department) => {
     if (region && department.region !== region) return false
     if (show === 'emblem' && !department.logos.length || show === 'open' && department.logos.length) return false
     const text = searchText.get(department.id)
     return words.every((word) => text.includes(word))
   })
+  if (sort === 'name') return found
+  return [...found.filter(({ logos }) => logos.length), ...found.filter(({ logos }) => !logos.length)]
 }
 
 /** Where a department is, in a line: its communities, or the municipality its halls stand in. */
