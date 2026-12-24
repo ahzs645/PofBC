@@ -105,15 +105,3 @@ export const DOCUMENT_ARMS_SPECIMENS = {
     alt: 'The original supplied crop of British Columbia in blackletter around the arms, with Crown Grant No. 8498.',
   },
 }
-
-export const DOCUMENT_ARMS_REFERENCES = {
-  emblem: ['mining-1954-title', 'mining-1954-cover', 'official-1906'],
-  'split-serif': ['supplied-split-serif'],
-  government: ['oic-1121-heading', 'oic-832-heading', 'supplied-government'],
-  'split-blackletter': ['oic-1121-grant', 'supplied-blackletter'],
-}
-
-export function documentArmsReferences(layout) {
-  return (DOCUMENT_ARMS_REFERENCES[layout] || DOCUMENT_ARMS_REFERENCES['split-serif'])
-    .map((id) => ({ id, ...DOCUMENT_ARMS_SPECIMENS[id] }))
-}

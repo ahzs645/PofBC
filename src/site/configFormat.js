@@ -244,6 +244,9 @@ export const parseConfig = (text) => {
 /** The configuration as it would be written into a URL. */
 export const CONFIG_PARAM = 'c'
 
+/** An identity as it first opens, by name alone: `?era=document`. See lockupAddress.js. */
+export const ERA_PARAM = 'era'
+
 export const readConfigParam = (search = globalThis.location?.search ?? '') => {
   const raw = new URLSearchParams(search).get(CONFIG_PARAM)
   if (!raw) return null
@@ -256,6 +259,7 @@ export const readConfigParam = (search = globalThis.location?.search ?? '') => {
 export const buildConfigUrl = (state, href = globalThis.location?.href ?? '') => {
   const url = new URL(href)
   url.searchParams.delete('s')
+  url.searchParams.delete(ERA_PARAM)
   url.searchParams.set(CONFIG_PARAM, JSON.stringify(toConfig(withTextCapped(state))))
   return url.toString()
 }

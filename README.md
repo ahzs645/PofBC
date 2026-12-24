@@ -1244,12 +1244,12 @@ revision. See [`src/identification/README.md`](src/identification/README.md) for
 **Historic** (the historic arms) in the Identity builder adds four fixed historical-heading studies: arms alone,
 split **BRITISH / COLUMBIA**, the two-line government caption, and a blackletter Crown-grant
 heading. Choose the layout, independent arms and lettering colours, background and export margin.
-The reference selector beside the preview offers source details and whole pages. It includes the
-independently retrieved **OIC 1121/1978** government heading (page 1) and Crown-grant map heading
-(page 4), OIC 832/1978, two different engravings in the same 1954 mining booklet, and the Province's
-small illustration of the 1906 design. Original supplied crops remain available. Reference pixels
-stay out of the exported artwork, and the map sheet's unknown creation date stays distinct from
-the order's 1978 approval date.
+The reference images are kept in the research folders, not shown beside the preview; the panel's
+information button links to the research and the main sources. They include the independently
+retrieved **OIC 1121/1978** government heading (page 1) and Crown-grant map heading (page 4),
+OIC 832/1978, two different engravings in the same 1954 mining booklet, the Province's small
+illustration of the 1906 design and the original supplied crops. The map sheet's unknown creation
+date stays distinct from the order's 1978 approval date.
 
 The shared arms path is the same provisional study used on the **1919 cardboard plate**. It is a
 vector conversion of a generated master, **not a verified period engraving**. The original document
@@ -1804,7 +1804,7 @@ what was changed, and the survivors are renamed to single letters.
 
 | Configuration | Token |
 |---|---|
-| Untouched | 10 characters |
+| Untouched | none: the address is bare, or only names the identity (`?era=document`) |
 | One change | 36 characters |
 | A typical lockup | ~145 characters |
 | Everything changed | ~195 characters |

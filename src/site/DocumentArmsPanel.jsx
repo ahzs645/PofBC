@@ -15,7 +15,7 @@ export function DocumentArmsPanel({ state, update, clearSpaceOptions }) {
       <div className="ui-titled">
         <h2>Historical document layouts</h2>
         <InfoDialog title="Evidence and visual guides">
-          <p>Earlier arms appear on the 1954 mining booklet and 1978 orders shown beside the study. The 1987 grant added the helmet, mantling and dogwood details.</p>
+          <p>Earlier arms appear on the 1954 mining booklet and 1978 orders linked below. The 1987 grant added the helmet, mantling and dogwood details.</p>
           <ul className="document-arms-evidence">
             <li><a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/symbols-of-bc/coat-of-arms" target="_blank" rel="noreferrer">Province’s history of the arms</a></li>
             <li><a href="https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1121_1978" target="_blank" rel="noreferrer">OIC 1121, 4 May 1978</a>: government heading on page 1; the supplied Crown-grant map heading on page 4</li>

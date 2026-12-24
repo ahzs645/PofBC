@@ -13,7 +13,7 @@
 // Between them, a near-default lockup fits in a token shorter than the word "configuration".
 
 import { CLEAR_SPACE_ORDER, LAYOUT_ORDER, MARK_ALIGNMENT_ORDER } from '../logo/layouts.js'
-import { CONFIG_PARAM, cleanBoolean, cleanColour, cleanOneOf, cleanText, fromConfig, toConfig, withTextCapped } from './configFormat.js'
+import { CONFIG_PARAM, ERA_PARAM, cleanBoolean, cleanColour, cleanOneOf, cleanText, fromConfig, toConfig, withTextCapped } from './configFormat.js'
 import { DEFAULTS } from './lockupDefaults.js'
 import { codeForName } from './ministryLink.js'
 
@@ -156,6 +156,7 @@ export const buildShareUrl = async (state, href = globalThis.location?.href ?? '
   const token = await encodeShare(state)
   const url = new URL(href)
   url.searchParams.delete(CONFIG_PARAM)
+  url.searchParams.delete(ERA_PARAM)
   url.searchParams.set(SHARE_PARAM, token)
   return url.toString()
 }

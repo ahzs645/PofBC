@@ -6,7 +6,6 @@ import { FlagLockup } from '../flag/FlagLockup.jsx'
 import { DocumentArmsPanel } from './DocumentArmsPanel.jsx'
 const loadDocumentArms = () => import('./DocumentArmsPreview.jsx')
 const DocumentArmsPreview = lazy(loadDocumentArms)
-const DocumentArmsReference = lazy(() => loadDocumentArms().then((module) => ({ default: module.DocumentArmsReference })))
 // The current identity's drawing and alphabet come with its lockup and controls, so they are fetched
 // when that identity is chosen (or a link opens on it), not with every page.
 const loadCurrentLockup = () => import('../current/CurrentLockup.jsx')
@@ -625,11 +624,6 @@ export const App = () => {
               )}
             </div>
           </PreviewBackground>
-          {isDocument && (
-            <Suspense fallback={null}>
-              <DocumentArmsReference key={state.documentLayout} layout={state.documentLayout} />
-            </Suspense>
-          )}
         </section>
 
         <div className="controls">

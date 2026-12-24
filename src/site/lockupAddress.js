@@ -1,26 +1,33 @@
 // The generator's lockup, kept in the address bar as it is chosen.
 //
 // The address holds what Copy link has always made: the `s` token of shareLink.js. A readable `c`
-// link still opens, and stays as written until something is changed. At the defaults there is
-// neither. So a reload, a bookmark and a copied address all open the lockup on screen.
+// link still opens, and stays as written until something is changed. An identity nothing has been
+// changed in is only named, as `era=document`, and at the defaults there is nothing. So a reload,
+// a bookmark and a copied address all open the lockup on screen.
 //
 // Free of React, and handed its clock, codec and history by the tests, because the awkward part is
 // timing: compressing is asynchronous, and the page can move on before it finishes.
 
 import { writeHistory } from './browserHistory.js'
-import { CONFIG_PARAM, buildConfigUrl, readConfigParam } from './configFormat.js'
+import { CONFIG_PARAM, ERAS, ERA_PARAM, buildConfigUrl, readConfigParam } from './configFormat.js'
 import { DEFAULTS } from './lockupDefaults.js'
-import { applyShare } from './lockupReducer.js'
+import { applyShare, applyUpdate } from './lockupReducer.js'
 import { SHARE_PARAM, buildShareUrl, decodeShare, encodeShare, readShareToken, shareKey } from './shareLink.js'
 
 /** The address keys that hold a lockup, dropped when another view opens (App.jsx). */
-export const LOCKUP_KEYS = [CONFIG_PARAM, SHARE_PARAM]
+export const LOCKUP_KEYS = [ERA_PARAM, CONFIG_PARAM, SHARE_PARAM]
 
 // Long enough that typing or dragging through the colour picker writes once it pauses, and that
 // steady clicking stays under Safari's limit of 100 replaceState calls in 30 seconds.
 export const WRITE_DELAY = 400
 
 const DEFAULT_KEY = shareKey(DEFAULTS)
+
+// What the address holds for each identity as it first opens, by the key of that state.
+const UNCHANGED = new Map(ERAS.map((era) => [
+  shareKey(applyUpdate(DEFAULTS, { era })),
+  era === DEFAULTS.era ? '' : `${ERA_PARAM}=${era}`
+]))
 
 /** The part of an address that holds a lockup, or '' where there is none. */
 export const lockupIn = (href) => {
@@ -38,17 +45,22 @@ export const withLockup = (href, held = '') => {
 }
 
 /** The address of this lockup: the one the address bar settles on, without waiting for it to. */
-export const lockupUrl = async (state, href = globalThis.location?.href ?? '') => (
-  shareKey(state) === DEFAULT_KEY
-    ? withLockup(href)
-    : buildShareUrl(state, href).catch(() => buildConfigUrl(state, href))
-)
+export const lockupUrl = async (state, href = globalThis.location?.href ?? '') => {
+  const unchanged = UNCHANGED.get(shareKey(state))
+  return unchanged === undefined
+    ? buildShareUrl(state, href).catch(() => buildConfigUrl(state, href))
+    : withLockup(href, unchanged)
+}
 
 /** What an address opens as: its lockup over the defaults, or null if it cannot be read. */
 const openLockup = async (held, decode) => {
   const search = `?${held}`
   const patches = [readConfigParam(search), await decode(readShareToken(search))].filter(Boolean)
-  if (held && !patches.length) return null
+  if (held && !patches.length) {
+    // Only named, so nothing in it counts as chosen by hand.
+    const era = new URLSearchParams(held).get(ERA_PARAM)
+    return ERAS.includes(era) ? applyUpdate(DEFAULTS, { era }) : null
+  }
   return patches.reduce(applyShare, DEFAULTS)
 }
 
@@ -109,7 +121,7 @@ export const createLockupAddress = ({
 
   /** Writes a lockup whose address needs no compressing. Returns whether this one did not. */
   const putAtOnce = (key) => {
-    if (key === DEFAULT_KEY) put('', key)
+    if (UNCHANGED.has(key)) put(UNCHANGED.get(key), key)
     else if (key === known.key) put(known.held, key)
     else return false
     return true

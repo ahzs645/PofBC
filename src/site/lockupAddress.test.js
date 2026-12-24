@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { CONFIG_PARAM, buildConfigUrl, toConfig } from './configFormat.js'
+import { CONFIG_PARAM, ERAS, buildConfigUrl, toConfig } from './configFormat.js'
 import { DEFAULTS } from './lockupDefaults.js'
 import { applyUpdate } from './lockupReducer.js'
 import { createLockupAddress, lockupIn, lockupUrl, withEditsSince, withLockup } from './lockupAddress.js'
@@ -62,6 +62,40 @@ test('the defaults keep the address clean, and going back to them cleans it agai
   it.show(DEFAULTS)
   assert.equal(it.href, HOME)
   assert.equal(await lockupUrl(DEFAULTS, `${HOME.replace('#top', '')}&s=old#top`), HOME)
+})
+
+test('an identity nothing has been changed in is only named', async () => {
+  const unused = () => { throw new Error('nothing to compress') }
+  for (const era of ERAS.filter((id) => id !== DEFAULTS.era)) {
+    const it = page(HOME, { encode: unused })
+    it.show(change({ era }))
+    assert.equal(it.href, `https://example.org/PofBC/?utm=x&era=${era}#top`)
+    assert.equal(await lockupUrl(it.state, HOME), it.href, 'Copy link gives the address on screen')
+
+    const reloaded = page(it.href, { encode: unused })
+    await settle()
+    assert.equal(shareKey(reloaded.state), shareKey(it.state), era)
+    assert.equal(reloaded.state.wordmarkTouched, false, 'nothing counts as chosen by hand')
+    assert.deepEqual(reloaded.writes, [])
+
+    reloaded.show(DEFAULTS)
+    assert.equal(reloaded.href, HOME)
+  }
+})
+
+test('the first change to a named identity takes its name out of the address', async () => {
+  const it = page('https://example.org/PofBC/?era=document', { encode: () => held('abc') })
+  await settle()
+  it.show(change({ documentLayout: 'government' }, it.state))
+  await settle()
+  assert.equal(it.href, 'https://example.org/PofBC/?s=abc')
+  assert.equal(param(buildConfigUrl(it.state, 'https://example.org/PofBC/?era=flag'), 'era'), null)
+})
+
+test('an identity that does not exist is left in the address and opens nothing', async () => {
+  const it = page('https://example.org/PofBC/?era=nope')
+  await settle()
+  assert.equal(it.state, DEFAULTS)
 })
 
 test('the preview surface is not part of the lockup', async () => {
@@ -207,6 +241,14 @@ test('every identity survives a reload of the address it wrote', { skip: engineR
     assert.equal(shareKey(reloaded.state), shareKey(it.state), name)
     assert.deepEqual(reloaded.writes, [], `${name}: opening a link leaves it as it is`)
   }
+})
+
+test('a long link to an unchanged identity opens, and is shortened', { skip: engineReady }, async () => {
+  const it = page(await buildShareUrl(change({ era: 'document' }), 'https://example.org/PofBC/?era=flag'))
+  assert.equal(param(it.href, 'era'), null)
+  await settle()
+  assert.equal(it.state.era, 'document')
+  assert.equal(it.href, 'https://example.org/PofBC/?era=document')
 })
 
 test('a listed ministry with no published mark comes back as that choice', { skip: engineReady }, async () => {
