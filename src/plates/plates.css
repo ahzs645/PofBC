@@ -131,6 +131,7 @@
 .plate__model { width: 100%; max-width: 980px; margin: 0; }
 .plate__model .badge-stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: min(64vh, 600px); min-height: 340px; border: 1px solid var(--outline); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .plate__model .patch-stage__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px; border-bottom: 1px solid var(--outline); }
+.plate__model .patch-stage__tools { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .plate__model .patch-stage__tools .field { margin: 0; }
 .plate__model .badge-stage__cameras { margin-left: 0; }
 .plate__model .patch__status { text-align: center; font-size: 13px; }

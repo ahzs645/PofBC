@@ -90,16 +90,19 @@ const Field = ({ field, value, onChange }) => {
  * @param {object|null} props.previous
  * @param {object|null} props.next
  * @param {string|null} props.model  The 3D view's material (platePlace.js), or null for the drawing.
- * @param {(model: string|null) => void} props.onModel
+ * @param {string|null} props.press  What the 3D plate was pressed into, when not as made.
+ * @param {'plate'|'dies'} props.show  The 3D plate, or the dies that pressed it.
+ * @param {(change: { model?: string|null, press?: string|null, show?: string|null }) => void} props.onModel
  * @param {(format: object) => void} props.onOpen
  * @param {() => void} props.onClose
  */
-export const PlateViewer = ({ region, format, family, section, position, previous, next, specimenId, onSpecimen, model, onModel, onOpen, onClose }) => {
+export const PlateViewer = ({ region, format, family, section, position, previous, next, specimenId, onSpecimen, model, press, show, onModel, onOpen, onClose }) => {
   // Opens on the same sample its card shows, so the plate does not change on the way in.
   const [parts, setParts] = useState(() => ({ ...samplePlate(region, format).parts, ...format.specimens?.find(specimen => specimen.id === specimenId)?.parts }))
   const [status, setStatus] = useState(null)
   const stage = useRef(null)
-  // The 3D view's downloads, while it is open and built: { png, glb, stl }, each a promise of a file.
+  // The 3D view's downloads, while it is open and built: { png, glb, stl }, each a promise of
+  // a file, and `dies` when they are of the dies.
   const [solid, setSolid] = useState(null)
   useResearchDiesVersion()
 
@@ -125,7 +128,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
     setStatus({ busy: true, text: `Preparing the ${kind.toUpperCase()}…` })
     try {
       const drawn = kind === 'svg' || !model
-      download(await (drawn ? exportPlate(svg, plate, kind) : solid[kind]()), exportName(plate, kind === 'png' && model ? '3d.png' : kind))
+      download(await (drawn ? exportPlate(svg, plate, kind) : solid[kind]()), exportName(plate, drawn ? kind : solid.dies ? `dies.${kind}` : kind === 'png' ? '3d.png' : kind))
       setStatus(null)
     } catch (error) {
       console.error(error)
@@ -155,11 +158,11 @@ export const PlateViewer = ({ region, format, family, section, position, previou
         <div className="plate__stage">
           <div className="plate__stage-inner">
             <div className="plate__shown-as">
-              <Segmented compact ariaLabel="Show the plate as" options={SHOWN_AS} value={model ? '3d' : 'drawing'} onChange={(value) => onModel(value === '3d' ? 'made' : null)} />
+              <Segmented compact ariaLabel="Show the plate as" options={SHOWN_AS} value={model ? '3d' : 'drawing'} onChange={(value) => onModel(value === '3d' ? { model: 'made' } : { model: null, press: null, show: null })} />
             </div>
             {model && (
               <Suspense fallback={<p className="plate__model plate__model-wait" role="status">Loading 3D…</p>}>
-                <PlateModel plate={plate} invalid={!!invalid} material={model} onMaterial={onModel} onExports={setSolid} />
+                <PlateModel plate={plate} invalid={!!invalid} material={model} press={press} show={show} onChange={onModel} onExports={setSolid} />
               </Suspense>
             )}
             {/* In 3D the drawing stays, out of sight: the SVG download is taken from it. */}
@@ -203,7 +206,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
             {model && (
               <>
                 <button type="button" className="button" disabled={!!invalid || status?.busy || !solid} onClick={() => save('glb')} title="The model with its colours, for 3D software">GLB</button>
-                <button type="button" className="button" disabled={!!invalid || status?.busy || !solid} onClick={() => save('stl')} title="One solid with a flat back, in millimetres, for 3D printing">STL</button>
+                <button type="button" className="button" disabled={!!invalid || status?.busy || !solid} onClick={() => save('stl')} title={solid?.dies ? 'The dies as solids, in millimetres, for 3D printing' : 'One solid with a flat back, in millimetres, for 3D printing'}>STL</button>
               </>
             )}
           </div>

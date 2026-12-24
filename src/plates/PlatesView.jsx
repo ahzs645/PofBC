@@ -10,7 +10,8 @@
 //
 // The place is kept in the address bar (`?view=plates&family=commercial`, `?view=plates&plate=1953`,
 // `?view=plates&year=1953`), so a link to a family, a year or one plate opens it there. A plate shown in
-// 3D adds `model=made`, or the material it is remade in (`model=porcelain`).
+// 3D adds `model=made`, or the material it is remade in (`model=porcelain`); `show=dies` shows the dies
+// that pressed it, and `press=rubber` or `press=steel` what they pushed it into, when not as made.
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BRITISH_COLUMBIA } from 'plateforge/bc'
@@ -219,8 +220,10 @@ export const PlatesView = () => {
         specimenId={place.specimen}
         onSpecimen={(specimen) => go({ ...place, specimen: specimen.id })}
         model={place.model ?? null}
-        onModel={(model) => go({ ...place, model })}
-        onOpen={(format) => go({ ...place, plate: format.id, specimen: null })}
+        press={place.press ?? null}
+        show={place.show ?? 'plate'}
+        onModel={(change) => go({ ...place, ...change })}
+        onOpen={(format) => go({ ...place, plate: format.id, specimen: null, press: null })}
         onClose={close}
       />
     )

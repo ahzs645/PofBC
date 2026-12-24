@@ -1114,6 +1114,13 @@ materials are the ones recorded for each design; thickness, relief and the back 
 material, not measured, and the viewer says so. three.js is loaded only when a plate is first shown
 in 3D.
 
+A plate with raised lettering also shows how it was pressed. **Into steel** strikes the letters between
+matched dies, with crisp edges; **Into rubber** strikes them against a rubber pad, with soft edges. Each
+plate opens the way BCpl8s records its dies being used, and says so when that isn't recorded and steel
+is assumed. **Dies** shows the blocks themselves: the letter dies, and above them the hollow dies turned
+over (they read backwards) or the rubber pad. They download as GLB and STL too. The letters are the
+plate's own; block sizes, depths and edge slopes are estimates. Addresses: `&press=rubber`, `&show=dies`.
+
 The view (`src/plates/`) is only the site's chrome. Everything else comes from PlateForge's embed
 entry points, documented in its [`docs/embed.md`](vendor/plateforge/docs/embed.md):
 `plateforge/bc` registers the B.C. region alone, and `plateforge` provides the renderer, the seeded

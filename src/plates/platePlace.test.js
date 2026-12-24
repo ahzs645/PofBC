@@ -67,4 +67,8 @@ test('a plate shown in 3D keeps its material in the address, and only while it i
   assert.equal(plateUrl(url, {...place, plate: null}).searchParams.has('model'), false)
   assert.equal('model' in readPlatePlace('?plate=carrier-mc-1972&model=marble', catalogue), false)
   assert.equal('model' in readPlatePlace('?model=made', catalogue), false)
+  const dies = {...place, model: 'made', press: 'rubber', show: 'dies'}, link = plateUrl(url, dies)
+  assert.deepEqual(readPlatePlace(link.search, catalogue), dies)
+  assert.equal(/press|show/.test(plateUrl(link, {...dies, model: null}).search), false)
+  assert.equal('press' in readPlatePlace('?plate=carrier-mc-1972&press=rubber&show=dies', catalogue), false)
 })
