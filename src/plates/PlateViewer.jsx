@@ -6,7 +6,7 @@
 import { datesInText } from '../site/dates.js'
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  PlateView, SpecimenEvidence, createRng, download, exportName, exportPlate, formatPeriod, makePlate, plateforgeLink,
+  PlateDrawing, SpecimenEvidence, createRng, download, exportName, exportPlate, formatPeriod, makePlate, plateforgeLink,
   researchDiesEnabled, samplePlate, setResearchDiesEnabled, statusBadge, useResearchDiesVersion
 } from 'plateforge'
 import { FamilyStrip } from './PlatesTimeline.jsx'
@@ -100,6 +100,8 @@ export const PlateViewer = ({ region, format, family, section, position, previou
   // Opens on the same sample its card shows, so the plate does not change on the way in.
   const [parts, setParts] = useState(() => ({ ...samplePlate(region, format).parts, ...format.specimens?.find(specimen => specimen.id === specimenId)?.parts }))
   const [status, setStatus] = useState(null)
+  // The drawing is lit from the plate's 3D shape; off, it is the flat artwork the shape is made from.
+  const [embossed, setEmbossed] = useState(true)
   const stage = useRef(null)
   // The 3D view's downloads, while it is open and built: { png, glb, stl }, each a promise of
   // a file, and `dies` when they are of the dies.
@@ -167,7 +169,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
             )}
             {/* In 3D the drawing stays, out of sight: the SVG download is taken from it. */}
             <div ref={stage} className={model ? 'plate__art-frame plate__art-frame--away' : 'plate__art-frame'} aria-hidden={model ? true : undefined} role="img" aria-label={`${format.label}${plate.text ? `, ${plate.text}` : ''}`}>
-              <PlateView plate={plate} className="plate__art" />
+              <PlateDrawing plate={plate} embossed={embossed} className="plate__art" />
             </div>
             {/* The family on its own axis: this plate marked, the others a click away. */}
             <div className="plate__timeline">
@@ -192,8 +194,8 @@ export const PlateViewer = ({ region, format, family, section, position, previou
           {mark && <p className="plate__mark"><SiteLink to={mark.to}>{mark.label} →</SiteLink> {mark.note}</p>}
 
           <div className="plate__fields">
-            {/* In 3D the lettering is raised by the model, so the drawing's shading has nothing to change. */}
-            {format.fields.filter((field) => !model || field.key !== 'finish').map((field) => (
+            {/* PlateForge's own "Rendering" field is the Embossed switch below. */}
+            {format.fields.filter((field) => field.key !== 'finish').map((field) => (
               <Field key={field.key} field={field} value={parts[field.key]} onChange={(value) => setParts((current) => ({ ...current, [field.key]: value }))} />
             ))}
           </div>
@@ -211,6 +213,11 @@ export const PlateViewer = ({ region, format, family, section, position, previou
             )}
           </div>
           {status && <p className="plate__note" role="status">{status.text}</p>}
+
+          <label className="plate__toggle" title="Light and shadow worked out from the plate’s 3D shape. Off shows the flat artwork; PNG and SVG follow.">
+            <Checkbox checked={embossed} onChange={setEmbossed} />
+            Embossed drawing
+          </label>
 
           <label className="plate__toggle" title="Letters traced from source photographs where they were seen; the rest use PlateForge’s earlier dies">
             <Checkbox checked={researchDiesEnabled()} onChange={(checked) => setResearchDiesEnabled(checked)} />

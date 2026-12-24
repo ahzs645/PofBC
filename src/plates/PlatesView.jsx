@@ -15,7 +15,7 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BRITISH_COLUMBIA } from 'plateforge/bc'
-import { PlateView, formatSearchText, formatsForFamily, regionFamilies, regionSections, regionSubtypes, samplePlate, setupPlates, statusBadge } from 'plateforge'
+import { PlateDrawing, formatSearchText, formatsForFamily, regionFamilies, regionSections, regionSubtypes, samplePlate, setupPlates, statusBadge } from 'plateforge'
 import { writeHistory } from '../site/browserHistory.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
 import { searchFor } from '../site/navigation.jsx'
@@ -73,7 +73,7 @@ const LazyPlate = ({ format }) => {
   }, [shown])
   return (
     <span ref={box} className="plates__thumb">
-      {shown && <PlateView plate={samplePlate(REGION, format)} className="plates__art" />}
+      {shown && <PlateDrawing plate={samplePlate(REGION, format)} detail={600} className="plates__art" />}
     </span>
   )
 }

@@ -36,6 +36,15 @@ test('three.js loads only when a plate is shown in 3D', () => {
   }
 })
 
+test('the plate page, the cards and the photograph comparison show the drawing embossed by the 3D shape', { skip: !checkedOut }, () => {
+  const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
+  for (const name of ['PlatesView.jsx', 'PlateViewer.jsx', 'RelatedPlateCards.jsx']) assert.match(read(name), /<PlateDrawing /, name)
+  assert.match(readFileSync(new URL('src/ui/SpecimenOverlay.tsx', PLATEFORGE), 'utf8'), /<PlateDrawing /)
+  // The light's code comes with the first plate lit, and needs no three.js.
+  assert.match(readFileSync(new URL('src/ui/PlateDrawing.tsx', PLATEFORGE), 'utf8'), /import\('\.\/emboss'\)/)
+  for (const name of ['src/ui/emboss.ts', 'src/model3d/light.ts', 'src/model3d/prepare.ts']) assert.doesNotMatch(readFileSync(new URL(name, PLATEFORGE), 'utf8'), /from '(three|.*\/three)'/)
+})
+
 test('every font package the embed imports is installed at PlateForge’s pinned version', { skip: !checkedOut }, () => {
   const fonts = readFileSync(new URL('src/templates/font-assets-core.ts', PLATEFORGE), 'utf8')
   const packages = [...new Set([...fonts.matchAll(/from "(@fontsource\/[^/]+)\//g)].map((match) => match[1]))]

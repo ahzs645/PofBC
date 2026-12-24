@@ -1098,6 +1098,10 @@ tab, decal, finish, lettering and whatever else the format offers. **New serial*
 valid serial, keeping the appearance choices. The viewer shows the plate's era, PlateForge's
 description and caveats, and its sources (BCpl8s chapters, mostly). It downloads the plate as SVG
 or PNG, with its fonts embedded, and links to the same design in the full PlateForge editor.
+The drawing is embossed by the plate's own 3D shape, not by drawn shading: PlateForge lights the same height
+map the 3D view is cut from and lays that light over the flat artwork, on the cards, the open plate, its
+PNG and SVG, and **Compare overlay** beside a photographed specimen, where **Show only the differences**
+leaves what the photograph and the reconstruction disagree on. **Embossed drawing** turns it off.
 **Research lettering** switches between the letters traced from source photographs and
 PlateForge's earlier dies, as PlateForge's own inspector does. These are research reconstructions,
 not issued registrations. PlateForge marks samples, prototypes, souvenirs and uncertain designs,

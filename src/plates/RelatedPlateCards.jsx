@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { BRITISH_COLUMBIA } from 'plateforge/bc'
-import { PlateView, samplePlate, setupPlates } from 'plateforge'
+import { PlateDrawing, samplePlate, setupPlates } from 'plateforge'
 import { SiteLink } from '../site/navigation.jsx'
 import '../pins/objectLinks.css'
 
@@ -13,7 +13,7 @@ export default function RelatedPlateCards({ ids }) {
       <div>
         {formats.map((format) => (
           <SiteLink key={format.id} to={{ view: 'plates', plate: format.id }}>
-            <span className="object-links__plate" aria-hidden="true"><PlateView plate={samplePlate(BRITISH_COLUMBIA, format)} /></span>
+            <span className="object-links__plate" aria-hidden="true"><PlateDrawing plate={samplePlate(BRITISH_COLUMBIA, format)} detail={400} /></span>
             <span>{format.label}</span>
           </SiteLink>
         ))}
