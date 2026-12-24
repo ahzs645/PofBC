@@ -10,8 +10,8 @@
 import { datesInText } from '../site/dates.js'
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  PlateDrawing, SpecimenEvidence, createRng, download, exportName, exportPlate, formatPeriod, makePlate, plateforgeLink,
-  researchDiesEnabled, samplePlate, setResearchDiesEnabled, statusBadge, useResearchDiesVersion
+  PlateDrawing, SpecimenEvidence, caretIn, createRng, download, exportName, exportPlate, fitField, formatPeriod, makePlate, plateforgeLink,
+  researchDiesEnabled, samplePlate, setResearchDiesEnabled, statusBadge, totemPlate, useResearchDiesVersion
 } from 'plateforge'
 import { FamilyStrip } from './PlatesTimeline.jsx'
 import { spanOf, undash } from './timeline.js'
@@ -46,9 +46,12 @@ const MATERIALS = [
   { value: 'porcelain', label: 'Porcelain' },
   { value: 'leather', label: 'Leather' }
 ]
-const PARTS = [
-  { value: 'plate', label: 'Plate' },
-  { value: 'dies', label: 'Dies', title: 'The dies that would press this plate’s lettering' }
+const PLATE = { value: 'plate', label: 'Plate' }
+const DIES = { value: 'dies', label: 'Dies', title: 'The dies that would press this plate’s lettering' }
+const TOTEM = { value: 'totem', label: 'Totem', title: 'The emblem alone, at its size on the plate; the downloads follow' }
+const DRAGS = [
+  { value: 'turn', label: 'Turn' },
+  { value: 'move', label: 'Move' }
 ]
 const PRESSES = [
   { value: 'steel', label: 'Into steel', title: 'Between raised dies and matching hollow ones: crisp edges' },
@@ -64,8 +67,8 @@ const regenerate = (format, parts) => {
 
 const isText = (field) => !field.options && field.input !== 'color' && field.input !== 'range'
 
-/** `action` sits beside a text field: the serial's “New serial”. */
-const Field = ({ field, value, onChange, action }) => {
+/** `action` sits beside a text field: the serial's “New serial”. `fit` writes what was typed as the design's own numbers are. */
+const Field = ({ field, value, onChange, fit, action }) => {
   const id = `plate-field-${field.key}`
   if (field.options) {
     return (
@@ -105,7 +108,13 @@ const Field = ({ field, value, onChange, action }) => {
           placeholder={field.placeholder}
           spellCheck={false}
           autoComplete="off"
-          onChange={(event) => onChange(field.uppercase === false ? event.target.value : event.target.value.toUpperCase())}
+          autoCapitalize={field.uppercase === false ? undefined : 'characters'}
+          onChange={(event) => {
+            const box = event.currentTarget, typed = box.value, caret = box.selectionStart ?? typed.length, next = fit(typed)
+            onChange(next)
+            // A dash put in or taken out leaves the caret after the character just typed.
+            if (next !== typed) requestAnimationFrame(() => { if (box.value === next) box.setSelectionRange(caretIn(next, typed, caret), caretIn(next, typed, caret)) })
+          }}
         />
         {action}
       </span>
@@ -148,7 +157,7 @@ const ModelNotes = ({ built: { construction, original, pressing, originalPressin
  * @param {(format: object, parts: object) => object} [props.dress]  Changes the sample it opens on: a decal put on it.
  * @param {string|null} props.model  The 3D view's material (platePlace.js), or null for the drawing.
  * @param {string|null} props.press  What the 3D plate was pressed into, when not as made.
- * @param {'plate'|'dies'} props.show  The 3D plate, or the dies that pressed it.
+ * @param {'plate'|'dies'|'totem'} props.show  The plate, the dies that pressed it (3D only), or its totem alone.
  * @param {(change: { model?: string|null, press?: string|null, show?: string|null }) => void} props.onModel
  * @param {(format: object) => void} props.onOpen
  * @param {() => void} props.onClose
@@ -166,11 +175,16 @@ export const PlateViewer = ({ region, format, family, section, position, previou
   // The 3D model on the stage, once it is built (PlateModel's `onBuilt`). Until then, or if it cannot
   // be, the drawing stays in view.
   const [built, setBuilt] = useState(null)
+  const [drag, setDrag] = useState('turn')
   const [camera, setCamera] = useState({ name: 'oblique' })
   const look = useCallback((name) => setCamera({ name }), [])
   useResearchDiesVersion()
 
   const plate = useMemo(() => makePlate(region, format, parts), [region, format, parts])
+  const totem = useMemo(() => totemPlate(plate), [plate])
+  const alone = show === 'totem' ? totem : null
+  // What is on the stage and in the downloads.
+  const shown = alone?.plate ?? plate
   const invalid = format.validate?.(parts) ?? null
   const badge = statusBadge(format)
   const mark = markOnPlate(format.id)
@@ -194,7 +208,8 @@ export const PlateViewer = ({ region, format, family, section, position, previou
     setStatus({ busy: true, text: `Preparing the ${kind.toUpperCase()}…` })
     try {
       const drawn = kind === 'svg' || !model
-      download(await (drawn ? exportPlate(svg, plate, kind) : built[kind]()), exportName(plate, drawn ? kind : built.dies ? `dies.${kind}` : kind === 'png' ? '3d.png' : kind))
+      // The totem is a quarter of a plate's width, and its PNG is as large as the plate's.
+      download(await (drawn ? exportPlate(svg, shown, kind, alone ? 16 : 4) : built[kind]()), exportName(shown, drawn ? kind : built.dies ? `dies.${kind}` : kind === 'png' ? '3d.png' : kind))
       setStatus(null)
     } catch (error) {
       console.error(error)
@@ -225,17 +240,19 @@ export const PlateViewer = ({ region, format, family, section, position, previou
           <div className="plate__stage-inner">
             <div className="plate__shown">
               <div className="plate__tools">
-                <Segmented compact ariaLabel="Show the plate as" options={SHOWN_AS} value={model ? '3d' : 'drawing'} onChange={(value) => onModel(value === '3d' ? { model: 'made' } : { model: null, press: null, show: null })} />
+                <Segmented compact ariaLabel="Show the plate as" options={SHOWN_AS} value={model ? '3d' : 'drawing'} onChange={(value) => onModel(value === '3d' ? { model: 'made' } : { model: null, press: null, show: alone ? 'totem' : null })} />
                 <OptionsMenu label="Plate options">
+                  {(totem || (model && built?.pressing)) && (
+                    <Segmented compact label="Show" options={[PLATE, ...(model && built?.pressing ? [DIES] : []), ...(totem ? [TOTEM] : [])]}
+                      value={alone ? 'totem' : model && built?.dies ? 'dies' : 'plate'} onChange={(value) => onModel({ show: value === 'plate' ? null : value })} />
+                  )}
                   {model && built && (
                     <>
                       <Segmented compact label="View from" options={CAMERAS} value={camera.name} onChange={look} />
+                      <Segmented compact label="Drag to" options={DRAGS} value={drag} onChange={setDrag} hint="Two fingers, or the right mouse button, always move it. “View from” puts it back." />
                       <Segmented compact label="Material" options={MATERIALS.filter(({ value }) => value !== built.original.material)} value={built.chosen} onChange={(value) => onModel({ model: value })} />
                       {built.pressing && (
-                        <>
-                          <Segmented compact label="Show" options={PARTS} value={built.dies ? 'dies' : 'plate'} onChange={(value) => onModel({ show: value === 'dies' ? 'dies' : null })} />
-                          <Segmented compact label="Pressed" options={PRESSES} value={press ?? built.pressing.method} onChange={(value) => onModel({ press: value === built.originalPressing.method ? null : value })} />
-                        </>
+                        <Segmented compact label="Pressed" options={PRESSES} value={press ?? built.pressing.method} onChange={(value) => onModel({ press: value === built.originalPressing.method ? null : value })} />
                       )}
                     </>
                   )}
@@ -264,14 +281,15 @@ export const PlateViewer = ({ region, format, family, section, position, previou
                   <a className="plate__editor" href={plateforgeLink(region, format)} target="_blank" rel="noreferrer" title="Lettering, decals and batches, in the full editor">Open in PlateForge ↗</a>
                 </OptionsMenu>
               </div>
-              <div className="plate__art-frame">
+              {/* The totem alone stands on the colour it was painted over, which the downloads leave out. */}
+              <div className="plate__art-frame" data-alone={alone ? '' : undefined} style={alone ? { background: alone.ground } : undefined}>
                 {/* Under the model the drawing keeps its place, and the SVG download is taken from it. */}
-                <div ref={stage} className="plate__drawn" data-under={model && built ? '' : undefined} aria-hidden={model && built ? true : undefined} role="img" aria-label={`${format.label}${plate.text ? `, ${plate.text}` : ''}`}>
-                  <PlateDrawing plate={plate} embossed={embossed} className="plate__art" />
+                <div ref={stage} className="plate__drawn" data-under={model && built ? '' : undefined} aria-hidden={model && built ? true : undefined} role="img" aria-label={`${format.label}${alone ? ', the totem' : plate.text ? `, ${plate.text}` : ''}`}>
+                  <PlateDrawing plate={shown} embossed={embossed} className="plate__art" />
                 </div>
                 {model && (
                   <Suspense fallback={<p className="plate__model-wait" role="status">Building…</p>}>
-                    <PlateModel plate={plate} invalid={!!invalid} material={model} press={press} show={show} camera={camera} onCamera={look} onBuilt={setBuilt} />
+                    <PlateModel plate={shown} invalid={!!invalid} material={model} press={press} show={show} under={stage} camera={camera} drag={drag} onCamera={look} onBuilt={setBuilt} />
                   </Suspense>
                 )}
               </div>
@@ -330,7 +348,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
           <div className="plate__fields">
             {/* PlateForge's own "Rendering" field is the Embossed switch under the ⋯. */}
             {fields.map((field) => (
-              <Field key={field.key} field={field} value={parts[field.key]} onChange={(value) => setParts((current) => ({ ...current, [field.key]: value }))}
+              <Field key={field.key} field={field} value={parts[field.key]} fit={(typed) => fitField(format, parts, field.key, typed)} onChange={(value) => setParts((current) => ({ ...current, [field.key]: value }))}
                 action={field === serial && (
                   <button type="button" className="button plate__new" aria-label="New serial" title="New serial" onClick={() => setParts((current) => regenerate(format, current))}>
                     <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v3.6h-3.6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -340,7 +358,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
           </div>
           {invalid && <p className="plate__invalid" role="alert">{invalid}</p>}
 
-          <SpecimenEvidence region={region} format={format} specimenId={specimenId} Info={InfoDialog} onUse={specimen => {
+          <SpecimenEvidence region={region} format={format} specimenId={specimenId} parts={parts} Info={InfoDialog} onUse={specimen => {
             setParts({...samplePlate(region, format).parts, ...specimen.parts})
             onSpecimen?.(specimen)
           }} />

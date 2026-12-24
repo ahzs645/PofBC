@@ -7,7 +7,7 @@
 // It draws only the model, on a clear ground in the drawing's place. Its controls and notes are the
 // viewer's (PlateViewer.jsx), which is told what was built through `onBuilt`.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { PlateView, researchDiesEnabled, useResearchDiesVersion } from 'plateforge'
 import { createPlateModel, modelPlate, plateConstruction } from 'plateforge/model'
 import { BadgeStage } from '../badges/BadgeStage.jsx'
@@ -19,13 +19,15 @@ import { BadgeStage } from '../badges/BadgeStage.jsx'
  * @param {string} props.material   One of platePlace.js's MODEL_MATERIALS.
  * @param {string|null} props.press  One of MODEL_PRESSES, or null for as it was made.
  * @param {'plate'|'dies'} props.show
+ * @param {object} props.under  A ref to the drawing it stands in for, which gives its size.
  * @param {{ name: string }} props.camera  The preset to look from; a new object looks from it again.
+ * @param {'turn'|'move'} props.drag  What dragging the plate does.
  * @param {(name: string) => void} props.onCamera
  * @param {(built: object|null) => void} props.onBuilt  The model on the stage: what it is
  *   (`chosen`, `construction`, `original`, `pressing`, `originalPressing`, `dies`) and its downloads
  *   (`png`, `glb`, `stl`, each a promise of a file). Null while there is none.
  */
-export default function PlateModel ({ plate, invalid, material, press, show, camera, onCamera, onBuilt }) {
+export default function PlateModel ({ plate, invalid, material, press, show, under, camera, drag, onCamera, onBuilt }) {
   const sceneRef = useRef(null)
   const drawing = useRef(null)
   const [scene, setScene] = useState(null)
@@ -56,7 +58,7 @@ export default function PlateModel ({ plate, invalid, material, press, show, cam
         const svg = drawing.current?.querySelector('svg')
         if (!svg) throw new Error('The plate has no drawing')
         const next = await createPlateModel(svg, plate, { material: chosen === 'made' ? undefined : chosen, pressing: press ?? undefined })
-        if (!gone) setModel(next)
+        if (!gone) setModel({ ...next, only: plate.parts.only ?? 'plate' })
       } catch (error) {
         if (!gone) failed(error)
       }
@@ -66,16 +68,17 @@ export default function PlateModel ({ plate, invalid, material, press, show, cam
 
   // Put the plate, or its dies, on the stage.
   const dies = show === 'dies' ? model?.dies ?? null : null
+  const what = dies ? 'dies' : model?.only
   useEffect(() => {
     if (!scene || !model) return
     try {
       const { group, textures } = (dies ?? model).build({ anisotropy: scene.renderer.capabilities.getMaxAnisotropy() })
       const { position, up } = scene.camera
-      // A new serial or material leaves the reader's angle alone; going between plate and dies does not.
-      const held = scene.model && onStage.current === !!dies ? { position: position.clone(), up: up.clone(), target: scene.controls.target.clone() } : null
+      // A new serial or material leaves the reader's angle alone; going between plate, dies and totem does not.
+      const held = scene.model && onStage.current === what ? { position: position.clone(), up: up.clone(), target: scene.controls.target.clone() } : null
       scene.setModel(group, { metal: model.construction.material === 'leather' ? 'leather' : 'plate', bendable: false, frame: true, view: cameraRef.current.name })
       scene.modelTextures.push(...textures)
-      onStage.current = !!dies
+      onStage.current = what
       if (held) {
         position.copy(held.position)
         up.copy(held.up)
@@ -95,15 +98,36 @@ export default function PlateModel ({ plate, invalid, material, press, show, cam
         })
       })
     } catch (error) { failed(error) }
-  }, [scene, model, !!dies]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [scene, model, what]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => onBuilt(null), [onBuilt])
   useEffect(() => { if (scene?.model) scene.setView(camera.name) }, [scene, camera])
 
+  useEffect(() => { scene?.dragTo(drag) }, [scene, drag])
+
+  // The canvas is wider than the drawing it stands in for, so the plate has room to be turned and moved in;
+  // the scene is told by how much, and draws the plate at the drawing's size.
+  const holder = useRef(null)
+  useLayoutEffect(() => {
+    if (!scene) return undefined
+    const measure = () => {
+      const canvas = holder.current, drawn = under.current
+      if (!drawn?.clientWidth || !drawn.clientHeight) return
+      scene.room = { x: canvas.clientWidth / drawn.clientWidth, y: canvas.clientHeight / drawn.clientHeight }
+      scene.render()
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(holder.current)
+    observer.observe(under.current)
+    measure()
+    return () => observer.disconnect()
+  }, [scene])
+
   const status = phase === 'building' && !invalid && !model ? 'Building…' : phase === 'failed' ? 'The 3D model could not be built.' : null
   return (
-    <div className="plate__model">
+    <div ref={holder} className="plate__model">
       <BadgeStage
         bare
+        movable
         sceneRef={sceneRef}
         onReady={setScene}
         status={status}

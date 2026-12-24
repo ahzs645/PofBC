@@ -87,6 +87,10 @@ try {
   const waitForParam = (key, value) => page.waitForURL((url) => url.searchParams.get(key) === value)
   const assertSpecimen = async () => {
     await waitForParam('specimen', artifact.to.specimen)
+    await assertDrawn()
+  }
+  const assertDrawn = async () => {
+    await page.locator('#plate-field-serial').waitFor()
     assert.equal(await page.locator('#plate-field-serial').inputValue(), suppliedSerial)
     await page.locator('.plate__art-frame svg [aria-label="2-816"]').waitFor({ state: 'attached' })
     await page.locator('.plate__art-frame svg [aria-label="PUBLIC UTILITIES COMMISSION"]').waitFor({ state: 'attached' })
@@ -123,8 +127,9 @@ try {
     await waitForParam('year', String(puc.graphYear))
     await screenshot(page, 'carrier-year-search.png')
     await page.locator('a.plates__card').click()
-    await page.getByRole('button', { name: 'Use photographed example', exact: true }).click()
-    await assertSpecimen()
+    // A design opens on its photographed plate, so there is nothing to copy from the photograph.
+    await assertDrawn()
+    assert.equal(await page.getByRole('button', { name: 'Use photographed example', exact: true }).count(), 0)
     await page.getByRole('button', { name: 'All plates', exact: true }).click()
     await page.getByRole('searchbox', { name: 'Search the plates' }).waitFor()
     assert.equal(await page.getByRole('searchbox', { name: 'Search the plates' }).inputValue(), suppliedSerial)
@@ -147,6 +152,26 @@ try {
     await page.locator('#plate-field-decal').filter({ hasText: '1996 (pink)' }).waitFor()
     await page.goBack()
     await page.getByRole('heading', { name: '1996 · pink', exact: true }).waitFor()
+  })
+
+  await check('A typed serial takes its dash, and a totem is shown and moved by itself', async () => {
+    await open({ view: 'plates', plate: '1926' })
+    await page.locator('#plate-field-serial').fill('')
+    await page.locator('#plate-field-serial').pressSequentially('20961')
+    assert.equal(await page.locator('#plate-field-serial').inputValue(), '20-961')
+    await open({ view: 'plates', plate: '1953', model: 'made', show: 'totem' })
+    const canvas = page.locator('.plate__model canvas')
+    await page.locator('.plate__drawn[data-under] svg [data-art="official-totem"]').waitFor({ state: 'attached' })
+    const still = await canvas.evaluate((node) => node.toDataURL())
+    const { x, y, width, height } = await canvas.boundingBox()
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await page.mouse.down({ button: 'right' })
+    await page.mouse.move(x + width / 2 + 60, y + height / 2, { steps: 3 })
+    await page.mouse.up({ button: 'right' })
+    await page.keyboard.press('ArrowLeft')
+    assert.notEqual(await canvas.evaluate((node) => node.toDataURL()), still)
+    assert.equal(await canvas.evaluate((node) => document.activeElement === node && getComputedStyle(node).outlineStyle), 'none')
+    await screenshot(page, 'totem.png')
   })
 
   let issuerPlace = { view: 'government', year: String(puc.graphYear), node: puc.id }

@@ -119,6 +119,8 @@ export class BadgeScene {
     this.viewName = 'oblique'
     this.fitWidth = false
     this.frame = null
+    /** The pane's size over the framed object's, when seen from the front (see `render`). */
+    this.room = { x: 1.2, y: 1.2 }
   }
 
   /**
@@ -153,6 +155,7 @@ export class BadgeScene {
     // A licence plate is twice as wide as it is tall: framed by its longer side alone, it would sit
     // small in a wide pane.
     this.frame = frame ? { width: size.x, height: size.y } : null
+    this.controls.enablePan = Boolean(frame)
     group.traverse((o) => {
       if (!o.isMesh) return
       o.castShadow = true
@@ -313,12 +316,15 @@ export class BadgeScene {
     // is selected. Widen the lens to keep the object in frame while preserving
     // the reader's orbit, zoom and point of focus.
     if (this.frame) {
-      // What the lens sees at the presets' distance, over the size of the object with a margin round it.
+      // What the lens sees at the presets' distance, over the size of the object with its room round it.
       const seen = 2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * this.reach * this.stand
-      this.camera.zoom = Math.min(seen / this.frame.height, seen * this.camera.aspect / this.frame.width) / 1.2
+      this.camera.zoom = Math.min(seen / (this.frame.height * this.room.y), seen * this.camera.aspect / (this.frame.width * this.room.x))
+      // OrbitControls does not count the zoom: without this the object runs ahead of the finger that moves it.
+      this.controls.panSpeed = 1 / this.camera.zoom
     } else if (this.fitWidth) this.camera.zoom = Math.min(1, this.camera.aspect / 0.95)
     // A clip range local to the badge keeps the depth precision its thin layers need.
-    const distance = this.camera.position.distanceTo(this.controls.target)
+    // How deep the object lies in the view: not the target's distance, once the object has been moved aside.
+    const distance = -this.camera.position.dot(this.camera.getWorldDirection(new THREE.Vector3()))
     this.camera.near = Math.max(1, distance - this.reach)
     this.camera.far = distance + this.reach
     this.camera.updateProjectionMatrix()
@@ -332,6 +338,24 @@ export class BadgeScene {
     s.theta += dTheta
     s.phi = Math.max(0.05, Math.min(Math.PI - 0.05, s.phi + dPhi))
     this.camera.position.copy(new THREE.Vector3().setFromSpherical(s).add(this.controls.target))
+    if (!this.controls.update()) this.render()
+  }
+
+  /** What a drag with one finger or the main button does to a framed object; two fingers and a right-drag always move it. */
+  dragTo (action) {
+    const move = action === 'move'
+    this.controls.mouseButtons.LEFT = move ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE
+    this.controls.touches.ONE = move ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE
+  }
+
+  /** Move a framed object across the view by fractions of its longer side, for the keyboard. */
+  shift (right, up) {
+    if (!this.frame) return
+    this.stopFlight()
+    const across = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 0).multiplyScalar(-right * this.reach)
+    across.add(new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 1).multiplyScalar(-up * this.reach))
+    this.camera.position.add(across)
+    this.controls.target.add(across)
     if (!this.controls.update()) this.render()
   }
 

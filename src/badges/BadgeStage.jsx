@@ -28,8 +28,9 @@ export const webglAvailable = () => {
  * The 3D stage: a canvas that fills its pane, the mode switch and the camera presets above it.
  * `cameras` narrows the presets (a pin has no use for Top); `unavailable` words the message for a
  * browser without WebGL. `bare` leaves the bar out, for a caller with controls of its own (PlateModel.jsx).
+ * `movable` says that the object can be moved about as well as turned: a framed one (badgeScene.js).
  */
-export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onUnavailable, label, camera, onCamera, cameras = CAMERAS, bare = false, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
+export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onUnavailable, label, camera, onCamera, cameras = CAMERAS, bare = false, movable = false, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
   const canvas = useRef(null)
   const pane = useRef(null)
   const hintId = useId()
@@ -73,7 +74,8 @@ export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onU
     if (!moves[event.key]) return
     event.preventDefault()
     event.stopPropagation()
-    scene.orbit(...moves[event.key])
+    if (movable && event.shiftKey) scene.shift(moves[event.key][0], -moves[event.key][1])
+    else scene.orbit(...moves[event.key])
   }
 
   return (
@@ -91,11 +93,13 @@ export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onU
         <div ref={pane} className="badge-stage__pane">
           {failed
             ? <p className="patch__status" role="alert">{unavailable}</p>
-            : <canvas ref={canvas} tabIndex={0} role="img" aria-label={label} aria-describedby={hintId} onKeyDown={onKeyDown} />}
+            : <canvas ref={canvas} tabIndex={0} role="img" aria-label={label} aria-describedby={hintId} onKeyDown={onKeyDown}
+                // The focus ring is for someone who came here by keyboard, whatever they press afterwards.
+                onPointerDown={(event) => { event.currentTarget.dataset.pointer = '' }} onBlur={(event) => { delete event.currentTarget.dataset.pointer }} />}
           {!failed && status && <p className="patch__status badge-stage__status" role="status">{status}</p>}
         </div>
       </div>
-      {!failed && <p id={hintId} className="badge-stage__hint">Drag to rotate · Pinch or scroll to zoom · Arrow keys to turn · R to reset the view</p>}
+      {!failed && <p id={hintId} className="badge-stage__hint">Drag to rotate · {movable && 'Two fingers or right-drag to move · '}Pinch or scroll to zoom · Arrow keys to turn{movable && ', with Shift to move'} · R to reset the view</p>}
     </div>
   )
 }

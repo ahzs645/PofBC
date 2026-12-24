@@ -13,6 +13,7 @@
 .badge-stage__pane canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .badge-stage__pane canvas:active { cursor: grabbing; }
 .badge-stage__pane canvas:focus-visible { outline: 2px solid var(--focus, #6aa6ff); outline-offset: -2px; }
+.badge-stage__pane canvas[data-pointer] { outline: none; }
 .badge-stage__pane > .patch__status { position: absolute; inset: auto 0 16px; margin: 0; color: #d6dde2; }
 .badge-stage__pane > .patch__status[role='alert'] { inset: 0; display: grid; place-items: center; padding: 24px; }
 

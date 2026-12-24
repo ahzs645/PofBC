@@ -71,6 +71,13 @@ test('a plate shown in 3D keeps its material in the address, and only while it i
   assert.deepEqual(readPlatePlace(link.search, catalogue), dies)
   assert.equal(/press|show/.test(plateUrl(link, {...dies, model: null}).search), false)
   assert.equal('press' in readPlatePlace('?plate=carrier-mc-1972&press=rubber&show=dies', catalogue), false)
+  assert.equal('show' in readPlatePlace('?plate=carrier-mc-1972&show=dies', catalogue), false)
+})
+
+test('the totem by itself keeps its address in the drawing and in 3D', () => {
+  const drawn = {family: null, subtype: null, plate: 'carrier-mc-1972', specimen: null, year: null, show: 'totem'}
+  for (const place of [drawn, {...drawn, model: 'made'}]) assert.deepEqual(readPlatePlace(plateUrl('https://example.test/PofBC/', place).search, catalogue), place)
+  assert.equal(plateUrl('https://example.test/PofBC/', {...drawn, plate: null}).searchParams.has('show'), false)
 })
 
 test('the decals are a section of the plates, and a plate can be linked wearing one', () => {
