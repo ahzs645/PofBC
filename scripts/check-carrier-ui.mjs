@@ -131,6 +131,21 @@ try {
     assert.deepEqual(await cardIds(), [artifact.to.plate])
   })
 
+  await check('A decal opens from the list, and a plate opens wearing it', async () => {
+    await open({ view: 'plates', section: 'decals' })
+    await page.getByRole('searchbox', { name: 'Search the decals' }).fill('1996 pink')
+    await page.waitForFunction(() => document.querySelectorAll('a.plates__card').length === 1)
+    await page.locator('a.plates__card').click()
+    await waitForParam('decal', '1996-pink')
+    const photo = page.getByRole('img', { name: 'Photograph of a 1996 · pink decal' })
+    assert.ok(await photo.evaluate(async (image) => { await image.decode(); return image.naturalWidth }) > 0)
+    await screenshot(page, 'decal.png')
+    await page.locator('a.plates__card[href*="plate=1985-flag"]').first().click()
+    await page.locator('#plate-field-decal').filter({ hasText: '1996 (pink)' }).waitFor()
+    await page.goBack()
+    await page.getByRole('heading', { name: '1996 · pink', exact: true }).waitFor()
+  })
+
   let issuerPlace = { view: 'government', year: String(puc.graphYear), node: puc.id }
   await check('Exact specimen link loads its serial, original photograph and issuer route', async () => {
     await open(artifact.to)
@@ -147,21 +162,27 @@ try {
     assert.ok(dimensions.width > 0 && dimensions.height > 0)
     assert.equal(new URL(dimensions.src).origin, base.origin, 'photograph must be bundled with the app')
     report.photograph = dimensions
-    const issuer = page.locator('.plate-specimens a').filter({ hasText: 'Public Utilities Commission' })
+    // What is known of the photograph waits behind its ⓘ.
+    await page.getByRole('button', { name: 'About this photograph', exact: true }).click()
+    const about = page.getByRole('dialog', { name: 'About this photograph' })
+    const issuer = about.getByRole('link').filter({ hasText: 'Public Utilities Commission' })
     const issuerUrl = new URL(await issuer.getAttribute('href'))
     assert.equal(issuerUrl.searchParams.get('view'), 'government')
     assert.equal(issuerUrl.searchParams.get('year'), String(puc.graphYear))
     assert.equal(issuerUrl.searchParams.get('node'), puc.id)
     issuerPlace = Object.fromEntries(issuerUrl.searchParams)
-    await page.getByText('Provenance and reconstruction limits', { exact: true }).click()
-    assert.match(await page.locator('.plate-specimens').innerText(), /dimensions.*unverified/i)
-    await screenshot(page.locator('.plate-specimens'), 'carrier-specimen-evidence.png')
+    assert.match(await about.innerText(), /dimensions.*unverified/i)
+    await screenshot(page, 'carrier-specimen-evidence.png')
+    await page.keyboard.press('Escape')
+    await about.waitFor({ state: 'hidden' })
+    assert.equal(await page.locator('.plate__panel').count(), 1, 'Escape closes the dialog, not the plate')
     await page.locator('.plate__art-frame').scrollIntoViewIfNeeded()
     await page.evaluate(() => document.fonts.ready)
     await screenshot(page, 'carrier-specimen-desktop.png')
   })
 
   await check('Browser SVG and PNG exports retain the supplied specimen', async () => {
+    await page.getByRole('button', { name: 'Plate options', exact: true }).click()
     for (const kind of ['svg', 'png']) {
       const [download] = await Promise.all([
         page.waitForEvent('download'), page.getByRole('button', { name: kind.toUpperCase(), exact: true }).click()
@@ -173,7 +194,8 @@ try {
       if (kind === 'svg') {
         const text = bytes.toString('utf8')
         for (const label of [suppliedSerial, '1972', 'PUBLIC UTILITIES COMMISSION']) assert.ok(text.includes(`aria-label="${label}"`), label)
-        assert.doesNotMatch(text, /NaN|Infinity/)
+        // The markup, not the embedded fonts and light, whose base64 can spell anything.
+        assert.ok(!/NaN|Infinity/.test(text.replace(/base64,[\w+/=]+/g, '')), 'the drawing has a coordinate that is not a number')
       } else {
         assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
         assert.ok(bytes.readUInt32BE(16) > 0 && bytes.readUInt32BE(20) > 0)

@@ -31,14 +31,14 @@ test('vite.config.js aliases plateforge, plateforge/bc and plateforge/model to t
 test('three.js loads only when a plate is shown in 3D', () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
   assert.match(read('PlateViewer.jsx'), /lazy\(\(\) => import\('\.\/PlateModel\.jsx'\)\)/)
-  for (const name of ['PlatesView.jsx', 'PlateViewer.jsx', 'PlatesTimeline.jsx']) {
+  for (const name of ['PlatesView.jsx', 'PlateCard.jsx', 'DecalsView.jsx', 'PlateViewer.jsx', 'PlatesTimeline.jsx']) {
     assert.doesNotMatch(read(name), /from '(three|plateforge\/model|\.\.\/badges\/.*|\.\/PlateModel\.jsx)'/)
   }
 })
 
 test('the plate page, the cards and the photograph comparison show the drawing embossed by the 3D shape', { skip: !checkedOut }, () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
-  for (const name of ['PlatesView.jsx', 'PlateViewer.jsx', 'RelatedPlateCards.jsx']) assert.match(read(name), /<PlateDrawing /, name)
+  for (const name of ['PlateCard.jsx', 'PlateViewer.jsx', 'RelatedPlateCards.jsx']) assert.match(read(name), /<PlateDrawing /, name)
   assert.match(readFileSync(new URL('src/ui/SpecimenOverlay.tsx', PLATEFORGE), 'utf8'), /<PlateDrawing /)
   // The light's code comes with the first plate lit, and needs no three.js.
   assert.match(readFileSync(new URL('src/ui/PlateDrawing.tsx', PLATEFORGE), 'utf8'), /import\('\.\/emboss'\)/)

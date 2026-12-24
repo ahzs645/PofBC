@@ -27,9 +27,9 @@ export const webglAvailable = () => {
 /**
  * The 3D stage: a canvas that fills its pane, the mode switch and the camera presets above it.
  * `cameras` narrows the presets (a pin has no use for Top); `unavailable` words the message for a
- * browser without WebGL.
+ * browser without WebGL. `bare` leaves the bar out, for a caller with controls of its own (PlateModel.jsx).
  */
-export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onUnavailable, label, camera, onCamera, cameras = CAMERAS, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
+export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onUnavailable, label, camera, onCamera, cameras = CAMERAS, bare = false, unavailable = 'This browser can’t show 3D (WebGL is off or unavailable). The vector is a tab away.' }) {
   const canvas = useRef(null)
   const pane = useRef(null)
   const hintId = useId()
@@ -78,12 +78,14 @@ export function BadgeStage ({ sceneRef, toolbar, companion, status, onReady, onU
 
   return (
     <div className="patch-stage badge-stage">
-      <div className="patch-stage__bar">
-        <div className="patch-stage__tools">{toolbar}</div>
-        <div className="badge-stage__cameras">
-          <Segmented ariaLabel="Camera" options={cameras} value={camera} onChange={(value) => { sceneRef.current?.setView(value); onCamera(value) }} compact />
+      {!bare && (
+        <div className="patch-stage__bar">
+          <div className="patch-stage__tools">{toolbar}</div>
+          <div className="badge-stage__cameras">
+            <Segmented ariaLabel="Camera" options={cameras} value={camera} onChange={(value) => { sceneRef.current?.setView(value); onCamera(value) }} compact />
+          </div>
         </div>
-      </div>
+      )}
       <div className="badge-stage__panes" data-paired={paired}>
         {companion}
         <div ref={pane} className="badge-stage__pane">

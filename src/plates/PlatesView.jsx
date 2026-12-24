@@ -4,18 +4,20 @@
 // (vendor/plateforge/docs/embed.md), which lays them out with the same grouping PlateForge's own
 // gallery uses.
 //
-// Two ways in, as the government view has a graph and a timeline: By family lists every design
+// Three ways in. By family lists every design
 // family by family and era by era; By year is a timeline of the families on one axis (PlatesTimeline),
-// scrubbed or played like the government's, with the plates in use in the chosen year under it.
+// scrubbed or played like the government's, with the plates in use in the chosen year under it;
+// Decals lists the yearly renewal decals (DecalsView.jsx).
 //
 // The place is kept in the address bar (`?view=plates&family=commercial`, `?view=plates&plate=1953`,
 // `?view=plates&year=1953`), so a link to a family, a year or one plate opens it there. A plate shown in
 // 3D adds `model=made`, or the material it is remade in (`model=porcelain`); `show=dies` shows the dies
 // that pressed it, and `press=rubber` or `press=steel` what they pushed it into, when not as made.
+// `section=decals` is the decals, `decal=1996-pink` one of them, or, beside `plate`, the one it wears.
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { BRITISH_COLUMBIA } from 'plateforge/bc'
-import { PlateDrawing, formatSearchText, formatsForFamily, regionFamilies, regionSections, regionSubtypes, samplePlate, setupPlates, statusBadge } from 'plateforge'
+import { BRITISH_COLUMBIA, applyDecal } from 'plateforge/bc'
+import { formatSearchText, formatsForFamily, regionFamilies, regionSections, regionSubtypes, setupPlates } from 'plateforge'
 import { writeHistory } from '../site/browserHistory.js'
 import { useCatalogueIndex } from '../site/useCatalogueIndex.js'
 import { searchFor } from '../site/navigation.jsx'
@@ -23,6 +25,8 @@ import { holdScroll } from '../site/holdScroll.js'
 import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { readAddressText } from '../site/useAddressText.js'
+import { DECALS, DecalIndex, DecalViewer, decalById, findDecals } from './DecalsView.jsx'
+import { PlateCard, onPlainClick } from './PlateCard.jsx'
 import { PlateViewer } from './PlateViewer.jsx'
 import { YearTimeline } from './PlatesTimeline.jsx'
 import { dated, inDecade, inUse, lanesOf, spanOf, undash } from './timeline.js'
@@ -42,70 +46,19 @@ const familyOf = (format) => FAMILIES.find((family) => family.formats.includes(f
 
 const MODES = [
   { value: 'family', label: 'By family', title: 'Every design, family by family and era by era' },
-  { value: 'year', label: 'By year', title: 'A timeline of the families, and the plates in use in any year' }
+  { value: 'year', label: 'By year', title: 'A timeline of the families, and the plates in use in any year' },
+  { value: 'decals', label: 'Decals', title: 'The yearly renewal decals, 1970–2023' }
 ]
+const DECAL_DECADES = DECADES.filter((decade) => DECALS.some(({ year }) => year - (year % 10) === decade))
 
 /** Every design of a family in its timeline's order, with the era it sits in, for stepping. */
 const orderOf = (familyId, subtype) => regionSections(REGION, { family: familyId, subtype })
   .flatMap((section) => section.cards.map((card) => ({ format: card.format, section })))
 
 const read = () => readPlatePlace(globalThis.location?.search ?? '', {
-  families: FAMILIES, formats: REGION.formats, span: SPAN, subtypesForFamily: family => regionSubtypes(REGION, family)
+  families: FAMILIES, formats: REGION.formats, span: SPAN, decals: DECALS, subtypesForFamily: family => regionSubtypes(REGION, family)
 })
 const urlFor = place => plateUrl(globalThis.location.href, place)
-
-const isPlainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-
-/**
- * A thumbnail drawn once it nears the screen: a family can hold eighty plates, each a full SVG
- * scene, and most of the page is below the fold.
- */
-const LazyPlate = ({ format }) => {
-  const box = useRef(null)
-  const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined')
-  useEffect(() => {
-    if (shown || !box.current) return undefined
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) { setShown(true); observer.disconnect() }
-    }, { rootMargin: '600px 0px' })
-    observer.observe(box.current)
-    return () => observer.disconnect()
-  }, [shown])
-  return (
-    <span ref={box} className="plates__thumb">
-      {shown && <PlateDrawing plate={samplePlate(REGION, format)} detail={600} className="plates__art" />}
-    </span>
-  )
-}
-
-/**
- * Whether a card's second line only says again what its name opens with: "1913 · porcelain" over
- * "1913", or "1904–12 · leather" over "1904–1912". Most designs are named by their years.
- */
-export const repeatsLabel = (meta, label) => {
-  if (!meta || meta === label || label.startsWith(meta)) return true
-  const range = /^(\d{4})–(\d{4})$/.exec(meta)
-  return Boolean(range && label.startsWith(`${range[1]}–${range[2].slice(2)}`))
-}
-
-/** A design's card: its drawn sample, name, period or era, and any status PlateForge gives it. */
-const PlateCard = ({ format, meta, href, onOpen, cardRef }) => (
-  <a
-    ref={cardRef}
-    className="plates__card"
-    href={href}
-    onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); onOpen() } }}
-  >
-    <LazyPlate format={format} />
-    <span className="plates__card-text">
-      <span className="plates__title">{format.label}</span>
-      <span className="plates__meta">
-        {!repeatsLabel(meta, format.label) && meta}
-        {statusBadge(format) && <span className="plates__status">{statusBadge(format)}</span>}
-      </span>
-    </span>
-  </a>
-)
 
 const periodText = ([from, to]) => (from === to ? String(from) : `${from}–${to}`)
 
@@ -116,7 +69,7 @@ export const PlatesView = () => {
   const deferredQuery = useDeferredValue(query)
   const timeline = useRef(null)
   const tools = useRef(null)
-  const mode = place.year === null ? 'family' : 'year'
+  const mode = place.section ?? (place.year === null ? 'family' : 'year')
 
   useEffect(() => { setupPlates() }, [])
 
@@ -195,15 +148,22 @@ export const PlatesView = () => {
   }, [mode, scopedFamilies, place.year, deferredQuery])
   const usingCount = using.reduce((n, { formats }) => n + formats.length, 0)
 
-  // Back from a plate lands on its card.
-  const close = useCallback(() => {
-    closeCard(place.plate, () => go({ ...place, plate: null, specimen: null }))
-  }, [closeCard, go, place])
+  const decals = useMemo(() => (mode === 'decals' ? findDecals(deferredQuery, place.decade) : []), [mode, deferredQuery, place.decade])
+  const openDecal = place.section ? decalById(place.decal) : null
 
-  useEffect(() => { if (!open) return; globalThis.scrollTo?.({ top: 0 }) }, [open])
+  // Back from a plate, or a decal, lands on its card.
+  const close = useCallback(() => {
+    closeCard(place.plate, () => go({ ...place, plate: null, specimen: null, decal: null }))
+  }, [closeCard, go, place])
+  const closeDecal = useCallback(() => closeCard(place.decal, () => go({ ...place, decal: null })), [closeCard, go, place])
+  const stepDecal = useCallback((decal) => go({ ...place, decal: decal.id }), [go, place])
+  const dress = useCallback((format, parts) => (place.decal ? applyDecal(format, parts, decalById(place.decal)) : parts), [place.decal])
+
+  useEffect(() => { if (!open && !openDecal) return; globalThis.scrollTo?.({ top: 0 }) }, [open, openDecal])
 
   const missing = !open && Boolean(readAddressText('plate'))
-  usePageTitle(open ? [open.label, openFamily?.label] : missing ? 'Plate not found' : [mode === 'year' && String(place.year), chosen?.label])
+  const missingDecal = Boolean(place.section && !openDecal && readAddressText('decal'))
+  usePageTitle(open ? [open.label, openFamily?.label] : openDecal ? [openDecal.label, 'Renewal decals'] : missing ? 'Plate not found' : missingDecal ? 'Decal not found' : mode === 'decals' ? 'Renewal decals' : [mode === 'year' && String(place.year), chosen?.label])
 
   if (open) {
     const at = order.findIndex((entry) => entry.format === open)
@@ -218,39 +178,64 @@ export const PlatesView = () => {
         previous={order[at - 1]?.format ?? null}
         next={order[at + 1]?.format ?? null}
         specimenId={place.specimen}
+        dress={dress}
         onSpecimen={(specimen) => go({ ...place, specimen: specimen.id })}
         model={place.model ?? null}
         press={place.press ?? null}
         show={place.show ?? 'plate'}
         onModel={(change) => go({ ...place, ...change })}
-        onOpen={(format) => go({ ...place, plate: format.id, specimen: null, press: null })}
+        onOpen={(format) => go({ ...place, plate: format.id, specimen: null, press: null, decal: null })}
         onClose={close}
       />
     )
   }
 
+  if (openDecal) {
+    const order = findDecals('', place.decade)
+    return (
+      <DecalViewer
+        key={openDecal.id}
+        decal={openDecal}
+        order={order.includes(openDecal) ? order : DECALS}
+        onOpen={stepDecal}
+        onClose={closeDecal}
+        // Its own step in the history, so Back from the plate is to the decal.
+        onPlate={(format) => { const next = { ...place, section: null, decade: null, plate: format.id }; setPlace(next); writeHistory(urlFor(next)) }}
+      />
+    )
+  }
+
+  const arrange = (value) => {
+    if (value === mode) return
+    setPlaying(false)
+    go(value === 'decals'
+      ? { family: null, subtype: null, plate: null, specimen: null, year: null, section: 'decals', ...(DECAL_DECADES.includes(place.decade) ? { decade: place.decade } : {}) }
+      : { ...place, section: null, decal: null, year: value === 'year' ? Math.max(place.decade ?? SPAN[1], SPAN[0]) : null, decade: value === 'family' && mode === 'decals' ? place.decade : null })
+  }
+
   return (
     <section className="plates" aria-label="Licence plates">
       {missing && <RecordNotFound noun="Plate" />}
+      {missingDecal && <RecordNotFound noun="Decal" />}
       <DirectoryTools label="Find licence plates" ref={tools}>
         <Segmented compact ariaLabel="Arrange the plates" options={MODES} value={mode}
-          onChange={(value) => { if (value === mode) return; setPlaying(false); go({ ...place, year: value === 'year' ? Math.max(place.decade ?? SPAN[1], SPAN[0]) : null, decade: null }) }} />
-        <DirectorySearch label="Search the plates" value={query} placeholder="1953, flag, totem, Expo…" onChange={setQuery} />
-        <DirectoryFilter label="Family" keepPlace value={place.family ?? ''} onChange={(value) => go({ ...place, family: value || null, subtype: null, plate: null, specimen: null })}>
+          onChange={arrange} />
+        <DirectorySearch label={mode === 'decals' ? 'Search the decals' : 'Search the plates'} value={query} placeholder={mode === 'decals' ? '1996, pink, blue…' : '1953, flag, totem, Expo…'} onChange={setQuery} />
+        {mode !== 'decals' && <DirectoryFilter label="Family" keepPlace value={place.family ?? ''} onChange={(value) => go({ ...place, family: value || null, subtype: null, plate: null, specimen: null })}>
           <option value="">All</option>
           {FAMILIES.map((family) => <option key={family.id} value={family.id}>{family.label}</option>)}
-        </DirectoryFilter>
-        {subtypes.length > 0 && <DirectoryFilter label="Subtype" keepPlace value={place.subtype ?? ''} onChange={value => go({...place, subtype: value || null, plate: null, specimen: null})}>
+        </DirectoryFilter>}
+        {mode !== 'decals' && subtypes.length > 0 && <DirectoryFilter label="Subtype" keepPlace value={place.subtype ?? ''} onChange={value => go({...place, subtype: value || null, plate: null, specimen: null})}>
           <option value="">All</option>
           {subtypes.map(subtype => <option key={subtype.id} value={subtype.id}>{subtype.label}</option>)}
         </DirectoryFilter>}
-        {mode === 'family' && <DirectoryFilter label="Decade" keepPlace value={place.decade ?? ''} onChange={(value) => go({ ...place, decade: value ? Number(value) : null })}>
+        {mode !== 'year' && <DirectoryFilter label="Decade" keepPlace value={place.decade ?? ''} onChange={(value) => go({ ...place, decade: value ? Number(value) : null })}>
           <option value="">All</option>
-          {DECADES.map((decade) => <option key={decade} value={decade}>{decade}s</option>)}
+          {(mode === 'decals' ? DECAL_DECADES : DECADES).map((decade) => <option key={decade} value={decade}>{decade}s</option>)}
         </DirectoryFilter>}
       </DirectoryTools>
       <DirectoryStatus
-        count={`${mode === 'year' || place.family || place.subtype || place.decade || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates`}
+        count={mode === 'decals' ? `${decals.length < DECALS.length ? `${decals.length} of ` : ''}${DECALS.length} decals` : `${mode === 'year' || place.family || place.subtype || place.decade || deferredQuery.trim() ? `${mode === 'family' ? shown : usingCount} of ${TOTAL}` : TOTAL} plates`}
         onClear={(place.family || place.subtype || place.decade || query) && (() => { holdScroll(tools.current); setQuery(''); go({ ...place, family: null, subtype: null, decade: null }) })} />
 
       <h2 className="visually-hidden">Licence plates</h2>
@@ -306,6 +291,10 @@ export const PlatesView = () => {
         </>
       )}
 
+      {mode === 'decals' && (decals.length > 0
+        ? <DecalIndex decals={decals} place={place} cards={cards} onOpen={(decal) => go({ ...place, decal: decal.id }, decal.id)} />
+        : <p className="plates__empty" role="status">No decals match {query.trim() ? `“${query}”` : 'these filters'}.</p>)}
+
       {mode === 'family' && shown === 0 && <p className="plates__empty" role="status">No plates match {query.trim() ? `“${query}”` : 'these filters'}.</p>}
 
       {mode === 'family' && families.map(({ family, sections }) => (
@@ -316,7 +305,7 @@ export const PlatesView = () => {
                 href={searchFor({ view: 'plates', family: family.id, subtype: place.subtype, decade: place.decade })}
                 // Narrows the plates to this family: the ones above it go, and its heading stays under
                 // the finger as far as the page allows (holdScroll.js).
-                onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); holdScroll(event.currentTarget); go({ ...place, family: family.id, plate: null, specimen: null }) } }}
+                onClick={onPlainClick((event) => { holdScroll(event.currentTarget); go({ ...place, family: family.id, plate: null, specimen: null }) })}
               >
                 {family.label}
               </a>

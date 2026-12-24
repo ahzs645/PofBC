@@ -72,3 +72,16 @@ test('a plate shown in 3D keeps its material in the address, and only while it i
   assert.equal(/press|show/.test(plateUrl(link, {...dies, model: null}).search), false)
   assert.equal('press' in readPlatePlace('?plate=carrier-mc-1972&press=rubber&show=dies', catalogue), false)
 })
+
+test('the decals are a section of the plates, and a plate can be linked wearing one', () => {
+  const withDecals = {...catalogue, decals: [{id: '1996-pink'}]}
+  const list = {family: null, subtype: null, plate: null, specimen: null, year: null, section: 'decals'}
+  for (const place of [list, {...list, decade: 1990}, {...list, decal: '1996-pink'}]) {
+    assert.deepEqual(readPlatePlace(plateUrl('https://example.test/PofBC/', place).search, withDecals), place)
+  }
+  assert.equal(readPlatePlace('?section=decals&decal=1973', withDecals).decal, undefined)
+  const plate = {...list, plate: 'olympic-utility', decal: '1996-pink'}, link = plateUrl('https://example.test/PofBC/', plate)
+  assert.equal(link.searchParams.has('section'), false)
+  assert.equal(readPlatePlace(link.search, withDecals).decal, '1996-pink')
+  assert.equal(plateUrl(link, {...plate, plate: null, section: null}).searchParams.has('decal'), false)
+})

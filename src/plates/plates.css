@@ -29,8 +29,7 @@
 .plates__era-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 12px; }
 .plates__era-head h4 { margin: 0; font-size: 16px; }
 .plates__era-head p { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); max-width: 80ch; }
-.plates__period,
-.plate__era-period {
+.plates__period {
   display: inline-block;
   padding: 0 6px;
   border-radius: 6px;
@@ -87,6 +86,10 @@
 }
 .plates__meta .plates__status { margin-left: 0; }
 
+/* Decals are drawn whole, on the same well. */
+.plates__decal { display: block; width: 100%; height: auto; max-height: 100%; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16)); }
+.plates__thumb--decal { aspect-ratio: 8 / 5; padding: 12px; }
+
 @media (max-width: 600px) {
   .plates__intro, .plates__family { padding: 16px; }
   .plates__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -106,38 +109,62 @@
 .plate__steps { display: flex; gap: 8px; margin-left: auto; }
 
 .plate__body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
-/* The stage stretches to the panel's height for its backdrop. The plate is not centred in that
-   height (a format with many fields and a long description would push it below the fold): it sits in
-   a block at the top that sticks while the panel scrolls, centred in at most a screen's height. */
-.plate__stage {
-  background: radial-gradient(circle at 50% 30vh, var(--surface) 0, var(--page) 100%);
-}
+/* The plate is not centred in the stage's height, which is the panel's (a format with many fields
+   would push it below the fold): it sits in a block at the top that sticks while the panel scrolls. */
 .plate__stage-inner {
   position: sticky;
   top: 0;
+  /* Its options open over the panel beside or below it. */
+  z-index: 1;
   display: grid;
-  place-items: center;
-  align-content: center;
-  min-height: min(62vh, 560px);
-  padding: 40px 32px;
+  justify-items: center;
+  gap: 24px;
+  padding: 12px 32px 32px;
 }
-.plate__art-frame { width: min(100%, 620px); }
+/* The plate and its controls: the ⋯ opens within it. */
+.plate__shown { position: relative; display: grid; justify-items: center; gap: 20px; width: 100%; }
+/* Above the model's canvas, which reaches past the plate. */
+.plate__tools { z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; }
+.plate__tools > .field { grid-column: 2; margin: 0; }
+.plate__tools > .ui-options { justify-self: end; }
+.plate__art-frame { position: relative; width: min(100%, 620px); }
 .plate__art svg { filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.2)); }
+/* Transparent rather than hidden: the exports read its computed styles. */
+.plate__drawn[data-under] { opacity: 0; pointer-events: none; }
 
-.plate__shown-as { margin-bottom: 18px; }
-.plate__shown-as .field { margin: 0; }
-/* Drawn, for the exports and the 3D model to read, but not seen. */
-.plate__art-frame--away { position: absolute; left: -10000px; top: 0; width: 620px; pointer-events: none; }
-.plate__model { width: 100%; max-width: 980px; margin: 0; }
-.plate__model .badge-stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: min(64vh, 600px); min-height: 340px; border: 1px solid var(--outline); border-radius: 12px; overflow: hidden; background: var(--surface); }
-.plate__model .patch-stage__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px; border-bottom: 1px solid var(--outline); }
-.plate__model .patch-stage__tools { display: flex; flex-wrap: wrap; gap: 6px 8px; }
-.plate__model .patch-stage__tools .field { margin: 0; }
-.plate__model .badge-stage__cameras { margin-left: 0; }
-.plate__model .patch__status { text-align: center; font-size: 13px; }
-.plate__model-wait { display: grid; place-items: center; height: min(60vh, 560px); min-height: 340px; color: var(--ink-muted); }
-.plate__model-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); }
-.plate__model-note strong { font-weight: 600; color: var(--ink-2); }
+/* The model stands where the drawing does, on the page's own ground. Its scene leaves a margin a
+   tenth of the plate wide on each side (badgeScene.js), so the canvas is that much larger and the
+   plate comes out the drawing's size. */
+.plate__model { position: absolute; inset: -16% -10%; }
+.plate__model .badge-stage, .plate__model .badge-stage__panes { display: block; width: 100%; height: 100%; border: 0; background: none; }
+.plate__model .badge-stage__pane { width: 100%; height: 100%; background: none; }
+/* Said to a screen reader; the pointer finds them by use. */
+.plate__model .badge-stage__hint { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.plate__model .badge-stage__pane > .patch__status, .plate__model-wait {
+  position: absolute;
+  inset: auto auto 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  width: max-content;
+  max-width: 80%;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  text-align: center;
+  box-shadow: var(--menu-shadow-token);
+}
+/* Drawn for the model to be built from, but not seen. */
+.plate__source { position: absolute; left: -10000px; top: 0; width: 620px; pointer-events: none; }
+
+.plate__downloads { display: flex; flex-wrap: wrap; gap: 6px; }
+.plate__downloads .field__label { flex-basis: 100%; }
+.plate__downloads .button { flex: 1; min-width: 0; padding-inline: 8px; justify-content: center; }
+.plate__downloads .plate__note { flex-basis: 100%; }
+.plate__editor { color: var(--ink); font-size: 13.5px; font-weight: 600; text-underline-offset: 3px; }
 
 .plate__panel { padding: 18px 20px 22px; border-left: 1px solid var(--outline); display: grid; align-content: start; gap: 12px; }
 .plate__panel h2 { margin: 0; font-size: 19px; line-height: 1.3; }
@@ -149,27 +176,41 @@
 .plate__field label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .plate__field--inline { grid-template-columns: 1fr auto; align-items: center; }
 .plate__field .ui-range { width: 100%; }
+.plate__input { display: flex; gap: 8px; }
+.plate__input input { flex: 1; min-width: 0; }
+.plate__new { flex: none; width: var(--control); padding: 0; justify-content: center; }
 .plate__value { font-weight: 400; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .plate__invalid { margin: 0; font-size: 13px; color: var(--danger, #b3261e); }
-.plate__exports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.plate__exports .button--primary { width: auto; min-height: var(--control); }
 .plate__toggle { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
 .plate__mark { margin: 6px 0; font-size: 13.5px; }
-.plate__note, .plate__more, .plate__description, .plate__limits, .plate__era p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
-.plate__note { margin-top: -6px; color: var(--ink-faint); }
-.plate__more a, .plate__sources a { color: var(--ink); }
-.plate__era h3 { display: flex; align-items: baseline; gap: 8px; }
-.plate__sources ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
-.plate__limits h3 { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
-.plate__limits p { margin: 6px 0 0; }
+.plate__note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+
+/* ── One decal (DecalsView.jsx) ── */
+.plate__decal { display: grid; gap: 12px; padding: 18px 20px 22px; }
+.plate__decal h2 { margin: 0; font-size: 19px; line-height: 1.3; }
+.plate__decal-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 900px; }
+.plate__decal-pair figure { margin: 0; display: grid; grid-template-rows: 1fr auto; align-items: center; gap: 8px; }
+.plate__decal-pair img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.plate__decal-pair figcaption { font-size: 12.5px; color: var(--ink-muted); }
+.plate__decal-plates { padding: 16px 20px 22px; border-top: 1px solid var(--outline); }
+.plate__decal-plates h3 { margin: 0; font-size: 16px; }
+
+/* The photograph's views on one row, as a segmented control. */
+.plate__panel .specimen-views { flex-wrap: nowrap; gap: 0; padding: 3px; border-radius: 10px; background: var(--track); }
+.plate__panel .specimen-views button { flex: 1; padding: 5px 6px; border: 0; border-radius: 8px; color: var(--ink-muted); font-size: 12.5px; font-weight: 600; }
+.plate__panel .specimen-views [aria-pressed='true'] { background: var(--segment); box-shadow: var(--segment-shadow); color: var(--ink); }
+.plate__panel .plate-specimens { padding-block: 14px 0; border-color: var(--outline); }
+.plate__panel article > .plate-specimens__use { width: 100%; padding: 8px 12px; border-color: var(--outline); font-size: 13.5px; font-weight: 600; }
 
 @media (max-width: 1000px) {
   .plate__body { grid-template-columns: 1fr; }
   .plate__panel { border-left: 0; border-top: 1px solid var(--outline); }
 }
 @media (max-width: 600px) {
-  .plate__stage-inner { min-height: 240px; padding: 28px 16px; }
-  .plate__model .badge-stage { height: auto; min-height: 0; grid-template-rows: auto 62vw auto; }
+  .plate__stage-inner { gap: 20px; padding: 8px 16px 20px; }
+  /* Under the plate, so what an option changes stays in sight. */
+  .plate__tools .ui-options__panel { top: calc(100% + 8px); left: 0; right: 0; width: auto; }
+  .plate__decal-pair { grid-template-columns: 1fr; }
   .plate__bar { flex-wrap: nowrap; }
   .plate__step-label { display: none; }
   .plate__steps .button { min-width: 40px; justify-content: center; font-size: 18px; line-height: 1; }
@@ -250,7 +291,7 @@
 .plates-timeline__note { margin: 0; font-size: 12.5px; color: var(--ink-faint); }
 
 /* ── The open plate's family strip ── */
-.plate__timeline { display: grid; gap: 6px; width: min(100%, 620px); margin-top: 22px; min-width: 0; }
+.plate__timeline { z-index: 1; display: grid; gap: 6px; width: min(100%, 620px); min-width: 0; }
 .plate__timeline-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .plates-strip__track { position: relative; padding-bottom: 18px; }
 .plates-strip__track svg { display: block; width: 100%; }

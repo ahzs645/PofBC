@@ -1081,6 +1081,11 @@ kept in their place. Every plate is drawn live as SVG by PlateForge's renderer, 
 the thumbnails are drawn only as they near the screen. A family or a plate is linked by its
 address: `?view=plates&family=commercial`, `?view=plates&plate=1953`.
 
+**Decals** (`?view=plates&section=decals`) lists the passenger renewal decals from 1970 to 2023, decade
+by decade, with a search and a decade filter (`src/plates/DecalsView.jsx`). A decal's page
+(`&decal=1996-pink`) puts the drawing beside BCpl8s's photograph and lists the plates that take it, each
+drawn wearing it and opening that way: `?view=plates&plate=1985-flag&decal=1996-pink`.
+
 **By year** turns the index into a timeline, after the government view's year bar: one strip per
 family on a shared axis from 1901 to today, each design a bar across the years it was issued or
 valid. The year is scrubbed, played, stepped from one change to the next (a design beginning or
@@ -1094,20 +1099,24 @@ artwork and keep their own colours. On a phone the introduction is hidden so the
 first.
 
 A plate opens with the same serial its card shows, and its fields can be edited: serial, renewal
-tab, decal, finish, lettering and whatever else the format offers. **New serial** draws another
-valid serial, keeping the appearance choices. The viewer shows the plate's era, PlateForge's
-description and caveats, and its sources (BCpl8s chapters, mostly). It downloads the plate as SVG
-or PNG, with its fonts embedded, and links to the same design in the full PlateForge editor.
+tab, decal, finish, lettering and whatever else the format offers. The button beside the serial draws
+another valid one, keeping the appearance choices. The page keeps to the plate, its fields and its
+photograph. The ⓘ by the plate's name opens the rest of what is known: its era, PlateForge's description
+and caveats, and its sources (BCpl8s chapters, mostly); the one by the photograph has its provenance. The
+⋯ at the top right holds the options: the switches below, the 3D view's, the downloads (SVG and PNG, with
+fonts embedded) and a link to the same design in the full PlateForge editor. Both are shared parts:
+`src/site/ui/InfoDialog.jsx` and `src/site/ui/OptionsMenu.jsx`.
 The drawing is embossed by the plate's own 3D shape, not by drawn shading: PlateForge lights the same height
 map the 3D view is cut from and lays that light over the flat artwork, on the cards, the open plate, its
-PNG and SVG, and **Compare overlay** beside a photographed specimen, where **Show only the differences**
+PNG and SVG, and **Overlay** beside a photographed specimen, where **Show only the differences**
 leaves what the photograph and the reconstruction disagree on. **Embossed drawing** turns it off.
 **Research lettering** switches between the letters traced from source photographs and
 PlateForge's earlier dies, as PlateForge's own inspector does. These are research reconstructions,
 not issued registrations. PlateForge marks samples, prototypes, souvenirs and uncertain designs,
 and the cards carry those labels.
 
-**3D** on an open plate builds it as an object from the same drawing: a leather, porcelain, tin,
+**3D** on an open plate shows it as an object in the drawing's place, at the drawing's size, with nothing
+behind it; until it is built, or where WebGL is off, the drawing stays. It is built from the same drawing: a leather, porcelain, tin,
 cardboard, brass or pressed-metal body with the lettering raised or fixed on, and renewal tabs, strips
 and bolts as separate pieces (`src/plates/PlateModel.jsx`, on the badges' stage). It follows the
 edited serial, and **Pressed**, **Porcelain** and **Leather** remake any plate in another material,
@@ -1787,8 +1796,9 @@ are stored rather than deflated, which costs nothing and saves the time.
 
 ## Share links
 
-**Copy link** puts the whole configuration in the URL — there is nothing to upload and nothing
-stored anywhere. [`@firstform/json-url`](https://github.com/ahzs645/json-url) does the compression,
+The address bar follows the generator as you choose, so reloading, bookmarking or copying the
+address reopens the lockup on screen, and **Copy link** copies that address in one tap. The whole
+configuration is in the URL — there is nothing to upload and nothing stored anywhere. [`@firstform/json-url`](https://github.com/ahzs645/json-url) does the compression,
 with two of its transforms doing the work on length: defaults are stripped, so a link carries only
 what was changed, and the survivors are renamed to single letters.
 
@@ -1817,8 +1827,24 @@ produced — enumerated values must be in their enum, booleans must be booleans,
 stripped of control characters, and a colour must match a pattern that cannot contain a quote or an
 angle bracket. The renderer escapes what it interpolates as well; the two are independent.
 
-The engine is loaded on demand, so a visit that neither arrives with a link nor makes one never
-downloads it.
+The engine is loaded on demand, so a visit that neither arrives with a link nor changes a setting
+never downloads it.
+
+`src/site/lockupAddress.js` keeps the address and the lockup in step:
+
+- It writes 400 ms after the last change, replacing the current history entry. Typing or dragging
+  through the colour picker is one write, which keeps under Safari's limit of 100 in 30 seconds. A
+  compression that finishes late is dropped if anything newer has been chosen or the address has moved.
+- At the default settings the address carries nothing. Other parameters are left alone.
+- Another view's address never carries the lockup. Back restores the one its entry holds; returning
+  through the menu puts the current one back.
+- Leaving before a change has been compressed, or without the engine (offline), writes the readable
+  `?c=` form below instead. A `?c=` link that was opened stays as written until something is changed.
+
+Left out: the **Preview on** surface, which is how you are looking at the lockup; the **Download**
+choices (format, width, outlines, bundle), which are not part of it; and the settings of the other
+identities, since a link describes the one on screen. Text is held to 200 characters a field, the
+length a link has always restored. The generator takes no uploaded files.
 
 ---
 
@@ -1842,7 +1868,8 @@ So the configuration is a documented object, in the same vocabulary as the manif
 
 Pass it URL-encoded as `?c=…` and the generator opens with those settings already applied, ready to
 export — or paste it into the **Configuration** box on the page. Absent fields keep their current
-value, so a partial object changes only what it names. **Copy readable link** goes the other way.
+value, so a partial object changes only what it names. **Copy readable link**, beside that box, goes
+the other way.
 
 ### capabilities.json
 

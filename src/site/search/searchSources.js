@@ -344,6 +344,13 @@ export const SEARCH_SOURCES = [
     }
   },
   {
+    id: 'decals', label: 'Licence plate decals', view: 'plates', needs: 'vite',
+    load: async () => (await import('plateforge/bc')).renewalDecals.map((decal) => ({
+      id: decal.id, title: `${decal.label} renewal decal`, subtitle: decal.colours,
+      to: { view: 'plates', section: 'decals', decal: decal.id }
+    }))
+  },
+  {
     id: 'careers', label: 'Career pages', view: 'careers',
     load: async () => {
       const { CAREER_PAGES, JOB_SEARCHES } = await import('../../careers/directory.js')

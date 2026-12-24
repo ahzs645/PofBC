@@ -84,7 +84,7 @@ test('every section of the site is searched, by its own records or as a section'
 test('only the catalogues Node cannot load are left to the browser check', () => {
   const needs = Object.fromEntries(SEARCH_TYPES.filter((type) => type.needs).map(({ id, needs: where }) => [id, where]))
   assert.deepEqual(needs, {
-    sections: 'vite', publications: 'vite', patches: 'vite', badges: 'vite', plates: 'vite',
+    sections: 'vite', publications: 'vite', patches: 'vite', badges: 'vite', plates: 'vite', decals: 'vite',
     'salary-employers': 'browser', 'salary-people': 'browser'
   })
 })
