@@ -1,13 +1,13 @@
 // Getting a lockup out of here, and back in again.
 //
-// Three routes, because they suit different callers. A share link is short and opaque, for sending
-// to a person. A configuration is readable JSON in the app's documented vocabulary, for anything
-// writing one by hand — which in practice means an agent that has read capabilities.json and wants
-// to hand over a lockup rather than a list of instructions to re-enter.
+// The address bar already follows the lockup (lockupAddress.js), so Copy link is the same address in
+// one tap. The rest is folded away: a configuration is readable JSON in the app's documented
+// vocabulary, for anything writing one by hand — which in practice means an agent that has read
+// capabilities.json and wants to hand over a lockup rather than a list of instructions to re-enter.
 
 import { useEffect, useRef, useState } from 'react'
 import { buildConfigUrl, parseConfig, toConfig } from './configFormat.js'
-import { buildShareUrl } from './shareLink.js'
+import { lockupUrl } from './lockupAddress.js'
 import { Disclosure } from './Disclosure.jsx'
 
 const copy = async (text) => {
@@ -42,15 +42,18 @@ export const ShareLink = ({ state, update }) => {
 
   const configuration = JSON.stringify(toConfig(state), null, 2)
 
+  // The link itself is only shown where the clipboard refused it.
+  const offer = async (link) => {
+    const copied = await copy(link)
+    if (!alive.current) return
+    setUrl(copied ? '' : link)
+    setStatus({ message: copied ? 'Link copied.' : 'Copy the link above.', tone: 'info' })
+  }
+
   const share = async () => {
     setBusy(true)
     try {
-      const next = await buildShareUrl(state)
-      if (!alive.current) return
-      setUrl(next)
-      setStatus(await copy(next)
-        ? { message: 'Link copied to the clipboard.', tone: 'info' }
-        : { message: 'Copy this link:', tone: 'info' })
+      await offer(await lockupUrl(state))
     } catch (error) {
       console.error(error)
       if (alive.current) setStatus({ message: 'Could not build a link.', tone: 'error' })
@@ -63,14 +66,6 @@ export const ShareLink = ({ state, update }) => {
     setStatus(await copy(configuration)
       ? { message: 'Configuration copied.', tone: 'info' }
       : { message: 'Select the text below and copy it.', tone: 'info' })
-  }
-
-  const copyConfigurationLink = async () => {
-    const link = buildConfigUrl(state)
-    setUrl(link)
-    setStatus(await copy(link)
-      ? { message: 'Link copied. It opens the generator with these settings.', tone: 'info' }
-      : { message: 'Copy this link:', tone: 'info' })
   }
 
   const apply = () => {
@@ -89,14 +84,9 @@ export const ShareLink = ({ state, update }) => {
     <section className="panel">
       <h2>Share</h2>
 
-      <div className="row" style={{ flexWrap: 'wrap' }}>
-        <button type="button" className="button" onClick={share} disabled={busy}>
-          {busy ? 'Building…' : 'Copy link'}
-        </button>
-        <button type="button" className="button" onClick={copyConfigurationLink}>
-          Copy readable link
-        </button>
-      </div>
+      <button type="button" className="button" onClick={share} disabled={busy}>
+        {busy ? 'Building…' : 'Copy link'}
+      </button>
 
       {url && (
         <input
@@ -125,9 +115,10 @@ export const ShareLink = ({ state, update }) => {
           onChange={(event) => setDraft(event.target.value)}
           onFocus={(event) => { if (!draft) event.target.select() }}
         />
-        <div className="row" style={{ marginTop: 8 }}>
+        <div className="row" style={{ marginTop: 8, flexWrap: 'wrap' }}>
           <button type="button" className="button" onClick={apply} disabled={!draft}>Apply</button>
           <button type="button" className="button button--ghost" onClick={copyConfiguration}>Copy JSON</button>
+          <button type="button" className="button button--ghost" onClick={() => offer(buildConfigUrl(state))}>Copy readable link</button>
           {draft && (
             <button type="button" className="button button--ghost" onClick={() => setDraft('')}>Discard</button>
           )}

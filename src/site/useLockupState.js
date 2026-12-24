@@ -4,10 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { clearSpaceFactor, clearSpacePadding } from '../logo/layouts.js'
 import { BRAND_COLORS, TRANSPARENT, describeContrast, isLightColor, resolveColor } from '../logo/logoColors.js'
 import { DEFAULTS } from './lockupDefaults.js'
-import { applyShare, applyUpdate, swapColours } from './lockupReducer.js'
+import { applyUpdate, swapColours } from './lockupReducer.js'
 import { codeForName } from './ministryLink.js'
-import { readConfigParam } from './configFormat.js'
-import { decodeShare, readShareToken } from './shareLink.js'
+import { createLockupAddress, withEditsSince } from './lockupAddress.js'
 
 /** The viewing surface and contrast of the parts actually present in the selected artwork.
  * `siteTheme` is the page's light or dark: Auto follows it whenever the artwork draws its own
@@ -60,28 +59,33 @@ export const getPreviewAppearance = (state, siteTheme = 'light') => {
   return { background, isTransparent, contrast, backdrop }
 }
 
-export const useLockupState = (siteTheme = 'light') => {
+/**
+ * @param {string} siteTheme  The page's light or dark.
+ * @param {{active: boolean, visit: number}} place  Whether the generator is the view on screen, and
+ *   App's count of moves between views: the address follows the lockup only while it is, and is
+ *   checked again after every move.
+ */
+export const useLockupState = (siteTheme = 'light', { active = true, visit = 0 } = {}) => {
   const [state, setState] = useState(DEFAULTS)
 
-  // A shared link restores its configuration on arrival. Decoding is asynchronous, so the page
-  // paints the defaults for a frame first; the alternative is holding the whole UI back behind a
+  // The address and the lockup follow each other (lockupAddress.js).
+  const [address] = useState(() => createLockupAddress({
+    onRestore: (restored, base) => setState((current) => withEditsSince(restored, base, current))
+  }))
+
+  // A link restores its configuration on arrival. Decoding is asynchronous, so the page paints the
+  // defaults for a frame first; the alternative is holding the whole UI back behind a
   // decompression, which is worse for the overwhelmingly common case of no link at all.
   useEffect(() => {
-    // A plain-JSON configuration is applied immediately — it needs no decompression, and it is the
-    // form an agent can write by hand into a link.
-    const config = readConfigParam()
-    if (config) setState((current) => applyShare(current, config))
-
-    const token = readShareToken()
-    if (!token) return
-
-    let cancelled = false
-    decodeShare(token).then((patch) => {
-      if (!cancelled && patch) setState((current) => applyShare(current, patch))
-    })
-
-    return () => { cancelled = true }
-  }, [])
+    address.read()
+    // A plain link to another page, followed on the heels of a change: Back returns to the change.
+    globalThis.addEventListener('pagehide', address.leave)
+    return () => {
+      globalThis.removeEventListener('pagehide', address.leave)
+      address.stop()
+    }
+  }, [address])
+  useEffect(() => { address.follow(state, active) }, [address, state, active, visit])
 
   const update = useCallback((patch) => {
     setState((current) => applyUpdate(current, patch))
@@ -164,7 +168,7 @@ export const useLockupState = (siteTheme = 'light') => {
 
   const swapColors = useCallback(() => setState(swapColours), [])
 
-  return { state, update, reset, lockup, artwork, background, contrast, backdrop, isTransparent, swapColors }
+  return { address, state, update, reset, lockup, artwork, background, contrast, backdrop, isTransparent, swapColors }
 }
 
 export { DEFAULTS }

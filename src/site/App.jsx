@@ -90,6 +90,7 @@ import { SearchHost } from './search/SearchHost.jsx'
 import { SearchButton } from './search/SearchButton.jsx'
 import { useSiteTheme } from './useTheme.js'
 import { useAgentTools } from './useAgentTools.js'
+import { LOCKUP_KEYS } from './lockupAddress.js'
 import { useLockupState } from './useLockupState.js'
 import { ViewContext } from './pageTitle.js'
 import { DEFAULT_TITLE, documentTitle, setDocumentMeta } from './documentMeta.js'
@@ -197,11 +198,12 @@ const initialView = () => {
 
 /**
  * Moving to another view leaves the last one's place behind — the diagram's year and body, the
- * gallery's collection — so each view's link stays its own. The generator carries no view at all.
+ * gallery's collection, the generator's lockup — so each view's link stays its own. The generator
+ * carries no view at all, and puts its lockup back itself (lockupAddress.js).
  */
 const writeView = (view) => {
   const url = salaryPlaceUrl(globalThis.location.href, {})
-  for (const key of ['view', SEARCH_KEY, 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
+  for (const key of ['view', ...(view === 'generator' ? [] : LOCKUP_KEYS), SEARCH_KEY, 'year', 'node', 'mode', 'compare', 'undated', 'local', 'instrument', ...GOVERNMENT_MODE_PLACE_KEYS, ...GALLERY_PLACE_KEYS, ...GUIDE_TOOL_PLACE_KEYS, 'internal', 'internal-logo', 'internal-variant', 'poster', 'publication', 'sign', 'card', 'identification', 'sticker', 'pin', 'kind', 'study', 'marker', 'part', 'guide', 'page', 'org', 'patch', 'group', 'family', 'subtype', 'plate', 'decade', 'decal', 'press', 'show', 'specimen', 'area', 'chapter', 'layer', 'story', '3d', 'holder', 'initiative', 'event', 'airport', 'section', 'record', 'district', 'school-query', 'school-scope', 'party', 'party-query', 'party-scope', 'party-design', 'party-file', 'police', 'police-query', 'police-art', 'police-category', 'police-mode', 'police-family', 'police-event', 'police-change', 'police-status', 'review', 'open', 'model', 'colour']) url.searchParams.delete(key)
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of FIRE_PLACE_KEYS) url.searchParams.delete(key)
@@ -212,7 +214,6 @@ const writeView = (view) => {
 
 export const App = () => {
   const theme = useSiteTheme()
-  const { state, update, reset, lockup, artwork, background, contrast, backdrop, isTransparent, swapColors } = useLockupState(theme.name)
   // Separate views, not modes of one: neither the gallery nor the government diagram has anything
   // to do with the generator's state. The diagram keeps its place in the address bar, so a link to
   // it opens it.
@@ -220,15 +221,19 @@ export const App = () => {
   // Bumped by every link between views, so the view it lands on opens afresh and reads its place
   // from the address — even when it is the view already on screen.
   const [visit, setVisit] = useState(0)
+  const { address, state, update, reset, lockup, artwork, contrast, backdrop, isTransparent, swapColors } = useLockupState(theme.name, { active: view === 'generator', visit })
   useEffect(() => {
     const restore = () => {
-      setView(initialView())
+      const restored = initialView()
+      setView(restored)
+      // The generator stays mounted behind the other views, so it is told to read its own.
+      if (restored === 'generator') address.read()
       // Each view reads its selection from the restored URL when mounted.
       setVisit((value) => value + 1)
     }
     globalThis.addEventListener('popstate', restore)
     return () => globalThis.removeEventListener('popstate', restore)
-  }, [])
+  }, [address])
   // The tab names the view as soon as it is chosen; a view with a record open then names that too
   // (usePageTitle), in an effect of its own that runs after this one.
   const entry = VIEW_ENTRIES.find(({ id }) => id === view)
@@ -251,6 +256,7 @@ export const App = () => {
     return () => clearTimeout(id)
   }, [view])
   const showView = (next) => {
+    address.leave()
     writeView(next)
     globalThis.scrollTo?.({ top: 0 })
     setView(next)
@@ -264,6 +270,7 @@ export const App = () => {
     const url = new URL(globalThis.location.href)
     url.search = searchFor({ ...params, view: next === 'generator' ? null : next })
     if (/^#tourism-/.test(url.hash) || ['#hydro-title', '#province-title'].includes(url.hash)) url.hash = ''
+    address.leave()
     writeHistory(url)
     setView(next)
     setVisit((value) => value + 1)

@@ -41,6 +41,11 @@ export const cleanText = (value, fallback) => (
   typeof value === 'string' ? value.replace(CONTROL_CHARACTERS, '').slice(0, MAX_TEXT) : fallback
 )
 
+/** The state with its text at the length a link restores, so a pasted page never reaches an address. */
+export const withTextCapped = (state) => Object.fromEntries(Object.entries(state).map(([key, value]) => (
+  [key, typeof value === 'string' ? value.slice(0, MAX_TEXT) : value]
+)))
+
 // Hex, a palette name, or a functional notation — but nothing containing a quote or an angle
 // bracket, so a value can never close the attribute it is interpolated into.
 const COLOUR_PATTERN = /^[a-zA-Z0-9#(),.%\s/-]{1,64}$/
@@ -251,6 +256,6 @@ export const readConfigParam = (search = globalThis.location?.search ?? '') => {
 export const buildConfigUrl = (state, href = globalThis.location?.href ?? '') => {
   const url = new URL(href)
   url.searchParams.delete('s')
-  url.searchParams.set(CONFIG_PARAM, JSON.stringify(toConfig(state)))
+  url.searchParams.set(CONFIG_PARAM, JSON.stringify(toConfig(withTextCapped(state))))
   return url.toString()
 }

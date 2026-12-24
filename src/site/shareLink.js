@@ -13,8 +13,9 @@
 // Between them, a near-default lockup fits in a token shorter than the word "configuration".
 
 import { CLEAR_SPACE_ORDER, LAYOUT_ORDER, MARK_ALIGNMENT_ORDER } from '../logo/layouts.js'
-import { CONFIG_PARAM, cleanBoolean, cleanColour, cleanOneOf, cleanText, fromConfig, toConfig } from './configFormat.js'
+import { CONFIG_PARAM, cleanBoolean, cleanColour, cleanOneOf, cleanText, fromConfig, toConfig, withTextCapped } from './configFormat.js'
 import { DEFAULTS } from './lockupDefaults.js'
+import { codeForName } from './ministryLink.js'
 
 export const SHARE_PARAM = 's'
 
@@ -66,20 +67,31 @@ const getEngine = () => {
         createWebShareEngine.createKeyMapTransform({ keys: KEY_MAP })
       ]
     })
-  ))
+  )).catch((error) => {
+    // A download that failed once is asked for again by the next link, not remembered as broken.
+    enginePromise = undefined
+    throw error
+  })
 
   return enginePromise
 }
 
 const pick = (state) => Object.fromEntries(SHARED_FIELDS.map((key) => [key, state[key]]))
 
-/** Compresses a lockup configuration into a URL token. */
-export const encodeShare = async (state) => {
-  if (state.era === 'document') return (await getEngine()).compress({ config: toConfig(state) })
+/** Everything a link says about a state, before it is compressed. */
+const sharePayload = (full) => {
+  const state = withTextCapped(full)
+  if (state.era === 'document') return { config: toConfig(state) }
   const fields = pick(state)
   if (state.era !== 'historical') fields.configuration = toConfig(state)
-  return (await getEngine()).compress(fields)
+  return fields
 }
+
+/** The same payload as a string: two states with the same key make the same link. */
+export const shareKey = (state) => JSON.stringify(sharePayload(state))
+
+/** Compresses a lockup configuration into a URL token. */
+export const encodeShare = async (state) => (await getEngine()).compress(sharePayload(state))
 
 // ── Validation ───────────────────────────────────────────────────────────────────────────────────
 //
@@ -109,6 +121,12 @@ export const sanitizeShare = (raw) => {
 
   const configured = fromConfig(raw.configuration)
   if (!configured) return fields
+  // A listed name no published mark answers to: the current identity sets it as it stands, so it
+  // comes back as that choice from the list, not as wording typed over the ministry before it.
+  if (fields.source === 'list' && configured.currentName === fields.ministry && !codeForName(fields.ministry)) {
+    delete configured.currentName
+    delete configured.currentMinistry
+  }
   // The compact link also carries the editor's ministry selection and colour-link switch.
   return { ...fields, ...configured, source: fields.source, manualMinistry: fields.manualMinistry, linkColors: fields.linkColors }
 }
