@@ -22,6 +22,7 @@ export const VIEWS = [
   { id: 'guides', label: 'Visual Guides', group: 'identity', description: 'Identity manuals, rebuilt page by page' },
   { id: 'stationery', label: 'Stationery', group: 'identity', description: 'The 1977 calling card, letterhead and envelope, filled in' },
   { id: 'government', label: 'Government', group: 'government', description: 'The Province’s structure, back to 1871' },
+  { id: 'first-nations', label: 'First Nations', group: 'government', description: 'First Nations in British Columbia, with their names, languages and the logos they publish' },
   { id: 'courts', label: 'Courts & Tribunals', group: 'government', description: 'Court and tribunal jurisdictions, appeals, judicial reviews and internal reviews' },
   { id: 'parties', label: 'Political Parties', group: 'government', description: 'Provincial parties’ logos over time, with their formations and renamings' },
   { id: 'school-districts', label: 'School Districts', group: 'government', description: 'District histories, predecessor connections, original logos and salary records' },

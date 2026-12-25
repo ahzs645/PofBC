@@ -477,7 +477,9 @@ designation days of 51 more councils and corrected the Capital Health Board's st
 - [ ] **G6 (P3, our side) Ministers as their own points**, so a path runs through the minister.
 - [ ] **G7 (P3) First Nations governments and treaties.** Modern-treaty governments (Nisga'a 2000,
   Tsawwassen 2009, Maa-nulth 2011 and later), as governments in their own right. Round 4 found one
-  treaty membership in a regional hospital district (Alberni-Clayoquot, 1 April 2012).
+  treaty membership in a regional hospital district (Alberni-Clayoquot, 1 April 2012). The First
+  Nations view now records the eight modern-treaty governments and their effective dates; the Government
+  view still leaves them out.
 
 ## H. The Legislature, the early province, scale and marks (carried over)
 

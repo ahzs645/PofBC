@@ -54,6 +54,24 @@ Rebuild offline with `npm run build:school-districts`; run `npm run check:school
 check source dates, predecessor identities, original asset hashes, salary links and rendered pages.
 The same catalogue supplies the Logos register and Government’s related-bodies directory.
 
+## First Nations and their logos
+
+The **First Nations** view (`?view=first-nations`) lists the First Nations in British Columbia, with
+the Haida and Nisg̱a'a national governments: 210 records, 165 of them with a logo from the Nation's
+own site (178 files). Open one with `?view=first-nations&nation=haisla`. Each page gives the Nation's
+name as it writes it, its other listed names, its languages, any modern treaty, any published
+acknowledgement wording and the sources. Language, tribal council and logo filters narrow the
+directory, and Cmd+K finds any Nation, with or without accents and glottal stops.
+
+The names, languages and acknowledgement wording come from
+[PGMaps](https://pgmaps.ahmadjalil.com/dev/acknowledgement). **Each logo belongs to the Nation that
+published it; ask the Nation before using it.** Logos are shown as published and never recoloured for
+the dark page, and nothing here interprets what a crest means. The
+[catalogue](research/first-nations/CATALOGUE.md) lists every record, and the
+[research notes](research/first-nations/README.md) explain the sources, the rules and the 45 Nations
+whose logo is not held. Rebuild with `npm run build:first-nations`; check with
+`npm run check:first-nations`.
+
 ## Fire departments and their logos
 
 The **Fire Departments** view (`?view=fire-departments`) lists every fire department in B.C.,

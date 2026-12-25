@@ -119,10 +119,10 @@ for (const source of loadable) {
 }
 
 test('each record’s place names something its section can open', async () => {
-  const [{ collectionById, entriesOf }, { identitySubjectById }, { relatedBodyById, relatedBodyPlace }, { holderById }, { flagById, COMPONENTS }, { partyById }, { initiativeById }, { findBook }, { POLICE_RECORDS, POLICE_EVENTS }, { SCHOOL_DISTRICTS }, { areaById }, { instrumentById }, { COURT_BODIES }, { resolveInternalPlace }, { FIRE_DEPARTMENTS }] = await Promise.all([
+  const [{ collectionById, entriesOf }, { identitySubjectById }, { relatedBodyById, relatedBodyPlace }, { holderById }, { flagById, COMPONENTS }, { partyById }, { initiativeById }, { findBook }, { POLICE_RECORDS, POLICE_EVENTS }, { SCHOOL_DISTRICTS }, { areaById }, { instrumentById }, { COURT_BODIES }, { resolveInternalPlace }, { FIRE_DEPARTMENTS }, { NATIONS }] = await Promise.all([
     import('../../gallery/collections.js'), import('../../gallery/identityCoverage.js'), import('../../government/relatedBodies.js'), import('../../arms/armsData.js'),
     import('../../flags/catalogue.js'), import('../../parties/parties.js'), import('../../initiatives/initiatives.js'), import('../../guides/guides.js'), import('../../police/catalogue.js'),
-    import('../../schools/districts.js'), import('../../health/healthStoryData.js'), import('../../government/instruments.js'), import('../../courts/courtsData.js'), import('../../internal/internalPlaces.js'), import('../../fire/departments.js')
+    import('../../schools/districts.js'), import('../../health/healthStoryData.js'), import('../../government/instruments.js'), import('../../courts/courtsData.js'), import('../../internal/internalPlaces.js'), import('../../fire/departments.js'), import('../../nations/nations.js')
   ])
   const ids = (list) => new Set(list.map(({ id }) => id))
   const checks = {
@@ -137,6 +137,7 @@ test('each record’s place names something its section can open', async () => {
     initiatives: ({ to }) => Boolean(initiativeById(to.initiative)),
     guides: ({ to }) => { const book = findBook(to.guide); return Boolean(book) && (!to.page || book.pages.some((page) => page.id === to.page)) },
     police: ({ to }) => ids(POLICE_RECORDS).has(to.police),
+    'first-nations': ({ to }) => ids(NATIONS).has(to.nation),
     'fire-departments': ({ to }) => ids(FIRE_DEPARTMENTS).has(to.fire),
     'police-events': ({ to }) => ids(POLICE_EVENTS).has(to['police-event']) && to['police-mode'] === 'history',
     'school-districts': ({ to }) => ids(SCHOOL_DISTRICTS).has(to.district),

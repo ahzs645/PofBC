@@ -226,6 +226,16 @@ export const SEARCH_SOURCES = [
     }
   },
   {
+    id: 'first-nations', label: 'First Nations', view: 'first-nations',
+    load: async () => {
+      const { NATIONS, nationPlace } = await import('../../nations/nations.js')
+      return NATIONS.map((nation) => ({
+        id: nation.id, title: nation.name, subtitle: joined(...nation.languageGroups),
+        keywords: list(nation.id.replace(/-/g, ' '), nation.aliases, nation.federalName, nation.languages, nation.tribalCouncils), to: nationPlace(nation)
+      }))
+    }
+  },
+  {
     id: 'fire-departments', label: 'Fire departments', view: 'fire-departments',
     load: async () => {
       const { FIRE_DEPARTMENTS, fireDepartmentPlace, fireDepartmentPlaceLine } = await import('../../fire/departments.js')
