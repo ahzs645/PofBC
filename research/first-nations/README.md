@@ -15,11 +15,9 @@ lists every record and whether a logo is held.
 
 Names, other names, languages, websites and acknowledgement wording come from the acknowledgement
 registry in [PGMaps](https://pgmaps.ahmadjalil.com/dev/acknowledgement)
-([source](https://github.com/ahzs645/PGMaps)), which quotes each page it cites. Two things were changed:
-
-- **Daylu Dena Council** (band 1059, Lower Post) is a record of its own. The provincial layer gives
-  that row the name "Liard First Nation", the same as band 502, so PGMaps joins the two.
-- **ʔEsdilagh**'s listed address now leads to an unrelated site, so no website is given.
+([source](https://github.com/ahzs645/PGMaps)), which quotes each page it cites. They are used as the
+registry gives them. Match a Nation to the provincial layer by band number, not by name: that layer
+calls both Liard First Nation (502) and Daylu Dena Council (1059, Lower Post) "Liard First Nation".
 
 `federal-listing.json` holds the band number, listed name and tribal councils of the 207 First Nations
 in Indigenous Services Canada's

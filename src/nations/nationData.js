@@ -984,6 +984,7 @@ export const NATION_DATA = {
       "name": "Daylu Dena Council",
       "kind": "first-nation",
       "aliases": [
+        "Daylu Dena Council (Lower Post)",
         "Lower Post First Nation"
       ],
       "bandNumber": "1059",
