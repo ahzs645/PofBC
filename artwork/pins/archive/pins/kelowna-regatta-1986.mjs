@@ -20,7 +20,7 @@ export default {
   blurb: 'A captain’s cap hangs on the tail of a swooping Regatta.',
   about: [
     'Kelowna’s summer regatta was the city’s big party on Okanagan Lake, and for 1986 it had a logo with plenty of swagger.',
-    'The word Regatta throws out long speed lines from both ends. They curl like a wake and wrap round a white captain’s cap, all in dark ink on gold.'
+    'The word Regatta throws out long speed lines from both ends. They curl like a wake and wrap round a captain’s cap, all in dark ink on gold.'
   ],
   details: [
     { part: 'Regatta', label: 'The Regatta lettering', words: 'Chunky open letters climb to the right, with Kelowna tucked into the space over the e and g.' },

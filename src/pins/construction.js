@@ -6,7 +6,7 @@
 //   kind            'printed-button'
 //   shape           'round' (the default) or 'oval'
 //   diameterMm      the size the model is built at: a round button's diameter, an oval's height
-//   aspect          an oval's width over its height, 1 to 2 (an oval only)
+//   aspect          an oval's width over its height, 0.5 to 2 (an oval only)
 //   diameterStatus  'measured' or 'illustrative'
 //   dome            the face's rise as a fraction of the diameter (an oval's height), 0 (flat) to 0.15
 //   finish          'printed' (matte ink, the default) or 'celluloid' (a glossy clear face)
@@ -130,7 +130,7 @@ export function constructionProblems (recipe) {
   if (!SHAPES.includes(recipe.shape ?? 'round')) problems.push(`unknown shape ${recipe.shape}`)
   if (!(recipe.diameterMm > 0 && recipe.diameterMm < 200)) problems.push('diameterMm out of range')
   if (recipe.shape === 'oval') {
-    if (!(recipe.aspect > 1 && recipe.aspect <= ASPECT_MAX)) problems.push('aspect out of range')
+    if (!(recipe.aspect >= 1 / ASPECT_MAX && recipe.aspect <= ASPECT_MAX && recipe.aspect !== 1)) problems.push('aspect out of range')
     const { rim, view } = recipe.face ?? {}
     if (!(view?.w > 0 && view?.h > 0)) problems.push('face view')
     if (!rim || !['cx', 'cy', 'rx', 'ry'].every((key) => rim[key] > 0)) problems.push('face rim')

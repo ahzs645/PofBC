@@ -27,7 +27,7 @@ export default {
   draw(k) {
     const g = k.metal
     const face = { cx: 150, cy: 125, font: 'nunito-900' }
-    const words = [['DRIVE', { r: 104, ry: 83, at: -32.5, span: 56, h: 24 }], ['OF', { r: 104, ry: 83, at: 17, span: 23, h: 23 }], ['’91', { r: 104, ry: 82, at: 56, span: 22, h: 23 }],
+    const words = [['DRIVE', { r: 104, ry: 83, at: -32.5, span: 56, h: 24 }], ['OF', { r: 104, ry: 83, at: 17, span: 23, h: 23 }], ['’91', { r: 101, ry: 90, at: 51, span: 23, h: 22 }],
       ['KAMLOOPS', { r: 119, ry: 107, inside: true, at: 178, span: 101, h: 21 }]]
     // Stitches lie end to end along an ellipse, each a little askew.
     const stitches = k.repeat(46, (i) => {
@@ -45,7 +45,7 @@ export default {
       k.layer('Ridge', k.p('M12 146Q24 137 36 141Q46 144 52 149Q74 150 98 143L104 168L196 163L280 166L262 200H40Z', BLACK), k.l('M13 146Q24 137 36 141Q46 144 52 149Q74 150 97 143M154 154Q172 159 194 163', g, 3), k.l('M25 169Q60 170 98 166M150 166H194', g, 3)),
       k.layer('Rider', k.p('M113 62Q118 69 123 68L122 60Q126 55 129 58Q134 54 136 60L135 68Q142 68 146 63Q143 76 134 77Q134 81 141 85Q147 94 148 106Q154 98 162 94L164 86L170 90L177 83L180 92Q184 98 187 108L190 116Q187 122 180 120Q172 115 164 120Q158 128 162 140L158 166H104Q96 146 104 130Q112 120 118 114Q118 92 122 84Q125 80 125 77Q114 74 113 62Z', BLACK, g, 3),
         k.l('M108 142L114 166M118 144V166M124 146H140L138 166M126 154L140 152M146 144L150 166M156 150V166M176 120Q168 124 170 130Q176 128 184 121', g, 2.400)),
-      k.layer('Stitching', k.l(stitches, g, 5.200)),
+      k.layer('Stitching', k.l(stitches, g, 5.800)),
       k.layer('Lettering', words.map(([line, spot]) => k.arcText(line, { ...face, ...spot, fill: g, stroke: g, strokeWidth: 6.500 }) + k.arcText(line, { ...face, ...spot, fill: WHITE, stroke: WHITE, strokeWidth: 1.4 })).join('')),
       k.layer('Rim', k.p(this.cut, 'none', g, 9))
     ]

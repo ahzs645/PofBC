@@ -1,0 +1,64 @@
+const PAPER = '#f4e7d6'
+const INK = '#1f1d2a'
+const GREEN = '#5e8a34'
+const SKIN = '#e2a083'
+const RED = '#c23a35'
+const BLUE = '#1f6486'
+const NAVY = '#24324d'
+const BROWN = '#8c5a45'
+
+export default {
+  id: 'tourism-bc-vacation-road',
+  title: 'Vacation Road', place: 'British Columbia', topic: 'public',
+  listings: ['236567769510'],
+  kind: 'round', size: [300, 300], mm: 54, sizeFrom: 'ruler', ground: PAPER,
+  blurb: 'Every letter is a holiday: a mountain, a wave, a clown, a tent.',
+  about: [
+    'The words Vacation Road stand at the end of a long straight highway, and each letter is a picture of something to do when you get there.',
+    'A child throws both arms up to make the V. A mountain, a breaking wave, a dancing couple, a red bus and a curled-up pair of bathers carry on from there, and the second line has a clown’s face for its O and a tent for its A.'
+  ],
+  details: [
+    { part: 'Vacation', label: 'Vacation', words: 'Child, mountain, wave, dancers, a blue tail, a bus, bathers and a pair of friends, in that order.' },
+    { part: 'Road', label: 'Road', words: 'The clown with the red nose is the easiest letter to spot from across a room.' },
+    { part: 'Highway', label: 'The highway', words: 'A black road with a broken white line runs over the brow of the hill between green trees.' },
+    { part: 'Tourism', label: 'Tourism British Columbia', words: 'The agency’s name arches over the empty sky.' }
+  ],
+  links: [{ label: 'Tourism BC & Destination BC identity', to: { view: 'gallery', logos: 'tourism-bc-destination-bc' } }],
+  backing: {}, backSeen: true,
+  draw(k) {
+    const s = (d, fill, width = 1.100) => k.p(d, fill, INK, width)
+    const trees = (d, fill) => k.p(d, fill)
+    return [
+      k.layer('Ground', k.p(k.rect(300, 300), PAPER)),
+      k.layer('Trees', trees('M-5 176L14 182L20 188L26 187L30 194L38 196L41 203L48 201L53 207L60 206L64 213L72 212L76 219L84 221L92 225L108 226L70 262H-5Z', GREEN), trees('M305 160L296 163L291 168L287 166L283 174L276 172L272 181L265 180L261 189L254 188L250 194L243 195L240 205L234 208L230 214L224 214L219 220L210 221L228 232L305 262Z', GREEN)),
+      k.layer('Highway', k.p('M44 262Q96 221 166 220Q230 221 282 252L305 268V305H-5V280Z', INK), k.p('M153.500 222H160.500L161.500 229H153ZM152.500 234H163L165 246H151.500ZM151 251H166.500L168.500 270H150ZM149 276H170L173 305H147Z', PAPER)),
+      k.layer('Vacation', k.move(-4, 0, [
+        // V, a child with both arms in the air.
+        s('M37 161L28 151L22 148L23 142L26 143L27 140L29 142L31 141L30 146L32 143L34 144L33 151L39 159ZM52 159L55 150L54 141L56 141L57 145L58 138L60 137L61 140L63 138L64 141L66 142L62 151L58 162Z', SKIN), s('M33 164L38 158L53 158L58 162L52 174H39Z', NAVY), s('M37 163Q36 153 45 153Q54 153 53 163L50 170H40Z', '#8f3b30'), s('M41 160Q46 157 50 160V167Q48 172 45 172Q41 171 41 166Z', SKIN, 0.800), k.l('M43.500 167.500Q46 169.500 48 167.500', INK, 0.900), k.c(44, 163.500, 0.700, INK), k.c(47.500, 163.500, 0.700, INK),
+        // A, a mountain.
+        s('M76.500 136L96 170L60 173Z', '#26303c'), k.p('M77 139L82 148L78 147L76 143ZM79 149L85 152L80 155L74 157L78 152ZM81 160L89 161L93 169L84 170L78 166L69 164L74 161Z', '#a9b48f'),
+        // C, a breaking wave.
+        s('M129 157Q124 170 110 170.500Q92 169 92 151Q93 134 110 133L118 136Q113 141 109 141Q101 143 101 151Q102 160 111 161Q119 161 125 155Z', BLUE), s('M103 135Q110 131 118 133Q122 131 124.500 134Q128 135 127 138Q130 140 128 142.500Q128 146 124.500 146Q122 149 119.500 146.500Q116.500 147 116.500 144Q113 143 113 141Q108 138 102 139.500Q98 138 103 135Z', '#cfdad8'), k.l('M96 156Q99 167 112 167Q121 166 126 160M95 148Q96 140 102 137', '#7db4c4', 1.300),
+        // A, a dancing couple.
+        s('M134 153L143 154L139 168H130Z', BLUE), s('M137 143Q141 140 146 143L147 151L155 152V155L136 156Z', RED), s('M153 143Q160 142 163 149L166 157H157L152 152Z', '#2f3a36'), s('M157 157L166 156L171 166H160Q157 162 157 157Z', '#a8b79d'), s('M142 141Q140 131 146 130Q151 131 150 137L148 142Z', '#3b2a31'), s('M150 137Q150 133 154 133Q159 134 158 139L155 143L151 141Z', '#9a4229'), k.p('M144.500 137L147.500 138L147 142H144.500ZM151.500 138.500L154 140L153 143L151 142Z', SKIN), k.l('M146 157L155 158', SKIN, 2),
+        // T, a tail out of the water.
+        s('M163 141Q162 133 166 130Q180 127 193 128Q196 131 194 139L185 137.500L185 157Q186 161 189 164L182 163.500L175 165Q179 161 178 156L176 138.500Z', NAVY), k.p('M168 133Q180 130.500 191 131.500L190 134.500Q178 134 168 137Z', '#2f86aa'), k.l('M180.500 142L182 158', '#4a6a8a', 1.200),
+        // I, a double-decker bus.
+        s('M199 128Q205 125 211 127L213 160H211.500V163.500H209V160.500H203.500V164H201V160Z', '#7d2530'), k.p('M201 132L205 131.500L205.500 137L201.500 137.500ZM207 131.500L210 131.500L210.500 136.500L207 137ZM202 146L206 145.500L206 151L202 151.500ZM207.500 145.500L211 145.500L211.500 151L207.500 151ZM202 140L210 139.500V143L202 143.500Z', '#ece6e0'), k.c(203.500, 156, 1.400, '#f1c65a'), k.c(209.800, 155.800, 1.400, '#f1c65a'),
+        // O, two bathers curled round.
+        `<g fill-rule="evenodd">${s('M237 123.500Q255 126 256 143Q255 161 237 162.500Q219 161 218 143Q219 126 237 123.500ZM237 134Q228 134 228 143Q229 151 237 151Q246 150 246 142Q245 134 237 134Z', SKIN)}</g>`, s('M233 124Q246 122 252 132L247 137Q243 133 236 133Z', BLUE), s('M224 128Q228 124 235 125L237 133L229 137L224 132Z', '#5a2c44'), s('M229 151Q235 152 241 150.500V160Q234 161 229 157Z', NAVY), k.l('M250 137Q252 147 246 152M223 137L226 143M221 148L229 158', INK, 0.900),
+        // N, two friends.
+        s('M259 133L262 128H270L270 160H260Z', '#44586a'), s('M258 127Q260 121 266 122Q271 124 270 129L262 130Z', '#b98b72'), s('M270 125L286 148L287 157H284L269 141Z', RED), s('M285 135L291 134L295 141V158H285L284 146Z', '#6b2a38'), s('M283.500 127L286 122L292 122L293 129L291 135L286 135Z', '#3d2c3c'), k.p('M285.500 129L289 129.500L288.500 134L286 134Z', SKIN), k.l('M264 134L267 158', '#a9bcc0', 1.300)].join(''))),
+      k.layer('Road', k.move(-4, 0, [
+        // R, a bear on its hind legs.
+        `<g fill-rule="evenodd">${s('M87 184Q96 181 107 182Q116 184 115.500 192Q115 200 112 201Q111 205 114 208L118 218H109L106 209L102 206H97L96 219H88L89 200ZM96 189.500V198H106Q110 197 109.500 193Q109 189.500 105 189.500Z', BROWN)}</g>`, k.p('M88 187L92 186L93 200L95 206L94 218H89L90 200ZM103 206L110 207L116 217H110.500L107 209Z', '#4a2f33'),
+        // O, a clown.
+        s('M137.500 180Q157 181 157 198Q155 216 138 217Q120 216 119.500 199Q120 181 137.500 180Z', '#f2efe9'), s('M121 200Q118 187 128 182L133 180L133 185L127 189L126 200ZM154 200Q158 187 148 182L142 180V185L148 189L149 200Z', '#3f5a3b'), s('M117 197Q120 194 122 198L121 204Q117 203 117 197ZM158 193Q161 197 157 203L154 203L154 195Z', SKIN, 0.900), s('M126 204Q137 208 149 203Q147 213 138 213Q129 212 126 204Z', RED), k.l('M130 207.500Q138 211 145 207', INK, 1.300), s('M128 188.500Q131.500 184 135.500 187.500M140.500 187.500Q144.500 184 148 188.500', 'none', 1.200), k.c(132, 191, 1.300, INK), k.c(143, 191, 1.300, INK), s('M127 199Q124 193 128 193ZM149 199Q152 193 148 193Z', '#d9dfe0', 0.600), k.c(138, 197.500, 6.300, '#d8392f', INK, 1),
+        // A, a tent.
+        s('M173 178L179 183L195 213L156 216Z', '#b07a56'), k.p('M174 188L184 214L166 215Z', INK), s('M167 184L173 178L180 183L183 190L175 187Z', '#4b3440', 0.900), k.l('M179 182L185 181.500M176 190L188 206M178 193L191 212', INK, 1.100),
+        // D, a tall ship of a letter with a striped curve.
+        s('M197 178H208L209 205L199 211Z', '#c9ced0'), s('M208 179Q220 171 229 182Q236 195 227 206L219 206Q222 200 221 192Q219 182 208 180Z', '#2d6a6b'), k.l('M219 181L227 180M221 186L231 186M222 191.500H232.500M222 197L231.500 198M221 202L229 204', '#8fb59a', 1.900), s('M199 210L210 204L228 206L224 211L199 213Z', RED), s('M199 195H208L209 205L199 210Z', '#5b6a4d', 0.900), s('M201 178Q203 174 207 175L207.500 178Z', '#8d5a34', 0.800)].join(''))),
+      k.layer('Tourism', k.arcText('TOURISM BRITISH COLUMBIA', { cx: 150, cy: 150, r: 117.500, h: 14.500, at: -4, span: 154, font: 'arimo-400', fill: INK, stroke: INK, strokeWidth: 0.500 }))
+    ]
+  }
+}

@@ -22,9 +22,9 @@ export default {
   draw(k) {
     return [
       k.layer('Ground', k.p(this.cut, MAROON)),
-      k.layer('Bars', k.p(k.rect(267, 6, 0, 11, 11), RED), k.p(k.rect(269, 5.500, 0, 9, 70), RED), k.p(k.rect(271, 5.500, 0, 11, 99.500), RED)),
-      k.layer('Lillooet', k.reuse(SITE, { crop: [0, 38.400, 240, 32.500], x: 9, y: 22.500, w: 270, h: 43, all: RED, drop: ['#243746'] })),
-      k.layer('Slogan', k.text('GUARANTEED RUGGED', { x: 146, y: 94.500, h: 13, w: 270, track: 0.2, font: 'nunito-900', fill: RED }))
+      k.layer('Bars', k.p(k.rect(259, 6.500, 0, 18, 12.500), RED), k.p(k.rect(263, 6, 0, 17, 71), RED), k.p(k.rect(263, 6, 0, 19, 99.500), RED)),
+      k.layer('Lillooet', k.reuse(SITE, { crop: [0, 38.400, 240, 32.500], x: 17, y: 25, w: 260, h: 41, outline: [RED, 1.600], all: RED, drop: ['#243746'] })),
+      k.layer('Slogan', k.text('GUARANTEED RUGGED', { x: 150, y: 95, h: 12.500, w: 264, track: 0.2, font: 'nunito-900', fill: RED }))
     ]
   }
 }

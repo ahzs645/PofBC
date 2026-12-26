@@ -20,7 +20,7 @@ export default {
     { part: 'Lettering', label: 'The lettering', words: 'Light Roman capitals circle the picture, the anniversary above and British Columbia, Canada below.' }
   ],
   links: [],
-  backSeen: true,
+  backSeen: true, backStory: 'A bent steel wire, sprung across the tin back, is the pin.',
   draw(k) {
     const face = { cx: 150, cy: 150, h: 18.6, font: 'cinzel-400', fill: INK, stroke: INK, strokeWidth: 1.1 }
     return [

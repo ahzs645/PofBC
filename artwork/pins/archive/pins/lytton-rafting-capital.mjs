@@ -24,7 +24,7 @@ export default {
   draw(k) {
     const at = (d, fill, w = 1.800) => k.p(d, fill, BLACK, w)
     const rower = (x, y, s) => k.move(x, y, at('M-5 -14Q-5 -21 1 -21Q7 -20 6 -13Q5 -10 7 -8L12 3L5 10L-4 12L-6 -4Q-7 -9 -4 -11Z', BLUE, 1.800), s, s)
-    const lytton = { along: 'M96 200Q124 186 152 171Q180 151 202 143Q220 139 240 150', h: 25, w: 142, slant: 8, font: 'archivo-black-400' }
+    const lytton = { along: 'M92 203Q122 187 152 171Q180 151 202 143Q220 139 240 150', h: 25, w: 152, slant: 16, font: 'archivo-black-400' }
     const bc = { x: 184, y: 191, h: 20, w: 46, turn: -14, slant: 8, font: 'archivo-black-400' }
     return [
       k.layer('Ground', k.p(this.cut, BLACK)),
@@ -42,7 +42,7 @@ export default {
         k.text('BC', { ...bc, fill: BLACK, stroke: BLACK, strokeWidth: 3.400 }), k.text('BC', { ...bc, fill: RED })),
       k.layer('Ribbon',
         at('M24 197Q80 214 150 206Q205 191 240 184L281 187Q286 202 288 220Q245 209 200 222Q140 238 80 235Q45 233 33 229Q28 212 24 197Z', WHITE),
-        k.pathText('Rafting Capital of Canada', { along: 'M35 218Q75 229 118 228Q160 224 205 211Q240 203 279 207', h: 14.500, w: 238, font: 'jost-400', fill: BLACK, stroke: BLACK, strokeWidth: 0.500 })),
+        k.pathText('Rafting Capital of Canada', { along: 'M35 218Q75 229 118 228Q160 224 205 211Q240 203 279 207', h: 14.500, w: 238, font: 'jost-400', fill: BLACK })),
       k.layer('Rim', k.p(this.cut, 'none', k.metal, 4.500))
     ]
   }

@@ -229,7 +229,7 @@ export function profileNormals (points) {
 
 /**
  * Where a profile point lands on an oval button, for the 3D view's ovals: the round lathe body
- * stretched across by `aspect`, but not by plain scaling, which would widen the rolled edge at the
+ * stretched across by `aspect` (a tall oval's is under 1), but not by plain scaling, which would widen the rolled edge at the
  * oval's ends. Its outer edge is the ellipse with half-axes `radius × aspect` and `radius`; within
  * `band` of that edge (the shoulder, side, curl, lip and the back's rim) a point sits its own
  * distance in from the edge along the edge's normal, so the rim keeps one width all round; deeper
@@ -242,11 +242,11 @@ export function profileNormals (points) {
  */
 export function ovalPlacer ({ radius, aspect, band = 0.2 * radius, blend = 0.3 * radius }) {
   if (!(radius > 0)) throw new RangeError('radius must be positive')
-  if (!(aspect >= 1 && aspect <= 2)) throw new RangeError('aspect must be between 1 and 2')
+  if (!(aspect >= 0.5 && aspect <= 2)) throw new RangeError('aspect must be between 0.5 and 2')
   const a = radius * aspect
   const b = radius
-  // An inward offset of the ellipse folds over itself past its tightest radius of curvature, b²/a.
-  const reach = Math.min(band + blend, 0.9 * (b * b) / a)
+  // An inward offset of the ellipse folds over itself past its tightest radius of curvature.
+  const reach = Math.min(band + blend, 0.9 * Math.min(a, b) ** 2 / Math.max(a, b))
   const easeTo = Math.max(reach - band, 1e-6)
   return (r, t) => {
     const cos = Math.cos(t)

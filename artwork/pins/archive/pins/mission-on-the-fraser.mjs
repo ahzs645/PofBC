@@ -9,9 +9,9 @@ export default {
   kind: 'enamel', enamel: 'soft', metal: 'brass', size: [300, 138], mm: 27, sizeFrom: 'ruler', ground: '#b39459', maker: 'Polar Pin',
   cut: 'M9 0H291Q300 0 300 9V129Q300 138 291 138H9Q0 138 0 129V9Q0 0 9 0Z',
   blurb: 'A green tower stands over a bend of the river, beside the district’s name in black.',
-  about: ['Mission puts its landmark and its river into one quick sketch. A slim green tower rises from the bank, and the Fraser sweeps past in a few blue strokes.', 'Everything else is left as bare pale gold.'],
+  about: ['A quick sketch does the work of a view. A slim green tower rises from the bank, and the Fraser sweeps past in a few blue strokes.', 'Everything else is left as bare pale gold.'],
   details: [
-    { part: 'Tower and river', label: 'Tower and river', words: 'Green strokes make the tower and the hillside. Below them four blue ones bend with the current.' },
+    { part: 'Tower and river', label: 'Tower and river', words: 'Green strokes make the tower and the hillside. Below them three blue ones bend with the current.' },
     { part: 'Mission', label: 'Mission', words: 'A tall M leads the name. The dots of the i’s are gone to make room for “District of” above.' },
     { part: 'On the Fraser', label: 'On the Fraser', words: 'The river gets its own line, in smaller capitals under the name.' }
   ],

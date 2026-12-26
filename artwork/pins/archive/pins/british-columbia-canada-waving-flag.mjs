@@ -1,4 +1,4 @@
-const AMBER = '#b8892f'
+const AMBER = '#a97b22'
 const NAVY = '#191d2e'
 const RED = '#97222a'
 
@@ -23,7 +23,7 @@ export default {
   draw(k) {
     const M = k.metal
     const cell = (d, fill) => k.p(d, fill, M, 3)
-    const words = (t, y, w) => k.text(t, { x: 243, y, h: 23, w, align: 'right', font: 'questrial-400', fill: M, stroke: M, strokeWidth: 1.600 })
+    const words = (t, y, w) => [[k.struck, 4.400], [M, 1.700]].map(([ink, strokeWidth]) => k.text(t, { x: 243, y, h: 23, w, align: 'right', font: 'questrial-400', fill: ink, stroke: ink, strokeWidth }))
     return [
       k.layer('Ground', k.p(this.cut, AMBER)),
       k.layer('Flag',

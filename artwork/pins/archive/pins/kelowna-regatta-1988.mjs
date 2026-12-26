@@ -26,7 +26,7 @@ export default {
   links: [{ label: 'Kelowna identity', to: { view: 'gallery', logos: 'collected-municipality-kelowna' } }],
   backSeen: true,
   draw(k) {
-    const place = (...marks) => k.move(2, 0, k.rot(3.5, 150, 110, marks.join('')))
+    const place = (...marks) => k.move(-1, 0, k.rot(3.5, 150, 110, marks.join('')))
     const t = (name, fill) => k.p(k.traced(LOGO, name), fill)
     const slope = (y, x) => (y - 0.075 * (x - 50)).toFixed(1)
     return [

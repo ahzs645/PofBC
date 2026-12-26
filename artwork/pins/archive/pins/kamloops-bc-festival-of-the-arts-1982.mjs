@@ -9,10 +9,10 @@ export default {
   place: 'Kamloops', topic: 'festivals',
   listings: ['114623874782'],
   kind: 'round', size: [300, 300], mm: 51, sizeFrom: 'ruler', ground: CREAM, when: 'June 1982',
-  blurb: 'Four red petals spin round a tiny star for a festival of young artists.',
+  blurb: 'Four red petals spin round a tiny star for a festival of the arts.',
   about: [
     'The B.C. Festival of the Arts came to Kamloops in June 1982, and this was its button.',
-    'Four heart shaped petals, a nod to the provincial dogwood, turn like a pinwheel. A smaller open petal tucks in behind each one, and the gaps between them leave a little star in the middle.'
+    'Four big petals, as many as a dogwood has, turn like a pinwheel. A smaller open petal tucks in behind each one, and the gaps between them leave a little star in the middle.'
   ],
   details: [
     { part: 'Flower', label: 'The flower', words: 'Red petals and clear ones take turns round the centre, all drawn with one steady navy line.' },

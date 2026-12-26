@@ -10,7 +10,7 @@ export default {
   size: [300, 212], mm: 15, sizeFrom: 'ruler', ground: WHITE,
   blurb: 'The province’s waving flag throws up a shower of stars.',
   about: [
-    'SuperHost taught British Columbians in hotels, shops and restaurants how to look after visitors. People who finished the course wore the name on a small pin like this one.',
+    'SuperHost taught British Columbians in hotels, shops and restaurants how to look after visitors. This tiny pin wears the name of the course under a flag.',
     'The rippling flag with its bursting sun belonged to the whole province. Here it gives off a spray of little stars.'
   ],
   details: [

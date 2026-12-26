@@ -272,7 +272,7 @@ test('an oval recipe needs a sound aspect and rim, and a round one has neither',
 
 test('an oval button keeps its aspect, an even rim and an unfolded face', () => {
   const recipe = FOREST_BRANCH_PINS['forest-branch-campfires'].construction
-  for (const aspect of [1, 1.25, recipe.aspect, 2]) {
+  for (const aspect of [0.5, 0.68, 1, 1.25, recipe.aspect, 2]) {
     for (const dome of [0, 0.02, 0.06]) {
       const profile = buttonProfile({ diameterMm: recipe.diameterMm, dome })
       const place = ovalPlacer({ radius: profile.radius, aspect })
