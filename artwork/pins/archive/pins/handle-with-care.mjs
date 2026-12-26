@@ -26,12 +26,12 @@ export default {
   draw(k) {
     const cut = this.cut
     // Each colour lies inside its own metal line.
-    const part = (crop, box, colour) => `<g stroke="${k.metal}" stroke-width="14">${k.reuse(SITE, { crop, ...box, all: k.metal })}</g>` + k.reuse(SITE, { crop, ...box, all: colour })
+    const part = (crop, box, colour) => k.reuse(SITE, { crop, ...box, all: k.metal }).replaceAll('stroke="none"', `stroke="${k.metal}" stroke-width="17"`) + k.reuse(SITE, { crop, ...box, all: colour })
     return [
       k.layer('Ground', k.p(cut, WHITE)),
       k.layer('Plate', k.p('M0 151.500H300V232H0Z', k.metal), k.p(cut, 'none', k.metal, 17)),
-      k.layer('Sun', part([471.5, 65.5, 118, 90], { x: 146, y: 23, w: 42, h: 29.2 }, YELLOW)),
       k.layer('Mountains', part([144, 56, 620, 310.2], { x: 38, y: 22, w: 212, h: 92 }, GREEN)),
+      k.layer('Sun', part([471.5, 65.5, 118, 90], { x: 146, y: 23, w: 42, h: 29.2 }, YELLOW)),
       k.layer('Water', part([119, 342, 695.6, 106], { x: 28, y: 109, w: 241, h: 30 }, NAVY)),
       k.layer('Words', k.reuse(SITE, { crop: [47, 505, 841.5, 235], x: 17, y: 159, w: 268, h: 63, all: NAVY }))
     ]

@@ -48,16 +48,24 @@ export default {
   draw(k) {
     const cut = this.cut
     const stroke = (d, colour, width) => k.p(d, 'none', colour, width).replace('<path', '<path stroke-linecap="butt" stroke-linejoin="miter"')
-    const outer = (d, width) => k.p(d, 'none', k.metal, width).replace('<path', '<path stroke-linecap="square" stroke-linejoin="miter"')
+    // The gold round a letter: the same stroke, wider and a little longer at both ends.
+    const longer = (d) => d.split('M').filter(Boolean).map((piece) => {
+      const n = piece.match(/[MLHVQ]|-?\d+(\.\d+)?/g)
+      const points = piece.replace(/H(-?[\d.]+)/, (_, x) => `L${x} ${n[1]}`).match(/-?\d+(\.\d+)?/g).map(Number)
+      const away = (x, y, fromX, fromY) => { const long = Math.hypot(x - fromX, y - fromY); return [x + 2.2 * (x - fromX) / long, y + 2.2 * (y - fromY) / long].map((v) => v.toFixed(2)).join(' ') }
+      const [a, b, c, e] = points
+      const [w, x, y, z] = points.slice(-4)
+      return `M${away(a, b, c, e)}L${a} ${b}${piece.replace(/^-?[\d.]+ -?[\d.]+/, '')}L${away(y, z, w, x)}`
+    }).join('')
     return [
       k.layer('Ground', k.p(cut, WHITE)),
       k.layer('Training',
-        k.p(TEE, NAVY, k.metal, 4.500), LETTERS.map(([d, width]) => outer(d, width + 4.500).replace('stroke-linecap="square"', 'stroke-linecap="butt"') + outer(d.replace(/^/, ''), 4.500)),
+        k.p(TEE, NAVY, k.metal, 4.500), LETTERS.map(([d, width]) => stroke(longer(d), k.metal, width + 4.500)),
         LETTERS.map(([d, width]) => stroke(d, NAVY, width - 0.500)), k.p('M114 74L118.500 85H108.800Z', k.metal)),
       k.layer('Pencil',
         k.p('M198.500 22.500Q200 17.500 205.500 18.500Q212 19.500 211 25L201 91H188.500Z', k.metal), k.p('M201.500 23.300Q202 20.500 205 21Q209 21.700 208.500 24.700Z', RED),
         k.l('M199 33L191.800 88M203 33.500L195.500 88.500M207 34L199 89', NAVY, 1.900), k.p('M190 95H197.500L192 107Z', NAVY, k.metal, 2.200)),
-      k.layer('Flag', FLAG.map(([d, colour]) => k.p(d, colour, k.metal, 2.600))),
+      k.layer('Flag', FLAG.map(([d]) => k.p(d, k.metal, k.metal, 3)), FLAG.map(([d, colour]) => k.p(d, colour))),
       k.layer('Corporation', k.text('British Columbia Lottery Corporation', { x: 152, y: 132, h: 12, w: 265, font: 'patrick-hand-400', fill: k.metal, stroke: k.metal, strokeWidth: 0.7 })),
       k.layer('Rim', k.p(cut, 'none', k.metal, 8))
     ]

@@ -37,6 +37,7 @@ export default {
   draw(k) {
     // Stripes run down to the right at 33 degrees; each is given by where it meets the left edge.
     const band = (a, b) => k.polygon([-5, a], [305, a + 201], [305, b + 201], [-5, b])
+    const a = k.shift(k.traced(ID, 'a'), { x: 47.6, y: 0.4 })
     const slab = { font: 'rokkitt-500', fill: INK, stroke: INK, strokeWidth: 0.5 }
     return [
       k.layer('Ground', k.p(k.rect(310, 310, 0, -5, -5), CREAM)),
@@ -44,7 +45,7 @@ export default {
         ...[[-190, -96.5], [-26.5, 1], [47, 81], [109, 139]].map(([a, b]) => k.p(band(a, b), RED)),
         k.p(band(-96.5, -62), PALE), k.p(k.rect(310, 130, 0, -5, 176), CREAM)),
       k.layer('Anniversary', k.pathText('75th. Anniversary', { along: 'M139.500 21L274 118', h: 14.200, w: 164, ...slab, strokeWidth: 0.9 })),
-      k.layer('Slogan', k.p(k.traced(ID, 'outline'), INK), k.p(k.traced(ID, 'letters'), CREAM)),
+      k.layer('Slogan', k.p(k.traced(ID, 'outline'), INK), k.p(k.traced(ID, 'letters'), CREAM), k.p(a, INK, INK, 3.4), k.p(a, CREAM)),
       k.layer('Pinwheel', k.p(pinwheel(k, { x: 79, y: 211, r: 34 }), RED)),
       k.layer('PNE 82', k.text('PNE’82', { x: 166.500, y: 246, h: 32, w: 137, font: 'arimo-700', track: -0.06, fill: INK, stroke: INK, strokeWidth: 0.8 })),
       k.layer('Rim',

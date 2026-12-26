@@ -34,7 +34,7 @@ export default {
       k.layer('Mark', k.reuse(SITE, { crop: [250, 39.4, 110, 77], x: 89, y: 63, w: 128, h: 95 })),
       k.layer('Name', k.reuse(SITE, { crop: [264, 118.500, 81, 6.500], x: 99, y: 161, w: 93, h: 7, all: BLACK }), k.reuse(SITE, { crop: [225.9, 126, 160.1, 28], x: 66.500, y: 169.800, w: 156, h: 27.200, all: BLACK }), k.reuse(SITE, { crop: [255, 150.500, 95.800, 13], x: 95, y: 194, w: 94.500, h: 13, all: BLACK })),
       k.layer('Ribbon', k.p(k.shift(front + tails, { x: -3, y: 10 }), BLACK, BLACK, 4), k.p(tails, BLUE, BLACK, 2), k.p(front, WHITE, BLACK, 7), k.p(front, WHITE, '#8c9cc8', 4), k.p(front, WHITE),
-        k.pathText('1957 ~ 2007', { along: 'M76 265C102 273 132 249 168 245.500C190 244 204 250 220 259', h: 23, w: 143, font: 'tinos-700', fill: BLACK }))
+        k.pathText('1957 ~ 2007', { along: 'M76 265C102 273 132 249 168 245.500C190 244 204 249 214 255', h: 23, w: 135, font: 'tinos-700', fill: BLACK }))
     ]
   }
 }

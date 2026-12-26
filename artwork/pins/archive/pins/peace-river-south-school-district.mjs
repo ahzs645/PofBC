@@ -23,7 +23,7 @@ export default {
     return [
       k.layer('Ground', k.p(CUT, WHITE)),
       k.layer('Scene', k.c(150.500, 151, 105, k.metal), part('sky', SKY), part('dark', FOREST), part('green', GREEN), part('white', WHITE), k.c(150.500, 151, 125.500, 'none', WHITE, 38), k.c(150.500, 151, 104, 'none', k.metal, 5.500)),
-      k.layer('Name', [['SCHOOL', -54, 45], ['DISTRICT', 19, 60], ['#59', 75.500, 19]].map(([text, at, span]) => k.arcText(text, { ...word, r: 114, h: 25, at, span })),
+      k.layer('Name', [['SCHOOL', -54, 45], ['DISTRICT', 19, 60], ['#59', 68.500, 24]].map(([text, at, span]) => k.arcText(text, { ...word, r: 114, h: 25, at, span })),
         [['PEACE', 232, 40], ['RIVER', 183.500, 32], ['SOUTH', 133, 42]].map(([text, at, span]) => k.arcText(text, { ...word, r: 139, h: 22, at, span, inside: true }))),
       k.layer('Rim', k.p(CUT, 'none', k.metal, 10))
     ]

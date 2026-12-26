@@ -38,7 +38,7 @@ export default {
       k.layer('Ground', k.p(this.cut, k.metal)),
       k.layer('Flag', wavingFlag(k, { x: 53, y: 33, w: 201, h: 145, blue: BLUE, red: RED, sun: SUN, white: WHITE, line: 1.5 })),
       k.layer('Name',
-        `<g stroke="${BLUE}" stroke-width="2.6">${k.reuse(BADGE, { crop: [33, 382, 436, 170], x: 42, y: 181, w: 206, h: 68, all: BLUE })}</g>`,
+        `<g stroke="${BLUE}" stroke-width="2.6">${k.reuse(BADGE, { crop: [33, 382, 436, 170], x: 42, y: 181, w: 206, h: 68, all: BLUE }).replaceAll(' stroke="none"', '')}</g>`,
         k.reuse(BADGE, { crop: [58, 557, 389, 78], x: 62, y: 256, w: 172, h: 28, all: BLUE }))
     ]
   }

@@ -245,9 +245,10 @@ let uses = 0
  * it is stretched. `crop`, [x, y, w, h] in the source's units, takes only the shapes whose middles lie
  * in that box, and places that box; make it fit the ink you want closely. `colours` maps its fills to
  * the pin's ({ '#003366': navy }), `all` paints everything one colour, and `drop` leaves out shapes
- * filled with the listed colours.
+ * filled with the listed colours. `outline`, [colour, width in the pin's units], draws a line round
+ * every shape and behind it, as the metal round enamel: half the width shows.
  */
-export function reuse(file, { x, y, w, h, crop, colours = {}, all, drop = [] }) {
+export function reuse(file, { x, y, w, h, crop, colours = {}, all, drop = [], outline }) {
   const { box, body: whole } = siteDrawing(file)
   const body = crop ? onPage(`<svg xmlns="http://www.w3.org/2000/svg">${whole}</svg>`, crop, true).replace(/^<svg[^>]*>|<\/svg>$/g, '') : whole
   if (crop && !/<path/.test(body)) throw Error(`Nothing in ${file} lies in ${crop}`)
@@ -259,6 +260,7 @@ export function reuse(file, { x, y, w, h, crop, colours = {}, all, drop = [] }) 
   let made = body.replace(/\sid="([^"]+)"/g, ` id="u${n}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#u${n}-$1)`).replace(/href="#([^"]+)"/g, `href="#u${n}-$1"`)
   if (drop.length) made = made.replace(/<path\b[^>]*\/>/g, (path) => drop.some((hex) => path.toLowerCase().includes(`fill="${hex.toLowerCase()}"`)) ? '' : path)
   made = made.replace(HEX, (hex) => all ?? map[hex.toLowerCase()] ?? hex)
+  if (outline) made = made.replace(/<path\b[^>]*\/>/g, (path) => /fill="none"/.test(path) ? path : path.replace(/\sstroke(-[a-z]+)?="[^"]*"/g, '').replace('<path', `<path stroke="${outline[0]}" stroke-width="${(outline[1] / Math.sqrt(sx * sy)).toFixed(3)}" stroke-linejoin="round" paint-order="stroke"`))
   return `<g transform="matrix(${[sx, 0, 0, sy, x - bx * sx, y - by * sy].map((v) => +v.toFixed(6)).join(' ')})">${made}</g>`
 }
 

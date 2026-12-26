@@ -36,7 +36,7 @@ export default {
   draw(k) {
     return [
       k.layer('Ground', k.p(k.rect(320, 320, 0, -10, -10), WHITE)),
-      k.layer('Words', k.p(k.traced(this.id, 'words'), RED)),
+      k.layer('Words', k.p(k.traced(this.id, 'words'), RED), k.p('M242.500 117H250.500V140H242.500Z', RED)),
       // The banner runs on under the rim.
       k.layer('Flag', k.p(FLAG_NAVY, NAVY), k.l(RAYS, NAVY, 1.500), k.p(FLAG_RED, RED), k.l(WAVE, WHITE, 1.500), k.p(ARROWS, WHITE))
     ]
