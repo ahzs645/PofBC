@@ -6,7 +6,7 @@ export default {
   title: 'Klee Wyck, Victoria 94',
   place: 'Victoria',
   topic: 'games',
-  listings: ['266142275630', '960092971634'],
+  listings: ['266142275630', '960092971634'], lot: true,
   kind: 'enamel', enamel: 'soft', metal: 'gold',
   size: [216, 300], mm: 18, sizeFrom: 'usual', ground: '#d6aa51', when: '1994',
   blurb: 'The Games’ killer whale leaps off a gold plate that carries its name.',

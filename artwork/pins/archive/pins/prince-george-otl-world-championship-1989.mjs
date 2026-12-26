@@ -11,7 +11,7 @@ export default {
   kind: 'enamel', enamel: 'soft', metal: 'gold',
   size: [300, 223], mm: 32, sizeFrom: 'usual', ground: '#d6aa51', when: '1989',
   blurb: 'The whole world drawn as a softball, with a championship written across it.',
-  about: ['Prince George called itself host to the world in 1989, for the 14th O.T.L. World Championship.', 'Softball players would read O.T.L. as Over the Line, the game for teams of three. The pin itself gives only the letters, but the stitched ball behind them points the same way.'],
+  about: ['Prince George called itself host to the world in 1989, for the 14th O.T.L. World Championship.', 'Softball players read O.T.L. as Over the Line, the game for teams of three, and a stitched ball sits right behind the letters.'],
   details: [
     { part: 'Ball', label: 'The ball', words: 'Rows of stitches cross North and South America, so the globe is a softball too.' },
     { part: 'Script', label: 'World Championship', words: 'Red team-jersey script, with a sweeping tail that carries the name of the city.' },
