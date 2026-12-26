@@ -20,7 +20,7 @@ export default {
   ],
   details: [
     { part: 'Toque', label: 'The toque', words: 'A blue toque with a gold snowflake, a gold band and a spiky red pompom.' },
-    { part: 'Face', label: 'The clown', words: 'Orange hair, red cheeks and an open-mouthed laugh, tipped right over on one side.' },
+    { part: 'Face', label: 'The clown', words: 'Orange hair, a round red nose and an open red mouth, tipped right over on one side.' },
     { part: 'Bow tie', label: 'The bow tie', words: 'A big red bow with a gold ball in the middle fills the space above the name.' },
     { part: 'Lettering', label: 'Vernon Winter Carnival', words: 'Three lines of round gold capitals run downhill with the tilt of the sign.' }
   ],
@@ -33,7 +33,7 @@ export default {
     const cell = (d, fill, width = 2.200) => k.p(d, fill, m, width)
     return [
       k.layer('Ground', k.p(this.cut, m)),
-      k.layer('Sign', k.p(k.traced(ID, 'blue'), BLUE), k.p('M84 182L198 206Q204 226 226 230L248 226L262 284L96 270Z', BLUE)),
+      k.layer('Sign', k.p(k.traced(ID, 'blue'), BLUE), k.p('M80 178L198 206Q204 226 226 230L248 226L262 284L94 270Z', BLUE)),
       k.layer('Toque', cell('M221 7Q232 1 243 6Q256 14 260 26Q262 38 254 45Q246 54 234 54Q227 50 227 40Q218 22 221 7Z', CREAM),
         cell('M178 58Q194 54 208 68Q219 82 213 93Q198 99 185 85Q173 70 178 58Z', CREAM), k.p(k.traced(ID, 'red').split('Z').slice(0, 1).join('') + 'Z', RED)),
       k.layer('Mitten', cell('M5 104Q5 96 12 92Q13 79 30 76Q46 77 58 75Q64 62 78 59L82 84L94 104L78 107L66 118Q50 114 38 124Q24 131 13 122Q6 116 5 104Z', CREAM), k.l('M8 105Q20 112 37 104M12 90Q28 97 45 88M37 104Q42 96 45 88M60 92L70 98M64 84L73 91', m, 2)),

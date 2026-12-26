@@ -1,4 +1,4 @@
-const MUSTARD = '#bd8a0c'
+const MUSTARD = '#ab7a05'
 const BLUE = '#20599a'
 const BROWN = '#8d3415'
 const RED = '#8c1a17'
@@ -61,9 +61,9 @@ export default {
         arc('CENTENNIAL', { r: 124.500, h: 13.500, at: 205.500, span: 45, inside: true }), arc('LIONS', { r: 124, h: 13.500, at: 143.500, span: 25, inside: true })),
       k.layer('Lions Club', k.p('M83 217H219Q188 246 150 247Q112 246 83 217Z', BLUE, m, 2.500), k.text('RIVERBOAT DAYS', { x: 150, y: 212, h: 9.500, w: 132, font: 'jost-500', fill: m, stroke: m, strokeWidth: 0.9 }),
         k.p(k.star(150.500, 231, 17, 14.500, 8, 22.500), m), k.c(150.500, 231, 9.500, NAVY), k.text('L', { x: 151, y: 236, h: 10, font: 'rokkitt-800', fill: m })),
-      k.layer('Bear and salmon', edge('M33 38L33.500 28Q38 22.500 50 21.500L56 23L62 28L64 33L58 38Z', NAVY, 2.6), k.p('M41 41L42 34H51L53 41ZM56 41L54.500 31Q60 26 64 32L61 41Z', m),
-        k.text('KERMODE', { x: 48, y: 31, h: 4.200, w: 23, turn: -5, font: 'arimo-700', fill: m }),
-        edge('M209.500 27Q217 20 226 18.500Q236 16.500 243 20L252 24L264 18.500L262 33L254 29Q246 33.500 235 34.500Q219 34 209.500 27Z', NAVY, 2.600), k.c(217, 26, 2.200, WHITE, m, 1), k.l('M222.500 20Q225 26 222.500 33M227 27.500H246M229 29L233 32M235 29L239 32M241 29L244 31', m, 1.400), k.text('SALMON', { x: 238, y: 25.500, h: 4.600, w: 25, font: 'arimo-700', fill: m })),
+      k.layer('Bear and salmon', k.move(16.2, 0, edge('M33 38L33.500 28Q38 22.500 50 21.500L56 23L62 28L64 33L58 38Z', NAVY, 2.6) + k.p('M41 41L42 34H51L53 41ZM56 41L54.500 31Q60 26 64 32L61 41Z', m), 0.75, 1),
+        k.text('KERMODE', { x: 52.5, y: 31, h: 4, w: 17.5, turn: -4, font: 'arimo-700', fill: m }),
+        edge('M209.500 27Q217 20 226 18.500Q236 16.500 243 20L252 24L264 18.500L262 33L254 29Q246 33.500 235 34.500Q219 34 209.500 27Z', NAVY, 2.600), k.c(217, 26, 2.200, WHITE, m, 1), k.l('M222.500 20Q225 26 222.500 33M227 27.500H246M229 29L233 32M235 29L239 32M241 29L244 31', m, 1.400), k.text('SALMON', { x: 235.5, y: 25.800, h: 4.400, w: 21, font: 'arimo-700', fill: m })),
       k.layer('Banner', edge(k.rect(247, 18.500, 0, 25, 38.500), BROWN, 3), k.text('THE POLE CAPITOL OF THE WORLD', { x: 153, y: 53, h: 10.500, w: 226, font: 'jost-500', fill: m, stroke: m, strokeWidth: 0.9 })),
       k.layer('Rim', k.p(this.cut, 'none', m, 6))
     ]

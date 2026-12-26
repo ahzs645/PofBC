@@ -22,7 +22,7 @@ export default {
   cut: 'M13 0H164Q177 0 177 13V287Q177 300 164 300H13Q0 300 0 287V13Q0 0 13 0Z',
   draw(k) {
     const line = (words, y, w) => k.text(words, { x: 15.5, y, h: 12.3, w, align: 'left', font: 'archivo-narrow-400', fill: RED })
-    const didone = (words, x, w) => k.text(words, { x, y: 83, h: 43, w, font: 'playfair-display-700', fill: RED })
+    const didone = (words, x, w) => k.text(words, { x, y: 83, h: 43, w, font: 'bodoni-moda-700', fill: RED })
     return [
       k.layer('Ground', k.p(k.rect(190, 312, 0, -6, -6), SILVER)),
       k.layer('Night', k.p(k.rect(161.800, 62, 0, 6.700, 26), INK), k.p(k.rect(161.800, 14, 0, 6.700, 12), RED)),

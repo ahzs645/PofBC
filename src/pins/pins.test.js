@@ -14,7 +14,8 @@ import { ENVIRONMENT_YOUTH_TEAM_PINS } from './environment-youth-team/pins.js'
 import { initiativeById } from '../initiatives/initiatives.js'
 import { prefixIds } from './prefixIds.js'
 import { ENAMELS, constructionProblems, diameterWords, enamelPin, ovalButton, recessedButton, roundButton } from './construction.js'
-import { blankGeometry, centroid, enamelFacePoint, outlineMm, outlinePoints } from './enamelPin.js'
+import { archiveConstruction } from './archivePin.js'
+import { blankGeometry, centroid, enamelFacePoint, openingsMm, outlineMm, outlinePoints } from './enamelPin.js'
 import { buttonProfile, ovalPlacer, profileNormals } from './buttonProfile.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { SIGNS } from '../signs/catalogue.js'
@@ -352,25 +353,41 @@ test('an outline is read from its path, curves sampled, and closes on itself', (
   assert.throws(() => outlinePoints('M0 0H1V1ZM5 5H6V6Z'), /more than one contour/)
 })
 
+const areaOf = (geometry, group) => {
+  const { start, count } = geometry.groups[group]
+  const at = geometry.getAttribute('position')
+  let sum = 0
+  for (let i = start; i < start + count; i += 3) {
+    const [ax, ay, bx, by, cx, cy] = [0, 1, 2].flatMap((k) => [at.getX(i + k), at.getY(i + k)])
+    sum += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
+  }
+  return sum
+}
+
 test('an opening goes right through the blank, front and back', () => {
   const pin = (openings) => ({ widthMm: 20, thicknessMm: 1.35, face: { view: { w: 100, h: 100 }, outline: { d: 'M0 0H100V100H0Z', x: 0, y: 0, openings } } })
-  const area = (recipe, group) => {
-    const geometry = blankGeometry(recipe)
-    const { start, count } = geometry.groups[group]
-    const at = geometry.getAttribute('position')
-    let sum = 0
-    for (let i = start; i < start + count; i += 3) {
-      const [ax, ay, bx, by, cx, cy] = [0, 1, 2].flatMap((k) => [at.getX(i + k), at.getY(i + k)])
-      sum += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
-    }
-    return sum
-  }
+  const area = (recipe, group) => areaOf(blankGeometry(recipe), group)
   // Whichever way round the opening is drawn: 10 mm by 10 mm, a little wider where its edge rounds.
   for (const hole of ['M25 25H75V75H25Z', 'M25 25V75H75V25Z']) {
     for (const group of [0, 2]) {
       const lost = area(pin(), group) - area(pin([hole]), group)
       assert.ok(lost > 98 && lost < 112, `${hole}: ${lost} mm²`)
     }
+  }
+})
+
+test('no archive pin’s opening is bridged over, front or back', () => {
+  for (const { id } of JSON.parse(read('../../public/pins/archive.json'))) {
+    const record = JSON.parse(read(`../../public/pins/archive/${id}.json`))
+    const recipe = archiveConstruction(record)
+    const holes = recipe.kind === 'enamel-pin' ? openingsMm(recipe) : []
+    if (!holes.length) continue
+    const bevel = 0.18
+    const rings = [outlineMm(recipe), ...holes]
+    const round = rings.flatMap((ring) => ring.map((p, i) => Math.hypot(p.x - ring[(i + 1) % ring.length].x, p.y - ring[(i + 1) % ring.length].y))).reduce((a, b) => a + b, 0)
+    const flat = centroid(rings[0]).area - holes.reduce((sum, ring) => sum + centroid(ring).area, 0) - bevel * round
+    const back = areaOf(blankGeometry(recipe, { bevel }), 2)
+    assert.ok(back < flat * 1.04 && back > flat * 0.96, `${id}: its back is ${back.toFixed(1)} mm², not ${flat.toFixed(1)}`)
   }
 })
 

@@ -17,7 +17,7 @@ export default {
     { part: 'Vancouver', label: 'Vancouver', words: 'The name is drawn in thin, wide capitals along the foot.' }
   ],
   links: [{ label: 'Vancouver identity', to: { view: 'gallery', logos: 'collected-municipality-vancouver' } }],
-  backing: {}, backSeen: false,
+  backing: {}, backSeen: false, post: { x: 0, y: -0.2 },
   cut: 'M20 66Q19 58 32 46C68 18 112 8 148 5Q157 -5 166 5C212 10 260 38 297 73Q300 79 292 78C275 73 260 73 243 78C228 73 213 73 198 77C185 70 178 68.500 166 68V92Q166 102 174 104H184V127Q186 132 196 132H203Q209 138 216 139H298V276H0V198H12Q17 190 17 180V172Q26 168 27 157H56Q60 170 69 173H78Q80 172 80 165V140H116Q124 138 124 128V104H136Q148 102 149 92V68C138 69 130 71 120 77C105 70 92 69 70 71C55 68 40 69 23 68Z',
   draw(k) {
     const M = k.metal
