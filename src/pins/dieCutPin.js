@@ -6,7 +6,7 @@
 
 import * as THREE from 'three'
 import { heightMm } from './construction.js'
-import { blankGeometry, outlineMm, postPlace } from './enamelPin.js'
+import { blankGeometry, blankShape, postPlace } from './enamelPin.js'
 import { postAndClutch, wirePin } from './pinHardware.js'
 
 const PLASTIC = '#f7f2e4'
@@ -18,7 +18,7 @@ function reversePlate (recipe, material) {
   const { view } = recipe.face
   const width = recipe.widthMm
   const height = width * (view.h / view.w)
-  const geometry = new THREE.ShapeGeometry(new THREE.Shape(outlineMm(recipe).map(({ x, y }) => new THREE.Vector2(-x, y))))
+  const geometry = new THREE.ShapeGeometry(blankShape(recipe, -1))
   geometry.rotateY(Math.PI)
   const position = geometry.getAttribute('position')
   const uv = geometry.getAttribute('uv')

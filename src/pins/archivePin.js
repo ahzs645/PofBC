@@ -49,7 +49,7 @@ export function archiveConstruction (record) {
     const rim = { cx: view.w / 2, cy: view.h / 2, rx: view.w / 2, ry: view.h / 2 }
     return ovalButton({ diameterMm: Math.round(10 * mm * view.h / view.w) / 10, diameterStatus: status, ...given({ wire, backColor }), ...said, face: { ...face, rim } })
   }
-  const cut = { widthMm: mm, sizeStatus: status, face: { ...face, outline: { d: record.cut ?? DISC(view.w), x: 0, y: 0 } }, ...said }
+  const cut = { widthMm: mm, sizeStatus: status, face: { ...face, outline: { d: record.cut ?? DISC(view.w), x: 0, y: 0, ...(record.openings && { openings: record.openings }) } }, ...said }
   if (kind === 'enamel') {
     const height = mm * view.h / view.w
     return enamelPin({

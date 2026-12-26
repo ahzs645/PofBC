@@ -21,7 +21,7 @@ export default {
     return [
       k.layer('Ground', k.p(k.rect(320, 320, 0, -10, -10), YELLOW)),
       k.layer('Message', k.p(k.traced(this.id, 'words'), NAVY)),
-      k.layer('Ministry', k.arcText('B.C. Ministry for Children and Families', { cx: 150, cy: 150, r: 132, h: 12, at: 183, span: 125, inside: true, font: 'arimo-700', fill: '#17171c' }))
+      k.layer('Ministry', k.arcText('B.C. Ministry for Children and Families', { cx: 150, cy: 150, r: 130.5, h: 12, at: 181, span: 134, inside: true, font: 'arimo-700', fill: '#17171c' }))
     ]
   }
 }

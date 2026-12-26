@@ -352,6 +352,28 @@ test('an outline is read from its path, curves sampled, and closes on itself', (
   assert.throws(() => outlinePoints('M0 0H1V1ZM5 5H6V6Z'), /more than one contour/)
 })
 
+test('an opening goes right through the blank, front and back', () => {
+  const pin = (openings) => ({ widthMm: 20, thicknessMm: 1.35, face: { view: { w: 100, h: 100 }, outline: { d: 'M0 0H100V100H0Z', x: 0, y: 0, openings } } })
+  const area = (recipe, group) => {
+    const geometry = blankGeometry(recipe)
+    const { start, count } = geometry.groups[group]
+    const at = geometry.getAttribute('position')
+    let sum = 0
+    for (let i = start; i < start + count; i += 3) {
+      const [ax, ay, bx, by, cx, cy] = [0, 1, 2].flatMap((k) => [at.getX(i + k), at.getY(i + k)])
+      sum += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
+    }
+    return sum
+  }
+  // Whichever way round the opening is drawn: 10 mm by 10 mm, a little wider where its edge rounds.
+  for (const hole of ['M25 25H75V75H25Z', 'M25 25V75H75V25Z']) {
+    for (const group of [0, 2]) {
+      const lost = area(pin(), group) - area(pin([hole]), group)
+      assert.ok(lost > 98 && lost < 112, `${hole}: ${lost} mm²`)
+    }
+  }
+})
+
 test('the enamel pin’s blank is its size, faces forward, and its face maps back onto the drawing', () => {
   const recipe = INTERIOR_UNIVERSITY_PINS['ius-enamel-pin'].construction
   const { view } = recipe.face

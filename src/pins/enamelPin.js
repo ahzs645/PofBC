@@ -148,11 +148,28 @@ export function outlinePoints (d, { steps = 12 } = {}) {
   return points
 }
 
-/** The recipe's outline in the model's millimetres (y up, centred on the drawing). */
-export function outlineMm (recipe) {
+function pathMm (recipe, d) {
   const { view, outline } = recipe.face
   const s = pinScale(recipe)
-  return outlinePoints(outline.d).map(({ x, y }) => ({ x: (x + outline.x - view.w / 2) * s, y: (view.h / 2 - (y + outline.y)) * s }))
+  return outlinePoints(d).map(({ x, y }) => ({ x: (x + outline.x - view.w / 2) * s, y: (view.h / 2 - (y + outline.y)) * s }))
+}
+
+/** The recipe's outline in the model's millimetres (y up, centred on the drawing). */
+export const outlineMm = (recipe) => pathMm(recipe, recipe.face.outline.d)
+
+/** The openings cut right through the blank, as between a figure's arm and its side; each a closed path. */
+export const openingsMm = (recipe) => (recipe.face.outline.openings ?? []).map((d) => pathMm(recipe, d))
+
+/** The blank's flat shape: its outline with its openings. `turn` −1 is the shape seen from behind. */
+export function blankShape (recipe, turn = 1) {
+  const points = (list) => list.map(({ x, y }) => new THREE.Vector2(turn * x, y))
+  const outer = points(outlineMm(recipe))
+  // ExtrudeGeometry turns the openings the right way round only when the outline runs anticlockwise;
+  // otherwise their edges would round over inside out.
+  if (THREE.ShapeUtils.isClockWise(outer)) outer.reverse()
+  const shape = new THREE.Shape(outer)
+  shape.holes = openingsMm(recipe).map((list) => new THREE.Path(points(list)))
+  return shape
 }
 
 /** The outline's centre of area, where a single post would be set. */
@@ -251,7 +268,7 @@ function smoothEdge (geometry, crease = Math.cos(0.75)) {
 export function blankGeometry (recipe, { bevel = 0.18 } = {}) {
   const { view } = recipe.face
   const s = pinScale(recipe)
-  const shape = new THREE.Shape(outlineMm(recipe).map(({ x, y }) => new THREE.Vector2(x, y)))
+  const shape = blankShape(recipe)
   const thickness = recipe.thicknessMm
   const extruded = new THREE.ExtrudeGeometry(shape, {
     depth: thickness - 2 * bevel,
@@ -305,7 +322,7 @@ export function blankGeometry (recipe, { bevel = 0.18 } = {}) {
 export function backPiece (recipe) {
   const width = recipe.widthMm
   const height = width * (recipe.face.view.h / recipe.face.view.w)
-  return { width, height, rings: [outlineMm(recipe).map(({ x, y }) => [x + width / 2, y + height / 2])] }
+  return { width, height, rings: [outlineMm(recipe), ...openingsMm(recipe)].map((ring) => ring.map(({ x, y }) => [x + width / 2, y + height / 2])) }
 }
 
 /**

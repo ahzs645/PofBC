@@ -38,6 +38,7 @@ export default {
 - `round` is drawn 300 by 300 without a `cut`; paint the ground past the circle, since it wraps the rim.
   `oval` needs no cut either. `square` is a printed film button, rectangles too. `plaque` is moulded
   plastic, `brooch` a printed plate with a bar pin.
+- `openings: ['M…Z', …]` cuts holes right through the metal, one closed path each (`expo-86-xerox`).
 - `enamel` pins are modelled from their colours: paint raised metal with `k.metal` and lettering or
   lines struck into metal with `k.struck`; every other colour becomes enamel. Finish with a `Rim`
   layer, the cut stroked with `k.metal` (about 7 wide, half of it falls outside). A metal line lies

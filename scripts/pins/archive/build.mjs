@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url'
 import { Resvg } from '@resvg/resvg-js'
 import * as T from 'three'
 import { buildDieCutPin } from '../../../src/pins/dieCutPin.js'
-import { buildEnamelPin, outlinePoints } from '../../../src/pins/enamelPin.js'
+import { buildEnamelPin, openingsMm, outlinePoints, postPlace } from '../../../src/pins/enamelPin.js'
 import { ARCHIVE_KINDS, archiveConstruction, archivePinModule } from '../../../src/pins/archivePin.js'
 import { constructionProblems } from '../../../src/pins/construction.js'
 import { TOPICS } from '../../../src/pins/archiveShelf.js'
@@ -23,6 +23,11 @@ const LIMIT = 90_000
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 const wrap = ({ w, h }, body, head = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" stroke-linejoin="round" stroke-linecap="round">${head}${body}</svg>`
+
+const within = ({ x, y }, ring) => ring.reduce((inside, a, i) => {
+  const b = ring[(i + 1) % ring.length]
+  return (a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x ? !inside : inside
+}, false)
 
 export async function drawPin(id) {
   const { default: pin } = await import(pathToFileURL(`${ARCHIVE}pins/${id}.mjs`).href)
@@ -37,6 +42,7 @@ export async function drawPin(id) {
   need(/^#[0-9a-f]{6}$/i.test(pin.ground ?? ''), 'ground')
   const [w, h] = pin.size
   const metal = METALS[pin.metal]
+  const openings = typeof pin.openings === 'function' ? pin.openings(kit) : pin.openings
   if (pin.kind === 'enamel') { need(metal, `metal ${pin.metal}`); need(['soft', 'hard', 'printed'].includes(pin.enamel), 'enamel') }
   if (['round'].includes(pin.kind)) need(w === h && !pin.cut, 'a round button is drawn in a square, with no cut')
   if (pin.cut) {
@@ -45,6 +51,13 @@ export async function drawPin(id) {
     const reach = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - w, Math.max(...ys) - h]
     need(reach.every((v) => Math.abs(v) <= 1.5), `the cut must reach all four sides of the drawing; it is off by ${reach.map((v) => v.toFixed(1))}`)
   } else if (['plaque', 'brooch', 'square'].includes(pin.kind) || (pin.kind === 'enamel' && w !== h)) need(false, 'cut')
+  for (const d of openings ?? []) {
+    need(pin.cut && pin.kind !== 'round', 'openings need a cut')
+    const across = pin.mm / w
+    const points = outlinePoints(d)
+    const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)]
+    need(Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * across >= 0.5, `opening "${d.slice(0, 30)}" is under half a millimetre across; paint it instead`)
+  }
   const layers = pin.draw({ ...kit, w, h, metal: metal?.line, struck: metal?.struck }).flat(Infinity)
   need(layers.every((part) => /^<g id="pa-/.test(part)), 'draw returns a list of layers and nothing else')
   const names = layers.map((part) => /^<g id="([^"]+)"/.exec(part)?.[1])
@@ -67,14 +80,14 @@ export async function drawPin(id) {
   for (const text of copy) need(!/—| - |eBay|listing|seller|photograph|\bphoto\b|reconstruct|frame \d/i.test(text), `showcase copy: "${text}"`)
   need(pin.about.length >= 1 && pin.about.length <= 3 && pin.blurb.length <= 110, 'about is one to three paragraphs, blurb up to 110 characters')
   // The drawing is trimmed to the pin's own edge. A button's paper runs on under the rim (`ground`).
-  const face = `<clipPath id="pin-edge"><path d="${pin.cut ?? kit.ellipse(w / 2, h / 2, w / 2, h / 2)}"/></clipPath><g clip-path="url(#pin-edge)">${body}</g>`
+  const face = `<clipPath id="pin-edge"><path clip-rule="evenodd" d="${[pin.cut ?? kit.ellipse(w / 2, h / 2, w / 2, h / 2), ...(openings ?? [])].join('')}"/></clipPath><g clip-path="url(#pin-edge)">${body}</g>`
   const svg = wrap({ w, h }, face, `<title>${escape(pin.title)}</title>`)
   need(svg.length < LIMIT, `the drawing is ${svg.length} characters, over ${LIMIT}`)
   const used = [...new Set([...body.matchAll(/(?:fill|stroke)="(#[0-9a-f]{6})"/gi)].map(([, hex]) => hex.toLowerCase()))]
   const plate = metal && [metal.line, metal.struck]
   const record = {
     id, kind: pin.kind, title: pin.title, place: pin.place, topic: pin.topic, when: pin.when, maker: pin.maker, blurb: pin.blurb, about: pin.about, details,
-    links: [...(pin.links ?? []), ...linksForSources(pin.uses ?? [], pin.links)], view: { w, h }, mm: pin.mm, sizeFrom: pin.sizeFrom, ground: pin.ground, cut: pin.cut,
+    links: [...(pin.links ?? []), ...linksForSources(pin.uses ?? [], pin.links)], view: { w, h }, mm: pin.mm, sizeFrom: pin.sizeFrom, ground: pin.ground, cut: pin.cut, openings,
     enamel: pin.enamel, metal: pin.metal, plating: metal?.line, fittingColor: pin.fittingColor,
     palette: metal && { metals: used.includes(plate[0]) ? [plate[0]] : [], struck: used.includes(plate[1]) ? [plate[1]] : [], enamels: used.filter((hex) => !plate.includes(hex)) },
     backSeen: Boolean(pin.backSeen), backing: pin.backing, post: pin.post, wire: pin.wire, clutch: pin.clutch, backColor: pin.backColor, ports: pin.ports, edgeText: pin.edgeText, backStory: pin.backStory
@@ -85,6 +98,10 @@ export async function drawPin(id) {
     problems.push(...constructionProblems(recipe))
     if (!problems.length) {
       const map = new T.Texture()
+      if (openings && recipe.kind === 'enamel-pin') {
+        const post = postPlace(recipe)
+        for (const ring of openingsMm(recipe)) need(!within(post, ring), 'the post would stand in an opening; give the pin a `post`')
+      }
       if (recipe.kind === 'enamel-pin') buildEnamelPin(recipe, { map, relief: { normal: map, finish: map } })
       else if (recipe.kind !== 'printed-button') buildDieCutPin(recipe, { map })
       archivePinModule(record, svg)
