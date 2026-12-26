@@ -9,7 +9,8 @@ import {
 } from './nations.js'
 
 const repo = (path) => new URL(`../../${path}`, import.meta.url)
-const listing = JSON.parse(readFileSync(repo('research/first-nations/federal-listing.json'), 'utf8'))
+const listing = JSON.parse(readFileSync(repo('research/first-nations/registry/federal-first-nations.json'), 'utf8'))
+const pin = JSON.parse(readFileSync(repo('research/first-nations/registry/pin.json'), 'utf8'))
 const web = (url) => /^https?:\/\//.test(url ?? '')
 
 test('every First Nation in the federal listing has exactly one record', () => {
@@ -19,6 +20,25 @@ test('every First Nation in the federal listing has exactly one record', () => {
   // Daylu Dena Council and Liard First Nation share a name in the provincial layer. They are two First Nations.
   assert.equal(nationById('daylu-dena-council').bandNumber, '1059')
   assert.equal(nationById('liard').bandNumber, '502')
+})
+
+test('the facts are the shared registry’s, copied unedited', () => {
+  assert.match(pin.commit, /^[0-9a-f]{40}$/)
+  for (const [name, hash] of Object.entries(pin.files)) {
+    const bytes = readFileSync(repo(`research/first-nations/registry/${name}`))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, `${name}: correct it in bcdatamapper, then run npm run sync:first-nations`)
+  }
+  const registry = JSON.parse(readFileSync(repo('research/first-nations/registry/nation-registry.json'), 'utf8')).filter(({ government }) => government)
+  assert.deepEqual(NATIONS.map(({ id }) => id).sort(), registry.map(({ id }) => id).sort())
+  for (const { id, canonical, website = null } of registry) assert.deepEqual([nationById(id).name, nationById(id).website], [canonical, website], id)
+})
+
+test('the logo list PGMaps reads names each Nation’s main logo', () => {
+  const { notice, nations } = JSON.parse(readFileSync(repo('public/first-nations/logos.json'), 'utf8'))
+  assert.ok(notice)
+  const held = NATIONS.filter(({ logos }) => logos.length)
+  assert.equal(Object.keys(nations).length, held.length)
+  for (const nation of held) assert.equal(nations[nation.id].file, primaryNationLogo(nation).previewFile, nation.id)
 })
 
 test('ids are unique, addressable slugs', () => {
@@ -37,11 +57,11 @@ test('ids are unique, addressable slugs', () => {
 
 test('the national governments name their villages, and the modern treaties their dates', () => {
   assert.deepEqual(nationMembers(nationById('haida-nation')).map(({ id }) => id).sort(), ['old-massett', 'skidegate'])
-  assert.deepEqual(nationMembers(nationById('nisgaa-nation')).map(({ id }) => id).sort(), ['gingolx', 'gitlaxtaamiks', 'gitwinksihlkw', 'laxgaltsap'])
+  assert.deepEqual(nationMembers(nationById('nisgaa-lisims')).map(({ id }) => id).sort(), ['gingolx', 'gitlaxtaamiks', 'gitwinksihlkw', 'laxgaltsap'])
   const dates = Object.fromEntries(NATIONS.filter(({ treaty }) => treaty).map(({ id, treaty }) => [id, treaty.effective]))
   assert.equal(dates.tsawwassen, '2009-04-03')
   assert.equal(dates.tlaamin, '2016-04-05')
-  assert.equal(dates['nisgaa-nation'], '2000-05-11')
+  assert.equal(dates['nisgaa-lisims'], '2000-05-11')
   assert.equal(Object.values(dates).filter((date) => date === '2011-04-01').length, 5, 'the five Maa-nulth First Nations')
 })
 

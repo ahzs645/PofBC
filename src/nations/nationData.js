@@ -1348,7 +1348,7 @@ export const NATION_DATA = {
         "Nisg̱a’a"
       ],
       "tribalCouncils": [],
-      "partOf": "nisgaa-nation",
+      "partOf": "nisgaa-lisims",
       "treaty": {
         "name": "Nisg̱a’a Final Agreement",
         "effective": "2000-05-11"
@@ -1529,7 +1529,7 @@ export const NATION_DATA = {
         "Nisg̱a’a"
       ],
       "tribalCouncils": [],
-      "partOf": "nisgaa-nation",
+      "partOf": "nisgaa-lisims",
       "treaty": {
         "name": "Nisg̱a’a Final Agreement",
         "effective": "2000-05-11"
@@ -1655,7 +1655,7 @@ export const NATION_DATA = {
         "Nisg̱a’a"
       ],
       "tribalCouncils": [],
-      "partOf": "nisgaa-nation",
+      "partOf": "nisgaa-lisims",
       "treaty": {
         "name": "Nisg̱a’a Final Agreement",
         "effective": "2000-05-11"
@@ -2462,7 +2462,7 @@ export const NATION_DATA = {
       ]
     },
     {
-      "id": "kitasoo-xaixais",
+      "id": "kitasoo",
       "name": "Kitasoo Xai’xais Nation",
       "kind": "first-nation",
       "aliases": [
@@ -2490,13 +2490,13 @@ export const NATION_DATA = {
       "logoStatus": "collected",
       "logos": [
         {
-          "id": "kitasoo-xaixais-logo",
+          "id": "kitasoo-logo",
           "label": "Kitasoo Xai’xais Nation logo",
           "kind": "logo",
           "kindLabel": "Logo",
           "ground": "dark",
-          "file": "first-nations/logos/kitasoo-xaixais-logo.png",
-          "previewFile": "first-nations/previews/kitasoo-xaixais-logo.webp",
+          "file": "first-nations/logos/kitasoo-logo.png",
+          "previewFile": "first-nations/previews/kitasoo-logo.webp",
           "format": "png",
           "isVector": false,
           "containsRaster": true,
@@ -2558,10 +2558,10 @@ export const NATION_DATA = {
     },
     {
       "id": "kitsumkalum",
-      "name": "Kitsumkalum",
+      "name": "Kitsumkalum First Nation",
       "kind": "first-nation",
       "aliases": [
-        "Kitsumkalum First Nation",
+        "Kitsumkalum",
         "Kitsumkalum Band"
       ],
       "bandNumber": "681",
@@ -2580,7 +2580,7 @@ export const NATION_DATA = {
       "logos": [
         {
           "id": "kitsumkalum-emblem",
-          "label": "Kitsumkalum emblem",
+          "label": "Kitsumkalum First Nation emblem",
           "kind": "emblem",
           "kindLabel": "Emblem",
           "ground": "light",
@@ -2600,7 +2600,7 @@ export const NATION_DATA = {
         },
         {
           "id": "kitsumkalum-logo-2",
-          "label": "Kitsumkalum logo",
+          "label": "Kitsumkalum First Nation logo",
           "kind": "logo",
           "kindLabel": "Logo",
           "ground": "light",
@@ -3093,7 +3093,7 @@ export const NATION_DATA = {
         "Nisg̱a’a"
       ],
       "tribalCouncils": [],
-      "partOf": "nisgaa-nation",
+      "partOf": "nisgaa-lisims",
       "treaty": {
         "name": "Nisg̱a’a Final Agreement",
         "effective": "2000-05-11"
@@ -3230,9 +3230,10 @@ export const NATION_DATA = {
     },
     {
       "id": "lhooskuz-dene",
-      "name": "Lhoosk'uz Dené Nation",
+      "name": "Lhoosk’uz Dené Nation",
       "kind": "first-nation",
       "aliases": [
+        "Lhoosk'uz Dené Nation",
         "Lhoosk'uz Dené",
         "Lhoosk'uz Dene Nation (Kluskus Indian Band)",
         "Lhoosk'uz Dene Nations (Kluskus Indian Band)",
@@ -3256,7 +3257,7 @@ export const NATION_DATA = {
       "logos": [
         {
           "id": "lhooskuz-dene-emblem",
-          "label": "Lhoosk'uz Dené Nation emblem",
+          "label": "Lhoosk’uz Dené Nation emblem",
           "kind": "emblem",
           "kindLabel": "Emblem",
           "ground": "light",
@@ -4082,7 +4083,7 @@ export const NATION_DATA = {
       ]
     },
     {
-      "id": "nisgaa-nation",
+      "id": "nisgaa-lisims",
       "name": "Nisg̱a’a Nation",
       "kind": "nation-government",
       "aliases": [
@@ -4105,13 +4106,13 @@ export const NATION_DATA = {
       "logoStatus": "collected",
       "logos": [
         {
-          "id": "nisgaa-nation-logo",
+          "id": "nisgaa-lisims-logo",
           "label": "Nisg̱a’a Lisims Government logo",
           "kind": "logo",
           "kindLabel": "Logo",
           "ground": "dark",
-          "file": "first-nations/logos/nisgaa-nation-logo.svg",
-          "previewFile": "first-nations/logos/nisgaa-nation-logo.svg",
+          "file": "first-nations/logos/nisgaa-lisims-logo.svg",
+          "previewFile": "first-nations/logos/nisgaa-lisims-logo.svg",
           "format": "svg",
           "isVector": true,
           "containsRaster": false,

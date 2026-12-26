@@ -30,6 +30,7 @@
     "build:school-districts": "node scripts/build-school-districts.mjs",
     "build:fire-previews": "python3 scripts/build_directory_previews.py fire-departments",
     "build:fire-departments": "npm run build:fire-previews --silent && python3 scripts/build_collected_display.py --fire && node scripts/build-fire-departments.mjs",
+    "sync:first-nations": "node scripts/sync-nation-registry.mjs",
     "build:first-nations": "python3 scripts/build_directory_previews.py first-nations && node scripts/build-first-nations.mjs",
     "build:event-artwork": "node scripts/build-event-artwork.mjs",
     "build:career-links": "node scripts/build-career-links.mjs",

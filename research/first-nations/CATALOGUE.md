@@ -63,9 +63,9 @@ Each logo belongs to the Nation that published it. Ask the Nation before using i
 | [Ka:'yu:'k't'h'/Che:k'tles7et'h' First Nations](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kyuquot-checleseht) | Nuučaan̓uɫ (Nuu-chah-nulth) | [Logo · PNG](../../public/first-nations/logos/kyuquot-checleseht-logo.png) |
 | [Kanaka Bar Indian Band](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kanaka-bar) | Nłeʔkepmxcín (Thompson) | [Logo · JPG](../../public/first-nations/logos/kanaka-bar-logo.jpg) |
 | [Katzie First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=katzie) | Halkomelem (Hul’q’umi’num’ / Halq'eméylem / hən̓q̓əmin̓əm̓) | [Logo · JPG](../../public/first-nations/logos/katzie-logo.jpg) |
-| [Kitasoo Xai’xais Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kitasoo-xaixais) | Sgüüx̱s (Southern Tsimshian) | [Logo · PNG](../../public/first-nations/logos/kitasoo-xaixais-logo.png) |
+| [Kitasoo Xai’xais Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kitasoo) | Sgüüx̱s (Southern Tsimshian) | [Logo · PNG](../../public/first-nations/logos/kitasoo-logo.png) |
 | [Kitselas First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kitselas) | Sm̓algya̱x (Tsimshian) | [Logo · PNG](../../public/first-nations/logos/kitselas-logo.png) |
-| [Kitsumkalum](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kitsumkalum) | Sm̓algya̱x (Tsimshian) | [Emblem · PNG](../../public/first-nations/logos/kitsumkalum-emblem.png), [Logo · PNG](../../public/first-nations/logos/kitsumkalum-logo.png) |
+| [Kitsumkalum First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kitsumkalum) | Sm̓algya̱x (Tsimshian) | [Emblem · PNG](../../public/first-nations/logos/kitsumkalum-emblem.png), [Logo · PNG](../../public/first-nations/logos/kitsumkalum-logo.png) |
 | [Klahoose First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=klahoose) | Éy7á7juuthem (Comox) | [Logo · PNG](../../public/first-nations/logos/klahoose-logo.png) |
 | [K’ómoks First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=komoks) | Éy7á7juuthem (Comox); Kwak̓wala; Pəntl’áč (Pentlatch) | [Logo · PNG](../../public/first-nations/logos/komoks-logo.png) |
 | [Kwadacha Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=kwadacha) | Tse’khene (Sekani) | [Logo · PNG](../../public/first-nations/logos/kwadacha-logo.png) |
@@ -80,7 +80,7 @@ Each logo belongs to the Nation that published it. Ask the Nation before using i
 | [Laxgalts’ap Village Government](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=laxgaltsap) | Nisg̱a’a | [Emblem · PNG](../../public/first-nations/logos/laxgaltsap-emblem.png) |
 | [Leq’á:mel First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=leqamel) | Halkomelem (Hul’q’umi’num’ / Halq'eméylem / hən̓q̓əmin̓əm̓) | [Logo · SVG](../../public/first-nations/logos/leqamel-logo.svg) |
 | [Lheidli T’enneh First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=lheidli-tenneh) | Dakelh (Carrier) | [Logo · PNG](../../public/first-nations/logos/lheidli-tenneh-logo.png) |
-| [Lhoosk'uz Dené Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=lhooskuz-dene) | Dakelh (Carrier) | [Emblem · PNG](../../public/first-nations/logos/lhooskuz-dene-emblem.png) |
+| [Lhoosk’uz Dené Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=lhooskuz-dene) | Dakelh (Carrier) | [Emblem · PNG](../../public/first-nations/logos/lhooskuz-dene-emblem.png) |
 | [Lhtako Dene Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=lhtako-dene) | Dakelh (Carrier) | No working site found |
 | [Liard First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=liard) | Danezāgé’ (Kaska) | [Logo · PNG](../../public/first-nations/logos/liard-logo.png) |
 | [Lil’wat Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=lilwat) | St̓át̓imcets (Lillooet) | [Logo · PNG](../../public/first-nations/logos/lilwat-logo.png) |
@@ -101,7 +101,7 @@ Each logo belongs to the Nation that published it. Ask the Nation before using i
 | [Nee-Tahi-Buhn Band](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=nee-tahi-buhn) | Witsuwit'en | [Logo · PNG](../../public/first-nations/logos/nee-tahi-buhn-logo.png) |
 | [Neskonlith Indian Band](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=neskonlith) | Secwepemctsín (Shuswap) | [Logo · PNG](../../public/first-nations/logos/neskonlith-logo.png) |
 | [Nicomen Indian Band](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=nicomen) | Nłeʔkepmxcín (Thompson) | [Logo · PNG](../../public/first-nations/logos/nicomen-logo.png) |
-| [Nisg̱a’a Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=nisgaa-nation) | Nisg̱a’a | [Logo · SVG](../../public/first-nations/logos/nisgaa-nation-logo.svg) |
+| [Nisg̱a’a Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=nisgaa-lisims) | Nisg̱a’a | [Logo · SVG](../../public/first-nations/logos/nisgaa-lisims-logo.svg) |
 | [Nooaitch Indian Band](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=nooaitch) | Nłeʔkepmxcín (Thompson) | [Logo · PNG](../../public/first-nations/logos/nooaitch-logo.png) |
 | [N’Quatqua](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=nquatqua) | St̓át̓imcets (Lillooet) | [Emblem · JPG](../../public/first-nations/logos/nquatqua-emblem.jpg) |
 | [Nuchatlaht First Nation](https://projects.ahmadjalil.com/PofBC/?view=first-nations&nation=nuchatlaht) | Nuučaan̓uɫ (Nuu-chah-nulth) | [Emblem · PNG](../../public/first-nations/logos/nuchatlaht-emblem.png) |

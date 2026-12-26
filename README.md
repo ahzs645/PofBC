@@ -63,8 +63,10 @@ name as it writes it, its other listed names, its languages, any modern treaty, 
 acknowledgement wording and the sources. Language, tribal council and logo filters narrow the
 directory, and Cmd+K finds any Nation, with or without accents and glottal stops.
 
-The names, languages and acknowledgement wording come from
-[PGMaps](https://pgmaps.ahmadjalil.com/dev/acknowledgement). **Each logo belongs to the Nation that
+The names, languages, websites and acknowledgement wording are a pinned copy of the registry in
+[bcdatamapper](https://github.com/ahzs645/bcdatamapper/tree/main/datascrapers/manual), which
+[PGMaps](https://pgmaps.ahmadjalil.com/dev/acknowledgement) reads too: correct them there, then run
+`npm run sync:first-nations`. **Each logo belongs to the Nation that
 published it; ask the Nation before using it.** Logos are shown as published and never recoloured for
 the dark page, and nothing here interprets what a crest means. The
 [catalogue](research/first-nations/CATALOGUE.md) lists every record, and the

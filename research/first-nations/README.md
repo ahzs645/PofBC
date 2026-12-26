@@ -3,9 +3,24 @@
 Research behind the **First Nations** view (`?view=first-nations`). The [catalogue](CATALOGUE.md)
 lists every record and whether a logo is held.
 
+## Where the facts live
+
+Names, other names, languages, websites, band numbers, treaties and acknowledgement wording are kept
+once, in the registry in [bcdatamapper](https://github.com/ahzs645/bcdatamapper/tree/main/datascrapers/manual).
+[PGMaps](https://pgmaps.ahmadjalil.com/dev/acknowledgement) reads the same file. `registry/` is a copy,
+pinned in `pin.json` to one commit; **never edit it here**: the build and the tests refuse a changed copy.
+Only the logos are PofBC's own, filed under the registry's permanent ids.
+
+To correct a Nation's name, website, language or wording, change it in bcdatamapper, merge, then run
+
+    npm run sync:first-nations              # latest main, then rebuilds; add -- <ref> for another commit
+
+It prints what was added, changed and removed. A First Nation new to the registry needs an entry in
+`identity-2026-12-25.json`, even if no logo was found.
+
 ## The list
 
-`nations.json` holds 210 records:
+The view lists the 210 registry entries with a `government`:
 
 - the 208 First Nations the Province lists, six of them with offices outside British Columbia
   (Carcross/Tagish, Champagne and Aishihik, Liard, Ross River and Teslin Tlingit in Yukon; Acho Dene
@@ -13,13 +28,7 @@ lists every record and whether a logo is held.
 - the Haida Nation and the Nisg̱a'a Nation, whose national governments speak for communities also
   listed here (`partOf`).
 
-Names, other names, languages, websites and acknowledgement wording come from the acknowledgement
-registry in [PGMaps](https://pgmaps.ahmadjalil.com/dev/acknowledgement)
-([source](https://github.com/ahzs645/PGMaps)), which quotes each page it cites. They are used as the
-registry gives them. Match a Nation to the provincial layer by band number, not by name: that layer
-calls both Liard First Nation (502) and Daylu Dena Council (1059, Lower Post) "Liard First Nation".
-
-`federal-listing.json` holds the band number, listed name and tribal councils of the 207 First Nations
+`registry/federal-first-nations.json` holds the listed name and tribal councils of the 207 First Nations
 in Indigenous Services Canada's
 [First Nations Location](https://open.canada.ca/data/en/dataset/b6567c5c-8339-4055-99fa-63f92114d9e4)
 data (updated 14 April 2026, Open Government Licence – Canada). Daylu Dena Council is not in it.
@@ -66,6 +75,8 @@ removed, delete the file, change the record's status and rebuild.
     npm run build:first-nations   # previews, data, catalogue
     npm run check:first-nations   # previews and data current, unit tests, every page renders
 
-`scripts/build-first-nations.mjs` fails if a hash, preview or source is missing, if a First Nation in
+`public/first-nations/logos.json` gives each Nation's main logo by id, for PGMaps.
+
+`scripts/build-first-nations.mjs` fails if the registry copy was edited, if a hash, preview or source is missing, if a First Nation in
 the federal listing has no record, if an SVG carries a script, or if a file in
 `public/first-nations/logos` is not used.
