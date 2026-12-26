@@ -21,7 +21,6 @@ export default {
     { part: 'Border', label: 'Diamond jubilee', words: 'The dates run across the top and the occasion runs down both sides.' }
   ],
   links: [{ label: 'Duncan identity', to: { view: 'gallery', logos: 'collected-municipality-duncan' } }, { label: 'Flag of Duncan', to: { view: 'flags', flag: 'commons-duncan-flag-2012' } }],
-  backing: { pattern: 'waffle' },
   cut: 'M61 1Q112 16 163 1Q166 0 168 3C180 24 198 35 221 41Q224 42 224 46V178C222 230 180 272 114 299Q112 300 110 299C44 272 2 230 0 178V46Q0 42 3 41C26 35 44 24 56 3Q58 0 61 1Z',
   draw(k) {
     const M = k.metal

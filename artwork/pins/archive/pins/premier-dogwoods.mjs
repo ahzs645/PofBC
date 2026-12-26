@@ -44,7 +44,7 @@ export default {
     return [
       k.layer('Ground', k.p(this.cut, k.struck)),
       at('Leaves', k.p(LEAVES.join(''), GREEN, M, 3), k.p(BRANCHES.join(''), M), k.l('M12 102L44 84M154 50Q162 62 166 74M176 53L158 66M232 65L264 88M106 176L110 164M116 178L112 164', k.struck, 1.500)),
-      at('Flowers', PETALS.map((d) => k.p(d, WHITE, M, 5)).join(''), k.c(98, 109, 18.500, M), k.c(98, 109, 14.500, MIDDLE), k.c(200, 112, 18.500, M), k.c(200, 112, 14.500, MIDDLE), k.p([98, 200].map((x, i) => [[4, 6], [9.500, 12]].map(([r, n]) => Array.from({ length: n }, (_, j) => k.ellipse(+(x + r * Math.cos(j * 6.283 / n)).toFixed(1), +(109 + 3 * i + r * Math.sin(j * 6.283 / n)).toFixed(1), 1.300)).join('')).join('')).join(''), M)),
+      at('Flowers', k.p(PETALS.join(''), M, M, 8), k.p(PETALS.join(''), WHITE, WHITE, 0.600), k.c(98, 109, 18.500, M), k.c(98, 109, 14.500, MIDDLE), k.c(200, 112, 18.500, M), k.c(200, 112, 14.500, MIDDLE), k.p([98, 200].map((x, i) => [[4, 6], [9.500, 12]].map(([r, n]) => Array.from({ length: n }, (_, j) => k.ellipse(+(x + r * Math.cos(j * 6.283 / n)).toFixed(1), +(109 + 3 * i + r * Math.sin(j * 6.283 / n)).toFixed(1), 1.300)).join('')).join('')).join(''), M)),
       at('Ribbon ends', k.p(TAILS.join(''), WHITE, M, 4)),
       at('Premier', k.p(TOP, WHITE, M, 4.500), k.pathText('PREMIER', { along: 'M76 36.500Q112 22 152 21.500Q196 22 236 39', h: 14, w: 145, ...words })),
       at('British Columbia', k.p(FOOT, WHITE, M, 4.500), k.pathText('BRITISH COLUMBIA', { along: 'M18 148Q74 210 150 211Q226 209 280 160', h: 15.500, w: 262, ...words })),

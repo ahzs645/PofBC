@@ -10,7 +10,7 @@ export default {
   kind: 'enamel', enamel: 'printed', metal: 'silver',
   size: [300, 184], mm: 25, sizeFrom: 'usual', ground: PAPER,
   blurb: 'The Northern Rockies mark under a clear dome, with the peaks shaping the top of the pin.',
-  about: ['Fort Nelson is the hub of the Northern Rockies, and its pin carries the region’s bright tourism mark with the town’s name set underneath.', 'The letters run from blue to gold and from lime to deep green. A thin green orbit loops round the last letter, and the silver edge rises to follow the mountains.'],
+  about: ['Fort Nelson belongs to the Northern Rockies, and its pin carries the region’s bright tourism mark with the town’s name set underneath.', 'The letters run from blue to gold and from lime to deep green. A thin green orbit loops round the last letter, and the silver edge rises to follow the mountains.'],
   details: [
     { part: 'Mark', label: 'Northern Rockies', words: 'Blue peaks, two lines of outlined capitals and a sweeping green loop.' },
     { part: 'Town', label: 'Fort Nelson', words: 'The town signs off in leaning navy letters at the lower right.' }

@@ -10,7 +10,7 @@ export default {
   kind: 'enamel', enamel: 'soft', metal: 'gold',
   size: [300, 300], mm: 22, sizeFrom: 'ruler', ground: TEAL, when: '1992',
   blurb: 'A derrick, a spruce and a grain elevator blaze with opportunity on the highway’s 50th birthday.',
-  about: ['The Alaska Highway was built in 1942, and in 1992 Fort St. John marked fifty years beside it with this pin.', 'One word runs over the top: OPPORTUNITY. Under it stand the things the town was built on, with an oil derrick, a forest tree and a red grain elevator in front of a burst of flame and sunlight.'],
+  about: ['The Alaska Highway was built in 1942, and in 1992 Fort St. John marked fifty years beside it with this pin.', 'One word runs over the top: OPPORTUNITY. Under it stand an oil derrick, a forest tree and a red grain elevator, all in front of a burst of flame and sunlight.'],
   details: [
     { part: 'Derrick', label: 'The derrick', words: 'White enamel shows between every brace of the tower.' },
     { part: 'Tree', label: 'The spruce', words: 'Dark green for the forest, with a gold line slanting down its side.' },

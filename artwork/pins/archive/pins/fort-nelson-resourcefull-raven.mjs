@@ -10,7 +10,7 @@ export default {
   kind: 'enamel', enamel: 'soft', metal: 'gold',
   size: [288, 300], mm: 16, sizeFrom: 'ruler', ground: WHITE,
   blurb: 'A raven in a red vest leans on a map of B.C. and waves hello.',
-  about: ['This raven is dressed for business, in a red vest and gold trousers, and it is standing just where the coast of the province should be.', 'The rest of the pin is a white map of British Columbia with a red dot for Fort Nelson. Along the top runs RESOURCEFULL, spelled with a double L on purpose: a town full of resources.'],
+  about: ['This raven is dressed for business, in a red vest and gold trousers, and it is standing just where the coast of the province should be.', 'The rest of the pin is a white map of British Columbia with a red dot for Fort Nelson. Along the top runs RESOURCEFULL, spelled with a double L, for a town full of resources.'],
   details: [
     { part: 'Raven', label: 'The raven', words: 'Beak open, one wing raised in a wave and both feet planted off the edge of the map.' },
     { part: 'Fort Nelson', label: 'Fort Nelson', words: 'The red dot sits in the far northeast corner of the province.' },

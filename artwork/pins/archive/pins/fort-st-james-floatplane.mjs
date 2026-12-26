@@ -10,7 +10,7 @@ export default {
   kind: 'enamel', enamel: 'soft', metal: 'gold',
   size: [300, 245], mm: 32, sizeFrom: 'usual', ground: GREY,
   blurb: 'A bush plane banks over on its floats, with the town’s name painted on the wings.',
-  about: ['This pin is cut to the shape of a floatplane seen from above and a little to one side, so the whole machine is there: tail, cabin windows, engine and both floats.', 'Fort St. James has a long bush flying history on Stuart Lake. Here the town gets one wing for FORT and the other for ST. JAMES.'],
+  about: ['This pin is cut to the shape of a floatplane seen from above and a little to one side, so the whole machine is there: tail, cabin windows, engine and both floats.', 'The town’s name takes both wings, with FORT on one and ST. JAMES on the other.'],
   details: [
     { part: 'Aircraft', label: 'The aircraft', words: 'Grey enamel panels divided by gold seams, like the skin of a real airframe.' },
     { part: 'Stripes', label: 'The red stripes', words: 'One band near each wingtip and a chevron round the fuselage.' },
