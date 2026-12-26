@@ -38,7 +38,7 @@ export default {
       k.layer('Train', part('train', 'white', 'green', 'tan', 'red', 'yellow', 'black', 'fine')),
       k.layer('Rose', part('rose', 'white', 'green', 'red', 'black', 'fine')),
       k.layer('Name', name(edge), name(tall)),
-      k.layer('Greeting', k.arcText('I VISITED', { cx: 150, cy: 150, r: 122, h: 19, at: -2, span: 50, font: 'arimo-700', fill: WHITE })),
+      k.layer('Greeting', k.arcText('I VISITED', { cx: 150, cy: 150, r: 122, h: 19, at: 0.5, span: 47, font: 'arimo-700', fill: WHITE })),
       k.layer('Place', k.arcText('VANCOUVER, B.C., CANADA', { cx: 150, cy: 150, r: 143.500, h: 9.500, inside: true, at: 180, span: 75, font: 'arimo-700', fill: WHITE }))
     ]
   }
