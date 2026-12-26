@@ -15,11 +15,12 @@ export const CURRENT_DISTRICTS = SCHOOL_DISTRICT_DATA.districts.map((record) => 
   aliases: cleanAliases([`SD${record.number}`, `SD ${record.number}`, `School District ${record.number}`, `School District No. ${record.number}`, ...record.aliases])
 }))
 
-// A numbered district that was abolished is its own entity. Its successor's artwork, start date
+// A district that was abolished is its own entity. Its successor's artwork, start date
 // and payroll are never inherited. In particular, numbers reused later do not identify one body.
 export const HISTORICAL_DISTRICTS = (SCHOOL_DISTRICT_DATA.historical ?? []).map((record) => ({
   ...record, current: false, kind: 'school-district',
-  title: `SD${record.number} · ${record.name}`, aliases: cleanAliases(record.aliases ?? []),
+  title: record.number == null ? `${record.name} School District` : `SD${record.number} · ${record.name}`,
+  aliases: cleanAliases(record.aliases ?? []),
   assets: record.assets ?? [], sources: record.sources ?? [], events: record.events ?? [], notes: record.notes ?? []
 }))
 export const DISTRICT_CONNECTIONS = SCHOOL_DISTRICT_DATA.connections ?? []
@@ -67,6 +68,11 @@ export const districtHistory = (record) => {
     ...(record.ended?.date ? [{ ...record.ended, type: 'abolished', title: 'District abolished', detail: record.ended.meaning }] : [])
   ].sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'))
 }
+// Use the public name at the time. A board adopting a name and a legal
+// change of name can be separate events.
+export const districtNameOn = (record, date) => districtHistory(record)
+  .find((event) => ['renamed', 'public-name-adopted'].includes(event.type) && event.previousName && event.date > date)?.previousName ?? record.name
+
 export const districtSources = (record) => {
   const sources = [
     ...(record.directoryUrl ? [{ title: 'Ministry district directory', url: record.directoryUrl }] : []),

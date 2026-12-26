@@ -1,3 +1,4 @@
+import { recordFor } from '../laws/recordLinks.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -129,6 +130,7 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
           {mapped.length > 0 && <SiteLink to={{ view: 'police', 'police-mode': 'map', area: mapped[0].number ? 'reserves' : mapped[0].id }}>
             {mapped[0].number ? 'Map scheduled reserves' : 'View on service map'}
           </SiteLink>}
+          {recordFor('police', record.id) && <SiteLink to={recordFor('police', record.id).to}>Regulation in Laws →</SiteLink>}
           {record.website && <ExternalLink href={record.website}>{record.status === 'historical' ? 'Reference website' : 'Official website'}</ExternalLink>}
         </div>
       </header>
@@ -334,6 +336,7 @@ export const PoliceView = () => {
           ? <PoliceRecordDetail key={selected.id} record={selected} place={place} onSelect={selectRecord} onClose={closeRecord} onHistory={openHistory} onFocusEvent={(id) => openHistory('all', id)} headingRef={headingRef} />
           : place.id ? <RecordNotFound noun="Service"><SiteLink to={{ view: 'police' }}>Browse all police services →</SiteLink></RecordNotFound>
             : <section aria-labelledby="police-directory-title">
+              <p><SiteLink to={recordFor('police').to}>Police Act · Powers of municipal constables →</SiteLink></p>
               <DirectoryTools label="Find police services">
                 <DirectorySearch label="Search services and places" value={place.query} placeholder="Name, community or former service" onChange={(query) => updateFilters({ query })} />
                 <DirectoryFilter label="Type of service" value={place.category} onChange={(category) => updateFilters({ category })}>

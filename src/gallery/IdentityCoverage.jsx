@@ -5,7 +5,7 @@ import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
 import { withOrganizationLinks } from '../government/organizationLinks.js'
 import {
   COVERAGE_FAMILIES, COVERAGE_STATES, IDENTITY_COVERAGE, INVERSE_RELATION_LABELS, coverageSummary, familyById,
-  filterIdentityCoverage, identitySubjectById, regionOf, relationsOf, subjectsForCollection
+  filterIdentityCoverage, hasAnnualDiagram, identitySubjectById, regionOf, relationsOf, subjectsForCollection
 } from './identityCoverage.js'
 import { initiativesForBody } from '../initiatives/initiatives.js'
 import { COMMISSION_DIRECTORIES, COMMISSION_FAMILY, commissionById } from './commissionHistory.js'
@@ -487,7 +487,7 @@ export const IdentitySubjectDetail = ({ subject, theme, onHome, onOpenRegister, 
           {subject.policeService && <SiteLink className="identity-action" to={{ view: 'police', police: subject.policeService }}>Police service and jurisdiction <span aria-hidden="true">→</span></SiteLink>}
           {subject.policeHistoryFamily && <SiteLink className="identity-action" to={{ view: 'police', 'police-mode': 'history', 'police-family': subject.policeHistoryFamily }}>Connected police history <span aria-hidden="true">→</span></SiteLink>}
           {subject.armsHolder && <SiteLink className="identity-action" to={{ view: 'arms', holder: subject.armsHolder }}>Heraldic artwork <span aria-hidden="true">→</span></SiteLink>}
-          {subject.graphNode && onOpenGovernment && <button type="button" className="identity-action" onClick={() => onOpenGovernment(subject.graphNode, subject.graphYear)}>Organization and salaries <span aria-hidden="true">→</span></button>}
+          {hasAnnualDiagram(subject) && onOpenGovernment && <button type="button" className="identity-action" onClick={() => onOpenGovernment(subject.graphNode, subject.graphYear)}>Organization and salaries <span aria-hidden="true">→</span></button>}
           {municipal?.councilMunicipality && <SiteLink className="identity-action" to={{ view: 'salaries', browse: 'council', 'council-municipality': municipal.councilMunicipality }}>Council pay <span aria-hidden="true">→</span></SiteLink>}
           {municipal && subject.salaryEmployers.map((slug) => <SiteLink key={slug} className="identity-action" to={{ view: 'salaries', employer: slug }}>Staff salaries <span aria-hidden="true">→</span></SiteLink>)}
           {municipal?.website && !links.officialUrl && <External className="identity-action" href={municipal.website}>{municipal.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</External>}
@@ -629,7 +629,7 @@ export const IdentityCollectionLinks = ({ collectionId, entryId, graphShown, his
   if (!rows.length) return false
   return <section className="identity-collection-links" aria-label="Identity context">{rows.map(({ subject, ties }) => <div key={subject.id}>
     {registerShown && <SubjectLink id={subject.id} onOpen={onOpenSubject} className="gallery__graph-link">{subject.label} in the register →</SubjectLink>}
-    {registerShown && subject.graphNode && subject.graphNode !== graphShown && onOpenGovernment && <button type="button" className="gallery__graph-link" onClick={() => onOpenGovernment(subject.graphNode, subject.graphYear)}>Open in Government →</button>}
+    {registerShown && hasAnnualDiagram(subject) && subject.graphNode !== graphShown && onOpenGovernment && <button type="button" className="gallery__graph-link" onClick={() => onOpenGovernment(subject.graphNode, subject.graphYear)}>Open in Government →</button>}
     {ties.map(({ label, relation }) => relation.type === 'charitable-partner-of' && relation.target.collectionIds?.length === 1
       ? <a key={relation.target.id} className="gallery__graph-link" href={`?view=gallery&logos=${encodeURIComponent(relation.target.collectionIds[0])}`} onClick={(event) => {
           if (onOpenCollection && plainClick(event)) {

@@ -103,8 +103,8 @@ const historical = new Map((history.historical ?? []).map((row) => [formerDistri
   assets: row.assets ?? [], events: row.events ?? [], sources: row.sources ?? [], notes: list(row.notes)
 }]))
 const connections = new Map()
-// Approval and publication are distinct events. Only the effective succession event makes an edge.
-const successionTypes = new Set(['amalgamation', 'merger', 'succession', 'absorption', 'reorganization'])
+// The date on a transfer of assets does not date a territorial change.
+const successionTypes = new Set(['amalgamation', 'partial-amalgamation', 'merger', 'succession', 'absorption', 'reorganization', 'asset-transfer-approved'])
 const pending = [...districts, ...historical.values()]
 const visited = new Set()
 for (const row of pending) {
@@ -134,6 +134,7 @@ for (const row of pending) {
       }
       const edge = { from: id, to: row.id, date: event.date, precision: event.precision, type: event.type,
         title: event.title, detail: event.detail, sourceUrl: event.sourceUrl, sourceTitle: event.sourceTitle, locator: event.locator }
+      if (event.financialDate) edge.financialDate = event.financialDate
       connections.set(`${id}:${row.id}:${event.date ?? ''}`, edge)
     }
   }

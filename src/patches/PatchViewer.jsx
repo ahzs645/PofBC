@@ -9,7 +9,8 @@ import { LIBRARY, cardLabel, loadPatchSvg, variantsOf } from './library.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
-import { PatchHistory, photosOf } from './PatchDetails.jsx'
+import { PatchHistory } from './PatchDetails.jsx'
+import { photosOf, primaryLink, selectedLink } from './patchPhotos.js'
 import sourceCrops from './sourceCrops.json'
 import { SourceOverlay } from './SourceOverlay.jsx'
 import { PatchStage } from './PatchStage.jsx'
@@ -100,6 +101,8 @@ const textured = (result, profile, finish, lightDeg, scale, canvas) => renderTex
  * @param {() => void} props.onClose
  */
 export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onClose, noun = 'patches' }) => {
+  const photos = photosOf(patch)
+  const primaryUrl = primaryLink(patch, photos)
   // How the patch is looked at is kept from one patch to the next, and for the next visit.
   const [view, setView] = useState(() => loadView(storage()))
   const set = (change) => setView((current) => { const next = { ...current, ...change }; saveView(storage(), next); return next })
@@ -150,7 +153,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
   const sourceKey = `${patch.id}:${source?.occurrenceId ?? ''}:${sourceCropUrl ?? ''}`
   const sourceAvailable = Boolean(sourceCropUrl) && failedSource !== sourceKey
   // A selected occurrence must link to its own full source, never another specimen's image.
-  const sourceUrl = source ? source.url : patch.sourceUrl || photosOf(patch).find((photo) => photo.sourceUrl)?.sourceUrl
+  const sourceUrl = source ? selectedLink(patch, source) : patch.sourceUrl || photos.find((photo) => photo.sourceUrl)?.sourceUrl
   const sourceTitle = source?.sourceKind === 'vector' ? 'Vector reference' : 'Source reference'
   const reference = patch.photo && source
     ? { sources: patch.sources.filter(entry => entry.id === source.occurrenceId) }
@@ -404,11 +407,11 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
           </nav>}
 
           <PatchHistory patch={patch} />
-          {photosOf(patch).length <= 1 && patch.sourceUrl && <p className="patch__source"><a href={patch.sourceUrl} target="_blank" rel="noreferrer">Source image</a></p>}
-          {photosOf(patch).length > 1 && (
+          {primaryUrl && <p className="patch__source"><a href={primaryUrl} target="_blank" rel="noreferrer">Source image</a></p>}
+          {photos.length > 1 && (
             <p className="patch__source">
-              Seen {patch.sightings.length} times in {photosOf(patch).length} source images:{' '}
-              {photosOf(patch).map(({ photo, sourceUrl, ids }, index) => (
+              Seen {patch.sightings.length} times in {photos.length} source images:{' '}
+              {photos.map(({ photo, sourceUrl, ids }, index) => (
                 <span key={photo}>
                   {index > 0 && ', '}
                   {sourceUrl ? <a href={sourceUrl} target="_blank" rel="noreferrer">{photo}</a> : photo}

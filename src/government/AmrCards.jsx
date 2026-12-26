@@ -1,3 +1,5 @@
+import { SiteLink } from '../site/navigation.jsx'
+import { amrToLean } from '../laws/recordLinks.js'
 // Which minister administered an Act, from BC Laws' Acts and Ministers' Responsibilities listings
 // (December 2015 onward). A date is shown only when the order in council that made the change dates
 // it; otherwise the two listings it fell between, or "listed by December 2015" for what the first
@@ -67,6 +69,7 @@ export const ActsAdministeredCard = ({ node, onOpenInstrument }) => {
       <ul className="gov-events">
         {shown.map((act) => {
           const page = pages.get(amr.actKey(act.title))
+          const law = amrToLean[act.statregId]
           const title = `${act.title} Act`.replace(/ Act Act$/, ' Act')
           return (
             <li key={act.key} className="gov-events__item">
@@ -78,6 +81,7 @@ export const ActsAdministeredCard = ({ node, onOpenInstrument }) => {
                     : act.statregId ? <SourceLink source={{ url: amr.statregUrl(act.statregId), title }} /> : title}
                   {act.partial && <span className="gov-muted"> · part of the Act</span>}
                 </span>
+                {law && <SiteLink to={{ view: 'laws', law, lawTab: 'records' }}>Act and ministry archive →</SiteLink>}
                 {act.runs.map((run, index) => <Run key={index} run={run} amr={amr} ministry="" />)}
               </span>
             </li>

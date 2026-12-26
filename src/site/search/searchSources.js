@@ -176,6 +176,17 @@ export const SEARCH_SOURCES = [
     }
   },
   {
+    id: 'laws', label: 'BC laws', view: 'laws',
+    load: async () => {
+      const { documents, recordKind } = await import('../../laws/directory.js')
+      return documents.map(law => ({
+        id: law.key, title: law.title, subtitle: recordKind(law),
+        keywords: list(law.key, law.printed, law.feature?.label, law.feature?.keywords),
+        to: { view: 'laws', law: law.key }
+      }))
+    }
+  },
+  {
     id: 'legislation', label: 'Acts and orders', view: 'government',
     load: async () => {
       const { INSTRUMENTS, TYPES } = await import('../../government/instruments.js')

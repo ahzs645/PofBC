@@ -34,7 +34,9 @@ export const frameworkById = (id) => FRAMEWORKS.find((framework) => framework.id
 export const areasIn = (framework) => AREAS.filter((area) => area.framework === framework)
 
 // Accepts a boundary id or an organization record id (the government view links by record).
-export const areaById = (id) => id ? AREAS.find((area) => area.id === id) ?? AREAS.find((area) => area.organization?.bodyId === id) ?? null : null
+export const governmentHealthId = id => id === 'vancouver-island-health' ? 'island-health' : id
+export const areaById = (id) => id ? AREAS.find((area) => area.id === id) ??
+  AREAS.find((area) => governmentHealthId(area.organization?.bodyId) === governmentHealthId(id)) ?? null : null
 
 export function assetUrl(path, base = '/') {
   return `${base.replace(/\/?$/, '/')}health-geography/${path.replace(/^\/+/, '')}`

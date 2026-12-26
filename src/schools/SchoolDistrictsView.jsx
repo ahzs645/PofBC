@@ -5,13 +5,14 @@ import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { HistoryTimeline } from '../site/HistoryTimeline.jsx'
 import { Lineage } from '../site/Lineage.jsx'
 import { SiteLink } from '../site/navigation.jsx'
+import { schoolLaw } from '../laws/listedEmployers.js'
 import { writeHistory } from '../site/browserHistory.js'
 import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
-import { CURRENT_DISTRICTS, SCHOOL_DIRECTORY_SOURCE, SCHOOL_DISTRICTS_AS_OF, DISTRICT_COUNTS, districtById, districtPlace, searchDistricts, connectionsOf, districtHistory, districtSources, formatHistoryDate, establishmentLabel, primaryDistrictLogo } from './districts.js'
+import { CURRENT_DISTRICTS, SCHOOL_DISTRICTS, districtNameOn, SCHOOL_DIRECTORY_SOURCE, SCHOOL_DISTRICTS_AS_OF, DISTRICT_COUNTS, districtById, districtPlace, searchDistricts, connectionsOf, districtHistory, districtSources, formatHistoryDate, establishmentLabel, primaryDistrictLogo } from './districts.js'
 import './schools.css'
 import { SourceList } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
@@ -54,20 +55,28 @@ const Logo = ({ district, className = '' }) => {
   if (drawn) return <div className={`schools__logo schools__logo--art ${className}`} data-ground={drawn.ground} title={drawn.kind === 'Reconstruction' ? 'Vector reconstruction' : undefined}><Art entry={drawn} /></div>
   const asset = primaryDistrictLogo(district)
   return <div className={`schools__logo ${className}`} data-dark={asset?.darkBackground || asset?.displayBackground || undefined} data-empty={asset ? undefined : ''}>
-    {asset ? <img src={assetUrl(asset.previewFile ?? asset.file)} alt={`${district.name} logo`} loading="lazy" /> : <span className="schools__number" aria-label="Logo not yet collected">SD<span>{district.number}</span></span>}
+    {asset ? <img src={assetUrl(asset.previewFile ?? asset.file)} alt={`${district.name} logo`} loading="lazy" /> : <span className="schools__number" aria-label="Logo not yet collected">{district.number == null ? '—' : <>SD<span>{district.number}</span></>}</span>}
   </div>
 }
 
 const cardDate = (district) => {
   if (district.established?.date) return `${establishmentLabel(district)} ${formatHistoryDate(district.established.date)}`
-  const merged = !district.current && connectionsOf(district.id).successors[0]
-  return merged ? `Merged into ${merged.district.name} ${formatHistoryDate(merged.date)}` : 'Establishment date not yet verified'
+  const successors = connectionsOf(district.id).successors
+  if (successors.length > 1) {
+    const names = successors.map((link) => districtNameOn(link.district, link.date)).sort()
+    return `Divided between ${names.join(' and ')} on ${formatHistoryDate(successors[0].date)}`
+  }
+  const [merged] = successors
+  if (merged?.type === 'asset-transfer-approved') {
+    return `Assets to ${districtNameOn(merged.district, merged.date)} · Approved ${formatHistoryDate(merged.date)}`
+  }
+  return merged ? `Merged into ${districtNameOn(merged.district, merged.date)} ${formatHistoryDate(merged.date)}` : 'Establishment date not yet verified'
 }
 
 const DistrictCard = ({ district, place }) => <SiteLink className="schools__card" to={districtPlace(district, preserved(place))}>
   <Logo district={district} />
   <div className="schools__card-copy">
-    <span className="schools__eyebrow">SD {district.number}{district.current ? '' : ' · Former district'}</span>
+    <span className="schools__eyebrow">{district.number == null ? 'Former district' : <>SD {district.number}{district.current ? '' : ' · Former district'}</>}</span>
     <h3>{district.name}</h3>
     <p>{cardDate(district)}</p>
   </div>
@@ -76,11 +85,13 @@ const DistrictCard = ({ district, place }) => <SiteLink className="schools__card
 // A neighbouring district in the site's shared lineage (site/Lineage.jsx).
 const connection = (link, place, relation) => ({
   key: link.from + link.to,
-  eyebrow: `SD ${link.district.number}`,
-  name: <SiteLink to={districtPlace(link.district, preserved(place))}>{link.district.name}</SiteLink>,
-  relation,
+  eyebrow: link.district.number == null ? 'Former district' : `SD ${link.district.number}`,
+  name: <SiteLink to={districtPlace(link.district, preserved(place))}>{districtNameOn(link.district, link.date)}</SiteLink>,
+  relation: link.type === 'asset-transfer-approved' ? 'Transfer of assets approved' : relation,
   date: formatHistoryDate(link.date),
-  source: { title: link.sourceTitle ?? 'Source', url: link.sourceUrl, locator: link.locator }
+  note: link.type === 'asset-transfer-approved'
+    ? 'The land was already part of Alberni. The date it joined is unknown.'
+    : link.financialDate && `Assets and liabilities transferred on ${formatHistoryDate(link.financialDate)}.`
 })
 
 const DistrictConnections = ({ district, place }) => {
@@ -89,21 +100,34 @@ const DistrictConnections = ({ district, place }) => {
     <div className="schools__section-heading"><h3 id="district-connections-title">Predecessors and successors</h3></div>
     {predecessors.length || successors.length
       ? <Lineage level={4}
-          predecessors={predecessors.map((link) => connection(link, place, 'Merged into this district'))}
-          successors={successors.map((link) => connection(link, place, 'This district merged into it'))}
-          emptyPredecessors="None found in the sources so far."
-          emptySuccessors={district.current ? 'None. It is a current district.' : 'None found in the sources so far.'} />
-      : <p className="schools__empty">No earlier or later district found in the sources so far.</p>}
+          predecessors={predecessors.map((link) => connection(link, place, link.type === 'partial-amalgamation' ? 'Part joined this district' : 'Merged into this district'))}
+          successors={successors.map((link) => connection(link, place, link.type === 'partial-amalgamation' ? 'Received part of this district' : 'This district merged into it'))}
+          emptyPredecessors="No earlier district recorded."
+          emptySuccessors={district.current ? 'This is a current district.' : 'No later district recorded.'} />
+      : <p className="schools__empty">No earlier or later district recorded.</p>}
   </section>
 }
 
+// The same district can receive territory or assets on different dates.
+const changes = SCHOOL_DISTRICTS.flatMap(district => {
+  const groups = new Map()
+  for (const link of connectionsOf(district.id).predecessors) {
+    const id = [district.id, link.date, link.type].join(':')
+    if (!groups.has(id)) groups.set(id, { id, district, date: link.date, type: link.type, links: [] })
+    groups.get(id).links.push(link)
+  }
+  return [...groups.values()]
+}).sort((a, b) => a.date.localeCompare(b.date))
+
 const AmalgamationOverview = ({ place }) => {
-  const rows = CURRENT_DISTRICTS.map((district) => ({ district, links: connectionsOf(district.id).predecessors })).filter((row) => row.links.length)
-  return <Disclosure className="schools__amalgamations" summary="Amalgamations" hint={`${rows.length} current districts formed from ${DISTRICT_COUNTS.connections} earlier ones`}>
-    <ul>{rows.map(({ district, links }) => <li key={district.id}>
+  return <Disclosure className="schools__amalgamations" summary="District changes" hint={`${DISTRICT_COUNTS.historical} former districts · ${DISTRICT_COUNTS.connections} links`}>
+    <ul>{changes.map(({ id, district, links, type, date }) => <li key={id}>
       <div className="schools__merger-predecessors">{links.map((link) => <SiteLink key={link.from} to={districtPlace(link.district, preserved(place))}>{link.district.title}</SiteLink>)}</div>
       <span className="schools__merger-arrow" aria-hidden="true">→</span>
-      <div className="schools__merger-successor"><SiteLink to={districtPlace(district, preserved(place))}>{district.title}</SiteLink><span>Amalgamated {formatHistoryDate(links[0].date)} · <External href={links[0].sourceUrl}>{links[0].sourceTitle ?? 'Source'}</External></span></div>
+      <div className="schools__merger-successor">
+        <SiteLink to={districtPlace(district, preserved(place))}>SD{district.number} · {districtNameOn(district, date)}</SiteLink>
+        <span>{type === 'asset-transfer-approved' ? 'Asset transfer approved' : type === 'partial-amalgamation' ? 'Part joined' : 'Amalgamated'} {formatHistoryDate(date)}</span>
+      </div>
     </li>)}</ul>
   </Disclosure>
 }
@@ -182,13 +206,27 @@ const DistrictLogos = ({ district }) => {
 </section>
 }
 
+const LabourSchedule = ({ id }) => {
+  const entry = schoolLaw(id)
+  return entry && <div className="schools__actions">
+    <SiteLink to={entry.to}>{entry.label} →</SiteLink>
+  </div>
+}
+
 const DistrictDetail = ({ district, place }) => <article className="schools__detail">
   <Breadcrumbs label="School Districts" steps={[{ label: 'All school districts', to: districtPlace(null, preserved(place)) }, { label: district.name }]} />
-  <header className="schools__detail-head"><div><p className="schools__eyebrow">{district.current ? 'School district' : 'Former school district'}</p><h2>{district.name}</h2><p className="schools__detail-subtitle">School District No. {district.number}</p>{district.legalName && <p className="schools__muted">{district.legalName}</p>}
+  <header className="schools__detail-head"><div><p className="schools__eyebrow">{district.current ? 'School district' : 'Former school district'}</p><h2>{district.name}</h2>{district.number != null && <p className="schools__detail-subtitle">School District No. {district.number}</p>}{district.legalName && <p className="schools__muted">{district.legalName}</p>}
     <div className="schools__detail-facts"><div><span>{district.established?.date ? establishmentLabel(district) : 'Established'}</span><strong>{district.established?.date ? formatHistoryDate(district.established.date) : 'Not yet verified'}</strong></div>{district.ended?.date && <div><span>Abolished</span><strong>{formatHistoryDate(district.ended.date)}</strong></div>}<div><span>Logos</span><strong>{district.assets.length ? `${district.assets.length} ${district.assets.length === 1 ? 'file' : 'files'}` : 'None collected yet'}</strong></div></div>
     {district.established?.disputed && <p className="schools__date-note">Sources give different dates. See the dated claims and evidence in the history below.</p>}
     {district.established?.kind === 'institutional-origin' && <p className="schools__date-note">This records an institutional origin; the formation of the modern numbered district is a separate research question.</p>}
     <div className="schools__actions">{district.officialUrl && <External href={district.officialUrl}>Official website</External>}{district.employerSlug && <SiteLink to={{ view: 'salaries', employer: district.employerSlug }}>Open in Salaries →</SiteLink>}{district.current && <SiteLink to={{ view: 'government', mode: 'related', node: district.id }}>Open in Government →</SiteLink>}</div>
+    {district.current && <div className="schools__actions">
+      {district.number === 93
+        ? <SiteLink to={{ view: 'laws', law: '213_99', section: 'body:3', lawTab: 'sections' }}>Francophone school district · Section 3 →</SiteLink>
+        : <SiteLink to={{ view: 'laws', law: '213_99', section: 'body:5', lawDistrict: String(district.number) }}>Francophone trustee elections · Schedule A →</SiteLink>}
+      <SiteLink to={{ view: 'laws', law: '96412', section: 'body:65' }}>School Act · Boards of education →</SiteLink>
+    </div>}
+    <LabourSchedule id={district.id} />
   </div><Logo district={district} className="schools__hero-logo" /></header>
   <nav className="schools__section-nav" aria-label="District sections"><a href="#district-connections">Connections</a><a href="#district-history">History</a><a href="#district-logos">Logos</a><a href="#district-sources">Sources</a></nav>
   <DistrictConnections district={district} place={place} /><DistrictTimeline district={district} /><DistrictLogos district={district} />

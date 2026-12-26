@@ -10,6 +10,8 @@
 import { CURRENT_BODIES, CONTINUING_MINISTRIES, CURRENT_AS_OF, BODY_CHECKED } from './currentData.js'
 import { APPOINTMENTS, BODY_TRANSFERS, CABINET, DEPUTIES, HANDOVER, REORGANIZED, TRANSFERS } from './cabinet2026.js'
 import { EVENT_SOURCES, eventsFor, operatingNameIn } from './events.js'
+import { indexHospitalTransfers, transferClaim } from './hospitalTransfers.js'
+import { datesInText, formatDate } from '../site/dates.js'
 import { LIEUTENANT_GOVERNORS_OFFICIAL, PARLIAMENT_43, STAFFING } from './atlasData.js'
 import { episodesIn, fold, forerunnerIn, MINISTRY_EPISODES, predecessorsOf, slugify, successorsOf } from './episodes.js'
 import { ELECTIONS, LIEUTENANT_GOVERNORS, PENDING_ELECTION, PREMIERS } from './timelineData.js'
@@ -150,6 +152,8 @@ export const responsibilitySighting = (record) => (record?.responsible ?? [])
   .filter(([, from, , source]) => from && source !== null && source !== undefined)
   .map(([, from]) => String(from))
   .sort()[0] ?? null
+
+export const hospitalTransfersFor = indexHospitalTransfers(LOCAL_BODIES, HISTORICAL_BODIES, { dayOf, startOf, lifespanOf })
 
 /** A life in years, for a search result or a list: "1980–1985", "known 1983–1985", "1994–?". */
 export const lifeYears = (life) => {
@@ -829,6 +833,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
         }
       } else if (!stands(life.from, record.ended)) continue
       const nameRow = (record.names ?? []).find(([, from, to]) => (!from || startOf(from) <= day) && (!to || startOf(to) > day))
+      const foundingName = record.names?.find(([, from]) => from === record.established)?.[0] ?? record.name
       const governance = (record.governance ?? []).filter(([from]) => startOf(from) <= day).at(-1) ?? null
       add({
         id: record.id,
@@ -848,11 +853,12 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
         present,
         events: eventsFor([record.id]),
         evidence: [
-          claim(`${record.name}, from ${record.established}${record.ended ? ` to ${record.ended}` : ''}`, historySource(record.source), meaningNote({ establishedMeaning: record.establishedMeaning })),
-          record.ended && record.endedSource !== undefined ? claim(`Ended ${record.ended}`, historySource(record.endedSource), meaningNote({ ended: record.ended, endedMeaning: record.endedMeaning })) : null,
-          record.lastSeen ? claim(`Last shown standing ${record.lastSeen[0]}${record.lastSeen[3] ? ` (${record.lastSeen[3]})` : ''}; its later legal status is untraced`, historySource(record.lastSeen[1]), record.lastSeen[2] ? { note: record.lastSeen[2] } : {}) : null,
-          ...(record.governance ?? []).map(([from, rule, source, locator]) => claim(`From ${from}: ${rule}`, historySource(source), locator ? { note: locator } : {})),
-          ...(record.transfers ?? []).map(([to, type, date, scope, conditions, source, locator]) => claim(`${String(type).replace(/_/g, ' ')} ${to}${date ? ` on ${date}` : ''}${scope ? ` (${scope})` : ''}${conditions ? `: ${conditions}` : ''}`, historySource(source), locator ? { note: locator } : {}))
+          claim(`Incorporated as ${foundingName} on ${formatDate(record.established)}`, historySource(record.source), meaningNote({ establishedMeaning: record.establishedMeaning })),
+          record.ended && record.endedSource !== undefined ? claim(`Ended ${formatDate(record.ended)}`, historySource(record.endedSource), meaningNote({ ended: record.ended, endedMeaning: record.endedMeaning })) : null,
+          record.lastSeen ? claim(`Last confirmed on ${formatDate(record.lastSeen[0])}. ${record.lastSeen[3] ? datesInText(record.lastSeen[3]) + ' ' : ''}Its later legal status is untraced.`, historySource(record.lastSeen[1]), record.lastSeen[2] ? { note: record.lastSeen[2] } : {}) : null,
+          ...(record.governance ?? []).map(([from, rule, source, locator]) => claim(`From ${formatDate(from)} · ${datesInText(rule)}`, historySource(source), locator ? { note: locator } : {})),
+          ...hospitalTransfersFor(record.id).filter((row) => row.direction === 'To').map((row) =>
+            claim(transferClaim(row), historySource(row.source), row.locator ? { note: row.locator } : {}))
         ].filter(Boolean)
       })
     }

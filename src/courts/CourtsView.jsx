@@ -1,3 +1,4 @@
+import { courtToLean } from '../laws/recordLinks.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
@@ -23,6 +24,10 @@ const Sources = ({ sourceIds = [] }) => {
   return sources.length > 0 ? <ol className="courts__sources">{sources.map((source) => <li key={source.id || source.url}>
     <ExternalLink href={source.url}>{source.title}</ExternalLink>
     {source.publisher && <span>{source.publisher}</span>}
+    {courtToLean[source.id] && <span>Open in Laws{' '}
+      {courtToLean[source.id].sections.map(site =>
+        <SiteLink key={site} to={{ view: 'laws', law: courtToLean[source.id].key, section: site }}>§ {site.slice(5)}{' '}</SiteLink>)}
+    </span>}
   </li>)}</ol> : null
 }
 

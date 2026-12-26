@@ -1,3 +1,4 @@
+import { treatyAct } from '../laws/recordLinks.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -89,6 +90,9 @@ const About = ({ nation }) => {
       {parent && <Fact label="Part of"><SiteLink to={nationPlace(parent)}>{parent.name}</SiteLink></Fact>}
       {members.length > 0 && <Fact label="Village governments">{members.map((member, at) => <span key={member.id}>{at > 0 && '; '}<SiteLink to={nationPlace(member)}>{member.name}</SiteLink></span>)}</Fact>}
       {nation.treaty && <Fact label="Modern treaty">{nation.treaty.name}, in effect {formatDate(nation.treaty.effective)}</Fact>}
+      {treatyAct(nation.id) && <Fact label="Provincial implementing Act">
+        <SiteLink to={{ view: 'laws', law: treatyAct(nation.id), section: 'body:3' }}>Section 3 · Effect of the final agreement →</SiteLink>
+      </Fact>}
       {nation.tribalCouncils.length > 0 && <Fact label="Tribal council, as listed federally">{nation.tribalCouncils.join('; ')}</Fact>}
       {nation.bandNumber && <Fact label="Federal band number">{nation.bandNumber}</Fact>}
       {nation.fireDepartments.length > 0 && <Fact label="Fire department">{nation.fireDepartments.map(({ id, name }, at) => <span key={id}>{at > 0 && '; '}<SiteLink to={{ view: 'fire-departments', fire: id }}>{name}</SiteLink></span>)}</Fact>}

@@ -1,3 +1,5 @@
+import { recordFor } from '../laws/recordLinks.js'
+import { SiteLink } from '../site/navigation.jsx'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink } from '../site/SourceList.jsx'
@@ -37,6 +39,7 @@ export const PoliceEventCard = ({ event, onSelect, onFocus, currentId, compact =
       <span className="police-history__status" data-status={event.status}>{POLICE_EVENT_STATUSES[event.status]}</span>
     </div>
     <Heading>{event.title}</Heading>
+    {recordFor('police', event.id) && <SiteLink to={recordFor('police', event.id).to}>Source in Laws →</SiteLink>}
     <p className="police-history__area">{event.area}</p>
     {event.newName && <dl className="police-history__names">{event.previousName && <div><dt>Earlier name</dt><dd>{event.previousName}</dd></div>}<div><dt>{event.nameKind === 'public-working-name' ? 'Public working name' : 'Continued as'}</dt><dd>{event.newName}</dd></div></dl>}
     {flow && <div className="police-history__flow" aria-label={`Organizations involved in ${event.title}`}>

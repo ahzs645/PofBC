@@ -1,3 +1,4 @@
+import { instrumentToLean } from '../laws/recordLinks.js'
 // A body's legislation and policy, and each instrument's own page: the bodies it established,
 // continued, reorganized or ended, and the dated events that cite it. A relationship is shown only as
 // its evidence states it; today's legal basis is never presented as a founding.
@@ -83,6 +84,7 @@ export const LegislationCard = ({ node, onOpen }) => {
 /** An instrument's own page: what it is, the bodies it stands in a relationship to, and its dated events. */
 export const InstrumentCard = ({ instrument, onGo, onClose }) => {
   const groups = bodiesOfInstrument(instrument)
+  const law = instrumentToLean[instrument.id]
   const name = (id) => lifeOf(id)?.name ?? relatedBodyById(id)?.name ?? id
   // A body outside government opens in the related bodies catalogue, not on the timeline.
   const bodyLink = (id, from) => relatedBodyById(id)
@@ -93,6 +95,7 @@ export const InstrumentCard = ({ instrument, onGo, onClose }) => {
     <section className="gov-card">
       <p className="gov-muted">{TYPES[instrument.type]}{instrument.citations.length ? ` · ${instrument.citations.join('; ')}` : ''}</p>
       <h2 className="gov-card__heading">{instrument.title}</h2>
+      {law && <p><SiteLink to={{ view: 'laws', law }}>Find this document in Laws →</SiteLink></p>}
       <button type="button" className="gov-link-button" onClick={onClose}>Close</button>
       {groups.map((group) => (
         <div key={group.kind}>

@@ -11,6 +11,7 @@ import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
 import './fire.css'
+import { fireDepartmentLinks } from './departmentLinks.js'
 import {
   FIRE_COUNTS, FIRE_REGIONS, FIRE_ROSTER_AS_OF, FIRE_ROSTER_SOURCE, FIRE_SHOW_OPTIONS, FIRE_SORT_OPTIONS, LOGO_STATUS_NOTES,
   fireDepartmentById, fireDepartmentPlace, fireDepartmentPlaceLine, fireDepartmentSources, primaryFireLogo, searchFireDepartments
@@ -129,7 +130,7 @@ const DepartmentDetail = ({ department, place }) => <article className="fire__de
     <div className="fire__actions">
       {department.website && <ExternalLink href={department.website}>Official website</ExternalLink>}
       {department.operatorSource && <ExternalLink href={department.operatorSource.url}>Operator’s page</ExternalLink>}
-      {department.links.map((link) => <SiteLink key={link.label} to={link.to}>{link.label} →</SiteLink>)}
+      {fireDepartmentLinks(department).map((link) => <SiteLink key={link.label} to={link.to}>{link.label} →</SiteLink>)}
     </div>
   </div><Logo department={department} className="fire__hero-logo" /></header>
   <nav className="fire__section-nav" aria-label="Department sections"><a href="#department-emblems">Emblems</a><a href="#department-halls">Halls</a><a href="#department-sources">Sources</a></nav>

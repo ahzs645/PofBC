@@ -19,6 +19,10 @@ outlined exports and PDFs all work, with slightly different letterforms. Builds 
 `FONT_REQUIRED` set still require Helvetica. `npm run shots:salaries` screenshots the salary
 pages at phone and desktop widths and counts their words (needs Playwright with Chromium).
 
+## Laws
+
+Choose **Laws** or open `?view=laws`. Explore 12 illustrated topics, search 3,334 laws and historical entries, or see which ministry looks after an Act. Try **BC Parks plates** to follow the money or **Driving on the right** to compare two traffic districts in 1920. The [reader guide](docs/laws.md) covers search, examples and dates.
+
 ## Courts and tribunals
 
 The **Courts & Tribunals** view (`?view=courts`) maps court, tribunal and administrative review

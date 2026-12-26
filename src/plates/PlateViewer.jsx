@@ -1,3 +1,4 @@
+import { lawsForPlate, lawLink } from '../laws/links.js'
 // One licence plate: drawn large by PlateForge's renderer, with its serial and appearance fields to
 // edit. Editing here is for looking; the full editor (lettering, decals, batches) is a link away in
 // PlateForge. The plate can also be shown as an object (PlateModel.jsx), built in 3D from the same
@@ -188,6 +189,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
   const invalid = format.validate?.(parts) ?? null
   const badge = statusBadge(format)
   const mark = markOnPlate(format.id)
+  const law = lawsForPlate(format.id)
   const fields = format.fields.filter((field) => field.key !== 'finish')
   const serial = fields.find(isText)
 
@@ -343,6 +345,8 @@ export const PlateViewer = ({ region, format, family, section, position, previou
             {format.pattern && <> · <span className="plate__pattern">{format.pattern.replace(/\s*·\s*syntax only$/, '')}</span></>}
             {badge && <span className="plates__status">{badge}</span>}
           </p>
+          {law && <p className="plate__mark"><SiteLink to={law.to}>{law.label} →</SiteLink></p>}
+          {format.id === 'parks-kermode' && <p className="plate__mark"><SiteLink to={lawLink('96380', 'body:6.1')}>The Spirit Bear in BC law →</SiteLink></p>}
           {mark && <p className="plate__mark"><SiteLink to={mark.to}>{mark.label} →</SiteLink> {mark.note}</p>}
 
           <div className="plate__fields">

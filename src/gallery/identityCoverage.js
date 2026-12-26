@@ -5,6 +5,7 @@ import { GALLERY_COLLECTIONS, entriesOfNode } from './collections.js'
 import { COLLECTION_RESEARCH, nodesOf } from './collectedCollections.js'
 import { COMMISSION_FAMILY, COMMISSION_HISTORIES, commissionById } from './commissionHistory.js'
 import { COLLECTING } from './collectingData.js'
+import { withPublicationSightings } from './publicationSightings.js'
 
 export const COVERAGE_STATES = {
   'native-vector': { label: 'Vector artwork held', description: 'At least one source vector is in the gallery. This does not establish every era or an adoption date.' },
@@ -115,12 +116,18 @@ const additionalCommissions = COMMISSION_HISTORIES.filter(({ id }) => !registere
   nextAction: 'Locate a dated publication bearing this commission’s own artwork.'
 }))
 
-export const IDENTITY_COVERAGE = buildIdentityCoverage([...registered, ...additionalCommissions], GALLERY_COLLECTIONS)
+const subjectsWithEvidence = [...registered, ...additionalCommissions].map(withPublicationSightings)
+export const IDENTITY_COVERAGE = buildIdentityCoverage(subjectsWithEvidence, GALLERY_COLLECTIONS)
   .map((subject) => !subject.hasArtwork && subject.sourceLocated
     ? { ...subject, state: 'source-located', stateLabel: COVERAGE_STATES['source-located'].label }
     : subject)
 const byId = new Map(IDENTITY_COVERAGE.map((subject) => [subject.id, subject]))
 export const identitySubjectById = (id) => byId.get(id) ?? null
+
+// The annual graph cannot show a body whose entire recorded term fell between year ends.
+export const hasAnnualDiagram = (subject) => Boolean(subject.graphNode &&
+  !(subject.legacy && subject.from != null && subject.from === subject.to))
+
 // These display names and artwork owners differ from their timeline IDs.
 export const identitySubjectForNode = (node) => {
   if (node.id === 'sub-liquor-and-cannabis-regulation-branch' && node.name === 'Liquor Control and Licensing Branch') {

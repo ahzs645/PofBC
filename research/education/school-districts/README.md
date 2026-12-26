@@ -12,7 +12,7 @@ Start with the [illustrated catalogue](CATALOGUE.md), the [November 25 vector re
 | Dated establishment or institutional-origin claims | 52: 46 with day precision and 6 with year precision |
 | Unresolved current establishment dates | 8, with historical evidence retained in their timelines |
 | Original-OIC-supported 1996 amalgamations | 15, creating 31 predecessor-to-successor connections |
-| Historical predecessor records | 31 immediate predecessors abolished by those orders |
+| Historical predecessor records | 64, including 33 earlier districts and 31 abolished in 1996. The 66 links cover 65 dated changes of territory and one approval for an asset transfer. |
 | Original 1946 archival district index | 74 numbered districts with original names and Gazette page locators |
 | Current primary logos | 60: 31 vector and 29 raster |
 | Additional logo assets | 111: 106 further files for current districts (alternates, variants, earlier designs and related programme artwork) and 5 former-district marks |
@@ -20,7 +20,7 @@ Start with the [illustrated catalogue](CATALOGUE.md), the [November 25 vector re
 | Brand-history events | 12 sourced events in the logo research records |
 | Recruitment-profile logo fallbacks | 2, explicitly labelled for SD50 and SD85 |
 
-These figures are derived from [history.json](history.json), [logos.json](logos.json), and the [generated catalogue](../../../public/education/school-districts/catalogue.json). The 31 predecessor records establish the immediate 1996 lineage. The earlier logo files document marks used by current districts, and the predecessor artwork remains open.
+These figures are derived from [history.json](history.json), [logos.json](logos.json), and the [generated catalogue](../../../public/education/school-districts/catalogue.json).
 
 ## Reading a formation date
 
@@ -28,19 +28,20 @@ The establishment fields preserve the source's precision and meaning. A year-onl
 
 | Kind | Interpretation |
 | --- | --- |
-| `legal-creation` | The effective creation date stated in an original legal instrument. This applies to the 15 documented 1996 amalgamations. |
+| `legal-creation` | The effective creation date stated in an original legal instrument. For current districts this applies to Vancouver Island North and Vancouver Island West in 1965 and the 15 documented 1996 amalgamations. |
 | `reported-establishment` | A date reported by the district or another retained historical source. Its source and qualifications remain attached. |
 | `institutional-origin` | An earlier institutional or authority origin, which may precede the current numbered district or its later legal constitution. |
 | `unresolved` | The inspected evidence does not establish a sufficiently supported formation date. |
 
 The eight unresolved current dates are **SD28 Quesnel, SD41 Burnaby, SD45 West Vancouver, SD46 Sunshine Coast, SD47 qathet, SD54 Bulkley Valley, SD61 Greater Victoria, and SD63 Saanich**. Each has an original numbered-district boundary notice in its timeline. The [18 April 1946 Gazette](https://archive.org/details/governmentgazett86nogove_m4u8) dates those notices **12 April 1946**, but does not separately state legal commencement. Notice, publication, and effective creation dates therefore remain distinct.
 
-The `disputed` flag identifies four unresolved source disagreements:
+The `disputed` flag identifies five differences between sources.
 
 | District | Retained claims and qualification |
 | --- | --- |
 | SD75 Mission | Audited accounts report 12 April 1946, while the original 1946 Gazette identifies SD34 Abbotsford-Mission. The original instrument for Mission's later separation remains outstanding. |
 | SD81 Fort Nelson | Accounts report an origin in 1955; a 1962 OIC cites an establishment instrument dated 20 April 1959. A possible later constitution has not been resolved. |
+| SD85 Vancouver Island North | The [creation minute](HISTORY-NOTES.md#sd85-vancouver-island-north) gives 1 January 1965. The district’s 2025 accounts give 1 July 1965. |
 | SD92 Nisga’a | Audited accounts and the facilities plan support 1 January 1975. Other district publications give 1974 or 1976. |
 | SD93 CSF | The original francophone authority is documented in 1995; the financial accounts separately report 3 January 1996. Later jurisdiction changes are separate milestones. |
 
@@ -50,7 +51,11 @@ The institutional-origin label applies to **SD70 Pacific Rim (1887)**, **SD81 Fo
 
 All **15 documented 1996 amalgamations took effect on 2 December 1996**. The orders approved on 25 July and 15 August are retained as separate events; their approval dates do not create additional lineage edges. The [merger table](CATALOGUE.md#the-1996-amalgamations) links each successor and its named predecessors to the original OIC. Each predecessor's abolition date is a sourced date object.
 
-District numbers are reused. For example, historical **SD58 McBride** and current **SD58 Nicola-Similkameen** are different entities. The [1946 index](gazette-1946-district-index.json) also includes SD5 Creston, SD6 Kootenay Lake, SD8 Slocan, SD20 Salmon Arm, SD67 Ladysmith, SD73 Alert Bay, and SD74 Quatsino. Join records through their explicit identity and source-qualified relationship, rather than the district number alone.
+The [earlier district changes](HISTORY-NOTES.md#earlier-district-changes) include seven districts that formed Vancouver Island West, six that joined Stikine and the two districts that joined Creston-Kaslo. For Slocan and Ladysmith, the dates when their areas were divided and the later dates when their assets and liabilities passed to their successors are recorded separately. The entry for Sarita River dates approval of an asset transfer. Its land was already part of Alberni by then.
+
+The former **SD51 Portland Canal** and **SD53 Terrace** joined [SD88 Skeena-Cassiar](HISTORY-NOTES.md#portland-canal-terrace-and-skeena-cassiar) in 1968. SD88 became Terrace in 1975 and joined SD80 Kitimat to form SD82 Coast Mountains in 1996.
+
+The former **SD58 McBride** was abolished on 30 June 1970. Its entire area joined **SD57 Prince George** on [1 July 1970](HISTORY-NOTES.md#mcbride-and-prince-george). The number 58 was reused in 1996 for **Nicola Similkameen**, formed from Princeton and Merritt. The [1946 index](gazette-1946-district-index.json) contains other reused numbers. Follow the named district and its documented links when tracing a predecessor.
 
 The 74-entry index is a transcription aid for the original Gazette roster. It does not assert that all 74 entries have been connected to present-day successors or that their notice dates establish formation dates.
 

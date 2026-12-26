@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { collectionById, entriesOf, entriesOfNode, childCollectionsOf } from './collections.js'
-import { galleryHistoryOf } from './galleryHistory.js'
+import { collectionGraphTarget, galleryHistoryOf } from './galleryHistory.js'
 
 test('an operating name change is one collection, an era for each name, with the earlier name’s link kept', () => {
   const [next] = galleryHistoryOf('bc-safety-authority').successors
@@ -145,4 +145,12 @@ test('ITAC’s official vector leads the collection and reconstructions keep the
     assert.ok(galleryHistoryOf(before.graphNode).successors.some((row) => row.collection === after && row.type === type && row.date === date))
     assert.ok(galleryHistoryOf(after.graphNode).predecessors.some((row) => row.collection === before && row.type === type && row.date === date))
   }
+})
+
+test('Government links keep explicit years, inherit matching profiles and omit absent graph targets', () => {
+  const target = (id) => collectionGraphTarget(collectionById(id))
+  assert.deepEqual(target('bc-ferries'), { node: 'bc-ferry-corporation', year: 2002 })
+  assert.deepEqual(target('health-program-signatures'), { node: 'ministry-of-health-services-2001', year: 2003 })
+  assert.deepEqual(target('collected-bc-steamship-company'), { node: 'bc-steamship-company' })
+  assert.equal(target('collected-registrar-of-lobbyists'), null)
 })

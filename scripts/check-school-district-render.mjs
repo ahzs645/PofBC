@@ -36,6 +36,8 @@ try {
       assert.ok(existsSync(resolve(root, 'public', src.slice('/PofBC/'.length))), `${district.id}: ${src}`)
     }
     if (district.current) {
+      const destination = district.number === 93 ? 'body%3A3&amp;lawTab=sections' : `body%3A5&amp;lawDistrict=${district.number}`
+      assert.ok(html.includes(`href="?view=laws&amp;law=213_99&amp;section=${destination}"`), `${district.id}: francophone regulation`)
       assert.ok(html.includes(`employer=${district.employerSlug}`), district.id)
       assert.ok(html.includes(`logos=collected-${district.id}`), district.id)
       const collection = COLLECTED_COLLECTIONS.find(({ id }) => id === `collected-${district.id}`)
@@ -69,6 +71,54 @@ try {
   }
   assert.match(render({ district: 'school-district-70' }), /Institutional origin/)
   assert.match(render({ district: 'school-district-93' }), /Sources give different dates/)
+  const formerList = render({ 'school-scope': 'historical' })
+  assert.doesNotMatch(formerList, /SDnull|SDundefined|school-district-null/)
+  assert.match(formerList, /Divided between Arrow Lakes and Nelson on 1 September 1970/)
+  assert.match(formerList, /Divided between Cowichan and Nanaimo on 1 July 1972/)
+  assert.match(directory, /district=school-district-27">SD27 · Williams Lake</)
+  assert.match(directory, /district=school-district-70">SD70 · Alberni</)
+  assert.equal((directory.match(/district=school-district-70">SD70 · Alberni</g) ?? []).length, 2)
+  assert.match(directory, /Asset transfer approved 23 December 1963/)
+  assert.match(directory, /district=school-district-71">SD71 · Courtenay</)
+  const sarita = render({ district: 'former-school-district-sarita-river' })
+  assert.match(sarita, /Transfer of assets approved/)
+  assert.doesNotMatch(sarita, /district merged into it|<span>Abolished<|SDnull/)
+  assert.match(render({ district: 'school-district-87' }), /district=former-school-district-mcdame-creek">McDame Creek</)
+  assert.match(render({ district: 'former-school-district-89-shuswap' }), /district=former-school-district-20-salmon-arm">Salmon Arm</)
+  assert.match(directory, /district=school-district-68">SD68 · Nanaimo</)
+  const amai = render({ district: 'former-school-district-amai' })
+  assert.match(amai, /district=school-district-84">Vancouver Island West</)
+  assert.doesNotMatch(amai, /School District No\. <|employer=|lawDistrict=|SDnull/)
+  assert.match(render({ district: 'school-district-84' }), /district=former-school-district-tahsis-river">Tahsis River</)
+  const slocan = render({ district: 'former-school-district-8-slocan' })
+  assert.match(slocan, /district=former-school-district-7-nelson">Nelson</)
+  assert.match(slocan, /district=school-district-10">Arrow Lakes</)
+  assert.match(slocan, /Assets and liabilities transferred on 1 January 1971/)
+  const ladysmith = render({ district: 'former-school-district-67-ladysmith' })
+  assert.match(ladysmith, /district=former-school-district-65-cowichan">Cowichan</)
+  assert.match(ladysmith, /district=school-district-68">Nanaimo</)
+  assert.match(ladysmith, /Assets and liabilities transferred on 1 January 1973/)
+  for (const split of [slocan, ladysmith]) {
+    assert.equal((split.match(/Received part of this district/g) ?? []).length, 2)
+    assert.doesNotMatch(split, /This district merged into it|employer=|lawDistrict=/)
+  }
+
+  const terrace = render({ district: 'former-school-district-88-terrace' })
+  assert.match(directory, /district=former-school-district-88-terrace">SD88 · Skeena-Cassiar</)
+  assert.match(terrace, /district=school-district-82/)
+  assert.match(render({ district: 'school-district-82' }), /district=former-school-district-88-terrace">Terrace</)
+  for (const [number, name] of [[51, 'portland-canal'], [53, 'terrace']]) {
+    const id = `former-school-district-${number}-${name}`
+    assert.ok(terrace.includes(`district=${id}`))
+    const predecessor = render({ district: id })
+    assert.match(predecessor, /district=former-school-district-88-terrace">Skeena-Cassiar</)
+    assert.doesNotMatch(predecessor, /employer=|lawDistrict=/)
+    assert.ok(!render({ district: `school-district-${number}` }).includes(`district=${id}`))
+  }
+
+  assert.match(render({ district: 'school-district-57' }), /district=former-school-district-58-mcbride/)
+  assert.match(render({ district: 'former-school-district-58-mcbride' }), /district=school-district-57/)
+  assert.doesNotMatch(render({ district: 'school-district-58' }), /district=former-school-district-58-mcbride/)
   assert.match(render({ district: 'does-not-exist' }), /District not found/)
   assert.match(render({ 'school-query': 'not-a-district-xyz' }), /No matching districts/)
   console.log(`Rendered ${SCHOOL_DISTRICTS.length} district details, ${CURRENT_DISTRICTS.length} current gallery collections, directory and empty states. Asset paths and connected links checked at /PofBC/.`)

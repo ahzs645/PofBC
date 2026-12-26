@@ -26,11 +26,21 @@ const COUNCIL_PARAMETERS = {
   councilTab: 'council-tab', councilMunicipality: 'council-municipality', councilYear: 'council-year', councilRole: 'council-role'
 }
 
+// The employer's disclosure category is separate from job types and council filters.
+// An explicit "all" matters when the default is the employee schedule.
+const employerPage = (place) => place.employer && !place.role && place.browse !== 'council'
+
+export const employerCategoryFor = (categories, requested) => {
+  if (requested === 'all' || categories.includes(requested)) return requested
+  return categories.includes('employee-remuneration') ? 'employee-remuneration' : 'all'
+}
+
 export const readSalaryPlace = (search = '') => {
   const params = new URLSearchParams(search)
   const place = Object.fromEntries(Object.entries(PARAMETERS).map(([key, param]) => [key,
     params.get(param) ?? (key === 'q' ? '' : key === 'year' || key === 'sector' ? 'all' : null)
   ]))
+  if (employerPage(place) && params.get('employer-category')) place.employerCategory = params.get('employer-category')
   if (place.browse === 'council') for (const [key, param] of Object.entries(COUNCIL_PARAMETERS)) place[key] = params.get(param) ?? (key === 'councilTab' ? 'rates' : 'all')
   if (place.browse === 'workforce') place.workforcePopulation = params.get('workforce-population') ?? 'all'
   // The kind of work the positions are narrowed to (jobCategories.js), only while positions are browsed.
@@ -57,6 +67,8 @@ export const salaryPlaceUrl = (href, place) => {
     if (value && value !== 'all' && (key !== 'employerYear' || place.employer || place.title || place.personAt) && (key !== 'personTrack' || place.person)) url.searchParams.set(param, value)
     else url.searchParams.delete(param)
   }
+  if (employerPage(place) && place.employerCategory) url.searchParams.set('employer-category', place.employerCategory)
+  else url.searchParams.delete('employer-category')
   for (const [key, param] of Object.entries(COUNCIL_PARAMETERS)) {
     const value = place[key]
     if (place.browse === 'council' && value && value !== 'all' && !(key === 'councilTab' && value === 'rates')) url.searchParams.set(param, value)

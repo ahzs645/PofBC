@@ -59,6 +59,11 @@ export const RULE_OF_ROAD_POSTERS = {
             ] },
             'The wording, line breaks and hierarchy follow the supplied scan. The lettering is rebuilt from font candidates and constructed shapes; the provincial arms are PofBC’s hatched line reconstruction, a modern redraw rather than the notice’s engraving.',
             { note: 'The linked museum article supplies historical context. It is not asserted to be the source of this particular uploaded scan. The working export size preserves the scan’s proportions; the original sheet dimensions are unknown.' },
+            { links: [{
+              label: 'Which side of the road?',
+              note: 'Laws · Compare the two traffic districts, the dated Acts and the plate then in use.',
+              to: { view: 'laws', law: '96318', section: 'body:150', plate: '1920' }
+            }] },
             { sources: [ROAD_1920_CONTEXT] }
           ]
         }
@@ -130,6 +135,11 @@ export const RULE_OF_ROAD_POSTERS = {
             ] },
             'Heavy sans-serif lettering carries the instruction. The smaller paragraphs preserve the notice’s legal reference and overtaking exception.',
             { note: 'A notice in the Victoria Daily Times of 23 December 1921, page 20, corroborates the announcement. The uploaded scan is the reconstruction reference; its precise original publication has not been established. The arms are a modern reconstruction, not the notice’s engraving.' },
+            { links: [{
+              label: 'Which side of the road?',
+              note: 'Laws · Compare the two traffic districts, the dated Acts and the plate then in use.',
+              to: { view: 'laws', law: '96318', section: 'body:150', plate: '1921-tab' }
+            }] },
             { sources: [ROAD_1921_NEWSPAPER] }
           ]
         }
