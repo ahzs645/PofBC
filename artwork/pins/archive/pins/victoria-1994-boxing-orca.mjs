@@ -14,7 +14,7 @@ export default {
   size: [296, 300], mm: 28, sizeFrom: 'usual', ground: '#d6aa51', when: '1994', maker: 'Spectrum',
   blurb: 'The 1994 Games mascot boxes in purple gloves on a stepped red shield.',
   about: [
-    'Klee Wyck the killer whale stands on its tail and throws a left. It was the mascot of the 1994 Commonwealth Games in Victoria and took up a different sport on each of its pins.',
+    'Klee Wyck the killer whale stands on its tail and throws a left. It was the mascot of the 1994 Commonwealth Games in Victoria and took up more than one sport on its pins and buttons.',
     'The stepped sides in pink and purple look like the front of an old cinema.'
   ],
   details: [

@@ -15,7 +15,7 @@ export default {
   size: [300, 300], mm: 57, sizeFrom: 'usual', ground: RED, when: '1994',
   blurb: 'A killer whale on a racing bike, pedalling with its tail.',
   about: [
-    'Klee Wyck was the mascot of the XV Commonwealth Games in Victoria, and it had a go at every sport. On this button it is a racing cyclist, sitting up on the handlebars with its mouth wide open.',
+    'Klee Wyck was the mascot of the XV Commonwealth Games in Victoria, and it tried its fins at more than one sport. On this button it is a racing cyclist, sitting up on the handlebars with its mouth wide open.',
     'It belongs with the button of the same whale boxing: the same red edge, blue ring and block of words.'
   ],
   details: [

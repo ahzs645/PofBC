@@ -12,7 +12,7 @@ export default {
   blurb: 'The Games’ killer whale leaps off a gold plate that carries its name.',
   about: [
     'This is the plainest portrait of the 1994 Commonwealth Games mascot: a killer whale in mid leap, with its name underneath and no sport to play.',
-    'Klee Wyck was also the pen name and first book of Emily Carr, the Victoria painter and writer.'
+    '“Klee Wyck” is also the title of the first book by Emily Carr, the Victoria painter and writer.'
   ],
   details: [
     { part: 'Klee Wyck', label: 'The leap', words: 'The tail curls over the edge of the plate and the beak points up to the right. A medal hangs on its white chest.' },
@@ -34,7 +34,7 @@ export default {
         k.p('M141 51Q150 45.500 162 45C168 56 180 62 196 63C190 70 178 74 163 81Q150 66 141 51Z', WHITE), k.p('M168 44C172 52 183 56 190 51C191 46 189 42 186 39.500Q178 44 168 44Z', '#8a3a94'),
         k.p('M172 81C182 88 190 99 190 111Q190 119 186 122C179 117 171 114 166 113C169 103 168 92 172 81Z', BLACK), k.l('M178 88Q186 98 186.500 112', g, 1.800),
         k.p(k.ellipse(152, 101, 13), BLACK, g, 2.800), k.l('M145 95L152 104Q154 97 161 93M152 104L148 111', g, 2.300)),
-      k.layer('Name', k.p(at('script'), BLACK, BLACK, 1.300), k.c(131.500, 187, 8, 'none', BLACK, 1.600), k.text('R', { x: 132, y: 190.800, h: 7.600, font: 'arimo-700', fill: BLACK })),
+      k.layer('Name', k.p(at('script'), BLACK, BLACK, 1.300), k.c(131.500, 187, 10, g), k.c(131.500, 187, 8, 'none', BLACK, 1.600), k.text('R', { x: 132, y: 190.800, h: 7.600, font: 'arimo-700', fill: BLACK })),
       k.layer('Victoria 94', k.text('Victoria 94', { x: 106, y: 284, h: 28, w: 180, font: 'arimo-700', fill: BLACK })),
       k.layer('Rim', k.p(this.cut, 'none', g, 6))
     ]

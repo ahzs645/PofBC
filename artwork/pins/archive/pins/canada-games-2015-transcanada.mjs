@@ -31,7 +31,7 @@ export default {
       k.layer('TransCanada', k.p('M31 16Q20 25 21.500 34Q24 45 37 48.500Q28 39 28 31Q28 23 31 16ZM39 22Q28 28 29.500 35Q31 42 37 45.500Q33 35 39 22ZM42 17Q55 24 55.500 34Q54 45 43 48Q50 40 50 33Q49 25 42 17ZM40 24Q48.500 29 47.500 35Q45.500 41 39 42Q44 34 40 24Z', s),
         k.text('Trans', { x: 65, y: 39, h: 12.5, w: 46, align: 'left', font: 'libre-franklin-800', fill: s }), k.text('Canada', { x: 113, y: 39, h: 12.5, w: 61, align: 'left', font: 'libre-franklin-500', fill: s })),
       k.layer('Sponsor', line('2015 CANADA', 70, 97), line('WINTER GAMES', 85, 107), line('OFFICIAL SPONSOR', 100, 132)),
-      k.layer('Forest', k.p(k.traced(ID, 'forest'), NIGHT), k.p('M0 200H60L30 242H0ZM70 215H194V242H50ZM92 158L108 156L62 242H42Z', NIGHT)),
+      k.layer('Forest', k.p(k.traced(ID, 'forest'), NIGHT), k.p('M0 200H60L30 242H0ZM70 215H194V242H50ZM62 212L74 190L77 193L82 176L85 181L89 168L92 175L96 171L97 181L62 242H42Z', NIGHT)),
       k.layer('Leaf', gamesLeaf(k, { x: 133, y: 104, s: 0.275, ring: s, disc: WHITE })),
       k.layer('Peaks', part('M90 108L98.500 120L32 240H15Z', FIR), part('M99 121L107 134L46 240H32Z', TEAL), part('M154 182L188 240H158L142 204Z', TEAL), part('M111 155L161 240H62Z', BLUE)),
       k.layer('Reflection', k.p('M0 240H194V300H0Z', NIGHT), part('M152 247H190V288L181 296L163 272Z', FIR), part('M41 247H63L52 265ZM94 247H112L101 260Z', FIR), part('M10 247H28L14 276L4 262ZM72 247H92L82 265ZM123 247H131L145 274L138 274Z', BLUE), part('M153 253L163 270L152 287L142 272Z', BLUE),
