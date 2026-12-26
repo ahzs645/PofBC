@@ -209,7 +209,7 @@ test('all flagged drawings have reversible, source-linked studies with portable 
       assert.equal(geometry(mark).length, crest ? 26 : 4)
       assert.deepEqual(geometry(mark), geometry(original))
       assert.doesNotMatch(result, /plateforge-historical-arms|data-study-layer="twist"|badge-border-outer/)
-      assert.deepEqual(captions, crest ? ['CONSERVATION', 'OFFICER', 'BRITISH', 'COLUMBIA', 'ENVIRONMENT'] : ['BRITISH COLUMBIA', 'JUSTICE INSTITUTE'])
+      assert.deepEqual(captions, crest ? ['CONSERVATION OFFICER', 'BRITISH COLUMBIA', 'ENVIRONMENT'] : ['BRITISH COLUMBIA', 'JUSTICE INSTITUTE'])
     }
     if (id === 'S56-O37') assert.deepEqual(captions, ['BRITISH COLUMBIA', 'FERRIES'])
     if (id === 'S56-O35') assert.deepEqual(captions, ['BRITISH COLUMBIA', 'FERRY CORPORATION'])

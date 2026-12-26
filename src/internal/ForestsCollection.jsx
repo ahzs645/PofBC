@@ -233,6 +233,7 @@ const ForestMark = ({ logo, variantId, currentRef, versionsRef }) => {
                 <span className="contrast__surface">Reconstruction · {version.name}</span>
                 <span className="contrast__message">
                   {datesInText(version.note)}
+                  {version.patch && <> <SiteLink to={{ view: 'patches', patch: version.patch }}>See the patch <span aria-hidden="true">→</span></SiteLink></>}
                   {version.source && <> <a href={version.source.url} target="_blank" rel="noreferrer">{version.source.title}</a></>}
                 </span>
               </p>
