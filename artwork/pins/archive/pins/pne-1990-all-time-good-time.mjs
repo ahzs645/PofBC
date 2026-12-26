@@ -10,6 +10,9 @@ const RIBBON = 'M16 157Q22 171 60 173.500Q85 174 115 166Q150 155.500 180 150.500
 // A band between two circles, drawn over the scene to trim it to the ring.
 export const band = (x, y, r1, r2) => [[r1, 1], [r2, 0]].map(([r, way]) => `M${x - r} ${y}A${r} ${r} 0 1 ${way} ${x + r} ${y}A${r} ${r} 0 1 ${way} ${x - r} ${y}Z`).join('')
 
+// PACIFIC NATIONAL over the top and EXHIBITION under it. Arcs: middle and width in degrees.
+export const ringWords = (k, { cx, cy, r, h, outer, arcs }) => ['PACIFIC', 'NATIONAL', 'EXHIBITION'].map((words, i) => k.arcText(words, { cx, cy, r: i === 2 ? outer : r, inside: i === 2, at: arcs[i][0], span: arcs[i][1], h, font: 'league-spartan-800', fill: '#fdfbf5', stroke: '#fdfbf5', strokeWidth: 0.8 })).join('')
+
 export default {
   id: ID,
   title: 'PNE 1990, The All-Time, Good-Time Fair', place: 'Vancouver', topic: 'expo-pne',
@@ -65,7 +68,7 @@ export default {
         k.p('M60 188H240V240H60Z', WHITE), k.p('M88 190L108 186V200L100 206ZM145 218L150 188L158 176L178 176L195 183L204 195L203 206L190 206L180 220Q160 227 145 224Z', INK),
         k.p('M100 197L116 189L124 203L119 216Q106 209 100 197ZM141 209L149 208L147 224L140 222Z', '#45a5e6'),
         k.p('M200 178L217 170L232 172Q224 190 206 202L205 187Z', '#ef8f78'), o('M123 203Q118 212 119 218Q132 225 141 224L143 212Q130 210 123 203Z', PEACH, 0.8)),
-      k.layer('Ring', k.p(band(149, 144.400, 78.800, 83.500), WHITE), k.p(band(149, 144.400, 82.500, 120.600), BLUE), k.p(band(149, 144.400, 118.600, 121.200), INK), t('ring-words', WHITE)),
+      k.layer('Ring', k.p(band(149, 144.400, 78.800, 83.500), WHITE), k.p(band(149, 144.400, 82.500, 120.600), BLUE), k.p(band(149, 144.400, 118.600, 121.200), INK), ringWords(k, { cx: 149, cy: 144.400, r: 87.500, h: 24.500, outer: 113, arcs: [[-58, 78], [37, 97], [169, 112]] })),
       k.layer('Flags', flag(97, 78), flag(107, 82), flag(125, 69), flag(139.500, 60), flag(151, 59), flag(160.500, 59), flag(206, 80)),
       k.layer('Ribbon', k.p(RIBBON, YELLOW, INK, 3.400), t('ribbon-edge', INK), t('ribbon-end', INK), k.p(RIBBON, YELLOW),
         k.pathText('THE ALL-TIME, GOOD-TIME FAIR', { along: 'M37 194Q80 196 120 185.500Q160 173 200 167.500Q234 164.500 256 165.500', h: 10.500, w: 216, fit: true, font: 'tinos-700', fill: RED }),

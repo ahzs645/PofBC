@@ -15,7 +15,7 @@ export default {
   kind: 'brooch',
   size: [262, 300], mm: 45, sizeFrom: 'ruler', ground: WHITE, when: '2003', maker: 'Fernie Chamber of Commerce',
   blurb: 'Fernie’s bearded mountain man holds up the sign for his own festival.',
-  about: ['The Griz is Fernie’s mountain man, the one who brings the snow. Griz Days is the winter festival held in his honour.', 'He peers over a rough plank sign with a musket in one hand, a coonskin cap over his eyes and a pair of banana yellow skis on his bare feet.'],
+  about: ['The Griz is Fernie’s own mountain man, and Griz Days is the festival that carries his name.', 'He peers over a rough plank sign with a musket in one hand, a coonskin cap over his eyes and a pair of banana yellow skis on his bare feet.'],
   details: [
     { part: 'The Griz', label: 'The Griz', words: 'All you see of his face is a round nose and a great white beard. A feather stands up from the back of his cap.' },
     { part: 'Sign', label: 'The sign', words: 'Two planks, one green and one blue, carry the festival, the year and the town in rough carved letters.' },
@@ -28,7 +28,7 @@ export default {
     const t = (name) => k.traced(this.id, name)
     return [
       k.layer('Ground', k.p(this.cut, WHITE)),
-      k.layer('Sign', k.p('M15 99H234L243 134L249 172H9L10 150L10 130Z', GREEN), k.p('M9 171H249L245 200L243 233H14L11 200Z', BLUE), k.p(t('sign'), INK)),
+      k.layer('Sign', k.p('M15 99H226L238 104L243 134L249 172H9L10 150L10 130Z', GREEN), k.p('M9 171H249L245 200L243 233H14L11 200Z', BLUE), k.p(t('sign'), INK)),
       k.layer('Skis', k.p(t('toes'), SKIN), k.p(t('ski'), YELLOW), k.p(t('feet'), INK)),
       k.layer('The Griz', k.p('M52 92H71V110H52ZM192 82H216V98H192Z', SKIN), k.p('M90 82H170L172 104Q165 122 140 129Q112 129 97 115Q87 104 90 82Z', WHITE), k.p(t('skin'), SKIN),
         k.p('M82 52Q84 24 126 21Q170 22 182 50Q184 76 164 80L126 76L104 80Q82 74 82 52Z', BROWN, BROWN, 3), k.p('M40 70Q42 48 76 46L78 72Q60 82 44 77Z', BROWN, BROWN, 2), k.p(t('feather'), YELLOW), k.p(t('ink'), INK))

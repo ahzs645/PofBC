@@ -29,7 +29,7 @@ export default {
     return [
       k.layer('Ground', k.p(k.rect(320, 320, 0, -10, -10), GOLD)),
       k.layer('Ring', k.c(150, 150, 136, 'none', BROWN, 2.2),
-        `<g stroke-linecap="butt">${k.l([[-46, -80], [-98, -119], [47, 81], [97, 119]].map(([a, b]) => a < b ? arc(a, b, 120.5) : arc(b, a, 120.5)).join(''), BROWN, 10)}</g>`),
+        `<g stroke-linecap="butt">${k.l([[-50, -80], [-98, -119], [50, 81], [97, 119]].map(([a, b]) => a < b ? arc(a, b, 120.5) : arc(b, a, 120.5)).join(''), BROWN, 10)}</g>`),
       k.layer('Maple leaf', k.p(t('red'), RED)),
       k.layer('Officer and tree', k.p(t('green'), GREEN), k.p('M102.5 134.5L112 131.5Q113 141 108 144Q103.5 143 102.5 134.5Z', RED), k.p('M102.5 134.5L112 131.5Q113 141 108 144Q103.5 143 102.5 134.5Z', RED), k.p(t('ink1') + t('ink2') + t('ink3') + t('ink4') + t('ink5'), BROWN)),
       k.layer('Name', k.arcText('SAM STEELE DAYS', { cx: 150, cy: 150, r: 113, h: 17, at: 0, span: 95, font: 'poppins-500', ...brown, strokeWidth: 0.5 }),

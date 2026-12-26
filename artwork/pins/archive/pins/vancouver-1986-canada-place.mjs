@@ -32,7 +32,7 @@ export default {
     const thin = { font: 'questrial-400', fill: GREEN }
     return [
       k.layer('Ground', k.p(k.rect(310, 310, 0, -5, -5), YELLOW)),
-      k.layer('Water', k.p(k.polygon([-5, 127.500], [305, 126.500], [305, 200], [-5, 200], [-5, 173], [18, 173]), BLUE), k.p('M-5 172.500H19Q32 186 39 211L48 206L46 199.500L-5 215Z', YELLOW)),
+      k.layer('Water', k.p(k.polygon([-5, 127.500], [305, 126.500], [305, 200], [-5, 200]), BLUE), k.p('M-5 172.500H19Q32 186 39 211L-5 215Z', YELLOW)),
       k.layer('Canada Place',
         k.l('M18 173Q31 186 38.500 209', GREEN, 1.200),
         k.p('M44 188L56 186.500H268L274 188.500L269 192.500L58 193.500L48 197Z', GREY),
@@ -49,7 +49,7 @@ export default {
         k.p(k.repeat(7, (i) => k.ellipse(34.500 + i * 2.300, 176 + i * 4.900, 2.300, 2.900)), GREEN)),
       k.layer('Name', t('canada', RED, WHITE, 2), t('canada', RED), t('place', BLUE, WHITE, 2), t('place', BLUE),
         name.map(([c, x, w]) => c ? k.text(c, { x, y: 122.500, h: 12.600, w, ...thin }) : k.move(x, 0, k.text('V', { x: 0, y: -109.900, h: 12.600, w, ...thin }), 1, -1)).join(''), k.text('TM', { x: 214.500, y: 113, h: 3, font: 'arimo-700', fill: GREEN }), k.text('TM', { x: 55, y: 206, h: 3, font: 'arimo-700', fill: GREEN })),
-      k.layer('I visited', k.arcText('I VISITED', { cx: 154, cy: 166, r: 133, h: 13.200, at: 0, span: 56, font: 'archivo-black-400', fill: GREEN, stroke: GREEN, strokeWidth: 0.4 })),
+      k.layer('I visited', k.arcText('I VISITED', { cx: 154, cy: 166, r: 133, h: 13.200, at: 0, span: 56, font: 'archivo-black-400', fill: GREEN, stroke: GREEN, strokeWidth: 1.500 })),
       k.layer('Year', k.text('1986', { x: 148.500, y: 229.500, h: 27.500, w: 83, font: 'jost-700', fill: BLUE, stroke: BLUE, strokeWidth: 0.8 })),
       k.layer('Leaf', k.l('M147 266V281', GREY, 2.600), t('leaf', RED, GREY, 3), t('leaf', RED))
     ]

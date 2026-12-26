@@ -27,6 +27,7 @@ export default {
       part('Trees', 'yellow', 'sky', 'green', 'orange', 'navy'),
       part('Castle', 'yellow', 'sky', 'green', 'orange', 'navy'),
       part('Pumpkin', 'yellow', 'sky', 'orange', 'green', 'navy'),
+      k.layer('Well sign', k.p('M114.500 158.500L149.200 146.800L154.400 163.800L119.400 180.600Z', INK.yellow, INK.navy, 1.600), k.text('WISHING', { x: 132.200, y: 160.800, h: 7.200, w: 31, turn: -18, font: 'arimo-700', fill: INK.navy }), k.text('WELL', { x: 135.200, y: 169.600, h: 6.800, w: 19.500, turn: -21, font: 'arimo-700', fill: INK.navy })),
       part('Turtle', 'yellow', 'green', 'orange', 'navy'),
       part('Fairy', 'yellow', 'orange', 'sky', 'navy'),
       part('Name', 'navy')

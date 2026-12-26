@@ -11,8 +11,8 @@ export default {
   listings: ['296872246681'],
   kind: 'enamel', enamel: 'hard', metal: 'gold',
   size: [300, 272], mm: 25, sizeFrom: 'ruler', ground: WHITE, when: '1988',
-  blurb: 'A curler slides out below the peaks, on real lake ice.',
-  about: ['Invermere stands on the shore of Lake Windermere, and its On the Lake Bonspiel took curling back outdoors. This is the pin from 1988.', 'Its shape is the whole setting in one outline: a snowy peak above, a round of ice below and a blue banner in between.'],
+  blurb: 'A curler slides out below the peaks, with the lake in the name.',
+  about: ['Invermere stands on the shore of Lake Windermere, and the On the Lake Bonspiel put curling right beside the water in its name. This is the pin from 1988.', 'Its shape is the whole setting in one outline: a snowy peak above, a round of ice below and a blue banner in between.'],
   details: [
     { part: 'Curler', label: 'The curler', words: 'A few bars of gold make a curler stretched low behind the stone, one leg trailing.' },
     { part: 'Peak', label: 'The mountain', words: 'Facets of pale blue lie between gold ridges, with a clump of evergreens on the slope.' },
