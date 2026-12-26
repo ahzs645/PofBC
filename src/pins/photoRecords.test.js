@@ -58,12 +58,6 @@ test('The sheriff patch joins its organization and photo records participate in 
     findPatch: id => cards.find(c => c.patch.id === id)?.patch
   })
   assert.equal(place.org, 'vancouver-police')
-  assert.equal(filterCatalogue(cards, { study: 'wide' }).length, 11)
-  assert.equal(filterCatalogue(cards, { study: 'measured' }).length +
-    filterCatalogue(cards, { study: 'illustrative' }).length, cards.length)
-  const wide = patchPlaceUrl('https://example.org/', 'patches', { ...place, study: 'wide' })
-  assert.equal(wide.searchParams.get('study'), 'wide')
-  assert.equal(patchPlaceUrl(wide.href, 'patches', place).searchParams.has('study'), false)
   assert.equal(photos.thumbnails.quesnel, '/PofBC/pins/svg/quesnel.svg')
   assert.match(searchWords(photos.items.quesnel.photo), /goldpan/)
   assert.ok(widthBand(55, '55 mm and up'))

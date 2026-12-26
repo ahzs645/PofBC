@@ -1,3 +1,5 @@
+import { backingOf } from '../../src/backs/backOptions.js'
+import { photoConstruction } from '../../src/pins/photoPin.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -175,14 +177,19 @@ test('Every GLB in the collection has a matching catalogue profile', () => {
   }
 })
 
+// The reverse photographs show these two pins' round clutches standing out past the top edge.
+const OVERHANG = ['games-opening', 'games-closing']
+
 test('Exported pin dimensions, triangle winding, silhouettes and reverse wire measurements', (t) => {
   const errors = []
   let worst = Infinity,
     worstId,
     triangles = 0,
     wires = 0
-  for (const { id, size, profile } of items) {
-    const bounds = new Box3()
+  for (const item of items) {
+    const { id, size, profile } = item
+    const bounds = new Box3(),
+      clutch = new Box3()
     function check(label, actual, expected, tolerance = 0.02, unit = 'mm') {
       if (!(Math.abs(actual - expected) <= tolerance))
         errors.push(`${id} ${label} measures ${actual?.toFixed(4)} ${unit}, expected ${expected} ${unit}`)
@@ -190,7 +197,8 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
     let iou, wire
     for (const part of parts(id)) {
       const box = new Box3().setFromBufferAttribute(part.positions)
-      bounds.union(box)
+      const held = OVERHANG.includes(id) && /^(Clutch|Rolled edge$)/.test(part.name) && box.max.z < -1
+      ;(held ? clutch : bounds).union(box)
       const stats = inspect(part, box, profile)
       triangles += (part.indices?.length ?? part.positions.count) / 3
       if (stats.degenerate || stats.inverted)
@@ -208,6 +216,10 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
     const { x, y } = bounds.getSize(new Vector3())
     check('overall width', x, size)
     check('overall height', y, profile.height)
+    if (OVERHANG.includes(id)) {
+      const over = clutch.max.y - bounds.max.y
+      if (!(over > 0 && over < 2)) errors.push(id + ' clutch overhangs by ' + over + ' mm')
+    }
     if (!(iou >= 0.99)) errors.push(id + ' front silhouette IoU ' + iou)
     if (iou < worst) {
       worst = iou
@@ -218,7 +230,13 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
       check('reverse wire angle', wire?.angle, profile.wire.angle, 0.25, '°')
       check('wire span', wire?.span, profile.wire.span * size)
       check('wire offset', wire?.offset, profile.wire.offset * profile.height)
-    } else if (wire) errors.push(id + ' has an unexpected wire')
+    } else if (wire) {
+      // A struck pin has an arm only where its recipe gives it a bar pin, lying as the recipe says.
+      const recipe = photoConstruction(item, readFileSync(new URL('svg/' + id + '.svg', root), 'utf8'))
+      const { fitting, bar } = backingOf(recipe)
+      if (recipe.kind !== 'enamel-pin' || fitting !== 'bar-pin') errors.push(id + ' has an unexpected wire')
+      else check('bar pin angle', wire.angle, bar.angle, 0.25, '°')
+    }
   }
   t.diagnostic(
     `${items.length} models, ${triangles} triangles, ${wires} wires, minimum silhouette IoU ${worst.toFixed(4)} (${worstId})`

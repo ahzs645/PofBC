@@ -9,6 +9,10 @@
 // - S56-O37 (British Columbia / Ferries) is redrawn to its collector-board crop, and three BC Ferries
 //   designs the library does not hold are added (additions/additions.json): the Ferry Corporation
 //   arch and the green and dark green dogwood roundels (artwork/patches/bc-ferries/build.mjs).
+// - Nine more patches of forest crews, the BC Rail Police and a wildlife club are added the same way
+//   (artwork/patches/crews-and-clubs/build.mjs). Additions can bring an organization the library does
+//   not have (`newOrgs`) and join one of its variant groups (`joins`: Compliance & Enforcement is
+//   another edition of the Forest Service tree oval).
 // Everything else passes through unchanged.
 
 import * as library from 'patcher/library'
@@ -48,15 +52,17 @@ const ADDED = new Map(Object.entries(ADDITIONS.orgs).flatMap(([orgId, patches]) 
   added: true
 }])))
 const addedTo = (org) => [...ADDED.values()].filter((patch) => patch.orgId === org.id)
+const joinsOf = (groupId) => ADDITIONS.joins?.[groupId] ?? []
+const NEW_ORGS = (ADDITIONS.newOrgs ?? []).map((org) => ({ ...org, counts: { patches: 0, badges: 0 }, patches: [] }))
 const countsOf = (patches) => patches.reduce((counts, p) => ({ ...counts, [p.collection]: (counts[p.collection] ?? 0) + 1 }), {})
 
 export const LIBRARY = {
   ...library.LIBRARY,
-  orgs: library.LIBRARY.orgs.map((org) => {
+  orgs: [...library.LIBRARY.orgs, ...NEW_ORGS].map((org) => {
     const patches = [...org.patches.filter((p) => !hidden(p.id)).map(resolve), ...addedTo(org)]
     return addedTo(org).length ? { ...org, counts: { ...org.counts, ...countsOf(patches) }, patches } : { ...org, patches }
   }),
-  variants: [...library.LIBRARY.variants, ...ADDITIONS.variants]
+  variants: [...library.LIBRARY.variants.map((group) => ({ ...group, members: [...group.members, ...joinsOf(group.id)] })), ...ADDITIONS.variants]
 }
 
 /** The library's template families, with the added designs that share a family's layout. */
@@ -87,9 +93,13 @@ export function variantsOf(patch) {
   if (addedGroups.has(patch.group)) return addedVariantsOf(patch)
   const variants = library.variantsOf(patch)
   if (!variants) return null
-  const members = variants.members.filter((m) => !hidden(m.id)).map((m) => ({ ...resolve(m), variant: m.variant }))
+  const joined = joinsOf(patch.group)
+  const members = [
+    ...variants.members.filter((m) => !hidden(m.id)).map((m) => ({ ...resolve(m), variant: m.variant })),
+    ...joined.map((m) => ({ ...ADDED.get(m.id), variant: m.name }))
+  ]
   if (members.length < 2 && members.every((m) => m.id === patch.id)) return null
-  return { group: { ...variants.group, members: variants.group.members.filter((m) => !hidden(m.id)) }, members }
+  return { group: { ...variants.group, members: [...variants.group.members.filter((m) => !hidden(m.id)), ...joined] }, members }
 }
 
 const firstShown = (patch) => (addedGroups.has(patch.group) ? addedVariantsOf(patch) : library.variantsOf(patch))?.members.find((m) => !hidden(m.id))

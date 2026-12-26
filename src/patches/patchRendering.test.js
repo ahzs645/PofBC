@@ -172,7 +172,7 @@ test('all flagged drawings have reversible, source-linked studies with portable 
     unitsPerEm: 1000, glyphs: Object.fromEntries(Array.from({ length: 26 }, (_, i) => [65 + i, 'M0 -700H600V0H0Z']))
   }
   assert.deepEqual(Object.keys(patchStudies).sort(), Object.keys(artworkChecks).sort())
-  assert.equal(Object.keys(patchStudies).length, 16)
+  assert.equal(Object.keys(patchStudies).length, 14)
   for (const [id, study] of Object.entries(patchStudies)) {
     const patch = byId(id)
     assert.ok(artworkChecks[id] && patchReference(patch).direct)
@@ -192,7 +192,6 @@ test('all flagged drawings have reversible, source-linked studies with portable 
       assert.match(result, /data-window="body"/)
       assert.ok(captions.includes('CONSERVATION OFFICER SERVICE'))
     }
-    if (id === 'MC24-O01' || id === 'MC25-O01') assert.ok(captions.includes('BRITISH') && captions.includes('COLUMBIA'))
     if (id === 'MC32-O01' || id === 'S56-O36') {
       const crest = id === 'MC32-O01'
       const key = crest ? 'PofBC' : 'S56-O46'
@@ -203,7 +202,7 @@ test('all flagged drawings have reversible, source-linked studies with portable 
         g.getAttribute('data-component') === (crest ? 'provincial-mark' : 'jibc-monogram'))
       assert.equal(components.length, 1)
       const [mark] = components
-      assert.equal(mark.getAttribute('fill'), crest ? '#c8ab59' : '#cdb171')
+      assert.equal(mark.getAttribute('fill'), crest ? '#c09c60' : '#cdb171')
       const geometry = (group) => Array.from(group.getElementsByTagName('*'))
         .filter((el) => el.tagName !== 'g')
         .map((el) => [el.tagName, ...['d', 'fill-rule', 'points', 'cx', 'cy', 'rx', 'ry', 'transform'].map((a) => el.getAttribute(a))])
@@ -220,7 +219,6 @@ test('all flagged drawings have reversible, source-linked studies with portable 
     }
     if (study.fabric) assert.ok(!result.includes(study.fabric), id)
     if (id === 'S48-O01') assert.match(result, /translate\(-781 -485\)/)
-    if (id === 'MC25-O01') assert.match(result, /FISH &amp; WILDLIFE BRANCH/)
     assert.equal(createHash('sha256').update(svg).digest('hex'), patch.sha256)
   }
   assert.equal(studyDrawing('<svg/>', 'S56-O38'), '<svg/>')

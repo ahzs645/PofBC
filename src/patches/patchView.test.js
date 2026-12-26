@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { FIT, MAX_ZOOM, VIEW_DEFAULTS, VIEW_KEY, clampPan, exportSize, loadView, modeFor, normalizeView, saveView, zoomTo } from './patchView.js'
+import { FIT, MAX_ZOOM, VIEW_DEFAULTS, VIEW_KEY, asMade, clampPan, exportSize, loadView, modeFor, normalizeView, saveView, zoomTo } from './patchView.js'
 
 const memory = (initial = {}) => {
   const data = new Map(Object.entries(initial))
@@ -14,6 +14,13 @@ test('settings survive a round trip and bad values fall back to the defaults', (
   assert.deepEqual(normalizeView({ finish: 'chrome', widthMm: 12, lightDeg: 'north', mode: 'x-ray' }), { ...VIEW_DEFAULTS })
   assert.equal(normalizeView({ lightDeg: -90 }).lightDeg, 270)
   assert.equal(normalizeView({ lightDeg: 360 }).lightDeg, 0)
+})
+
+test('the edge and ground are the patch\'s own until the reader picks others', () => {
+  assert.deepEqual(asMade(VIEW_DEFAULTS, undefined), { border: 'merrow', ground: 'cloth' })
+  assert.deepEqual(asMade(VIEW_DEFAULTS, { border: 'none', ground: 'stitched' }), { border: 'none', ground: 'stitched' })
+  assert.deepEqual(asMade({ ...VIEW_DEFAULTS, border: 'satin' }, { border: 'none' }), { border: 'satin', ground: 'cloth' })
+  assert.equal(normalizeView({ border: 'zigzag' }).border, null)
 })
 
 test('missing, broken or throwing storage gives the defaults', () => {

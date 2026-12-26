@@ -855,8 +855,11 @@ viewer parts and historical/current organization destinations. `node scripts/bui
 
 **Pins** (`?view=pins`) includes 46 photographed designs alongside the ten earlier pins.
 Thirteen cloth designs are filed by organization in **Patches** and the Matsqui scroll badge
-in **Badges**. All 60 photographed records retain their SVG, textured GLB, registered photos,
-perimeter checks, size controls and sources. Eight additional studies appear under Comparisons.
+in **Badges**. The perimeter checks, size controls, comparisons and source tables of all 60 are in
+the offline document (`npm run export:pins`); the site shows each as a finished piece.
+The [archive pins](artwork/pins/archive/README.md), more than 600 of them, are redrawn from an archive
+of photographs, one small module each (`npm run build:pin-archive`). The shelf's **Series** filter
+sorts them by town, region, games, festivals, parks and public service.
 The original catalogue address opens Pins, and previous individual links still reach the correct shelf.
 
 Try `?view=pins&pin=quesnel` for the Goldpan City brooch, flag and municipal identity,
@@ -910,7 +913,9 @@ and download machine files. Printed and digital designs also offer embroidery as
 
 Filter either catalogue by organization (`&org=bc-parks`) or search by description, current ID or
 a merged atlas ID. On a patch such as `&patch=S25-O01`, you can inspect the vector, preview the
-embroidery at 3″ to 5″, and choose a merrow or satin edge or leave the edge unfinished. Downloads
+embroidery at 3″ to 5″, and choose the edge (merrow, satin or cut) and the ground. Until a reader
+picks, each patch has the edge, cloth and thread colours of the real one, from Patcher's
+[`library/profiles.json`](vendor/patcher/library/profiles.json): the Game Warden tabs are cut felt. Downloads
 include an embroidered PNG, Tajima DST, Melco EXP and the SVG drawing. **Open in Patcher** opens
 the design with the full set of digitizing controls.
 
@@ -1099,6 +1104,14 @@ the source and drawing hashes to a specimen and record the replacement font.
 A new photo alone cannot generate the underlying geometry.
 
 ---
+
+Patches the library does not hold are drawn here and filed beside its own. `src/patches/additions/additions.json`
+lists them, written by the builds in `artwork/patches` through `additions.mjs`; each build replaces only its own
+records. An addition can bring an organization (`newOrgs`), join a library card as another edition (`joins`) and
+carry the words and site links shown beside it (`about`, `links`). `artwork/patches/crews-and-clubs/build.mjs`
+draws nine: the Forest Service Compliance & Enforcement oval, the Ministry of Forests and Lands shield with its
+rocker and chest tab, two BC Wildfire patches, the BC Rail Police arch, and the Spruce City Wildlife Association
+and Omineca Wildlife Patrol patches. It starts from drawings the site already has wherever there is one.
 
 ## Licence plates
 

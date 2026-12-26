@@ -46,7 +46,8 @@ const LOOKS = [
 ]
 
 // Story mode is kept in the address (`&story=1`), so a link can open a poster as its story.
-const storyInAddress = () => new URLSearchParams(globalThis.location?.search ?? '').get('story') === '1'
+const flagged = (name) => new URLSearchParams(globalThis.location?.search ?? '').get(name) === '1'
+const storyInAddress = () => flagged('story')
 const writeFlag = (name) => (on, defaultOn = false) => {
   if (!globalThis.history?.replaceState) return
   const url = new URL(globalThis.location.href)
@@ -325,7 +326,7 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
               <Select className="pv-edition" aria-label="Variants" display="Variants" value={meta.id} options={variants} onChange={onVariant} />
             )}
             {module.editorHref && <a className="pv-ghost" href={module.editorHref}>Edit template</a>}
-            {Model && <Segmented className="pv-look" label="Show" options={modelFailed ? [LOOKS[0], { ...LOOKS[1], disabled: true, title: '3D unavailable' }] : LOOKS} value={modelled ? 'model' : 'drawing'} onChange={(value) => look(value === 'model')} />}
+            {Model && <Segmented className="pv-look" label="Show" options={[LOOKS[0], modelFailed ? { ...LOOKS[1], disabled: true, title: '3D unavailable' } : LOOKS[1]]} value={modelled ? 'model' : 'drawing'} onChange={(value) => look(value === 'model')} />}
             <button type="button" className="pv-ghost" aria-pressed={!telling && aboutOpen && current === 'overview'} onClick={openAbout}>About</button>
             {hasParts && <button type="button" className="pv-ghost pv-tour-btn" aria-pressed={tour.playing} onClick={tour.toggle} title={tour.playing ? 'Stop tour (P)' : `Tour · ${tour.seconds} seconds per part (P)`}>{tour.playing ? 'Stop' : 'Tour'}</button>}
             <button type="button" className="pv-ghost pv-solid" onClick={() => openExport('poster')} disabled={!exportable} title={exportable ? 'Export (E)' : 'Export is ready once the full drawing has loaded'}>{modelled ? 'Export 2D' : 'Export'}</button>

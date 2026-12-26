@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { PerspectiveCamera, Raycaster, Vector3 } from 'three'
+import { PerspectiveCamera, Raycaster, Texture, Vector3 } from 'three'
 import { BadgeScene } from '../badges/badgeScene.js'
 import { E_TEAM_CONSTRUCTION } from './environment-youth-team/pins.js'
 import { buildEnamelPin } from './enamelPin.js'
@@ -9,7 +9,8 @@ import { PINS } from './catalogue.js'
 
 // The square enamel pin's corners extend further than a round button. Exercise
 // the real camera and model, with no WebGL context or animation loop.
-const { shell, group, reverseMap } = buildEnamelPin(E_TEAM_CONSTRUCTION, { map: null })
+const back = { normal: new Texture(), tone: new Texture() }
+const { shell, group } = buildEnamelPin(E_TEAM_CONSTRUCTION, { map: null, back })
 
 test('turning a phone or opening the reading panel keeps every preset in frame', () => {
   const camera = new PerspectiveCamera(40, 1, 1, 400)
@@ -42,8 +43,9 @@ test('a tap on the enamel face selects artwork and a tap on the reverse does not
 })
 
 test('the E-Team reverse uses the photographed finish and a round gold-tone fitting', () => {
-  assert.ok(reverseMap?.isTexture)
-  assert.equal(shell.material[1].normalMap, reverseMap)
+  assert.equal(shell.material[2].normalMap, back.normal)
+  assert.equal(shell.material[2].map, back.tone)
+  assert.equal(shell.material[1].normalMap, null, 'the side is plain metal')
   const rim = group.getObjectByName('rolled edge')
   assert.equal(rim.geometry.type, 'TorusGeometry')
   assert.equal(rim.material.color.getHexString(), 'd5ae54')

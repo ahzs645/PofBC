@@ -4,28 +4,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { loadLetteringRuntime } from '../../vendor/forestoval/shared-primitives/live-lettering/src/runtime.ts'
-import mountainRidge from '../../vendor/forestoval/shared-primitives/bc-ministry-v5/scenes/tree-parts/mountain-ridge.svg?raw'
-import mountainBase from '../../vendor/forestoval/shared-primitives/bc-ministry-v5/scenes/tree-parts/mountain-base.svg?raw'
-
-// Forest Oval's single-colour recreation retains both mountain edges as lines.
-// Its engine recolours the filled mountain to paper; restore the same supplied
-// line primitives behind the tree, in the source scene's own coordinate system.
-const addMountainLines = (svg, artwork, ink) => {
-  const parser = new DOMParser()
-  const source = parser.parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${artwork}</svg>`, 'image/svg+xml')
-  const mountain = source.querySelector('path[fill="#0091c4"]')
-  const paths = svg.querySelectorAll('[data-layer="scene"] path, defs [data-primitive="scene-tree"] path')
-  const target = [...paths].find((path) => path.getAttribute('d') === mountain?.getAttribute('d'))
-  if (!target) return
-  const lines = [mountainRidge, mountainBase].map((primitive) => {
-    const path = document.importNode(parser.parseFromString(primitive, 'image/svg+xml').querySelector('path'), true)
-    path.removeAttribute('id')
-    path.setAttribute('stroke', ink)
-    path.setAttribute('data-primitive', 'mountain-line')
-    return path
-  })
-  target.after(...lines)
-}
+import { drawForestOval } from './forestOval.js'
 
 // In dark mode a logo on the default white paper moves onto a dark tile. Artwork drawn only in black
 // and white is inverted there (exactly: black becomes white); artwork in dark inks alone sits in a
@@ -71,7 +50,7 @@ const Failure = ({ decorative, retry }) => decorative
   : <span role="alert">Could not load this logo. <button type="button" onClick={retry}>Retry</button></span>
 
 // Render the reference presets directly, without the editor, its options or browser drafts.
-const OvalLogo = ({ preset, name, decorative, theme, colours, composition, background = '#fff', white, onReady }) => {
+const OvalLogo = ({ preset, name, decorative, theme, colours, composition, content, roles, options, background = '#fff', white, onReady }) => {
   const host = useRef(null)
   const [status, setStatus] = useState('loading')
   const [attempt, setAttempt] = useState(0)
@@ -81,39 +60,10 @@ const OvalLogo = ({ preset, name, decorative, theme, colours, composition, backg
     setStatus('loading')
     const render = async () => {
       const runtime = await loadLetteringRuntime()
-      const { P, E } = runtime
-      const [kabel] = await E.ensureFonts(['kabel-black'], false)
-      const state = E.recipeState(preset, {
-        textFit: 'reference-calibrated',
-        treeLettering: kabel?.status === 'ready' ? 'kabel-black' : 'reference-v2',
-        autoProfile: true,
-        separatorPlacement: 'follow-text',
-        fanOut: true,
-        centreInRing: true
-      })
-      let result = await E.render({
-        ...state,
-        ...(theme ? { theme } : {}),
-        ...(colours ? { colours } : {})
-      })
-      if (composition === 'airtanker-package') {
-        const { AIRTANKER } = await import('../../vendor/forestoval/shared-primitives/live-lettering/src/badges/airtanker.ts')
-        result = await AIRTANKER.compose(result, runtime, null)
-      }
+      const { E } = runtime
+      const result = await drawForestOval(runtime, { recipe: preset, theme, colours, composition, content, roles, options })
       if (disposed) return
       const { svg } = result
-      // The composition repeats its diamond source twice. Its duplicate IDs
-      // are unnecessary on the instances; keep one target for each source ID.
-      if (composition) {
-        const ids = new Set()
-        for (const element of svg.querySelectorAll('[id]')) {
-          if (ids.has(element.id)) element.removeAttribute('id')
-          else ids.add(element.id)
-        }
-      }
-      if (preset === 'forest-service' && theme === 'mono') {
-        addMountainLines(svg, E.ART.treeInner, result.state.colours.ink ?? P.THEMES[result.state.theme].ink)
-      }
       // These are catalogue specimens, not clickable text fields.
       svg.querySelectorAll('[data-live-text]').forEach((run) => {
         run.removeAttribute('tabindex')
@@ -138,7 +88,7 @@ const OvalLogo = ({ preset, name, decorative, theme, colours, composition, backg
     }
     render().catch(() => { if (!disposed) setStatus('error') })
     return () => { disposed = true }
-  }, [preset, name, attempt, theme, colours, composition])
+  }, [preset, name, attempt, theme, colours, composition, content, roles, options])
 
   return (
     <span className="internal-logos__artwork" {...tile(background, ink, white)} aria-hidden={decorative || undefined}>
@@ -227,7 +177,7 @@ export const ForestLogo = ({ item, name, decorative = false, white = false, onRe
   ? <DrawingLogo artwork={item.artwork} recolour={item.recolour} padding={item.padding} name={name} decorative={decorative}
       background={item.background} white={white} onReady={onReady} />
   : <OvalLogo preset={item.recipe ?? item.id} name={name} decorative={decorative} theme={item.theme} colours={item.colours}
-      composition={item.composition} background={item.background} white={white} onReady={onReady} />
+      composition={item.composition} content={item.content} roles={item.roles} options={item.options} background={item.background} white={white} onReady={onReady} />
 
 /**
  * The drawn SVG as a standalone file at a given pixel width: its own namespace, its size from its

@@ -228,7 +228,7 @@ test('PofBC’s redrawn and added designs match their recorded hashes, and every
   const publicRoot = new URL('../../public/', import.meta.url)
   const added = new Map()
   for (const [orgId, patches] of Object.entries(additions.orgs)) {
-    assert.ok(manifest.orgs.some((org) => org.id === orgId), `${orgId}: unknown organization`)
+    assert.ok([...manifest.orgs, ...additions.newOrgs].some((org) => org.id === orgId), `${orgId}: unknown organization`)
     for (const patch of patches) {
       assert.ok(!inLibrary.has(patch.id) && !added.has(patch.id), `${patch.id}: id already used`)
       added.set(patch.id, patch)
@@ -243,6 +243,20 @@ test('PofBC’s redrawn and added designs match their recorded hashes, and every
       for (const source of sources) assert.ok(existsSync(new URL(source.crop, publicRoot)), source.crop)
     }
   }
+  for (const org of additions.newOrgs) {
+    assert.ok(!manifest.orgs.some((known) => known.id === org.id), `${org.id}: the library has it now`)
+    assert.ok(org.name && org.description && manifest.sectors.some((sector) => sector.id === org.sector), org.id)
+    assert.ok(additions.orgs[org.id]?.length, `${org.id}: empty`)
+  }
+  for (const [groupId, members] of Object.entries(additions.joins)) {
+    const group = manifest.variants.find((entry) => entry.id === groupId)
+    assert.ok(group, `${groupId}: not a library card`)
+    for (const { id, name } of members) {
+      assert.equal(added.get(id)?.group, groupId, id)
+      assert.equal(added.get(id).variant, name)
+      assert.ok(!group.members.some((member) => member.name === name), `${name}: already an edition of ${groupId}`)
+    }
+  }
   for (const group of additions.variants) {
     assert.ok(!manifest.variants.some((g) => g.id === group.id), `${group.id}: group id already used`)
     for (const member of group.members) assert.equal(added.get(member.id)?.group, group.id, `${member.id}: not in ${group.id}`)
@@ -252,5 +266,19 @@ test('PofBC’s redrawn and added designs match their recorded hashes, and every
     const family = families.find((f) => f.id === familyId)
     assert.ok(family, `${familyId}: unknown template family`)
     for (const id of members) assert.equal(added.get(id)?.collection, manifest.orgs.flatMap((org) => org.patches).find((p) => p.id === family.members[0])?.collection, id)
+  }
+})
+
+test('an added patch without a source image tells its own story and leads somewhere on the site', async () => {
+  const { isPlace } = await import('../../scripts/pins/archive/links.mjs')
+  const additions = JSON.parse(readFileSync(new URL('./additions/additions.json', import.meta.url), 'utf8'))
+  const pins = new Set(JSON.parse(readFileSync(new URL('../../public/pins/archive.json', import.meta.url), 'utf8')).map(({ id }) => id))
+  const plain = Object.values(additions.orgs).flat().filter((patch) => !patch.sightings.length)
+  assert.equal(plain.length, 9)
+  for (const { id, about, links } of plain) {
+    assert.ok(about.length > 60, id)
+    assert.doesNotMatch(about, /—| - |photograph|seller|listing/i, id)
+    for (const { label, to } of links) assert.ok(to.view === 'pins' ? pins.has(to.pin) : to.view === 'government' || isPlace({ ...to, mark: undefined }), `${id}: ${label}`)
+    assert.ok(links.length, id)
   }
 })

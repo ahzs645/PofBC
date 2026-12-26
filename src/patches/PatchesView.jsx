@@ -10,7 +10,7 @@ import { searchFor, SiteLink } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {
   OTHER_TEMPLATES, catalogueCards, filterCatalogue, groupCatalogueByTemplate,
-  patchPlaceParams, patchPlaceUrl, plainLabel, readPatchPlace, sourcePhotoCount, splitLabel, studyOptions
+  patchPlaceParams, patchPlaceUrl, plainLabel, readPatchPlace, sourcePhotoCount, splitLabel
 } from './patchCatalogue.js'
 import './patches.css'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowAll, useOpenGroups } from '../site/ui/Directory.jsx'
@@ -18,7 +18,6 @@ import { previewCount } from '../site/ui/groupPreview.js'
 import { Segmented } from '../site/Segmented.jsx'
 import { holdScroll } from '../site/holdScroll.js'
 import { EXPO_86_PLACE } from '../events/eventPlaces.js'
-import { Disclosure } from '../site/Disclosure.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
@@ -29,7 +28,6 @@ const PatchViewer = lazy(() => import('./PatchViewer.jsx').then((module) => ({ d
 // Badges are built in 3D rather than sewn (src/badges, preliminary).
 const BadgeViewer = lazy(() => import('../badges/BadgeViewer.jsx').then((module) => ({ default: module.BadgeViewer })))
 
-const PhotoStudy = lazy(() => import('../pins/CollectorPins.jsx').then(module => ({ default: module.PhotoStudy })))
 
 const COLLECTIONS = {
   patches: { view: 'patches', title: 'Patches', placeholder: 'Sheriff, rocker, Parks…', noun: 'patches', one: 'patch', record: 'Patch' },
@@ -61,7 +59,6 @@ const ReviewLink = ({ collection, patch }) => (
 const Catalogue = ({ collection, data }) => {
   const copy = COLLECTIONS[collection]
   const sectors = useMemo(() => addPhotoInsignia(orgsBySector(collection), collection, data, import.meta.env.BASE_URL), [collection, data])
-  const [start, setStart] = useState('Vector')
   const catalogue = useMemo(() => catalogueCards(sectors, { isCard, variantsOf, cardLabel, templateFamilyOf }), [sectors])
   const allCards = useMemo(() => filterCatalogue(catalogue), [catalogue])
   const familySections = useMemo(() => groupCatalogueByTemplate(allCards, TEMPLATE_FAMILIES), [allCards])
@@ -101,14 +98,14 @@ const Catalogue = ({ collection, data }) => {
     return () => globalThis.removeEventListener('popstate', restore)
   }, [read])
 
-  const shown = useMemo(() => filterCatalogue(catalogue, { q: deferredQuery, org: place.org, family: place.family, study: place.study }), [catalogue, deferredQuery, place.org, place.family, place.study])
+  const shown = useMemo(() => filterCatalogue(catalogue, { q: deferredQuery, org: place.org, family: place.family }), [catalogue, deferredQuery, place.org, place.family])
   const templates = useMemo(() => groupCatalogueByTemplate(shown, TEMPLATE_FAMILIES), [shown])
   const open = place.patch ? lookup(place.patch) : null
   const openOrg = open ? organizations.find((org) => org.id === open.orgId) : null
   // The address still names a patch that is not in the catalogue until another is opened.
   const missing = !open && Boolean(readAddressText('patch'))
   usePageTitle(open ? [open.label, openOrg?.name] : missing && `${copy.record} not found`)
-  const filtering = Boolean(place.org || place.family || place.study || deferredQuery.trim())
+  const filtering = Boolean(place.org || place.family || deferredQuery.trim())
 
   // Unfiltered, a long organization or template shows its first few until it is opened.
   const groupIdOf = (entry) => (place.group === 'template' ? `template-${entry.template?.id ?? OTHER_TEMPLATES}` : `org-${entry.org.id}`)
@@ -116,7 +113,6 @@ const Catalogue = ({ collection, data }) => {
 
   const close = () => {
     const selected = lookup(currentPlace.current.patch)
-    setStart('Vector')
     const id = selected ? cardOf(selected).id : currentPlace.current.patch
     go({ patch: null }, { state: groups.state })
     // A patch opened from a link may be one its group does not show at first.
@@ -140,13 +136,6 @@ const Catalogue = ({ collection, data }) => {
   const openCard = open ? cardOf(open).id : null
   useEffect(() => { if (!openCard) return; globalThis.scrollTo?.({ top: 0 }) }, [openCard])
 
-  useEffect(() => {
-    if (!open?.photo || collection !== 'badges') return
-    const escape = e => { if (e.key === 'Escape' && !e.defaultPrevented) close() }
-    window.addEventListener('keydown', escape)
-    return () => window.removeEventListener('keydown', escape)
-  }, [open, close, collection])
-
   if (open && openOrg) {
     // Preserve organization-based stepping, scoped to the current filters when the open card is
     // among them. A direct link outside those filters can still navigate its organization.
@@ -156,16 +145,6 @@ const Catalogue = ({ collection, data }) => {
       ? visibleSiblings
       : allCards.filter(({ org }) => org.id === openOrg.id)
     const at = siblings.findIndex(({ patch }) => patch.id === cardId)
-    if (open.photo && collection === 'badges') {
-      const list = siblings.map(({ selected }) => selected)
-      return (
-        <Suspense fallback={<p role="status">Loading {open.label}…</p>}>
-          <Breadcrumbs label={copy.title} steps={[{ label: 'All ' + copy.noun, onClick: close }, { label: openOrg.name }]} />
-          <PhotoStudy data={data} item={open.photo} shelf={{ list }} backLabel={copy.title} start={start}
-            onExit={close} onOpen={(id, mode) => { setStart(mode); go({ patch: id }) }} />
-        </Suspense>
-      )
-    }
     const Viewer = collection === 'badges' ? BadgeViewer : PatchViewer
     return (
       <Suspense fallback={<section className="patches__intro" aria-label="Loading patch">
@@ -183,12 +162,6 @@ const Catalogue = ({ collection, data }) => {
           onClose={close}
           noun={copy.noun}
         />
-        {open.photo && <Disclosure key={`study-${open.id}`} className="patch-study" summary="Outline, measurements and 3D model">
-          {() => <Suspense fallback={<p role="status">Loading photographs…</p>}>
-            <PhotoStudy embedded data={data} item={open.photo} shelf={{ list: siblings.map(({ selected }) => selected) }}
-              start="Outline" onOpen={id => go({ patch: id })} />
-          </Suspense>}
-        </Disclosure>}
         {!open.added && (collection === 'badges' || open.sourceUrl || open.group) && <ReviewLink collection={collection} patch={open} />}
         {openOrg.id === 'expo-86' && <SiteLink className="gallery__graph-link" to={{ ...EXPO_86_PLACE, section: 'patches' }}>Expo 86 collection →</SiteLink>}
         <RelatedObjects place={{ view: collection, patch: open.id, org: openOrg.id }} />
@@ -204,7 +177,7 @@ const Catalogue = ({ collection, data }) => {
   }
   const clear = () => {
     holdScroll(tools.current)
-    selectFilter({ org: null, family: null, study: null, q: '' })
+    selectFilter({ org: null, family: null, q: '' })
   }
   // One group's cards, and the button for the rest of them.
   const renderGroup = (id, name, cards) => {
@@ -235,7 +208,7 @@ const Catalogue = ({ collection, data }) => {
         // card says them only when asked.
         title={[place.group !== 'template' && template?.label, sourceCount > 1 && `seen in ${sourceCount} sources`].filter(Boolean).join(' · ') || undefined}
         href={hrefFor({ patch: selected.id })}
-        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); setStart(place.study === 'review' ? 'Outline' : 'Vector'); openPatch(selected.id, patch.id) } }}
+        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); openPatch(selected.id, patch.id) } }}
       >
         <span className="patches__thumb">
           {selected.previewUrl && <img src={selected.previewUrl} alt="" loading="lazy" decoding="async" />}
@@ -271,10 +244,6 @@ const Catalogue = ({ collection, data }) => {
           <option value="">All</option>
           {familySections.map(({ family }) => <option key={family.id} value={family.id}>{family.label}</option>)}
         </DirectoryFilter>
-        {collection === 'patches' && <DirectoryFilter label="Photo study" keepPlace value={place.study ?? ''} onChange={(value) => selectFilter({ study: value || null })}>
-          <option value="">Any</option>
-          {Object.entries(studyOptions).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-        </DirectoryFilter>}
         <ReviewLink collection={collection} />
       </DirectoryTools>
       <DirectoryStatus count={`${filtering ? `${shown.length} of ${catalogue.length}` : catalogue.length} ${shown.length === 1 && filtering ? copy.one : copy.noun}`}

@@ -1,10 +1,12 @@
 // One entry in a series supplies the shelf card, drawing, model and story.
 // The shelf loads only thumbnails. Three.js and the drawing load on opening a piece.
 import { lazy, useMemo } from 'react'
-import { Modal } from '../posters/ui/Modal.jsx'
+import { archivePinModule } from './archivePin.js'
+import { archiveShelf } from './archiveShelf.js'
 import { Photographs } from './Photographs.jsx'
+import { photoPinModule } from './photoPinModule.js'
 import { photoPinShelf } from './photoRecords.js'
-import { PinFilters, PinReferences, matchesPin } from './PinFilters.jsx'
+import { AlsoElsewhere, PinFilters, matchesPin } from './PinFilters.jsx'
 import { ShelfView } from '../posters/ShelfView.jsx'
 import { PINS, PIN_SERIES, PIN_RECORDS, pinIds } from './catalogue.js'
 import { eTeamPinPhoto, eTeamPinReverse } from '../initiatives/environmentYouthTeamArtwork.js'
@@ -78,55 +80,56 @@ const artworkUrl = (id) => {
 }
 const THUMBNAILS = Object.fromEntries(pinIds().map((id) => [id, artworkUrl(id)]))
 
+const textOf = async (url) => {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url}: ${response.status}`)
+  return response.text()
+}
+
 const loadPin = async (id) => {
   const record = PIN_RECORDS[id]
-  const response = await fetch(THUMBNAILS[id])
-  if (!response.ok) throw new Error(`${id} artwork: ${response.status}`)
-  const drawing = await response.text()
+  const drawing = await textOf(THUMBNAILS[id])
   const svgRaw = record.prefix ? prefixIds(drawing, record.prefix) : drawing
   return { ...record, ...REFERENCES[id], svgRaw, model: PinModel, defaultView: 'model' }
 }
 const LOADERS = Object.fromEntries(pinIds().map((id) => [id, () => loadPin(id)]))
+
+// A pin drawn from the collector's photographs.
+const loadPhotoPin = async (item, data) => {
+  const [svg, reverse] = await Promise.all([
+    textOf(`${BASE}pins/svg/${item.id}.svg`),
+    item.reverse ? textOf(`${BASE}pins/${item.reverse}`) : null
+  ])
+  return { ...photoPinModule(item, { data, svg, reverse, base: BASE }), model: PinModel }
+}
+// A pin from the archive is one record and one drawing.
+const loadArchivePin = async (id) => {
+  const [svg, record] = await Promise.all(['svg', 'json'].map((type) => textOf(`${BASE}pins/archive/${id}.${type}`)))
+  return { ...archivePinModule(JSON.parse(record), svg), model: PinModel }
+}
 const pinsOf = (series) => series.pins
 
 function combinedShelf(data) {
   const photos = photoPinShelf(data, BASE)
-  const items = { ...photos.items }
+  const archive = archiveShelf(data.archive ?? [], BASE)
+  const items = { ...photos.items, ...archive.items }
   const loaders = { ...LOADERS }
   for (const series of PIN_SERIES) {
     for (const id of series.pins) {
       const pin = PINS[id]
       const recipe = PIN_RECORDS[id].construction
-      const measured = (recipe.sizeStatus ?? recipe.diameterStatus) === 'measured'
       const size = recipe.widthMm ?? recipe.diameterMm * (recipe.aspect ?? 1)
       items[id] = {
         ...pin, size, topic: series.title, construction: recipe.kind === 'enamel-pin' ? 'Metal relief' : 'Domed pinback',
-        evidence: measured ? 'With size evidence' : 'Illustrative width',
         search: [id, pin.title, pin.blurb, pin.format, pin.when, series.title, size + ' mm'].join(' ').toLowerCase()
       }
     }
   }
-  for (const [id, card] of Object.entries(photos.items)) {
-    card.alternate = { text: '3D', label: 'View ' + card.title + ' in 3D', params: { '3d': '1' } }
-    loaders[id] = async () => {
-      const { PhotoStudy } = await import('./CollectorPins.jsx')
-      function DetailView({ shelf, part, filters, onExit }) {
-        const model = new URLSearchParams(location.search).get('3d')
-        const start = part !== 'overview' ? part : model === '1' ? '3D' :
-          filters.outline === 'Review outline' ? 'Outline' : 'Vector'
-        return (
-          <Modal className="photo-dialog" onDismiss={onExit} aria-label={card.title}>
-            <PhotoStudy data={data} item={card.photo} start={start} onExit={onExit} backLabel="Pins"
-              shelf={shelf} onOpen={(next, mode) => shelf.open(next, items[next].photo ? mode : 'overview')} />
-          </Modal>
-        )
-      }
-      return { DetailView }
-    }
-  }
+  for (const [id, card] of Object.entries(photos.items)) loaders[id] = () => loadPhotoPin(card.photo, data)
+  for (const id of Object.keys(archive.items)) loaders[id] = () => loadArchivePin(id)
   return {
-    series: [...PIN_SERIES, ...photos.series], items, loaders,
-    thumbnails: { ...THUMBNAILS, ...photos.thumbnails }
+    series: [...PIN_SERIES, ...photos.series, ...archive.series], items, loaders,
+    thumbnails: { ...THUMBNAILS, ...photos.thumbnails, ...archive.thumbnails }
   }
 }
 
@@ -140,10 +143,10 @@ function PinShelf({ data }) {
       noun="pin"
       {...shelf}
       itemsOf={pinsOf}
-      facets={[{ key: 'format', label: 'Format' }]}
+      facets={[{ key: 'topic', label: 'Series' }, { key: 'format', label: 'Format' }]}
       FilterTools={PinFilters}
       matchesItem={matchesPin}
-      afterShelf={(filters) => <PinReferences data={data} filters={filters} />}
+      afterShelf={(filters) => <AlsoElsewhere data={data} filters={filters} />}
       storyLinks
     />
   )

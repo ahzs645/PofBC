@@ -10,6 +10,7 @@ import { root, inputFile, render, sample, evidence, check } from './check.mjs'
 import { designs, svg, patcher, flag, lottery, move, ferries, p } from './drawing.mjs'
 import { face } from './sheet.mjs'
 import { model, reverseArt } from './model.mjs'
+import { pinModel } from './pinModel.mjs'
 import { profile, series, variantFor } from './profiles.mjs'
 import { inspectOutline } from './outline.mjs'
 import { FLAG } from '../../src/assets/flagMark.js'
@@ -166,8 +167,6 @@ for (const d of designs) {
       tests: tests(d).map(([name, s]) => evaluate(d, s, name, reg))
     }
   })
-  const file = root + 'models/' + d.id + '.glb'
-  if (!process.env.SKIP_MODELS || !existsSync(file)) writeFileSync(file, model(d, art))
   const records = refs.flatMap((k) => ids[k] || [k])
   if (d.board && d.id !== 'matsqui-enamel') meta.displayPosition = d.board
   if (d.id.startsWith('special-')) records.push('t15')
@@ -228,6 +227,10 @@ for (const d of designs) {
     detailRef: detail,
     hash: createHash('sha256').update(art).digest('hex')
   })
+  // A pin's model follows its finished record: its size, its outline and what its back shows.
+  const file = root + 'models/' + d.id + '.glb'
+  if (!process.env.SKIP_MODELS || !existsSync(file))
+    writeFileSync(file, d.kind === 'Patch' ? model(d, art) : pinModel(assets.at(-1), art, reverse))
   console.log(d.id, views[0].supported, views[0].covered)
 }
 for (const d of assets) {

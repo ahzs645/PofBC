@@ -12,7 +12,7 @@ const BC21 = source('community-stewardship')
 
 export const E_TEAM_CONSTRUCTION = enamelPin({
   widthMm: 19.05, fittingStatus: 'seen',
-  backFinish: 'stippled', fittingColor: '#D5AE54',
+  backing: { pattern: 'stippled', rim: 0.7 }, fittingColor: '#D5AE54',
   face: {
     svg: 'bc-e-team-flat.svg', background: '#D0B15D', metal: '#D0B15D',
     view: { w: 1000, h: 1000 },

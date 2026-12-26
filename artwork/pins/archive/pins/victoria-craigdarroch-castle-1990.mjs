@@ -1,0 +1,56 @@
+const BLACK = '#17190f'
+const YELLOW = '#ecd22e'
+const LINE = '#6b5312'
+
+export default {
+  id: 'victoria-craigdarroch-castle-1990',
+  title: 'Craigdarroch Castle, 100 years',
+  place: 'Victoria',
+  topic: 'festivals',
+  listings: ['197744835596'],
+  kind: 'enamel', enamel: 'printed', metal: 'gold',
+  size: [300, 261], mm: 26, sizeFrom: 'ruler', ground: BLACK, when: '1990',
+  blurb: 'Victoria’s castle on the hill, all chimneys and turrets, at one hundred.',
+  about: [
+    'Craigdarroch Castle in Victoria marked its centennial in 1990 with this pin. The whole crowded front is here, from the pointed tower to the last chimney, in bright yellow on black like a house with every window lit.',
+    'A ribbon under the castle carries the two years, 1890 and 1990, with “100 Years” in the middle.'
+  ],
+  details: [
+    { part: 'Castle', label: 'The castle', words: 'Towers, gables, balconies and arched windows are packed together, with fine lines for the stonework.' },
+    { part: 'Ribbon', label: 'The ribbon', words: 'Gold outlines loop across the foot of the circle, with a year at each end.' },
+    { part: 'Name', label: 'Craigdarroch Castle', words: 'The name runs the full width of the pin in gold.' },
+    { part: 'Place', label: 'Victoria, B.C. Canada', words: 'A yellow panel hangs below like a street sign.' }
+  ],
+  links: [{ label: 'Victoria identity', to: { view: 'gallery', logos: 'collected-municipality-victoria' } }],
+  backing: { pattern: 'smooth', fitting: 'butterfly-clutch' }, backSeen: true,
+  cut: 'M64.700 143A95.500 95.500 0 1 1 230.300 143Q232 147 240 147.500L276 151Q283 152 282.500 160L282 169H296Q300 169 300 173V226Q300 230 296 230H252Q247 230 247 235V257Q247 261 243 261H56Q52 261 52 257V235Q52 230 47 230H4Q0 230 0 226V172Q0 168 4 168H17V159Q17 151.500 24 151L57 147.500Q63.500 146.500 64.700 143Z',
+  draw(k) {
+    const m = k.metal
+    const wall = 'M79 134V128L86 117L90 120.500V113L94 104V82L99 80V67L103 60.500L108.500 69V83L110 82V76L111 75V56L115 51L118.500 55L119 48L123 30L125.500 30.500L132.500 51L134 57V65L136 60L141 54L143.500 58L143 50L150 41L155 40.500L158.500 46L160.500 50L167 58L171.500 62L175 66V69L176 68L189 64.500L191 55H197L198 66L204 80L208.500 91V88H213.500V139L211 142L203.500 147L200 142V156H196V147L180 142Q155 137 130 139.500L103 146L101 155H92.500V148L88 149L81 141Z'
+    const stones = [
+      'M119 54L123 58V32M123 58H126L130 52M111 75H134M119 56V75M127 58V75M119.500 58.500H127', 'M100 80V122M109 69V116M94 104V114M90 120Q92 126 97 126.500L100 124M101 73.500H104M101 80H103M104 89L108 87.500M100 105H102M100 110H102',
+      'M110 76V82H136V76M134 57V139M110 90L117 83M109 84L112 90M115 83V95M125 89V95.500M134 82V95', 'M114 95.500H134Q136 96 136 99Q136 103 134 103H114Q111.500 102 111.500 99Q111.500 96 114 95.500Z',
+      'M115 103V120L121 129M128 107V124M118 124H134M115 107H117M121 103V106M127 110H130', 'M97 126.500L109 116L121 131V139.500M99 121L104 119M110 118V126', 'M80 133L87 128L94 124M83 146V134Q86 128 87 130V146M87 134Q89 129 92 134V146M94 126V154M97 127V154M101 146V139Q102 131 109 131Q115 131 115 143',
+      'M120 131H134M121 134H134V126M128 134V139', 'M136 61H145M146 58V138M137 62H143M138 70H142M134 76H142M141 104H146M138 109H142M141 122Q147 124 148 132V139M139 129H142M139 133H142',
+      'M158 46V50L156 57V70L158 76L155 82V139M157 40Q159 45 162 45', 'M162 58H167M162 63.500H171M162 68H166M162 72.500L174 74M175 66V89H179M157 78H174M161 84L167 78L174 90M157 82H163M155.500 88H157.500M155.500 94H157.500M161 84V106M168 93H174.500V106M163 92H173M168 92V106',
+      'M146 101H161M146 108H154.500M146 113H154.500M146 122.500H154.500M146 131.500H154.500M150 40.500', 'M162 106.500H174Q176 107 176 109Q176 112 174 112H162Q159.500 111 159.500 109Q159.500 107 162 106.500ZM161 112V122M167 112V122M173 112V122', 'M160 122.500H175.500V130H160Q158.500 126 160 122.500ZM161 130V139M166.500 130V140M175 130V141',
+      'M179 90V122M179 90L189 65M184 82V89M179 90H182M181 103Q188 100 190 107Q190 112 186 112.500H180Q179 107 181 103ZM190 107V114H193V107M180 113V123M191 114V123H194V116', 'M190 91Q189 80 194.500 79.500Q200 80 199.500 91ZM194.500 80V91', 'M197 97L213 100M197 98V108M201 99V108M205.500 100V108M193 108.500H213.500M199 108.500V115H213.500M194 108V115H199',
+      'M197 122Q198 115 202 116M203 115V118H207V115M208 116Q208 122 213 124M197 126L203 119.500L211 126ZM176 123L213 127M176 130L213 132M196 124V146', 'M179 142V136Q181 131 185 133V143M185 136Q189 131 191 137V145M201 142Q199 133 204 132.500Q209 133 209 139Q208 143 204 143ZM209 132V142M204 80V64'
+    ]
+    const gold = (d, width = 1.500) => k.l(d, m, width)
+    return [
+      k.layer('Ground', k.p(this.cut, BLACK)),
+      k.layer('Circle', k.c(147.500, 96, 82, 'none', m, 1.800)),
+      k.layer('Castle', k.p('M156 40L157 34L160 28L166 35V50L162.500 47L161 43L159 45Z', YELLOW), k.p('M199 64L201 59L204.500 64V78Z', YELLOW), k.p(wall, YELLOW, m, 0.800), k.l(stones.join(''), LINE, 1), gold('M118 47L123.500 17M136 56L149 40M155 38L159 28', 1.200)),
+      k.layer('Ribbon',
+        k.p('M101 163L99 148Q147 132 197 148L194 163Q147 148 101 163Z', BLACK, m, 1.500),
+        gold('M101 163L121 173V166M194 163L176 172V165M121 166Q148 158 176 165M121 173Q148 182 176 172'),
+        gold('M99 156Q62 148 27 156L36 164L29 178Q70 170 110 180Q147 190 186 180Q228 170 270 178L262 164L271 156Q236 148 198 156'),
+        k.arcText('100 YEARS', { cx: 148, cy: 330, r: 177.500, h: 8.500, span: 23, font: 'arimo-400', fill: m, stroke: m, strokeWidth: 0.500 }),
+        k.text('1890', { x: 60, y: 169.500, h: 8.500, w: 34, font: 'arimo-400', fill: m, stroke: m, strokeWidth: 0.500, turn: -1 }), k.text('1990', { x: 234, y: 169.500, h: 8.500, w: 35, font: 'arimo-400', fill: m, stroke: m, strokeWidth: 0.500, turn: 1 })),
+      k.layer('Name', k.text('Craigdarroch Castle', { x: 148, y: 209.500, h: 20, w: 268, font: 'arimo-400', fill: m, stroke: m, strokeWidth: 0.600 })),
+      k.layer('Place', k.p(k.rect(184, 36, 0, 57, 219), YELLOW, m, 2), k.text('Victoria, B.C. Canada', { x: 149, y: 243, h: 12.500, w: 164, font: 'jost-400', fill: LINE, stroke: LINE, strokeWidth: 0.700 })),
+      k.layer('Rim', k.p(this.cut, 'none', m, 11))
+    ]
+  }
+}

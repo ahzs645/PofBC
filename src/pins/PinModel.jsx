@@ -7,16 +7,16 @@
 // turns to it; clicking a part of the face opens it. The face is the drawing projected straight on
 // (printedButton.js), so a part's box in the drawing is a place on the button.
 //
-// Two kinds of pin are built: a printed button (printedButton.js), whose face can be flat or domed,
-// and an enamel pin (enamelPin.js), a metal blank cut to the drawing's outline, whose enamel can be
-// soft or hard. Each recipe says which it is (construction.js).
+// What kind of object it is (a pressed tin button, plated enamel, a plastic plaque, a brooch, a
+// folded square) is the recipe's to say (construction.js) and buildPin.js's to build.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { BackOptions } from '../backs/BackOptions.jsx'
 import { BadgeStage } from '../badges/BadgeStage.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
-import { buildPrintedButton, faceCanvas, facePoint, faceTexture, pointOnFace } from './printedButton.js'
+import { backWords, buildPin, KIND } from './buildPin.js'
+import { faceCanvas, faceTexture, pointOnFace } from './printedButton.js'
 import { spotlitMarkup } from '../posters/stage/spotlight.js'
-import { buildEnamelPin, enamelFacePoint, reliefCanvases, reliefTexture } from './enamelPin.js'
 import { diameterWords } from './construction.js'
 import './pinModel.css'
 
@@ -28,26 +28,6 @@ const cameras = (back) => [
 ]
 // A recipe can word its own note (construction.js); this is the usual one.
 const NOTE = 'The face uses the printed artwork. The photograph leaves the diameter, dome and back unknown.'
-
-// Display, chapter focus and GLB export all use the same unmodified recipe.
-const KINDS = {
-  'printed-button': {
-    noun: 'button',
-    cameras: cameras('a generic tin back and safety pin'),
-    build: buildPrintedButton,
-    point: (recipe, view, px, py) => ({ ...facePoint(recipe, view, recipe.dome, px, py), z: recipe.dome * recipe.diameterMm }),
-    lighting: 'printed'
-  },
-  'enamel-pin': {
-    noun: 'pin',
-    cameras: cameras('a generic post and butterfly clutch'),
-    build: buildEnamelPin,
-    point: enamelFacePoint,
-    lighting: 'enamel',
-    // Fading the face towards pale metal would make the dimmed areas look plated.
-    dimGround: '#2b2a27'
-  }
-}
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** The drawing and its ground colour with a variation's colour swaps applied. */
@@ -67,9 +47,12 @@ const regionAt = (regions, point) => regions
   .sort((a, b) => a.box.w * a.box.h - b.box.w * b.box.h)[0] ?? null
 
 export default function PinModel ({ meta, module, swap, variation, telling, current = 'overview', regions = [], onSelect, onUnavailable }) {
-  const recipe = module.construction
+  // A reader can try another back on a struck pin; the record's own is what it opens with.
+  const [ownBack, setOwnBack] = useState(null)
+  const recorded = module.construction
+  const recipe = useMemo(() => (ownBack ? { ...recorded, backing: ownBack } : recorded), [recorded, ownBack])
   const note = recipe.note ?? NOTE
-  const kind = KINDS[recipe.kind]
+  const kind = KIND[recipe.kind]
   const sceneRef = useRef(null)
   const [scene, setScene] = useState(null)
   const [camera, setCamera] = useState('oblique')
@@ -82,8 +65,6 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
   const [built, setBuilt] = useState(null)
   // The face's texture now printed, whichever effect printed it, for disposal when it is replaced.
   const faceMap = useRef(null)
-  // An enamel pin's relief maps, read once from the drawing as it is, unspotlit.
-  const relief = useRef(null)
   const [phase, setPhase] = useState('building')
   const [exporting, setExporting] = useState(null)
   const [exportError, setExportError] = useState(null)
@@ -95,20 +76,20 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
     let gone = false
     setPhase('building')
     setBuilt(null)
-    const background = swapped(recipe.face.background, swap)
-    faceCanvas(swapped(module.svgRaw, swap), background)
-      .then((canvas) => {
-        if (gone) return
-        const map = faceTexture(canvas, { anisotropy: scene.renderer.capabilities.getMaxAnisotropy() })
-        faceMap.current = map
-        if (recipe.kind === 'enamel-pin') {
-          const { height, finish } = reliefCanvases(canvas, recipe.face.metal)
-          relief.current = { height: reliefTexture(height, 'enamel relief'), finish: reliefTexture(finish, 'enamel finish') }
+    buildPin(recipe, swapped(module.svgRaw, swap), {
+      background: swapped(recipe.face.background, swap), reverse: module.reverse,
+      anisotropy: scene.renderer.capabilities.getMaxAnisotropy()
+    })
+      .then((button) => {
+        if (gone) {
+          for (const texture of [button.map, ...button.textures]) texture.dispose()
+          return
         }
-        const button = kind.build(recipe, { map, relief: relief.current })
+        faceMap.current = button.map
         scene.fitWidth = true
-        scene.setModel(button.group, { metal: kind.lighting, bendable: false, view: cameraRef.current })
-        if (button.reverseMap) scene.modelTextures.push(button.reverseMap)
+        scene.setModel(button.group, { metal: button.lighting, bendable: false, view: cameraRef.current })
+        // The scene disposes of these with the model; the face is replaced as parts are spotlit.
+        scene.modelTextures.push(...button.textures)
         setBuilt({ button, scene, layer: null })
         setPhase('ready')
       })
@@ -122,15 +103,13 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
       gone = true
       faceMap.current?.dispose()
       faceMap.current = null
-      relief.current?.height.dispose()
-      relief.current?.finish.dispose()
-      relief.current = null
     }
-  }, [scene, module.svgRaw, recipe, swapKey, onUnavailable]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [scene, module.svgRaw, module.reverse, recipe, swapKey, onUnavailable]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // The open part, spotlit on the face as the stage spotlights it, printed afresh when it changes.
   const part = current === 'overview' ? null : module.parts[current]
-  const chapterCamera = telling ? part?.storyCamera : null
+  // A part about the reverse, or the edge, says which way the pin should face while it is open.
+  const chapterCamera = part?.camera ?? (telling ? part?.storyCamera : null)
   const layer = chapterCamera === 'back' ? null : part?.layer ?? null
   useEffect(() => {
     if (!built || built.scene !== scene) return undefined
@@ -245,6 +224,7 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
         title: meta.title,
         construction: recipe,
         faceVariation: variation,
+        ...(ownBack && { backChosenByReader: true }),
         physicalMeasurements: false,
         limitations: note
       })
@@ -275,10 +255,7 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
         label={`${meta.title}, 3D model of the ${kind.noun}`}
         camera={camera}
         onCamera={setCamera}
-        cameras={recipe.backFinish === 'stippled' ? cameras('stippled gold-tone metal with a round butterfly clutch')
-          : recipe.backStyle === 'recessed-well' ? cameras(recipe.fittingStyle === 'brooch-pin'
-          ? 'a recessed metal centre and lower brass-coloured safety pin, reconstructed from the back photograph'
-          : 'a recessed metal centre and upper wire fitting, reconstructed from the back photograph') : kind.cameras}
+        cameras={cameras(ownBack ? 'your own choice' : backWords(recipe))}
         unavailable="3D unavailable. Choose Drawing to view the pin."
       />
       <div className="pin-model__foot">
@@ -299,6 +276,13 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
             <ul>{recipe.evidence.map((line) => <li key={line}>{line}</li>)}</ul>
           </div>
         </Disclosure>
+        {recorded.kind === 'enamel-pin' && current === 'overview' && (
+          <BackOptions className="pin-model__details" recorded={recorded.backing} value={ownBack} onChange={(next) => {
+            setOwnBack(next)
+            sceneRef.current?.setView('back')
+            setCamera('back')
+          }} />
+        )}
         <div className="pin-model__exports">
           <button type="button" className="pv-ghost" disabled={!ready || Boolean(exporting)} onClick={() => exportModel('png')} aria-label="Download current view as PNG" title="Download current view">{exporting === 'png' ? 'PNG…' : '↓ PNG'}</button>
           <button type="button" className="pv-ghost" disabled={!ready || Boolean(exporting)} onClick={() => exportModel('glb')} aria-label="Download 3D model as GLB" title="Download 3D model in metres">{exporting === 'glb' ? 'GLB…' : '↓ GLB'}</button>

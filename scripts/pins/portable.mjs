@@ -23,7 +23,7 @@ const result = await build({
   stdin: {
     contents: `import {createRoot} from 'react-dom/client'
   import './src/site/site.css'
-  import CollectorPins from './src/pins/CollectorPins.jsx'
+  import CollectorPins from './scripts/pins/study/CollectorPins.jsx'
   createRoot(document.getElementById('pins')).render(<CollectorPins/>)`,
     resolveDir: process.cwd(),
     loader: 'jsx'

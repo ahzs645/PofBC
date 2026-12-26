@@ -27,16 +27,16 @@
 // for the arches, 50 for the roundel.
 
 import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { arc, face, line, width } from '../../../vendor/patcher/library/supplied/lettering/lettering.mjs'
 import { insetPath, outlinePath } from '../../../vendor/patcher/src/shapes.js'
+import { saveAdditions } from '../additions.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '../../..')
 const OVERRIDES = join(ROOT, 'src/patches/overrides')
-const ADDITIONS = join(ROOT, 'src/patches/additions')
 const n = (v) => (Math.abs(v) < 5e-6 ? '0' : Number(v.toFixed(4)).toString())
 
 /**
@@ -282,7 +282,6 @@ function write ({ ferries, corporation, green, dark }, L = LETTERING) {
     }
   ]
   const additions = {
-    note: 'BC Ferries designs drawn in PofBC that are not in the Patcher library: built by artwork/patches/bc-ferries/build.mjs.',
     orgs: {
       'bc-ferries': added.map(({ patch, sighting, photo, ...record }) => ({
         id: patch.id,
@@ -306,10 +305,8 @@ function write ({ ferries, corporation, green, dark }, L = LETTERING) {
     }]
   }
 
-  mkdirSync(ADDITIONS, { recursive: true })
   writeFileSync(join(OVERRIDES, `${ferries.id}.svg`), ferries.svg)
-  for (const p of [corporation, green, dark]) writeFileSync(join(ADDITIONS, `${p.id}.svg`), p.svg)
-  writeFileSync(join(ADDITIONS, 'additions.json'), JSON.stringify(additions, null, 2) + '\n')
+  saveAdditions(Object.fromEntries([corporation, green, dark].map((p) => [p.id, p.svg])), additions)
   for (const p of [ferries, corporation, green, dark]) console.log(`${p.id}: ${hashOf(p).bytes} bytes`)
 }
 

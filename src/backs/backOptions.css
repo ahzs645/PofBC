@@ -1,0 +1,19 @@
+/* The back's controls: four short groups in the order a back is made. Colours come from the view. */
+.back-options__panel { display: grid; gap: 12px; font-size: 13px; line-height: 1.4; }
+.back-options fieldset { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.back-options legend { margin-bottom: 4px; padding: 0; font-weight: 600; }
+.back-options__row { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); align-items: center; gap: 10px; }
+.back-options__row--text { align-items: start; }
+.back-options__row > :last-child { min-width: 0; width: 100%; }
+.back-options :is(input[type='text'], textarea) {
+  box-sizing: border-box;
+  padding: 6px 9px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line-2, var(--outline, currentColor));
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+.back-options__note { margin: 0; opacity: 0.75; }
+.back-options__reset { justify-self: start; padding: 6px 12px; color: inherit; background: none; border: 1px solid var(--line-2, var(--outline, currentColor)); border-radius: 999px; font: inherit; cursor: pointer; }

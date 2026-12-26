@@ -14,7 +14,8 @@ import { ENVIRONMENT_YOUTH_TEAM_PINS } from './environment-youth-team/pins.js'
 import { initiativeById } from '../initiatives/initiatives.js'
 import { prefixIds } from './prefixIds.js'
 import { ENAMELS, constructionProblems, diameterWords, enamelPin, ovalButton, recessedButton, roundButton } from './construction.js'
-import { blankGeometry, centroid, enamelFacePoint, outlineMm, outlinePoints } from './enamelPin.js'
+import { archiveConstruction } from './archivePin.js'
+import { blankGeometry, centroid, enamelFacePoint, openingsMm, outlineMm, outlinePoints } from './enamelPin.js'
 import { buttonProfile, ovalPlacer, profileNormals } from './buttonProfile.js'
 import { POSTERS } from '../posters/catalogue.js'
 import { SIGNS } from '../signs/catalogue.js'
@@ -163,7 +164,7 @@ test('the welcome button has a printed-button recipe that says what is illustrat
   for (const line of recipe.evidence) assert.ok(!line.includes('—'), line)
   // Its facts say so too.
   const facts = Object.fromEntries(NOVELTY_PINS['welcome-bc-pattison'].parts.overview.panel.blocks.find((block) => block.facts).facts)
-  assert.match(facts['Size in 3D'], /^38 mm \(1½ in\), illustrative$/)
+  assert.match(facts['Size in 3D'], /^About 38 mm \(1½ in\)$/)
   assert.match(facts['Back in 3D'], /generic/)
   // Every recipe a pin has is sound; pins without one simply have no 3D view.
   for (const [id, { construction }] of Object.entries(PIN_RECORDS)) if (construction) assert.deepEqual(constructionProblems(construction), [], id)
@@ -252,7 +253,7 @@ test('the Forest Branch oval has an oval, celluloid recipe that says the back is
   assert.equal(recipe.dome, 0.025)
   assert.match(recipe.note, /whetstone/)
   const facts = Object.fromEntries(FOREST_BRANCH_PINS['forest-branch-campfires'].parts.overview.panel.blocks.find((block) => block.facts).facts)
-  assert.equal(facts['Size in 3D'], '70 × 42 mm (2¾ × 1⅝ in), illustrative')
+  assert.equal(facts['Size in 3D'], 'About 70 × 42 mm (2¾ × 1⅝ in)')
   assert.match(facts['Back in 3D'], /generic.*unknown.*whetstone/)
   for (const line of [...recipe.evidence, recipe.note]) assert.ok(!line.includes('—') && !line.includes(' - '), line)
 })
@@ -267,12 +268,12 @@ test('an oval recipe needs a sound aspect and rim, and a round one has neither',
   assert.deepEqual(constructionProblems({ ...round, aspect: 1.2 }), ['aspect on a round button'])
   assert.deepEqual(constructionProblems({ ...round, shape: 'square' }), ['unknown shape square'])
   assert.deepEqual(constructionProblems({ ...round, finish: 'enamel' }), ['unknown finish enamel'])
-  assert.equal(diameterWords(round), '38 mm (1½ in), illustrative')
+  assert.equal(diameterWords(round), 'About 38 mm (1½ in)')
 })
 
 test('an oval button keeps its aspect, an even rim and an unfolded face', () => {
   const recipe = FOREST_BRANCH_PINS['forest-branch-campfires'].construction
-  for (const aspect of [1, 1.25, recipe.aspect, 2]) {
+  for (const aspect of [0.5, 0.68, 1, 1.25, recipe.aspect, 2]) {
     for (const dome of [0, 0.02, 0.06]) {
       const profile = buttonProfile({ diameterMm: recipe.diameterMm, dome })
       const place = ovalPlacer({ radius: profile.radius, aspect })
@@ -314,7 +315,7 @@ test('the society’s buttons have printed-button recipes whose edge carries the
     // The outermost circle of the drawing is painted in the recipe's ground colour.
     assert.match(DRAWINGS[id], new RegExp(`fill="${recipe.face.background}" d="M10 500a490 490`), id)
     const facts = Object.fromEntries(INTERIOR_UNIVERSITY_PINS[id].parts.overview.panel.blocks.find((block) => block.facts).facts)
-    assert.equal(facts['Size in 3D'], '57 mm (2¼ in), illustrative')
+    assert.equal(facts['Size in 3D'], 'About 57 mm (2¼ in)')
     assert.match(facts['Back in 3D'], /generic/)
   }
 })
@@ -334,7 +335,7 @@ test('the society’s enamel pin is cut to its drawing’s own outline, with its
   assert.ok(drawing.includes(`stroke="${recipe.face.metal}" stroke-width="15"`))
   assert.ok(drawing.includes(`stroke="${recipe.face.metal}" stroke-width="9"`))
   const facts = Object.fromEntries(INTERIOR_UNIVERSITY_PINS['ius-enamel-pin'].parts.overview.panel.blocks.find((block) => block.facts).facts)
-  assert.equal(facts['Size in 3D'], '25 × 19 mm (1 × ¾ in), illustrative')
+  assert.equal(facts['Size in 3D'], 'About 25 × 19 mm (1 × ¾ in)')
   assert.match(facts['Back in 3D'], /generic.*clutch/)
   for (const line of [...recipe.evidence, recipe.note]) assert.ok(!line.includes('—') && !line.includes(' - '), line)
   // An enamel pin's recipe is checked as one.
@@ -350,6 +351,44 @@ test('an outline is read from its path, curves sampled, and closes on itself', (
   assert.equal(curved.length, 6)
   assert.deepEqual(curved[4], { x: 10, y: 10 })
   assert.throws(() => outlinePoints('M0 0H1V1ZM5 5H6V6Z'), /more than one contour/)
+})
+
+const areaOf = (geometry, group) => {
+  const { start, count } = geometry.groups[group]
+  const at = geometry.getAttribute('position')
+  let sum = 0
+  for (let i = start; i < start + count; i += 3) {
+    const [ax, ay, bx, by, cx, cy] = [0, 1, 2].flatMap((k) => [at.getX(i + k), at.getY(i + k)])
+    sum += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
+  }
+  return sum
+}
+
+test('an opening goes right through the blank, front and back', () => {
+  const pin = (openings) => ({ widthMm: 20, thicknessMm: 1.35, face: { view: { w: 100, h: 100 }, outline: { d: 'M0 0H100V100H0Z', x: 0, y: 0, openings } } })
+  const area = (recipe, group) => areaOf(blankGeometry(recipe), group)
+  // Whichever way round the opening is drawn: 10 mm by 10 mm, a little wider where its edge rounds.
+  for (const hole of ['M25 25H75V75H25Z', 'M25 25V75H75V25Z']) {
+    for (const group of [0, 2]) {
+      const lost = area(pin(), group) - area(pin([hole]), group)
+      assert.ok(lost > 98 && lost < 112, `${hole}: ${lost} mm²`)
+    }
+  }
+})
+
+test('no archive pin’s opening is bridged over, front or back', () => {
+  for (const { id } of JSON.parse(read('../../public/pins/archive.json'))) {
+    const record = JSON.parse(read(`../../public/pins/archive/${id}.json`))
+    const recipe = archiveConstruction(record)
+    const holes = recipe.kind === 'enamel-pin' ? openingsMm(recipe) : []
+    if (!holes.length) continue
+    const bevel = 0.18
+    const rings = [outlineMm(recipe), ...holes]
+    const round = rings.flatMap((ring) => ring.map((p, i) => Math.hypot(p.x - ring[(i + 1) % ring.length].x, p.y - ring[(i + 1) % ring.length].y))).reduce((a, b) => a + b, 0)
+    const flat = centroid(rings[0]).area - holes.reduce((sum, ring) => sum + centroid(ring).area, 0) - bevel * round
+    const back = areaOf(blankGeometry(recipe, { bevel }), 2)
+    assert.ok(back < flat * 1.015 && back > flat * 0.985, `${id}: its back is ${back.toFixed(1)} mm², not ${flat.toFixed(1)}`)
+  }
 })
 
 test('the enamel pin’s blank is its size, faces forward, and its face maps back onto the drawing', () => {
@@ -371,11 +410,12 @@ test('the enamel pin’s blank is its size, faces forward, and its face maps bac
   assert.ok(Math.abs(box.max.z) < 1e-6 && Math.abs(box.min.z + recipe.thicknessMm) < 1e-6, 'face at 0, back at the thickness')
   assert.ok(Math.abs(box.max.x - Math.max(...xs)) < 1e-4 && Math.abs(box.min.y - Math.min(...ys)) < 1e-4, 'the edge is the outline')
   // Group 0 (the face) faces forward; together the groups are the whole blank.
-  const [front, rest] = geometry.groups
+  const [front, side, reverse] = geometry.groups
   assert.equal(front.materialIndex, 0)
-  assert.equal(front.count + rest.count, geometry.getAttribute('position').count)
+  assert.equal(front.count + side.count + reverse.count, geometry.getAttribute('position').count)
   const normal = geometry.getAttribute('normal')
   for (let i = front.start; i < front.start + front.count; i++) assert.ok(normal.getZ(i) > -1e-6)
+  for (let i = reverse.start; i < reverse.start + reverse.count; i++) assert.ok(normal.getZ(i) < -0.999)
   // A face vertex's texture coordinate is where its point is in the drawing.
   const position = geometry.getAttribute('position')
   const uv = geometry.getAttribute('uv')
@@ -404,9 +444,8 @@ test('shared construction profiles apply defaults without overriding specimen ev
   const oval = ovalButton({ face: { ...face, view: { w: 120, h: 80 }, rim: { cx: 60, cy: 40, rx: 57, ry: 38 } }, evidence })
   assert.equal(oval.aspect, 1.5)
   const enamel = enamelPin({ face: ENVIRONMENT_YOUTH_TEAM_PINS['bc-e-team'].construction.face, evidence })
-  assert.equal(enamel.fitting, 'post')
   assert.equal(enamel.enamel, 'soft')
-  assert.equal(enamel.backFinish, undefined)
+  assert.equal(enamel.backing, undefined)
   assert.equal(enamel.thicknessMm, 1)
   assert.equal(enamelPin({ face: enamel.face, evidence, thicknessMm: 1.25 }).thicknessMm, 1.25)
   for (const [recipe, fraction] of [[second, 0.072], [recessed, 0.085], [oval, 0.085]]) {

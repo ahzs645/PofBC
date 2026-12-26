@@ -295,6 +295,22 @@ const drawingVariants = (logo) => {
   }
 }
 
+// The tree oval as the service's cloth patches sew it: one set of options in one set of threads, so an
+// edition is only its wording. The Patches view's own drawings are captured from these.
+const SEWN = { banner: 'rocker', scene: 'lakeshore', marks: 'dots', edge: 10 }
+const sewn = (paper) => ({ ink: '#1f5a40', text: '#1f5a40', paper })
+const SEWN_EDITIONS = [
+  {
+    id: 'fire-control-patch', patch: 'FO-fire-control', name: 'Fire Control · cloth patch', recipe: 'wildfire-management', options: SEWN, colours: sewn('#ece7d8'),
+    content: { service: 'FIRE CONTROL' }, roles: { 'service-condensed': { face: 'kabel-black', capScale: 1.25, trackingEm: 0.11 } },
+    note: 'The tree oval in the threads of the Fire Control patch, with a round-shouldered banner and a lakeshore scene. Colours are approximate.'
+  },
+  {
+    id: 'wildfire-management-patch', patch: 'FO-wildfire-management', name: 'Wildfire Management · cloth patch', recipe: 'wildfire-management', options: SEWN, colours: sewn('#ffffff'),
+    note: 'The same sewn oval with the Wildfire Management banner, on white. Colours are approximate.'
+  }
+]
+
 export const variantsFor = (logo) => logo.kind === 'drawing' ? drawingVariants(logo) : ({
   colours: [
     { id: 'colour', name: 'Full colour', recipe: logo.id, note: 'The reconstruction’s own colours, as the Forest Oval editor draws this design.' },
@@ -308,6 +324,7 @@ export const variantsFor = (logo) => logo.kind === 'drawing' ? drawingVariants(l
   ],
   related: logo.id === 'forest-service' ? [
     { id: 'wildfire-management', name: 'Wildfire Management', recipe: 'wildfire-management', note: 'Upper service ribbon. Forest Oval labels this as a photographic approximation.' },
+    ...SEWN_EDITIONS,
     { id: 'airtanker-package', name: 'Airtanker Operations · shared crest', recipe: 'airtanker', composition: 'airtanker-package', note: 'The Airtanker package’s wings and band with the shared tree oval and mountain lines. A reference-based reconstruction; its adoption date is unverified.', source: { title: 'Airtanker reconstruction notes', url: 'https://github.com/ahzs645/forestoval/tree/44ec88fc53cd2e4eb45e1f15ab094a98582a0fc2/airtanker-operations' } }
   ] : [
     { id: 'wildfire', name: 'Wildfire Service', recipe: logo.id === 'forests' ? 'forests-wildfire' : 'long-wildfire', note: 'The same oval family with the Wildfire Service ribbon.' }
