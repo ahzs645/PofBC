@@ -1,4 +1,4 @@
-const MUSTARD = '#ab7a05'
+const MUSTARD = '#b17f08'
 const BLUE = '#20599a'
 const BROWN = '#8d3415'
 const RED = '#8c1a17'
@@ -36,7 +36,7 @@ export default {
     const m = k.metal
     const edge = (d, fill, w = 2.4) => k.p(d, fill, m, w)
     const t = (name, fill, w) => w ? edge(k.traced(ID, name), fill, w) : k.p(k.traced(ID, name), fill)
-    const arc = (words, how) => k.arcText(words, { cx: 150, cy: 145, font: 'jost-500', fill: m, stroke: m, strokeWidth: 0.9, ...how })
+    const arc = (words, how) => k.arcText(words, { cx: 150, cy: 145, font: 'jost-700', fill: m, stroke: k.struck, strokeWidth: 0.7, ...how })
     const [x, y] = [37.6, 161]
     const at = (r, a) => [x + r * Math.sin(a * Math.PI / 180), y - r * Math.cos(a * Math.PI / 180)]
     const spokes = (n, r0, r1, w) => k.l(Array.from({ length: n }, (_, i) => `M${at(r0, 360 * i / n).map((v) => v.toFixed(1)).join(' ')}L${at(r1, 360 * i / n).map((v) => v.toFixed(1)).join(' ')}`).join(''), m, w)
@@ -47,7 +47,7 @@ export default {
       k.layer('Riverboat',
         k.l('M62 133L104 100M66 134L112 104', m, 2), k.p('M57 66Q64 61 72 63Q80 57 90 61Q100 56 110 60Q120 57 128 61Q138 62 139 72L138 78Q130 70 120 72Q112 74 104 70Q94 74 86 69Q76 73 68 70Q60 71 57 66Z', '#3573b5', m, 2), k.e(62.500, 66.500, 5.500, 3.200, '#153f36'),
         k.p('M103 85H122V72H140V92H222V112H224V127H240V146H252V88H256V160H290L286 190H66V129H87V112H92V101H103Z', m),
-        t('mustard', MUSTARD), k.p('M107 89H119V99H107Z', MUSTARD),
+        k.p('M107 89H119V99H107ZM105 103H119V110H105ZM123 101H131V110H123Z', MUSTARD), k.p('M241 131H250V141H241ZM258 131H280V142H258ZM258 146H279V157H258Z', MUSTARD, m, 1.600), k.p('M241 144H250V156H241Z', PALE, m, 1.600),
         k.p(k.rect(87, 8, 0, 133.500, 104) + k.rect(127, 11.500, 0, 93.500, 117) + k.rect(164, 25, 0, 73, 133.500), PALE), k.l('M177 104V128M185 133V158', m, 2),
         k.repeat(18, (i) => k.c(97 + 7.100 * i, 116.500, 3.100, m)), k.repeat(21, (i) => i === 4 || i === 14 ? '' : k.p(k.rect(5.400, 5.400, 1.500, 77 + 7.500 * i, 137), m)),
         k.p(k.rect(27, 8, 0, 74, 147), BLACK, m, 1.800), k.l('M79 148V154M83 148V154M87 148V154M91 148V154M95 148V154', m, 1.300), k.p(k.rect(10, 17, 0, 107, 141), BLACK, m, 2),
@@ -57,14 +57,14 @@ export default {
         k.text('CANADA', { x: 253, y: 170, h: 4.800, w: 40, turn: -2, font: 'arimo-700', fill: m }),
         k.p(k.rect(24, 15, 0, 256, 112.500), WHITE, m, 2), k.p('M256.500 113H262V127H256.500ZM274 113H279.500V127H274Z', RED), k.p(k.shift(k.leaf, { x: 263.700, y: 114.500, scale: 0.09 }), RED)),
       k.layer('Paddlewheel', k.c(x, y, 29, BLACK, m, 2.600), k.p(`M${x - 28} ${y + 3}A28 28 0 0 0 ${x + 28} ${y + 3}Z`, BLUE), k.c(x, y, 20.500, 'none', m, 2.200), k.c(x, y, 16.500, 'none', m, 1.400), spokes(24, 20, 29, 1.900), spokes(24, 3, 20, 1.100), k.c(x, y, 4, m), k.p('M34 159.500L66 159.500V164.500L34 163.500Z', RED, m, 1.400)),
-      k.layer('Ship’s wheel', arc('TERRACE B.C.', { r: 113.500, h: 11, at: -2.5, span: 39 }), arc('DISTRICT 19', { r: 119, h: 9.500, at: -66.5, span: 29 }), arc('ZONE A4', { r: 114.500, h: 9.500, at: 60, span: 25 }),
+      k.layer('Ship’s wheel', arc('TERRACE B.C.', { r: 113.500, h: 11, at: -2.5, span: 39 }), arc('DISTRICT 19', { r: 116.5, h: 9.500, at: -66, span: 29 }), arc('ZONE A4', { r: 114.500, h: 9.500, at: 60, span: 25 }),
         arc('CENTENNIAL', { r: 124.500, h: 13.500, at: 205.500, span: 45, inside: true }), arc('LIONS', { r: 124, h: 13.500, at: 143.500, span: 25, inside: true })),
-      k.layer('Lions Club', k.p('M83 217H219Q188 246 150 247Q112 246 83 217Z', BLUE, m, 2.500), k.text('RIVERBOAT DAYS', { x: 150, y: 212, h: 9.500, w: 132, font: 'jost-500', fill: m, stroke: m, strokeWidth: 0.9 }),
+      k.layer('Lions Club', k.p('M83 217H219Q188 246 150 247Q112 246 83 217Z', BLUE, m, 2.500), k.text('RIVERBOAT DAYS', { x: 150, y: 212, h: 9.500, w: 132, font: 'jost-700', fill: m, stroke: k.struck, strokeWidth: 0.7 }),
         k.p(k.star(150.500, 231, 17, 14.500, 8, 22.500), m), k.c(150.500, 231, 9.500, NAVY), k.text('L', { x: 151, y: 236, h: 10, font: 'rokkitt-800', fill: m })),
       k.layer('Bear and salmon', k.move(16.2, 0, edge('M33 38L33.500 28Q38 22.500 50 21.500L56 23L62 28L64 33L58 38Z', NAVY, 2.6) + k.p('M41 41L42 34H51L53 41ZM56 41L54.500 31Q60 26 64 32L61 41Z', m), 0.75, 1),
-        k.text('KERMODE', { x: 52.5, y: 31, h: 4, w: 17.5, turn: -4, font: 'arimo-700', fill: m }),
+        k.text('KERMODE', { x: 51.3, y: 31, h: 4, w: 16.5, turn: -4, font: 'arimo-700', fill: m }),
         edge('M209.500 27Q217 20 226 18.500Q236 16.500 243 20L252 24L264 18.500L262 33L254 29Q246 33.500 235 34.500Q219 34 209.500 27Z', NAVY, 2.600), k.c(217, 26, 2.200, WHITE, m, 1), k.l('M222.500 20Q225 26 222.500 33M227 27.500H246M229 29L233 32M235 29L239 32M241 29L244 31', m, 1.400), k.text('SALMON', { x: 235.5, y: 25.800, h: 4.400, w: 21, font: 'arimo-700', fill: m })),
-      k.layer('Banner', edge(k.rect(247, 18.500, 0, 25, 38.500), BROWN, 3), k.text('THE POLE CAPITOL OF THE WORLD', { x: 153, y: 53, h: 10.500, w: 226, font: 'jost-500', fill: m, stroke: m, strokeWidth: 0.9 })),
+      k.layer('Banner', edge(k.rect(247, 18.500, 0, 25, 38.500), BROWN, 3), k.text('THE POLE CAPITOL OF THE WORLD', { x: 149, y: 53, h: 10.500, w: 224, font: 'jost-500', fill: m, stroke: m, strokeWidth: 0.9 })),
       k.layer('Rim', k.p(this.cut, 'none', m, 6))
     ]
   }

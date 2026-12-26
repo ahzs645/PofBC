@@ -14,7 +14,7 @@ export default {
   place: 'Quesnel', topic: 'festivals',
   listings: ['366734414382'],
   kind: 'enamel', enamel: 'soft', metal: 'gold',
-  size: [271, 300], mm: 27, sizeFrom: 'usual', ground: GREEN, when: '1998',
+  size: [271, 300], mm: 25, sizeFrom: 'usual', ground: GREEN, when: '1998',
   blurb: 'Billy Barker has struck it rich, and holds up a nugget the size of his hat.',
   about: [
     'Quesnel’s Billy Barker Days turned twenty-five in 1998. The pin packs in the whole story: the prospector at the creek, his bucket and pan, and gold shining like the sun.',

@@ -1,6 +1,6 @@
 const CREAM = '#fdf3df'
 const WHITE = '#fffdf6'
-const BAND = '#f8cf8c'
+const BAND = '#fad58a'
 const RED = '#e04f3c'
 const INK = '#1e1a1d'
 const PEACH = '#efa94c'
@@ -57,7 +57,7 @@ export default {
       k.layer('Pete', t('hat', HAT, 1.200), t('peach-skin', PEACH, 1.200), t('peach-light', LIGHT), t('peach-dark', DARK),
         k.rot(-14, 138.500, 125.500, k.e(138.500, 125.500, 12.500, 18, WHITE) + k.e(139.500, 126.500, 10.500, 15.500, EYE)), k.rot(-14, 173, 109, k.e(173, 109, 11.500, 16, WHITE) + k.e(174.500, 110, 9.500, 13.500, EYE)),
         t('leaves', LEAF, 1.100),
-        t('ink', INK), t('teeth', WHITE), t('tongue', RED), k.c(139, 119, 1.400, WHITE), k.c(174.500, 105, 1.400, WHITE))
+        k.rot(-14, 137, 121.500, k.e(137, 121.500, 8, 12, INK)), k.rot(-12, 172, 106, k.e(172, 106, 7.500, 11.500, INK)), t('ink', INK), t('teeth', WHITE), t('tongue', RED), k.c(138, 118, 1.400, WHITE), k.c(173.500, 103, 1.400, WHITE))
     ]
   }
 }

@@ -7,7 +7,7 @@ export default {
   id: ID,
   title: 'PNE ’87, Love A’Fair', place: 'Vancouver', topic: 'expo-pne',
   listings: ['257548179900'],
-  kind: 'square', size: [177, 300], mm: 70, sizeFrom: 'usual', ground: SILVER, when: '1987',
+  kind: 'square', size: [177, 300], mm: 57, sizeFrom: 'usual', ground: SILVER, when: '1987',
   blurb: 'A tall silver button with a pun, and a pinwheel bouncing off across the night.',
   about: [
     'The Pacific National Exhibition called its 1987 fair a Love A’Fair. The words hop up and down on thin, elegant letters, half on black and half on silver.',

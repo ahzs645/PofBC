@@ -10,7 +10,7 @@ export default {
   place: 'Port Alberni', topic: 'festivals',
   listings: ['366777486153'],
   kind: 'enamel', enamel: 'soft', metal: 'silver',
-  size: [300, 187], mm: 32, sizeFrom: 'usual', ground: BLUE, when: '1999',
+  size: [300, 187], mm: 25, sizeFrom: 'usual', ground: BLUE, when: '1999',
   blurb: 'A great silver salmon leaps clean across Vancouver Island.',
   about: [
     'Port Alberni’s festival is about salmon, so the fish on its 1999 pin is nearly as long as Vancouver Island. It arcs over the green coastline with the year printed on its side.',

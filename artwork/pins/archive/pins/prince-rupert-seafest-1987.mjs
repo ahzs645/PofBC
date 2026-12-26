@@ -7,7 +7,7 @@ export default {
   title: 'Seafest ’87, Prince Rupert', place: 'Prince Rupert', topic: 'festivals',
   listings: ['336935665379'],
   kind: 'enamel', enamel: 'soft', metal: 'gold',
-  size: [300, 184], mm: 30, sizeFrom: 'usual', ground: CREAM, when: '1987',
+  size: [300, 184], mm: 25, sizeFrom: 'usual', ground: CREAM, when: '1987',
   blurb: 'A cruise ship drawn in fine gold lines glides past the mountains.',
   about: [
     'Seafest is Prince Rupert’s summer party by the harbour. For 1987 the pin showed a cruise ship steaming out past dark hills, with the bow wave curling away in front.',

@@ -7,7 +7,7 @@ export default {
   title: 'Rutland May Days 1993',
   place: 'Rutland', topic: 'festivals',
   listings: ['296872239725'],
-  kind: 'round', size: [300, 300], mm: 57, sizeFrom: 'ruler', ground: WHITE, when: '1993',
+  kind: 'round', size: [300, 300], mm: 51, sizeFrom: 'ruler', ground: WHITE, when: '1993',
   blurb: 'A curling red sun, and a number of its own.',
   about: [
     'Rutland, on the east side of Kelowna, held its May Days in 1993 with this red and white button.',

@@ -387,7 +387,7 @@ test('no archive pin’s opening is bridged over, front or back', () => {
     const round = rings.flatMap((ring) => ring.map((p, i) => Math.hypot(p.x - ring[(i + 1) % ring.length].x, p.y - ring[(i + 1) % ring.length].y))).reduce((a, b) => a + b, 0)
     const flat = centroid(rings[0]).area - holes.reduce((sum, ring) => sum + centroid(ring).area, 0) - bevel * round
     const back = areaOf(blankGeometry(recipe, { bevel }), 2)
-    assert.ok(back < flat * 1.04 && back > flat * 0.96, `${id}: its back is ${back.toFixed(1)} mm², not ${flat.toFixed(1)}`)
+    assert.ok(back < flat * 1.015 && back > flat * 0.985, `${id}: its back is ${back.toFixed(1)} mm², not ${flat.toFixed(1)}`)
   }
 })
 
