@@ -7,7 +7,7 @@ export default {
   kind: 'enamel', enamel: 'soft', metal: 'gold',
   size: [300, 288], mm: 25, sizeFrom: 'ruler', ground: CREAM,
   blurb: 'Snowy peaks and dark green forest above the name of Adams Igloo.',
-  about: ['Two sharp peaks make the top edge of this pin, and a broad sheet of snow slides down between them. The forest below is sprinkled with tiny gold trees.', 'Adams Igloo was a wildlife museum beside the highway west of Smithers, housed in a white dome.'],
+  about: ['Two sharp peaks make the top edge of this pin, and a broad sheet of snow slides down between them. The forest below is sprinkled with tiny gold trees.', 'Under it all, a deep blue panel carries the name Adams Igloo in plain raised capitals, with Smithers, B.C. on the line below.'],
   details: [
     { part: 'Peaks', label: 'The peaks', words: 'Cream enamel for snow, with the ridges drawn in gold.' },
     { part: 'Forest', label: 'The forest', words: 'Dozens of little gold arrowheads stand for the trees.' },

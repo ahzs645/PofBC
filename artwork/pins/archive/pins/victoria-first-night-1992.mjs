@@ -1,5 +1,5 @@
 const BLUE = '#2f86bd'
-const TAUPE = '#8d7a6b'
+const TAUPE = '#94867a'
 const SHADE = '#4d4248'
 const WHITE = '#f6efe6'
 const ID = 'victoria-first-night-1992'

@@ -20,11 +20,11 @@ export default {
   cut: 'M16 150Q14 134 17 114Q24 71 52 42Q92 0 152 0Q210 1 252 38Q292 75 299 128Q303 170 276 208Q262 228 240 240L200 253Q186 263 168 267Q140 273 112 258Q106 259 100 265Q80 281 58 280Q30 279 19 256Q12 232 30 216Q36 210 45 207L39 196Q18 196 8 186Q-3 172 2 160Q6 152 16 150Z',
   draw(k) {
     const line = (d, w = 2) => k.l(d, RED, w)
-    const arc = (text, from, to, h = 9.500) => k.arcText(text, { cx: 156, cy: 141, r: 113.500, h, at: (from + to) / 2, span: to - from, font: 'arimo-700', fill: RED })
+    const arc = (text, from, to, h = 9, r = 114.500) => k.arcText(text, { cx: 156, cy: 141, r, h, at: (from + to) / 2, span: to - from, font: 'arimo-700', fill: RED })
     const over = (name, w) => k.p(k.traced(ID, name), RED, k.metal, w).replace('<path', '<path paint-order="stroke"')
     return [
       k.layer('Ground', k.p(this.cut, k.metal)),
-      k.layer('Ring', line('M32 150Q19 105 39 70Q72 11 150 10Q215 10 257 58Q290 98 286 140Q279 190 240 217Q218 231 190 238', 2.600), arc('1929', -94, -76), line('M43 101L47.500 89', 2.200), arc('2004', -59, -41), arc('WILLIAMS', 11, 52), arc('LAKE', 59, 78), arc('B.', 84.500, 91), arc('C.', 100, 107)),
+      k.layer('Ring', line('M32 150Q19 105 39 70Q72 11 150 10Q215 10 257 58Q290 98 286 140Q279 190 240 217Q218 231 190 238', 2.600), arc('1929', -94, -76), line('M43 101L47.500 89', 2.200), arc('2004', -59, -41, 9, 119), arc('WILLIAMS', 11, 52), arc('LAKE', 59, 78), arc('B.', 84.500, 91), arc('C.', 100, 107)),
       k.layer('Wheel',
         k.p('M54 91L78 97Q100 90 126 88Q99 94 96 108Q98 120 120 122L119 135Q120 148 132 147Q147 147 146 138L145 124L208 127L210 143L150 157Q120 160 100 174Q92 162 75 163L58 166Q45 130 54 91Z', RED),
         k.p('M162 108Q198 105 208 125L176 122Q168 118 162 108Z', RED), k.p('M64 170Q80 164 89 170Q92 178 78 187Z', RED),
