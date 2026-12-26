@@ -41,7 +41,7 @@ export default {
     { part: 'Police', label: 'POLICE', words: 'Wide, light capitals in raised gold.' },
     { part: 'Name', label: 'BC RAIL', words: 'The company’s name in its own red and blue, enamelled straight onto the gold band.' }
   ],
-  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }],
+  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }, { label: 'BC Rail Police patch', to: { view: 'patches', patch: 'BCR-police-arch' } }],
   cut: 'M12 37Q80 0 145 0Q210 0 278 37Q292 44 289 60L250 280Q246 300 228 300H62Q44 300 40 280L1 60Q-2 44 12 37Z',
   draw(k) {
     return [

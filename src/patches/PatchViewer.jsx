@@ -127,9 +127,10 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
   const ready = phase === 'ready' && Boolean(result)
   const busy = !ready && phase !== 'failed-source' && phase !== 'failed-sewing'
 
-  const showSourceReview = patch.collection === 'patches' && !patch.photo
+  // A design PofBC added without a source image has nothing to compare: it shows its own story instead.
+  const showSourceReview = patch.collection === 'patches' && !patch.photo && !(patch.added && !patch.sightings.length)
   const hasSources = showSourceReview || Boolean(patch.photo && patch.sources?.length)
-  const connections = patch.photo ? linksFor(patch.id) : []
+  const connections = patch.photo ? linksFor(patch.id) : patch.links ?? []
   const review = showSourceReview ? reviewIndex.data?.patches.find((entry) => entry.id === patch.id) ?? null : null
   const reviewIsCurrent = !review?.svgSha256 || review.svgSha256 === patch.sha256
   const candidateChanges = Array.isArray(review?.candidateChanges)
@@ -388,13 +389,13 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
               </Select>
             </label>}
             <p className="patch__source">{datesInText(PHOTO_PIN_COPY[patch.id].about)} {datesInText(PHOTO_PIN_COPY[patch.id].front)}</p>
-            {connections.length > 0 && <nav className="patch__connections" aria-label="Related artwork">
-              {connections.map(({ label, to }) => <SiteLink key={label} to={to}>{label} →</SiteLink>)}
-            </nav>}
-          </> : <p className="patch__more">
+          </> : patch.about ? <p className="patch__source">{datesInText(patch.about)}</p> : !patch.added && <p className="patch__more">
             <a href={`${PATCHER_URL}?patch=${encodeURIComponent(patch.id)}`} target="_blank" rel="noreferrer">Open in Patcher</a> for
             stitch density, thread charts and the sew-out.
           </p>}
+          {connections.length > 0 && <nav className="patch__connections" aria-label="Related artwork">
+            {connections.map(({ label, to }) => <SiteLink key={label} to={to}>{label} →</SiteLink>)}
+          </nav>}
 
           <PatchHistory patch={patch} />
           {photosOf(patch).length <= 1 && patch.sourceUrl && <p className="patch__source"><a href={patch.sourceUrl} target="_blank" rel="noreferrer">Source image</a></p>}

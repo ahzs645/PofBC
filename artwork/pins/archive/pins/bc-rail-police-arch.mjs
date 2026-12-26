@@ -20,7 +20,7 @@ export default {
     { part: 'Name', label: 'BC RAIL', words: 'BC in red and RAIL in blue, leaning forward the way the railway always drew them.' },
     { part: 'Police', label: 'POLICE', words: 'Round, heavy capitals, with solid gold inside the P, the O and the C.' }
   ],
-  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }],
+  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }, { label: 'BC Rail Police patch', to: { view: 'patches', patch: 'BCR-police-arch' } }],
   backing: { pattern: 'waffle', fitting: 'butterfly-clutch' }, backSeen: true,
   cut: 'M0 146A150 146 0 0 1 300 146V148Q300 155 293 155H7Q0 155 0 148Z',
   draw(k) {

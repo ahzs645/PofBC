@@ -30,4 +30,4 @@ Nearly all of the `ready`, `new-part` and `better-photo` listings are now pins o
 | Richmond Hill, Ontario, not British Columbia | 860250711493 |
 | The photograph is too poor to read | 227415361172, 336927658361 |
 
-Of the 36 lots and other objects, 17 held pins worth drawing. Cloth patches that would suit the Patches shelf: 860207882638 (Forest Service compliance and enforcement), 940058652515 (BC Wildfire Service), 206735682132 (BC Rail Police) and the three on the jacket in 287731788703.
+Of the 36 lots and other objects, 17 held pins worth drawing. The cloth patches among them are drawn in [`artwork/patches/crews-and-clubs`](../../artwork/patches/crews-and-clubs): 860207882638 (Forest Service Compliance & Enforcement), 940058652515 (BC Wildfire Service), 820271809325 (Prince George Fire Center), 206735682132 (BC Rail Police) and five from the jacket in 287731788703.

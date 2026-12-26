@@ -21,7 +21,7 @@ export default {
     { part: 'Police', label: 'POLICE', words: 'Wide, light letters run nearly the full width of the badge.' }
   ],
   uses: [SITE],
-  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }],
+  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }, { label: 'BC Rail Police patch', to: { view: 'patches', patch: 'BCR-police-arch' } }],
   backing: { pattern: 'waffle', fitting: 'butterfly-clutch' }, backSeen: true,
   cut: 'M0 178V176A150 176 0 0 1 300 176V178Q300 180 298 180H2Q0 180 0 178Z',
   draw(k) {

@@ -45,7 +45,7 @@ const NOTES = [
   },
   {
     id: 'ministry-of-forests',
-    test: (label) => /Ministry of Forests(?!,)/i.test(label),
+    test: (label) => /Ministry of Forests(?!,| and Lands)/i.test(label),
     era: '1976 reorganization · 1979 legislation',
     text: 'A Department of Forests was separated from the Department of Lands in 1976; its Act became the Ministry of Forests Act, in force from 1 January 1979.'
   },

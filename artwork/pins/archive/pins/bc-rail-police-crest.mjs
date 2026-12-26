@@ -22,7 +22,7 @@ export default {
     { part: 'Wreath', label: 'The wreath', words: 'Leaves climb both sides of the ring to the foot of the crown.' },
     { part: 'Scroll', label: 'POLICE', words: 'The scroll wraps under the badge with its ends folded back.' }
   ],
-  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }],
+  links: [{ label: 'BC Rail identity', to: { view: 'gallery', logos: 'collected-bc-railway-company' } }, { label: 'BC Rail Police patch', to: { view: 'patches', patch: 'BCR-police-arch' } }],
   cut: 'M116 0Q122 0 125 4L129 9V15L127 19Q136 16 147 17Q171 20 173 44Q173 54 167 64L163 86Q187 96 204 122Q225 152 222 190L230 194Q232 196 232 200V246Q232 250 228 250H207V268Q165 300 116 300Q67 300 25 268V250H4Q0 250 0 246V200Q0 196 2 194L10 190Q7 152 28 122Q45 96 69 86L65 64Q59 54 59 44Q61 20 85 17Q96 16 105 19L103 15V9L107 4Q110 0 116 0Z',
   draw(k) {
     const m = k.metal

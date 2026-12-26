@@ -3,7 +3,7 @@
 //   node scripts/pins/archive/links.mjs penticton        places to link to and drawings to reuse
 //   node scripts/pins/archive/links.mjs --look FILE [OUT.png]   a drawing's colours, the bounds of its ink, and a picture
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { GALLERY_COLLECTIONS } from '../../../src/gallery/collections.js'
 import { EVENTS } from '../../../src/events/events.js'
@@ -39,6 +39,15 @@ for (const event of EVENTS) add(event.title ?? event.name, { view: 'events', eve
 for (const initiative of INITIATIVES) add(initiative.title ?? initiative.name, { view: 'initiatives', initiative: initiative.id }, [initiative.id, initiative.title ?? initiative.name ?? ''])
 for (const [id, poster] of Object.entries(POSTERS)) add(poster.title, { view: 'posters', poster: id }, [id, poster.title])
 for (const [id, sign] of Object.entries(SIGNS)) add(sign.title, { view: 'signs', sign: id }, [id, sign.title])
+
+// The patches: Patcher's library when it is checked out, and the ones PofBC adds to it.
+const local = (path) => new URL('../../../' + path, import.meta.url)
+for (const file of ['vendor/patcher/library/manifest.json', 'src/patches/additions/additions.json']) {
+  if (!existsSync(local(file))) continue
+  for (const patch of Object.values(JSON.parse(readFileSync(local(file), 'utf8')).orgs).flatMap((org) => org.patches ?? org)) {
+    add(patch.label + ' patch', { view: 'patches', patch: patch.id }, [patch.id, patch.label])
+  }
+}
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 export const isPlace = (to) => to?.view === 'pins' ? typeof to.pin === 'string' : places.some((place) => same(place.to, to))

@@ -1,5 +1,25 @@
 {
-  "note": "BC Ferries designs drawn in PofBC that are not in the Patcher library: built by artwork/patches/bc-ferries/build.mjs.",
+  "note": "Patches drawn in PofBC that are not in the Patcher library, written by the builds in artwork/patches (additions.mjs).",
+  "newOrgs": [
+    {
+      "id": "bc-wildfire-service",
+      "name": "BC Wildfire Service",
+      "sector": "forests",
+      "description": "The province’s wildfire crews under their own name, once the fire-control side of the Forest Service."
+    },
+    {
+      "id": "bc-rail",
+      "name": "BC Rail",
+      "sector": "crown",
+      "description": "The provincial railway’s own police, who looked after its trains, yards and line."
+    },
+    {
+      "id": "spruce-city-wildlife",
+      "name": "Spruce City Wildlife Association",
+      "sector": "community",
+      "description": "A Prince George conservation club founded in 1970, and the Omineca Wildlife Patrol it raised money for."
+    }
+  ],
   "orgs": {
     "bc-ferries": [
       {
@@ -66,11 +86,380 @@
         "merged": [],
         "group": "bcf-dogwood-roundel"
       }
+    ],
+    "bc-forest-service": [
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth patch",
+        "id": "FO-compliance-enforcement",
+        "label": "Forest Service / British Columbia — tree oval · Compliance & Enforcement",
+        "group": "forest-service-oval",
+        "variant": "Compliance & Enforcement",
+        "family": "forest-tree-compliance-enforcement",
+        "affiliation": "Forestry",
+        "about": "Compliance and Enforcement officers checked that logging, road building and camping followed the province’s forest laws. Their ribbon sits on the Forest Service oval, and the tan hills above the lake belong to this patch alone.",
+        "links": [
+          {
+            "label": "BC Forest Service identity",
+            "to": {
+              "view": "gallery",
+              "logos": "collected-sub-bc-forest-service"
+            }
+          },
+          {
+            "label": "Fire Warden pin",
+            "to": {
+              "view": "pins",
+              "pin": "bc-forest-service-fire-warden"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The frame, tree, mountains and oval lettering are the Forest Oval drawing’s, in this patch’s threads; the tan foothills are drawn for it. The lettering is a close match and not the embroiderer’s own alphabet, and the colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "d0460f0472bed6d8d037f98f1e419b87d43376287e082458dcb28ac321550204",
+        "bytes": 29835
+      },
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth patch",
+        "id": "FS-forests-lands-shield",
+        "label": "British Columbia / Ministry of Forests and Lands — brown crest shield",
+        "family": "forest-service-shield",
+        "affiliation": "Forestry",
+        "about": "The ministry was called Forests and Lands for less than two years, from August 1986 to July 1988. Its shield follows the pattern every ministry shared, in the Forest Service’s brown and cream.",
+        "links": [
+          {
+            "label": "Forest Service rocker",
+            "to": {
+              "view": "patches",
+              "patch": "FS-forest-service-rocker"
+            }
+          },
+          {
+            "label": "Forests and Lands chest tab",
+            "to": {
+              "view": "patches",
+              "patch": "FS-forests-lands-tab"
+            }
+          },
+          {
+            "label": "The ministry in 1987",
+            "to": {
+              "view": "government",
+              "year": 1987,
+              "node": "ministry-of-forests-and-lands-1986"
+            }
+          },
+          {
+            "label": "BC Forest Service identity",
+            "to": {
+              "view": "gallery",
+              "logos": "collected-sub-bc-forest-service"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The shield, crest and letters are the ones shared by the ministry shields; the sewn patch’s lettering is lighter and its crest is worked in outline. The colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "a175c4f7314b438536c9b60f7880aa391708527481508a254e27aef9088b150c",
+        "bytes": 33883
+      },
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth rocker",
+        "id": "FS-forest-service-rocker",
+        "label": "Forest Service — detached rocker",
+        "family": "forest-service-rocker",
+        "affiliation": "Forestry",
+        "about": "A rocker is the curved strip that sits above a shoulder patch. This one kept the Forest Service’s name on the sleeve, over the Ministry of Forests and Lands shield.",
+        "links": [
+          {
+            "label": "Ministry of Forests and Lands shield",
+            "to": {
+              "view": "patches",
+              "patch": "FS-forests-lands-shield"
+            }
+          },
+          {
+            "label": "Forests and Lands chest tab",
+            "to": {
+              "view": "patches",
+              "patch": "FS-forests-lands-tab"
+            }
+          },
+          {
+            "label": "Fire Control rocker",
+            "to": {
+              "view": "patches",
+              "patch": "S49-O01"
+            }
+          },
+          {
+            "label": "BC Forest Service identity",
+            "to": {
+              "view": "gallery",
+              "logos": "collected-sub-bc-forest-service"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The rocker’s shape is the Fire Control rocker’s. The lettering is a close match and not the embroiderer’s own alphabet, and the colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "c4d869dec3822c933078c35a5561e1cad72000fa17291010c1d96b30a6fb91ac",
+        "bytes": 7174
+      },
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth rocker",
+        "id": "FS-forests-lands-tab",
+        "label": "Forests and Lands — chest tab",
+        "family": "forests-lands-tab",
+        "affiliation": "Forestry",
+        "about": "The short form of the ministry’s name, made for the chest of a field jacket to go with the shield and rocker on its sleeves.",
+        "links": [
+          {
+            "label": "Ministry of Forests and Lands shield",
+            "to": {
+              "view": "patches",
+              "patch": "FS-forests-lands-shield"
+            }
+          },
+          {
+            "label": "Forest Service rocker",
+            "to": {
+              "view": "patches",
+              "patch": "FS-forest-service-rocker"
+            }
+          },
+          {
+            "label": "The ministry in 1987",
+            "to": {
+              "view": "government",
+              "year": 1987,
+              "node": "ministry-of-forests-and-lands-1986"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The lettering is a close match and not the embroiderer’s own alphabet, and the colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "45e3bbec284a2b1372a274c754bc82bf7836d3432df7938c9dea5be08854b7fd",
+        "bytes": 6168
+      }
+    ],
+    "bc-wildfire-service": [
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth patch",
+        "id": "BCWS-shoulder",
+        "label": "British Columbia / BC Wildfire Service — black shoulder patch",
+        "family": "bc-wildfire-shoulder",
+        "affiliation": "Forestry",
+        "about": "The province’s sun and mountains stand over the service’s name, with a gold rule between the government and its wildfire crews. Black cloth lets the sun do the work.",
+        "links": [
+          {
+            "label": "BC Wildfire Service identity",
+            "to": {
+              "view": "gallery",
+              "logos": "bc-mark",
+              "mark": "bc-wildfire-service"
+            }
+          },
+          {
+            "label": "Wildfire Management oval",
+            "to": {
+              "view": "patches",
+              "patch": "FO-wildfire-management"
+            }
+          },
+          {
+            "label": "Kamloops Fire Centre pin",
+            "to": {
+              "view": "pins",
+              "pin": "kamloops-fire-centre"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The sun, mountains and lettering are the service’s own signature, stacked as the patch has them. The colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "16cdbc0f1b094c56334532509de043d594024c9083658c487dab5be3da04bb0a",
+        "bytes": 27586
+      },
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth patch",
+        "id": "BCWS-prince-george-campfire",
+        "label": "Prince George Fire Center / BC Wildfire — campfire badge",
+        "family": "bc-wildfire-campfire",
+        "affiliation": "Forestry",
+        "about": "Black spruce, a green sky and one bright campfire, with two more glowing at the edge of the trees. Prince George is home to one of the province’s fire centres.",
+        "links": [
+          {
+            "label": "BC Wildfire Service identity",
+            "to": {
+              "view": "gallery",
+              "logos": "bc-mark",
+              "mark": "bc-wildfire-service"
+            }
+          },
+          {
+            "label": "Prince George identity",
+            "to": {
+              "view": "gallery",
+              "logos": "collected-municipality-prince-george"
+            }
+          },
+          {
+            "label": "Kamloops Fire Centre pin",
+            "to": {
+              "view": "pins",
+              "pin": "kamloops-fire-centre"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. It carries none of the service’s official marks and spells the centre’s name “Center”, so it may not have been issued by the service. The lettering is a close match and not the embroiderer’s own alphabet, and the colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "db2605075ba7dac349f99f3f6e2b80efc4671caf02599c498b2d00903a09c3cc",
+        "bytes": 19600
+      }
+    ],
+    "bc-rail": [
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth patch",
+        "id": "BCR-police-arch",
+        "label": "BC Rail / Police — white arch",
+        "family": "bc-rail-police-arch",
+        "affiliation": "Other",
+        "about": "BC Rail had police of its own. Their shoulder patch puts the railway’s red and blue name on its line of track, with POLICE in capitals that fill the rest of the arch.",
+        "links": [
+          {
+            "label": "BC Rail identity",
+            "to": {
+              "view": "gallery",
+              "logos": "collected-bc-railway-company"
+            }
+          },
+          {
+            "label": "BC Rail Police pin",
+            "to": {
+              "view": "pins",
+              "pin": "bc-rail-police-arch"
+            }
+          },
+          {
+            "label": "BC Rail Police shield pin",
+            "to": {
+              "view": "pins",
+              "pin": "bc-rail-police-shield"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The shape is the standard semicircle, a little plainer at the corners than the sewn patch. The lettering is a close match and not the embroiderer’s own alphabet, and the colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "d241af8dfa391e85dad9d537de9c809c0dddc1b3762e4cc72569d8d5718ca7fa",
+        "bytes": 3964
+      }
+    ],
+    "spruce-city-wildlife": [
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth patch",
+        "id": "SCWA-ram-shield",
+        "label": "Spruce City Wildlife Association — ram shield",
+        "family": "spruce-city-wildlife-shield",
+        "affiliation": "Other",
+        "about": "Spruce City is Prince George, and this is its wildlife club, founded in 1970. A bighorn ram looks out from the middle of the shield. The club also runs a salmon hatchery on the Nechako River.",
+        "links": [
+          {
+            "label": "Omineca Wildlife Patrol patch",
+            "to": {
+              "view": "patches",
+              "patch": "SCWA-omineca-patrol"
+            }
+          },
+          {
+            "label": "Prince George identity",
+            "to": {
+              "view": "gallery",
+              "logos": "collected-municipality-prince-george"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The ram’s head is simplified. The lettering is a close match and not the embroiderer’s own alphabet, and the colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "066c393ef72ac335381dfabd25bb4b7e80fca4e6ad30e1984e5208cdb6e50285",
+        "bytes": 16640
+      },
+      {
+        "quality": "Vector reconstruction",
+        "collection": "patches",
+        "medium": "Cloth patch",
+        "id": "SCWA-omineca-patrol",
+        "label": "Omineca Wildlife Patrol — red roundel",
+        "family": "omineca-wildlife-patrol",
+        "affiliation": "Other",
+        "about": "The Omineca is the country north and west of Prince George. The Spruce City Wildlife Association held auctions in 1997 to support this patrol.",
+        "links": [
+          {
+            "label": "Spruce City Wildlife Association patch",
+            "to": {
+              "view": "patches",
+              "patch": "SCWA-ram-shield"
+            }
+          },
+          {
+            "label": "Prince George identity",
+            "to": {
+              "view": "gallery",
+              "logos": "collected-municipality-prince-george"
+            }
+          }
+        ],
+        "limitations": "A reconstruction, not the maker’s artwork. The lettering is a close match and not the embroiderer’s own alphabet, and the colours are approximate.",
+        "sourceUrl": null,
+        "sightings": [],
+        "merged": [],
+        "sha256": "7f36ad4e58579d2470db1328f442bab5170897c5333dec3ba1d5773be78eedcf",
+        "bytes": 6671
+      }
     ]
   },
   "families": {
     "gold-arch-semicircle": [
       "BCF-corporation-arch"
+    ],
+    "provincial-ministry-shield": [
+      "FS-forests-lands-shield"
+    ]
+  },
+  "joins": {
+    "forest-service-oval": [
+      {
+        "id": "FO-compliance-enforcement",
+        "name": "Compliance & Enforcement"
+      }
     ]
   },
   "variants": [
