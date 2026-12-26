@@ -175,6 +175,9 @@ test('Every GLB in the collection has a matching catalogue profile', () => {
   }
 })
 
+// The reverse photographs show these two pins' round clutches standing out past the top edge.
+const OVERHANG = ['games-opening', 'games-closing']
+
 test('Exported pin dimensions, triangle winding, silhouettes and reverse wire measurements', (t) => {
   const errors = []
   let worst = Infinity,
@@ -182,7 +185,8 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
     triangles = 0,
     wires = 0
   for (const { id, size, profile } of items) {
-    const bounds = new Box3()
+    const bounds = new Box3(),
+      clutch = new Box3()
     function check(label, actual, expected, tolerance = 0.02, unit = 'mm') {
       if (!(Math.abs(actual - expected) <= tolerance))
         errors.push(`${id} ${label} measures ${actual?.toFixed(4)} ${unit}, expected ${expected} ${unit}`)
@@ -190,7 +194,8 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
     let iou, wire
     for (const part of parts(id)) {
       const box = new Box3().setFromBufferAttribute(part.positions)
-      bounds.union(box)
+      const held = OVERHANG.includes(id) && /^(Clutch|Rolled edge$)/.test(part.name) && box.max.z < -1
+      ;(held ? clutch : bounds).union(box)
       const stats = inspect(part, box, profile)
       triangles += (part.indices?.length ?? part.positions.count) / 3
       if (stats.degenerate || stats.inverted)
@@ -208,6 +213,10 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
     const { x, y } = bounds.getSize(new Vector3())
     check('overall width', x, size)
     check('overall height', y, profile.height)
+    if (OVERHANG.includes(id)) {
+      const over = clutch.max.y - bounds.max.y
+      if (!(over > 0 && over < 2)) errors.push(id + ' clutch overhangs by ' + over + ' mm')
+    }
     if (!(iou >= 0.99)) errors.push(id + ' front silhouette IoU ' + iou)
     if (iou < worst) {
       worst = iou

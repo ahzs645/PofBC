@@ -1,8 +1,8 @@
 // One entry in a series supplies the shelf card, drawing, model and story.
 // The shelf loads only thumbnails. Three.js and the drawing load on opening a piece.
 import { lazy, useMemo } from 'react'
-import { Modal } from '../posters/ui/Modal.jsx'
 import { Photographs } from './Photographs.jsx'
+import { photoPinModule } from './photoPinModule.js'
 import { photoPinShelf } from './photoRecords.js'
 import { PinFilters, PinReferences, matchesPin } from './PinFilters.jsx'
 import { ShelfView } from '../posters/ShelfView.jsx'
@@ -19,6 +19,9 @@ import anniversaryPhotoReference from '../../artwork/pins/forest-service-75-year
 
 const BASE = import.meta.env?.BASE_URL ?? '/'
 const PinModel = lazy(() => import('./PinModel.jsx'))
+const PhotoStudy = lazy(() => import('./CollectorPins.jsx').then((module) => ({ default: module.PhotoStudy })))
+// The study's own views, which addresses named as a part before the study had a look of its own.
+const STUDY_VIEWS = ['Outline', 'Overlay', 'Edges', 'Size', 'Comparisons', 'Back', 'Detail', 'Display']
 
 // Keep the Canada Modern photographs intact. Position each 1300 × 953 image
 // by the bounds of the object on its black ground, in drawing coordinates.
@@ -78,15 +81,35 @@ const artworkUrl = (id) => {
 }
 const THUMBNAILS = Object.fromEntries(pinIds().map((id) => [id, artworkUrl(id)]))
 
+const textOf = async (url) => {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url}: ${response.status}`)
+  return response.text()
+}
+
 const loadPin = async (id) => {
   const record = PIN_RECORDS[id]
-  const response = await fetch(THUMBNAILS[id])
-  if (!response.ok) throw new Error(`${id} artwork: ${response.status}`)
-  const drawing = await response.text()
+  const drawing = await textOf(THUMBNAILS[id])
   const svgRaw = record.prefix ? prefixIds(drawing, record.prefix) : drawing
   return { ...record, ...REFERENCES[id], svgRaw, model: PinModel, defaultView: 'model' }
 }
 const LOADERS = Object.fromEntries(pinIds().map((id) => [id, () => loadPin(id)]))
+
+// A photographed pin opens as every other pin does. Its photographs, outline check, overlay and
+// size tools are the viewer's third look, in the component the cloth patches use for theirs.
+const loadPhotoPin = async (item, data) => {
+  const [svg, reverse] = await Promise.all([
+    textOf(`${BASE}pins/svg/${item.id}.svg`),
+    item.reverse ? textOf(`${BASE}pins/${item.reverse}`) : null
+  ])
+  const Study = ({ part }) => (
+    <PhotoStudy embedded inViewer data={data} item={item} shelf={{ list: [] }} start={STUDY_VIEWS.includes(part) ? part : 'Outline'} />
+  )
+  return {
+    ...photoPinModule(item, { data, svg, reverse, base: BASE }), model: PinModel, Study,
+    opensStudy: ({ part, filters }) => STUDY_VIEWS.includes(part) || (part === 'overview' && filters?.outline === 'Review outline')
+  }
+}
 const pinsOf = (series) => series.pins
 
 function combinedShelf(data) {
@@ -106,24 +129,7 @@ function combinedShelf(data) {
       }
     }
   }
-  for (const [id, card] of Object.entries(photos.items)) {
-    card.alternate = { text: '3D', label: 'View ' + card.title + ' in 3D', params: { '3d': '1' } }
-    loaders[id] = async () => {
-      const { PhotoStudy } = await import('./CollectorPins.jsx')
-      function DetailView({ shelf, part, filters, onExit }) {
-        const model = new URLSearchParams(location.search).get('3d')
-        const start = part !== 'overview' ? part : model === '1' ? '3D' :
-          filters.outline === 'Review outline' ? 'Outline' : 'Vector'
-        return (
-          <Modal className="photo-dialog" onDismiss={onExit} aria-label={card.title}>
-            <PhotoStudy data={data} item={card.photo} start={start} onExit={onExit} backLabel="Pins"
-              shelf={shelf} onOpen={(next, mode) => shelf.open(next, items[next].photo ? mode : 'overview')} />
-          </Modal>
-        )
-      }
-      return { DetailView }
-    }
-  }
+  for (const [id, card] of Object.entries(photos.items)) loaders[id] = () => loadPhotoPin(card.photo, data)
   return {
     series: [...PIN_SERIES, ...photos.series], items, loaders,
     thumbnails: { ...THUMBNAILS, ...photos.thumbnails }

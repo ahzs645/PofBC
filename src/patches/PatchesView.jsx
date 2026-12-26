@@ -61,7 +61,6 @@ const ReviewLink = ({ collection, patch }) => (
 const Catalogue = ({ collection, data }) => {
   const copy = COLLECTIONS[collection]
   const sectors = useMemo(() => addPhotoInsignia(orgsBySector(collection), collection, data, import.meta.env.BASE_URL), [collection, data])
-  const [start, setStart] = useState('Vector')
   const catalogue = useMemo(() => catalogueCards(sectors, { isCard, variantsOf, cardLabel, templateFamilyOf }), [sectors])
   const allCards = useMemo(() => filterCatalogue(catalogue), [catalogue])
   const familySections = useMemo(() => groupCatalogueByTemplate(allCards, TEMPLATE_FAMILIES), [allCards])
@@ -116,7 +115,6 @@ const Catalogue = ({ collection, data }) => {
 
   const close = () => {
     const selected = lookup(currentPlace.current.patch)
-    setStart('Vector')
     const id = selected ? cardOf(selected).id : currentPlace.current.patch
     go({ patch: null }, { state: groups.state })
     // A patch opened from a link may be one its group does not show at first.
@@ -140,13 +138,6 @@ const Catalogue = ({ collection, data }) => {
   const openCard = open ? cardOf(open).id : null
   useEffect(() => { if (!openCard) return; globalThis.scrollTo?.({ top: 0 }) }, [openCard])
 
-  useEffect(() => {
-    if (!open?.photo || collection !== 'badges') return
-    const escape = e => { if (e.key === 'Escape' && !e.defaultPrevented) close() }
-    window.addEventListener('keydown', escape)
-    return () => window.removeEventListener('keydown', escape)
-  }, [open, close, collection])
-
   if (open && openOrg) {
     // Preserve organization-based stepping, scoped to the current filters when the open card is
     // among them. A direct link outside those filters can still navigate its organization.
@@ -156,16 +147,6 @@ const Catalogue = ({ collection, data }) => {
       ? visibleSiblings
       : allCards.filter(({ org }) => org.id === openOrg.id)
     const at = siblings.findIndex(({ patch }) => patch.id === cardId)
-    if (open.photo && collection === 'badges') {
-      const list = siblings.map(({ selected }) => selected)
-      return (
-        <Suspense fallback={<p role="status">Loading {open.label}…</p>}>
-          <Breadcrumbs label={copy.title} steps={[{ label: 'All ' + copy.noun, onClick: close }, { label: openOrg.name }]} />
-          <PhotoStudy data={data} item={open.photo} shelf={{ list }} backLabel={copy.title} start={start}
-            onExit={close} onOpen={(id, mode) => { setStart(mode); go({ patch: id }) }} />
-        </Suspense>
-      )
-    }
     const Viewer = collection === 'badges' ? BadgeViewer : PatchViewer
     return (
       <Suspense fallback={<section className="patches__intro" aria-label="Loading patch">
@@ -235,7 +216,7 @@ const Catalogue = ({ collection, data }) => {
         // card says them only when asked.
         title={[place.group !== 'template' && template?.label, sourceCount > 1 && `seen in ${sourceCount} sources`].filter(Boolean).join(' · ') || undefined}
         href={hrefFor({ patch: selected.id })}
-        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); setStart(place.study === 'review' ? 'Outline' : 'Vector'); openPatch(selected.id, patch.id) } }}
+        onClick={(event) => { if (isPlainClick(event)) { event.preventDefault(); openPatch(selected.id, patch.id) } }}
       >
         <span className="patches__thumb">
           {selected.previewUrl && <img src={selected.previewUrl} alt="" loading="lazy" decoding="async" />}

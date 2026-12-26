@@ -9,7 +9,8 @@
 // exactly as before.
 
 import * as THREE from 'three'
-import { broochPinLayout, buttonBackProfile, buttonProfile, ovalPlacer, profileNormals, stampedWireLayout } from './buttonProfile.js'
+import { broochPinLayout, buttonBackProfile, buttonProfile, ovalPlacer, profileNormals, stampedWireLayout, wellFor, wirePinLayout } from './buttonProfile.js'
+import { springWire, wirePin } from './pinHardware.js'
 
 export const FACE_TEXTURE_SIZE = 2048
 const SEGMENTS = 192
@@ -409,6 +410,25 @@ function broochPin (profile, metal, tin) {
   return group
 }
 
+/** A photographed wire, laid on the back's floor, with the inside of the button behind any ports. */
+function wiredPin (recipe, profile, layout, steel, tin) {
+  const { wellZ } = buttonBackProfile(profile, recipe.backStyle)
+  if (recipe.fittingStyle === 'spring-wire') return springWire(layout, wellZ, { wire: steel })
+  const pin = wirePin({ ...layout, tabs: !layout.anchors.length }, wellZ, { wire: steel, sheet: layout.anchors.length ? steel : tin })
+  if (!layout.anchors.length) return pin
+  const group = new THREE.Group()
+  group.name = 'pin through ports'
+  const inside = new THREE.MeshStandardMaterial({ name: 'paper behind the ports', color: '#c9bd9c', roughness: 0.95 })
+  for (const [i, { x, y }] of layout.anchors.entries()) {
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(layout.holeRadius * 1.04, 40).rotateY(Math.PI), inside)
+    disc.name = `port ${i + 1}`
+    disc.position.set(x, y, wellZ + 0.5)
+    group.add(disc)
+  }
+  group.add(pin)
+  return group
+}
+
 /**
  * Where a point of the drawing sits on the face, in the model's millimetres: the inverse of the
  * straight-on projection the face shells print with. `view` is the drawing's viewBox ({ x, y, w,
@@ -438,14 +458,15 @@ export const pointOnFace = (view, hit) => hit?.uv && hit.face.materialIndex === 
  * @returns {{ group: THREE.Group, shell: THREE.Mesh, setMap: (map: THREE.Texture) => void, setDome: (dome: number) => void }}
  */
 export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
-  let profile = buttonProfile({ diameterMm: recipe.diameterMm, dome, backStyle: recipe.backStyle })
+  const profileAt = (rise) => buttonProfile({ diameterMm: recipe.diameterMm, dome: rise, backStyle: recipe.backStyle, well: wellFor(recipe) })
+  let profile = profileAt(dome)
   const oval = recipe.shape === 'oval'
   // A celluloid face is a clear, glossy film over the print; a printed one is matte ink.
   const face = recipe.finish === 'celluloid'
-    ? new THREE.MeshPhysicalMaterial({ name: 'celluloid face', map, roughness: 0.55, metalness: 0, clearcoat: 0.42, clearcoatRoughness: 0.14 })
+    ? new THREE.MeshPhysicalMaterial({ name: 'celluloid face', map, roughness: 0.5, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.1 })
     : new THREE.MeshStandardMaterial({ name: 'printed face', map, roughness: 0.7, metalness: 0 })
-  const tin = new THREE.MeshStandardMaterial({ name: 'tin back', color: '#d3d0c9', metalness: 0.93, roughness: 0.32, envMapIntensity: 1.5 })
-  const steel = new THREE.MeshStandardMaterial({ name: recipe.fittingColor ? 'pin fitting' : 'steel', color: recipe.fittingColor ?? '#c4c8cc', metalness: 0.95, roughness: 0.26, envMapIntensity: 1.45 })
+  const tin = new THREE.MeshStandardMaterial({ name: 'tin back', color: recipe.backColor ?? '#d3d0c9', metalness: 0.95, roughness: 0.3, envMapIntensity: 1.3 })
+  const steel = new THREE.MeshStandardMaterial({ name: recipe.fittingColor ? 'pin fitting' : 'steel', color: recipe.fittingColor ?? '#c4c8cc', metalness: 0.95, roughness: 0.24, envMapIntensity: 1.5 })
 
   const place = oval ? ovalPlacer({ radius: profile.radius, aspect: recipe.aspect }) : null
   const shellOf = (shape) => (oval ? ovalShellGeometry(shape, place, { aspect: recipe.aspect, rim: recipe.face.rim, view: recipe.face.view }) : shellGeometry(shape))
@@ -456,14 +477,15 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
   shell.name = 'face shell'
   const stamped = recipe.fittingStyle === 'stamped-wire'
   const brooch = recipe.fittingStyle === 'brooch-pin'
-  const fittingLayout = stamped ? stampedWireLayout(profile) : brooch ? broochPinLayout(profile) : null
+  const wired = recipe.fittingStyle === 'wire-pin' || recipe.fittingStyle === 'spring-wire'
+  const fittingLayout = stamped ? stampedWireLayout(profile) : brooch ? broochPinLayout(profile) : wired ? wirePinLayout(recipe) : null
   const backPoints = buttonBackProfile(profile).points
   const back = recipe.backStyle === 'recessed-well'
     ? recessedBack(profile, tin, fittingLayout)
     : new THREE.Mesh(oval ? revolveOval(backPoints, place, null) : revolve(backPoints, null), tin)
   back.name = 'tin back'
   const reach = oval ? place(profile.lipRadius, 0)[0] : profile.lipRadius
-  group.add(shell, back, stamped ? stampedWirePin(profile, steel, tin) : brooch ? broochPin(profile, steel, tin) : safetyPin(profile, steel, reach))
+  group.add(shell, back, wired ? wiredPin(recipe, profile, fittingLayout, steel, tin) : stamped ? stampedWirePin(profile, steel, tin) : brooch ? broochPin(profile, steel, tin) : safetyPin(profile, steel, reach))
 
   return {
     group,
@@ -476,7 +498,7 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
     },
     /** Reshape the face (the back and the pin stay where they are). */
     setDome (next) {
-      profile = buttonProfile({ diameterMm: recipe.diameterMm, dome: next, backStyle: recipe.backStyle })
+      profile = profileAt(next)
       const before = shell.geometry
       shell.geometry = shellOf(profile)
       before.dispose()

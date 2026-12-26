@@ -5,14 +5,17 @@
 //
 // The face is the drawing projected straight on, as on a printed button (printedButton.js), so the
 // stage's spotlight and a click on a part work the same way. What makes it read as an enamel pin is
-// read from the drawing itself: the pixels painted in the recipe's metal colour are the plated
-// metal lines, which stand up from the enamel (a bump map) and shine (metalness), and everything
-// else is enamel, glossy and not metal. Soft enamel sits below the lines; hard enamel is polished
-// flush with them, so only a trace of the lines' edges shows.
+// read from the drawing itself: the pixels painted in the recipe's metal colours are the plated
+// metal, which stands up from the enamel (a normal map, so a GLB keeps it) and shines (metalness),
+// and everything else is enamel, glossy and not metal (pinRelief.js). Soft enamel sits below the
+// lines; hard enamel is polished flush with them, so only a trace of the lines' edges shows; a
+// printed face has no relief, only ink under a clear dome of epoxy.
 
 import * as THREE from 'three'
 import { fieldTexture } from '../badges/stipple.js'
 import { heightMm } from './construction.js'
+import { CLUTCH_RADIUS, postAndClutch } from './pinHardware.js'
+import { reliefPixels } from './pinRelief.js'
 
 /** Millimetres per drawing unit, and the drawing point a model point stands for, and back. */
 export const pinScale = (recipe) => recipe.widthMm / recipe.face.view.w
@@ -28,12 +31,12 @@ export function enamelFacePoint (recipe, view, px, py) {
 
 // ── The outline ─────────────────────────────────────────────────────────────────────────────────
 
-const COMMAND = /([MLHVCSQTZmlhvcsqtz])([^MLHVCSQTZmlhvcsqtz]*)/g
+const COMMAND = /([MLHVCSQTAZmlhvcsqtaz])([^MLHVCSQTAZmlhvcsqtaz]*)/g
 const NUMBER = /[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g
 
 /**
  * An SVG path's outline as points, in its own units: lines as they are, curves sampled. Enough of
- * SVG for a die line (M L H V C S Q T Z, absolute and relative; no arcs), one closed contour.
+ * SVG for a die line (M L H V C S Q T A Z, absolute and relative), one closed contour.
  * @returns {{ x: number, y: number }[]}
  */
 export function outlinePoints (d, { steps = 12 } = {}) {
@@ -59,6 +62,30 @@ export function outlinePoints (d, { steps = 12 } = {}) {
     }
     x = ex; y = ey
   }
+  // SVG's end-point arc, by its centre (the SVG specification's appendix B.2.4).
+  const arc = (rx, ry, turn, large, sweep, ex, ey) => {
+    const phi = turn * Math.PI / 180
+    const [cos, sin] = [Math.cos(phi), Math.sin(phi)]
+    const dx = (x - ex) / 2; const dy = (y - ey) / 2
+    const px = cos * dx + sin * dy; const py = cos * dy - sin * dx
+    const grow = Math.max(1, Math.sqrt((px / rx) ** 2 + (py / ry) ** 2))
+    rx *= grow; ry *= grow
+    const under = (rx * ry) ** 2 / ((rx * py) ** 2 + (ry * px) ** 2) - 1
+    const k = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, under))
+    const qx = k * rx * py / ry; const qy = -k * ry * px / rx
+    const cx = cos * qx - sin * qy + (x + ex) / 2; const cy = sin * qx + cos * qy + (y + ey) / 2
+    const from = Math.atan2((py - qy) / ry, (px - qx) / rx)
+    let by = Math.atan2((-py - qy) / ry, (-px - qx) / rx) - from
+    if (sweep && by < 0) by += 2 * Math.PI
+    if (!sweep && by > 0) by -= 2 * Math.PI
+    const count = Math.max(steps, Math.ceil(Math.abs(by) / (Math.PI / 48)))
+    for (let i = 1; i < count; i++) {
+      const a = from + by * i / count
+      const [u, v] = [rx * Math.cos(a), ry * Math.sin(a)]
+      to(cx + cos * u - sin * v, cy + sin * u + cos * v)
+    }
+    to(ex, ey)
+  }
   for (const [, letter, args] of d.matchAll(COMMAND)) {
     const v = (args.match(NUMBER) ?? []).map(Number)
     const rel = letter === letter.toLowerCase()
@@ -75,6 +102,11 @@ export function outlinePoints (d, { steps = 12 } = {}) {
     if (op === 'H') { for (const n of v) to((rel ? x : 0) + n, y); control = null; continue }
     if (op === 'V') { for (const n of v) to(x, (rel ? y : 0) + n); control = null; continue }
     if (op === 'L') { for (let i = 0; i + 1 < v.length; i += 2) to((rel ? x : 0) + v[i], (rel ? y : 0) + v[i + 1]); control = null; continue }
+    if (op === 'A') {
+      for (let i = 0; i + 6 < v.length; i += 7) arc(Math.abs(v[i]), Math.abs(v[i + 1]), v[i + 2], v[i + 3], v[i + 4], (rel ? x : 0) + v[i + 5], (rel ? y : 0) + v[i + 6])
+      control = null
+      continue
+    }
     if (op === 'Q') {
       for (let i = 0; i + 3 < v.length; i += 4) {
         const o = rel ? [x, y] : [0, 0]
@@ -140,54 +172,75 @@ export function centroid (points) {
 
 const RELIEF_SIZE = 1024
 
+/** The face's colours as the relief reads them; a recipe that names only its metal has just that one. */
+export const paletteOf = ({ face }) => face.palette ?? { metals: [face.metal] }
+
 /**
- * The relief the face's drawing implies: from a canvas of the drawing (faceCanvas), a height map
- * (the metal colour high, enamel low) and a finish map (green: roughness, blue: metalness, as
- * three.js reads them). Drawn at half the face's size, which softens the lines' shoulders.
- * @returns {{ height: HTMLCanvasElement, finish: HTMLCanvasElement }}
+ * The relief the face's drawing implies, from a canvas of the drawing (faceCanvas): a normal map
+ * and a finish map (green: roughness, blue: metalness), as three.js textures.
+ * @returns {{ normal: THREE.Texture, finish: THREE.Texture }}
  */
-export function reliefCanvases (faceCanvas, metal) {
+export function reliefTextures (faceCanvas, recipe) {
   const width = Math.min(RELIEF_SIZE, faceCanvas.width)
   const height = Math.round(width * (faceCanvas.height / faceCanvas.width))
-  const make = () => Object.assign(document.createElement('canvas'), { width, height })
-  const source = make()
+  const source = Object.assign(document.createElement('canvas'), { width, height })
   const read = source.getContext('2d', { willReadFrequently: true })
   read.drawImage(faceCanvas, 0, 0, width, height)
-  const pixels = read.getImageData(0, 0, width, height)
-  const [mr, mg, mb] = [1, 3, 5].map((i) => parseInt(metal.slice(i, i + 2), 16))
-  const bump = make()
-  const finish = make()
-  const bumpData = bump.getContext('2d').createImageData(width, height)
-  const finishData = finish.getContext('2d').createImageData(width, height)
-  for (let i = 0; i < pixels.data.length; i += 4) {
-    const d = Math.hypot(pixels.data[i] - mr, pixels.data[i + 1] - mg, pixels.data[i + 2] - mb)
-    // Within 20 of the metal colour is metal; past 60 is enamel; anti-aliased edges in between.
-    const m = Math.max(0, Math.min(1, (60 - d) / 40))
-    const level = Math.round(255 * m)
-    bumpData.data.set([level, level, level, 255], i)
-    // Roughness: the metal a little smoother than the enamel; the material's roughness scales both.
-    finishData.data.set([0, Math.round(255 * (1 - 0.25 * m)), level, 255], i)
+  const maps = reliefPixels(read.getImageData(0, 0, width, height).data, width, height, paletteOf(recipe), reliefSettings(recipe, width))
+  const texture = (pixels, name) => {
+    const canvas = Object.assign(document.createElement('canvas'), { width, height })
+    canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(pixels.buffer), width, height), 0, 0)
+    const map = new THREE.CanvasTexture(canvas)
+    map.colorSpace = THREE.NoColorSpace
+    map.anisotropy = 4
+    map.name = name
+    return map
   }
-  bump.getContext('2d').putImageData(bumpData, 0, 0)
-  finish.getContext('2d').putImageData(finishData, 0, 0)
-  return { height: bump, finish }
+  return { normal: texture(maps.normal, 'enamel relief'), finish: texture(maps.finish, 'enamel finish') }
 }
 
-/** A canvas as a data texture for the relief: linear, not colour. */
-export function reliefTexture (canvas, name) {
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.colorSpace = THREE.NoColorSpace
-  texture.name = name
-  return texture
-}
-
-/** How each enamel reads: the material's roughness (scaled by the finish map), relief and gloss. */
+/** How each enamel reads: how far the metal stands above it in mm, its roughness, and any clear coat. */
 export const ENAMEL_LOOKS = {
-  soft: { roughness: 0.55, bumpScale: 3.2, clearcoat: 0, clearcoatRoughness: 0.3, specularIntensity: 0.35 },
-  hard: { roughness: 0.3, bumpScale: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.08, specularIntensity: 0.5 }
+  soft: { depth: 0.17, roughness: 0.26, clearcoat: 0 },
+  hard: { depth: 0.025, roughness: 0.17, clearcoat: 0.35 },
+  printed: { depth: 0, roughness: 0.42, clearcoat: 0.9 }
+}
+export const reliefSettings = (recipe, width) => {
+  const { depth, roughness } = ENAMEL_LOOKS[recipe.enamel]
+  return { depth, roughness, pixelsPerMm: width / recipe.widthMm }
 }
 
 // ── The model ───────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * ExtrudeGeometry shades every facet flat, which shows a curved edge as a row of strips. Average the
+ * normals round the bevel and the side where they turn by less than a crease, and leave the two flat
+ * faces alone, so the face still meets its bevel at a crisp line.
+ */
+function smoothEdge (geometry, crease = Math.cos(0.75)) {
+  const position = geometry.getAttribute('position')
+  const normal = geometry.getAttribute('normal')
+  const meeting = new Map()
+  const key = (i) => [position.getX(i), position.getY(i), position.getZ(i)].map((v) => Math.round(v * 1e4)).join()
+  const edge = []
+  for (let i = 0; i < position.count; i++) {
+    if (Math.abs(normal.getZ(i)) > 0.9999) continue
+    edge.push(i)
+    const at = key(i)
+    if (!meeting.has(at)) meeting.set(at, [])
+    meeting.get(at).push([normal.getX(i), normal.getY(i), normal.getZ(i)])
+  }
+  for (const i of edge) {
+    const own = [normal.getX(i), normal.getY(i), normal.getZ(i)]
+    const sum = [0, 0, 0]
+    for (const other of meeting.get(key(i))) {
+      if (own[0] * other[0] + own[1] * other[1] + own[2] * other[2] < crease) continue
+      for (let k = 0; k < 3; k++) sum[k] += other[k]
+    }
+    const length = Math.hypot(...sum) || 1
+    normal.setXYZ(i, sum[0] / length, sum[1] / length, sum[2] / length)
+  }
+}
 
 /**
  * The blank: the outline extruded to the recipe's thickness with a rounded edge, face at z = 0.
@@ -209,6 +262,7 @@ export function blankGeometry (recipe, { bevel = 0.18 } = {}) {
     curveSegments: 12
   })
   extruded.translate(0, 0, -(thickness - bevel))
+  smoothEdge(extruded)
   const position = extruded.getAttribute('position')
   const normal = extruded.getAttribute('normal')
   // Front: every triangle whose corners are all in the front half and that faces forward.
@@ -260,101 +314,75 @@ function reverseTexture (recipe) {
   return map
 }
 
-// A round butterfly clutch with a rolled edge and two folded, pierced tabs.
-// Only the E-Team reverse documents this fitting. On the Society pin the
-// clutch is illustrative, with the same silver finish as its unverified post.
-function clutch ({ x, y }, backZ, metal, photographed) {
+/**
+ * Where the post is set: at the recipe's `post`, a share of the width and height from the centre of
+ * the drawing, seen from the front, or at the blank's centre of area where the back is not known.
+ */
+export const postPlace = (recipe) => recipe.post
+  ? { x: recipe.post.x * recipe.widthMm, y: recipe.post.y * recipe.widthMm * (recipe.face.view.h / recipe.face.view.w) }
+  : centroid(outlineMm(recipe))
+
+/** A thin raised frame struck round a maker's stamp whose words the photograph does not resolve. */
+function cartouche (recipe, metal) {
+  const w = recipe.widthMm
+  const h = w * (recipe.face.view.h / recipe.face.view.w)
   const group = new THREE.Group()
-  group.name = 'post and clutch'
-  const add = (geometry, name, z) => {
-    const mesh = new THREE.Mesh(geometry, metal)
-    mesh.name = name
-    mesh.position.z = z
-    group.add(mesh)
-    return mesh
+  group.name = 'maker’s cartouche'
+  for (const [x, y, width, height] of [[0, 0.13, 0.37, 0], [0, -0.13, 0.37, 0], [-0.185, 0, 0, 0.26], [0.185, 0, 0, 0.26]]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(width * w + 0.2, height * h + 0.2, 0.24), metal)
+    rail.name = 'cartouche rail'
+    rail.position.set(x * w, (y - 0.23) * h, -recipe.thicknessMm - 0.04)
+    group.add(rail)
   }
-  const axis = (geometry, name, z) => add(geometry.rotateX(Math.PI / 2), name, z)
-  axis(new THREE.CylinderGeometry(1.3, 1.45, 0.25, 32), 'pad', backZ - 0.12)
-  axis(new THREE.CylinderGeometry(0.42, 0.42, 5.6, 24), 'post', backZ - 2.8)
-  const plateZ = backZ - 2.85
-  const plate = new THREE.Shape()
-  plate.absarc(0, 0, 4.7, 0, 2 * Math.PI, false)
-  const hole = new THREE.Path()
-  hole.absarc(0, 0, 0.45, 0, 2 * Math.PI, true)
-  plate.holes.push(hole)
-  const stamp = { depth: 0.24, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 3, curveSegments: 32 }
-  add(new THREE.ExtrudeGeometry(plate, stamp), 'clutch plate', plateZ)
-  add(new THREE.TorusGeometry(4.53, 0.23, 12, 96), 'rolled edge', plateZ)
-  // The tabs curve out from the plate and back around the centre post.
-  for (const side of [-1, 1]) {
-    // Bend a subdivided oval band, so its highlights follow the fold all
-    // the way around the opening. An extruded cutout leaves long flat facets.
-    const curled = new THREE.TorusGeometry(1, 0.4, 16, 64)
-    const points = curled.getAttribute('position')
-    const uv = curled.getAttribute('uv')
-    for (let i = 0; i < points.count; i++) {
-      const a = uv.getX(i) * 2 * Math.PI
-      const b = uv.getY(i) * 2 * Math.PI
-      const u = (1.25 + 0.49 * Math.cos(b)) * Math.cos(a) / 1.74
-      const v = (2.2 + 0.54 * Math.cos(b)) * Math.sin(a)
-      const z = -1.45 * (1 - u) - 0.8 * (1 - u * u) + 0.16 * Math.sin(b)
-      points.setXYZ(i, 2.06 + 1.6 * u, v, z)
-    }
-    curled.computeVertexNormals()
-    const ear = add(curled, side > 0 ? 'clutch wing right' : 'clutch wing left', plateZ)
-    if (side < 0) ear.rotation.z = Math.PI
-  }
-  // End of the fastening, recessed between the wings.
-  add(new THREE.SphereGeometry(0.42, 24, 12), 'post end', backZ - 5.6)
-  if (photographed) group.rotation.z = -Math.PI / 7
-  group.position.set(x, y, 0)
   return group
 }
 
 /**
  * @param {object} recipe  An enamel pin's construction (construction.js).
- * @param {{ map: THREE.Texture, relief?: { height: THREE.Texture, finish: THREE.Texture }, enamel?: 'soft'|'hard' }} options
- *   The face's drawing, the relief maps reliefCanvases made from it, and an enamel to use in place
- *   of the recipe's.
- * @returns {{ group: THREE.Group, shell: THREE.Mesh, reverseMap: THREE.DataTexture|null, setMap: (map: THREE.Texture) => void, setEnamel: (enamel: string) => void, sizeMm: { width: number, height: number } }}
+ * @param {{ map: THREE.Texture, relief?: { normal: THREE.Texture, finish: THREE.Texture } }} options
+ *   The face's drawing, and the relief maps reliefTextures made from it.
+ * @returns {{ group: THREE.Group, shell: THREE.Mesh, reverseMap: THREE.DataTexture|null, setMap: (map: THREE.Texture) => void, sizeMm: { width: number, height: number } }}
  */
-export function buildEnamelPin (recipe, { map, relief = null, enamel = recipe.enamel }) {
-  const plating = new THREE.Color(recipe.face.metal)
+export function buildEnamelPin (recipe, { map, relief = null }) {
+  const settings = ENAMEL_LOOKS[recipe.enamel]
+  // The finish map holds the real roughness and metalness of every point, so the factors are 1.
   const face = new THREE.MeshPhysicalMaterial({
-    name: 'enamel face',
+    name: recipe.enamel === 'printed' ? 'printed metal face' : 'enamel face',
     map,
     metalness: relief ? 1 : 0.2,
+    roughness: relief ? 1 : settings.roughness,
     metalnessMap: relief?.finish ?? null,
     roughnessMap: relief?.finish ?? null,
-    bumpMap: relief?.height ?? null
+    normalMap: relief?.normal ?? null,
+    clearcoat: settings.clearcoat,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.9
   })
   const reverseMap = recipe.backFinish === 'stippled' ? reverseTexture(recipe) : null
   const edge = new THREE.MeshStandardMaterial({
-    name: 'plated metal', color: plating, metalness: 0.91, roughness: 0.32,
+    name: 'plated metal', color: recipe.plating ?? recipe.face.metal, metalness: 0.95, roughness: 0.36,
     normalMap: reverseMap, normalScale: new THREE.Vector2(0.27, 0.27),
-    envMapIntensity: 2.15
+    envMapIntensity: 1.9
   })
   const fitting = new THREE.MeshStandardMaterial({
-    name: 'clutch', color: recipe.fittingColor ?? '#c9c5b8', metalness: 0.9, roughness: 0.31, envMapIntensity: 1.8
+    name: 'clutch', color: recipe.fittingColor ?? '#c9c5b8', metalness: 0.95, roughness: 0.24, envMapIntensity: 1.6
   })
-  const look = (which) => {
-    const settings = ENAMEL_LOOKS[which] ?? ENAMEL_LOOKS.soft
-    face.roughness = settings.roughness
-    face.bumpScale = relief ? settings.bumpScale : 0
-    face.clearcoat = settings.clearcoat
-    face.clearcoatRoughness = settings.clearcoatRoughness
-    face.specularIntensity = settings.specularIntensity
-    face.needsUpdate = true
-  }
-  look(enamel)
 
   const group = new THREE.Group()
   group.name = 'enamel pin'
   const shell = new THREE.Mesh(blankGeometry(recipe), [face, edge])
   shell.name = 'pin blank'
   group.add(shell)
-  const points = outlineMm(recipe)
-  group.add(clutch(centroid(points), -recipe.thicknessMm, fitting, recipe.fittingStatus === 'seen'))
+  // The same clutch goes on a pin of any size, short of one that would be hidden behind it.
+  const height = recipe.widthMm * (recipe.face.view.h / recipe.face.view.w)
+  const scale = Math.min(1, 0.86 * Math.min(recipe.widthMm, height) / (2 * CLUTCH_RADIUS))
+  group.add(postAndClutch(postPlace(recipe), -recipe.thicknessMm, { metal: fitting, scale }))
+  if (recipe.cartouche) {
+    const struck = edge.clone()
+    struck.name = 'struck line'
+    struck.color.multiplyScalar(0.45)
+    group.add(cartouche(recipe, struck))
+  }
 
   return {
     group, reverseMap,
@@ -365,8 +393,6 @@ export function buildEnamelPin (recipe, { map, relief = null, enamel = recipe.en
     setMap (next) {
       face.map = next
       face.needsUpdate = true
-    },
-    /** Soft or hard enamel: how far the lines stand, and how glossy the enamel is. */
-    setEnamel: look
+    }
   }
 }

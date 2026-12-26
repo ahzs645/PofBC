@@ -19,6 +19,10 @@ export const PROPORTIONS = {
 // Both Forest Service buttons use this narrower wrap around the recessed sheet.
 export const RECESSED_EDGE = { curl: 0.007, lip: 0.006 }
 
+/** The flat floor of a recessed back, as a share of the radius, and the widest one photographed. */
+export const WELL = 0.67
+export const WELL_MAX = 0.86
+
 const arc = (centre, radius, from, to, steps) => Array.from({ length: steps + 1 }, (_, i) => {
   const angle = from + (to - from) * (i / steps)
   return { r: centre.r + radius * Math.sin(angle), z: centre.z + radius * Math.cos(angle) }
@@ -33,7 +37,7 @@ const arc = (centre, radius, from, to, steps) => Array.from({ length: steps + 1 
  *   `printed` marks the points seen from the front, which take the artwork straight on; the rest
  *   (the side, the curl and the lip) take the face's background colour.
  */
-export function buttonProfile ({ diameterMm, dome = 0, rings = 40, backStyle = 'plain' }) {
+export function buttonProfile ({ diameterMm, dome = 0, rings = 40, backStyle = 'plain', well = WELL }) {
   if (!(diameterMm > 0)) throw new RangeError('diameterMm must be positive')
   if (!(dome >= 0 && dome <= 0.15)) throw new RangeError('dome must be between 0 and 0.15')
   if (!['plain', 'recessed-well'].includes(backStyle)) throw new RangeError('unknown back style')
@@ -85,6 +89,7 @@ export function buttonProfile ({ diameterMm, dome = 0, rings = 40, backStyle = '
     faceRadius,
     rise,
     shoulder,
+    well,
     backZ,
     lipRadius,
     // The tin back: recessed a little behind the lip, and reaching under it so no gap shows.
@@ -99,7 +104,7 @@ export function buttonProfile ({ diameterMm, dome = 0, rings = 40, backStyle = '
  * follow the supplied 1993 button photograph; the depth and all dimensions are illustrative.
  * The default retains the earlier plain sheet and shallow stamped ring exactly.
  */
-export function buttonBackProfile ({ plateZ, plateRadius, radius }, style = 'plain') {
+export function buttonBackProfile ({ plateZ, plateRadius, radius, well = WELL }, style = 'plain') {
   if (!['plain', 'recessed-well'].includes(style)) throw new RangeError('unknown back style')
   const points = [{ r: plateRadius, z: plateZ + 0.9 }]
   for (let i = 1; i <= 6; i++) {
@@ -115,7 +120,7 @@ export function buttonBackProfile ({ plateZ, plateRadius, radius }, style = 'pla
     points.push({ r: ring * 0.5, z: plateZ }, { r: 0, z: plateZ })
     return { points, wellRadius: 0, wellZ: plateZ, depth: 0 }
   }
-  const wellRadius = 0.67 * radius
+  const wellRadius = well * radius
   // Keep the wire below the lip and the floor behind even a flat face.
   const depth = Math.min(0.084 * radius, -plateZ * 0.86)
   const wellZ = plateZ + depth
@@ -128,6 +133,39 @@ export function buttonBackProfile ({ plateZ, plateRadius, radius }, style = 'pla
   }
   points.push({ r: wellRadius * 0.5, z: wellZ }, { r: 0, z: wellZ })
   return { points, wellRadius, wellZ, depth }
+}
+
+/**
+ * Where a wire pin lies on a back, from proportions read off a reverse photograph: the arm's length
+ * as a share of the diameter, its centre's height above the button's as a share of the diameter, and
+ * its rise from left to right as seen from behind, in degrees. `x` moves it across the model.
+ */
+export function wirePinLayout ({ diameterMm, wire: { span, offset, angle, x = 0 }, ports = null }) {
+  const half = span * diameterMm / 2
+  const gap = 0.084 * diameterMm
+  const turn = angle * Math.PI / 180
+  const place = (u, v) => ({
+    x: x * diameterMm - (u * Math.cos(turn) - v * Math.sin(turn)),
+    y: offset * diameterMm + u * Math.sin(turn) + v * Math.cos(turn)
+  })
+  return {
+    half, gap, angle,
+    gauge: 0.0105 * diameterMm,
+    x: x * diameterMm,
+    y: offset * diameterMm,
+    // Two round ports, where the photograph shows them, with the pin passed through their lower edge.
+    holeRadius: (ports ?? 0) * diameterMm,
+    anchors: ports ? [-1, 1].map((side) => place(side * half, 0.3 * ports * diameterMm)) : [],
+    ends: [-1, 1].flatMap((side) => [place(side * half, 0), place(side * half, -gap)])
+  }
+}
+
+/** A floor wide enough for its fitting to lie flat: the pressed sheet leaves room for the wire. */
+export const wellFor = (recipe) => {
+  if (!recipe.wire) return WELL
+  const { ends, anchors, holeRadius, gauge } = wirePinLayout(recipe)
+  const reach = Math.max(...ends.map(({ x, y }) => Math.hypot(x, y) + 1.5 * gauge), ...anchors.map(({ x, y }) => Math.hypot(x, y) + holeRadius))
+  return Math.min(WELL_MAX, Math.max(WELL, reach / (recipe.diameterMm / 2) + 0.02))
 }
 
 /** The upper wire and its two punched mountings, in illustrative millimetres. */

@@ -224,9 +224,9 @@ export function SizePanel({ item, width, setWidth, vector, model, on3D }) {
             {['Outline SVG', 'Sized SVG', 'Sized GLB'][i]} ↓
           </button>
         ))}
-        <button disabled={!valid} onClick={on3D}>
+        {on3D && <button disabled={!valid} onClick={on3D}>
           View 3D →
-        </button>
+        </button>}
       </div>
       {error && <p role="alert">Could not prepare this download. Try the original in the object record.</p>}
       <Disclosure summary="Scale and construction">

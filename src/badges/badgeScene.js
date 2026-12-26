@@ -145,6 +145,19 @@ export class BadgeScene {
     this.reverseLight.intensity = pin || frame ? 1.35 : 0
     this.scene.environmentRotation.y = pin ? 0.65 : 0
     this.scene.environmentIntensity = light.environment
+    // three.js reads a material's envMapIntensity only when the material holds the reflections
+    // itself; under the scene's environment it is ignored, and a pin's plating and tin come out
+    // dull and brown. Hand those materials the same room, turned the same way.
+    if (pin) {
+      group.traverse((o) => {
+        for (const material of o.isMesh ? [o.material].flat() : []) {
+          if (material.envMapIntensity === 1 || material.envMap) continue
+          material.envMap = this.scene.environment
+          material.envMapRotation.copy(this.scene.environmentRotation)
+          material.envMapIntensity *= light.environment
+        }
+      })
+    }
     this.lights.forEach((one, i) => { one.intensity = [3.4, 1.7, 1.3][i] * light.lights })
     this.model = group
     this.scene.add(group)
@@ -226,7 +239,8 @@ export class BadgeScene {
 
   /** @param {'flat'|'cylinder'|'dome'} mode @param {number} rise in mm */
   bend (mode, rise) {
-    if (!this.curvature) return null
+    // A pin is made flat, and stays so.
+    if (!this.curvature) return mode === 'flat' ? { mode, rise: 0 } : null
     const safe = mode === 'flat' ? 0 : Math.min(rise, this.maxRise(mode))
     const result = this.curvature.apply({ mode, rise: safe, neutralZ: 0 })
     this.renderer.shadowMap.needsUpdate = true

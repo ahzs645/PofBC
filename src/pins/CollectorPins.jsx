@@ -64,7 +64,7 @@ function Maker({ data, item }) {
 
 // The live record receives its order and return action from the shelf that
 // opened it. Only the self-contained export maintains its own list and history.
-export function PhotoStudy({ data, item, shelf, onExit, backLabel, onOpen, start, embedded = false }) {
+export function PhotoStudy({ data, item, shelf, onExit, backLabel, onOpen, start, embedded = false, inViewer = false }) {
   const navigate = useNavigate()
   const go = (id, event, mode) => {
     if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
@@ -75,14 +75,15 @@ export function PhotoStudy({ data, item, shelf, onExit, backLabel, onOpen, start
   return (
     <section className="pin-archive" aria-label={item.title}>
       <Study key={item.id} data={data} item={item} go={go} onClose={onExit} start={start}
-        sequence={shelf.list} backLabel={backLabel} embedded={embedded} />
+        sequence={shelf.list} backLabel={backLabel} embedded={embedded} inViewer={inViewer} />
     </section>
   )
 }
 
-function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collection', embedded }) {
+function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collection', embedded, inViewer }) {
   const [mode, setMode] = useState(
-    modes.includes(start) || (start === 'Comparisons' && item.comparisons.length) ? start : 'Vector'
+    modes.includes(start) || (start === 'Comparisons' && item.comparisons.length) || (start === 'Back' && item.back) ||
+      (start === 'Detail' && item.detail) || (start === 'Display' && item.board) ? start : 'Vector'
   )
   const [edition, setEdition] = useState(0)
   const study = mode === 'Comparisons' && item.comparisons[edition]
@@ -108,7 +109,9 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
   const picture =
     mode === 'Back' ? item.back : mode === 'Detail' ? item.detail : mode === 'Display' ? data.boardPhoto : null
   const tabs = [
-    ...modes.filter(name => !embedded || (name !== 'Vector' && (name !== 'Overlay' || item.views.some(v => v.tests.length)))),
+    // In the pins' viewer the drawing and the model are looks of their own, beside this one.
+    ...modes.filter(name => inViewer ? !['Vector', '3D'].includes(name)
+      : !embedded || (name !== 'Vector' && (name !== 'Overlay' || item.views.some(v => v.tests.length)))),
     ...(item.comparisons.length ? ['Comparisons'] : []),
     ...(item.back ? ['Back'] : []),
     ...(item.detail ? ['Detail'] : []),
@@ -194,7 +197,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
               setWidth={setWidth}
               vector={url(vector(item.id))}
               model={url(model(item.id))}
-              on3D={() => select('3D')}
+              on3D={inViewer ? null : () => select('3D')}
             />
           )}
           {!modelled && !sizing && (
@@ -245,7 +248,7 @@ function Study({ data, item, go, onClose, start, sequence, backLabel = 'Collecti
                 <a href={study.url} target="_blank" rel="noreferrer">
                   Listing ↗
                 </a>
-                <button onClick={() => select('Vector')}>Return to original</button>
+                <button onClick={() => select(embedded ? 'Outline' : 'Vector')}>Return to original</button>
               </div>
             </div>
           )}

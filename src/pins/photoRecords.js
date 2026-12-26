@@ -103,7 +103,10 @@ export function photoPinShelf(data, base) {
     series.pins.push(id)
     items[id] = {
       ...photoFields(item), id, title, series: series.id, topic: series.title,
-      when: era || quality, blurb: item.notes, photo: item, prefetch: false
+      when: era || quality, blurb: item.notes, photo: item, made: 'vector',
+      view: { x: 0, y: 0, w: item.w, h: item.h },
+      // The export page is ten inches along its longer side, as the other pins' are, not the pin's size.
+      page: { w: 10 * item.w / Math.max(item.w, item.h), h: 10 * item.h / Math.max(item.w, item.h) }
     }
     thumbnails[id] = base + 'pins/svg/' + id + '.svg'
   }
@@ -142,7 +145,7 @@ export function addPhotoInsignia(sectors, collection, data, base) {
       id, orgId, collection, label: title.replace(' • ', ' — '),
       medium: photoFormat(item), finish: item.quality, search: searchWords(item),
       previewUrl, photo: item,
-      ...(collection === 'patches' && { fileUrl: previewUrl, sha256: item.hash, sources: photoSources(item) })
+      fileUrl: previewUrl, sha256: item.hash, sources: photoSources(item)
     })
   }
   return result

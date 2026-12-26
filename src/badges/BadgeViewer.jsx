@@ -25,7 +25,7 @@ import { PatchHistory, photosOf } from '../patches/PatchDetails.jsx'
 import { plainLabel, splitLabel } from '../patches/patchCatalogue.js'
 import { METALS, NOMINAL_SIZE_MM } from './badgeParts.js'
 import { MEDAL_FORGE, buildBadge } from './medalBadge.js'
-import { BadgeStage } from './BadgeStage.jsx'
+import { BadgeStage, CAMERAS } from './BadgeStage.jsx'
 import { BADGE_VIEW_DEFAULTS, badgeModeFor, badgeShapeFor, badgeShapeStatus, applyBadgeShape, loadBadgeView, saveBadgeView } from './badgeView.js'
 import { badgeReviewAssetUrl, badgeReviewSources } from './badgeReview.js'
 import './badges.css'
@@ -52,6 +52,19 @@ const CURVES = [
   { value: 'cylinder', label: 'Curve', title: 'Bent across its width, as a badge curves to a chest or a cap' },
   { value: 'dome', label: 'Dome', title: 'A shallow dome' }
 ]
+
+// A badge known from the pin photographs is a small enamelled one: a flat blank with a post behind.
+const FLAT_SHAPE = Object.freeze({ mode: 'flat', rise: 0 })
+const PIN_CAMERAS = CAMERAS.filter(({ value }) => value !== 'top').map((one) => (one.value === 'back' ? { ...one, title: 'The reverse: a usual post and clutch, not photographed' } : one))
+
+/** That badge, built as the enamel pins are (src/pins) instead of from bevelled pieces on a curved body. */
+async function buildEnamelled (item, svg) {
+  const [{ buildPin }, { photoConstruction }] = await Promise.all([import('../pins/buildPin.js'), import('../pins/photoPin.js')])
+  const { group, map, textures, lighting, sizeMm } = await buildPin(photoConstruction(item, svg), svg)
+  let triangles = 0
+  group.traverse(({ geometry }) => { if (geometry) triangles += (geometry.index ?? geometry.attributes.position).count / 3 })
+  return { group, textures: [map, ...textures], lighting, sizeMm, metal: 'gold', stats: { triangles } }
+}
 
 function Specimen ({ sources, title }) {
   const [id, select] = useState(sources[0].id)
@@ -172,26 +185,33 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
     }
     setBend(null)
     setPhase('building')
-    const timer = setTimeout(() => {
+    let gone = false
+    const timer = setTimeout(async () => {
       try {
-        const badge = buildBadge(current.text, { medium: patch.medium, finish: patch.finish, sizeMm: NOMINAL_SIZE_MM, family: patch.family, study })
-        scene.setModel(badge.group, { metal: badge.metal, study, surfaces: badge.surfaces, view: cameraRef.current })
+        const badge = patch.photo
+          ? await buildEnamelled(patch.photo, current.text)
+          : buildBadge(current.text, { medium: patch.medium, finish: patch.finish, sizeMm: NOMINAL_SIZE_MM, family: patch.family, study })
+        if (gone) { badge.textures?.forEach((texture) => texture.dispose()); return }
+        scene.fitWidth = Boolean(patch.photo)
+        scene.setModel(badge.group, { metal: badge.lighting ?? badge.metal, study, surfaces: badge.surfaces, view: cameraRef.current, bendable: !patch.photo })
+        if (badge.textures) scene.modelTextures.push(...badge.textures)
         setBuilt({ study, patchId: patch.id, drawing: current, scene, metal: badge.metal, sizeMm: badge.sizeMm, stats: badge.stats })
         setPhase('ready')
       } catch (error) {
+        if (gone) return
         console.error(error)
         scene.clearModel()
         setBuilt(null)
         setPhase('failed-build')
       }
     }, 30)
-    return () => clearTimeout(timer)
-  }, [current, scene, mode, patch.id, patch.medium, patch.finish, patch.family, study, built?.study, built?.patchId, built?.drawing, built?.scene])
+    return () => { gone = true; clearTimeout(timer) }
+  }, [current, scene, mode, patch.id, patch.photo, patch.medium, patch.finish, patch.family, study, built?.study, built?.patchId, built?.drawing, built?.scene])
 
   // A built model is not exportable until its current requested curve has actually been applied.
   const modelReady = mode === 'metal' && phase === 'ready' && built?.patchId === patch.id && built.drawing === current && built.scene === scene && built.study === study && Boolean(scene)
   const maxRise = modelReady ? scene.maxRise(view.curvature) : 8
-  const shape = badgeShapeFor(view, maxRise)
+  const shape = patch.photo ? FLAT_SHAPE : badgeShapeFor(view, maxRise)
   const shapeStatus = modelReady ? badgeShapeStatus(bend, built, shape) : 'pending'
   const ready = modelReady && shapeStatus === 'ready'
   const applied = ready ? bend.result : null
@@ -252,12 +272,14 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
         organization: org.name,
         material: metal.name,
         catalogueMedium: patch.medium,
-        nominalLongerSideMm: NOMINAL_SIZE_MM,
+        nominalLongerSideMm: patch.photo ? Math.max(built.sizeMm.width, built.sizeMm.height) : NOMINAL_SIZE_MM,
         physicalMeasurements: false,
         curvature: snapshot.result,
-        engine: MEDAL_FORGE,
+        ...(!patch.photo && { engine: MEDAL_FORGE }),
         drawingSha256: patch.sha256,
-        limitations: 'Interpreted relief, size, finish and curvature; the reverse is generated, without fittings or marks.'
+        limitations: patch.photo
+          ? 'Interpreted relief, size and finish; the post and clutch are usual ones, not photographed.'
+          : 'Interpreted relief, size, finish and curvature; the reverse is generated, without fittings or marks.'
       })
       if (exportRequest.current !== request || exportCurrent.current !== snapshot) return
       download(blob, `${name}-${built.metal}-${snapshot.result.mode}-${snapshot.result.rise.toFixed(1)}mm${study ? '-study' : ''}.${format}`)
@@ -336,6 +358,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
                 status={status}
                 onReady={setScene}
                 label={`${title}, 3D model`}
+                cameras={patch.photo ? PIN_CAMERAS : CAMERAS}
                 camera={view.camera}
                 onCamera={(camera) => set({ camera })}
               />
@@ -355,21 +378,29 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
           <div className="ui-titled">
             <h2>{heading.title}{heading.detail && <span className="patch__subtitle">{datesInText(heading.detail)}</span>}</h2>
             <InfoDialog title="How the badge is built">
-              <p>{leather
-                ? 'Shown as tooled leather from the catalogue attribution. Material, size, relief and curvature have not been measured from the specimen.'
-                : 'An illustrative 3D view: size, relief, finish and curvature are modelling choices, not measurements.'}</p>
-              <p>
-                The drawing goes through the <a href={`${MEDAL_FORGE.repository}/tree/${MEDAL_FORGE.commit}`} target="_blank" rel="noreferrer">Medal Forge</a> geometry
-                core: the silhouette, rim, lettering and emblems form layers of bevelled relief.
-                {leather ? ' Leather uses a matte finish and shallower tooling, following the catalogue attribution rather than a verified material measurement.' : ' Metal surfaces use raised lettering and emblems above a lower field, with enamel where the drawing records it.'}
-                {' '}The lighting makes its own shadows. The curve bends the whole object,
-                front, back and sides, so it stays in the GLB.
-              </p>
-              {modelReady && <p>{built.stats.pieces} modelled regions · {Math.round(applied?.triangles ?? built.stats.triangles).toLocaleString()} triangles.</p>}
-              <p>
-                The size, depths, finish and curvature are not measured from a specimen, and the reverse has no pin, clutch
-                or maker’s marks. Fine detail in the drawing (letter shapes, the arms) is its reconstruction, not the die’s.
-              </p>
+              {patch.photo ? <>
+                <p>
+                  One flat metal blank, cut to the drawing’s outline. The gold in the drawing stands up from it and the
+                  colours lie between as enamel, as the photograph shows.
+                </p>
+                <p>The size, thickness and depth of the relief are estimates. Nobody has photographed the back, so it shows the usual post and butterfly clutch.</p>
+              </> : <>
+                <p>{leather
+                  ? 'Shown as tooled leather from the catalogue attribution. Material, size, relief and curvature have not been measured from the specimen.'
+                  : 'An illustrative 3D view: size, relief, finish and curvature are modelling choices, not measurements.'}</p>
+                <p>
+                  The drawing goes through the <a href={`${MEDAL_FORGE.repository}/tree/${MEDAL_FORGE.commit}`} target="_blank" rel="noreferrer">Medal Forge</a> geometry
+                  core: the silhouette, rim, lettering and emblems form layers of bevelled relief.
+                  {leather ? ' Leather uses a matte finish and shallower tooling, following the catalogue attribution rather than a verified material measurement.' : ' Metal surfaces use raised lettering and emblems above a lower field, with enamel where the drawing records it.'}
+                  {' '}The lighting makes its own shadows. The curve bends the whole object,
+                  front, back and sides, so it stays in the GLB.
+                </p>
+                {modelReady && <p>{built.stats.pieces} modelled regions · {Math.round(applied?.triangles ?? built.stats.triangles).toLocaleString()} triangles.</p>}
+                <p>
+                  The size, depths, finish and curvature are not measured from a specimen, and the reverse has no pin, clutch
+                  or maker’s marks. Fine detail in the drawing (letter shapes, the arms) is its reconstruction, not the die’s.
+                </p>
+              </>}
               {patch.limitations && <>
                 <h3>Limitations of the drawing</h3>
                 <p>{patch.limitations}</p>
@@ -395,29 +426,32 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
           </>}
           {/* The relief that stands in for a model that couldn't be built has no shape to set or export. */}
           {mode === 'metal' && phase !== 'failed-build' && <>
-            <Segmented label="Shape" options={CURVES} value={view.curvature} onChange={(value) => set({ curvature: value })} compact />
-            <label className="patch__light">
-              <span>Rise</span>
-              <Slider min="0" max="8" step="0.5"
-                value={view.rise}
-                disabled={view.curvature === 'flat'}
-                onChange={(value) => set({ rise: value })}
-                aria-valuetext={`${rise.toFixed(1)} millimetres`}
-              />
-              <output>{view.curvature === 'flat' ? '—' : `${rise.toFixed(1)} mm`}</output>
-            </label>
-            {modelReady && view.rise > maxRise && view.curvature !== 'flat' && <p className="patch__source">Held at {maxRise.toFixed(1)} mm to keep the whole badge within the selected curve.</p>}
-            {(view.curvature !== BADGE_VIEW_DEFAULTS.curvature || view.rise !== BADGE_VIEW_DEFAULTS.rise) && (
-              <button type="button" className="button--inline patch__reset" onClick={() => set({ curvature: BADGE_VIEW_DEFAULTS.curvature, rise: BADGE_VIEW_DEFAULTS.rise })}>Reset the shape</button>
-            )}
+            {!patch.photo && <>
+              <Segmented label="Shape" options={CURVES} value={view.curvature} onChange={(value) => set({ curvature: value })} compact />
+              <label className="patch__light">
+                <span>Rise</span>
+                <Slider min="0" max="8" step="0.5"
+                  value={view.rise}
+                  disabled={view.curvature === 'flat'}
+                  onChange={(value) => set({ rise: value })}
+                  aria-valuetext={`${rise.toFixed(1)} millimetres`}
+                />
+                <output>{view.curvature === 'flat' ? '—' : `${rise.toFixed(1)} mm`}</output>
+              </label>
+              {modelReady && view.rise > maxRise && view.curvature !== 'flat' && <p className="patch__source">Held at {maxRise.toFixed(1)} mm to keep the whole badge within the selected curve.</p>}
+              {(view.curvature !== BADGE_VIEW_DEFAULTS.curvature || view.rise !== BADGE_VIEW_DEFAULTS.rise) && (
+                <button type="button" className="button--inline patch__reset" onClick={() => set({ curvature: BADGE_VIEW_DEFAULTS.curvature, rise: BADGE_VIEW_DEFAULTS.rise })}>Reset the shape</button>
+              )}
+            </>}
 
             {ready && (
               <dl className="patch__facts" data-profile={study ? 'study' : 'original'}>
                 <div><dt>Nominal size</dt><dd>{Math.round(built.sizeMm.width)} × {Math.round(built.sizeMm.height)} mm</dd></div>
-                <div><dt>Finish</dt><dd>{metal.name}</dd></div>
+                <div><dt>Finish</dt><dd>{patch.photo ? 'Gold-coloured metal and enamel' : metal.name}</dd></div>
               </dl>
             )}
-            {ready && (
+            {ready && patch.photo && <p className="patch__source">Flat. The width is illustrative.</p>}
+            {ready && !patch.photo && (
               <p className="patch__source">
                 {curveLabel === 'Flat' ? 'Flat' : `${curveLabel}, ${applied.rise.toFixed(1)} mm rise${applied.radius ? ` (radius ${Math.round(applied.radius)} mm)` : ''}`}.
                 The longer side is set to a nominal {NOMINAL_SIZE_MM} mm.

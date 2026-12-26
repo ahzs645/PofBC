@@ -100,9 +100,8 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     if (id && part && part !== 'overview') url.searchParams.set('part', part)
     else url.searchParams.delete('part')
     if (story) url.searchParams.set('story', '1')
-    else if (items[id]?.alternate) url.searchParams.delete('story')
     if (model === '0' || model === '1') url.searchParams.set('3d', model)
-    if (!id) { url.searchParams.delete('story'); url.searchParams.delete('3d') }
+    if (!id) for (const flag of ['story', '3d', 'study']) url.searchParams.delete(flag)
     if (entering) openCard(url, cardIdOf(id), { layout, filters })
     else writeHistory(url, { replace: true })
   }, [openCard, cardIdOf, view, param, layout, filters, detailParams])
@@ -197,15 +196,11 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     return (
       <div key={id} className="posters__story-card">
         {link}
-        {item.alternate ? (
-          <SiteLink className="posters__story-link" to={{ ...to, ...item.alternate.params }} aria-label={item.alternate.label}>
-            {datesInText(item.alternate.text)}
-          </SiteLink>
-        ) : <SiteLink className="posters__story-link" to={{ ...to, story: '1' }} aria-label={`Read the story of ${item.title}`}>
+        <SiteLink className="posters__story-link" to={{ ...to, story: '1' }} aria-label={`Read the story of ${item.title}`}>
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
             <path d="M10 5Q6 2 1.5 4v12Q6 14 10 17q4-3 8.5-1V4Q14 2 10 5v12" />
           </svg>Story
-        </SiteLink>}
+        </SiteLink>
       </div>
     )
   }
@@ -281,6 +276,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
               previous={index < 0 ? null : step(run[index - 1])}
               next={index < 0 ? null : step(run[index + 1])}
               shelf={shelf}
+              filters={filters}
               variants={variants.length > 1 ? variants : undefined}
               onVariant={(id) => go({ id, part: 'overview' })}
             />
