@@ -276,7 +276,6 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
               previous={index < 0 ? null : step(run[index - 1])}
               next={index < 0 ? null : step(run[index + 1])}
               shelf={shelf}
-              filters={filters}
               variants={variants.length > 1 ? variants : undefined}
               onVariant={(id) => go({ id, part: 'overview' })}
             />

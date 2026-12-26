@@ -851,8 +851,10 @@ viewer parts and historical/current organization destinations. `node scripts/bui
 
 **Pins** (`?view=pins`) includes 46 photographed designs alongside the ten earlier pins.
 Thirteen cloth designs are filed by organization in **Patches** and the Matsqui scroll badge
-in **Badges**. All 60 photographed records retain their SVG, textured GLB, registered photos,
-perimeter checks, size controls and sources. Eight additional studies appear under Comparisons.
+in **Badges**. The perimeter checks, size controls, comparisons and source tables of all 60 are in
+the offline document (`npm run export:pins`); the site shows each as a finished piece.
+The [archive pins](artwork/pins/archive/README.md) are a growing set redrawn from an archive of
+photographs, one small module each (`npm run build:pin-archive`).
 The original catalogue address opens Pins, and previous individual links still reach the correct shelf.
 
 Try `?view=pins&pin=quesnel` for the Goldpan City brooch, flag and municipal identity,

@@ -1,10 +1,12 @@
 // One entry in a series supplies the shelf card, drawing, model and story.
 // The shelf loads only thumbnails. Three.js and the drawing load on opening a piece.
 import { lazy, useMemo } from 'react'
+import { archivePinModule } from './archivePin.js'
+import { archiveShelf } from './archiveShelf.js'
 import { Photographs } from './Photographs.jsx'
 import { photoPinModule } from './photoPinModule.js'
 import { photoPinShelf } from './photoRecords.js'
-import { PinFilters, PinReferences, matchesPin } from './PinFilters.jsx'
+import { AlsoElsewhere, PinFilters, matchesPin } from './PinFilters.jsx'
 import { ShelfView } from '../posters/ShelfView.jsx'
 import { PINS, PIN_SERIES, PIN_RECORDS, pinIds } from './catalogue.js'
 import { eTeamPinPhoto, eTeamPinReverse } from '../initiatives/environmentYouthTeamArtwork.js'
@@ -19,9 +21,6 @@ import anniversaryPhotoReference from '../../artwork/pins/forest-service-75-year
 
 const BASE = import.meta.env?.BASE_URL ?? '/'
 const PinModel = lazy(() => import('./PinModel.jsx'))
-const PhotoStudy = lazy(() => import('./CollectorPins.jsx').then((module) => ({ default: module.PhotoStudy })))
-// The study's own views, which addresses named as a part before the study had a look of its own.
-const STUDY_VIEWS = ['Outline', 'Overlay', 'Edges', 'Size', 'Comparisons', 'Back', 'Detail', 'Display']
 
 // Keep the Canada Modern photographs intact. Position each 1300 × 953 image
 // by the bounds of the object on its black ground, in drawing coordinates.
@@ -95,44 +94,42 @@ const loadPin = async (id) => {
 }
 const LOADERS = Object.fromEntries(pinIds().map((id) => [id, () => loadPin(id)]))
 
-// A photographed pin opens as every other pin does. Its photographs, outline check, overlay and
-// size tools are the viewer's third look, in the component the cloth patches use for theirs.
+// A pin drawn from the collector's photographs.
 const loadPhotoPin = async (item, data) => {
   const [svg, reverse] = await Promise.all([
     textOf(`${BASE}pins/svg/${item.id}.svg`),
     item.reverse ? textOf(`${BASE}pins/${item.reverse}`) : null
   ])
-  const Study = ({ part }) => (
-    <PhotoStudy embedded inViewer data={data} item={item} shelf={{ list: [] }} start={STUDY_VIEWS.includes(part) ? part : 'Outline'} />
-  )
-  return {
-    ...photoPinModule(item, { data, svg, reverse, base: BASE }), model: PinModel, Study,
-    opensStudy: ({ part, filters }) => STUDY_VIEWS.includes(part) || (part === 'overview' && filters?.outline === 'Review outline')
-  }
+  return { ...photoPinModule(item, { data, svg, reverse, base: BASE }), model: PinModel }
+}
+// A pin from the archive is one record and one drawing.
+const loadArchivePin = async (id) => {
+  const [svg, record] = await Promise.all(['svg', 'json'].map((type) => textOf(`${BASE}pins/archive/${id}.${type}`)))
+  return { ...archivePinModule(JSON.parse(record), svg), model: PinModel }
 }
 const pinsOf = (series) => series.pins
 
 function combinedShelf(data) {
   const photos = photoPinShelf(data, BASE)
-  const items = { ...photos.items }
+  const archive = archiveShelf(data.archive ?? [], BASE)
+  const items = { ...photos.items, ...archive.items }
   const loaders = { ...LOADERS }
   for (const series of PIN_SERIES) {
     for (const id of series.pins) {
       const pin = PINS[id]
       const recipe = PIN_RECORDS[id].construction
-      const measured = (recipe.sizeStatus ?? recipe.diameterStatus) === 'measured'
       const size = recipe.widthMm ?? recipe.diameterMm * (recipe.aspect ?? 1)
       items[id] = {
         ...pin, size, topic: series.title, construction: recipe.kind === 'enamel-pin' ? 'Metal relief' : 'Domed pinback',
-        evidence: measured ? 'With size evidence' : 'Illustrative width',
         search: [id, pin.title, pin.blurb, pin.format, pin.when, series.title, size + ' mm'].join(' ').toLowerCase()
       }
     }
   }
   for (const [id, card] of Object.entries(photos.items)) loaders[id] = () => loadPhotoPin(card.photo, data)
+  for (const id of Object.keys(archive.items)) loaders[id] = () => loadArchivePin(id)
   return {
-    series: [...PIN_SERIES, ...photos.series], items, loaders,
-    thumbnails: { ...THUMBNAILS, ...photos.thumbnails }
+    series: [...PIN_SERIES, ...photos.series, ...archive.series], items, loaders,
+    thumbnails: { ...THUMBNAILS, ...photos.thumbnails, ...archive.thumbnails }
   }
 }
 
@@ -149,7 +146,7 @@ function PinShelf({ data }) {
       facets={[{ key: 'format', label: 'Format' }]}
       FilterTools={PinFilters}
       matchesItem={matchesPin}
-      afterShelf={(filters) => <PinReferences data={data} filters={filters} />}
+      afterShelf={(filters) => <AlsoElsewhere data={data} filters={filters} />}
       storyLinks
     />
   )

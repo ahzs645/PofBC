@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { decode } from 'fast-png'
 import { Resvg } from '@resvg/resvg-js'
-import { heightAt, sizeOptions, sizedSvg, scaleModel } from '../../src/pins/size.js'
+import { heightAt, sizeOptions, sizedSvg, scaleModel } from './study/size.js'
 import { measure } from './outline.mjs'
 const root = new URL('../../public/pins/', import.meta.url)
 const load = (f) => readFileSync(new URL(f, root))

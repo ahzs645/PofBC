@@ -215,7 +215,7 @@ const inchWords = (mm) => {
   return `${whole || ''}${fraction || (whole ? '' : '0')}`
 }
 
-const sizeTail = (status) => (status === 'measured' ? '' : `, ${status}`)
+const sizeLead = (status) => (status === 'measured' ? '' : 'About ')
 
 /** An enamel pin's height, in whole millimetres, from its width and its drawing's proportions. */
 export const heightMm = ({ widthMm, face }) => Math.round(widthMm * (face.view.h / face.view.w))
@@ -224,21 +224,21 @@ export const heightMm = ({ widthMm, face }) => Math.round(widthMm * (face.view.h
 export const widthMm = ({ shape, diameterMm, aspect }) => (shape === 'oval' ? Math.round(diameterMm * aspect) : diameterMm)
 
 /**
- * A recipe's size, worded for the page: "38 mm (1½ in), illustrative", or for an oval or an
- * enamel pin, width by height: "70 × 42 mm (2¾ × 1⅝ in), illustrative".
+ * A recipe's size, worded for the page: "About 38 mm (1½ in)", or for an oval or an
+ * enamel pin, width by height: "About 70 × 42 mm (2¾ × 1⅝ in)". Only a measured size is given flat.
  */
 export const diameterWords = (recipe) => {
   if (recipe.widthMm) {
     const width = Math.round(recipe.widthMm)
     const height = heightMm(recipe)
-    const tail = sizeTail(recipe.sizeStatus)
-    return `${width} × ${height} mm (${inchWords(width)} × ${inchWords(height)} in)${tail}`
+    const lead = sizeLead(recipe.sizeStatus)
+    return `${lead}${width} × ${height} mm (${inchWords(width)} × ${inchWords(height)} in)`
   }
   const { diameterMm, diameterStatus } = recipe
-  const tail = sizeTail(diameterStatus)
+  const lead = sizeLead(diameterStatus)
   if (recipe.shape === 'oval') {
     const width = widthMm(recipe)
-    return `${width} × ${diameterMm} mm (${inchWords(width)} × ${inchWords(diameterMm)} in)${tail}`
+    return `${lead}${width} × ${diameterMm} mm (${inchWords(width)} × ${inchWords(diameterMm)} in)`
   }
-  return `${diameterMm} mm (${inchWords(diameterMm)} in)${tail}`
+  return `${lead}${diameterMm} mm (${inchWords(diameterMm)} in)`
 }

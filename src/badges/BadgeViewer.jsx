@@ -394,9 +394,9 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
               {patch.photo ? <>
                 <p>
                   One flat metal blank, cut to the drawing’s outline. The gold in the drawing stands up from it and the
-                  colours lie between as enamel, as the photograph shows.
+                  colours lie between as enamel.
                 </p>
-                <p>The size, thickness and depth of the relief are estimates. Nobody has photographed the back, so it shows the usual post and butterfly clutch.</p>
+                <p>The back is the usual one for a badge of this kind, with a post and a butterfly clutch.</p>
               </> : <>
                 <p>{leather
                   ? 'Shown as tooled leather from the catalogue attribution. Material, size, relief and curvature have not been measured from the specimen.'
@@ -465,7 +465,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
             <BackOptions key={patch.id} value={ownBack}
               recorded={patch.photo ? undefined : usualBacking(leather ? 'leather' : 'metal')}
               onChange={(backing) => { setTried(backing && { patchId: patch.id, backing }); sceneRef.current?.setView('back'); set({ camera: 'back' }) }} />
-            {ready && patch.photo && <p className="patch__source">Flat. The width is illustrative.</p>}
+            {ready && patch.photo && <p className="patch__source">A flat badge, about the width shown.</p>}
             {ready && !patch.photo && (
               <p className="patch__source">
                 {curveLabel === 'Flat' ? 'Flat' : `${curveLabel}, ${applied.rise.toFixed(1)} mm rise${applied.radius ? ` (radius ${Math.round(applied.radius)} mm)` : ''}`}.

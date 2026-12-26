@@ -22,7 +22,7 @@ work = Path(tmp.name)
 drawings = Path(sys.argv[2]) if len(sys.argv)>2 else work / "drawings"
 subprocess.run(["node","--input-type=module","-e","""
  import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
- import {sizedSvg} from './src/pins/size.js'
+ import {sizedSvg} from './scripts/pins/study/size.js'
  const out=process.argv[1]
  for(const key of ['artwork','cut-lines'])mkdirSync(out+'/'+key,{recursive:true})
  for(const d of JSON.parse(readFileSync('public/pins/catalogue.json')).items){

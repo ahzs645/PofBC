@@ -1,10 +1,10 @@
-import { datesInText } from '../site/dates.js'
+import { datesInText } from '../../../src/site/dates.js'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Disclosure } from '../site/Disclosure.jsx'
+import { Disclosure } from '../../../src/site/Disclosure.jsx'
 import { dimensions, SizeDrawing, SizePanel, OutlineStats } from './Physical.jsx'
-import { searchFor, SiteLink, useNavigate } from '../site/navigation.jsx'
-import { objectPlace, reviewStatus, searchWords } from './photoRecords.js'
-import { linksFor } from './objectLinks.js'
+import { searchFor, SiteLink, useNavigate } from '../../../src/site/navigation.jsx'
+import { objectPlace, reviewStatus, searchWords } from '../../../src/pins/photoRecords.js'
+import { linksFor } from '../../../src/pins/objectLinks.js'
 import './pins.css'
 
 const ModelView = lazy(() => import('./ModelView.jsx'))

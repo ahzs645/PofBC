@@ -17,6 +17,7 @@ import { plainLabel, splitLabel } from './patchCatalogue.js'
 import { VIEW_DEFAULTS, exportScale, exportSize, loadView, modeFor, saveView } from './patchView.js'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
+import { PHOTO_PIN_COPY } from '../pins/photoPinCopy.js'
 import { linksFor } from '../pins/objectLinks.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -386,7 +387,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
                 {sources.map(entry => <option key={entry.occurrenceId} value={entry.occurrenceId}>{entry.medium}</option>)}
               </Select>
             </label>}
-            <p className="patch__source">{patch.photo.scale} · {patch.photo.size} mm wide. {datesInText(patch.photo.notes)}</p>
+            <p className="patch__source">{datesInText(PHOTO_PIN_COPY[patch.id].about)} {datesInText(PHOTO_PIN_COPY[patch.id].front)}</p>
             {connections.length > 0 && <nav className="patch__connections" aria-label="Related artwork">
               {connections.map(({ label, to }) => <SiteLink key={label} to={to}>{label} →</SiteLink>)}
             </nav>}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Disclosure } from '../site/Disclosure.jsx'
+import { Disclosure } from '../../../src/site/Disclosure.jsx'
 import { heightAt, scaleModel, sizedSvg, sizeOptions } from './size.js'
 
 export const mm = (value) => +value.toFixed(2)

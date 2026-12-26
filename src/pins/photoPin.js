@@ -45,7 +45,7 @@ const BRASS = '#cfa656'
 /** The fill of the drawing's own ground, which carries over the edge of the pin. */
 export const groundOf = (svg) => /data-part="Field"[^>]*>\s*<path[^>]*fill="(#[0-9a-f]{6})"/i.exec(svg)?.[1] ?? '#f7f2e4'
 
-/** Say what a size rests on: the catalogue's own words for how it was arrived at. */
+/** Whether a size was worked out from the object or is the usual one. */
 const sizeStatus = ({ scale }) => (scale === 'Illustrative width' ? 'illustrative' : 'estimated')
 
 const MATERIALS = {
@@ -57,19 +57,11 @@ const MATERIALS = {
   printed: 'A flat metal blank with a printed picture under clear epoxy.'
 }
 
+// Worded as the archive's pins are (archivePin.js).
 function evidenceOf (item, material) {
-  const frames = item.views.map(({ ref }) => ref[0])
-  const { listing, series } = BACKS[item.id] ?? {}
-  return [
-    MATERIALS[material],
-    frames.length ? `The front is drawn from photograph ${frames.join(' and ')}.` : 'The front is drawn from the 1989 display photographs.',
-    listing
-      ? `The back follows the photographs of ${series ? 'another pin of the same series' : 'another example'} in eBay listing ${listing}: ${BACK_WORDS[item.id]}. Its depths are estimates.`
-      : item.back
-      ? `The back follows photograph ${item.backRef[0]}, which shows ${BACK_WORDS[item.id] ?? 'the safety pin’s place and slope'}. The depth and wire thickness are estimates.`
-      : `No photograph shows the back. The ${item.profile.wire ? 'safety pin' : 'post and clutch'} is the usual one for this kind of pin.`,
-    `Size: ${item.scale.toLowerCase()}.`
-  ]
+  const usual = item.profile.wire ? 'The back is the usual tin one with a safety pin.' : 'The back is the usual one with a post and clutch.'
+  const words = BACK_WORDS[item.id] ?? (item.back && 'tin, with a safety pin across it')
+  return [MATERIALS[material], words ? `Turn it over for ${words}.` : usual]
 }
 const BACK_WORDS = {
   parks: 'one spring wire crossing the flat tin from rim to rim',
@@ -85,17 +77,15 @@ const BACK_WORDS = {
   'bc-high': 'a butterfly clutch above centre',
   ferries: 'pebbled metal, a bar pin across it and a sunk box stamped “© INNOVATIVE TAIWAN”',
   lottery: 'a waffle of small squares and a dark butterfly clutch towards the top',
-  falklands: 'plain polished metal with a post above centre and two tiny stamped words that cannot be read',
-  coquihalla: 'the safety pin’s place and slope. Its edge carries the maker’s line “Creative Incentive Ltd. Burnaby, B.C. 604-299-7465”',
-  'games-opening': 'a butterfly clutch above a framed stamp whose last line reads “MADE IN TAIWAN”',
-  'games-closing': 'a butterfly clutch above a framed stamp whose last line reads “MADE IN TAIWAN”'
+  falklands: 'plain polished metal with a post above centre',
+  coquihalla: 'a safety pin and, round the edge, the maker’s line “Creative Incentive Ltd. Burnaby, B.C. 604-299-7465”',
+  'games-opening': 'a butterfly clutch above a framed stamp that ends in “MADE IN TAIWAN”',
+  'games-closing': 'a butterfly clutch above a framed stamp that ends in “MADE IN TAIWAN”'
 }
 
-const noteOf = (item) => item.back
-  ? 'The face and the back both follow the collector’s photographs. Depths and wire sizes are estimates.'
-  : BACKS[item.id]?.listing
-    ? 'The face follows the collector’s photograph, and the back a dealer’s photographs of the same design. Depths are estimates.'
-    : 'The face follows the collector’s photograph. Nobody has photographed this back, so it shows the usual one.'
+const noteOf = (item) => item.back || BACKS[item.id]?.listing
+  ? 'The back is modelled on photographs of a real example.'
+  : 'The back is the usual one for a pin of this kind.'
 
 /**
  * @param {object} item  A photographed pin's catalogue entry.

@@ -1,22 +1,7 @@
 // Browsing helpers are independent of React and the renderer. A card keeps its own identity while
 // filters can select one of its variants; template membership never merges designs or source records.
 
-import { reviewStatus, widthBand, widths } from '../pins/photoRecords.js'
-
 export const OTHER_TEMPLATES = 'other'
-
-export const studyOptions = {
-  all: 'All photo studies', large: widths[2], wide: widths[3],
-  measured: 'With size evidence', illustrative: 'Illustrative widths', review: 'Review outlines'
-}
-
-function matchesStudy(photo, study) {
-  if (!photo) return false
-  if (study === 'review') return Boolean(reviewStatus(photo))
-  if (study === 'measured') return photo.scale !== 'Illustrative width'
-  if (study === 'illustrative') return photo.scale === 'Illustrative width'
-  return study === 'all' || widthBand(photo.size, studyOptions[study])
-}
 
 /** Only an explicit reconstruction note identifies a generated colourway. Missing evidence does not. */
 export const isGeneratedColourway = (patch) => /generated recolou?r/i.test(patch.limitations ?? '')
@@ -54,7 +39,7 @@ export function catalogueCards(sections, { isCard, variantsOf, cardLabel, templa
 }
 
 /** Every search word must describe the same variant, together with its card, owner and family. */
-export function filterCatalogue(cards, { q = '', org = null, family = null, study = null } = {}) {
+export function filterCatalogue(cards, { q = '', org = null, family = null } = {}) {
   const query = q.trim().toLowerCase()
   const words = query.split(/\s+/).filter(Boolean)
   const aliasesOf = (member) => [...(member.merged ?? []), ...(member.absorbs ?? []), ...(member.sightings ?? []).map(({ id }) => id)]
@@ -64,7 +49,6 @@ export function filterCatalogue(cards, { q = '', org = null, family = null, stud
     .filter((member) => [member.id, ...aliasesOf(member)].some((id) => id.toLowerCase() === query))
     .map(({ id }) => id)) : [])
   return cards.flatMap((card) => {
-    if (study && !matchesStudy(card.patch.photo, study)) return []
     if (org && card.org.id !== org) return []
     const matchingMembers = card.members.filter((member) => {
       if (exactIds.size && !exactIds.has(member.id)) return false
@@ -101,11 +85,9 @@ export function readPatchPlace(search, { collection, orgIds, familyIds, findPatc
   const params = new URLSearchParams(search)
   const patch = findPatch(params.get('patch') ?? '')
   const requestedOrg = params.get('org')
-  const study = params.get('study')
   const org = requestedOrg && patch?.collection === collection ? (patch.orgId ?? requestedOrg) : requestedOrg
   return {
     org: orgIds.includes(org) ? org : null,
-    ...(Object.hasOwn(studyOptions, study) && { study }),
     patch: patch?.collection === collection ? patch.id : null,
     group: params.get('group') === 'template' ? 'template' : 'organization',
     family: familyIds.includes(params.get('family')) ? params.get('family') : null,
@@ -117,7 +99,6 @@ export const patchPlaceParams = (view, place) => ({
   view,
   org: place.org,
   patch: place.patch,
-  ...(place.study && { study: place.study }),
   group: place.group === 'template' ? 'template' : null,
   family: place.family,
   q: place.q || null
@@ -125,7 +106,7 @@ export const patchPlaceParams = (view, place) => ({
 
 export function patchPlaceUrl(href, view, place) {
   const url = new URL(href)
-  if (!place.study) url.searchParams.delete('study')
+  url.searchParams.delete('study')
   for (const [key, value] of Object.entries(patchPlaceParams(view, place))) {
     if (value) url.searchParams.set(key, value)
     else url.searchParams.delete(key)

@@ -48,6 +48,7 @@
     "check:search": "node scripts/check-command-palette.mjs",
     "build:assets": "npm run build:flags --silent && npm run build:cleanbc-artwork --silent && npm run vendor:build --silent && node scripts/build-geo-toolkit.mjs && node scripts/build-packcad.mjs && node scripts/build-template-printer.mjs && node scripts/build-mark.mjs && node scripts/build-fonts.mjs && node scripts/build-current-extras.mjs && node scripts/build-capabilities.mjs && npm run build:salary-search --silent && node scripts/build-salary-browse-index.mjs",
     "build:pins": "node scripts/pins/build.mjs",
+    "build:pin-archive": "node scripts/pins/archive/build.mjs",
     "build:pin-models": "node scripts/pins/models.mjs",
     "export:pins": "node scripts/pins/portable.mjs",
     "build:mark": "node scripts/build-mark.mjs",

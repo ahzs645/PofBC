@@ -163,7 +163,7 @@ test('the welcome button has a printed-button recipe that says what is illustrat
   for (const line of recipe.evidence) assert.ok(!line.includes('—'), line)
   // Its facts say so too.
   const facts = Object.fromEntries(NOVELTY_PINS['welcome-bc-pattison'].parts.overview.panel.blocks.find((block) => block.facts).facts)
-  assert.match(facts['Size in 3D'], /^38 mm \(1½ in\), illustrative$/)
+  assert.match(facts['Size in 3D'], /^About 38 mm \(1½ in\)$/)
   assert.match(facts['Back in 3D'], /generic/)
   // Every recipe a pin has is sound; pins without one simply have no 3D view.
   for (const [id, { construction }] of Object.entries(PIN_RECORDS)) if (construction) assert.deepEqual(constructionProblems(construction), [], id)
@@ -252,7 +252,7 @@ test('the Forest Branch oval has an oval, celluloid recipe that says the back is
   assert.equal(recipe.dome, 0.025)
   assert.match(recipe.note, /whetstone/)
   const facts = Object.fromEntries(FOREST_BRANCH_PINS['forest-branch-campfires'].parts.overview.panel.blocks.find((block) => block.facts).facts)
-  assert.equal(facts['Size in 3D'], '70 × 42 mm (2¾ × 1⅝ in), illustrative')
+  assert.equal(facts['Size in 3D'], 'About 70 × 42 mm (2¾ × 1⅝ in)')
   assert.match(facts['Back in 3D'], /generic.*unknown.*whetstone/)
   for (const line of [...recipe.evidence, recipe.note]) assert.ok(!line.includes('—') && !line.includes(' - '), line)
 })
@@ -267,7 +267,7 @@ test('an oval recipe needs a sound aspect and rim, and a round one has neither',
   assert.deepEqual(constructionProblems({ ...round, aspect: 1.2 }), ['aspect on a round button'])
   assert.deepEqual(constructionProblems({ ...round, shape: 'square' }), ['unknown shape square'])
   assert.deepEqual(constructionProblems({ ...round, finish: 'enamel' }), ['unknown finish enamel'])
-  assert.equal(diameterWords(round), '38 mm (1½ in), illustrative')
+  assert.equal(diameterWords(round), 'About 38 mm (1½ in)')
 })
 
 test('an oval button keeps its aspect, an even rim and an unfolded face', () => {
@@ -314,7 +314,7 @@ test('the society’s buttons have printed-button recipes whose edge carries the
     // The outermost circle of the drawing is painted in the recipe's ground colour.
     assert.match(DRAWINGS[id], new RegExp(`fill="${recipe.face.background}" d="M10 500a490 490`), id)
     const facts = Object.fromEntries(INTERIOR_UNIVERSITY_PINS[id].parts.overview.panel.blocks.find((block) => block.facts).facts)
-    assert.equal(facts['Size in 3D'], '57 mm (2¼ in), illustrative')
+    assert.equal(facts['Size in 3D'], 'About 57 mm (2¼ in)')
     assert.match(facts['Back in 3D'], /generic/)
   }
 })
@@ -334,7 +334,7 @@ test('the society’s enamel pin is cut to its drawing’s own outline, with its
   assert.ok(drawing.includes(`stroke="${recipe.face.metal}" stroke-width="15"`))
   assert.ok(drawing.includes(`stroke="${recipe.face.metal}" stroke-width="9"`))
   const facts = Object.fromEntries(INTERIOR_UNIVERSITY_PINS['ius-enamel-pin'].parts.overview.panel.blocks.find((block) => block.facts).facts)
-  assert.equal(facts['Size in 3D'], '25 × 19 mm (1 × ¾ in), illustrative')
+  assert.equal(facts['Size in 3D'], 'About 25 × 19 mm (1 × ¾ in)')
   assert.match(facts['Back in 3D'], /generic.*clutch/)
   for (const line of [...recipe.evidence, recipe.note]) assert.ok(!line.includes('—') && !line.includes(' - '), line)
   // An enamel pin's recipe is checked as one.

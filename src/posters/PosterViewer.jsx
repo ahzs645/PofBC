@@ -14,9 +14,7 @@
 // switch in the top bar, and the model takes the drawing's place on the stage until it is switched
 // back. It is a mode of the same viewer, not a window of its own: the open part, the story and the
 // tour carry on in it, and the model is told the open part and how to open another. Pins start in 3D,
-// and keep a reader's explicit drawing choice when they open the story. A piece with working
-// evidence to inspect (`Study`, a component) gets that as a third look, over the stage;
-// `opensStudy({ part, filters })` says when an older address or a filter should open on it.
+// and keep a reader's explicit drawing choice when they open the story.
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
@@ -46,7 +44,6 @@ const LOOKS = [
   { value: 'drawing', label: 'Drawing', title: 'The drawing, part by part' },
   { value: 'model', label: '3D', title: 'The object in 3D' }
 ]
-const STUDY_LOOK = { value: 'study', label: 'Evidence', title: 'The photographs, outline and measurements' }
 
 // Story mode is kept in the address (`&story=1`), so a link can open a poster as its story.
 const flagged = (name) => new URLSearchParams(globalThis.location?.search ?? '').get(name) === '1'
@@ -60,7 +57,6 @@ const writeFlag = (name) => (on, defaultOn = false) => {
 }
 const writeStory = writeFlag('story')
 const writeModel = writeFlag('3d')
-const writeStudy = writeFlag('study')
 // Older 3D links still work. For a model-first shelf, an explicit drawing also
 // survives a reload without adding a flag to every ordinary link.
 const modelInAddress = (fallback) => {
@@ -68,8 +64,8 @@ const modelInAddress = (fallback) => {
   return flag === '1' || (flag !== '0' && fallback)
 }
 
-export function PosterViewer({ meta, series, module, part, onPart, onExit, previous, next, shelf, variants, onVariant, backLabel = 'Posters', noun = 'poster', filters }) {
-  const { parts, order, regions, spotlight, svgRaw, prepare, upgrade, variations, reference: referenceConfig, pages, figures, model: Model, Study } = module
+export function PosterViewer({ meta, series, module, part, onPart, onExit, previous, next, shelf, variants, onVariant, backLabel = 'Posters', noun = 'poster' }) {
+  const { parts, order, regions, spotlight, svgRaw, prepare, upgrade, variations, reference: referenceConfig, pages, figures, model: Model } = module
   const useExtras = module.useExtras ?? noExtras
   const [svg, setSvg] = useState(null)
   const [variationId, setVariationId] = useState(null)
@@ -113,17 +109,10 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
   const [modelled, setModelled] = useState(() => Boolean(Model) && modelInAddress(modelFirst || telling))
   const [modelFailed, setModelFailed] = useState(false)
   const [showFallback, setShowFallback] = useState(false)
-  const [studied, setStudied] = useState(() => Boolean(Study) && !telling && (flagged('study') || Boolean(module.opensStudy?.({ part, filters }))))
-  const study = useCallback((on) => {
-    if (!Study) return
-    setStudied(on)
-    writeStudy(on)
-  }, [Study])
   const look = useCallback((on) => {
-    study(false)
     setModelled(on)
     if (modelFirst || !on) writeModel(on, modelFirst)
-  }, [modelFirst, study])
+  }, [modelFirst])
   useEffect(() => {
     // Preserve the existing shareable 3D address for drawing-first collections.
     if (!modelFirst && modelled) writeModel(true)
@@ -144,9 +133,8 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
     setTelling(on)
     writeStory(on)
     setAboutOpen(false)
-    if (on) study(false)
     if (on && Model && !modelFailed && !modelFirst) look(true)
-  }, [Model, look, study, modelFailed, modelFirst])
+  }, [Model, look, modelFailed, modelFirst])
 
   // The page under the viewer stays where it was and does not scroll behind it.
   useEffect(() => {
@@ -171,26 +159,10 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
     onPart(id ?? 'overview')
     setAboutOpen(false)
     setPage(null)
-    study(false)
     if (manual) tour.stop()
-  }, [onPart, study, tour.stop]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [onPart, tour.stop]) // eslint-disable-line react-hooks/exhaustive-deps
   const select = useCallback((id) => move(id, true), [move])
-  // The study takes the whole stage, so the reading panel and the tour give way to it.
-  const chooseLook = (value) => {
-    if (value !== 'study') {
-      // An older address can name a view of the study as its part; leaving it leaves that too.
-      if (part !== current) onPart('overview')
-      look(value === 'model')
-      return
-    }
-    tour.stop()
-    if (telling) tell(false)
-    if (current !== 'overview') select('overview')
-    setAboutOpen(false)
-    study(true)
-  }
   const openAbout = () => {
-    if (studied) { study(false); setAboutOpen(true); return }
     if (telling) { tell(false); select('overview'); setAboutOpen(true); return }
     if (current !== 'overview') select('overview')
     tour.stop()
@@ -234,7 +206,7 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
   const frame = extras.frame ?? (paging
     ? { box: pages[page].box, pad: 0.04, initial: parts.overview.box }
     : { box: parts[current].box, pad: parts[current].pad, initial: parts.overview.box })
-  const panelOpen = !studied && (telling || current !== 'overview' || aboutOpen)
+  const panelOpen = telling || current !== 'overview' || aboutOpen
   const inset = panelOpen ? panelInset : NO_INSET
   const steps = useMemo(() => order.filter((id) => id !== 'overview').map((id) => ({ id, label: parts[id].label })), [order, parts])
   const regionList = useMemo(() => regions.map((id) => ({ id, ...parts[id] })), [regions, parts])
@@ -258,8 +230,7 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
     : extras.content ?? <DataPanel partId={current} parts={parts} order={order} onSelect={select} poster={meta.id} variation={variations?.toolbar ? null : variationControl} compare={compareControl} pages={pagesControl} figures={figures} />
 
   const dismiss = () => {
-    if (studied) study(false)
-    else if (current !== 'overview' || aboutOpen || paging) select('overview')
+    if (current !== 'overview' || aboutOpen || paging) select('overview')
     else if (telling) tell(false)
     else if (modelled && !modelFirst) look(false)
     else onExit()
@@ -282,7 +253,7 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
           inset={inset}
           overview={current === 'overview'}
           spotlight={spotlight}
-          className={`${extras.className ?? ''}${(Model && modelled) || studied ? ' pv-stage--under' : ''}`}
+          className={`${extras.className ?? ''}${Model && modelled ? ' pv-stage--under' : ''}`}
           onSelect={select}
           onReady={setSvg}
         >
@@ -310,18 +281,10 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
           )}
         </Poster>
 
-        {Model && modelled && !studied && (
+        {Model && modelled && (
           <div className={`pv-model${narrow && panelOpen ? ' pv-model--short' : ''}`} style={inset}>
             <Suspense fallback={<p className="pv-model-loading" role="status">Loading the 3D view…</p>}>
               <Model telling={telling} onUnavailable={modelUnavailable} meta={meta} module={module} swap={variation?.swap ?? null} variation={variation?.id ?? null} current={current} regions={regionList} onSelect={select} />
-            </Suspense>
-          </div>
-        )}
-
-        {studied && (
-          <div className="pv-study" tabIndex={-1}>
-            <Suspense fallback={<p className="pv-model-loading" role="status">Loading the evidence…</p>}>
-              <Study part={part} filters={filters} />
             </Suspense>
           </div>
         )}
@@ -363,9 +326,9 @@ export function PosterViewer({ meta, series, module, part, onPart, onExit, previ
               <Select className="pv-edition" aria-label="Variants" display="Variants" value={meta.id} options={variants} onChange={onVariant} />
             )}
             {module.editorHref && <a className="pv-ghost" href={module.editorHref}>Edit template</a>}
-            {Model && <Segmented className="pv-look" label="Show" options={[LOOKS[0], modelFailed ? { ...LOOKS[1], disabled: true, title: '3D unavailable' } : LOOKS[1], ...(Study ? [STUDY_LOOK] : [])]} value={studied ? 'study' : modelled ? 'model' : 'drawing'} onChange={chooseLook} />}
+            {Model && <Segmented className="pv-look" label="Show" options={[LOOKS[0], modelFailed ? { ...LOOKS[1], disabled: true, title: '3D unavailable' } : LOOKS[1]]} value={modelled ? 'model' : 'drawing'} onChange={(value) => look(value === 'model')} />}
             <button type="button" className="pv-ghost" aria-pressed={!telling && aboutOpen && current === 'overview'} onClick={openAbout}>About</button>
-            {hasParts && <button type="button" className="pv-ghost pv-tour-btn" aria-pressed={tour.playing} onClick={() => { study(false); tour.toggle() }} title={tour.playing ? 'Stop tour (P)' : `Tour · ${tour.seconds} seconds per part (P)`}>{tour.playing ? 'Stop' : 'Tour'}</button>}
+            {hasParts && <button type="button" className="pv-ghost pv-tour-btn" aria-pressed={tour.playing} onClick={tour.toggle} title={tour.playing ? 'Stop tour (P)' : `Tour · ${tour.seconds} seconds per part (P)`}>{tour.playing ? 'Stop' : 'Tour'}</button>}
             <button type="button" className="pv-ghost pv-solid" onClick={() => openExport('poster')} disabled={!exportable} title={exportable ? 'Export (E)' : 'Export is ready once the full drawing has loaded'}>{modelled ? 'Export 2D' : 'Export'}</button>
           </div>
         </header>

@@ -2,6 +2,8 @@
 
 For a local SVG, put the drawing in the series directory and add one record to that series’ `pins.js`. The same record supplies the shelf, drawing, 3D model, story and exports. For a new series, register its records once in `catalogue.js`. The shelf discovers local SVGs by series ID and filename.
 
+Pins redrawn from the photograph archive are made another way, in bulk: one module each in [`artwork/pins/archive`](../../artwork/pins/archive/README.md), drawn by `npm run build:pin-archive`. The collector's own photographed pins come from `public/pins/catalogue.json`, and what a visitor reads about them is in `photoPinCopy.js`. All three open in the same viewer. Research, measurements and outline checks stay in `research/pins`, the catalogue and the offline document (`npm run export:pins`), not on the site.
+
 ## Choose the construction
 
 | Helper in `construction.js` | Default interpretation | Supply for this piece |

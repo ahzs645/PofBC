@@ -8,12 +8,13 @@ const base = (import.meta.env?.BASE_URL ?? '/') + 'pins/'
 let loaded
 let pending
 const load = () => {
-  pending ??= fetch(base + 'catalogue.json')
-    .then(response => {
-      if (!response.ok) throw Error('Photographs: ' + response.status)
-      return response.json()
-    })
-    .then(data => (loaded = data))
+  // The archive's pins are an index of their own (archiveShelf.js).
+  pending ??= Promise.all(['catalogue.json', 'archive.json'].map(async file => {
+    const response = await fetch(base + file)
+    if (!response.ok) throw Error(file + ': ' + response.status)
+    return response.json()
+  }))
+    .then(([data, archive]) => (loaded = { ...data, archive }))
     .finally(() => { pending = null })
   return pending
 }

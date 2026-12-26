@@ -1,3 +1,8 @@
+import { PHOTO_PIN_COPY } from './photoPinCopy.js'
+
+/** When a pin was made, as a visitor reads it. */
+export const datesOf = ({ id }) => PHOTO_PIN_COPY[id].made ?? 'Undated'
+
 // A photograph is filed by object type. Only the cloth and badge records need
 // an organization on the Patcher shelves. Keep the photo id on every shelf.
 export const insignia = {
@@ -80,8 +85,7 @@ const seriesNames = {
 
 export const photoFields = item => ({
   format: photoFormat(item), size: item.size, construction: item.profile.construction,
-  evidence: item.scale === 'Illustrative width' ? 'Illustrative width' : 'With size evidence',
-  outline: reviewStatus(item) ? 'Review outline' : 'Checked', family: item.series,
+  family: item.series,
   search: searchWords(item)
 })
 
@@ -92,18 +96,18 @@ export function photoPinShelf(data, base) {
   const groups = new Map()
   const pins = data.items.filter(item => objectPlace(item.id).view === 'pins')
   for (const item of pins) {
-    const { id, title, group, era, quality } = item
+    const { id, title, group } = item
     if (!groups.has(group)) groups.set(group, {
       id: 'pins-' + group.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       title: seriesNames[group] ?? group,
-      kind: item.board ? 'Miniature studies' : [...new Set(pins.filter(o => o.group === group).map(photoFormat))].join(' · '),
+      kind: item.board ? 'Miniatures' : [...new Set(pins.filter(o => o.group === group).map(photoFormat))].join(' · '),
       pins: []
     })
     const series = groups.get(group)
     series.pins.push(id)
     items[id] = {
       ...photoFields(item), id, title, series: series.id, topic: series.title,
-      when: era || quality, blurb: item.notes, photo: item, made: 'vector',
+      when: datesOf(item), blurb: PHOTO_PIN_COPY[id].about, photo: item, made: 'vector',
       view: { x: 0, y: 0, w: item.w, h: item.h },
       // The export page is ten inches along its longer side, as the other pins' are, not the pin's size.
       page: { w: 10 * item.w / Math.max(item.w, item.h), h: 10 * item.h / Math.max(item.w, item.h) }
@@ -117,7 +121,7 @@ export function photoPinShelf(data, base) {
 // digitizes that same drawing on demand, without a second copy in Patcher.
 export const photoSources = item => item.views.map(({ name, ref, width, height }) => ({
   id: name, size: [width, height], crop: 'pins/photos/' + name + '.jpg',
-  kind: 'photo', medium: 'Frame ' + ref[0]
+  kind: 'photo', medium: 'Photograph ' + ref[0]
 }))
 
 export function addPhotoInsignia(sectors, collection, data, base) {
@@ -143,7 +147,7 @@ export function addPhotoInsignia(sectors, collection, data, base) {
     const previewUrl = base + 'pins/svg/' + id + '.svg'
     owner.patches.push({
       id, orgId, collection, label: title.replace(' • ', ' — '),
-      medium: photoFormat(item), finish: item.quality, search: searchWords(item),
+      medium: photoFormat(item), search: searchWords(item),
       previewUrl, photo: item,
       fileUrl: previewUrl, sha256: item.hash, sources: photoSources(item)
     })

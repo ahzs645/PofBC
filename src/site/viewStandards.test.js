@@ -71,7 +71,7 @@ test('a dropdown is the site’s own; only the editors and the money tables keep
   const native = files.filter((file) => /<select\b/.test(read(file)))
   assert.deepEqual(native.sort(), [
     'badges/BadgeViewer.jsx', 'government/MoneyFlowsView.jsx', 'government/MoneyParts.jsx', 'patches/BadgeStudio.jsx',
-    'patches/SourceOverlay.jsx', 'patches/StudyReview.jsx', 'pins/CollectorPins.jsx', 'site/ArtworkReview.jsx'
+    'patches/SourceOverlay.jsx', 'patches/StudyReview.jsx', 'site/ArtworkReview.jsx'
   ])
 })
 
