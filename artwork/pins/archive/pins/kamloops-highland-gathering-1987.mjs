@@ -22,13 +22,13 @@ export default {
   links: [{ label: 'Kamloops identity', to: { view: 'gallery', logos: 'collected-municipality-kamloops' } }],
   backing: { text: [{ lines: ['BADGE-A-MINIT', 'LASALLE', 'ILL 61301'], x: 0, y: -0.32, style: 'sunk' }] }, backSeen: true,
   draw(k) {
-    const face = { cx: 150, cy: 150, font: 'libre-franklin-500', fill: INK, stroke: INK, strokeWidth: 0.35 }
+    const face = { cx: 150, cy: 150, font: 'libre-franklin-500', fill: INK, stroke: INK, strokeWidth: 0.55 }
     return [
       k.layer('Ground', k.p(k.rect(300, 300), GREY)),
       k.layer('Lion', k.p(k.traced(ID, 'lion'), RED)),
       k.layer('Society', [['ST.', -85.5, 11], ['ANDREWS', -50, 46], ['CALEDONIAN', 11.5, 61], ['SOCIETY', 66.5, 37]].map(([words, at, span]) => k.arcText(words, { ...face, r: 122, at, h: 13.4, span })).join(''),
         k.text('KAMLOOPS', { ...face, x: 143, y: 62, h: 12.5, w: 94, track: 0.12 }), k.text('1887 – 1987', { ...face, x: 144, y: 81.500, h: 12, w: 106, track: 0.06 })),
-      k.layer('Gathering', [['HIGHLAND', 215, 51], ['GATHERING', 146, 62]].map(([words, at, span]) => k.arcText(words, { ...face, cy: 139, r: 120, inside: true, at, h: 13.4, span })).join(''),
+      k.layer('Gathering', [['HIGHLAND', 215, 51], ['GATHERING', 146, 62]].map(([words, at, span]) => k.arcText(words, { ...face, cy: 139, r: 122.500, inside: true, at, h: 13.4, span })).join(''),
         [['17', 205, 8], ['MAY', 183.500, 19], ['1987', 156.500, 16]].map(([words, at, span]) => k.arcText(words, { ...face, r: 139, inside: true, at, h: 13.4, span })).join(''))
     ]
   }

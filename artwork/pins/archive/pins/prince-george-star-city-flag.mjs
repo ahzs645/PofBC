@@ -10,7 +10,7 @@ export default {
   kind: 'enamel', enamel: 'printed', metal: 'silver',
   size: [250, 300], mm: 25, sizeFrom: 'usual', ground: BLUE,
   blurb: 'Mr. PG steps out of a blue star with Prince George’s flag over his shoulder.',
-  about: ['The flag is the real one. Prince George flies two snowflakes on blue, two wavy lines for its rivers, and a blue dogwood on gold, and Mr. PG carries it here on a pole as long as he is tall.', 'This is the modern Mr. PG, round and rough as a fresh cut log, with growth rings on the end of his nose. The ribbon calls his city “BC’s Northern Capital”.'],
+  about: ['The flag is the real one. Prince George flies two snowflakes on blue, two wavy lines, and a blue dogwood on gold, and Mr. PG carries it here on a pole as long as he is tall.', 'This is the modern Mr. PG, round and rough as a fresh cut log, with growth rings on the end of his nose. The ribbon calls his city “BC’s Northern Capital”.'],
   details: [
     { part: 'City flag', label: 'The city flag', words: 'We see it from the back, with the pole on the right.' },
     { part: 'Mr. PG', label: 'Mr. PG', words: 'His bark is cracked, his arms are split timbers and his cap is orange.' },

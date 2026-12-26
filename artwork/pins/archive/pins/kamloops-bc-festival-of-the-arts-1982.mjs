@@ -22,12 +22,12 @@ export default {
   links: [{ label: 'Kamloops identity', to: { view: 'gallery', logos: 'collected-municipality-kamloops' } }],
   backSeen: true,
   draw(k) {
-    const low = { cx: 150, cy: 150, h: 16.5, font: 'arimo-400', fill: NAVY, inside: true }
+    const low = { cx: 150, cy: 150, h: 16.5, font: 'arimo-400', fill: NAVY, stroke: NAVY, strokeWidth: 0.4, inside: true }
     return [
       k.layer('Ground', k.p(k.rect(300, 300), CREAM)),
       k.layer('Flower', k.p(k.traced(ID, 'logo'), NAVY), k.p(k.traced(ID, 'red'), RED)),
       k.layer('Festival', k.p(k.traced(ID, 'letters'), NAVY)),
-      k.layer('Place and date', k.arcText('Kamloops,', { ...low, r: 134.5, at: 227, span: 60 }), k.arcText('June 1982', { ...low, r: 133, at: 155, span: 63 }))
+      k.layer('Place and date', k.arcText('Kamloops,', { ...low, r: 134.5, at: 227, span: 60 }), k.arcText('June 1982', { ...low, r: 136, at: 155, span: 63 }))
     ]
   }
 }

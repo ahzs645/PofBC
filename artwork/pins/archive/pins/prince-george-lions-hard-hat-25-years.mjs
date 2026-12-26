@@ -15,7 +15,7 @@ export default {
   details: [
     { part: 'Emblem', label: 'The Lions emblem', words: 'It sits on the hat like the company sticker on a real one.' },
     { part: 'Years', label: '25 years', words: 'Black letters sunk into the gold.' },
-    { part: 'Ribbon', label: 'The ribbon', words: 'Blue, with the club’s name in front and its district, 19 D-4, split between the two tails.' }
+    { part: 'Ribbon', label: 'The ribbon', words: 'Blue, with the club’s name in front and 19 D-4 split between the two tails.' }
   ],
   links: [{ label: 'Prince George identity', to: { view: 'gallery', logos: 'collected-municipality-prince-george' } }],
   backing: { pattern: 'smooth', fitting: 'bar-pin' }, backSeen: true,

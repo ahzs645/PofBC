@@ -22,12 +22,12 @@ export default {
   links: [{ label: 'Kamloops identity', to: { view: 'gallery', logos: 'collected-municipality-kamloops' } }],
   edgeText: { text: 'COMMERCIAL NOVELTIES (604) 374-0443 KAMLOOPS', at: 180, cap: 1.05 }, backSeen: true,
   draw(k) {
-    const face = { cx: 150, cy: 150, font: 'league-gothic-400', fill: BLUE, stroke: BLUE, strokeWidth: 0.4 }
+    const face = { cx: 150, cy: 150, font: 'league-gothic-400', fill: BLUE, stroke: BLUE, strokeWidth: 0.9 }
     const spot = (deg, r, size) => k.c(150 + r * Math.sin(deg * Math.PI / 180), 150 - r * Math.cos(deg * Math.PI / 180), size, BLUE)
     const year = { y: 153, h: 27, font: 'libre-baskerville-700', fill: BLUE, stroke: BLUE, strokeWidth: 0.6 }
     return [
       k.layer('Ground', k.p(k.rect(300, 300), CREAM)),
-      k.layer('Championship', [['B.C. INTERIOR', -56.5, 73], ['5', -14, 5], ['PIN', 0.5, 17], ['CHAMPIONSHIP', 54.5, 81]].map(([words, at, span]) => k.arcText(words, { ...face, r: 110.8, at, h: 24, span })).join('')),
+      k.layer('Championship', [['B.C. INTERIOR', -56.5, 73], ['5', -14, 5], ['PIN', 0.5, 17], ['CHAMPIONSHIP', 54.5, 81]].map(([words, at, span]) => k.arcText(words, { ...face, r: 111.5, at, h: 24, span })).join('')),
       k.layer('Year', k.text('19', { ...year, x: 80, w: 40 }), k.text('83', { ...year, x: 225, w: 43 })),
       k.layer('Kami', k.p(k.traced(ID, 'kami'), BLUE)),
       k.layer('Kamloops', k.arcText('KAMLOOPS', { ...face, r: 131.500, inside: true, at: 176.5, h: 28, span: 63 }),

@@ -11,7 +11,7 @@ export default {
   topic: 'prince-george',
   listings: ['820503869735'],
   kind: 'enamel', enamel: 'hard', metal: 'gold',
-  size: [300, 280], mm: 40, sizeFrom: 'usual', ground: WHITE,
+  size: [300, 280], mm: 32, sizeFrom: 'usual', ground: WHITE,
   blurb: 'A lion in a red cap and snowshoes has just let go of a snowball.',
   about: ['The North Nechako Lions of Prince George ran what they called the Lions World International Sno-Ball Championship, and this is its very serious badge.', 'The lion has a striped cap, a tongue out for balance and a snowshoe under his back feet. The snowball is already halfway across the sky.'],
   details: [

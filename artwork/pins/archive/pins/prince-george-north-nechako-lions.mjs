@@ -11,7 +11,7 @@ export default {
   kind: 'enamel', enamel: 'hard', metal: 'gold',
   size: [300, 198], mm: 74, sizeFrom: 'ruler', ground: CREAM,
   blurb: 'Stepped bars build a map of British Columbia, with CANADA swinging off the side on rings.',
-  about: ['This is a big, clever pin from the Lions Club of North Nechako, on the north side of Prince George. Every word gets its own bar, and the bars are stepped to make the shape of British Columbia.', 'The slanted CANADA bar is a separate piece. Two gold rings hold it, so it swings when you walk.'],
+  about: ['This is a big, clever pin from the Lions Club of North Nechako, in Prince George. Every word gets its own bar, and the bars are stepped to make the shape of British Columbia.', 'The slanted CANADA bar is a separate piece. Two gold rings hold it, so it swings when you walk.'],
   details: [
     { part: 'Bars', label: 'The bars', words: 'North, Nechako, Lions, Prince George and B.C. step down to the southeast corner, in cream and blue.' },
     { part: 'Canada', label: 'The swinging bar', words: 'It hangs where the coast would be, with a red maple leaf at the top.' },

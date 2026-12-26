@@ -9,7 +9,7 @@ export default {
   kind: 'enamel', enamel: 'hard', metal: 'gold',
   size: [300, 200], mm: 26, sizeFrom: 'ruler', ground: WHITE, maker: 'Aalco',
   blurb: 'Two red arrows meet on a white map, right where Prince George is.',
-  about: ['One arrow flies in from the coast and the other from the Rockies, and their points touch at Prince George, in the middle of British Columbia.', 'The city gave out the same picture as a big cream plastic badge. This is the dressy version, small and heavy, in white and deep red with polished gold edges.'],
+  about: ['One arrow flies in from the coast and the other from the Rockies, and their points touch at Prince George, in the middle of British Columbia.', 'The same picture was also printed on a larger cream badge. This is the dressy version, small and heavy, in white and deep red with polished gold edges.'],
   details: [
     { part: 'Arrows', label: 'The arrows', words: 'PRINCE comes from one side and GEORGE from the other, and it takes both to make the name.' },
     { part: 'Map', label: 'The province', words: 'White enamel, with Haida Gwaii and Vancouver Island standing off the coast on bare gold.' },
@@ -28,7 +28,7 @@ export default {
         ribbon('M4.500 34Q70 22 105 40Q140 60 150 87L162 81L152 103L131 92L142 88Q122 67 85 67Q48 69 17 76Z'),
         ribbon('M152 104L175 117L166 121Q190 133 225 131Q255 129 281 122L295 164Q260 170 225 170Q160 165 149 122L140 125Z')),
       k.layer('Lettering',
-        k.pathText('PRINCE', { along: 'M18 67Q64 59 114 71', h: 21, w: 95, font: 'limelight-400', fill: m, stroke: m, strokeWidth: 1.400 }),
+        k.pathText('PRINCE', { along: 'M17 68.500Q62 54 107 66.500', h: 19, w: 88, font: 'limelight-400', fill: m, stroke: m, strokeWidth: 1.400 }),
         k.pathText('GEORGE', { along: 'M178 155.500Q230 168.500 286 159', h: 22.500, w: 102, font: 'limelight-400', fill: m, stroke: m, strokeWidth: 1.400 })),
       k.layer('Rim', k.p(this.cut, 'none', m, 5))
     ]
