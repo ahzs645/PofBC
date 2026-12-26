@@ -14,9 +14,7 @@ const related = {
 // The order puts potential misidentification and missing colours first.
 export const artworkChecks = {
   'S56-O37': 'The photograph appears to say “FERRIES”. The title and drawing say “SHERIFFS”. Verify the wording against a closer photograph.',
-  'MC24-O01': 'The Fish & Game crest has red and green accents. The drawing reduces the arms to gold. Confirm the colours and the edge of the blazer embroidery.',
-  'MC25-O01': 'The photographed Fish & Wildlife crest has several thread colours. The drawing simplifies the arms to gold. Check the red and green details.',
-  'MC32-O01': 'Compare the outline and the spaces around the supporters with the generator crest. The photo suggests extra colour in the shield and crown.',
+  'MC32-O01': 'The drawing follows the photographed crest and its colours. Study tries the default PofBC crest in the same frame.',
   'S56-O35': 'The lower lettering is missing. The BC Ferries archive shows “FERRY CORPORATION” around a similar dark-centred dogwood. Check the individual petals and separator dots.',
   'S56-O48': 'The catalogue says Motor Vehicles. The adjoining SFU shield has the same book and quarters. Check both captions and the small scroll.',
   'S56-O19': 'The vector says “ENFORCEMENT OF HIGHWAYS”. The board appears to say “DEPARTMENT OF HIGHWAYS”.',

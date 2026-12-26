@@ -1,13 +1,16 @@
 """Redraw the Forest Oval cloth patches from their sewn specimens.
 
-Wildfire Management and Fire Control go on the base Forest Service oval (below). Airtanker
+Wildfire Management goes on the base Forest Service oval (below). Airtanker
 Operations is the Forest Oval package's decal drawing on the patch's navy backing, in the
 patch's threads (airtanker(), further down).
 
-The supplied Forest Oval drawings of these two patches carry a narrow historic conifer over a
-meadow (atlas F01). The sewn patches themselves (sightings R21-O01 and R11-O01) show the base
+Fire Control was built here too, until Patcher's library drew it from the patch itself
+(library/supplied/measured-patches).
+
+The supplied Forest Oval drawing of Wildfire Management carries a narrow historic conifer over a
+meadow (atlas F01). The sewn patch itself (sighting R21-O01) shows the base
 oval's scene instead: the full-branched tree, the mountain band, the small trees and the bowl at
-the foot of the trunk. This keeps each drawing's frame, ribbon and lettering, swaps in the base
+the foot of the trunk. This keeps the drawing's frame, ribbon and lettering, swaps in the base
 scene's own paths from FO-forest-service, and recolours scene and lettering to the photographed
 threads. Nothing is redrawn: every path is the base oval's or the supplied drawing's.
 
@@ -217,7 +220,6 @@ def main():
     record = {}
     for name, prefix, patch, ribbon, sighting in [
         ('wildfire-management', 'bc13', 'FO-wildfire-management', 'Wildfire Management', 'R21-O01'),
-        ('fire-control', 'bc15', 'FO-fire-control', 'Fire Control', 'R11-O01'),
     ]:
         svg = OUT / f'{patch}.svg'
         text = build(name, prefix)

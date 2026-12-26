@@ -9,14 +9,6 @@ export const provincialSymbol = `<svg xmlns="http://www.w3.org/2000/svg" viewBox
 // A fabric colour is for the viewer only. Direct embroidery has transparent
 // artwork and no rectangular fill or perimeter in its stitch plan.
 export const patchStudies = {
-  'MC24-O01': {
-    fabric: '#243237', draw: changeArms, lettering: true,
-    note: 'BRITISH and COLUMBIA follow the green scrolls. The crown, waves and sun use separate colours on blazer cloth.'
-  },
-  'MC25-O01': {
-    draw: changeArms, lettering: true,
-    note: 'Curved lettering on the green scrolls, a jewelled crown and a rising sun on the original dark oval.'
-  },
   'MC32-O01': {
     fabric: '#17131b', draw: officerMark, logo: 'PofBC',
     note: 'The default PofBC crest and frame use one gold thread. The three uniform captions stay in their original positions.'
@@ -115,82 +107,17 @@ function predator(root) {
 // The generator's symbol includes its own rounded frame. Keep all of its
 // native paths together and leave the uniform's three caption lines alone.
 function officerMark(root) {
-  const previous = component(root, 'plateforge-historical-arms')
-  const cord = find(root, 'path', 'stroke', '#c8ab59')
+  const previous = component(root, 'crest')
+  const lettering = find(root, 'g', 'data-caption', 'ENVIRONMENT').firstChild
   const mark = new DOMParser().parseFromString(provincialSymbol, 'image/svg+xml')
+  // Over the rope frame it replaces: 309 wide, centred on (165.5, 192.5).
+  const scale = 309 / MARK_BOX.width
   const wrapper = add(root, 'g', {
-    'data-component': 'provincial-mark', fill: cord.getAttribute('stroke'),
-    transform: 'translate(5 12.5) scale(' + 90 / MARK_BOX.width + ')'
+    'data-component': 'provincial-mark', fill: lettering.getAttribute('fill'),
+    transform: `translate(11 ${192.5 - (MARK_BOX.height * scale) / 2}) scale(${scale})`
   })
   wrapper.appendChild(root.ownerDocument.importNode(mark.getElementsByTagName('g')[0], true))
   previous.parentNode.removeChild(previous)
-  cord.parentNode.removeChild(cord)
-}
-
-function changeArms(root, face, id) {
-  const arms = component(root, 'plateforge-historical-arms')
-  const ink = arms.getElementsByTagName('path')[0]
-  // Draw in the original historical component's coordinates, preserving the
-  // supporters, crown outline, motto and proportions of that edition.
-  const gold = '#bfa271'
-  const red = '#bc1631'
-  const blue = '#253868'
-  const ivory = '#e2d8bb'
-  const scroll = '#16503b'
-  ink.setAttribute('fill', gold)
-  ink.setAttribute('stroke', gold)
-  ink.setAttribute('stroke-width', '1.2')
-  const below = add(arms, 'g', { 'data-study-layer': 'crown-and-scroll' }, true)
-  add(below, 'path', { fill: red, d: 'M468 477Q445 388 565 412L599 463L643 408Q758 391 726 477L707 511H484Z M510 70Q512 45 550 49Q584 43 590 70L579 92H520Z' })
-  add(below, 'path', { fill: scroll, d: 'M126 1143C227 1154 371 1026 515 1043L542 1172H655L677 1043C830 1036 939 1152 1069 1144L1041 1222C939 1229 790 1100 712 1127L741 1236Q599 1288 458 1237L481 1127C391 1099 249 1225 151 1225Z' })
-  const shield = add(arms, 'g', { 'data-study-layer': 'shield' })
-  add(shield, 'rect', { x: 418, y: 577, width: 361, height: 191, fill: blue, stroke: gold, 'stroke-width': 8 })
-  for (const [stroke, width] of [[ivory, 32], [red, 13]]) {
-    add(shield, 'path', { d: 'M429 586L769 758M429 758L769 586', fill: 'none', stroke, 'stroke-width': width })
-  }
-  for (const [stroke, width] of [[ivory, 72], [red, 51]]) {
-    add(shield, 'path', { d: 'M598 579V766M420 672H776', stroke, 'stroke-width': width })
-  }
-  add(shield, 'path', { d: 'M568 659L585 670L600 648L614 670L631 659L621 692H578Z', fill: gold, stroke: '#693f21', 'stroke-width': 4 })
-  // Replace the engraved hatching with a light field and an open fan of
-  // rays. Dark divisions keep the sun legible at the smaller sewing widths.
-  const lower = 'M425 778H771C770 908 846 999 686 1041Q642 1047 598 1080Q553 1047 510 1041C353 999 425 908 425 778Z'
-  add(shield, 'path', { d: lower, fill: ivory, stroke: gold, 'stroke-width': 10 })
-  for (let y = 809; y < 996; y += 53) {
-    add(shield, 'path', { d: 'M428 '+y+'q28 -14 57 0t57 0t56 0t56 0t56 0t57 0', fill: 'none', stroke: blue, 'stroke-width': 17 })
-  }
-  const bronze = '#79502e'
-  const sun = add(shield, 'g', { 'data-study-layer': 'sun', fill: gold, stroke: bronze, 'stroke-width': 6, 'stroke-linejoin': 'round' })
-  for (let i = -5; i <= 5; i++) {
-    const tip = 830 + Math.abs(i) * 8 + (i % 2 ? 29 : 0)
-    add(sun, 'path', { d: 'M583 964L598 ' + tip + 'L613 964Z', transform: 'rotate(' + (i * 15) + ' 598 1034)' })
-  }
-  add(sun, 'path', { d: 'M507 1034A91 91 0 0 1 689 1034Q640 1042 598 1074Q556 1042 507 1034Z' })
-  for (const flip of ['', 'translate(1196 0) scale(-1 1)']) {
-    add(shield, 'path', { d: 'M474 456Q457 375 562 406L573 457L538 443L529 465L511 433L498 463Z', fill: red, transform: flip })
-  }
-  for (let i = -3; i <= 3; i++) {
-    add(shield, 'ellipse', { cx: 598 + 28 * i, cy: 540, rx: 9.5, ry: 7, fill: [blue, '#16503b', red, blue][Math.abs(i)] })
-  }
-  // The two baselines read in opposing directions. Mirror the fabric
-  // and reverse the right baseline so the letters remain upright.
-  for (const flip of ['', 'translate(1146 0) scale(-1 1)']) {
-    const side = add(below, 'g', { transform: flip, stroke: gold, 'stroke-width': 7 })
-    add(side, 'path', { d: 'M20 1038Q-222 828 9 620L62 684Q-89 837 110 1009L87 1066Z', fill: scroll })
-    add(side, 'path', { d: 'M9 620C-35 638 -32 586 8 580Q64 573 62 684Z', fill: red })
-    add(side, 'path', { d: 'M-89 1020L118 992L130 1062L-85 1086L-50 1053Z', fill: scroll })
-  }
-  const baseline = [[62, 994], [-100, 837], [44, 666]]
-  caption(below, face, 'BRITISH', gold, baseline, 335, 47, 8)
-  caption(below, face, 'COLUMBIA', gold, baseline.map(([x, y]) => [1146 - x, y]).reverse(), 335, 47, 6)
-  // Both motto and branch name stay inside the oval on the cloth specimen.
-  if (id === 'MC25-O01') {
-    arms.setAttribute('transform', 'translate(15.43 6) scale(.06033)')
-    const banner = component(root, 'branch-banner-border')
-    for (const element of [banner, find(root, 'g', 'data-caption', 'FISH & WILDLIFE BRANCH').parentNode]) {
-      element.setAttribute('transform', 'translate(11 1.5) scale(.78 .92) ' + (element.getAttribute('transform') || ''))
-    }
-  }
 }
 
 function square(root) {
