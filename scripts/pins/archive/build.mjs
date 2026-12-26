@@ -66,7 +66,9 @@ export async function drawPin(id) {
   need(copy.every((text) => typeof text === 'string' && text.trim()), 'empty copy')
   for (const text of copy) need(!/—| - |eBay|listing|seller|photograph|\bphoto\b|reconstruct|frame \d/i.test(text), `showcase copy: "${text}"`)
   need(pin.about.length >= 1 && pin.about.length <= 3 && pin.blurb.length <= 110, 'about is one to three paragraphs, blurb up to 110 characters')
-  const svg = wrap({ w, h }, body, `<title>${escape(pin.title)}</title>`)
+  // The drawing is trimmed to the pin's own edge. A button's paper runs on under the rim (`ground`).
+  const face = `<clipPath id="pin-edge"><path d="${pin.cut ?? kit.ellipse(w / 2, h / 2, w / 2, h / 2)}"/></clipPath><g clip-path="url(#pin-edge)">${body}</g>`
+  const svg = wrap({ w, h }, face, `<title>${escape(pin.title)}</title>`)
   need(svg.length < LIMIT, `the drawing is ${svg.length} characters, over ${LIMIT}`)
   const used = [...new Set([...body.matchAll(/(?:fill|stroke)="(#[0-9a-f]{6})"/gi)].map(([, hex]) => hex.toLowerCase()))]
   const plate = metal && [metal.line, metal.struck]
@@ -86,7 +88,10 @@ export async function drawPin(id) {
       if (recipe.kind === 'enamel-pin') buildEnamelPin(recipe, { map, relief: { normal: map, finish: map } })
       else if (recipe.kind !== 'printed-button') buildDieCutPin(recipe, { map })
       archivePinModule(record, svg)
-      new Resvg(svg).render()
+      // A cut that turns back on itself, or a layer that covers nothing, shows as holes in the picture.
+      const { pixels, width, height } = new Resvg(svg, { fitTo: { mode: 'width', value: 100 } }).render()
+      const seen = pixels.filter((value, i) => i % 4 === 3 && value > 128).length
+      if (seen < 0.2 * width * height) problems.push(`the drawing is nearly empty (${Math.round(100 * seen / width / height)}% of its box)`)
     }
   }
   if (problems.length) throw Error(`${id}: ${problems.join('; ')}`)
