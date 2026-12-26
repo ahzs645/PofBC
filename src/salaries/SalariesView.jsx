@@ -1,3 +1,5 @@
+import { payLink } from '../laws/links.js'
+import { SiteLink } from '../site/navigation.jsx'
 // Search the remuneration records imported here, with explicit employer/year coverage and sources.
 //
 // Disclosures differ in reporting period, threshold and scope. A search finds employers by name,
@@ -388,7 +390,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   // place.
   const go = (next, settle = toTop) => {
     goPlace(
-      { ...place, person: null, personAt: null, personTrack: null, employer: null, role: null, title: null, show: null, ...next },
+      { ...place, person: null, personAt: null, personTrack: null, employer: null, employerCategory: null, role: null, title: null, show: null, ...next },
       place.person || place.employer || place.title ? heading.current ?? rootLabel : rootLabel
     )
     settle()
@@ -422,7 +424,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   }
   const back = backButton(place.person && employersIndex.employers.some((entry) => entry.slug === place.personAt) ? place.personAt : null)
   const remember = (label) => { heading.current = label }
-  const setYear = (at) => setPlace((current) => ({ ...current, employerYear: years[at] }))
+  const setYear = (at, employerCategory = null) => setPlace((current) => ({ ...current, employerYear: years[at], employerCategory }))
   const yearFromFilter = range ? years[range[1]] : place.employerYear
 
   const openCouncil = (name, q = '') => {
@@ -485,13 +487,17 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
           sources={employersIndex.sources ?? index.sources}
           year={pageYear}
           show={place.show}
+          category={place.employerYear && pageYear === null ? null : place.employerCategory}
           role={place.role}
           layout={place.layout === 'table' ? 'table' : 'cards'}
           onLayout={(next) => setPlace((current) => ({ ...current, layout: next }))}
           back={back}
           onYear={setYear}
           // A tab of the employer's page: the Segmented holds its bar in place.
-          onShow={(show) => go({ employer: entry.slug, employerYear: place.employerYear, show }, () => {})}
+          onShow={(show) => go({
+            employer: entry.slug, employerYear: place.employerYear, show,
+            employerCategory: ['people', 'positions'].includes(show) ? place.employerCategory : null
+          }, () => {})}
           onRole={(key) => openRole(entry.slug, key, pageYear)}
           onTitle={openTitle}
           onPerson={(name) => openPersonAt(name, entry.slug)}
@@ -601,6 +607,7 @@ const SalaryRecordsView = ({ onOpenGovernment, navigation }) => {
   const introduction = !typed && (
     <div className="salary-intro">
       <h2 className="salaries__heading">Public-sector salaries</h2>
+      <p><SiteLink className="salaries__link" to={payLink}>How employee pay is disclosed →</SiteLink></p>
       <button type="button" className="button button--primary pay-launch" onClick={() => compare()}>
         Compare pay
       </button>

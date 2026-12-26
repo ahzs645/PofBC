@@ -1,3 +1,4 @@
+import { byKey, sectionList } from '../laws/laws.js'
 // The posters hang together: every series lists real posters, every part sits on its drawing and
 // names layers the drawing has, and every link lands somewhere that exists.
 
@@ -98,6 +99,11 @@ const assertPlace = (to, where) => {
   if (to.view === 'posters') {
     assert.ok(POSTERS[to.poster], `${where}: no poster ${to.poster}`)
     assert.ok(DEFINITIONS[to.poster].parts[to.part ?? 'overview'], `${where}: ${to.poster} has no part ${to.part}`)
+  } else if (to.view === 'laws') {
+    const law = byKey.get(to.law)
+    assert.ok(law, `${where}: no law ${to.law}`)
+    const data = JSON.parse(read(`../../public/laws/${law.shard}.json`)).laws[law.key]
+    assert.ok(sectionList(data).some(row => row.site === to.section), `${where}: no section ${to.section}`)
   } else if (to.view === 'events') {
     assert.ok(EVENTS.some(({ id }) => id === to.event), where)
   } else if (to.view === 'stickers') {

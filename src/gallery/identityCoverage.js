@@ -121,6 +121,11 @@ export const IDENTITY_COVERAGE = buildIdentityCoverage([...registered, ...additi
     : subject)
 const byId = new Map(IDENTITY_COVERAGE.map((subject) => [subject.id, subject]))
 export const identitySubjectById = (id) => byId.get(id) ?? null
+
+// The annual graph cannot show a body whose entire recorded term fell between year ends.
+export const hasAnnualDiagram = (subject) => Boolean(subject.graphNode &&
+  !(subject.legacy && subject.from != null && subject.from === subject.to))
+
 // These display names and artwork owners differ from their timeline IDs.
 export const identitySubjectForNode = (node) => {
   if (node.id === 'sub-liquor-and-cannabis-regulation-branch' && node.name === 'Liquor Control and Licensing Branch') {

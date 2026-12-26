@@ -1,3 +1,4 @@
+import { healthLink, healthPair } from '../laws/links.js'
 import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { readAddressText, useAddressText } from '../site/useAddressText.js'
@@ -7,7 +8,7 @@ import { HealthAtlasMap } from './HealthAtlasMap.jsx'
 import { useHealthGeography } from './useHealthGeography.js'
 import {
   AREAS, BOUNDARIES, CONSOLIDATION_SOURCE, FRAMEWORKS, OVERLAY_MAP, SOURCE_REPORT, STATCAN_MAP,
-  areaById, areasIn, assetUrl, filterAreas, frameworkById, readHealthPlace, relatedAreas,
+  areaById, areasIn, assetUrl, filterAreas, frameworkById, governmentHealthId, readHealthPlace, relatedAreas,
 } from './healthStoryData.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { holdScrollFrom } from '../site/holdScroll.js'
@@ -52,6 +53,7 @@ function AreaDetails({ area, onSelect }) {
   if (!area) return <aside className="hm-details hm-details--empty"><p>Select an area on the map or in the list to see the organization and its boundary.</p></aside>
   const framework = frameworkById(area.framework)
   const org = area.organization
+  const node = governmentHealthId(org?.bodyId)
   const groups = relatedAreas(area)
   const historyYear = area.framework === 'authorities-2001' ? 2002 : 1998
   return <aside className="hm-details" aria-labelledby="hm-details-title">
@@ -76,7 +78,8 @@ function AreaDetails({ area, onSelect }) {
       <div className="hm-chips">{group.areas.map((related) => <button type="button" key={related.id} onClick={() => onSelect(related.id)}>{related.name}</button>)}</div>
     </div>)}
     <div className="hm-links">
-      {org && <SiteLink to={{ view: 'government', node: org.bodyId, year: historyYear }}>Organization history →</SiteLink>}
+      {org && <SiteLink to={{ view: 'government', node, year: historyYear }}>Organization history →</SiteLink>}
+      {healthPair(node) && <SiteLink to={healthLink(node)}>The 2001 amalgamation in Schedule A →</SiteLink>}
       <External href={framework.source.url}>Printed source</External>
     </div>
   </aside>

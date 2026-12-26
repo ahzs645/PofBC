@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   IDENTITY_COVERAGE, buildIdentityCoverage, coverageSummary, evidenceForEntries,
-  filterIdentityCoverage, identitySubjectById, relationsOf, searchIdentitySubjects
+  filterIdentityCoverage, hasAnnualDiagram, identitySubjectById, relationsOf, searchIdentitySubjects
 } from './identityCoverage.js'
 import { COLLECTING } from './collectingData.js'
 import { GALLERY_COLLECTIONS, entriesOfNode } from './collections.js'
@@ -123,4 +123,9 @@ test('the carrier issuer and successor remain distinct identity subjects with fu
   assert.equal(incoming[0].type, 'transferred-operations-to')
   assert.equal(mcc.relations.length, 0)
   for (const relation of puc.relations) assert.ok(identitySubjectById(relation.subject))
+})
+
+test('a body that began and ended in 1977 has no link to the 1976 diagram', () => {
+  assert.equal(hasAnnualDiagram(identitySubjectById('swan-valley-foods')), false)
+  assert.equal(hasAnnualDiagram(identitySubjectById('bc-ferry-corporation')), true)
 })

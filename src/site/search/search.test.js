@@ -125,7 +125,9 @@ test('each record’s place names something its section can open', async () => {
     import('../../schools/districts.js'), import('../../health/healthStoryData.js'), import('../../government/instruments.js'), import('../../courts/courtsData.js'), import('../../internal/internalPlaces.js'), import('../../fire/departments.js'), import('../../nations/nations.js')
   ])
   const ids = (list) => new Set(list.map(({ id }) => id))
+  const { byKey } = await import('../../laws/laws.js')
   const checks = {
+    laws: ({ to }) => byKey.has(to.law),
     'gallery-collections': ({ to }) => collectionById(to.logos)?.id === to.logos,
     'gallery-marks': ({ to }) => entriesOf(collectionById(to.logos)).some((entry) => entry.id === to.mark),
     'identity-subjects': ({ to }) => Boolean(identitySubjectById(to.subject)),

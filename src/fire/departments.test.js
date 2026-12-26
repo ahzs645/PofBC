@@ -2,7 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import facilities from '../airports/facilityList.js'
+import { airportHallPlace } from '../airports/fireHalls.js'
+import { NATIONS, nationPlace } from '../nations/nations.js'
 import { FIRE_DEPARTMENT_DATA } from './departmentData.js'
+import { fireDepartmentLinks } from './departmentLinks.js'
 import {
   FIRE_COUNTS, FIRE_DEPARTMENTS, FIRE_PLACE_KEYS, FIRE_REGIONS, FIRE_SORT_OPTIONS, LOGO_STATUS_NOTES, fireDepartmentById, fireDepartmentPlace,
   fireDepartmentSources, primaryFireLogo, searchFireDepartments
@@ -33,6 +37,42 @@ test('department ids are unique, addressable and stable slugs', () => {
   assert.equal(fireDepartmentById('no-such-department'), null)
   assert.deepEqual(fireDepartmentPlace(), { view: 'fire-departments' })
   assert.ok(FIRE_PLACE_KEYS.includes('fire'))
+})
+
+test('each Nation’s fire department links back to that same Nation', () => {
+  const linked = new Set()
+  for (const nation of NATIONS) {
+    for (const { id } of nation.fireDepartments) {
+      const department = fireDepartmentById(id)
+      assert.equal(department.operator.type, 'first-nation', id)
+      const links = fireDepartmentLinks(department).filter(({ to }) => to.view === 'first-nations')
+      assert.deepEqual(links, [{ label: nation.name, to: nationPlace(nation) }], id)
+      linked.add(id)
+    }
+  }
+  assert.equal(linked.size, 21)
+  for (const department of FIRE_DEPARTMENTS) {
+    assert.equal(fireDepartmentLinks(department).some(({ to }) => to.view === 'first-nations'),
+      linked.has(department.id), department.id)
+  }
+})
+
+test('airport links land on the listed fire hall and return to its facility', () => {
+  const rosterHalls = { CYVR: 1613, CYXC: 2077, CYYJ: 2047 }
+  const linked = facilities.filter(({ code }) => airportHallPlace(code))
+  assert.deepEqual(linked.map(({ code }) => code).sort(), Object.keys(rosterHalls))
+  for (const { code, name } of linked) {
+    const place = airportHallPlace(code)
+    const department = fireDepartmentById(place.fire)
+    assert.deepEqual(place, fireDepartmentPlace(department), code)
+    assert.ok(department.halls.some(({ id }) => id === rosterHalls[code]), code)
+    const links = fireDepartmentLinks(department).filter(({ to }) => to.view === 'airports')
+    assert.deepEqual(links, [{ label: name, to: { view: 'airports', airport: code } }], code)
+  }
+  assert.equal(airportHallPlace('CYQQ'), null)
+  assert.equal(airportHallPlace(''), null)
+  assert.equal(FIRE_DEPARTMENTS.filter((department) =>
+    fireDepartmentLinks(department).some(({ to }) => to.view === 'airports')).length, linked.length)
 })
 
 test('researched departments name a sourced operator; the rest claim nothing', () => {

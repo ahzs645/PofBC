@@ -7,7 +7,7 @@ export const FIRE_RESEARCHED = FIRE_DEPARTMENT_DATA.researched
 export const FIRE_ROSTER_SOURCE = FIRE_DEPARTMENT_DATA.rosterSource
 export const FIRE_GEOGRAPHY_SOURCES = FIRE_DEPARTMENT_DATA.geographySources
 
-export { FIRE_PLACE_KEYS } from './firePlace.js'
+export { FIRE_PLACE_KEYS, fireDepartmentPlace } from './firePlace.js'
 
 export const FIRE_REGIONS = [...new Set(FIRE_DEPARTMENTS.map((department) => department.region))]
   .sort((a, b) => a.localeCompare(b, 'en-CA'))
@@ -33,9 +33,6 @@ export const LOGO_STATUS_NOTES = {
 
 const byId = new Map(FIRE_DEPARTMENTS.map((department) => [department.id, department]))
 export const fireDepartmentById = (id) => byId.get(String(id ?? '')) ?? null
-export const fireDepartmentPlace = (department, extra = {}) => ({
-  view: 'fire-departments', ...(department ? { fire: typeof department === 'object' ? department.id : department } : {}), ...extra
-})
 export const primaryFireLogo = (department) => department.logos.find((logo) => logo.isVector) ?? department.logos[0] ?? null
 
 const fold = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('en-CA').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ')

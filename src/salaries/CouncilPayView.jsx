@@ -1,3 +1,4 @@
+import { payLink } from '../laws/links.js'
 // Council pay by municipality, like the employers elsewhere: every municipality as a card with its
 // latest mayor and councillor figures; opening one sets out its figures year by year, with the same
 // amount from several sources shown once, and any payments to named officials. Where the data come
@@ -7,6 +8,7 @@ import { useMemo, useRef } from 'react'
 import { BrowseBar } from './CompanionShell.jsx'
 import { SalarySearchField } from './MobileFilters.jsx'
 import { MunicipalPayTabs } from './MunicipalPayTabs.jsx'
+import { CouncilReturns } from './CouncilReturns.jsx'
 import { CouncilResults, CouncilError } from './CouncilResults.jsx'
 import { matchesCouncilPlace } from './councilSearch.js'
 import { useCouncilSearch } from './useCouncilSearch.js'
@@ -168,6 +170,7 @@ export default function CouncilPayView({ place, setPlace, onBrowse, onOpen, onEm
         {[query.trim() && 'Matching “' + query.trim() + '”', filters.year !== 'all' && filters.year?.replace('..', '–'), filters.role !== 'all' && filters.role].filter(Boolean).join(' · ')} {reset}
       </p>}
     </section>
+    {current && hasCouncilEmployer(current) && <CouncilReturns slug={current.employerSlug} />}
     {status ?? (!current ? <p role="alert">No council pay figures for “{chosen}”.</p>
       : !shown.length ? <p role="status">No council records match this search.</p>
         : <Municipality data={results} place={current} sources={sources} layout={layout} />)}
@@ -177,6 +180,7 @@ export default function CouncilPayView({ place, setPlace, onBrowse, onOpen, onEm
     <div className="salary-search">
       <div className="salary-intro">
         <h2 className="salaries__heading" id="salaries-council-intro">Public-sector salaries</h2>
+        <p><SiteLink className="salaries__link" to={payLink}>How elected officials are listed →</SiteLink></p>
         <button type="button" className="button button--primary pay-launch" onClick={onCompare}>Compare pay</button>
         <p>{data && <><strong>{places.length}</strong> municipalities <span>·</span> {Math.min(...years)}–{Math.max(...years)}</>}</p>
       </div>

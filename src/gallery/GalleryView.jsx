@@ -1,3 +1,5 @@
+import { lawLink, parksLink } from '../laws/links.js'
+import { galleryOrganization } from '../laws/organizations.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { SafetyAuthorityHistory } from './SafetyAuthorityHistory.jsx'
 // The gallery: marks the generator does not make, grouped by whose they are.
@@ -55,7 +57,7 @@ import { defaultCollectedAsset, generatorArt, onPage, tileArt } from './tileArt.
 import { GALLERY_TYPE_OPTIONS, browseGallery, gallerySections, isPageSearchShortcut } from './gallerySearch.js'
 import { CouncilTimeline } from './CouncilTimeline.jsx'
 import { COUNCIL_TIMELINE_OWNERS } from './scienceCouncilHistory.js'
-import { galleryHistoryOf, hasGalleryHistory } from './galleryHistory.js'
+import { collectionGraphTarget, galleryHistoryOf, hasGalleryHistory } from './galleryHistory.js'
 import { identitySubjectById, subjectsForCollection } from './identityCoverage.js'
 import { CNC_SUBJECT } from './cncIdentity.js'
 import { CncIdentityCard, IdentityCollectionLinks, IdentityCoverageBrowser, IdentityCoverageOverview, IdentitySearchResults, IdentitySubjectDetail, RegionalDistrictMembers, SubjectLink } from './IdentityCoverage.jsx'
@@ -830,6 +832,7 @@ export const GraphLink = ({ node, year, onOpenGovernment }) => node && onOpenGov
 
 /** A collection's page opens with its name, whose it is and its years, and a way to it in the atlas. */
 export const CollectionHead = ({ collection, onOpenGovernment, headingRef }) => {
+  const target = collectionGraphTarget(collection)
   const subject = { id: collection.id.replace(/^collected-/, '') }
   const ownLinks = withOrganizationLinks(subject)
   const owners = ownLinks === subject ? subjectsForCollection(collection.id) : []
@@ -842,7 +845,7 @@ export const CollectionHead = ({ collection, onOpenGovernment, headingRef }) => 
         <p className="gallery__note">{collection.body} · {collection.years}</p>
         <OrganizationLinks body={links} className="gallery__note" showCurrent={!collection.graphYear} showReference />
       </div>
-      <GraphLink node={collection.graphNode} year={collection.graphYear} onOpenGovernment={onOpenGovernment} />
+      {target && <GraphLink {...target} onOpenGovernment={onOpenGovernment} />}
     </div>
   )
 }
@@ -941,7 +944,7 @@ const hasPage = (collection) => collection.shelf === 'regional-districts' || Boo
 
 /**
  * @param {object} props
- * @param {(nodeId: string) => void} [props.onOpenGovernment]  Opens the government diagram at a body.
+ * @param {(nodeId: string, year?: number | null) => void} [props.onOpenGovernment]  Opens the government diagram at a body.
  * @param {(patch: object) => void} [props.onOpenInGenerator]  Loads a patch into the generator and
  *   shows it — how a mark remade in the current identity opens.
  */
@@ -1277,6 +1280,14 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             {markTimeline.eras.map(eraSection)}
           </section>
         )}
+        {open.id === 'bcf-1963-flag' && <SiteLink className="gallery__graph-link" to={lawLink('96380', 'body:3')}>BC’s floral emblem</SiteLink>}
+        {collection?.id === 'bc-transit' && <SiteLink className="gallery__graph-link" to={lawLink('262_2023', 'body:2')}>How transit affects housing rules</SiteLink>}
+        {collection?.id === 'science-council-of-bc' && <SiteLink className="gallery__graph-link" to={lawLink('96415tca')}>From Science Council to Innovate BC</SiteLink>}
+        {collection?.id === 'electoral-boundaries-commission' && <SiteLink className="gallery__graph-link" to={lawLink('23015')}>Find an electoral district</SiteLink>}
+        {collection?.id === 'innovate-bc' && <SiteLink className="gallery__graph-link" to={lawLink('96415')}>From Science Council to Innovate BC</SiteLink>}
+        {collection?.id === 'bcts' && <SiteLink className="gallery__graph-link" to={lawLink('137_2014', 'body:10')}>BC Timber Sales business areas</SiteLink>}
+        {collection?.id === 'bcts' && <SiteLink className="gallery__graph-link" to={lawLink('582_2004', 'body:14')}>Protecting fish habitat at Bivouac Creek</SiteLink>}
+        {collection?.id === 'bc-parks' && <SiteLink className="gallery__graph-link" to={parksLink}>How licence plates help parks</SiteLink>}
         {open.id === 'best-place-on-earth' && <SiteLink className="gallery__graph-link" to={{ view: 'internal', internal: 'bc-mark' }}>Provincial logo history and variants →</SiteLink>}
         <EventLinks kind="collections" id={collection?.id} className="gallery__graph-link" />
         <RailwayHistory history={collection?.railwayHistory} compact />
@@ -1399,9 +1410,17 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       <UnbcOriginsTeaser owner={collection.entries?.[0]?.owner} />
       <IdentityCollectionLinks collectionId={collection.id} graphShown={collection.graphNode} history={galleryHistoryOf(collection.historyId ?? collection.graphNode)} onOpenCollection={choose} onOpenSubject={openSubject} onOpenGovernment={onOpenGovernment} />
       <RailwayHistoryLinks history={collection.railwayHistory} />
+      {galleryOrganization(collection.id) && <SiteLink className="gallery__graph-link" to={galleryOrganization(collection.id)}>Where this organization appears in BC laws</SiteLink>}
 
       {collection.initiativeId && <InitiativeLink id={collection.initiativeId} />}
       <GalleryHistory id={collection.historyId ?? collection.graphNode} theme={theme} onChooseCollection={choose} onOpenSubject={openSubject} hasTimeline={Boolean(eras)} showPreviews />
+      {collection.id === 'bc-transit' && <SiteLink className="gallery__graph-link" to={lawLink('262_2023', 'body:2')}>How transit affects housing rules</SiteLink>}
+      {collection.id === 'science-council-of-bc' && <SiteLink className="gallery__graph-link" to={lawLink('96415tca')}>From Science Council to Innovate BC</SiteLink>}
+      {collection.id === 'electoral-boundaries-commission' && <SiteLink className="gallery__graph-link" to={lawLink('23015')}>Find an electoral district</SiteLink>}
+      {collection.id === 'innovate-bc' && <SiteLink className="gallery__graph-link" to={lawLink('96415')}>From Science Council to Innovate BC</SiteLink>}
+      {collection.id === 'bcts' && <SiteLink className="gallery__graph-link" to={lawLink('137_2014', 'body:10')}>BC Timber Sales business areas</SiteLink>}
+      {collection.id === 'bcts' && <SiteLink className="gallery__graph-link" to={lawLink('582_2004', 'body:14')}>Protecting fish habitat at Bivouac Creek</SiteLink>}
+      {collection.id === 'bc-parks' && <SiteLink className="gallery__graph-link" to={parksLink}>How licence plates help parks</SiteLink>}
       <EventLinks kind="collections" id={collection.id} className="gallery__graph-link" />
       {collection.id === 'bc-hydro' && <a className="gallery__graph-link" href="#hydro-title">BC Hydro in print, on the road and online ↓</a>}
 

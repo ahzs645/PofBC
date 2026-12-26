@@ -7,7 +7,10 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { Segmented } from '../site/Segmented.jsx'
+import { employerLaws } from '../laws/listedEmployers.js'
 import { SiteLink } from '../site/navigation.jsx'
+import { employerGovernment } from './employerGovernment.js'
+import { formatDate } from '../site/dates.js'
 import { displayName, EMPLOYER_LAYOUT, personKey, withoutCompiledRepeats } from './people.js'
 import { employerNameKeys } from './nameLinks.js'
 import { meanMoney, titleKey, titleLabel, titleRecords } from './positions.js'
@@ -22,7 +25,8 @@ import { peopleOverTime, Trends } from './Trends.jsx'
 import { employerCsv, rankOf, saveText } from './exportCsv.js'
 import { seriesGrowth, stayerRaises, typicalRaise, yearNumber } from './growth.js'
 import { SourceLink } from './DisclosureEvidence.jsx'
-import { filterPositionGroups, matchesRecordQuery } from './viewState.js'
+import { employerCategoryFor, filterPositionGroups, matchesRecordQuery } from './viewState.js'
+import { councilRatesLink, councilReturnLink } from './councilReturns.js'
 import { isCadEmployer } from './recordAnnotations.js'
 import { ForeignObservations } from './RecordAnnotation.jsx'
 import { councilForEmployer, MUNICIPAL_PROFILE_BY_EMPLOYER } from './municipalProfiles.js'
@@ -74,7 +78,7 @@ const RankAmount = ({ pay, label }) => {
   )
 }
 
-export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year: wantedYear, show, role, layout = 'cards', back, onYear, onShow, onLayout, onRole, onTitle, onPerson, onOpenGovernment, remember }) => {
+export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year: wantedYear, show, role, category, layout = 'cards', back, onYear, onShow, onLayout, onRole, onTitle, onPerson, onOpenGovernment, remember }) => {
   const seen = seenYears(entry)
   const { data: employerStats } = useEmployerStatistics(years)
   const [sourceRows, setRows] = useState(null)
@@ -102,7 +106,6 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
   const [loadVersion, setLoadVersion] = useState(0)
   const [filter, setFilter] = useState('')
   const [order, setOrder] = useState('records')
-  const [category, setCategory] = useState(null)
 
   useEffect(() => {
     let live = true
@@ -114,14 +117,16 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
 
   const year = wantedYear ?? openingYear(entry, sources) ?? 0
   const name = entry.names.at(-1)
+  const government = onOpenGovernment && employerGovernment(entry.body, years[year])
   remember?.(name)
   // Keep employee statistics apart from council, board and appointee schedules in the same period.
   // Employees are shown by default, and each category can be chosen on its own.
   const wholeCoverage = coverageAt({ ...entry, years }, year)
   const periodRows = useMemo(() => (rows ? rows.filter((row) => row[4] === year) : []), [rows, year])
   const categories = [...new Set(periodRows.map((row) => sources?.[row[5]]?.scope ?? 'compiled-unverified'))]
-  const defaultCategory = categories.includes('employee-remuneration') ? 'employee-remuneration' : 'all'
-  const chosenCategory = category && (category === 'all' || categories.includes(category)) ? category : defaultCategory
+  const chosenCategory = employerCategoryFor(categories, category)
+  const elected = chosenCategory === 'elected-officials' || (categories.length === 1 && categories[0] === 'elected-officials')
+  const rates = elected && councilRatesLink(entry.slug, years[year])
   const people = useMemo(() => periodRows.filter((row) => chosenCategory === 'all' || sources?.[row[5]]?.scope === chosenCategory), [periodRows, chosenCategory, sources])
   const coverage = categoryCoverage(wholeCoverage, chosenCategory, sources, people)
   // Whether the year's disclosure names positions: some employers give them one year and not the next.
@@ -196,7 +201,7 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
     }))
   ], [seen.join(','), years, sources, onPerson]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pick = (at) => { onYear(at); setCategory(null) }
+  const pick = (at) => onYear(at, elected && councilReturnLink(entry.slug, years[at]) ? 'elected-officials' : null)
   const switchTo = (next) => onShow(next)
 
   if (role) {
@@ -217,28 +222,40 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
     <div className="salaries">
       <section className="salaries__person" aria-labelledby="salaries-employer">
         <SalaryPageHeading id="salaries-employer" back={back} current={name}>
-          {entry.body && onOpenGovernment ? (
+          {government?.kind === 'body' || government?.kind === 'profile' ? (
             <SiteLink
               className="salaries__heading-link"
-              to={{ view: 'government', node: entry.body, year: Number(years[year].slice(0, 4)) }}
-              title={`View ${name} in Government`}
+              to={government.to}
+              title={government.kind === 'profile' ? `View the current profile of ${name}` : `View ${name} in Government`}
             >{name}</SiteLink>
           ) : name}
         </SalaryPageHeading>
         <p className="salaries__note">
           {entry.sector}
           {entry.names.length > 1 ? ` · also filed as ${entry.names.slice(0, -1).map((each) => `“${each}”`).join(', ')}` : ''}
+          {government?.kind === 'overview' && <> · The public service is reported across ministries.{' '}
+            <SiteLink className="salaries__link" to={government.to}>Government overview for {formatDate(government.to.year)} →</SiteLink></>}
+          {government?.kind === 'comparison' && <> · This name is missing from the diagram for {formatDate(yearNumber(years[year]))}.{' '}
+            <SiteLink className="salaries__link" to={government.to}>Compare {name} in {formatDate(government.to.year)} →</SiteLink></>}
           {/* A municipality is not a provincial body, so its profile is in the collection register. */}
           {!entry.body && MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] && <> · <SiteLink className="salaries__link" to={{ view: 'gallery', subject: MUNICIPAL_PROFILE_BY_EMPLOYER[entry.slug] }}>Municipal profile in the register →</SiteLink></>}
         </p>
-        {onCouncil && councilForEmployer(entry.slug) && <MunicipalPayTabs value="employees" onSwitch={() => onCouncil(councilForEmployer(entry.slug))} />}
+        {employerLaws(entry.slug).map(({ label, to }) =>
+          <p className="salaries__note" key={to.law || to.lawKind}>
+            <SiteLink className="salaries__link" to={to}>{label} →</SiteLink>
+          </p>)}
+        {!rates && onCouncil && councilForEmployer(entry.slug) && <MunicipalPayTabs value="employees" onSwitch={() => onCouncil(councilForEmployer(entry.slug))} />}
+        {rates && <p className="salaries__note">
+          {categories.length === 1 && <>{scopeLabel('elected-officials')} · </>}
+          <SiteLink className="salaries__link" to={rates}>View council rates for {rates['council-municipality']} →</SiteLink>
+        </p>}
         {onCompare && employerStats?.[entry.slug]?.some((cell) => cell.bins) && <button type="button" className="button button--primary pay-launch" onClick={() => onCompare(year)}>Compare pay</button>}
         <YearPicker years={years} counts={entry.counts} coverage={entry.coverage} value={year} onChange={pick} />
         {foreignRows.length > 0 && <p className="salaries__hint salaries__hint--small">Comparisons use CAD observations. Other currencies remain available below with their original amounts and evidence.</p>}
         {categories.length > 1 && (
           <label className="salaries__note salaries__category">
             Disclosure category{' '}
-            <Select value={chosenCategory} onChange={(value) => setCategory(value)}>
+            <Select value={chosenCategory} onChange={(choice) => onYear(year, choice)}>
               <option value="all">All disclosed categories</option>
               {categories.map((scope) => <option key={scope} value={scope}>{scopeLabel(scope)}</option>)}
             </Select>

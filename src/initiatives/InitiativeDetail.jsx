@@ -254,6 +254,7 @@ export const InitiativeDetail = ({ initiative, entry, parent, parts = [], place,
   return <InitiativeContext.Provider value={context}><section className="initiative-detail" aria-label={`${initiative.title} initiative`}>
     <div className={`initiative__hero ${!hero.image ? 'initiative__hero--text' : ''}`}>
       <div className="initiative__hero-copy"><p className="initiative__eyebrow">{hero.eyebrow}</p><h2>{hero.title}</h2>
+        {initiative.id === 'bc-21' && <p><SiteLink to={{ view: 'laws', law: '04044', section: 'body:25' }}>Transportation Act · Continuation of the financing authority →</SiteLink></p>}
         {parent && <p className="initiative__part-of">Part of <SiteLink to={{ view: 'initiatives', initiative: parent.id }}>{parent.title}</SiteLink></p>}
         <p>{datesInText(hero.description)}</p>
         {initiative.stats?.length > 0 && <div className="initiative__hero-stats">{initiative.stats.map((stat) => <span key={stat.label}><strong>{stat.value}</strong>{stat.label}</span>)}</div>}

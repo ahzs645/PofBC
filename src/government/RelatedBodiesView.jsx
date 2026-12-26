@@ -1,5 +1,6 @@
 import { datesInText, formatDate } from '../site/dates.js'
 import { OrganizationLinks } from './OrganizationLinks.jsx'
+import { OrganizationLaws } from './OrganizationLaws.jsx'
 import { courtPlaceForGovernmentBody } from '../courts/courtBodyLinks.js'
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
@@ -175,6 +176,7 @@ export const RelatedBodiesView = ({ selectedId, onChangeView, themeName, onToggl
 
           <BodyHistory body={selected} />
           {!selected.history?.legislation && <RelatedLegislation id={selected.id} />}
+          <OrganizationLaws id={selected.id} />
 
           {selected.lineage?.length > 0 && <section className="gov-card" aria-labelledby="related-lineage">
             <h2 className="gov-card__heading" id="related-lineage">Earlier names and predecessors</h2>

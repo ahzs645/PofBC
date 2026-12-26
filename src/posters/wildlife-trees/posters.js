@@ -417,7 +417,11 @@ export const WILDLIFE_TREES = {
         blocks: [
           'It reads “d.g.01”: most likely the artist’s initials and the year, 2001. That fits the signature below it, since the Ministry of Forests held that name from 1988 to 2005. It is an inference from the mark: it would date the drawing, not the printing, and no publication record confirms either. Who d.g. was is not established, and the poster credits no one else.',
           'The mark is kept as the pen left it. It was not redrawn or neatened, and no new signature was added.',
-          { links: [MINISTRY_LINK] }
+          { links: [MINISTRY_LINK, OVAL_LINK, {
+            label: 'Wildlife tree retention',
+            note: 'Laws · Read section 66 of the later Forest Planning and Practices Regulation.',
+            to: { view: 'laws', law: '14_2004', section: 'body:66' }
+          }] }
         ]
       },
       story: [

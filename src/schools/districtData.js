@@ -8,7 +8,12 @@ export const SCHOOL_DISTRICT_DATA = {
     "1996 effective creation dates and predecessor relationships are transcribed from original orders in council.",
     "Null dates are unresolved research gaps, not assertions that a district lacked an establishment date.",
     "Original April 12, 1946 boundary-definition notices are separate timeline events. They are not automatically effective establishment dates.",
-    "The historical array contains the 31 immediate predecessors explicitly abolished by the 1996 orders; it is not a claim of exhaustive coverage of every pre-1996 district incarnation or boundary transfer."
+    "The former districts include Alert Bay and Quatsino, abolished in 1964, McBride, abolished in 1970, and the 31 predecessors abolished in the 1996 amalgamations. Earlier district changes remain incompletely documented.",
+    "SD51 Portland Canal and SD53 Terrace joined SD88 Skeena-Cassiar in 1968. The same SD88, renamed Terrace in 1975, joined SD80 Kitimat to form SD82 Coast Mountains in 1996.",
+    "Seven former districts in the Vancouver Island West minute are identified by name. Slocan and Ladysmith each have two territorial successors. Their later financial transfers are separate events.",
+    "Bamfield and Ucluelet-Tofino joined Alberni on the same day under separate orders. Bamfield had no district number in the orders.",
+    "The six districts included in Stikine and the two included in Shuswap have separate identities. The amendment of 1967-12-11 fixes the creation of Shuswap at 1968-01-01.",
+    "The transfer of Sarita River’s assets has an approval date. The land was already part of Alberni. The dates of abolition and inclusion are unconfirmed."
   ],
   "districts": [
     {
@@ -617,6 +622,45 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "The B.C. Gazette,18 April 1946, printed page 1117, PDF page 69; SD10 notice",
           "predecessors": [],
           "sourceTitle": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16"
+        },
+        {
+          "date": "1970-09-01",
+          "precision": "day",
+          "type": "partial-amalgamation",
+          "title": "Part of Slocan joined this district",
+          "detail": "Nelson and Arrow Lakes each took in part of Slocan. Operations continued under a trust from 1970-09-01 through 1970-12-31.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+          "sourceTitle": "Order in Council 492/1971",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 8,
+              "name": "Slocan",
+              "ended": {
+                "date": "1970-08-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+                "sourceTitle": "Order in Council 492/1971",
+                "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The district was abolished before its area was divided between Nelson and Arrow Lakes."
+              }
+            }
+          ],
+          "financialDate": "1971-01-01"
+        },
+        {
+          "date": "1971-01-01",
+          "precision": "day",
+          "type": "assets-transferred",
+          "title": "Slocan assets and liabilities divided",
+          "detail": "Schools and property followed the new boundaries. Nelson received 75% and Arrow Lakes 25% of the liquid assets in the capital accounts. Other assets and debts had separate terms.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=2",
+          "sourceTitle": "Order in Council 492/1971",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date.",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
         }
       ],
       "notes": [
@@ -637,6 +681,16 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "The B.C. Gazette,18 April 1946, printed page 1117, PDF page 69; SD10 notice"
+        },
+        {
+          "title": "Order in Council 492/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176"
+        },
+        {
+          "title": "Order in Council 492/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=2",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date."
         }
       ],
       "assets": [
@@ -1450,11 +1504,50 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceTitle": "SD27 Cariboo-Chilcotin — Audited Financial Statements, year ended 30 June 2021"
         },
         {
-          "date": null,
-          "precision": "unknown",
+          "date": "1972-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Chilcotin joined Williams Lake",
+          "detail": "SD82 Chilcotin was abolished on 1971-12-31. SD27 Williams Lake took over its area, assets and liabilities the following day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4693_1971#page=1",
+          "sourceTitle": "Order in Council 4693/1971",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 82,
+              "name": "Chilcotin",
+              "ended": {
+                "date": "1971-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1971#page=1",
+                "sourceTitle": "Order in Council 3562/1971",
+                "locator": "Page 1, abolition and end of the official trusteeship",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The order abolished the district and rescinded the official trustee’s appointment."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1974-01-01",
+          "precision": "day",
           "type": "renamed",
           "title": "Williams Lake became Cariboo-Chilcotin",
-          "detail": "Hansard of 22 March 1974 refers to the district as recently renamed from Williams Lake to Cariboo-Chilcotin. The effective rename date has not been verified; 22 March 1974 is the date of the parliamentary statement, not the rename date.",
+          "detail": "The board passed its resolution on 1973-04-26. The order was approved on 1973-07-31 and took effect on 1974-01-01.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2648_1973#page=1",
+          "sourceTitle": "Order in Council 2648/1973",
+          "locator": "Page 1, board resolution and final clause changing the name effective 1 January 1974",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [],
+          "previousName": "Williams Lake"
+        },
+        {
+          "date": "1974-03-22",
+          "precision": "day",
+          "type": "name-observed",
+          "title": "New name recorded in the Legislature",
+          "detail": "Hansard records a reference to the recent change from Williams Lake to Cariboo-Chilcotin.",
           "sourceUrl": "https://api.lims.leg.bc.ca/hdms/file/Debates/30th4th/30p_04s_740322p.htm",
           "locator": "22 March 1974 afternoon sitting, discussion of the Cariboo-Chilcotin school district",
           "predecessors": [],
@@ -1482,6 +1575,16 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "The B.C. Gazette,18 April 1946, printed page 1128, PDF page 80; SD27 notice"
+        },
+        {
+          "title": "Order in Council 4693/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4693_1971#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "Order in Council 2648/1973",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2648_1973#page=1",
+          "locator": "Page 1, board resolution and final clause changing the name effective 1 January 1974"
         }
       ],
       "assets": [
@@ -2659,6 +2762,33 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "Audited financial statements, printed page 8, Note 1 — Authority and Purpose",
           "predecessors": [],
           "sourceTitle": "SD39 Vancouver — Audited Financial Statements, year ended 30 June 2016"
+        },
+        {
+          "date": "1970-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "University Hill joined Vancouver",
+          "detail": "University Hill was abolished on 1969-12-31. SD39 Vancouver took over its area, assets and liabilities the following day.",
+          "sourceTitle": "Order in Council 4123/1969",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4123_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-university-hill",
+              "number": null,
+              "name": "University Hill",
+              "ended": {
+                "date": "1969-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 4024/1969",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4024_1969#page=2",
+                "locator": "Page 2, attached minute giving the dates of the creation and boundary orders, abolition and end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "University Hill School District was abolished on 1969-12-31."
+              }
+            }
+          ]
         }
       ],
       "notes": [],
@@ -2677,6 +2807,11 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "The B.C. Gazette,18 April 1946, printed page 1134, PDF page 86; SD39 notice"
+        },
+        {
+          "title": "Order in Council 4123/1969",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4123_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
         }
       ],
       "assets": [
@@ -4112,9 +4247,9 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "PDF page 14; Note 1 — Authority and Purpose"
         },
         {
-          "title": "School District Regulation, B.C. Reg. 213/99",
-          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99",
-          "locator": "Current and historical schedule of school district names"
+          "title": "Conseil Scolaire Francophone de la Colombie-Britannique Regulation, B.C. Reg. 213/99",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99#ScheduleA",
+          "locator": "Section 5(2), Schedule A, Vancouver Island North, para. (a)"
         },
         {
           "title": "British Columbia School District Directory",
@@ -4312,9 +4447,9 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "Note 1 — Authority and Purpose"
         },
         {
-          "title": "School District Regulation, B.C. Reg. 213/99",
-          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99",
-          "locator": "Current and historical schedule of school district names"
+          "title": "Conseil Scolaire Francophone de la Colombie-Britannique Regulation, B.C. Reg. 213/99",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99#ScheduleA",
+          "locator": "Section 5(2), Schedule A, South Coast of B.C., para. (d)"
         },
         {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
@@ -4586,9 +4721,9 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "Note 1 — Authority and Purpose"
         },
         {
-          "title": "School District Regulation, B.C. Reg. 213/99",
-          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99",
-          "locator": "Current and historical schedule of school district names"
+          "title": "Conseil Scolaire Francophone de la Colombie-Britannique Regulation, B.C. Reg. 213/99",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99#ScheduleA",
+          "locator": "Section 5(2), Schedule A, Northern B.C., para. (d)"
         },
         {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
@@ -5458,6 +5593,32 @@ export const SCHOOL_DISTRICT_DATA = {
           "predecessors": []
         },
         {
+          "date": "1970-07-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "McBride joined Prince George",
+          "detail": "Prince George took over the entire McBride school district, including its assets and liabilities. McBride had been abolished on 1970-06-30.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2131_1970#page=1",
+          "sourceTitle": "Order in Council 2131/1970",
+          "locator": "Page 1, first recital and transfer of assets and liabilities",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 58,
+              "name": "McBride",
+              "ended": {
+                "date": "1970-06-30",
+                "precision": "day",
+                "meaning": "School District No. 58 (McBride) was abolished. Its area joined Prince George the next day.",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1984_1970#page=2",
+                "sourceTitle": "Order in Council 1984/1970",
+                "locator": "Page 2, first paragraph of the attached minute, section 16 (c)",
+                "evidenceType": "original-order-in-council"
+              }
+            }
+          ]
+        },
+        {
           "date": "2025-09-09",
           "precision": "day",
           "type": "visual-identity",
@@ -5518,6 +5679,16 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "Department of Education notice for School District No. 57 (Prince George), printed page 1141 (PDF page 93); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 2131/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2131_1970#page=1",
+          "locator": "Page 1, first recital and transfer of assets and liabilities"
+        },
+        {
+          "title": "Order in Council 3588/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3588_1970#page=1",
+          "locator": "Page 1, first recital confirming the transfer of the entire district"
         },
         {
           "title": "School District 57 — Media release: New SD57 logo",
@@ -6033,6 +6204,44 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceTitle": "School District 60 Statement of Financial Information 2025",
           "locator": "PDF page 17; Note 1 — Authority and Purpose",
           "predecessors": []
+        },
+        {
+          "date": "1972-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Portage Mountain joined Peace River North",
+          "detail": "SD83 Portage Mountain was abolished on 1971-12-31. SD60 Peace River North took over its area, assets and liabilities the following day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4694_1971#page=1",
+          "sourceTitle": "Order in Council 4694/1971",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 83,
+              "name": "Portage Mountain",
+              "ended": {
+                "date": "1971-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4694_1971#page=1",
+                "sourceTitle": "Order in Council 4694/1971",
+                "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The transfer order gives 1971-12-31 as the abolition date. The earlier order extending the boundaries of Peace River North came into operation on 1972-01-01."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1972-01-01",
+          "precision": "day",
+          "type": "boundary-change",
+          "title": "Boundaries extended to cover Portage Mountain",
+          "detail": "The order approved on 1971-10-04 extended Peace River North to cover the former district. It came into operation on 1972-01-01.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3564_1971#page=1",
+          "sourceTitle": "Order in Council 3564/1971",
+          "locator": "Page 1, abolition, extension of Peace River North and final commencement clause",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
         }
       ],
       "notes": [],
@@ -6056,6 +6265,16 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "Department of Education notice for School District No. 60 (Peace River North), printed page 1143 (PDF page 95); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 4694/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4694_1971#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "Order in Council 3564/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3564_1971#page=1",
+          "locator": "Page 1, abolition, extension of Peace River North and final commencement clause"
         }
       ],
       "assets": [
@@ -6341,6 +6560,33 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceTitle": "School District 62 Board meeting agenda, September 24, 2024",
           "locator": "2023–2024 audited financial statements, Note 1 — Authority and Purpose",
           "predecessors": []
+        },
+        {
+          "date": "1970-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Belmont Park joined Sooke",
+          "detail": "Belmont Park was abolished on 1969-12-31. SD62 Sooke took over its area, assets and liabilities the following day.",
+          "sourceTitle": "Order in Council 3944/1969",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3944_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-belmont-park",
+              "number": null,
+              "name": "Belmont Park",
+              "ended": {
+                "date": "1969-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3944/1969",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3944_1969#page=1",
+                "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Belmont Park School District was abolished on 1969-12-31."
+              }
+            }
+          ]
         }
       ],
       "notes": [],
@@ -6359,6 +6605,11 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "Department of Education notice for School District No. 62 (Sooke), printed page 1143 (PDF page 95); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 3944/1969",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3944_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
         }
       ],
       "assets": [
@@ -7148,6 +7399,58 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceTitle": "School District 68 Statement of Financial Information 2025",
           "locator": "Note 1 — Authority and Purpose",
           "predecessors": []
+        },
+        {
+          "date": "1972-07-01",
+          "precision": "day",
+          "type": "partial-amalgamation",
+          "title": "Part of Ladysmith joined this district",
+          "detail": "Cowichan and Nanaimo each took in part of Ladysmith. Operations continued under a trust from 1972-07-01 through 1972-12-31.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+          "sourceTitle": "Order in Council 33/1973",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 67,
+              "name": "Ladysmith",
+              "ended": {
+                "date": "1972-06-30",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+                "sourceTitle": "Order in Council 2225/1972",
+                "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The district was abolished and the terms of its trustees ended."
+              }
+            }
+          ],
+          "financialDate": "1973-01-01"
+        },
+        {
+          "date": "1973-01-01",
+          "precision": "day",
+          "type": "assets-transferred",
+          "title": "Ladysmith assets and liabilities divided",
+          "detail": "Schools and property followed the new boundaries. Nanaimo took over the outstanding school loans. Cowichan’s share of the payments varied by loan. The two districts negotiated the division of liquid assets.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=2",
+          "sourceTitle": "Order in Council 33/1973",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date.",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1995-07-06",
+          "precision": "day",
+          "type": "renamed",
+          "title": "Name change to Nanaimo-Ladysmith approved",
+          "detail": "The order changed SD68 Nanaimo to Nanaimo-Ladysmith. It gives the approval date and specifies no separate effective date.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0780_1995#page=1",
+          "sourceTitle": "Order in Council 780/1995",
+          "locator": "Page 1, approval stamp and clause changing the name of SD68",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [],
+          "previousName": "Nanaimo"
         }
       ],
       "notes": [],
@@ -7166,6 +7469,26 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "Department of Education notice for School District No. 68 (Nanaimo), printed page 1146 (PDF page 98); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 2225/1972",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+          "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87"
+        },
+        {
+          "title": "Order in Council 33/1973",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176"
+        },
+        {
+          "title": "Order in Council 33/1973",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=2",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date."
+        },
+        {
+          "title": "Order in Council 780/1995",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0780_1995#page=1",
+          "locator": "Page 1, approval stamp and clause changing the name of SD68"
         }
       ],
       "assets": [
@@ -7547,6 +7870,77 @@ export const SCHOOL_DISTRICT_DATA = {
           "predecessors": []
         },
         {
+          "date": "1963-12-23",
+          "precision": "day",
+          "type": "asset-transfer-approved",
+          "title": "Transfer of Sarita River’s assets approved",
+          "detail": "Sarita River had already been abolished and its land had become part of SD70 Alberni. The transfer of its assets was approved on 1963-12-23.",
+          "sourceTitle": "Order in Council 3336/1963",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3336_1963#page=1",
+          "locator": "Page 1, recital confirming prior abolition and inclusion of land, followed by approval of the transfer of assets",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-sarita-river",
+              "number": null,
+              "name": "Sarita River"
+            }
+          ]
+        },
+        {
+          "date": "1970-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Ucluelet-Tofino joined Alberni",
+          "detail": "SD79 Ucluelet-Tofino was abolished on 1969-12-31. SD70 Alberni took over its area, assets and liabilities the following day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1145_1970#page=1",
+          "sourceTitle": "Order in Council 1145/1970",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 79,
+              "name": "Ucluelet-Tofino",
+              "ended": {
+                "date": "1969-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1061_1970#page=2",
+                "sourceTitle": "Order in Council 1061/1970",
+                "locator": "Page 2, minute dated 24 March 1970, abolition and termination of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The minute records the abolition of the district and the end of its trustees’ terms."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1970-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Bamfield joined Alberni",
+          "detail": "Bamfield was abolished on 1969-12-31. SD70 Alberni took over its area, assets and liabilities the next day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1146_1970#page=1",
+          "sourceTitle": "Order in Council 1146/1970",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-bamfield",
+              "number": null,
+              "name": "Bamfield",
+              "ended": {
+                "date": "1969-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1062_1970#page=2",
+                "sourceTitle": "Order in Council 1062/1970",
+                "locator": "Page 2, minute dated 24 March 1970, sections 16 (c) and 87",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Bamfield School District was abolished and its trustees’ terms ended on the same day."
+              }
+            }
+          ]
+        },
+        {
           "date": "2020-09-20",
           "precision": "day",
           "type": "renamed",
@@ -7555,7 +7949,8 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0528_2020",
           "sourceTitle": "Order in Council 528/2020",
           "locator": "Page 1, approval date and operative clause",
-          "predecessors": []
+          "predecessors": [],
+          "previousName": "Alberni"
         }
       ],
       "notes": [],
@@ -7571,9 +7966,9 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "PDF page 11; Note 1 — Authority and Purpose"
         },
         {
-          "title": "School District Regulation, B.C. Reg. 213/99",
-          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99",
-          "locator": "Current and historical schedule of school district names"
+          "title": "Conseil Scolaire Francophone de la Colombie-Britannique Regulation, B.C. Reg. 213/99",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99#ScheduleA",
+          "locator": "Section 5(2), Schedule A, Vancouver Island North, para. (d)"
         },
         {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
@@ -7584,6 +7979,21 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "Order in Council 528/2020",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0528_2020",
           "locator": "Page 1, approval date and operative clause"
+        },
+        {
+          "title": "Order in Council 1145/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1145_1970#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "Order in Council 1146/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1146_1970#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "Order in Council 3336/1963",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3336_1963#page=1",
+          "locator": "Page 1, recital confirming prior abolition and inclusion of land, followed by approval of the transfer of assets"
         }
       ],
       "assets": [
@@ -7700,6 +8110,46 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceTitle": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "locator": "Department of Education notice for School District No. 71 (Courtenay), printed page 1148 (PDF page 100); dated 12 April 1946",
           "predecessors": []
+        },
+        {
+          "date": "1969-09-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Comox Airport joined Courtenay",
+          "detail": "Comox Airport was abolished on 1969-08-31. SD71 Courtenay took over its area, assets and liabilities the following day.",
+          "sourceTitle": "Order in Council 2908/1969",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2908_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-comox-airport",
+              "number": null,
+              "name": "Comox Airport",
+              "ended": {
+                "date": "1969-08-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 2908/1969",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2908_1969#page=1",
+                "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Comox Airport School District was abolished on 1969-08-31."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1995-11-16",
+          "precision": "day",
+          "type": "renamed",
+          "title": "Name change to Comox Valley approved",
+          "detail": "SD71 Courtenay became SD71 Comox Valley. No separate effective date was specified.",
+          "sourceTitle": "Order in Council 1387/1995",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1387_1995#page=1",
+          "locator": "Page 1, approval stamp and clause changing the name of SD71",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [],
+          "previousName": "Courtenay"
         }
       ],
       "notes": [],
@@ -7715,14 +8165,24 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "PDF page 15; Note 1 — Authority and Purpose"
         },
         {
-          "title": "School District Regulation, B.C. Reg. 213/99",
-          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99",
-          "locator": "Current and historical schedule of school district names"
+          "title": "Conseil Scolaire Francophone de la Colombie-Britannique Regulation, B.C. Reg. 213/99",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99#ScheduleA",
+          "locator": "Section 5(2), Schedule A, Vancouver Island North, para. (e)"
         },
         {
           "title": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
           "locator": "Department of Education notice for School District No. 71 (Courtenay), printed page 1148 (PDF page 100); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 2908/1969",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2908_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
+        },
+        {
+          "title": "Order in Council 1387/1995",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1387_1995#page=1",
+          "locator": "Page 1, approval stamp and clause changing the name of SD71"
         },
         {
           "title": "Clarita Helbig-Matoto, Description of the leadership in British Columbia's public elementary schools (1993), original district correspondence in appendices (sd71-courtenay-1991-letterhead)",
@@ -9430,7 +9890,7 @@ export const SCHOOL_DISTRICT_DATA = {
                 "evidenceType": "original-order-in-council"
               },
               "notes": [
-                "Abolished by this amalgamation order. The cited constitution in section 1 may be a later reconstitution, not the earliest institutional origin."
+                "Created as SD88 Skeena-Cassiar on 1968-01-01 and renamed Terrace on 1975-01-01."
               ]
             }
           ]
@@ -9625,11 +10085,12 @@ export const SCHOOL_DISTRICT_DATA = {
           "precision": "day",
           "type": "public-name-adopted",
           "title": "Board adopted gifted Secwépemctsín name",
-          "detail": "The board adopted K̓wsaltktnéws ne Secwepemcúl’ecw at its September 24, 2024 meeting. This date records board adoption; provincial legal confirmation and the later naming ceremony are distinct milestones.",
+          "detail": "The board adopted the gifted Secwépemctsín name on 2024-09-24. Provincial confirmation and the naming ceremony are separate events.",
           "sourceUrl": "https://www.sd83.bc.ca/documents/6e3bc1c5-a508-5a1e-b527-6ac0d34755f7/Media-Release-SD83-Name-Change.pdf",
           "sourceTitle": "School District 83 media release — Name Change, October 16, 2024",
           "locator": "First page, September 24 board decision",
-          "predecessors": []
+          "predecessors": [],
+          "previousName": "North Okanagan-Shuswap"
         },
         {
           "number": 83,
@@ -9677,9 +10138,9 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "First page, sections 1–5"
         },
         {
-          "title": "School District Regulation, B.C. Reg. 213/99",
-          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99",
-          "locator": "Current and historical schedule of school district names"
+          "title": "Conseil Scolaire Francophone de la Colombie-Britannique Regulation, B.C. Reg. 213/99",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/213_99#ScheduleA",
+          "locator": "Section 5(2), Schedule A, South East of B.C., para. (n)"
         },
         {
           "title": "School District 83 media release — Name Change, October 16, 2024",
@@ -9829,15 +10290,14 @@ export const SCHOOL_DISTRICT_DATA = {
       "established": {
         "date": "1965-01-01",
         "precision": "day",
-        "meaning": "Establishment as reported in the district’s audited financial statements.",
-        "sourceUrl": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd84-sofi-2025.pdf",
-        "sourceTitle": "School District 84 Statement of Financial Information 2025",
-        "locator": "PDF page 15; Note 1 — Authority and Purpose",
-        "evidenceType": "district-audited-financial-statements",
-        "notes": "",
-        "kind": "reported-establishment",
+        "meaning": "The Council of Public Instruction created SD84 Vancouver Island West from seven former school districts.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
         "disputed": false,
-        "label": "Reported establishment"
+        "label": "Legal creation"
       },
       "events": [
         {
@@ -9849,6 +10309,141 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceUrl": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd84-sofi-2025.pdf",
           "sourceTitle": "School District 84 Statement of Financial Information 2025",
           "locator": "PDF page 15; Note 1 — Authority and Purpose",
+          "predecessors": []
+        },
+        {
+          "date": "1965-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Seven districts formed Vancouver Island West",
+          "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "sourceTitle": "Order in Council 3562/1964",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-amai",
+              "number": null,
+              "name": "Amai",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+                "sourceTitle": "Order in Council 3562/1964",
+                "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The Council of Public Instruction abolished Amai School District and ended its official trusteeship."
+              }
+            },
+            {
+              "id": "former-school-district-esperanza",
+              "number": null,
+              "name": "Esperanza",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+                "sourceTitle": "Order in Council 3562/1964",
+                "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The Council of Public Instruction abolished Esperanza School District and ended its official trusteeship."
+              }
+            },
+            {
+              "id": "former-school-district-fair-harbour",
+              "number": null,
+              "name": "Fair Harbour",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+                "sourceTitle": "Order in Council 3562/1964",
+                "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The Council of Public Instruction abolished Fair Harbour School District and ended its official trusteeship."
+              }
+            },
+            {
+              "id": "former-school-district-kyuquot",
+              "number": null,
+              "name": "Kyuquot",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+                "sourceTitle": "Order in Council 3562/1964",
+                "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The Council of Public Instruction abolished Kyuquot School District and ended its official trusteeship."
+              }
+            },
+            {
+              "id": "former-school-district-muchalat",
+              "number": null,
+              "name": "Muchalat",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+                "sourceTitle": "Order in Council 3562/1964",
+                "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The Council of Public Instruction abolished Muchalat School District and ended its official trusteeship."
+              }
+            },
+            {
+              "id": "former-school-district-tahsis-river",
+              "number": null,
+              "name": "Tahsis River",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+                "sourceTitle": "Order in Council 3562/1964",
+                "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The Council of Public Instruction abolished Tahsis River School District and ended its official trusteeship."
+              }
+            },
+            {
+              "id": "former-school-district-zeballos",
+              "number": null,
+              "name": "Zeballos",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+                "sourceTitle": "Order in Council 3562/1964",
+                "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The Council of Public Instruction abolished Zeballos School District and ended the terms of its trustees."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1965-01-01",
+          "precision": "day",
+          "type": "assets-transferred",
+          "title": "SD84 took over the seven districts’ assets and liabilities",
+          "detail": "The transfer took effect on the day SD84 began. The order was approved on 1965-02-01.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "sourceTitle": "Order in Council 236/1965",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1965-01-01",
+          "precision": "day",
+          "type": "trustee-appointed",
+          "title": "Official trustee appointed",
+          "detail": "The minute appointed J. A. Dion to administer the new district.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=4",
+          "sourceTitle": "Order in Council 3562/1964",
+          "locator": "Page 4, final clause of the attached minute under section 18",
+          "evidenceType": "original-order-in-council",
           "predecessors": []
         }
       ],
@@ -9868,6 +10463,26 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "School District 84 Statement of Financial Information 2025",
           "url": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd84-sofi-2025.pdf",
           "locator": "PDF page 15; Note 1 — Authority and Purpose"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=4",
+          "locator": "Page 4, final clause of the attached minute under section 18"
         }
       ],
       "assets": [
@@ -9966,28 +10581,116 @@ export const SCHOOL_DISTRICT_DATA = {
       "legalName": null,
       "aliases": [],
       "established": {
-        "date": "1965-07-01",
+        "date": "1965-01-01",
         "precision": "day",
-        "meaning": "Establishment of the school district as stated in its audited financial statements.",
-        "sourceUrl": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd85-sofi-2025.pdf",
-        "sourceTitle": "School District 85 Statement of Financial Information 2025",
-        "locator": "PDF page 14; Note 1 — Authority and Purpose",
-        "evidenceType": "district-audited-financial-statements",
-        "notes": "",
-        "kind": "reported-establishment",
-        "disputed": false,
-        "label": "Reported establishment"
+        "meaning": "The Council of Public Instruction minute gives this effective date for the creation of School District No. 85 (Vancouver Island, North).",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3561_1964#page=2",
+        "sourceTitle": "Order in Council 3561/1964",
+        "locator": "Page 2, opening paragraph of the Council of Public Instruction minute, Public Schools Act, section 16 (a) and (b)",
+        "evidenceType": "original-order-in-council",
+        "notes": "The 2025 financial statements give 1965-07-01. The reason for the difference is unknown.",
+        "kind": "legal-creation",
+        "disputed": true,
+        "label": "Legal creation"
       },
       "events": [
+        {
+          "date": "1965-01-01",
+          "precision": "day",
+          "type": "established",
+          "title": "Vancouver Island North established",
+          "detail": "The Council of Public Instruction minute gives this effective date for the creation of School District No. 85 (Vancouver Island, North).",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3561_1964#page=2",
+          "sourceTitle": "Order in Council 3561/1964",
+          "locator": "Page 2, opening paragraph of the Council of Public Instruction minute, Public Schools Act, section 16 (a) and (b)",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1965-01-01",
+          "precision": "day",
+          "type": "succession",
+          "title": "Alert Bay and Quatsino joined Vancouver Island North",
+          "detail": "SD73 Alert Bay and SD74 Quatsino were abolished on 1964-12-31. The new district included both former districts and took over their assets and liabilities the next day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0237_1965#page=1",
+          "sourceTitle": "Order in Council 237/1965",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 73,
+              "name": "Alert Bay",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "meaning": "The order approved on 1964-12-21 abolished School District No. 73 (Alert Bay) and ended all its trustees’ terms on 1964-12-31.",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3559_1964#page=2",
+                "sourceTitle": "Order in Council 3559/1964",
+                "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+                "evidenceType": "original-order-in-council"
+              }
+            },
+            {
+              "number": 74,
+              "name": "Quatsino",
+              "ended": {
+                "date": "1964-12-31",
+                "precision": "day",
+                "meaning": "The order approved on 1964-12-21 abolished School District No. 74 (Quatsino) and ended all its trustees’ terms on 1964-12-31.",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3560_1964#page=2",
+                "sourceTitle": "Order in Council 3560/1964",
+                "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+                "evidenceType": "original-order-in-council"
+              }
+            }
+          ]
+        },
+        {
+          "date": "1965-01-01",
+          "precision": "day",
+          "type": "trustee-appointed",
+          "title": "Ronald F. Lucas became Official Trustee",
+          "detail": "The appointment took effect when the district began. The order had been approved on 1964-12-21.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3561_1964#page=4",
+          "sourceTitle": "Order in Council 3561/1964",
+          "locator": "Page 4, final paragraph of the minute, Public Schools Act, section 18 (i). Approval on page 1",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1965-04-12",
+          "precision": "day",
+          "type": "trustee-appointment-ended",
+          "title": "Ronald F. Lucas’s appointment ended",
+          "detail": "The order approved on 1965-04-08 ended his appointment as Official Trustee of Vancouver Island North.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1042_1965#page=2",
+          "sourceTitle": "Order in Council 1042/1965",
+          "locator": "Page 2, rescission of the appointment under section 18 (i) of the Public Schools Act. Approval and purpose on page 1",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
         {
           "date": "1965-07-01",
           "precision": "day",
           "type": "reported-establishment",
-          "title": "Establishment reported in source",
-          "detail": "Establishment of the school district as stated in its audited financial statements.",
+          "title": "Establishment reported in the 2025 financial statements",
+          "detail": "The district’s audited accounts give this date for establishment. It differs from the effective date in the Council of Public Instruction minute.",
           "sourceUrl": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd85-sofi-2025.pdf",
           "sourceTitle": "School District 85 Statement of Financial Information 2025",
           "locator": "PDF page 14; Note 1 — Authority and Purpose",
+          "predecessors": [],
+          "evidenceType": "district-audited-financial-statements"
+        },
+        {
+          "date": "1965-08-26",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Borrowing authorized for the former districts’ capital expenses",
+          "detail": "The order authorized the board to borrow for capital expenses incurred by Alert Bay and Quatsino. It confirms that the whole area of both districts became Vancouver Island North on 1965-01-01.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2458_1965#page=1",
+          "sourceTitle": "Order in Council 2458/1965",
+          "locator": "Page 1, opening recital under section 16 (a) and (c) and borrowing authorization under section 176 (2) of the Public Schools Act",
+          "evidenceType": "original-order-in-council",
           "predecessors": []
         }
       ],
@@ -9999,9 +10702,44 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "District profile"
         },
         {
+          "title": "Order in Council 3561/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3561_1964#page=2",
+          "locator": "Page 2, opening paragraph of the Council of Public Instruction minute, Public Schools Act, section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 237/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0237_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+        },
+        {
           "title": "School District 85 Statement of Financial Information 2025",
           "url": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd85-sofi-2025.pdf",
           "locator": "PDF page 14; Note 1 — Authority and Purpose"
+        },
+        {
+          "title": "Order in Council 3561/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3561_1964#page=4",
+          "locator": "Page 4, final paragraph of the minute, Public Schools Act, section 18 (i). Approval on page 1"
+        },
+        {
+          "title": "Order in Council 1042/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1042_1965#page=2",
+          "locator": "Page 2, rescission of the appointment under section 18 (i) of the Public Schools Act. Approval and purpose on page 1"
+        },
+        {
+          "title": "Order in Council 2458/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2458_1965#page=1",
+          "locator": "Page 1, opening recital under section 16 (a) and (c) and borrowing authorization under section 176 (2) of the Public Schools Act"
+        },
+        {
+          "title": "Order in Council 152/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0152_1965#page=1",
+          "locator": "Page 1, inclusion of Alert Bay and Quatsino and appointment of the 1965 Court of Revision"
+        },
+        {
+          "title": "Order in Council 3519/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3519_1967#page=1",
+          "locator": "Page 1, opening recital, paragraphs (1) and (2) on inclusion and vesting of assets"
         }
       ],
       "assets": [
@@ -10108,15 +10846,14 @@ export const SCHOOL_DISTRICT_DATA = {
       "established": {
         "date": "1966-01-01",
         "precision": "day",
-        "meaning": "Establishment of the school district as stated in its audited financial statements.",
-        "sourceUrl": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd87-sofi-2025.pdf",
-        "sourceTitle": "School District 87 Statement of Financial Information 2025",
-        "locator": "Note 1 — Authority and Purpose",
-        "evidenceType": "district-audited-financial-statements",
-        "notes": "",
-        "kind": "reported-establishment",
+        "meaning": "The six districts joined to form SD87 Stikine on 1966-01-01.",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
         "disputed": false,
-        "label": "Reported establishment"
+        "label": "Legal creation"
       },
       "events": [
         {
@@ -10128,6 +10865,115 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceUrl": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd87-sofi-2025.pdf",
           "sourceTitle": "School District 87 Statement of Financial Information 2025",
           "locator": "Note 1 — Authority and Purpose",
+          "predecessors": []
+        },
+        {
+          "date": "1966-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Six districts formed Stikine",
+          "detail": "Atlin, Good Hope Lake, Haines, Lower Post, McDame Creek and Telegraph Creek joined SD87. Their assets and liabilities transferred on the same day.",
+          "sourceTitle": "Order in Council 220/1966",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-atlin",
+              "number": null,
+              "name": "Atlin",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3554/1965",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+                "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Atlin School District was abolished on 1965-12-31."
+              }
+            },
+            {
+              "id": "former-school-district-good-hope-lake",
+              "number": null,
+              "name": "Good Hope Lake",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3554/1965",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+                "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Good Hope Lake School District was abolished on 1965-12-31."
+              }
+            },
+            {
+              "id": "former-school-district-haines",
+              "number": null,
+              "name": "Haines",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3554/1965",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+                "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Haines School District was abolished on 1965-12-31."
+              }
+            },
+            {
+              "id": "former-school-district-lower-post",
+              "number": null,
+              "name": "Lower Post",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3554/1965",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+                "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Lower Post School District was abolished on 1965-12-31."
+              }
+            },
+            {
+              "id": "former-school-district-mcdame-creek",
+              "number": null,
+              "name": "McDame Creek",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3554/1965",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+                "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+                "evidenceType": "original-order-in-council",
+                "meaning": "McDame Creek School District was abolished on 1965-12-31."
+              }
+            },
+            {
+              "id": "former-school-district-telegraph-creek",
+              "number": null,
+              "name": "Telegraph Creek",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3554/1965",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+                "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Telegraph Creek School District was abolished on 1965-12-31."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1966-01-01",
+          "precision": "day",
+          "type": "official-trustee",
+          "title": "First official trustee appointed",
+          "detail": "R. S. Boyle became the official trustee of the new district.",
+          "sourceTitle": "Order in Council 3554/1965",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=4",
+          "locator": "Page 4, last boundary clause and appointment of the official trustee",
+          "evidenceType": "original-order-in-council",
           "predecessors": []
         }
       ],
@@ -10142,6 +10988,26 @@ export const SCHOOL_DISTRICT_DATA = {
           "title": "School District 87 Statement of Financial Information 2025",
           "url": "https://www2.gov.bc.ca/assets/gov/education/administration/resource-management/school-district-financial-reporting/financial-information/sd87-sofi-2025.pdf",
           "locator": "Note 1 — Authority and Purpose"
+        },
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+          "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, Education, notice 5496, lower left to upper right"
+        },
+        {
+          "title": "Order in Council 220/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+        },
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=4",
+          "locator": "Page 4, last boundary clause and appointment of the official trustee"
         }
       ],
       "assets": [
@@ -11035,6 +11901,1020 @@ export const SCHOOL_DISTRICT_DATA = {
   ],
   "historical": [
     {
+      "number": null,
+      "name": "Amai",
+      "established": {
+        "date": "1961-09-05",
+        "precision": "day",
+        "meaning": "The 1964 minute gives this date for the creation of Amai School District.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "reported-establishment",
+        "disputed": false,
+        "label": "Reported creation"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The Council of Public Instruction abolished Amai School District and ended its official trusteeship."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-amai",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Atlin",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+          "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4"
+        },
+        {
+          "title": "British Columbia Gazette, 1902-11-06",
+          "url": "https://archive.org/details/governmentgazett42nogove_l2d6/page/n7/mode/1up",
+          "locator": "Printed page 2018, Education Office, left column"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, Education, notice 5496, left column"
+        },
+        {
+          "title": "British Columbia Gazette, 1938-07-14",
+          "url": "https://archive.org/details/governmentgazettv78ngove_a5m4/page/n5/mode/1up",
+          "locator": "Printed page 1090, Education, notice 2593, left column"
+        },
+        {
+          "title": "Order in Council 220/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [
+        {
+          "date": "1938-07-12",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "Atlin boundaries revised",
+          "detail": "The district’s boundaries were redefined.",
+          "sourceTitle": "British Columbia Gazette, 1938-07-14",
+          "sourceUrl": "https://archive.org/details/governmentgazettv78ngove_a5m4/page/n5/mode/1up",
+          "locator": "Printed page 1090, Education, notice 2593, left column",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-atlin",
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Atlin School District was abolished on 1965-12-31."
+      },
+      "aliases": [
+        "Atlin School District"
+      ],
+      "established": {
+        "date": "1902-11-03",
+        "precision": "day",
+        "meaning": "Atlin School District was created on 1902-11-03.",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "id": "former-school-district-bamfield",
+      "number": null,
+      "name": "Bamfield",
+      "aliases": [
+        "Bamfield Rural",
+        "Bamfield (Unattached)",
+        "Bamfield Rural School District (Unattached)"
+      ],
+      "established": {
+        "date": "1918-10-23",
+        "precision": "day",
+        "meaning": "Bamfield School District was created on 1918-10-23.",
+        "sourceTitle": "British Columbia Gazette, 1970-04-02",
+        "sourceUrl": "https://archive.org/details/governmentgazett0110gove_z2b2/page/n5/mode/1up",
+        "locator": "Printed page 888, notice 460 dated 24 March 1970, creation, boundary changes and abolition of both districts",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "ended": {
+        "date": "1969-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1062_1970#page=2",
+        "sourceTitle": "Order in Council 1062/1970",
+        "locator": "Page 2, minute dated 24 March 1970, sections 16 (c) and 87",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Bamfield School District was abolished and its trustees’ terms ended on the same day."
+      },
+      "notes": [
+        "The district was known as both Bamfield and Bamfield Rural."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 1062/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1062_1970#page=2",
+          "locator": "Page 2, minute dated 24 March 1970, sections 16 (c) and 87"
+        },
+        {
+          "title": "Order in Council 1146/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1146_1970#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "British Columbia Gazette, 1970-04-02",
+          "url": "https://archive.org/details/governmentgazett0110gove_z2b2/page/n5/mode/1up",
+          "locator": "Printed page 888, notice 460 dated 24 March 1970, creation, boundary changes and abolition of both districts"
+        }
+      ],
+      "events": [
+        {
+          "date": "1962-04-05",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "Bamfield boundaries revised",
+          "detail": "The district’s boundaries were redefined.",
+          "sourceTitle": "British Columbia Gazette, 1970-04-02",
+          "sourceUrl": "https://archive.org/details/governmentgazett0110gove_z2b2/page/n5/mode/1up",
+          "locator": "Printed page 888, notice 460 dated 24 March 1970, creation, boundary changes and abolition of both districts",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Belmont Park",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3944/1969",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3944_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
+        },
+        {
+          "title": "British Columbia Gazette, 1969-12-24",
+          "url": "https://archive.org/details/governmentgazett0109gove_r0y3/page/n3/mode/1up",
+          "locator": "Printed page 4362, notice 200 dated 1 December 1969, Belmont Park and Sooke"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-belmont-park",
+      "ended": {
+        "date": "1969-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3944/1969",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3944_1969#page=1",
+        "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Belmont Park School District was abolished on 1969-12-31."
+      },
+      "aliases": [
+        "Belmont Park School District",
+        "Belmont Park Rural",
+        "Belmont Park Rural School District (Unattached)"
+      ],
+      "established": {
+        "date": "1950-08-25",
+        "precision": "day",
+        "meaning": "Belmont Park School District was created on 1950-08-25.",
+        "sourceTitle": "British Columbia Gazette, 1969-12-24",
+        "sourceUrl": "https://archive.org/details/governmentgazett0109gove_r0y3/page/n3/mode/1up",
+        "locator": "Printed page 4362, notice 200 dated 1 December 1969, Belmont Park and Sooke",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Comox Airport",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 2908/1969",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2908_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
+        },
+        {
+          "title": "British Columbia Gazette, 1969-09-25",
+          "url": "https://archive.org/details/governmentgazett0000gove_m4m3/page/n81/mode/1up",
+          "locator": "Printed page 3322, notice 9082, Comox Airport and the district of Courtenay"
+        }
+      ],
+      "events": [
+        {
+          "date": "1952-10-07",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "Comox Airport boundaries revised",
+          "detail": "The district’s boundaries were redefined.",
+          "sourceTitle": "British Columbia Gazette, 1969-09-25",
+          "sourceUrl": "https://archive.org/details/governmentgazett0000gove_m4m3/page/n81/mode/1up",
+          "locator": "Printed page 3322, notice 9082, Comox Airport and the district of Courtenay",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-comox-airport",
+      "ended": {
+        "date": "1969-08-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 2908/1969",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2908_1969#page=1",
+        "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Comox Airport School District was abolished on 1969-08-31."
+      },
+      "aliases": [
+        "Comox Airport School District",
+        "Comox Airport Rural",
+        "Comox Airport Rural School District (Unattached)"
+      ],
+      "established": {
+        "date": "1952-09-05",
+        "precision": "day",
+        "meaning": "Comox Airport School District was created on 1952-09-05.",
+        "sourceTitle": "British Columbia Gazette, 1969-09-25",
+        "sourceUrl": "https://archive.org/details/governmentgazett0000gove_m4m3/page/n81/mode/1up",
+        "locator": "Printed page 3322, notice 9082, Comox Airport and the district of Courtenay",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Esperanza",
+      "established": {
+        "date": "1945-08-17",
+        "precision": "day",
+        "meaning": "The 1964 minute gives this date for the creation of Hecate Tahsis School District.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "reported-establishment",
+        "disputed": false,
+        "label": "Reported creation"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The Council of Public Instruction abolished Esperanza School District and ended its official trusteeship."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-11-12",
+          "precision": "day",
+          "type": "renamed",
+          "title": "Hecate Tahsis became Esperanza",
+          "detail": "Tahsis River was a separate school district created that same day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "sourceTitle": "Order in Council 3562/1964",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [],
+          "previousName": "Hecate Tahsis"
+        }
+      ],
+      "id": "former-school-district-esperanza",
+      "aliases": [
+        "Hecate Tahsis",
+        "Hecate Tahsis School District"
+      ],
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Fair Harbour",
+      "established": {
+        "date": "1961-09-05",
+        "precision": "day",
+        "meaning": "The 1964 minute gives this date for the creation of Fair Harbour School District.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "reported-establishment",
+        "disputed": false,
+        "label": "Reported creation"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The Council of Public Instruction abolished Fair Harbour School District and ended its official trusteeship."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-fair-harbour",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Good Hope Lake",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+          "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4"
+        },
+        {
+          "title": "British Columbia Gazette, 1959-04-09",
+          "url": "https://archive.org/details/governmentgazett0099gove_p6t0/page/n1/mode/1up",
+          "locator": "Printed page 1276, Education, notice 2385, middle column"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, Education, notice 5496, left column"
+        },
+        {
+          "title": "Order in Council 220/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-good-hope-lake",
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Good Hope Lake School District was abolished on 1965-12-31."
+      },
+      "aliases": [
+        "Good Hope Lake School District"
+      ],
+      "established": {
+        "date": "1959-03-23",
+        "precision": "day",
+        "meaning": "Good Hope Lake School District was created on 1959-03-23.",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Haines",
+      "notes": [
+        "The school district extended three miles around Mile 48 on the Haines Road, within British Columbia."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+          "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4"
+        },
+        {
+          "title": "British Columbia Gazette, 1961-08-31",
+          "url": "https://archive.org/details/governmentgazett0101gove_k4h8/page/n0/mode/1up",
+          "locator": "Printed page 1501, Education, notice 1201, middle column"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, Education, notice 5496, left column"
+        },
+        {
+          "title": "Order in Council 2182/1961",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2182_1961#page=2",
+          "locator": "Page 2, attached minute defining the school district at Mile 48"
+        },
+        {
+          "title": "Order in Council 220/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-haines",
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Haines School District was abolished on 1965-12-31."
+      },
+      "aliases": [
+        "Haines School District"
+      ],
+      "established": {
+        "date": "1961-08-24",
+        "precision": "day",
+        "meaning": "Haines School District was created on 1961-08-24.",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Kyuquot",
+      "established": {
+        "date": "1932-05-25",
+        "precision": "day",
+        "meaning": "The 1964 minute gives this date for the creation of Kyuquot School District.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "reported-establishment",
+        "disputed": false,
+        "label": "Reported creation"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The Council of Public Instruction abolished Kyuquot School District and ended its official trusteeship."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-kyuquot",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Lower Post",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+          "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4"
+        },
+        {
+          "title": "British Columbia Gazette, 1949-06-30",
+          "url": "https://archive.org/details/governmentgazett89nogove_p2z9/page/n3/mode/1up",
+          "locator": "Printed page 1642, Education, notice 2214, right column"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, Education, notice 5496, left column"
+        },
+        {
+          "title": "Order in Council 220/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-lower-post",
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Lower Post School District was abolished on 1965-12-31."
+      },
+      "aliases": [
+        "Lower Post School District"
+      ],
+      "established": {
+        "date": "1949-06-23",
+        "precision": "day",
+        "meaning": "Lower Post School District was created on 1949-06-23.",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "McDame Creek",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+          "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4"
+        },
+        {
+          "title": "British Columbia Gazette, 1952-10-30",
+          "url": "https://archive.org/details/governmentgazett92nogove_s4q0/page/n5/mode/1up",
+          "locator": "Printed page 3258, Education, notice 1444, left column"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, Education, notice 5496, left column"
+        },
+        {
+          "title": "Order in Council 220/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-mcdame-creek",
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "meaning": "McDame Creek School District was abolished on 1965-12-31."
+      },
+      "aliases": [
+        "McDame Creek School District",
+        "McDame"
+      ],
+      "established": {
+        "date": "1952-10-24",
+        "precision": "day",
+        "meaning": "McDame Creek School District was created on 1952-10-24.",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Muchalat",
+      "established": {
+        "date": "1953-10-21",
+        "precision": "day",
+        "meaning": "The 1964 minute gives this date for the creation of Muchalat School District.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "reported-establishment",
+        "disputed": false,
+        "label": "Reported creation"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The Council of Public Instruction abolished Muchalat School District and ended its official trusteeship."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-muchalat",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Sarita River",
+      "notes": [
+        "Sarita River was abolished before the transfer of its assets was approved. The exact date of abolition is unknown."
+      ],
+      "sources": [
+        {
+          "title": "British Columbia Gazette, 1948-10-07",
+          "url": "https://archive.org/details/governmentgazett88nogove/page/n5/mode/1up",
+          "locator": "Printed page 2772, right column, Department of Education notice of 1 October 1948, continued on page 2773"
+        },
+        {
+          "title": "Order in Council 3336/1963",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3336_1963#page=1",
+          "locator": "Page 1, recital confirming prior abolition and inclusion of land, followed by approval of the transfer of assets"
+        }
+      ],
+      "events": [
+        {
+          "date": "1948-10-01",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Sarita River boundaries recorded",
+          "detail": "The notice described the boundaries of the rural school district.",
+          "sourceTitle": "British Columbia Gazette, 1948-10-07",
+          "sourceUrl": "https://archive.org/details/governmentgazett88nogove/page/n5/mode/1up",
+          "locator": "Printed page 2772, right column, Department of Education notice of 1 October 1948, continued on page 2773",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        },
+        {
+          "date": "1963-12-23",
+          "precision": "day",
+          "type": "transfer-approved",
+          "title": "Alberni to receive Sarita River’s assets",
+          "detail": "Sarita River had already been abolished and its land had become part of SD70 Alberni. The transfer of its assets was approved on 1963-12-23.",
+          "sourceTitle": "Order in Council 3336/1963",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3336_1963#page=1",
+          "locator": "Page 1, recital confirming prior abolition and inclusion of land, followed by approval of the transfer of assets",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-sarita-river",
+      "aliases": [
+        "Sarita River School District",
+        "Sarita River Rural",
+        "Sarita River Rural School District (Unattached)"
+      ],
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The boundary notice of 1948-10-01 gives no separate date of creation.",
+        "sourceTitle": "British Columbia Gazette, 1948-10-07",
+        "sourceUrl": "https://archive.org/details/governmentgazett88nogove/page/n5/mode/1up",
+        "locator": "Printed page 2772, right column, Department of Education notice of 1 October 1948, continued on page 2773",
+        "evidenceType": "gazette-notice",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "current": false,
+      "assets": [],
+      "ended": null
+    },
+    {
+      "number": null,
+      "name": "Tahsis River",
+      "established": {
+        "date": "1946-11-12",
+        "precision": "day",
+        "meaning": "The 1964 minute gives this date for the creation of Tahsis River School District.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "reported-establishment",
+        "disputed": false,
+        "label": "Reported creation"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The Council of Public Instruction abolished Tahsis River School District and ended its official trusteeship."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-tahsis-river",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Telegraph Creek",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3554/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+          "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4"
+        },
+        {
+          "title": "British Columbia Gazette, 1919-09-11",
+          "url": "https://archive.org/details/governmentgazett59nogove_a5o3/page/n6/mode/1up",
+          "locator": "Printed page 2873, Education, first notice, right column"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, Education, notice 5496, left column"
+        },
+        {
+          "title": "Order in Council 220/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+          "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-telegraph-creek",
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Telegraph Creek School District was abolished on 1965-12-31."
+      },
+      "aliases": [
+        "Telegraph Creek School District"
+      ],
+      "established": {
+        "date": "1919-09-04",
+        "precision": "day",
+        "meaning": "Telegraph Creek School District was created on 1919-09-04.",
+        "sourceTitle": "Order in Council 3554/1965",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3554_1965#page=2",
+        "locator": "Page 2, minute of 20 December 1965, six former districts and SD87, boundaries continued on pages 3 and 4",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "University Hill",
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 4024/1969",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4024_1969#page=2",
+          "locator": "Page 2, attached minute giving the dates of the creation and boundary orders, abolition and end of trustees’ terms"
+        },
+        {
+          "title": "British Columbia Gazette, 1969-12-24",
+          "url": "https://archive.org/details/governmentgazett0109gove_r0y3/page/n2/mode/1up",
+          "locator": "Printed page 4361, notice 201 dated 15 December 1969, University Hill and Vancouver"
+        },
+        {
+          "title": "Order in Council 4123/1969",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4123_1969#page=1",
+          "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
+        }
+      ],
+      "events": [
+        {
+          "date": "1967-11-06",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "University Hill boundaries revised",
+          "detail": "The district’s boundaries were redefined.",
+          "sourceTitle": "British Columbia Gazette, 1969-12-24",
+          "sourceUrl": "https://archive.org/details/governmentgazett0109gove_r0y3/page/n2/mode/1up",
+          "locator": "Printed page 4361, notice 201 dated 15 December 1969, University Hill and Vancouver",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-university-hill",
+      "ended": {
+        "date": "1969-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 4024/1969",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4024_1969#page=2",
+        "locator": "Page 2, attached minute giving the dates of the creation and boundary orders, abolition and end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "University Hill School District was abolished on 1969-12-31."
+      },
+      "aliases": [
+        "University Hill School District",
+        "University Hill Rural",
+        "University Hill Rural School District (Unattached)"
+      ],
+      "established": {
+        "date": "1928-10-09",
+        "precision": "day",
+        "meaning": "University Hill School District was created on 1928-10-09.",
+        "sourceTitle": "British Columbia Gazette, 1969-12-24",
+        "sourceUrl": "https://archive.org/details/governmentgazett0109gove_r0y3/page/n2/mode/1up",
+        "locator": "Printed page 4361, notice 201 dated 15 December 1969, University Hill and Vancouver",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": null,
+      "name": "Zeballos",
+      "established": {
+        "date": "1938-07-29",
+        "precision": "day",
+        "meaning": "The 1964 minute gives this date for the creation of Zeballos School District.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "reported-establishment",
+        "disputed": false,
+        "label": "Reported creation"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+        "sourceTitle": "Order in Council 3562/1964",
+        "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The Council of Public Instruction abolished Zeballos School District and ended the terms of its trustees."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=2",
+          "locator": "Page 2, attached minute listing the seven districts, their creation dates and the end of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 3562/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+          "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+        },
+        {
+          "title": "Order in Council 236/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0236_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [],
+      "id": "former-school-district-zeballos",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
       "number": 1,
       "name": "Fernie",
       "established": {
@@ -11279,6 +13159,169 @@ export const SCHOOL_DISTRICT_DATA = {
       "assets": []
     },
     {
+      "number": 5,
+      "name": "Creston",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Creston was dated 1946-04-12. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3144_1965#page=2",
+        "sourceTitle": "Order in Council 3144/1965",
+        "locator": "Page 2, attached minute on abolition of Creston and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3144_1965#page=2",
+        "sourceTitle": "Order in Council 3144/1965",
+        "locator": "Page 2, attached minute on abolition of Creston and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The district was abolished and the terms of its trustees ended."
+      },
+      "notes": [
+        "The number 5 was later assigned to Southeast Kootenay in 1996."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 3144/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3144_1965#page=2",
+          "locator": "Page 2, attached minute on abolition of Creston and termination of trustees’ terms"
+        },
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 5 (Creston), printed page 1114 (PDF page 66); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 1382/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1382_1966#page=1",
+          "locator": "Page 1, first recital under sections 16 (c) and 16 (a)"
+        },
+        {
+          "title": "Order in Council 219/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0219_1966#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "Order in Council 3557/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3557_1970#page=1",
+          "locator": "Page 1, first two recitals confirming Order in Council 219/1966 and the transfer of property"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Creston creation order dated",
+          "detail": "The later order cites this as the date of the order creating the district and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3144_1965#page=2",
+          "sourceTitle": "Order in Council 3144/1965",
+          "locator": "Page 2, attached minute on abolition of Creston and termination of trustees’ terms",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Creston district boundaries recorded",
+          "detail": "The Department of Education described the boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 5 (Creston), printed page 1114 (PDF page 66); dated 12 April 1946",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-5-creston",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 6,
+      "name": "Kootenay Lake",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Kootenay Lake was dated 1946-04-12. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3145_1965#page=2",
+        "sourceTitle": "Order in Council 3145/1965",
+        "locator": "Page 2, attached minute on abolition of Kootenay Lake and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1965-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3145_1965#page=2",
+        "sourceTitle": "Order in Council 3145/1965",
+        "locator": "Page 2, attached minute on abolition of Kootenay Lake and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The district was abolished and the terms of its trustees ended."
+      },
+      "notes": [
+        "The district created as SD8 Kootenay Lake in 1996 has a separate history. The number 6 was assigned to Rocky Mountain that year."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 3145/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3145_1965#page=2",
+          "locator": "Page 2, attached minute on abolition of Kootenay Lake and termination of trustees’ terms"
+        },
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 6 (Kootenay Lake), printed page 1115 (PDF page 67); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 219/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0219_1966#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "Order in Council 3557/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3557_1970#page=1",
+          "locator": "Page 1, first two recitals confirming Order in Council 219/1966 and the transfer of property"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Kootenay Lake creation order dated",
+          "detail": "The later order cites this as the date of the order creating the district and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3145_1965#page=2",
+          "sourceTitle": "Order in Council 3145/1965",
+          "locator": "Page 2, attached minute on abolition of Kootenay Lake and termination of trustees’ terms",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Kootenay Lake district boundaries recorded",
+          "detail": "The Department of Education described the boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 6 (Kootenay Lake), printed page 1115 (PDF page 67); dated 12 April 1946",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-6-kootenay-lake",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
       "number": 7,
       "name": "Nelson",
       "established": {
@@ -11316,6 +13359,16 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "Department of Education notice for School District No. 7 (Nelson), printed page 1115 (PDF page 67); dated 12 April 1946"
         },
         {
+          "title": "Order in Council 492/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176"
+        },
+        {
+          "title": "Order in Council 492/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=2",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date."
+        },
+        {
           "title": "Order in Council 970/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0970_1996",
           "locator": "First page, sections 1–5"
@@ -11332,9 +13385,134 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceTitle": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "locator": "Department of Education notice for School District No. 7 (Nelson), printed page 1115 (PDF page 67); dated 12 April 1946",
           "predecessors": []
+        },
+        {
+          "date": "1970-09-01",
+          "precision": "day",
+          "type": "partial-amalgamation",
+          "title": "Part of Slocan joined this district",
+          "detail": "Nelson and Arrow Lakes each took in part of Slocan. Operations continued under a trust from 1970-09-01 through 1970-12-31.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+          "sourceTitle": "Order in Council 492/1971",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 8,
+              "name": "Slocan",
+              "ended": {
+                "date": "1970-08-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+                "sourceTitle": "Order in Council 492/1971",
+                "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The district was abolished before its area was divided between Nelson and Arrow Lakes."
+              }
+            }
+          ],
+          "financialDate": "1971-01-01"
+        },
+        {
+          "date": "1971-01-01",
+          "precision": "day",
+          "type": "assets-transferred",
+          "title": "Slocan assets and liabilities divided",
+          "detail": "Schools and property followed the new boundaries. Nelson received 75% and Arrow Lakes 25% of the liquid assets in the capital accounts. Other assets and debts had separate terms.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=2",
+          "sourceTitle": "Order in Council 492/1971",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date.",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
         }
       ],
       "id": "former-school-district-7-nelson",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 8,
+      "name": "Slocan",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The effective date of the original creation remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+        "sourceTitle": "Order in Council 492/1971",
+        "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1970-08-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+        "sourceTitle": "Order in Council 492/1971",
+        "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The district was abolished before its area was divided between Nelson and Arrow Lakes."
+      },
+      "notes": [
+        "The number 8 was later assigned to Kootenay Lake in 1996."
+      ],
+      "sources": [
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 8 (Slocan), printed page 1116 (PDF page 68); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 492/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176"
+        },
+        {
+          "title": "Order in Council 492/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=2",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date."
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Slocan district boundaries recorded",
+          "detail": "The Department of Education described the boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 8 (Slocan), printed page 1116 (PDF page 68); dated 12 April 1946",
+          "predecessors": []
+        },
+        {
+          "date": "1970-09-01",
+          "precision": "day",
+          "type": "area-divided",
+          "title": "Slocan divided between Nelson and Arrow Lakes",
+          "detail": "Nelson and Arrow Lakes each took in part of Slocan. Operations continued under a trust from 1970-09-01 through 1970-12-31.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+          "sourceTitle": "Order in Council 492/1971",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1971-01-01",
+          "precision": "day",
+          "type": "assets-transferred",
+          "title": "Slocan assets and liabilities divided",
+          "detail": "Schools and property followed the new boundaries. Nelson received 75% and Arrow Lakes 25% of the liquid assets in the capital accounts. Other assets and debts had separate terms.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=2",
+          "sourceTitle": "Order in Council 492/1971",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date.",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-8-slocan",
       "current": false,
       "aliases": [],
       "assets": []
@@ -11938,6 +14116,84 @@ export const SCHOOL_DISTRICT_DATA = {
       ]
     },
     {
+      "number": 20,
+      "name": "Salmon Arm",
+      "notes": [
+        "Number 20 was later assigned to Kootenay Columbia."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 3375/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3375_1967#page=2",
+          "locator": "Page 2, minute confirming the date of abolition and end of trustees’ terms"
+        },
+        {
+          "title": "British Columbia Gazette, 1967-11-09",
+          "url": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n1/mode/1up",
+          "locator": "Printed page 2660, Education, notice 7618, second notice in middle column"
+        },
+        {
+          "title": "British Columbia Gazette, 1946-04-18",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8/page/n74/mode/1up",
+          "locator": "Printed page 1123, Education, right column, continued on p. 1124"
+        },
+        {
+          "title": "British Columbia Gazette, 1947-10-09",
+          "url": "https://archive.org/details/governmentgazett87nogove_l8p0/page/n4/mode/1up",
+          "locator": "Printed page 3055, Education, lower right, continued on p. 3056"
+        },
+        {
+          "title": "British Columbia Gazette, 1947-10-09",
+          "url": "https://archive.org/details/governmentgazett87nogove_l8p0/page/n5/mode/1up",
+          "locator": "Printed page 3056, Education, notice 1729, left and upper right columns"
+        },
+        {
+          "title": "Order in Council 3797/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3797_1967#page=1",
+          "locator": "Page 1, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [
+        {
+          "date": "1947-10-07",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "Salmon Arm boundaries revised",
+          "detail": "The district’s boundaries were redefined.",
+          "sourceTitle": "British Columbia Gazette, 1947-10-09",
+          "sourceUrl": "https://archive.org/details/governmentgazett87nogove_l8p0/page/n4/mode/1up",
+          "locator": "Printed page 3055, Education, lower right, continued on p. 3056",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-20-salmon-arm",
+      "ended": {
+        "date": "1967-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3375/1967",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3375_1967#page=2",
+        "locator": "Page 2, minute confirming the date of abolition and end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Salmon Arm School District was abolished on 1967-12-31."
+      },
+      "established": {
+        "date": "1946-04-12",
+        "precision": "day",
+        "meaning": "Salmon Arm School District was created on 1946-04-12.",
+        "sourceTitle": "British Columbia Gazette, 1967-11-09",
+        "sourceUrl": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n1/mode/1up",
+        "locator": "Printed page 2660, Education, notice 7618, second notice in middle column",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
       "number": 21,
       "name": "Armstrong-Spallumcheen",
       "established": {
@@ -11972,15 +14228,71 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "First page, opening effective-date clause and section 1"
         },
         {
+          "title": "British Columbia Gazette, 1946-04-18",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8/page/n75/mode/1up",
+          "locator": "Printed page 1124, Education, left column after SD20"
+        },
+        {
+          "title": "British Columbia Gazette, 1953-02-05",
+          "url": "https://archive.org/details/governmentgazett93nogove_v2g6/page/n7/mode/1up",
+          "locator": "Printed page 376, Education, notice 2935, left column"
+        },
+        {
+          "title": "British Columbia Gazette, 1971-02-18",
+          "url": "https://archive.org/details/governmentgazett0111gove_j0m3/page/n2/mode/1up",
+          "locator": "Printed page 447, Education, notice 1428, right column"
+        },
+        {
           "title": "Order in Council 876/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0876_1996",
           "locator": "First page, sections 1–5"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "name-observed",
+          "title": "School district recorded as Armstrong",
+          "detail": "The boundary notice names SD21 Armstrong. The date it began using Armstrong-Enderby is unknown.",
+          "sourceTitle": "British Columbia Gazette, 1946-04-18",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8/page/n75/mode/1up",
+          "locator": "Printed page 1124, Education, left column after SD20",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        },
+        {
+          "date": "1953-01-01",
+          "precision": "day",
+          "type": "renamed",
+          "title": "Armstrong-Enderby became Armstrong-Spallumcheen",
+          "detail": "The name and boundaries both changed at the start of 1953.",
+          "sourceTitle": "British Columbia Gazette, 1953-02-05",
+          "sourceUrl": "https://archive.org/details/governmentgazett93nogove_v2g6/page/n7/mode/1up",
+          "locator": "Printed page 376, Education, notice 2935, left column",
+          "evidenceType": "gazette-notice",
+          "predecessors": [],
+          "previousName": "Armstrong-Enderby"
+        },
+        {
+          "date": "1971-01-01",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "Armstrong-Spallumcheen boundaries revised",
+          "detail": "The district’s boundaries changed along the municipal boundary of Spallumcheen.",
+          "sourceTitle": "British Columbia Gazette, 1971-02-18",
+          "sourceUrl": "https://archive.org/details/governmentgazett0111gove_j0m3/page/n2/mode/1up",
+          "locator": "Printed page 447, Education, notice 1428, right column",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "aliases": [
+        "Armstrong-Enderby",
+        "Armstrong"
+      ],
       "id": "former-school-district-21-armstrong-spallumcheen",
       "current": false,
-      "aliases": [],
       "assets": []
     },
     {
@@ -12023,6 +14335,11 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "Department of Education notice for School District No. 24 (Kamloops), printed page 1126 (PDF page 78); dated 12 April 1946"
         },
         {
+          "title": "Order in Council 493/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0493_1971#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
           "title": "Order in Council 871/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0871_1996",
           "locator": "First page, sections 1–5"
@@ -12039,6 +14356,32 @@ export const SCHOOL_DISTRICT_DATA = {
           "sourceTitle": "The British Columbia Gazette, April 18, 1946, volume 86, no. 16",
           "locator": "Department of Education notice for School District No. 24 (Kamloops), printed page 1126 (PDF page 78); dated 12 April 1946",
           "predecessors": []
+        },
+        {
+          "date": "1971-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Barriere joined Kamloops",
+          "detail": "SD25 Barriere was abolished on 1970-12-31. SD24 Kamloops took over its area, assets and liabilities the following day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0493_1971#page=1",
+          "sourceTitle": "Order in Council 493/1971",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 25,
+              "name": "Barriere",
+              "ended": {
+                "date": "1970-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0493_1971#page=1",
+                "sourceTitle": "Order in Council 493/1971",
+                "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The order records the abolition of SD25 Barriere on the day before it joined SD24 Kamloops."
+              }
+            }
+          ]
         }
       ],
       "id": "former-school-district-24-kamloops",
@@ -12069,6 +14412,61 @@ export const SCHOOL_DISTRICT_DATA = {
           "darkBackground": false
         }
       ]
+    },
+    {
+      "number": 25,
+      "name": "Barriere",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The effective date of the original creation remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0493_1971#page=1",
+        "sourceTitle": "Order in Council 493/1971",
+        "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1970-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0493_1971#page=1",
+        "sourceTitle": "Order in Council 493/1971",
+        "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The order records the abolition of SD25 Barriere on the day before it joined SD24 Kamloops."
+      },
+      "notes": [],
+      "sources": [
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 25 (Barriere), printed page 1127 (PDF page 79); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 493/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0493_1971#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Barriere district boundaries recorded",
+          "detail": "The Department of Education described the boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 25 (Barriere), printed page 1127 (PDF page 79); dated 12 April 1946",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-25-barriere",
+      "current": false,
+      "aliases": [],
+      "assets": []
     },
     {
       "number": 26,
@@ -12323,13 +14721,215 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "First page, opening effective-date clause and section 1"
         },
         {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 32 (Fraser Canyon), printed page 1132 (PDF page 84); dated 12 April 1946"
+        },
+        {
+          "title": "British Columbia Gazette, 1969-09-25",
+          "url": "https://archive.org/details/governmentgazett0000gove_m4m3/page/n81/mode/1up",
+          "locator": "Printed page 3322, notice 9083 dated 4 September 1969, SD32 Fraser Canyon to Hope"
+        },
+        {
           "title": "Order in Council 873/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0873_1996",
           "locator": "First page, sections 1–5"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Fraser Canyon district boundaries recorded",
+          "detail": "The Department of Education described the boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 32 (Fraser Canyon), printed page 1132 (PDF page 84); dated 12 April 1946",
+          "predecessors": []
+        },
+        {
+          "date": "1970-01-01",
+          "precision": "day",
+          "type": "renamed",
+          "title": "Fraser Canyon became Hope",
+          "detail": "The district kept number 32 when its name changed.",
+          "sourceTitle": "British Columbia Gazette, 1969-09-25",
+          "sourceUrl": "https://archive.org/details/governmentgazett0000gove_m4m3/page/n81/mode/1up",
+          "locator": "Printed page 3322, notice 9083 dated 4 September 1969, SD32 Fraser Canyon to Hope",
+          "evidenceType": "gazette-notice",
+          "predecessors": [],
+          "previousName": "Fraser Canyon"
+        }
+      ],
+      "aliases": [
+        "Fraser Canyon"
+      ],
       "id": "former-school-district-32-hope",
+      "current": false,
+      "assets": []
+    },
+    {
+      "number": 51,
+      "name": "Portland Canal",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Portland Canal was dated 1946-04-12. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0891_1967#page=2",
+        "sourceTitle": "Order in Council 891/1967",
+        "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1967-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0891_1967#page=2",
+        "sourceTitle": "Order in Council 891/1967",
+        "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The minute approved on 1967-03-20 abolished SD51 Portland Canal and ended its trustees’ terms on 1967-12-31."
+      },
+      "notes": [
+        "The number 51 was later assigned to Boundary in 1996."
+      ],
+      "sources": [
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 51 (Portland Canal), printed page 1138 (PDF page 90); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 891/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0891_1967#page=2",
+          "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 242/1968",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0242_1968#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Portland Canal creation order dated",
+          "detail": "The 1967 minute identifies this as the date of the order creating Portland Canal and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0891_1967#page=2",
+          "sourceTitle": "Order in Council 891/1967",
+          "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Portland Canal district boundaries recorded",
+          "detail": "The Department of Education described the district boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 51 (Portland Canal), printed page 1138 (PDF page 90); dated 12 April 1946",
+          "predecessors": []
+        },
+        {
+          "date": "1967-01-03",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Portland Canal boundary order dated",
+          "detail": "The abolition minute cites a Council of Public Instruction order of this date redefining the district boundaries.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0891_1967#page=2",
+          "sourceTitle": "Order in Council 891/1967",
+          "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-51-portland-canal",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 53,
+      "name": "Terrace",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Terrace was dated 1946-04-12. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0892_1967#page=2",
+        "sourceTitle": "Order in Council 892/1967",
+        "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1967-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0892_1967#page=2",
+        "sourceTitle": "Order in Council 892/1967",
+        "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The minute approved on 1967-03-20 abolished SD53 Terrace and ended its trustees’ terms on 1967-12-31."
+      },
+      "notes": [
+        "The number 53 was later assigned to Okanagan Similkameen in 1996."
+      ],
+      "sources": [
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 53 (Terrace), printed page 1139 (PDF page 91); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 892/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0892_1967#page=2",
+          "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 242/1968",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0242_1968#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+        },
+        {
+          "title": "Order in Council 296/1968",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0296_1968#page=1",
+          "locator": "Page 1, opening recital, Public Schools Act, section 16 (c) and (a)"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Terrace creation order dated",
+          "detail": "The 1967 minute identifies this as the date of the order creating Terrace and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0892_1967#page=2",
+          "sourceTitle": "Order in Council 892/1967",
+          "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Terrace district boundaries recorded",
+          "detail": "The Department of Education described the district boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 53 (Terrace), printed page 1139 (PDF page 91); dated 12 April 1946",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-53-terrace",
       "current": false,
       "aliases": [],
       "assets": []
@@ -12468,6 +15068,73 @@ export const SCHOOL_DISTRICT_DATA = {
       ]
     },
     {
+      "number": 58,
+      "name": "McBride",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating McBride was dated 1946-04-12. Its effective date has not been verified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1984_1970#page=2",
+        "sourceTitle": "Order in Council 1984/1970",
+        "locator": "Page 2, first paragraph of the attached minute, section 16 (c)",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1970-06-30",
+        "precision": "day",
+        "meaning": "School District No. 58 (McBride) was abolished. Its area joined Prince George the next day.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1984_1970#page=2",
+        "sourceTitle": "Order in Council 1984/1970",
+        "locator": "Page 2, first paragraph of the attached minute, section 16 (c)",
+        "evidenceType": "original-order-in-council"
+      },
+      "notes": [
+        "The number 58 was later assigned to Nicola Similkameen in 1996."
+      ],
+      "sources": [
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 58 (McBride), printed page 1142 (PDF page 94); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 1984/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1984_1970#page=2",
+          "locator": "Page 2, first paragraph of the attached minute, section 16 (c)"
+        },
+        {
+          "title": "Order in Council 2131/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2131_1970#page=1",
+          "locator": "Page 1, first recital and transfer of assets and liabilities"
+        },
+        {
+          "title": "Order in Council 3588/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3588_1970#page=1",
+          "locator": "Page 1, first recital confirming the transfer of the entire district"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "McBride district boundaries recorded",
+          "detail": "The Department of Education described the district boundaries in a notice published on 1946-04-18.",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "locator": "Department of Education notice for School District No. 58 (McBride), printed page 1142 (PDF page 94); dated 12 April 1946",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-58-mcbride",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
       "number": 65,
       "name": "Cowichan",
       "established": {
@@ -12502,12 +15169,67 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "First page, opening effective-date clause and section 1"
         },
         {
+          "title": "Order in Council 2225/1972",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+          "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87"
+        },
+        {
+          "title": "Order in Council 33/1973",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176"
+        },
+        {
+          "title": "Order in Council 33/1973",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=2",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date."
+        },
+        {
           "title": "Order in Council 874/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0874_1996",
           "locator": "First page, sections 1–5"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "date": "1972-07-01",
+          "precision": "day",
+          "type": "partial-amalgamation",
+          "title": "Part of Ladysmith joined this district",
+          "detail": "Cowichan and Nanaimo each took in part of Ladysmith. Operations continued under a trust from 1972-07-01 through 1972-12-31.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+          "sourceTitle": "Order in Council 33/1973",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 67,
+              "name": "Ladysmith",
+              "ended": {
+                "date": "1972-06-30",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+                "sourceTitle": "Order in Council 2225/1972",
+                "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The district was abolished and the terms of its trustees ended."
+              }
+            }
+          ],
+          "financialDate": "1973-01-01"
+        },
+        {
+          "date": "1973-01-01",
+          "precision": "day",
+          "type": "assets-transferred",
+          "title": "Ladysmith assets and liabilities divided",
+          "detail": "Schools and property followed the new boundaries. Nanaimo took over the outstanding school loans. Cowichan’s share of the payments varied by loan. The two districts negotiated the division of liquid assets.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=2",
+          "sourceTitle": "Order in Council 33/1973",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date.",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
       "id": "former-school-district-65-cowichan",
       "current": false,
       "aliases": [],
@@ -12572,6 +15294,270 @@ export const SCHOOL_DISTRICT_DATA = {
         }
       ],
       "id": "former-school-district-66-lake-cowichan",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 67,
+      "name": "Ladysmith",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Ladysmith was dated 1946-04-12. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+        "sourceTitle": "Order in Council 2225/1972",
+        "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1972-06-30",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+        "sourceTitle": "Order in Council 2225/1972",
+        "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The district was abolished and the terms of its trustees ended."
+      },
+      "notes": [
+        "The abolition order also cites an amendment dated 1950-01-13 and boundary orders dated 1962-11-01, 1966-02-04 and 1967-09-18.",
+        "The number 67 was later assigned to Okanagan Skaha in 1996."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 2225/1972",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+          "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87"
+        },
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 67 (Ladysmith), printed page 1146 (PDF page 98); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 33/1973",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176"
+        },
+        {
+          "title": "Order in Council 33/1973",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=2",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date."
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Ladysmith creation order dated",
+          "detail": "The later order cites this as the date of the order creating the district and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2225_1972#page=1",
+          "sourceTitle": "Order in Council 2225/1972",
+          "locator": "Page 1, abolition and termination of trustees’ terms under sections 16 (c) and 87",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Ladysmith district boundaries recorded",
+          "detail": "The Department of Education described the boundaries in a notice published on 1946-04-18.",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 67 (Ladysmith), printed page 1146 (PDF page 98); dated 12 April 1946",
+          "predecessors": []
+        },
+        {
+          "date": "1972-07-01",
+          "precision": "day",
+          "type": "area-divided",
+          "title": "Ladysmith divided between Cowichan and Nanaimo",
+          "detail": "Cowichan and Nanaimo each took in part of Ladysmith. Operations continued under a trust from 1972-07-01 through 1972-12-31.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+          "sourceTitle": "Order in Council 33/1973",
+          "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1973-01-01",
+          "precision": "day",
+          "type": "assets-transferred",
+          "title": "Ladysmith assets and liabilities divided",
+          "detail": "Schools and property followed the new boundaries. Nanaimo took over the outstanding school loans. Cowichan’s share of the payments varied by loan. The two districts negotiated the division of liquid assets.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=2",
+          "sourceTitle": "Order in Council 33/1973",
+          "locator": "Page 2, schedule apportioning assets and liabilities. Page 1 gives the effective date.",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-67-ladysmith",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 73,
+      "name": "Alert Bay",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Alert Bay was dated 1946-04-12. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3559_1964#page=2",
+        "sourceTitle": "Order in Council 3559/1964",
+        "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified",
+        "evidenceType": "original-order-in-council"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "meaning": "The order approved on 1964-12-21 abolished School District No. 73 (Alert Bay) and ended all its trustees’ terms on 1964-12-31.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3559_1964#page=2",
+        "sourceTitle": "Order in Council 3559/1964",
+        "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+        "evidenceType": "original-order-in-council"
+      },
+      "notes": [
+        "The number 73 was later assigned to Kamloops Thompson."
+      ],
+      "sources": [
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 73 (Alert Bay), printed page 1149 (PDF page 101); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 3559/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3559_1964#page=2",
+          "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87"
+        },
+        {
+          "title": "Order in Council 237/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0237_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Alert Bay creation order dated",
+          "detail": "The 1964 abolition minute identifies this as the date of the order creating Alert Bay and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3559_1964#page=2",
+          "sourceTitle": "Order in Council 3559/1964",
+          "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Alert Bay district boundaries recorded",
+          "detail": "The Department of Education described the district boundaries in a notice published on 1946-04-18.",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "locator": "Department of Education notice for School District No. 73 (Alert Bay), printed page 1149 (PDF page 101); dated 12 April 1946",
+          "predecessors": []
+        },
+        {
+          "date": "1958-05-13",
+          "precision": "day",
+          "type": "order-amended",
+          "title": "Alert Bay order amended",
+          "detail": "The 1964 minute dates an amendment to the original order. It does not describe what changed.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3559_1964#page=2",
+          "sourceTitle": "Order in Council 3559/1964",
+          "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-73-alert-bay",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 74,
+      "name": "Quatsino",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Quatsino was dated 1946-04-12. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3560_1964#page=2",
+        "sourceTitle": "Order in Council 3560/1964",
+        "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified",
+        "evidenceType": "original-order-in-council"
+      },
+      "ended": {
+        "date": "1964-12-31",
+        "precision": "day",
+        "meaning": "The order approved on 1964-12-21 abolished School District No. 74 (Quatsino) and ended all its trustees’ terms on 1964-12-31.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3560_1964#page=2",
+        "sourceTitle": "Order in Council 3560/1964",
+        "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+        "evidenceType": "original-order-in-council"
+      },
+      "notes": [
+        "The number 74 was later assigned to Gold Trail."
+      ],
+      "sources": [
+        {
+          "title": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "url": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "locator": "Department of Education notice for School District No. 74 (Quatsino), printed page 1150 (PDF page 102); dated 12 April 1946"
+        },
+        {
+          "title": "Order in Council 3560/1964",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3560_1964#page=2",
+          "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87"
+        },
+        {
+          "title": "Order in Council 237/1965",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0237_1965#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+        }
+      ],
+      "events": [
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Quatsino creation order dated",
+          "detail": "The 1964 abolition minute identifies this as the date of the order creating Quatsino and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3560_1964#page=2",
+          "sourceTitle": "Order in Council 3560/1964",
+          "locator": "Page 2, Council of Public Instruction minute, Public Schools Act, sections 16 (c) and 87",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1946-04-12",
+          "precision": "day",
+          "type": "boundary-notice",
+          "title": "Quatsino district boundaries recorded",
+          "detail": "The Department of Education described the district boundaries in a notice published on 1946-04-18.",
+          "sourceUrl": "https://archive.org/details/governmentgazett86nogove_m4u8",
+          "sourceTitle": "The British Columbia Gazette, 18 April 1946, volume 86, no 16",
+          "locator": "Department of Education notice for School District No. 74 (Quatsino), printed page 1150 (PDF page 102); dated 12 April 1946",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-74-quatsino",
       "current": false,
       "aliases": [],
       "assets": []
@@ -12675,6 +15661,149 @@ export const SCHOOL_DISTRICT_DATA = {
       "assets": []
     },
     {
+      "number": 78,
+      "name": "Enderby",
+      "notes": [
+        "Number 78 was later assigned to Fraser Cascade."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 3376/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3376_1967#page=2",
+          "locator": "Page 2, minute confirming the date of abolition and end of trustees’ terms"
+        },
+        {
+          "title": "British Columbia Gazette, 1967-11-09",
+          "url": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n1/mode/1up",
+          "locator": "Printed page 2660, Education, notice 7618, second notice in middle column"
+        },
+        {
+          "title": "British Columbia Gazette, 1953-02-05",
+          "url": "https://archive.org/details/governmentgazett93nogove_v2g6/page/n7/mode/1up",
+          "locator": "Printed page 376, Education, notice 2936, lower left to upper right"
+        },
+        {
+          "title": "Order in Council 3797/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3797_1967#page=1",
+          "locator": "Page 1, inclusion and both transfer clauses under section 176"
+        }
+      ],
+      "events": [
+        {
+          "date": "1953-01-01",
+          "precision": "day",
+          "type": "boundary-effective",
+          "title": "Enderby boundaries took effect",
+          "detail": "The boundary order was dated 1953-01-27 and applied from the start of the month.",
+          "sourceTitle": "British Columbia Gazette, 1953-02-05",
+          "sourceUrl": "https://archive.org/details/governmentgazett93nogove_v2g6/page/n7/mode/1up",
+          "locator": "Printed page 376, Education, notice 2936, lower left to upper right",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-78-enderby",
+      "ended": {
+        "date": "1967-12-31",
+        "precision": "day",
+        "sourceTitle": "Order in Council 3376/1967",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3376_1967#page=2",
+        "locator": "Page 2, minute confirming the date of abolition and end of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "Enderby School District was abolished on 1967-12-31."
+      },
+      "established": {
+        "date": "1953-01-27",
+        "precision": "day",
+        "meaning": "Enderby School District was created on 1953-01-27.",
+        "sourceTitle": "British Columbia Gazette, 1967-11-09",
+        "sourceUrl": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n1/mode/1up",
+        "locator": "Printed page 2660, Education, notice 7618, second notice in middle column",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 79,
+      "name": "Ucluelet-Tofino",
+      "established": {
+        "date": "1953-04-02",
+        "precision": "day",
+        "meaning": "Ucluelet-Tofino School District was created on 1953-04-02.",
+        "sourceTitle": "British Columbia Gazette, 1970-04-02",
+        "sourceUrl": "https://archive.org/details/governmentgazett0110gove_z2b2/page/n5/mode/1up",
+        "locator": "Printed page 888, notice 460 dated 24 March 1970, creation, boundary changes and abolition of both districts",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Legal creation"
+      },
+      "ended": {
+        "date": "1969-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1061_1970#page=2",
+        "sourceTitle": "Order in Council 1061/1970",
+        "locator": "Page 2, minute dated 24 March 1970, abolition and termination of trustees’ terms",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The minute records the abolition of the district and the end of its trustees’ terms."
+      },
+      "notes": [
+        "The number 79 was later assigned to Cowichan Valley in 1996."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 1061/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1061_1970#page=2",
+          "locator": "Page 2, minute dated 24 March 1970, abolition and termination of trustees’ terms"
+        },
+        {
+          "title": "Order in Council 1145/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1145_1970#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "British Columbia Gazette, 1970-04-02",
+          "url": "https://archive.org/details/governmentgazett0110gove_z2b2/page/n5/mode/1up",
+          "locator": "Printed page 888, notice 460 dated 24 March 1970, creation, boundary changes and abolition of both districts"
+        }
+      ],
+      "events": [
+        {
+          "date": "1958-09-18",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "Ucluelet-Tofino boundaries revised",
+          "detail": "The district’s boundaries were redefined.",
+          "sourceTitle": "British Columbia Gazette, 1970-04-02",
+          "sourceUrl": "https://archive.org/details/governmentgazett0110gove_z2b2/page/n5/mode/1up",
+          "locator": "Printed page 888, notice 460 dated 24 March 1970, creation, boundary changes and abolition of both districts",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        },
+        {
+          "date": "1963-12-17",
+          "precision": "day",
+          "type": "boundaries-redefined",
+          "title": "Ucluelet-Tofino boundaries revised",
+          "detail": "The district’s boundaries were redefined.",
+          "sourceTitle": "British Columbia Gazette, 1970-04-02",
+          "sourceUrl": "https://archive.org/details/governmentgazett0110gove_z2b2/page/n5/mode/1up",
+          "locator": "Printed page 888, notice 460 dated 24 March 1970, creation, boundary changes and abolition of both districts",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-79-ucluelet-tofino",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
       "number": 80,
       "name": "Kitimat",
       "established": {
@@ -12721,20 +15850,135 @@ export const SCHOOL_DISTRICT_DATA = {
       "assets": []
     },
     {
-      "number": 86,
-      "name": "Creston-Kaslo",
+      "number": 82,
+      "name": "Chilcotin",
       "established": {
         "date": null,
         "precision": "unknown",
-        "meaning": "Original creation of this predecessor incarnation has not been separately verified.",
-        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0970_1996",
-        "sourceTitle": "Order in Council 970/1996",
-        "locator": "First page, section 1",
+        "meaning": "The order creating Chilcotin was dated 1955-08-26. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1971#page=1",
+        "sourceTitle": "Order in Council 3562/1971",
+        "locator": "Page 1, abolition and end of the official trusteeship",
         "evidenceType": "original-order-in-council",
-        "notes": "The abolition order identifies a prior constitution instrument. Such an instrument may be a later reconstitution, and its Gazette publication date is not automatically its establishment date.",
         "kind": "unresolved",
         "disputed": false,
         "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1971-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1971#page=1",
+        "sourceTitle": "Order in Council 3562/1971",
+        "locator": "Page 1, abolition and end of the official trusteeship",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The order abolished the district and rescinded the official trustee’s appointment."
+      },
+      "notes": [
+        "The number 82 was later assigned to Coast Mountains in 1996."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 3562/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1971#page=1",
+          "locator": "Page 1, abolition and end of the official trusteeship"
+        },
+        {
+          "title": "Order in Council 4693/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4693_1971#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [
+        {
+          "date": "1955-08-26",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Chilcotin creation order dated",
+          "detail": "The later order cites this as the date of the order creating the district and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1971#page=1",
+          "sourceTitle": "Order in Council 3562/1971",
+          "locator": "Page 1, abolition and end of the official trusteeship",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-82-chilcotin",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 83,
+      "name": "Portage Mountain",
+      "established": {
+        "date": null,
+        "precision": "unknown",
+        "meaning": "The order creating Portage Mountain was dated 1962-11-05. Its effective date remains unverified.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3564_1971#page=1",
+        "sourceTitle": "Order in Council 3564/1971",
+        "locator": "Page 1, abolition, extension of Peace River North and final commencement clause",
+        "evidenceType": "original-order-in-council",
+        "kind": "unresolved",
+        "disputed": false,
+        "label": "Establishment date unverified"
+      },
+      "ended": {
+        "date": "1971-12-31",
+        "precision": "day",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4694_1971#page=1",
+        "sourceTitle": "Order in Council 4694/1971",
+        "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+        "evidenceType": "original-order-in-council",
+        "meaning": "The transfer order gives 1971-12-31 as the abolition date. The earlier order extending the boundaries of Peace River North came into operation on 1972-01-01."
+      },
+      "notes": [
+        "A different SD83 was created in 1996."
+      ],
+      "sources": [
+        {
+          "title": "Order in Council 3564/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3564_1971#page=1",
+          "locator": "Page 1, abolition, extension of Peace River North and final commencement clause"
+        },
+        {
+          "title": "Order in Council 4694/1971",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4694_1971#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        }
+      ],
+      "events": [
+        {
+          "date": "1962-11-05",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Portage Mountain creation order dated",
+          "detail": "The later order cites this as the date of the order creating the district and defining its boundaries. Its effective date remains unverified.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3564_1971#page=1",
+          "sourceTitle": "Order in Council 3564/1971",
+          "locator": "Page 1, abolition, extension of Peace River North and final commencement clause",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "id": "former-school-district-83-portage-mountain",
+      "current": false,
+      "aliases": [],
+      "assets": []
+    },
+    {
+      "number": 86,
+      "name": "Creston-Kaslo",
+      "established": {
+        "date": "1966-01-01",
+        "precision": "day",
+        "meaning": "The borrowing order dates the creation of SD86 Creston-Kaslo and confirms that it included all of SD5 Creston.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1382_1966#page=1",
+        "sourceTitle": "Order in Council 1382/1966",
+        "locator": "Page 1, first recital under sections 16 (c) and 16 (a)",
+        "evidenceType": "original-order-in-council",
+        "kind": "legal-creation",
+        "disputed": false,
+        "label": "Original creation"
       },
       "ended": {
         "date": "1996-12-02",
@@ -12745,7 +15989,9 @@ export const SCHOOL_DISTRICT_DATA = {
         "locator": "First page, opening effective-date clause and section 1",
         "evidenceType": "original-order-in-council"
       },
-      "notes": [],
+      "notes": [
+        "Order in Council 970/1996 cites an order published on 1966-12-23. The earlier creation of SD86 is documented separately. The effect of the later instrument still needs verification."
+      ],
       "sources": [
         {
           "title": "Order in Council 970/1996",
@@ -12753,15 +15999,77 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "First page, opening effective-date clause and section 1"
         },
         {
+          "title": "Order in Council 1382/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1382_1966#page=1",
+          "locator": "Page 1, first recital under sections 16 (c) and 16 (a)"
+        },
+        {
+          "title": "Order in Council 3557/1970",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3557_1970#page=1",
+          "locator": "Page 1, first two recitals confirming Order in Council 219/1966 and the transfer of property"
+        },
+        {
+          "title": "Order in Council 219/1966",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0219_1966#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+        },
+        {
+          "title": "British Columbia Gazette, 1966-01-06",
+          "url": "https://archive.org/details/governmentgazett0106gove/page/n8/mode/1up",
+          "locator": "Printed page 5, third column, Department of Education, creation and boundary definition of SD86 under section 16 (a) and (b)"
+        },
+        {
           "title": "Order in Council 970/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0970_1996",
           "locator": "First page, sections 1–5"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "date": "1966-01-01",
+          "precision": "day",
+          "type": "succession",
+          "title": "Creston and Kootenay Lake joined Creston-Kaslo",
+          "detail": "SD5 Creston and SD6 Kootenay Lake were abolished on 1965-12-31. Both joined SD86 the following day, when their assets and liabilities also passed to the new district.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0219_1966#page=1",
+          "sourceTitle": "Order in Council 219/1966",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 5,
+              "name": "Creston",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3144_1965#page=2",
+                "sourceTitle": "Order in Council 3144/1965",
+                "locator": "Page 2, attached minute on abolition of Creston and termination of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The district was abolished and the terms of its trustees ended."
+              }
+            },
+            {
+              "number": 6,
+              "name": "Kootenay Lake",
+              "ended": {
+                "date": "1965-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3145_1965#page=2",
+                "sourceTitle": "Order in Council 3145/1965",
+                "locator": "Page 2, attached minute on abolition of Kootenay Lake and termination of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The district was abolished and the terms of its trustees ended."
+              }
+            }
+          ]
+        }
+      ],
+      "aliases": [
+        "Creston-Kalso"
+      ],
       "id": "former-school-district-86-creston-kaslo",
       "current": false,
-      "aliases": [],
       "assets": [
         {
           "id": "sd86-creston-kaslo-1991",
@@ -12792,17 +16100,16 @@ export const SCHOOL_DISTRICT_DATA = {
       "number": 88,
       "name": "Terrace",
       "established": {
-        "date": null,
-        "precision": "unknown",
-        "meaning": "Original creation of this predecessor incarnation has not been separately verified.",
-        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0875_1996",
-        "sourceTitle": "Order in Council 875/1996",
-        "locator": "First page, section 1",
+        "date": "1968-01-01",
+        "precision": "day",
+        "meaning": "The district was created as School District No. 88 (Skeena-Cassiar). The first recital of the borrowing order confirms this effective date.",
+        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0296_1968#page=1",
+        "sourceTitle": "Order in Council 296/1968",
+        "locator": "Page 1, opening recital, Public Schools Act, section 16 (c) and (a)",
         "evidenceType": "original-order-in-council",
-        "notes": "The abolition order identifies a prior constitution instrument. Such an instrument may be a later reconstitution, and its Gazette publication date is not automatically its establishment date.",
-        "kind": "unresolved",
+        "kind": "legal-creation",
         "disputed": false,
-        "label": "Establishment date unverified"
+        "label": "Legal creation"
       },
       "ended": {
         "date": "1996-12-02",
@@ -12814,9 +16121,29 @@ export const SCHOOL_DISTRICT_DATA = {
         "evidenceType": "original-order-in-council"
       },
       "notes": [
-        "Abolished by this amalgamation order. The cited constitution in section 1 may be a later reconstitution, not the earliest institutional origin."
+        "The earlier SD53 Terrace joined SD88 in 1968. SD88 took the name Terrace in 1975 and joined SD80 Kitimat to form SD82 Coast Mountains in 1996."
       ],
       "sources": [
+        {
+          "title": "Order in Council 296/1968",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0296_1968#page=1",
+          "locator": "Page 1, opening recital, Public Schools Act, section 16 (c) and (a)"
+        },
+        {
+          "title": "Order in Council 242/1968",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0242_1968#page=1",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+        },
+        {
+          "title": "Order in Council 2594/1974",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2594_1974#page=1",
+          "locator": "Page 1, board resolution and final clause changing the name from Skeena-Cassiar to Terrace"
+        },
+        {
+          "title": "Order in Council 2593/1974",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2593_1974#page=1",
+          "locator": "Page 1, opening clause redefining the boundaries effective in 1975"
+        },
         {
           "title": "Order in Council 875/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0875_1996",
@@ -12828,27 +16155,117 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "First page, sections 1–5"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "date": "1968-01-01",
+          "precision": "day",
+          "type": "established",
+          "title": "Skeena-Cassiar established",
+          "detail": "The district was created as School District No. 88 (Skeena-Cassiar). The first recital of the borrowing order confirms this effective date.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0296_1968#page=1",
+          "sourceTitle": "Order in Council 296/1968",
+          "locator": "Page 1, opening recital, Public Schools Act, section 16 (c) and (a)",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1968-01-01",
+          "precision": "day",
+          "type": "succession",
+          "title": "Portland Canal and Terrace joined Skeena-Cassiar",
+          "detail": "SD51 Portland Canal and SD53 Terrace were abolished on 1967-12-31. SD88 included both former districts and took over their assets and liabilities the next day.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0242_1968#page=1",
+          "sourceTitle": "Order in Council 242/1968",
+          "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "number": 51,
+              "name": "Portland Canal",
+              "ended": {
+                "date": "1967-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0891_1967#page=2",
+                "sourceTitle": "Order in Council 891/1967",
+                "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The minute approved on 1967-03-20 abolished SD51 Portland Canal and ended its trustees’ terms on 1967-12-31."
+              }
+            },
+            {
+              "number": 53,
+              "name": "Terrace",
+              "ended": {
+                "date": "1967-12-31",
+                "precision": "day",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0892_1967#page=2",
+                "sourceTitle": "Order in Council 892/1967",
+                "locator": "Page 2, Council of Public Instruction minute on abolition and termination of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "The minute approved on 1967-03-20 abolished SD53 Terrace and ended its trustees’ terms on 1967-12-31."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1974-04-16",
+          "precision": "day",
+          "type": "board-resolution",
+          "title": "Trustees requested the name Terrace",
+          "detail": "The board resolved to apply for an order changing the district’s name from Skeena-Cassiar to Terrace.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2594_1974#page=1",
+          "sourceTitle": "Order in Council 2594/1974",
+          "locator": "Page 1, board resolution and final clause changing the name from Skeena-Cassiar to Terrace",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        },
+        {
+          "date": "1975-01-01",
+          "precision": "day",
+          "type": "renamed",
+          "title": "Skeena-Cassiar became Terrace",
+          "detail": "The order approved on 1974-08-02 changed the name of School District No. 88. Its number stayed the same.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2594_1974#page=1",
+          "sourceTitle": "Order in Council 2594/1974",
+          "locator": "Page 1, board resolution and final clause changing the name from Skeena-Cassiar to Terrace",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [],
+          "previousName": "Skeena-Cassiar"
+        },
+        {
+          "date": "1975-01-01",
+          "precision": "day",
+          "type": "boundary-change",
+          "title": "District boundaries redefined",
+          "detail": "A separate order approved on 1974-08-02 redefined the district’s boundaries on the day its new name took effect.",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2593_1974#page=1",
+          "sourceTitle": "Order in Council 2593/1974",
+          "locator": "Page 1, opening clause redefining the boundaries effective in 1975",
+          "evidenceType": "original-order-in-council",
+          "predecessors": []
+        }
+      ],
+      "aliases": [
+        "Skeena-Cassiar"
+      ],
       "id": "former-school-district-88-terrace",
       "current": false,
-      "aliases": [],
       "assets": []
     },
     {
       "number": 89,
       "name": "Shuswap",
       "established": {
-        "date": null,
-        "precision": "unknown",
-        "meaning": "Original creation of this predecessor incarnation has not been separately verified.",
-        "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0876_1996",
-        "sourceTitle": "Order in Council 876/1996",
-        "locator": "First page, section 1",
-        "evidenceType": "original-order-in-council",
-        "notes": "The abolition order identifies a prior constitution instrument. Such an instrument may be a later reconstitution, and its Gazette publication date is not automatically its establishment date.",
-        "kind": "unresolved",
+        "date": "1968-01-01",
+        "precision": "day",
+        "meaning": "The amended order created SD89 Shuswap on 1968-01-01.",
+        "sourceTitle": "British Columbia Gazette, 1967-12-28",
+        "sourceUrl": "https://archive.org/details/governmentgazett0107gove_m5t7/page/n1/mode/1up",
+        "locator": "Printed page 3168, Education, notice 7707, left column, section 16(a) and (b)",
+        "evidenceType": "gazette-notice",
+        "kind": "legal-creation",
         "disputed": false,
-        "label": "Establishment date unverified"
+        "label": "Legal creation"
       },
       "ended": {
         "date": "1996-12-02",
@@ -12860,7 +16277,7 @@ export const SCHOOL_DISTRICT_DATA = {
         "evidenceType": "original-order-in-council"
       },
       "notes": [
-        "Abolished by this amalgamation order. The cited constitution in section 1 may be a later reconstitution, not the earliest institutional origin."
+        "The change to the creation date also brought it in line with the transfer of the two former districts."
       ],
       "sources": [
         {
@@ -12869,12 +16286,115 @@ export const SCHOOL_DISTRICT_DATA = {
           "locator": "First page, opening effective-date clause and section 1"
         },
         {
+          "title": "British Columbia Gazette, 1967-12-28",
+          "url": "https://archive.org/details/governmentgazett0107gove_m5t7/page/n1/mode/1up",
+          "locator": "Printed page 3168, Education, notice 7707, left column, section 16(a) and (b)"
+        },
+        {
+          "title": "British Columbia Gazette, 1967-11-09",
+          "url": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n1/mode/1up",
+          "locator": "Printed page 2660, Education, notice 7618, last notice in middle column to p. 2661"
+        },
+        {
+          "title": "Order in Council 3797/1967",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3797_1967#page=1",
+          "locator": "Page 1, inclusion and both transfer clauses under section 176"
+        },
+        {
+          "title": "British Columbia Gazette, 1967-11-09",
+          "url": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n2/mode/1up",
+          "locator": "Printed page 2661, Education, notice 7618, left column, section 24(1) table"
+        },
+        {
+          "title": "Order in Council 3088/1968",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3088_1968#page=1",
+          "locator": "Page 1, first recital confirming creation on 1 January 1968 and inclusion of SD20"
+        },
+        {
           "title": "Order in Council 876/1996",
           "url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0876_1996",
           "locator": "First page, sections 1–5"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "date": "1967-11-02",
+          "precision": "day",
+          "type": "order-made",
+          "title": "First date set for Shuswap",
+          "detail": "The first order set 1967-12-31 as the creation date. An amendment moved it to the next day.",
+          "sourceTitle": "British Columbia Gazette, 1967-11-09",
+          "sourceUrl": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n1/mode/1up",
+          "locator": "Printed page 2660, Education, notice 7618, last notice in middle column to p. 2661",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        },
+        {
+          "date": "1967-12-11",
+          "precision": "day",
+          "type": "order-made",
+          "title": "Creation date moved to New Year’s Day",
+          "detail": "The amendment changed the date from 1967-12-31 to 1968-01-01.",
+          "sourceTitle": "British Columbia Gazette, 1967-12-28",
+          "sourceUrl": "https://archive.org/details/governmentgazett0107gove_m5t7/page/n1/mode/1up",
+          "locator": "Printed page 3168, Education, notice 7707, left column, section 16(a) and (b)",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        },
+        {
+          "date": "1968-01-01",
+          "precision": "day",
+          "type": "amalgamation",
+          "title": "Salmon Arm and Enderby formed Shuswap",
+          "detail": "SD20 Salmon Arm and SD78 Enderby joined SD89 Shuswap. Their assets and liabilities transferred that day.",
+          "sourceTitle": "Order in Council 3797/1967",
+          "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3797_1967#page=1",
+          "locator": "Page 1, inclusion and both transfer clauses under section 176",
+          "evidenceType": "original-order-in-council",
+          "predecessors": [
+            {
+              "id": "former-school-district-20-salmon-arm",
+              "number": 20,
+              "name": "Salmon Arm",
+              "ended": {
+                "date": "1967-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3375/1967",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3375_1967#page=2",
+                "locator": "Page 2, minute confirming the date of abolition and end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Salmon Arm School District was abolished on 1967-12-31."
+              }
+            },
+            {
+              "id": "former-school-district-78-enderby",
+              "number": 78,
+              "name": "Enderby",
+              "ended": {
+                "date": "1967-12-31",
+                "precision": "day",
+                "sourceTitle": "Order in Council 3376/1967",
+                "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3376_1967#page=2",
+                "locator": "Page 2, minute confirming the date of abolition and end of trustees’ terms",
+                "evidenceType": "original-order-in-council",
+                "meaning": "Enderby School District was abolished on 1967-12-31."
+              }
+            }
+          ]
+        },
+        {
+          "date": "1968-01-01",
+          "precision": "day",
+          "type": "school-board",
+          "title": "Nine trustees for seven areas",
+          "detail": "The new district’s first board had nine seats across seven areas.",
+          "sourceTitle": "British Columbia Gazette, 1967-11-09",
+          "sourceUrl": "https://archive.org/details/governmentgazett0107gove_u8k8/page/n2/mode/1up",
+          "locator": "Printed page 2661, Education, notice 7618, left column, section 24(1) table",
+          "evidenceType": "gazette-notice",
+          "predecessors": []
+        }
+      ],
       "id": "former-school-district-89-shuswap",
       "current": false,
       "aliases": [],
@@ -12967,6 +16487,19 @@ export const SCHOOL_DISTRICT_DATA = {
       "locator": "First page, sections 1–5"
     },
     {
+      "from": "former-school-district-8-slocan",
+      "to": "school-district-10",
+      "date": "1970-09-01",
+      "precision": "day",
+      "type": "partial-amalgamation",
+      "title": "Part of Slocan joined this district",
+      "detail": "Nelson and Arrow Lakes each took in part of Slocan. Operations continued under a trust from 1970-09-01 through 1970-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+      "sourceTitle": "Order in Council 492/1971",
+      "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+      "financialDate": "1971-01-01"
+    },
+    {
       "from": "former-school-district-9-castlegar",
       "to": "school-district-20",
       "date": "1996-12-02",
@@ -12989,6 +16522,30 @@ export const SCHOOL_DISTRICT_DATA = {
       "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0971_1996",
       "sourceTitle": "Order in Council 971/1996",
       "locator": "First page, sections 1–5"
+    },
+    {
+      "from": "former-school-district-82-chilcotin",
+      "to": "school-district-27",
+      "date": "1972-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Chilcotin joined Williams Lake",
+      "detail": "SD82 Chilcotin was abolished on 1971-12-31. SD27 Williams Lake took over its area, assets and liabilities the following day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4693_1971#page=1",
+      "sourceTitle": "Order in Council 4693/1971",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+    },
+    {
+      "from": "former-school-district-university-hill",
+      "to": "school-district-39",
+      "date": "1970-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "University Hill joined Vancouver",
+      "detail": "University Hill was abolished on 1969-12-31. SD39 Vancouver took over its area, assets and liabilities the following day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4123_1969#page=1",
+      "sourceTitle": "Order in Council 4123/1969",
+      "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
     },
     {
       "from": "former-school-district-12-grand-forks",
@@ -13039,6 +16596,18 @@ export const SCHOOL_DISTRICT_DATA = {
       "locator": "First page, sections 1–5"
     },
     {
+      "from": "former-school-district-58-mcbride",
+      "to": "school-district-57",
+      "date": "1970-07-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "McBride joined Prince George",
+      "detail": "Prince George took over the entire McBride school district, including its assets and liabilities. McBride had been abolished on 1970-06-30.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2131_1970#page=1",
+      "sourceTitle": "Order in Council 2131/1970",
+      "locator": "Page 1, first recital and transfer of assets and liabilities"
+    },
+    {
       "from": "former-school-district-17-princeton",
       "to": "school-district-58",
       "date": "1996-12-02",
@@ -13063,6 +16632,30 @@ export const SCHOOL_DISTRICT_DATA = {
       "locator": "First page, sections 1–5"
     },
     {
+      "from": "former-school-district-83-portage-mountain",
+      "to": "school-district-60",
+      "date": "1972-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Portage Mountain joined Peace River North",
+      "detail": "SD83 Portage Mountain was abolished on 1971-12-31. SD60 Peace River North took over its area, assets and liabilities the following day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/4694_1971#page=1",
+      "sourceTitle": "Order in Council 4694/1971",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+    },
+    {
+      "from": "former-school-district-belmont-park",
+      "to": "school-district-62",
+      "date": "1970-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Belmont Park joined Sooke",
+      "detail": "Belmont Park was abolished on 1969-12-31. SD62 Sooke took over its area, assets and liabilities the following day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3944_1969#page=1",
+      "sourceTitle": "Order in Council 3944/1969",
+      "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
+    },
+    {
       "from": "former-school-district-15-penticton",
       "to": "school-district-67",
       "date": "1996-12-02",
@@ -13085,6 +16678,67 @@ export const SCHOOL_DISTRICT_DATA = {
       "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0870_1996",
       "sourceTitle": "Order in Council 870/1996",
       "locator": "First page, sections 1–5"
+    },
+    {
+      "from": "former-school-district-67-ladysmith",
+      "to": "school-district-68",
+      "date": "1972-07-01",
+      "precision": "day",
+      "type": "partial-amalgamation",
+      "title": "Part of Ladysmith joined this district",
+      "detail": "Cowichan and Nanaimo each took in part of Ladysmith. Operations continued under a trust from 1972-07-01 through 1972-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+      "sourceTitle": "Order in Council 33/1973",
+      "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+      "financialDate": "1973-01-01"
+    },
+    {
+      "from": "former-school-district-sarita-river",
+      "to": "school-district-70",
+      "date": "1963-12-23",
+      "precision": "day",
+      "type": "asset-transfer-approved",
+      "title": "Transfer of Sarita River’s assets approved",
+      "detail": "Sarita River had already been abolished and its land had become part of SD70 Alberni. The transfer of its assets was approved on 1963-12-23.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3336_1963#page=1",
+      "sourceTitle": "Order in Council 3336/1963",
+      "locator": "Page 1, recital confirming prior abolition and inclusion of land, followed by approval of the transfer of assets"
+    },
+    {
+      "from": "former-school-district-79-ucluelet-tofino",
+      "to": "school-district-70",
+      "date": "1970-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Ucluelet-Tofino joined Alberni",
+      "detail": "SD79 Ucluelet-Tofino was abolished on 1969-12-31. SD70 Alberni took over its area, assets and liabilities the following day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1145_1970#page=1",
+      "sourceTitle": "Order in Council 1145/1970",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+    },
+    {
+      "from": "former-school-district-bamfield",
+      "to": "school-district-70",
+      "date": "1970-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Bamfield joined Alberni",
+      "detail": "Bamfield was abolished on 1969-12-31. SD70 Alberni took over its area, assets and liabilities the next day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1146_1970#page=1",
+      "sourceTitle": "Order in Council 1146/1970",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+    },
+    {
+      "from": "former-school-district-comox-airport",
+      "to": "school-district-71",
+      "date": "1969-09-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Comox Airport joined Courtenay",
+      "detail": "Comox Airport was abolished on 1969-08-31. SD71 Courtenay took over its area, assets and liabilities the following day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/2908_1969#page=1",
+      "sourceTitle": "Order in Council 2908/1969",
+      "locator": "Page 1, opening recital and section 176 transfer of assets and liabilities"
     },
     {
       "from": "former-school-district-24-kamloops",
@@ -13231,6 +16885,186 @@ export const SCHOOL_DISTRICT_DATA = {
       "locator": "First page, sections 1–5"
     },
     {
+      "from": "former-school-district-amai",
+      "to": "school-district-84",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Seven districts formed Vancouver Island West",
+      "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+      "sourceTitle": "Order in Council 3562/1964",
+      "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+    },
+    {
+      "from": "former-school-district-esperanza",
+      "to": "school-district-84",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Seven districts formed Vancouver Island West",
+      "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+      "sourceTitle": "Order in Council 3562/1964",
+      "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+    },
+    {
+      "from": "former-school-district-fair-harbour",
+      "to": "school-district-84",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Seven districts formed Vancouver Island West",
+      "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+      "sourceTitle": "Order in Council 3562/1964",
+      "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+    },
+    {
+      "from": "former-school-district-kyuquot",
+      "to": "school-district-84",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Seven districts formed Vancouver Island West",
+      "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+      "sourceTitle": "Order in Council 3562/1964",
+      "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+    },
+    {
+      "from": "former-school-district-muchalat",
+      "to": "school-district-84",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Seven districts formed Vancouver Island West",
+      "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+      "sourceTitle": "Order in Council 3562/1964",
+      "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+    },
+    {
+      "from": "former-school-district-tahsis-river",
+      "to": "school-district-84",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Seven districts formed Vancouver Island West",
+      "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+      "sourceTitle": "Order in Council 3562/1964",
+      "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+    },
+    {
+      "from": "former-school-district-zeballos",
+      "to": "school-district-84",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Seven districts formed Vancouver Island West",
+      "detail": "The minute created SD84 (Vancouver Island, West) from Amai, Esperanza, Fair Harbour, Kyuquot, Muchalat, Tahsis River and Zeballos. All seven were abolished on 1964-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3562_1964#page=3",
+      "sourceTitle": "Order in Council 3562/1964",
+      "locator": "Pages 2–3, attached minute, district list and opening clause on page 3 under section 16 (a) and (b)"
+    },
+    {
+      "from": "former-school-district-73-alert-bay",
+      "to": "school-district-85",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "succession",
+      "title": "Alert Bay and Quatsino joined Vancouver Island North",
+      "detail": "SD73 Alert Bay and SD74 Quatsino were abolished on 1964-12-31. The new district included both former districts and took over their assets and liabilities the next day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0237_1965#page=1",
+      "sourceTitle": "Order in Council 237/1965",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+    },
+    {
+      "from": "former-school-district-74-quatsino",
+      "to": "school-district-85",
+      "date": "1965-01-01",
+      "precision": "day",
+      "type": "succession",
+      "title": "Alert Bay and Quatsino joined Vancouver Island North",
+      "detail": "SD73 Alert Bay and SD74 Quatsino were abolished on 1964-12-31. The new district included both former districts and took over their assets and liabilities the next day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0237_1965#page=1",
+      "sourceTitle": "Order in Council 237/1965",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+    },
+    {
+      "from": "former-school-district-atlin",
+      "to": "school-district-87",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Six districts formed Stikine",
+      "detail": "Atlin, Good Hope Lake, Haines, Lower Post, McDame Creek and Telegraph Creek joined SD87. Their assets and liabilities transferred on the same day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+      "sourceTitle": "Order in Council 220/1966",
+      "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+    },
+    {
+      "from": "former-school-district-good-hope-lake",
+      "to": "school-district-87",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Six districts formed Stikine",
+      "detail": "Atlin, Good Hope Lake, Haines, Lower Post, McDame Creek and Telegraph Creek joined SD87. Their assets and liabilities transferred on the same day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+      "sourceTitle": "Order in Council 220/1966",
+      "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+    },
+    {
+      "from": "former-school-district-haines",
+      "to": "school-district-87",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Six districts formed Stikine",
+      "detail": "Atlin, Good Hope Lake, Haines, Lower Post, McDame Creek and Telegraph Creek joined SD87. Their assets and liabilities transferred on the same day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+      "sourceTitle": "Order in Council 220/1966",
+      "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+    },
+    {
+      "from": "former-school-district-lower-post",
+      "to": "school-district-87",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Six districts formed Stikine",
+      "detail": "Atlin, Good Hope Lake, Haines, Lower Post, McDame Creek and Telegraph Creek joined SD87. Their assets and liabilities transferred on the same day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+      "sourceTitle": "Order in Council 220/1966",
+      "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+    },
+    {
+      "from": "former-school-district-mcdame-creek",
+      "to": "school-district-87",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Six districts formed Stikine",
+      "detail": "Atlin, Good Hope Lake, Haines, Lower Post, McDame Creek and Telegraph Creek joined SD87. Their assets and liabilities transferred on the same day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+      "sourceTitle": "Order in Council 220/1966",
+      "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+    },
+    {
+      "from": "former-school-district-telegraph-creek",
+      "to": "school-district-87",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Six districts formed Stikine",
+      "detail": "Atlin, Good Hope Lake, Haines, Lower Post, McDame Creek and Telegraph Creek joined SD87. Their assets and liabilities transferred on the same day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0220_1966#page=1",
+      "sourceTitle": "Order in Council 220/1966",
+      "locator": "Page 1, names of the six districts, inclusion and both transfer clauses under section 176"
+    },
+    {
       "from": "former-school-district-55-burns-lake",
       "to": "school-district-91",
       "date": "1996-12-02",
@@ -13253,6 +17087,116 @@ export const SCHOOL_DISTRICT_DATA = {
       "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0877_1996",
       "sourceTitle": "Order in Council 877/1996",
       "locator": "First page, sections 1–5"
+    },
+    {
+      "from": "former-school-district-8-slocan",
+      "to": "former-school-district-7-nelson",
+      "date": "1970-09-01",
+      "precision": "day",
+      "type": "partial-amalgamation",
+      "title": "Part of Slocan joined this district",
+      "detail": "Nelson and Arrow Lakes each took in part of Slocan. Operations continued under a trust from 1970-09-01 through 1970-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0492_1971#page=1",
+      "sourceTitle": "Order in Council 492/1971",
+      "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+      "financialDate": "1971-01-01"
+    },
+    {
+      "from": "former-school-district-5-creston",
+      "to": "former-school-district-86-creston-kaslo",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "succession",
+      "title": "Creston and Kootenay Lake joined Creston-Kaslo",
+      "detail": "SD5 Creston and SD6 Kootenay Lake were abolished on 1965-12-31. Both joined SD86 the following day, when their assets and liabilities also passed to the new district.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0219_1966#page=1",
+      "sourceTitle": "Order in Council 219/1966",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+    },
+    {
+      "from": "former-school-district-6-kootenay-lake",
+      "to": "former-school-district-86-creston-kaslo",
+      "date": "1966-01-01",
+      "precision": "day",
+      "type": "succession",
+      "title": "Creston and Kootenay Lake joined Creston-Kaslo",
+      "detail": "SD5 Creston and SD6 Kootenay Lake were abolished on 1965-12-31. Both joined SD86 the following day, when their assets and liabilities also passed to the new district.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0219_1966#page=1",
+      "sourceTitle": "Order in Council 219/1966",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+    },
+    {
+      "from": "former-school-district-25-barriere",
+      "to": "former-school-district-24-kamloops",
+      "date": "1971-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Barriere joined Kamloops",
+      "detail": "SD25 Barriere was abolished on 1970-12-31. SD24 Kamloops took over its area, assets and liabilities the following day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0493_1971#page=1",
+      "sourceTitle": "Order in Council 493/1971",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176"
+    },
+    {
+      "from": "former-school-district-67-ladysmith",
+      "to": "former-school-district-65-cowichan",
+      "date": "1972-07-01",
+      "precision": "day",
+      "type": "partial-amalgamation",
+      "title": "Part of Ladysmith joined this district",
+      "detail": "Cowichan and Nanaimo each took in part of Ladysmith. Operations continued under a trust from 1972-07-01 through 1972-12-31.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0033_1973#page=1",
+      "sourceTitle": "Order in Council 33/1973",
+      "locator": "Page 1, abolition, partial amalgamation, operating trust and transfer under section 176",
+      "financialDate": "1973-01-01"
+    },
+    {
+      "from": "former-school-district-51-portland-canal",
+      "to": "former-school-district-88-terrace",
+      "date": "1968-01-01",
+      "precision": "day",
+      "type": "succession",
+      "title": "Portland Canal and Terrace joined Skeena-Cassiar",
+      "detail": "SD51 Portland Canal and SD53 Terrace were abolished on 1967-12-31. SD88 included both former districts and took over their assets and liabilities the next day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0242_1968#page=1",
+      "sourceTitle": "Order in Council 242/1968",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+    },
+    {
+      "from": "former-school-district-53-terrace",
+      "to": "former-school-district-88-terrace",
+      "date": "1968-01-01",
+      "precision": "day",
+      "type": "succession",
+      "title": "Portland Canal and Terrace joined Skeena-Cassiar",
+      "detail": "SD51 Portland Canal and SD53 Terrace were abolished on 1967-12-31. SD88 included both former districts and took over their assets and liabilities the next day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0242_1968#page=1",
+      "sourceTitle": "Order in Council 242/1968",
+      "locator": "Page 1, opening recital and transfer of assets and liabilities under section 176 of the Public Schools Act"
+    },
+    {
+      "from": "former-school-district-20-salmon-arm",
+      "to": "former-school-district-89-shuswap",
+      "date": "1968-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Salmon Arm and Enderby formed Shuswap",
+      "detail": "SD20 Salmon Arm and SD78 Enderby joined SD89 Shuswap. Their assets and liabilities transferred that day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3797_1967#page=1",
+      "sourceTitle": "Order in Council 3797/1967",
+      "locator": "Page 1, inclusion and both transfer clauses under section 176"
+    },
+    {
+      "from": "former-school-district-78-enderby",
+      "to": "former-school-district-89-shuswap",
+      "date": "1968-01-01",
+      "precision": "day",
+      "type": "amalgamation",
+      "title": "Salmon Arm and Enderby formed Shuswap",
+      "detail": "SD20 Salmon Arm and SD78 Enderby joined SD89 Shuswap. Their assets and liabilities transferred that day.",
+      "sourceUrl": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3797_1967#page=1",
+      "sourceTitle": "Order in Council 3797/1967",
+      "locator": "Page 1, inclusion and both transfer clauses under section 176"
     }
   ]
 }

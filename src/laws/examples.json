@@ -1,0 +1,416 @@
+{
+  "96113": {
+    "body:1": {
+      "title": "Regular wage calculations",
+      "description": "See which pay periods the BC model accepts when working out an hourly rate.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/RegularRate.lean#L40",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section1",
+      "kind": "Parameters",
+      "limits": "Check the wage basis and which hours count.",
+      "checkedWith": "4.37.0"
+    },
+    "body:16.1": {
+      "title": "General minimum wage",
+      "description": "Follow the dated table of BC hourly rates from 2024 through the 2026 change.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/MinimumWage.lean#L25",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section16.1",
+      "kind": "Parameters",
+      "limits": "The table stores amounts in cents and stops in May 2027. Check for a prescribed job category.",
+      "checkedWith": "4.37.0"
+    },
+    "body:16.2": {
+      "title": "Annual wage adjustments",
+      "description": "Compare the June changes in the general wage table with the statutory adjustment dates.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/MinimumWage.lean#L25",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section16.2",
+      "kind": "Parameters",
+      "limits": "The model stores dated rates. It does not derive the annual BC index here.",
+      "checkedWith": "4.37.0"
+    },
+    "body:34": {
+      "title": "Reporting for work",
+      "description": "The scheduled shift length selects a two-hour or four-hour minimum in the model.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/MinimumWage.lean#L123",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section34",
+      "kind": "Parameters",
+      "limits": "Check exceptions, including work interruptions beyond the employer’s control.",
+      "checkedWith": "4.37.0"
+    },
+    "body:37": {
+      "title": "Averaging overtime",
+      "description": "See how a schedule and actual hours split into regular time, time and a half, and double time.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Overtime.lean#L183",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section37",
+      "kind": "Calculation",
+      "limits": "Check whether a valid averaging agreement covers the work. The examples below the function use minutes.",
+      "checkedWith": "4.37.0"
+    },
+    "body:40": {
+      "title": "Ordinary overtime",
+      "description": "See the daily and weekly thresholds the model uses for BC.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Overtime.lean#L40",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section40",
+      "kind": "Parameters",
+      "limits": "Check averaging agreements, occupations and exclusions before using these values.",
+      "checkedWith": "4.37.0"
+    },
+    "body:44": {
+      "title": "Qualifying for a statutory holiday",
+      "description": "The BC entry records the ordinary 15-day test and the 30-day employment period.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Holiday.lean#L55",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section44",
+      "kind": "Parameters",
+      "limits": "The statute also gives a route for employees under an averaging agreement.",
+      "checkedWith": "4.37.0"
+    },
+    "body:45": {
+      "title": "Average holiday pay",
+      "description": "The model divides eligible wages by the supplied number of days to calculate average pay.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Holiday.lean#L73",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section45",
+      "kind": "Calculation",
+      "limits": "Check the 30-day window, eligible wages, days and overtime exclusion separately.",
+      "checkedWith": "4.37.0"
+    },
+    "body:46": {
+      "title": "Working on a statutory holiday",
+      "description": "See how the BC calculation separates holiday pay from premium pay for hours worked.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Holiday.lean#L84",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section46",
+      "kind": "Calculation",
+      "limits": "Eligibility, holiday pay and the regular rate are inputs to this step.",
+      "checkedWith": "4.37.0"
+    },
+    "body:57": {
+      "title": "Length of annual vacation",
+      "description": "Compare the two-week and three-week values in the BC service table.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Vacation.lean#L25",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section57",
+      "kind": "Parameters",
+      "limits": "Check the first year of service and the timing of the vacation separately.",
+      "checkedWith": "4.37.0"
+    },
+    "body:58": {
+      "title": "Vacation pay",
+      "description": "See the vacation pay percentages in the BC service table.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Vacation.lean#L25",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section58",
+      "kind": "Parameters",
+      "limits": "Check eligibility and which wages enter the calculation.",
+      "checkedWith": "4.37.0"
+    },
+    "body:63": {
+      "title": "Individual termination",
+      "description": "See how the BC model translates length of service into weeks of compensation.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Termination.lean#L71",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section63",
+      "kind": "Parameters",
+      "limits": "Check liability, exceptions, notice and the treatment of exact anniversaries separately.",
+      "checkedWith": "4.37.0"
+    },
+    "body:64": {
+      "title": "Group terminations",
+      "description": "Compare the BC notice periods for groups starting at 50, 101 and 301 employees.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Termination.lean#L147",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96113_01#section64",
+      "kind": "Parameters",
+      "limits": "The location, time window and covered employees must be established separately.",
+      "checkedWith": "4.37.0"
+    }
+  },
+  "396_95": {
+    "body:16": {
+      "title": "Daily rates for live-in workers",
+      "description": "The table lists daily rates for live-in home support workers and camp leaders.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/MinimumWage.lean#L64",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/396_95#section16",
+      "kind": "Parameters",
+      "limits": "Check the job definition and the date of the adjustment.",
+      "checkedWith": "4.37.0"
+    },
+    "body:17": {
+      "title": "Resident caretaker pay",
+      "description": "See how the table separates a base amount, a per-suite rate and a large-building rate.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/MinimumWage.lean#L66",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/396_95#section17",
+      "kind": "Parameters",
+      "limits": "Check the suite count and the applicable date.",
+      "checkedWith": "4.37.0"
+    },
+    "body:18": {
+      "title": "Hand-harvest piece rates",
+      "description": "The model lists crop-specific amounts by bin, weight or other unit.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/MinimumWage.lean#L70",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/396_95#section18",
+      "kind": "Parameters",
+      "limits": "Check the harvest date, crop, unit and vacation pay treatment.",
+      "checkedWith": "4.37.0"
+    },
+    "body:18.2": {
+      "title": "Delivery work",
+      "description": "Compare the dated hourly delivery rates with the regulation’s engaged-time rule.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/MinimumWage.lean#L69",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/396_95#section18.2",
+      "kind": "Parameters",
+      "limits": "The table alone cannot determine engaged time or the amount of a shortfall.",
+      "checkedWith": "4.37.0"
+    },
+    "body:37.3": {
+      "title": "Long-haul and short-haul trucks",
+      "description": "The BC entries distinguish weekly and daily overtime thresholds for two types of truck driver.",
+      "url": "https://github.com/amacgregor/lean-employment-ca/blob/3c39c2d318961cdc05d1db198b95169592545efb/Employment/Overtime.lean#L82",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/396_95#section37.3",
+      "kind": "Parameters",
+      "limits": "Confirm which occupation and exemptions apply.",
+      "checkedWith": "4.37.0"
+    }
+  },
+  "18042": {
+    "body:8": {
+      "title": "Employer health tax",
+      "description": "Inspect a worked BC example using annual payroll above the ordinary upper threshold.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L209",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section8",
+      "kind": "Worked example",
+      "limits": "The example assumes the payroll figure is BC remuneration.",
+      "checkedWith": "4.37.0"
+    },
+    "body:10": {
+      "title": "Ordinary employer exemption",
+      "description": "See the BC exemption amount stored alongside the tax rates.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L72",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section10",
+      "kind": "Parameters",
+      "limits": "Separate rules apply to associated, charitable and non-profit employers.",
+      "checkedWith": "4.37.0"
+    },
+    "body:11": {
+      "title": "Tax in the middle band",
+      "description": "Follow the calculation for payroll between the exemption and the upper threshold.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L101",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section11",
+      "kind": "Calculation",
+      "limits": "BC-specific rates and thresholds are set on line 72.",
+      "checkedWith": "4.37.0"
+    },
+    "body:12": {
+      "title": "Part-year employer",
+      "description": "Compare three worked examples of thresholds scaled to part of a year.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L229",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section12",
+      "kind": "Worked example",
+      "limits": "Verify permanent establishment dates and the applicable division.",
+      "checkedWith": "4.37.0"
+    },
+    "body:17": {
+      "title": "Associated employers",
+      "description": "See how the group’s days affect the exemption used in the BC calculation.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L188",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section17",
+      "kind": "Calculation",
+      "limits": "The caller supplies the association and group totals.",
+      "checkedWith": "4.37.0"
+    },
+    "body:18": {
+      "title": "Allocation of a group exemption",
+      "description": "Check how the BC calculation limits the supplied exemption share.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L189",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section18",
+      "kind": "Calculation",
+      "limits": "A valid allocation agreement and each member’s entitlement require separate evidence.",
+      "checkedWith": "4.37.0"
+    },
+    "body:20": {
+      "title": "Charitable employer exemption",
+      "description": "Compare the separate BC charitable employer thresholds with the ordinary thresholds above.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L73",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section20",
+      "kind": "Parameters",
+      "limits": "Check the employer’s status, locations and applicable division.",
+      "checkedWith": "4.37.0"
+    },
+    "body:21": {
+      "title": "Charitable employer tax",
+      "description": "See a worked example for a charity with $2.5 million in payroll.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L210",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section21",
+      "kind": "Worked example",
+      "limits": "The amount falls within the model’s middle band for this class of employer.",
+      "checkedWith": "4.37.0"
+    },
+    "body:22": {
+      "title": "Part-year charity",
+      "description": "The charity flag picks a different threshold schedule before the model adjusts for days.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/PayrollTax.lean#L186",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18042#section22",
+      "kind": "Calculation",
+      "limits": "Check charitable status, qualifying locations and dates separately.",
+      "checkedWith": "4.37.0"
+    }
+  },
+  "96378": {
+    "body:2.02": {
+      "title": "Additional property transfer tax",
+      "description": "The model applies an additional rate to a supplied taxable share of residential value.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L72",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96378_01#section2.02",
+      "kind": "Calculation",
+      "limits": "The 2025 example requires separate evidence of location, purchaser status and exemptions.",
+      "checkedWith": "4.35.0"
+    },
+    "body:3": {
+      "title": "General property transfer tax",
+      "description": "Inspect the three value bands in the model of a BC freehold property transfer.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L59",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96378_01#section3",
+      "kind": "Calculation",
+      "limits": "The example uses 2025 assumptions. Check transaction type, valuation and exemptions.",
+      "checkedWith": "4.35.0"
+    },
+    "body:3.01": {
+      "title": "High-value residential transfers",
+      "description": "See the extra amount calculated on residential value above $3 million.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L71",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96378_01#section3.01",
+      "kind": "Calculation",
+      "limits": "The model relies on supplied 2025 classification and valuation facts.",
+      "checkedWith": "4.35.0"
+    },
+    "body:6": {
+      "title": "First-time buyer relief",
+      "description": "The model reduces first-time buyer relief within a specified property value range.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L83",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96378_01#section6",
+      "kind": "Calculation",
+      "limits": "The 2025 model takes the eligible share as input. Check the qualifying facts separately.",
+      "checkedWith": "4.35.0"
+    },
+    "body:12.03": {
+      "title": "New housing relief",
+      "description": "Follow the model’s gradual reduction of relief for higher-value new housing.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L85",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96378_01#section12.03",
+      "kind": "Calculation",
+      "limits": "Check the date and qualifying share. This example uses 2025 assumptions.",
+      "checkedWith": "4.35.0"
+    },
+    "body:15": {
+      "title": "Residential transfers to relatives",
+      "description": "Inspect the calculation for an eligible share of a related residential transfer.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L80",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96378_01#section15",
+      "kind": "Calculation",
+      "limits": "The 2025 model requires separate evidence of family relationship and other eligibility conditions.",
+      "checkedWith": "4.35.0"
+    }
+  },
+  "vanch": {
+    "body:220.": {
+      "title": "City Clerk",
+      "description": "By-law 14606 links its definition of City Clerk to this section of the Charter.",
+      "url": "https://github.com/EdibleMass/lean-Vancouver-law/blob/bf99fe322b734b8d97433bd16b0f353da6191223/VancouverLaw/Gen/Bylaw14606.lean#L387",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/vanch_00_multi#section220.",
+      "kind": "Citation",
+      "limits": "This branch checks a citation target in a municipal sample. Check the current by-law and Charter separately.",
+      "checkedWith": "4.33.1"
+    },
+    "body:305.": {
+      "title": "City Building Inspector",
+      "description": "By-law 14606 links its definition of City Building Inspector to this section of the Charter.",
+      "url": "https://github.com/EdibleMass/lean-Vancouver-law/blob/bf99fe322b734b8d97433bd16b0f353da6191223/VancouverLaw/Gen/Bylaw14606.lean#L386",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/vanch_00_multi#section305.",
+      "kind": "Citation",
+      "limits": "This branch checks a citation target in a municipal sample. Check the current by-law and Charter separately.",
+      "checkedWith": "4.33.1"
+    },
+    "body:455.": {
+      "title": "Business promotion schemes",
+      "description": "By-law 12655 links its definition of a business promotion scheme to this Charter section.",
+      "url": "https://github.com/EdibleMass/lean-Vancouver-law/blob/bf99fe322b734b8d97433bd16b0f353da6191223/VancouverLaw/Gen/Bylaw12655.lean#L212",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/vanch_00_multi#section455.",
+      "kind": "Citation",
+      "limits": "This branch checks a citation target in a municipal sample. Check the current by-law and Charter separately.",
+      "checkedWith": "4.33.1"
+    }
+  },
+  "96215": {
+    "body:4.301": {
+      "title": "BC tax reduction credit",
+      "description": "The BC payroll calculation reduces the credit as income passes the supplied thresholds.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/Rules/Provinces.lean#L56",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_00_multi#section4.301",
+      "kind": "Calculation",
+      "limits": "Payroll withholding is an estimate. Check the tax year, indexed amounts and final return separately.",
+      "checkedWith": "4.37.0"
+    }
+  },
+  "19001": {
+    "body:209": {
+      "title": "Annual maximum wage rate",
+      "description": "Inspect the annual BC maximum earnings table used for workers’ compensation assessments.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/Rules/WorkersComp.lean#L30",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/19001_00_multi#section209",
+      "kind": "Parameters",
+      "limits": "The table stores amounts for 2024 through 2027. It does not calculate the annual adjustment.",
+      "checkedWith": "4.37.0"
+    },
+    "body:246": {
+      "title": "Assessable payroll",
+      "description": "A worked BC example applies the annual maximum separately to two workers.",
+      "url": "https://github.com/amacgregor/lean-payroll-ca/blob/9b64a2f3678eefe2f8d6ace69ec4a746c06042cd/TaxLean/Rules/WorkersComp.lean#L104",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/19001_00_multi#section246",
+      "kind": "Worked example",
+      "limits": "Check whether the amounts are assessable earnings. The employer’s premium rate is a separate input.",
+      "checkedWith": "4.37.0"
+    }
+  },
+  "12035": {
+    "body:34": {
+      "title": "Ordinary sales tax rate",
+      "description": "The sales tax table assigns BC the ordinary seven per cent rate.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/Consumption.lean#L80",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12035_00_multi#section34",
+      "kind": "Parameters",
+      "limits": "The model covers selected purchases in 2025. Check special rates, exemptions and the purchase date.",
+      "checkedWith": "4.35.0"
+    },
+    "body:37": {
+      "title": "Buying goods in BC",
+      "description": "See how a 2025 model estimates provincial sales tax from a basket of ordinary goods.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/Consumption.lean#L102",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12035_00_multi#section37",
+      "kind": "Calculation",
+      "limits": "Check the place of sale, product classification, exemptions and whether amounts include tax.",
+      "checkedWith": "4.35.0"
+    }
+  },
+  "74_88": {
+    "body:16": {
+      "title": "Residential improvements",
+      "description": "The 2025 transfer tax model accepts a separate value for residential improvements.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L74",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/74_88#section16",
+      "kind": "Required input",
+      "limits": "The model needs an input value. Check the regulation’s valuation formula and supporting assessment.",
+      "checkedWith": "4.35.0"
+    },
+    "body:17": {
+      "title": "Land value excluding improvements",
+      "description": "The transfer model uses the land value separately when accounting for a parcel’s area.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L75",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/74_88#section17",
+      "kind": "Required input",
+      "limits": "Check the value of the transferred interest and the regulation’s formula separately.",
+      "checkedWith": "4.35.0"
+    },
+    "body:17.02": {
+      "title": "Additional transfer tax rate",
+      "description": "The model calculates an additional amount using the 20 per cent rate and a supplied taxable share.",
+      "url": "https://github.com/lexifina/lean-tax-models/blob/4771f36b001581fd91cce1a6bb836fdf4b467364/global/americas/ca/lean/CaGlobal/BcTransfer.lean#L72",
+      "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/74_88#section17.02",
+      "kind": "Calculation",
+      "limits": "Check area, date, purchaser, exemptions and the taxable residential value. This is a 2025 model.",
+      "checkedWith": "4.35.0"
+    }
+  }
+}

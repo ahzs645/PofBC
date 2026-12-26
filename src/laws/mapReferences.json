@@ -1,0 +1,978 @@
+{
+  "trails": [
+    {
+      "id": "road",
+      "title": "When BC changed sides",
+      "question": "Why did Prince George keep right while Victoria still kept left?",
+      "pgmaps": "https://pgmaps.ahmadjalil.com/projects/bc-rule-of-road/",
+      "inspect": "Choose Two notices on the map. Compare the December 1 poster, December 3 assent and the 6 a.m. change on January 1, 1922.",
+      "caution": "The map reconstructs the districts. The reader shows a modern comparison. The two historical Acts establish the dates.",
+      "collection": "Keep to the right · 1921 notice",
+      "origin": {
+        "key": "96318",
+        "site": "body:150"
+      },
+      "related": null,
+      "collectionLink": {
+        "view": "posters",
+        "poster": "rule-of-road-1921"
+      }
+    },
+    {
+      "id": "stops",
+      "title": "How often does the bus stop?",
+      "question": "Do 32 arrival records mean 32 buses can take you onward?",
+      "pgmaps": "https://pgmaps.ahmadjalil.com/bc-assessment/?sixUnitTransit=1",
+      "inspect": "Find Route 15 at UNBC Exchange Bay A. PGMaps counted 16 onward departures in each busiest weekend window after separating terminating trips.",
+      "caution": "PGMaps tested a December 2026 timetable. Its counting method is an interpretation. Check the law, the parcel and exemptions separately.",
+      "collection": "BC Transit · the loop",
+      "origin": {
+        "key": "262_2023",
+        "site": "body:2"
+      },
+      "related": {
+        "key": "r15001",
+        "site": "body:481.3"
+      },
+      "collectionLink": {
+        "view": "gallery",
+        "logos": "bc-transit",
+        "mark": "bct-loop-colour"
+      }
+    },
+    {
+      "id": "wells",
+      "title": "One pit, two footprints",
+      "question": "Which question changes when you move from a gravel pit to its road?",
+      "pgmaps": "https://pgmaps.ahmadjalil.com/dev/forestry/legal-review/?scenario=wells-gravel-pit",
+      "inspect": "Compare the Wells gravel pit with its access road. PGMaps points to section 26 for aggregate removal and section 18 for roads.",
+      "caution": "Opening this example can add two cases to the PGMaps review. Confirm the land status and evidence for each footprint before applying a provision.",
+      "collection": "Agricultural Land Commission",
+      "origin": {
+        "key": "30_2019",
+        "site": "body:26"
+      },
+      "related": {
+        "key": "30_2019",
+        "site": "body:18"
+      },
+      "collectionLink": {
+        "view": "government",
+        "year": "2026",
+        "node": "agricultural-land-commission"
+      }
+    },
+    {
+      "id": "watershed",
+      "title": "Two numbers for Bivouac Creek",
+      "question": "Why does the same page call the creek F-7-010 and F-7-009?",
+      "pgmaps": "https://pgmaps.ahmadjalil.com/dev/forestry/eca/",
+      "inspect": "In the watershed tool, find the Bivouac Unit 1 example. Compare the heading and Table 1 on page 5 of the Fort St. James order with the BC Timber Sales review copy.",
+      "caution": "The example is a synthetic rectangle. Confirm the identifier with the district. The two-unit percentage and the Unit 1 harvest restriction are separate tests.",
+      "collection": "BC Timber Sales · wordmarks",
+      "origin": {
+        "key": "582_2004",
+        "site": "body:14"
+      },
+      "related": null,
+      "collectionLink": {
+        "view": "gallery",
+        "logos": "bcts"
+      }
+    },
+    {
+      "id": "dry",
+      "title": "Dry Creek on two dates",
+      "question": "What can a rule check tell you before its earliest stored version?",
+      "pgmaps": "https://pgmaps.ahmadjalil.com/dev/legal-rules/?scenario=dry-creek",
+      "inspect": "Switch between June 24, 2013 and September 17, 2014. PGMaps lacks a rule version for the first date and flags the 40-hectare test for review on the second.",
+      "caution": "The example uses 362.9 hectares as a trial input. The Board’s report discusses landscape evidence. The software cannot establish compliance.",
+      "collection": "Forest Practices Board",
+      "origin": {
+        "key": "14_2004",
+        "site": "body:64"
+      },
+      "related": {
+        "key": "02069",
+        "site": "body:136"
+      },
+      "collectionLink": {
+        "view": "government",
+        "year": "2026",
+        "node": "forest-practices-board"
+      }
+    }
+  ],
+  "documents": {
+    "03058": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/00_03058_01",
+        "source": "docs/legal-coverage-book.md#L1630",
+        "count": 1
+      }
+    ],
+    "02036": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02036_01",
+        "source": "docs/forestry-ground-instruments.md#L346",
+        "count": 4
+      },
+      {
+        "site": "body:20",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02036_01#section20",
+        "source": "src/pages/legal-review/pit/zoningAlr.ts#L18",
+        "count": 2
+      }
+    ],
+    "02069": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01",
+        "source": "docs/forestry-crown-grazing.md#L127",
+        "count": 6
+      },
+      {
+        "site": "body:15.1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section15.1",
+        "source": "docs/research/fom-retention-validation.md#L9",
+        "count": 1
+      },
+      {
+        "site": "body:15.3",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section15.3",
+        "source": "src/lib/legal/review/approvalRouting.ts#L136",
+        "count": 1
+      },
+      {
+        "site": "body:20.23",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section20.23",
+        "source": "docs/research/fom-retention-validation.md#L19",
+        "count": 1
+      },
+      {
+        "site": "body:22.1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section22.1",
+        "source": "src/lib/legal/review/approvalRouting.ts#L107",
+        "count": 3
+      },
+      {
+        "site": "body:22.11",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section22.11",
+        "source": "src/pages/legal-review/pit/access.ts#L23",
+        "count": 1
+      },
+      {
+        "site": "body:22.12",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section22.12",
+        "source": "src/pages/legal-review/pit/access.ts#L24",
+        "count": 1
+      },
+      {
+        "site": "body:23.1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section23.1",
+        "source": "src/pages/legal-review/pit/access.ts#L25",
+        "count": 1
+      },
+      {
+        "site": "body:52",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_01#section52",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L40",
+        "count": 1
+      },
+      {
+        "site": "",
+        "form": "history",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02069_pit",
+        "source": "docs/forestry-permits-history.md#L35",
+        "count": 2
+      }
+    ],
+    "03017": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03017_01",
+        "source": "docs/legal-coverage-book.md#L1678",
+        "count": 1
+      }
+    ],
+    "03026": [
+      {
+        "site": "body:8",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03026_02#section8",
+        "source": "src/pages/legal-review/pit/zoning.ts#L173",
+        "count": 1
+      },
+      {
+        "site": "body:35",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03026_03#section35",
+        "source": "src/pages/legal-review/pit/access.ts#L16",
+        "count": 1
+      }
+    ],
+    "03053": [
+      {
+        "site": "body:6",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03053_02#section6",
+        "source": "src/pages/legal-review/pit/environment.ts#L359",
+        "count": 1
+      },
+      {
+        "site": "body:40",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03053_04#section40",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L30",
+        "count": 2
+      }
+    ],
+    "03080": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03080_01",
+        "source": "docs/legal-coverage-book.md#L1740",
+        "count": 1
+      }
+    ],
+    "04044": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/04044_01",
+        "source": "src/pages/legal-review/pit/access.ts#L6",
+        "count": 1
+      },
+      {
+        "site": "body:48",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/04044_01#section48",
+        "source": "src/pages/legal-review/pit/access.ts#L10",
+        "count": 2
+      },
+      {
+        "site": "body:62",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/04044_01#section62",
+        "source": "src/pages/legal-review/pit/access.ts#L11",
+        "count": 1
+      }
+    ],
+    "04071": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/04071_01",
+        "source": "docs/forestry-crown-grazing.md#L129",
+        "count": 4
+      }
+    ],
+    "375_96": [
+      {
+        "site": "",
+        "form": "attachment via 375_96_04",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/128_2022_Sch%202",
+        "source": "src/pages/legal-review/pit/siteHistory.ts#L7",
+        "count": 1
+      },
+      {
+        "site": "body:3",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/375_96_01#section3",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L30",
+        "count": 2
+      }
+    ],
+    "14015": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14015",
+        "source": "docs/forestry-ground-instruments.md#L357",
+        "count": 5
+      },
+      {
+        "site": "body:11",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14015#section11",
+        "source": "src/pages/legal-review/pit/environment.ts#L259",
+        "count": 1
+      },
+      {
+        "site": "body:6",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14015#section6",
+        "source": "src/pages/legal-review/pit/environment.ts#L299",
+        "count": 1
+      }
+    ],
+    "14_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004",
+        "source": "docs/forestry-crown-grazing.md#L128",
+        "count": 15
+      },
+      {
+        "site": "body:1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section1",
+        "source": ".agents/skills/pgmaps-lidar-hydrology/SKILL.md#L23",
+        "count": 3
+      },
+      {
+        "site": "body:106.2",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section106.2",
+        "source": "src/lib/legal/review/approvalRouting.ts#L171",
+        "count": 1
+      },
+      {
+        "site": "body:12.1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section12.1",
+        "source": "docs/forestry-patch-scenarios.md#L350",
+        "count": 1
+      },
+      {
+        "site": "body:12.5",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section12.5",
+        "source": "docs/forestry-patch-scenarios.md#L350",
+        "count": 1
+      },
+      {
+        "site": "body:4.51",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section4.51",
+        "source": "docs/forestry-patch-scenarios.md#L350",
+        "count": 1
+      },
+      {
+        "site": "body:47",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section47",
+        "source": "docs/forestry-road-design/stream-screening.md#L28",
+        "count": 3
+      },
+      {
+        "site": "body:50",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section50",
+        "source": "docs/research/stream-planning/source-audit-2026-11-07.md#L23",
+        "count": 1
+      },
+      {
+        "site": "body:51",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section51",
+        "source": "docs/research/stream-planning/source-audit-2026-11-07.md#L24",
+        "count": 1
+      },
+      {
+        "site": "body:64",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section64",
+        "source": "docs/research/point-in-time-backtest-2026-11-28.md#L195",
+        "count": 2
+      },
+      {
+        "site": "body:66",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section66",
+        "source": "docs/forestry-patch-scenarios.md#L348",
+        "count": 2
+      },
+      {
+        "site": "body:86",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section86",
+        "source": "docs/forestry-patch-scenarios.md#L356",
+        "count": 2
+      },
+      {
+        "site": "body:91",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section91",
+        "source": "src/lib/legal/review/approvalRouting.ts#L152",
+        "count": 3
+      },
+      {
+        "site": "body:92",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004#section92",
+        "source": "src/lib/legal/review/approvalRouting.ts#L160",
+        "count": 1
+      },
+      {
+        "site": "",
+        "form": "history",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/14_2004_pit",
+        "source": "docs/forestry-patch-scenarios.md#L346",
+        "count": 3
+      }
+    ],
+    "168_90": [
+      {
+        "site": "body:11.3",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/168_90#section11.3",
+        "source": "src/pages/legal-review/pit/wildlife.ts#L50",
+        "count": 1
+      }
+    ],
+    "16_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/16_2004",
+        "source": "docs/forestry-ground-instruments.md#L360",
+        "count": 1
+      }
+    ],
+    "18051": [
+      {
+        "site": "body:10",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18051#section10",
+        "source": "src/pages/legal-review/pit/environment.ts#L164",
+        "count": 1
+      },
+      {
+        "site": "body:9",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18051#section9",
+        "source": "src/pages/legal-review/pit/environment.ts#L50",
+        "count": 1
+      }
+    ],
+    "182_2007": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/182_2007",
+        "source": "docs/legal-coverage-book.md#L2084",
+        "count": 1
+      }
+    ],
+    "19_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/19_2004",
+        "source": "docs/forestry-crown-grazing.md#L131",
+        "count": 4
+      }
+    ],
+    "21_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/21_2004",
+        "source": "docs/legal-coverage-book.md#L2158",
+        "count": 1
+      },
+      {
+        "site": "body:52",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/21_2004#section52",
+        "source": "docs/research/fom-retention-validation.md#L26",
+        "count": 1
+      }
+    ],
+    "243_2019": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/243_2019",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L28",
+        "count": 1
+      },
+      {
+        "site": "body:10",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/243_2019#section10",
+        "source": "src/pages/legal-review/pit/environment.ts#L47",
+        "count": 2
+      },
+      {
+        "site": "body:4",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/243_2019#section4",
+        "source": "src/pages/legal-review/pit/environment.ts#L162",
+        "count": 1
+      },
+      {
+        "site": "body:5",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/243_2019#section5",
+        "source": "src/pages/legal-review/pit/environment.ts#L48",
+        "count": 2
+      },
+      {
+        "site": "",
+        "form": "history",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/243_2019_pit",
+        "source": "src/pages/legal-review/pit/environment.ts#L49",
+        "count": 1
+      }
+    ],
+    "253_2000": [
+      {
+        "site": "body:3",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/253_2000#section3",
+        "source": "src/pages/legal-review/pit/wildlife.ts#L51",
+        "count": 1
+      }
+    ],
+    "262_2023": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/262_2023",
+        "source": "src/maps/bcassessment/bylaws/sources.ts#L46",
+        "count": 1
+      },
+      {
+        "site": "body:2",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/262_2023#section2",
+        "source": "src/maps/bcassessment/bylaws/sources.ts#L60",
+        "count": 5
+      },
+      {
+        "site": "body:3",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/262_2023#section3",
+        "source": "src/maps/bcassessment/bylaws/sources.ts#L63",
+        "count": 2
+      }
+    ],
+    "30_2019": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/30_2019",
+        "source": "docs/forestry-ground-instruments.md#L347",
+        "count": 4
+      },
+      {
+        "site": "body:18",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/30_2019#section18",
+        "source": "src/pages/legal-review/pit/zoningAlr.ts#L21",
+        "count": 1
+      },
+      {
+        "site": "body:26",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/30_2019#section26",
+        "source": "src/pages/legal-review/pit/zoningAlr.ts#L21",
+        "count": 2
+      }
+    ],
+    "320_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/320_2004",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L29",
+        "count": 2
+      }
+    ],
+    "36_2016": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/36_2016",
+        "source": "docs/legal-coverage-book.md#L2136",
+        "count": 1
+      },
+      {
+        "site": "body:35",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/36_2016#section35",
+        "source": "src/pages/legal-review/pit/environment.ts#L300",
+        "count": 1
+      },
+      {
+        "site": "body:38",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/36_2016#section38",
+        "source": "src/pages/legal-review/pit/environment.ts#L260",
+        "count": 1
+      }
+    ],
+    "371_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/371_2004",
+        "source": "docs/legal-coverage-book.md#L2120",
+        "count": 1
+      }
+    ],
+    "372_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/372_2004",
+        "source": "docs/legal-coverage-book.md#L2073",
+        "count": 1
+      }
+    ],
+    "57_2020": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/57_2020",
+        "source": "docs/research/non-public-records-for-exceptions-2026-11-24.md#L269",
+        "count": 1
+      }
+    ],
+    "582_2004": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/582_2004",
+        "source": "docs/forestry-ground-instruments.md#L345",
+        "count": 3
+      }
+    ],
+    "96103": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96103_01",
+        "source": "docs/forestry-ground-instruments.md#L349",
+        "count": 2
+      }
+    ],
+    "96117": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96117_01",
+        "source": "docs/forestry-ground-instruments.md#L350",
+        "count": 2
+      }
+    ],
+    "96157": [
+      {
+        "site": "",
+        "form": "entry",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_00",
+        "source": "docs/research/non-public-records-for-exceptions-2026-11-24.md#L274",
+        "count": 1
+      },
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_00_multi",
+        "source": "docs/forestry-ground-instruments.md#L340",
+        "count": 3
+      },
+      {
+        "site": "body:115",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_00_multi#section115",
+        "source": "src/lib/legal/review/approvalRouting.ts#L120",
+        "count": 1
+      },
+      {
+        "site": "body:119.5",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_00_multi#section119.5",
+        "source": "src/lib/legal/review/approvalRouting.ts#L98",
+        "count": 1
+      },
+      {
+        "site": "body:121",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_00_multi#section121",
+        "source": "src/lib/legal/review/approvalRouting.ts#L81",
+        "count": 1
+      },
+      {
+        "site": "",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_01",
+        "source": "docs/forestry-ground-instruments.md#L106",
+        "count": 1
+      },
+      {
+        "site": "",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_03",
+        "source": "docs/forestry-ground-instruments.md#L355",
+        "count": 1
+      },
+      {
+        "site": "",
+        "form": "history",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96157_pit",
+        "source": "docs/forestry-permits-history.md#L60",
+        "count": 2
+      }
+    ],
+    "96161": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96161_01",
+        "source": "docs/legal-coverage-book.md#L1684",
+        "count": 1
+      }
+    ],
+    "96165": [
+      {
+        "site": "",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96165_08",
+        "source": "docs/research/non-public-records-for-exceptions-2026-11-24.md#L307",
+        "count": 1
+      }
+    ],
+    "96187": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96187_01",
+        "source": "docs/research/non-public-records-for-exceptions-2026-11-24.md#L270",
+        "count": 1
+      },
+      {
+        "site": "body:12.1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96187_01#section12.1",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L29",
+        "count": 2
+      },
+      {
+        "site": "body:12.4",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96187_01#section12.4",
+        "source": "src/pages/legal-review/pit/environment.ts#L388",
+        "count": 1
+      }
+    ],
+    "96245": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96245_01",
+        "source": "docs/forestry-crown-grazing.md#L130",
+        "count": 6
+      },
+      {
+        "site": "body:28",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96245_01#section28",
+        "source": "src/pages/legal-review/pit/mining.ts#L98",
+        "count": 1
+      },
+      {
+        "site": "body:39",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96245_01#section39",
+        "source": "src/pages/legal-review/pit/access.ts#L28",
+        "count": 1
+      },
+      {
+        "site": "body:50",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96245_01#section50",
+        "source": "src/pages/legal-review/pit/mining.ts#L99",
+        "count": 1
+      }
+    ],
+    "96292": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96292_01",
+        "source": "docs/forestry-ground-instruments.md#L356",
+        "count": 2
+      },
+      {
+        "site": "body:1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96292_01#section1",
+        "source": "src/pages/legal-review/pit/mining.ts#L97",
+        "count": 1
+      }
+    ],
+    "96293": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96293_01",
+        "source": "docs/legal-coverage-book.md#L1701",
+        "count": 3
+      }
+    ],
+    "96294": [
+      {
+        "site": "body:1",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96294_01#section1",
+        "source": "src/pages/legal-review/pit/access.ts#L27",
+        "count": 1
+      }
+    ],
+    "96300": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96300_01",
+        "source": "docs/legal-coverage-book.md#L1718",
+        "count": 1
+      }
+    ],
+    "96344": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96344_01",
+        "source": "docs/forestry-ground-instruments.md#L348",
+        "count": 3
+      }
+    ],
+    "96488": [
+      {
+        "site": "",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96488_01",
+        "source": "docs/research/non-public-records-for-exceptions-2026-11-24.md#L271",
+        "count": 1
+      },
+      {
+        "site": "body:34",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96488_01#section34",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L29",
+        "count": 2
+      }
+    ],
+    "99_2013": [
+      {
+        "site": "body:8",
+        "form": "document",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99_2013#section8",
+        "source": "docs/research/wells-gravel-pit-legal-coverage.md#L24",
+        "count": 2
+      }
+    ],
+    "r15001": [
+      {
+        "site": "",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14",
+        "source": "src/maps/bcassessment/bylaws/sources.ts#L45",
+        "count": 3
+      },
+      {
+        "site": "body:473",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section473",
+        "source": "src/pages/legal-review/pit/zoning.ts#L128",
+        "count": 2
+      },
+      {
+        "site": "body:479",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section479",
+        "source": "src/pages/legal-review/pit/zoning.ts#L75",
+        "count": 1
+      },
+      {
+        "site": "body:481.3",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section481.3",
+        "source": "src/maps/bcassessment/bylaws/sources.ts#L54",
+        "count": 3
+      },
+      {
+        "site": "body:481.4",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section481.4",
+        "source": "src/maps/bcassessment/bylaws/sources.ts#L55",
+        "count": 4
+      },
+      {
+        "site": "body:488",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section488",
+        "source": "src/pages/legal-review/pit/zoning.ts#L126",
+        "count": 1
+      },
+      {
+        "site": "body:525.2",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section525.2",
+        "source": "src/maps/bcassessment/bylaws/sources.ts#L58",
+        "count": 1
+      },
+      {
+        "site": "body:528",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section528",
+        "source": "src/maps/bcassessment/bylaws/zoningHistory.ts#L11",
+        "count": 2
+      },
+      {
+        "site": "body:529",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section529",
+        "source": "src/maps/bcassessment/bylaws/zoningHistory.ts#L12",
+        "count": 1
+      },
+      {
+        "site": "body:530",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section530",
+        "source": "src/maps/bcassessment/bylaws/zoningHistory.ts#L13",
+        "count": 1
+      },
+      {
+        "site": "body:533",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section533",
+        "source": "src/maps/bcassessment/bylaws/zoningHistory.ts#L14",
+        "count": 1
+      },
+      {
+        "site": "body:534",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section534",
+        "source": "src/maps/bcassessment/bylaws/zoningHistory.ts#L16",
+        "count": 1
+      },
+      {
+        "site": "body:547",
+        "form": "part",
+        "publisher": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/r15001_14#section547",
+        "source": "src/maps/bcassessment/bylaws/zoningHistory.ts#L15",
+        "count": 2
+      }
+    ]
+  }
+}

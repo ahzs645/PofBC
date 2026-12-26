@@ -484,8 +484,9 @@ const localBodies = localFiles.flatMap((name) => read(name).records).map((record
     ...(record.names?.length ? { names: record.names.map(({ name, from, to, source, locator }) => [name, from ?? null, to ?? null, sourceIndex(source ?? record.source), locator ?? null]) } : {}),
     // [from, rule, source, locator]: the board and its electors as each instrument set them.
     governance: (record.governance ?? []).map(({ from, rule, source, locator }) => [String(from), rule, sourceIndex(source ?? record.source), locator ?? null]),
-    // [to, type, date, scope, conditions, source, locator]: an asset transfer, which is not succession.
-    transfers: (record.transfers ?? []).map(({ to, type, date, scope, conditions, source, locator }) => [to, type, date ?? null, scope ?? null, conditions ?? null, sourceIndex(source ?? record.source), locator ?? null]),
+    // The register also stores a deadline in date. Preserve both and the original recipient text.
+    transfers: (record.transfers ?? []).map(({ to, type, date, scope, conditions, source, locator, deadline, recipientId }) =>
+      [to, type, date ?? null, scope ?? null, conditions ?? null, sourceIndex(source ?? record.source), locator ?? null, deadline ?? null, recipientId ?? null]),
     description: record.description ?? null,
     source: sourceIndex(record.source)
   }
@@ -591,7 +592,7 @@ const lines = [
   '',
   '/** Local bodies (regional hospital districts, hospital improvement districts): their own register,',
   ' *  shown on a layer of their own and never under a ministry. `governance` is [from, rule, source,',
-  ' *  locator]; `transfers` [to, type, date, scope, conditions, source, locator]. */',
+  ' *  locator]; `transfers` [to, type, date, scope, conditions, source, locator, deadline, recipientId]. */',
   'export const LOCAL_BODIES = [',
   ...localBodies.map((body) => `  ${json(body)},`),
   ']',

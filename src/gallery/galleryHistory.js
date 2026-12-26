@@ -155,3 +155,15 @@ for (const collection of GALLERY_COLLECTIONS.filter(({ id }) => DEPARTMENTAL_COL
 
 export const galleryHistoryOf = (id) => historyByBody.get(id) ?? noHistory
 export const hasGalleryHistory = (id) => historyByBody.has(id)
+
+/** Follow the same body's profile when the collection itself gives no Government year. */
+export const collectionGraphTarget = ({ graphNode: node, graphYear: year }) => {
+  if (!node) return null
+  if (year) return { node, year }
+  const profile = identitySubjectById(node)
+  if (profile?.graphNode === null) return null
+  if (profile?.graphNode !== node || !profile.graphYear) return { node }
+  // An untraced end still has a place in the default diagram.
+  const body = HISTORICAL_BODIES.find((record) => record.id === node)
+  return body && !body.ended ? { node } : { node, year: profile.graphYear }
+}

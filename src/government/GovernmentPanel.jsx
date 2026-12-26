@@ -1,3 +1,5 @@
+import { lawsForBody } from '../laws/links.js'
+import { OrganizationLaws } from './OrganizationLaws.jsx'
 // The panel beside the diagram: what the chosen body is, who leads it, where it came from and what
 // it went into, generation by generation (bodyFamily.js) — and,
 // for a ministry, its mark as it would have been set in the year on screen.
@@ -21,7 +23,7 @@ import { PayTotals } from './PayTotals.jsx'
 import { LogoCard } from './LogoCard.jsx'
 import { SurveyMarkersCard } from '../survey-markers/SurveyMarkersCard.jsx'
 import { StoryText } from './StoryText.jsx'
-import { lifespanOf, ministryAt, officeHoldersTo, pathToPeople, periodsOf, PRESENT_YEAR } from './snapshot.js'
+import { hospitalTransfersFor, lifespanOf, ministryAt, officeHoldersTo, pathToPeople, periodsOf, PRESENT_YEAR } from './snapshot.js'
 import { ElectionStages, EventsCard, EvidenceCard, ParliamentCard, RelationsCard, StaffingCard } from './AtlasCards.jsx'
 import { BodyLinksCard } from './BodyLinksCard.jsx'
 import { LegislationCard } from './LegislationCards.jsx'
@@ -61,6 +63,34 @@ export const usePreloadSalaries = () => {
 }
 
 const BRANCH_LABELS = { legislative: 'Legislative', executive: 'Executive', judicial: 'Judicial' }
+
+const HospitalTransfers = ({ id }) => {
+  const rows = hospitalTransfersFor(id)
+  if (!rows.length) return null
+  return (
+    <section className="gov-card">
+      <h2 className="gov-card__heading">Asset transfers</h2>
+      {rows.some((row) => row.deadline) && (
+        <p className="gov-muted">A deadline shows when a transfer was due. Its completion date is unconfirmed.</p>
+      )}
+      <ul className="gov-evidence__list gov-links">
+        {rows.map(({ direction, other, subject, scope, conditions, deadline, date }) => (
+          <li key={`${direction}-${other.name}-${date}`}>
+            <span><strong>{deadline ? 'Due by ' : ''}{formatDate(deadline ?? date)}</strong> · {subject}</span>
+            <span>
+              {direction}{' '}
+              {other.place
+                ? <SiteLink to={other.place}>{other.name} · {formatDate(other.place.year)} diagram</SiteLink>
+                : other.name}
+            </span>
+            {scope && <span className="gov-muted">{datesInText(scope)}</span>}
+            {conditions && <span className="gov-muted">{datesInText(conditions)}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 const years = (episode) => (episode.to ? `${episode.from}–${episode.to}` : `${episode.from}–`)
 
@@ -780,6 +810,9 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
           </p>
         )}
         <OrganizationLinks body={node} />
+        {lawsForBody(node.id).map(({ label, to }) => (!to.portfolio || present) && (
+          <p className="gov-links" key={label}><SiteLink to={to}>§ {label} →</SiteLink></p>
+        ))}
         {courtPlaceForGovernmentBody(node.id) && (
           <p className="gov-links"><SiteLink to={courtPlaceForGovernmentBody(node.id)}>Current court and tribunal routes →</SiteLink></p>
         )}
@@ -918,6 +951,8 @@ export const EntityCard = ({ node, government, theme, onSelect, onJump, onJumpBo
       <Suspense fallback={null}><Salaries key={node.id} node={node} year={year} /></Suspense>
       <PayTotals id={node.id} />
       <Suspense fallback={null}><Money key={node.id} node={node} year={year} /></Suspense>
+      <HospitalTransfers id={node.id} />
+      {present && <OrganizationLaws id={node.id} />}
       <EventsCard events={node.events} day={day} />
       {onOpenInstrument && <LegislationCard node={node} onOpen={onOpenInstrument} />}
       {isMinistry && <MinistryTimeline node={node} year={year} onJump={onJump} />}

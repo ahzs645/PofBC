@@ -460,6 +460,7 @@ const Detail = ({ holder, onBack, titleRef }) => (
         )}
       </div>
     </header>
+    {holder.id === 'british-columbia' && <p><SiteLink to={{ view: 'laws', law: '96380', section: 'body:1' }}>The provincial arms in BC law →</SiteLink></p>}
     <RelatedFlags view="arms" id={holder.id} />
     {holder.id === PROVINCE.id
       ? <Story />
