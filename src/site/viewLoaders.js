@@ -13,6 +13,7 @@ export const VIEW_LOADERS = {
   'school-districts': () => import('../schools/SchoolDistrictsView.jsx'),
   police: () => import('../police/PoliceView.jsx'),
   'fire-departments': () => import('../fire/FireDepartmentsView.jsx'),
+  'first-nations': () => import('../nations/FirstNationsView.jsx'),
   courts: () => import('../courts/CourtsView.jsx'),
   parties: () => import('../parties/PartiesView.jsx'),
   // The government diagram carries a century and a half of ministries with it.

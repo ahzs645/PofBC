@@ -20,7 +20,7 @@ export function SiblingDirectory({ directory: { id, label, to, sample }, theme }
             cover={(
               <span className="gallery__art gallery__art--cover" data-ground="page">
                 <img className="gallery__collected-image gallery__collected-image--clean" src={assetUrl(record.art[theme === 'dark' ? 'dark' : 'light'])}
-                  alt="" loading="lazy" style={{ '--logo-scale': logoScale(record.aspect) }} />
+                  data-plate={record.plate && record.plate === theme ? '' : undefined} alt="" loading="lazy" style={{ '--logo-scale': logoScale(record.aspect) }} />
               </span>
             )} />
         ))}

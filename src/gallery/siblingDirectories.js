@@ -2,7 +2,7 @@
 // like its categories: a few logos, and "View all" to the directory itself.
 //
 // The four logos of each are written out here, not read from the directory, so the gallery does not
-// load every party's, police service's and fire department's records to draw twelve tiles. siblingDirectories.test.js
+// load every party's, police service's, Nation's and fire department's records to draw sixteen tiles. siblingDirectories.test.js
 // keeps the names, addresses and files in step with the directories. `aspect` is the drawing's width
 // over its height, which sizes it as the gallery sizes its own (tileArt.js).
 
@@ -16,7 +16,23 @@ const fire = (id, label, aspect, light, dark = light) => ({
   id, label, aspect, to: { view: 'fire-departments', fire: id }, art: { light: `fire-departments/display/${light}`, dark: `fire-departments/display/${dark}` }
 })
 
+// A Nation's logo is never recoloured, so on the dark page it stands on a light plate (`plate`).
+const nation = (id, label, aspect, file) => ({
+  id, label, aspect, plate: 'dark', to: { view: 'first-nations', nation: id }, art: { light: `first-nations/logos/${file}`, dark: `first-nations/logos/${file}` }
+})
+
 export const SIBLING_DIRECTORIES = [
+  {
+    id: 'first-nations',
+    label: 'First Nations',
+    to: { view: 'first-nations' },
+    sample: [
+      nation('haisla', 'Haisla Nation', 3.27, 'haisla-logo.svg'),
+      nation('shishalh', 'shíshálh Nation', 3.33, 'shishalh-logo.svg'),
+      nation('tlaamin', 'Tla’amin Nation', 1.15, 'tlaamin-logo.svg'),
+      nation('tlowitsis', 'Tlowitsis Nation', 1.83, 'tlowitsis-logo.svg')
+    ]
+  },
   {
     id: 'parties',
     label: 'Political parties',

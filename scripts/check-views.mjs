@@ -8,6 +8,7 @@ const CHECKS = [
   'check-parties-render.mjs',
   'check-school-district-render.mjs',
   'check-fire-departments-render.mjs',
+  'check-first-nations-render.mjs',
   'check-courts-render.mjs',
   'check-flags-render.mjs',
   'check-bc-electric-railway-render.mjs',

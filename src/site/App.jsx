@@ -21,6 +21,7 @@ const EventsView = lazyView('events', 'EventsView')
 const SchoolDistrictsView = lazyView('school-districts', 'SchoolDistrictsView')
 const PoliceView = lazyView('police', 'PoliceView')
 const FireDepartmentsView = lazyView('fire-departments', 'FireDepartmentsView')
+const FirstNationsView = lazyView('first-nations', 'FirstNationsView')
 const CourtsView = lazyView('courts', 'CourtsView')
 const PartiesView = lazyView('parties', 'PartiesView')
 const GovernmentView = lazyView('government', 'GovernmentView')
@@ -80,6 +81,7 @@ import { GALLERY_PLACE_KEYS } from '../gallery/galleryPlace.js'
 import { FLAG_PLACE_KEYS } from '../flags/flagPlace.js'
 import { COURTS_PLACE_KEYS } from '../courts/courtsPlaceKeys.js'
 import { FIRE_PLACE_KEYS } from '../fire/firePlace.js'
+import { NATION_PLACE_KEYS } from '../nations/nationPlace.js'
 import { retiredPatchUrl } from '../patches/retiredPatches.js'
 import { movedPinPlace, movedPinUrl } from '../pins/photoRecords.js'
 import { movedStickerPlace, movedStickerUrl } from '../stickers/stickerPlace.js'
@@ -206,6 +208,7 @@ const writeView = (view) => {
   for (const key of FLAG_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of COURTS_PLACE_KEYS) url.searchParams.delete(key)
   for (const key of FIRE_PLACE_KEYS) url.searchParams.delete(key)
+  for (const key of NATION_PLACE_KEYS) url.searchParams.delete(key)
   if (/^#tourism-/.test(url.hash) || ['#hydro-title', '#province-title'].includes(url.hash)) url.hash = ''
   if (view !== 'generator') url.searchParams.set('view', view)
   writeHistory(url)
@@ -413,6 +416,12 @@ export const App = () => {
       {view === 'police' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading police services…</p>}>
           <PoliceView key={visit} />
+        </Suspense>
+      )}
+
+      {view === 'first-nations' && (
+        <Suspense fallback={<p className="gallery__intro" role="status">Loading First Nations…</p>}>
+          <FirstNationsView key={visit} />
         </Suspense>
       )}
 

@@ -5,14 +5,27 @@ import { SIBLING_DIRECTORIES } from './siblingDirectories.js'
 import { partyById, partyPlace } from '../parties/parties.js'
 import { PARTY_DISPLAY } from '../parties/partyDisplay.js'
 import { fireDepartmentById, fireDepartmentPlace, primaryFireLogo } from '../fire/departments.js'
+import { nationById, nationPlace, primaryNationLogo } from '../nations/nations.js'
 import { policeRecordById } from '../police/catalogue.js'
 
 const publicFile = (file) => new URL(`../../public/${file}`, import.meta.url)
-const [parties, police, fire] = SIBLING_DIRECTORIES
+const [nations, parties, police, fire] = SIBLING_DIRECTORIES
 
 test('each directory shows a full row of four, as the gallery’s categories do', () => {
-  assert.deepEqual(SIBLING_DIRECTORIES.map(({ id }) => id), ['parties', 'police', 'fire-departments'])
+  assert.deepEqual(SIBLING_DIRECTORIES.map(({ id }) => id), ['first-nations', 'parties', 'police', 'fire-departments'])
   for (const { sample } of SIBLING_DIRECTORIES) assert.equal(new Set(sample.map(({ id }) => id)).size, 4)
+})
+
+test('a Nation’s tile has the name, address and logo the First Nations view gives it, as published', () => {
+  for (const { id, label, to, art, plate } of nations.sample) {
+    const record = nationById(id)
+    assert.equal(label, record?.name, id)
+    assert.deepEqual(to, nationPlace(record), id)
+    const logo = primaryNationLogo(record)
+    assert.deepEqual(art, { light: logo.file, dark: logo.file }, id)
+    assert.equal(logo.ground, 'light', id)
+    assert.equal(plate, 'dark', `${id}: a logo for a light ground needs its plate on the dark page`)
+  }
 })
 
 test('a party’s tile has the name, address and logo the Parties view gives it', () => {

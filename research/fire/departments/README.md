@@ -90,7 +90,7 @@ The **Emblem** filter on the directory lists the departments without one. The ma
 ink that would disappear into the light or dark page redrawn (only Victoria's seal needs it, on
 dark). The page shows those copies with no ground of their own; the download is the published
 file. Raster emblems keep a ground, the gallery's soft light well on the dark page.
-`scripts/build_fire_previews.py` writes a WebP preview (at most 480 px on the long side) for each
+`scripts/build_directory_previews.py fire-departments` writes a WebP preview (at most 480 px on the long side) for each
 raster emblem. `scripts/build-fire-departments.mjs` fails if a file's hash, preview, derivation or
 source is missing. It also fails if a hall is assigned twice or not at all, or if a file in
 `public/fire-departments/logos` is not used.
