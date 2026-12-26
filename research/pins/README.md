@@ -19,14 +19,15 @@
 
 ## What became a pin
 
-Nearly all of the `ready`, `new-part` and `better-photo` listings are now pins on the site, and so are the single pins shown in the lots. Each module in [`artwork/pins/archive/pins`](../../artwork/pins/archive/pins) names the listings it came from. Thirty-one of those 657 listings were left:
+Nearly all of the `ready`, `new-part` and `better-photo` listings are now pins on the site, and so are the single pins shown in the lots. Each module in [`artwork/pins/archive/pins`](../../artwork/pins/archive/pins) names the listings it came from. Thirty-six of those 657 listings were left:
 
 | Why | Listings |
 |---|---|
-| First Nations art or a Nation's own emblem: ask first | 137809281430, 153553039812, 178536288978, 187839407901, 198140050312, 206204250313, 257716937017, 257734506129, 257839209336, 265714360783, 326009071476, 401832781062 |
+| First Nations art or a Nation's own emblem: ask first | 128250895684, 137809281430, 153553039812, 178536288978, 187839407901, 198140050312, 206204250313, 257716937017, 257723366860, 257734506129, 257839209336, 265714360783, 326009071476, 336721734327, 401832781062, 900093498053 |
 | The Olympic rings or the 2010 emblem is a main device | 116684287565, 137978448192, 206139277776, 226645701960, 265815394332, 325669821737, 365165987599, 366894106001, 366900885724, 366904585107, 820516834543 |
 | Current licensed merchandise or a commercial cartoon | 156149389216, 158207137890 |
 | Sculpted all round, which the builder does not make | 115679948506, 366617043875, 396110592630, 840221869687 |
+| Richmond Hill, Ontario, not British Columbia | 860250711493 |
 | The photograph is too poor to read | 227415361172, 336927658361 |
 
 Of the 36 lots and other objects, 17 held pins worth drawing. Cloth patches that would suit the Patches shelf: 860207882638 (Forest Service compliance and enforcement), 940058652515 (BC Wildfire Service), 206735682132 (BC Rail Police) and the three on the jacket in 287731788703.
