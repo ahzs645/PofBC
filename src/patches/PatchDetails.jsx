@@ -5,16 +5,7 @@ import { SiteLink } from '../site/navigation.jsx'
 import { historyOf } from './patchHistory.js'
 import { CERTAINTY, postersForPatch } from '../posters/connections.js'
 
-/** The images a design was seen in: one per source (S27-O01 and S27-O03 are both source S27). */
-export const photosOf = (patch) => {
-  const photos = new Map()
-  for (const { id, sourceUrl } of patch.sightings ?? []) {
-    const photo = id.replace(/-O\d+$/, '')
-    if (!photos.has(photo)) photos.set(photo, { photo, sourceUrl, ids: [] })
-    photos.get(photo).ids.push(id)
-  }
-  return [...photos.values()]
-}
+export { photosOf } from './patchPhotos.js'
 
 /** Cited historical context, a Forest Oval's own history, dated specimens and related badge photographs. */
 export function PatchHistory({ patch }) {

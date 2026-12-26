@@ -55,6 +55,6 @@ export const WEEKLY_SOURCE_SUBJECTS = [
     { aliases: ['PCTIA'], current: false }),
   subject('workers-compensation-appeal-tribunal', 'Workers’ Compensation Appeal Tribunal', 'administrative-tribunal', 'regulators-administration',
     'The former italic and upright wordmarks are documented separately from the later overlapping-W design.',
-    [['2003 issuer report · letterhead and signature', 'https://www.wcat.bc.ca/app/uploads/sites/638/2020/11/03_annual_report.pdf#page=6']],
+    [['WCAT 2003 annual report · italic letterhead on PDF page 1', 'https://www.wcat.bc.ca/app/uploads/sites/638/2020/11/03_annual_report.pdf#page=1']],
     { aliases: ['WCAT'], graphNode: 'sub-workers-compensation-appeal-tribunal' }),
 ]

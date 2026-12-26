@@ -5,6 +5,7 @@ import { GALLERY_COLLECTIONS, entriesOfNode } from './collections.js'
 import { COLLECTION_RESEARCH, nodesOf } from './collectedCollections.js'
 import { COMMISSION_FAMILY, COMMISSION_HISTORIES, commissionById } from './commissionHistory.js'
 import { COLLECTING } from './collectingData.js'
+import { withPublicationSightings } from './publicationSightings.js'
 
 export const COVERAGE_STATES = {
   'native-vector': { label: 'Vector artwork held', description: 'At least one source vector is in the gallery. This does not establish every era or an adoption date.' },
@@ -115,7 +116,8 @@ const additionalCommissions = COMMISSION_HISTORIES.filter(({ id }) => !registere
   nextAction: 'Locate a dated publication bearing this commission’s own artwork.'
 }))
 
-export const IDENTITY_COVERAGE = buildIdentityCoverage([...registered, ...additionalCommissions], GALLERY_COLLECTIONS)
+const subjectsWithEvidence = [...registered, ...additionalCommissions].map(withPublicationSightings)
+export const IDENTITY_COVERAGE = buildIdentityCoverage(subjectsWithEvidence, GALLERY_COLLECTIONS)
   .map((subject) => !subject.hasArtwork && subject.sourceLocated
     ? { ...subject, state: 'source-located', stateLabel: COVERAGE_STATES['source-located'].label }
     : subject)

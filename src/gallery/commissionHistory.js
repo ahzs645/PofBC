@@ -201,7 +201,8 @@ export const COMMISSION_HISTORIES = [
     id: 'private-post-secondary-education-commission', name: 'Private Post-Secondary Education Commission', period: '1990–2004', graphYear: 2003,
     history: 'Registered and regulated private post-secondary institutions.',
     outcome: 'Continued as the Private Career Training Institutions Agency, incorporated November 22, 2004, which received all its assets and liabilities.',
-    sources: [source('Private Career Training Institutions Agency, financial statements 2016-17, note 1', 'https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2016-17/sup-e/private-career-training-fs-2016-17.pdf'), source('BC Registries (OrgBook BC), Private Post-Secondary Education Commission', 'https://orgbook.gov.bc.ca/entity/PA0000364')]
+    relations: [{ subject: 'private-career-training-institutions-agency', type: 'predecessor-of', label: 'Continued as the agency in 2004' }],
+    sources: [source('Private Career Training Institutions Agency, financial statements 2016-17, note 1 on PDF p. 8', 'https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2016-17/sup-e/private-career-training-fs-2016-17.pdf#page=8'), source('BC Registries (OrgBook BC), Private Post-Secondary Education Commission', 'https://orgbook.gov.bc.ca/entity/PA0000364')]
   },
   {
     id: 'bc-vegetable-marketing-commission', name: 'British Columbia Vegetable Marketing Commission', period: '1980 marketing scheme', atlas: false,
