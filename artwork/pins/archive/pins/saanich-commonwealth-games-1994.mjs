@@ -37,7 +37,11 @@ export default {
     return [
       k.layer('Ground', k.p(this.cut, WHITE)),
       k.layer('Rim', k.p('M14 50H264Q274 50 274 62V210Q274 221 262 221H14Q3 221 3 210V62Q3 50 14 50Z', 'none', g, 8), k.p(this.cut, 'none', g, 6)),
-      k.layer('Arms', k.p(k.traced(ID, 'arms'), g, g, 0.6), k.p(k.traced(ID, 'brown'), BROWN), k.p(k.traced(ID, 'green'), GREEN), k.p(k.traced(ID, 'blue'), BLUE), k.p('M27 108L48 96L50 103L30 112ZM132 104L146 111L149 106L134 97Z', '#4a86d0', g, 1)),
+      k.layer('Arms', k.p(k.traced(ID, 'arms'), g, g, 0.6), k.p(k.traced(ID, 'brown'), BROWN), k.p(k.traced(ID, 'green'), GREEN),
+        k.p('M76 70Q86 62 97 66Q92 76 98 90L88 98L78 90Q82 78 76 70Z', '#c3c6d0', g, 2),
+        k.p('M62 98L78 94Q88 104 98 94L114 98Q112 116 118 128Q126 146 112 156L88 168L64 156Q50 146 58 128Q64 116 62 98Z', BLUE, g, 3),
+        k.p('M61 114H115V126H59Z', GREEN, g, 2), k.p('M55 140Q60 145 65 140T76 140T87 140T98 140T109 140T121 140Q122 150 112 156L88 168L64 156Q54 150 55 140Z', GREEN, g, 2),
+        k.p('M68 104H80V108H86V114H82V118H78V113H66ZM94 104H106V108H112V114H108V118H104V113H92Z M88 130Q93 126 95 132L96 146L100 158L90 160L84 156L88 146Z M66 152L76 148L80 151L72 155Z', g), k.p('M27 108L48 96L50 103L30 112ZM132 104L146 111L149 106L134 97Z', '#4a86d0', g, 1)),
       k.layer('Swan', k.p('M70 26Q78 22 86 29Q90 22 102 19Q118 20 116 34Q108 46 114 60L96 64L76 62Q74 48 70 40Z', g), k.p(k.traced(ID, 'swan'), WHITE)),
       k.layer('Ribbon', short, loop, long),
       k.layer('Lettering', k.text('SAANICH', { x: 85, y: 211, h: 15, w: 78, ...word }), k.text('Victoria 94', { x: 218, y: 182, h: 15, w: 90, ...word }), k.text('XV Commonwealth', { x: 217, y: 197, h: 7.500, w: 88, ...word }), k.text('Games', { x: 217, y: 211, h: 7.500, w: 32, ...word }))

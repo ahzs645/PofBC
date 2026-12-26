@@ -240,6 +240,9 @@ export function picture(file, out) {
 }
 
 let uses = 0
+/** Each drawing numbers its reused parts from one, so a pin comes out the same built alone or with the rest. */
+export const startDrawing = () => { uses = 0 }
+
 /**
  * A drawing the site already has, placed in a box by its ink. Give `x`, `y` and `w` or `h`; with both
  * it is stretched. `crop`, [x, y, w, h] in the source's units, takes only the shapes whose middles lie

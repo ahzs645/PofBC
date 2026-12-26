@@ -58,6 +58,7 @@ export async function drawPin(id) {
     const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)]
     need(Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * across >= 0.5, `opening "${d.slice(0, 30)}" is under half a millimetre across; paint it instead`)
   }
+  kit.startDrawing()
   const layers = pin.draw({ ...kit, w, h, metal: metal?.line, struck: metal?.struck }).flat(Infinity)
   need(layers.every((part) => /^<g id="pa-/.test(part)), 'draw returns a list of layers and nothing else')
   const names = layers.map((part) => /^<g id="([^"]+)"/.exec(part)?.[1])

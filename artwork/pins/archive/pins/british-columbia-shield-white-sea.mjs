@@ -36,7 +36,7 @@ export default {
   title: 'British Columbia shield, white sea',
   place: 'British Columbia',
   topic: 'public',
-  listings: ['226074116953', '158103510913'], lot: true,
+  listings: ['226074116953', '158103510913', '287814522392'], lot: true,
   kind: 'enamel', enamel: 'soft', metal: 'gold',
   size: [256.600, 290], mm: 19, sizeFrom: 'usual', ground: '#d6aa51',
   blurb: 'The provincial shield in miniature: the Union flag over a setting sun.',

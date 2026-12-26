@@ -29,7 +29,7 @@ export default {
     const wedges = mirror('M143.500 28V73A86 86 0 0 0 66 134L17 121ZM17.500 129L62.500 141A88 88 0 0 0 98 227L70 256Z') + 'M104 228A88 88 0 0 0 196 228L221 259H79Z'
     return [
       k.layer('Ground', k.p(this.cut, DARK)),
-      k.layer('Wedges', k.p(wedges, GREY, g, 3.200), k.p(k.traced(ID, 'rifles'), g, g, 0.9)),
+      k.layer('Wedges', k.p(wedges, GREY, g, 3.200), k.p(k.traced(ID, 'rifles'), g)),
       k.layer('Target', k.c(150, 158, 53, GREY, g, 3.400), k.c(150, 158, 32, DARK, g, 3.400), k.text('1000', { x: 150, y: 167, h: 18, w: 52, font: 'jost-500', fill: g, stroke: g, strokeWidth: 0.9 })),
       k.layer('Titles',
         k.arcText('PENTATHLON', { cx: 150, cy: 158, r: 62.500, h: 20, span: 138, font: 'jost-500', fill: g, stroke: g, strokeWidth: 0.9 }),

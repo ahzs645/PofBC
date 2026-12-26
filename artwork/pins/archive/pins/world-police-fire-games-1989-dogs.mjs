@@ -26,8 +26,8 @@ export default {
     const g = k.metal
     const word = { cx: 134, inside: true, at: 180, font: 'jost-500', fill: g, stroke: g, strokeWidth: 1.2 }
     return gamesCrest(k, { cut: this.cut, sport: [k.layer('Sport',
-      k.c(121, 191, 4.600, g), k.p('M112 199Q121 195 129 200L127 217H114Z', g), k.p('M113 219L120 220L108 253L101 250ZM121 220L127 219L133 250L127 252Z', g), k.l('M128 201L139 215L160 232', g, 3), 
-      k.p('M136 239Q146 236 156 236L160 230L163 232L172 234L170 238L164 239L162 246L166 255L162 256L156 246Q150 244 144 245L142 255H138L139 245L133 250L131 248Z', g),
-      k.arcText('POLICE SERVICE', { ...word, cy: 126, r: 144, h: 10.5, span: 52 }), k.arcText('DOGS', { ...word, cy: 126, r: 157, h: 10, span: 14 }))] })
+      k.move(0, -2.5, k.c(121, 191, 4.200, g) + k.p('M112 199Q121 195 129 200L127 217H114Z', g) + k.p('M113 219L120 220L108 253L101 250ZM121 220L127 219L133 250L127 252Z', g) + k.l('M128 201L139 215L160 232', g, 3) +
+      k.p('M136 239Q146 236 156 236L160 230L163 232L172 234L170 238L164 239L162 246L166 255L162 256L156 246Q150 244 144 245L142 255H138L139 245L133 250L131 248Z', g)),
+      k.arcText('POLICE SERVICE', { ...word, cy: 126, r: 141, h: 10.5, span: 52 }), k.arcText('DOGS', { ...word, cy: 126, r: 153, h: 9.5, span: 14 }))] })
   }
 }

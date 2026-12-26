@@ -14,7 +14,7 @@ export default {
   size: [300, 253], mm: 24, sizeFrom: 'ruler', ground: GOLD, when: '1990',
   blurb: 'A race car crosses a stack of bold signs, headed into the 90s.',
   about: [
-    'The Molson Indy brought Champ Cars to the streets of Vancouver in 1990, and this pin looks ahead with the words “into the 90’s”.',
+    'The Molson Indy brought Indy cars to the streets of Vancouver in 1990, and this pin looks ahead with the words “into the 90’s”.',
     'It is built like a row of trackside boards: blue for the slogan, gold for the race, black for the city and its car, and red for CART, the series the cars raced in.'
   ],
   details: [

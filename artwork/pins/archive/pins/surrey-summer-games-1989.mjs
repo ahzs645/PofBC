@@ -1,5 +1,5 @@
 const NAVY = '#25303c'
-const TAN = '#bdb17a'
+const TAN = '#948a5c'
 const FLAG = '#33425a'
 const RED = '#9c2a35'
 const FLAME = '#d18d1e'
@@ -55,7 +55,7 @@ export default {
       k.layer('Ground', k.p(this.cut, NAVY)),
       k.layer('Disc', k.c(145, 142, 94, TAN, g, 4)),
       k.layer('Flag', mark.flag), k.layer('Torch', mark.torch), k.layer('Flame', mark.flame),
-      k.layer('Year', k.text('1989', { x: 180, y: 192, h: 20, w: 64, font: 'varela-round-400', fill: g, stroke: g, strokeWidth: 1.4 })),
+      k.layer('Year', k.text('1989', { x: 180, y: 192, h: 20, w: 64, font: 'varela-round-400', fill: g, stroke: g, strokeWidth: 1.6 })),
       k.layer('Lettering',
         k.arcText('BC', { ...word, r: 113, h: 23, span: 20, at: -72 }), k.arcText('SUMMER', { ...word, r: 112, h: 23, span: 72, at: -14 }), k.arcText('GAMES', { ...word, r: 112, h: 23, span: 55, at: 57 }),
         k.arcText('SURREY', { ...word, r: 134, h: 24, span: 78, at: 180, inside: true }), k.c(62, 238, 3.800, g), k.c(238, 238, 3.800, g)),

@@ -14,7 +14,7 @@ export function vancouver2010(k, { line, ink, ring, width = 2.6 }) {
       + at('M117 91H123Q126 91 126 94L128 125Q128 129 124 129L109 128Q104 128 105 124L112 95Q113 91 117 91Z', '#cf2f27')
       + at('M138 91H150Q153 91 154 94L167 120Q169 125 164 125L141 127Q137 127 137 123L134 95Q134 91 138 91Z', '#e79a26'),
     name: k.text('vancouver 2010', { x: 123, y: 150, h: 14, w: 138, font: 'nunito-700', fill: ink }),
-    rings: [[104, 169], [127, 169], [150, 169], [115.5, 180], [138.5, 180]].map(([x, y]) => k.c(x + 0.5, y, 10.3, 'none', ring, 2.8)).join('')
+    rings: [[104, 169], [127, 169], [150, 169], [115.5, 180], [138.5, 180]].map(([x, y]) => k.c(x + 0.5, y, 10.3, 'none', ring, 2.2)).join('')
   }
 }
 
@@ -34,7 +34,7 @@ export default {
   details: [
     { part: 'Emblem', label: 'The Games emblem', words: 'Five coloured stones stack up into a figure with its arms out in welcome.' },
     { part: 'Name', label: 'Vancouver 2010', words: 'The host city and the year are written small, in friendly lower case.' },
-    { part: 'Rings', label: 'The rings', words: 'The five Olympic rings are drawn in fine metal lines.' },
+    { part: 'Rings', label: 'The rings', words: 'The five Olympic rings are drawn in fine lines.' },
     { part: 'Surrey', label: 'City of Surrey', words: 'The city’s towers and green hill stand beside its name.' }
   ],
   links: [
@@ -46,7 +46,7 @@ export default {
   cut: 'M52 9Q140 -5 226 3Q243 5 246 22Q260 130 266 262Q267 282 248 288Q134 306 18 296Q0 294 0 276Q5 140 24 34Q28 13 52 9Z',
   draw(k) {
     const m = k.metal
-    const mark = vancouver2010(k, { line: m, ink: k.struck, ring: m })
+    const mark = vancouver2010(k, { line: m, ink: k.struck, ring: k.struck })
     const place = (part) => k.move(5, 0, part)
     return [
       k.layer('Ground', k.p(this.cut, m)),
