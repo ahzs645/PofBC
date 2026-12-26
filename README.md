@@ -909,7 +909,9 @@ and download machine files. Printed and digital designs also offer embroidery as
 
 Filter either catalogue by organization (`&org=bc-parks`) or search by description, current ID or
 a merged atlas ID. On a patch such as `&patch=S25-O01`, you can inspect the vector, preview the
-embroidery at 3″ to 5″, and choose a merrow or satin edge or leave the edge unfinished. Downloads
+embroidery at 3″ to 5″, and choose the edge (merrow, satin or cut) and the ground. Until a reader
+picks, each patch has the edge, cloth and thread colours of the real one, from Patcher's
+[`library/profiles.json`](vendor/patcher/library/profiles.json): the Game Warden tabs are cut felt. Downloads
 include an embroidered PNG, Tajima DST, Melco EXP and the SVG drawing. **Open in Patcher** opens
 the design with the full set of digitizing controls.
 

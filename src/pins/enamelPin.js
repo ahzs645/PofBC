@@ -223,9 +223,11 @@ export const ENAMEL_LOOKS = {
   hard: { depth: 0.025, roughness: 0.17, clearcoat: 0.35 },
   printed: { depth: 0, roughness: 0.42, clearcoat: 0.9 }
 }
+/** A pin modelled in the round: how far in from its outline a part crowns, and how high, in mm. */
+const SCULPT = { reach: 1.5, rise: 0.75 }
 export const reliefSettings = (recipe, width) => {
   const { depth, roughness } = ENAMEL_LOOKS[recipe.enamel]
-  return { depth, roughness, pixelsPerMm: width / recipe.widthMm }
+  return { depth, roughness, pixelsPerMm: width / recipe.widthMm, ...(recipe.sculpted && { sculpt: SCULPT }) }
 }
 
 // ── The model ───────────────────────────────────────────────────────────────────────────────────

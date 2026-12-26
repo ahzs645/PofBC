@@ -26,8 +26,8 @@ const ENAMEL_WORDS = {
   printed: 'Printed metal under a clear coat'
 }
 const METAL_WORDS = { gold: 'gold-tone', brass: 'brass', silver: 'silver-tone', copper: 'copper', black: 'black' }
-export const materialWords = ({ kind, enamel, metal }) =>
-  kind === 'enamel' ? `${ENAMEL_WORDS[enamel]}, ${METAL_WORDS[metal]}` : MADE_OF[kind]
+export const materialWords = ({ kind, enamel, metal, sculpted }) =>
+  sculpted ? `Modelled in relief, ${METAL_WORDS[metal]}` : kind === 'enamel' ? `${ENAMEL_WORDS[enamel]}, ${METAL_WORDS[metal]}` : MADE_OF[kind]
 
 const BACK_NOTE = {
   true: 'The back is modelled on photographs of a real example.',
@@ -53,7 +53,7 @@ export function archiveConstruction (record) {
   if (kind === 'enamel') {
     const height = mm * view.h / view.w
     return enamelPin({
-      ...cut, thicknessMm: 1.35, enamel: record.enamel,
+      ...cut, thicknessMm: record.sculpted ? 2.2 : 1.35, enamel: record.enamel, ...given({ sculpted: record.sculpted }),
       // Above centre, so the pin hangs the right way up, and never so high that the clutch shows.
       post: post ?? { x: 0, y: Math.max(0, Math.min(0.16, 0.5 - 5 / height)) },
       ...given({ backing }), plating, fittingColor: fittingColor ?? plating,

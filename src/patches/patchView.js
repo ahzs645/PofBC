@@ -1,7 +1,7 @@
 // How a patch is being looked at: the simulation's settings, kept from one patch to the next, and
 // the arithmetic of zooming and panning the stage. No React and no DOM, so it can be tested alone.
 
-export const VIEW_KEY = 'pofbc.patch-view.v1'
+export const VIEW_KEY = 'pofbc.patch-view.v2'
 
 export const WIDTHS = ['76', '89', '102', '127']
 export const BORDERS = ['merrow', 'satin', 'none']
@@ -11,10 +11,10 @@ export const MODES = ['embroidery', 'vector', 'source', 'compare', 'overlay']
 
 export const VIEW_DEFAULTS = Object.freeze({
   widthMm: '89',
-  border: 'merrow',
+  // null is the edge and the ground the patch was made with (asMade).
+  border: null,
   finish: 'matte',
-  // Most cloth patches are sewn on a twill ground, which shows between the lettering and the motif.
-  ground: 'cloth',
+  ground: null,
   lightDeg: 225,
   mode: 'embroidery'
 })
@@ -34,6 +34,12 @@ export const normalizeView = (raw) => {
     mode: oneOf(view.mode, MODES, VIEW_DEFAULTS.mode)
   }
 }
+
+/** The edge and ground to sew: the reader's choice, else the patch's own, else an overlock on bare twill as on most cloth patches. */
+export const asMade = (view, params) => ({
+  border: view.border ?? params?.border ?? 'merrow',
+  ground: view.ground ?? params?.ground ?? 'cloth'
+})
 
 /** Storage can be missing, blocked or full; the viewer works the same without it. */
 export const loadView = (storage) => {

@@ -44,6 +44,7 @@ export async function drawPin(id) {
   const metal = METALS[pin.metal]
   const openings = typeof pin.openings === 'function' ? pin.openings(kit) : pin.openings
   if (pin.kind === 'enamel') { need(metal, `metal ${pin.metal}`); need(['soft', 'hard', 'printed'].includes(pin.enamel), 'enamel') }
+  need(!pin.sculpted || (pin.kind === 'enamel' && pin.enamel === 'soft'), 'only a soft enamel pin is sculpted')
   if (['round'].includes(pin.kind)) need(w === h && !pin.cut, 'a round button is drawn in a square, with no cut')
   if (pin.cut) {
     const points = outlinePoints(pin.cut)
@@ -89,7 +90,7 @@ export async function drawPin(id) {
   const record = {
     id, kind: pin.kind, title: pin.title, place: pin.place, topic: pin.topic, when: pin.when, maker: pin.maker, blurb: pin.blurb, about: pin.about, details,
     links: [...(pin.links ?? []), ...linksForSources(pin.uses ?? [], pin.links)], view: { w, h }, mm: pin.mm, sizeFrom: pin.sizeFrom, ground: pin.ground, cut: pin.cut, openings,
-    enamel: pin.enamel, metal: pin.metal, plating: metal?.line, fittingColor: pin.fittingColor,
+    enamel: pin.enamel, sculpted: pin.sculpted, metal: pin.metal, plating: metal?.line, fittingColor: pin.fittingColor,
     palette: metal && { metals: used.includes(plate[0]) ? [plate[0]] : [], struck: used.includes(plate[1]) ? [plate[1]] : [], enamels: used.filter((hex) => !plate.includes(hex)) },
     backSeen: Boolean(pin.backSeen), backing: pin.backing, post: pin.post, wire: pin.wire, clutch: pin.clutch, backColor: pin.backColor, ports: pin.ports, edgeText: pin.edgeText, backStory: pin.backStory
   }

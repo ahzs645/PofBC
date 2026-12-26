@@ -39,6 +39,7 @@
 //   thicknessMm     the blank's thickness, 0.6 to 3
 //   enamel          'soft' (the enamel sits below the metal lines), 'hard' (polished flush) or
 //                   'printed' (ink on flat metal under clear epoxy, with no lines at all)
+//   sculpted        true for a pin modelled in the round: each part a struck line encloses swells
 //   post            optional { x, y }: where the post stands, as shares of the width and height from
 //                   the centre, seen from the front; at the centre of area where it is not known
 //   plating         optional hex colour for the back and edge, where they differ from the lines

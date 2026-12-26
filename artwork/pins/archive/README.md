@@ -45,6 +45,9 @@ export default {
   lines struck into metal with `k.struck`; every other colour becomes enamel. Finish with a `Rim`
   layer, the cut stroked with `k.metal` (about 7 wide, half of it falls outside). A metal line lies
   between two enamels on a real die, so give shapes their outline.
+- `sculpted: true` is for soft enamel pins modelled in the round (`fort-nelson-gold-moose`). Every part a closed
+  `k.struck` line encloses swells to a rounded crown; an open struck line inside a part is only cut into it, as fur
+  or a fold. Draw a figure as overlapping parts (haunch, body, neck, head), each with its own line about 1.8 wide.
 - Layers go back to front. The first is `Ground` and covers the whole face. Name the others for what
   they show; the tour lights them one at a time, so keep one subject to a layer.
 - No gradients, shadows, highlights or wear: flat colours as the pin was made. Under 90,000 characters.

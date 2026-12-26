@@ -14,7 +14,7 @@ import sourceCrops from './sourceCrops.json'
 import { SourceOverlay } from './SourceOverlay.jsx'
 import { PatchStage } from './PatchStage.jsx'
 import { plainLabel, splitLabel } from './patchCatalogue.js'
-import { VIEW_DEFAULTS, exportScale, exportSize, loadView, modeFor, saveView } from './patchView.js'
+import { VIEW_DEFAULTS, asMade, exportScale, exportSize, loadView, modeFor, saveView } from './patchView.js'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
 import { PHOTO_PIN_COPY } from '../pins/photoPinCopy.js'
@@ -48,7 +48,7 @@ const SIZES = [
 const BORDERS = [
   { value: 'merrow', label: 'Merrow', title: 'An overlocked edge, as most cloth patches have' },
   { value: 'satin', label: 'Satin', title: 'A satin-stitch edge' },
-  { value: 'none', label: 'None' }
+  { value: 'none', label: 'Cut', title: 'Cut to shape, with no sewn edge' }
 ]
 const FINISHES = [
   { value: 'matte', label: 'Matte', title: 'Polyester or cotton thread' },
@@ -58,6 +58,7 @@ const GROUNDS = [
   { value: 'cloth', label: 'Twill', title: 'Sewn on a cloth ground: the largest colour is bare twill, as on most cloth patches' },
   { value: 'stitched', label: 'Stitched', title: 'Every colour is covered with thread' }
 ]
+const FELT_GROUNDS = [{ value: 'cloth', label: 'Felt', title: 'Sewn on felt, as this one was' }, GROUNDS[1]]
 // Short, so the row stays one line (it scrolls sideways on a phone).
 const MODE_LABELS = { embroidery: 'Embroidery', vector: 'Vector', source: 'Source', compare: 'Compare', overlay: 'Overlay' }
 const MODE_TITLES = { overlay: 'The drawing laid over its source', compare: 'The source beside the reconstruction' }
@@ -84,7 +85,8 @@ const textured = (result, profile, finish, lightDeg, scale, canvas) => renderTex
   colors: threadColors(profile, result.palette),
   borderColor: threadColor(profile, result.borderColor),
   dropShadow: true,
-  finish
+  finish,
+  cloth: profile?.cloth
 }, canvas)
 
 /**
@@ -101,11 +103,15 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
   // How the patch is looked at is kept from one patch to the next, and for the next visit.
   const [view, setView] = useState(() => loadView(storage()))
   const set = (change) => setView((current) => { const next = { ...current, ...change }; saveView(storage(), next); return next })
-  const { widthMm, border, finish, ground } = view
+  const { widthMm, finish } = view
   // Dragging the light re-renders the canvas; let the slider stay ahead of it.
   const lightDeg = useDeferredValue(view.lightDeg)
   const sewn = useRef(new Map())
   const profile = profileOf(patch.id)
+  const made = asMade(VIEW_DEFAULTS, profile?.params)
+  const { border, ground } = asMade(view, profile?.params)
+  // Picking what the patch was made with goes back to following each patch.
+  const pick = (key, value) => set({ [key]: value === made[key] ? null : value })
   const [sewOut, setSewOut] = useState(null)
   const [status, setStatus] = useState({ patchId: patch.id, phase: 'loading' })
   const [attempt, setAttempt] = useState(0)
@@ -344,8 +350,8 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
           )}
           {sew && <>
             <Segmented label="Width" options={SIZES} value={widthMm} onChange={(value) => set({ widthMm: value })} compact />
-            <Segmented label="Edge" options={BORDERS} value={border} onChange={(value) => set({ border: value })} compact />
-            <Segmented label="Ground" options={GROUNDS} value={ground} onChange={(value) => set({ ground: value })} compact />
+            <Segmented label="Edge" options={BORDERS} value={border} onChange={(value) => pick('border', value)} compact />
+            <Segmented label="Ground" options={profile?.cloth === 'felt' ? FELT_GROUNDS : GROUNDS} value={ground} onChange={(value) => pick('ground', value)} compact />
             <Segmented label="Thread" options={FINISHES} value={finish} onChange={(value) => set({ finish: value })} compact />
             <label className="patch__light">
               <span>Light</span>
@@ -366,7 +372,7 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
                     <li key={result.palette[index]} title={`${colour} · ${Math.round(result.coverage[index] * 100)}%${index === result.clothIndex ? ' · cloth' : ''}`} style={{ background: colour }} />
                   ))}
                 </ul>
-                {profile && <p className="patch__source">Cloth, edge and thread colours follow the source: {profile.evidence}</p>}
+                {profile && <p className="patch__source">Cloth, edge and thread colours follow the original patch.</p>}
               </>
             )}
 

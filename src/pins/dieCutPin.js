@@ -6,7 +6,7 @@
 
 import * as THREE from 'three'
 import { heightMm } from './construction.js'
-import { blankGeometry, blankShape, postPlace } from './enamelPin.js'
+import { blankGeometry, blankShape, outlineMm, postPlace } from './enamelPin.js'
 import { postAndClutch, wirePin } from './pinHardware.js'
 
 const PLASTIC = '#f7f2e4'
@@ -62,6 +62,18 @@ function brooch (recipe, metal) {
   return group
 }
 
+/** The part of one convex polygon inside another, both counter-clockwise lists of [x, y]. */
+export const clipConvex = (shape, by) => by.reduce((kept, a, i) => {
+  const b = by[(i + 1) % by.length]
+  const side = ([x, y]) => (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])
+  return kept.flatMap((p, j) => {
+    const q = kept[(j + 1) % kept.length]
+    const [from, to] = [side(p), side(q)]
+    const cross = (from < 0) !== (to < 0) ? [p.map((v, k) => v + (q[k] - v) * from / (from - to))] : []
+    return from < 0 ? cross : [p, ...cross]
+  })
+}, shape)
+
 /** The film turned over the insert on four sides, mitred at the corners, with the hole it hangs by. */
 function foldedBack (recipe, film, metal) {
   const w = recipe.widthMm
@@ -77,21 +89,30 @@ function foldedBack (recipe, film, metal) {
   }
   const card = new THREE.MeshStandardMaterial({ name: 'fibre insert', color: '#2f2d30', roughness: 0.82 })
   const dark = new THREE.MeshStandardMaterial({ name: 'opening', color: '#0c100e', roughness: 1 })
-  add(new THREE.PlaneGeometry(w - 1.6, h - 1.6).rotateY(Math.PI), card, 'stiff insert').position.z = surface - 0.02
+  // The turned edges follow the cut: its corners may be rounded, and a square may hang by one.
+  const cut = outlineMm(recipe).map(({ x, y }) => [x, y])
+  const area = cut.reduce((sum, [x, y], i) => { const [u, v] = cut[(i + 1) % cut.length]; return sum + (x * v - u * y) / 2 }, 0)
+  if (area < 0) cut.reverse()
+  const inset = (by) => cut.map(([x, y]) => [x * (1 - 2 * by / w), y * (1 - 2 * by / h)])
+  const hung = Math.abs(area) < 0.7 * w * h
+  const [a, b, lean] = hung ? [Math.SQRT1_2 * w, Math.SQRT1_2 * h, Math.PI / 4] : [w, h, 0]
+  add(new THREE.ShapeGeometry(new THREE.Shape(inset(0.8).map(([x, y]) => new THREE.Vector2(-x, y)))).rotateY(Math.PI), card, 'stiff insert').position.z = surface - 0.02
   const depth = 0.3
   const fold = 0.064 * w
   const seam = 0.07
-  for (const [i, [long, across]] of [[w, h], [h, w], [w, h], [h, w]].entries()) {
+  for (const [i, [long, across]] of [[a, b], [b, a], [a, b], [b, a]].entries()) {
     const outer = long / 2 - 0.5
-    const flap = new THREE.Shape([
-      [-outer + seam, across / 2 - 0.5], [outer - seam, across / 2 - 0.5],
-      [outer - fold - seam, across / 2 - 0.5 - fold], [-outer + fold + seam, across / 2 - 0.5 - fold]
-    ].map(([x, y]) => new THREE.Vector2(x, y)))
-    const turned = new THREE.ExtrudeGeometry(flap, { depth: depth - 0.1, bevelThickness: 0.1, bevelSize: 0.06, bevelOffset: -0.06, bevelSegments: 3 })
-    add(turned.rotateZ(i * Math.PI / 2), film, `folded edge ${i + 1}`).position.z = surface - depth + 0.1
+    const turn = lean + i * Math.PI / 2
+    const [cos, sin] = [Math.cos(turn), Math.sin(turn)]
+    const flap = clipConvex([
+      [-outer + seam, across / 2 - 0.5], [-outer + fold + seam, across / 2 - 0.5 - fold],
+      [outer - fold - seam, across / 2 - 0.5 - fold], [outer - seam, across / 2 - 0.5]
+    ].map(([x, y]) => [x * cos - y * sin, x * sin + y * cos]), inset(0.5))
+    const turned = new THREE.ExtrudeGeometry(new THREE.Shape(flap.map(([x, y]) => new THREE.Vector2(x, y))), { depth: depth - 0.1, bevelThickness: 0.1, bevelSize: 0.06, bevelOffset: -0.06, bevelSegments: 3 })
+    add(turned, film, `folded edge ${i + 1}`).position.z = surface - depth + 0.1
   }
   // As seen from behind the hole is right of centre, which is −x here.
-  add(new THREE.CircleGeometry(0.054 * w, 48).rotateY(Math.PI), dark, 'hanging hole').position.set(-0.08 * w, 0.28 * h, surface - 0.04)
+  add(new THREE.CircleGeometry(0.054 * w, 48).rotateY(Math.PI), dark, 'hanging hole').position.set(hung ? 0 : -0.08 * w, 0.28 * h, surface - 0.04)
   const layout = { ...barLayout(recipe), gap: 0.05 * w, gauge: 0.0085 * w }
   const turn = THREE.MathUtils.degToRad(-layout.angle)
   for (const side of [-1, 1]) {

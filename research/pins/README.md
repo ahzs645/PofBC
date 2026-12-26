@@ -19,15 +19,15 @@
 
 ## What became a pin
 
-Nearly all of the `ready`, `new-part` and `better-photo` listings are now pins on the site, and so are the single pins shown in the lots. Each module in [`artwork/pins/archive/pins`](../../artwork/pins/archive/pins) names the listings it came from. Thirty-six of those 657 listings were left:
+Nearly all of the `ready`, `new-part` and `better-photo` listings are now pins on the site, and so are the single pins shown in the lots. Each module in [`artwork/pins/archive/pins`](../../artwork/pins/archive/pins) names the listings it came from. Three of those 657 listings were left: 156149389216 and 158207137890 (current licensed merchandise and a commercial cartoon) and 860250711493 (Richmond Hill, Ontario).
 
-| Why | Listings |
+These are drawn, and carry marks or art that belong to someone else. Permission is the site owner's to seek. To take one off the site, delete its module and its two files in `public/pins/archive`, then run `npm run build:pin-archive`.
+
+| Whose | Listings |
 |---|---|
-| First Nations art or a Nation's own emblem: ask first | 128250895684, 137809281430, 153553039812, 178536288978, 187839407901, 198140050312, 206204250313, 257716937017, 257723366860, 257734506129, 257839209336, 265714360783, 326009071476, 336721734327, 401832781062, 900093498053 |
-| The Olympic rings or the 2010 emblem is a main device | 116684287565, 137978448192, 206139277776, 226645701960, 265815394332, 325669821737, 365165987599, 366894106001, 366900885724, 366904585107, 820516834543 |
-| Current licensed merchandise or a commercial cartoon | 156149389216, 158207137890 |
-| Sculpted all round, which the builder does not make | 115679948506, 366617043875, 396110592630, 840221869687 |
-| Richmond Hill, Ontario, not British Columbia | 860250711493 |
-| The photograph is too poor to read | 227415361172, 336927658361 |
+| First Nations art or a Nation's own emblem | 128250895684, 137809281430, 153553039812, 178536288978, 187839407901, 198140050312, 206204250313, 257716937017, 257723366860, 257734506129, 257839209336, 265714360783, 326009071476, 336721734327, 401832781062, 900093498053 |
+| The Olympic rings or the 2010 emblem as a main device | 116684287565, 137978448192, 206139277776, 226645701960, 265815394332, 325669821737, 365165987599, 366894106001, 366900885724, 366904585107, 820516834543 |
+
+The date plate and two of the four letters on 336927658361 (Duncan North Cowichan, Forestry Capital) could not be read, and are drawn as the shapes that show.
 
 Of the 36 lots and other objects, 17 held pins worth drawing. The cloth patches among them are drawn in [`artwork/patches/crews-and-clubs`](../../artwork/patches/crews-and-clubs): 860207882638 (Forest Service Compliance & Enforcement), 940058652515 (BC Wildfire Service), 820271809325 (Prince George Fire Center), 206735682132 (BC Rail Police) and five from the jacket in 287731788703.
