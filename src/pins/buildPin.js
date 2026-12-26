@@ -2,8 +2,10 @@
 // kind of object, what textures it needs and how the stage lights it. Browser only (it rasterises
 // the drawing on a canvas); the catalogue's GLBs use the same builders from a script.
 
+import { backMaps } from '../backs/backMaps.js'
+import { backingWords } from '../backs/backOptions.js'
 import { buildDieCutPin } from './dieCutPin.js'
-import { buildEnamelPin, enamelFacePoint, reliefTextures } from './enamelPin.js'
+import { backPiece, buildEnamelPin, enamelFacePoint, reliefTextures } from './enamelPin.js'
 import { buildPrintedButton, faceCanvas, facePoint, faceTexture } from './printedButton.js'
 
 const button = {
@@ -27,7 +29,7 @@ export const KIND = {
 export function backWords (recipe) {
   const seen = recipe.fittingStatus === 'seen' ? 'from the back photograph' : 'not photographed, so a usual one is shown'
   const back = {
-    'enamel-pin': recipe.backFinish === 'stippled' ? 'stippled metal with a round butterfly clutch' : 'plated metal with a post and butterfly clutch',
+    'enamel-pin': backingWords(recipe),
     'moulded-pin': recipe.clutch === false ? 'moulded plastic with a bare steel post' : 'moulded plastic with a post and butterfly clutch',
     'printed-brooch': 'printed plastic with a bar pin under clear tape',
     'folded-button': 'film folded over a stiff insert, with a safety pin'
@@ -51,9 +53,11 @@ export async function buildPin (recipe, svg, { background = recipe.face.backgrou
   const kind = KIND[recipe.kind]
   const canvas = await faceCanvas(svg, background)
   const map = faceTexture(canvas, { anisotropy })
-  const relief = recipe.kind === 'enamel-pin' ? reliefTextures(canvas, recipe) : null
+  const struck = recipe.kind === 'enamel-pin'
+  const relief = struck ? reliefTextures(canvas, recipe) : null
+  const pattern = struck ? backMaps(recipe, backPiece(recipe)) : null
   const back = reverse ? faceTexture(await faceCanvas(reverse, '#f7f2e4', 1024), { anisotropy }) : null
   if (back) back.name = 'reverse'
-  const model = kind.build(recipe, { map, relief, reverse: back })
-  return { ...model, map, lighting: kind.lighting, textures: [relief?.normal, relief?.finish, back, model.reverseMap].filter(Boolean) }
+  const model = kind.build(recipe, { map, relief, reverse: back, back: pattern })
+  return { ...model, map, lighting: kind.lighting, textures: [relief?.normal, relief?.finish, back, pattern?.normal, pattern?.tone].filter(Boolean) }
 }

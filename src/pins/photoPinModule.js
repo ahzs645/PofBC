@@ -2,6 +2,7 @@
 // drawing, its construction and four parts written from its catalogue entry. The parts are about
 // the whole object, not places on the drawing, so none of them is a hotspot.
 
+import { backingWords } from '../backs/backOptions.js'
 import { diameterWords, faceView } from './construction.js'
 import { linksFor } from './objectLinks.js'
 import { photoConstruction } from './photoPin.js'
@@ -45,7 +46,9 @@ export function photoPinModule (item, { data, svg, reverse = null, base }) {
   const finding = plain(item.review.finding)
   const dimension = plain(item.review.dimension)
   const maker = plain(item.maker)
-  const back = item.back
+  // The collector's own photograph of the back, or a dealer's of the same design.
+  const seen = construction.fittingStatus === 'seen'
+  const back = seen
     ? construction.evidence[2]
     : `Nobody has photographed the back of this pin. The model shows a usual one: ${item.profile.wire ? 'a tin back with a safety pin above centre' : 'a plated back with a post and butterfly clutch'}.`
 
@@ -61,7 +64,7 @@ export function photoPinModule (item, { data, svg, reverse = null, base }) {
           ['Maker', maker],
           ['Shape', plain(item.review.shape)],
           ['Size in 3D', diameterWords(construction)],
-          ['Back in 3D', item.back ? 'from a photograph' : 'generic, not photographed'],
+          ['Back in 3D', item.back ? 'from a photograph' : seen ? 'from a dealer’s photographs' : 'generic, not photographed'],
           ...(frames(item).length ? [['Photographs', `frame ${frames(item).join(', ')}`]] : []),
           ...(item.board ? [['Display position', `${item.board} of 14`]] : [])
         ] },
@@ -87,12 +90,12 @@ export function photoPinModule (item, { data, svg, reverse = null, base }) {
       story: [finding]
     },
     back: {
-      label: 'Back and fastening', hint: item.back ? 'from a photograph' : 'not photographed', box, pad: 0.05, camera: 'back',
+      label: 'Back and fastening', hint: item.back ? 'from a photograph' : seen ? 'from a dealer’s photographs' : 'not photographed', box, pad: 0.05, camera: 'back',
       panel: {
         eyebrow: 'The reverse', heading: 'Back and fastening', lede: firstSentence(back),
         blocks: [
           ...(rest(back) ? [rest(back)] : []),
-          { facts: [['Fastening', plain(item.profile.fastening)], ['Basis', plain(item.profile.basis)]] },
+          { facts: item.back || !seen ? [['Fastening', plain(item.profile.fastening)], ['Basis', plain(item.profile.basis)]] : [['Made as', backingWords(construction)]] },
           ...(item.back ? [{ figure: 'back-photo', alt: `Photograph of the back of ${plain(item.title)}`, caption: `The back, frame ${item.backRef[0]}.` }] : []),
           ...(making.length ? [{ sources: making }] : [])
         ]

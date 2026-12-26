@@ -10,7 +10,8 @@
 // What kind of object it is (a pressed tin button, plated enamel, a plastic plaque, a brooch, a
 // folded square) is the recipe's to say (construction.js) and buildPin.js's to build.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { BackOptions } from '../backs/BackOptions.jsx'
 import { BadgeStage } from '../badges/BadgeStage.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { backWords, buildPin, KIND } from './buildPin.js'
@@ -46,7 +47,10 @@ const regionAt = (regions, point) => regions
   .sort((a, b) => a.box.w * a.box.h - b.box.w * b.box.h)[0] ?? null
 
 export default function PinModel ({ meta, module, swap, variation, telling, current = 'overview', regions = [], onSelect, onUnavailable }) {
-  const recipe = module.construction
+  // A reader can try another back on a struck pin; the record's own is what it opens with.
+  const [ownBack, setOwnBack] = useState(null)
+  const recorded = module.construction
+  const recipe = useMemo(() => (ownBack ? { ...recorded, backing: ownBack } : recorded), [recorded, ownBack])
   const note = recipe.note ?? NOTE
   const kind = KIND[recipe.kind]
   const sceneRef = useRef(null)
@@ -220,6 +224,7 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
         title: meta.title,
         construction: recipe,
         faceVariation: variation,
+        ...(ownBack && { backChosenByReader: true }),
         physicalMeasurements: false,
         limitations: note
       })
@@ -250,7 +255,7 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
         label={`${meta.title}, 3D model of the ${kind.noun}`}
         camera={camera}
         onCamera={setCamera}
-        cameras={cameras(backWords(recipe))}
+        cameras={cameras(ownBack ? 'your own choice' : backWords(recipe))}
         unavailable="3D unavailable. Choose Drawing to view the pin."
       />
       <div className="pin-model__foot">
@@ -271,6 +276,13 @@ export default function PinModel ({ meta, module, swap, variation, telling, curr
             <ul>{recipe.evidence.map((line) => <li key={line}>{line}</li>)}</ul>
           </div>
         </Disclosure>
+        {recorded.kind === 'enamel-pin' && current === 'overview' && (
+          <BackOptions className="pin-model__details" recorded={recorded.backing} value={ownBack} onChange={(next) => {
+            setOwnBack(next)
+            sceneRef.current?.setView('back')
+            setCamera('back')
+          }} />
+        )}
         <div className="pin-model__exports">
           <button type="button" className="pv-ghost" disabled={!ready || Boolean(exporting)} onClick={() => exportModel('png')} aria-label="Download current view as PNG" title="Download current view">{exporting === 'png' ? 'PNG…' : '↓ PNG'}</button>
           <button type="button" className="pv-ghost" disabled={!ready || Boolean(exporting)} onClick={() => exportModel('glb')} aria-label="Download 3D model as GLB" title="Download 3D model in metres">{exporting === 'glb' ? 'GLB…' : '↓ GLB'}</button>

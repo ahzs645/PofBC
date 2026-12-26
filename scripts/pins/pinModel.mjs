@@ -4,9 +4,11 @@
 // node: `Obverse` is the printed front, `Reverse` the back, `Wire` the arm of a safety pin.
 import * as T from 'three'
 import { encode } from 'fast-png'
+import { backingOf, isPlain } from '../../src/backs/backOptions.js'
+import { backRelief } from '../../src/backs/backRelief.js'
 import { constructionProblems } from '../../src/pins/construction.js'
 import { buildDieCutPin } from '../../src/pins/dieCutPin.js'
-import { buildEnamelPin, paletteOf, reliefSettings } from '../../src/pins/enamelPin.js'
+import { backPiece, buildEnamelPin, paletteOf, reliefSettings } from '../../src/pins/enamelPin.js'
 import { photoConstruction } from '../../src/pins/photoPin.js'
 import { reliefPixels } from '../../src/pins/pinRelief.js'
 import { buildPrintedButton } from '../../src/pins/printedButton.js'
@@ -111,12 +113,17 @@ export function pinModel(item, art, back) {
 
   const { surface, mesh: add, finish } = writer(item.title, item.size, item.profile.height, 'Obverse')
   const face = printed(item, art, recipe.face.background)
-  let maps = []
+  let maps = [],
+    backing = []
   if (enamel) {
     const { width, height, rgba } = face
     const relief = reliefPixels(rgba, width, height, paletteOf(recipe), reliefSettings(recipe, width))
     const save = (pixels) => png({ width, height, rgba: pixels })
     maps = [relief.normal, relief.finish].map(save)
+    if (!isPlain(backingOf(recipe))) {
+      const { width: w, height: h, normal, tone } = backRelief(recipe, backPiece(recipe))
+      backing = [normal, tone].map((rgba) => png({ width: w, height: h, rgba }))
+    }
   }
   // The printed front is the finished size, so its outline's box places both drawings.
   const drawn = new T.Box3()
@@ -144,7 +151,9 @@ export function pinModel(item, art, back) {
           ? surface('Reconstructed face', '#ffffff', metalness, roughness, png(face), maps[0], { ...look, finish: maps[1] })
           : use === 'imprint'
             ? surface('Imprint study', '#ffffff', 0, roughness, render(back, item.kind === 'Brooch' ? 1536 : 512).asPng(), null, look)
-            : surface(name, colour, material.map ? 0.03 : metalness, roughness, null, null, look)
+            : use === 'backing'
+              ? surface(name, colour, metalness, roughness, backing[1], backing[0], look)
+              : surface(name, colour, material.map ? 0.03 : metalness, roughness, null, null, look)
       )
     }
     return surfaces.get(key)
@@ -161,7 +170,10 @@ export function pinModel(item, art, back) {
     for (const run of materials.length > 1 ? mesh.geometry.groups : [all]) {
       const material = materials[run.materialIndex]
       const faces = triangles(mesh, run)
-      if (mesh === shell && run.materialIndex === 0) {
+      if (run.materialIndex === 2) {
+        reverse = true
+        part('Reverse', faces, material, ...(backing.length ? ['backing', front] : ['plain']))
+      } else if (mesh === shell && run.materialIndex === 0) {
         part('Obverse', faces.filter(({ facing }) => facing.z > 1e-6), material, 'front', front)
         part('Rolled edge', faces.filter(({ facing }) => facing.z <= 1e-6), material, 'edge')
       } else if (mesh.name === 'printed reverse') {

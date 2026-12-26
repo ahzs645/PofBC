@@ -1,3 +1,5 @@
+import { backingOf } from '../../src/backs/backOptions.js'
+import { photoConstruction } from '../../src/pins/photoPin.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -59,6 +61,11 @@ test('All faces and comparison masters render as self-contained outlined vectors
       )
     }
 })
+// A struck pin has a post unless its recipe, from a photograph of the back, gives it a bar pin.
+const barOf = (item) =>
+  item.kind === 'Enamel' &&
+  backingOf(photoConstruction(item, load('svg/' + item.id + '.svg').toString())).fitting === 'bar-pin'
+
 test('Each face has a textured GLB with independently named parts and internal binary data', () => {
   for (const item of items) {
     assert.equal(
@@ -78,7 +85,7 @@ test('Each face has a textured GLB with independently named parts and internal b
     for (const k of [
       'Obverse',
       'Reverse',
-      item.kind === 'Patch' ? 'Bound edge' : ['Button', 'Brooch'].includes(item.kind) ? 'Wire' : 'Post'
+      item.kind === 'Patch' ? 'Bound edge' : ['Button', 'Brooch'].includes(item.kind) || barOf(item) ? 'Wire' : 'Post'
     ])
       assert.ok(
         gltf.nodes.some((n) => n.name === k),

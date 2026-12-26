@@ -119,7 +119,11 @@ export function buildDieCutPin (recipe, { map, reverse = null }) {
   })
   const group = new THREE.Group()
   group.name = { 'moulded-pin': 'moulded plaque', 'printed-brooch': 'printed brooch', 'folded-button': 'square button' }[recipe.kind]
-  const shell = new THREE.Mesh(blankGeometry(recipe, { bevel: EDGE[recipe.kind] }), [face, body])
+  const blank = blankGeometry(recipe, { bevel: EDGE[recipe.kind] })
+  // Plastic has one surface behind its picture, so the flat back joins the side it follows.
+  const flat = blank.groups.pop()
+  blank.groups[1].count += flat.count
+  const shell = new THREE.Mesh(blank, [face, body])
   shell.name = 'body'
   group.add(shell)
   if (reverse) group.add(reversePlate(recipe, new THREE.MeshPhysicalMaterial({ name: 'reverse', map: reverse, ...gloss, clearcoat: 0.4 })))

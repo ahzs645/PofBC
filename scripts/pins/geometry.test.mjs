@@ -1,3 +1,5 @@
+import { backingOf } from '../../src/backs/backOptions.js'
+import { photoConstruction } from '../../src/pins/photoPin.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -184,7 +186,8 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
     worstId,
     triangles = 0,
     wires = 0
-  for (const { id, size, profile } of items) {
+  for (const item of items) {
+    const { id, size, profile } = item
     const bounds = new Box3(),
       clutch = new Box3()
     function check(label, actual, expected, tolerance = 0.02, unit = 'mm') {
@@ -227,7 +230,13 @@ test('Exported pin dimensions, triangle winding, silhouettes and reverse wire me
       check('reverse wire angle', wire?.angle, profile.wire.angle, 0.25, '°')
       check('wire span', wire?.span, profile.wire.span * size)
       check('wire offset', wire?.offset, profile.wire.offset * profile.height)
-    } else if (wire) errors.push(id + ' has an unexpected wire')
+    } else if (wire) {
+      // A struck pin has an arm only where its recipe gives it a bar pin, lying as the recipe says.
+      const recipe = photoConstruction(item, readFileSync(new URL('svg/' + id + '.svg', root), 'utf8'))
+      const { fitting, bar } = backingOf(recipe)
+      if (recipe.kind !== 'enamel-pin' || fitting !== 'bar-pin') errors.push(id + ' has an unexpected wire')
+      else check('bar pin angle', wire.angle, bar.angle, 0.25, '°')
+    }
   }
   t.diagnostic(
     `${items.length} models, ${triangles} triangles, ${wires} wires, minimum silhouette IoU ${worst.toFixed(4)} (${worstId})`

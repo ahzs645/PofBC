@@ -6,18 +6,37 @@
 import { DIE_CUT, enamelPin, recessedButton } from './construction.js'
 import { facePalette } from './pinRelief.js'
 
+// A framed stamp of four lines, of which only the last can be read.
+const GAMES = {
+  boxes: [{ x: 0, y: -0.23, w: 0.37, h: 0.26, edge: 'line' }],
+  text: [{ lines: [null, null, null, 'MADE IN TAIWAN'] }]
+}
+
 // What the reverse photographs show beyond the wire's place, which the catalogue's profile holds.
 const BACKS = {
   fun: { backColor: '#626c78' },
   'fall-love': { backColor: '#8d97a3' },
   parks: { fittingStyle: 'spring-wire' },
   gap: { ports: 0.05 },
-  coquihalla: { x: 0.067 },
+  coquihalla: { x: 0.067, edgeText: { text: 'Creative Incentive Ltd. Burnaby, B.C. 604-299-7465', at: 180, cap: 1.05 } },
   'bc-full': { post: { x: 0, y: 0.13 }, clutch: false },
   'bc-initials': { post: { x: 0, y: 0.13 }, clutch: false },
   'bc-high': { post: { x: 0, y: 0.16 } },
-  'games-opening': { post: { x: 0, y: 0.29 }, cartouche: true },
-  'games-closing': { post: { x: 0, y: 0.29 }, cartouche: true }
+  'games-opening': { post: { x: 0, y: 0.29 }, backing: GAMES },
+  'games-closing': { post: { x: 0, y: 0.29 }, backing: GAMES },
+  ferries: {
+    listing: '206550385265',
+    backing: {
+      pattern: 'pebbled',
+      boxes: [{ x: 0.02, y: -0.33, w: 0.32, h: 0.19 }], text: [{ lines: ['© INNOVATIVE', 'TAIWAN'] }],
+      fitting: 'bar-pin', bar: { span: 0.64, offset: 0.05, angle: 0 }
+    }
+  },
+  lottery: { listing: '336892148167', post: { x: 0, y: 0.2 }, fittingColor: '#4a443a', backing: { pattern: 'waffle' } },
+  falklands: {
+    listing: '114700717357', series: true, post: { x: 0.02, y: 0.18 },
+    backing: { text: [{ lines: [null], x: 0.03, y: -0.26, cap: 0.7, style: 'sunk' }] }
+  }
 }
 // Ink on flat metal under clear epoxy: the photograph shows no plated line between its colours.
 const PRINTED_METAL = ['spirit']
@@ -40,11 +59,13 @@ const MATERIALS = {
 
 function evidenceOf (item, material) {
   const frames = item.views.map(({ ref }) => ref[0])
-  const seen = item.back
+  const { listing, series } = BACKS[item.id] ?? {}
   return [
     MATERIALS[material],
     frames.length ? `The front is drawn from photograph ${frames.join(' and ')}.` : 'The front is drawn from the 1989 display photographs.',
-    seen
+    listing
+      ? `The back follows the photographs of ${series ? 'another pin of the same series' : 'another example'} in eBay listing ${listing}: ${BACK_WORDS[item.id]}. Its depths are estimates.`
+      : item.back
       ? `The back follows photograph ${item.backRef[0]}, which shows ${BACK_WORDS[item.id] ?? 'the safety pin’s place and slope'}. The depth and wire thickness are estimates.`
       : `No photograph shows the back. The ${item.profile.wire ? 'safety pin' : 'post and clutch'} is the usual one for this kind of pin.`,
     `Size: ${item.scale.toLowerCase()}.`
@@ -62,13 +83,19 @@ const BACK_WORDS = {
   'bc-full': 'the round moulded stamp and a bare steel post in a moulded boss',
   'bc-initials': 'the round moulded stamp and a bare steel post in a moulded boss',
   'bc-high': 'a butterfly clutch above centre',
-  'games-opening': 'a butterfly clutch above a stamped frame',
-  'games-closing': 'a butterfly clutch above a stamped frame'
+  ferries: 'pebbled metal, a bar pin across it and a sunk box stamped “© INNOVATIVE TAIWAN”',
+  lottery: 'a waffle of small squares and a dark butterfly clutch towards the top',
+  falklands: 'plain polished metal with a post above centre and two tiny stamped words that cannot be read',
+  coquihalla: 'the safety pin’s place and slope. Its edge carries the maker’s line “Creative Incentive Ltd. Burnaby, B.C. 604-299-7465”',
+  'games-opening': 'a butterfly clutch above a framed stamp whose last line reads “MADE IN TAIWAN”',
+  'games-closing': 'a butterfly clutch above a framed stamp whose last line reads “MADE IN TAIWAN”'
 }
 
 const noteOf = (item) => item.back
   ? 'The face and the back both follow the collector’s photographs. Depths and wire sizes are estimates.'
-  : 'The face follows the collector’s photograph. Nobody has photographed this back, so it shows the usual one.'
+  : BACKS[item.id]?.listing
+    ? 'The face follows the collector’s photograph, and the back a dealer’s photographs of the same design. Depths are estimates.'
+    : 'The face follows the collector’s photograph. Nobody has photographed this back, so it shows the usual one.'
 
 /**
  * @param {object} item  A photographed pin's catalogue entry.
@@ -77,9 +104,9 @@ const noteOf = (item) => item.back
  */
 export function photoConstruction (item, svg) {
   const { id, kind, profile, size } = item
-  const { post, clutch, cartouche, x, ...made } = BACKS[id] ?? {}
+  const { post, clutch, backing, fittingColor, listing, x, ...made } = BACKS[id] ?? {}
   const wire = profile.wire && { ...profile.wire, ...(x && { x }) }
-  const fittingStatus = item.back ? 'seen' : 'generic'
+  const fittingStatus = item.back || listing ? 'seen' : 'generic'
   const background = groundOf(svg)
   const file = `pins/svg/${id}.svg`
   const face = { svg: file, background, view: { w: item.w, h: item.h } }
@@ -103,7 +130,7 @@ export function photoConstruction (item, svg) {
     const usual = { x: 0, y: Math.max(0, Math.min(0.16, 0.5 - 5 / profile.height)) }
     return enamelPin({
       ...cut, ...said(printed ? 'printed' : 'Enamel'), thicknessMm: 1.35, enamel: printed ? 'printed' : 'soft',
-      post: post ?? usual, ...(cartouche && { cartouche }), plating: BRASS, fittingColor: BRASS,
+      post: post ?? usual, ...(backing && { backing }), plating: BRASS, fittingColor: fittingColor ?? BRASS,
       face: { ...cut.face, metal: metals[0] ?? BRASS, palette: { ...palette, metals, struck: printed ? [] : palette.struck } }
     })
   }

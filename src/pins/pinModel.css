@@ -178,3 +178,26 @@
 .sign-model__tools .field--compact { display: flex; align-items: center; gap: 6px; }
 .sign-model__tools .field__label { font-size: 12px; color: var(--muted); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
 .sign-model .pin-model__note strong { color: var(--text); font-weight: 600; }
+
+/* The back's controls open over the model as its details do, on the side the fittings leave clear. */
+.pin-model .back-options { margin: 0; }
+.pin-model .back-options__panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  box-sizing: border-box;
+  width: min(100%, 290px);
+  max-height: min(62dvh, 520px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  box-shadow: var(--ui-menu-shadow);
+}
+.pin-model__foot:has(.back-options) .pin-model__exports { margin-left: auto; }
+.pin-model__foot:has(.back-options) .pin-model__details { margin-right: 0; }
+@media (max-width: 600px) {
+  .pin-model .back-options__panel { max-height: 38dvh; }
+}

@@ -130,6 +130,10 @@ PIN_INPUT=tmp/frames npm run build:pins
 The unpacker verifies the expected archive member and SHA-256 for each frame. Without PIN_INPUT the build reads the retained registered photographs. All output names use the stable object IDs in the catalogue.
 
 
+### The models alone
+
+`npm run build:pin-models` rebuilds the GLBs from the drawings already in `public/pins`, without the original photographs or the URW fonts. Name pins to rebuild only those: `npm run build:pin-models -- ferries lottery`. The models come from the same builders as the site’s 3D view (`src/pins`, `src/backs`), so a change to a recipe there needs this command.
+
 ## Adding an observed variant
 
 1. Add a unique ID in the relevant drawing module. Keep the outer boundary as one closed path and the evidence registration as a separate rotated box or four-point map. Record multiple photographs of the same edition in the views.

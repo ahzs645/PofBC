@@ -22,6 +22,7 @@
 //                   of the diameter, and its rise from left to right seen from behind, in degrees
 //   ports           optional radius of two round openings the pin passes through, a share of the diameter
 //   fittingColor    optional hex colour for the metal fitting (steel by default)
+//   edgeText        optional { text, at, cap, color }: a maker's line on the wrapped edge (edgeText.js)
 //   fittingStatus   'seen' or 'generic'
 //   face            { svg, background, view?, rim? }: the drawing printed on the face, the face's
 //                   ground colour, which the rolled edge carries round to the back, and for an oval
@@ -41,11 +42,9 @@
 //   post            optional { x, y }: where the post stands, as shares of the width and height from
 //                   the centre, seen from the front; at the centre of area where it is not known
 //   plating         optional hex colour for the back and edge, where they differ from the lines
-//   cartouche       a struck frame round the maker's stamp below the post
-//   back            'clutch'
-//   backFinish      'stippled' for the photographed pebbled reverse, otherwise smooth
-//   fittingColor    optional hex colour for the clutch and post
-//   fitting         'post'
+//   backing         how the back is made, layer by layer: its pattern, the boxes that clear it, the
+//                   text and the fitting (src/backs/backOptions.js); plain with a clutch if left out
+//   fittingColor    optional hex colour for the fitting
 //   fittingStatus   'seen' or 'generic'
 //   face            { svg, background, metal, view, outline }: the drawing on the face; the metal's
 //                   colour as the drawing paints it (the pixels of that colour are the raised metal);
@@ -64,6 +63,8 @@
 //   face            as an enamel pin's, without `metal`
 //   wire            as a printed button's, on a brooch or folded button; shares of the width, height
 //   post, clutch    a moulded pin's post, and false where its photograph shows the bare spike
+
+import { backingProblems } from '../backs/backOptions.js'
 
 export const DIE_CUT = ['moulded-pin', 'printed-brooch', 'folded-button']
 export const KINDS = ['printed-button', 'enamel-pin', ...DIE_CUT]
@@ -109,7 +110,7 @@ export const ovalButton = (details) => {
 
 export const enamelPin = ({ widthMm = 25.4, sizeStatus = 'illustrative', thicknessMm = 1.0, enamel = 'soft', ...details }) => ({
   kind: 'enamel-pin', widthMm, sizeStatus, thicknessMm, enamel,
-  back: 'clutch', fitting: 'post', fittingStatus: 'generic',
+  fittingStatus: 'generic',
   ...details
 })
 
@@ -149,6 +150,7 @@ export function constructionProblems (recipe) {
   if (recipe.fittingStyle === 'brooch-pin' && recipe.backStyle !== 'recessed-well') problems.push('brooch-pin fitting requires a recessed-well back')
   if (WIRED.includes(recipe.fittingStyle)) problems.push(...wireProblems(recipe.wire))
   if (recipe.ports !== undefined && !(recipe.ports > 0 && recipe.ports < 0.15 && recipe.backStyle === 'recessed-well')) problems.push('ports')
+  if (recipe.edgeText !== undefined && !(recipe.shape !== 'oval' && recipe.edgeText.text?.trim() && Math.abs(recipe.edgeText.at ?? 0) <= 180)) problems.push('edgeText')
   if (recipe.backColor !== undefined && !HEX.test(recipe.backColor)) problems.push('backColor')
   if (recipe.fittingColor !== undefined && !HEX.test(recipe.fittingColor)) problems.push('fittingColor')
   if (!['seen', 'generic'].includes(recipe.fittingStatus)) problems.push('fittingStatus')
@@ -197,10 +199,8 @@ function dieCutProblems (recipe) {
 function enamelPinProblems (recipe) {
   const problems = cutProblems(recipe)
   if (!ENAMELS.includes(recipe.enamel)) problems.push(`unknown enamel ${recipe.enamel}`)
-  if (recipe.back !== 'clutch') problems.push('back')
-  if (recipe.backFinish !== undefined && recipe.backFinish !== 'stippled') problems.push('backFinish')
+  problems.push(...backingProblems(recipe.backing))
   if (recipe.fittingColor !== undefined && !HEX.test(recipe.fittingColor)) problems.push('fittingColor')
-  if (recipe.fitting !== 'post') problems.push('fitting')
   if (!['seen', 'generic'].includes(recipe.fittingStatus)) problems.push('fittingStatus')
   const { svg, background, metal, palette } = recipe.face ?? {}
   if (!svg || !HEX.test(background ?? '') || !HEX.test(metal ?? '')) problems.push('face')

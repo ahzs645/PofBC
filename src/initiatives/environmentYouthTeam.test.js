@@ -79,7 +79,7 @@ test('E-Team enamel geometry uses the complete square face and preserves its phy
   assert.equal(recipe.widthMm, 19.05)
   assert.equal(recipe.sizeStatus, 'illustrative')
   assert.equal(recipe.fittingStatus, 'seen')
-  assert.equal(recipe.backFinish, 'stippled')
+  assert.equal(recipe.backing.pattern, 'stippled')
   assert.equal(recipe.fittingColor, '#D5AE54')
   assert.match(recipe.note, /round butterfly clutch/)
   assert.match(recipe.note, /approximate/)

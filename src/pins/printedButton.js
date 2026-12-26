@@ -9,6 +9,7 @@
 // exactly as before.
 
 import * as THREE from 'three'
+import { edgeText } from './edgeText.js'
 import { broochPinLayout, buttonBackProfile, buttonProfile, ovalPlacer, profileNormals, stampedWireLayout, wellFor, wirePinLayout } from './buttonProfile.js'
 import { springWire, wirePin } from './pinHardware.js'
 
@@ -486,6 +487,7 @@ export function buildPrintedButton (recipe, { map, dome = recipe.dome }) {
   back.name = 'tin back'
   const reach = oval ? place(profile.lipRadius, 0)[0] : profile.lipRadius
   group.add(shell, back, wired ? wiredPin(recipe, profile, fittingLayout, steel, tin) : stamped ? stampedWirePin(profile, steel, tin) : brooch ? broochPin(profile, steel, tin) : safetyPin(profile, steel, reach))
+  if (recipe.edgeText) group.add(edgeText(profile, recipe.edgeText))
 
   return {
     group,

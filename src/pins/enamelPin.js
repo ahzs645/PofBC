@@ -12,9 +12,10 @@
 // printed face has no relief, only ink under a clear dome of epoxy.
 
 import * as THREE from 'three'
-import { fieldTexture } from '../badges/stipple.js'
+import { backingOf, metalColour } from '../backs/backOptions.js'
+import { patterned } from '../backs/backMaps.js'
+import { backFitting } from '../backs/fittings.js'
 import { heightMm } from './construction.js'
-import { CLUTCH_RADIUS, postAndClutch } from './pinHardware.js'
 import { reliefPixels } from './pinRelief.js'
 
 /** Millimetres per drawing unit, and the drawing point a model point stands for, and back. */
@@ -245,7 +246,7 @@ function smoothEdge (geometry, crease = Math.cos(0.75)) {
 /**
  * The blank: the outline extruded to the recipe's thickness with a rounded edge, face at z = 0.
  * Every vertex's texture coordinate is projected straight on from the front, so the face and the
- * front of the edge show the drawing; group 0 is that front, group 1 the side and the back.
+ * front of the edge show the drawing; group 0 is that front, group 1 the side, group 2 the flat back.
  */
 export function blankGeometry (recipe, { bevel = 0.18 } = {}) {
   const { view } = recipe.face
@@ -267,13 +268,14 @@ export function blankGeometry (recipe, { bevel = 0.18 } = {}) {
   const normal = extruded.getAttribute('normal')
   // Front: every triangle whose corners are all in the front half and that faces forward.
   const front = []
-  const rest = []
+  const side = []
+  const back = []
   for (let t = 0; t < position.count; t += 3) {
     let z = 0; let nz = 0
     for (let k = 0; k < 3; k++) { z = Math.min(z, position.getZ(t + k)); nz += normal.getZ(t + k) }
-    ;(z > -bevel * 1.01 && nz > 0 ? front : rest).push(t)
+    ;(z > -bevel * 1.01 && nz > 0 ? front : nz < -2.999 ? back : side).push(t)
   }
-  const order = [...front, ...rest]
+  const order = [...front, ...side, ...back]
   const pos = new Float32Array(position.count * 3)
   const nor = new Float32Array(position.count * 3)
   const uv = new Float32Array(position.count * 2)
@@ -294,24 +296,16 @@ export function blankGeometry (recipe, { bevel = 0.18 } = {}) {
   geometry.setAttribute('normal', new THREE.BufferAttribute(nor, 3))
   geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
   geometry.addGroup(0, front.length * 3, 0)
-  geometry.addGroup(front.length * 3, rest.length * 3, 1)
+  geometry.addGroup(front.length * 3, side.length * 3, 1)
+  geometry.addGroup((front.length + side.length) * 3, back.length * 3, 2)
   return geometry
 }
 
-// The reverse of the E-Team pin shows a fine struck texture inside a smooth rim.
-// Reuse the badge field at twice its normal resolution to halve the grain size.
-function reverseTexture (recipe) {
-  const width = recipe.widthMm * 2
-  const height = heightMm(recipe) * 2
-  const field = outlineMm(recipe).map(({ x, y }) => [2 * x + width / 2, 2 * y + height / 2])
-  const relief = fieldTexture('pebbled', { width, height, field: [field], raised: [] })
-  const map = new THREE.DataTexture(relief.data, relief.width, relief.height)
-  map.name = 'stippled reverse'
-  map.generateMipmaps = true
-  map.minFilter = THREE.LinearMipmapLinearFilter
-  map.magFilter = THREE.LinearFilter
-  map.needsUpdate = true
-  return map
+/** The back as the shared layers take it (src/backs/backRelief.js): its size, and its outline from the lower left. */
+export function backPiece (recipe) {
+  const width = recipe.widthMm
+  const height = width * (recipe.face.view.h / recipe.face.view.w)
+  return { width, height, rings: [outlineMm(recipe).map(({ x, y }) => [x + width / 2, y + height / 2])] }
 }
 
 /**
@@ -322,28 +316,13 @@ export const postPlace = (recipe) => recipe.post
   ? { x: recipe.post.x * recipe.widthMm, y: recipe.post.y * recipe.widthMm * (recipe.face.view.h / recipe.face.view.w) }
   : centroid(outlineMm(recipe))
 
-/** A thin raised frame struck round a maker's stamp whose words the photograph does not resolve. */
-function cartouche (recipe, metal) {
-  const w = recipe.widthMm
-  const h = w * (recipe.face.view.h / recipe.face.view.w)
-  const group = new THREE.Group()
-  group.name = 'maker’s cartouche'
-  for (const [x, y, width, height] of [[0, 0.13, 0.37, 0], [0, -0.13, 0.37, 0], [-0.185, 0, 0, 0.26], [0.185, 0, 0, 0.26]]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(width * w + 0.2, height * h + 0.2, 0.24), metal)
-    rail.name = 'cartouche rail'
-    rail.position.set(x * w, (y - 0.23) * h, -recipe.thicknessMm - 0.04)
-    group.add(rail)
-  }
-  return group
-}
-
 /**
  * @param {object} recipe  An enamel pin's construction (construction.js).
- * @param {{ map: THREE.Texture, relief?: { normal: THREE.Texture, finish: THREE.Texture } }} options
- *   The face's drawing, and the relief maps reliefTextures made from it.
- * @returns {{ group: THREE.Group, shell: THREE.Mesh, reverseMap: THREE.DataTexture|null, setMap: (map: THREE.Texture) => void, sizeMm: { width: number, height: number } }}
+ * @param {{ map: THREE.Texture, relief?: { normal: THREE.Texture, finish: THREE.Texture }, back?: { normal: THREE.Texture, tone: THREE.Texture } }} options
+ *   The face's drawing, the relief maps reliefTextures made from it, and the back's (backMaps.js).
+ * @returns {{ group: THREE.Group, shell: THREE.Mesh, setMap: (map: THREE.Texture) => void, sizeMm: { width: number, height: number } }}
  */
-export function buildEnamelPin (recipe, { map, relief = null }) {
+export function buildEnamelPin (recipe, { map, relief = null, back = null }) {
   const settings = ENAMEL_LOOKS[recipe.enamel]
   // The finish map holds the real roughness and metalness of every point, so the factors are 1.
   const face = new THREE.MeshPhysicalMaterial({
@@ -358,34 +337,25 @@ export function buildEnamelPin (recipe, { map, relief = null }) {
     clearcoatRoughness: 0.06,
     envMapIntensity: 1.9
   })
-  const reverseMap = recipe.backFinish === 'stippled' ? reverseTexture(recipe) : null
   const edge = new THREE.MeshStandardMaterial({
     name: 'plated metal', color: recipe.plating ?? recipe.face.metal, metalness: 0.95, roughness: 0.36,
-    normalMap: reverseMap, normalScale: new THREE.Vector2(0.27, 0.27),
     envMapIntensity: 1.9
   })
   const fitting = new THREE.MeshStandardMaterial({
-    name: 'clutch', color: recipe.fittingColor ?? '#c9c5b8', metalness: 0.95, roughness: 0.24, envMapIntensity: 1.6
+    name: 'clutch', color: metalColour(backingOf(recipe)) ?? recipe.fittingColor ?? '#c9c5b8', metalness: 0.95, roughness: 0.24, envMapIntensity: 1.6
   })
 
   const group = new THREE.Group()
   group.name = 'enamel pin'
-  const shell = new THREE.Mesh(blankGeometry(recipe), [face, edge])
+  const shell = new THREE.Mesh(blankGeometry(recipe), [face, edge, patterned(edge, back, recipe)])
   shell.name = 'pin blank'
   group.add(shell)
-  // The same clutch goes on a pin of any size, short of one that would be hidden behind it.
-  const height = recipe.widthMm * (recipe.face.view.h / recipe.face.view.w)
-  const scale = Math.min(1, 0.86 * Math.min(recipe.widthMm, height) / (2 * CLUTCH_RADIUS))
-  group.add(postAndClutch(postPlace(recipe), -recipe.thicknessMm, { metal: fitting, scale }))
-  if (recipe.cartouche) {
-    const struck = edge.clone()
-    struck.name = 'struck line'
-    struck.color.multiplyScalar(0.45)
-    group.add(cartouche(recipe, struck))
-  }
+  const { width, height } = backPiece(recipe)
+  const held = backFitting(recipe, { width, height, z: -recipe.thicknessMm, post: postPlace(recipe), metal: fitting })
+  if (held) group.add(held)
 
   return {
-    group, reverseMap,
+    group,
     /** The blank, for picking a point of the drawing on its face. */
     shell,
     sizeMm: { width: recipe.widthMm, height: heightMm(recipe) },

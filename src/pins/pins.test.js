@@ -371,11 +371,12 @@ test('the enamel pin’s blank is its size, faces forward, and its face maps bac
   assert.ok(Math.abs(box.max.z) < 1e-6 && Math.abs(box.min.z + recipe.thicknessMm) < 1e-6, 'face at 0, back at the thickness')
   assert.ok(Math.abs(box.max.x - Math.max(...xs)) < 1e-4 && Math.abs(box.min.y - Math.min(...ys)) < 1e-4, 'the edge is the outline')
   // Group 0 (the face) faces forward; together the groups are the whole blank.
-  const [front, rest] = geometry.groups
+  const [front, side, reverse] = geometry.groups
   assert.equal(front.materialIndex, 0)
-  assert.equal(front.count + rest.count, geometry.getAttribute('position').count)
+  assert.equal(front.count + side.count + reverse.count, geometry.getAttribute('position').count)
   const normal = geometry.getAttribute('normal')
   for (let i = front.start; i < front.start + front.count; i++) assert.ok(normal.getZ(i) > -1e-6)
+  for (let i = reverse.start; i < reverse.start + reverse.count; i++) assert.ok(normal.getZ(i) < -0.999)
   // A face vertex's texture coordinate is where its point is in the drawing.
   const position = geometry.getAttribute('position')
   const uv = geometry.getAttribute('uv')
@@ -404,9 +405,8 @@ test('shared construction profiles apply defaults without overriding specimen ev
   const oval = ovalButton({ face: { ...face, view: { w: 120, h: 80 }, rim: { cx: 60, cy: 40, rx: 57, ry: 38 } }, evidence })
   assert.equal(oval.aspect, 1.5)
   const enamel = enamelPin({ face: ENVIRONMENT_YOUTH_TEAM_PINS['bc-e-team'].construction.face, evidence })
-  assert.equal(enamel.fitting, 'post')
   assert.equal(enamel.enamel, 'soft')
-  assert.equal(enamel.backFinish, undefined)
+  assert.equal(enamel.backing, undefined)
   assert.equal(enamel.thicknessMm, 1)
   assert.equal(enamelPin({ face: enamel.face, evidence, thicknessMm: 1.25 }).thicknessMm, 1.25)
   for (const [recipe, fraction] of [[second, 0.072], [recessed, 0.085], [oval, 0.085]]) {

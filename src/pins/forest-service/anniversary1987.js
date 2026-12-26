@@ -27,11 +27,13 @@ const OVAL_LINK = {
 
 export const ANNIVERSARY_1987_CONSTRUCTION = recessedButton({
   fittingStyle: 'brooch-pin', fittingColor: '#aa8b42', fittingStatus: 'seen',
+  edgeText: { text: 'PJ NOVELTY CO LTD', at: -14, cap: 1.6, color: '#56604f' },
   face: { svg: 'forest-service-75-years-1987.svg', background: '#F3F5ED' },
   evidence: [
     'The supplied front shows a glossy round printed button with an ivory and green design.',
     'The reverse shows a broad silver metal shoulder around a recessed centre, with a brass-coloured horizontal safety pin below the centre.',
     'The two wire legs, left spring and right clasp follow visible features in the photograph; their dimensions are estimates.',
+    'The edge carries the maker’s line “PJ NOVELTY CO LTD”, read from the reverse photograph in eBay listing 366850523678.',
     'No scale or physical measurements were supplied. Diameter, dome, depth, metal thickness and fitting dimensions are illustrative.',
     'The print reuses the requested PofBC Forest Service vector. Its heavier lettering and diamond separators differ from the photographed impression.',
     'The artwork follows the front photograph aligned to the rim. The modern guide supplies the colours.'

@@ -142,7 +142,7 @@ export class BadgeScene {
     this.renderer.shadowMap.needsUpdate = true
     this.scene.environment = silver ? this.studio.texture : this.environment
     const pin = metal === 'printed' || metal === 'enamel'
-    this.reverseLight.intensity = pin || frame ? 1.35 : 0
+    this.reverseLight.intensity = metal === 'leather' ? 0 : 1.35
     this.scene.environmentRotation.y = pin ? 0.65 : 0
     this.scene.environmentIntensity = light.environment
     // three.js reads a material's envMapIntensity only when the material holds the reflections

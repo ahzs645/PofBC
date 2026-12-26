@@ -25,6 +25,8 @@ import { PatchHistory, photosOf } from '../patches/PatchDetails.jsx'
 import { plainLabel, splitLabel } from '../patches/patchCatalogue.js'
 import { METALS, NOMINAL_SIZE_MM } from './badgeParts.js'
 import { MEDAL_FORGE, buildBadge } from './medalBadge.js'
+import { BackOptions } from '../backs/BackOptions.jsx'
+import { dressBack, usualBacking } from './badgeBack.js'
 import { BadgeStage, CAMERAS } from './BadgeStage.jsx'
 import { BADGE_VIEW_DEFAULTS, badgeModeFor, badgeShapeFor, badgeShapeStatus, applyBadgeShape, loadBadgeView, saveBadgeView } from './badgeView.js'
 import { badgeReviewAssetUrl, badgeReviewSources } from './badgeReview.js'
@@ -58,12 +60,19 @@ const FLAT_SHAPE = Object.freeze({ mode: 'flat', rise: 0 })
 const PIN_CAMERAS = CAMERAS.filter(({ value }) => value !== 'top').map((one) => (one.value === 'back' ? { ...one, title: 'The reverse: a usual post and clutch, not photographed' } : one))
 
 /** That badge, built as the enamel pins are (src/pins) instead of from bevelled pieces on a curved body. */
-async function buildEnamelled (item, svg) {
+async function buildEnamelled (item, svg, backing) {
   const [{ buildPin }, { photoConstruction }] = await Promise.all([import('../pins/buildPin.js'), import('../pins/photoPin.js')])
-  const { group, map, textures, lighting, sizeMm } = await buildPin(photoConstruction(item, svg), svg)
+  const recipe = photoConstruction(item, svg)
+  const { group, map, textures, lighting, sizeMm } = await buildPin(backing ? { ...recipe, backing } : recipe, svg)
   let triangles = 0
   group.traverse(({ geometry }) => { if (geometry) triangles += (geometry.index ?? geometry.attributes.position).count / 3 })
   return { group, textures: [map, ...textures], lighting, sizeMm, metal: 'gold', stats: { triangles } }
+}
+
+/** A struck badge with its back finished: the reader's own back, or the usual one. */
+function buildStruck (svg, options, backing) {
+  const badge = buildBadge(svg, options)
+  return { ...badge, textures: dressBack(badge, backing ?? usualBacking(badge.metal)) }
 }
 
 function Specimen ({ sources, title }) {
@@ -108,6 +117,9 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
   const [attempt, setAttempt] = useState(0)
   const [study, setStudy] = useState(false)
   const [paired, setPaired] = useState(false)
+  // A back the reader is trying on this badge, until they open another.
+  const [tried, setTried] = useState(null)
+  const ownBack = tried?.patchId === patch.id ? tried.backing : null
   const [built, setBuilt] = useState(null)
   const [phase, setPhase] = useState('loading')
   const [scene, setScene] = useState(null)
@@ -179,7 +191,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
   useEffect(() => {
     if (!current || !scene || mode !== 'metal') return undefined
     // A stage that remounted (back from the Vector tab) is a new, empty scene.
-    if (built?.patchId === patch.id && built.drawing === current && built.scene === scene && built.study === study) {
+    if (built?.patchId === patch.id && built.drawing === current && built.scene === scene && built.study === study && built.ownBack === ownBack) {
       setPhase('ready')
       return undefined
     }
@@ -189,13 +201,13 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
     const timer = setTimeout(async () => {
       try {
         const badge = patch.photo
-          ? await buildEnamelled(patch.photo, current.text)
-          : buildBadge(current.text, { medium: patch.medium, finish: patch.finish, sizeMm: NOMINAL_SIZE_MM, family: patch.family, study })
+          ? await buildEnamelled(patch.photo, current.text, ownBack)
+          : buildStruck(current.text, { medium: patch.medium, finish: patch.finish, sizeMm: NOMINAL_SIZE_MM, family: patch.family, study }, ownBack)
         if (gone) { badge.textures?.forEach((texture) => texture.dispose()); return }
         scene.fitWidth = Boolean(patch.photo)
         scene.setModel(badge.group, { metal: badge.lighting ?? badge.metal, study, surfaces: badge.surfaces, view: cameraRef.current, bendable: !patch.photo })
         if (badge.textures) scene.modelTextures.push(...badge.textures)
-        setBuilt({ study, patchId: patch.id, drawing: current, scene, metal: badge.metal, sizeMm: badge.sizeMm, stats: badge.stats })
+        setBuilt({ study, ownBack, patchId: patch.id, drawing: current, scene, metal: badge.metal, sizeMm: badge.sizeMm, stats: badge.stats })
         setPhase('ready')
       } catch (error) {
         if (gone) return
@@ -206,10 +218,10 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
       }
     }, 30)
     return () => { gone = true; clearTimeout(timer) }
-  }, [current, scene, mode, patch.id, patch.photo, patch.medium, patch.finish, patch.family, study, built?.study, built?.patchId, built?.drawing, built?.scene])
+  }, [current, scene, mode, patch.id, patch.photo, patch.medium, patch.finish, patch.family, study, ownBack, built?.study, built?.ownBack, built?.patchId, built?.drawing, built?.scene])
 
   // A built model is not exportable until its current requested curve has actually been applied.
-  const modelReady = mode === 'metal' && phase === 'ready' && built?.patchId === patch.id && built.drawing === current && built.scene === scene && built.study === study && Boolean(scene)
+  const modelReady = mode === 'metal' && phase === 'ready' && built?.patchId === patch.id && built.drawing === current && built.scene === scene && built.study === study && built.ownBack === ownBack && Boolean(scene)
   const maxRise = modelReady ? scene.maxRise(view.curvature) : 8
   const shape = patch.photo ? FLAT_SHAPE : badgeShapeFor(view, maxRise)
   const shapeStatus = modelReady ? badgeShapeStatus(bend, built, shape) : 'pending'
@@ -278,8 +290,9 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
         ...(!patch.photo && { engine: MEDAL_FORGE }),
         drawingSha256: patch.sha256,
         limitations: patch.photo
-          ? 'Interpreted relief, size and finish; the post and clutch are usual ones, not photographed.'
-          : 'Interpreted relief, size, finish and curvature; the reverse is generated, without fittings or marks.'
+          ? 'Interpreted relief, size and finish; the back is a usual one, not photographed.'
+          : 'Interpreted relief, size, finish and curvature; the back is a usual one, not photographed.',
+        ...(ownBack && { backChosenByReader: true })
       })
       if (exportRequest.current !== request || exportCurrent.current !== snapshot) return
       download(blob, `${name}-${built.metal}-${snapshot.result.mode}-${snapshot.result.rise.toFixed(1)}mm${study ? '-study' : ''}.${format}`)
@@ -397,8 +410,7 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
                 </p>
                 {modelReady && <p>{built.stats.pieces} modelled regions · {Math.round(applied?.triangles ?? built.stats.triangles).toLocaleString()} triangles.</p>}
                 <p>
-                  The size, depths, finish and curvature are not measured from a specimen, and the reverse has no pin, clutch
-                  or maker’s marks. Fine detail in the drawing (letter shapes, the arms) is its reconstruction, not the die’s.
+                  The size, depths, finish and curvature are not measured from a specimen, and nobody has photographed the reverse: {leather ? 'it is left plain' : 'the bar pin on it is a usual one'}. Fine detail in the drawing (letter shapes, the arms) is its reconstruction, not the die’s.
                 </p>
               </>}
               {patch.limitations && <>
@@ -450,6 +462,9 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
                 <div><dt>Finish</dt><dd>{patch.photo ? 'Gold-coloured metal and enamel' : metal.name}</dd></div>
               </dl>
             )}
+            <BackOptions key={patch.id} value={ownBack}
+              recorded={patch.photo ? undefined : usualBacking(leather ? 'leather' : 'metal')}
+              onChange={(backing) => { setTried(backing && { patchId: patch.id, backing }); sceneRef.current?.setView('back'); set({ camera: 'back' }) }} />
             {ready && patch.photo && <p className="patch__source">Flat. The width is illustrative.</p>}
             {ready && !patch.photo && (
               <p className="patch__source">
