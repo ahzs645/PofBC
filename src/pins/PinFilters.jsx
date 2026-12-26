@@ -4,7 +4,7 @@ import { DirectoryFilter, DirectorySearch } from '../site/ui/Directory.jsx'
 import { objectPlace, photoFields, widths, widthBand } from './photoRecords.js'
 
 const facets = [
-  ['topic', 'Series'], ['family', 'Set'], ['construction', 'Made as'],
+  ['family', 'Set'], ['construction', 'Made as'],
   ['width', 'Width', widths]
 ]
 

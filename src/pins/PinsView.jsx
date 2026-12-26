@@ -143,7 +143,7 @@ function PinShelf({ data }) {
       noun="pin"
       {...shelf}
       itemsOf={pinsOf}
-      facets={[{ key: 'format', label: 'Format' }]}
+      facets={[{ key: 'topic', label: 'Series' }, { key: 'format', label: 'Format' }]}
       FilterTools={PinFilters}
       matchesItem={matchesPin}
       afterShelf={(filters) => <AlsoElsewhere data={data} filters={filters} />}

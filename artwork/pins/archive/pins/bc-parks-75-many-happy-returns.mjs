@@ -25,18 +25,20 @@ export default {
   edgeText: { text: 'Creative Incentives Ltd. Burnaby B.C. 604-299-7485', at: 180, cap: 1.05 }, backing: {}, backSeen: true,
   draw(k) {
     const t = (name, fill) => k.p(k.traced(PIN, name), fill)
-    // Middle, foot and size of each letter, and its lean. The colours change in flat bands.
-    const letters = [['B', 65, 69, 28, 24, -3], ['I', 84, 69, 28, 9, -2], ['R', 101, 76, 28, 25, 11], ['T', 124, 99, 31, 32, 0], ['H', 153, 94.5, 31, 26, -13], ['D', 171, 74.5, 28, 26, -10], ['A', 196, 57.5, 29, 26, -9], ['Y', 211, 54, 28, 26, 6]]
-    const rainbow = letters.map(([letter, x, y, h, w, turn], i) => {
+    // Middle, foot, height, width and lean of each letter, and where in the colours it starts.
+    const letters = [['B', 65, 69, 28, 23, -3, 2], ['I', 83, 69, 28, 8, -2, 1], ['R', 99, 75.5, 28, 24, 11, 0], ['T', 123, 99, 31, 31, 0, 2], ['H', 153, 94.5, 31, 25, -13, 2], ['D', 175, 74, 28, 25, -10, 0], ['A', 197, 57.5, 29, 25, -9, 0], ['Y', 211, 53.5, 28, 25, 6, 0]]
+    const colours = ['#b3235f', '#a02466', '#862571', '#68237a', '#4a217e', '#352380', '#262c82', '#1e3a82', '#1c4c74', '#1c5e5c', '#1f6e48', '#2a7a40']
+    const rainbow = letters.map(([letter, x, y, h, w, turn, start], i) => {
       const id = `bday-${i}`
-      const shape = k.text(letter, { x, y, h, w, font: 'arimo-700', fill: '#000000', stroke: '#000000', strokeWidth: 1.6 })
-      const bands = [['#b3235f', 0, 0.24], ['#6f2077', 0.22, 0.2], ['#34207f', 0.4, 0.26], ['#1b3a86', 0.64, 0.18], ['#1c6e48', 0.8, 0.26]]
-      return `<clipPath id="${id}">${shape.replace(/ (fill|stroke|stroke-width|paint-order)="[^"]*"/g, '')}</clipPath>` +
-        k.rot(turn, x, y, `<g clip-path="url(#${id})">${bands.map(([fill, from, tall]) => k.p(k.rect(40, tall * h + 0.4, 0, x - 20, y - h + from * h - (from ? 0 : 1)), fill)).join('')}</g>`)
+      const shape = k.text(letter, { x, y, h, w, font: 'archivo-narrow-700', fill: '#000000' }).replace(/ fill="[^"]*"/g, '')
+      const bands = colours.slice(start)
+      const tall = h / bands.length
+      return `<clipPath id="${id}">${shape}</clipPath>` +
+        k.rot(turn, x, y, `<g clip-path="url(#${id})">${bands.map((fill, n) => k.p(k.rect(40, tall + 1.4, 0, x - 20, y - h + n * tall - (n ? 0.4 : 1)), fill)).join('')}</g>`)
     })
     return [
       k.layer('Ground', k.p(k.rect(300, 300), WHITE)),
-      k.layer('Birthday', k.text('75', { x: 139, y: 42.5, h: 33, w: 66, font: 'archivo-black-400', fill: '#b92c1c' }), k.text('TH', { x: 179, y: 20.5, h: 6.5, w: 14, font: 'arimo-400', fill: '#a8402f' }), ...rainbow),
+      k.layer('Birthday', k.text('7', { x: 122, y: 42.5, h: 33, w: 33, font: 'archivo-black-400', fill: '#b92c1c' }), k.text('5', { x: 156, y: 42.5, h: 33, w: 35, font: 'archivo-black-400', fill: '#b92c1c' }), k.text('TH', { x: 179, y: 20.5, h: 6.5, w: 14, font: 'arimo-400', fill: '#a8402f' }), ...rainbow),
       k.layer('Shirt', k.p('M100 192L130 172L132 205L150 208L160 200H204L210 210L192 220L188 240L192 283H102L112 215L90 208L82 206Z', '#e3e3e8')),
       k.layer('Bird', k.p('M68 164L86 176L86 152Q95 140 105 143L98 152L95 168L90 182Z', '#6f7bad'), t('bird', '#6f7bad'), k.p('M95 168Q100 160 112 158L116 163L108 169L98 171Z', '#d9822b')),
       k.layer('Moose',
@@ -46,7 +48,7 @@ export default {
         k.e(147, 128, 7, 11, WHITE), k.e(160, 124, 6.5, 10.5, WHITE),
         t('black', INK), k.e(188, 187, 3.4, 5, 'none', INK, 2), k.e(199, 185, 3.4, 5, 'none', INK, 2)),
       k.layer('Badge', ...badge(k, { x: 126.5, y: 222, w: 50, h: 54, ink: LOGO, paper: '#eeeef0' })),
-      k.layer('Greeting', k.arcText('MANY HAPPY RETURNS TO B.C. PARKS', { cx: 147, cy: 147, r: 135, h: 9.5, at: 104, inside: true, span: 93, font: 'arimo-400', fill: INK }))
+      k.layer('Greeting', k.arcText('MANY HAPPY RETURNS TO B.C. PARKS', { cx: 148, cy: 135, r: 142, h: 9.8, at: 108.5, inside: true, span: 86, font: 'arimo-400', fill: INK }))
     ]
   }
 }

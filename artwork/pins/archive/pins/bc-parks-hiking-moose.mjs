@@ -1,5 +1,6 @@
 const PIN = 'bc-parks-hiking-moose'
 const SKY = '#aed0e6'
+const FUR = '#74390f'
 const NAVY = '#1c2668'
 const GRASS = '#8ea73a'
 
@@ -41,15 +42,16 @@ export default {
       k.layer('Trail', pebbles,
         k.p('M130 214Q130 192 150 185L178 180Q192 184 198 196L204 214L172 224L142 230Z', k.struck), k.l('M150 192Q164 188 180 190M146 206Q150 196 146 214M168 204L186 198M160 218L190 210', m, 2.2),
         k.p('M78 246L95 231L110 236L108 256L90 270Z', k.struck), k.l('M86 246L98 238L102 252', m, 2),
-        tuft(116, 226), tuft(172, 208), tuft(198, 194, 1.2), tuft(186, 212, 0.8), tuft(84, 268), tuft(66, 262, 0.7)),
+        tuft(118, 224), tuft(172, 208), tuft(198, 194, 1.2), tuft(186, 212, 0.8), tuft(84, 268), tuft(66, 262, 0.7)),
       k.layer('Jerry',
         cell('M183 74Q188 71 191 76L187 100L184 175H179L181 120Z', '#c58a58', 2.6),
         cell('M80 100L104 78Q113 76 121 81L126 93L138 94L156 106L147 121L141 135Q132 141 124 138L90 126L98 112L100 104Z', '#f1e9ef'),
         k.l('M84 100L100 103Q106 111 115 100Q121 90 118 82', m, 2.4), k.l('M91 121Q119 117 125 92', NAVY, 4.6), k.l('M135 95Q142 110 138 130', NAVY, 2.4),
         k.rot(12, 128, 116, k.text('Jerry', { x: 129, y: 118, h: 5.5, w: 14, font: 'arimo-700i', fill: NAVY })),
-        trace('brown', '#74390f'), trace('cream', '#ecd98a'),
-        k.c(130, 66, 3.4, '#f7f4ee', m, 1.6), k.c(135, 66, 3.4, '#f7f4ee', m, 1.6), k.c(131, 67, 1.3, '#2b1a10'), k.c(136, 67, 1.3, '#2b1a10'), k.c(149, 95, 2.2, 'none', m, 1.8), k.c(155, 95, 2.2, 'none', m, 1.8)),
-      k.layer('Name', k.rot(-15.5, 122, 291, k.text('BC Parks', { x: 122, y: 291, h: 28, w: 140, align: 'left', font: 'arimo-700', fill: NAVY, stroke: m, strokeWidth: 5 }) + k.text('BC Parks', { x: 122, y: 291, h: 28, w: 140, align: 'left', font: 'arimo-700', fill: NAVY }))),
+        trace('brown', FUR), cell('M107 65Q113 61 121 62L122 58Q126 53 132 56Q138 58 137 62Q133 70 128 74L128 88Q120 90 120 74L117 66Q112 68 107 65Z', FUR, 2),
+        trace('cream', '#ecd98a'), cell('M111 208Q112 198 121 193L129 194Q130 202 124 208L118 214Z', '#ecd98a', 2), cell('M70 245Q70 234 80 226H88Q90 234 82 238L74 248Z', '#ecd98a', 2),
+        k.e(145, 86, 17.5, 18.5, FUR, m, 2.4), k.e(130.5, 65, 3.6, 4.6, '#f7f4ee', m, 1.6), k.e(136.5, 65, 3.2, 4.4, '#f7f4ee', m, 1.6), k.c(131.5, 66.5, 1.4, '#2b1a10'), k.c(136.5, 66.5, 1.4, '#2b1a10'), k.c(148, 95, 2.8, 'none', m, 1.5), k.c(155, 94, 2.8, 'none', m, 1.5)),
+      k.layer('Name', k.rot(-15.5, 122, 291, k.text('BC Parks', { x: 122, y: 291, h: 28, w: 133, align: 'left', font: 'arimo-700', fill: NAVY, stroke: m, strokeWidth: 5 }) + k.text('BC Parks', { x: 122, y: 291, h: 28, w: 133, align: 'left', font: 'arimo-700', fill: NAVY }))),
       k.layer('Rim', k.c(150, 150, 147, 'none', m, 6))
     ]
   }

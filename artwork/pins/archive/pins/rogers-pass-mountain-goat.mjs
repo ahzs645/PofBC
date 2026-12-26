@@ -36,7 +36,7 @@ export default {
         line('M112 116L115 125L112 133L114 140L108 145L110 152L107 158L118 171M78 125L88 148L90 170L82 198L74 203L76 216M88 148L110 133M160 110L154 122L153 145L148 165L146 180M160 110L164 122L172 126L174 137L164 147L153 172M49 121L42 132L34 133M43 143L37 152M42 157L38 168M48 171L41 184'),
         line('M194 46L199 53M218 47L213 54M201 81H209L205 86V92M201 93Q205 90 209 92', 2.6)),
       k.layer('Plinth', k.p('M35 247H218V294H35Z', BLACK, gold, 3)),
-      k.layer('Name', k.text('ROGERS PASS', { x: 128, y: 281, h: 23, w: 165, font: 'archivo-narrow-400', fill: gold, stroke: gold, strokeWidth: 0.8 })),
+      k.layer('Name', ...[['ROGERS', 92, 93], ['PASS', 182, 58]].map(([word, x, w]) => k.text(word, { x, y: 281, h: 23, w, font: 'archivo-narrow-400', fill: gold, stroke: gold, strokeWidth: 0.6 }))),
       k.layer('Rim', k.p(this.cut, 'none', gold, 6))
     ]
   }
