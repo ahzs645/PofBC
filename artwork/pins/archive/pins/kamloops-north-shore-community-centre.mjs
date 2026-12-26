@@ -11,7 +11,7 @@ export default {
   size: [300, 242], mm: 21, sizeFrom: 'ruler', ground: BLACK, maker: 'Dapper S.A.P.',
   blurb: 'A five-petalled yellow flower for the community centre across the river.',
   about: [
-    'Kamloops is split by its rivers, and the North Shore is a town in itself. Its community centre gave out this badge.',
+    'Kamloops is split by its rivers, and the North Shore is a town in itself. This is the badge of its community centre.',
     'A buttery yellow flower opens in the middle, with orange shadows where the petals fold and one green bead at its heart.'
   ],
   details: [
@@ -20,7 +20,7 @@ export default {
     { part: 'Ribbon', label: 'Kamloops, B.C.', words: 'A yellow ribbon with cut ends hangs off the bottom edge.' }
   ],
   links: [{ label: 'Kamloops identity', to: { view: 'gallery', logos: 'collected-municipality-kamloops' } }],
-  backing: { pattern: 'smooth', boxes: [{ x: 0, y: -0.3, w: 0.44, h: 0.2 }], text: [{ lines: ['DAPPER S.A.P.', '(250) 828-6669'], style: 'raised' }] }, backSeen: true,
+  backing: { pattern: 'smooth', boxes: [{ x: 0, y: -0.3, w: 0.44, h: 0.2 }], text: [{ lines: ['DAPPER S.A.P.'], style: 'raised' }] }, backSeen: true,
   cut: 'M78 188A150 100 0 1 1 241 179.500L280 176L267 197L281 218L240 221V238L74 242V230L31 231L43 210L30 188Z',
   draw(k) {
     const petal = (d) => k.p(d, YELLOW, k.metal, 3)

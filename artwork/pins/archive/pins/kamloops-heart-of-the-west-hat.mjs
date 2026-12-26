@@ -10,7 +10,7 @@ export default {
   blurb: 'A cowboy hat that says OK, with a heart for the O.',
   about: [
     'Kamloops is ranching country, and this small gold pin wears the hat to match.',
-    'Look at the crown. The O of OK is a heart, and the crease above it makes a smile the wrong way up. The city used the same little sign on its mayor’s pin.'
+    'Look at the crown. The O of OK is a heart, and the crease above it curves like a smile. The same little sign is on the mayor’s own pin.'
   ],
   details: [
     { part: 'OK', label: 'A heart for an O', words: 'The mark works as a word, as a cattle brand and as a fond note about the town.' },

@@ -11,7 +11,7 @@ export default {
   size: [213, 300], mm: 19, sizeFrom: 'ruler', ground: BLUE, maker: 'Spectrum',
   blurb: 'Dogwood branches frame the city’s OK, on a pin from the mayor’s own office.',
   about: [
-    'One word sets this pin apart from the rest. It says Mayor, so it was the one that came with a handshake.',
+    'One word sets this pin apart from the rest. It says Mayor, so it is the kind that comes with a handshake.',
     'A dogwood trunk climbs the left side and breaks into two white flowers at the top. They spill past the frame, and the gold edge follows them.'
   ],
   details: [

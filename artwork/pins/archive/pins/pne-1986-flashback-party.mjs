@@ -38,10 +38,10 @@ export default {
         k.p('M131 218Q130 246 111 260L124 278L132 276Q141 250 139 218Z', YELLOW), k.p('M139 218Q141 250 127 277L150 310L160 293Q149 256 149 218Z', ORANGE), k.p('M148 218Q149 256 158 294L180 272Q163 250 159 218Z', PINK)),
       k.layer('Chain', t('chain', INK), t('links', GOLD)),
       k.layer('Watch', ring(78, INK), ring(77, GOLD), ring(72, INK), ring(71, GOLD), ring(69.800, INK), ring(68.800, WHITE), ring(31.500, INK), ring(30.600, GOLD),
-        arc('PNE ’86 PARTY', { r: 46.5, h: 13.200, at: 4, span: 126 }), arc('1886', { r: 15, h: 11, at: 2, span: 112 }),
-        arc('1986', { r: 27.5, h: 11, at: 180, span: 70, inside: true }), arc('AUG 16-SEPT 1', { r: 54, h: 12, at: 180, span: 118, inside: true }),
+        arc('PNE ’86 PARTY', { r: 46.5, h: 13.200, at: 4, span: 126 }), arc('1886', { r: 18.8, h: 9.8, at: 1, span: 88 }),
+        arc('1986', { r: 27.5, h: 11, at: 180, span: 70, inside: true }), arc('AUG 16-SEPT 1', { r: 52.5, h: 12, at: 180, span: 118, inside: true }),
         arc('VANCOUVER B.C. CANADA', { r: 65, h: 8.200, at: 180, span: 119, inside: true, font: 'tinos-700' })),
-      k.layer('Hands', t('band', WHITE), t('band-ink', INK), k.p('M85.500 120.500L144.500 138L201.500 131.500L203 147.500L145 156L81.500 137.500Z', INK),
+      k.layer('Hands', t('band', WHITE), t('band-ink', INK), k.p('M196 121L203 125L198 130L186 131V127Z', WHITE), k.p('M85.500 120.500L144.500 138L201.500 131.500L203 147.500L145 156L81.500 137.500Z', INK),
         slant('FLASH', 113, 144.500, 53, 13.5), slant('BACK', 175, 149.800, 47, -6), k.c(145, 146.500, 1.300, WHITE))
     ]
   }

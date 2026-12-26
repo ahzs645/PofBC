@@ -27,7 +27,7 @@ export default {
         k.p('M1 76C6 66 10 60 13 51C22 42 28 32 34 20C44 20 52 14 60 8C70 8 80 6 89 0C98 6 108 6 114 12C120 26 126 38 131 48C122 60 114 68 102 80C88 84 74 92 60 91C46 86 30 90 18 82Z', GREEN, k.metal, 4),
         k.l('M127 46C100 41 70 44 38 43M97 42L78 15M75 43L54 23M56 46L38 62L26 66M75 46L62 64L50 75M97 45L88 62L78 73', k.metal, 2.8)),
       k.layer('Stem', k.p('M130 50C134 34 138 14 140 3Q150 -2 160 1C150 18 146 34 146 52Z', GREEN, k.metal, 4), k.p('M124 44L134 40L146 48L140 56H132Z', k.metal)),
-      k.layer('Name', k.rot(4, 138, 130, name('KELOWNA', 146, 138, 38, 191)), k.rot(3, 135, 195, name('BRITISH', 206, 135, 20, 124)), k.rot(3, 132, 234, name('COLUMBIA', 246, 132, 21, 153))),
+      k.layer('Name', k.rot(4, 138, 130, name('KELOWNA', 146, 138, 38, 191)), k.rot(3, 135, 195, name('BRITISH', 206, 135, 20, 124)), k.rot(3, 132, 234, name('COLUMBIA', 246, 130, 20.500, 146))),
       k.layer('Rim', k.p(this.cut, 'none', k.metal, 7))
     ]
   }

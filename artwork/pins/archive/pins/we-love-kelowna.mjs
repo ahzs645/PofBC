@@ -19,7 +19,7 @@ export default {
   links: [{ label: 'Kelowna identity', to: { view: 'gallery', logos: 'collected-municipality-kelowna' } }],
   backing: { pattern: 'smooth', fitting: 'safety-pin' }, backSeen: true,
   draw(k) {
-    const line = (words, y, x, w) => k.text(words, { x, y, h: 25, w, font: 'young-serif-400', fill: CREAM, stroke: CREAM, strokeWidth: 1.5 })
+    const line = (words, y, x, w) => k.text(words, { x, y, h: 25, w, font: 'young-serif-400', fill: CREAM, stroke: CREAM, strokeWidth: 0.8 })
     return [
       k.layer('Ground', k.p('M-20 -20H320V320H-20Z', CREAM)),
       k.layer('Apple', k.p('M141 86C124 72 108 70 94 71C60 73 35 100 35 142C35 172 48 196 66 215C88 238 114 252 128 278C142 256 168 240 194 220C222 198 241 176 241 141C241 98 214 75 183 75C166 75 152 78 141 86Z', RED)),

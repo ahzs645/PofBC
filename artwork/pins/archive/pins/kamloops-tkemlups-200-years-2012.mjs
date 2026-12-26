@@ -32,7 +32,7 @@ export default {
       k.layer('Figures',
         k.c(152.500, 34, 28.500, RED),
         k.c(119, 146, 82, RED),
-        k.l('M168 78L178 69M176 86L190 74M184 97L198 85M189 109L203 100', WHITE, 1.3),
+        k.l('M168 78L175 72M176 86L186 78M184 97L193 90M189 109L197 104', WHITE, 1.3),
         k.c(110, 160, 73, WHITE), k.c(90, 67, 28, WHITE), k.c(90, 67, 22, YELLOW),
         k.c(110, 159, 68, YELLOW), k.c(113, 171, 56, WHITE)),
       k.layer('Rivers',
