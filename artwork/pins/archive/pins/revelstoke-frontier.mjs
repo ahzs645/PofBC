@@ -16,8 +16,8 @@ export default {
   size: [206, 300], mm: 16.500, sizeFrom: 'ruler', ground: BLUE,
   blurb: 'A cowboy in an enormous feathered hat holds up a tattered sign.',
   about: [
-    'The Frontier in Revelstoke is known to travellers on the Trans-Canada Highway, and its pin sends out a cowboy to wave them in.',
-    'He tips a huge brown hat over his nose, tucks his thumbs near a big belt buckle and carries a weathered white signboard with nicks along every edge.'
+    'The Frontier in Revelstoke put a cowboy on its pin and handed him the sign to hold.',
+    'He tips a huge brown hat over his nose, wears a big buckle on his belt and carries a weathered white signboard with nicks along every edge.'
   ],
   details: [
     { part: 'Hat', label: 'The hat', words: 'The crown splits in two over a cluster of curls, with a long striped feather at the back.' },

@@ -8,7 +8,7 @@ export default {
   kind: 'enamel', enamel: 'soft', metal: 'silver',
   size: [300, 300], mm: 18, sizeFrom: 'ruler', ground: WHITE,
   blurb: 'A blue goose crosses a pebbled gold field, right in the middle of the province.',
-  about: ['Vanderhoof bills itself as the geographical centre of British Columbia, and this little round pin makes the claim in full.', 'A bright blue goose flies over a gold ground beaten into tiny pebbles. It is the same bird that flies on the town’s other pins.'],
+  about: ['Vanderhoof bills itself as the geographical centre of British Columbia, and this little round pin makes the claim in full.', 'A bright blue goose flies over a gold ground beaten into tiny pebbles. Geese turn up on other Vanderhoof pins too.'],
   details: [
     { part: 'Goose', label: 'The goose', words: 'One flat blue, with cut feathers along the wings.' },
     { part: 'Field', label: 'The gold field', words: 'Rows of small raised beads catch the light behind the bird.' },

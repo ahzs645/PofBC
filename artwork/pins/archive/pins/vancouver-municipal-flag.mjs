@@ -31,7 +31,8 @@ export default {
       k.layer('Waves', [83, 104, 125, 146, 167].map((y) => k.p(wave(y), NAVY, k.metal, 3))),
       k.layer('Wedge', k.p('M39 70H87L137 131.500L91 194H39Z', GREEN, k.metal, 3.500)),
       k.layer('Badge', k.p('M54.500 100H105V136Q104 146 80 160Q56 147 54.500 136Z', WHITE, k.metal, 3), k.reuse(FLAG, { crop: [84, 162, 154, 146], x: 60.500, y: 103, w: 39, h: 44, colours: { '#ffcc00': WHITE, '#000000': k.metal }, drop: ['#00703c', '#ffffff', '#00529b'], outline: [k.metal, 1] })),
-      k.layer('Name', k.p(k.traced(ID, 'letters'), NAVY)),
+      k.layer('Name', k.p('M6.500 13Q6.500 10 9.500 10H15Q17 10 17.500 12L24.500 45L27.500 12Q28 10 30 10H35Q38 10 37.500 13L29 78Q28.500 81 25.500 81H22.500Q20 81 19.500 78Z', NAVY),
+        k.text('ANCOUVER', { x: 122.500, y: 62, h: 51.500, w: 172, font: 'anton-400', fill: NAVY }), k.text('B.C', { x: 252, y: 62, h: 51.500, w: 60, font: 'anton-400', fill: NAVY }), k.c(289, 57, 3, k.metal, k.struck, 1.500)),
       k.layer('Rim', k.p(this.cut, 'none', k.metal, 7))
     ]
   }

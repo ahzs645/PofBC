@@ -28,7 +28,7 @@ export default {
   cut: 'M83 63H221Q226 63 228 59Q243 28 264 3Q268 -2 272 3L298 40Q302 45 298 50L282 70Q280 73 280 77V224Q280 229 275 229H83A83 83 0 0 1 83 63Z',
   draw(k) {
     const g = k.metal
-    const mark = gamesV(k, { navy: NAVY, red: RED, gold: g, line: 2.4, to: (d) => k.shift(d, { x: 136.500, y: 12.500, sx: 0.685, sy: 0.771, turn: -3 }) })
+    const mark = gamesV(k, { navy: NAVY, red: RED, gold: g, line: 1.8, close: true, to: (d) => k.shift(d, { x: 136.500, y: 12.500, sx: 0.685, sy: 0.771, turn: -3 }) })
     const [cx, cy] = [85.500, 147]
     const spokes = Array.from({ length: 4 }, (_, i) => k.shift('M-4.500 -46H4.500V46H-4.500Z', { x: cx, y: cy, turn: 45 * i })).join('')
     return [

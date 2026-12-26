@@ -29,7 +29,7 @@ export default {
     const g = k.metal
     const [x, y] = [165.500, 171]
     const five = (d) => Array.from({ length: 5 }, (_, i) => k.shift(d, { x, y, turn: 72 * i })).join('')
-    const word = { font: 'archivo-narrow-400', fill: g, stroke: g, strokeWidth: 1.8 }
+    const word = { font: 'archivo-narrow-400', fill: g, stroke: g, strokeWidth: 0.7 }
     return [
       k.layer('Ground', k.p(this.cut, WHITE)),
       k.layer('Flag', k.p(k.rect(166, 107, 0, 65, 118.500), GREEN, g, 5),
@@ -40,8 +40,8 @@ export default {
         k.p('M85 116C76 104 77 91 85 78L89 86C91 77 96 73 101 68C105 74 109 79 111 88L115 80C120 92 119 105 110 116Z', '#c3202a', g, 4),
         k.l('M91 105C87 97 89 91 92 86L94 95C96 88 98 84 100 78C103 86 105 92 105 98L109 92C111 100 110 105 107 109', g, 2.800)),
       k.layer('Lettering',
-        k.arcText('B.C.  SUMMER  GAMES', { cx: 150, cy: 150, r: 112.500, h: 28, span: 183, at: 1.500, ...word }),
-        k.text('1982', { x: 168, y: 108, h: 32, w: 83, ...word, strokeWidth: 2.200 }),
+        k.arcText('B.C.  SUMMER  GAMES', { cx: 150, cy: 150, r: 112.500, h: 28, span: 181, at: 0.5, ...word, track: 0.12 }),
+        k.text('1982', { x: 168, y: 108, h: 32, w: 83, ...word, strokeWidth: 1.2 }),
         k.arcText('VERNON', { cx: 150, cy: 150, r: 133, h: 26, span: 85, at: 178, inside: true, ...word })),
       k.layer('Rim', k.p(this.cut, 'none', g, 10))
     ]

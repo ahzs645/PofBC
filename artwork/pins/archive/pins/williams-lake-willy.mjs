@@ -14,7 +14,7 @@ export default {
     { part: 'Rope', label: 'The rope', words: 'Two tan strands twist together up either side.' }
   ],
   links: [{ label: 'Williams Lake identity', to: { view: 'gallery', logos: 'collected-municipality-williams-lake' } }],
-  edgeText: { text: 'De Brij Sales 604 392-3226', at: 140, cap: 1.05 }, backSeen: true, backStory: 'A safety pin sits in the open tin back, and the rolled edge carries the name De Brij Sales and a telephone number.',
+  backSeen: true, backStory: 'A safety pin sits in the open tin back, and the maker’s line runs round the rolled edge in tiny letters.',
   draw(k) {
     const strand = (from, to, n) => k.repeat(n, (i) => {
       const a = from + (to - from) * (i + 0.5) / n

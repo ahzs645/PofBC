@@ -9,6 +9,13 @@ export const canfor = (k, x, y, w) => k.move(x, y, [
 ].join(''), w / 50)
 /** The Games lock-up as the three Canfor cards carry it. */
 export const lockup = (k, x, y, w) => k.reuse(GAMES, { x, y, w })
+/** The Games' leaf in its ring, cut out of the lock-up. `x` is its left tip, `y` its top tip and `s` its size (200 wide at 1). */
+export const gamesLeaf = (k, { x, y, s, red = '#a9151f', edge, ring = 'none', disc = 'none' }) => k.reuse(GAMES, {
+  x, y: y - 5 * s, w: 210 * s, h: 235 * s, crop: [12.996, 58.48, 46.2, 51.7], drop: ['#231f20'], colours: { '#c32032': red, '#ffcf36': edge ?? k.metal, '#c3962d': ring, '#ffffff': disc }
+})
+/** The Games' snow star, by its middle and its width, in one colour. */
+export const gamesStar = (k, { x, y, w, ink }) => k.reuse(GAMES, { x: x - w / 2, y: y - w * 0.445, w, h: w * 0.89, crop: [122.3, 62.7, 44.5, 40.2], all: ink })
+export const gamesLink = { label: 'Prince George 2015 Canada Winter Games identity', to: { view: 'gallery', logos: 'collected-canada-winter-games-2015' } }
 export const canforLinks = [
   { label: 'Prince George 2015 Canada Winter Games identity', to: { view: 'gallery', logos: 'collected-canada-winter-games-2015' } },
   { label: 'Prince George identity', to: { view: 'gallery', logos: 'collected-municipality-prince-george' } }
@@ -54,7 +61,7 @@ export default {
         k.p(both('M116.500 52L127 59L123 64L130 71L125 72L136 73.500L131 78L138 82L129 84V90L123.500 87Q118 70 116.500 52Z'), RED),
         k.p('M135 53Q138 42 160 41Q182 39.500 206 41Q228 43 229 54Q228 67 208 69Q184 72 158 69Q137 65 135 53Z', '#f5d9bb'), eye(159), eye(205),
         k.p(both('M170 83L179 77.500V88.500ZM172 95.500L179 91V100ZM174.500 106L179 103V109Z'), NET)),
-      k.layer('Puck', k.p('M17 100L1 134Q-1 141 2 146L17 160Q45 175 82 187L112 194.500Q127 197 134 191Q141 184 148 146L60 120Z', BLACK),
+      k.layer('Puck', k.p('M17 100L1 134Q-1 141 2 146L13 162Q45 180 82 190L112 194.500Q127 197 134 191Q141 184 148 146L60 120Z', BLACK, BLACK, 2),
         k.p('M17 100Q21 95 40 95L66 98Q104 103 130 120Q149 133 148 146Q144 157 126 154Q70 150 40 132Q15 117 17 100Z', TOP)),
       k.layer('Games', lockup(k, 91, 214, 168))
     ]

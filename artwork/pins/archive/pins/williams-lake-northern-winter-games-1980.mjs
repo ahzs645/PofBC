@@ -29,7 +29,7 @@ export default {
     const both = (d) => d + k.shift(d, { sx: -1, about: [x, 0] })
     const flower = (cx, cy, turn) => {
       const five = (d) => Array.from({ length: 5 }, (_, i) => k.shift(d, { x: cx, y: cy, turn: turn + 72 * i })).join('')
-      return k.p(five('M-3.500 -4C-8.500 -8 -8 -14 -4.500 -15Q0 -13 4.500 -15C8 -14 8.500 -8 3.500 -4Z'), CREAM, NAVY, 1.100) + k.p(five('M-3.200 -15.200Q0 -13.500 3.200 -15.200L0 -17.800Z'), NAVY) + k.p(k.polygon(...Array.from({ length: 5 }, (_, i) => [cx + 5 * Math.sin((turn + 36 + 72 * i) * Math.PI / 180), cy - 5 * Math.cos((turn + 36 + 72 * i) * Math.PI / 180)])), GREY, NAVY, 0.900)
+      return k.p(five('M-3 -4C-8.500 -6.500 -8 -12.500 -5 -14Q0 -14.800 5 -14C8 -12.500 8.500 -6.500 3 -4Z'), CREAM, NAVY, 1.2) + k.p(five('M-2.800 -14.600Q0 -13.200 2.800 -14.600L0 -17Z'), NAVY) + k.p(k.polygon(...Array.from({ length: 5 }, (_, i) => [cx + 5 * Math.sin((turn + 36 + 72 * i) * Math.PI / 180), cy - 5 * Math.cos((turn + 36 + 72 * i) * Math.PI / 180)])), GREY, NAVY, 0.900)
     }
     const word = { cx: 150, cy: 150, font: 'nunito-900', fill: NAVY }
     const arm = 'M0 0V-19M0 -8L-6 -13.500M0 -8L6 -13.500'
@@ -37,12 +37,12 @@ export default {
       k.layer('Ground', k.p(this.cut, CREAM)),
       k.layer('Ring', k.c(x, y, 101.500, NAVY), k.c(x, y, 82, GREY)),
       k.layer('Figure',
-        k.p(both(`M${x} 119L84 156L93.500 173L129 154V189.500L110 220L122 246L${x} 192Z`), NAVY),
-        k.p(`M${x} 191L176 243L172 255H129L125 243Z`, CREAM), k.l(`M${x} 120V194`, CREAM, 3)),
+        k.p(both(`M${x} 119L84 156L93.500 173L129 154V189.500L110 220L126 237L${x} 192Z`), NAVY),
+        k.p(`M${x} 191L180 248H121Z`, CREAM), k.l(`M${x} 120V194`, CREAM, 3)),
       k.layer('Snowflake', k.c(x, 91, 23, NAVY), k.l(Array.from({ length: 6 }, (_, i) => k.shift(arm, { x, y: 91, turn: 60 * i })).join(''), CREAM, 3.900)),
-      k.layer('Dogwoods', flower(28.500, 101.500, 200), flower(271.500, 105, 160)),
+      k.layer('Dogwoods', flower(28, 102, 200), flower(272, 104, 160)),
       k.layer('Lettering',
-        k.arcText('WILLIAMS   LAKE   1980', { ...word, r: 124, h: 15.500, span: 118, at: 2.500 }),
+        k.arcText('WILLIAMS   LAKE   1980', { ...word, r: 124, h: 15.500, span: 115, at: 1.5 }),
         k.arcText('NORTHERN   B.C.   WINTER   GAMES', { ...word, r: 135, h: 15.500, span: 197, at: 180, inside: true }))
     ]
   }

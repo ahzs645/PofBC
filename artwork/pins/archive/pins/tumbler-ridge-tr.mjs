@@ -19,7 +19,7 @@ export default {
     return [
       k.layer('Ground', k.p(this.cut, CREAM)),
       k.layer('Ring', k.e(150, 104, 143, 97.500, 'none', BROWN, 2.600)),
-      k.layer('Monogram', k.p(k.traced(ID, 'mark'), BROWN), k.l('M64 41H190M81 134.500H153', BROWN, 2.600)),
+      k.layer('Monogram', k.p(k.traced(ID, 'mark'), BROWN), k.p('M143.800 91H153Q156 92 158 94.500L170 106.500L181 117L160 118H146Q144 114 143.800 108Z', CREAM), k.p('M93 60L104 58L103 66V118H93ZM133 88H143.900V116H133ZM140 87H158L154 91H140Z', BROWN), k.l('M64 41H190M81 134.500H153', BROWN, 2.600)),
       k.layer('Name', k.text('TUMBLER RIDGE. B.C.', { x: 39, y: 161, h: 16.500, w: 213, align: 'left', font: 'jost-500', fill: BROWN, stroke: BROWN, strokeWidth: 0.6 }))
     ]
   }

@@ -6,9 +6,9 @@ export default {
   title: 'Williams Lake, 75 Years', place: 'Williams Lake', topic: 'north', when: '2004',
   listings: ['185723931541'],
   kind: 'enamel', enamel: 'soft', metal: 'silver',
-  size: [300, 280], mm: 30, sizeFrom: 'usual', ground: RED,
+  size: [300, 280], mm: 25, sizeFrom: 'usual', ground: RED,
   blurb: 'A big red 75 rolls across a wagon wheel, with looping script spilling off the edge.',
-  about: ['Williams Lake turned 75 in 2004, and this pin gives the dates in full, 1929 to 2004.', 'Behind the numbers turns a wagon wheel, an old friend here, since one stands at the centre of the city’s coat of arms. The Y of Years throws two great loops outside the circle and takes the metal with it.'],
+  about: ['Williams Lake turned 75 in 2004, and this pin gives the dates in full, 1929 to 2004.', 'Behind the numbers turns a wagon wheel, half drawn in thin lines and half filled with red. The Y of Years throws two great loops outside the circle and takes the metal with it.'],
   details: [
     { part: 'Wheel', label: 'The wheel', words: 'Thin double lines make the spokes, and the lower half is filled in solid red.' },
     { part: 'Seventy-five', label: 'The 75', words: 'Tall numerals with a clear silver edge where they cross the red.' },
