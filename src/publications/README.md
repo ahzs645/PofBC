@@ -14,6 +14,10 @@ Search for `HB05`, `No. 5` or `Handbook 5` to see all the copies of one number. 
 artwork code such as `HB05B` or a full export filename to locate one printing. A search can
 also include names, title words and dates. The Series and Artwork filters narrow the list
 to a single series, to recorded spines, to books with back covers or to gaps in the evidence.
+Search for `HB` in Grid to see all the printings. Select Fronts, Spines, Backs or Full covers.
+A link such as `?view=publications&q=HB07&part=binding` opens a comparison. Download the visible
+handbooks as a ZIP of individual drawings, assembled covers and a source catalogue.
+**Show margins** in the front viewer compares the drawing with the source on a common frame.
 **View spine** turns the recorded edge horizontally for reading. **Enlarge front** and
 **Enlarge back** open the same viewer. Use +, − and 0 to zoom or fit. Downloads keep the
 orientation of the file. Vector artwork also has a PNG download at 2,400 px on its long side.
@@ -71,12 +75,15 @@ files, record measurements and evidence labels remain available in the detailed 
 
 - **relationship**: `published-by`, `printed-by`, `commissioned-by`, `supported-by` or `about`. A book about BC Hydro belongs here as much as one published by it.
 - **size**: in `mm` when it has been measured or estimated (`measure`: `measured` or `estimated`). Measured books stand at their true heights on the shelf. If only the shape is known, use `"unit": "proportional", "measure": "proportional"` and any numbers in the right ratio, such as the artwork's own.
-- **evidence**: `photograph`, `scan`, `reconstruction`, `generated` or `missing`. The page shows it next to each cover, so a reconstruction is never passed off as a scan.
+- **evidence**: `photograph`, `scan`, `reconstruction`, `inferred`, `generated` or `missing`. The page shows it next to each cover, so a reconstruction is never passed off as a scan.
 - **crop**: in the image's own pixels. Use it to cut a cover out of a photograph without editing the file. The thumbnail script warns if the cut shape is more than 3% off `size`.
 - **orientation**: `horizontal` for a spine drawn or photographed lying down. It is turned to read top to bottom on the book.
 - On a recorded spine set at most one of `printed`, `handwritten` or `plain` to `true`.
-  Use `plain` for an observed edge or back with no legible print. If no view exists, omit the
-  surface entirely. A surface can have its own `stock` colour in six-digit hex.
+  Use `plain` for artwork with no visible print. A surface can have its own `stock` colour in six-digit hex.
+  Omit an unknown side unless supplying an explicitly inferred drawing. An inferred face uses
+  `spine-inferred.svg` or `back-inferred.svg` with `evidence` set to `inferred` and a note explaining
+  the assumptions. Where possible give the documented comparison as `modelCode`.
+  Reserve `printed` and `handwritten` for observed lettering.
 - `artworkCode` identifies one copy across the museum artwork, proofs and catalogue.
   Assign the next unused letter for its number, for example `HB03E` after `HB03D`.
   Keep the code if the date changes or an earlier printing comes to light.
@@ -150,8 +157,9 @@ folders; add a folder to both. The test checks every such file exists and holds 
 ## What is here
 
 - **Provincial Museum handbooks** cover Nos. 1–45 of `bc-provincial-museum-handbooks`.
-  The 86 reconstructions include different printings and designs. Fifteen books have a documented
-  spine and four have a back. The earlier 24 branding panels remain available on their records.
+  The 88 entries include different printings and designs. Eighteen spines and six backs have a
+  photographic or scanned reference. Inferred drawings complete the remaining sides.
+  The earlier 24 branding panels remain available on their records.
   See the [series inventory and review](../../research/publications/museum-handbooks.md).
 - **Department of Recreation and Conservation annual reports, 1970–1973**
   (`recreation-conservation-annual-report-*`): front and back covers from the Royal BC Museum's
@@ -169,7 +177,9 @@ Photographs taken by booksellers or other people stay out of the repository unle
 Run `node scripts/export-handbooks.mjs tmp/handbooks` from the project root with the dependencies
 installed. Use a new destination for each release. The script copies the primary SVGs to `artwork/`,
 renders complete PNGs to `complete/` and drops just the outer paper path for `transparent/`.
-Plain faces only have a complete export. The generated `catalogue.json` ties each surface to
+Plain faces only have a complete export. The `bindings/` directory has editable SVGs
+and PNGs of the complete outside covers in back, spine, front order. The longer side of
+each PNG is 2,400 pixels. The generated `catalogue.json` ties each surface to
 its record ID, evidence and sources. Keep using the record IDs in links.
 
 ## How it fits together
@@ -178,7 +188,8 @@ its record ID, evidence and sources. Keep using the record IDs in links.
 - `records.js` and `assets.js`: find the folders and their files with Vite.
 - `PublicationsView.jsx`: the index (covers or shelves; search, filters, sort, shelving) and each book's page.
 - `Shelf.jsx` and `SpineLabel.jsx` handle row navigation, orientation and generated spine labels.
-- `Artwork.jsx` handles inspection, zoom and downloads from the shelf and individual records.
+- `Artwork.jsx` handles zoom and downloads. `CoverGrid.jsx` compares surfaces. `CoverMargins.jsx` displays measured guides.
+- `handbook.js` joins the three drawings for the viewer, ZIP and offline export. `handbookArchive.js` builds a ZIP on demand.
 - `CssBook.jsx`: the CSS 3D book on the shelf, the flat card cover, and the fallback where WebGL is off.
 - `Lectern.jsx`: a book taken down from the shelf, in place: it comes forward to its cover, the cover
   opens on a lettered title page (marked generated until the inside is scanned), it turns over, and

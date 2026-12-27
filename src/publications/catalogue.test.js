@@ -4,12 +4,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { strFromU8, unzipSync } from 'fflate'
 import { fileURLToPath } from 'node:url'
 import {
   RASTER, SURFACES, bylineOf, compareRecords, facetOptions, groupRecords, matchesFilters, matchesQuery, modelBindingOf,
   normaliseRecord, proportionsOf, recordProblems, seriesMembers, seriesProblems, surfacesOf, thumbFileOf, withSeries,
   wrapRegions, yearIn, isShared, SHARED_ARTWORK, filesOf, surfaceChoicesOf
 } from './catalogue.js'
+import { BINDING_ORDER, canUnfold, handbookFile, inferredParts, unfoldHandbook } from './handbook.js'
+import { handbookArchive } from './handbookArchive.js'
 
 const BOOKS = fileURLToPath(new URL('./books/', import.meta.url))
 const SERIES_DIR = fileURLToPath(new URL('./series/', import.meta.url))
@@ -254,13 +257,13 @@ const museum = records.filter(book => book.series?.id === 'bc-provincial-museum-
 test('every museum handbook number has an illustrated cover and keeps its source', () => {
   const numbers = new Set(museum.map(book => book.series.number))
   for (let n = 1; n <= 45; n++) assert.ok(numbers.has(n), 'missing handbook ' + n)
-  assert.ok(museum.length >= 86)
+  assert.ok(museum.length >= 88)
   assert.ok(museum.filter(book => surfaceChoicesOf(book, 'front').some(item => item.id === 'branding')).length >= 24)
   for (const book of museum) {
     assert.ok(book.sources.length > 1, book.id)
     assert.equal(book.surfaces.front.file, 'front.svg', book.id)
     for (const surface of Object.values(book.surfaces)) {
-      if (surface.evidence !== 'reconstruction') continue
+      assert.ok(['reconstruction', 'inferred'].includes(surface.evidence), book.id)
       assert.ok(surface.note, book.id)
       const svg = readFileSync(inBook(book.id, surface.file), 'utf8')
       const ids = Array.from(svg.matchAll(/\bid="([^"]+)"/g), m => m[1])
@@ -300,23 +303,26 @@ test('No. 22 preserves the different lettering of the two printed covers', () =>
   assert.ok(museum.filter(book => book.series.number === 22).every(book => matchesQuery(book, 'Pipits')))
 })
 
-test('museum spine evidence and missing artwork stay distinct when filtering', () => {
+test('photographed, inferred and unrecorded sides stay distinct when filtering', () => {
   const select = artwork => museum.filter(book => matchesFilters(book, { artwork }))
   const number = artwork => select(artwork).map(book => book.series.number).sort((a, b) => a - b)
-  assert.deepEqual(number('Printed spine'), [11, 32, 33, 34, 35, 36, 38, 41])
+  assert.deepEqual(number('Printed spine'), [11, 32, 33, 34, 35, 36, 38, 41, 44])
   assert.deepEqual(number('Handwritten spine'), [11])
-  assert.deepEqual(number('Plain spine'), [5, 12, 21, 24, 27, 28])
-  assert.deepEqual(number('Back cover'), [3, 14, 29, 30])
-  assert.equal(select('Spine artwork').length + select('Spine unrecorded').length, museum.length)
-  for (const book of select('Spine unrecorded')) {
-    const spine = surfacesOf(book).spine
-    assert.equal(spine.evidence, 'generated')
-    assert.equal(spine.file, undefined)
-    assert.deepEqual(surfaceChoicesOf(book, 'spine'), [])
+  assert.deepEqual(number('Plain spine'), [5, 11, 12, 21, 23, 24, 27, 28])
+  assert.deepEqual(number('Documented back'), [3, 7, 11, 14, 29, 30])
+  assert.equal(select('Documented spine').length, 18)
+  assert.equal(select('Inferred spine').length, 70)
+  assert.equal(select('Inferred back').length, 82)
+  assert.equal(select('Spine unrecorded').length, 0)
+  assert.ok(matchesFilters(made('unrecorded'), { artwork: 'Spine unrecorded' }))
+  for (const book of select('Inferred spine')) {
+    assert.ok(!matchesFilters(book, { artwork: 'Documented spine' }))
+    assert.ok(!matchesFilters(book, { artwork: 'Plain spine' }))
+    assert.ok(!matchesFilters(book, { artwork: 'Printed spine' }))
   }
   const source = select('Handwritten spine')[0]
   assert.equal(source.when, '1960-04')
-  assert.ok(matchesFilters(source, { series: source.series.title, artwork: 'Spine artwork' }))
+  assert.ok(matchesFilters(source, { series: source.series.title, artwork: 'Documented spine' }))
   assert.ok(!matchesFilters(source, { artwork: 'Printed spine' }))
   assert.ok(!matchesFilters(made('no-lettering-claim', { surfaces: { spine: { file: 'spine.svg' } } }), { artwork: 'Printed spine' }))
 })
@@ -343,4 +349,90 @@ test('surface qualifications and author credit are validated', () => {
   assert.ok(invalid('front', { plain: true }).length)
   assert.ok(invalid('back', { handwritten: true }).length)
   assert.ok(recordProblems(made('test', { authors: [''] })).some(s => s.includes('authors')))
+})
+
+const readFaces = book => Object.fromEntries(BINDING_ORDER.map(side => [
+  side, readFileSync(inBook(book.id, book.surfaces[side].file), 'utf8')
+]))
+
+test('inferred sides retain their qualifications in the files and link to an observed example', () => {
+  const byCode = new Map(museum.map(book => [book.artworkCode, book]))
+  assert.deepEqual(records.filter(book => matchesQuery(book, 'HB')), museum)
+  for (const book of museum) {
+    for (const name of inferredParts(book.surfaces)) {
+      const side = book.surfaces[name]
+      assert.equal(side.file, name + '-inferred.svg')
+      assert.ok(side.note)
+      const svg = readFileSync(inBook(book.id, side.file), 'utf8')
+      assert.match(svg, /<title[^>]*>[^<]*inferred/i)
+      if (side.modelCode) {
+        assert.equal(byCode.get(side.modelCode)?.surfaces[name]?.evidence, 'reconstruction', book.artworkCode)
+        assert.ok(svg.includes(side.modelCode))
+      }
+    }
+    for (const name of [...BINDING_ORDER, 'binding']) {
+      const file = handbookFile(book, name)
+      assert.deepEqual(museum.filter(b => matchesQuery(b, file)), [book], file)
+    }
+  }
+  const invalid = patch => recordProblems(made('example', {
+    artworkCode: 'HB07A',
+    surfaces: { spine: { file: 'spine-inferred.svg', evidence: 'inferred', note: 'A possible layout.', ...patch } }
+  }))
+  assert.deepEqual(invalid({}), [])
+  for (const patch of [{ file: 'spine.svg' }, { note: '' }, { printed: true }, { handwritten: true }, { modelCode: 'HB07A' }]) {
+    assert.ok(invalid(patch).length)
+  }
+})
+
+test('a full cover has three editable groups, in fold order, and all local references resolve', () => {
+  for (const book of museum) {
+    const surfaces = surfacesOf(book)
+    assert.ok(canUnfold(book, surfaces))
+    assert.ok(!canUnfold(book, { ...surfaces, front: { ...surfaces.front, variantId: 'branding' } }))
+    const svg = unfoldHandbook(book, readFaces(book))
+    const ids = Array.from(svg.matchAll(/\bid="([^"]+)"/g), m => m[1])
+    assert.equal(ids.length, new Set(ids).size)
+    assert.deepEqual(ids.filter(id => BINDING_ORDER.includes(id)), BINDING_ORDER)
+    for (const m of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(m[1]), book.id)
+    const width = Number(svg.match(/viewBox="0 0 ([\d.]+) 1400"/)[1])
+    assert.ok(Math.abs(width - 2000 - 1400 * book.size.thickness / book.size.height) < 0.002)
+    assert.ok(svg.includes('id="binding-stock"'))
+    assert.equal(handbookFile(book, 'binding').endsWith('-inferred.svg'), inferredParts(surfaces).length > 0)
+  }
+  assert.ok(!canUnfold(made('unrelated')))
+  assert.throws(() => unfoldHandbook(museum[0], {}))
+})
+
+test('source lettering gaps and front guides agree on the same proof frame', () => {
+  const proof = JSON.parse(readFileSync(ROOT + 'research/publications/handbook-margins.json', 'utf8'))
+  for (const { artworkCode } of museum) {
+    const { svg, photo, first, border, gap } = proof[artworkCode]
+    assert.equal(svg.length, 4)
+    assert.equal(photo.length, 4)
+    assert.ok(svg.every(n => Number.isFinite(n) && n >= 0))
+    assert.deepEqual(first.map((n, i) => n - border[i]), gap)
+    assert.ok(Math.abs(gap[0] - gap[1]) <= 3, artworkCode)
+  }
+  assert.deepEqual(proof.HB07B.first, [83, 83])
+  assert.equal(proof.HB24C.photo[0], null)
+})
+
+test('ZIP keeps each source drawing intact alongside its binding and evidence', async () => {
+  const pair = ['HB07C', 'HB11B'].map(code => museum.find(book => book.artworkCode === code))
+  const progress = []
+  const blob = await handbookArchive(pair, readFaces, n => progress.push(n))
+  assert.deepEqual(progress, [1, 2])
+  const files = unzipSync(new Uint8Array(await blob.arrayBuffer()))
+  assert.equal(Object.keys(files).length, 9)
+  const catalogue = JSON.parse(strFromU8(files['catalogue.json']))
+  for (const [i, book] of pair.entries()) {
+    const faces = readFaces(book)
+    assert.equal(strFromU8(files[catalogue[i].binding]), unfoldHandbook(book, faces))
+    for (const side of BINDING_ORDER) {
+      const entry = catalogue[i].surfaces[side]
+      assert.equal(entry.evidence, book.surfaces[side].evidence)
+      assert.equal(strFromU8(files[entry.file]), faces[side])
+    }
+  }
 })

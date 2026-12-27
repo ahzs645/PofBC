@@ -13,6 +13,7 @@ import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
 import { BINDINGS, EVIDENCE, bylineOf, proportionsOf, wrapRegions } from './catalogue.js'
+import { canUnfold } from './handbook.js'
 import { ArtworkDialog, inspectable } from './Artwork.jsx'
 import { assetUrl, previewOf } from './assets.js'
 
@@ -163,6 +164,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
             {inspectable(record, surfaces[side]) && (
               <button type="button" aria-haspopup="dialog" onClick={() => setInspect(side)}>Enlarge {side}</button>
             )}
+            {canUnfold(record, surfaces) && <button type="button" aria-haspopup="dialog" onClick={() => setInspect('binding')}>Full cover</button>}
             {hasSpine && <button type="button" aria-haspopup="dialog" onClick={() => setInspect('spine')}>View spine</button>}
           </div>
           <p className="lectern__evidence">
@@ -170,7 +172,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
             {inside ? ' · Generated title page' : ''}
             {surfaces.spine.evidence === 'generated' ? ' · Spine unrecorded' : ''}
             {surfaces.spine.handwritten ? ' · Handwritten spine' : ''}
-            {surfaces.spine.plain ? ' · No legible spine lettering' : ''}
+            {surfaces.spine.evidence === 'inferred' ? ' · Inferred spine' : surfaces.spine.plain ? ' · No legible spine lettering' : ''}
             {binding && !binding.built ? ` · ${binding.label}, drawn as a plain block` : ''}
           </p>
           <div className="lectern__nav">
@@ -180,7 +182,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
           </div>
         </div>
       </section>
-      {inspect && <ArtworkDialog record={record} name={inspect} surface={surfaces[inspect]} onClose={() => setInspect(null)} />}
+      {inspect && <ArtworkDialog record={record} initial={inspect} surfaces={surfaces} onClose={() => setInspect(null)} />}
     </div>
   )
 }

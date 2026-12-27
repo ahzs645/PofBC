@@ -2,9 +2,10 @@
 // Only URLs: nothing is fetched until a card or a book shows it. Kept apart from the catalogue so
 // the records can be read and tested without Vite.
 
+import { BINDING_ORDER } from './handbook.js'
 import { RASTER, isShared, thumbFileOf } from './catalogue.js'
 
-const FILES = import.meta.glob('./books/*/*.{svg,webp,png,jpg,jpeg,pdf,md}', { eager: true, query: '?url', import: 'default' })
+const FILES = import.meta.glob('./books/*/*.{svg,webp,png,jpg,jpeg,pdf,md}', { eager: true, query: '?url&no-inline', import: 'default' })
 // Artwork kept elsewhere in the repository and named by its path from the root ("/artwork/…"). The
 // same folders as catalogue.js SHARED_ARTWORK: a folder added there is added here too.
 const SHARED = import.meta.glob('../../artwork/recreation-conservation/handbook_templates/*.svg', { eager: true, query: '?url', import: 'default' })
@@ -32,4 +33,16 @@ export const previewOf = (record, name, surface) => {
   }
   const url = assetUrl(record, surface.file)
   return url ? { url, cropped: !surface.crop && surface.from === 'file' && surface.orientation !== 'horizontal' } : null
+}
+
+// Only fetch the SVG sources for a requested full cover or export.
+export const readHandbook = async (record, signal) => {
+  const entries = await Promise.all(BINDING_ORDER.map(async name => {
+    const url = assetUrl(record, record.surfaces[name].file)
+    if (!url) throw Error('Missing artwork for ' + record.artworkCode)
+    const response = await fetch(url, { signal })
+    if (!response.ok) throw Error('Could not load ' + url)
+    return [name, await response.text()]
+  }))
+  return Object.fromEntries(entries)
 }

@@ -44,6 +44,7 @@ export const EVIDENCE = {
   photograph: 'Photograph',
   scan: 'Scan',
   reconstruction: 'Vector reconstruction',
+  inferred: 'Inferred design',
   generated: 'Generated',
   missing: 'Not recorded'
 }
@@ -145,7 +146,14 @@ export const compareRecords = (a, b) =>
 
 export const compareByTitle = (a, b) => a.title.localeCompare(b.title) || compareRecords(a, b)
 
+export const compareBySeries = (a, b) =>
+  Number(!a.series) - Number(!b.series) ||
+  (a.series?.title ?? '').localeCompare(b.series?.title ?? '') ||
+  (a.series?.number ?? Infinity) - (b.series?.number ?? Infinity) ||
+  (a.artworkCode ?? '').localeCompare(b.artworkCode ?? '') || compareRecords(a, b)
+
 export const SORTS = {
+  series: { label: 'Series number', compare: compareBySeries },
   date: { label: 'Date', compare: compareRecords },
   title: { label: 'Title', compare: compareByTitle }
 }
@@ -161,10 +169,11 @@ export const matchesQuery = (record, query) => {
   // Explicit handbook numbers are exact, even when other words are present. A plain
   // four-digit year or a title containing digits stays a normal search.
   const input = String(query ?? '').toLowerCase().trim()
+  if (input === 'hb') return /^HB\d{2}[A-Z]$/.test(record.artworkCode)
   if (/^\d{1,2}$/.test(input)) return Number(input) === record.series?.number
   // The PDF, proof sheets and SVG exports use the same copy codes. A short code
   // like 5B must never match 15B. A pasted export filename also selects the copy.
-  const copy = input.match(/^(?:hb\s*)?(\d{1,2})([a-z])(?:-[a-z0-9-]+-(?:front|spine|back)\.(?:svg|png))?$/)
+  const copy = input.match(/^(?:hb\s*)?(\d{1,2})([a-z])(?:-[a-z0-9-]+-(?:front|spine|back|binding)(?:-inferred)?\.(?:svg|png))?$/)
   if (copy) return record.artworkCode === 'HB' + copy[1].padStart(2, '0') + copy[2].toUpperCase()
   const number = input.match(/(?:^|\s)(#\s*|no\.?\s*|hb\s*|handbook\s+(?:no\.?\s*)?)(\d{1,4})(?=\s|$)/)
   if (number && (Number(number[2]) !== record.series?.number || (number[1].startsWith('h') && record.kind !== 'Handbook'))) return false
@@ -187,11 +196,13 @@ export const FACETS = [
   { key: 'artwork', label: 'Artwork', valuesOf: (record) => [
     record.surfaces.front?.file?.endsWith('.svg') && 'Vector cover',
     record.surfaces.front?.variants?.length && 'Alternate cover',
-    record.surfaces.spine?.file || record.wrap?.file ? 'Spine artwork' : 'Spine unrecorded',
+    record.surfaces.spine?.evidence === 'inferred' ? 'Inferred spine' :
+      record.surfaces.spine?.file || record.wrap?.file ? 'Documented spine' : 'Spine unrecorded',
     record.surfaces.spine?.printed && 'Printed spine',
     record.surfaces.spine?.handwritten && 'Handwritten spine',
-    record.surfaces.spine?.plain && 'Plain spine',
-    (record.surfaces.back?.file || record.wrap?.file) && 'Back cover',
+    record.surfaces.spine?.plain && record.surfaces.spine.evidence !== 'inferred' && 'Plain spine',
+    record.surfaces.back?.evidence === 'inferred' ? 'Inferred back' :
+      (record.surfaces.back?.file || record.wrap?.file) && 'Documented back',
     !record.surfaces.front?.file && !record.wrap?.file && 'Cover missing'
   ].filter(Boolean) }
 ]
@@ -347,6 +358,13 @@ export const recordProblems = (record) => {
         if (!surface.file) problems.push(`${label}: needs a primary surface file`)
       }
       if (!EVIDENCE[version.evidence]) problems.push(`${label}: unknown evidence ${version.evidence}`)
+      if (version.evidence === 'inferred') {
+        if (!['spine', 'back'].includes(name) || version.file !== name + '-inferred.svg' || !version.note?.trim()) problems.push(label + ': an inference needs a labelled SVG and a note')
+        if (version.printed || version.handwritten) problems.push(label + ': inferred lettering cannot be recorded as observed')
+      }
+      if (version.modelCode != null && (version.evidence !== 'inferred' || !/^HB\d{2}[A-Z]$/.test(version.modelCode) || version.modelCode === record.artworkCode)) {
+        problems.push(label + ': modelCode identifies a different handbook used for an inference')
+      }
       if (version.plain != null && (!['back', 'spine'].includes(name) || !version.file || typeof version.plain !== 'boolean')) problems.push(label + ': plain is a flag for a recorded spine or back')
       if (version.handwritten != null && (name !== 'spine' || !version.file || typeof version.handwritten !== 'boolean' || (version.handwritten && version.plain))) problems.push(label + ': handwritten is a flag for a recorded spine with writing')
       if (version.printed != null && (name !== 'spine' || !version.file || typeof version.printed !== 'boolean' || (version.printed && (version.handwritten || version.plain)))) problems.push(label + ': printed is a flag for a spine with publisher lettering')

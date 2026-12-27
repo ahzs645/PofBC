@@ -4,7 +4,7 @@
 // renderer, written afresh.
 //
 // The large view uses the recorded proportions. The shelf widens thin spines for legibility and
-// touch, and uses a short label where there is no recorded spine artwork.
+// touch, and keeps browsing labels on plain and inferred spines.
 // Pictures are the small copies where there are any (assets.js previewOf), and load lazily.
 
 import { heightInMm, proportionsOf, wrapRegions } from './catalogue.js'
@@ -51,7 +51,7 @@ export const CssBook = ({ record, surfaces, size = 'shelf', turned = false }) =>
   const height = shelfHeightOf(record, size)
   const width = Math.round(p.width * height)
   const spine = Math.max(MIN_SPINE, Math.round(p.thickness * height))
-  const generated = !surfaces.spine.file || (size === 'shelf' && surfaces.spine.plain)
+  const generated = !surfaces.spine.file || (size === 'shelf' && (surfaces.spine.plain || surfaces.spine.evidence === 'inferred'))
   const dimensions = size === 'shelf'
     ? { '--ratio': p.width, ...(heightInMm(record) ? { '--h': `${height}px` } : {}) }
     : { '--w': `${width}px`, '--h': `${height}px`, '--t': `${spine}px` }
