@@ -10,15 +10,16 @@
 // timeline with the mark's era marked, the mark, its links, its history and its account. Only the
 // trail's first step differs: Departmental Logos, not All logos.
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ProvincialHistory } from '../gallery/DesignHistory.jsx'
 import { AboutCollection, AboutMark, CollectionHead, EraSection, GalleryHistory, OpenMark, Tile, Timeline } from '../gallery/GalleryView.jsx'
 import { IdentityCollectionLinks } from '../gallery/IdentityCoverage.jsx'
 import { collectionById, entriesOf, findGalleryEntry } from '../gallery/collections.js'
 import { galleryHistoryOf } from '../gallery/galleryHistory.js'
 import { tileArt } from '../gallery/tileArt.js'
-import { DEPARTMENTAL_ROOT, departmentalPlace, FOREST_SERVICE_COLLECTION } from '../gallery/movedGalleryPlaces.js'
+import { DEPARTMENTAL_ROOT, departmentalPlace, FOREST_SERVICE_COLLECTION, isProgramCollection } from '../gallery/movedGalleryPlaces.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { writeHistory } from '../site/browserHistory.js'
 import { usePageTitle } from '../site/pageTitle.js'
 import { EventLinks } from '../events/EventLinks.jsx'
 import { searchFor, SiteLink, useNavigate } from '../site/navigation.jsx'
@@ -75,9 +76,19 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
   const eraWanted = useRef(null)
   const collection = collectionById(id)
   const entries = entriesOf(collection)
-  const open = markId && entries.some((entry) => entry.id === markId) ? findGalleryEntry(markId) : null
+  // Another layout or colour chosen on a mark's page; the page stays where it is and its address follows.
+  const [setup, setSetup] = useState(null)
+  const shownId = setup?.from === markId ? setup.id : markId
+  const held = shownId ? findGalleryEntry(shownId) : null
+  const open = held && entries.some((entry) => entry.id === held.id) ? held : null
   const place = departmentalPlace(collection.id)
   const openMark = (mark) => navigate(departmentalPlace(collection.id, mark))
+  const chooseSetup = (chosen) => {
+    setSetup({ from: markId, id: chosen })
+    const url = new URL(globalThis.location.href)
+    url.searchParams.set('internal-logo', isProgramCollection(collection.id) ? chosen : findGalleryEntry(chosen).id)
+    writeHistory(url, { replace: true })
+  }
   const markHref = (mark) => searchFor(departmentalPlace(collection.id, mark))
   const historyId = collection.historyId ?? collection.graphNode
   // Marks grouped as the gallery groups them: a guide's set, a family of lockups, secondary marks.
@@ -133,7 +144,7 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
             ? [DEPARTMENTAL_ROOT, { label: collection.label }]
             : [DEPARTMENTAL_ROOT, { label: TRAIL_LABEL[collection.id] ?? collection.label, to: place }, { label: open.label }]} />
         {timeline}
-        <OpenMark entry={open} openId={markId} onChooseVersion={openMark} />
+        <OpenMark entry={open} openId={shownId} onChooseVersion={openMark} onSetup={chooseSetup} />
         <EventLinks kind="marks" id={open.id} className="gallery__graph-link" />
         {links}
         <GalleryHistory hasTimeline={Boolean(collection.eras)} id={historyId} theme={theme} onChooseCollection={openCollection} onOpenSubject={openSubject} successorsOnly />

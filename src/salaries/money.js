@@ -31,3 +31,17 @@ export const medianMoney = (values) => {
  */
 export const formatSummaryMoney = (value, missing = '—', currency = 'CAD') =>
   formatMoney(Number.isFinite(value) ? Math.round(value) : value, missing, currency)
+
+/**
+ * A summary amount for a tile: whole dollars below a million, then "$4.0M" and "$2.92B", so it is
+ * never longer than "$999,999". The tile gives the exact amount in its title and to a screen reader.
+ */
+export const formatTileMoney = (value, missing = '—') => {
+  if (!Number.isFinite(value)) return missing
+  const size = Math.abs(value)
+  const sign = value < 0 ? '-' : ''
+  // Each limit is where the smaller unit would round up to 1,000 of itself.
+  if (size >= 999.95e6) return `${sign}$${(size / 1e9).toFixed(size >= 99.995e9 ? 0 : 2)}B`
+  if (size >= 999_999.5) return `${sign}$${(size / 1e6).toFixed(1)}M`
+  return formatSummaryMoney(value)
+}

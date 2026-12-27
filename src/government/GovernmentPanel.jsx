@@ -16,7 +16,7 @@ import { changesIn, episodeById, predecessorsOf, successorsOf } from './episodes
 import { currentMarkFor, identityFor, renderEraMark } from './eraMark.js'
 import { KINDS, RELATIONS } from './GovernmentGraph.jsx'
 import { CROWN_CATEGORIES, CROWN_CATEGORY_SOURCES } from './crownCategories.js'
-import { Card, CardSection, KindIcon } from './PanelCards.jsx'
+import { Card, CardSection, KindIcon, Tiles } from './PanelCards.jsx'
 import { SupportProvided, RuralHealthConnections } from './FundingHistory.jsx'
 import { TOURISM_RELATED_BODIES } from '../gallery/tourismPartners.js'
 import { PayTotals } from './PayTotals.jsx'
@@ -1035,11 +1035,11 @@ export const OverviewCard = ({ government, onSelect }) => {
         {premier && <PersonCard role="Premier" person={premier.name} since={premier.from} party={premier.party} />}
         {lieutenantGovernor && <PersonCard role="Lieutenant Governor" person={lieutenantGovernor.name} since={lieutenantGovernor.from} />}
       </div>
-      <dl className="gov-tiles">
-        <div><dt>{year < 1976 ? 'Departments' : 'Ministries'}</dt><dd>{ministries}</dd></div>
-        <div><dt>Seats</dt><dd>{election?.totalSeats ?? '—'}</dd></div>
-        <div><dt>Parliament</dt><dd>{election ? ordinal(election.parliament) : '—'}</dd></div>
-      </dl>
+      <Tiles tiles={[
+        { label: year < 1976 ? 'Departments' : 'Ministries', value: ministries },
+        { label: 'Seats', value: election?.totalSeats ?? '—' },
+        { label: 'Parliament', value: election ? ordinal(election.parliament) : '—' }
+      ]} />
       {present && <p className="gov-links"><a href={CABINET_SOURCE.url} target="_blank" rel="noreferrer">B.C. cabinet and mandate letters</a> · <button type="button" className="gov-link-button" onClick={() => onSelect('legislative-assembly')}>Election results →</button></p>}
       {!present && <p className="gov-description gov-muted">The government as {year} ended, plus any ministry that came and went within the year.</p>}
     </section>

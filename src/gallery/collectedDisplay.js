@@ -133,6 +133,246 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bc-rail-2001-blue": {
+  "light": {
+   "file": "identity-display/bc-rail-2001-blue.light.svg",
+   "aspect": 5.052,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-rail-2001-blue.dark.svg",
+   "aspect": 5.052,
+   "recoloured": true
+  }
+ },
+ "bc-rail-1996-white": {
+  "light": {
+   "file": "identity-display/bc-rail-1996-white.light.svg",
+   "aspect": 5.013,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bc-rail-1996-white.dark.svg",
+   "aspect": 5.013,
+   "recoloured": false
+  }
+ },
+ "bc-rail-1997-grey": {
+  "light": {
+   "file": "identity-display/bc-rail-1997-grey.light.svg",
+   "aspect": 5.013,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-rail-1997-grey.light.svg",
+   "aspect": 5.013,
+   "recoloured": false
+  }
+ },
+ "bcr-group-2001-blue": {
+  "light": {
+   "file": "identity-display/bcr-group-2001-blue.light.svg",
+   "aspect": 2.3391,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcr-group-2001-blue.dark.svg",
+   "aspect": 2.3391,
+   "recoloured": true
+  }
+ },
+ "bcr-group-1997-black": {
+  "light": {
+   "file": "identity-display/bcr-group-1997-black.light.svg",
+   "aspect": 2.3621,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcr-group-1997-black.dark.svg",
+   "aspect": 2.3621,
+   "recoloured": true
+  }
+ },
+ "bcr-group-1996-white": {
+  "light": {
+   "file": "identity-display/bcr-group-1996-white.light.svg",
+   "aspect": 2.3621,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcr-group-1996-white.dark.svg",
+   "aspect": 2.3621,
+   "recoloured": false
+  }
+ },
+ "bcrc-2002-blue": {
+  "light": {
+   "file": "identity-display/bcrc-2002-blue.light.svg",
+   "aspect": 5.2688,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcrc-2002-blue.dark.svg",
+   "aspect": 5.2688,
+   "recoloured": true
+  }
+ },
+ "bcrc-2003-full-name": {
+  "light": {
+   "file": "identity-display/bcrc-2003-full-name.light.svg",
+   "aspect": 3.2611,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcrc-2003-full-name.dark.svg",
+   "aspect": 3.2611,
+   "recoloured": true
+  }
+ },
+ "bcrc-2004-cover-white": {
+  "light": {
+   "file": "identity-display/bcrc-2004-cover-white.light.svg",
+   "aspect": 1.9103,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcrc-2004-cover-white.dark.svg",
+   "aspect": 1.9103,
+   "recoloured": false
+  }
+ },
+ "british-columbia-railway-1996-white": {
+  "light": {
+   "file": "identity-display/british-columbia-railway-1996-white.light.svg",
+   "aspect": 2.3251,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/british-columbia-railway-1996-white.dark.svg",
+   "aspect": 2.3251,
+   "recoloured": false
+  }
+ },
+ "british-columbia-railway-1997-grey": {
+  "light": {
+   "file": "identity-display/british-columbia-railway-1997-grey.light.svg",
+   "aspect": 2.3251,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/british-columbia-railway-1997-grey.dark.svg",
+   "aspect": 2.3251,
+   "recoloured": false
+  }
+ },
+ "bcr-marine-2001-blue": {
+  "light": {
+   "file": "identity-display/bcr-marine-2001-blue.light.svg",
+   "aspect": 7.3782,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcr-marine-2001-blue.dark.svg",
+   "aspect": 7.3782,
+   "recoloured": true
+  }
+ },
+ "bcr-marine-2000-white": {
+  "light": {
+   "file": "identity-display/bcr-marine-2000-white.light.svg",
+   "aspect": 7.379,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcr-marine-2000-white.dark.svg",
+   "aspect": 7.379,
+   "recoloured": false
+  }
+ },
+ "bcr-ventures-1996-white": {
+  "light": {
+   "file": "identity-display/bcr-ventures-1996-white.light.svg",
+   "aspect": 1.9733,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcr-ventures-1996-white.dark.svg",
+   "aspect": 1.9733,
+   "recoloured": false
+  }
+ },
+ "bcr-ventures-1997-grey": {
+  "light": {
+   "file": "identity-display/bcr-ventures-1997-grey.light.svg",
+   "aspect": 1.9733,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcr-ventures-1997-grey.dark.svg",
+   "aspect": 1.9733,
+   "recoloured": false
+  }
+ },
+ "westel-1996-white": {
+  "light": {
+   "file": "identity-display/westel-1996-white.light.svg",
+   "aspect": 5.1251,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/westel-1996-white.dark.svg",
+   "aspect": 5.1251,
+   "recoloured": false
+  }
+ },
+ "westel-1997-grey": {
+  "light": {
+   "file": "identity-display/westel-1997-grey.light.svg",
+   "aspect": 5.1251,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/westel-1997-grey.light.svg",
+   "aspect": 5.1251,
+   "recoloured": false
+  }
+ },
+ "vancouver-wharves-1996-white": {
+  "light": {
+   "file": "identity-display/vancouver-wharves-1996-white.light.svg",
+   "aspect": 4.8897,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/vancouver-wharves-1996-white.dark.svg",
+   "aspect": 4.8897,
+   "recoloured": false
+  }
+ },
+ "vancouver-wharves-1997-grey": {
+  "light": {
+   "file": "identity-display/vancouver-wharves-1997-grey.light.svg",
+   "aspect": 4.8897,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vancouver-wharves-1997-grey.light.svg",
+   "aspect": 4.8897,
+   "recoloured": false
+  }
+ },
+ "bc-rail-2003-red-blue": {
+  "light": {
+   "file": "identity-display/bc-rail-2003-red-blue.light.svg",
+   "aspect": 5.052,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bc-rail-2003-red-blue.dark.svg",
+   "aspect": 5.052,
+   "recoloured": true
+  }
+ },
  "bcrc-website-wordmark-rebuilt": {
   "light": {
    "file": "identity-display/bcrc-website-wordmark-rebuilt.light.svg",
@@ -143,6 +383,19 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/bcrc-website-wordmark-rebuilt.dark.svg",
    "aspect": 2.0215,
    "recoloured": true
+  }
+ },
+ "icbc-1999-square-sans": {
+  "light": {
+   "file": "identity-display/icbc-1999-square-sans.light.svg",
+   "aspect": 1.0076,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/icbc-1999-square-sans.light.svg",
+   "aspect": 1.0076,
+   "recoloured": false,
+   "plate": true
   }
  },
  "bc-assessment-svg": {
@@ -286,6 +539,18 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/vector-bclc-2011-reversed-tagline-source-vector.dark.svg",
    "aspect": 1.575,
+   "recoloured": true
+  }
+ },
+ "bclc-2008-sun-colour": {
+  "light": {
+   "file": "identity-display/bclc-2008-sun-colour.light.svg",
+   "aspect": 5.3806,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bclc-2008-sun-colour.dark.svg",
+   "aspect": 5.3806,
    "recoloured": true
   }
  },
@@ -435,6 +700,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bct-2000-flag-black": {
+  "light": {
+   "file": "identity-display/bct-2000-flag-black.light.svg",
+   "aspect": 5.4738,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bct-2000-flag-black.dark.svg",
+   "aspect": 5.4738,
+   "recoloured": true
+  }
+ },
  "bct-2001-flag-horizontal": {
   "light": {
    "file": "identity-display/bct-2001-flag-horizontal.light.svg",
@@ -530,6 +807,30 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/source-royal-bc-museum-royal-bc-museum-svg.dark.svg",
    "aspect": 2.2919,
    "recoloured": true
+  }
+ },
+ "rbcm-2003-one-line": {
+  "light": {
+   "file": "identity-display/rbcm-2003-one-line.light.svg",
+   "aspect": 4.6853,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/rbcm-2003-one-line.dark.svg",
+   "aspect": 4.6853,
+   "recoloured": true
+  }
+ },
+ "rbcm-2003-square": {
+  "light": {
+   "file": "identity-display/rbcm-2003-square.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/rbcm-2003-square.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
   }
  },
  "source-skilledtradesbc-skilledtradesbc-svg": {
@@ -2322,6 +2623,94 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "fpsc-2004-tagline": {
+  "light": {
+   "file": "identity-display/fpsc-2004-tagline.light.svg",
+   "aspect": 4.9736,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/fpsc-2004-tagline.dark.svg",
+   "aspect": 4.9736,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "fpsc-2003-tagline-pale-blue": {
+  "light": {
+   "file": "identity-display/fpsc-2003-tagline-pale-blue.light.svg",
+   "aspect": 5.5203,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/fpsc-2003-tagline-pale-blue.dark.svg",
+   "aspect": 5.5203,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "fpsc-2005-tagline-white": {
+  "light": {
+   "file": "identity-display/fpsc-2005-tagline-white.light.svg",
+   "aspect": 4.9736,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/fpsc-2005-tagline-white.dark.svg",
+   "aspect": 4.9736,
+   "recoloured": false
+  }
+ },
+ "fpsc-2002-name": {
+  "light": {
+   "file": "identity-display/fpsc-2002-name.light.svg",
+   "aspect": 7.8537,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/fpsc-2002-name.dark.svg",
+   "aspect": 7.8537,
+   "recoloured": true
+  }
+ },
+ "rtp2000-1999-white": {
+  "light": {
+   "file": "identity-display/rtp2000-1999-white.light.svg",
+   "aspect": 3.9941,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/rtp2000-1999-white.dark.svg",
+   "aspect": 3.9941,
+   "recoloured": false
+  }
+ },
+ "vccep-2004-blue": {
+  "light": {
+   "file": "identity-display/vccep-2004-blue.light.svg",
+   "aspect": 1.9123,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vccep-2004-blue.dark.svg",
+   "aspect": 1.9123,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "vccep-2005-grey": {
+  "light": {
+   "file": "identity-display/vccep-2005-grey.light.svg",
+   "aspect": 1.9118,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/vccep-2005-grey.light.svg",
+   "aspect": 1.9118,
+   "recoloured": false,
+   "plate": true
+  }
+ },
  "bc-trade-1991-rebuilt": {
   "light": {
    "file": "identity-display/bc-trade-1991-rebuilt.light.svg",
@@ -2760,6 +3149,30 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/cos-badge-native.light.svg",
    "aspect": 0.7719,
+   "recoloured": false
+  }
+ },
+ "bcr-properties-1996-white": {
+  "light": {
+   "file": "identity-display/bcr-properties-1996-white.light.svg",
+   "aspect": 2.0694,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bcr-properties-1996-white.dark.svg",
+   "aspect": 2.0694,
+   "recoloured": false
+  }
+ },
+ "bcr-properties-1997-grey": {
+  "light": {
+   "file": "identity-display/bcr-properties-1997-grey.light.svg",
+   "aspect": 2.0694,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcr-properties-1997-grey.light.svg",
+   "aspect": 2.0694,
    "recoloured": false
   }
  },
@@ -3605,24 +4018,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-bce-laurel-services-report-1946": {
   "light": {
    "file": "identity-display/redrawn-bce-laurel-services-report-1946.light.svg",
-   "aspect": 0.989,
+   "aspect": 1.0127,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-bce-laurel-services-report-1946.light.svg",
-   "aspect": 0.989,
-   "recoloured": false
-  }
- },
- "redrawn-bce-thunderbird-initials-guide-1957": {
-  "light": {
-   "file": "identity-display/redrawn-bce-thunderbird-initials-guide-1957.light.svg",
-   "aspect": 0.7275,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/redrawn-bce-thunderbird-initials-guide-1957.light.svg",
-   "aspect": 0.7275,
+   "aspect": 1.0127,
    "recoloured": false
   }
  },
@@ -3770,40 +4171,28 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
- "redrawn-bcwgc-bottle-and-map": {
+ "bcwgc-bottle-and-map-guide-2021": {
   "light": {
-   "file": "identity-display/redrawn-bcwgc-bottle-and-map.light.svg",
-   "aspect": 2.7619,
+   "file": "identity-display/bcwgc-bottle-and-map-guide-2021.light.svg",
+   "aspect": 2.7286,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/redrawn-bcwgc-bottle-and-map.dark.svg",
-   "aspect": 2.7619,
+   "file": "identity-display/bcwgc-bottle-and-map-guide-2021.dark.svg",
+   "aspect": 2.7286,
    "recoloured": true
   }
  },
- "redrawn-bcwgc-bottle-and-map-stacked": {
+ "bcwgc-bottle-and-map-stacked-guide-2021": {
   "light": {
-   "file": "identity-display/redrawn-bcwgc-bottle-and-map-stacked.light.svg",
-   "aspect": 0.7543,
+   "file": "identity-display/bcwgc-bottle-and-map-stacked-guide-2021.light.svg",
+   "aspect": 0.755,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcwgc-bottle-and-map-stacked-guide-2021.dark.svg",
+   "aspect": 0.755,
    "recoloured": true
-  },
-  "dark": {
-   "file": "identity-display/redrawn-bcwgc-bottle-and-map-stacked.dark.svg",
-   "aspect": 0.7543,
-   "recoloured": false
-  }
- },
- "redrawn-bcwgc-grape-crest-2017": {
-  "light": {
-   "file": "identity-display/redrawn-bcwgc-grape-crest-2017.light.svg",
-   "aspect": 1.0,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/redrawn-bcwgc-grape-crest-2017.light.svg",
-   "aspect": 1.0,
-   "recoloured": false
   }
  },
  "redrawn-bcgga-grape-cluster": {
@@ -3891,6 +4280,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "recreated-krt-stacked": {
+  "light": {
+   "file": "identity-display/recreated-krt-stacked.light.svg",
+   "aspect": 1.1153,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-krt-stacked.dark.svg",
+   "aspect": 1.1153,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "nelson-kootenay-lake-tourism-2017": {
   "light": {
    "file": "identity-display/nelson-kootenay-lake-tourism-2017.light.svg",
@@ -3966,12 +4368,12 @@ export const COLLECTED_DISPLAY = {
  "vancouver-island-north-tourism-lockup-2023": {
   "light": {
    "file": "identity-display/vancouver-island-north-tourism-lockup-2023.light.svg",
-   "aspect": 2.8597,
+   "aspect": 2.8626,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/vancouver-island-north-tourism-lockup-2023.dark.svg",
-   "aspect": 2.8597,
+   "aspect": 2.8626,
    "recoloured": true
   }
  },
@@ -4340,12 +4742,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-tiabc-website": {
   "light": {
    "file": "identity-display/redrawn-tiabc-website.light.svg",
-   "aspect": 3.6342,
+   "aspect": 3.7659,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-tiabc-website.dark.svg",
-   "aspect": 3.6342,
+   "aspect": 3.7659,
    "recoloured": true,
    "palette": true
   }
@@ -5512,18 +5914,6 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
- "redrawn-alaska-highway-house-blue-2015": {
-  "light": {
-   "file": "identity-display/redrawn-alaska-highway-house-blue-2015.light.svg",
-   "aspect": 0.4133,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/redrawn-alaska-highway-house-blue-2015.light.svg",
-   "aspect": 0.4133,
-   "recoloured": false
-  }
- },
  "redrawn-alaska-highway-house-journey-2015": {
   "light": {
    "file": "identity-display/redrawn-alaska-highway-house-journey-2015.light.svg",
@@ -5602,12 +5992,12 @@ export const COLLECTED_DISPLAY = {
  "smithers-im-there-2014": {
   "light": {
    "file": "identity-display/smithers-im-there-2014.light.svg",
-   "aspect": 1.8629,
+   "aspect": 1.8371,
    "recoloured": true
   },
   "dark": {
    "file": "identity-display/smithers-im-there-2014.dark.svg",
-   "aspect": 1.8629,
+   "aspect": 1.8371,
    "recoloured": false
   }
  },
@@ -5675,13 +6065,13 @@ export const COLLECTED_DISPLAY = {
  "redrawn-riverboat-days-2013": {
   "light": {
    "file": "identity-display/redrawn-riverboat-days-2013.light.svg",
-   "aspect": 0.8958,
+   "aspect": 0.8969,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/redrawn-riverboat-days-2013.dark.svg",
-   "aspect": 0.8958,
-   "recoloured": true
+   "file": "identity-display/redrawn-riverboat-days-2013.light.svg",
+   "aspect": 0.8969,
+   "recoloured": false
   }
  },
  "redrawn-heritage-park-museum-2015": {
@@ -5930,60 +6320,60 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cybl-colour": {
   "light": {
    "file": "identity-display/redrawn-airport-cybl-colour.light.svg",
-   "aspect": 4.4008,
+   "aspect": 4.4251,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cybl-colour.dark.svg",
-   "aspect": 4.4008,
+   "aspect": 4.4251,
    "recoloured": true
   }
  },
  "redrawn-airport-cybl-campbell-river-eagle-2017": {
   "light": {
    "file": "identity-display/redrawn-airport-cybl-campbell-river-eagle-2017.light.svg",
-   "aspect": 1.4921,
+   "aspect": 1.5267,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cybl-campbell-river-eagle-2017.dark.svg",
-   "aspect": 1.4921,
+   "aspect": 1.5267,
    "recoloured": true
   }
  },
  "redrawn-airport-cybl-ybl-stacked-2024": {
   "light": {
    "file": "identity-display/redrawn-airport-cybl-ybl-stacked-2024.light.svg",
-   "aspect": 1.6026,
+   "aspect": 1.6221,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cybl-ybl-stacked-2024.dark.svg",
-   "aspect": 1.6026,
+   "aspect": 1.6221,
    "recoloured": true
   }
  },
  "redrawn-airport-cyxc-four-panel": {
   "light": {
    "file": "identity-display/redrawn-airport-cyxc-four-panel.light.svg",
-   "aspect": 3.5636,
+   "aspect": 3.5531,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/redrawn-airport-cyxc-four-panel.dark.svg",
-   "aspect": 3.5636,
-   "recoloured": true
+   "file": "identity-display/redrawn-airport-cyxc-four-panel.light.svg",
+   "aspect": 3.5531,
+   "recoloured": false
   }
  },
  "redrawn-airport-cyxc-bird-wordmark": {
   "light": {
    "file": "identity-display/redrawn-airport-cyxc-bird-wordmark.light.svg",
-   "aspect": 2.4807,
+   "aspect": 2.4191,
    "recoloured": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cyxc-bird-wordmark.dark.svg",
-   "aspect": 2.4807,
+   "aspect": 2.4191,
    "recoloured": false
   }
  },
@@ -6064,12 +6454,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cak3-website-header": {
   "light": {
    "file": "identity-display/redrawn-airport-cak3-website-header.light.svg",
-   "aspect": 2.1277,
+   "aspect": 2.0422,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cak3-website-header.dark.svg",
-   "aspect": 2.1277,
+   "aspect": 2.0422,
    "recoloured": true
   }
  },
@@ -6089,12 +6479,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cycz-signature": {
   "light": {
    "file": "identity-display/redrawn-airport-cycz-signature.light.svg",
-   "aspect": 1.5769,
+   "aspect": 1.7084,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cycz-signature.dark.svg",
-   "aspect": 1.5769,
+   "aspect": 1.7084,
    "recoloured": true
   }
  },
@@ -6157,6 +6547,138 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/airport-cylw-signature-vector.dark.svg",
    "aspect": 2.3897,
    "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-stacked-black": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-stacked-black.light.svg",
+   "aspect": 2.3939,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-stacked-black.dark.svg",
+   "aspect": 2.3939,
+   "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-stacked-reverse": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-stacked-reverse.light.svg",
+   "aspect": 2.3939,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-stacked-reverse.dark.svg",
+   "aspect": 2.3939,
+   "recoloured": false
+  }
+ },
+ "recreated-airport-cylw-guide-horizontal-colour": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-colour.light.svg",
+   "aspect": 4.6864,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-colour.dark.svg",
+   "aspect": 4.6864,
+   "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-horizontal-black": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-black.light.svg",
+   "aspect": 4.6864,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-black.dark.svg",
+   "aspect": 4.6864,
+   "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-horizontal-reverse": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-reverse.light.svg",
+   "aspect": 4.6864,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-reverse.dark.svg",
+   "aspect": 4.6864,
+   "recoloured": false
+  }
+ },
+ "recreated-airport-cylw-guide-vertical-colour": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-vertical-colour.light.svg",
+   "aspect": 0.5825,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-vertical-colour.dark.svg",
+   "aspect": 0.5825,
+   "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-vertical-black": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-vertical-black.light.svg",
+   "aspect": 0.5825,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-vertical-black.dark.svg",
+   "aspect": 0.5825,
+   "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-vertical-reverse": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-vertical-reverse.light.svg",
+   "aspect": 0.5825,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-vertical-reverse.dark.svg",
+   "aspect": 0.5825,
+   "recoloured": false
+  }
+ },
+ "recreated-airport-cylw-guide-horizontal-wordmark": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-wordmark.light.svg",
+   "aspect": 4.7094,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-horizontal-wordmark.dark.svg",
+   "aspect": 4.7094,
+   "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-stacked-wordmark": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-stacked-wordmark.light.svg",
+   "aspect": 1.2437,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-stacked-wordmark.dark.svg",
+   "aspect": 1.2437,
+   "recoloured": true
+  }
+ },
+ "recreated-airport-cylw-guide-ylw-wordmark": {
+  "light": {
+   "file": "identity-display/recreated-airport-cylw-guide-ylw-wordmark.light.svg",
+   "aspect": 2.8253,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recreated-airport-cylw-guide-ylw-wordmark.light.svg",
+   "aspect": 2.8253,
+   "recoloured": false
   }
  },
  "redrawn-airport-cbw2-operator-emblem": {
@@ -8575,6 +9097,19 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "bcpc-2000-signature-black": {
+  "light": {
+   "file": "identity-display/bcpc-2000-signature-black.light.svg",
+   "aspect": 2.4719,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bcpc-2000-signature-black.dark.svg",
+   "aspect": 2.4719,
+   "recoloured": true,
+   "palette": true
+  }
+ },
  "bcpc-2004-05-signature-green": {
   "light": {
    "file": "identity-display/bcpc-2004-05-signature-green.light.svg",
@@ -9169,12 +9704,12 @@ export const COLLECTED_DISPLAY = {
  "rd-central-coast-mountains-2010": {
   "light": {
    "file": "identity-display/rd-central-coast-mountains-2010.light.svg",
-   "aspect": 0.8631,
+   "aspect": 0.8959,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/rd-central-coast-mountains-2010.dark.svg",
-   "aspect": 0.8631,
+   "aspect": 0.8959,
    "recoloured": true
   }
  },
@@ -9459,12 +9994,12 @@ export const COLLECTED_DISPLAY = {
  "rd-metro-vancouver-metro-2009": {
   "light": {
    "file": "identity-display/rd-metro-vancouver-metro-2009.light.svg",
-   "aspect": 1.37,
+   "aspect": 1.2859,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/rd-metro-vancouver-metro-2009.dark.svg",
-   "aspect": 1.37,
+   "aspect": 1.2859,
    "recoloured": true
   }
  },
@@ -10173,13 +10708,13 @@ export const COLLECTED_DISPLAY = {
  "vanderhoof-riverside-2012": {
   "light": {
    "file": "identity-display/vanderhoof-riverside-2012.light.svg",
-   "aspect": 3.5098,
+   "aspect": 3.0687,
    "recoloured": true
   },
   "dark": {
    "file": "identity-display/vanderhoof-riverside-2012.dark.svg",
-   "aspect": 3.5098,
-   "recoloured": true
+   "aspect": 3.0687,
+   "recoloured": false
   }
  },
  "municipal-victoria-property-tax-sheet-2025": {
@@ -14685,61 +15220,61 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-50-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-50-logo-current.light.svg",
-   "aspect": 0.8022,
+   "aspect": 0.8332,
    "recoloured": false
   },
   "dark": {
-   "file": "identity-display/redrawn-school-district-50-logo-current.light.svg",
-   "aspect": 0.8022,
-   "recoloured": false
+   "file": "identity-display/redrawn-school-district-50-logo-current.dark.svg",
+   "aspect": 0.8332,
+   "recoloured": true
   }
  },
  "redrawn-sd50-primary-2022": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-2022.light.svg",
-   "aspect": 2.605,
+   "aspect": 2.4921,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-2022.dark.svg",
-   "aspect": 2.605,
+   "aspect": 2.4921,
    "recoloured": true
   }
  },
  "redrawn-sd50-primary-2023-banner": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-2023-banner.light.svg",
-   "aspect": 2.3754,
+   "aspect": 2.3689,
    "recoloured": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-2023-banner.dark.svg",
-   "aspect": 2.3754,
+   "aspect": 2.3689,
    "recoloured": false
   }
  },
  "redrawn-sd50-primary-2024": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-2024.light.svg",
-   "aspect": 2.3322,
+   "aspect": 2.2105,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-2024.dark.svg",
-   "aspect": 2.3322,
+   "aspect": 2.2105,
    "recoloured": true
   }
  },
  "redrawn-sd50-primary-large": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-large.light.svg",
-   "aspect": 2.4238,
+   "aspect": 2.3333,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-large.dark.svg",
-   "aspect": 2.4238,
+   "aspect": 2.3333,
    "recoloured": true
   }
  },
@@ -14782,12 +15317,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-53-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-53-logo-current.light.svg",
-   "aspect": 2.0716,
+   "aspect": 2.1203,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-school-district-53-logo-current.dark.svg",
-   "aspect": 2.0716,
+   "aspect": 2.1203,
    "recoloured": true,
    "palette": true
   }
@@ -15283,13 +15818,13 @@ export const COLLECTED_DISPLAY = {
   "light": {
    "file": "identity-display/redrawn-sd72-two-people-emblem-2009.light.svg",
    "aspect": 1.403,
-   "recoloured": false
+   "recoloured": true,
+   "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd72-two-people-emblem-2009.dark.svg",
    "aspect": 1.403,
-   "recoloured": true,
-   "palette": true
+   "recoloured": false
   }
  },
  "redrawn-sd72-current-vertical": {
@@ -15395,12 +15930,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-sd78-open-learning": {
   "light": {
    "file": "identity-display/redrawn-sd78-open-learning.light.svg",
-   "aspect": 4.3634,
+   "aspect": 4.0054,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-sd78-open-learning.dark.svg",
-   "aspect": 4.3634,
+   "aspect": 4.0054,
    "recoloured": true
   }
  },
@@ -15600,13 +16135,14 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-83-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-83-logo-current.light.svg",
-   "aspect": 2.211,
+   "aspect": 2.1949,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-school-district-83-logo-current.dark.svg",
-   "aspect": 2.211,
-   "recoloured": true
+   "aspect": 2.1949,
+   "recoloured": true,
+   "palette": true
   }
  },
  "redrawn-school-district-83-sd083-former-learning-zone": {
@@ -15735,25 +16271,27 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-92-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-92-logo-current.light.svg",
-   "aspect": 2.875,
+   "aspect": 2.8794,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-school-district-92-logo-current.dark.svg",
-   "aspect": 2.875,
-   "recoloured": true
+   "aspect": 2.8794,
+   "recoloured": true,
+   "palette": true
   }
  },
  "redrawn-sd92-emblem-from-policy": {
   "light": {
    "file": "identity-display/redrawn-sd92-emblem-from-policy.light.svg",
-   "aspect": 0.9212,
+   "aspect": 0.9093,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-sd92-emblem-from-policy.dark.svg",
-   "aspect": 0.9212,
-   "recoloured": true
+   "aspect": 0.9093,
+   "recoloured": true,
+   "palette": true
   }
  },
  "school-district-93-logo-current": {
@@ -16421,6 +16959,18 @@ export const COLLECTED_DISPLAY = {
    "palette": true
   }
  },
+ "c2t2-2002-navy": {
+  "light": {
+   "file": "identity-display/c2t2-2002-navy.light.svg",
+   "aspect": 2.3573,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/c2t2-2002-navy.dark.svg",
+   "aspect": 2.3573,
+   "recoloured": true
+  }
+ },
  "redrawn-c2t2-wave": {
   "light": {
    "file": "identity-display/redrawn-c2t2-wave.light.svg",
@@ -16518,6 +17068,32 @@ export const COLLECTED_DISPLAY = {
    "aspect": 2.0736,
    "recoloured": true,
    "palette": true
+  }
+ },
+ "hctf-2022-horizontal": {
+  "light": {
+   "file": "identity-display/hctf-2022-horizontal.light.svg",
+   "aspect": 3.3843,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/hctf-2022-horizontal.dark.svg",
+   "aspect": 3.3843,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "hctf-2023-stacked-white": {
+  "light": {
+   "file": "identity-display/hctf-2023-stacked-white.light.svg",
+   "aspect": 1.1589,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/hctf-2023-stacked-white.dark.svg",
+   "aspect": 1.1589,
+   "recoloured": false
   }
  },
  "redrawn-hctf-foundation-horizontal": {
@@ -17606,15 +18182,39 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "pcc-2012-blue": {
+  "light": {
+   "file": "identity-display/pcc-2012-blue.light.svg",
+   "aspect": 4.2295,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/pcc-2012-blue.dark.svg",
+   "aspect": 4.2295,
+   "recoloured": true
+  }
+ },
+ "pcc-2011-dome-colour": {
+  "light": {
+   "file": "identity-display/pcc-2011-dome-colour.light.svg",
+   "aspect": 1.1991,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/pcc-2011-dome-colour.dark.svg",
+   "aspect": 1.1991,
+   "recoloured": true
+  }
+ },
  "redrawn-historical-source-provincial-capital-2014-grey": {
   "light": {
    "file": "identity-display/redrawn-historical-source-provincial-capital-2014-grey.light.svg",
-   "aspect": 4.2228,
+   "aspect": 4.2248,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-historical-source-provincial-capital-2014-grey.dark.svg",
-   "aspect": 4.2228,
+   "aspect": 4.2248,
    "recoloured": true
   }
  },
@@ -17767,7 +18367,8 @@ export const COLLECTED_DISPLAY = {
   "light": {
    "file": "identity-display/nwcc-wordmark-2017-white.light.svg",
    "aspect": 5.5431,
-   "recoloured": true
+   "recoloured": true,
+   "palette": true
   },
   "dark": {
    "file": "identity-display/nwcc-wordmark-2017-white.dark.svg",
@@ -18420,6 +19021,55 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false
   }
  },
+ "wcb-1999-colour": {
+  "light": {
+   "file": "identity-display/wcb-1999-colour.light.svg",
+   "aspect": 3.8962,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/wcb-1999-colour.dark.svg",
+   "aspect": 3.8962,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "wcb-1997-white": {
+  "light": {
+   "file": "identity-display/wcb-1997-white.light.svg",
+   "aspect": 3.904,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/wcb-1997-white.dark.svg",
+   "aspect": 3.904,
+   "recoloured": false
+  }
+ },
+ "wcb-2001-stacked-black": {
+  "light": {
+   "file": "identity-display/wcb-2001-stacked-black.light.svg",
+   "aspect": 1.5817,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/wcb-2001-stacked-black.dark.svg",
+   "aspect": 1.5817,
+   "recoloured": true
+  }
+ },
+ "wcb-1998-stacked-white": {
+  "light": {
+   "file": "identity-display/wcb-1998-stacked-white.light.svg",
+   "aspect": 1.6177,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/wcb-1998-stacked-white.dark.svg",
+   "aspect": 1.6177,
+   "recoloured": false
+  }
+ },
  "bchealthcare-2003": {
   "light": {
    "file": "identity-display/bchealthcare-2003.light.svg",
@@ -18953,6 +19603,30 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/bceid-reversed-rebuilt.dark.svg",
    "aspect": 4.0509,
+   "recoloured": false
+  }
+ },
+ "preparedbc-2024-blue": {
+  "light": {
+   "file": "identity-display/preparedbc-2024-blue.light.svg",
+   "aspect": 3.4116,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/preparedbc-2024-blue.light.svg",
+   "aspect": 3.4116,
+   "recoloured": false
+  }
+ },
+ "preparedbc-2024-green": {
+  "light": {
+   "file": "identity-display/preparedbc-2024-green.light.svg",
+   "aspect": 3.4115,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/preparedbc-2024-green.light.svg",
+   "aspect": 3.4115,
    "recoloured": false
   }
  },

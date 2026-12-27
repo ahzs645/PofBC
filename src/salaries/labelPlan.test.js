@@ -31,3 +31,18 @@ test('labels never touch, stay inside the row, and the chosen one always shows',
 test('a row with room labels every year', () => {
   assert.ok(labelPlan(20, 1193, -1, 2).every((each) => each.shown))
 })
+
+test('the labels keep an even step from the chosen year', () => {
+  const at = labelPlan(27, 445, 24).flatMap((each, index) => (each.shown ? [index] : []))
+  assert.deepEqual(at, [0, 3, 6, 9, 12, 15, 18, 21, 24])
+})
+
+test('the year pointed at shows its label, and the ones it would touch give way', () => {
+  const width = 445
+  for (const pointed of [0, 1, 10, 23, 25, 26]) {
+    const plan = labelPlan(27, width, 24, 0, pointed)
+    assert.ok(plan[pointed].shown, `pointed ${pointed}`)
+    const lefts = boxes(plan, 27, width, 0).sort((a, b) => a - b)
+    lefts.forEach((left, at) => assert.ok(left >= 0 && left + 28 <= width + 0.5 && (!at || left - lefts[at - 1] >= 32), `labels apart with ${pointed} pointed at`))
+  }
+})

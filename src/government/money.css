@@ -83,7 +83,8 @@
 }
 .gov-money__lines thead th:first-child, .gov-money__lines tbody th { text-align: left; }
 .gov-money__lines td, .gov-money__lines tbody th { padding: 5px 6px; border-bottom: 1px solid var(--gov-outline); vertical-align: top; }
-.gov-money__lines tbody th { font-weight: 400; color: var(--gov-ink); }
+.gov-money__lines tbody th { font-weight: 400; color: var(--gov-ink); overflow-wrap: anywhere; }
+.gov-money__lines thead th:first-child { white-space: normal; }
 .gov-money__lines tbody th .gov-money__swatch { margin-right: 6px; vertical-align: -1px; }
 .gov-money__lines td { text-align: right; white-space: nowrap; color: var(--gov-ink); }
 .gov-money__lines td.gov-money__category { color: var(--gov-ink-4); font-size: 11.5px; white-space: normal; }

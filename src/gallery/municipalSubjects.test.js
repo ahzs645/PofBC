@@ -6,6 +6,7 @@ import { IDENTITY_COVERAGE, identitySubjectById, searchIdentitySubjects } from '
 import { GALLERY_COLLECTIONS, entriesOf } from './collections.js'
 import { MUNICIPAL_IDENTITY_BODIES } from './municipalIdentityData.js'
 import { RECOVERED_IDENTITY_BODIES } from './recoveredIdentityData.js'
+import archive from './archiveLogos20261227.json' with { type: 'json' }
 import { MUNICIPAL_PROFILE_BY_COUNCIL, MUNICIPAL_PROFILE_BY_EMPLOYER } from '../salaries/municipalProfiles.js'
 
 const json = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)))
@@ -23,7 +24,7 @@ test('every held gallery entry has a registered owner', () => {
     assert.ok(IDENTITY_COVERAGE.some((subject) => subject.collections.some((each) => each.id === collection.id)), `${collection.id} has no register subject`)
   }
   assert.ok(searchIdentitySubjects('WorkSafeBC').some((subject) => subject.id === 'workers-compensation-board'))
-  assert.equal(identitySubjectById('workers-compensation-board').entries.length, 5)
+  assert.equal(identitySubjectById('workers-compensation-board').entries.length, 8)
   // The foundation's marks stay the foundation's.
   assert.deepEqual(identitySubjectById('bc-cancer-foundation').entries.map((entry) => entry.id).sort(), ['bc-cancer-foundation-2018', 'bc-cancer-foundation-2026'])
   assert.ok(!identitySubjectById('sub-bc-cancer').entries.some((entry) => entry.id.startsWith('bc-cancer-foundation')))
@@ -37,7 +38,7 @@ test('the municipal registry is the 161 legal municipalities plus shíshálh, ho
   assert.equal(new Set(MUNICIPAL_SUBJECTS.map((subject) => subject.municipal.provincialId)).size, 162)
   for (const subject of MUNICIPAL_SUBJECTS) {
     assert.match(subject.municipal.provincialId, subject.municipal.inProvincialLayer ? /^bc-lgaa-\d+$/ : /^bc-shishalh-government-district$/)
-    const collected = [...MUNICIPAL_IDENTITY_BODIES, ...RECOVERED_IDENTITY_BODIES].find((body) => body.id === subject.id)
+    const collected = [...MUNICIPAL_IDENTITY_BODIES, ...RECOVERED_IDENTITY_BODIES, ...archive.municipalities].find((body) => body.id === subject.id)
     const coverage = identitySubjectById(subject.id)
     assert.equal(coverage.hasArtwork, Boolean(collected), `${subject.id}: artwork only from an archived official file`)
     if (collected) {

@@ -113,7 +113,8 @@ test('the carrier issuer and successor remain distinct identity subjects with fu
   assert.equal(puc.graphYear, 1972)
   assert.equal(mcc.graphYear, 1973)
   assert.equal(puc.hasArtwork, false)
-  assert.equal(mcc.hasArtwork, false)
+  // Its seal and 2001 signature (research/identity/archive-logos-2026-12-27).
+  assert.equal(mcc.hasArtwork, true)
   assert.deepEqual(puc.relations.map(({ subject, type }) => [subject, type]).sort(), [
     ['bc-energy-commission', 'transferred-operations-to'],
     ['motor-carrier-commission', 'transferred-operations-to']

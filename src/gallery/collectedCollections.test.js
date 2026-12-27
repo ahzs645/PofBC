@@ -14,6 +14,7 @@ import { HISTORICAL_BODIES } from '../government/historyData.js'
 import { IDENTITY_COVERAGE } from './identityCoverage.js'
 
 const root = new URL('../../', import.meta.url)
+const archiveLogos = JSON.parse(readFileSync(new URL('research/identity/archive-logos-2026-12-27/source-register.json', root), 'utf8'))
 const missingOrgsBatch = JSON.parse(readFileSync(new URL('research/identity/missing-orgs-batch-2026-11-29/source-register.json', root), 'utf8'))
 
 test('every requested body is accounted for without inventing collected artwork', () => {
@@ -22,8 +23,12 @@ test('every requested body is accounted for without inventing collected artwork'
     'sub-bc-mental-health-and-substance-use-services', 'sub-trans-care-bc', 'sub-bc-transplant', 'sub-bc-renal',
     // Provincial research centres at St. Paul's (research/identity/providence-research-centres-vector-2026-11-29).
     'bc-centre-on-substance-use', 'bc-centre-for-excellence-in-hiv-aids',
+    // The railway company's property subsidiary (research/identity/bc-rail-group-2026-12-27).
+    'sub-bcr-properties',
     // Bodies added from the 29 Nov missing-organizations audit (research/identity/missing-orgs-batch-2026-11-29).
-    ...missingOrgsBatch.bodies.map((body) => body.id)]
+    ...missingOrgsBatch.bodies.map((body) => body.id),
+    // Bodies whose first artwork came from the Legislative Library's archive.
+    ...archiveLogos.bodies.map((body) => body.id)]
   assert.deepEqual(COLLECTED_BODIES.map((body) => body.id).sort(), [...COLLECTING.map((body) => body.id), ...supplemental].sort())
   assert.equal(new Set(COLLECTED_BODIES.map((body) => body.id)).size, COLLECTED_BODIES.length)
   for (const body of COLLECTED_BODIES) {
@@ -73,7 +78,7 @@ test('collected entries date sightings rather than claiming logo adoption', () =
       assert.equal(new URL(adoption.source.url).protocol, 'https:', entry.id)
       assert.equal(entry.years, `${adoption.verb} ${adoption.label}`, entry.id)
     } else assert.ok(['unknown', 'dated_specimen'].includes(entry.identity.applicability.kind), entry.id)
-    if (entry.asset.reconstruction) assert.ok(['reconstructed', 'third_party_reconstruction'].includes(entry.identity.provenance))
+    if (entry.asset.reconstruction) assert.ok(['reconstructed', 'third_party_reconstruction', 'recreated'].includes(entry.identity.provenance))
     // A supplied file is dated only by the sightings of its design it stands for.
     if (entry.asset.supplied && !entry.asset.sourceDate && !entry.asset.alsoSeen?.length) assert.equal(entry.identity.applicability.kind, 'unknown')
   }

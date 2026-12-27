@@ -240,7 +240,7 @@ export const ONE_OFFS = [
     note: 'Set as a ministry mark is today: the BC mark as published, a gold divider, and ' +
       '“PreparedBC” in the Garamond the ministry marks are lettered in. The program’s own lockup, used ' +
       'since 2015, is much the same with “BC” in gold, and its guides print it in one ink of their own ' +
-      'colour: orange, teal or gold. Neither has been obtained, so it is remade here rather than lifted.',
+      'colour. The blue and green ones from its March 2024 guide are held here as published.',
     caveat: 'A remake, not a published mark. It opens in the generator, in the current era, with ' +
       'the wording already typed.'
   },

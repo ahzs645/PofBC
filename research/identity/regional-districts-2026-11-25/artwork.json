@@ -82,8 +82,8 @@
       "reconstruction": false,
       "publisher": "Metro Vancouver Regional District",
       "observedDate": "2026-11-25",
-      "sha256": "6d29633407e92b78ce0243857a2a358e7e7f435e1849e7b47a288767e88bccb1",
-      "bytes": 16544,
+      "sha256": "40d777299ec5e7f86d61f27d9fda3c6f4cd034207a5961d882d117fae4929b6b",
+      "bytes": 8154,
       "role": "historical",
       "sourceUrl": "https://metrovancouver.org/media-room/Documents/metro-vancouver-brand-book.pdf",
       "sourcePage": "https://metrovancouver.org/media-room/Documents/metro-vancouver-brand-book.pdf#page=22",
@@ -92,21 +92,22 @@
       "darkBackground": false,
       "evidenceType": "native-pdf-vector-extraction",
       "extraction": {
-        "method": "Cropped with PyMuPDF and converted to SVG with Poppler, retaining the drawn geometry and outlined lettering. Removed the blue timeline background rectangle.",
+        "method": "Isolated the native PDF graphics with MuPDF (scripts/pdf_vector_region.py): everything outside the logo was removed, the region cropped to the logo and live text converted to glyph outlines.",
         "pdfPage": 22,
         "pdfBounds": [
-          164.016,
-          357.984,
-          266.22,
-          436.392
+          168,
+          355,
+          266,
+          437
         ],
+        "nativePathCount": 23,
         "sourceSha256": "9298fe0607896462ea51d9a6e5bac74d393a293c2d04714d4ab1e0ce0c85be00"
       },
       "specimenDate": "2025",
       "sourceReproduction": true,
       "historicalDateLabel": "2009",
       "notes": "Metro Vancouver stacked landscape signature from the cited official publication.",
-      "fidelityNote": "Cropped with PyMuPDF and converted to SVG with Poppler, retaining the drawn geometry and outlined lettering. Removed the blue timeline background rectangle."
+      "fidelityNote": "The drawn geometry and outlined lettering are the publication’s own. The blue timeline ground, and the neighbouring artwork that showed as a speck at the left edge, are left out."
     },
     {
       "id": "rd-metro-vancouver-metro-2011",
@@ -437,8 +438,8 @@
       "reconstruction": false,
       "publisher": "Central Coast Regional District",
       "observedDate": "2026-11-25",
-      "sha256": "e3dd8a0336af7cd36dbb762385f592754b161c9e14a03a0cae20adcdb30e35c9",
-      "bytes": 86971,
+      "sha256": "04d341b720016f3880d883aeab6617a5f827b76f11bbd22601989dc560efbebc",
+      "bytes": 54150,
       "role": "historical",
       "sourceUrl": "https://www.ccrd.ca/wp-content/uploads/2025/10/CCRD_Strategic_Plan_-_Final_July_5_2010_0.pdf",
       "sourcePage": "https://www.ccrd.ca/wp-content/uploads/2025/10/CCRD_Strategic_Plan_-_Final_July_5_2010_0.pdf#page=1",
@@ -447,19 +448,20 @@
       "darkBackground": false,
       "evidenceType": "native-pdf-vector-extraction",
       "extraction": {
-        "method": "Cropped with PyMuPDF and converted to SVG with Poppler, retaining the drawn geometry and outlined lettering.",
+        "method": "Isolated the native PDF graphics with MuPDF (scripts/pdf_vector_region.py): everything outside the logo was removed, the region cropped to the logo and live text converted to glyph outlines.",
         "pdfPage": 1,
         "pdfBounds": [
-          183.6,
-          126.72,
-          402.084,
-          372.24
+          183,
+          126,
+          415,
+          373
         ],
+        "nativePathCount": 53,
         "sourceSha256": "9a8963fc39bbf0f536ba99ae01b5ab25756185c99bb64efcd74d071e72e8af68"
       },
       "specimenDate": "2010",
       "notes": "Clean Air and Clear Water emblem from the cited official publication.",
-      "fidelityNote": "Cropped with PyMuPDF and converted to SVG with Poppler, retaining the drawn geometry and outlined lettering."
+      "fidelityNote": "The drawn geometry and outlined lettering are the publication’s own, with the whole of the name."
     }
   ],
   "regional-district-central-kootenay": [

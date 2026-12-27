@@ -8,10 +8,15 @@
 //     known to stand (its dates run to the present, or end later), and only until a later mark of
 //     the same organization is documented. The timeline says which of the two each card is.
 // A mark whose dates are unestablished is left off the timeline and counted, not placed.
+//
+// What is counted, dated and compared is a logo, not a file: entries the register joins as one family
+// (logoFamilies.js) share their dates, and what it marks as an application is no logo and is left out.
 
 import { APPLICABILITY, FIDELITY, GALLERY_COLLECTIONS, PROVENANCE, entriesOf } from './collections.js'
 import { IDENTITY_COVERAGE } from './identityCoverage.js'
 import { nodesOf } from './collectedCollections.js'
+import { familyOf, isLogo, logoKeyOf, preferredEntry } from './logoFamilies.js'
+import { isCoatOfArms } from './markRoles.js'
 import { CURRENT_AS_OF, CURRENT_BODIES } from '../government/currentData.js'
 
 export const PRESENT_YEAR = Number(CURRENT_AS_OF.slice(0, 4))
@@ -91,18 +96,72 @@ const datedCache = new Map()
 export const datedMarksOf = (collection) => {
   if (datedCache.has(collection.id)) return datedCache.get(collection.id)
   const placed = (collection.eras ?? [{ years: null, entries: collection.entries ?? [] }]).flatMap((era) => era.entries.map((entry) => {
-    const span = yearsOf(entry.years) ?? yearsOf(entry.identity?.applicability?.years) ?? yearsOf(era.years)
+    // A later reproduction is dated by the design's own use (collectedCollections.js), never by itself.
+    // An era of unknown dates gives the years of the body's name, not of its logos.
+    const own = entry.datedYears !== undefined ? yearsOf(entry.datedYears)
+      : yearsOf(entry.years) ?? yearsOf(entry.identity?.applicability?.years)
+    const span = own ?? (era.applicability?.kind === 'unknown' ? null : yearsOf(era.years))
     return span?.from ? { entry, from: span.from, to: span.to ?? span.from, open: span.open } : null
   })).filter(Boolean).sort((a, b) => a.from - b.from)
   datedCache.set(collection.id, placed)
   return placed
 }
 
+/** A logo's or an entry's dated span, as a card says it. */
+export const spanOf = ({ from, to, open }) => (from === to ? `${from}` : open ? `${from}–present` : `${from}–${to}`)
+
+/** The entries that can stand for a logo: its anniversary version, say, only where it has no other. */
+const ownFirst = (members) => {
+  const entries = members.map(({ entry }) => entry)
+  const own = entries.filter((entry) => !entry.markRole)
+  return own.length ? own : entries
+}
+
+const logoCache = new Map()
+
+/**
+ * A collection's logos with the years they are dated to, oldest first: each family's span runs from
+ * its first dated entry to its last, and `members` are those entries with their own. `entry` is the
+ * one that stands for the logo.
+ */
+export const datedLogosOf = (collection) => {
+  if (logoCache.has(collection.id)) return logoCache.get(collection.id)
+  const logos = new Map()
+  for (const mark of datedMarksOf(collection)) {
+    if (!isLogo(mark.entry)) continue
+    const key = logoKeyOf(mark.entry)
+    if (!logos.has(key)) logos.set(key, [])
+    logos.get(key).push(mark)
+  }
+  const placed = [...logos.values()].map((members) => ({
+    entry: preferredEntry(ownFirst(members), collection),
+    from: Math.min(...members.map(({ from }) => from)),
+    to: Math.max(...members.map(({ to }) => to)),
+    open: members.some(({ open }) => open),
+    label: familyOf(members[0].entry)?.label ?? members[0].entry.label,
+    // A family that holds the body's own logo is its logo, though one version is an anniversary's.
+    secondary: members.every(({ entry }) => entry.markRole),
+    members
+  })).sort((a, b) => a.from - b.from)
+  logoCache.set(collection.id, placed)
+  return placed
+}
+
+/** A logo as it was in a year: shown by an entry dated to it, where the one that stands for it is not. */
+const inYear = (logo, year) => {
+  const own = ownFirst(logo.members)
+  const dated = logo.members.filter(({ entry, from, to }) => from <= year && year <= to && own.includes(entry)).map(({ entry }) => entry)
+  return !dated.length || dated.includes(logo.entry) ? logo : { ...logo, entry: preferredEntry(dated) }
+}
+
 /**
  * The mark to show for an organization today: the newest one whose dates run to the present, or
  * else none, so its card keeps the cover its collection chose (often today's logo, left undated).
  */
-export const currentMarkOf = (collection) => datedMarksOf(collection).filter(({ open }) => open).at(-1)?.entry
+export const currentMarkOf = (collection) => {
+  const logo = datedLogosOf(collection).filter(({ open }) => open).at(-1)
+  return logo && preferredEntry(logo.members.filter(({ open }) => open).map(({ entry }) => entry), collection)
+}
 
 /**
  * Each organization's logo in a year: those its own dates place there ("documented"), or else its
@@ -117,14 +176,15 @@ export const logosInYear = (collections, year, { documentedOnly = false } = {}) 
     const life = yearsOf(collection.years)
     if (life?.from && year < life.from) continue
     if (life?.to && year > life.to) continue
-    const marks = datedMarksOf(collection)
-    const documented = marks.filter(({ from, to }) => from <= year && year <= to)
+    const marks = datedLogosOf(collection)
+    const documented = marks.filter(({ from, to }) => from <= year && year <= to).map((mark) => inYear(mark, year))
     if (documented.length) {
       shown.push({ collection, marks: documented, documented: true })
       continue
     }
     if (documentedOnly) continue
-    const earlier = marks.filter(({ to }) => to < year).at(-1)
+    const last = marks.filter(({ to }) => to < year).at(-1)
+    const earlier = last && inYear(last, last.to)
     const stands = life?.open || (life?.to && year <= life.to) || organizationStatus(collection).status === 'current'
     if (earlier && stands) shown.push({ collection, marks: [earlier], documented: false })
   }
@@ -140,7 +200,7 @@ export const documentedCounts = (collections, from, to) => {
     const first = Math.max(from, life?.from ?? from)
     const last = Math.min(to, life?.to ?? to)
     const years = new Set()
-    for (const mark of datedMarksOf(collection)) {
+    for (const mark of datedLogosOf(collection)) {
       for (let year = Math.max(mark.from, first); year <= Math.min(mark.to, last); year++) years.add(year)
     }
     for (const year of years) counts[year - from]++
@@ -150,38 +210,49 @@ export const documentedCounts = (collections, from, to) => {
 
 /** The first year any of these collections has a dated mark. */
 export const firstMarkYear = (collections) => Math.min(...collections.flatMap((collection) =>
-  datedMarksOf(collection).map(({ from }) => from)), PRESENT_YEAR)
+  datedLogosOf(collection).map(({ from }) => from)), PRESENT_YEAR)
 
-/** Every mark in these collections, each with the collection it opens in. */
+/** Every entry in these collections that is a logo or a version of one, each with the collection it opens in. */
 export const allLogosOf = (collections) => {
   const seen = new Set()
   return collections.flatMap((collection) => entriesOf(collection)
-    .filter((entry) => !seen.has(entry.id) && seen.add(entry.id))
+    .filter((entry) => isLogo(entry) && !seen.has(entry.id) && seen.add(entry.id))
     .map((entry) => {
       const span = datedMarksOf(collection).find((mark) => mark.entry === entry)
       return { entry, collection, from: span?.from ?? null }
     }))
 }
 
+/** How many logos these collections hold that no date places on a timeline. */
+export const undatedLogos = (collections) => {
+  const dated = new Set(collections.flatMap(datedLogosOf).flatMap(({ members }) => members.map(({ entry }) => logoKeyOf(entry))))
+  return new Set(allLogosOf(collections).map(({ entry }) => logoKeyOf(entry)).filter((key) => !dated.has(key))).size
+}
+
 // ── Former organizations ─────────────────────────────────────────────────────────────────────────
 
-/** The newest dated mark an organization had: the one ending latest, the later-begun on a tie. */
-export const lastMarkOf = (collection) => datedMarksOf(collection)
-  .reduce((last, mark) => (!last || mark.to > last.to || (mark.to === last.to && mark.from >= last.from) ? mark : last), undefined)
+/** The newest dated logo an organization had, as last seen: the one ending latest, the later-begun on a tie. */
+export const lastMarkOf = (collection) => {
+  const last = datedLogosOf(collection)
+    .reduce((newest, logo) => (!newest || logo.to > newest.to || (logo.to === newest.to && logo.from >= newest.from) ? logo : newest), undefined)
+  return last && inYear(last, last.to)
+}
 
 // ── Logo changes ─────────────────────────────────────────────────────────────────────────────────
 
 /**
- * Every time an organization's own logo changed, as its dates have it: the year a newly dated mark
- * begins, and the mark in use before it. A commemorative, campaign, event, partner or decorative
- * mark stands beside an organization's logo rather than replacing it, so it is left out. The year
+ * Every time an organization's own logo changed, as its dates have it: the year a newly dated logo
+ * begins, and the one in use before it. Another layout or colour of the same logo is no change
+ * (logoFamilies.js). A commemorative, campaign, event, partner, agency or decorative mark stands
+ * beside an organization's logo rather than replacing it, and so do its arms (markRoles.js), so
+ * neither is compared with it. The year
  * is the first one the new mark is dated to, which is an adoption only where its record says so.
  * `alongside` is a new mark whose predecessor stays dated for more than a year after it begins.
  */
 export const logoChanges = (collections) => {
   const changes = []
   for (const collection of collections) {
-    const marks = datedMarksOf(collection).filter(({ entry }) => !entry.markRole)
+    const marks = datedLogosOf(collection).filter(({ entry, secondary }) => !secondary && !isCoatOfArms(entry))
     const starts = [...new Set(marks.map(({ from }) => from))]
     for (const year of starts.slice(1)) {
       const after = marks.filter(({ from }) => from === year)
@@ -190,8 +261,10 @@ export const logoChanges = (collections) => {
       const before = (inUse.length ? inUse : earlier)
         .reduce((last, mark) => (mark.from > last.from || (mark.from === last.from && mark.to > last.to) ? mark : last))
       changes.push({
-        collection, year, before, after,
-        adopted: after.some(({ entry }) => entry.identity?.applicability?.kind === 'documented_adoption'),
+        collection, year,
+        // Each side as it was: the old logo as last seen before the new one, the new as first seen.
+        before: inYear(before, Math.min(before.to, year - 1)), after: after.map((logo) => inYear(logo, year)),
+        adopted: after.some(({ members }) => members.some(({ entry, from }) => from === year && entry.identity?.applicability?.kind === 'documented_adoption')),
         alongside: before.to > year + 1
       })
     }

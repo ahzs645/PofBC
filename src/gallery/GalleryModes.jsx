@@ -1,4 +1,4 @@
-// The gallery's first page, more ways: every logo at once, today's organizations with their newest
+// The gallery's first page, more ways (every logo at once is AllLogos.jsx): today's organizations with their newest
 // logo and former ones with their last, a timeline to scrub through the years, each change of logo
 // with the old beside the new, and every logo by what its artwork and dates rest on. Each honours
 // the search's organization type, and each says what its dates rest on (galleryModes.js).
@@ -7,10 +7,11 @@ import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef,
 import { CollectionCard, Tile } from './GalleryView.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
+import { logoKeyOf } from './logoFamilies.js'
 import { tileArt, onPage } from './tileArt.js'
 import {
   GALLERY_MODES, PRESENT_YEAR, SOURCE_GROUPINGS, allLogosOf, documentedCounts, firstMarkYear, currentMarkOf, lastMarkOf,
-  logoChanges, logosInYear, organizationStatus
+  logoChanges, logosInYear, organizationStatus, spanOf, undatedLogos
 } from './galleryModes.js'
 
 /** The collections a mode shows: the type's sections, each collection once. */
@@ -58,7 +59,7 @@ const anchorOf = (value) => String(value).replace(/[^a-z0-9]+/gi, '-')
  * Rows under headings, a page at a time. The rows come in shelf order and `shelfOf(row)` gives the
  * {value, label} each stands under. A heading counts its whole shelf, loaded or not.
  */
-const Shelves = ({ id, rows, shelfOf, renderRow, step = 60, tiles = 'gallery__tiles gallery__tiles--all' }) => {
+export const Shelves = ({ id, rows, shelfOf, renderRow, step = 60, tiles = 'gallery__tiles gallery__tiles--all' }) => {
   const totals = useMemo(() => {
     const count = new Map()
     rows.forEach((row) => {
@@ -91,15 +92,12 @@ const Shelves = ({ id, rows, shelfOf, renderRow, step = 60, tiles = 'gallery__ti
 }
 
 const decadeOf = (year) => Math.floor(year / 10) * 10
-const decadeShelf = (year) => (year === null
+export const decadeShelf = (year) => (year === null
   ? { value: 'undated', label: 'No established date' }
   : { value: decadeOf(year), label: `${decadeOf(year)}s` })
 
-/** A mark's dated span, as a card says it. */
-const spanOf = (mark) => (mark.from === mark.to ? `${mark.from}` : mark.open ? `${mark.from}–present` : `${mark.from}–${mark.to}`)
-
 /** A mode's options, as a labelled select beside its heading. */
-const ModeSelect = ({ label, value, options, onChange }) => (
+export const ModeSelect = ({ label, value, options, onChange }) => (
   <label className="gallery__sort">
     <span>{label}</span>
     <Select keepPlace value={value} onChange={onChange} options={options} />
@@ -120,45 +118,6 @@ export const GalleryModeSwitch = ({ value, onChange }) => (
     </div>
   </>
 )
-
-// ── All logos ─────────────────────────────────────────────────────────────────────────────────────
-
-const SORTS = [
-  { value: 'organization', label: 'By organization' },
-  { value: 'newest', label: 'Newest first' },
-  { value: 'oldest', label: 'Oldest first' }
-]
-const byDate = (direction) => (a, b) => (a.from === null) - (b.from === null) || direction * ((a.from ?? 0) - (b.from ?? 0))
-
-export const AllLogos = ({ sections, theme, onOpenMark }) => {
-  const [sort, setSort] = useState('organization')
-  const shelfIndex = useShelfIndex(sections)
-  const logos = useMemo(() => {
-    const all = allLogosOf(modeCollections(sections))
-    return sort === 'organization'
-      ? all.sort((a, b) => shelfIndex.get(a.collection.id).order - shelfIndex.get(b.collection.id).order)
-      : all.sort(byDate(sort === 'newest' ? -1 : 1))
-  }, [sections, shelfIndex, sort])
-  // By organization, each logo stands under its organization's category; by date, under its decade.
-  const shelfOf = useCallback((row) => (sort === 'organization' ? shelfIndex.get(row.collection.id) : decadeShelf(row.from)),
-    [shelfIndex, sort])
-  const undated = logos.filter(({ from }) => from === null).length
-  return (
-    <section className="gallery__shelf" aria-labelledby="all-logos-heading">
-      <div className="gallery__mode-head">
-        <h2 id="all-logos-heading" className="gallery__category-title">{logos.length} logos</h2>
-        <ModeSelect label="Order" value={sort} options={SORTS} onChange={setSort} />
-      </div>
-      {sort !== 'organization' && undated > 0 && (
-        <p className="gallery__intro gallery__shelf-intro">{undated} logos have no established date, so they come last.</p>
-      )}
-      <Shelves key={sort} id="all-logos" rows={logos} shelfOf={shelfOf} step={96} renderRow={({ entry, collection }) => (
-        <Tile key={`${collection.id}/${entry.id}`} entry={entry} theme={theme} owner={collection.label}
-          onOpen={() => onOpenMark(collection.id, entry)} />
-      )} />
-    </section>
-  )
-}
 
 // ── Current organizations ────────────────────────────────────────────────────────────────────────
 
@@ -231,7 +190,7 @@ export const FormerOrganizations = ({ sections, theme, onChooseCollection }) => 
         <CollectionCard key={collection.id} collection={collection} theme={theme} coverEntry={last?.entry}
           onOpen={() => onChooseCollection(collection.id)}>
           <span className="gallery__status" title={reason}>
-            {last ? `Last dated logo: ${last.entry.label}, ${spanOf(last)}` : reason}
+            {last ? `Last dated logo: ${last.label}, ${spanOf(last)}` : reason}
           </span>
         </CollectionCard>
       )} />
@@ -314,12 +273,12 @@ const TimelineCard = memo(({ row, year, theme, onOpenMark }) => {
   const span = spanOf(mark)
   return (
     <button type="button" className="gallery__pick gallery__pick--tile gallery__year-card" data-carried={!documented || undefined}
-      onClick={() => onOpenMark(collection.id, mark.entry)} aria-label={`Open ${mark.entry.label}, ${collection.label}`}>
+      onClick={() => onOpenMark(collection.id, mark.entry)} aria-label={`Open ${mark.label}, ${collection.label}`}>
       <span className="gallery__art" data-ground={onPage(mark.entry, theme) ? 'page' : 'own'}
         // Built by this project's own renderers; every value is escaped where written.
         dangerouslySetInnerHTML={{ __html: tileArt(mark.entry, theme) }} />
       <span className="gallery__owner">{collection.label}</span>
-      <span className="gallery__label">{mark.entry.label}</span>
+      <span className="gallery__label">{mark.label}</span>
       <span className="gallery__note">
         {documented ? `Dated ${span}` : `Last dated ${span}; ${collection.label} still stood in ${year}`}
         {marks.length > 1 && ` · +${marks.length - 1} more dated to ${year}`}
@@ -341,7 +300,7 @@ export const GalleryTimeline = ({ sections, year, theme, onOpenMark }) => {
   [collections, shelfIndex, shown, documentedOnly])
   const shelfOf = useCallback(({ collection }) => shelfIndex.get(collection.id), [shelfIndex])
   const documented = rows.filter((row) => row.documented).length
-  const undated = useMemo(() => allLogosOf(collections).filter(({ from }) => from === null).length, [collections])
+  const undated = useMemo(() => undatedLogos(collections), [collections])
   return (
     <section className="gallery__shelf" aria-labelledby="timeline-heading" aria-busy={shown !== (year ?? PRESENT_YEAR) || undefined}>
       <div className="gallery__mode-head">
@@ -377,11 +336,11 @@ const ChangeArt = ({ entry, theme }) => (
 
 const ChangeCard = memo(({ change, theme, onOpenMark }) => {
   const { collection, year, before, after, adopted, alongside } = change
-  const next = after.find(({ entry }) => entry.identity?.applicability?.kind === 'documented_adoption') ?? after[0]
+  const next = after.find(({ members }) => members.some(({ entry }) => entry.identity?.applicability?.kind === 'documented_adoption')) ?? after[0]
   return (
     <button type="button" className="gallery__pick gallery__pick--tile gallery__change-card" data-alongside={alongside || undefined}
       onClick={() => onOpenMark(collection.id, next.entry)}
-      aria-label={`Open ${next.entry.label}, ${collection.label}, ${adopted ? 'adopted' : 'first dated'} ${year}`}>
+      aria-label={`Open ${next.label}, ${collection.label}, ${adopted ? 'adopted' : 'first dated'} ${year}`}>
       <span className="gallery__change-art">
         <ChangeArt entry={before.entry} theme={theme} />
         <span className="gallery__change-arrow" aria-hidden="true">
@@ -390,9 +349,9 @@ const ChangeCard = memo(({ change, theme, onOpenMark }) => {
         <ChangeArt entry={next.entry} theme={theme} />
       </span>
       <span className="gallery__owner">{collection.label} · {year}</span>
-      <span className="gallery__label">{next.entry.label}</span>
+      <span className="gallery__label">{next.label}</span>
       <span className="gallery__note">
-        {adopted ? 'Adopted' : 'First dated'} {year}, {alongside ? 'beside' : 'after'} {before.entry.label} ({spanOf(before)})
+        {adopted ? 'Adopted' : 'First dated'} {year}, {alongside ? 'beside' : 'after'} {before.label} ({spanOf(before)})
         {after.length > 1 && ` · +${after.length - 1} more first dated ${year}`}
       </span>
     </button>
@@ -462,6 +421,8 @@ export const GallerySources = ({ sections, theme, onOpenMark }) => {
     }
     return allLogosOf(modeCollections(sections)).sort((a, b) => rank(a) - rank(b))
   }, [sections, grouping])
+  // Each version is listed: a logo's own files can come from different places.
+  const logos = useMemo(() => new Set(rows.map(({ entry }) => logoKeyOf(entry))).size, [rows])
   const shelfOf = useCallback(({ entry }) => {
     const key = grouping.keyOf(entry)
     return grouping.labels[key] ? { value: key, label: grouping.labels[key] } : { value: 'unrecorded', label: 'Not recorded' }
@@ -469,7 +430,7 @@ export const GallerySources = ({ sections, theme, onOpenMark }) => {
   return (
     <section className="gallery__shelf" aria-labelledby="sources-heading">
       <div className="gallery__mode-head">
-        <h2 id="sources-heading" className="gallery__category-title">{rows.length} logos</h2>
+        <h2 id="sources-heading" className="gallery__category-title">{rows.length} versions of {logos} logos</h2>
         <ModeSelect label="Group by" value={groupValue} options={SOURCE_GROUPINGS} onChange={setGroupValue} />
       </div>
       <Shelves key={groupValue} id="sources" rows={rows} shelfOf={shelfOf} step={96} renderRow={({ entry, collection }) => (

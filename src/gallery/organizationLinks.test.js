@@ -91,9 +91,11 @@ test('a body panel finds the original specimens of the program its one-off stand
   assert.ok(['vector-workbc-2016', 'vector-workbc-current'].every((id) => held('sub-workbc').includes(id)))
   assert.ok(held('bc-public-service-agency').includes('vector-bc-public-service-where-ideas-work-2023-reverse'))
   const prepared = collectionsOfNode('sub-preparedbc').flatMap((collection) => entriesOfNode(collection, 'sub-preparedbc'))
-  assert.deepEqual(prepared.map((entry) => entry.id), ['prepared-bc'])
+  assert.deepEqual(prepared.map((entry) => entry.id).sort(), ['prepared-bc', 'preparedbc-2024-blue'])
   // Linking it does not make the remake read as the program's own lockup.
-  assert.equal(prepared[0].identity.provenance, 'synthetic_name_variant')
+  const provenance = (id) => prepared.find((entry) => entry.id === id).identity.provenance
+  assert.equal(provenance('prepared-bc'), 'synthetic_name_variant')
+  assert.equal(provenance('preparedbc-2024-blue'), 'extracted_from_official_vector')
 })
 
 test('departmental, initiative and one-off artwork remains searchable under the correct owner', () => {

@@ -441,13 +441,13 @@
         "sourceUrl": "https://docs.cranbrook.ca/downloads/airport/YXC-Current-Advertising-Opportunities.pdf",
         "sourceLocator": "PDF page 1, upper right",
         "notes": "Four-panel advertising specimen.",
-        "fidelityNote": "Published PDF image object extracted at its native pixel dimensions.",
-        "sha256": "5b2c55d03308214573ff37506cbb7ff3ddbfa62f4faec8a7b0a18280fcc42543",
+        "fidelityNote": "Published PDF image object extracted at its native pixel dimensions with its own transparency mask, so it has no black ground.",
+        "sha256": "fc3c83efe5a8418bbd7d0e5b9a537b8bbc5fcf92151e5a2944c013197a584c20",
         "observedDate": "2026-11-25",
         "evidenceType": "published-pdf-raster",
         "role": "current",
         "extraction": {
-          "method": "Published PDF image object extracted at its native pixel dimensions."
+          "method": "Published PDF image object extracted at its native pixel dimensions with its own transparency mask, so it has no black ground."
         },
         "variantOf": "airport-cyxc-four-panel",
         "versionLabel": "Four-panel advertising specimen"
@@ -756,6 +756,28 @@
         "role": "current",
         "designLabel": "CYCZ script with maple leaf and aircraft",
         "versionLabel": "CYCZ script with maple leaf and aircraft"
+      },
+      {
+        "id": "airport-cycz-signature-calendar-2027",
+        "label": "CYCZ script with maple leaf and aircraft",
+        "format": "png",
+        "file": "identity-airports/cycz/signature-calendar-2027.png",
+        "isVector": false,
+        "publisher": "Columbia Valley Airport Society",
+        "sourcePage": "https://columbiavalleyairport.com/wp-content/uploads/2026/09/CV-Airport-Society-2027-Calendar-Front-Cover.pdf",
+        "sourceUrl": "https://columbiavalleyairport.com/wp-content/uploads/2026/09/CV-Airport-Society-2027-Calendar-Front-Cover.pdf",
+        "sourceLocator": "2027 calendar, front cover, PDF page 1, image object 14",
+        "notes": "The same signature at a larger size, from the cover of the society’s 2027 calendar.",
+        "fidelityNote": "Published PDF image object extracted at its native 791 × 463 pixels with its own transparency mask.",
+        "sha256": "7cc52464ba93e6362032f01c49b94f2a79b798587e65734cbf145e0eba7a6046",
+        "observedDate": "2026-12-27",
+        "evidenceType": "published-pdf-raster",
+        "role": "current",
+        "extraction": {
+          "method": "Published PDF image object extracted at its native 791 × 463 pixels with its own transparency mask."
+        },
+        "variantOf": "airport-cycz-signature",
+        "versionLabel": "2027 calendar cover"
       }
     ]
   },

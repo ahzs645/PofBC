@@ -10,6 +10,7 @@
 
 import { MUNICIPAL_IDENTITY_BODIES } from './municipalIdentityData.js'
 import { RECOVERED_IDENTITY_BODIES } from './recoveredIdentityData.js'
+import archive from './archiveLogos20261227.json' with { type: 'json' }
 import registry from '../../research/identity/municipalities-2026-11-15/municipalities.json' with { type: 'json' }
 
 export const MUNICIPAL_REGISTRY_DIR = 'research/identity/municipalities-2026-11-15'
@@ -78,7 +79,7 @@ const leadSources = (lead, collected) => {
 
 const NO_LOGO = 'No corporate logo is held yet. Its arms, council pay and salary records are linked where the site has them; none of them is a corporate logo.'
 const HELD = 'An official identity specimen is held; its evidence record identifies the source and publication date where known. Arms, council pay and salary records are linked where available.'
-const COLLECTED = new Map([...MUNICIPAL_IDENTITY_BODIES, ...RECOVERED_IDENTITY_BODIES]
+const COLLECTED = new Map([...MUNICIPAL_IDENTITY_BODIES, ...RECOVERED_IDENTITY_BODIES, ...archive.municipalities]
   .filter((body) => body.id.startsWith('municipality-')).map((body) => [body.id, body]))
 
 // Places without a logo still have a profile and a local collection.

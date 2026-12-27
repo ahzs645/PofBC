@@ -82,10 +82,14 @@ test('six original raster specimens form five designs in two separately attribut
   assert.equal(entries.length, 5)
   assert.equal(artworkAssets.length, 6)
   assert.equal(new Set(artworkAssets.map(({ file }) => file)).size, 6)
-  const versions = entries.flatMap((entry) => entry.versions)
+  const versions = entries.flatMap((entry) => entry.versions ?? [entry.asset])
   assert.equal(versions.filter((asset) => !asset.reconstruction).length, 6)
-  assert.equal(versions.filter((asset) => asset.reconstruction).length, 5)
-  for (const entry of entries) {
+  assert.equal(versions.filter((asset) => asset.reconstruction).length, 4)
+  // The 1957 bus emblem is 57 × 75 pixels, too small to redraw its lettering, so the published crop leads.
+  const [transit] = entries.filter(({ id }) => id === BCE_INITIALS_LOGO.id)
+  assert.equal(transit.asset.file, BCE_INITIALS_LOGO.file)
+  assert.equal(transit.versions, undefined)
+  for (const entry of entries.filter((each) => each !== transit)) {
     assert.equal(entry.identity.provenance, 'reconstructed')
     const drawings = entry.versions.filter((asset) => asset.reconstruction)
     assert.equal(drawings.length, 1)
@@ -129,22 +133,21 @@ test('the script-oval reconstruction is the default, with the 1955 and 1952 spec
   assert.doesNotMatch(svg, /<image\b|data:image\//, 'the reconstruction holds no bitmap')
 })
 
-test('left- and right-facing initials stay distinct, with the guide detail kept as a download', () => {
+test('left- and right-facing initials stay distinct, with the whole guide kept as a download', () => {
   const entries = collectedEntriesOf(BCE_IDENTITY_ID)
   const transit = entries.find(({ id }) => id === BCE_INITIALS_LOGO.id)
   const right = entries.find(({ id }) => id === BCE_RIGHT_INITIALS_LOGO.id)
   assert.notEqual(transit, right)
-  for (const entry of [transit, right]) {
-    assert.equal(entry.asset.variantOf, entry.id)
-    assert.deepEqual(entry.versions.map((v) => v.id), [`redrawn-${entry.id}`, entry.id],
-      'each layout keeps its own original and reconstruction')
-  }
-  assert.equal(transit.versions[1].file, BCER_GUIDE.file, 'the dated full guide is the principal transit specimen')
+  assert.equal(right.asset.variantOf, right.id)
+  assert.deepEqual(right.versions.map((v) => v.id), [`redrawn-${right.id}`, right.id],
+    'the layout keeps its own original and reconstruction')
+  assert.equal(transit.asset.file, BCE_INITIALS_LOGO.file)
   assert.match(BCE_RIGHT_INITIALS_LOGO.notes, /right-facing/)
   assert.match(BCE_RIGHT_INITIALS_LOGO.notes, /differs from the left-facing transit insignia/)
-  const detail = BCE_INITIALS_LOGO.downloads[0]
-  assert.ok(!artworkAssets.some(({ file }) => file === detail.file), 'the 57 × 75 crop is not a separate specimen')
-  assert.equal(manifest.assets.find(({ file }) => file === `public/${detail.file}`).role, 'supporting-detail')
+  const guide = BCE_INITIALS_LOGO.downloads[0]
+  assert.equal(guide.file, BCER_GUIDE.file, 'the dated full guide stays with the emblem cropped from it')
+  assert.ok(!artworkAssets.some(({ file }) => file === guide.file), 'the guide cover is not a separate specimen')
+  assert.equal(manifest.assets.find(({ file }) => file === `public/${guide.file}`).role, 'supporting-context')
   const earlierSighting = BCE_INITIALS_LOGO.alsoSeen.find(({ date }) => date === '1954-03-01')
   assert.equal(earlierSighting?.source, 'https://localhistory.vpl.ca/link/photos14428')
   assert.match(earlierSighting.label, /Artray 82465/)
@@ -210,7 +213,7 @@ test('schema 2 provenance covers every held specimen, download and proof with ma
     assert.equal(row.identitySubjectId, body.id)
     if (!asset.reconstruction) assert.deepEqual([row.width, row.height], [asset.previewWidth, asset.previewHeight])
   }
-  assert.equal(BCER_GUIDE.sha256, BCE_INITIALS_LOGO.sha256)
+  assert.equal(manifest.assets.find(({ file }) => file === `public/${BCE_INITIALS_LOGO.file}`).extraction.sourceFile, `public/${BCER_GUIDE.file}`)
 })
 
 test('the legal subject navigates to documented 1965 ownership while the visual identity stays nonlegal', () => {

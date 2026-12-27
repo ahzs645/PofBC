@@ -65,7 +65,14 @@ export const parseSpecimenDate = (value) => {
   return named ? { label, firstYear: Number(named[1]), lastYear: Number(named[1]) } : null
 }
 
-const datesOf = (asset) => [asset.specimenDate ?? asset.sourceDate, ...(asset.alsoSeen ?? []).map((seen) => seen.date)]
+/**
+ * The date a file gives its design. A later publication that reprints an old logo dates the reprint,
+ * so its record carries `useDate`: the use the publication itself states, or null where it states
+ * none. The publication's own date stays in `sourceDate` and the note.
+ */
+export const specimenDateOf = (asset) => 'useDate' in asset ? asset.useDate : asset.specimenDate ?? asset.sourceDate
+
+const datesOf = (asset) => [specimenDateOf(asset), ...(asset.alsoSeen ?? []).map((seen) => seen.date)]
   .map(parseSpecimenDate).filter(Boolean)
 
 const dateOrder = ({ label, lastYear }) => {
@@ -137,6 +144,22 @@ const seenDates = (versions) => {
   return first === last ? String(first) : `${first}–${last}`
 }
 
+/**
+ * What dates a design that a later publication reproduces, or undefined for one no file reproduces.
+ * The reproduction's date is its own, never the design's: what counts is when its other files were
+ * seen, else the years the record gives for its historical use ("2005 · reproduced 2025"). A decade,
+ * an era or a "before" is not a year, and leaves the design undated (null).
+ */
+const historicalDates = (versions) => {
+  const reproductions = versions.filter((version) => version.sourceReproduction)
+  if (!reproductions.length) return undefined
+  const seen = seenDates(versions.filter((version) => !version.sourceReproduction))
+  if (seen) return seen
+  const recorded = reproductions.map(({ historicalDateLabel = '' }) => historicalDateLabel)
+    .find((label) => /\b(?:1[89]|20)\d{2}\b(?!s)/.test(label) && !/\b(?:pre|before|until|not established)\b/i.test(label))
+  return recorded ?? null
+}
+
 /** A note's first sentence, for a card: the rest is on the mark's own page. */
 const firstSentence = (text = '') => {
   const end = String(text).search(/[.!?](?=\s+[A-Z“"(])/)
@@ -204,6 +227,7 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
   // A record of the design's adoption dates the design itself; the files' own dates are only
   // sightings of it (adoptionOf says what counts as such a record).
   const adoption = versions.map(adoptionOf).find(Boolean)
+  const historical = adoption ? undefined : historicalDates(versions)
   const orderedVersions = preferred ? [preferred, ...versions.filter((version) => version !== preferred)] : versions
   // An anniversary, campaign, event, partner or decorative mark follows its body's identity (markRoles.js).
   const markRole = markRoleOf({ id: design.designId ?? design.id, asset: design, versions })
@@ -224,6 +248,8 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
     years: adoption ? `${adoption.verb} ${adoption.label}` : asset.sourceReproduction && asset.historicalDateLabel && parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
       ? `${asset.historicalDateLabel} · reproduced ${formatDate(parseSpecimenDate(asset.specimenDate ?? asset.sourceDate).label)}`
       : seenDates(versions) ? `Seen ${seenDates(versions)}` : 'Logo dates unestablished',
+    // The years that date it on a timeline, where a file of it is a later reproduction.
+    ...(historical !== undefined ? { datedYears: historical } : {}),
     // A design can retain an EPS source ID while using its original SVG for the web viewer.
     // Palette choices share this geometry; the other source files remain available as evidence.
     asset: preferred ?? paletteMaster(design, versions),
@@ -248,10 +274,12 @@ const collectedEntry = (design, timeline, owner, versions = [design]) => {
         kind: seenDates(versions) ? 'dated_specimen' : 'unknown',
         years: seenDates(versions) || 'undated',
         note: seenDates(versions)
-          ? (asset.sourceReproduction
+          ? ('useDate' in asset
+              ? 'This is the use that a later publication reports for the logo, not a verified first use or adoption date. '
+              : asset.sourceReproduction
               ? 'This dates the publication reproducing the historical artwork. The historical use is described separately; the reproduction date does not date the design’s adoption. '
               : 'This is the date of the cited specimen, not a verified first use or adoption date. ') + (asset.dateNote || '')
-          : [asset.sourceDate ? `Source-date context: ${asset.sourceDate}. This does not establish a dated specimen.` : null,
+          : [asset.sourceDate ? `Source-date context: ${parseSpecimenDate(asset.sourceDate) ? formatDate(asset.sourceDate) : asset.sourceDate}. This does not establish a dated specimen.` : null,
               `Collected on ${formatDate(asset.observedDate)}. A retrieval date does not establish when the design was adopted.`, asset.dateNote].filter(Boolean).join(' '),
       },
       rights: asset.rights ?? {

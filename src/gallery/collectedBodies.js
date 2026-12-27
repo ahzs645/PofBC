@@ -44,6 +44,7 @@ import { withVerifiedSourceColours } from './verifiedSourceColours.js'
 import { withVectorRecovery } from './vectorRecovery.js'
 import { withPrimaryLogoVersions } from './primaryLogoVersions.js'
 import { withPublicationArtwork } from './publicationArtwork.js'
+import { withRecreatedLogos } from './recreatedLogos.js'
 import { withRasterReconstructions } from './rasterReconstructions.js'
 
 import { PARKS_FOUNDATION_BODY } from './bcParksFoundation.js'
@@ -107,7 +108,7 @@ const bodiesWithVersions = withPublicationArtwork([...COLLECTED_BODIES, ...addit
   const guideArtwork = NORTHERN_TRAVEL_GUIDE_ARTWORK[record.id]
   return withArtworkVersions(guideArtwork ? { ...record, assets: [...record.assets, ...guideArtwork] } : record)
 })
-export const ALL_COLLECTED_BODIES = withVerifiedSourceColours(withVectorRecovery(bodiesWithVersions).map(withArchivalReportArtwork).map(withPrimaryLogoVersions)).map(withRasterReconstructions)
+export const ALL_COLLECTED_BODIES = withVerifiedSourceColours(withVectorRecovery(bodiesWithVersions).map(withArchivalReportArtwork).map(withPrimaryLogoVersions)).map(withRasterReconstructions).map(withRecreatedLogos)
 export const ALL_COLLECTED_SPECIMENS = [...COLLECTED_SPECIMENS, buyBCSpecimens, fireSmartSpecimens, ecosystemsAtRiskSpecimens, resWestSpecimens, bearAwareSpecimens, environmentYouthCorpsSpecimens, environmentYouthTeamSpecimens]
   .map((record) => withArtworkVersions(record.program === 'stronger-bc' ? withStrongerBCGuide(record) : record))
   .map(withRasterReconstructions)

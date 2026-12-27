@@ -15,9 +15,16 @@ test('reviewed reconstructions open first on cards and detail pages while retain
   const versions = entries.flatMap((entry) => entry.versions ?? [])
   const additions = versions.filter((v) => v.evidenceType === 'raster-reconstruction')
   assert.equal(additions.length, Object.keys(drawings).length)
+  const replaced = []
   for (const drawing of additions) {
     const entry = findGalleryEntry(drawing.id)
     assert.equal(entry, findGalleryEntry(entry.id))
+    if (entry.asset.isVector && !entry.asset.reconstruction) {
+      // A source vector found after the drawing was made opens before it; the drawing stays beside it.
+      assert.ok(entry.versions.includes(drawing), drawing.id)
+      replaced.push(drawing.id)
+      continue
+    }
     assert.equal(entry.asset, drawing)
     assert.equal(entry.versions[0], drawing)
     assert.equal(entry.identity.provenance, 'reconstructed')
@@ -49,6 +56,8 @@ test('reviewed reconstructions open first on cards and detail pages while retain
     assert.ok(!options[source.id], 'an earlier vector study already covers this source')
     assert.ok(!['bc-housing', 'bc-railway-company'].includes(entry.owner))
   }
+  assert.deepEqual(replaced.sort(), ['redrawn-c2t2-wave', 'redrawn-hctf-foundation-horizontal',
+    'redrawn-hctf-foundation-stacked', 'redrawn-historical-source-provincial-capital-2014-grey'])
 })
 
 // The preview may change ink and framing. It must never introduce a background shape.

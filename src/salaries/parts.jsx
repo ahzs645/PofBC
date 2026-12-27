@@ -48,10 +48,11 @@ const useWidth = () => {
 }
 
 /**
- * The years as a row of bars, each as tall as its record count and each a button that picks it. A
- * year without records is a dashed stub: still a button, since choosing it explains the gap. Given
- * `values` (a figure a year, such as median pay), the bars are as tall as those instead, `describe`
- * writing each in full, so the one chart both shows the figure and picks the year.
+ * The years as a row of bars on one line, each as tall as its record count and each a button that
+ * picks it. A year without records is a dot on the line: still a button, since choosing it explains
+ * the gap. The year under the pointer or the keyboard shows its label. Given `values` (a figure a
+ * year, such as median pay), the bars are as tall as those instead, `describe` writing each in full,
+ * so the one chart both shows the figure and picks the year.
  */
 export const YearPicker = ({ years, counts, values, describe = formatMoney, valueName = 'median', coverage = [], value, onChange, label = 'Disclosure period', chooseLabel = label }) => {
   const heights = values ?? counts
@@ -59,7 +60,8 @@ export const YearPicker = ({ years, counts, values, describe = formatMoney, valu
   const visible = new Set([...relevantYearIndexes(years, coverage, counts), value])
   const shown = years.map((_, at) => at).filter((at) => visible.has(at))
   const [ref, width] = useWidth()
-  const plan = labelPlan(shown.length, width, shown.indexOf(value), 2)
+  const [pointed, setPointed] = useState(null)
+  const plan = labelPlan(shown.length, width, shown.indexOf(value), 0, shown.indexOf(pointed))
   return (
     <div className="salaries-picker-wrap">
       {/* Too narrow for a bar a period (a phone, the government panel): the period chooser instead. */}
@@ -91,6 +93,10 @@ export const YearPicker = ({ years, counts, values, describe = formatMoney, valu
             aria-label={said}
             title={said}
             onClick={() => onChange(at)}
+            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPointed(at) }}
+            onPointerLeave={() => setPointed(null)}
+            onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setPointed(at) }}
+            onBlur={() => setPointed(null)}
           >
             <span className="salaries-picker__bar"><span style={{ height: height ? `${Math.max(8, (height / most) * 100)}%` : undefined }} /></span>
             <span className="salaries-picker__label" data-hidden={!plan[place].shown || undefined} data-edge={plan[place].edge}>{shortYear(year)}</span>

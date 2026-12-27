@@ -936,7 +936,17 @@ const WCB_SOURCES = {
     'PDF page 94: black-and-orange wordmark with “Working to make a difference”; reporting year 2004, PDF created September 2005'),
   S9: source('WorkSafeBC, 2024 Annual Report and 2025–2027 Service Plan [S9]',
     'https://www.worksafebc.com/~/media/8FBA76F2A2F54B9C92F416B87E4B26AA.ashx',
-    'PDF page 1: black-and-orange wordmark without tagline; reporting year 2024, PDF created May 2025')
+    'PDF page 1: black-and-orange wordmark without tagline; reporting year 2024, PDF created May 2025'),
+  // The Legislative Library's copies of the board's reports (research/identity/archive-logos-2026-12-27).
+  S10: source('WorkSafeBC, 2017 Annual Report and 2018–2020 Service Plan [S10]', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275375',
+    'PDF page 52: the coat of arms, the hands of 1968, the province of 1983, the name WorkSafe in 1998 and WorkSafeBC in 2005'),
+  S11: source('WorkSafeBC, Statistics 2017 [S11]', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/280576',
+    'PDF page 81: a photograph with a January 1969 calendar'),
+  S12: source('Workers’ Compensation Board, 1997 Annual Report [S12]', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275380', 'PDF page 2: the logo in white'),
+  S13: source('Workers’ Compensation Board, 1998 Annual Report [S13]', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275387', 'PDF page 2: the stacked logo in white'),
+  S14: source('Workers’ Compensation Board, 1999 Annual Report [S14]', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275402', 'PDF page 2: the logo in colour'),
+  S15: source('Criminal Injury Compensation Program report, 2001 [S15]', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/284902', 'PDF page 2: the stacked logo in black'),
+  S16: source('Workers’ Compensation Board, 1996 Annual Report [S16]', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275395', 'PDF page 2: the WorkSafe wordmark above the 1983 logo')
 }
 
 // BC Transit's sources, from the research package in research/identity/bc-transit (27 September 2026).
@@ -1042,31 +1052,40 @@ export const COLLECTION_ERAS = {
     },
     {
       id: 'rbcm-between',
-      status: 'sought',
-      years: 'after 1973',
-      label: 'Later marks',
-      note: 'What the museum used between the department’s square and today’s logo, including under its later ' +
-        'name, the Royal British Columbia Museum, has not been collected. Its annual reports are the place to look.',
+      status: 'held',
+      years: '2000/01–2002/03',
+      label: 'The red and yellow square',
+      note: 'The Royal British Columbia Museum’s name on four lines in tall yellow capitals, in a red square. ' +
+        'It is on the covers of the 2000/01 and 2002/03 annual reports. What the museum used between the ' +
+        'department’s square and this one is still sought.',
       applicability: {
-        kind: 'unknown',
-        years: 'after 1973',
-        note: 'Nothing here is dated. The department’s 1974 and 1975/76 reports no longer open their chapters with ' +
-          'the squares, which says nothing about the museum’s own use.'
+        kind: 'sighting',
+        years: '2000/01–2002/03',
+        note: 'These are the years of two reports that show it. It may be older. The 2002/03 report has it on the ' +
+          'cover and the new logo inside.'
       },
-      sources: [source('Royal BC Museum, annual report archive', 'https://rbcm.ca/corporate-information/reports-policies/annual-report-archive/')]
+      sources: [
+        source('Royal BC Museum, 2000/2001 annual report, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275185'),
+        source('Royal BC Museum, 2002/2003 annual report, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275184')
+      ]
     },
     {
       id: 'rbcm-current',
       status: 'held',
-      years: 'by 2026',
+      years: 'by 2002/03',
       label: 'Today’s logo',
-      note: 'The logo in the header of rbcm.ca, kept as the site serves it.',
+      note: 'Two figures holding a leaf, with the museum’s name. The 2002/03 annual report prints it on one line ' +
+        'with “Where the past lives.” The stacked version is from the header of rbcm.ca, kept as the site serves it.',
       applicability: {
         kind: 'first_observation',
-        years: 'by 2026',
-        note: 'Taken from the site on 22 October 2026. When it was introduced has not been looked into.'
+        years: 'by 2002/03',
+        note: 'The 2002/03 annual report says the museum introduced the new logo that year. It gives no day, so ' +
+          'this is not dated as an adoption. The website’s copy was taken on 22 October 2026.'
       },
-      sources: [source('Royal BC Museum', 'https://rbcm.ca/')]
+      sources: [
+        source('Royal BC Museum, 2002/2003 annual report, PDF page 6, “Brand New Look”', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275184'),
+        source('Royal BC Museum', 'https://rbcm.ca/')
+      ]
     }
   ],
   'recreation-conservation': [
@@ -1475,18 +1494,24 @@ export const COLLECTION_ERAS = {
     {
       id: 'icbc-square-sans',
       status: 'held',
-      years: 'by 2007–2008',
+      years: 'by 1998',
       label: 'The square badge, in a heavier sans',
-      note: 'The same square-cornered badge, with “ICBC” in a heavy sans. The serif-to-sans change has not ' +
-        'been dated, nor shown to have happened everywhere at once.',
+      note: 'The same square-cornered badge, with “ICBC” in a heavy sans. The 1999 annual report prints it as ' +
+        'vector artwork. The serif-to-sans change has not been dated, nor shown to have happened everywhere at once.',
       applicability: {
         kind: 'first_observation',
-        years: 'by 2007–2008',
-        note: 'On the covers of the service plans of January 2007 and January 2008, and in a trademark ' +
+        years: 'by 1998',
+        note: 'On ICBC’s Traffic Collision Statistics for 1998, beside the word RoadSense, and on the back cover ' +
+          'of the 1999 annual report. These are the reports’ years, not the design’s first use. It is also ' +
+          'on the covers of the service plans of January 2007 and January 2008, and in a trademark ' +
           'filed in November 2006. The supplied file was filed under 2005, which nothing independent confirms.'
       },
       seenAt: [cipoImage('1326195')],
-      sources: [ICBC_SOURCES.S12, ICBC_SOURCES.S13, ICBC_SOURCES.S3]
+      sources: [
+        source('ICBC, Traffic Collision Statistics 1998, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271875'),
+        source('ICBC, 1999 annual report, PDF page 51', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275213'),
+        ICBC_SOURCES.S12, ICBC_SOURCES.S13, ICBC_SOURCES.S3
+      ]
     },
     {
       id: 'icbc-rounded',
@@ -1515,15 +1540,15 @@ export const COLLECTION_ERAS = {
       years: 'by 2007–2008',
       label: 'The sun and waves',
       note: 'A sun rising over waves, beside “British Columbia Lottery Corporation” in a heavy italic. ' +
-        'Only one colour of it has been supplied, so it is drawn in one ink; what colours it was printed ' +
-        'in is not established.',
+        'The financial statements for March 2008 print it in yellow, red and navy.',
       applicability: {
         kind: 'first_observation',
         years: 'by 2007–2008',
-        note: 'On the 2006/07 annual report and the service plan of early 2008. BCLC has operated since ' +
-          '1985, but that does not date this mark.'
+        note: 'On the 2006/07 annual report, the service plan of early 2008 and the financial statements for ' +
+          '31 March 2008. BCLC has operated since 1985, but that does not date this mark.'
       },
-      sources: [BCLC_SOURCES.S1, BCLC_SOURCES.S2]
+      sources: [BCLC_SOURCES.S1, BCLC_SOURCES.S2,
+        source('BCLC, financial statements for the year ended March 31, 2008, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274866')]
     },
     {
       id: 'bclc-2008',
@@ -1625,23 +1650,24 @@ export const COLLECTION_ERAS = {
   ],
 
   // The board's own history dates two redesigns, 1968 and 1983; a name change (1974) and an
-  // operating name (2005) are kept apart from them. What came before 1968 is not known, so no era
-  // stands for it — the intro says so rather than a slot claiming a mark that may not have existed.
+  // operating name (2005) are kept apart from them. Its 2017 annual report says it used the coat of
+  // arms before 1968. No picture from those years has been found, so no era stands for it.
   worksafebc: [
     {
       id: 'wcb-1968',
-      status: 'sought',
+      status: 'held',
       years: '1968–1983',
-      label: 'The worker-protection emblem',
-      note: 'The board’s history describes a new design in 1968 built on protecting the worker. No ' +
-        'picture of it has been found, so it is not drawn.',
+      label: 'The protective hands',
+      note: 'Two hands closed round a worker, with the Workmen’s Compensation Board’s name. Only small ' +
+        'pictures of it have been found, in two WorkSafeBC reports of 2017, so it is not redrawn. Better artwork is still wanted.',
       applicability: {
         kind: 'reported',
         years: '1968–1983',
         note: 'The board’s own history dates the design to 1968 and the next one to 1983; when this one ' +
-          'actually went out of use, or whether the two overlapped, is not recorded.'
+          'actually went out of use, or whether the two overlapped, is not recorded. A photograph shows it on ' +
+          'a calendar for January 1969.'
       },
-      sources: [WCB_SOURCES.S2]
+      sources: [WCB_SOURCES.S2, WCB_SOURCES.S10, WCB_SOURCES.S11]
     },
     {
       id: 'wcb-1983',
@@ -1654,29 +1680,30 @@ export const COLLECTION_ERAS = {
       applicability: {
         kind: 'reported',
         years: 'from 1983',
-        note: 'The board’s history dates the redesign to 1983. The lockup drawn here comes from undated ' +
-          'specimens and belongs to it by likeness, not by a dated example; when it was retired is not known, ' +
-          'and 2005 is not taken as its end.'
+        note: 'The board’s history dates the redesign to 1983. The vectors here are from its annual reports of ' +
+          '1997, 1998 and 1999 and a program report of 2001. When it was retired is not known, ' +
+          'and 2005 is not taken as its end. The redraw came from undated specimens, before these were found.'
       },
       seenAt: ['https://seeklogo.com/vector-logo/153800/workers-compensation-board'],
-      sources: [WCB_SOURCES.S2, WCB_SOURCES.S5, WCB_SOURCES.S6]
+      sources: [WCB_SOURCES.S2, WCB_SOURCES.S12, WCB_SOURCES.S13, WCB_SOURCES.S14, WCB_SOURCES.S15, WCB_SOURCES.S5, WCB_SOURCES.S6]
     },
     {
       id: 'worksafe-2003',
       status: 'held',
-      years: '2003 annual report',
+      years: 'by 1996',
       label: 'The distressed WorkSafe wordmark',
       note: 'A distressed italic serif “WorkSafe” in white on a dark block, above the board’s full name. ' +
-        'The original outlined artwork comes from the 2003 annual report, whose PDF was created in April ' +
-        '2004. It is an additional dated specimen; no adoption or first-use date is established.',
+        'The original outlined artwork comes from the 2003 annual report. The 1996 report’s cover has the ' +
+        'wordmark above the 1983 logo, so the two were used together.',
       applicability: {
-        kind: 'dated_specimen',
-        years: '2003 annual report',
-        note: '2003 is the reporting year in the publication title. PDF creation in April 2004 does not ' +
-          'establish when the wordmark was introduced or first used.'
+        kind: 'first_observation',
+        years: 'by 1996',
+        note: 'The sources disagree on when it began. It is on the cover of the 1996 annual report, but the ' +
+          'board’s 2017 annual report says it started using the name WorkSafe in 1998. Neither gives a day. ' +
+          'The 2003 report’s PDF was created in April 2004.'
       },
       seenAt: ['https://www.worksafebc.com/~/media/335158F1D70F4FE68BE299D5CFEDA0B7.ashx'],
-      sources: [WCB_SOURCES.S7]
+      sources: [WCB_SOURCES.S16, WCB_SOURCES.S10, WCB_SOURCES.S7]
     },
     {
       id: 'worksafebc-orange',
@@ -1703,8 +1730,8 @@ export const COLLECTION_ERAS = {
     }
   ],
 
-  // Two families, the flag and the loop. The flag was seen in two arrangements whose order is not
-  // known, so they share one era rather than being given a sequence the evidence does not have;
+  // The arrow, two drawings of the flag, and the loop. The later flag was seen in two arrangements whose
+  // order is not known, so they share one era rather than being given a sequence the evidence does not have;
   // and neither livery change (2007, 2024) is a logo era, since BC Transit says the 2024 one kept it.
   'bc-transit': [
     {
@@ -1745,10 +1772,30 @@ export const COLLECTION_ERAS = {
       sources: [BCT_SOURCES.S9, BCT_SOURCES.S1, BCT_SOURCES.S11, BCT_SOURCES.S12, BCT_SOURCES.S10]
     },
     {
+      id: 'bct-striped-flag',
+      status: 'held',
+      years: '1991–1999/2000',
+      label: 'The striped flag',
+      note: 'The provincial flag, waving, drawn as black stripes beside “BC Transit” in a tight, heavy sans. ' +
+        'The 1999/2000 annual report has it as vector artwork.',
+      applicability: {
+        kind: 'sighting',
+        years: '1991–1999/2000',
+        note: 'On The Buzzer of 18 January 1991, a SkyTrain report of 24 February 1992, a transit study of March ' +
+          '1995 and the 1999/2000 annual report. It may be older; no source gives its introduction.'
+      },
+      sources: [
+        source('The Buzzer, 18 January 1991, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/86517'),
+        source('SkyTrain Project Report no. 217, 24 February 1992, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/212706'),
+        source('Summary of Intermediate Capacity Transit System Studies, March 1995, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/291443'),
+        source('BC Transit, 1999/2000 annual report, PDF page 2', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/272794')
+      ]
+    },
+    {
       id: 'bct-flag',
       status: 'held',
       years: 'by 2001',
-      label: 'The flag',
+      label: 'The flag in colour',
       note: 'The provincial flag, waving, with the name: beside it in blue on the cover of the 2001–2004 ' +
         'performance plan, and above it in white on the covers of the 2007 and 2008 service plans. A supplied ' +
         'picture that nothing dates shows it beside the name in white on red. Both arrangements are held as ' +

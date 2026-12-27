@@ -42,6 +42,7 @@ test('the archive opens the actual designs in each owner’s collection, retaini
 
 test('preliminary drawings stay paired with the published images and cannot displace a source vector', () => {
   let preliminary = 0
+  const replaced = []
   for (const id of publicationDesigns) {
     const entry = findGalleryEntry(id)
     const { asset } = entry
@@ -58,13 +59,16 @@ test('preliminary drawings stay paired with the published images and cannot disp
       assert.doesNotMatch(bytes.toString(), /<image\b|<text\b|data:image|<script\b/i)
     } else {
       assert.ok(!asset.reconstruction, id)
+      if (entry.versions?.some(v => v.preliminary)) replaced.push(id)
     }
     for (const theme of ['light', 'dark']) {
       const path = tileArt(entry, theme, { cover: true }).match(/src="\/?([^"]+\.svg)"/)?.[1]
       assert.ok(path && file(path).length, id + ' ' + theme)
     }
   }
-  assert.equal(preliminary, 18)
+  // Three drawings gave way to source vectors found later; each stays selectable beside its vector.
+  assert.deepEqual(replaced.sort(), ['c2t2-wave', 'hctf-foundation-horizontal', 'hctf-foundation-stacked'])
+  assert.equal(preliminary, 18 - replaced.length)
   assert.equal(findGalleryEntry('bccat-initials').asset.id, 'bccat-initials-vector')
   assert.notEqual(findGalleryEntry('ppsec-tree').asset.sha256, findGalleryEntry('pctia-tree').asset.sha256)
 })

@@ -6,6 +6,9 @@ previously collected PGE brochure specimens and the current BC Railway Company w
 gallery now holds **15 logo specimens across 13 design groups**. Twelve groups have artwork; the
 BC Rail operating identity remains a documented group with an isolated master still sought.
 
+**Since then:** the [27 December package](../bc-rail-group-2026-12-27/README.md) holds the BC Rail wordmark
+as vector and dates the magazine's reprints by the use the article states, not by January 1991.
+
 The collection covers **1912–present, provincially owned from 1918**. These are company-history
 dates. The earliest dated logo evidence identified here is a 1929 photograph. Equipment,
 corporate-printing, passenger and advertising designs often overlapped, so the design groups do

@@ -31,6 +31,26 @@ export const KindIcon = ({ kind, branch = 'executive', lane, person = false }) =
   )
 }
 
+/**
+ * A body's figures as tiles: [{ label, value, exact }]. Three to a row, or one to a row with its label
+ * beside it where a third of the card would be too narrow for an amount (government.css). `exact` is
+ * the figure in full where `value` is shortened: the tile's title, and what a screen reader says.
+ */
+export const Tiles = ({ tiles }) => (
+  <div className="gov-tiles-wrap">
+    <dl className="gov-tiles">
+      {tiles.map(({ label, value, exact }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          {exact && exact !== value
+            ? <dd title={exact}><span aria-hidden="true">{value}</span><span className="visually-hidden">{exact}</span></dd>
+            : <dd>{value}</dd>}
+        </div>
+      ))}
+    </dl>
+  </div>
+)
+
 /** A titled grid of cards, its count or other figure set to the right of the title. */
 export const CardSection = ({ title, meta, children, footer }) => (
   <div className="gov-cards">

@@ -26,7 +26,7 @@ const bcCancerNow = read('research/identity/bc-cancer-current-2026-11-12/source-
 const PROGRAM_PACKAGES = ['health-program-signatures', 'provincial-emergency-program', 'bc-travel-industry-2026-11-12', 'justice-institute-2026-11-12', 'auditor-general-2026-11-12', 'bc-online-2026-11-12', 'bc-cancer-agency-2026-11-12', 'solutions-bc-vector-2026-11-12', 'healthlink-bc-2026-11-12', 'bc-cancer-modern-2026-11-12', 'bc-environment-vector-2026-11-22', 'tourism-recreation-culture-vector-2026-11-22', 'superhost-vector-2026-11-22', 'bcts', 'bc-150-years']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // Supplied packages that add a vector to a body, each read with the search it came from.
-const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25', 'phsa-agencies-vector-2026-11-29', 'providence-research-centres-vector-2026-11-29', 'missing-orgs-batch-2026-11-29', 'presentation-review']
+const PACKAGES = ['bc-assessment-vector-2026-11-12', 'bc-power-commission-vector-2026-11-12', 'bc-place-vector-2026-11-12', 'bc-railway-vector-2026-11-12', 'bc-railway-dogwood-vector-2026-11-12', 'bc-systems-vector-2026-11-12', 'bc-systems-monogram-vector-2026-11-28', 'bc-housing-1978-vector-2026-11-12', 'bc-petroleum-vector-2026-11-12', 'bc-housing-houses-vector-2026-11-12', 'fvhr-vector-2026-11-12', 'bc-steamship-vector-2026-11-12', 'pge-map-vector-2026-11-12', 'ocean-falls-vector-2026-11-12', 'bc-trade-vector-2026-11-13', 'bc-development-corporation-vector-2026-11-14', 'homeowner-protection-office-2026-11-25', 'phsa-agencies-vector-2026-11-29', 'providence-research-centres-vector-2026-11-29', 'missing-orgs-batch-2026-11-29', 'presentation-review', 'bc-rail-group-2026-12-27', 'archive-logos-2026-12-27']
   .map((search) => ({ search, register: read(`research/identity/${search}/source-register.json`) }))
 // A package may bring the body it is for, when the inventory never searched for that body.
 // One package may bring several (the PHSA agencies, 29 Nov 2026).
@@ -69,7 +69,7 @@ const LABELS = {
   'pavco-2023-reversed-source-vector': 'White, 2023–2026 accessibility plan',
   'forest-renewal-bc-2000-colour-source-vector': 'Full colour, December 2000 funded-project report',
   'forest-renewal-bc-1999-black-source-vector': 'Black, March 1999 woodlot inventory manual',
-  'worksafe-2003-serif-source-vector': 'Distressed WorkSafe wordmark and board name, 2003 annual report',
+  'worksafe-2003-serif-source-vector': 'Distressed WorkSafe wordmark over the board’s name',
   'worksafebc-2004-tagline-source-vector': 'Black and orange with tagline, 2004 annual report',
   'worksafebc-2024-colour-source-vector': 'Black and orange, 2024 annual report',
   'bclc-2009-colour-tagline-source-vector': 'Older palette with tagline, 2009 service plan update',
@@ -285,12 +285,17 @@ const VERSION_LABELS = {
 
 // Shorter accounts where a body's or file's own record is about a file no longer shown.
 const BODY_NOTES = {
+  'forensic-psychiatric-services-commission': 'The commission ran the province’s forensic psychiatric services from 1974 and joined the Provincial Health Services Authority after 2001. Its logo is from its annual reports for 2001/02 to 2004/05, with and without the authority’s line below the name.',
+  'vancouver-convention-centre-expansion-project': 'The Crown company that built the Vancouver Convention Centre’s west building. It was incorporated in February 2003 and joined PavCo in April 2008. Its logo is from its newsletter and annual reports.',
+  'rapid-transit-project-2000': 'The Crown company that built SkyTrain’s Millennium Line. Its logo is from its reports of 1998 to 2001. Its later reports carry the line’s own mark, kept with the Millennium Line.',
+  'bc-community-financial-services-corporation': 'The Crown corporation that ran Four Corners Community Savings, a bank branch on Main Street in Vancouver. The mark is Four Corners’, from the corporation’s letterhead.',
+  'bc-human-rights-tribunal': 'The Tribunal hears complaints under the Human Rights Code. It has done so since 1997, and took over complaint screening in 2003. Its logo is a flower of grey petals around a gold hexagon. The Tribunal says it began using the logo in August 2021.',
   'campbell-river-nootka-community-health-council': 'Colour website specimens from 2000 and 2002 accompany an editable reconstruction of the larger 2002 GIF. An April 2002 festival programme reproduces the emblem in grayscale.',
   'fraser-valley-health-region': 'The region’s flower of blue and green petals around a white cross, from a September 2000 project report it shared with the BC Cancer Agency, and a printed header with its slogan, “Integrating Health Care”. Leads for its original artwork: recruitment advertisements in Canadian Nurse, June 1998 and May 2000 (vol. 96, no. 5, pp. 46 and 49). Amalgamated into the Fraser Health Authority in December 2001.',
   'provincial-rental-housing-corporation': 'No separate PRHC logo or readable seal has been found. Incorporated in 1961 as Pemco Holdings Ltd., renamed British Columbia Housing Corporation and then, in December 1976, Provincial Rental Housing Corporation. It holds land and has no staff; BC Housing acts for it, and its correspondence and signage carry BC Housing’s identity. Its own reports use plain name headings. Leads: BC Housing’s PRHC land files and CMHC’s British Columbia files at Library and Archives Canada.',
   'bc-petroleum-corporation': 'The Crown corporation that bought and sold the province’s natural gas from 1973. Its curled-flame emblem, alone and over its four-line name, from its 1982/83 and 1991/92 annual reports.',
   'bc-systems-corporation': 'The Province’s shared computing corporation, from 1977. Its operations moved into government in 1996 and it was dissolved in 2000; its role continues in today’s Connected Services BC.',
-  'bc-railway-company': 'Its wordmark is the BCRC acrostic (British Columbia Railway Company stepped down on four lines, with the initials in red), seen in three letterings: the heavier one on its website, and the wide Eurostile of the 2024 report’s cover and the Verdana of its letterhead.',
+  'bc-railway-company': 'Its wordmark is the BCRC acrostic (British Columbia Railway Company stepped down on four lines, with the initials in red), seen in three letterings: the heavier one on its website, and the wide Eurostile of the 2024 report’s cover and the Verdana of its letterhead. The 2004 report’s cover has it in white. Before that its reports carried the BCRC initials (2002–2003), and its group of companies the BCR mark and its subsidiaries’ own, BC Rail’s first among them.',
   'okanagan-similkameen-health-region': 'Marks recovered from published documents, and one traced vector. The traced logo is a reconstruction from a supplied image, labelled as such, with the June 1999 health services plan\u2019s cover kept beside it as the published sighting. Dates identify source sightings, not first use.',
   'bc-place-ltd': 'The Crown company that built BC Place Stadium (opened 1983) on the False Creek lands that later held Expo 86. Legislation renamed it BC Enterprise Corporation with effect from 31 March 1987. BCEC ceased operations in 1989 and transferred certain assets and liabilities to the Province and the separately incorporated PavCo.',
   'bc-enterprise-corporation': 'BC Place Ltd. renamed with effect from 31 March 1987, with BC Development Corporation assets and liabilities transferred into it. BCEC ceased operations on 30 September 1989 and transferred certain assets and liabilities to the Province and PavCo. It remained a distinct company until statutory dissolution on 13 March 2023. The gallery holds a colour specimen from a 1988 land-sale prospectus and a monochrome vector reconstruction from a separate print scan.',
@@ -325,7 +330,7 @@ const ASSET_LABELS = {
   'source-innovate-bc-innovate-bc-wordmark-png': 'Innovate BC horizontal wordmark',
   'source-urban-transit-authority-urban-transit-authority-png': 'Urban Transit Authority: signature',
   'source-expo-86-corporation-expo86-symbol-svg': 'Expo 86: symbol',
-  'source-expo-86-corporation-expo86-wordmark-svg': 'Expo 86: wordmark',
+  'source-expo-86-corporation-expo86-wordmark-svg': 'Expo 86: the 86 numerals',
   'source-fraser-valley-health-region-fraser-valley-health-region-2000-jpg': 'Fraser Valley Health Region: Flower and cross',
   // The inventory called this a geometric corporate symbol; it is the Province's BC and waving flag.
   'source-bc-development-corporation-bc-development-1985-logo-png': 'British Columbia Development Corporation: The Province’s BC and flag, 1985',
@@ -336,7 +341,7 @@ const ASSET_NOTES = {
   'source-bc-development-corporation-bc-development-1985-logo-context-png': 'The same page, wider: “British Columbia Development Corporation — A Provincial Crown Corporation working for the people of British Columbia” above the Province’s BC and flag.',
   'source-urban-transit-authority-urban-transit-authority-png': 'The Urban Transit Authority’s signature, drawn in 2020 by Colin Stepney (Cjstepney); a contemporary original is still wanted.',
   'source-expo-86-corporation-expo86-symbol-svg': 'The Expo 86 symbol, as drawn for Wikimedia Commons from merchandise photographs.',
-  'source-expo-86-corporation-expo86-wordmark-svg': 'The Expo 86 wordmark, as drawn for Wikipedia in 2008.',
+  'source-expo-86-corporation-expo86-wordmark-svg': 'The 86 numerals from the Expo 86 wordmark, as drawn for Wikipedia in 2008. The drawing does not include the word EXPO.',
   'source-fraser-valley-health-region-fraser-valley-health-region-2000-jpg': 'Four petals in blue and green around a white cross, from the cover of the Fraser Valley Health Centre / Eastern Fraser Valley Cancer Centre project report of September 2000. The report embeds it at only 78 pixels square.',
   'vector-ticorp-2025-colour-source-vector': 'The BC emblem, a gold divider and the name on three lines, as original vector paths from page 1 of the Pattullo Bridge Replacement Project’s Summer 2025 project update. The PDF’s print colours are converted to sRGB.',
   'vector-ticorp-2020-reversed-source-vector': 'The publication’s own white version, as original vector paths from the back cover of the Spring 2020 project overview. Its blue page is left out, so it needs a dark ground.'
@@ -429,8 +434,10 @@ for (const { bodyId, verification, ...asset } of innovate.assets) {
   if (!additions.has(bodyId)) additions.set(bodyId, [])
   additions.get(bodyId).push(checked({ ...asset, search: 'innovate-bc-vector-2026-11-12' }))
 }
-for (const { search, register: packaged } of PACKAGES) for (const { bodyId, verification, ...asset } of packaged.assets) {
-  if (!bodyIds.has(bodyId)) throw new Error(`Unknown body: ${bodyId}`)
+for (const { search, register: packaged } of PACKAGES) for (const { bodyId, program, verification, ...asset } of packaged.assets) {
+  // A file belongs to a body, or to a one-off program or timeline (WorkSafeBC's, PreparedBC's).
+  const owner = program ?? bodyId
+  if (!program && !bodyIds.has(bodyId)) throw new Error(`Unknown body: ${bodyId}`)
   // Every file is verified as pure vector unless its record says plainly that it is not: an image,
   // or an SVG that keeps a bitmap (the missing-organizations batch of 29 Nov 2026 brings both).
   const declaredRaster = asset.isVector === false && asset.containsRaster === true
@@ -438,8 +445,8 @@ for (const { search, register: packaged } of PACKAGES) for (const { bodyId, veri
     throw new Error(`Not verified as pure vector: ${asset.id}`)
   }
   for (const extra of asset.downloads ?? []) checked({ file: extra.file, sha256: extra.sha256 })
-  if (!additions.has(bodyId)) additions.set(bodyId, [])
-  additions.get(bodyId).push(checked({ ...asset, search }))
+  if (!additions.has(owner)) additions.set(owner, [])
+  additions.get(owner).push(checked({ ...asset, search }))
 }
 for (const { search, register: history } of HISTORIES) {
   for (const bodyId of Object.keys(history.bodyUpdates ?? {})) if (!bodyIds.has(bodyId)) throw new Error(`Unknown body update: ${bodyId}`)

@@ -54,6 +54,10 @@ collection now has fifteen logo specimens across thirteen design groups, with so
 events and connections. Its register preserves exact crop provenance and separates historical
 use from later reproductions; the isolated BC Rail operating graphic remains sought.
 
+The [27 December BC Rail and BCR Group package](bc-rail-group-2026-12-27/README.md) supplies that graphic
+as native vector from the 2001 annual report, with nine designs for the group and its companies. A
+publisher's vector of BC Rail in red and blue is still sought.
+
 ## ICBC, BCLC, BC Ferries, WorkSafeBC and BC Transit
 
 Their timelines came as five research packages (27 September 2026), filed here whole in

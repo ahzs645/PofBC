@@ -2367,7 +2367,7 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 @media (max-width: 560px) { .salaries__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .salaries__tiles div { padding: 10px 12px; border-radius: 10px; background: var(--hover); }
 .salaries__tiles dt { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
-.salaries__tiles dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.salaries__tiles dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .salaries__tiles--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 560px) {
   .salaries__tiles--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2383,6 +2383,13 @@ button.gallery__collecting-status, .gallery__collecting-graph {
   .salaries__tiles--person div:nth-child(3) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
   .salaries__tiles--person div:nth-child(3) dt { flex-basis: 100%; }
   .salaries__tiles--person div:nth-child(3) dd { margin: 0; }
+}
+/* The narrowest phones: a pay of seven figures keeps to its line, and a third tile goes under the two. */
+@media (max-width: 360px) {
+  .salaries__tiles div, .salaries__tiles--three div { padding: 8px 10px; }
+  .salaries__tiles dd { font-size: 15px; }
+  .salaries__tiles--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .salaries__tiles--three div:nth-child(3) { grid-column: 1 / -1; }
 }
 .salaries__tiles dd.salaries__line { margin: 0; font-size: 12px; font-weight: 400; color: var(--ink-faint); }
 .salaries__hint--small { font-size: 13px; }
@@ -2553,37 +2560,50 @@ button.gallery__collecting-status, .gallery__collecting-graph {
 .salaries-strip__marks { display: flex; gap: 2px; flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .salaries-strip__marks span { flex: 0 1 auto; width: 5px; min-width: 2px; height: 12px; border-radius: 2px; background: var(--sp-hover); box-shadow: inset 0 0 0 1px var(--sp-mid); }
 .salaries-strip__marks span[data-seen] { background: var(--sp-ink); box-shadow: none; }
+@media (max-width: 400px) { .salaries-strip__marks { gap: 1px; } .salaries-strip__marks span { min-width: 1px; } }
 .salaries-strip__text { font-size: 12px; color: var(--sp-faint); font-variant-numeric: tabular-nums; }
 
-/* The years as bars that pick one. A year without records is a dashed stub. */
+/* The years as bars that pick one, standing on one line. A year without records is a dot on it. */
 .salaries-picker-wrap { container-type: inline-size; min-width: 0; }
-.salaries-picker-select { display: none; gap: 4px; margin-bottom: 8px; font-size: 13px; color: var(--sp-faint, var(--ink-faint)); }
+.salaries-picker-select { display: none; gap: 4px; margin-bottom: 12px; font-size: 13px; color: var(--sp-faint, var(--ink-faint)); }
 .salaries-picker-select .salaries-range__trigger { width: 100%; }
 /* Inside a page (an employer's, the government panel) the chooser opens from its trigger's left. */
 @media (min-width: 640px) { .salaries-range--single .salaries-range__panel { left: 0; right: 0; width: auto; } }
 @container (max-width: 640px) { .salaries-picker-select { display: grid; } }
-.salaries-picker { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; align-items: end; }
+.salaries-picker { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; }
 .salaries-picker button {
   display: grid;
-  grid-template-rows: 44px auto;
-  gap: 4px;
+  grid-template-rows: 50px auto;
+  gap: 7px;
   min-width: 0;
-  padding: 4px 0 2px;
+  padding: 0 0 2px;
   border: 0;
-  border-radius: 6px;
   background: none;
   color: var(--sp-faint);
   font: inherit;
   cursor: pointer;
 }
-.salaries-picker button:hover { background: var(--sp-hover); }
-.salaries-picker__bar { display: flex; align-items: flex-end; justify-content: center; height: 100%; }
-.salaries-picker__bar span { display: block; width: min(16px, 70%); border-radius: 3px 3px 0 0; background: var(--sp-ink); opacity: 0.35; }
-.salaries-picker button[data-empty] .salaries-picker__bar span { height: 4px; border: 1px dashed var(--sp-mid); border-radius: 2px; background: none; opacity: 1; }
-.salaries-picker button[data-status='excluded'] .salaries-picker__bar span { border-color: #aa6b2e; }
-.salaries-picker button[data-status='source-found'] .salaries-picker__bar span { border-color: var(--sp-ink); }
-.salaries-picker button[aria-pressed='true'] { background: var(--sp-hover); color: var(--sp-text); font-weight: 600; }
+.salaries-picker button:focus-visible { outline: none; }
+.salaries-picker__bar { display: flex; align-items: flex-end; justify-content: center; height: 100%; padding-top: 4px; box-sizing: border-box; border-bottom: 1px solid var(--sp-mid); border-radius: 5px 5px 0 0; }
+.salaries-picker__bar span { display: block; width: min(16px, 64%); border-radius: 3px 3px 0 0; background: var(--sp-ink); opacity: 0.4; }
+.salaries-picker button[data-empty] .salaries-picker__bar span { width: 3px; height: 3px; margin-bottom: 4px; border-radius: 50%; background: var(--sp-faint); opacity: 0.45; }
+/* Records held back, or a report found and not yet read, are more than a gap: a larger dot in colour. */
+.salaries-picker button:is([data-status='excluded'], [data-status='source-found'])[data-empty] .salaries-picker__bar span { width: 5px; height: 5px; margin-bottom: 3px; opacity: 1; }
+.salaries-picker button[data-status='excluded'][data-empty] .salaries-picker__bar span { background: #aa6b2e; }
+.salaries-picker button[data-status='source-found'][data-empty] .salaries-picker__bar span { background: var(--sp-ink); }
+/* Pointed at: the bar darkens and the year's label shows. Chosen: the column is filled behind it.
+   From the keyboard: a ring. No two look alike. */
+@media (hover: hover) {
+  .salaries-picker button:hover { color: var(--sp-text); }
+  .salaries-picker button:hover .salaries-picker__bar span { opacity: 0.75; }
+  .salaries-picker button[data-empty]:hover .salaries-picker__bar span { background: var(--sp-text); opacity: 1; }
+}
+.salaries-picker button:focus-visible { color: var(--sp-text); }
+.salaries-picker button:focus-visible .salaries-picker__bar { outline: 2px solid var(--sp-ink); outline-offset: 1px; }
+.salaries-picker button[aria-pressed='true'] { color: var(--sp-text); font-weight: 600; }
+.salaries-picker button[aria-pressed='true'] .salaries-picker__bar { border-bottom-color: var(--sp-ink); background: var(--sp-hover); }
 .salaries-picker button[aria-pressed='true'] .salaries-picker__bar span { opacity: 1; }
+.salaries-picker button[aria-pressed='true'][data-empty] .salaries-picker__bar span { width: 5px; height: 5px; background: var(--sp-ink); opacity: 1; }
 /* A label can be wider than its bar (twenty years in a narrow panel): the button's one column stays
    the button's width, so the bar is centred on it, and the label is centred under it on its own.
    Which labels show, and which sit against an end instead, is worked out from the width (labelPlan
@@ -2718,7 +2738,39 @@ button.gallery__collecting-status, .gallery__collecting-graph {
   :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile .gallery__art { min-height: 120px; padding: 4px; }
   :is(.gallery__shelf, .gallery__mode-shelf) > .gallery__tiles--all > .gallery__pick--tile .gallery__label { font-size: 15px; overflow-wrap: anywhere; }
 }
+/* All logos: a card is one logo. Its link covers the card, and its versions and places open over it. */
+.gallery__logo-card { position: relative; min-width: 0; }
+.gallery__logo-link { display: grid; align-content: start; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.gallery__logo-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.gallery__logo-link:focus-visible { outline: none; }
+.gallery__logo-link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+.gallery__logo-link > .gallery__owner { margin-top: 12px; }
+.gallery__logo-link > .gallery__owner + .gallery__label { margin-top: 0 !important; }
+.gallery__logo-card > .gallery__logo-held { position: relative; z-index: 1; justify-self: start; align-self: end; margin: 8px 0 0 -6px; text-align: start; }
+.gallery__logo-lists { display: grid; gap: 18px; }
+.gallery__logo-lists h3 { margin: 0 0 6px; font-size: 14px; }
+.gallery__logo-lists ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.gallery__logo-lists li { overflow-wrap: anywhere; }
+.gallery__logo-lists a { display: inline-block; padding: 4px 0; }
+.gallery__directory-image { display: block; max-width: 100%; height: calc(126px * var(--logo-scale, 1)); object-fit: contain; }
+/* A directory's logo stands on the ground it was published for, as in its own view; a Nation's is never recoloured. */
+.gallery__logo-card .gallery__art[data-plate='light'] { background: #fff; }
+.gallery__logo-card .gallery__art[data-plate='dark'] { background: #26282b; }
+:root[data-theme='dark'] .gallery__logo-card .gallery__art[data-plate='light'] { background: #eceae4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .gallery__logo-card .gallery__art[data-plate='light'] { background: #eceae4; }
+}
+/* The system's own face has the comma above in names such as ʔaq̓am (nations.css). */
+.gallery__logo-card[data-nation] { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif; }
+@media (max-width: 600px) {
+  .gallery__directory-image { height: calc(104px * var(--logo-scale, 1)); }
+}
 .gallery__more { display: flex; justify-content: center; padding: 20px 0 8px; }
+/* A logo's layouts and colours, chosen on its page. */
+.gallery__setup { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 14px; }
+.gallery__setup > .field { margin: 0; min-width: 0; max-width: 100%; }
+.gallery__setup-only { margin: 0; padding: 8px 0; font-size: 14px; }
+.gallery__setup-select .ui-select { max-width: 100%; }
 .gallery__more-count { color: var(--ink-muted); font-weight: 400; }
 .gallery__unconfirmed { margin-top: 20px; }
 

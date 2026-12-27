@@ -370,9 +370,9 @@ test('the shared catalogue connects current governance and every identity withou
 
 test('the recovery batch preserves distinct design and source evidence without changing the succession graph', () => {
   const { records } = JSON.parse(file('research/education/school-districts/recoveries-2026-11-26.json'))
-  assert.equal(records.length, 79)
+  assert.equal(records.length, 80)
   const artwork = records.filter(({ disposition }) => disposition === 'gallery')
-  assert.equal(artwork.length, 66)
+  assert.equal(artwork.length, 67)
   assert.equal(artwork.filter(({ asset }) => asset.isVector && !asset.reconstruction).length, 17)
   for (const row of records) {
     const district = districtById(row.subject)

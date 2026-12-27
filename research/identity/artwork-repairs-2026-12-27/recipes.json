@@ -1,0 +1,536 @@
+{
+  "redraws": [
+    {
+      "id": "tiabc-website",
+      "title": "Tourism Industry Association of BC, 50 years",
+      "source": "public/identity-collected/tourism-partners/tiabc-website-full.png",
+      "out": "public/identity-collected/reconstructions/tiabc-website.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#fbb765",
+          "match": [
+            "#fbb562",
+            "#fdc265",
+            "#ffcc66",
+            "#fcbd63"
+          ],
+          "gradient": "x"
+        },
+        {
+          "fill": "#9fb6b6",
+          "match": [
+            "#6f9c9a",
+            "#8fadad",
+            "#a9bfbf",
+            "#bccccc",
+            "#cad6d6"
+          ],
+          "gradient": "x"
+        },
+        {
+          "fill": "#ffcd1a"
+        },
+        {
+          "fill": "#0b7677"
+        },
+        {
+          "fill": "#82a7c1"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9771,
+        "meanColourError": 10.2,
+        "pixelsOff": 0.0194
+      }
+    },
+    {
+      "id": "airport-cybl-colour",
+      "title": "Campbell River Airport (YBL)",
+      "source": "public/identity-airports/cybl/colour.png",
+      "out": "public/identity-collected/reconstructions/airport-cybl-colour.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#00689b"
+        },
+        {
+          "fill": "#323232"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9815,
+        "meanColourError": 5.4,
+        "pixelsOff": 0.0153
+      },
+      "mix": true
+    },
+    {
+      "id": "airport-cybl-ybl-stacked-2024",
+      "title": "Campbell River Airport (YBL), stacked",
+      "source": "public/identity-airports/cybl/ybl-stacked-2024.png",
+      "out": "public/identity-collected/reconstructions/airport-cybl-ybl-stacked-2024.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#006f97"
+        },
+        {
+          "fill": "#24272a"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9823,
+        "meanColourError": 4.2,
+        "pixelsOff": 0.0087
+      },
+      "mix": true
+    },
+    {
+      "id": "airport-cybl-campbell-river-eagle-2017",
+      "title": "Campbell River Airport, flying eagle",
+      "source": "public/identity-airports/cybl/campbell-river-eagle-2017.jpg",
+      "out": "public/identity-collected/reconstructions/airport-cybl-campbell-river-eagle-2017.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#0071b7",
+          "within": [
+            0,
+            0,
+            213,
+            68
+          ]
+        },
+        {
+          "fill": "#121212",
+          "within": [
+            0,
+            68,
+            213,
+            112
+          ]
+        },
+        {
+          "fill": "#13b3c4",
+          "within": [
+            0,
+            112,
+            213,
+            140
+          ]
+        }
+      ],
+      "measured": {
+        "overlap": 0.9406,
+        "meanColourError": 26.4,
+        "pixelsOff": 0.0176
+      },
+      "mix": true
+    },
+    {
+      "id": "airport-cycz-signature",
+      "title": "Fairmont Hot Springs Airport CYCZ",
+      "source": "public/identity-airports/cycz/signature-calendar-2027.png",
+      "out": "public/identity-collected/reconstructions/airport-cycz-signature.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#ed1e25"
+        },
+        {
+          "fill": "#31358f"
+        },
+        {
+          "fill": "#b59758"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9867,
+        "meanColourError": 4.2,
+        "pixelsOff": 0.0012
+      },
+      "mix": true,
+      "faintest": 0.18
+    },
+    {
+      "id": "airport-cyxc-four-panel",
+      "title": "YXC, four panels",
+      "source": "public/identity-airports/cyxc/four-panel-advertising.png",
+      "out": "public/identity-collected/reconstructions/airport-cyxc-four-panel.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#006778"
+        },
+        {
+          "fill": "#739600"
+        },
+        {
+          "fill": "#aa272f"
+        },
+        {
+          "fill": "#8b8178"
+        }
+      ],
+      "measured": {
+        "overlap": 0.996,
+        "meanColourError": 0.6,
+        "pixelsOff": 0.0003
+      },
+      "opaqueWhite": "panels"
+    },
+    {
+      "id": "airport-cyxc-bird-wordmark",
+      "title": "Canadian Rockies International Airport",
+      "source": "public/identity-airports/cyxc/bird-wordmark.png",
+      "out": "public/identity-collected/reconstructions/airport-cyxc-bird-wordmark.svg",
+      "ground": "#000000",
+      "alphaInk": true,
+      "colours": [
+        {
+          "fill": "#ffffff"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9426,
+        "meanColourError": 20.7,
+        "pixelsOff": 0.0233
+      },
+      "mix": true
+    },
+    {
+      "id": "airport-cak3-website-header",
+      "title": "Delta Heritage Airpark",
+      "source": "public/identity-airports/cak3/website-header.jpg",
+      "out": "public/identity-collected/reconstructions/airport-cak3-website-header.svg",
+      "ground": "#ffffff",
+      "crop": [
+        230,
+        30,
+        730,
+        290
+      ],
+      "reach": 110,
+      "speckle": 3,
+      "colours": [
+        {
+          "fill": "#003366"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9605,
+        "meanColourError": 7.7,
+        "pixelsOff": 0.0097
+      }
+    },
+    {
+      "id": "bce-laurel-services-report-1946",
+      "title": "B.C. Electric services emblem with laurel wreath",
+      "source": "public/identity-collected/bc-electric-historical-identity/bce-laurel-services-report-1946.jpg",
+      "out": "public/identity-collected/reconstructions/bce-laurel-services-report-1946.svg",
+      "ground": "#ffffff",
+      "blur": 0.5,
+      "speckle": 4,
+      "colours": [
+        {
+          "fill": "#82a0c5"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9628,
+        "meanColourError": 24.4,
+        "pixelsOff": 0.0278
+      }
+    },
+    {
+      "id": "school-district-83-logo-current",
+      "title": "SD83, North Okanagan-Shuswap",
+      "source": "public/education/school-districts/logos/sd083.png",
+      "out": "public/identity-collected/reconstructions/school-district-83-logo-current.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#6f9baf"
+        },
+        {
+          "fill": "#395f72"
+        },
+        {
+          "fill": "#517d39"
+        },
+        {
+          "fill": "#79993e"
+        },
+        {
+          "fill": "#eed172"
+        },
+        {
+          "fill": "#d7a828"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9915,
+        "meanColourError": 2.0,
+        "pixelsOff": 0.0037
+      },
+      "opaqueWhite": "alpha"
+    },
+    {
+      "id": "sd50-primary-2022",
+      "title": "School District No. 50 Haida Gwaii",
+      "source": "public/education/school-districts/logos/recovered/sd50-primary-2022.png",
+      "out": "public/identity-collected/reconstructions/sd50-primary-2022.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#990000"
+        },
+        {
+          "fill": "#000000"
+        },
+        {
+          "fill": "#202020"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9784,
+        "meanColourError": 9.9,
+        "pixelsOff": 0.0324
+      },
+      "mix": true
+    },
+    {
+      "id": "sd50-primary-2024",
+      "title": "Haida Gwaii School District",
+      "source": "public/education/school-districts/logos/recovered/sd50-primary-2024.png",
+      "out": "public/identity-collected/reconstructions/sd50-primary-2024.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#990000"
+        },
+        {
+          "fill": "#000000"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9704,
+        "meanColourError": 12.0,
+        "pixelsOff": 0.0308
+      },
+      "mix": true
+    },
+    {
+      "id": "sd50-primary-large",
+      "title": "School District No. 50 Haida Gwaii",
+      "source": "public/education/school-districts/logos/recovered/sd50-primary-large.png",
+      "out": "public/identity-collected/reconstructions/sd50-primary-large.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#990000"
+        },
+        {
+          "fill": "#000000"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9799,
+        "meanColourError": 8.7,
+        "pixelsOff": 0.0339
+      },
+      "mix": true
+    },
+    {
+      "id": "sd50-primary-2023-banner",
+      "title": "School District No. 50 Haida Gwaii, white",
+      "source": "public/education/school-districts/logos/recovered/sd50-primary-2023-banner.png",
+      "out": "public/identity-collected/reconstructions/sd50-primary-2023-banner.svg",
+      "ground": "#000000",
+      "alphaInk": true,
+      "colours": [
+        {
+          "fill": "#ffffff"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9689,
+        "meanColourError": 10.0,
+        "pixelsOff": 0.0163
+      },
+      "mix": true
+    },
+    {
+      "id": "sd92-emblem",
+      "title": "Nisga'a School District No. 92 emblem",
+      "source": "public/education/school-districts/logos/recovered/sd92-emblem-website-large.png",
+      "out": "public/identity-collected/reconstructions/sd92-emblem-from-policy.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#d4883b"
+        },
+        {
+          "fill": "#28231e"
+        }
+      ],
+      "measured": {
+        "overlap": 0.995,
+        "meanColourError": 3.8,
+        "pixelsOff": 0.0052
+      },
+      "opaqueWhite": "alpha"
+    },
+    {
+      "id": "school-district-53-logo-current",
+      "title": "Okanagan Similkameen SD53",
+      "source": "public/education/school-districts/logos/sd053.png",
+      "out": "public/identity-collected/reconstructions/school-district-53-logo-current.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#006a8f"
+        },
+        {
+          "fill": "#587e52"
+        },
+        {
+          "fill": "#db6327"
+        },
+        {
+          "fill": "#3a3a3c"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9821,
+        "meanColourError": 6.5,
+        "pixelsOff": 0.0002
+      },
+      "mix": true
+    },
+    {
+      "id": "sd78-open-learning",
+      "title": "Fraser-Cascade Open Learning",
+      "source": "public/education/school-districts/logos/recovered/sd78-open-learning.png",
+      "out": "public/identity-collected/reconstructions/sd78-open-learning.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#00afef"
+        },
+        {
+          "fill": "#3b53f1"
+        },
+        {
+          "fill": "#02189f"
+        },
+        {
+          "fill": "#1c6303"
+        },
+        {
+          "fill": "#35c903"
+        },
+        {
+          "fill": "#00a859"
+        },
+        {
+          "fill": "#1e7780"
+        },
+        {
+          "fill": "#0323ea"
+        },
+        {
+          "fill": "#ff6600"
+        }
+      ],
+      "measured": {
+        "overlap": 0.9779,
+        "meanColourError": 6.4,
+        "pixelsOff": 0.0172
+      }
+    },
+    {
+      "id": "provincial-capital-2014-grey",
+      "title": "Provincial Capital Commission",
+      "source": "public/identity-vector-audit-2026/provincial-capital-commission/provincial-capital-2014-grey.png",
+      "out": "public/identity-collected/reconstructions/historical-source-provincial-capital-2014-grey.svg",
+      "ground": "#ffffff",
+      "colours": [
+        {
+          "fill": "#dbdbdb",
+          "within": [
+            0,
+            0,
+            665,
+            130
+          ]
+        },
+        {
+          "fill": "#c2c2c2",
+          "within": [
+            0,
+            0,
+            665,
+            130
+          ]
+        },
+        {
+          "fill": "#888888",
+          "within": [
+            0,
+            0,
+            665,
+            130
+          ]
+        },
+        {
+          "fill": "#010101",
+          "within": [
+            0,
+            130,
+            665,
+            157
+          ]
+        }
+      ],
+      "measured": {
+        "overlap": 0.9219,
+        "meanColourError": 15.8,
+        "pixelsOff": 0.0179
+      }
+    },
+    {
+      "id": "sd50-emblem",
+      "title": "School District No. 50 Haida Gwaii emblem",
+      "source": "public/education/school-districts/logos/recovered/sd50-primary-large.png",
+      "out": "research/identity/artwork-repairs-2026-12-27/sd50-emblem.svg",
+      "ground": "#ffffff",
+      "crop": [
+        0,
+        0,
+        2500,
+        2810
+      ],
+      "mix": true,
+      "colours": [
+        {
+          "fill": "#fb5051",
+          "match": [
+            "#990000"
+          ]
+        },
+        {
+          "fill": "#000000"
+        }
+      ],
+      "traceWidth": 1300,
+      "measured": {
+        "overlap": 0.9791,
+        "meanColourError": 37.9,
+        "pixelsOff": 0.2333
+      },
+      "note": "The colour error is the red alone: the source’s #990000 is drawn in the small image’s #fb5051."
+    }
+  ]
+}
