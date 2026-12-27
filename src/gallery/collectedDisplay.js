@@ -6383,13 +6383,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cycw-signature": {
   "light": {
    "file": "identity-display/redrawn-airport-cycw-signature.light.svg",
-   "aspect": 1.7427,
-   "recoloured": false
+   "aspect": 1.8756,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cycw-signature.dark.svg",
-   "aspect": 1.7427,
-   "recoloured": true
+   "aspect": 1.8756,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "airport-cyqq-signature-vector": {
@@ -7011,13 +7014,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cypr-monogram": {
   "light": {
    "file": "identity-display/redrawn-airport-cypr-monogram.light.svg",
-   "aspect": 1.8477,
-   "recoloured": false
+   "aspect": 1.7337,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cypr-monogram.dark.svg",
-   "aspect": 1.8477,
-   "recoloured": true
+   "aspect": 1.7337,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-airport-cyqz-green-and-gold": {
@@ -7035,13 +7041,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cyyd-signature": {
   "light": {
    "file": "identity-display/redrawn-airport-cyyd-signature.light.svg",
-   "aspect": 1.2474,
-   "recoloured": false
+   "aspect": 1.2355,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cyyd-signature.dark.svg",
-   "aspect": 1.2474,
-   "recoloured": true
+   "aspect": 1.2355,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-airport-cyyd-smithers-alphorn-2014-back": {
@@ -20879,6 +20888,184 @@ export const COLLECTED_DISPLAY = {
    "aspect": 1.6407,
    "recoloured": false,
    "preserveCanvas": true
+  }
+ },
+ "redrawn-airport-cypr-round-mark": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cypr-round-mark.light.svg",
+   "aspect": 1.2121,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cypr-round-mark.light.svg",
+   "aspect": 1.2121,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-airport-cyyd-terminal-banner": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyyd-terminal-banner.light.svg",
+   "aspect": 1.6306,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyyd-terminal-banner.dark.svg",
+   "aspect": 1.6306,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-airport-cyxt-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cyxt-signature.light.svg",
+   "aspect": 6,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cyxt-signature.light.svg",
+   "aspect": 6,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-airport-cycg-horizontal": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cycg-horizontal.light.svg",
+   "aspect": 6.3176,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cycg-horizontal.dark.svg",
+   "aspect": 6.3176,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-airport-cycw-earlier-signature": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cycw-earlier-signature.light.svg",
+   "aspect": 1.7083,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cycw-earlier-signature.dark.svg",
+   "aspect": 1.7083,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-airport-cycd-maple-leaf": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cycd-maple-leaf.light.svg",
+   "aspect": 2.5294,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cycd-maple-leaf.dark.svg",
+   "aspect": 2.5294,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-airport-cycd-flight-path-alternate": {
+  "light": {
+   "file": "identity-display/redrawn-airport-cycd-flight-path-alternate.light.svg",
+   "aspect": 2.0273,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-airport-cycd-flight-path-alternate.dark.svg",
+   "aspect": 2.0273,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-liquor-bcl-bottle-2019": {
+  "light": {
+   "file": "identity-display/redrawn-liquor-bcl-bottle-2019.light.svg",
+   "aspect": 1.0067,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-liquor-bcl-bottle-2019.dark.svg",
+   "aspect": 1.0067,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-nkdf-1999-stacked-colour": {
+  "light": {
+   "file": "identity-display/redrawn-nkdf-1999-stacked-colour.light.svg",
+   "aspect": 1.4244,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-nkdf-1999-stacked-colour.dark.svg",
+   "aspect": 1.4244,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-qathet-powell-river-2017": {
+  "light": {
+   "file": "identity-display/redrawn-rd-qathet-powell-river-2017.light.svg",
+   "aspect": 4.7232,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-qathet-powell-river-2017.dark.svg",
+   "aspect": 4.7232,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-north-coast-website": {
+  "light": {
+   "file": "identity-display/redrawn-rd-north-coast-website.light.svg",
+   "aspect": 6.5421,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-north-coast-website.dark.svg",
+   "aspect": 6.5421,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-squamish-lillooet-stacked": {
+  "light": {
+   "file": "identity-display/redrawn-rd-squamish-lillooet-stacked.light.svg",
+   "aspect": 1.7232,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-squamish-lillooet-stacked.dark.svg",
+   "aspect": 1.7232,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  }
 }
