@@ -57,6 +57,7 @@ export const LegislationCard = ({ node, onOpen }) => {
                     <button type="button" className="gov-link-button" onClick={() => onOpen(instrument.id)}>{instrument.title}</button>
                     <Provisions provisions={relation.provisions} />
                     <span className="gov-muted"> · {TYPES[instrument.type]}</span>
+                    {instrumentToLean[instrument.id] && <> · <SiteLink to={{ view: 'laws', law: instrumentToLean[instrument.id] }} aria-label={`${instrument.title} in Laws`}>In Laws →</SiteLink></>}
                   </span>
                   {relation.note && !relation.evidence && <span className="gov-events__note">{datesInText(relation.note)}</span>}
                   <Evidence relation={relation} />
