@@ -20290,5 +20290,65 @@ export const COLLECTED_DISPLAY = {
    "recoloured": false,
    "preserveCanvas": true
   }
+ },
+ "redrawn-bcgames-2005-tagline-colour": {
+  "light": {
+   "file": "identity-display/redrawn-bcgames-2005-tagline-colour.light.svg",
+   "aspect": 1.007,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcgames-2005-tagline-colour.dark.svg",
+   "aspect": 1.007,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcgames-2010-wordmark-colour": {
+  "light": {
+   "file": "identity-display/redrawn-bcgames-2010-wordmark-colour.light.svg",
+   "aspect": 1.3873,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcgames-2010-wordmark-colour.dark.svg",
+   "aspect": 1.3873,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-cpc-2014-positive-energy-colour": {
+  "light": {
+   "file": "identity-display/redrawn-cpc-2014-positive-energy-colour.light.svg",
+   "aspect": 2.6359,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cpc-2014-positive-energy-colour.dark.svg",
+   "aspect": 2.6359,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-vch-2002-serif-authority": {
+  "light": {
+   "file": "identity-display/redrawn-vch-2002-serif-authority.light.svg",
+   "aspect": 4.266,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-vch-2002-serif-authority.dark.svg",
+   "aspect": 4.266,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
  }
 }
