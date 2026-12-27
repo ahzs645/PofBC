@@ -39,7 +39,7 @@ export const CollectedMarkView = ({ entry }) => entry.paletteGroup
 /** How the file was made and what the preview does to it, for the "i" beside the name. */
 export const AboutArtwork = ({ asset, display, theme }) => (
   <dl className="gallery__facts">
-    <div><dt>Artwork</dt><dd>{asset.reconstruction && 'Reconstruction. '}{datesInText(asset.fidelityNote)}</dd></div>
+    <div><dt>Artwork</dt><dd>{asset.preliminary ? 'Preliminary drawing. ' : asset.reconstruction && 'Reconstruction. '}{datesInText(asset.fidelityNote)}</dd></div>
     {asset.previewNote && <div><dt>Preview</dt><dd>{asset.previewNote}</dd></div>}
     {display && (
       <div><dt>Shown</dt><dd>{display.preserveCanvas
@@ -86,9 +86,10 @@ const SourceMarkView = ({ entry }) => {
     'website-colours-on-source-vector': 'website',
     'publication-colours-on-source-vector': 'publication'
   }[asset.evidenceType]
-  const downloadLabel = colourSource ? `Download ${colourSource}-colour` : asset.reconstruction ? 'Download reconstruction'
+  const downloadLabel = asset.preliminary ? 'Download preliminary drawing' : colourSource ? `Download ${colourSource}-colour` : asset.reconstruction ? 'Download reconstruction'
     : vectorAdaptation ? 'Download' : extractedArtwork ? 'Download source artwork' : 'Download original'
-  const downloadNote = colourSource ? `The SVG download uses the ${colourSource} colours.` : asset.reconstruction
+  const downloadNote = asset.preliminary ? 'This drawing is an approximation. Select the published image to compare it.'
+    : colourSource ? `The SVG download uses the ${colourSource} colours.` : asset.reconstruction
     ? 'The download is the reconstruction, not original artwork.'
     : vectorAdaptation ? 'The SVG download uses this version’s inks on a transparent canvas.'
     : extractedArtwork ? `The source artwork is available to download as ${asset.format.toUpperCase()}.` : 'The original file is available to download as published.'
@@ -113,7 +114,7 @@ const SourceMarkView = ({ entry }) => {
           </div>
           <p className="gallery__note">{dateLabel}</p>
         </div>
-        <span className="gallery__asset-format">{asset.format.toUpperCase()} · {asset.reconstruction ? 'Reconstruction · ' : ''}{artworkType}</span>
+        <span className="gallery__asset-format">{asset.format.toUpperCase()} · {asset.preliminary ? 'Preliminary drawing · ' : asset.reconstruction ? 'Reconstruction · ' : ''}{artworkType}</span>
       </header>
       {entry.versions && (
         <div className="segmented" role="group" aria-label="Version">

@@ -15,7 +15,7 @@ test('BC Housing’s Homeowner Protection Office branding leads to the branch an
   assert.equal(mark.owner, node)
   assert.equal(mark.years, 'Seen 2016')
   assert.equal(mark.identity.provenance, 'extracted_from_official_vector')
-  assert.equal(logosFor(previous), null)
+  assert.deepEqual(logosFor(previous).entries.map((entry) => entry.id), ['homeowner-roofs'])
   for (const theme of ['light', 'dark']) {
     const [logo] = logosFor(node, theme).entries
     assert.equal(logo.collection, collection.id)

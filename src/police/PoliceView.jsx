@@ -1,3 +1,4 @@
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { recordFor } from '../laws/recordLinks.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
@@ -134,6 +135,7 @@ const PoliceRecordDetail = ({ record, place, onSelect, onClose, onHistory, onFoc
           {record.website && <ExternalLink href={record.website}>{record.status === 'historical' ? 'Reference website' : 'Official website'}</ExternalLink>}
         </div>
       </header>
+      <PlaceLinks view="police" field="police" id={record.id} />
       <RelatedFlags view="police" id={record.id} />
       <PoliceArtwork record={record} />
 

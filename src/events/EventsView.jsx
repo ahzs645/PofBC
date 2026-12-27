@@ -1,3 +1,4 @@
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { lazy, Suspense, useState } from 'react'
 import { datesInText } from '../site/dates.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -93,7 +94,8 @@ const EventDetail = ({ event }) => (
           <a className="button button--primary" href={event.artwork.svg} download={event.artwork.filename + '.svg'}>Download SVG</a>
           {event.artwork.pdf && <a className="button" href={event.artwork.pdf} download={event.artwork.filename + '.pdf'}>Download PDF</a>}
         </nav>
-      </header>
+      <PlaceLinks view="events" field="event" id={event.id} />
+        </header>
       {event.artwork.object ? (
         <div className="events__comparison"><ObjectComparison items={[event.artwork.object]} /></div>
       ) : (

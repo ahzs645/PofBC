@@ -3,6 +3,7 @@
 // The record names the object, its colours and how its back is made; this works out the construction
 // (construction.js) and the parts every pin's viewer reads, in the same words for all of them.
 
+import { placesForPin, withPlaceLinks } from '../places/municipalities.js'
 import { backingWords } from '../backs/backOptions.js'
 import { DIE_CUT, diameterWords, enamelPin, faceView, ovalButton, recessedButton, USUAL_WIRE } from './construction.js'
 
@@ -84,6 +85,7 @@ const backStory = (record, construction) => {
 export function archivePinModule (record, svg) {
   const construction = archiveConstruction(record)
   const box = faceView(construction)
+  const links = withPlaceLinks(record.links, placesForPin.archive(record))
   const format = ARCHIVE_KINDS[record.kind]
   const parts = {
     overview: {
@@ -98,7 +100,7 @@ export function archivePinModule (record, svg) {
             ['Made of', materialWords(record)],
             ['Size', diameterWords(construction)]
           ] },
-          ...(record.links?.length ? [{ h: 'Related' }, { links: record.links }] : [])
+          ...(links.length ? [{ h: 'Related' }, { links }] : [])
         ]
       },
       story: [record.about[0]]

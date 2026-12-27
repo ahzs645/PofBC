@@ -50,7 +50,7 @@ export const WEEKLY_SOURCE_SUBJECTS = [
       ['Provincial December 2011 announcement', 'https://news.gov.bc.ca/releases/2011PREM0164-001622'],
     ], { current: false }),
   subject('private-career-training-institutions-agency', 'Private Career Training Institutions Agency', 'independent-regulator', 'regulators-administration',
-    'The historical green roundel and the accredited-provider badge are different. No artwork from the restricted archive was rehosted.',
+    'The agency printed its tree emblem in green and silver on service plan covers. Accredited providers used a separate badge.',
     [['Archived issuer report · roundel on cover', 'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/8ad8e1f0-81bc-4379-813b-c7d6ab875e03/content#page=2']],
     { aliases: ['PCTIA'], current: false }),
   subject('workers-compensation-appeal-tribunal', 'Workers’ Compensation Appeal Tribunal', 'administrative-tribunal', 'regulators-administration',

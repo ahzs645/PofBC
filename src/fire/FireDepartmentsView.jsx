@@ -1,3 +1,4 @@
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -127,6 +128,7 @@ const DepartmentDetail = ({ department, place }) => <article className="fire__de
       <div><span>Emblems</span><strong>{department.logos.length ? plural(department.logos.length, 'file') : 'None collected yet'}</strong></div>
     </div>
     {department.status !== 'active' && <p className="fire__date-note">{STATUS_NOTES[department.status]}{department.statusNote ? `. ${department.statusNote}` : '.'}</p>}
+    <PlaceLinks view="fire-departments" field="fire" id={department.id} />
     <div className="fire__actions">
       {department.website && <ExternalLink href={department.website}>Official website</ExternalLink>}
       {department.operatorSource && <ExternalLink href={department.operatorSource.url}>Operator’s page</ExternalLink>}

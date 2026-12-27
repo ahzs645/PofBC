@@ -211,6 +211,7 @@ export const SOURCE_GROUPINGS = [
 export const GALLERY_MODES = [
   { value: '', label: 'Collections', title: 'Each organization’s collection, by type' },
   { value: 'all', label: 'All logos', title: 'Every logo in the gallery at once, by category or by date' },
+  { value: 'archive', label: 'From the archives', title: 'Artwork from reports and calendars, with preliminary drawings beside the print versions' },
   { value: 'current', label: 'Current organizations', title: 'Organizations that stand today, with their newest logo' },
   { value: 'former', label: 'Former organizations', title: 'Organizations that no longer stand, with the last logo dated to them' },
   { value: 'timeline', label: 'Timeline', title: 'Scrub through the years to see each organization’s logo at the time' },

@@ -22,6 +22,8 @@ import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { OptionsMenu } from '../site/ui/OptionsMenu.jsx'
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
+import { platePlaces } from '../places/platePlaces.js'
 import { EventLinks } from '../events/EventLinks.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -338,6 +340,7 @@ export const PlateViewer = ({ region, format, family, section, position, previou
             </InfoDialog>
           </div>
           <EventLinks kind="plates" id={format.id} />
+          <PlaceLinks subjects={platePlaces(format.id, parts)} />
           <p className="plate__meta">
             {format.period && formatPeriod(format.period)}
             {/* "1–4 digits · syntax only": the note on how far the serial is checked is with the

@@ -7,11 +7,11 @@ import { COLLECTIONS_ON_SHELF, findGalleryEntry } from './collections.js'
 import { IDENTITY_COVERAGE, INVERSE_RELATION_LABELS, relationsOf } from './identityCoverage.js'
 import { tileArt } from './tileArt.js'
 
-test('program delivery partners keep independent owners, and related organizations retain evidence leads', () => {
+test('program delivery partners keep independent owners, and all nine have documented artwork', () => {
   const subjects = IDENTITY_COVERAGE.filter((subject) => subject.family === 'agricultural-partners')
   assert.equal(subjects.length, 9)
   const holdings = subjects.filter((subject) => subject.hasArtwork)
-  assert.equal(holdings.length, 6)
+  assert.equal(holdings.length, 9)
   for (const subject of holdings) {
     assert.equal(subject.graphNode, null)
     assert.equal(subject.collections.length, 1)
@@ -26,7 +26,6 @@ test('program delivery partners keep independent owners, and related organizatio
       assert.match(tileArt(cover, theme, { cover: true }), /src="[^"]+\.svg"/)
     }
   }
-  assert.ok(subjects.filter((subject) => !subject.hasArtwork).every((subject) => subject.state === 'source-located'))
   assert.equal(holdings[0].collections[0].cover, 'iaf-field-monogram')
   const handover = relationsOf(holdings[0]).incoming.find((relation) => relation.type === 'transferred-operations-to')
   assert.equal(handover.subject, holdings[1].id)

@@ -4,6 +4,7 @@
 
 import { photoConstruction } from './photoPin.js'
 import { diameterWords, faceView } from './construction.js'
+import { placesForPin, withPlaceLinks } from '../places/municipalities.js'
 import { linksFor } from './objectLinks.js'
 import { PHOTO_PIN_COPY } from './photoPinCopy.js'
 import { datesOf, objectPlace, photoFormat } from './photoRecords.js'
@@ -33,7 +34,7 @@ export function photoPinModule (item, { data, svg, reverse = null, base }) {
   const links = [
     ...versions.map(([id, label]) => ({ label: titles.get(id), note: label, to: objectPlace(id) })),
     ...item.related.filter((id) => titles.has(id) && !listed.has(id)).map((id) => ({ label: titles.get(id), to: objectPlace(id) })),
-    ...linksFor(item.id).map(({ label, to }) => ({ label, to }))
+    ...withPlaceLinks(linksFor(item.id), placesForPin.photo(item.id)).map(({ label, to }) => ({ label, to }))
   ].map((link) => ({ ...link, label: plain(link.label) }))
   const sources = item.sources.map((key) => data.sources[key]).filter((source) => source && isHistory(source))
     .map(({ title, url }) => ({ label: plain(title), href: url }))

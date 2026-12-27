@@ -5,6 +5,7 @@
 // `?view=signs&sign=lookout`), so a link to a part of a piece opens it there, from anywhere on the
 // site.
 
+import { withLocalPanel } from '../places/localObjects.js'
 import { datesInText } from '../site/dates.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { writeHistory } from '../site/browserHistory.js'
@@ -116,7 +117,7 @@ export const ShelfView = ({ view, param, title, intro, noun, series, itemsOf, it
     loaders[place.id]()
       .then((loaded) => {
         if (gone) return
-        setModule({ id: place.id, ...loaded })
+        setModule(withLocalPanel(view, param, place.id, { id: place.id, ...loaded }))
         const run = runOf(place.id)
         const at = run.indexOf(cardIdOf(place.id))
         // A heavy drawing (`prefetch: false` in its card) is left until it is asked for.

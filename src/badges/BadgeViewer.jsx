@@ -11,6 +11,8 @@
 // lettering. Size, relief, finish and curvature are illustrative choices, not measurements.
 
 import { datesInText } from '../site/dates.js'
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
+import { placesForPin } from '../places/municipalities.js'
 import { useEffect, useRef, useState } from 'react'
 import { cardLabel, loadPatchSvg, variantsOf } from '../patches/library.js'
 import { Segmented } from '../site/Segmented.jsx'
@@ -420,6 +422,8 @@ export const BadgeViewer = ({ patch, org, position, previous, next, onOpen, onCl
             </InfoDialog>
           </div>
           <p className="patch__meta">{[patch.medium, patch.finish, patch.quality].filter(Boolean).join(' · ')}</p>
+
+          <PlaceLinks view="badges" field="patch" id={patch.id} subjects={patch.photo ? placesForPin.photo(patch.id) : undefined} />
 
           {variants && (
             <div className="patch__variants">

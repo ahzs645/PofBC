@@ -15,9 +15,10 @@ import { SafetyAuthorityHistory } from './SafetyAuthorityHistory.jsx'
 // whose marks have not been obtained get a shelf of their own, while there are any, so a gap reads
 // as a gap rather than as a body with no mark.
 
+import { publicationDesigns, publicationLabel } from './publicationArtwork.js'
 import { coverFirst } from './collectedCollections.js'
 import { PreviewBackground } from './PreviewBackground.jsx'
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { formatEventDate } from '../government/events.js'
 import { OrganizationLinks } from '../government/OrganizationLinks.jsx'
 import { withOrganizationLinks } from '../government/organizationLinks.js'
@@ -64,6 +65,7 @@ import { CncIdentityCard, IdentityCollectionLinks, IdentityCoverageBrowser, Iden
 import { CollectionTile } from '../site/CollectionTile.jsx'
 import { SiblingDirectory } from './SiblingDirectory.jsx'
 import { SIBLING_DIRECTORIES } from './siblingDirectories.js'
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { RelatedObjects } from '../pins/Photographs.jsx'
 import { RelatedPlates } from '../plates/RelatedPlates.jsx'
@@ -79,6 +81,16 @@ import {
 } from './GalleryModes.jsx'
 import { PRESENT_YEAR, isGalleryMode } from './galleryModes.js'
 import { MARK_ROLE_LABELS } from './markRoles.js'
+
+const PlaceCollection = lazy(() => import('../places/PlaceCollection.jsx'))
+const localShelf = subject => (
+  <section className="place-shelves" aria-labelledby="place-collection">
+    <h2 className="gallery__shelf-title" id="place-collection" tabIndex={-1}>{subject.label} collection</h2>
+    <Suspense fallback={<p role="status">Loading collection…</p>}>
+      <PlaceCollection key={subject.id} subject={subject} />
+    </Suspense>
+  </section>
+)
 
 const PALETTE_OPTIONS = FLAG_PALETTE_ORDER.map((value) => ({
   value, label: FLAG_PALETTE_LABELS[value], title: FLAG_PALETTE_HINTS[value]
@@ -510,7 +522,12 @@ const OneOffEntry = ({ entry, onOpen, theme, onOpenGovernment, said = [] }) => (
     {/* A collected file's dates are the line above, so its card does not say them twice; nor does a
         card repeat a chip every card in its collection carries. */}
     <Chips
-      labels={chipsOf(entry.identity).filter((label) => !said.includes(label) && (entry.kind !== 'collected' || label !== APPLICABILITY[entry.identity.applicability.kind]))}
+      labels={[
+        ...(entry.asset?.preliminary ? ['Preliminary drawing'] : []),
+        ...chipsOf(entry.identity).filter((label) => !said.includes(label)
+          && (!entry.asset?.preliminary || label !== PROVENANCE[entry.identity.provenance])
+          && (entry.kind !== 'collected' || label !== APPLICABILITY[entry.identity.applicability.kind]))
+      ]}
       title={FIDELITY[entry.identity.fidelity]}
     />
 
@@ -563,7 +580,7 @@ export const CollectionCard = ({ collection, onOpen, theme, href, coverEntry, ch
         {/* A collection holding only secondary marks shows one, and says what it is. */}
         {!specimen && cover?.markRole && <span className="gallery__note gallery__specimen">{MARK_ROLE_LABELS[cover.markRole]}</span>}
         <span className="gallery__years">
-          {collection.years} · {holdings}
+          {datesInText(collection.years)} · {holdings}{cover?.asset?.preliminary && ' · Preliminary drawing'}
           {collection.eras ? ` · ${collection.eras.length} ${collection.eras.length === 1 ? 'era' : 'eras'}` : ''}
         </span>
         {children}
@@ -938,7 +955,7 @@ const Crumbs = ({ collection, entry, onHome, onCollection, onChooseCollection })
 /**
  * Whether a collection has multiple marks, its own history, or organizational links to show.
  */
-const hasPage = (collection) => collection.shelf === 'regional-districts' || Boolean(collection.eras) || entriesOf(collection).length > 1 ||
+const hasPage = (collection) => ['municipalities', 'regional-districts'].includes(collection.shelf) || Boolean(collection.eras) || entriesOf(collection).length > 1 ||
   childCollectionsOf(collection.id).length > 0 || Boolean(supportProvidedBy(collection.graphNode)) || hasGalleryHistory(collection.historyId ?? collection.graphNode)
 
 
@@ -985,6 +1002,39 @@ const readCategory = () => {
   return categoryOptions.some((option) => option.value === value) ? value : ''
 }
 
+const PublicationGallery = ({ sections, theme, onOpenMark, onAll }) => {
+  const found = new Map()
+  for (const { collections } of sections) {
+    for (const collection of collections) {
+      for (const entry of entriesOf(collection)) found.set(entry.id, { collection, entry })
+    }
+  }
+  const cards = publicationDesigns.map(id => found.get(id)).filter(Boolean)
+  return (
+    <section className="gallery__shelf gallery__category" aria-labelledby="archive-title">
+      <div className="gallery__category-head">
+        <h2 id="archive-title" className="gallery__category-title">From the archives</h2>
+        <span className="gallery__count">{cards.length}</span>
+        {sections.length === 1 && <button type="button" className="gallery__see-all" onClick={onAll}>All categories</button>}
+      </div>
+      <p className="gallery__intro">{cards.length
+        ? 'Open a design to see its print versions. Preliminary drawings are approximations. You can switch to the published image for comparison.'
+        : 'This category has no designs in the archive selection.'}</p>
+      <div className="gallery__collections">
+        {cards.map(({ entry, collection }) => (
+          <CollectionTile key={entry.id} as="button" type="button" label={collection.label}
+            onClick={() => onOpenMark(collection.id, entry)} data-design={entry.id}
+            cover={<span className="gallery__art gallery__art--cover" data-ground="page"
+              dangerouslySetInnerHTML={{ __html: tileArt(entry, theme, { cover: true }) }} />}>
+            <span className="gallery__note">{publicationLabel(entry.id)}</span>
+            <span className="gallery__years">{datesInText(entry.years)} · {entry.asset.preliminary ? 'Preliminary drawing' : 'Original vector'}</span>
+          </CollectionTile>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 const GalleryCategory = ({ section, theme, onChooseCollection, onCategory, preview, onOpenSubject }) => {
   const { value, label, collections, records } = section
   const direct = collections.filter((entry) => !entry.foldedUnder)
@@ -1025,6 +1075,12 @@ const GalleryCategory = ({ section, theme, onChooseCollection, onCategory, previ
         {value === 'provincial' && <SiteLink className="gallery__category-records-link" to={{ view: 'internal' }}>Departmental Logos</SiteLink>}
         <button type="button" className="gallery__see-all" onClick={() => onCategory('')}>All categories</button>
       </div>
+      {value === 'local' && <>
+        <p className="gallery__intro">Explore {collections.length + records.length} places. Open a municipality to see its logos, pins, patches, plates and shared designs.</p>
+        {records.length > 0 && <p className="gallery__intro">Collections without a municipal logo yet · {records.map(({ id, label }, i) => (
+          <Fragment key={id}>{i > 0 && ' · '}<SubjectLink id={id} onOpen={onOpenSubject}>{label}</SubjectLink></Fragment>
+        ))}</p>}
+      </>}
       {(direct.length > 0 || cnc) && cards(direct, cnc)}
       {FOLDED_GROUPS.map(({ parent, children }) => {
         const inCategory = children.filter(({ id }) => ids.has(id))
@@ -1094,12 +1150,14 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const open = openId && findGalleryEntry(openId)
   const editorVersion = open?.editorVersions?.find((version) => version.id === openId) ?? open?.editorVersions?.[0]
   const collection = collectionById(collectionId)
+  const municipality = collection?.shelf === 'municipalities' && identitySubjectById(collection.entries[0]?.owner)
   const subject = identitySubjectById(subjectId)
   const [missing, setMissing] = useState(readMissing)
   usePageTitle(missing ? `${missing} not found`
     : subject ? subject.name
       : showCoverage ? 'Identity register'
-        : [open && open.label !== collection?.label && open.label, collection?.label])
+        : mode === 'archive' && !collection ? 'From the archives'
+          : [open && open.label !== collection?.label && open.label, collection?.label])
   const notice = missing && <RecordNotFound noun={missing} />
 
   const navigate = useNavigate()
@@ -1254,6 +1312,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   if (subject) return <div className="gallery">
     <IdentitySubjectDetail subject={subject} theme={theme} onHome={home} onOpenRegister={openRegister} onOpenSubject={openSubject}
       onChooseCollection={choose} onOpenGovernment={onOpenGovernment}>
+      {subject.municipal && localShelf(subject)}
       <SupportProvided onChooseCollection={choose} id={subject.id} />
       <RuralHealthConnections id={subject.id} />
       <GalleryHistory id={subject.id} theme={theme} onChooseCollection={choose} onOpenSubject={openSubject} />
@@ -1271,6 +1330,8 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         {!markTimeline && timeline}
         <UnbcOriginsTeaser owner={open.owner} />
         <OpenMark entry={open} openId={openId} onChooseVersion={(id) => go(collectionId, id)} />
+        {municipality && <button type="button" className="gallery__graph-link" onClick={backToCollection}>Explore the {municipality.label} collection →</button>}
+        <PlaceLinks collection={collection?.id} mark={open.id} />
         <RelatedFlags view="gallery" id={collection?.id} mark={open.id} />
         <RelatedObjects place={{ view: 'gallery', logos: collection?.id, mark: open.id }} />
         <RelatedPlates collection={collection?.id} mark={open.id} />
@@ -1326,6 +1387,8 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         </div>
         {query.trim()
           ? <BrowseResults query={query} type={organizationType} theme={theme} onChooseCollection={choose} onOpenMark={openFound} onOpenSubject={openSubject} />
+          : mode === 'archive'
+            ? <PublicationGallery sections={sections} theme={theme} onOpenMark={openFound} onAll={() => selectCategory('')} />
           : mode === 'all'
             ? <AllLogos sections={sections} theme={theme} onOpenMark={openFound} />
             : mode === 'current'
@@ -1398,9 +1461,18 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
       {crumbs}
       <CollectionHead collection={collection} onOpenGovernment={onOpenGovernment} />
       <p className="gallery__intro">{collection.intro}</p>
-      <RelatedFlags view="gallery" id={collection.id} />
-      <RelatedObjects place={{ view: 'gallery', logos: collection.id }} />
-      <RelatedPlates collection={collection.id} />
+      {municipality
+        ? <button type="button" className="gallery__graph-link" onClick={() => {
+            const heading = document.getElementById('place-collection')
+            heading?.focus({ preventScroll: true })
+            heading?.scrollIntoView({ block: 'start' })
+          }}>Explore the {municipality.label} collection ↓</button>
+        : <>
+          <PlaceLinks collection={collection.id} />
+          <RelatedFlags view="gallery" id={collection.id} />
+          <RelatedObjects place={{ view: 'gallery', logos: collection.id }} />
+          <RelatedPlates collection={collection.id} />
+        </>}
       {councilTimeline && <a className="gallery__graph-link" href="#council-timeline-heading">Organization and logo timeline ↓</a>}
       {collection.relatedGenerator && onOpenInGenerator && (
         <button type="button" className="gallery__graph-link" onClick={() => onOpenInGenerator({ era: collection.relatedGenerator.era })}>
@@ -1435,6 +1507,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             {artworkSectionList(artworkSections.filter(({ secondary }) => secondary))}
           </>
           )}
+      {municipality && localShelf(municipality)}
       {collection.shelf === 'regional-districts' && (
         <RegionalDistrictMembers subject={identitySubjectById(collection.entries[0]?.owner)} onOpenSubject={openSubject} />
       )}

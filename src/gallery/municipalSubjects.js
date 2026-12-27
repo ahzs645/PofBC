@@ -81,6 +81,11 @@ const HELD = 'An official identity specimen is held; its evidence record identif
 const COLLECTED = new Map([...MUNICIPAL_IDENTITY_BODIES, ...RECOVERED_IDENTITY_BODIES]
   .filter((body) => body.id.startsWith('municipality-')).map((body) => [body.id, body]))
 
+// Places without a logo still have a profile and a local collection.
+export const municipalTarget = (id) => COLLECTED.has(id)
+  ? { view: 'gallery', logos: 'collected-' + id }
+  : { view: 'gallery', subject: id }
+
 const subjectOf = (record) => {
   const lead = record.logoLead
   const collected = COLLECTED.get(municipalSubjectId(record.name))

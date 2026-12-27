@@ -43,6 +43,7 @@ import { withArchivalReportArtwork } from './archivalReportArtwork.js'
 import { withVerifiedSourceColours } from './verifiedSourceColours.js'
 import { withVectorRecovery } from './vectorRecovery.js'
 import { withPrimaryLogoVersions } from './primaryLogoVersions.js'
+import { withPublicationArtwork } from './publicationArtwork.js'
 import { withRasterReconstructions } from './rasterReconstructions.js'
 
 import { PARKS_FOUNDATION_BODY } from './bcParksFoundation.js'
@@ -102,7 +103,7 @@ const withArtworkVersions = (record) => ({
   }).map(groupSpecimen)
 })
 
-const bodiesWithVersions = [...COLLECTED_BODIES, ...additionalBodies].map((record) => {
+const bodiesWithVersions = withPublicationArtwork([...COLLECTED_BODIES, ...additionalBodies]).map((record) => {
   const guideArtwork = NORTHERN_TRAVEL_GUIDE_ARTWORK[record.id]
   return withArtworkVersions(guideArtwork ? { ...record, assets: [...record.assets, ...guideArtwork] } : record)
 })

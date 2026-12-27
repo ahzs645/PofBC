@@ -2298,6 +2298,30 @@ export const COLLECTED_DISPLAY = {
    "palette": true
   }
  },
+ "redrawn-fisheries-renewal-colour": {
+  "light": {
+   "file": "identity-display/redrawn-fisheries-renewal-colour.light.svg",
+   "aspect": 0.7216,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-fisheries-renewal-colour.light.svg",
+   "aspect": 0.7216,
+   "recoloured": false
+  }
+ },
+ "redrawn-fisheries-renewal-black": {
+  "light": {
+   "file": "identity-display/redrawn-fisheries-renewal-black.light.svg",
+   "aspect": 0.7216,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-fisheries-renewal-black.light.svg",
+   "aspect": 0.7216,
+   "recoloured": false
+  }
+ },
  "bc-trade-1991-rebuilt": {
   "light": {
    "file": "identity-display/bc-trade-1991-rebuilt.light.svg",
@@ -3566,6 +3590,18 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "bce-thunderbird-script-reconstruction": {
+  "light": {
+   "file": "identity-display/bce-thunderbird-script-reconstruction.light.svg",
+   "aspect": 0.8689,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bce-thunderbird-script-reconstruction.dark.svg",
+   "aspect": 0.8689,
+   "recoloured": true
+  }
+ },
  "redrawn-bce-laurel-services-report-1946": {
   "light": {
    "file": "identity-display/redrawn-bce-laurel-services-report-1946.light.svg",
@@ -3600,18 +3636,6 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/redrawn-bce-thunderbird-right-initials-report-1959.light.svg",
    "aspect": 0.8275,
    "recoloured": false
-  }
- },
- "bce-thunderbird-script-reconstruction": {
-  "light": {
-   "file": "identity-display/bce-thunderbird-script-reconstruction.light.svg",
-   "aspect": 0.8689,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/bce-thunderbird-script-reconstruction.dark.svg",
-   "aspect": 0.8689,
-   "recoloured": true
   }
  },
  "iaf-curled-leaves": {
@@ -16275,6 +16299,481 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true
   }
  },
+ "ppsec-tree": {
+  "light": {
+   "file": "identity-display/ppsec-tree.light.svg",
+   "aspect": 0.8152,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/ppsec-tree.dark.svg",
+   "aspect": 0.8152,
+   "recoloured": false
+  }
+ },
+ "pctia-tree": {
+  "light": {
+   "file": "identity-display/pctia-tree.light.svg",
+   "aspect": 0.8209,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/pctia-tree.dark.svg",
+   "aspect": 0.8209,
+   "recoloured": true
+  }
+ },
+ "pctia-silver": {
+  "light": {
+   "file": "identity-display/pctia-silver.light.svg",
+   "aspect": 0.8209,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/pctia-silver.dark.svg",
+   "aspect": 0.8209,
+   "recoloured": false
+  }
+ },
+ "redrawn-energy-commission-seal": {
+  "light": {
+   "file": "identity-display/redrawn-energy-commission-seal.light.svg",
+   "aspect": 0.99,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-energy-commission-seal.dark.svg",
+   "aspect": 0.99,
+   "recoloured": true
+  }
+ },
+ "redrawn-childrens-commission-figures": {
+  "light": {
+   "file": "identity-display/redrawn-childrens-commission-figures.light.svg",
+   "aspect": 1.2737,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-childrens-commission-figures.dark.svg",
+   "aspect": 1.2737,
+   "recoloured": true
+  }
+ },
+ "redrawn-human-rights-open-book": {
+  "light": {
+   "file": "identity-display/redrawn-human-rights-open-book.light.svg",
+   "aspect": 4.5954,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-human-rights-open-book.dark.svg",
+   "aspect": 4.5954,
+   "recoloured": true
+  }
+ },
+ "redrawn-gaming-commission-corners": {
+  "light": {
+   "file": "identity-display/redrawn-gaming-commission-corners.light.svg",
+   "aspect": 8.009,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-gaming-commission-corners.dark.svg",
+   "aspect": 8.009,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "homeowner-roofs": {
+  "light": {
+   "file": "identity-display/homeowner-roofs.light.svg",
+   "aspect": 1.5132,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/homeowner-roofs.dark.svg",
+   "aspect": 1.5132,
+   "recoloured": true
+  }
+ },
+ "homeowner-roofs-black": {
+  "light": {
+   "file": "identity-display/homeowner-roofs-black.light.svg",
+   "aspect": 1.5052,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/homeowner-roofs-black.dark.svg",
+   "aspect": 1.5052,
+   "recoloured": true
+  }
+ },
+ "redrawn-pvtt-orbit": {
+  "light": {
+   "file": "identity-display/redrawn-pvtt-orbit.light.svg",
+   "aspect": 1.2269,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-pvtt-orbit.dark.svg",
+   "aspect": 1.2269,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-c2t2-wave": {
+  "light": {
+   "file": "identity-display/redrawn-c2t2-wave.light.svg",
+   "aspect": 2.3527,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-c2t2-wave.dark.svg",
+   "aspect": 2.3527,
+   "recoloured": true
+  }
+ },
+ "seniors-council-sun": {
+  "light": {
+   "file": "identity-display/seniors-council-sun.light.svg",
+   "aspect": 1.5147,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/seniors-council-sun.dark.svg",
+   "aspect": 1.5147,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "seniors-council-ochre": {
+  "light": {
+   "file": "identity-display/seniors-council-ochre.light.svg",
+   "aspect": 1.5147,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/seniors-council-ochre.dark.svg",
+   "aspect": 1.5147,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-multicultural-council-outline": {
+  "light": {
+   "file": "identity-display/redrawn-multicultural-council-outline.light.svg",
+   "aspect": 1.0176,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-multicultural-council-outline.dark.svg",
+   "aspect": 1.0176,
+   "recoloured": true
+  }
+ },
+ "maciw-emblem": {
+  "light": {
+   "file": "identity-display/maciw-emblem.light.svg",
+   "aspect": 3.5345,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/maciw-emblem.light.svg",
+   "aspect": 3.5345,
+   "recoloured": false
+  }
+ },
+ "redrawn-agriculture-council-landscape": {
+  "light": {
+   "file": "identity-display/redrawn-agriculture-council-landscape.light.svg",
+   "aspect": 1.3702,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-agriculture-council-landscape.dark.svg",
+   "aspect": 1.3702,
+   "recoloured": true
+  }
+ },
+ "redrawn-wali-mosaic": {
+  "light": {
+   "file": "identity-display/redrawn-wali-mosaic.light.svg",
+   "aspect": 2.0139,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-wali-mosaic.dark.svg",
+   "aspect": 2.0139,
+   "recoloured": true
+  }
+ },
+ "redrawn-agriculture-classroom-book": {
+  "light": {
+   "file": "identity-display/redrawn-agriculture-classroom-book.light.svg",
+   "aspect": 2.0736,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-agriculture-classroom-book.dark.svg",
+   "aspect": 2.0736,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-hctf-foundation-horizontal": {
+  "light": {
+   "file": "identity-display/redrawn-hctf-foundation-horizontal.light.svg",
+   "aspect": 3.387,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-hctf-foundation-horizontal.dark.svg",
+   "aspect": 3.387,
+   "recoloured": true
+  }
+ },
+ "redrawn-hctf-foundation-stacked": {
+  "light": {
+   "file": "identity-display/redrawn-hctf-foundation-stacked.light.svg",
+   "aspect": 1.1689,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-hctf-foundation-stacked.dark.svg",
+   "aspect": 1.1689,
+   "recoloured": true
+  }
+ },
+ "hqbc-signature": {
+  "light": {
+   "file": "identity-display/hqbc-signature.light.svg",
+   "aspect": 2.2866,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/hqbc-signature.dark.svg",
+   "aspect": 2.2866,
+   "recoloured": true
+  }
+ },
+ "hqbc-signature-white": {
+  "light": {
+   "file": "identity-display/hqbc-signature-white.light.svg",
+   "aspect": 2.2866,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/hqbc-signature-white.dark.svg",
+   "aspect": 2.2866,
+   "recoloured": false
+  }
+ },
+ "merit-commissioner-strokes": {
+  "light": {
+   "file": "identity-display/merit-commissioner-strokes.light.svg",
+   "aspect": 5.2691,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/merit-commissioner-strokes.dark.svg",
+   "aspect": 5.2691,
+   "recoloured": true
+  }
+ },
+ "merit-commissioner-white": {
+  "light": {
+   "file": "identity-display/merit-commissioner-white.light.svg",
+   "aspect": 5.1965,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/merit-commissioner-white.dark.svg",
+   "aspect": 5.1965,
+   "recoloured": false
+  }
+ },
+ "bccat-ribbon": {
+  "light": {
+   "file": "identity-display/bccat-ribbon.light.svg",
+   "aspect": 8.1932,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccat-ribbon.dark.svg",
+   "aspect": 8.1932,
+   "recoloured": true
+  }
+ },
+ "bccat-early-horizontal": {
+  "light": {
+   "file": "identity-display/bccat-early-horizontal.light.svg",
+   "aspect": 6.522,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccat-early-horizontal.light.svg",
+   "aspect": 6.522,
+   "recoloured": false
+  }
+ },
+ "bccat-early-reverse": {
+  "light": {
+   "file": "identity-display/bccat-early-reverse.light.svg",
+   "aspect": 5.8007,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/bccat-early-reverse.dark.svg",
+   "aspect": 5.8007,
+   "recoloured": false
+  }
+ },
+ "bccat-horizontal-current": {
+  "light": {
+   "file": "identity-display/bccat-horizontal-current.light.svg",
+   "aspect": 6.4431,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccat-horizontal-current.dark.svg",
+   "aspect": 6.4431,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "bccat-initials-vector": {
+  "light": {
+   "file": "identity-display/bccat-initials-vector.light.svg",
+   "aspect": 3.2721,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccat-initials-vector.dark.svg",
+   "aspect": 3.2721,
+   "recoloured": true
+  }
+ },
+ "bccat-initials-light": {
+  "light": {
+   "file": "identity-display/bccat-initials-light.light.svg",
+   "aspect": 3.2733,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/bccat-initials-light.light.svg",
+   "aspect": 3.2733,
+   "recoloured": false
+  }
+ },
+ "progress-board-wordmark": {
+  "light": {
+   "file": "identity-display/progress-board-wordmark.light.svg",
+   "aspect": 17.5904,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/progress-board-wordmark.dark.svg",
+   "aspect": 17.5904,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "wcat-italic": {
+  "light": {
+   "file": "identity-display/wcat-italic.light.svg",
+   "aspect": 9.7028,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/wcat-italic.dark.svg",
+   "aspect": 9.7028,
+   "recoloured": true
+  }
+ },
+ "redrawn-wcat-upright": {
+  "light": {
+   "file": "identity-display/redrawn-wcat-upright.light.svg",
+   "aspect": 9.9431,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-wcat-upright.dark.svg",
+   "aspect": 9.9431,
+   "recoloured": true
+  }
+ },
+ "redrawn-wcat-overlap": {
+  "light": {
+   "file": "identity-display/redrawn-wcat-overlap.light.svg",
+   "aspect": 7.5654,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-wcat-overlap.light.svg",
+   "aspect": 7.5654,
+   "recoloured": false
+  }
+ },
+ "recovered-official-college-of-new-caledonia-vector": {
+  "light": {
+   "file": "identity-display/recovered-official-college-of-new-caledonia-vector.light.svg",
+   "aspect": 1.0006,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recovered-official-college-of-new-caledonia-vector.light.svg",
+   "aspect": 1.0006,
+   "recoloured": false
+  }
+ },
+ "recovered-cnc-2017-geometric-monogram": {
+  "light": {
+   "file": "identity-display/recovered-cnc-2017-geometric-monogram.light.svg",
+   "aspect": 1.1618,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/recovered-cnc-2017-geometric-monogram.dark.svg",
+   "aspect": 1.1618,
+   "recoloured": false
+  }
+ },
+ "recovered-cnc-2019-fullname-variant": {
+  "light": {
+   "file": "identity-display/recovered-cnc-2019-fullname-variant.light.svg",
+   "aspect": 1.109,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/recovered-cnc-2019-fullname-variant.dark.svg",
+   "aspect": 1.109,
+   "recoloured": true
+  }
+ },
+ "redrawn-cnc-broad-monogram": {
+  "light": {
+   "file": "identity-display/redrawn-cnc-broad-monogram.light.svg",
+   "aspect": 3.0062,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cnc-broad-monogram.dark.svg",
+   "aspect": 3.0062,
+   "recoloured": false
+  }
+ },
+ "redrawn-cnc-orange-monogram": {
+  "light": {
+   "file": "identity-display/redrawn-cnc-orange-monogram.light.svg",
+   "aspect": 3.0406,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cnc-orange-monogram.light.svg",
+   "aspect": 3.0406,
+   "recoloured": false
+  }
+ },
  "recovered-official-camosun-college-vector": {
   "light": {
    "file": "identity-display/recovered-official-camosun-college-vector.light.svg",
@@ -16491,42 +16990,6 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/recovered-official-coast-mountain-college-vector.light.svg",
    "aspect": 0.9843,
    "recoloured": false
-  }
- },
- "recovered-official-college-of-new-caledonia-vector": {
-  "light": {
-   "file": "identity-display/recovered-official-college-of-new-caledonia-vector.light.svg",
-   "aspect": 1.0006,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/recovered-official-college-of-new-caledonia-vector.light.svg",
-   "aspect": 1.0006,
-   "recoloured": false
-  }
- },
- "recovered-cnc-2017-geometric-monogram": {
-  "light": {
-   "file": "identity-display/recovered-cnc-2017-geometric-monogram.light.svg",
-   "aspect": 1.1618,
-   "recoloured": true
-  },
-  "dark": {
-   "file": "identity-display/recovered-cnc-2017-geometric-monogram.dark.svg",
-   "aspect": 1.1618,
-   "recoloured": false
-  }
- },
- "recovered-cnc-2019-fullname-variant": {
-  "light": {
-   "file": "identity-display/recovered-cnc-2019-fullname-variant.light.svg",
-   "aspect": 1.109,
-   "recoloured": false
-  },
-  "dark": {
-   "file": "identity-display/recovered-cnc-2019-fullname-variant.dark.svg",
-   "aspect": 1.109,
-   "recoloured": true
   }
  },
  "recovered-official-college-of-the-rockies-vector": {

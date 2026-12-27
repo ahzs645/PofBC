@@ -1,3 +1,4 @@
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { datesInText } from '../site/dates.js'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
@@ -226,6 +227,7 @@ const DistrictDetail = ({ district, place }) => <article className="schools__det
         : <SiteLink to={{ view: 'laws', law: '213_99', section: 'body:5', lawDistrict: String(district.number) }}>Francophone trustee elections · Schedule A →</SiteLink>}
       <SiteLink to={{ view: 'laws', law: '96412', section: 'body:65' }}>School Act · Boards of education →</SiteLink>
     </div>}
+    <PlaceLinks view="school-districts" field="district" id={district.id} />
     <LabourSchedule id={district.id} />
   </div><Logo district={district} className="schools__hero-logo" /></header>
   <nav className="schools__section-nav" aria-label="District sections"><a href="#district-connections">Connections</a><a href="#district-history">History</a><a href="#district-logos">Logos</a><a href="#district-sources">Sources</a></nav>

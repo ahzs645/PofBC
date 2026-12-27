@@ -20,13 +20,13 @@ test('publication sightings point to dated pages and leave chronology and assets
   }
 })
 
-test('new publication leads distinguish uncollected, shared and held profiles', () => {
+test('collected publication marks leave separate shared and uncollected subjects intact', () => {
   for (const id of ['private-post-secondary-education-commission', 'fisheries-renewal-bc',
     'bc-energy-commission', 'childrens-commission', 'human-rights-commission-1973', 'sub-bc-gaming-commission']) {
     const row = identitySubjectById(id)
-    assert.equal(row.state, 'source-located', id)
-    assert.equal(row.hasArtwork, false, id)
-    assert.deepEqual(row.entries, [])
+    assert.equal(row.state, id === 'private-post-secondary-education-commission' ? 'native-vector' : 'raster-held', id)
+    assert.equal(row.hasArtwork, true, id)
+    assert.ok(row.entries.some((entry) => entry.owner === id), id)
   }
   assert.equal(identitySubjectById('sub-liquor-and-cannabis-regulation-branch').state, 'shared-identity')
   assert.equal(identitySubjectById('electoral-boundaries-commission').hasArtwork, true)

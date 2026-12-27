@@ -562,6 +562,7 @@ export const App = () => {
       {view === 'gallery' && (
         <Suspense fallback={<p className="gallery__intro" role="status">Loading the gallery…</p>}>
           <GalleryView
+            key={visit}
             onOpenGovernment={openInGovernment}
             onOpenInGenerator={openLogoInGenerator}
           />

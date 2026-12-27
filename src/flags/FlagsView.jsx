@@ -1,3 +1,4 @@
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CollectionTile } from '../site/CollectionTile.jsx'
@@ -197,6 +198,7 @@ const FlagDetail = ({ flag, place }) => {
         {adoptionLabel(flag) && <p className="flags__date">{adoptionLabel(flag)}{flag.adoption?.source && <> · <ExternalLink href={flag.adoption.source.url}>{flag.adoption.source.title}</ExternalLink></>}</p>}
         {flag.dateNote && <p className="flags__date">{datesInText(flag.dateNote)}</p>}
         <p>{datesInText(flag.summary)}</p>
+        <PlaceLinks view="flags" field="flag" id={flag.id} existing={flag.related} />
         <RelatedObjects place={{ view: 'flags', flag: flag.id }}
           label={flag.artwork.elements?.some((item) => item.file?.startsWith('pins/')) ? 'Shared pin artwork' : undefined} />
         <div className="flags__actions"><FileLink item={flag.artwork} className="button button--primary" filename={`${flag.id}.${flag.artwork.format}`} /></div>

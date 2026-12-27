@@ -4,6 +4,7 @@
 // The place is in the address (`?view=arms&holder=british-columbia`), so a holder can be linked to.
 
 import { datesInText } from '../site/dates.js'
+import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { RelatedFlags } from '../flags/RelatedFlags.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { usePageTitle } from '../site/pageTitle.js'
@@ -219,7 +220,7 @@ const ArtworkItem = ({ item, shared = [] }) => {
   const url = artworkImageUrl(item)
   const short = shared.find(({ licence }) => licence === item.licence)?.head
   return (
-    <li className="arms__specimen">
+    <li className="arms__specimen" id={'arms-entry-' + item.id} tabIndex={-1}>
       <figure>
         <a className="arms__specimen-art" href={url ?? undefined} target="_blank" rel="noreferrer" aria-label={`${item.title}, full image`}>
           {url && <img src={url} alt="" loading="lazy" decoding="async" onLoad={groundFor} />}
@@ -462,6 +463,7 @@ const Detail = ({ holder, onBack, titleRef }) => (
     </header>
     {holder.id === 'british-columbia' && <p><SiteLink to={{ view: 'laws', law: '96380', section: 'body:1' }}>The provincial arms in BC law →</SiteLink></p>}
     <RelatedFlags view="arms" id={holder.id} />
+    <PlaceLinks view="arms" field="holder" id={holder.id} />
     {holder.id === PROVINCE.id
       ? <Story />
       : holder.artwork?.length > 0 && <Artwork items={holder.artwork} />}

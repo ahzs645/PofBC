@@ -73,7 +73,7 @@ test('source-linked checks do not convert raster specimens or assert new adoptio
   }
 })
 
-test('the added register records distinguish held artwork from source-only research', () => {
+test('the added register records distinguish original vectors from print images', () => {
   const board = identitySubjectById('passenger-transportation-board')
   assert.equal(board.state, 'native-vector')
   assert.equal(board.entries.length, 2)
@@ -87,11 +87,14 @@ test('the added register records distinguish held artwork from source-only resea
   assert.equal(mfa.entries.length, 2)
   assert.equal(mfa.entries.find((x) => x.id === 'mfabc-current-ribbon-raster').asset.isVector, false)
   checkSource(mfa.entries.find((x) => x.id === 'mfabc-2010-script-vector').asset)
-  for (const id of ['merit-commissioner', 'health-quality-bc', 'habitat-conservation-trust-foundation']) {
-    const lead = identitySubjectById(id)
-    assert.equal(lead.state, 'source-located')
-    assert.deepEqual(lead.entries, [])
+  for (const id of ['merit-commissioner', 'health-quality-bc']) {
+    const subject = identitySubjectById(id)
+    assert.equal(subject.state, 'native-vector')
+    assert.equal(subject.entries.length, 1)
   }
+  const trust = identitySubjectById('habitat-conservation-trust-foundation')
+  assert.equal(trust.state, 'raster-held')
+  assert.equal(trust.entries.length, 2)
 })
 
 test('Osoyoos keeps its current raster and adds the larger earlier print as a version', () => {

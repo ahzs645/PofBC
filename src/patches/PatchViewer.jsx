@@ -19,6 +19,8 @@ import { VIEW_DEFAULTS, asMade, exportScale, exportSize, loadView, modeFor, save
 import { Select } from '../site/ui/Select.jsx'
 import { Slider } from '../site/ui/Slider.jsx'
 import { PHOTO_PIN_COPY } from '../pins/photoPinCopy.js'
+import { placesForPin, withPlaceLinks } from '../places/municipalities.js'
+import { placesForRecord } from '../places/localObjects.js'
 import { linksFor } from '../pins/objectLinks.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -139,7 +141,9 @@ export const PatchViewer = ({ patch, org, position, previous, next, onOpen, onCl
   // A design PofBC added without a source image has nothing to compare: it shows its own story instead.
   const showSourceReview = patch.collection === 'patches' && !patch.photo && !(patch.added && !patch.sightings.length)
   const hasSources = showSourceReview || Boolean(patch.photo && patch.sources?.length)
-  const connections = patch.photo ? linksFor(patch.id) : patch.links ?? []
+  const connections = patch.photo
+    ? withPlaceLinks(linksFor(patch.id), placesForPin.photo(patch.id))
+    : withPlaceLinks(patch.links, placesForRecord(patch.collection, 'patch', patch.id))
   const review = showSourceReview ? reviewIndex.data?.patches.find((entry) => entry.id === patch.id) ?? null : null
   const reviewIsCurrent = !review?.svgSha256 || review.svgSha256 === patch.sha256
   const candidateChanges = Array.isArray(review?.candidateChanges)

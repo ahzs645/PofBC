@@ -2,7 +2,7 @@
 import { SEARCH_KEY } from '../site/useAddressText.js'
 
 const COVERAGE_FILTERS = ['family', 'state', 'scope', 'query', 'region', 'category']
-export const GALLERY_PLACE_KEYS = ['logos', 'mark', 'subject', 'coverage', 'gallery-mode', 'gallery-year', 'gallery-category', ...COVERAGE_FILTERS.map((key) => `identity-${key}`)]
+export const GALLERY_PLACE_KEYS = ['logos', 'mark', 'subject', 'place-items', 'coverage', 'gallery-mode', 'gallery-year', 'gallery-category', ...COVERAGE_FILTERS.map((key) => `identity-${key}`)]
 
 export const readCoverageFilters = (search = globalThis.location?.search ?? '') => {
   const params = new URLSearchParams(search)
