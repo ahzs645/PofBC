@@ -18,6 +18,11 @@ export const PARTS = [
   { value: 'margins', label: 'Margins' }
 ]
 
+const COPIES = [
+  { value: 'one', label: 'One per book' },
+  { value: 'all', label: 'Every printing' }
+]
+
 const Download = ({ books }) => {
   const [count, setCount] = useState(null)
   const [failed, setFailed] = useState(false)
@@ -45,19 +50,21 @@ const Download = ({ books }) => {
   }
   return (
     <div className="pubs__archive">
-      <button type="button" onClick={download} disabled={count != null} title="Separate sides, unfolded covers and the source catalogue for the handbooks shown">
-        {count == null ? 'Download ' + books.length + (books.length === 1 ? ' handbook' : ' handbooks') + ' · SVG ZIP ↓' : 'Preparing ' + count + ' / ' + books.length}
+      <button type="button" onClick={download} disabled={count != null} title="Separate sides, unfolded covers and the source catalogue for every printing of the handbooks shown">
+        {count == null ? 'Download ' + books.length + (books.length === 1 ? ' printing' : ' printings') + ' · SVG ZIP ↓' : 'Preparing ' + count + ' / ' + books.length}
       </button>
       {failed && <span role="alert">Download failed. Try again or open one cover.</span>}
     </div>
   )
 }
 
-export const CoverGridTools = ({ records, part, onChange }) => {
+/** `records` is every matching printing: the ZIP holds them all, however many cards are shown. */
+export const CoverGridTools = ({ records, part, printings, onChange }) => {
   const books = records.filter(record => canUnfold(record))
   return (
     <div className="pubs__compare">
-      <Segmented compact ariaLabel="Compare artwork" options={PARTS} value={part} onChange={onChange} />
+      <Segmented compact ariaLabel="Compare artwork" options={PARTS} value={part} onChange={part => onChange({ part })} />
+      <Segmented compact ariaLabel="Printings" options={COPIES} value={printings} onChange={printings => onChange({ printings })} />
       {books.length > 0 && <Download key={books.map(b => b.artworkCode).join('-')} books={books} />}
     </div>
   )
@@ -108,7 +115,7 @@ const Preview = ({ record, surfaces, part }) => {
   )
 }
 
-export const CoverGrid = ({ records, part, linkTo }) => {
+export const CoverGrid = ({ works, part, linkTo }) => {
   const [inspect, setInspect] = useState(null)
   const margins = part === 'margins'
   const name = margins ? 'front' : part
@@ -121,7 +128,7 @@ export const CoverGrid = ({ records, part, linkTo }) => {
         </p>
       )}
       <div className="pubs__grid" data-part={part}>
-        {records.map(record => {
+        {works.map(({ lead: record, printings }) => {
           const surfaces = surfacesOf(record)
           const full = part === 'binding'
           const data = margins && measurementFor(record.artworkCode)
@@ -142,7 +149,7 @@ export const CoverGrid = ({ records, part, linkTo }) => {
                 <span className="pubs__dated" data-inferred={inferred.length > 0 || undefined}>{[record.artworkCode, evidence].filter(Boolean).join(' · ')}</span>
                 {data && data.guide !== 'top trim' && <span className="pubs__dated">Gap from {data.guide} · {data.gap[0]}</span>}
                 <span className="pubs__title">{record.title}</span>
-                <span className="pubs__issuer">{[record.edition && datesInText(record.edition), formatDate(record.when)].filter(Boolean).join(' · ')}</span>
+                <span className="pubs__issuer">{(printings.length > 1 ? [printings.length + ' printings'] : [record.edition && datesInText(record.edition), formatDate(record.when)]).filter(Boolean).join(' · ')}</span>
               </SiteLink>
             </article>
           )

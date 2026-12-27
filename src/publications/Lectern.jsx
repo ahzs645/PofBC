@@ -16,6 +16,7 @@ import { BINDINGS, EVIDENCE, bylineOf, proportionsOf, wrapRegions } from './cata
 import { canUnfold } from './handbook.js'
 import { ArtworkDialog, inspectable } from './Artwork.jsx'
 import { assetUrl, previewOf } from './assets.js'
+import { Printings } from './Printings.jsx'
 
 const SWIPE = 50
 const TAP = 8
@@ -85,8 +86,11 @@ export const OpenableBook = ({ record, surfaces, open, side }) => {
  * @param {object|null} props.next      The book to its right.
  * @param {(id: string|null) => void} props.onOpen  Take another book down, or (null) put this one back.
  * @param {string} props.kindLine
+ * @param {object[]} props.printings   The book's printings, this one included.
+ * @param {string} props.bookId        The same for every printing of the book.
+ * @param {() => void} props.onFull    Show it full screen.
  */
-export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) => {
+export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine, printings, bookId, onFull }) => {
   const [open, setOpen] = useState(false)
   const [side, setSide] = useState('front')
   const [inspect, setInspect] = useState(null)
@@ -95,16 +99,17 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
   const panel = useRef(null)
   const close = () => onOpen(null)
 
-  // A new book comes down closed and front out, and the reader's attention goes to it.
+  // A new book comes down closed and front out, and the reader's attention goes to it. Another
+  // printing of the same book leaves the reader on the printing just chosen.
   useEffect(() => {
     setOpen(false)
     setSide('front')
-    heading.current?.focus({ preventScroll: true })
   }, [record.id])
+  useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [bookId])
 
   useEffect(() => {
     panel.current?.scrollIntoView?.({ block: 'nearest', behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }, [record.id, handling])
+  }, [bookId, handling])
 
   const onKeyDown = (event) => {
     if (event.key === 'Escape') { event.preventDefault(); close() }
@@ -155,6 +160,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
           {(record.authors.length > 0 || record.issuers[0]) && <p className="lectern__issuer">{bylineOf(record) || record.issuers[0].name}</p>}
           {record.blurb && <p className="lectern__blurb">{datesInText(record.blurb)}</p>}
           <div className="lectern__actions" role="group" aria-label="Handle the book">
+            <button type="button" aria-haspopup="dialog" onClick={onFull}>Full screen</button>
             <button type="button" aria-pressed={inside} onClick={() => { setHandling(true); setSide('front'); setOpen((value) => side === 'back' ? true : !value) }}>
               {inside ? 'Close the cover' : 'Open the cover'}
             </button>
@@ -175,6 +181,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
             {surfaces.spine.evidence === 'inferred' ? ' · Inferred spine' : surfaces.spine.plain ? ' · No legible spine lettering' : ''}
             {binding && !binding.built ? ` · ${binding.label}, drawn as a plain block` : ''}
           </p>
+          <Printings printings={printings} current={record} onChoose={onOpen} />
           <div className="lectern__nav">
             <button type="button" className="lectern__step" disabled={!previous} onClick={() => previous && onOpen(previous.id)} aria-label={previous ? `Previous on the shelf: ${previous.title}` : 'No previous book on this shelf'} title={previous?.title}>‹</button>
             <button type="button" className="lectern__step" disabled={!next} onClick={() => next && onOpen(next.id)} aria-label={next ? `Next on the shelf: ${next.title}` : 'No next book on this shelf'} title={next?.title}>›</button>

@@ -18,6 +18,7 @@ const VIEWS = [
   { value: 'back', label: 'Back' }
 ]
 
+const TAP = 8
 const TAU = Math.PI * 2
 /** The named view the book is at now, if it is at one. */
 const presetAt = ({ turn, tilt, zoom }) => {
@@ -29,7 +30,9 @@ const presetAt = ({ turn, tilt, zoom }) => {
   })?.[0] ?? null
 }
 
-export default function BookStage ({ record, surfaces, theme }) {
+/** `onExpand`, where given, is called when the book is clicked or tapped rather than dragged. */
+export default function BookStage ({ record, surfaces, theme, onExpand }) {
+  const press = useRef(null)
   const frame = useRef(null)
   const canvas = useRef(null)
   const sceneRef = useRef(null)
@@ -105,7 +108,9 @@ export default function BookStage ({ record, surfaces, theme }) {
     )
   }
 
-  const hint = coarse ? 'Swipe sideways to turn · pinch to zoom' : 'Drag to turn · pinch or Ctrl-scroll to zoom · double-click to reset'
+  const hint = onExpand
+    ? coarse ? 'Tap for full screen · swipe sideways to turn' : 'Click for full screen · drag to turn · pinch or Ctrl-scroll to zoom'
+    : coarse ? 'Swipe sideways to turn · pinch to zoom' : 'Drag to turn · pinch or Ctrl-scroll to zoom · double-click to reset'
 
   const viewNotes = {
     spine: surfaces.spine.evidence === 'generated'
@@ -124,6 +129,13 @@ export default function BookStage ({ record, surfaces, theme }) {
         <canvas
           ref={canvas}
           className="pub-stage__canvas"
+          data-expands={onExpand ? '' : undefined}
+          onPointerDown={(event) => { press.current = { x: event.clientX, y: event.clientY } }}
+          onClick={(event) => {
+            // The end of a drag is a click too: only one that stayed put opens the book.
+            const start = press.current
+            if (onExpand && start && Math.hypot(event.clientX - start.x, event.clientY - start.y) < TAP) onExpand()
+          }}
           tabIndex={0}
           role="img"
           aria-label={`${record.title}, 3D view of the book. Arrow keys turn and tilt it, plus and minus zoom, Home resets.`}
