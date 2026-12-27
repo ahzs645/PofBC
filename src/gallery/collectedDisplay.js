@@ -15261,50 +15261,61 @@ export const COLLECTED_DISPLAY = {
  "redrawn-sd50-primary-2022": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-2022.light.svg",
-   "aspect": 2.4921,
-   "recoloured": false
+   "aspect": 2.49,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-2022.dark.svg",
-   "aspect": 2.4921,
-   "recoloured": true
+   "aspect": 2.49,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-sd50-primary-2023-banner": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-2023-banner.light.svg",
-   "aspect": 2.3689,
+   "aspect": 2.3739,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-2023-banner.dark.svg",
-   "aspect": 2.3689,
-   "recoloured": false
+   "aspect": 2.3739,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "redrawn-sd50-primary-2024": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-2024.light.svg",
-   "aspect": 2.2105,
-   "recoloured": false
+   "aspect": 1.9934,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-2024.dark.svg",
-   "aspect": 2.2105,
-   "recoloured": true
+   "aspect": 1.9934,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-sd50-primary-large": {
   "light": {
    "file": "identity-display/redrawn-sd50-primary-large.light.svg",
-   "aspect": 2.3333,
-   "recoloured": false
+   "aspect": 2.3367,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd50-primary-large.dark.svg",
-   "aspect": 2.3333,
-   "recoloured": true
+   "aspect": 2.3367,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-school-district-51-logo-current": {
@@ -15896,13 +15907,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-74-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-74-logo-current.light.svg",
-   "aspect": 0.9792,
-   "recoloured": false
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-school-district-74-logo-current.dark.svg",
-   "aspect": 0.9792,
+   "aspect": 1,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   }
  },
@@ -16410,25 +16423,31 @@ export const COLLECTED_DISPLAY = {
  "redrawn-sd18-golden-1991": {
   "light": {
    "file": "identity-display/redrawn-sd18-golden-1991.light.svg",
-   "aspect": 0.983,
-   "recoloured": false
+   "aspect": 0.9378,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd18-golden-1991.dark.svg",
-   "aspect": 0.983,
-   "recoloured": true
+   "aspect": 0.9378,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-sd24-kamloops-1991": {
   "light": {
    "file": "identity-display/redrawn-sd24-kamloops-1991.light.svg",
-   "aspect": 4.193,
-   "recoloured": false
+   "aspect": 4.0041,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd24-kamloops-1991.dark.svg",
-   "aspect": 4.193,
-   "recoloured": true
+   "aspect": 4.0041,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-sd56-nechako-1991": {
@@ -21289,6 +21308,156 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-comox-website-logo.dark.svg",
    "aspect": 2.6482,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-nakusp-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-nakusp-website-logo.light.svg",
+   "aspect": 4.2553,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-nakusp-website-logo.dark.svg",
+   "aspect": 4.2553,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-radium-hot-springs-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-radium-hot-springs-website-logo.light.svg",
+   "aspect": 2.7778,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-radium-hot-springs-website-logo.dark.svg",
+   "aspect": 2.7778,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-clearwater-district-of-annual-report-2015": {
+  "light": {
+   "file": "identity-display/redrawn-clearwater-district-of-annual-report-2015.light.svg",
+   "aspect": 2.3538,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-clearwater-district-of-annual-report-2015.dark.svg",
+   "aspect": 2.3538,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-port-alberni-publication-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-alberni-publication-logo.light.svg",
+   "aspect": 1.293,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-alberni-publication-logo.dark.svg",
+   "aspect": 1.293,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-followup-municipality-keremeos-council-highlights-2024": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-followup-municipality-keremeos-council-highlights-2024.light.svg",
+   "aspect": 2.7485,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-followup-municipality-keremeos-council-highlights-2024.dark.svg",
+   "aspect": 2.7485,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-municipal-port-hardy-60th-anniversary-2026": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-port-hardy-60th-anniversary-2026.light.svg",
+   "aspect": 1.1091,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-port-hardy-60th-anniversary-2026.dark.svg",
+   "aspect": 1.1091,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-municipal-port-hardy-live-the-adventure-2016": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-port-hardy-live-the-adventure-2016.light.svg",
+   "aspect": 1.3221,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-port-hardy-live-the-adventure-2016.dark.svg",
+   "aspect": 1.3221,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-port-coquitlam-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-coquitlam-website-logo.light.svg",
+   "aspect": 1.6273,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-port-coquitlam-website-logo.dark.svg",
+   "aspect": 1.6273,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-qualicum-beach-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-qualicum-beach-website-logo.light.svg",
+   "aspect": 2.4803,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-qualicum-beach-website-logo.dark.svg",
+   "aspect": 2.4803,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-forest-practices-board-30th": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-forest-practices-board-30th.light.svg",
+   "aspect": 1.9906,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-forest-practices-board-30th.dark.svg",
+   "aspect": 1.9906,
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true
