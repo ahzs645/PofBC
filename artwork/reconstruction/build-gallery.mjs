@@ -82,25 +82,47 @@ import { signatures } from './gallery/signatures.mjs'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const index = resolve(root, 'src/gallery/rasterReconstructions.json')
 const records = JSON.parse(readFileSync(index))
-const requested = process.argv.slice(2)
+const args = process.argv.slice(2)
+const list = args.includes('--list')
+const proofOnly = args.includes('--proof-only')
+const requested = args.filter(arg => !['--list', '--proof-only'].includes(arg))
+// Use the same curve fitter as the registered exports. An explicit choice
+// of the original Potrace fitter is still available to illustrators.
+process.env.POFBC_FITTER ??= 'curves'
 const drawings = { ...princeGeorge, ...spallumcheen, ...granisle, ...outdoorPlay, ...fishingAssociation, ...legalServices, ...boardHands, ...flightDetails, ...district50, ...sharedDistricts, ...historicalDistricts, ...districtCrest, ...forestBoard, ...civicHeaders, ...portHardy, ...municipalParts, ...reportComponents, ...anmore, ...visitorLettering, ...northernTowns, ...districtPrints, ...thompsonNicola, ...regional, ...fundAndStores, ...libraryBlock, ...airportSignatures, ...northernAirports, ...kelowna, ...museums, ...gateway, ...inserts, ...naramata, ...outfitters, ...wayfinding, ...trails, ...island, ...tourismPictures, ...tourismWordmarks, ...wineStores, ...guideBadges, ...asi, ...medals, ...reportMarks, ...gamesMarks, ...cariboo, ...shading, ...colourways, ...geology, ...taylor, ...institute, ...publicHealth, ...council, ...okanagan, ...chetwynd, ...bulkley, ...civicMarks, ...campaigns, ...forests, ...moyie, ...nvit, ...orbit, ...initials, ...courts, ...editions, ...printedComponents, ...commissions, ...illustrated, ...electric, ...script, ...signatures, ...campbellRiver }
 const pub = file => resolve(root, 'public', file)
 
 function reference(id) {
   const entry = findGalleryEntry(id)
+  if (!entry?.versions || !records[id]) throw Error('Missing source record for ' + id)
   const original = entry.versions.find(item => item.id === records[id].sourceId)
   if (!original || original.reconstruction || original.isVector) throw Error('Check source for ' + id)
-  return { source: pub(original.file), title: entry.label, id: original.id }
+  return { source: pub(original.file), title: original.label ?? entry.label, id: original.id, sha256: original.sha256 }
 }
 
-for (const id of requested) if (!drawings[id]) throw Error('Unknown drawing ' + id)
+// Working recipes can describe material still under review. Only an
+// expressly registered recipe may overwrite the catalogue's illustration.
+const pending = []
+for (const id of requested) {
+  if (!Object.hasOwn(drawings, id)) throw Error('Unknown drawing ' + id)
+  if (records[id]?.builder !== 'gallery') throw Error('No registered gallery build for ' + id)
+}
+for (const [id, record] of Object.entries(records)) {
+  if (record.builder === 'gallery' && !drawings[id]) throw Error('Missing recipe for ' + id)
+}
 for (const [id, spec] of Object.entries(drawings)) {
   if (requested.length && !requested.includes(id)) continue
   const record = records[id]
+  if (record?.builder !== 'gallery') continue
   const ref = reference(id)
+  if (list) {
+    console.log(id, ref.id, record.file)
+    continue
+  }
   const { notes, fidelityNote, fill = '#000000' } = spec
   const crop = details[id]?.rect
   const drawing = await decode(ref.source, { crop })
+  if (ref.sha256 && hash(drawing.bytes) !== ref.sha256) throw Error('Source changed for ' + id)
   // A browser reports integer pixel dimensions for SVGs. Retain the
   // fractional PDF viewBox so the fitted paths still meet the page edges.
   if (!crop && ref.source.endsWith('.svg')) {
@@ -108,8 +130,9 @@ for (const [id, spec] of Object.entries(drawings)) {
     drawing.width = box[2]
     drawing.height = box[3]
   }
-  const { width, height: originalHeight } = drawing
-  const height = originalHeight + (spec.extraHeight ?? 0)
+  const { width: originalWidth, height: originalHeight } = drawing
+  const [width, height] = spec.canvas ?? [originalWidth, originalHeight + (spec.extraHeight ?? 0)]
+  if (spec.canvas && !details[id]?.placement) throw Error('Provide a comparison placement for ' + id)
   const body = await spec.body({ ...ref, crop, reference, drawing })
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="title desc">
   <title id="title">${escapeXml(ref.title)} · ${record.preliminary ? 'preliminary ' : ''}reconstruction</title>
@@ -127,16 +150,20 @@ ${body}
   for (const [, target] of svg.matchAll(/url\(#([^)]+)\)/g)) {
     if (!ids.includes(target)) throw Error('Missing definition ' + target + ' in ' + id)
   }
-  writeFileSync(pub(record.file), svg)
+  pending.push([pub(record.file), svg])
   Object.assign(record, { sha256: hash(svg), notes, fidelityNote, reconstructionDate: '2026-12-27' })
-  if (record.bytes) record.bytes = Buffer.byteLength(svg)
+  if (record.bytes != null) record.bytes = Buffer.byteLength(svg)
   const ground = details[id]?.paper ?? (record.darkBackground ? 'dark' : 'light')
   // The source can include only part of a complete signature. Honour its
   // published crop and any measured offset in both proofing and registration.
   const fit = details[id]?.placement
-  const frame = fit ? [width, originalHeight, fit[0] - (crop?.[0] ?? 0), fit[1] - (crop?.[1] ?? 0), ...fit.slice(2)]
+  const frame = fit ? [originalWidth, originalHeight, fit[0] - (crop?.[0] ?? 0), fit[1] - (crop?.[1] ?? 0), ...fit.slice(2)]
     : height === originalHeight ? null : [width, originalHeight, 0, 0, width, height]
   const proof = frame ? placed(svg, frame) : svg
   console.log(id, await compare({ ...drawing, svg: proof }, ground, process.env.PROOF_DIR, id))
 }
-writeFileSync(index, JSON.stringify(records, null, 2) + '\n')
+// Validate every selection and render its proof before writing any output.
+if (!list && !proofOnly && pending.length) {
+  for (const [path, svg] of pending) writeFileSync(path, svg)
+  writeFileSync(index, JSON.stringify(records, null, 2) + '\n')
+}

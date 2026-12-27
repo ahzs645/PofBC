@@ -3,7 +3,6 @@
 import { readFileSync } from 'node:fs'
 import { DOMParser } from '@xmldom/xmldom'
 import { contour } from '../contours.mjs'
-import matrices from './wcat-2012.json' with { type: 'json' }
 
 function paths(key) {
   const file = new URL('../../../public/identity-archival-reports/' + key + '.svg', import.meta.url)
@@ -51,6 +50,7 @@ function mosaic() {
 }
 
 function upright() {
+  const matrices = JSON.parse(readFileSync(new URL('./wcat-2012.json', import.meta.url), 'utf8'))
   const letters = paths('wcat-upright-reverse')
   if (letters.length !== matrices.length) throw Error('Check 2012 positions')
   letters.forEach((p, i) => p.setAttribute('transform', matrices[i]))

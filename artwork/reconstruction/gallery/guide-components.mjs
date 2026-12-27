@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
 import { contour, hash } from '../contours.mjs'
 import { place } from './layers.mjs'
-import stencils from './guide-parts/stencils.json' with { type: 'json' }
 
 export function part(name) {
   return readFileSync(new URL(`./guide-parts/${name}.xml`, import.meta.url), 'utf8').trim()
@@ -13,6 +12,7 @@ export function part(name) {
 // each size, without resampling it to the smaller catalogue impressions.
 const outlines = new Map()
 export async function stencil(key, placement) {
+  const stencils = JSON.parse(readFileSync(new URL('./guide-parts/stencils.json', import.meta.url), 'utf8'))
   const { bits, width, height, sha256, matrix, xref } = stencils[key]
   if (!outlines.has(key)) {
     const mask = inflateSync(Buffer.from(bits, 'base64'))

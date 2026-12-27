@@ -22,7 +22,7 @@ export function render(bytes, longSide) {
     font: { loadSystemFonts: false } }).render()
 }
 
-export async function decode(path, settings) {
+export async function decode(path, settings = {}) {
   const bytes = Buffer.isBuffer(path) ? path : readFileSync(path)
   const meta = await sharp(bytes).metadata()
   const [left, top, width, height] = settings.crop ?? [0, 0, meta.width, meta.height]

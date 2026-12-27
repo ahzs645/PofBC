@@ -3,7 +3,6 @@
 import { readFileSync } from 'node:fs'
 import { DOMParser } from '@xmldom/xmldom'
 import svgpath from 'svgpath'
-import pieces from './report-parts.json' with { type: 'json' }
 import { contour } from '../contours.mjs'
 import { capitals } from './lettering.mjs'
 
@@ -72,6 +71,7 @@ ${foot}
 }
 
 function fishColour() {
+  const pieces = JSON.parse(readFileSync(new URL('./report-parts.json', import.meta.url), 'utf8'))
   const curves = pieces.fish.d.map(d => `  <path d="${d}"/>`).join('\n')
   return `<defs><linearGradient id="sea" x1="0" x2="0" y1="0" y2="1">
   <stop stop-color="#00846b"/><stop offset=".4" stop-color="#00737b"/>
@@ -92,6 +92,7 @@ ${capitals('RENEWAL BC', 90, 7, '6-11 13-18 20-25 27-32 33-42 42-49 50-54 60-65 
 }
 
 async function centre({ drawing: { native } }) {
+  const pieces = JSON.parse(readFileSync(new URL('./report-parts.json', import.meta.url), 'utf8'))
   // The report supplies all five curves as one compound path. Trace only
   // the two full lines below them from the larger 690 dpi stencil.
   if (native.info.width !== 1500) throw Error('Expected the 2000 C2T2 stencil')
