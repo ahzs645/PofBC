@@ -21067,5 +21067,231 @@ export const COLLECTED_DISPLAY = {
    "preserveCanvas": true,
    "palette": true
   }
+ },
+ "redrawn-rd-thompson-nicola-horizontal": {
+  "light": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-horizontal.light.svg",
+   "aspect": 4.9281,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-horizontal.dark.svg",
+   "aspect": 4.9281,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-thompson-nicola-horizontal-tagline": {
+  "light": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-horizontal-tagline.light.svg",
+   "aspect": 4.9201,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-horizontal-tagline.dark.svg",
+   "aspect": 4.9201,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-thompson-nicola-oval-tagline-2018": {
+  "light": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-oval-tagline-2018.light.svg",
+   "aspect": 1.4158,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-oval-tagline-2018.dark.svg",
+   "aspect": 1.4158,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-thompson-nicola-anniversary-2017": {
+  "light": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-anniversary-2017.light.svg",
+   "aspect": 2.5623,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-thompson-nicola-anniversary-2017.dark.svg",
+   "aspect": 2.5623,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-central-okanagan-earlier-landscape": {
+  "light": {
+   "file": "identity-display/redrawn-rd-central-okanagan-earlier-landscape.light.svg",
+   "aspect": 1.8296,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-central-okanagan-earlier-landscape.dark.svg",
+   "aspect": 1.8296,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-rd-squamish-lillooet-script-2013": {
+  "light": {
+   "file": "identity-display/redrawn-rd-squamish-lillooet-script-2013.light.svg",
+   "aspect": 2.1952,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-squamish-lillooet-script-2013.dark.svg",
+   "aspect": 2.1952,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-municipal-fort-st-john-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-municipal-fort-st-john-website-logo.light.svg",
+   "aspect": 4.7632,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-municipal-fort-st-john-website-logo.dark.svg",
+   "aspect": 4.7632,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-municipal-prince-george-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-municipal-prince-george-website-logo.light.svg",
+   "aspect": 0.6159,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-municipal-prince-george-website-logo.dark.svg",
+   "aspect": 0.6159,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-municipal-smithers-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-municipal-smithers-website-logo.light.svg",
+   "aspect": 2,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-municipal-smithers-website-logo.dark.svg",
+   "aspect": 2,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-source-recovered-municipal-fort-st-james-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-fort-st-james-website-logo.light.svg",
+   "aspect": 6.129,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-fort-st-james-website-logo.dark.svg",
+   "aspect": 6.129,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-fort-st-james-stacked-2012": {
+  "light": {
+   "file": "identity-display/redrawn-fort-st-james-stacked-2012.light.svg",
+   "aspect": 1.7828,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-fort-st-james-stacked-2012.dark.svg",
+   "aspect": 1.7828,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-houston-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-houston-website-logo.light.svg",
+   "aspect": 1.4877,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-houston-website-logo.dark.svg",
+   "aspect": 1.4877,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-hudsons-hope-landscape-colour-2015": {
+  "light": {
+   "file": "identity-display/redrawn-hudsons-hope-landscape-colour-2015.light.svg",
+   "aspect": 4.418,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-hudsons-hope-landscape-colour-2015.dark.svg",
+   "aspect": 4.418,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-fort-st-john-compass-2013": {
+  "light": {
+   "file": "identity-display/redrawn-fort-st-john-compass-2013.light.svg",
+   "aspect": 3.5435,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-fort-st-john-compass-2013.dark.svg",
+   "aspect": 3.5435,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-hudsons-hope-peace-outline-2013": {
+  "light": {
+   "file": "identity-display/redrawn-hudsons-hope-peace-outline-2013.light.svg",
+   "aspect": 7.3053,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-hudsons-hope-peace-outline-2013.dark.svg",
+   "aspect": 7.3053,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-comox-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-comox-website-logo.light.svg",
+   "aspect": 2.6482,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-comox-website-logo.dark.svg",
+   "aspect": 2.6482,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
  }
 }
