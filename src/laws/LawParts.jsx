@@ -1,8 +1,5 @@
-import { formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
-import { SiteLink } from '../site/navigation.jsx'
-import { leanRepo, mapsRepo, lawAsset, notice } from './laws.js'
-import { maps } from './links.js'
+import index from './lawIndex.generated.json' with { type: 'json' }
 
 export function External({ href, children, ...props }) {
   return <a href={href} target="_blank" rel="noreferrer" {...props}>{children}<svg className="law-external" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
@@ -80,7 +77,7 @@ export function CopyLaw() {
 export function Legal({ health, federal }) {
   return <footer className="law-notice">
     <p>Copyright © King’s Printer, Victoria, British Columbia, Canada.</p>
-    <p>{notice}</p>
+    <p>{index.notice}</p>
     <p>This information is licensed under the Queen's Printer License of British Columbia found: www.bclaws.ca/standards/2014/QP-License_1.0.html. Please review the license terms carefully.</p>
     {health && <p>Contains information licensed under the Open Government Licence – British Columbia.</p>}
     {federal && <p>Contains information licensed under the Open Government Licence – Canada.</p>}

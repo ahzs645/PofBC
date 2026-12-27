@@ -22,11 +22,11 @@ import symbols from './symbols.generated.json' with { type: 'json' }
 import advisoryRules from './pgmaps-rules.json' with { type: 'json' }
 import federal from './federal.json' with { type: 'json' }
 import { additionalFederalActs, federalSites } from './federalTitles.js'
+import { lawAsset, leanRepo, mapsRepo } from './lawAssets.js'
 import { connectedBodies, fundPlates, roadPlates, healthPair, portfolios, province, regions } from './links.js'
 
+export { lawAsset, leanRepo, mapsRepo }
 export const { notice, date } = catalogue
-export const leanRepo = 'https://github.com/richardsondx/lean-british-columbia-law'
-export const mapsRepo = 'https://github.com/ahzs645/PGMaps'
 export const pgSource = path => mapsRepo + '/blob/' + catalogue.maps + '/' + path
 export const parcelCases = areaExamples
 export const schoolWards = wards
@@ -39,7 +39,6 @@ export const mapsFile = (path) => mapsRepo + '/blob/' + catalogue.maps + '/packa
 export const ruleSource = rule => mapsRepo + '/blob/' + catalogue.maps + '/packages/legal-rules/' + rule.path + '#L' + rule.line
 export const orderPage = (n) => administration.source + '#page=' + n
 export const sourceFor = (law, line) => leanFile('Gen/' + law.shard + '.lean#L' + line)
-export const lawAsset = file => (import.meta.env?.BASE_URL || '/') + 'laws/' + file
 export const portfolioByCode = new Map(portfolios.map(p => [p.code, p]))
 export const federalActs = new Map(Object.entries({ ...federal.acts, ...additionalFederalActs }).map(([id, a]) => {
   const code = 'https://github.com/richardsondx/lean-canadian-law/blob/' + federal.commit + '/'

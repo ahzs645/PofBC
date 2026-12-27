@@ -30,6 +30,9 @@ export const offences = data.map(([number, points, block, row, item, key, printe
     lawCode: federal && target
   }
 })
+/** The BC laws whose offences carry points, and the regulation that lists them. */
+export const drivingActs = [...new Set(offences.map(row => row.key).filter(key => key && byKey.has(key))), regulation]
+
 export function drivingPoints(query, value) {
   const search = query.trim().replace(/^(?:s\.?|section)\s+(?=\d)/i, '')
   const citation = /^\d[\da-z.]*(?:\(\w+\))*$/i.test(search) ? search.toLowerCase() : ''
