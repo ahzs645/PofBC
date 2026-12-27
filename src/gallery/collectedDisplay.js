@@ -2091,12 +2091,12 @@ export const COLLECTED_DISPLAY = {
  "south-cariboo-chc-rebuilt": {
   "light": {
    "file": "identity-display/south-cariboo-chc-rebuilt.light.svg",
-   "aspect": 2.234,
+   "aspect": 2.2294,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/south-cariboo-chc-rebuilt.dark.svg",
-   "aspect": 2.234,
+   "aspect": 2.2294,
    "recoloured": true,
    "palette": true
   }
