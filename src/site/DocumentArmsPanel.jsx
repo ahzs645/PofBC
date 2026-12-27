@@ -1,5 +1,6 @@
 import { DOCUMENT_ARMS_LAYOUT_ORDER, DOCUMENT_ARMS_LAYOUTS } from '../documentArms/layouts.js'
 import { DOCUMENT_ARMS_RESEARCH_URL } from '../documentArms/evidence.js'
+import { documentSpecimens } from '../documentArms/specimens.js'
 import { InfoDialog } from './ui/InfoDialog.jsx'
 import { SiteLink } from './navigation.jsx'
 import { Segmented } from './Segmented.jsx'
@@ -10,6 +11,7 @@ const OPTIONS = DOCUMENT_ARMS_LAYOUT_ORDER.map((value) => ({
 }))
 
 export function DocumentArmsPanel({ state, update, clearSpaceOptions }) {
+  const specimen = documentSpecimens[state.documentLayout]
   return (
     <section className="panel document-arms-panel">
       <div className="ui-titled">
@@ -34,6 +36,11 @@ export function DocumentArmsPanel({ state, update, clearSpaceOptions }) {
         onChange={(documentLayout) => update({ documentLayout })}
         hint={DOCUMENT_ARMS_LAYOUTS[state.documentLayout]?.hint}
       />
+      {specimen && <p className="document-arms-evidence">
+        <SiteLink to={{ view: 'arms', holder: 'british-columbia', specimen: specimen.id }}>
+          Compare the catalogue artwork · No. {specimen.number}
+        </SiteLink>
+      </p>}
       <Segmented
         label="Clear space"
         options={clearSpaceOptions}

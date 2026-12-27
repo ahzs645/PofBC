@@ -17,6 +17,7 @@ import { proposals } from './province/lorne.mjs'
 import { printing } from './province/printing.mjs'
 import { recent, ambulance } from './province/recent.mjs'
 
+process.env.POFBC_FITTER ??= 'curves'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const output = process.env.PROOF_DIR
 const index = resolve(root, 'src/arms/provinceDrawings.json')

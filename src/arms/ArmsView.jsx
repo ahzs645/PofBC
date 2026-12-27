@@ -26,9 +26,11 @@ import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { galleryLinksForArms, armorialExamples } from '../site/armorialLinks.js'
 import drawings from './reconstructions.json' with { type: 'json' }
 import frames from './reconstructionFrames.json' with { type: 'json' }
+import provincialDrawings from './provinceDrawings.json' with { type: 'json' }
 import { vectorMatches } from './vectorMatches.js'
 import { provinceReview } from './provinceReview.js'
 import { provinceComparisons } from './provinceComparisons.js'
+import { documentLayoutFor } from '../documentArms/specimens.js'
 
 const SPECIMEN_IMAGES = import.meta.glob('../../research/identity/arms-variants-2026-11-14/reference/*', { eager: true, query: '?url', import: 'default' })
 const HOLDER_IMAGES = import.meta.glob('./images/*', { eager: true, query: '?url', import: 'default' })
@@ -126,7 +128,7 @@ const byNumber = new Map(story.flatMap(entry => entry.files.filter(file => file.
 const toReview = GROUPS.map(group => {
   const entries = group.id === 'province'
     ? story.flatMap(entry => entry.files
-      .filter(file => drawings[file.id]?.attention)
+      .filter(file => provinceReview[file.number]?.attention || drawings[file.id]?.attention)
       .map(file => ({
         to: specimenPlace(entry), label: (entry.number ? `No. ${file.number ?? entry.number} · ` : '') + file.title
       })))
@@ -461,6 +463,23 @@ const Copies = ({ entry }) => (
   </div>
 )
 
+const ProvincialDrawing = ({ file, entry }) => {
+  const drawing = provincialDrawings[file.id]
+  const review = provinceReview[file.number]
+  if (!drawing) return null
+  const url = assetUrl(drawing.file)
+  const first = entry.files.find(other => provincialDrawings[other.id]?.file === drawing.file)
+  return <div className="arms__drawing">
+    {file === first && <a href={url} download>Download preliminary SVG{entry.number === 22 && (file.number === 25 ? ' · No. 25 with SAMPLE' : ' · Nos. 22 and 24')}</a>}
+    <Disclosure defaultOpen={readAddressText('specimen') === entry.id && file.number === entry.number} summary={`Compare with No. ${file.number}`} hint={review?.attention ? 'Needs closer review' : undefined}>
+      {() => <>
+        <ArtworkComparison source drawing={url} reference={fileImageUrl(file)} title={file.title}
+          crop={drawing.crop} frame={drawing.frame} initialMode="overlay" />
+        {review && <p>{datesInText(review.note)}</p>}
+      </>}
+    </Disclosure>
+  </div>
+}
 const SpecimenLinks = ({ entry }) => {
   const links = provinceReview[entry.number]?.links
   if (!links) return null
@@ -476,23 +495,25 @@ const RelatedSpecimens = ({ entry }) => {
   const original = previous || entry
   const crown = [35, 37].includes(entry.number) && story.find(item => item.number === (entry.number === 35 ? 37 : 35))
   const poster = ({ 33: 'coat-of-arms-1906', 36: 'coat-of-arms-1895' })[entry.number]
+  const documentLayout = documentLayoutFor(entry.id)
   return <>
     {previous && <p className="arms__credit">Redrawn from <SiteLink to={specimenPlace(previous)}>No. {previous.number} · {previous.title}</SiteLink></p>}
     {next && <p className="arms__credit">Reconstructed in <SiteLink to={specimenPlace(next)}>No. {next.number} · {next.title}</SiteLink></p>}
     {crown && <p className="arms__credit">The crown on the Union Flag is shared with <SiteLink to={specimenPlace(crown)}>No. {crown.number}</SiteLink>.</p>}
     {entry.lead.vector && <p className="arms__related"><a href={fileImageUrl(entry.lead)} download={entry.lead.image}>Download SVG</a></p>}
-    {drawing && <Disclosure summary={`Compare Nos. ${original.number} and ${drawing.number}`}>
+    {drawing && <Disclosure defaultOpen={readAddressText('specimen') === entry.id && !provincialDrawings[entry.id]} summary={`Compare Nos. ${original.number} and ${drawing.number}`}>
       {() => <ArtworkComparison source title={drawing.title} drawing={fileImageUrl(drawing.lead)}
         reference={fileImageUrl(original.lead)} frame={frames[drawing.id]} initialMode="overlay" />}
     </Disclosure>}
     {entry.files.filter(file => file.item && drawings[file.id]).map(file => <Reconstruction key={file.id} item={file.item} target={entry.id} />)}
+    {entry.files.map(file => <ProvincialDrawing key={file.id} file={file} entry={entry} />)}
     {entry.files.map(file => {
-      const url = entry.lead.vector ? fileImageUrl(entry.lead) : null
+      const url = provincialDrawings[file.id] ? assetUrl(provincialDrawings[file.id].file) : entry.lead.vector ? fileImageUrl(entry.lead) : null
       if (!url) return null
       return (provinceComparisons[file.number] ?? []).map(({ label, image, catalogue, crop, frame, url: publication }) => {
         const reference = catalogue ? fileImageUrl(file) : COMPARISON_IMAGES['../../research/identity/' + image]
         if (!reference) return null
-        return <Disclosure key={file.id + label} summary={label}>
+        return <Disclosure key={file.id + label} defaultOpen={readAddressText('specimen') === entry.id && !drawing && !provincialDrawings[entry.id]} summary={label}>
           {() => <>
             <ArtworkComparison source drawing={url} reference={reference} title={entry.title}
               reverse={file.number === 30} crop={crop} frame={frame} initialMode="overlay" />
@@ -501,9 +522,12 @@ const RelatedSpecimens = ({ entry }) => {
         </Disclosure>
       })
     })}
-    {entry.lead.vector && provinceReview[entry.number]?.note && <p className="arms__credit">{datesInText(provinceReview[entry.number].note)}</p>}
+    {(entry.lead.vector || !provincialDrawings[entry.id]) && provinceReview[entry.number]?.note && <p className="arms__credit">{datesInText(provinceReview[entry.number].note)}</p>}
     <SpecimenLinks entry={entry} />
     <GalleryLinks id={entry.id} />
+    {documentLayout && <p className="arms__related">
+      <a href={searchFor({ c: JSON.stringify({ era: 'document', documentLayout }) })}>Open the layout study in the generator</a>
+    </p>}
     {poster && <p className="arms__related"><SiteLink to={{ view: 'posters', poster }}>See the arms on the poster</SiteLink></p>}
   </>
 }

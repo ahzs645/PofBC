@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { hash } from '../contours.mjs'
 import { print } from './printing.mjs'
 
@@ -53,6 +53,6 @@ export const proposals = {
   build(input) {
     return print({ ...input, rect: [18, 3, 624, 620] },
       'Four proposals after the Marquess of Lorne, Library and Archives Canada, e010767157. Colours and poses follow the colour scan. The small animals and crest are uncertain. The crossing lines and handwriting are omitted.',
-      `<g data-reference="e010767157" data-sha256="${hash(readFileSync(scan))}">${upper}\n${central}\n${smaller}</g>`)
+      `<g data-reference="e010767157"${existsSync(scan) ? ` data-sha256="${hash(readFileSync(scan))}"` : ''}>${upper}\n${central}\n${smaller}</g>`)
   }
 }

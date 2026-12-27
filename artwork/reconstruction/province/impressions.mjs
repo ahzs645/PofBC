@@ -1,5 +1,11 @@
 import { decode, hash } from '../contours.mjs'
-import reports from '../../../research/identity/arms-review-2026-12-27/museum.json' with { type: 'json' }
+import { existsSync, readFileSync } from 'node:fs'
+
+// The additional impressions are available in the research workspace.
+// A checkout containing just the catalogue can still use its original scan.
+const inventory = new URL('../../../research/identity/arms-review-2026-12-27/museum.json', import.meta.url)
+const reports = existsSync(inventory) ? JSON.parse(readFileSync(inventory)) : []
+
 
 // Affine registrations from the museum 1935 catalogue crop to independent
 // impressions of the low-crown engraving. Last two numbers are paper and ink.
@@ -10,6 +16,15 @@ const positions = [
   [1941, 23.228949, 5.457724, .832552, .832988, .005925, -.004099, 226, 36]
 ]
 export async function lowCrownInk() {
+  if (!positions.every(([year]) => reports.some(row => row.reportYear === year))) {
+    const main = new URL('../../../research/identity/arms-variants-2026-11-14/reference/museum-report-1935.png', import.meta.url)
+    const { native: { data }, width, height } = await decode(main, {})
+    return (x, y) => {
+      const i = Math.floor(x), j = Math.floor(y)
+      if (i < 0 || j < 0 || i >= width || j >= height) return 0
+      return Math.max(0, Math.min(1, (209 - data[(j * width + i) * 4 + 1]) / 170))
+    }
+  }
   const scans = await Promise.all(positions.map(async ([year, left, top, sx, sy, u, v, paper, ink]) => {
     const item = reports.find(row => row.reportYear === year)
     const image = await decode(new URL('../../../research/identity/arms-review-2026-12-27/' + item.file, import.meta.url), {})

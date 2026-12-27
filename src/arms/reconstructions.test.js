@@ -3,10 +3,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { Resvg } from '@resvg/resvg-js'
-import { ACQUISITION_DIR, HOLDERS } from './armsData.js'
+import { ACQUISITION_DIR, CATALOGUE_DIR, HOLDERS, PROVINCE_SPECIMENS, provinceStoryEntries } from './armsData.js'
 import drawings from './reconstructions.json' with { type: 'json' }
+import provincial from './provinceDrawings.json' with { type: 'json' }
 import { vectorMatches } from './vectorMatches.js'
 import { cityArms, policeBadge } from '../../artwork/shared/vancouver.mjs'
+import { provinceReview } from './provinceReview.js'
 import gallery from '../gallery/rasterReconstructions.json' with { type: 'json' }
 
 const read = path => readFileSync(new URL('../../' + path, import.meta.url))
@@ -87,4 +89,44 @@ test('the matched source vectors and the isolated outlines remain available unde
   }
   assert.equal(read('src/arms/images/vancouver-city-guide.svg').toString(), cityArms())
   assert.equal(read('src/arms/images/vancouver-police-guide.svg').toString(), policeBadge())
+})
+
+test('every provincial catalogue number leads to a drawing or an existing vector', () => {
+  const story = provinceStoryEntries()
+  const numbers = new Set(PROVINCE_SPECIMENS.map(item => item.number))
+  for (const { id, image, number } of PROVINCE_SPECIMENS) {
+    const card = story.find(entry => entry.files.some(f => f.number === number))
+    assert.ok(card && provinceReview[number]?.note, id)
+    for (const target of provinceReview[number].links ?? []) assert.ok(numbers.has(target), id)
+    const drawing = provincial[id]
+    if (!drawing) {
+      assert.ok(card.lead.vector || card.files.some(f => drawings[f.id]) ||
+        story.some(entry => entry.follows === number && entry.lead.vector), id)
+      continue
+    }
+    verify(id, drawing, CATALOGUE_DIR + '/reference/' + image)
+    if (drawing.from) {
+      const master = PROVINCE_SPECIMENS.find(entry => entry.number === drawing.from)
+      assert.ok(read('public/' + drawing.file).toString().includes(provincial[master.id].sha256), id)
+    }
+    if (drawing.use) {
+      const master = PROVINCE_SPECIMENS.find(entry => entry.number === drawing.use)
+      assert.equal(drawing.file, provincial[master.id].file, id)
+    }
+  }
+})
+
+test('the Energy Commission, the printed headings and the Ambulance Service identify their own shared artwork', () => {
+  const specimen = n => PROVINCE_SPECIMENS.find(row => row.number === n)
+  const scan = n => read('public/' + provincial[specimen(n).id].file).toString()
+  const badge = read('public/' + gallery['source-recovered-bc-ambulance-service'].file).toString()
+  const seal = read('public/' + gallery['energy-commission-seal'].file).toString()
+  assert.ok(badge.includes(provincial[specimen(22).id].sha256))
+  assert.ok(seal.includes('data-specimen="' + specimen(33).id + '"'))
+  for (const n of [13, 14, 15, 16, 19, 20, 21]) {
+    assert.ok(scan(n).includes('data-specimen="' + specimen(37).id + '"'), 'No. ' + n)
+  }
+  assert.ok(scan(9).includes('data-specimen="' + specimen(36).id + '"'))
+  for (const n of [25, 28, 31]) assert.match(scan(n), /aria-label="SAMPLE"/)
+  assert.equal(scan(21).match(/id="(?:British|Columbia)-\d+-[a-z]"/gi).length, 15)
 })

@@ -6,6 +6,48 @@
 
 The Commission printed an achievement inside a circular inscription. The government history illustration in No. 17 and its supplied reconstruction in No. 33 give the same arrangement of shield, supporters, crown and ribbon. Use the paths of No. 33 for the centre, taking the black key lines, white openings, lower edge of the sun and lettering from the printed examples. The commission name belongs to the seal alone. Its letters are fitted to the print around the central artwork.
 
-The [builder](../../../artwork/shared/energy-seal.mjs) reads the existing reconstruction. Changing that drawing and rebuilding updates the related artwork. Three annual report impressions are retained for comparison with the same seal. The label **reconstruction** applies to the assembled drawing. No. 33 was supplied to the project. Neither the date it was supplied nor the date of the report records the original adoption of this drawing.
+The [builder](../../../artwork/shared/energy-seal.mjs) reads the existing reconstruction. Changing that drawing and rebuilding updates the related artwork. The forecast cover remains the primary comparison. The 1975 annual report also shows the ram and the clear centre of the sun. The label **reconstruction** applies to the assembled drawing. No. 33 was supplied to the project. Neither the date it was supplied nor the date of the report records the original adoption of this drawing.
 
-[Open the editable seal](energy-commission-seal.svg) · [Notes on generated references](studies.json)
+## Which parts travel together
+
+| Catalogue numbers | Decision and evidence |
+| --- | --- |
+| 1–6 | The earlier seals, trial shields and line drawings have distinct charges, borders and lettering. The four trials in No. 3 remain together. |
+| 7, 8, 27 | The window, carving and sculpture have different makers and physical surfaces. Keep photographed features of each object. Treat partly obscured cuts and relief edges as provisional. |
+| 9, 36 | The Foley dish and the supplied Beanlands drawing have the older arrangement of the shield. The dish keeps its own frame and differences in printing. |
+| 10–12, 34 | Successive museum impressions locate the low crown and the ends of the scroll. The taller crown and curled ribbon ends distinguish the engraving in No. 34 from the fine title-page drawing in No. 11. Keep these engravings separate. |
+| 13–16, 19–21, 37 | The recurring hatched centre is assembled from No. 37. Its scale, forked ends, ink and each heading are fitted to the individual impressions. Compare the Liquor Control Board example with this family. |
+| 17, 33 | Retain the project’s original reconstruction and link both directions. The Commission uses the same inner artwork. |
+| 18 | Keep this colour illustration separately identifiable. |
+| 22, 24 | Compare the printed plate and the Legislature’s online drawing. Reuse the corresponding parts of the complete arms and retain the printed specimens. |
+| 23 | The registration painting is also held with the Canadian Heraldic Authority record. The two views use the same drawing. |
+| 25, 28–31 | Keep the guide’s sample markings, colour, language and placement. Preserve native monochrome and reversed paths. The shield-only treatment omits the supporters and crest. |
+| 26 | Use the transparent illustration supplied with the catalogue. The second page of the PDF is useful for checking detail. |
+| 32 | Keep the Great Seal, including its separate border inscription, distinct from a standalone achievement. |
+| 35 | Keep the simplified drawing as supplied. The particular printed source remains unidentified. |
+| 38 | The stylized arms and the government stationery where they appear are linked. |
+
+## Sources checked alongside the catalogue
+
+- [Library and Archives Canada, e010767157](https://www.flickr.com/photos/lac-bac/32652584240/) supplies a larger view of the trial shields. The catalogue retains the photocopy of the full sheet. The positions and colours in the study refer to the manuscript.
+- The Legislative Assembly’s [Diamond Jubilee Window](https://www.leg.bc.ca/learn/discover-your-legislature/building-tour/interior-features/hall-of-honour/diamond-jubilee-window) and Speaker’s Chair photographs help distinguish actual leadwork and carving from the shadows of the architectural setting.
+- The [museum annual report archive](https://rbcm.ca/corporate-information/reports-policies/annual-report-archive/) contains more than one edition of the engraving. No. 11 uses the 1935 crop. The drawing program can combine the 1935, 1939, 1940 and 1941 impressions if the additional research scans are available.
+- The [Winter 2012 Blazon](https://bc-yukon.heraldry.ca/archives/blazon/issues/Blazon-2012-2-Winter.pdf) reproduces both government illustrations on PDF page 3. The larger illustrations make fine linework easier to compare.
+- The [Legislative Assembly fact sheet](https://www.leg.bc.ca/sites/default/files/images/pdf/peo/The-Coat-of-Arms-Fact-Sheet-English.pdf) supplies the painted image and soft mask on page 2. This edition uses the catalogue PNG.
+- The [coronation programme](https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/organizational-structure/office-of-the-premier/intergovernmental-relations-secretariat/protocol/official-visits-to-bc/coronation_pp_sovereign_his_majesty_king_charles_iii.pdf) contains a larger image of the Great Seal on PDF page 32. This edition uses the corresponding area of the catalogue slide.
+
+## Comparison method
+
+Start with the unmodified publication or photograph. Check for a vector of exactly that design. Inspect paths, clipping, lettering and overprinting inside any purported vector. A bitmap wrapped in an SVG still needs a source check.
+
+When a vector is missing, register the largest reliable impression and compare other versions on their common area. Use the [pin workflow](../../../scripts/pins/imagegen.md) to isolate unclear details for a study. A generated rendering cannot establish the reading of an inscription, count of charges, or historical colour. Trace a feature only as far as its sources support it and describe residual uncertainty alongside the drawing.
+
+Place the vector and source on the same opaque ground and frame. Check the source, 50% blend and vector separately. Inspect the downloadable SVG on a second ground for white regions, open counters and lost highlights. An aligned image or low difference score cannot establish that two historical objects had the same maker or that a design was adopted on a particular day.
+
+## Rebuilding and checking
+
+The [provincial drawing program](../../../artwork/reconstruction/build-province.mjs) writes a [source and drawing index](../../../src/arms/provinceDrawings.json). Each record keeps the image checksum and the SVG checksum. Placement and crop values belong to a particular impression. Nos. 22 and 24 use one download. Nos. 25 and 28 include the same master inside their marked compositions. The Ambulance Service badge retains its two earlier versions.
+
+The [guide importer](../../../artwork/reconstruction/province/import-guide.mjs) recovers lettering and shield outlines from the retained monochrome page. It reverses the crop translation and keeps the SAMPLE lettering. The [PDF importer](../../../artwork/reconstruction/province/import-guide.py) performs the same selection directly from the guide. Small rounding differences in coordinates are expected.
+
+Use the [review notes](../../../src/arms/provinceReview.js) for uncertainty at the level of an individual specimen. The early line and relief studies cannot resolve a worn inscription by themselves. The cuts around the arms on the chair and the sculpture intentionally exclude the wall and furniture. Compare the visible edges against their original photographs.
