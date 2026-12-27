@@ -13361,8 +13361,7 @@ export const COLLECTED_DISPLAY = {
    "file": "identity-display/redrawn-source-recovered-municipal-lake-cowichan-website-logo.dark.svg",
    "aspect": 0.8086,
    "recoloured": false,
-   "preserveCanvas": true,
-   "plate": true
+   "preserveCanvas": true
   }
  },
  "redrawn-source-recovered-municipal-masset-website-logo": {
@@ -20233,6 +20232,20 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true
+  }
+ },
+ "redrawn-source-recovered-bc-ambulance-service": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-bc-ambulance-service.light.svg",
+   "aspect": 1.0037,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-bc-ambulance-service.light.svg",
+   "aspect": 1.0037,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  }
 }

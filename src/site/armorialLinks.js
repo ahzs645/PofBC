@@ -21,7 +21,7 @@ export const armorialLinks = [
   province('stylized-coat-of-arms', 'bc-mark', 'source-recovered-followup-office-of-the-premier-letterhead-1991',
     'Office of the Premier letterhead', 'No. 38 · the bordered provincial crest'),
   province('full-1987-period-report', 'collected-bc-ambulance-service', 'source-recovered-bc-ambulance-service',
-    'Ambulance Service badge', 'Nos. 22 and 24 · colour arms with the dogwood compartment'),
+    'Ambulance Service badge', 'Nos. 22 and 24 · colour arms with the dogwood compartment', true),
   province('guide-monochrome', 'collected-bc-utilities-commission', 'bcuc-1997-seal-black',
     'Utilities Commission seal', 'No. 29 · compare the one-colour provincial arms'),
   province('guide-monochrome', 'health-program-signatures', 'bchealthcare-2003',

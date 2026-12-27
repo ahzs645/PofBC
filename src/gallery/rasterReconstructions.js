@@ -13,6 +13,9 @@ export const withRasterReconstructions = (body) => {
       throw new Error(`Missing raster source for ${asset.id}`)
     }
     const reverse = asset.darkVariant && assets.find((version) => version.id === asset.darkVariant)
+    const mixed = asset.preferredReconstruction && assets.find(version =>
+      version.id === asset.preferredReconstruction && version.variantOf === asset.id &&
+      version.reconstruction && version.containsRaster)
     const id = `redrawn-${asset.id}`
     versions.push({
       ...drawing,
@@ -48,7 +51,7 @@ export const withRasterReconstructions = (body) => {
     return {
       ...asset,
       versionLabel: asset.versionLabel ?? 'Published image',
-      preferredReconstruction: asset.preferredReconstruction ?? id,
+      preferredReconstruction: mixed ? id : asset.preferredReconstruction ?? id,
     }
   })
   return versions.length ? { ...body, assets: [...originals, ...versions] } : body

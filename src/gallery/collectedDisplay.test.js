@@ -106,17 +106,21 @@ test('ETSI-BC leads with its full-name logo and has vectors for its stacked, ann
   }
 })
 
-test('the BC Ambulance badge opens its mixed-media reconstruction at the published design URL', () => {
+test('the Ambulance badge opens the shared colour arms and keeps both earlier versions available', () => {
   const entry = findGalleryEntry('source-recovered-bc-ambulance-service')
   assert.equal(entry.asset.reconstructionOf, entry.id)
   assert.equal(entry.asset.reconstruction, true)
-  assert.equal(entry.asset.isVector, false)
+  assert.equal(entry.asset.isVector, true)
+  const earlier = entry.versions.find(v => v.id === 'bc-ambulance-service-circular-badge-rebuilt')
+  assert.ok(earlier?.containsRaster)
+  assert.match(readFileSync(publicFile(earlier.file), 'utf8'), /<image\b[^>]+data:image\/png;base64,/)
   assert.equal(entry.versions.find((version) => version.id === entry.id).format, 'png')
   for (const theme of ['light', 'dark']) {
     const display = collectedDisplay(entry.asset, theme)
     assert.ok(tileArt(entry, theme, { cover: true }).includes(display.file))
     const svg = readFileSync(publicFile(display.file), 'utf8')
-    assert.match(svg, /<image\b[^>]+data:image\/png;base64,/)
+    assert.doesNotMatch(svg, /<image\b|data:image/)
+    assert.match(svg, /<g id="coat-of-arms"/)
     assert.match(svg, /<path id="british-columbia"/)
     assert.match(svg, /<path id="ambulance-service"/)
     for (const id of ['outer-ring', 'inner-ring']) {
