@@ -9,6 +9,7 @@ import { compare } from './proof.mjs'
 import { findGalleryEntry } from '../../src/gallery/collections.js'
 import arms from '../../src/arms/reconstructions.json' with { type: 'json' }
 
+process.env.POFBC_FITTER ??= 'curves'
 const pub = file => new URL('../../public/' + file, import.meta.url)
 const index = new URL('../../src/gallery/rasterReconstructions.json', import.meta.url)
 const records = JSON.parse(readFileSync(index))

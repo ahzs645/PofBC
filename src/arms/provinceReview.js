@@ -39,5 +39,5 @@ export const provinceReview = {
   35: study('The supplied cutout is missing. Only the small crown on the Union Flag can be tied to another reconstruction.', [37], true),
   36: study('The supplied comparison sheet preserves the colour reference. The drawing of the pin dish reuses these paths with separate adjustments to the proportions and colours.', [7, 9]),
   37: study('The supplied reference is a generated study. Museum impressions independently confirm the long hatched forks and wide centre scroll. Fine contours differ.', [13, 14, 15, 16, 19, 20, 21, 34]),
-  38: study('The catalogue and the generator share the stylized paths. Compare the Premier’s letterhead. The surrounding band is part of the mark.')
+  38: study('The catalogue, the generator and the reconstruction of the Premier’s letterhead share the stylized paths. The surrounding band is part of the mark.')
 }

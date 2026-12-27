@@ -12338,13 +12338,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-municipal-port-edward-website-logo": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-municipal-port-edward-website-logo.light.svg",
-   "aspect": 3.2998,
-   "recoloured": false
+   "aspect": 3.1373,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-port-edward-website-logo.dark.svg",
-   "aspect": 3.2998,
+   "aspect": 3.1373,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   }
  },
@@ -12556,13 +12558,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-municipal-sayward-website-logo": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-municipal-sayward-website-logo.light.svg",
-   "aspect": 2.1369,
-   "recoloured": false
+   "aspect": 2.0162,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-sayward-website-logo.dark.svg",
-   "aspect": 2.1369,
-   "recoloured": true
+   "aspect": 2.0162,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "municipal-sechelt-consultation-site-colour": {
@@ -13317,13 +13322,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-municipal-armstrong-website-logo": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-municipal-armstrong-website-logo.light.svg",
-   "aspect": 0.6859,
-   "recoloured": false
+   "aspect": 0.6727,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-armstrong-website-logo.light.svg",
-   "aspect": 0.6859,
-   "recoloured": false
+   "aspect": 0.6727,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "redrawn-source-recovered-municipal-cache-creek-website-logo": {
@@ -13451,13 +13458,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-municipal-kaslo-website-logo": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-municipal-kaslo-website-logo.light.svg",
-   "aspect": 0.6136,
-   "recoloured": false
+   "aspect": 1.0566,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-kaslo-website-logo.dark.svg",
-   "aspect": 0.6136,
-   "recoloured": true
+   "aspect": 1.0566,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "tumbler-ridge-waterfall-white-2012": {
@@ -14537,13 +14546,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-followup-liquor-control-board-letterhead-1941": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-followup-liquor-control-board-letterhead-1941.light.svg",
-   "aspect": 2.0454,
-   "recoloured": false
+   "aspect": 2.0602,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-followup-liquor-control-board-letterhead-1941.dark.svg",
-   "aspect": 2.0454,
-   "recoloured": true
+   "aspect": 2.0602,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-source-recovered-followup-court-of-appeal-frequently-cited-authorities-2018": {
@@ -14587,13 +14599,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-followup-office-of-the-premier-letterhead-1991": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-followup-office-of-the-premier-letterhead-1991.light.svg",
-   "aspect": 1.6847,
-   "recoloured": false
+   "aspect": 1.6772,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-followup-office-of-the-premier-letterhead-1991.dark.svg",
-   "aspect": 1.6847,
-   "recoloured": true
+   "aspect": 1.6772,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "municipal-grand-forks-brand-book-shield": {
@@ -20244,6 +20259,34 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/redrawn-source-recovered-bc-ambulance-service.light.svg",
    "aspect": 1.0037,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-municipal-duncan-coat-of-arms-colour": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-duncan-coat-of-arms-colour.light.svg",
+   "aspect": 0.7986,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-duncan-coat-of-arms-colour.light.svg",
+   "aspect": 0.7986,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-midway-coat-of-arms-2014-letterhead": {
+  "light": {
+   "file": "identity-display/redrawn-midway-coat-of-arms-2014-letterhead.light.svg",
+   "aspect": 0.9381,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-midway-coat-of-arms-2014-letterhead.light.svg",
+   "aspect": 0.9381,
    "recoloured": false,
    "preserveCanvas": true
   }
