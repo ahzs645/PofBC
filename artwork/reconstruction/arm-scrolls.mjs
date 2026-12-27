@@ -97,7 +97,7 @@ function langley() {
   return scroll([{
     name: 'langley', paper: 'url(#fold)', outline: '#572908', stroke: 1.55,
     d: 'M78 527.8C78.4 537.9 162.1 584.4 239.4 584.4C322.7 584.4 399.7 536.8 401.3 527.8Q398.4 548 400.4 566.9C396.2 578.2 319.5 620.6 231.3 618.3C167.4 619.7 83.9 588.6 78 567.7Q80.2 546.7 78 527.8Z',
-    text: letters('strength-of-purpose', measured.langley[0], '#57250a', .49)
+    text: letters('strength-of-purpose', measured.langley[0], '#57250a', .53)
   }], { decoration: gold, ground: [81, 397] })
 }
 
@@ -168,7 +168,7 @@ function whiteRock() {
   ]
   return scroll(faces.map((d, i) => ({
     name: 'white-rock-' + i, paper: '#fff', outline: '#281d19', stroke: 1.8, d,
-    text: letters(['commitment', 'culture', 'community'][i], measured['white-rock'][[1, 0, 2][i]], '#253061', .14)
+    text: letters(['commitment', 'culture', 'community'][i], measured['white-rock'][[1, 0, 2][i]], '#253061', .29)
   })), { ground: [61, 354] })
 }
 
