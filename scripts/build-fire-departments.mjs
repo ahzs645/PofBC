@@ -83,6 +83,28 @@ const operatorCollection = (operator) => {
 }
 
 const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
+const displayFor = (name, hash) => {
+  const shown = FIRE_DISPLAY[name]
+  if (shown?.source !== hash) fail(`${name}: display copies missing or out of date; run npm run build:fire-departments`)
+  for (const theme of ['light', 'dark']) {
+    if (!existsSync(resolve(root, 'public', shown[theme].file))) fail(`${name}: ${shown[theme].file} missing`)
+  }
+  return { light: shown.light, dark: shown.dark }
+}
+
+// A department may publish several versions of a crest, or keep a hall's own insignia.
+// Match the exact source filename, never the order in the directory or the department slug.
+const specs = JSON.parse(readFileSync(resolve(root, 'public/fire-departments/emblem-specs.json'), 'utf8'))
+const unmatched = new Set(Object.keys(specs))
+const reconstructionFor = (filename) => {
+  const key = filename.slice(0, -extname(filename).length)
+  if (!Object.hasOwn(specs, key)) return null
+  if (!unmatched.delete(key)) fail(`${key}: ambiguous fire emblem reconstruction`)
+  const file = `fire-departments/redraws/${key}.svg`
+  const hash = sha256(resolve(root, 'public', file))
+  return { key, file, sha256: hash, display: displayFor(`redraw-${key}.svg`, hash) }
+}
+
 const FORMATS = { '.png': 'png', '.jpg': 'jpg', '.jpeg': 'jpg', '.gif': 'gif', '.webp': 'webp', '.svg': 'svg', '.pdf': 'pdf' }
 const logoRecord = (department, logo, index) => {
   const where = `${department.id}: ${logo.file}`
@@ -108,18 +130,16 @@ const logoRecord = (department, logo, index) => {
   const previewFile = format === 'svg' ? file : `fire-departments/previews/${logo.file.replace(/\.[a-z]+$/, '')}.webp`
   // A drawn emblem is shown, as the gallery shows its vectors, by display copies for the light and dark page
   // (scripts/build_collected_display.py --fire); the file itself stays the download.
-  const shown = format === 'svg' && !containsRaster ? FIRE_DISPLAY[logo.file] : null
-  if (format === 'svg' && !containsRaster) {
-    if (shown?.source !== hash) fail(`${where}: display copies missing or out of date; run npm run build:fire-departments`)
-    for (const theme of ['light', 'dark']) if (!existsSync(resolve(root, 'public', shown[theme].file))) fail(`${where}: ${shown[theme].file} missing`)
-  }
+  const display = format === 'svg' && !containsRaster ? displayFor(logo.file, hash) : null
+  const reconstruction = reconstructionFor(logo.file)
   if (!existsSync(resolve(root, 'public', previewFile))) fail(`${where}: preview missing; run npm run build:fire-previews`)
   return {
     id: `${department.id}-${logo.kind}${index ? `-${index + 1}` : ''}`,
     label: logo.label ?? `${department.name} ${KINDS[logo.kind].toLowerCase()}`,
     kind: logo.kind, kindLabel: KINDS[logo.kind], description: logo.description,
     file, previewFile, format, isVector, containsRaster, bytes: statSync(path).size, sha256: hash, ...size,
-    ...(shown ? { display: { light: { file: shown.light.file, aspect: shown.light.aspect, recoloured: shown.light.recoloured }, dark: { file: shown.dark.file, aspect: shown.dark.aspect, recoloured: shown.dark.recoloured } } } : {}),
+    ...(display ? { display } : {}),
+    ...(reconstruction ? { reconstruction } : {}),
     publisher: logo.publisher, sourceUrl: logo.sourceUrl, sourcePage: logo.pageUrl,
     ...(logo.locator ? { sourceLocator: logo.locator } : {}), observedDate: logo.retrieved,
     ...(logo.notes ? { notes: logo.notes } : {}),
@@ -172,6 +192,7 @@ for (const [rosterName, hallIds] of hallIdsOf) {
   departments.push(department)
 }
 departments.sort((a, b) => a.name.localeCompare(b.name, 'en-CA', { numeric: true }))
+if (unmatched.size) fail(`Reconstructions without a published emblem: ${[...unmatched].join(', ')}`)
 const ids = new Set()
 for (const department of departments) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(department.id)) fail(`${department.rosterName}: id ${department.id}`)

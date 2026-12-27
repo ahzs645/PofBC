@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BC fire emblems: parametric redraw</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c8202a' d='M32 26c-3-6-8-13-13-18 8-4 18-4 26 0-5 5-10 12-13 18Zm6 6c6-3 13-8 18-13 4 8 4 18 0 26-5-5-12-10-18-13Zm-6 6c3 6 8 13 13 18-8 4-18 4-26 0 5-5 10-12 13-18Zm-6-6c-6 3-13 8-18 13-4-8-4-18 0-26 5 5 12 10 18 13Z'/%3E%3C/svg%3E">
+<style>/*FONTS*//*CSS*/</style></head>
+<body>
+<nav id="directory" class="wrap" hidden><a href="../?view=fire-departments">← Fire departments</a></nav>
+<section class="wrap arm" aria-labelledby="h">
+  <div class="say"><h1 id="h">One arm draws most of BC’s fire crests</h1>
+    <p><b>%WITHCROSS% of the %N% published emblems carry a Florian cross.</b> It is always a single arm turned four times, a disc over the middle, and outlines stacked behind it. Nine numbers set the arm’s shape.</p>
+    <p>The grey lines are every arm solved from the published art. Move a slider to shape your own, or start from one of the common patterns.</p>
+    <div class="row"><button class="go" id="new">Start an emblem from this arm</button></div></div>
+  <figure><svg id="armfig" viewBox="-130 -130 260 260" role="img" aria-label="Cross built from one arm, with its construction points marked"></svg></figure>
+  <div><div class="pats" id="pats"></div><div class="sl" id="armsl"></div></div>
+</section>
+<section class="find">
+  <div class="say"><h2>What gets shared</h2>
+    <p>No single template fits them all. The median arm overlaps a typical cross by %C1%; the best five patterns reach %C5%. The rest is a smooth spread, so sliders suit it better than a set of stock shapes.</p>
+    <p>Pick a layout or a kit drawing to see which departments use it.</p></div>
+  <div><h3>Layouts</h3><div class="fam" id="fam"></div><h3 style="margin-top:1.6rem">Kit of parts, by number of emblems</h3><div class="kit" id="kit"></div></div>
+</section>
+<div class="bar" id="bar"><div class="wrap"><h3 class="num" id="n"></h3><input type="search" id="q" placeholder="Search departments" aria-label="Search departments"><span class="row" id="tags"></span><span class="sp"></span><label><input type="checkbox" id="pubt" checked>Show published art</label><label>Sort <select id="sort"><option value="name">By name</option><option value="best">Closest match first</option><option value="worst">Weakest match first</option></select></label></div></div>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<div class="foot"><div class="wrap"><p>Published art on the left of each pair, parametric redraw on the right. “% off” is the share of the picture that clearly differs from the published art, allowing one pixel of shift. %DIRECT% emblems use the shared arm directly. Where the cross was corrected by hand, select “Shared-arm version” to use the sliders. Fine detail in coats of arms, animals and scenes is simplified. The emblems belong to their departments; ask before using one.</p></div></div>
+<dialog aria-labelledby="edt"><div class="ed">
+  <header><h2 id="edt"></h2><button id="alt" aria-pressed="false" title="A simpler build of this emblem from the shared arm and kit, with sliders for every shape">Shared-arm version</button><button id="reset">Reset</button><button id="json">Download JSON</button><button class="go" id="svg">Download SVG</button><button id="close">Close</button></header>
+  <div class="stage"><figure id="pubf"><div class="pic"><img id="pub" alt=""></div><figcaption>Published</figcaption></figure><figure><div class="pic" id="ours"></div><figcaption id="cap"></figcaption></figure></div>
+  <div class="side"><div class="lay" id="lay" aria-label="Parts, back to front"></div><div class="row"><button id="dn">Send back</button><button id="up">Bring forward</button><button id="hide">Hide</button><button id="del">Delete</button><select id="add" aria-label="Add a part"></select></div><div class="pr" id="pr"></div></div>
+</div></dialog>
+<script>/*LIB*/</script><script>(()=>{/*APP*/})()</script></body></html>

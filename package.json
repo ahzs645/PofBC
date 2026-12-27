@@ -29,6 +29,7 @@
     "check:police": "node scripts/build-police-history.mjs --check && node scripts/export-police-directory.mjs --check && node --test src/police/*.test.js src/gallery/identitySubjects.test.js src/government/relatedBodies.test.js src/site/browserHistory.test.js && node scripts/check-police-render.mjs",
     "build:school-districts": "node scripts/build-school-districts.mjs",
     "build:fire-previews": "python3 scripts/build_directory_previews.py fire-departments",
+    "build:fire-emblems": "npm --prefix artwork/bc-fire-emblems run build && node scripts/build-fire-emblems.mjs && npm run build:fire-departments",
     "build:fire-departments": "npm run build:fire-previews --silent && python3 scripts/build_collected_display.py --fire && node scripts/build-fire-departments.mjs",
     "sync:first-nations": "node scripts/sync-nation-registry.mjs",
     "build:first-nations": "python3 scripts/build_directory_previews.py first-nations && node scripts/build-first-nations.mjs",

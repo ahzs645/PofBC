@@ -117,5 +117,2670 @@ export const FIRE_DISPLAY = {
    "recoloured": true
   },
   "source": "6b1abe6548146cc3fce66d79784f23473df1a9665e0fe275ccb83dd828a097d1"
+ },
+ "redraw-100-mile-house-fire-rescue--crest-2.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-100-mile-house-fire-rescue--crest-2.light.svg",
+   "aspect": 0.8892,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-100-mile-house-fire-rescue--crest-2.light.svg",
+   "aspect": 0.8892,
+   "recoloured": false
+  },
+  "source": "d16a5ed9bb1f3ab6e528aabd22cffb9d24679da2ab8d0587432679ad6f9d2404"
+ },
+ "redraw-100-mile-house-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-100-mile-house-fire-rescue--crest.light.svg",
+   "aspect": 0.8841,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-100-mile-house-fire-rescue--crest.dark.svg",
+   "aspect": 0.8841,
+   "recoloured": true
+  },
+  "source": "83083c34d474f597262fe9a583d83ffb1f3e3ec5bf941bdf04eac9cc039db1fb"
+ },
+ "redraw-108-mile-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-108-mile-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0017,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-108-mile-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0017,
+   "recoloured": false
+  },
+  "source": "e87f79adafd8daa9db6ec0d8afee11c0fa12f8a694c18fe1f02db4b4096a5338"
+ },
+ "redraw-150-mile-house-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-150-mile-house-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0056,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-150-mile-house-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0056,
+   "recoloured": true
+  },
+  "source": "221aa3f807f218fcee62e3e7f9c2160568ed488b9c8cecff7ccd6ec27b04d208"
+ },
+ "redraw-abbotsford-fire-rescue-service--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-abbotsford-fire-rescue-service--crest.light.svg",
+   "aspect": 1.002,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-abbotsford-fire-rescue-service--crest.light.svg",
+   "aspect": 1.002,
+   "recoloured": false
+  },
+  "source": "a8fa496d2732cbd2d035fa2aa742b260d9de5637a64196fb05fbc1ee3cdb0a65"
+ },
+ "redraw-agassiz-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-agassiz-fire-department--logo.light.svg",
+   "aspect": 3.329,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-agassiz-fire-department--logo.dark.svg",
+   "aspect": 3.329,
+   "recoloured": true
+  },
+  "source": "e496666b2b6ae6fb39129811dfaa2282364efb88626ac520ee694db0314d6fd3"
+ },
+ "redraw-anarchist-mountain-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-anarchist-mountain-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.4825,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-anarchist-mountain-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.4825,
+   "recoloured": false
+  },
+  "source": "a5408f4876873d22d6f137963e2b54bf7b4588ac2d2195a8d25c261c2a939817"
+ },
+ "redraw-armstrong-spallumcheen-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-armstrong-spallumcheen-fire-department--patch.light.svg",
+   "aspect": 0.941,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-armstrong-spallumcheen-fire-department--patch.light.svg",
+   "aspect": 0.941,
+   "recoloured": false
+  },
+  "source": "35e289132ff9671b060e6a9e614d19ca60acba33a73bad975fc0936654d95b30"
+ },
+ "redraw-atlin-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-atlin-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.8616,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-atlin-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.8616,
+   "recoloured": false
+  },
+  "source": "f454b9ff016acda8924fc9fd3e1f807b4de71430963d7d23ecd7e543c98d6429"
+ },
+ "redraw-bamfield-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-bamfield-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-bamfield-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "568bc09e104be9311203455aef9f2e2fc902d093a3de237e197ca800f5bf3357"
+ },
+ "redraw-barlow-creek-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-barlow-creek-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0018,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-barlow-creek-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0018,
+   "recoloured": true
+  },
+  "source": "f09ed24347e882db6f528e225814785f3225f49d74a68fdb314a4d2119e89818"
+ },
+ "redraw-barriere-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-barriere-fire-rescue--crest.light.svg",
+   "aspect": 0.9983,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-barriere-fire-rescue--crest.dark.svg",
+   "aspect": 0.9983,
+   "recoloured": true
+  },
+  "source": "6e06dcf89b80f60256a95e036d1374b240504d6587876f295c47cb4ff849ca36"
+ },
+ "redraw-baynes-lake-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-baynes-lake-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-baynes-lake-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "source": "7b426a5f147d802fa6a520cf061ee6deada9c8a81495d2ff05763d4dfedfe566"
+ },
+ "redraw-beaver-creek-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-beaver-creek-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0251,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-beaver-creek-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0251,
+   "recoloured": true
+  },
+  "source": "775b15965d521dc4b753f3dfd895df75b229aac48e3011609a3aa5087d94e6c5"
+ },
+ "redraw-beaver-creek-volunteer-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-beaver-creek-volunteer-fire-department--patch.light.svg",
+   "aspect": 1.1249,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-beaver-creek-volunteer-fire-department--patch.dark.svg",
+   "aspect": 1.1249,
+   "recoloured": false
+  },
+  "source": "f1340b51c7336973bffb7ca55e3da57f8d2479e3aaec1f6240b4e71c13f2cff8"
+ },
+ "redraw-big-white-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-big-white-fire-department--crest.light.svg",
+   "aspect": 0.7441,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-big-white-fire-department--crest.dark.svg",
+   "aspect": 0.7441,
+   "recoloured": false
+  },
+  "source": "1e1affb2ac6f4b5a16a3fc4c0d7612120d55552eb7b0f095df864229ff648167"
+ },
+ "redraw-blackpool-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-blackpool-fire-rescue--crest.light.svg",
+   "aspect": 0.9975,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-blackpool-fire-rescue--crest.dark.svg",
+   "aspect": 0.9975,
+   "recoloured": true
+  },
+  "source": "bffdaf4eb49473c940892e259b29136329d3dd12095e422213fb8b20c63da3ff"
+ },
+ "redraw-bouchie-lake-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-bouchie-lake-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9954,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-bouchie-lake-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9954,
+   "recoloured": false
+  },
+  "source": "abbfc411b9c3d8d1b4acdf66ce864d1d6c97b6062dee8859d2b8a3c83960b132"
+ },
+ "redraw-bow-horn-bay-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-bow-horn-bay-fire-department--crest.light.svg",
+   "aspect": 0.8092,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-bow-horn-bay-fire-department--crest.light.svg",
+   "aspect": 0.8092,
+   "recoloured": false
+  },
+  "source": "5b07eb7791a690ee2c28f987d2f511592ad52a8385b589dccdce4d0282266264"
+ },
+ "redraw-bowen-island-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-bowen-island-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-bowen-island-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "a542bdfeed4313b1c127f7b9a270d9a59dcf5a63ef1c317bfdd2d52ea4a2dacc"
+ },
+ "redraw-burnaby-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-burnaby-fire-department--crest.light.svg",
+   "aspect": 0.9996,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-burnaby-fire-department--crest.light.svg",
+   "aspect": 0.9996,
+   "recoloured": false
+  },
+  "source": "7d78236eb62cc3319f892bd3c2656f24e93df6b8d6681b29a5d4c870d7ad062a"
+ },
+ "redraw-bx-swan-lake-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-bx-swan-lake-fire-rescue--crest.light.svg",
+   "aspect": 0.8978,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-bx-swan-lake-fire-rescue--crest.light.svg",
+   "aspect": 0.8978,
+   "recoloured": false
+  },
+  "source": "34915442d853561f577bdf25909556d1bfb5e764c38c641d095c033a7e1bc3ac"
+ },
+ "redraw-campbell-river-fire-department--badge.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-campbell-river-fire-department--badge.light.svg",
+   "aspect": 1.0003,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-campbell-river-fire-department--badge.dark.svg",
+   "aspect": 1.0003,
+   "recoloured": true
+  },
+  "source": "3ba382e10b5159d9e714e6dddd63e7c667086f355894dacbda37e36cb9b3c2ea"
+ },
+ "redraw-charlie-lake-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-charlie-lake-fire-department--crest.light.svg",
+   "aspect": 1.1992,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-charlie-lake-fire-department--crest.dark.svg",
+   "aspect": 1.1992,
+   "recoloured": true
+  },
+  "source": "16d663459f6565438fbd27de193a788846a3e23a6efd6dfd13a6f0dd98bf5980"
+ },
+ "redraw-cherry-creek-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-cherry-creek-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-cherry-creek-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "d40ae6855dac4340dc9cc1638212978d462abb2abe79130095a526b9a0ed13cd"
+ },
+ "redraw-chetwynd-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-chetwynd-fire-department--crest.light.svg",
+   "aspect": 1.5044,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-chetwynd-fire-department--crest.light.svg",
+   "aspect": 1.5044,
+   "recoloured": false
+  },
+  "source": "a4410a896ef947c7d1b48ff1197a3bfb78fdc4d109ff737f52a8dfd0ef196b11"
+ },
+ "redraw-chilliwack-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-chilliwack-fire-department--crest.light.svg",
+   "aspect": 1.3323,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-chilliwack-fire-department--crest.dark.svg",
+   "aspect": 1.3323,
+   "recoloured": true
+  },
+  "source": "899791d3c0302bf897c2e6c312500e86a7933dd19c9559bea6a01564c5b82527"
+ },
+ "redraw-chilliwack-river-valley-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-chilliwack-river-valley-fire-department--crest.light.svg",
+   "aspect": 1.5091,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-chilliwack-river-valley-fire-department--crest.light.svg",
+   "aspect": 1.5091,
+   "recoloured": false
+  },
+  "source": "1e534563976d4159f26971e3b3f567cd269e142a3056439f8cce2169482b4306"
+ },
+ "redraw-clearwater-volunteer-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-clearwater-volunteer-fire-department--patch.light.svg",
+   "aspect": 0.9609,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-clearwater-volunteer-fire-department--patch.light.svg",
+   "aspect": 0.9609,
+   "recoloured": false
+  },
+  "source": "dec132ce56ba2ed1e721b042e575893ad1c6f3001c0e0e5c71e6b863a54e125c"
+ },
+ "redraw-coldstream-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-coldstream-fire-department--crest.light.svg",
+   "aspect": 1.001,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-coldstream-fire-department--crest.light.svg",
+   "aspect": 1.001,
+   "recoloured": false
+  },
+  "source": "018650ed3593153b905086a3df56576a3b6663eb6c0dcca8ea67f7add27fe73a"
+ },
+ "redraw-colwood-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-colwood-fire-rescue--crest.light.svg",
+   "aspect": 0.9145,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-colwood-fire-rescue--crest.light.svg",
+   "aspect": 0.9145,
+   "recoloured": false
+  },
+  "source": "e4a03015492f6b609a6ef885c4e2a79ab56ed7aea75c811461fd168245615f86"
+ },
+ "redraw-comox-fire-rescue--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-comox-fire-rescue--logo.light.svg",
+   "aspect": 0.9752,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-comox-fire-rescue--logo.dark.svg",
+   "aspect": 0.9752,
+   "recoloured": true
+  },
+  "source": "4b746437506781c932276762d75cdc0517b62c11bcc3db74b1c08873a76e5573"
+ },
+ "redraw-comox-fire-rescue--wordmark.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-comox-fire-rescue--wordmark.light.svg",
+   "aspect": 1.3674,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-comox-fire-rescue--wordmark.dark.svg",
+   "aspect": 1.3674,
+   "recoloured": true
+  },
+  "source": "5ff762cc07036643f86e181dcab152bb933fccacfbdc05f05f32e39df7931efd"
+ },
+ "redraw-coombs-hilliers-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-coombs-hilliers-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.6493,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-coombs-hilliers-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.6493,
+   "recoloured": false
+  },
+  "source": "3d3bdfd1caf9736de69acec57e9c3e829325602aa1f8dc13090247b59d1b4c47"
+ },
+ "redraw-courtenay-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-courtenay-fire-department--crest.light.svg",
+   "aspect": 1.0679,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-courtenay-fire-department--crest.light.svg",
+   "aspect": 1.0679,
+   "recoloured": false
+  },
+  "source": "77ef1bba8e5c386f349a5bf9dc85a474823327c34c787d01d82f5fc08141c0e4"
+ },
+ "redraw-cowichan-bay-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-cowichan-bay-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-cowichan-bay-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "b12d7c95c355ca789fbd1d317d4d929beb733b86cd7e439a14e527e526014b94"
+ },
+ "redraw-cranberry-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-cranberry-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0095,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-cranberry-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0095,
+   "recoloured": false
+  },
+  "source": "e84132b1249bf6868499a89c0920795c0d2ed1c8ebaae0e0bd95a5b1f750d20e"
+ },
+ "redraw-creston-valley-fire-service--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-creston-valley-fire-service--crest.light.svg",
+   "aspect": 1.0388,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-creston-valley-fire-service--crest.light.svg",
+   "aspect": 1.0388,
+   "recoloured": false
+  },
+  "source": "a4220e74dcc4b0137696959bbe418572497421a4f5013607fa8ffcbdabfc8e07"
+ },
+ "redraw-cultus-lake-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-cultus-lake-fire-department--crest.light.svg",
+   "aspect": 1.2021,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-cultus-lake-fire-department--crest.dark.svg",
+   "aspect": 1.2021,
+   "recoloured": true
+  },
+  "source": "e2fdb141ff2d7345a8e7a1a074c80226b3d16abdecb8bf03b03ca687398631ab"
+ },
+ "redraw-dashwood-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-dashwood-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.981,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-dashwood-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.981,
+   "recoloured": false
+  },
+  "source": "074322d6b3be0640a3a46b226814bb366e482bdde6efd8c7834c72cfd350bd98"
+ },
+ "redraw-dawson-creek-fire-rescue--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-dawson-creek-fire-rescue--patch.light.svg",
+   "aspect": 0.7459,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-dawson-creek-fire-rescue--patch.light.svg",
+   "aspect": 0.7459,
+   "recoloured": false
+  },
+  "source": "06029e81ae19ea0af5c2f25bfe44e9a1a250d6630a90cefe03b2adec500b6d6b"
+ },
+ "redraw-dease-lake-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-dease-lake-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0006,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-dease-lake-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0006,
+   "recoloured": true
+  },
+  "source": "406cdd4b7bff2f3e994c506c7f9a9e11b21e079a04f886a71ea035d7596ec20e"
+ },
+ "redraw-deka-lake-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-deka-lake-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9975,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-deka-lake-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9975,
+   "recoloured": false
+  },
+  "source": "a57bf1fe016ace52afb419844f2159e1f27da13267c989b0ac9d7d88b2f82217"
+ },
+ "redraw-delta-fire-emergency-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-delta-fire-emergency-services--crest.light.svg",
+   "aspect": 0.9996,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-delta-fire-emergency-services--crest.light.svg",
+   "aspect": 0.9996,
+   "recoloured": false
+  },
+  "source": "b3c6a1fb155cbf3de74c990ff32b301d29de256bf6865d69b6b5c648700f11f5"
+ },
+ "redraw-denman-island-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-denman-island-fire-rescue--crest.light.svg",
+   "aspect": 0.9981,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-denman-island-fire-rescue--crest.dark.svg",
+   "aspect": 0.9981,
+   "recoloured": false
+  },
+  "source": "0223bf38925cb9f6ec492437dddaa10589aa65f91277944c8ab75a05d1899307"
+ },
+ "redraw-district-of-hope-fire-department--crest-2.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-district-of-hope-fire-department--crest-2.light.svg",
+   "aspect": 0.9983,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-district-of-hope-fire-department--crest-2.dark.svg",
+   "aspect": 0.9983,
+   "recoloured": false
+  },
+  "source": "d2d707f1640d08a64cbe19a9b3adb44a6ada18cc50f80605b4dd06e235f945e2"
+ },
+ "redraw-district-of-hope-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-district-of-hope-fire-department--crest.light.svg",
+   "aspect": 1.0071,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-district-of-hope-fire-department--crest.dark.svg",
+   "aspect": 1.0071,
+   "recoloured": true
+  },
+  "source": "61127ef1a69956b9da8e3564493f2d4521280d685432bd5d847ac1711499c4a9"
+ },
+ "redraw-district-of-north-vancouver-fire-and-rescue-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-district-of-north-vancouver-fire-and-rescue-services--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-district-of-north-vancouver-fire-and-rescue-services--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "6eb97fcf625a7205e1c5437a5def9d1c415d78dbd97dfab927a1c6ed12207049"
+ },
+ "redraw-east-sooke-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-east-sooke-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-east-sooke-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "258940d61d2c325b9c97f9585ffeac6c79caa8cd276480c7cabdd9acdef9c296"
+ },
+ "redraw-edgewater-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-edgewater-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-edgewater-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "source": "e607eca1aa5ff8667dd52b5b35bc9bb148cf09257743784aeabef7adb23bc72c"
+ },
+ "redraw-elkford-fire-and-emergency-services--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-elkford-fire-and-emergency-services--patch.light.svg",
+   "aspect": 0.8029,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-elkford-fire-and-emergency-services--patch.light.svg",
+   "aspect": 0.8029,
+   "recoloured": false
+  },
+  "source": "6be0fa283c9a73451971196295521a2fb3121793dd41f803ef19d9943f383837"
+ },
+ "redraw-elko-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-elko-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-elko-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "source": "cb9a32ff1b364239a4c09171cdcea460625f75ed5e93fb4b563c6f282d92dda5"
+ },
+ "redraw-ellison-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-ellison-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-ellison-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "fec624c0148146808f88326309c494f26375bf913bdc41a9b36b4e4f71762612"
+ },
+ "redraw-enderby-and-district-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-enderby-and-district-fire-department--crest.light.svg",
+   "aspect": 1.103,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-enderby-and-district-fire-department--crest.dark.svg",
+   "aspect": 1.103,
+   "recoloured": true
+  },
+  "source": "4be3853937e2b66dd4df4535b9b6e1d7d3985f337251424385cc100c1cb74b0f"
+ },
+ "redraw-errington-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-errington-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9152,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-errington-volunteer-fire-department--crest.dark.svg",
+   "aspect": 0.9152,
+   "recoloured": true
+  },
+  "source": "e60f3beafcaf71df531faa9dbee85156b0a2e763995a0f92253efc128798d811"
+ },
+ "redraw-erris-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-erris-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9946,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-erris-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9946,
+   "recoloured": false
+  },
+  "source": "d22d2c848081d4d54e756fb45185b7b7aeef2925a164e10e162ebea2af9023ba"
+ },
+ "redraw-esquimalt-fire-rescue-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-esquimalt-fire-rescue-services--crest.light.svg",
+   "aspect": 0.9898,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-esquimalt-fire-rescue-services--crest.light.svg",
+   "aspect": 0.9898,
+   "recoloured": false
+  },
+  "source": "95c92a3dc79d58ac5fb681f1c37a822d78043548737cbd86cd3c40140a64bfaa"
+ },
+ "redraw-extension-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-extension-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.178,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-extension-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.178,
+   "recoloured": false
+  },
+  "source": "bee05e8e91cf27d18d48b96f95be6774778e17790e97649d0f4612c4d9b9a973"
+ },
+ "redraw-fairmont-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-fairmont-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-fairmont-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "source": "b375eaa608a760eb5f07a7d7387dd64b339e1a78e7114e8819e53e0ce1a495f4"
+ },
+ "redraw-fanny-bay-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-fanny-bay-fire-department--crest.light.svg",
+   "aspect": 1.3288,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-fanny-bay-fire-department--crest.light.svg",
+   "aspect": 1.3288,
+   "recoloured": false
+  },
+  "source": "a2e51ba7fdbef0eb7bcbf094ffb25ef3a667e1e31464e6c03ad5e04c8c41b484"
+ },
+ "redraw-ferndale-tabor-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-ferndale-tabor-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-ferndale-tabor-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "5dd358a4ec8ec168c8e68f1631b1ac6049334df6648ab6ddfb9391da5f1e37ef"
+ },
+ "redraw-forest-grove-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-forest-grove-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0004,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-forest-grove-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0004,
+   "recoloured": false
+  },
+  "source": "2b51a05774ab9faa3670d69d9f88fa25c522fc3aa4593f1b88f40d81666b87a4"
+ },
+ "redraw-fort-st-james-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-fort-st-james-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.2179,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-fort-st-james-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.2179,
+   "recoloured": false
+  },
+  "source": "f31e5b6b8e6afd3ffb996d39b7e81e71ab8c2e3d0fe6b35ac1732b954449f767"
+ },
+ "redraw-fort-st-john-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-fort-st-john-fire-department--crest.light.svg",
+   "aspect": 0.9922,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-fort-st-john-fire-department--crest.light.svg",
+   "aspect": 0.9922,
+   "recoloured": false
+  },
+  "source": "a7e84d6a438ee5433c9736515b03c4f2d7cbb22c49db260827b671594808f789"
+ },
+ "redraw-gabriola-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-gabriola-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.6398,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-gabriola-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.6398,
+   "recoloured": true
+  },
+  "source": "f0e9642b5f69bd09fd80df6b490f94ec91730f6d90e96c33b4c7a3f427de32e9"
+ },
+ "redraw-gabriola-volunteer-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-gabriola-volunteer-fire-department--logo.light.svg",
+   "aspect": 1.0021,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-gabriola-volunteer-fire-department--logo.light.svg",
+   "aspect": 1.0021,
+   "recoloured": false
+  },
+  "source": "d4e054dca2fc6d15ba2335b970a1a2c1be08345299c90e81afe29ee5d3641227"
+ },
+ "redraw-galiano-island-volunteer-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-galiano-island-volunteer-fire-department--logo.light.svg",
+   "aspect": 0.9995,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-galiano-island-volunteer-fire-department--logo.dark.svg",
+   "aspect": 0.9995,
+   "recoloured": false
+  },
+  "source": "e15777329c54bcd1f8e23d613d18c1951c51f531ed917e84dceddee9345b8b50"
+ },
+ "redraw-gibsons-and-district-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-gibsons-and-district-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.4756,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-gibsons-and-district-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.4756,
+   "recoloured": false
+  },
+  "source": "aa7cfc16b67630272ffa065fc494e977c55472a04df87a03713b9b3c9c2eb088"
+ },
+ "redraw-gillies-bay-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-gillies-bay-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.3002,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-gillies-bay-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.3002,
+   "recoloured": false
+  },
+  "source": "845f217a37f46cad72b4aeb586a407e02da20fbe75541310ef2108661aaf6db7"
+ },
+ "redraw-grand-forks-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-grand-forks-fire-rescue--crest.light.svg",
+   "aspect": 1.0034,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-grand-forks-fire-rescue--crest.light.svg",
+   "aspect": 1.0034,
+   "recoloured": false
+  },
+  "source": "f3de1240710583bcbf05c78a28af7bb170f00c1b777c7ed6a95e270729edea32"
+ },
+ "redraw-haisla-fire-rescue--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-haisla-fire-rescue--logo.light.svg",
+   "aspect": 1.0107,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-haisla-fire-rescue--logo.dark.svg",
+   "aspect": 1.0107,
+   "recoloured": false
+  },
+  "source": "97798e34f8dea1a74f23d7da955ec71c8c08486b3cd824607e6dd162937e7b59"
+ },
+ "redraw-halfmoon-bay-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-halfmoon-bay-fire-department--crest.light.svg",
+   "aspect": 1.5189,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-halfmoon-bay-fire-department--crest.dark.svg",
+   "aspect": 1.5189,
+   "recoloured": true
+  },
+  "source": "e42a9c7a81553b7c8724c238c25ac5641a452441ea0a7fec2649eff0e590c1e6"
+ },
+ "redraw-harrison-hot-springs-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-harrison-hot-springs-fire-department--patch.light.svg",
+   "aspect": 1.006,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-harrison-hot-springs-fire-department--patch.dark.svg",
+   "aspect": 1.006,
+   "recoloured": true
+  },
+  "source": "346a91d00ab9be6212f6605cdd937b6929bda329716f6514c967b9b26f503603"
+ },
+ "redraw-hazelton-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-hazelton-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9997,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-hazelton-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9997,
+   "recoloured": false
+  },
+  "source": "b387cba9dbe20e3c5b9d8d074d18e799b17e916867dc417508bdfc6aa470a301"
+ },
+ "redraw-hornby-island-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-hornby-island-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-hornby-island-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "509129efba37ff51ab62e23afd6f9ba8a84e53f7129842a873a3bfcf75447147"
+ },
+ "redraw-hosmer-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-hosmer-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-hosmer-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "source": "a79b2fbbc46ca4d684497853247cd194dd65a800ac4f07f98135123b53ab88d4"
+ },
+ "redraw-hudsons-hope-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-hudsons-hope-fire-rescue--crest.light.svg",
+   "aspect": 1.4436,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-hudsons-hope-fire-rescue--crest.light.svg",
+   "aspect": 1.4436,
+   "recoloured": false
+  },
+  "source": "12988d0a4cc9c7eb843f1a43ec9ee13d40e336f30f820ee602a13ee53e8705af"
+ },
+ "redraw-interlakes-volunteer-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-interlakes-volunteer-fire-department--patch.light.svg",
+   "aspect": 1.1603,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-interlakes-volunteer-fire-department--patch.dark.svg",
+   "aspect": 1.1603,
+   "recoloured": false
+  },
+  "source": "188708d842c87f720c888ea3dfd1c2cece316cdde5eba6d92634391eacdcd184"
+ },
+ "redraw-invermere-fire-rescue--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-invermere-fire-rescue--patch.light.svg",
+   "aspect": 0.8748,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-invermere-fire-rescue--patch.light.svg",
+   "aspect": 0.8748,
+   "recoloured": false
+  },
+  "source": "2238c32c3d0feec9dfbe6e5cc9528a2cfadbcbdb14372a90ed44e0354979333a"
+ },
+ "redraw-jaffray-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-jaffray-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-jaffray-fire-department--patch.light.svg",
+   "aspect": 1.2989,
+   "recoloured": false
+  },
+  "source": "e4a71bb36bdd45ace35972608fd527c56501e9ca97486b774eb6ddd3bbd98c73"
+ },
+ "redraw-joe-rich-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-joe-rich-fire-rescue--crest.light.svg",
+   "aspect": 1.5517,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-joe-rich-fire-rescue--crest.dark.svg",
+   "aspect": 1.5517,
+   "recoloured": false
+  },
+  "source": "90108f31906185e3db60fd47f8b0eec9f3564b08e9e2b108f8e2543cd15bb4b4"
+ },
+ "redraw-kaleden-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-kaleden-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.3543,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-kaleden-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.3543,
+   "recoloured": true
+  },
+  "source": "d4799028ab54eb87439a672dcc2be592280980c9178bebadd9968e7b18ef06be"
+ },
+ "redraw-kamloops-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-kamloops-fire-rescue--crest.light.svg",
+   "aspect": 0.9943,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-kamloops-fire-rescue--crest.light.svg",
+   "aspect": 0.9943,
+   "recoloured": false
+  },
+  "source": "469442b4833353ee76924e527c8c55940e7f4432030dee345c975ea5c8eebdc5"
+ },
+ "redraw-kaslo-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-kaslo-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9997,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-kaslo-volunteer-fire-department--crest.dark.svg",
+   "aspect": 0.9997,
+   "recoloured": true
+  },
+  "source": "6e509241e06b70c854feb7bccaec8612ccdbe04e129cd7938053a627c66febef"
+ },
+ "redraw-keremeos-and-district-volunteer-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-keremeos-and-district-volunteer-fire-department--logo.light.svg",
+   "aspect": 1.2262,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-keremeos-and-district-volunteer-fire-department--logo.dark.svg",
+   "aspect": 1.2262,
+   "recoloured": true
+  },
+  "source": "04384cf6864b2b2be2f572a6508d94aef9468ca9472e12befd601df1888b7140"
+ },
+ "redraw-kersley-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-kersley-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.3218,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-kersley-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.3218,
+   "recoloured": false
+  },
+  "source": "23d3f39c0cb7444d5750ed46f1e86c737d7bc56154dcb06314ab9c6447387a7b"
+ },
+ "redraw-kimberley-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-kimberley-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-kimberley-fire-department--crest.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "16818d21dc3c398c2e39f890b41e8a7cf6693c55ea7b72423ff02409d8856553"
+ },
+ "redraw-kitimat-fire-and-ambulance-service--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-kitimat-fire-and-ambulance-service--crest.light.svg",
+   "aspect": 0.851,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-kitimat-fire-and-ambulance-service--crest.light.svg",
+   "aspect": 0.851,
+   "recoloured": false
+  },
+  "source": "0164d36612d6659818bd5ef3c9e5a3ad009a521a0c7e036b1d381b3579ba3878"
+ },
+ "redraw-lac-la-hache-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lac-la-hache-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0384,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lac-la-hache-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0384,
+   "recoloured": true
+  },
+  "source": "ece9eaaa094237bf4b181b4c0c2834b3fb81b819432326b520fef46fdc6d8f71"
+ },
+ "redraw-lake-cowichan-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lake-cowichan-fire-department--logo.light.svg",
+   "aspect": 1.3337,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lake-cowichan-fire-department--logo.dark.svg",
+   "aspect": 1.3337,
+   "recoloured": true
+  },
+  "source": "4b9a412b881e68653d3d977ef66d82ff9f50652b6ff911f1184b7a7d04a36e8c"
+ },
+ "redraw-langford-fire-rescue--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-langford-fire-rescue--patch.light.svg",
+   "aspect": 0.9188,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-langford-fire-rescue--patch.dark.svg",
+   "aspect": 0.9188,
+   "recoloured": false
+  },
+  "source": "b8173a6d2396f21cf7dd060afa60637b68e891d25a99ee33479af1d1e8c500bc"
+ },
+ "redraw-langley-city-fire-rescue-service--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-langley-city-fire-rescue-service--crest.light.svg",
+   "aspect": 1.0594,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-langley-city-fire-rescue-service--crest.dark.svg",
+   "aspect": 1.0594,
+   "recoloured": true
+  },
+  "source": "f8d23ab1440c710257fa29561bb60307804dd5bee162335ebd5d749d9653a9d9"
+ },
+ "redraw-lasqueti-island-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lasqueti-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9203,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lasqueti-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9203,
+   "recoloured": false
+  },
+  "source": "9b136c05438feab9c788397edb9ee7ad3c960350e6174d45f5b497342e33a65d"
+ },
+ "redraw-lavington-fire-hall--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lavington-fire-hall--crest.light.svg",
+   "aspect": 1.0004,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lavington-fire-hall--crest.light.svg",
+   "aspect": 1.0004,
+   "recoloured": false
+  },
+  "source": "15375c48756862c31fabc23fb2b254015d4a361cdcddbfc723d1cb2caae48f8a"
+ },
+ "redraw-laxgalts-ap-fire-and-rescue--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-laxgalts-ap-fire-and-rescue--patch.light.svg",
+   "aspect": 1.0667,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-laxgalts-ap-fire-and-rescue--patch.light.svg",
+   "aspect": 1.0667,
+   "recoloured": false
+  },
+  "source": "e6978077fbebc92a13afae7928deefa9e5feee747ef11b940552405d42368a4e"
+ },
+ "redraw-lillooet-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lillooet-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lillooet-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "9baec464cf889ba3699df4692db14ee1c0536c259784f3396b2590bbbc5e96dd"
+ },
+ "redraw-lions-bay-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lions-bay-fire-rescue--crest.light.svg",
+   "aspect": 0.8806,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lions-bay-fire-rescue--crest.dark.svg",
+   "aspect": 0.8806,
+   "recoloured": false
+  },
+  "source": "68397ec1a13f5db509d2dab7746a48ecf4682103eefd4b65156cbd08a1fbc2d8"
+ },
+ "redraw-little-fort-fire-department--badge.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-little-fort-fire-department--badge.light.svg",
+   "aspect": 0.9992,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-little-fort-fire-department--badge.dark.svg",
+   "aspect": 0.9992,
+   "recoloured": true
+  },
+  "source": "5c988a598254e101e6785784e142b7aa34babb8ac4f39c13e7650156b83df451"
+ },
+ "redraw-lone-butte-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lone-butte-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0408,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lone-butte-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0408,
+   "recoloured": false
+  },
+  "source": "170ba209742c1198e4d43b26f48ab4ef1aa5874f28a533d4b6b97efe83499123"
+ },
+ "redraw-loon-lake-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-loon-lake-fire-department--crest.light.svg",
+   "aspect": 0.9961,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-loon-lake-fire-department--crest.light.svg",
+   "aspect": 0.9961,
+   "recoloured": false
+  },
+  "source": "e5a11910b0596dd99747542d3c72df1135a868a1f6aaa0d5f37cff97c1d71120"
+ },
+ "redraw-lumby-and-district-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lumby-and-district-fire-department--crest.light.svg",
+   "aspect": 0.9246,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lumby-and-district-fire-department--crest.dark.svg",
+   "aspect": 0.9246,
+   "recoloured": true
+  },
+  "source": "a7fb4a27639a2a7895b5efca5e5e46b2b9ddb334044dbc03d2373aed721dade6"
+ },
+ "redraw-lytton-fire-and-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-lytton-fire-and-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-lytton-fire-and-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "034ca149c7ec960842d22446018a0e565e2eb9d5c05c8ebb7debb0ed2b4ebbcc"
+ },
+ "redraw-mackenzie-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-mackenzie-fire-department--patch.light.svg",
+   "aspect": 0.9933,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-mackenzie-fire-department--patch.light.svg",
+   "aspect": 0.9933,
+   "recoloured": false
+  },
+  "source": "ad88e4850b4fa5187ea5e19935854ce30d05cb86f8d302eeaff6fc7784eb8bde"
+ },
+ "redraw-malahat-volunteer-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-malahat-volunteer-fire-department--logo.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-malahat-volunteer-fire-department--logo.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "a367e8ae83b2dcd045a8b13b0b6867414976565a7ed1c5f0408a1f37812334b5"
+ },
+ "redraw-malaspina-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-malaspina-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.8858,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-malaspina-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.8858,
+   "recoloured": false
+  },
+  "source": "4fef4fb19a2d3e86e38853058e8f456f87f73943373b7fb96321ae89739458c3"
+ },
+ "redraw-maple-ridge-fire-rescue--wordmark.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-maple-ridge-fire-rescue--wordmark.light.svg",
+   "aspect": 2.6727,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-maple-ridge-fire-rescue--wordmark.light.svg",
+   "aspect": 2.6727,
+   "recoloured": false
+  },
+  "source": "9604174ceccfc4c3fe879d73cea00ac65e3de47b816ada52cd531eeb07390c3e"
+ },
+ "redraw-mayne-island-fire-rescue--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-mayne-island-fire-rescue--logo.light.svg",
+   "aspect": 0.995,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-mayne-island-fire-rescue--logo.light.svg",
+   "aspect": 0.995,
+   "recoloured": false
+  },
+  "source": "a96a74baf5a72798d4f9e540685ce0e5b7c386c53b1ee5269c09d93a82e68193"
+ },
+ "redraw-mclure-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-mclure-fire-department--crest.light.svg",
+   "aspect": 1.1438,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-mclure-fire-department--crest.dark.svg",
+   "aspect": 1.1438,
+   "recoloured": false
+  },
+  "source": "7231621a27735a3436defb9345f37484b36c026f7629c4260e5a554507cd7251"
+ },
+ "redraw-merritt-fire-rescue-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-merritt-fire-rescue-department--crest.light.svg",
+   "aspect": 1.0001,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-merritt-fire-rescue-department--crest.light.svg",
+   "aspect": 1.0001,
+   "recoloured": false
+  },
+  "source": "147c50739cfa07c1eb1c81389eb5cc5dd98bb1ad71e61149f54a54e4fe269545"
+ },
+ "redraw-midway-volunteer-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-midway-volunteer-fire-department--patch.light.svg",
+   "aspect": 0.9152,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-midway-volunteer-fire-department--patch.dark.svg",
+   "aspect": 0.9152,
+   "recoloured": true
+  },
+  "source": "a48768892647fb5cc237fee6bf50dd26fa008a4711d788d48ef91e4ca321c693"
+ },
+ "redraw-mill-bay-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-mill-bay-fire-department--logo.light.svg",
+   "aspect": 0.9872,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-mill-bay-fire-department--logo.light.svg",
+   "aspect": 0.9872,
+   "recoloured": false
+  },
+  "source": "ff838616bf2fd37b28918f35a0396d2b17fcce532525622a16211adefd20f6ab"
+ },
+ "redraw-miocene-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-miocene-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0204,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-miocene-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0204,
+   "recoloured": false
+  },
+  "source": "c9807934dd01af00778f30d7af6dad55b77f6267bbd1159d2deec7765055e0d5"
+ },
+ "redraw-moberly-lake-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-moberly-lake-fire-department--crest.light.svg",
+   "aspect": 0.997,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-moberly-lake-fire-department--crest.dark.svg",
+   "aspect": 0.997,
+   "recoloured": false
+  },
+  "source": "4f56eef58e8c8723da5fee4a248e4c9333905fcc49caa791112c40589304a720"
+ },
+ "redraw-nakusp-volunteer-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-nakusp-volunteer-fire-department--logo.light.svg",
+   "aspect": 0.9977,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-nakusp-volunteer-fire-department--logo.dark.svg",
+   "aspect": 0.9977,
+   "recoloured": true
+  },
+  "source": "32527b802e7536724274f2554379c4825fa3b32bb5c65dc5400286800005fd7e"
+ },
+ "redraw-nanaimo-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-nanaimo-fire-rescue--crest.light.svg",
+   "aspect": 1.0034,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-nanaimo-fire-rescue--crest.light.svg",
+   "aspect": 1.0034,
+   "recoloured": false
+  },
+  "source": "bbae0bb5c1cb73f869fb301daf36a4ef8c5067cc794f90ba1adbe1429293a2e6"
+ },
+ "redraw-naramata-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-naramata-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9979,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-naramata-volunteer-fire-department--crest.dark.svg",
+   "aspect": 0.9979,
+   "recoloured": true
+  },
+  "source": "6679b17d5e267e73c78ae56756e7ac6545d67601e800d7254c50b8368c710a7c"
+ },
+ "redraw-nelson-fire-and-rescue-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-nelson-fire-and-rescue-services--crest.light.svg",
+   "aspect": 0.9116,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-nelson-fire-and-rescue-services--crest.light.svg",
+   "aspect": 0.9116,
+   "recoloured": false
+  },
+  "source": "f9bfe14d9358b1e186444d3fcc8c7bff280efd0bd3e16d855f8532027ba00359"
+ },
+ "redraw-new-westminster-fire-and-rescue-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-new-westminster-fire-and-rescue-services--crest.light.svg",
+   "aspect": 1.1137,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-new-westminster-fire-and-rescue-services--crest.dark.svg",
+   "aspect": 1.1137,
+   "recoloured": true
+  },
+  "source": "e123834b41cd8cf8753f8702831ce7320ab23d4d4044d133a1dc37ffc154d50f"
+ },
+ "redraw-north-cedar-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-north-cedar-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9913,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-north-cedar-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9913,
+   "recoloured": false
+  },
+  "source": "f8b9d6720b83f0157b0d69a3ea3417a8f1da8928339b9acf10e19d61f751952d"
+ },
+ "redraw-north-cowichan-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-north-cowichan-fire-department--crest.light.svg",
+   "aspect": 1.0551,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-north-cowichan-fire-department--crest.dark.svg",
+   "aspect": 1.0551,
+   "recoloured": true
+  },
+  "source": "eb0652f253bc98e9efe8d209472dbc3ab4ff837eb3812b60b0895cd233ac15b0"
+ },
+ "redraw-north-oyster-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-north-oyster-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-north-oyster-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "994b475daf93ae3e312db96c243b00bd90e5e3236aa24f1f6b93349c9448c196"
+ },
+ "redraw-north-vancouver-city-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-north-vancouver-city-fire-department--crest.light.svg",
+   "aspect": 0.9901,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-north-vancouver-city-fire-department--crest.light.svg",
+   "aspect": 0.9901,
+   "recoloured": false
+  },
+  "source": "f712afa7bcb8a0bdaab1cd212eac3523053bc4b3d7366085f9feb70536fc9730"
+ },
+ "redraw-north-westside-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-north-westside-fire-rescue--crest.light.svg",
+   "aspect": 1.0267,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-north-westside-fire-rescue--crest.light.svg",
+   "aspect": 1.0267,
+   "recoloured": false
+  },
+  "source": "fbc0023da0809922642d4a275b99c258dd1222de5111e92d2a1bbe39b7fc906f"
+ },
+ "redraw-northside-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-northside-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9901,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-northside-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9901,
+   "recoloured": false
+  },
+  "source": "6123e9435fddd069e6922a8256878404e768147e8b521b1dff93068ce32ca9cf"
+ },
+ "redraw-oak-bay-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-oak-bay-fire-department--logo.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-oak-bay-fire-department--logo.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "575ca53887f78312c8c984d06ffce1fcf30b606325918701472b28804029bb2a"
+ },
+ "redraw-oak-bay-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-oak-bay-fire-department--patch.light.svg",
+   "aspect": 0.8311,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-oak-bay-fire-department--patch.dark.svg",
+   "aspect": 0.8311,
+   "recoloured": false
+  },
+  "source": "998d6f7aa58cf5eac04215395b10f4e12326a40868d7fa49c6a42c6f1a488187"
+ },
+ "redraw-okanagan-falls-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-okanagan-falls-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.3481,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-okanagan-falls-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.3481,
+   "recoloured": false
+  },
+  "source": "0f79ead885b87fdd74446406b7bfb8cc8b9b8c0f3e8b93dd93f1aff3a9eaaaac"
+ },
+ "redraw-oliver-and-district-fire-department--badge.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-oliver-and-district-fire-department--badge.light.svg",
+   "aspect": 1.0023,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-oliver-and-district-fire-department--badge.light.svg",
+   "aspect": 1.0023,
+   "recoloured": false
+  },
+  "source": "fc5887814862ea4441b89c1c6a5b02c049ef0440b7f4216a34748a3a1c9536b5"
+ },
+ "redraw-osoyoos-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-osoyoos-fire-rescue--crest.light.svg",
+   "aspect": 0.999,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-osoyoos-fire-rescue--crest.light.svg",
+   "aspect": 0.999,
+   "recoloured": false
+  },
+  "source": "7fe7196b900b224cbc0d8719bbe983a14eb8ab24f9c4925797fe9ee4ae09b859"
+ },
+ "redraw-otter-point-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-otter-point-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9982,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-otter-point-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9982,
+   "recoloured": false
+  },
+  "source": "8fd8dc8d4a4f49a72f918e658cedc87d2bf4ebf28a217fbf774208a833862996"
+ },
+ "redraw-oyster-river-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-oyster-river-fire-rescue--crest.light.svg",
+   "aspect": 0.9984,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-oyster-river-fire-rescue--crest.light.svg",
+   "aspect": 0.9984,
+   "recoloured": false
+  },
+  "source": "72fcab69de4b68019dc2e9640674fbc7f3e6ebe25d07ab97b5a28c17e6768e1e"
+ },
+ "redraw-panorama-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-panorama-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-panorama-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "source": "951e271c8962d0092914f3453073ccac41ea9987706c3562f8519000353d1871"
+ },
+ "redraw-parksville-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-parksville-fire-department--crest.light.svg",
+   "aspect": 1.4996,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-parksville-fire-department--crest.light.svg",
+   "aspect": 1.4996,
+   "recoloured": false
+  },
+  "source": "e7cd59461d03f82d335e3870319e67d49ee3735d0eb8d9e1bc696ef0737563af"
+ },
+ "redraw-peachland-fire-and-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-peachland-fire-and-rescue--crest.light.svg",
+   "aspect": 0.9652,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-peachland-fire-and-rescue--crest.light.svg",
+   "aspect": 0.9652,
+   "recoloured": false
+  },
+  "source": "838d232c2080efa195202b42c54f1c32239844413a44c544065418c91f0a614f"
+ },
+ "redraw-pender-harbour-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-pender-harbour-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.008,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-pender-harbour-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.008,
+   "recoloured": false
+  },
+  "source": "74dc95d646c7d31d4df02295d823d4055e56bd04a5242c1b74cae0f9fafe9a9f"
+ },
+ "redraw-pender-island-fire-rescue--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-pender-island-fire-rescue--logo.light.svg",
+   "aspect": 1.0491,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-pender-island-fire-rescue--logo.light.svg",
+   "aspect": 1.0491,
+   "recoloured": false
+  },
+  "source": "9662be5344835f8006dccf27f1cbbd2137dedad6748a51967a3d64abe1759336"
+ },
+ "redraw-penticton-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-penticton-fire-department--patch.light.svg",
+   "aspect": 0.8702,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-penticton-fire-department--patch.light.svg",
+   "aspect": 0.8702,
+   "recoloured": false
+  },
+  "source": "2c049fdfa616a9f894ede27a5cabfe6e949c280e116376041f445180933ecafc"
+ },
+ "redraw-piers-island-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-piers-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0119,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-piers-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0119,
+   "recoloured": false
+  },
+  "source": "e179e68b0030b78c70eae5058924873f7a6bed0f780ab0d45c905757522f50b6"
+ },
+ "redraw-pilot-mountain-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-pilot-mountain-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9972,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-pilot-mountain-volunteer-fire-department--crest.dark.svg",
+   "aspect": 0.9972,
+   "recoloured": true
+  },
+  "source": "87475a836cb9f02950acc415acf50dd5bb37c0a59ec0cece24b140c33986f9c3"
+ },
+ "redraw-pitt-meadows-fire-and-rescue-service--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-pitt-meadows-fire-and-rescue-service--crest.light.svg",
+   "aspect": 0.9979,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-pitt-meadows-fire-and-rescue-service--crest.light.svg",
+   "aspect": 0.9979,
+   "recoloured": false
+  },
+  "source": "c513c594dd8a398c97c15494c3d0e6148a5c0720b9b09cd6bba325832c7fa350"
+ },
+ "redraw-port-alberni-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-port-alberni-fire-department--crest.light.svg",
+   "aspect": 1.0157,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-port-alberni-fire-department--crest.dark.svg",
+   "aspect": 1.0157,
+   "recoloured": true
+  },
+  "source": "ebf4322f4e594da6791402bb09a338446b4d0898822f9a2c77f40b9c2b78267e"
+ },
+ "redraw-port-coquitlam-fire-emergency-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-port-coquitlam-fire-emergency-services--crest.light.svg",
+   "aspect": 0.9996,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-port-coquitlam-fire-emergency-services--crest.dark.svg",
+   "aspect": 0.9996,
+   "recoloured": false
+  },
+  "source": "3a39c6b510d0e47326ab0ba9c8c2468d6b5d45f933a37b9d252cc9f4865b511d"
+ },
+ "redraw-port-hardy-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-port-hardy-fire-rescue--crest.light.svg",
+   "aspect": 0.9905,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-port-hardy-fire-rescue--crest.light.svg",
+   "aspect": 0.9905,
+   "recoloured": false
+  },
+  "source": "2b694970cf91ce8ccacb7d1e3dbb200fb941a90f362e633c5c24cd23a8586e9f"
+ },
+ "redraw-port-mcneill-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-port-mcneill-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9998,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-port-mcneill-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9998,
+   "recoloured": false
+  },
+  "source": "0edfbbcf126f5c8f3abbef0d294b4fe2cb04ca07fd5d4af992d2670f932bf8e1"
+ },
+ "redraw-port-moody-fire-rescue--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-port-moody-fire-rescue--logo.light.svg",
+   "aspect": 1.005,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-port-moody-fire-rescue--logo.light.svg",
+   "aspect": 1.005,
+   "recoloured": false
+  },
+  "source": "951468bea4df85c8d2c9a15ff4aae1f4f8f8aafa1541f942b45bbb17adcf260b"
+ },
+ "redraw-pouce-coupe-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-pouce-coupe-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-pouce-coupe-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "0e3d42f9d505d269f9e3fbbff00939142f582ea1579a4f2a1b2fbd7f158f9140"
+ },
+ "redraw-prince-george-regional-highway-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-prince-george-regional-highway-rescue--crest.light.svg",
+   "aspect": 0.9958,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-prince-george-regional-highway-rescue--crest.dark.svg",
+   "aspect": 0.9958,
+   "recoloured": false
+  },
+  "source": "69103be69d658293831d1dd7eff298c3c27d55a0232d9be18784faa6be869805"
+ },
+ "redraw-pritchard-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-pritchard-fire-department--patch.light.svg",
+   "aspect": 0.8261,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-pritchard-fire-department--patch.dark.svg",
+   "aspect": 0.8261,
+   "recoloured": false
+  },
+  "source": "745b2015fce8e9baffc62f1b7174ee665f0cf45307fee003bdb4ed30a772cfac"
+ },
+ "redraw-quadra-island-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-quadra-island-fire-department--crest.light.svg",
+   "aspect": 0.9743,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-quadra-island-fire-department--crest.dark.svg",
+   "aspect": 0.9743,
+   "recoloured": true
+  },
+  "source": "a0584c9529100a7e22ac44580dcd54344b4e794477c93cdcc0cea54e4dba2d8c"
+ },
+ "redraw-qualicum-beach-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-qualicum-beach-fire-rescue--crest.light.svg",
+   "aspect": 0.8245,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-qualicum-beach-fire-rescue--crest.light.svg",
+   "aspect": 0.8245,
+   "recoloured": false
+  },
+  "source": "ef4a62a2c3828e3e5089586bf3364fd1223697cffac4032ccd6caded7ea2b4dc"
+ },
+ "redraw-quesnel-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-quesnel-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0021,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-quesnel-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0021,
+   "recoloured": true
+  },
+  "source": "f8eeeec97cc2c1ef16ecf9daf9053dc67c7e457014f2e4e5de965bdfc45437da"
+ },
+ "redraw-revelstoke-fire-rescue-services--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-revelstoke-fire-rescue-services--patch.light.svg",
+   "aspect": 1.3402,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-revelstoke-fire-rescue-services--patch.light.svg",
+   "aspect": 1.3402,
+   "recoloured": false
+  },
+  "source": "212ad87f8dc399a417071f0802e12bec362cfa870f5b81c93909e086c8c036ed"
+ },
+ "redraw-richmond-fire-rescue--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-richmond-fire-rescue--logo.light.svg",
+   "aspect": 1.3287,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-richmond-fire-rescue--logo.light.svg",
+   "aspect": 1.3287,
+   "recoloured": false
+  },
+  "source": "c710d7a82ca7659522a4fcb1cb487a39473790aa30212c8ac8796e75508c6f84"
+ },
+ "redraw-roberts-creek-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-roberts-creek-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-roberts-creek-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "e87ab252ea16e4db4c3b5ddf396280547af935a01c87468ecd3ee19785f21948"
+ },
+ "redraw-saanich-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-saanich-fire-department--crest.light.svg",
+   "aspect": 0.7925,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-saanich-fire-department--crest.dark.svg",
+   "aspect": 0.7925,
+   "recoloured": false
+  },
+  "source": "a97933415d1306c7b745fdcab33c69a3af29647ffc328656bdd6429a3aa94910"
+ },
+ "redraw-saikuz-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-saikuz-fire-department--logo.light.svg",
+   "aspect": 0.7056,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-saikuz-fire-department--logo.dark.svg",
+   "aspect": 0.7056,
+   "recoloured": true
+  },
+  "source": "b5254554d10c01e9158345fbb1a56e8ebe9cecc40717c712d173bb67140e66aa"
+ },
+ "redraw-salt-spring-island-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-salt-spring-island-fire-rescue--crest.light.svg",
+   "aspect": 0.9993,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-salt-spring-island-fire-rescue--crest.light.svg",
+   "aspect": 0.9993,
+   "recoloured": false
+  },
+  "source": "6712c093da670cab9557ca30659a1973388489121103b0b75615c414a8aed529"
+ },
+ "redraw-sasamat-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sasamat-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9402,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sasamat-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9402,
+   "recoloured": false
+  },
+  "source": "21648747f1903f92e32e0bf8de4ae54a83ec7ca71ba14d9c30e03090773be13e"
+ },
+ "redraw-sasamat-volunteer-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sasamat-volunteer-fire-department--patch.light.svg",
+   "aspect": 1.023,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sasamat-volunteer-fire-department--patch.light.svg",
+   "aspect": 1.023,
+   "recoloured": false
+  },
+  "source": "6d6c42ce5d8572f81852c52880796132b34617a15e39759253fa547a130b8d9f"
+ },
+ "redraw-saturna-island-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-saturna-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0021,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-saturna-island-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0021,
+   "recoloured": false
+  },
+  "source": "eee188fa6bc759e314b6f020fa4db7d96f24333e249e79af9ed8f5270b1ee632"
+ },
+ "redraw-savary-island-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-savary-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-savary-island-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "296f93e61280788d5f1cbf1b50cdac2dcc6e43149cc059ddc46d4466b2696f4b"
+ },
+ "redraw-sayward-volunteer-fire-department--crest-2.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sayward-volunteer-fire-department--crest-2.light.svg",
+   "aspect": 1.0008,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sayward-volunteer-fire-department--crest-2.light.svg",
+   "aspect": 1.0008,
+   "recoloured": false
+  },
+  "source": "3e07dd69ee9b0c67452700b33db1b0622f82d060922dea7644904aca216fa3a2"
+ },
+ "redraw-sayward-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sayward-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sayward-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "ce72da2e64951152ffe4c682b7fd93cfa75b5313e847e7dde8509172e9f48930"
+ },
+ "redraw-sechelt-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sechelt-fire-department--crest.light.svg",
+   "aspect": 1.0022,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sechelt-fire-department--crest.light.svg",
+   "aspect": 1.0022,
+   "recoloured": false
+  },
+  "source": "84ab71c2a1c87a0c06ffad5da947bca7dba7357ccb31c3034f41b1734c70f50b"
+ },
+ "redraw-sechelt-fire-department--logo-2.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sechelt-fire-department--logo-2.light.svg",
+   "aspect": 4.1373,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sechelt-fire-department--logo-2.dark.svg",
+   "aspect": 4.1373,
+   "recoloured": true
+  },
+  "source": "3efae8c59f5fae89c15d9fcc993781ff411190c07ce26d340633db8d6ebea3ee"
+ },
+ "redraw-shawnigan-lake-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-shawnigan-lake-fire-department--logo.light.svg",
+   "aspect": 0.8884,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-shawnigan-lake-fire-department--logo.light.svg",
+   "aspect": 0.8884,
+   "recoloured": false
+  },
+  "source": "268a332870b217f552ce6fa5ecf2442d15a5e5ff2a1add488ab42b5525f7508d"
+ },
+ "redraw-shell-glen-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-shell-glen-fire-rescue--crest.light.svg",
+   "aspect": 1.013,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-shell-glen-fire-rescue--crest.dark.svg",
+   "aspect": 1.013,
+   "recoloured": true
+  },
+  "source": "c3efabbac4190ca8d89b3a1af18dedb8c19696ef5b8c0868cc68e987972e8ffd"
+ },
+ "redraw-ships-point-volunteer-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-ships-point-volunteer-fire-department--patch.light.svg",
+   "aspect": 1.019,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-ships-point-volunteer-fire-department--patch.light.svg",
+   "aspect": 1.019,
+   "recoloured": false
+  },
+  "source": "d4164ca846cac116559f8d2eb5b8e1112f9d5b126c2549cdb9131a9eea2506da"
+ },
+ "redraw-shirley-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-shirley-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0023,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-shirley-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0023,
+   "recoloured": false
+  },
+  "source": "18a5c1559c39002ac745a8bfeae60dacb2516694ba530fd27f3dd894297859b3"
+ },
+ "redraw-sidney-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sidney-fire-department--crest.light.svg",
+   "aspect": 0.6971,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sidney-fire-department--crest.light.svg",
+   "aspect": 0.6971,
+   "recoloured": false
+  },
+  "source": "fa49221b817e2d8da5ebcd862c5bd4496301cde0792b075451a151ec40c60028"
+ },
+ "redraw-silver-star-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-silver-star-fire-department--crest.light.svg",
+   "aspect": 0.9923,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-silver-star-fire-department--crest.dark.svg",
+   "aspect": 0.9923,
+   "recoloured": true
+  },
+  "source": "6526f3a8b394a6ef9c8c04fc5e5c33ecc6955bdcfd47d9a6ca17177c5ae38d42"
+ },
+ "redraw-skwlax-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-skwlax-fire-department--crest.light.svg",
+   "aspect": 1.0018,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-skwlax-fire-department--crest.light.svg",
+   "aspect": 1.0018,
+   "recoloured": false
+  },
+  "source": "2327908fb679796914be5889cdd6aa35410b1690f5e8986330e1464626dcd402"
+ },
+ "redraw-smithers-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-smithers-fire-rescue--crest.light.svg",
+   "aspect": 1.0022,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-smithers-fire-rescue--crest.light.svg",
+   "aspect": 1.0022,
+   "recoloured": false
+  },
+  "source": "b62026f4308b535a50dce1d527f2033a2d7d3e09904a791219b4bac7513787d4"
+ },
+ "redraw-south-green-lake-fire-department--badge.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-south-green-lake-fire-department--badge.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-south-green-lake-fire-department--badge.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "59b655af08d5f89644b171f326d79b86210e0e29f0b16c4298e99de86dc8a9d8"
+ },
+ "redraw-sproat-lake-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sproat-lake-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0827,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sproat-lake-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0827,
+   "recoloured": false
+  },
+  "source": "5664d802bf0c2e90bd00f2f8f79eefdf4321c057a61541d61188e1b3c596e688"
+ },
+ "redraw-sun-peaks-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-sun-peaks-fire-rescue--crest.light.svg",
+   "aspect": 0.9967,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-sun-peaks-fire-rescue--crest.light.svg",
+   "aspect": 0.9967,
+   "recoloured": false
+  },
+  "source": "a354bb986edaed2db518ac2fa23bdca126f9476c2b3a3c68ac0a242e402e17f6"
+ },
+ "redraw-tahsis-volunteer-fire-department--crest-2.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-tahsis-volunteer-fire-department--crest-2.light.svg",
+   "aspect": 1.2665,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-tahsis-volunteer-fire-department--crest-2.dark.svg",
+   "aspect": 1.2665,
+   "recoloured": true
+  },
+  "source": "532404273c47cc39a425d2b00d49a5600b985ddc75e47dfa0441b424a3d74491"
+ },
+ "redraw-tahsis-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-tahsis-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-tahsis-volunteer-fire-department--crest.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "a2cc4846bbb02a48f4afb2fc6ca8a8ef42ad792579bbabd751ed9baab7e715fd"
+ },
+ "redraw-taylor-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-taylor-fire-rescue--crest.light.svg",
+   "aspect": 1.0122,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-taylor-fire-rescue--crest.light.svg",
+   "aspect": 1.0122,
+   "recoloured": false
+  },
+  "source": "7498501a50c31e292466bf937f4feebcc089d76610abfba79c55e2a7a11a4598"
+ },
+ "redraw-telkwa-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-telkwa-fire-rescue--crest.light.svg",
+   "aspect": 0.859,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-telkwa-fire-rescue--crest.dark.svg",
+   "aspect": 0.859,
+   "recoloured": true
+  },
+  "source": "b65e036bc142e503654eaa279dd198abf7de6f4945a46fbad775e897755831f2"
+ },
+ "redraw-ten-mile-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-ten-mile-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0075,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-ten-mile-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.0075,
+   "recoloured": false
+  },
+  "source": "aa57737e6c810bb5b6bccd4ab289b9f7ab87b6b930106636f09b34c08497b913"
+ },
+ "redraw-terrace-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-terrace-fire-department--crest.light.svg",
+   "aspect": 1.0568,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-terrace-fire-department--crest.light.svg",
+   "aspect": 1.0568,
+   "recoloured": false
+  },
+  "source": "1480888924a81150fd87becc82688a16cac957a47d689903f6d704c2a94ee159"
+ },
+ "redraw-thetis-island-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-thetis-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.985,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-thetis-island-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.985,
+   "recoloured": false
+  },
+  "source": "a8415665a49c22b557b5c994f2f2584516aaaa3629b0e33d251b583d848cb449"
+ },
+ "redraw-tobiano-fire-department--badge.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-tobiano-fire-department--badge.light.svg",
+   "aspect": 0.998,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-tobiano-fire-department--badge.dark.svg",
+   "aspect": 0.998,
+   "recoloured": true
+  },
+  "source": "1da0749056b692ae05c66c91962c5f706ec1e5e2c0dea2f69045619c98d38779"
+ },
+ "redraw-township-of-langley-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-township-of-langley-fire-department--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-township-of-langley-fire-department--crest.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "fe90671e637599823abd761cf9c1ccee3e1b6f9a1269c2c90ace26ee381adf12"
+ },
+ "redraw-tulameen-and-district-volunteer-fire-department--logo.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-tulameen-and-district-volunteer-fire-department--logo.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-tulameen-and-district-volunteer-fire-department--logo.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "source": "820073636865f03dc5780ddf2614135bcfce64e532c29c26bf6ea44e2a0592f3"
+ },
+ "redraw-tumbler-ridge-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-tumbler-ridge-fire-department--crest.light.svg",
+   "aspect": 1.0053,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-tumbler-ridge-fire-department--crest.light.svg",
+   "aspect": 1.0053,
+   "recoloured": false
+  },
+  "source": "f7068b035c8ac58d143f34d24a0cd28b4af4ec7ef2875eeb6c75f273a60cc134"
+ },
+ "redraw-ucluelet-fire-rescue--crest-2.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-ucluelet-fire-rescue--crest-2.light.svg",
+   "aspect": 1.0087,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-ucluelet-fire-rescue--crest-2.light.svg",
+   "aspect": 1.0087,
+   "recoloured": false
+  },
+  "source": "6faf01ff00964b2b7ebaf6e547d349b0606dbff5b226dd7fa547ca7ab3bb78b0"
+ },
+ "redraw-ucluelet-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-ucluelet-fire-rescue--crest.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-ucluelet-fire-rescue--crest.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "f53ded310436fe6a03283c01c9fc5e9939332b454d4668b3f27e8c118ef1443b"
+ },
+ "redraw-union-bay-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-union-bay-fire-rescue--crest.light.svg",
+   "aspect": 0.9913,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-union-bay-fire-rescue--crest.dark.svg",
+   "aspect": 0.9913,
+   "recoloured": true
+  },
+  "source": "c922befeedc6d1e637a1a49dc58e7c0eb75692acfa031c41e918f2e35f182828"
+ },
+ "redraw-union-bay-fire-rescue--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-union-bay-fire-rescue--patch.light.svg",
+   "aspect": 1.0114,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-union-bay-fire-rescue--patch.dark.svg",
+   "aspect": 1.0114,
+   "recoloured": true
+  },
+  "source": "7476b09846e3bf33187aa8bb51bc433eb38e2d2be56c47a707dacbb417ae3721"
+ },
+ "redraw-vavenby-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-vavenby-fire-department--patch.light.svg",
+   "aspect": 1.1305,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-vavenby-fire-department--patch.dark.svg",
+   "aspect": 1.1305,
+   "recoloured": false
+  },
+  "source": "011d7e2f876d8fd25b2bf875a79584863cce4950619447171d6d06f2691b201d"
+ },
+ "redraw-vernon-fire-rescue-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-vernon-fire-rescue-services--crest.light.svg",
+   "aspect": 1.0036,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-vernon-fire-rescue-services--crest.dark.svg",
+   "aspect": 1.0036,
+   "recoloured": false
+  },
+  "source": "59684221b0891db3973b8a41c9c177b60d342ec92a4d5587acdbe5b6ada4cfa0"
+ },
+ "redraw-victoria-fire-department--seal.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-victoria-fire-department--seal.light.svg",
+   "aspect": 1.0,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-victoria-fire-department--seal.dark.svg",
+   "aspect": 1.0,
+   "recoloured": true
+  },
+  "source": "0547975f600e5bf08435ec24560e6c2b2767d1ac60ed3330736cf7435ee93a28"
+ },
+ "redraw-view-royal-fire-rescue--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-view-royal-fire-rescue--crest.light.svg",
+   "aspect": 1.0055,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-view-royal-fire-rescue--crest.dark.svg",
+   "aspect": 1.0055,
+   "recoloured": true
+  },
+  "source": "aa272f395dbebcab7c65c2deb33b6b857d49a80008c0e46783c3e51e8be3007b"
+ },
+ "redraw-wells-volunteer-fire-brigade--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-wells-volunteer-fire-brigade--crest.light.svg",
+   "aspect": 0.8166,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-wells-volunteer-fire-brigade--crest.light.svg",
+   "aspect": 0.8166,
+   "recoloured": false
+  },
+  "source": "111ba18cacf72f6d2b050beebda70aed1eb7f4c0ac7a568f349d7fa869e02aaa"
+ },
+ "redraw-west-fraser-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-west-fraser-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.8254,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-west-fraser-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.8254,
+   "recoloured": false
+  },
+  "source": "287a28b8e18395d5f21e910a54249616ef7b60c000b3ba3316981616de4f2d65"
+ },
+ "redraw-west-vancouver-fire-rescue-services--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-west-vancouver-fire-rescue-services--crest.light.svg",
+   "aspect": 1.0908,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-west-vancouver-fire-rescue-services--crest.light.svg",
+   "aspect": 1.0908,
+   "recoloured": false
+  },
+  "source": "f2922a7c94438a9f4bf571ef6083c2a18b4907c76930bfb50d345213c4406f3f"
+ },
+ "redraw-wildwood-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-wildwood-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.1665,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-wildwood-volunteer-fire-department--crest.light.svg",
+   "aspect": 1.1665,
+   "recoloured": false
+  },
+  "source": "5c35d4991aa199a41b1ea513cc1d3cb260d25b6d929f90df300cc7fc9f67e5d7"
+ },
+ "redraw-williams-lake-fire-department--crest-2.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-williams-lake-fire-department--crest-2.light.svg",
+   "aspect": 1.0021,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-williams-lake-fire-department--crest-2.light.svg",
+   "aspect": 1.0021,
+   "recoloured": false
+  },
+  "source": "bb0a47826bc44421c34333dd59dd3b78e1ccb9a77450084e074e7d00d6112156"
+ },
+ "redraw-williams-lake-fire-department--patch.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-williams-lake-fire-department--patch.light.svg",
+   "aspect": 1.1234,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-williams-lake-fire-department--patch.light.svg",
+   "aspect": 1.1234,
+   "recoloured": false
+  },
+  "source": "43ee092e9ee9e8d754348f2d6360a5ff6414f820bee832a626e19cc60d2fb326"
+ },
+ "redraw-willis-point-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-willis-point-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9251,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-willis-point-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9251,
+   "recoloured": false
+  },
+  "source": "84f485f6e24067c5c87770b1d4b5c2252934a3cc54b276ec41404c270df45fd8"
+ },
+ "redraw-willowbrook-volunteer-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-willowbrook-volunteer-fire-department--crest.light.svg",
+   "aspect": 0.9839,
+   "recoloured": true
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-willowbrook-volunteer-fire-department--crest.dark.svg",
+   "aspect": 0.9839,
+   "recoloured": false
+  },
+  "source": "65f8e31011784c3a79179b5541434901472c9df3a5d4a368c51cb52e6f6612ea"
+ },
+ "redraw-wilsons-landing-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-wilsons-landing-fire-department--crest.light.svg",
+   "aspect": 1.4095,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-wilsons-landing-fire-department--crest.light.svg",
+   "aspect": 1.4095,
+   "recoloured": false
+  },
+  "source": "97b6dcc7e85c839c7180349e035460ae5aa3a8cb3ba787e40450d72d331ce0ad"
+ },
+ "redraw-windermere-fire-department--crest.svg": {
+  "light": {
+   "file": "fire-departments/display/redraw-windermere-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "fire-departments/display/redraw-windermere-fire-department--crest.light.svg",
+   "aspect": 0.7869,
+   "recoloured": false
+  },
+  "source": "816da9551ec7dba7d5d9bf88c700424162100a6a0c1d2e533a82ba40f58c2538"
  }
 }

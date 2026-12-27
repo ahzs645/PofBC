@@ -89,6 +89,18 @@ finds any department. 190 departments have an emblem (205 files). The rest recor
 what was checked: an operator's logo only, nothing found, or a site that refused automated
 requests.
 
+The [emblem studio](public/fire-departments/bc-fire-emblems-studio.html) compares all 205
+published emblems with editable SVG reconstructions. Open it from the directory or choose
+**Edit in emblem studio** on a specific crest, patch, badge or wordmark. A published vector
+opens first when available. For raster artwork the reconstruction opens first, with
+**Published** alongside it. Both files remain available to download. The studio runs offline
+and can export a drawing as SVG or its parameters as JSON.
+
+The [source package](artwork/bc-fire-emblems/README.md) contains the drawing engine, lettering,
+fitted designs, correction history and comparison tools. To rebuild the studio, SVGs, ZIP,
+specifications, display copies and catalogue, run `npm ci --prefix artwork/bc-fire-emblems`
+once, then `npm run build:fire-emblems`. The ordinary site build serves the checked-in files.
+
 The [catalogue](research/fire/departments/CATALOGUE.md) lists every department by region. The
 [research notes](research/fire/departments/README.md) explain the roster, the corrections, the
 first-party and byte-exact rules for emblems, and how emblems were lifted out of published PDFs.
