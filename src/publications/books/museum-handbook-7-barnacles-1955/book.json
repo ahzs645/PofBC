@@ -27,12 +27,30 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The dark photograph has been separated into flat tones. The shapes in its deepest shadows are approximate. The microfilm is monochrome. Original paper and ink colours are unknown."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The plain edge follows the narrow Marine Fishes fold. The paper colour comes from this front. The original binding is unconfirmed.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#d9d8d4"
+    },
+    "back": {
+      "file": "back.svg",
+      "evidence": "reconstruction",
+      "note": "The last frame follows the handbook list. It shows a library stamp on otherwise plain card. The drawing omits the library stamp. The original card colour is unknown.",
+      "plain": true
     }
   },
   "sources": [
     {
       "label": "Internet Archive · front cover on microfilm",
       "href": "https://archive.org/details/micro_IA40243309_3449"
+    },
+    {
+      "label": "Internet Archive · plain rear card and library stamp, n73",
+      "href": "https://archive.org/details/micro_IA40243309_3449/page/n73/mode/1up"
     }
   ]
 }

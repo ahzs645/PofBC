@@ -1,0 +1,72 @@
+{
+  "title": "The Reptiles of British Columbia",
+  "authors": [
+    "Patrick T. Gregory",
+    "R. Wayne Campbell"
+  ],
+  "edition": "Royal BC Museum printing",
+  "series": {
+    "id": "bc-provincial-museum-handbooks",
+    "number": 44
+  },
+  "artworkCode": "HB44B",
+  "when": "Copy not dated",
+  "stock": "#f4f5df",
+  "size": {
+    "width": 1000,
+    "height": 1400,
+    "thickness": 53.2,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "The drawing uses a 5∶7 frame. The spine occupies about 19 pixels beside a 500-pixel-high cover in the published image. Its physical width is unknown."
+  },
+  "surfaces": {
+    "front": {
+      "file": "front.svg",
+      "evidence": "reconstruction",
+      "note": "The Royal printing gives the pale paper, byline, tail and unnumbered imprint. The larger Provincial Museum scan supplies the shared title and the fine turtle and driftwood lines. The byline and colours are estimates."
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "The pictured spine reads “REPTILES OF B.C. · GREGORY & CAMPBELL”. The letters and spacing follow the narrow strip beside the Royal Museum cover. The typeface is approximate.",
+      "printed": true,
+      "stock": "#e9eed8"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "No exterior back was located for this printing. The drawing carries the front stock around the book without adding unverified lettering or marks.",
+      "plain": true
+    }
+  },
+  "sources": [
+    {
+      "label": "ThriftBooks · Royal Museum cover and spine for ISBN 0771894570",
+      "href": "https://www.thriftbooks.com/w/the-reptiles-of-british-columbia-handbook--british-columbia-provincial-museum_r-wayne-campbell_patrick-t-gregory/31192885/"
+    },
+    {
+      "label": "Bookseller image · full title, authors, turtle, imprint and spine",
+      "href": "https://m.media-amazon.com/images/I/51AYeOvr8SL.jpg"
+    },
+    {
+      "label": "Internet Archive · shared illustration on the Provincial Museum printing",
+      "href": "https://archive.org/details/reptilesofbritis0000greg"
+    },
+    {
+      "label": "Internet Archive · title page with both authors",
+      "href": "https://archive.org/details/micro_IA40243511_0968"
+    }
+  ],
+  "issuers": [
+    {
+      "name": "Royal British Columbia Museum",
+      "relationship": "published-by",
+      "node": "royal-bc-museum",
+      "evidence": "The later imprint appears on this cover."
+    }
+  ],
+  "binding": "paperback",
+  "dateNote": "The Royal Museum imprint distinguishes this printing. The cover photograph gives no date.",
+  "blurb": "A turtle climbs out of the water. The Royal Museum imprint is centred beneath the branch. An abbreviated title and two surnames run down the spine."
+}

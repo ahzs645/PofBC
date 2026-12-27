@@ -11,8 +11,8 @@
   },
   "artworkCode": "HB11D",
   "when": "Copy not dated",
-  "dateNote": "The available photograph or scan does not establish a printing date for this copy.",
-  "binding": "unknown",
+  "dateNote": "The bookseller estimates 1975 for a matching ram-emblem copy. The printing date is unconfirmed.",
+  "binding": "paperback",
   "blurb": "A ram emblem appears below No. 11 on this printing. The illustration shows antlers above the cropped head of a caribou.",
   "stock": "#cc9b3f",
   "size": {
@@ -28,12 +28,33 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The ram emblem and antlers follow the library copy. Some of the outer margin is uncertain."
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "An angled photograph of a second ram-emblem copy shows a pale ochre spine with no legible type. The plain-number printing has a different, lettered edge.",
+      "plain": true,
+      "stock": "#bea459"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The illustration faces the other way in a single panel, following the Alien Animals back.",
+      "modelCode": "HB14A"
     }
   },
   "sources": [
     {
       "label": "Internet Archive · colour cover scan",
       "href": "https://archive.org/details/bwb_S0-AJN-404"
+    },
+    {
+      "label": "RareNonFiction · ram emblem, exposed spine and 414 pages, item 352a4756",
+      "href": "https://www.rarenonfiction.com/product/227723/The-Mammals-of-British-Columbia--Handbook-No-11"
+    },
+    {
+      "label": "RareNonFiction · matching antler cover and spine photograph",
+      "href": "https://www.rarenonfiction.com/assets/images/product/352a4756.jpg"
     }
   ]
 }

@@ -28,12 +28,29 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The two wave borders follow the original. The library mark crosses part of Clemens’s job title. The obscured letters are supplied from context. The microfilm is monochrome. Original paper and ink colours are unknown."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "A photographed 1953 edition shows a plain folded edge. This drawing carries the 1948 paper colour around the fold.",
+      "plain": true,
+      "stock": "#f6f5f1"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The last frame follows the handbook list and appears blank. The film does not name the outer face. The proposed back uses the front stock.",
+      "plain": true
     }
   },
   "sources": [
     {
       "label": "Internet Archive · front cover on microfilm",
       "href": "https://archive.org/details/micro_IA40243310_0660"
+    },
+    {
+      "label": "AbeBooks · comparison with the exposed fold of the 1953 second edition",
+      "href": "https://www.abebooks.com/signed/Fresh-Water-Fishes-British-Columbia-Clifford-Carl/31431728296/bd"
     }
   ]
 }
