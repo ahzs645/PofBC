@@ -22151,5 +22151,34 @@ export const COLLECTED_DISPLAY = {
    "aspect": 2.324,
    "recoloured": false
   }
+ },
+ "redrawn-bcgs-survey-seal": {
+  "light": {
+   "file": "identity-display/redrawn-bcgs-survey-seal.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcgs-survey-seal.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-bcgs-centennial-1995": {
+  "light": {
+   "file": "identity-display/redrawn-bcgs-centennial-1995.light.svg",
+   "aspect": 1.6327,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcgs-centennial-1995.dark.svg",
+   "aspect": 1.6327,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
  }
 }

@@ -55,6 +55,42 @@ const closingLine = [
   [13.162, -165.18, .607794, .851269], [-1.371, -172.446, .603902, .86232],
   [-14.69, -169.658, .603384, .855937], [-24.085, -175.567, .593814, .864041],
 ]
+// The two publications set the same lettering at different intervals.
+// Each row locates one letter from the map on the shorter title-page arc.
+// Path indices, target pivot, rotation, scale and source pivot in PDF points.
+const legend = [
+  [[193],69.3679,26.9369,2.404,0.9993,68.3164,28.8641],
+  [[191,192],70.7418,24.3882,5.078,1.0143,69.3523,26.2967],
+  [[190],72.1812,22.6932,8.52,1.0305,70.9233,24.2876],
+  [[188,189],73.3212,21.064,0.311,1.0099,72.1227,22.248],
+  [[187],75.2505,20.0128,2.787,1.0318,74.2852,20.8544],
+  [[182,183],76.9404,19.0073,1.12,1.0147,76.6289,19.3724],
+  [[184,185,186],79.7377,17.8317,2.105,1.0362,79.6362,18.0576],
+  [[194,195],84.0095,17.0186,-0.314,1.0325,84.7963,17.0833],
+  [[196],87.3204,17.112,-1.456,1.0202,88.2852,17.2466],
+  [[197,200],90.0191,18.0839,-3.511,1.0257,91.0721,18.3886],
+  [[198,199],92.9775,18.9321,-4.594,1.0371,94.0505,19.7023],
+  [[201,202,203,204],95.7515,20.832,-4.57,1.018,96.8489,21.6765],
+  [[205],98.1794,22.974,2.149,0.9939,98.9107,24.0268],
+  [[206],99.536,24.7259,-6.34,1.0224,100.33,25.9154],
+  [[207,208],100.4947,26.8146,-5.185,1.0333,101.2952,28.5054],
+  [[236],69.5493,42.4045,-15.191,1.0275,68.061,38.6985],
+  [[234,235],70.9523,44.6591,-10.185,0.9896,68.9895,41.5225],
+  [[233],72.8604,46.921,-15.117,1.0003,70.2159,43.9878],
+  [[232],74.2987,48.6754,-12.369,1.0134,71.5439,46.2491],
+  [[231],76.9918,49.9768,-19.054,1.0363,73.7108,48.0004],
+  [[229,230],79.6241,51.1131,-12.985,1.0167,76.3634,49.8434],
+  [[228],81.5539,51.6244,-3.558,1.0146,78.8981,50.9761],
+  [[226,227],83.3521,51.9096,-8.121,0.9888,81.4809,51.7464],
+  [[223,224,225],86.0187,52.1469,-5.688,1.0105,84.6616,52.3356],
+  [[222],88.1957,52.0781,0.583,0.9954,87.93,52.3232],
+  [[221],91.3742,50.7963,7.807,0.9659,92.9361,50.2806],
+  [[220],93.7937,49.6727,8.315,1.02,95.56,48.6151],
+  [[217,218,219],95.9832,48.0141,4.63,0.9959,97.7973,46.4395],
+  [[216],97.9,46.0157,11.261,0.9909,99.5734,44.0657],
+  [[214,215],99.5221,44.1299,15.066,0.981,101.1089,41.5994],
+  [[212,213],100.7331,41.3308,10.782,0.9978,101.8353,38.8043],
+]
 const outline = [488, 490, 491]
 function centennial() {
   const set = (name, fit, select, adapt) => published('bcgs-centennial-vector-1995', name,
@@ -86,15 +122,24 @@ function centennial() {
       }),
     set('survey-seal', [.586, -.811, .571806, .568199, .000087, .00063],
       i => i >= 176 && i < 237 || outline.includes(i), (path, i) => {
-        path.setAttribute('stroke-width', i < 178 ? '.81' : '.8')
-        if (outline.includes(i)) path.setAttribute('fill', '#000000')
+        const letter = legend.find(([indices]) => indices.includes(i))
+        if (letter) {
+          const [, x, y, angle, size, cx, cy] = letter
+          const fit = `translate(${x} ${y}) rotate(${angle}) scale(${size}) translate(${-cx} ${-cy})`
+          path.setAttribute('transform', fit + ' ' + path.getAttribute('transform'))
+        }
+        path.setAttribute('stroke-width', letter ? '.74' : i < 178 ? '.81' : '.8')
+        if (outline.includes(i)) {
+          path.setAttribute('fill', '#000000')
+          path.setAttribute('transform', 'matrix(0.967592 -0.0163421 0.0131724 0.985335 2.47966 1.5475732) ' + path.getAttribute('transform'))
+        }
       }),
     set('closing-line', [0, 0, 1, 1], i => i >= 497, (path, i) => {
       const word = i >= 527 ? 3 : i >= 516 || i < 502 ? 2 : i <= 505 ? 1 : 0
       const [x, y, sx, sy] = closingLine[word]
       const matrix = `matrix(${sx} 0 0 ${sy} ${x * 108 / 980} ${y * 108 / 980})`
       path.setAttribute('transform', matrix + ' ' + path.getAttribute('transform'))
-      path.setAttribute('stroke-width', '1.01')
+      path.setAttribute('stroke-width', '.705')
     }),
   ].join('\n')
 }
@@ -112,7 +157,7 @@ export const geology = {
     },
   },
   'bcgs-centennial-1995': {
-    notes: 'The dates, 100, seal and province use the native paths from Open File 1995-23. Their solid black treatment follows the title page of Information Circular 1995-1. The plotted map version remains available separately.',
+    notes: 'The dates, 100, seal and province use the native paths from Open File 1995-23. Their solid black treatment follows the title page of Information Circular 1995-1. The title page sets the legend on shorter arcs than the map. Each letter has its own position on the seal.',
     fidelityNote: 'The title-page scan fills the hatching and the map. The thickness of the seal and the small letters in the closing line are approximate.',
     body: centennial,
   },
