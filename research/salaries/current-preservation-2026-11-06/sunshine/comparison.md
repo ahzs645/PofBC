@@ -4,7 +4,7 @@
 
 The supplied snapshot contains **3 employers** and **0 annual observations**. **It is not a complete Sunshine Lists employer inventory.** 3 employer entries contain summary evidence only.
 
-All **1,465,748 published PofBC observations** across **281 employers** were reconciled against the actual employer files: **1,238,448 official-source observations** and **227,300 retained compiled observations**. 242 employers have some official records; 39 have compiled records only.
+All **1,465,715 published PofBC observations** across **281 employers** were reconciled against the actual employer files: **1,238,448 official-source observations** and **227,267 retained compiled observations**. 242 employers have some official records; 39 have compiled records only.
 
 ## Observed reference employers
 
@@ -20,7 +20,7 @@ Reference totals span the source’s own reported years and definitions. The tab
 
 | Sector | Employers | With official records | Compiled only | Official observations | Compiled observations |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Crown corporations | 46 | 26 | 20 | 150,199 | 34,984 |
+| Crown corporations | 46 | 26 | 20 | 150,199 | 34,951 |
 | Government | 4 | 4 | 0 | 245,881 | 0 |
 | Health authorities | 8 | 8 | 0 | 575,778 | 65,369 |
 | Municipal police | 13 | 2 | 11 | 2,819 | 9,232 |
@@ -52,5 +52,5 @@ Priority 1 covers missing official employer/period coverage, held partial employ
 - [Work queue](work-queue.csv) is suitable for filtering by employer, period, source status and priority.
 - [Usage and snapshot format](README.md) explains importing a saved snapshot and rerunning the audit.
 
-Repository input fingerprint: `2804863df6a066c87f4db74e175645a2e6283df55a0a1925fed3222bd74648d9`.
+Repository input fingerprint: `c080a30ad0d8fa34e6c79b346dba1df0d6eb3182c0b8db33260cc96a9d0d566c`.
 Reference snapshot fingerprint: `5955544e5deef4dcc72fcb201137dd943053ef78deeca303026c4a4bc19124f1`.

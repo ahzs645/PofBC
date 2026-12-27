@@ -27,7 +27,7 @@
   "fingerprints": {
     "snapshotSha256": "5955544e5deef4dcc72fcb201137dd943053ef78deeca303026c4a4bc19124f1",
     "aliasesSha256": "f8fbabcea76dfaab15fcfcea12aac2eee5ba2e56203b89d7cb890ec4eec81b4d",
-    "repositoryInputsSha256": "2804863df6a066c87f4db74e175645a2e6283df55a0a1925fed3222bd74648d9"
+    "repositoryInputsSha256": "c080a30ad0d8fa34e6c79b346dba1df0d6eb3182c0b8db33260cc96a9d0d566c"
   },
   "summary": {
     "referenceEmployers": 3,
@@ -42,10 +42,10 @@
     "recordLevelParityChecked": false,
     "repository": {
       "employers": 281,
-      "rows": 1465748,
-      "namedRows": 1458301,
+      "rows": 1465715,
+      "namedRows": 1458268,
       "officialRows": 1238448,
-      "compiledRows": 227300,
+      "compiledRows": 227267,
       "employeeRows": 1204318,
       "availableEmployerYears": 1284
     },
@@ -6508,10 +6508,10 @@
         "Royal B.C. Museum"
       ],
       "sector": "Crown corporations",
-      "rows": 305,
-      "namedRows": 305,
+      "rows": 272,
+      "namedRows": 272,
       "officialRows": 200,
-      "compiledRows": 105,
+      "compiledRows": 72,
       "employeeRows": 200,
       "officialPeriods": [
         "2021/22",
@@ -6527,8 +6527,7 @@
       ],
       "compiledEditionLabels": [
         "2017/18",
-        "2020/21",
-        "2023/24"
+        "2020/21"
       ],
       "acceptedPeriodCount": 4,
       "sourceLeadCount": 0,
@@ -9654,8 +9653,8 @@
       "employersWithOfficial": 26,
       "compiledOnlyEmployers": 20,
       "officialRows": 150199,
-      "compiledRows": 34984,
-      "rows": 185183
+      "compiledRows": 34951,
+      "rows": 185150
     },
     {
       "sector": "Government",
@@ -13406,8 +13405,8 @@
   "inputs": [
     {
       "path": "public/salaries/coverage.json",
-      "bytes": 7758670,
-      "sha256": "3f87249422af0bedd4e848d5039ffbc70d95704c587f007ec1f8455d23a58201"
+      "bytes": 7759780,
+      "sha256": "f502f3a608b23da2696cbe01bf4dfd5413e2773d4a0de9109f0d85dd4d52de44"
     },
     {
       "path": "public/salaries/employers/abbotsford-police.json.gzip",
@@ -14286,8 +14285,8 @@
     },
     {
       "path": "public/salaries/employers/royal-bc-museum.json.gzip",
-      "bytes": 4754,
-      "sha256": "c1ddcb0afc1bf1d4ee25379afc72e4b43d794408a151549538f2c83c42263760"
+      "bytes": 4436,
+      "sha256": "081f27a56f4a2067c9cc034c6584122fee1bf0b960599666fca8914dde75f374"
     },
     {
       "path": "public/salaries/employers/royal-roads-university.json.gzip",
@@ -14816,8 +14815,8 @@
     },
     {
       "path": "public/salaries/index.json",
-      "bytes": 11886454,
-      "sha256": "1f7e959bcb4da1fc654d25569a784f1bdea4e63059a37656a5498ca81cac08fd"
+      "bytes": 11889264,
+      "sha256": "028941977653a02555cc4415031afb52e6f3ea2be4263f8dd796742ed6825ce7"
     }
   ]
 }

@@ -80,9 +80,9 @@ test('the people under a title at each employer, a name at two employers kept as
 
 test('reviewed name joins at an employer decide which compiled copies fold', () => {
   const sources = { official: { url: 'https://example.org/a.pdf', sha256: 'x' }, compiled: { sourceKind: 'compiled' } }
-  const rows = [['Garant, Daniel', 'Clerk', 50000, null, 1, 'official', null], ['Garant, D.', 'Clerk', 50000, null, 1, 'compiled', null]]
+  const rows = [['Garant, Daniel', 'Clerk', 50000, null, 1, 'official', null], ['Gd', 'Clerk', 50000, null, 1, 'compiled', null]]
   assert.equal(titlePeople([{ entry: school, rows, nameKeys: null }], 'clerk', { sources }).people.length, 2)
-  const nameKeys = new Map([[personKey('Garant, D.'), personKey('Garant, Daniel')]])
+  const nameKeys = new Map([[personKey('Gd'), personKey('Garant, Daniel')]])
   const { people } = titlePeople([{ entry: school, rows, nameKeys }], 'clerk', { sources })
   assert.equal(people.length, 1)
   assert.equal(people[0].name, 'Garant, Daniel')

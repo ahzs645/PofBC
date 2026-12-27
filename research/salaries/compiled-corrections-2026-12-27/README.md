@@ -1,7 +1,7 @@
 # Compiled rows filed under the wrong employer or year, 27 December 2026
 
-Five employer-years in the compiled snapshot (`pssdb-2026-10-22`) carried another employer's or
-another year's pay. The official filings replace them. A sixth reported case did not hold and is
+Six employer-years in the compiled snapshot (`pssdb-2026-10-22`) carried another employer's or
+another year's pay. The official filings replace them. Another reported case did not hold and is
 unchanged. Files here give counts and totals only, apart from the extracted schedules themselves.
 
 ## What changed
@@ -12,11 +12,13 @@ unchanged. Files here give counts and totals only, apart from the extracted sche
 | Camosun College 2023/24 | 515 | The college's 2022/23 schedule | 594 official rows |
 | Royal Roads University 2020/21 | 223 | A misread copy of its 2021/22 schedule | 205 official rows |
 | Innovate BC 2023/24 | 12 | Its 2022/23 schedule | 14 official rows |
+| Royal BC Museum 2023/24 | 33 | Its 2022/23 schedule | 55 official rows, already published |
 | Columbia Power 2020/21 | 8 | Its 2019/20 schedule | No employees reported; the 8 rows are published from the 2019/20 filing under 2019/20 |
 
 [`comparison.json`](comparison.json) records the match counts. None of the withdrawn pay belongs to
 the year and employer it was shown under. Royal Roads is the only inexact copy: 218 of 223 amounts
-are identical and the other five differ by one misread digit.
+are identical and the other five differ by one misread digit. The museum's match is in whole dollars,
+because its filing prints cents.
 
 ## Reconciliation
 
@@ -53,11 +55,22 @@ printed 12,669,179. The rows are the right people, year and pay. They still have
 expense amounts (34,803 in total) and about ten misread spellings, and stay labelled as compiled.
 
 **Community Living BC 2020/21.** It keeps 612 rows: 306 official and the same 306 from the compiled
-snapshot, flagged as possible duplicates. That is an approved retention
+snapshot. That is an approved retention
 (`retainCompiledPartition` in
 [`source-qualifications.json`](../source-follow-through-2026-11-02/source-qualifications.json)), so it
-was left alone. The two sets match on every name, amount and expense, so a sum over all its rows
-counts that payroll twice.
+was left alone. The two sets match on every name, amount and expense.
+
+## Counting each payment once
+
+28 employer-years hold both an official schedule and a compiled copy of it. Both stay in the exports
+and the name search. Since this date the counts, totals, medians, rankings and title averages leave
+out a compiled row that repeats a payment in the employer's own report for the same year: 78,680 of
+the 78,762 compiled rows in those years. The other 82 have no counterpart, such as board members the
+report lists elsewhere, and are still counted. The rule is in `src/salaries/repeats.js`;
+`scripts/check-salary-exports.mjs` recounts from the exports.
+
+A compiled list labelled 2023/24 can also repeat a municipality's calendar-year report for 2023.
+Those are in separate year columns, so no year is counted twice, and they are unchanged.
 
 ## Open lead
 

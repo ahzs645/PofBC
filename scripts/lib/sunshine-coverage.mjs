@@ -133,7 +133,9 @@ export function loadRepositoryCoverage(root) {
       })
       const count = sum(cohorts.map(cohort => cohort.rows))
       const named = sum(cohorts.map(cohort => cohort.namedRows))
-      if (count !== entry.rows || named !== entry.namedRows) fail(`${employer.slug} ${labels[yearIndex]}: export counts ${count}/${named} differ from metadata ${entry.rows}/${entry.namedRows}`)
+      // Compiled copies of a payment in the employer’s report are exported but not counted; all are named.
+      const repeated = entry.repeatedRows ?? 0
+      if (count !== entry.rows + repeated || named !== entry.namedRows + repeated) fail(`${employer.slug} ${labels[yearIndex]}: export counts ${count}/${named} differ from metadata ${entry.rows}/${entry.namedRows}`)
       const declaredIds = unique(entry.sourceIds ?? [])
       const actualIds = cohorts.map(cohort => cohort.sourceId).sort()
       if (count && JSON.stringify(declaredIds) !== JSON.stringify(actualIds)) fail(`${employer.slug} ${labels[yearIndex]}: export source IDs differ from metadata`)

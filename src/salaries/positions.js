@@ -9,6 +9,7 @@
 // Elementary" stay two titles, and the search offers the second as a related one rather than merging it.
 
 import { EMPLOYER_LAYOUT, personKey, positionKey, withoutCompiledRepeats } from './people.js'
+import { countedRows } from './repeats.js'
 
 // Only abbreviations that cannot be read another way in a job title.
 const ABBREVIATIONS = {
@@ -36,13 +37,13 @@ export const titleKey = (position) => titleWords(position).join(' ')
  * Original CAD employer rows for one title, with compiled repeats folded only within that title.
  * Filter first: an official payment with no disclosed position must not erase the compiled row
  * that supplies this title. Returned rows keep their original spelling, source and other fields;
- * no compiled title is copied onto an official record. `nameKey` may supply the employer's
+ * no compiled title is copied onto an official record. The position index counts the same way. `nameKey` may supply the employer's
  * reviewed name joins; without it, only identical normalized disclosed names can be folded.
  */
 export const titleRecords = (rows, key, sources = {}, { nameKey = null } = {}) => {
   if (!rows || !key) return []
   const matching = rows.filter((row) => row[1] && titleKey(row[1]) === key)
-  return withoutCompiledRepeats(matching, sources, undefined, {
+  return withoutCompiledRepeats(countedRows(matching, sources), sources, undefined, {
     layout: EMPLOYER_LAYOUT,
     nameKey: nameKey ?? ((row) => personKey(row[0] ?? ''))
   })

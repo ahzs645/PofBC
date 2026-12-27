@@ -143,22 +143,24 @@ test('role filtering does not borrow a different official title or join differen
   assert.deepEqual(titleRecords([officialOtherPerson, compiled], 'nurse', roleSources), [])
 })
 
-test('role deduplication accepts existing reviewed name joins without creating its own', () => {
+test('a role counts one payment once under a shorter spelling, or a spelling a reviewed join connects', () => {
   const official = employerRow('Greene, Alexis', 'Senior Policy Analyst', 'official')
-  const compiled = employerRow('Greene, A', 'Senior Policy Analyst', 'compiled')
+  const shorter = employerRow('Greene, A', 'Senior Policy Analyst', 'compiled')
+  assert.deepEqual(titleRecords([official, shorter], analyst, roleSources), [official])
+  const compiled = employerRow('Q', 'Senior Policy Analyst', 'compiled')
   assert.deepEqual(titleRecords([official, compiled], analyst, roleSources), [official, compiled])
-  const joins = new Map([[personKey('Greene, A'), personKey('Greene, Alexis')]])
+  const joins = new Map([[personKey('Q'), personKey('Greene, Alexis')]])
   const nameKey = (row) => joins.get(disclosedNameKey(row)) ?? disclosedNameKey(row)
   assert.deepEqual(titleRecords([official, compiled], analyst, roleSources, { nameKey }), [official])
 })
 
-test('role discovery preserves stricter existing payment agreement for title variants and conflicting expenses', () => {
+test('a role counts one payment once where the two sources word the title or the expenses differently', () => {
   const official = employerRow('Greene, Alexis', 'Senior Policy Analyst', 'official')
   const abbreviated = employerRow('Greene, Alexis', 'Sr. Policy Analyst · Policy', 'compiled')
   assert.equal(titleKey(abbreviated[1]), analyst)
-  assert.deepEqual(titleRecords([official, abbreviated], analyst, roleSources), [official, abbreviated])
+  assert.deepEqual(titleRecords([official, abbreviated], analyst, roleSources), [official])
   const conflictingExpenses = employerRow('Greene, Alexis', 'Senior Policy Analyst', 'compiled', 9999)
-  assert.deepEqual(titleRecords([official, conflictingExpenses], analyst, roleSources), [official, conflictingExpenses])
+  assert.deepEqual(titleRecords([official, conflictingExpenses], analyst, roleSources), [official])
 })
 
 test('titles published in capitals are shown in ordinary capitals; mixed case is left as published', async () => {
