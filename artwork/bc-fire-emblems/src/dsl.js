@@ -1,0 +1,20 @@
+// Short constructors for emblem specs. Everything returned is plain JSON the engine and the solver both read.
+export const C = { K: '#161414', W: '#ffffff', R: '#d9252b', Y: '#ffd91a', GD: '#e8b52e', N: '#1b2350', S: '#c9ccd0', BL: '#1f62ae', GN: '#1d7a3c', BR: '#7b4a22' };
+export const SPECS = {};
+const cl = o => JSON.parse(JSON.stringify(o));
+export const D = (i, v, parts, o = {}) => { SPECS[i] = cl({ v, ...o, parts: parts.filter(e => e && !e.hide) }) };
+export const same = (i, j, f) => { SPECS[i] = cl(SPECS[j]); f && f(SPECS[i]) };
+export const X = (fill, lines, o) => ({ t: 'cross', ta: 41, tr: 103, sh: 0, kl: .4, kc: .45, wa: 37, wi: 50, sb: .05, cr: 2, fill, lines: lines || [], ...o });
+export const H = (r, fill, lines, o) => ({ t: 'disc', r, fill, lines: lines || [], ...o });
+export const T = (s, r, a, h, f, fill, o) => ({ t: 'text', s, r, a, h, f, k: 1, sp: .06, fill, ...o });
+export const L = (s, x, y, h, f, fill, o) => ({ t: 'text', s, x, y, h, f, k: 1, sp: .04, fill, ...o });
+export const V = (s, x, y, h, f, fill, o) => ({ t: 'vtext', s, x, y, h, f, k: 1, p: 1.25, bow: 0, fill, ...o });
+export const U = (n, x, y, s, o) => ({ t: 'use', n, x, y, s, rot: 0, ...o });
+export const B = (r, a, deg, h, fill, lines, o) => ({ t: 'band', r, a, w: Math.round(deg), h, fill, lines: lines || [], ...o });
+export const RB = o => ({ t: 'ribbon', ...o });
+export const G = (x, y, s, of, rot) => ({ t: 'group', x, y, s, ...(rot ? { rot } : {}), of: of.filter(e => e && !e.hide) });
+export const PA = (P, fill, lines, o) => ({ t: 'patch', P, fill, lines: lines || [], ...o });
+export const ROPE = (r, w, fill, line, N, o) => ({ t: 'rope', r, w, fill, line, n: N, ...o });
+export const GUT = (kind, r, fill, lines, o) => ({ t: 'gutter', kind, r, fill, lines: lines || [], ...o });
+export const RECT = (x, y, w, h, fill, lines, o) => ({ t: 'rect', x, y, w, h, fill, lines: lines || [], ...o });
+export const PATH = (d, fill, o) => ({ t: 'path', d, fill, ...o });

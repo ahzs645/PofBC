@@ -1,0 +1,13 @@
+import { all, word, find, sym, H, I, PATH, W, box } from './_kit.js';
+
+/* 182 Township of Langley: flat arms with a separate rounded outline, quartered shield with dogwoods and blue waves */
+export default sp => { const K = '#0a0a0a', R = '#e21a22', G = '#12936a', B = '#1f5f9f', t = s => word(sp, s), q = { x: 0, y: 0, s: 1.013, mir: 4 }, c = { in: 'p' };
+  const wave = (d, y) => [0, 6.8, 13.6].map(k => PATH(d, null, { y: y + k, x: 0, ink: [B, 3.1], in: 'p' }));
+  const flower = (x, y) => [PATH([0, 60, 120, 180, 240, 300].map(a => { const r = (u, v) => { const k = a * Math.PI / 180; return (x + u * Math.cos(k) - v * Math.sin(k)).toFixed(2) + ' ' + (y + u * Math.sin(k) + v * Math.cos(k)).toFixed(2) }; return `M${r(0, 0)}C${r(2.4, -2)} ${r(4, -2.6)} ${r(5.4, -2)}L${r(7.6, 0)}L${r(5.4, 2)}C${r(4, 2.6)} ${r(2.4, 2)} ${r(0, 0)}Z` }).join(''), W, { ink: [K, .6] }), H(1.8, '#dfc264', null, { x, y, nohub: 1 })];
+  const sh = 'M-30.6 -31.2C-20 -32.6 20 -32.6 29 -31.2C29 -20 29.2 -12 28.4 -4C27 16 16 31 -.4 40.6C-17 32 -28 16 -29.6 -3C-30.4 -12 -30.6 -22 -30.6 -31.2Z';
+  all(sp, sp.v, [
+    PATH('M.2 -88C-14 -87.8 -28 -84.4 -38 -81.8C-42 -80.4 -45 -79 -49.8 -78.4L-39 -64.4L.2 -60ZM-88 .2C-87.8 -14 -84.4 -28 -81.8 -38C-80.4 -42 -79 -45 -78.4 -49.8L-64.4 -39L-60 .2Z', K, { ...q, ink: [K, 7], join: 'miter' }), PATH('M.2 -88C-14 -87.8 -28 -84.4 -38 -81.8C-42 -80.4 -45 -79 -49.8 -78.4L-39 -64.4L.2 -60ZM-88 .2C-87.8 -14 -84.4 -28 -81.8 -38C-80.4 -42 -79 -45 -78.4 -49.8L-64.4 -39L-60 .2Z', R, q),
+    I('M.2 -97.3C-14 -97 -28 -94.4 -40 -91.3C-47 -89.2 -53 -88.4 -61 -87.6C-65.6 -87 -66.4 -83 -63.8 -79.6L-46.4 -57.4M-97.3 .2C-97 -14 -94.4 -28 -91.3 -40C-89.2 -47 -88.4 -53 -87.6 -61C-87 -65.6 -83 -66.4 -79.6 -63.8L-57.4 -46.4', K, 3.5, q),
+    H(76, K, null, { nohub: 1 }), H(73.8, W, null, { nohub: 1 }), H(54, K, null, { nohub: 1 }), H(51.8, W), t('TOWNSHIP OF LANGLEY'), t('FIRE DEPARTMENT'), H(1.4, K, null, { x: -62, y: 14.4, nohub: 1 }), H(1.4, K, null, { x: 62, y: 14.4, nohub: 1 }),
+    PATH(sh, W, { id: 'p' }), PATH(box(-32, -33, -5.6, -7.2) + box(-.6, -33, 4.8, -2.2) + box(-.6, -7.2, 32, -2.2) + box(-32, -2.2, -.6, 2.8) + box(-5.6, -2.2, -.6, 42) + box(4.8, 2.8, 32, 42), G, c), I('M-32 -7.4H-5.6M4.8 -7.4H32M-32 -2.2H32M-32 2.9H-5.6M4.8 2.9H32', K, .7, c),
+    ...wave('M4.8 0C7 1.3 9 1.4 11 .2S15 -1.8 18 -.8S22 1.4 24.6 1S28 -.2 30 -.8', -25.8), ...wave('M-31 -4.4C-28 -2 -25 1.2 -21 1S-16 -1.6 -13 -1.6S-8 .4 -5.4 1.4', 9.8), PATH(box(-5.6, 3.4, -.6, 38), G, c), ...flower(-17.6, -18.6), ...flower(14, 13.2), PATH(sh, null, { ink: [K, 1.5] }), t('Protecting Life'), t('Property & Environment')]) };

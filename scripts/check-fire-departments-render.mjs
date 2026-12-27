@@ -36,6 +36,11 @@ try {
   const directory = render({})
   assert.equal(cards(directory), FIRE_DEPARTMENTS.length)
   served(directory, 'directory')
+  const studio = '/PofBC/fire-departments/bc-fire-emblems-studio.html'
+  assert.ok(directory.includes(`href="${studio}"`))
+  for (const name of ['bc-fire-emblems-studio.html', 'bc-fire-emblems-svg.zip', 'emblem-specs.json']) {
+    assert.ok(directory.includes(`href="/PofBC/fire-departments/${name}" download`), name)
+  }
   const withEmblem = FIRE_DEPARTMENTS.filter((department) => department.logos.length).length
   assert.equal(cards(render({ 'fire-show': 'emblem' })), withEmblem)
   assert.equal(cards(render({ 'fire-show': 'open' })), FIRE_DEPARTMENTS.length - withEmblem)
@@ -47,6 +52,12 @@ try {
     assert.ok(html.includes('catalogue.data.gov.bc.ca/dataset/first-responders'), `${department.id}: roster source`)
     for (const emblem of department.logos) {
       assert.ok(html.includes(`id="fire-emblem-${emblem.id}"`), emblem.id)
+      assert.ok(html.includes(`href="/PofBC/${emblem.file}" download`), emblem.id)
+      if (emblem.reconstruction) {
+        const { key, file } = emblem.reconstruction
+        assert.ok(html.includes(`href="${studio}#${key}"`), key)
+        assert.ok(html.includes(`href="/PofBC/${file}" download`), key)
+      }
     }
     if (department.operatorCollection?.startsWith('collected-municipality-')) {
       assert.equal(html.split(`logos=${department.operatorCollection}"`).length - 1, 1, department.id)
@@ -54,8 +65,10 @@ try {
     const logo = primaryFireLogo(department)
     if (logo) {
       // A drawn emblem shows its display copy for the page (light when rendered without a theme).
-      assert.ok(html.includes(`src="/PofBC/${logo.display?.light.file ?? logo.previewFile}"`), `${department.id}: preview`)
-      assert.ok(html.includes(`href="/PofBC/${logo.file}" download`), `${department.id}: download`)
+      const primary = logo.isVector ? logo : logo.reconstruction ?? logo
+      const image = `src="/PofBC/${primary.display?.light.file ?? logo.previewFile}"`
+      assert.ok(html.includes(image), `${department.id}: preview`)
+      assert.ok(directory.includes(image), `${department.id}: directory preview`)
     } else {
       assert.ok(html.includes('aria-label="Emblem not yet collected"'), `${department.id}: empty plate`)
     }

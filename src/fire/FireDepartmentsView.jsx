@@ -3,6 +3,7 @@ import { placesForRecord } from '../places/localObjects.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { Segmented } from '../site/Segmented.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink, SourceList } from '../site/SourceList.jsx'
 import { writeHistory } from '../site/browserHistory.js'
@@ -19,6 +20,7 @@ import {
   fireDepartmentById, fireDepartmentPlace, fireDepartmentPlaceLine, fireDepartmentSources, primaryFireLogo, searchFireDepartments
 } from './departments.js'
 
+const studio = assetUrl('fire-departments/bc-fire-emblems-studio.html')
 const DESCRIPTION = 'British Columbia’s fire departments, from the Province’s roster of fire halls, with their operators, halls and published emblems.'
 const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
 
@@ -47,17 +49,21 @@ const MalteseCross = () => (
     <path d="M32 26c-3-6-8-13-13-18 8-4 18-4 26 0-5 5-10 12-13 18Zm6 6c6-3 13-8 18-13 4 8 4 18 0 26-5-5-12-10-18-13Zm-6 6c3 6 8 13 13 18-8 4-18 4-26 0 5-5 10-12 13-18Zm-6-6c-6 3-13 8-18 13-4-8-4-18 0-26 5 5 12 10 18 13Z" fill="currentColor" />
   </svg>
 )
-// A drawn emblem is shown by its display copy for the page's theme, with no ground of its own, as the
-// gallery shows its vectors; a raster keeps a ground, since its own background cannot be recoloured.
-const emblemSrc = (logo, theme) => assetUrl(logo.display ? logo.display[theme].file : logo.previewFile)
+// A source vector takes priority. The reconstruction is an alternate edition of the
+// same record, so links from a town still land on the exact emblem and its source.
+const preferredReconstruction = (logo) => logo?.reconstruction && !logo.isVector
+const emblemSrc = (art, theme) => assetUrl(art.display ? art.display[theme].file : art.previewFile)
 
 const Logo = ({ department, className = '' }) => {
   const logo = primaryFireLogo(department)
+  const redrawn = preferredReconstruction(logo)
+  const art = redrawn ? logo.reconstruction : logo
   const theme = useSiteTheme().name
-  return <div className={`fire__logo ${className}`} data-empty={logo ? undefined : ''} data-drawn={logo?.display ? '' : undefined}>
+  return <div className={`fire__logo ${className}`} data-empty={logo ? undefined : ''} data-drawn={art?.display ? '' : undefined}>
     {logo
-      ? <img src={emblemSrc(logo, theme)} alt={`${department.name} ${logo.kindLabel.toLowerCase()}`} loading="lazy" />
+      ? <img src={emblemSrc(art, theme)} alt={logo.label} loading="lazy" />
       : <span role="img" aria-label="Emblem not yet collected"><MalteseCross /></span>}
+    {redrawn && <span className="fire__edition">Reconstruction</span>}
   </div>
 }
 
@@ -72,32 +78,54 @@ const DepartmentCard = ({ department, place }) => <SiteLink className="fire__car
 
 const sourceBadge = (logo) => `${logo.isVector ? 'Source vector' : 'Published image'} · ${logo.format.toUpperCase()}${logo.width ? ` · ${logo.width} × ${logo.height}` : ''}`
 
-const Emblems = ({ department, places }) => {
+const Emblem = ({ logo }) => {
   const theme = useSiteTheme().name
+  const { reconstruction } = logo
+  const [edition, setEdition] = useState(preferredReconstruction(logo) ? 'redraw' : 'published')
+  const redrawn = edition === 'redraw'
+  const art = redrawn ? reconstruction : logo
+  const published = <a href={assetUrl(logo.file)} download>Published {logo.format.toUpperCase()}</a>
+  const drawing = reconstruction && <a href={assetUrl(reconstruction.file)} download>Reconstructed SVG</a>
+  return <figure id={`fire-emblem-${logo.id}`} tabIndex={-1} className="fire__artwork">
+    <div className="fire__artwork-image" data-drawn={art.display ? '' : undefined}>
+      <img src={emblemSrc(art, theme)} alt={redrawn ? `${logo.label}, reconstruction` : logo.label} loading="lazy" />
+    </div>
+    <figcaption>
+      <div className="fire__artwork-meta">
+        <strong>{logo.kindLabel}</strong>
+        {reconstruction && <Segmented compact ariaLabel={`Version of ${logo.label}`} value={edition} onChange={setEdition}
+          options={[{ value: 'published', label: 'Published' }, { value: 'redraw', label: 'Reconstruction' }]} />}
+      </div>
+      {redrawn && <p>Reconstructed from the published artwork. Lettering and fine details may differ.</p>}
+      {art.display?.[theme].recoloured && <p className="fire__muted">Some colours are adjusted for the {theme} page. Downloads keep the original colours.</p>}
+      <div className="fire__artwork-links">
+        {redrawn ? drawing : published}
+        {redrawn ? published : drawing}
+        {reconstruction && <a href={`${studio}#${reconstruction.key}`}>Edit in emblem studio →</a>}
+      </div>
+      <div className="fire__source">
+        <span className="fire__badge">{sourceBadge(logo)}</span>
+        <p>{datesInText(logo.description)}</p>
+        {logo.notes && <p className="fire__muted">{datesInText(logo.notes)}</p>}
+        {logo.derivation && <p className="fire__muted">{logo.derivation}</p>}
+        <p className="fire__muted">Seen {formatDate(logo.observedDate)} · published by {logo.publisher}{logo.sourceLocator ? ` · ${logo.sourceLocator}` : ''}</p>
+        <ExternalLink href={logo.sourcePage}>Official source</ExternalLink>
+      </div>
+    </figcaption>
+  </figure>
+}
+
+const Emblems = ({ department, places }) => {
   return <section className="fire__section" id="department-emblems" aria-labelledby="department-emblems-title">
   <div className="fire__section-heading"><div className="ui-titled">
     <h3 id="department-emblems-title">Emblems</h3>
     {(department.logos.length > 0 || department.leads.length > 0) && <InfoDialog title="About these emblems">
-      {department.logos.length > 0 && <p>Each file is kept as its publisher served it. The date is when the file was seen on the source, not when the emblem was adopted.</p>}
+      {department.logos.length > 0 && <p>Published files are preserved as collected. Dates record when the emblem was seen. The studio lets you compare each reconstruction with the original and edit a copy.</p>}
       {department.leads.length > 0 && <><h3>Leads for further research</h3><ul className="fire__notes">{department.leads.map((lead, at) => <li key={at}>{lead}</li>)}</ul></>}
     </InfoDialog>}
   </div>{department.operatorCollection && !places.some(id => `collected-${id}` === department.operatorCollection) && <SiteLink to={{ view: 'gallery', logos: department.operatorCollection }}>{department.operator.name} in Logos →</SiteLink>}</div>
   {department.logos.length
-    ? <div className="fire__artworks">{department.logos.map((logo) => <figure key={logo.id} id={`fire-emblem-${logo.id}`} tabIndex={-1} className="fire__artwork">
-        <div className="fire__artwork-image" data-drawn={logo.display ? '' : undefined}><img src={emblemSrc(logo, theme)} alt={logo.label} loading="lazy" /></div>
-        <figcaption>
-          <div className="fire__artwork-meta"><strong>{logo.kindLabel}</strong><span className="fire__badge">{sourceBadge(logo)}</span></div>
-          <p>{datesInText(logo.description)}</p>
-          {logo.notes && <p className="fire__muted">{datesInText(logo.notes)}</p>}
-          {logo.derivation && <p className="fire__muted">{logo.derivation}</p>}
-          {logo.display?.[theme].recoloured && <p className="fire__muted">Shown here with ink that would disappear into the {theme} page {theme === 'dark' ? 'lightened' : 'darkened'}; the download keeps the published colours.</p>}
-          <p className="fire__muted">Seen {formatDate(logo.observedDate)} · published by {logo.publisher}{logo.sourceLocator ? ` · ${logo.sourceLocator}` : ''}</p>
-          <div className="fire__artwork-links">
-            <a href={assetUrl(logo.file)} download>Download {logo.format.toUpperCase()}</a>
-            <ExternalLink href={logo.sourcePage}>Official source</ExternalLink>
-          </div>
-        </figcaption>
-      </figure>)}</div>
+    ? <div className="fire__artworks">{department.logos.map((logo) => <Emblem key={logo.id} logo={logo} />)}</div>
     : <p className="fire__empty">{LOGO_STATUS_NOTES[department.logoStatus]}</p>}
 </section>
 }
@@ -192,6 +220,7 @@ export const FireDepartmentsView = () => {
       <DirectoryFilter label="Sort" value={place.sort} disabled={place.show !== 'all'} onChange={(sort) => changeFilters({ sort })}>
         {FIRE_SORT_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
       </DirectoryFilter>
+      <a className="button" href={studio}>Emblem studio →</a>
     </DirectoryTools>
     <DirectoryStatus count={`${plural(results.length, 'department')}${place.query ? ` matching “${place.query}”` : ''}${emblemsFirst ? ` · ${withEmblem} with an emblem, shown first` : ''}`}
       onClear={filtered && (() => changeFilters({ query: '', region: '', show: 'all' }))}>
@@ -204,6 +233,11 @@ export const FireDepartmentsView = () => {
     <footer className="fire__about">
       <p className="fire__muted">{FIRE_COUNTS.departments} departments, grouped from the {FIRE_COUNTS.halls} fire halls in the Province’s First Responders data. {FIRE_COUNTS.withLogos} have an emblem collected from a first-party source; the rest record what was checked.</p>
       <div className="fire__about-links"><ExternalLink href={FIRE_ROSTER_SOURCE.url}>Provincial First Responders data</ExternalLink><a href={assetUrl('fire-departments/catalogue.json')} download>Download the sourced catalogue</a></div>
+      <div className="fire__about-links">
+        <a href={studio} download>Offline emblem studio (HTML)</a>
+        <a href={assetUrl('fire-departments/bc-fire-emblems-svg.zip')} download>All reconstructed SVGs (ZIP)</a>
+        <a href={assetUrl('fire-departments/emblem-specs.json')} download>Emblem specifications (JSON)</a>
+      </div>
     </footer>
   </div>
 }
