@@ -1,24 +1,57 @@
 {
   "title": "The Intertidal Bivalves of British Columbia",
+  "authors": [
+    "D. B. Quayle"
+  ],
+  "edition": "Blue cover",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 17
   },
+  "artworkCode": "HB17B",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1973. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 17 of the Provincial Museum’s handbooks, as one photographed copy shows it: a blue cover with the crab emblem beside the number.",
-  "stock": "#8eb1ca",
+  "binding": "stapled",
+  "pageCount": 104,
+  "blurb": "A single ribbed shell rests just below the blue horizon, surrounded by fine marks in the sand.",
+  "stock": "#9fc1d9",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 5.8,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 104 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/10_HB17_Intertidal_Bivalves.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The dark shell ribs, reflected colour and sand are separate ink layers.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/10_HB17_Intertidal_Bivalves.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246740915",
       "href": "https://www.abebooks.com/Intertidal-Bivalves-British-Columbia-Handbook-D.B/32246740915/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

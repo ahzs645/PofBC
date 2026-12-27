@@ -1,20 +1,44 @@
 {
   "title": "Guide to Common Edible Plants of British Columbia",
+  "authors": [
+    "A. F. Szczawinski",
+    "G. A. Hardy"
+  ],
   "edition": "Fourth edition, 1972",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 20
   },
+  "artworkCode": "HB20B",
   "when": "1972",
   "year": 1972,
   "dateNote": "Fourth edition, 1972, from the edition notice photographed with this copy. It dates this printing, not the handbook’s first edition.",
-  "blurb": "No. 20 of the Provincial Museum’s handbooks, as one photographed copy shows it: a pale olive cover with the flower emblem beside the number.",
-  "stock": "#b8bd8e",
+  "binding": "unknown",
+  "blurb": "A strawberry plant spreads across the pale green cover of this fourth edition. A separate copy uses a darker olive ink.",
+  "stock": "#babf75",
+  "size": {
+    "width": 1000,
+    "height": 1400,
+    "thickness": 40,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "The drawing uses a 5∶7 frame. The physical trim size for this copy is unconfirmed. The thickness is illustrative."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/11_HB20_Edible_Plants_1972_copy.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The pale field, lettering and marks follow the 1972 front. The clearer second copy supplies the same strawberry drawing.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/11_HB20_Edible_Plants_1972_copy.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
     }
   },
   "notes": [
@@ -23,8 +47,20 @@
   ],
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (Etsy); the photographs are not kept here",
+      "label": "Etsy · fourth edition listing, item 1642856129",
       "href": "https://www.etsy.com/listing/1642856129/guide-to-common-edible-plants-of-bc-af"
+    },
+    {
+      "label": "AbeBooks · photographed copy and binding, item 32246739905",
+      "href": "https://www.abebooks.com/Guide-Common-Edible-Plants-Handbook-No.20/32246739905/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

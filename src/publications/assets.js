@@ -31,5 +31,5 @@ export const previewOf = (record, name, surface) => {
     if (thumb) return { url: thumb, cropped: true }
   }
   const url = assetUrl(record, surface.file)
-  return url ? { url, cropped: !surface.crop && surface.from === 'file' } : null
+  return url ? { url, cropped: !surface.crop && surface.from === 'file' && surface.orientation !== 'horizontal' } : null
 }

@@ -1,24 +1,57 @@
 {
   "title": "The Intertidal Univalves of British Columbia",
+  "authors": [
+    "Lela M. Griffith"
+  ],
+  "edition": "Blue cover",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 26
   },
+  "artworkCode": "HB26B",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1975. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 26 of the Provincial Museum’s handbooks, as one photographed copy shows it: a blue cover with no subject emblem beside the number.",
-  "stock": "#96aebf",
+  "binding": "stapled",
+  "pageCount": 101,
+  "blurb": "Three shells hang below a fan of fine lines. The number and museum mark share the same dark blue as the lettering.",
+  "stock": "#9cb7cd",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 5.7,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 101 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/17_HB26_Intertidal_Univalves.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The shell outlines are separated from the pale blue shadows. The photograph shows no subject emblem.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/17_HB26_Intertidal_Univalves.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246741852",
       "href": "https://www.abebooks.com/Intertidal-Univalves-Handbook-No-26-Lela/32246741852/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

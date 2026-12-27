@@ -1,8 +1,6 @@
-// A book taken off the shelf: it comes forward and turns to its cover, and its cover opens and
-// closes, all on the shelf page without leaving it. On a wide screen it stands on a lectern under
-// its shelf; on a phone the same lectern rises as a sheet from the bottom of the screen, and a swipe
-// down on its handle puts the book back. A sideways swipe on the book (or the arrow keys) steps to
-// its neighbours on the shelf; a tap on the cover opens or closes it. Escape puts it back.
+// A selection turns face out among its neighbours. The record summary opens directly below.
+// Handling the book opens a larger preview for inspecting both sides and the generated title page.
+// Swipe the preview or use arrow keys to step through the shelf. Escape returns to the book.
 //
 // Drawn in CSS 3D, like the shelf, so it needs no WebGL and opens at once; the publication's own
 // page keeps the WebGL turntable. Sizes come from the record's proportions through CSS variables,
@@ -11,15 +9,15 @@
 // The inside is not scanned for any book yet, so the opened cover shows the inside board in the
 // paper colour and a title page lettered from the record, and says so.
 
-import { datesInText } from '../site/dates.js'
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
-import { BINDINGS, EVIDENCE, proportionsOf, wrapRegions } from './catalogue.js'
+import { BINDINGS, EVIDENCE, bylineOf, proportionsOf, wrapRegions } from './catalogue.js'
+import { ArtworkDialog, inspectable } from './Artwork.jsx'
 import { assetUrl, previewOf } from './assets.js'
 
 const SWIPE = 50
 const TAP = 8
-const DISMISS = 90
 
 /**
  * A surface's picture sized by the book's CSS variables: the full file where it is uncut (sharper
@@ -58,16 +56,17 @@ export const OpenableBook = ({ record, surfaces, open, side }) => {
           <div className="ob__face ob__edge ob__edge--foot" />
           <div className="ob__face ob__page" aria-hidden={!open}>
             <span className="ob__page-title">{record.title}</span>
+            {record.authors.length > 0 && <span className="ob__page-sub">{bylineOf(record)}</span>}
             {record.subtitle && <span className="ob__page-sub">{record.subtitle}</span>}
             {issuer && <span className="ob__page-issuer">{issuer}</span>}
-            {record.when && <span className="ob__page-when">{datesInText(record.when)}</span>}
-            <span className="ob__page-note">Title page lettered from the record; the inside has not been scanned.</span>
+            {record.when && <span className="ob__page-when">{formatDate(record.when)}</span>}
+            <span className="ob__page-note">This title page is generated from the catalogue.</span>
           </div>
           <div className="ob__cover">
             <div className="ob__face ob__cover-out">
               {surfaces.front.file
                 ? <Art record={record} name="front" surface={surfaces.front} />
-                : <span className="ob__placeholder">{record.title}</span>}
+                : <span className="ob__placeholder">{record.title}<small>Cover missing</small></span>}
             </div>
             <div className="ob__face ob__cover-in" />
           </div>
@@ -89,7 +88,8 @@ export const OpenableBook = ({ record, surfaces, open, side }) => {
 export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) => {
   const [open, setOpen] = useState(false)
   const [side, setSide] = useState('front')
-  const [drag, setDrag] = useState(0)
+  const [inspect, setInspect] = useState(null)
+  const [handling, setHandling] = useState(false)
   const heading = useRef(null)
   const panel = useRef(null)
   const close = () => onOpen(null)
@@ -99,15 +99,11 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
     setOpen(false)
     setSide('front')
     heading.current?.focus({ preventScroll: true })
-    panel.current?.scrollIntoView?.({ block: 'nearest', behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [record.id])
 
-  // On a phone the lectern is a sheet over the page, so the page under it stays still.
   useEffect(() => {
-    const root = globalThis.document?.documentElement
-    root?.classList.add('pubs-sheet-open')
-    return () => root?.classList.remove('pubs-sheet-open')
-  }, [])
+    panel.current?.scrollIntoView?.({ block: 'nearest', behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [record.id, handling])
 
   const onKeyDown = (event) => {
     if (event.key === 'Escape') { event.preventDefault(); close() }
@@ -133,63 +129,58 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
     }
   }
 
-  // On the sheet's handle: a swipe down puts the book back.
-  const grab = useRef(null)
-  const grabDown = (event) => {
-    grab.current = event.clientY
-    event.currentTarget.setPointerCapture?.(event.pointerId)
-  }
-  const grabMove = (event) => { if (grab.current !== null) setDrag(Math.max(0, event.clientY - grab.current)) }
-  const grabUp = () => {
-    if (grab.current === null) return
-    grab.current = null
-    if (drag > DISMISS) close()
-    else setDrag(0)
-  }
-
   const binding = BINDINGS[record.binding]
   const inside = open && side === 'front'
+  const hasSpine = inspectable(record, surfaces.spine)
   return (
     <div className="lectern" onKeyDown={onKeyDown}>
-      <div className="lectern__backdrop" onClick={close} aria-hidden="true" />
       <section
         className="lectern__panel"
         ref={panel}
         aria-labelledby={`lectern-${record.id}`}
-        style={drag ? { transform: `translateY(${drag}px)`, transition: 'none' } : undefined}
+        data-handling={handling || undefined}
       >
-        <div className="lectern__grab" onPointerDown={grabDown} onPointerMove={grabMove} onPointerUp={grabUp} onPointerCancel={grabUp} aria-hidden="true"><span /></div>
-        <div className="lectern__stage" onPointerDown={bookDown} onPointerUp={bookUp} onPointerCancel={() => { press.current = null }}>
+        <button type="button" className="lectern__close" onClick={close} title="Put it back" aria-label="Put it back">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" /></svg>
+        </button>
+        {handling && <div className="lectern__stage" onPointerDown={bookDown} onPointerUp={bookUp} onPointerCancel={() => { press.current = null }}>
           <OpenableBook key={record.id} record={record} surfaces={surfaces} open={inside} side={side} />
-        </div>
+        </div>}
         <div className="lectern__info">
-          <p className="lectern__kind">{kindLine}</p>
+          <p className="lectern__kind">{kindLine}{record.pageCount ? ` · ${record.pageCount} pages` : ''}</p>
           <h3 id={`lectern-${record.id}`} ref={heading} tabIndex={-1}>
-            {record.title}{record.edition ? <span className="lectern__edition"> · {record.edition}</span> : null}
+            {record.title}{record.edition ? <span className="lectern__edition"> · {datesInText(record.edition)}</span> : null}
           </h3>
-          {record.issuers[0] && <p className="lectern__issuer">{record.issuers[0].name}</p>}
+          {(record.authors.length > 0 || record.issuers[0]) && <p className="lectern__issuer">{bylineOf(record) || record.issuers[0].name}</p>}
           {record.blurb && <p className="lectern__blurb">{datesInText(record.blurb)}</p>}
           <div className="lectern__actions" role="group" aria-label="Handle the book">
-            <button type="button" aria-pressed={inside} onClick={() => { setSide('front'); setOpen((value) => side === 'back' ? true : !value) }}>
+            <button type="button" aria-pressed={inside} onClick={() => { setHandling(true); setSide('front'); setOpen((value) => side === 'back' ? true : !value) }}>
               {inside ? 'Close the cover' : 'Open the cover'}
             </button>
-            <button type="button" aria-pressed={side === 'back'} onClick={() => { setOpen(false); setSide((value) => (value === 'back' ? 'front' : 'back')) }}>
+            <button type="button" aria-pressed={side === 'back'} onClick={() => { setHandling(true); setOpen(false); setSide((value) => (value === 'back' ? 'front' : 'back')) }}>
               {side === 'back' ? 'Show the front' : 'Turn it over'}
             </button>
+            {inspectable(record, surfaces[side]) && (
+              <button type="button" aria-haspopup="dialog" onClick={() => setInspect(side)}>Enlarge {side}</button>
+            )}
+            {hasSpine && <button type="button" aria-haspopup="dialog" onClick={() => setInspect('spine')}>View spine</button>}
           </div>
           <p className="lectern__evidence">
-            {side === 'back' ? 'Back' : 'Front'}: {EVIDENCE[(side === 'back' ? surfaces.back : surfaces.front).evidence]}
-            {inside ? ' · inside: generated' : ''}
+            {side === 'back' ? 'Back' : 'Front'} · {EVIDENCE[surfaces[side].evidence]}
+            {inside ? ' · Generated title page' : ''}
+            {surfaces.spine.evidence === 'generated' ? ' · Spine unrecorded' : ''}
+            {surfaces.spine.handwritten ? ' · Handwritten spine' : ''}
+            {surfaces.spine.plain ? ' · No legible spine lettering' : ''}
             {binding && !binding.built ? ` · ${binding.label}, drawn as a plain block` : ''}
           </p>
           <div className="lectern__nav">
             <button type="button" className="lectern__step" disabled={!previous} onClick={() => previous && onOpen(previous.id)} aria-label={previous ? `Previous on the shelf: ${previous.title}` : 'No previous book on this shelf'} title={previous?.title}>‹</button>
             <button type="button" className="lectern__step" disabled={!next} onClick={() => next && onOpen(next.id)} aria-label={next ? `Next on the shelf: ${next.title}` : 'No next book on this shelf'} title={next?.title}>›</button>
             <SiteLink className="lectern__more" to={{ view: 'publications', publication: record.id }}>Record and 3D view</SiteLink>
-            <button type="button" className="lectern__close" onClick={close}>Put it back</button>
           </div>
         </div>
       </section>
+      {inspect && <ArtworkDialog record={record} name={inspect} surface={surfaces[inspect]} onClose={() => setInspect(null)} />}
     </div>
   )
 }

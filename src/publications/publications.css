@@ -1,3 +1,4 @@
+@import './shelves.css';
 /* The publications: an index of covers or spines, and a page per book with its 3D view.
  *
  * Drawn entirely in the site's tokens (site.css), so light and dark follow <html data-theme> with
@@ -7,14 +8,10 @@
  */
 
 .pubs, .pub {
-  --pub-shelf: #d6d0c4;
-  --pub-shelf-edge: #e7e2d8;
   --pub-glow: #ffffff;
   --pub-book-shadow: 0 10px 24px rgb(28 25 23 / 0.18);
 }
 :root[data-theme='dark'] :is(.pubs, .pub) {
-  --pub-shelf: #3a342e;
-  --pub-shelf-edge: #4a433b;
   --pub-glow: rgb(255 255 255 / 0.075);
   --pub-book-shadow: 0 10px 28px rgb(0 0 0 / 0.5);
 }
@@ -64,58 +61,6 @@
   .pubs__issuer, .pubs__dated { font-size: 12px; }
 }
 
-/* The shelf: books spine out on one ledge, each at its own height and thickness. A shelf longer
-   than the panel scrolls sideways (a swipe on a phone) rather than wrapping, so it stays one shelf. */
-.pubs__row {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: flex-end;
-  padding: 0 8px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-}
-.pubs__book { scroll-snap-align: start; }
-/* The book taken down leaves its gap on the shelf. */
-.pubs__book[data-out] .css-book { visibility: hidden; }
-.pubs__book[data-out] .pubs__book-label { opacity: 0; }
-.pubs__row::after { content: ''; flex: 1 0 24px; }
-.pubs__book, .pubs__row::after {
-  border-bottom: 14px solid var(--pub-shelf);
-  box-shadow: inset 0 -1px 0 var(--pub-shelf-edge);
-}
-.pubs__book {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  /* Room above for the title that appears, and beside for a narrow spine to be easy to hit. */
-  padding: 40px 6px 0;
-  color: inherit;
-  text-decoration: none;
-  outline: none;
-}
-.pubs__book:hover, .pubs__book:focus-visible { z-index: 2; }
-.pubs__book:focus-visible .css-book__spine { outline: 2px solid var(--focus); outline-offset: 2px; }
-.pubs__book-label {
-  position: absolute;
-  top: 6px;
-  left: 0;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--surface);
-  font-size: 12.5px;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 150ms, transform 150ms;
-  pointer-events: none;
-}
-.pubs__book:hover .pubs__book-label, .pubs__book:focus-visible .pubs__book-label { opacity: 1; transform: none; }
-.pubs__shelf-info { margin: 8px 0 0; }
-
 /* ── A book in CSS 3D (CssBook.jsx) ── */
 .css-book {
   position: relative;
@@ -162,7 +107,6 @@
 .css-book__placeholder { position: absolute; inset: 10%; font: 600 18px/1.2 Georgia, serif; color: rgb(28 25 23 / 0.85); }
 
 /* Drawn out of the shelf and turned to show its cover. */
-.pubs__book:is(:hover, :focus-visible) .css-book__body { transform: translateY(-10px) translateZ(40px) rotateY(-52deg); }
 .css-book[data-turned] { width: calc(var(--t) + var(--w) * 0.82); }
 .css-book[data-turned] .css-book__body { width: var(--t); transform: rotateY(-58deg); }
 @media (prefers-reduced-motion: reduce) {
@@ -203,6 +147,16 @@
 .pub__head h2 { margin: 0 0 8px; font-size: var(--title-size); font-weight: var(--title-weight); letter-spacing: var(--title-spacing); line-height: 1.15; }
 .pub__lede { margin: 0 0 18px; color: var(--ink-muted); line-height: 1.5; }
 .pub__small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink-faint); }
+.pub__copies { margin: 0 0 18px; }
+.pub__copies h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.pub__copies > div { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr)); }
+.pub__copies a {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-decoration: none;
+  border-radius: 8px; background: var(--page); color: var(--ink);
+}
+.pub__copies a:hover { background: var(--hover); }
+.pub__copies a span { font-size: 13px; font-weight: 500; line-height: 1.35; }
+.pub__copies .flat-cover { height: 56px; flex: none; }
 
 .pub__facts { margin: 0 0 8px; display: grid; gap: 0; }
 .pub__facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--outline); }
@@ -334,13 +288,6 @@
 /* ── For a large collection ── */
 /* Cards and shelves off screen are not laid out or painted until they scroll near. */
 .pubs__card { content-visibility: auto; contain-intrinsic-size: auto 380px; }
-.pubs__shelf { content-visibility: auto; contain-intrinsic-size: auto 340px; }
-/* Containment would hold the phone's sheet (position: fixed) inside the shelf it came from. */
-.pubs__shelf[data-open] { content-visibility: visible; }
-.pubs__shelf + .pubs__shelf { margin-top: 28px; }
-.pubs__shelf-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 4px; }
-.pubs__shelf-head h3 { margin: 0; font-size: 17px; }
-.pubs__shelf-head span { font-size: 13px; color: var(--ink-faint); }
 .pubs__edition { font-weight: 400; color: var(--ink-muted); }
 .pubs__none { margin: 0; color: var(--ink-muted); }
 
@@ -388,17 +335,18 @@ a.pub__step:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px
 .flat-cover--lettered { display: grid; place-items: center; padding: 10%; box-sizing: border-box; font: 600 18px/1.2 Georgia, 'Times New Roman', serif; color: rgb(28 25 23 / 0.85); text-align: center; }
 
 /* ── A book taken down from the shelf (Lectern.jsx) ── */
-/* Wide screens: a lectern under the shelf, the book beside what it is. */
-.lectern { margin-top: 18px; }
-.lectern__backdrop, .lectern__grab { display: none; }
+/* A summary in place, with a larger interactive preview on demand. */
+.lectern { margin-top: 22px; container-type: inline-size; }
 .lectern__panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px 28px;
   align-items: center;
-  padding: 20px 24px;
+  padding: 24px;
   border-radius: var(--radius);
-  background: var(--hover);
+  background: var(--paper);
+  scroll-margin-block: 20px;
   animation: lectern-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @keyframes lectern-in { from { opacity: 0; transform: translateY(-8px); } }
@@ -413,12 +361,12 @@ a.pub__step:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px
   -webkit-user-select: none;
   container-type: inline-size;
 }
-.lectern__info { display: grid; align-content: center; gap: 6px; min-width: 0; }
+.lectern__info { display: grid; padding-right: 24px; align-content: center; gap: 6px; min-width: 0; }
 .lectern__kind { margin: 0; font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); }
-.lectern__info h3 { margin: 0; font-size: 21px; line-height: 1.2; outline: none; }
+.lectern__info h3 { margin: 0; font-size: var(--section-size); line-height: 1.2; outline: none; }
 .lectern__edition { font-weight: 400; color: var(--ink-muted); }
 .lectern__issuer { margin: 0; color: var(--ink-muted); font-size: 14px; }
-.lectern__blurb { margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-muted); }
+.lectern__blurb { max-width: 80ch; margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-muted); }
 .lectern__actions, .lectern__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .lectern__actions button, .lectern__nav button, .lectern__more {
   height: 36px;
@@ -434,9 +382,24 @@ a.pub__step:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px
 .lectern__actions button[aria-pressed='true'] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .lectern__step { min-width: 40px; font-size: 18px !important; line-height: 1; }
 .lectern__nav button:disabled { opacity: 0.45; cursor: default; }
-.lectern__more { display: inline-flex; align-items: center; text-decoration: none; }
-.lectern__close { margin-left: auto; }
-:is(.lectern__actions button, .lectern__nav button, .lectern__more):hover:not(:disabled):not([aria-pressed='true']) { background: var(--hover); }
+.lectern__more { display: inline-flex; align-items: center; text-decoration: none; background: var(--ink); color: var(--surface); }
+.lectern__close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 1;
+}
+.lectern__close:hover { background: var(--surface); }
+:is(.lectern__actions button, .lectern__nav button, .lectern__more):hover:not(:disabled):not([aria-pressed='true']) { border-color: var(--ink); box-shadow: var(--segment-shadow); }
 :is(.lectern__actions button, .lectern__nav button, .lectern__more):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .lectern__evidence { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-faint); }
 @media (pointer: coarse) {
@@ -444,55 +407,19 @@ a.pub__step:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px
   .lectern__step { min-width: 48px; }
 }
 
-/* Phones: the same lectern rises as a sheet over the page, the book above what it is. */
-@media (max-width: 719px) {
-  .lectern { margin: 0; }
-  .lectern__backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: rgb(0 0 0 / 0.38);
-    animation: sheet-fade 220ms ease-out;
-  }
-  .lectern__panel {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 41;
-    grid-template-columns: 1fr;
-    gap: 4px;
-    max-height: 92dvh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 0 18px calc(18px + env(safe-area-inset-bottom));
-    border-radius: 18px 18px 0 0;
-    background: var(--surface);
-    box-shadow: 0 -10px 40px rgb(0 0 0 / 0.25);
-    animation: sheet-up 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition: transform 200ms ease-out;
-    --lectern-h: min(300px, 40dvh);
-  }
-  .lectern__grab {
-    display: flex;
-    justify-content: center;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    padding: 10px 0 6px;
-    background: var(--surface);
-    cursor: grab;
-    touch-action: none;
-  }
-  .lectern__grab span { width: 40px; height: 5px; border-radius: 3px; background: var(--outline); }
-  .lectern__stage { min-height: calc(var(--lectern-h) + 36px); }
-  .lectern__info h3 { font-size: 19px; }
-  .lectern__blurb { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  html.pubs-sheet-open { overflow: hidden; }
+@container (min-width: 760px) {
+  .lectern__panel[data-handling] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 }
-@keyframes sheet-up { from { transform: translateY(100%); } }
-@keyframes sheet-fade { from { opacity: 0; } }
+@container (max-width: 759px) {
+  .lectern__panel { --lectern-h: 260px; padding: 16px; }
+  .lectern__stage { min-height: 0; padding-block: 18px; }
+  .lectern__actions:has(button:nth-child(3)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lectern__actions button:nth-child(3):last-child { grid-column: 1 / -1; }
+  .lectern__info { padding-right: 0; }
+  .lectern__kind, .lectern__info h3 { padding-right: 28px; }
+  .lectern__actions button, .lectern__nav button, .lectern__more { font-size: 13px; padding-inline: 9px; }
+  .lectern__step { min-width: 40px; }
+}
 
 /* The book: covers, spine, page edges and a first page, its front cover hinged at the spine. Every
    size follows from the lectern's height and the record's proportions. */
@@ -578,5 +505,84 @@ a.pub__step:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px
 :root[data-theme='dark'] .ob::after { background: rgb(0 0 0 / 0.5); }
 @media (prefers-reduced-motion: reduce) {
   .ob, .ob__body, .ob__cover, .lectern__panel { transition: none; }
-  .ob__lift, .lectern__panel, .lectern__backdrop { animation: none; }
+  .ob__lift, .lectern__panel { animation: none; }
+}
+
+/* Uncropped artwork, including a horizontal reading of each narrow spine. */
+.pub__art-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+.pub__art-actions button { padding: 0; background: none; border: none; cursor: zoom-in; text-decoration: underline; font-family: inherit; }
+.pub__stage-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pub__stage-links button, .pub-art__bar :is(button, a) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-weight: 500; line-height: 1.3;
+  font-family: inherit;
+  font-size: 13px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pub__stage-links button:hover, .pub-art__bar :is(button:enabled, a):hover { background: var(--hover); }
+button.pub__surface-thumb { border: 0; padding: 0; cursor: zoom-in; }
+.pub__surface-thumb, .pub-art__print { position: relative; }
+.pub__surface-thumb img[data-rotate], .pub-art__print img[data-rotate] {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: var(--rotated-width);
+  height: auto;
+  transform-origin: 0 0;
+  transform: rotate(-90deg);
+}
+.pub-art {
+  color: var(--ink);
+  background: var(--surface);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  width: min(95vw, 1440px);
+  max-width: none;
+  max-height: none;
+  box-shadow: var(--pub-book-shadow);
+}
+html:has(.pub-art[open]) { overflow: hidden; }
+.pub-art::backdrop { background: #090d12a8; }
+.pub-art__panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 94dvh; }
+.pub-art[data-spine] .pub-art__panel {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: min(94dvh, clamp(326px, 45dvh, 540px));
+}
+.pub-art__note { margin: 10px 14px 0; color: var(--ink-muted); font-size: 13px; line-height: 1.45; max-height: 20dvh; overflow-y: auto; }
+.pub-art__bar .pub__small { font-weight: 400; }
+.pub-art__panel .pub-art__well { background: var(--page); }
+.pub-art__bar, .pub-art__tools { display: flex; align-items: center; gap: 6px; }
+.pub-art__bar { justify-content: space-between; padding: 10px 14px; flex-wrap: wrap; }
+.pub-art__bar h3 { margin: 0; flex: 1; font-size: 15px; }
+.pub-art__bar button:disabled { cursor: default; opacity: .4; }
+.pub-art__bar > button, .pub-art__tools:first-child button:not(:nth-child(2)) { font-size: 20px; }
+.pub-art__well { container-type: size; overflow: auto; overscroll-behavior: contain; display: flex; min-height: 0; min-width: 0; }
+.pub-art__print {
+  flex: none;
+  width: calc(min(100cqw - 32px, (100cqh - 32px) * var(--art-ratio)) * var(--art-zoom));
+  margin: auto;
+  box-shadow: var(--pub-book-shadow);
+  overflow: hidden;
+}
+.pub-art__print img { display: block; width: 100%; height: 100%; max-width: none; }
+:is(.css-book__placeholder,.flat-cover--lettered,.ob__placeholder) small { display: block; margin-top: 12px; font: 500 11px/1.3 system-ui, sans-serif; }
+@media (max-width: 520px) {
+  .pub-art__bar { padding: 8px; }
+  .pub-art__bar :is(button,a) { min-height: 42px; padding-inline: 8px; }
+  .pub-art__tools { gap: 4px; }
+}
+@media (max-height: 440px) {
+  .pub-art__bar { padding-block: 5px; }
+  .pub-art__bar .pub__small { display: none; }
 }

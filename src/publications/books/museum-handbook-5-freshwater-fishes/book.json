@@ -1,24 +1,66 @@
 {
   "title": "The Fresh-water Fishes of British Columbia",
+  "authors": [
+    "G. C. Carl",
+    "W. A. Clemens",
+    "C. C. Lindsey"
+  ],
+  "edition": "Crab emblem",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 5
   },
+  "artworkCode": "HB05B",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1973. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 5 of the Provincial Museum’s handbooks, as one photographed copy shows it: a blue cover with the crab emblem beside the number.",
-  "stock": "#89a0af",
+  "binding": "paperback",
+  "pageCount": 192,
+  "blurb": "Five fish cross a blue field at three different levels. A small crab sits below the number in the upper panel.",
+  "stock": "#91afc6",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 10.2,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 192 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/01_HB05_Freshwater_Fishes.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The crab, three author names and the blue fish plate follow this copy.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/01_HB05_Freshwater_Fishes.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "The exposed edge shows this colour with no legible lettering. Any concealed print remains unconfirmed.",
+      "stock": "#bdd0da",
+      "plain": true
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246733197",
       "href": "https://www.abebooks.com/Fresh-water-Fishes-British-Columbia-Handbook-Clifford/32246733197/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

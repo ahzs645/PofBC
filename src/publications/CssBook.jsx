@@ -3,12 +3,12 @@
 // WebGL), and how the 3D view falls back where WebGL is off. After elishacoad/3d-bookshelf's CSS
 // renderer, written afresh.
 //
-// The book keeps its record's proportions: a thin booklet is a thin spine. A book measured in
-// millimetres stands at its true height beside the others; one known only by its proportions
-// stands at a common height. A spine with no artwork is lettered from the title, and says so.
+// The large view uses the recorded proportions. The shelf widens thin spines for legibility and
+// touch, and uses a short label where there is no recorded spine artwork.
 // Pictures are the small copies where there are any (assets.js previewOf), and load lazily.
 
 import { heightInMm, proportionsOf, wrapRegions } from './catalogue.js'
+import { SpineLabel } from './SpineLabel.jsx'
 import { previewOf } from './assets.js'
 
 const HEIGHTS = { shelf: 240, large: 360 }
@@ -25,17 +25,16 @@ export const shelfHeightOf = (record, size = 'shelf') => {
 }
 
 /** A face's picture: a ready-cut small copy, its own file, or its slice of a flattened wrap. */
-const Face = ({ record, name, surface, width, height }) => {
+const Face = ({ record, name, surface }) => {
   const preview = previewOf(record, name, surface)
   if (!preview) return null
   if (!preview.cropped && surface.from === 'wrap') {
     const part = wrapRegions(record)[name]
-    const whole = width / part.w
-    return <span className="css-book__art" style={{ backgroundImage: `url("${preview.url}")`, backgroundSize: `${whole}px ${height}px`, backgroundPosition: `${-part.x * whole}px 0` }} />
+    return <span className="css-book__art" style={{ backgroundImage: `url("${preview.url}")`, backgroundSize: `${100 / part.w}% 100%`, backgroundPosition: `${part.w < 1 ? part.x / (1 - part.w) * 100 : 0}% 0` }} />
   }
   // A small copy is already upright; a vector spine drawn lying down is turned here.
   if (!preview.cropped && name === 'spine' && surface.orientation === 'horizontal') {
-    return <img className="css-book__art css-book__art--quarter" src={preview.url} alt="" draggable="false" loading="lazy" decoding="async" style={{ width: height, height: width, left: width }} />
+    return <img className="css-book__art css-book__art--quarter" src={preview.url} alt="" draggable="false" loading="lazy" decoding="async" style={{ width: 'var(--h)', height: 'var(--t)', left: 'var(--t)' }} />
   }
   return <img className="css-book__art" src={preview.url} alt="" draggable="false" loading="lazy" decoding="async" />
 }
@@ -52,23 +51,26 @@ export const CssBook = ({ record, surfaces, size = 'shelf', turned = false }) =>
   const height = shelfHeightOf(record, size)
   const width = Math.round(p.width * height)
   const spine = Math.max(MIN_SPINE, Math.round(p.thickness * height))
-  const generated = !surfaces.spine.file
+  const generated = !surfaces.spine.file || (size === 'shelf' && surfaces.spine.plain)
+  const dimensions = size === 'shelf'
+    ? { '--ratio': p.width, ...(heightInMm(record) ? { '--h': `${height}px` } : {}) }
+    : { '--w': `${width}px`, '--h': `${height}px`, '--t': `${spine}px` }
   return (
     <span
       className={`css-book css-book--${size}`}
       data-turned={turned || undefined}
-      style={{ '--w': `${width}px`, '--h': `${height}px`, '--t': `${spine}px`, '--stock': record.stock ?? '#e9e4d8', '--pages': record.pages ?? '#f1ece0' }}
+      style={{ ...dimensions, '--stock': record.stock ?? '#e9e4d8', '--pages': record.pages ?? '#f1ece0' }}
     >
       <span className="css-book__body">
-        <span className="css-book__spine" title={generated ? 'Spine lettered from the title; not photographed' : undefined}>
+        <span className="css-book__spine" style={{ backgroundColor: surfaces.spine.stock }} title={generated && size !== 'shelf' ? 'Spine label generated from the title' : undefined}>
           {generated
-            ? <span className="css-book__lettered">{record.title}</span>
-            : <Face record={record} name="spine" surface={surfaces.spine} width={spine} height={height} />}
+            ? size === 'shelf' ? <SpineLabel record={record} /> : <span className="css-book__lettered">{record.title}</span>
+            : <Face record={record} name="spine" surface={surfaces.spine} />}
         </span>
         <span className="css-book__front">
           {surfaces.front.file
-            ? <Face record={record} name="front" surface={surfaces.front} width={width} height={height} />
-            : <span className="css-book__placeholder">{record.title}</span>}
+            ? <Face record={record} name="front" surface={surfaces.front} />
+            : <span className="css-book__placeholder">{record.title}<small>Cover missing</small></span>}
         </span>
       </span>
     </span>
@@ -92,5 +94,5 @@ export const FlatCover = ({ record, surfaces }) => {
     const part = wrapRegions(record).front
     return <span className={`flat-cover${shape}`} style={{ ...style, backgroundImage: `url("${preview.url}")`, backgroundSize: `${100 / part.w}% 100%`, backgroundPosition: `${(part.x / (1 - part.w)) * 100}% 0` }} />
   }
-  return <span className={`flat-cover flat-cover--lettered${shape}`} style={style}><span>{record.title}</span></span>
+  return <span className={`flat-cover flat-cover--lettered${shape}`} style={style}><span>{record.title}<small>Cover missing</small></span></span>
 }

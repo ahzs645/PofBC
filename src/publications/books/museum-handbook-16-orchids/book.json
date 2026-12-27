@@ -1,24 +1,57 @@
 {
   "title": "The Orchids of British Columbia",
+  "authors": [
+    "A. F. Szczawinski"
+  ],
+  "edition": "Flower emblem",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 16
   },
+  "artworkCode": "HB16B",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1970. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 16 of the Provincial Museum’s handbooks, as one photographed copy shows it: an olive-green cover with the flower emblem beside the number.",
-  "stock": "#8a9150",
+  "binding": "stapled",
+  "pageCount": 124,
+  "blurb": "Two slipper orchids grow up the left side of a pale green panel. A small flower emblem appears beside the title.",
+  "stock": "#979657",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 6.8,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 124 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/09_HB16_Orchids.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The two flowers, mark and imprint follow the photographed layout.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/09_HB16_Orchids.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246744624",
       "href": "https://www.abebooks.com/Orchids-British-Columbia-Handbook-No-16/32246744624/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

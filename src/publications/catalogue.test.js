@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  RASTER, SURFACES, compareRecords, facetOptions, groupRecords, matchesFilters, matchesQuery, modelBindingOf,
+  RASTER, SURFACES, bylineOf, compareRecords, facetOptions, groupRecords, matchesFilters, matchesQuery, modelBindingOf,
   normaliseRecord, proportionsOf, recordProblems, seriesMembers, seriesProblems, surfacesOf, thumbFileOf, withSeries,
   wrapRegions, yearIn, isShared, SHARED_ARTWORK, filesOf, surfaceChoicesOf
 } from './catalogue.js'
@@ -232,4 +232,115 @@ test('shared artwork is named from the repository root, and only from the shared
   assert.ok(SHARED_ARTWORK.test('/artwork/recreation-conservation/handbook_templates/03_HB07_Barnacles.svg'))
   const stray = made('a', { surfaces: { front: { file: '/artwork/elsewhere/x.svg', evidence: 'reconstruction' } } })
   assert.ok(recordProblems(stray).some((problem) => problem.includes('outside the shared artwork folders')))
+})
+
+test('numbered shelves keep printings together and the largest series first without changing grid order', () => {
+  const handbook = { id: 'museum', title: 'Museum Handbooks' }
+  const books = [
+    made('annual', { series: { id: 'reports', title: 'Annual reports', number: 1971 } }),
+    made('dated', { series: { ...handbook, number: 20 }, year: 1972 }),
+    made('single'),
+    made('undated', { series: { ...handbook, number: 5 } }),
+    made('second', { series: { ...handbook, number: 20 } })
+  ]
+  const grouped = groupRecords(books, 'series')
+  assert.deepEqual(grouped.map(group => group.records.map(book => book.id)), [['undated', 'dated', 'second'], ['annual'], ['single']])
+  assert.deepEqual(groupRecords(books, 'none')[0].records.map(book => book.id), ['annual', 'dated', 'single', 'undated', 'second'])
+  assert.deepEqual(books.filter(book => matchesQuery(book, 'museum 20')).map(book => book.id), ['dated', 'second'])
+})
+
+const museum = records.filter(book => book.series?.id === 'bc-provincial-museum-handbooks')
+
+test('every museum handbook number has an illustrated cover and keeps its source', () => {
+  const numbers = new Set(museum.map(book => book.series.number))
+  for (let n = 1; n <= 45; n++) assert.ok(numbers.has(n), 'missing handbook ' + n)
+  assert.ok(museum.length >= 86)
+  assert.ok(museum.filter(book => surfaceChoicesOf(book, 'front').some(item => item.id === 'branding')).length >= 24)
+  for (const book of museum) {
+    assert.ok(book.sources.length > 1, book.id)
+    assert.equal(book.surfaces.front.file, 'front.svg', book.id)
+    for (const surface of Object.values(book.surfaces)) {
+      if (surface.evidence !== 'reconstruction') continue
+      assert.ok(surface.note, book.id)
+      const svg = readFileSync(inBook(book.id, surface.file), 'utf8')
+      const ids = Array.from(svg.matchAll(/\bid="([^"]+)"/g), m => m[1])
+      assert.equal(ids.length, new Set(ids).size, book.id + ' duplicate ID')
+      assert.doesNotMatch(svg, /<(?:image|text|script|foreignObject|font)\b|(?:href|src)=|data:|\bNaN\b|\bInfinity\b/i, book.id)
+      assert.match(svg, /<path\b/, book.id)
+      for (const m of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(m[1]), book.id)
+    }
+    if (book.surfaces.front.evidence === 'reconstruction') {
+      const front = readFileSync(inBook(book.id, 'front.svg'), 'utf8')
+      assert.match(front, /id="illustration-panel"/, book.id)
+    }
+  }
+})
+
+test('each handbook artwork code finds exactly one cover, including from an export filename', () => {
+  const lookup = query => records.filter(book => matchesQuery(book, query))
+  for (const book of museum) {
+    assert.match(book.artworkCode, /^HB\d{2}[A-Z]$/)
+    assert.equal(Number(book.artworkCode.slice(2, 4)), book.series.number)
+    assert.deepEqual(lookup(book.artworkCode), [book])
+  }
+  const five = lookup('HB05B')
+  for (const query of ['5b', 'hb5b', 'HB 05B', 'hb05b fishes', 'HB05B-freshwater-fishes-front.svg', 'HB05B-freshwater-fishes-spine.png']) {
+    assert.deepEqual(lookup(query), five, query)
+  }
+  assert.ok(lookup('HB11B')[0].surfaces.spine.handwritten)
+  assert.deepEqual(lookup('HB11Z'), [])
+  assert.ok(recordProblems(made('test', { artworkCode: '../XX' })).some(s => s.includes('artworkCode')))
+})
+
+test('No. 22 preserves the different lettering of the two printed covers', () => {
+  const cover = 'museum-handbook-22-birds-chickadees'
+  const lettering = id => readFileSync(inBook(id, 'front.svg'), 'utf8')
+  assert.match(lettering(cover + '-1964'), /aria-label="Pipits, Waxwings, and Shrikes"/)
+  assert.match(lettering(cover), /aria-label="Pippits, Waxwings and Shrikes"/)
+  assert.ok(museum.filter(book => book.series.number === 22).every(book => matchesQuery(book, 'Pipits')))
+})
+
+test('museum spine evidence and missing artwork stay distinct when filtering', () => {
+  const select = artwork => museum.filter(book => matchesFilters(book, { artwork }))
+  const number = artwork => select(artwork).map(book => book.series.number).sort((a, b) => a - b)
+  assert.deepEqual(number('Printed spine'), [11, 32, 33, 34, 35, 36, 38, 41])
+  assert.deepEqual(number('Handwritten spine'), [11])
+  assert.deepEqual(number('Plain spine'), [5, 12, 21, 24, 27, 28])
+  assert.deepEqual(number('Back cover'), [3, 14, 29, 30])
+  assert.equal(select('Spine artwork').length + select('Spine unrecorded').length, museum.length)
+  for (const book of select('Spine unrecorded')) {
+    const spine = surfacesOf(book).spine
+    assert.equal(spine.evidence, 'generated')
+    assert.equal(spine.file, undefined)
+    assert.deepEqual(surfaceChoicesOf(book, 'spine'), [])
+  }
+  const source = select('Handwritten spine')[0]
+  assert.equal(source.when, '1960-04')
+  assert.ok(matchesFilters(source, { series: source.series.title, artwork: 'Spine artwork' }))
+  assert.ok(!matchesFilters(source, { artwork: 'Printed spine' }))
+  assert.ok(!matchesFilters(made('no-lettering-claim', { surfaces: { spine: { file: 'spine.svg' } } }), { artwork: 'Printed spine' }))
+})
+
+test('look up printings by exact number, author or year', () => {
+  const five = museum.filter(book => book.series.number === 5)
+  for (const query of ['5', '05', 'HB05', 'handbook 5', 'Handbook No. 5', 'No. 5', '#5', 'Fishes #5']) {
+    assert.deepEqual(records.filter(book => matchesQuery(book, query)), five, query)
+  }
+  const mammal = museum.find(book => book.surfaces.spine?.handwritten)
+  assert.ok(matchesQuery(mammal, 'HB11 Cowan Guiguet'))
+  assert.equal(bylineOf(mammal), 'Ian McTaggart Cowan and Charles J. Guiguet')
+  assert.ok(museum.some(book => matchesQuery(book, '1955')))
+  assert.ok(!matchesQuery(mammal, '1955'))
+  assert.equal(bylineOf(made('anonymous')), '')
+})
+
+test('surface qualifications and author credit are validated', () => {
+  const spine = { file: 'spine.svg', evidence: 'reconstruction', printed: true }
+  const invalid = (name, patch) => recordProblems(made('x', { surfaces: { [name]: { ...spine, ...patch } } }))
+  for (const flags of [{ handwritten: true }, { plain: true }, { stock: '#12' }, { printed: 'yes' }]) {
+    assert.ok(invalid('spine', flags).length)
+  }
+  assert.ok(invalid('front', { plain: true }).length)
+  assert.ok(invalid('back', { handwritten: true }).length)
+  assert.ok(recordProblems(made('test', { authors: [''] })).some(s => s.includes('authors')))
 })
