@@ -21581,5 +21581,243 @@ export const COLLECTED_DISPLAY = {
    "preserveCanvas": true,
    "palette": true
   }
+ },
+ "redrawn-bc-vital-statistics-agency-signature": {
+  "light": {
+   "file": "identity-display/redrawn-bc-vital-statistics-agency-signature.light.svg",
+   "aspect": 3.6333,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-vital-statistics-agency-signature.dark.svg",
+   "aspect": 3.6333,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-actnow-bc-government-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-actnow-bc-government-lockup.light.svg",
+   "aspect": 3.6517,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-actnow-bc-government-lockup.dark.svg",
+   "aspect": 3.6517,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-emergency-management-bc": {
+  "light": {
+   "file": "identity-display/redrawn-emergency-management-bc.light.svg",
+   "aspect": 4.0186,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-emergency-management-bc.dark.svg",
+   "aspect": 4.0186,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcimc-2003-boxed-initials": {
+  "light": {
+   "file": "identity-display/redrawn-bcimc-2003-boxed-initials.light.svg",
+   "aspect": 2.3961,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcimc-2003-boxed-initials.dark.svg",
+   "aspect": 2.3961,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-innovate-bc-2024-colour": {
+  "light": {
+   "file": "identity-display/redrawn-innovate-bc-2024-colour.light.svg",
+   "aspect": 1.4316,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-innovate-bc-2024-colour.dark.svg",
+   "aspect": 1.4316,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-4vi-2022": {
+  "light": {
+   "file": "identity-display/redrawn-4vi-2022.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-4vi-2022.dark.svg",
+   "aspect": 1,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-sunshine-coast-signature": {
+  "light": {
+   "file": "identity-display/redrawn-sunshine-coast-signature.light.svg",
+   "aspect": 1.3592,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-sunshine-coast-signature.dark.svg",
+   "aspect": 1.3592,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-source-expanded-bc-cannabis-wholesale-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-expanded-bc-cannabis-wholesale-website-logo.light.svg",
+   "aspect": 14.1364,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-expanded-bc-cannabis-wholesale-website-logo.dark.svg",
+   "aspect": 14.1364,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-expanded-coast-mountain-bus-company-route-map-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-expanded-coast-mountain-bus-company-route-map-logo.light.svg",
+   "aspect": 2.7945,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-expanded-coast-mountain-bus-company-route-map-logo.dark.svg",
+   "aspect": 2.7945,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-north-saanich-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-north-saanich-website-logo.light.svg",
+   "aspect": 2.6911,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-north-saanich-website-logo.dark.svg",
+   "aspect": 2.6911,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcwi-for-home-and-country-crest": {
+  "light": {
+   "file": "identity-display/redrawn-bcwi-for-home-and-country-crest.light.svg",
+   "aspect": 1.5209,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcwi-for-home-and-country-crest.dark.svg",
+   "aspect": 1.5209,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcwi-wi-mark": {
+  "light": {
+   "file": "identity-display/redrawn-bcwi-wi-mark.light.svg",
+   "aspect": 1.2658,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcwi-wi-mark.dark.svg",
+   "aspect": 1.2658,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcwi-website-header": {
+  "light": {
+   "file": "identity-display/redrawn-bcwi-website-header.light.svg",
+   "aspect": 4.775,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcwi-website-header.dark.svg",
+   "aspect": 4.775,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bc-public-health-service-green-badge": {
+  "light": {
+   "file": "identity-display/redrawn-bc-public-health-service-green-badge.light.svg",
+   "aspect": 0.7368,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-public-health-service-green-badge.light.svg",
+   "aspect": 0.7368,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-rd-central-okanagan-earlier-seal": {
+  "light": {
+   "file": "identity-display/redrawn-rd-central-okanagan-earlier-seal.light.svg",
+   "aspect": 1.0474,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rd-central-okanagan-earlier-seal.light.svg",
+   "aspect": 1.0474,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-source-recovered-municipal-coldstream-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-coldstream-website-logo.light.svg",
+   "aspect": 3.2278,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-coldstream-website-logo.dark.svg",
+   "aspect": 3.2278,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
  }
 }
