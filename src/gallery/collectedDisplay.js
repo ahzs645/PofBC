@@ -4442,25 +4442,31 @@ export const COLLECTED_DISPLAY = {
  "redrawn-ss-moyie-sternwheeler-emblem": {
   "light": {
    "file": "identity-display/redrawn-ss-moyie-sternwheeler-emblem.light.svg",
-   "aspect": 1.1528,
-   "recoloured": false
+   "aspect": 1.005,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-ss-moyie-sternwheeler-emblem.dark.svg",
-   "aspect": 1.1528,
-   "recoloured": true
+   "aspect": 1.005,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-ss-moyie-125th-anniversary-2023": {
   "light": {
    "file": "identity-display/redrawn-ss-moyie-125th-anniversary-2023.light.svg",
-   "aspect": 0.9862,
-   "recoloured": false
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
-   "file": "identity-display/redrawn-ss-moyie-125th-anniversary-2023.light.svg",
-   "aspect": 0.9862,
-   "recoloured": false
+   "file": "identity-display/redrawn-ss-moyie-125th-anniversary-2023.dark.svg",
+   "aspect": 1,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "nbcta-horizontal": {
@@ -5777,13 +5783,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-fort-nelson-adventure-peak-2012": {
   "light": {
    "file": "identity-display/redrawn-fort-nelson-adventure-peak-2012.light.svg",
-   "aspect": 2.5711,
-   "recoloured": false
+   "aspect": 2.4381,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-fort-nelson-adventure-peak-2012.dark.svg",
-   "aspect": 2.5711,
-   "recoloured": true
+   "aspect": 2.4381,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "canada-winter-games-pg-full-colour-2013": {
@@ -16989,12 +16998,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-gaming-commission-corners": {
   "light": {
    "file": "identity-display/redrawn-gaming-commission-corners.light.svg",
-   "aspect": 8.009,
+   "aspect": 8.1249,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-gaming-commission-corners.dark.svg",
-   "aspect": 8.009,
+   "aspect": 8.1249,
    "recoloured": true,
    "palette": true
   }
@@ -17026,13 +17035,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-pvtt-orbit": {
   "light": {
    "file": "identity-display/redrawn-pvtt-orbit.light.svg",
-   "aspect": 1.2269,
-   "recoloured": false
+   "aspect": 1.2315,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-pvtt-orbit.dark.svg",
-   "aspect": 1.2269,
+   "aspect": 1.2315,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   }
  },
@@ -17406,25 +17417,30 @@ export const COLLECTED_DISPLAY = {
  "redrawn-cnc-broad-monogram": {
   "light": {
    "file": "identity-display/redrawn-cnc-broad-monogram.light.svg",
-   "aspect": 3.0062,
-   "recoloured": true
+   "aspect": 2.7217,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-cnc-broad-monogram.dark.svg",
-   "aspect": 3.0062,
-   "recoloured": false
+   "aspect": 2.7217,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "redrawn-cnc-orange-monogram": {
   "light": {
    "file": "identity-display/redrawn-cnc-orange-monogram.light.svg",
-   "aspect": 3.0406,
-   "recoloured": false
+   "aspect": 2.6973,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-cnc-orange-monogram.light.svg",
-   "aspect": 3.0406,
-   "recoloured": false
+   "aspect": 2.6973,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "recovered-official-camosun-college-vector": {
@@ -18152,13 +18168,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-recovered-nvit-rider-circle-1989": {
   "light": {
    "file": "identity-display/redrawn-recovered-nvit-rider-circle-1989.light.svg",
-   "aspect": 2.1969,
-   "recoloured": false
+   "aspect": 2.1551,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-recovered-nvit-rider-circle-1989.dark.svg",
-   "aspect": 2.1969,
-   "recoloured": true
+   "aspect": 2.1551,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-recovered-nvit-rider-initials-1999": {
@@ -18176,26 +18195,30 @@ export const COLLECTED_DISPLAY = {
  "redrawn-recovered-nvit-eagle-colour-2012-report": {
   "light": {
    "file": "identity-display/redrawn-recovered-nvit-eagle-colour-2012-report.light.svg",
-   "aspect": 1.4247,
-   "recoloured": false
+   "aspect": 1.4196,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-recovered-nvit-eagle-colour-2012-report.dark.svg",
-   "aspect": 1.4247,
+   "aspect": 1.4196,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   }
  },
  "redrawn-recovered-nvit-eagle-fullname-colour": {
   "light": {
    "file": "identity-display/redrawn-recovered-nvit-eagle-fullname-colour.light.svg",
-   "aspect": 1.1602,
-   "recoloured": false
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-recovered-nvit-eagle-fullname-colour.dark.svg",
-   "aspect": 1.1602,
+   "aspect": 1,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   }
  },
@@ -21815,6 +21838,94 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-coldstream-website-logo.dark.svg",
    "aspect": 3.2278,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-be-bear-aware-paw-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-be-bear-aware-paw-lockup.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-be-bear-aware-paw-lockup.dark.svg",
+   "aspect": 1,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bc-e-team-period-print-2001": {
+  "light": {
+   "file": "identity-display/redrawn-bc-e-team-period-print-2001.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-e-team-period-print-2001.dark.svg",
+   "aspect": 1,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcfs-tree-oval-2002": {
+  "light": {
+   "file": "identity-display/redrawn-bcfs-tree-oval-2002.light.svg",
+   "aspect": 0.7895,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcfs-tree-oval-2002.dark.svg",
+   "aspect": 0.7895,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcfs-evergreen-emblem-government-lockup": {
+  "light": {
+   "file": "identity-display/redrawn-bcfs-evergreen-emblem-government-lockup.light.svg",
+   "aspect": 2.1546,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcfs-evergreen-emblem-government-lockup.dark.svg",
+   "aspect": 2.1546,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-bcfs-evergreen-emblem-1973": {
+  "light": {
+   "file": "identity-display/redrawn-bcfs-evergreen-emblem-1973.light.svg",
+   "aspect": 1.0188,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcfs-evergreen-emblem-1973.dark.svg",
+   "aspect": 1.0188,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-recovered-nvit-eagle-monochrome-2006": {
+  "light": {
+   "file": "identity-display/redrawn-recovered-nvit-eagle-monochrome-2006.light.svg",
+   "aspect": 1.2814,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-recovered-nvit-eagle-monochrome-2006.dark.svg",
+   "aspect": 1.2814,
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true
