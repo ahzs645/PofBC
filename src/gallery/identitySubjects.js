@@ -3938,6 +3938,39 @@ const CURATED_SUBJECTS = [
     "relations": []
   },
   {
+    "id": "sub-bcr-properties",
+    "label": "BCR Properties",
+    "name": "BCR Properties Ltd.",
+    "kind": "crown-corporation",
+    "family": "historical-research",
+    "graphNode": "sub-bcr-properties",
+    "aliases": [],
+    "collectionIds": [
+      "collected-sub-bcr-properties"
+    ],
+    "salaryEmployers": [],
+    "priority": 3,
+    "scope": "core",
+    "sources": [
+      {
+        "title": "British Columbia Railway Company annual report, 1996",
+        "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274318"
+      },
+      {
+        "title": "British Columbia Railway Company annual report, 1997",
+        "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274325"
+      }
+    ],
+    "nextAction": "Seek a colour specimen and any mark used after 1997.",
+    "note": "The British Columbia Railway Company’s property subsidiary. Its mark is not the railway’s or the group’s.",
+    "relations": [
+      {
+        "subject": "bc-railway-company",
+        "type": "owned-by"
+      }
+    ]
+  },
+  {
     "id": "icbc",
     "label": "ICBC",
     "name": "ICBC",

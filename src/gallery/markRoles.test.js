@@ -40,7 +40,8 @@ test('secondary marks never sort before a collection’s identity designs', () =
     for (const era of collection.eras ?? []) identityLeads(era.entries, `${collection.id} ${era.id}`)
     // Each loose secondary mark is in a section of its own kind, shown after the identity designs.
     if (collection.eras) continue
-    const placed = new Set((collection.artworkSections ?? []).flatMap(({ entries }) => entries))
+    // One that is no logo is with the applications instead (logoFamilies.js).
+    const placed = new Set([...(collection.artworkSections ?? []).flatMap(({ entries }) => entries), ...(collection.applications ?? [])])
     for (const entry of collection.entries ?? []) {
       if (isIdentityMark(entry)) continue
       assert.ok(placed.has(entry), `${collection.id}: ${entry.id} is in a section`)

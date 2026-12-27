@@ -868,6 +868,25 @@
       "sourceLocator": "Association website masthead",
       "notes": "A commemorative fifty-year lockup in the association’s masthead.",
       "evidenceType": "published-raster",
+      "specimenDate": "2026",
+      "versionLabel": "Published image"
+    },
+    {
+      "id": "tiabc-website-full",
+      "variantOf": "tiabc-website",
+      "versionLabel": "Published image · full size",
+      "label": "TIABC 50th anniversary signature",
+      "file": "identity-collected/tourism-partners/tiabc-website-full.png",
+      "format": "png",
+      "isVector": false,
+      "sha256": "b13db1b49c278a99487aa81f9c29f0351750d53c69829f4f72e543795d0a185d",
+      "observedDate": "2026-12-27",
+      "publisher": "Tourism Industry Association of BC",
+      "sourcePage": "https://tiabc.ca/",
+      "sourceUrl": "https://itinerator.sfo2.cdn.digitaloceanspaces.com/store/image/87762/file/db5e026afedf8cd0f3fc7af2fa9ec2f0.png",
+      "sourceLocator": "Association website masthead, original upload",
+      "notes": "The original upload behind the masthead image, 2025 × 560 pixels. The tagline reads “Celebrating as BC’s Voice of Tourism”.",
+      "evidenceType": "published-raster",
       "specimenDate": "2026"
     }
   ],
@@ -1394,7 +1413,7 @@
       "file": "identity-collected/tourism-partners/vancouver-island-north-tourism-lockup-2023.svg",
       "format": "svg",
       "isVector": true,
-      "sha256": "6c77168b97fde3c3471317efdca9e4e006936a8274b1768cec763a43a1a002b2",
+      "sha256": "a66188e30e5042c2fd9f453ce2b08b1345f83a23ca4d5718e4bf3c617e12a725",
       "observedDate": "2026-12-01",
       "publisher": "Vancouver Island North Tourism",
       "sourceUrl": "https://vancouverislandnorth.ca/wp-content/uploads/2025/01/Brand-Guidelines-Vancouver-Island-North-Tourism.pdf",
@@ -1403,17 +1422,17 @@
       "specimenDate": "2023-02",
       "notes": "The alternate signature adds a letterspaced Tourism line below the name.",
       "evidenceType": "original-source-vector",
-      "fidelityNote": "86 native paths with the original fills and shape geometry.",
+      "fidelityNote": "90 native paths with the original fills and shape geometry, including the whole of the lettering.",
       "extraction": {
-        "method": "Isolated original PDF drawing paths using MuPDF.",
+        "method": "Isolated the native PDF graphics with MuPDF (scripts/pdf_vector_region.py): everything outside the logo was removed, the region cropped to the logo and live text converted to glyph outlines.",
         "page": 12,
         "region": [
-          46,
-          234,
-          283,
-          322
+          44,
+          230,
+          300,
+          325
         ],
-        "nativePathCount": 86
+        "nativePathCount": 90
       },
       "versionLabel": "Full colour · February 2023 guidelines",
       "sourceGround": "light"

@@ -7289,8 +7289,8 @@
         "sourceUrl": "https://crairport.ca/wp-content/uploads/2024/03/Airport-Land-Lease-Template.pdf",
         "sourceLocator": "PDF page 1, centred cover logo; image xref 17 with alpha mask 16",
         "notes": "Distinct stacked arrangement of the bird-and-waves emblem, horizontal YBL, Campbell River and Airport. The original 750 × 462 bitmap and transparency are preserved; this is not vector artwork.",
-        "fidelityNote": "Original PDF image and native alpha soft mask combined without resampling.",
-        "sha256": "09408f0d1943beb954d9a8ea4646ea441df619104999288cb2a3c7584aaf6b4d",
+        "fidelityNote": "Original PDF image and its alpha soft mask combined without resampling, extracted again on 2026-12-27.",
+        "sha256": "43074c0b400b78874fce4cabe0677d4c0ced743b8533e77ec60c1b6737bc02fe",
         "observedDate": "2026-11-26",
         "evidenceType": "published-pdf-raster",
         "role": "current",
@@ -7298,7 +7298,7 @@
         "designLabel": "Stacked bird-and-waves signature — 2024 land lease",
         "versionLabel": "Stacked bird-and-waves signature — 2024 land lease",
         "extraction": {
-          "method": "Original PDF image and native alpha soft mask combined without resampling.",
+          "method": "Original PDF image and its alpha soft mask combined without resampling, extracted again on 2026-12-27.",
           "pdfPage": 1,
           "sourceSha256": "bdb0032544932c4f4656bb99220b3818c14c47403d04b3c2bfafc1ecc62edf97",
           "imageXref": 17,
@@ -7307,7 +7307,7 @@
         "reconstruction": false,
         "containsRaster": true,
         "supplied": false,
-        "bytes": 19645
+        "bytes": 30177
       },
       "visualReview": "Original PDF cover and extracted transparent bitmap inspected.",
       "verification": {

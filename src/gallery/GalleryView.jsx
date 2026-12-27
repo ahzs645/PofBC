@@ -78,11 +78,16 @@ import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { readAddressText, useAddressText } from '../site/useAddressText.js'
 import {
-  AllLogos, CurrentOrganizations, FormerOrganizations, GalleryModeSwitch, GallerySources, GalleryTimeline, LogoChanges, TimelineScrubber
+  CurrentOrganizations, FormerOrganizations, GalleryModeSwitch, GallerySources, GalleryTimeline, LogoChanges, TimelineScrubber
 } from './GalleryModes.jsx'
 import { PRESENT_YEAR, isGalleryMode } from './galleryModes.js'
 import { MARK_ROLE_LABELS } from './markRoles.js'
+import { DIRECTORY_CATEGORIES, isDirectoryCategory } from './logoCategories.js'
+import { LogoSetup } from './LogoSetup.jsx'
+import { applicationOf, familyOf, setupAt, setupsOf } from './logoFamilies.js'
 
+// It reads every directory's records, so the first page does not wait for it.
+const AllLogos = lazy(() => import('./AllLogos.jsx'))
 const PlaceCollection = lazy(() => import('../places/PlaceCollection.jsx'))
 const localShelf = subject => (
   <section className="place-shelves" aria-labelledby="place-collection">
@@ -236,6 +241,7 @@ const PROVENANCE_SENTENCES = {
   published_raster: 'An image recovered from a published source, with that source recorded.',
   third_party_reconstruction: 'An existing third-party redraw, retained with its attribution. It is not an original historical master.',
   reconstructed: 'Redrawn from reference images or documented design rules.',
+  recreated: 'Recreated from the held artwork: a published layout or colour of the logo, composed from the unaltered parts of its held vector.',
   synthetic_name_variant: 'A generated interpretation (a name set in a style it never had), and not an ' +
     'authentic historical mark.'
 }
@@ -327,6 +333,8 @@ export const AboutMark = ({ identity, drawing }) => {
     </section>
   )
 }
+
+const sentenceCase = (text) => text.replace(/^./, (letter) => letter.toUpperCase())
 
 const listOf = (names) => names.length < 3
   ? names.join(' and ')
@@ -452,7 +460,20 @@ const Detail = ({ entry, onClose }) => {
  * A mark, opened, in the view its kind is edited in. Shared with Departmental Logos, so a mark
  * opens the same wherever its collection is shown.
  */
-export const OpenMark = ({ entry, openId, onChooseVersion }) => {
+export const OpenMark = ({ entry, openId, onChooseVersion, onSetup }) => {
+  const family = familyOf(entry)
+  const setups = useMemo(() => (family ? setupsOf(family, family.members.map((member) => findGalleryEntry(member.entry))) : []), [family])
+  if (family) {
+    const setup = setupAt(setups, entry, openId)
+    const choices = <LogoSetup setups={setups} open={setup} onChoose={({ entry: chosen, version }) => (onSetup ?? onChooseVersion)(version ?? chosen.id)} />
+    // The choices stay in place, and keep the keyboard, as the artwork under them changes.
+    if (entry.kind === 'collected') return <CollectedMarkView key={family.id} entry={entry} setup={setup} choices={choices} title={family.label} />
+    return <>{choices}<MarkView entry={entry} openId={openId} onChooseVersion={onChooseVersion} /></>
+  }
+  return <MarkView entry={entry} openId={openId} onChooseVersion={onChooseVersion} />
+}
+
+const MarkView = ({ entry, openId, onChooseVersion }) => {
   const editorVersion = entry.editorVersions?.find((version) => version.id === openId) ?? entry.editorVersions?.[0]
   if (entry.kind === 'hydro') return <HydroStudio initialPreset={entry.preset} />
   if (entry.kind === 'hydro-mark') {
@@ -513,7 +534,7 @@ const OneOffEntry = ({ entry, onOpen, theme, onOpenGovernment, said = [] }) => (
     <div className="gallery__head">
       <h2>{entry.label}</h2>
       <span className="gallery__years">
-        {entry.markRole && `${MARK_ROLE_LABELS[entry.markRole]} · `}
+        {applicationOf(entry) ? `${sentenceCase(applicationOf(entry).kind)} · ` : entry.markRole && `${MARK_ROLE_LABELS[entry.markRole]} · `}
         {datesInText(entry.years)}
         {timelineOf(entry) && ` · ${timelineOf(entry).eras.length} eras`}
       </span>
@@ -831,7 +852,7 @@ export const EraSection = ({ era, theme, onOpen, openId, onOpenInGenerator, href
       {era.entries.length > 0
         ? (
           <div className="gallery__tiles">
-            {era.entries.map((entry) => entry.id === openId
+            {era.entries.filter((entry) => !applicationOf(entry)).map((entry) => entry.id === openId
               ? <ThisMark key={entry.id} entry={entry} theme={theme} />
               : <Tile key={entry.id} entry={entry} theme={theme} said={said} href={hrefFor?.(entry.id)} onOpen={() => onOpen(entry.id)} />)}
           </div>
@@ -948,7 +969,7 @@ const Crumbs = ({ collection, entry, onHome, onCollection, onChooseCollection })
       ...(collection?.shelf === 'airports' ? [{ label: 'Airports', to: { view: 'airports' } }] : []),
       ...(parent ? [{ label: parent.label, title: parent.label, onClick: () => onChooseCollection(parent.id) }] : []),
       ...(collection ? [{ label: collection.label, title: collection.label, onClick: onCollection }] : []),
-      ...(markShown ? [{ label: entry.label }] : [])
+      ...(markShown ? [{ label: familyOf(entry)?.label ?? entry.label }] : [])
     ]} />
   )
 }
@@ -998,9 +1019,11 @@ const GallerySearch = ({ query, onChange, inputRef }) => (
 )
 
 const categoryOptions = [{ value: '', label: 'All categories' }, ...GALLERY_TYPE_OPTIONS.slice(1)]
+// All logos also holds the directories that have views of their own, before the catch-all last category.
+const logoCategoryOptions = [...categoryOptions.slice(0, -1), ...DIRECTORY_CATEGORIES, categoryOptions.at(-1)]
 const readCategory = () => {
   const value = readParam('gallery-category')
-  return categoryOptions.some((option) => option.value === value) ? value : ''
+  return (readMode() === 'all' ? logoCategoryOptions : categoryOptions).some((option) => option.value === value) ? value : ''
 }
 
 const PublicationGallery = ({ sections, theme, onOpenMark, onAll }) => {
@@ -1217,6 +1240,11 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
     if (entry?.kind === 'current' && onOpenInGenerator) onOpenInGenerator({ era: 'current', currentName: entry.text })
     else go(collectionId, id)
   }
+  // Another layout or colour of the open logo: the page stays where it is and its address follows.
+  const chooseSetup = (id) => {
+    setOpenId(id)
+    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { collection: collectionId, mark: id }), { replace: true })
+  }
   const home = () => go(null, null)
   const openSubject = (id) => go(null, null, id)
   const openRegister = (filters) => go(null, null, null, true, filters)
@@ -1330,7 +1358,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         {/* A mark with its own history below lists the same eras there; the rail would say them twice. */}
         {!markTimeline && timeline}
         <UnbcOriginsTeaser owner={open.owner} />
-        <OpenMark entry={open} openId={openId} onChooseVersion={(id) => go(collectionId, id)} />
+        <OpenMark entry={open} openId={openId} onChooseVersion={(id) => go(collectionId, id)} onSetup={chooseSetup} />
         {municipality && <button type="button" className="gallery__graph-link" onClick={backToCollection}>Explore the {municipality.label} collection →</button>}
         <PlaceLinks collection={collection?.id} mark={open.id} />
         <RelatedFlags view="gallery" id={collection?.id} mark={open.id} />
@@ -1374,8 +1402,10 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         <div className="gallery__mode-bar">
           <GalleryModeSwitch value={mode} onChange={(value) => {
             if (value === mode) return
+            const category = value !== 'all' && isDirectoryCategory(organizationType) ? '' : organizationType
             setMode(value)
-            replaceBrowse({ mode: value, year })
+            setOrganizationType(category)
+            replaceBrowse({ mode: value, year, category })
           }} />
         </div>
         <div className="gallery__toolbar" role="search" aria-label="Filter the logo gallery">
@@ -1383,15 +1413,17 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             scrollToBrowseResults()
             setQuery(value)
           }} />
-          <Select className="gallery__category-picker" aria-label="Logo category" options={categoryOptions}
+          <Select className="gallery__category-picker" aria-label="Logo category" options={mode === 'all' ? logoCategoryOptions : categoryOptions}
             value={organizationType} onChange={selectCategory} searchable={false} />
         </div>
-        {query.trim()
+        {mode === 'all'
+          ? <Suspense fallback={<p className="gallery__intro" role="status">Loading every logo…</p>}>
+            <AllLogos query={query} category={organizationType} theme={theme} onOpenMark={openFound} />
+          </Suspense>
+          : query.trim()
           ? <BrowseResults query={query} type={organizationType} theme={theme} onChooseCollection={choose} onOpenMark={openFound} onOpenSubject={openSubject} />
           : mode === 'archive'
             ? <PublicationGallery sections={sections} theme={theme} onOpenMark={openFound} onAll={() => selectCategory('')} />
-          : mode === 'all'
-            ? <AllLogos sections={sections} theme={theme} onOpenMark={openFound} />
             : mode === 'current'
               ? <CurrentOrganizations sections={sections} theme={theme} onChooseCollection={choose} />
               : mode === 'former'
@@ -1435,7 +1467,9 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
 
   const children = childCollectionsOf(collection.id)
   const artworkSections = collection.artworkSections ?? []
-  const groupedArtwork = new Set(artworkSections.flatMap(({ entries }) => entries))
+  // What is not a logo itself, such as a poster or a card, has a section of its own (logoFamilies.js).
+  const applications = collection.applications ?? []
+  const groupedArtwork = new Set([...artworkSections.flatMap(({ entries }) => entries), ...applications])
   const ungroupedArtwork = collection.entries?.filter((entry) => !groupedArtwork.has(entry))
   const artworkList = (entries) => {
     const said = entries.length > 1 ? eraChips(entries) : []
@@ -1508,6 +1542,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
             {artworkSectionList(artworkSections.filter(({ secondary }) => secondary))}
           </>
           )}
+      {artworkSectionList([{ id: 'applications', label: 'Applications and graphics', entries: applications }])}
       {municipality && localShelf(municipality)}
       {collection.shelf === 'regional-districts' && (
         <RegionalDistrictMembers subject={identitySubjectById(collection.entries[0]?.owner)} onOpenSubject={openSubject} />

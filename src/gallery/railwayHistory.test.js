@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { COLLECTED_BODIES } from './collectedData.js'
 import { APPLICABILITY, collectionById, collectionOfNode, entriesOf, entriesOfNode, findGalleryEntry } from './collections.js'
+import { parseSpecimenDate } from './collectedCollections.js'
+import { logoChanges } from './galleryModes.js'
 import { RAILWAY_HISTORY } from './railwayHistoryData.js'
 
 const root = new URL('../../', import.meta.url)
@@ -63,19 +65,43 @@ test('corporate events and relationships retain their own dates and source evide
   }
 })
 
-test('magazine reproductions retain their publication date and supporting images are not logo entries', () => {
+test('a reprint of an old logo dates the reprint, not the logo', () => {
   const entries = entriesOf(railway)
-  const reproduced = entries.filter((entry) => entry.asset.sourceReproduction)
-  assert.ok(reproduced.length > 0)
-  for (const entry of reproduced) {
-    assert.equal(entry.asset.sourceDate, '1991-01', entry.id)
-    assert.equal(entry.identity.applicability.kind, 'dated_specimen', entry.id)
-    assert.equal(entry.asset.isVector, false, entry.id)
-    assert.match(entry.asset.sourceLocator, /page|p\./i, entry.id)
-    assert.equal(entry.years, `${entry.asset.historicalDateLabel} · reproduced January 1991`, entry.id)
-    assert.equal(entry.identity.applicability.years, 'January 1991', entry.id)
-    assert.match(entry.identity.applicability.note, /publication reproducing/, entry.id)
+  const assets = COLLECTED_BODIES.filter((body) => bodies.includes(body.id)).flatMap((body) => body.assets)
+  const reprinted = assets.filter((asset) => asset.sourceDate === '1991-01')
+  assert.ok(reprinted.length > 0)
+  for (const asset of reprinted) {
+    // Each carries the use the magazine states, or null, and keeps January 1991 in its note.
+    assert.ok('useDate' in asset, asset.id)
+    assert.ok(asset.useDate === null || parseSpecimenDate(asset.useDate)?.lastYear < 1991, asset.id)
+    assert.match(asset.dateNote, /January 1991 dates the reprint, not the logo/, asset.id)
+    assert.match(asset.sourceLocator, /page|p\./i, asset.id)
+    const entry = entries.find((each) => (each.versions ?? [each.asset]).some((version) => version.id === asset.id))
+    assert.doesNotMatch(entry.identity.applicability.years, /1991/, entry.id)
   }
+  for (const entry of entries.filter((each) => each.asset.sourceReproduction)) {
+    assert.equal(entry.years, `${entry.asset.historicalDateLabel} · reproduced January 1991`, entry.id)
+  }
+  // No change of logo is reported for the year of the reprint.
+  assert.ok(!logoChanges([railway]).some(({ year }) => year === 1991))
+})
+
+test('BC Rail, its group and the group’s companies keep separate marks', () => {
+  const era = (id) => railway.eras.find((each) => each.id === id).entries
+  const [bcRail] = era('railway-bc-rail-operating')
+  assert.equal(bcRail.id, 'bc-rail-2001-blue')
+  assert.equal(bcRail.identity.provenance, 'extracted_from_official_vector')
+  assert.ok(bcRail.versions.some(({ id }) => id === 'bc-rail-2003-red-blue'))
+  assert.deepEqual(era('railway-bcr-group').map(({ id }) => id), ['bcr-group-2001-blue'])
+  // The other companies' marks are shown here, but never as the railway's own logo.
+  const companies = era('railway-group-companies')
+  assert.ok(companies.length > 0 && companies.every(({ markRole }) => markRole === 'company'))
+  assert.ok(!logoChanges([railway]).some(({ before, after }) => [before, ...after].some(({ entry }) => companies.includes(entry))))
+  assert.equal(collectionOfNode('sub-bcr-properties').id, 'collected-sub-bcr-properties')
+})
+
+test('supporting images are not logo entries', () => {
+  const entries = entriesOf(railway)
   assert.ok(RAILWAY_HISTORY.evidence.some((item) => item.role === 'decorative-context'))
   for (const item of RAILWAY_HISTORY.evidence) {
     assert.ok(!entries.some((entry) => entry.asset.file === item.file), `${item.id}: context counted as a logo`)

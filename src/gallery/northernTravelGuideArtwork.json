@@ -2768,18 +2768,18 @@
       "evidenceType": "native-pdf-vector-extraction",
       "notes": "District of Vanderhoof · Riverside Park & Campground.",
       "extraction": {
+        "method": "Isolated the native PDF graphics with MuPDF (scripts/pdf_vector_region.py): everything outside the logo was removed, the region cropped to the logo and live text converted to glyph outlines.",
         "pdfPage": 46,
         "pdfBounds": [
-          302.976,
-          511.614,
-          520.704,
-          586.692
+          300,
+          505,
+          510,
+          600
         ],
-        "method": "Isolated the native PDF graphics and exported them as SVG paths with Poppler.",
-        "nativePathCount": 117
+        "nativePathCount": 98
       },
-      "fidelityNote": "The original shapes, lettering and source colours are retained. Isolated the native PDF graphics and exported them as SVG paths with Poppler.",
-      "sha256": "b997a7f9262dbf0958f61b695a60e18d59251e9fa63ebd6340b5132eaf918ee4"
+      "fidelityNote": "The original shapes, lettering and source colours are retained, with all four lines of the name. The page also has a soft drop shadow, a bitmap, which is left out.",
+      "sha256": "871911800695e1028be7035b9d63e0dbe3d33480ccc6e4fbb5450b23b8525629"
     },
     {
       "id": "vanderhoof-riverside-2013",
@@ -3534,18 +3534,18 @@
       "extraction": {
         "pdfPage": 31,
         "pdfBounds": [
-          222.336,
-          261.612,
-          281.664,
-          383.904
+          213.5,
+          249.34,
+          269.83,
+          379.5
         ],
-        "method": "Rendered the cited publication area at 216 dpi.",
-        "width": 178,
-        "height": 368
+        "method": "Rendered the whole signature from the cited page at 432 dpi.",
+        "width": 338,
+        "height": 781
       },
       "sourceGround": "light",
-      "fidelityNote": "The source crop retains the artwork as printed, including any surrounding design needed for the specimen.",
-      "sha256": "04ba3f90db72a54d7f87a3758d4728248341c8654e15d272f2d93ba0535695e9"
+      "fidelityNote": "The render keeps the complete artwork as printed, to its own edges.",
+      "sha256": "1fd3cbc47764189ca419fd72d2b05cdd35ae8a7dca45249aea9e0186bc41bd39"
     },
     {
       "id": "alaska-highway-house-journey-2015",
@@ -4288,7 +4288,7 @@
       "file": "identity-collected/northern-bc-travel-guides/smithers-im-there-2014.svg",
       "format": "svg",
       "isVector": true,
-      "sha256": "4ecf29a3593131503e34ebfeca3caa365e92c519aa34c5aefc34708f1c07ead9",
+      "sha256": "feeff36dbbbd10273a6e8d51fd4cdefb4eaeaacf87996b65325145b61b7b842c",
       "publisher": "Northern British Columbia Tourism Association",
       "sourcePage": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7728d38c-3976-4052-9c12-becafffab1f3/content#page=55",
       "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/7728d38c-3976-4052-9c12-becafffab1f3/content",
@@ -4300,18 +4300,18 @@
       "reconstruction": false,
       "evidenceType": "native-pdf-vector-extraction",
       "notes": "The I’m there. campaign: the script line over Smithers and the figure with a fishing rod, white, as printed on a leather panel.",
-      "fidelityNote": "Native shapes and inks are retained from the cited PDF; I’m there. is live text (Allison), converted to glyph outlines. The leather panel and the web address beneath were removed.",
+      "fidelityNote": "Native shapes and inks are retained from the cited PDF, with the whole standing figure and fishing rod. I’m there. is live text (Allison), converted to glyph outlines. The leather panel and the web address beneath are left out.",
       "sourceGround": "dark",
       "extraction": {
+        "method": "Isolated the native PDF graphics with MuPDF (scripts/pdf_vector_region.py): everything outside the logo was removed, the region cropped to the logo and live text converted to glyph outlines.",
         "pdfPage": 55,
         "pdfBounds": [
           380,
           262,
           535,
-          345
+          348
         ],
-        "method": "Isolated the native PDF graphics with MuPDF (PyMuPDF): removed the page’s images, the surrounding text and the vector artwork touching the area outside the logo by redaction, cropped to the logo, and exported SVG with live text converted to glyph paths. Bitmaps MuPDF still wrote into the SVG were removed; a render before and after showed no visible change.",
-        "nativePathCount": 13,
+        "nativePathCount": 22,
         "liveText": [
           "I’m there. (AllisonROB)"
         ]
@@ -4626,18 +4626,18 @@
       "extraction": {
         "pdfPage": 68,
         "pdfBounds": [
-          39.744,
-          243.81,
-          150.336,
-          369.972
+          38.32,
+          246.88,
+          149.92,
+          371.337
         ],
-        "method": "Rendered the cited publication area at 216 dpi.",
-        "width": 333,
-        "height": 379
+        "method": "Rendered the whole signature from the cited page at 432 dpi.",
+        "width": 671,
+        "height": 748
       },
       "sourceGround": "light",
-      "fidelityNote": "The source crop retains the artwork as printed, including any surrounding design needed for the specimen.",
-      "sha256": "d04e678d30591a91ade1d2d421c882e651b3cc88afe818ecae6a617d28b36bc3"
+      "fidelityNote": "The render keeps the complete artwork as printed, to its own edges.",
+      "sha256": "d837b6352787274f5e16d6b34ceeb4f2697c31373bce1fdfe1e627938d9f1a48"
     },
     {
       "id": "riverboat-days-2015",
@@ -5194,7 +5194,8 @@
       ],
       "fidelityNote": "The source crop retains the artwork as printed, including any surrounding design needed for the specimen.",
       "sha256": "9dea02d58122883ee9ebed510bdb7a125703fdcb5a8086112f5910e75dfbcb4e",
-      "preferredVector": "yxs-airport-2012-annual-report-vector"
+      "preferredVector": "yxs-airport-2012-annual-report-vector",
+      "designLabel": "Prince George Airport Authority · colour emblem and white YXS"
     }
   ],
   "airport-cyxt": [

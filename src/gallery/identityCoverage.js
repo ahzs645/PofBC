@@ -70,7 +70,8 @@ export const buildIdentityCoverage = (subjects, collections) => subjects.map((su
   const held = unique(collections.filter((collection) => entriesOfNode(collection, owner).length > 0))
     .sort((a, b) => Number(Boolean(preferred(b))) - Number(Boolean(preferred(a))))
   const entries = unique(held.flatMap((collection) => entriesOfNode(collection, owner)))
-  const evidence = evidenceForEntries(entries)
+  // An industry's brand a regulator has printed is shown with it, but is not its own artwork.
+  const evidence = evidenceForEntries(entries.filter((entry) => entry.markRole !== 'industry'))
   const state = stateOf(subject, evidence)
   return { ...subject, collections: held, entries, evidence, state, stateLabel: COVERAGE_STATES[state].label, hasArtwork: entries.length > 0 }
 })

@@ -246,24 +246,29 @@ export const RAILWAY_HISTORY = {
     },
     {
       "id": "railway-bcr-dogwood",
-      "years": "New symbol documented 1972",
+      "years": "Seen 1972–1984",
       "label": "British Columbia Railway dogwood",
       "status": "held",
       "assetIds": [
         "cariboo-bcr-dogwood-stacked-wordmark-masthead-1991",
         "bcr-dogwood-white"
       ],
-      "note": "A contemporary September 1972 Canadian Rail caption calls the dogwood BCR’s new corporate symbol. The cropped artwork here is the dogwood and stacked name as reproduced in the January 1991 Cariboo masthead. The contemporaneous evidence dates the symbol family, not every detail of this later wordmark reproduction.",
+      "note": "A September 1972 Canadian Rail caption calls the dogwood British Columbia Railway’s new corporate symbol, and its photograph shows it with the three-line name on a wood-chip car. The cover of BC Rail Ltd.’s offering memorandum of 30 May 1984 prints the same mark in colour. The black-and-white copy is from the masthead of a January 1991 railway newsletter and does not show the railway still using it then.",
       "applicability": {
         "kind": "sighting",
-        "years": "New symbol documented 1972",
-        "note": "1972 is supported for the new dogwood symbol. January 1991 is the reproduction date; this newsletter masthead does not prove the railway still used this exact lockup then."
+        "years": "1972–1984",
+        "note": "From the magazine photograph of September 1972 to the memorandum of 30 May 1984. January 1991 dates the newsletter’s reprint, not the logo."
       },
       "sources": [
         {
           "title": "Canadian Rail 248, September 1972",
           "url": "https://exporail.org/canrail/canadian_rail_1962_1989/canadian-rail-248-1972.pdf",
           "locator": "PDF pages 18–19 / printed page 278 caption: new dogwood symbol; photo courtesy BCR"
+        },
+        {
+          "title": "BC Rail Ltd. offering memorandum, 30 May 1984",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/62838",
+          "locator": "Front cover, PDF page 2"
         },
         {
           "title": "The Cariboo, Issue Three, January 1991; Greg M. Kennelly, Logos of the Pacific Great Eastern Railway",
@@ -274,15 +279,17 @@ export const RAILWAY_HISTORY = {
     },
     {
       "id": "railway-bc-rail-operating",
-      "years": "Name from 1984; graphic variants later",
+      "years": "Seen 1990–2003; the name dates from 1984",
       "label": "BC Rail operating identity",
-      "status": "sought",
-      "assetIds": [],
-      "note": "The public BC Rail name dates to 19 June 1984. The familiar red-and-blue graphic must be dated separately: later caboose research distinguishes white lettering in 1985 and a red-and-blue herald in 1986–1987 schemes. The supporting photograph below documents the latter graphic on locomotives on 21 July 1990. A verified isolated master is still sought.",
+      "status": "held",
+      "assetIds": [
+        "bc-rail-2001-blue"
+      ],
+      "note": "The operating railway, BC Rail Ltd., used this wordmark: BC RAIL over a rule, with the leg of the R running down through it. The public name dates to 19 June 1984, and later caboose research separates white lettering in 1985 from a red-and-blue herald in 1986–1987 schemes. The locomotives photographed on 21 July 1990 carry it in red and blue. The group’s annual reports print the wordmark in one colour, and the shapes here are theirs. The red and blue are read from BC Rail’s 2003 request for proposals, which has the logo only as a small image. A vector that BC Rail published in both colours is still sought.",
       "applicability": {
-        "kind": "first_observation",
-        "years": "Name from 1984; graphic variants later",
-        "note": "A name change, a claimed word-mark use date and an equipment paint scheme do not establish the first company-wide use of a particular graphic."
+        "kind": "sighting",
+        "years": "1990–2003",
+        "note": "From the July 1990 locomotive photograph to BC Rail’s documents of 2003. A name change, a claimed word-mark use date and an equipment paint scheme do not establish the first company-wide use of a graphic."
       },
       "sources": [
         {
@@ -299,12 +306,184 @@ export const RAILWAY_HISTORY = {
           "title": "CIPO trademark application 0770811: BC RAIL",
           "url": "https://ised-isde.canada.ca/cipo/trademark-search/770811",
           "locator": "Type: Word; Claims; Action History"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 1996",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274318",
+          "locator": "PDF pages 2 and 5"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 1997",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274325",
+          "locator": "PDF pages 2 and 5"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 2000",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274319",
+          "locator": "PDF page 3"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 2001",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274326",
+          "locator": "PDF page 4"
+        },
+        {
+          "title": "BC Rail Three Year Service Plan 2003–2005, 18 February 2003",
+          "url": "https://www.bcbudget.gov.bc.ca/2003/sp/crowncorps/bcrail.pdf",
+          "locator": "Front cover, PDF page 1: the wordmark in red and blue"
+        },
+        {
+          "title": "BC Rail, Request for Proposals, 2003",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/302672",
+          "locator": "PDF page 2, top: the wordmark in red and blue"
+        }
+      ]
+    },
+    {
+      "id": "railway-bcr-group",
+      "years": "Seen 1996–2003",
+      "label": "BCR Group of Companies",
+      "status": "held",
+      "assetIds": [
+        "bcr-group-2001-blue"
+      ],
+      "note": "The mark of the whole group on its annual reports: British Columbia Railway Company, the holding company, together with BC Rail and the other subsidiaries. It is separate from BC Rail’s own wordmark, which the same reports print beside it.",
+      "applicability": {
+        "kind": "sighting",
+        "years": "1996–2003",
+        "note": "The years are those of the reports and the news release that print it. They do not date its adoption or its last use."
+      },
+      "sources": [
+        {
+          "title": "British Columbia Railway group of companies annual report, 1996",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274318",
+          "locator": "Front cover, PDF page 2; the group’s make-up, PDF page 5"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 1997",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274325",
+          "locator": "Front cover, PDF page 2"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 1999",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274322",
+          "locator": "Front cover, PDF page 2"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 2000",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274319",
+          "locator": "PDF pages 2 and 3"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 2001",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274326",
+          "locator": "PDF pages 2 and 4"
+        },
+        {
+          "title": "BCR Group of Companies and P&O Ports news release, 20 January 2003",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/300962",
+          "locator": "PDF page 2: the mark in blue and red"
+        }
+      ]
+    },
+    {
+      "id": "railway-bcr-company-wordmark",
+      "years": "Seen 1996–1997",
+      "label": "British Columbia Railway in three lines",
+      "status": "held",
+      "assetIds": [
+        "british-columbia-railway-1996-white"
+      ],
+      "note": "The name in full, set apart from BC Rail’s wordmark in the row of company marks on two report covers. The 1996 report names British Columbia Railway Company as the group’s holding company; it does not say which company this mark stands for.",
+      "applicability": {
+        "kind": "sighting",
+        "years": "1996–1997",
+        "note": "The years are those of the reports that print it. They do not date its adoption or its last use."
+      },
+      "sources": [
+        {
+          "title": "British Columbia Railway group of companies annual report, 1996",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274318",
+          "locator": "Front cover, PDF page 2, foot; corporate profile, PDF page 5"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 1997",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274325",
+          "locator": "Front cover, PDF page 2, foot"
+        }
+      ]
+    },
+    {
+      "id": "railway-group-companies",
+      "years": "Seen 1996–2001",
+      "label": "Other companies of the BCR Group",
+      "status": "held",
+      "assetIds": [
+        "vancouver-wharves-1996-white",
+        "westel-1996-white",
+        "bcr-ventures-1996-white",
+        "bcr-marine-2001-blue"
+      ],
+      "note": "Four companies and divisions of the group with marks of their own, shown together because the atlas has no separate record for them: Vancouver Wharves, Westel Telecommunications, BCR Ventures and BCR Marine. BCR Properties has a collection of its own.",
+      "applicability": {
+        "kind": "sighting",
+        "years": "1996–2001",
+        "note": "The years are those of the reports that print it. They do not date its adoption or its last use. Vancouver Wharves, WesTel and BCR Ventures are from the 1996 and 1997 reports; BCR Marine is from 2000 and 2001."
+      },
+      "sources": [
+        {
+          "title": "British Columbia Railway group of companies annual report, 1996",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274318",
+          "locator": "PDF pages 2 and 5"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 1997",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274325",
+          "locator": "PDF pages 2 and 5"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 2000",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274319",
+          "locator": "PDF page 3"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 2001",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274326",
+          "locator": "PDF page 4"
+        }
+      ]
+    },
+    {
+      "id": "railway-bcrc-initials",
+      "years": "Seen 2002–2003",
+      "label": "BCRC initials",
+      "status": "held",
+      "assetIds": [
+        "bcrc-2002-blue",
+        "bcrc-2003-full-name"
+      ],
+      "note": "British Columbia Railway Company’s own initials, in the lettering of the BCR and BC Rail marks. The 2002 cover has the initials alone, and the 2003 cover adds a rule and the company’s name.",
+      "applicability": {
+        "kind": "sighting",
+        "years": "2002–2003",
+        "note": "The years are those of the reports that print it. They do not date its adoption or its last use."
+      },
+      "sources": [
+        {
+          "title": "British Columbia Railway group of companies annual report, 2002",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274330",
+          "locator": "Front cover, PDF page 2"
+        },
+        {
+          "title": "British Columbia Railway group of companies annual report, 2003",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274323",
+          "locator": "Front cover, PDF page 2"
         }
       ]
     },
     {
       "id": "railway-bcrc-continuing",
-      "years": "Current specimen; introduction undated",
+      "years": "Current design; introduction undated",
       "label": "The continuing BC Railway Company",
       "status": "held",
       "assetIds": [
@@ -312,13 +491,18 @@ export const RAILWAY_HISTORY = {
         "bcrc-2024-cover-rebuilt",
         "bcrc-2024-letterhead"
       ],
-      "note": "The provincial company continues after CN’s 2004 acquisition of the freight operating business. Its own website uses this BC Railway Company wordmark. It is a separate specimen from the former operating subsidiary’s BC Rail graphics.",
+      "note": "The provincial company continues after CN’s 2004 acquisition of the freight operating business. Its name is stepped down over four lines with larger initials: in white on the cover of its 2004 annual report, and with red initials on its website and in its 2024 report. It is a separate specimen from the former operating subsidiary’s BC Rail graphics.",
       "applicability": {
-        "kind": "unknown",
-        "years": "Current specimen; introduction undated",
-        "note": "The existing gallery file was collected from the official website on 22 October 2026. No design introduction date has been established."
+        "kind": "sighting",
+        "years": "2004–2024",
+        "note": "From the 2004 annual report to the 2024 report. The website’s lettering was collected on 22 October 2026 and is undated."
       },
       "sources": [
+        {
+          "title": "British Columbia Railway Company annual report, 2004",
+          "url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274320",
+          "locator": "Front cover, PDF page 2"
+        },
         {
           "title": "British Columbia Railway Company official website",
           "url": "https://bcrco.com/",

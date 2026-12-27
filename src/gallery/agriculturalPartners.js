@@ -27,6 +27,7 @@ const registerLink = (title, url) => ({ title, url })
 const transferSource = registerLink('BC Agriculture Council, Annual Report 2021, p. 18. The board’s decision and December handover', councilReport)
 const auditSource = registerLink('BC tree fruit sector review, Analysis + Audit of Organizations (2021), pp. 3–4, 11', audit)
 const wineAuthorityName = 'British Columbia Wine Authority'
+const grapeCouncilGuide = 'https://bcwgc.org/wp-content/uploads/2025/01/BCGWC-Corporate-Logo-Usage-Guide.pdf'
 const grapeCouncilName = 'British Columbia Wine Grape Council'
 const grapeAssociationName = 'British Columbia Grapegrowers’ Association'
 const grapeAssociationSite = 'https://www.grapegrowers.bc.ca/'
@@ -361,15 +362,24 @@ export const AGRICULTURAL_PARTNER_BODIES = [
     shelf: 'partners', cover: 'bcwgc-bottle-and-map', graphNode: null, current: true, from: 2006, notes: grapeCouncilNote, status: 'asset-collected',
     assets: [
       wineRecord(grapeCouncil, 'council-bottle-and-map.png', {
-        id: 'bcwgc-bottle-and-map', label: 'Map, vineyard and wine bottle beside the Council name',
+        id: 'bcwgc-bottle-and-map', preferredVector: 'bcwgc-bottle-and-map-guide-2021', versionLabel: 'Published image', label: 'Map, vineyard and wine bottle beside the Council name',
         publisher: grapeCouncilName, sourcePage: 'https://bcwgc.org/', sourceUrl: 'https://bcwgc.org/wp-content/uploads/2025/04/BCGWC-Colour-horizontal.png',
         sourceLocator: 'Council media library, horizontal colour logo', sourceDate: '2025-04-24', sourceGround: 'light',
         evidenceType: 'published-raster', role: 'current',
         sha256: '23d240a54b5048c4a32a54cfe3f5f189b1a1afd85bfeae1dd9ed276b336e48f3',
         fidelityNote: 'Original transparent 922 × 389 PNG. The date is the media-library record.'
       }),
+      wineRecord(grapeCouncil, 'council-horizontal-guide-2021.svg', {
+        id: 'bcwgc-bottle-and-map-guide-2021', variantOf: 'bcwgc-bottle-and-map', label: 'Map, vineyard and wine bottle beside the Council name',
+        versionLabel: 'Full colour · 2021 logo guide', publisher: grapeCouncilName, sourcePage: grapeCouncilGuide + '#page=4', sourceUrl: grapeCouncilGuide,
+        sourceLocator: 'Logo Usage Guide, last updated March 2021, PDF p. 4, horizontal logo', specimenDate: '2021-03', observedDate: '2026-12-27', sourceGround: 'light',
+        evidenceType: 'native-pdf-vector-extraction', role: 'current', sha256: 'd3c6738cb3cb257029698f01b10ec20e09e81bbc45a871f693a680865320b002',
+        notes: 'The Council’s own vector artwork, from its logo usage guide.',
+        extraction: { method: 'Isolated native PDF paths with MuPDF (scripts/extract_wine_grape_council_logo.py).', pdfPage: 4, pdfBounds: [388.7, 158.7, 699.8, 279.3], nativePathCount: 235 },
+        fidelityNote: 'The paths, lettering and flat colours are the guide’s own. The guide paints the sky and label as smooth shadings, kept as linear gradients, and the bottle’s mesh shading, kept as 28 bands of its colours.'
+      }),
       wineRecord(grapeCouncil, 'council-stacked-2024.png', {
-        id: 'bcwgc-bottle-and-map-stacked', label: 'Map and wine bottle above the white Council name',
+        id: 'bcwgc-bottle-and-map-stacked', preferredVector: 'bcwgc-bottle-and-map-stacked-guide-2021', versionLabel: 'White lettering · 2024 report cover', designLabel: 'Map and wine bottle above the Council name', label: 'Map and wine bottle above the white Council name',
         publisher: grapeCouncilName, sourcePage: grapeCouncilCrop2023 + '#page=1', sourceUrl: grapeCouncilCrop2023,
         sourceLocator: '2023 vintage Annual Crop Assessment, 2024 PDF, cover top centre', specimenDate: '2024',
         sourceGround: 'dark', darkBackground: true, evidenceType: 'published-raster',
@@ -377,6 +387,15 @@ export const AGRICULTURAL_PARTNER_BODIES = [
         notes: 'The map and wine bottle sit above three lines of white type on the crop assessment cover.',
         fidelityNote: 'Original 336 × 443 PDF bitmap with its embedded transparency mask. PDF metadata dates the report to May 2024.',
         extraction: { method: 'Extracted the PDF image at its original size and applied its original soft mask.', pdfPage: 1, imageObject: 12 }
+      }),
+      wineRecord(grapeCouncil, 'council-stacked-guide-2021.svg', {
+        id: 'bcwgc-bottle-and-map-stacked-guide-2021', variantOf: 'bcwgc-bottle-and-map-stacked', label: 'Map and wine bottle above the Council name',
+        versionLabel: 'Full colour · 2021 logo guide', publisher: grapeCouncilName, sourcePage: grapeCouncilGuide + '#page=4', sourceUrl: grapeCouncilGuide,
+        sourceLocator: 'Logo Usage Guide, last updated March 2021, PDF p. 4, vertical logo', specimenDate: '2021-03', observedDate: '2026-12-27', sourceGround: 'light',
+        evidenceType: 'native-pdf-vector-extraction', role: 'current', sha256: '35f76da24b86f5694f27f845d0b183cf7483fe8e208b59514ed2b5cbc447acdf',
+        notes: 'The Council’s own vector artwork, with dark lettering for a light ground.',
+        extraction: { method: 'Isolated native PDF paths with MuPDF (scripts/extract_wine_grape_council_logo.py).', pdfPage: 4, pdfBounds: [464, 365, 599.8, 528.2], nativePathCount: 235 },
+        fidelityNote: 'The paths, lettering and flat colours are the guide’s own. The guide paints the sky and label as smooth shadings, kept as linear gradients, and the bottle’s mesh shading, kept as 28 bands of its colours.'
       }),
       wineRecord(grapeCouncil, 'council-crest-2017.png', {
         id: 'bcwgc-grape-crest-2017', label: 'Circular grapevine crest',

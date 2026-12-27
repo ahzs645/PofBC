@@ -11,7 +11,7 @@
   "sourceIndex": "research/identity/bc-electric-railway-2026-11-29/sources-index.json",
   "acceptedSpecimenFiles": [
     "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-report-1952.png",
-    "public/identity-collected/bc-electric-historical-identity/bce-guide-1957.jpg",
+    "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-initials-guide-1957.png",
     "public/identity-collected/bc-electric-railway-company/bcer-script-wordmark-1915.png",
     "public/identity-collected/bc-electric-historical-identity/bce-laurel-services-report-1946.jpg",
     "public/identity-collected/bc-electric-historical-identity/bce-thunderbird-script-report-1955.png",
@@ -89,7 +89,7 @@
       "height": 400,
       "mode": "RGB",
       "mediaType": "image/jpeg",
-      "role": "accepted-specimen",
+      "role": "supporting-context",
       "identitySubjectId": "bc-electric-historical-identity",
       "sourceId": "mov-h2015-37-136-guide-1957",
       "sourceDate": {
@@ -103,7 +103,7 @@
         "method": "original-download",
         "transformations": "Original museum JPEG bytes preserved without alteration."
       },
-      "fidelityNote": "The full 345×400 artifact image preserves visible edition date and transit context. The emblem alone is only 57×75 pixels; a high-resolution source remains an open lead.",
+      "fidelityNote": "The full 345×400 artifact image preserves visible edition date and transit context. The emblem alone is only 57×75 pixels, and is the specimen shown; a high-resolution source remains an open lead.",
       "vectorStatus": "No matching source vector verified; available museum object image is JPEG."
     },
     {
@@ -114,7 +114,8 @@
       "height": 75,
       "mode": "RGB",
       "mediaType": "image/png",
-      "role": "supporting-detail",
+      "role": "accepted-specimen",
+      "identitySubjectId": "bc-electric-historical-identity",
       "sourceId": "mov-h2015-37-136-guide-1957",
       "sourceDate": {
         "date": "1957-10-18",
@@ -134,7 +135,8 @@
         "boundsConvention": "left/top inclusive; right/bottom exclusive",
         "transformations": "Pixel crop encoded as PNG; no resampling, cleanup, tracing, recolouring or reconstruction."
       },
-      "fidelityNote": "Low-resolution supporting detail. The full guide is the accepted specimen; this crop is not another design or a new original source."
+      "fidelityNote": "The emblem at the resolution the museum published it. It is cropped from the full guide, which is held beside it, and is not a new original source.",
+      "attribution": "Private-era BC Electric/BCER transit-service specimen. The Museum of Vancouver identifies the thunderbird/BCE emblem on the bus and records BCER routes in the guide."
     },
     {
       "file": "research/identity/bc-electric-railway-2026-11-29/bc-power-report-1951-principal-companies-page-2.png",

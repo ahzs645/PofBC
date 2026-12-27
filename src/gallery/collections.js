@@ -25,7 +25,7 @@ import { LOGO_BRAND_GUIDELINES } from './logoBrandGuidelines.js'
 import { CURRENT_VARIANTS } from '../hydro/hydroMarks.js'
 import { PROGRAM_ENTRY_OWNERS } from './reconciledSubjects.js'
 import { COLLECTED_COLLECTIONS, SPECIMEN_COLLECTIONS, collectedEntriesOf, specimenEntriesOf, coverFirst, nodesOf } from './collectedCollections.js'
-import { withMarkRoles } from './markRoles.js'
+import { withApplications, withMarkRoles } from './markRoles.js'
 import { LIQUOR_DISTRIBUTION_COLLECTION } from './liquorHistory.js'
 import { ENDORSED_2019 } from './endorsed2019.js'
 import { bearAwareGalleryId, bearAwareId, bearAwareMarkId, bearAwareTitle } from '../initiatives/bearAwareArtwork.js'
@@ -46,6 +46,7 @@ export const PROVENANCE = {
   published_raster: 'Published image',
   third_party_reconstruction: 'Third-party reconstruction',
   reconstructed: 'Reconstructed',
+  recreated: 'Recreated from the held artwork',
   synthetic_name_variant: 'Generated name variant'
 }
 
@@ -262,14 +263,14 @@ const ONE_OFF_IDENTITY = {
     },
     rights: PROVINCE_RIGHTS
   },
-  // Remade, not lifted: the program's own marks have not been obtained, so the card is the published
-  // BC mark with the name set beside it.
+  // Remade, not lifted: the published BC mark with the name set beside it. The program's own logo, from
+  // its 2024 guide, is held beside it (specimens program prepared-bc).
   'prepared-bc': {
     provenance: 'synthetic_name_variant',
     fidelity: 'no comparison',
     fidelityNote: 'The BC mark is the published one; “PreparedBC” is set in the ministry alphabet, not ' +
       'taken from any artwork of the program’s own. The program’s own lockup, which it has used since 2015, ' +
-      'sets “BC” in gold; this does not.',
+      'is held beside this one in the single colours of its March 2024 guide. A version with “BC” in gold has not been obtained.',
     applicability: UNDATED('A remake, not a mark the program used. The program was launched on 1 May 2015, ' +
       'and its own lockup is first seen that September.'),
     rights: PROVINCE_RIGHTS
@@ -955,6 +956,7 @@ const GRAPH_NODES = {
   'vector-bc-public-service-where-ideas-work-2023-reverse': 'bc-public-service-agency',
   // A remake, not the program's own lockup: its card keeps that label wherever it is reached from.
   'prepared-bc': 'sub-preparedbc',
+  'preparedbc-2024-blue': 'sub-preparedbc',
   gcpe: 'government-communications-and-public-engagement',
   'healthlink-bc-logo': 'sub-healthlink-bc'
 }
@@ -963,7 +965,7 @@ const GRAPH_NODES = {
 const PARKS_ONE_OFFS = ['bc-parks', 'bc-parks-banner', 'bc-parks-best-place']
 /** BC Lands' badge, held by its own collection likewise. */
 const LANDS_ONE_OFFS = ['bc-lands']
-const BC_MARK_SPECIMEN_PROGRAMS = new Map(['public-service', 'welcome-bc', 'work-bc', 'stronger-bc']
+const BC_MARK_SPECIMEN_PROGRAMS = new Map(['public-service', 'welcome-bc', 'work-bc', 'stronger-bc', 'prepared-bc']
   .map((program) => [program, `specimens-${program}`]))
 const BC_MARK_GUIDE_SECTION = {
   id: ENDORSED_2019.id,
@@ -997,12 +999,17 @@ const withMarks = (eras, marks) => eras.map((each) => ({ ...each, entries: marks
  * Add a body's collected files to an era: its own artwork, or files under an earlier name that the
  * government history records it continuing from.
  */
-const withCollected = (marks, earlier) => Object.fromEntries([...new Set([...Object.keys(marks), ...Object.keys(earlier)])]
-  .map((era) => [era, [...(marks[era] ?? []), ...(earlier[era] ?? []).flatMap(collectedEntriesOf)]]))
+const withCollected = (marks, earlier) => {
+  // A file whose record names its own era (timelineEra) goes there, not to the era its body is listed under.
+  const collected = Object.entries(earlier).flatMap(([era, bodies]) => bodies.flatMap(collectedEntriesOf)
+    .map((entry) => ({ era: entry.asset.timelineEra ?? era, entry })))
+  return Object.fromEntries([...new Set([...Object.keys(marks), ...Object.keys(earlier), ...collected.map(({ era }) => era)])]
+    .map((era) => [era, [...(marks[era] ?? []), ...collected.filter((each) => each.era === era).map(({ entry }) => entry)]]))
+}
 
 /** Put an era's source-extracted files ahead of its reconstructions of the same design. */
 const sourceFirst = (eras, eraId, ids) => eras.map((era) => era.id !== eraId ? era : {
-  ...era, entries: [...era.entries.filter((entry) => ids.includes(entry.id)), ...era.entries.filter((entry) => !ids.includes(entry.id))]
+  ...era, entries: [...ids.map((id) => era.entries.find((entry) => entry.id === id)).filter(Boolean), ...era.entries.filter((entry) => !ids.includes(entry.id))]
 })
 
 /** Add published specimens outside the body inventory to their recorded collection eras. */
@@ -1202,10 +1209,13 @@ export const GALLERY_COLLECTIONS = [
     intro: 'The Insurance Corporation of British Columbia’s marks: a registry emblem of 1974, a half-disc ' +
       'beside its name by 1989, then the road badge: in a serif, a heavier sans, and since 2008 with ' +
       'rounded corners.',
-    eras: withMarks(COLLECTION_ERAS.icbc, {
+    eras: sourceFirst(withMarks(COLLECTION_ERAS.icbc, withCollected({
       ...ICBC_ENTRIES,
       'icbc-rounded': [{ ...ICBC_ENTRIES['icbc-rounded'][0], label: 'Rounded ICBC badge', editorVersions: ICBC_ENTRIES['icbc-rounded'] }]
-    })
+    }, {
+      // The square badge from the 1999 annual report, which leads its era ahead of the supplied file.
+      'icbc-square-sans': ['icbc']
+    })), 'icbc-square-sans', ['icbc-1999-square-sans'])
   },
   {
     id: 'bclc',
@@ -1217,11 +1227,12 @@ export const GALLERY_COLLECTIONS = [
     cover: 'bclc-contemporary',
     intro: 'The British Columbia Lottery Corporation’s marks: the sun and waves beside its full name, then ' +
       'from August 2008 its initials in lowercase with three dots of colour, which have since changed ' +
-      'from red, orange and green to purple, coral and yellow. Original vectors from the 2009 service plan ' +
-      'update and 2010/11 annual report sit beside the supplied artwork.',
-    eras: withMarks(COLLECTION_ERAS.bclc, withCollected(BCLC_ENTRIES, {
+      'from red, orange and green to purple, coral and yellow. Original vectors from the 2008 financial ' +
+      'statements, 2009 service plan update and 2010/11 annual report sit beside the supplied artwork.',
+    // The sun and waves from the 2008 statements names its own era, and leads it.
+    eras: sourceFirst(withMarks(COLLECTION_ERAS.bclc, withCollected(BCLC_ENTRIES, {
       'bclc-2008': ['bclc']
-    }))
+    })), 'bclc-legacy', ['bclc-2008-sun-colour'])
   },
   {
     id: 'bc-ferries',
@@ -1258,13 +1269,14 @@ export const GALLERY_COLLECTIONS = [
     years: '1917–present',
     graphNode: 'workers-compensation-board',
     cover: 'vector-worksafebc-2024-colour-source-vector',
-    intro: 'The Workers’ Compensation Board’s marks: a worker-protection emblem introduced in 1968, still ' +
-      'sought; the province and worker from 1983; a distressed WorkSafe wordmark in ' +
-      'the 2003 annual report; and black-and-orange WorkSafeBC in the 2004 and 2024 reports, as their ' +
-      'original vectors. Report years do ' +
-      'not establish logo introductions. WorkSafeBC became the operating name in 2005. What the board used ' +
-      'from its founding in 1917 until 1968 is not known.',
-    eras: withMarks(COLLECTION_ERAS.worksafebc, withSpecimens(WCB_ENTRIES, 'worksafebc'))
+    intro: 'The Workers’ Compensation Board’s marks: two protective hands, which the board dates to 1968; the ' +
+      'province and worker from 1983, as vectors from reports of 1997 to 2001; a distressed WorkSafe ' +
+      'wordmark, seen by 1996; and black-and-orange WorkSafeBC in the 2004 and 2024 reports. Report years do ' +
+      'not establish logo introductions. WorkSafeBC became the operating name in 2005. The board’s 2017 ' +
+      'annual report says it used the coat of arms before 1968; no example from those years has been found.',
+    // The reports' own vectors lead the 1983 era; the earlier redraw follows them.
+    eras: sourceFirst(withMarks(COLLECTION_ERAS.worksafebc, withSpecimens(WCB_ENTRIES, 'worksafebc')),
+      'wcb-1983', ['wcb-1999-colour', 'wcb-2001-stacked-black'])
   },
   {
     id: 'bc-transit',
@@ -1279,13 +1291,15 @@ export const GALLERY_COLLECTIONS = [
     intro: 'BC Transit began as the Urban Transit Authority, whose lettering and double-arrow device are here from ' +
       'newspaper advertisements of 1979 and 1980. When it took the name BC Transit in 1982 the arrow went with it, ' +
       'red beside the new name in blue, as on the roof of the paper bus that was a June 1985 exhibition poster. ' +
-      'Then the provincial flag with the name, seen in two arrangements: beside the name in blue on the 2001–2004 ' +
+      'From 1991 to 1999/2000 it is seen with the provincial flag drawn in black stripes. ' +
+      'Then the flag in colour with the name, seen in two arrangements: beside the name in blue on the 2001–2004 ' +
       'performance plan, and above it in white on the 2007 and 2008 service plans. By 2009 came the blue-and-green ' +
       'loop, which it still uses. Its bus liveries changed ' +
       'in 2007 and 2024; neither is a new logo.',
     eras: withMarks(COLLECTION_ERAS['bc-transit'], withCollected(BCT_ENTRIES, {
       'bct-urban-transit-authority': ['urban-transit-authority'],
-      // The flag beside the name, from the 2001–2004 performance plan's cover.
+      // The flag beside the name, from the 2001–2004 performance plan's cover. The striped flag from the
+      // 1999/2000 annual report names its own era.
       'bct-flag': ['bc-transit']
     }))
   },
@@ -1370,13 +1384,14 @@ export const GALLERY_COLLECTIONS = [
     cover: 'source-royal-bc-museum-royal-bc-museum-svg',
     intro: 'The museum’s marks, oldest first: the Provincial Museum’s BC-over-PM square from the Department of ' +
       'Recreation and Conservation’s reports of 1971–1973, a reconstruction shared with that department’s ' +
-      'collection; then today’s logo as rbcm.ca serves it. The marks in between are still sought.',
-    eras: withMarks(COLLECTION_ERAS['royal-bc-museum'], withCollected({
+      'collection; the red and yellow square on its reports of 2000/01 and 2002/03; then the two figures and ' +
+      'leaf it introduced in 2002/03 and still uses. What came between 1973 and 2000 is still sought.',
+    eras: sourceFirst(withMarks(COLLECTION_ERAS['royal-bc-museum'], withCollected({
       // Held here under its own id, so that each collection's page can scroll to its copy.
       'rbcm-bcpm-square': [{ ...DRC_SQUARES.museum, id: 'rbcm-1971-bcpm' }]
     }, {
       'rbcm-current': ['royal-bc-museum']
-    }))
+    })), 'rbcm-current', ['source-royal-bc-museum-royal-bc-museum-svg'])
   },
   {
     id: 'bc-lands',
@@ -1488,7 +1503,7 @@ export const GALLERY_COLLECTIONS = [
       ...BC_MARK_GUIDE_SECTION.entries,
       ...ONE_OFFS.filter((entry) => !PARKS_ONE_OFFS.includes(entry.id) && !LANDS_ONE_OFFS.includes(entry.id))
         .flatMap((entry) => BC_MARK_SPECIMEN_PROGRAMS.has(entry.id)
-          ? [provincial(entry), ...specimenEntriesOf(entry.id, entry.id).map(withNode)]
+          ? [provincial(entry), ...specimenEntriesOf(entry.id, timelineKeyOf(entry.id)).map(withNode)]
           : [provincial(entry)]),
       ...specimenEntriesOf('bc-150-years'),
       ...collectedEntriesOf('government-communications-and-public-engagement'),
@@ -1706,8 +1721,9 @@ for (const [id, { initiative }] of Object.entries(INITIATIVE_MARKS)) {
 
 // Every collection leads with its body's identity: anniversary, campaign, event, partner and
 // decorative marks follow it, in sections of their own, and are never its cover while it holds an
-// identity design (markRoles.js). Each collection object is kept, so later references still hold.
-for (const collection of GALLERY_COLLECTIONS) Object.assign(collection, withMarkRoles(collection))
+// identity design (markRoles.js). What the register says is no logo, such as a poster or a business card,
+// follows in a section of its own (logoFamilies.js). Each collection object is kept, so later references still hold.
+for (const collection of GALLERY_COLLECTIONS) Object.assign(collection, withApplications(withMarkRoles(collection)))
 
 /**
  * Every collection holding a body's own designs. Its dedicated collection comes first, followed

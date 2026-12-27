@@ -95,7 +95,8 @@ const bcMarkDestinations = new Map([
   ['specimens-public-service', 'vector-bc-public-service-where-ideas-work-2023-reverse'],
   ['specimens-welcome-bc', 'welcome-bc'],
   ['specimens-work-bc', 'work-bc'],
-  ['specimens-stronger-bc', 'stronger-bc']
+  ['specimens-stronger-bc', 'stronger-bc'],
+  ['specimens-prepared-bc', 'prepared-bc']
 ])
 
 export function movedGalleryPlace({ view, logos, mark, subject, coverage }) {

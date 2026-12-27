@@ -2,7 +2,7 @@ import { datesInText, formatDate } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { useState } from 'react'
-import { adoptionOf, assetUrl, parseSpecimenDate } from './collectedCollections.js'
+import { adoptionOf, assetUrl, parseSpecimenDate, specimenDateOf } from './collectedCollections.js'
 import { collectedDetailPreview, defaultCollectedAsset } from './tileArt.js'
 import { PreviewBackground } from './PreviewBackground.jsx'
 import { ProgramPlacement } from './ProgramPlacement.jsx'
@@ -32,14 +32,18 @@ const PublishedSources = ({ designId }) => {
   )
 }
 
-export const CollectedMarkView = ({ entry }) => entry.paletteGroup
-  ? <CollectedPaletteView entry={entry} />
-  : <SourceMarkView entry={entry} />
+/**
+ * A collected mark. For a logo held in several layouts or colours, `setup` is the version open,
+ * `choices` its controls and `title` the logo's name; one held as a single entry has its own.
+ */
+export const CollectedMarkView = ({ entry, setup, choices, title }) => entry.paletteGroup
+  ? <CollectedPaletteView key={entry.id} entry={entry} choices={choices} title={title} />
+  : <SourceMarkView entry={entry} setup={setup} choices={choices} title={title} />
 
 /** How the file was made and what the preview does to it, for the "i" beside the name. */
 export const AboutArtwork = ({ asset, display, theme }) => (
   <dl className="gallery__facts">
-    <div><dt>Artwork</dt><dd>{asset.preliminary ? 'Preliminary drawing. ' : asset.reconstruction && 'Reconstruction. '}{datesInText(asset.fidelityNote)}</dd></div>
+    <div><dt>Artwork</dt><dd>{asset.preliminary ? 'Preliminary drawing. ' : asset.reconstruction && !asset.recreated && 'Reconstruction. '}{datesInText(asset.fidelityNote)}</dd></div>
     {asset.previewNote && <div><dt>Preview</dt><dd>{asset.previewNote}</dd></div>}
     {display && (
       <div><dt>Shown</dt><dd>{display.preserveCanvas
@@ -59,26 +63,31 @@ export const AboutArtwork = ({ asset, display, theme }) => (
   </dl>
 )
 
-const SourceMarkView = ({ entry }) => {
-  const [version, setVersion] = useState(() => {
+const SourceMarkView = ({ entry, setup, choices, title }) => {
+  const [chosen, setVersion] = useState(() => {
     const requested = new URLSearchParams(globalThis.location?.search ?? '').get('mark')
     // A design link opens its default artwork. Individual alternate versions remain selectable.
     if (requested === entry.id || (requested && requested === entry.asset.reconstructionOf)) return null
     return entry.versions?.find((each) => each.id === requested)?.id ?? null
   })
+  const version = setup ? setup.version : chosen
   const { name: siteTheme } = useSiteTheme()
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
   const asset = entry.versions?.find((each) => each.id === version) ?? defaultCollectedAsset(entry, theme)
   const study = !entry.asset.isVector && vectorOptions[asset.id]
-  const specimenDate = parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
+  const specimenDate = parseSpecimenDate(specimenDateOf(asset))
+  // A reprint's own date, beside the use it reports.
+  const reprintDate = asset.sourceReproduction && asset.historicalDateLabel && parseSpecimenDate(asset.specimenDate ?? asset.sourceDate)
   const adoption = adoptionOf(asset) ?? entry.versions?.map(adoptionOf).find(Boolean)
   const dateLabel = adoption ? `${adoption.verb} ${adoption.label}${specimenDate ? ` · this file ${formatDate(specimenDate.label)}` : ''}`
+    : reprintDate && 'useDate' in asset ? `${asset.historicalDateLabel} · reproduced ${formatDate(reprintDate.label)}`
     : !specimenDate ? 'Logo dates unestablished'
     : asset.reconstructionDate ? `Reconstructed ${formatDate(asset.reconstructionDate)} · specimen dated ${formatDate(specimenDate.label)}`
-    : asset.sourceReproduction && asset.historicalDateLabel ? `${asset.historicalDateLabel} · reproduced ${formatDate(specimenDate.label)}`
+    : reprintDate ? `${asset.historicalDateLabel} · reproduced ${formatDate(reprintDate.label)}`
     : `Seen ${formatDate(specimenDate.label)}`
   const { display, file, ground, themed } = collectedDetailPreview(asset, theme, Boolean(version))
+  const redrawing = asset.recreated ? 'Recreated from the held artwork' : 'Reconstruction'
   const artworkType = asset.isVector ? 'Vector artwork' : asset.format === 'svg' ? 'Contains bitmap artwork' : 'Image'
   const vectorAdaptation = asset.evidenceType === 'adaptation-of-source-vector'
   const extractedArtwork = Boolean(asset.extraction?.pdfBounds || asset.extraction?.method)
@@ -86,10 +95,11 @@ const SourceMarkView = ({ entry }) => {
     'website-colours-on-source-vector': 'website',
     'publication-colours-on-source-vector': 'publication'
   }[asset.evidenceType]
-  const downloadLabel = asset.preliminary ? 'Download preliminary drawing' : colourSource ? `Download ${colourSource}-colour` : asset.reconstruction ? 'Download reconstruction'
+  const downloadLabel = asset.preliminary ? 'Download preliminary drawing' : colourSource ? `Download ${colourSource}-colour` : asset.recreated ? 'Download recreated logo' : asset.reconstruction ? 'Download reconstruction'
     : vectorAdaptation ? 'Download' : extractedArtwork ? 'Download source artwork' : 'Download original'
   const downloadNote = asset.preliminary ? 'This drawing is an approximation. Select the published image to compare it.'
-    : colourSource ? `The SVG download uses the ${colourSource} colours.` : asset.reconstruction
+    : colourSource ? `The SVG download uses the ${colourSource} colours.` : asset.recreated
+    ? 'Composed from the unaltered parts of the held vector. It is not a file the publisher supplied.' : asset.reconstruction
     ? 'The download is the reconstruction, not original artwork.'
     : vectorAdaptation ? 'The SVG download uses this version’s inks on a transparent canvas.'
     : extractedArtwork ? `The source artwork is available to download as ${asset.format.toUpperCase()}.` : 'The original file is available to download as published.'
@@ -107,16 +117,16 @@ const SourceMarkView = ({ entry }) => {
       <header className="gallery__head">
         <div>
           <div className="ui-titled">
-            <h2>{entry.label}</h2>
+            <h2>{title ?? entry.label}</h2>
             <InfoDialog title="About this artwork">
               <AboutArtwork asset={asset} display={display} theme={theme} />
             </InfoDialog>
           </div>
-          <p className="gallery__note">{dateLabel}</p>
+          <p className="gallery__note">{title && title !== entry.label && `${entry.label} · `}{dateLabel}</p>
         </div>
-        <span className="gallery__asset-format">{asset.format.toUpperCase()} · {asset.preliminary ? 'Preliminary drawing · ' : asset.reconstruction ? 'Reconstruction · ' : ''}{artworkType}</span>
+        <span className="gallery__asset-format">{asset.format.toUpperCase()} · {asset.preliminary ? 'Preliminary drawing · ' : asset.reconstruction ? `${redrawing} · ` : ''}{artworkType}</span>
       </header>
-      {entry.versions && (
+      {choices ?? (entry.versions && (
         <div className="segmented" role="group" aria-label="Version">
           {entry.versions.map((each) => (
             <button
@@ -132,7 +142,7 @@ const SourceMarkView = ({ entry }) => {
             </button>
           ))}
         </div>
-      )}
+      ))}
       {asset.referenceDetail ? (
         <div className="gallery__reference-pair">
           <figure>
@@ -185,7 +195,7 @@ const SourceMarkView = ({ entry }) => {
       <dl className="gallery__asset-source">
         <div><dt>Source</dt><dd>{asset.publisher}{asset.sourceFile ? ` · ${asset.sourceFile}` : ''}</dd></div>
         <div><dt>Collected</dt><dd>{formatDate(asset.observedDate)}</dd></div>
-        {!specimenDate && asset.sourceDate && <div><dt>Source-date context</dt><dd>{asset.sourceDate}</dd></div>}
+        {!specimenDate && asset.sourceDate && <div><dt>Source-date context</dt><dd>{parseSpecimenDate(asset.sourceDate) ? formatDate(asset.sourceDate) : asset.sourceDate}</dd></div>}
         {asset.sourceCreator && <div><dt>Original artwork</dt><dd>{asset.sourceCreator}</dd></div>}
         {asset.creator && <div><dt>Credit</dt><dd>{asset.creator}</dd></div>}
         {asset.license && <div><dt>Source licence</dt><dd>{asset.license_url ? <a href={asset.license_url} target="_blank" rel="noreferrer">{asset.license}</a> : asset.license}</dd></div>}

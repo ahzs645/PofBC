@@ -16,7 +16,7 @@ const paletteFromLocation = (entry) => {
   return paletteFor(entry.paletteGroup, { paletteId: params.get('colour'), sourceId: mark }).id
 }
 
-export const CollectedPaletteView = ({ entry }) => {
+export const CollectedPaletteView = ({ entry, choices, title }) => {
   const group = entry.paletteGroup
   const master = entry.asset
   const [paletteId, setPaletteId] = useState(() => paletteFromLocation(entry))
@@ -78,11 +78,12 @@ export const CollectedPaletteView = ({ entry }) => {
     <section className="gallery__recovered">
       <header className="gallery__head">
         <div>
-          <h2>{entry.label}</h2>
-          <p className="gallery__note">{datesInText(entry.years)}</p>
+          <h2>{title ?? entry.label}</h2>
+          <p className="gallery__note">{title && title !== entry.label && `${entry.label} · `}{datesInText(entry.years)}</p>
         </div>
         <span className="gallery__asset-format">SVG · Vector artwork</span>
       </header>
+      {choices}
       <div className="segmented gallery__palette-choices" role="group" aria-label="Colour version">
         {group.palettes.map((choice) => (
           <button key={choice.id} type="button" aria-pressed={choice.id === palette.id}

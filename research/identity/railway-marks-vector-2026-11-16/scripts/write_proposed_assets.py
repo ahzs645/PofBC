@@ -89,6 +89,10 @@ items = [
          fid='A vector reconstruction, not original artwork: the disc and yellow rings are fitted circles; the lettering is Poppins ExtraBold outlines placed letter by letter (mean letter overlap {iou} for the two runs of lettering); the original typeface is not verified. The caribou is an automatic outline (potrace, from the scan’s red channel upsampled ×4) used as drawn; the soft colour scan loses the neck shading. Overlap inside the badge {all}. Yellow #EEA920 and black #1F1A16 are sampled.'),
 ]
 
+# The dates of use the magazine states, for each illustration (27 December 2026). They are written once,
+# in the railway history's register, and a reconstruction takes its source illustration's.
+USE = {a['id']: a for a in json.load(open('research/identity/railway-history-2026-11-12/source-register.json'))['assets']}
+
 out = []
 for it in items:
     p = 'public/identity-collected/' + it['f']
@@ -109,6 +113,8 @@ for it in items:
         dateNote=it.get('dnote', 'January 1991 dates the published illustration this follows, not the mark’s introduction or use.'),
         evidenceType='vector-reconstruction', notes=it['notes'], fidelityNote=fid,
         sha256=hashlib.sha256(data).hexdigest(), bytes=len(data), darkBackground=False, search=PKG)
+    if cariboo:
+        a.update(useDate=USE[it['t']]['useDate'], dateNote=USE[it['t']]['dateNote'])
     out.append(dict(targetAssetId=it['t'], dataFile='collectedData.js', bodyId=it['b'], asset=a))
 json.dump(out, open(R + '/proposed-assets.json', 'w'), indent=2, ensure_ascii=False)
 print(len(out), 'records')

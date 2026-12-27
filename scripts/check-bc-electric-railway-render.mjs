@@ -114,9 +114,8 @@ const assertMark = (html, asset) => {
     assert.match(html, /1955 report · cleaner specimen/)
     assert.match(html, /1952 report · earlier specimen/)
   } else if (asset.id === BCE_INITIALS_LOGO.id) {
-    assert.match(html, /Download original JPG/)
-    assert.match(html, /57 × 75 pixels/)
-    assert.match(html, /native-resolution crop/)
+    assert.match(html, /Download original PNG/)
+    assert.match(html, /Download full guide cover JPG/)
     assert.match(html, /1 March 1954/)
   } else if (asset.id === BCER_SCRIPT_WORDMARK.id) {
     assert.match(html, /private period/)
@@ -157,7 +156,7 @@ try {
       collection: sharedCollection, theme, onOpen() {}, href: `?view=gallery&logos=${sharedCollection.id}`
     })), `shared identity collection card: ${theme}`)
     assert.ok(card.includes(`src="${base}${shownFile(BCE_SCRIPT_CLEAN_LOGO)}`), 'collection cover must use the cleaner documented script specimen')
-    assert.match(card, /9 artwork files/)
+    assert.match(card, /8 artwork files/)
     assert.match(card, /Private-era specimens · 1946–1959/)
     assert.match(card, /href="\?view=gallery&amp;logos=collected-bc-electric-historical-identity"/)
     assert.ok(!card.includes(BCER_HANDBILL.file))

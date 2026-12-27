@@ -14,7 +14,8 @@ const fold = (text) => String(text ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '
 /** The query's words, or none for an empty query. */
 export const wordsOf = (query) => fold(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 
-const matches = (words, ...texts) => {
+/** Whether every word is somewhere in these texts. */
+export const textMatches = (words, ...texts) => {
   const haystack = fold(texts.filter(Boolean).join(' '))
   return words.every((word) => haystack.includes(word))
 }
@@ -85,6 +86,13 @@ export const gallerySections = (type) => {
   return scope ? [{ ...scope, collections: indexCollections(scope.collections) }] : allSections
 }
 
+/** The categories a collection belongs to, the one it is listed under first. */
+export const scopesOf = (collection) => {
+  const scopes = Array.from(typeResults.values()).filter(({ collections }) => collections.includes(collection)).map(({ value }) => value)
+  const listed = allSections.find(({ collections }) => collections.includes(collection))?.value ?? (scopes.includes('transport') ? 'transport' : scopes[0]) ?? 'other'
+  return [listed, ...scopes.filter((value) => value !== listed)]
+}
+
 export const galleryCategoryRecords = (type) => {
   const scope = typeResults.get(type)
   return scope && { label: scope.label, records: scope.records }
@@ -101,7 +109,7 @@ export const searchGallery = (query, collections = GALLERY_COLLECTIONS, subjects
   const aliases = new Set(subjects.flatMap((subject) => subject.collections
     .filter((collection) => ownCollection(subject, collection)).map((collection) => collection.id)))
   const found = collections.filter((collection) =>
-    aliases.has(collection.id) || matches(words, collection.label, collection.body, collection.years, collection.intro,
+    aliases.has(collection.id) || textMatches(words, collection.label, collection.body, collection.years, collection.intro,
       ...(initiativeById(collection.initiativeId)?.searchTerms ?? [])))
   const shown = new Set(found.map((collection) => collection.id))
   const seen = new Set()
@@ -110,7 +118,7 @@ export const searchGallery = (query, collections = GALLERY_COLLECTIONS, subjects
     if (shown.has(collection.id)) continue
     for (const entry of entriesOf(collection)) {
       if (seen.has(entry.id)) continue
-      if (matches(words, entry.id, entry.label, entry.note, entry.years, entry.body, entry.asset?.publisher,
+      if (textMatches(words, entry.id, entry.label, entry.note, entry.years, entry.body, entry.asset?.publisher,
         ...(entry.versions ?? []).flatMap((v) => [v.id, v.label, v.versionLabel]),
         ...(entry.editorVersions ?? []).flatMap((v) => [v.id, v.label]))) {
         seen.add(entry.id)

@@ -136,9 +136,9 @@ The Museum of Vancouver guide is catalogue **H2015.37.136**, accession **2015.9.
 visibly dates the second edition to **18 October 1957**. The museum records Evergreen Press
 Limited as printer and copyright claimant, B.C. Electric as distributor, and Lyanne Smith as donor.
 The [original public JPEG](https://openmovportal.ca/argus/final/ViewImage.aspx?field=DerivedIma&hash=b2d1177fa3b2c4435ae0c1d709b8c748&lang=en-CA&r=1569810390&template=Image)
-is preserved unchanged as `bce-guide-1957.jpg`, **345 × 400**. It remains the principal specimen
-because it retains the edition date and transit context. A **57 × 75** supporting detail uses
-bounds **[229, 215, 286, 290]**. That detail is not another design or independent source.
+is preserved unchanged as `bce-guide-1957.jpg`, **345 × 400**. It retains the edition date
+and transit context, and is a download beside the emblem. The gallery shows the emblem itself, a
+**57 × 75** crop at bounds **[229, 215, 286, 290]**. It is not another design or independent source.
 
 ### Right-facing initials: report dated 23 February 1959
 

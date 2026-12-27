@@ -16,6 +16,8 @@ export const COLLECTED_VERSION_LABELS = {
   'superhost-1986-colour': 'Flag in colour · newspaper',
   'superhost-1986-cipo': 'Black · trademark specimen',
   'superhost-1986-cipo-colour': 'Flag in colour · trademark specimen',
+  // The railway company's stepped wordmark, beside the white one on its 2004 report's cover.
+  'bcrc-2024-letterhead': 'Blue with red initials · 2024 letterhead',
   'bc-place-1983-rebuilt': 'Vector reconstruction · 1983 gala programme',
   'islands-trust-2006': 'Colour · 2005–06 annual report',
   'yxs-airport-2012': 'Image · 2012 travel guide',

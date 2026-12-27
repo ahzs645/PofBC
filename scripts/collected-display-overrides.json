@@ -13,7 +13,7 @@
   "initiative-bc-21-period-punctuation": {"dark-palette": {"#151515": "#ede9e2"}},
   "initiative-bc-21-standard": {"dark-palette": {"#151515": "#ede9e2"}},
   "redrawn-tiabc-waves": {"dark-palette": {"#08797b": "#50b8b9"}},
-  "redrawn-tiabc-website": {"dark-palette": {"#08797b": "#50b8b9"}},
+  "redrawn-tiabc-website": {"dark-palette": {"#0b7677": "#50b8b9"}},
   "redrawn-bc-fishing-tourism-association-association-site": {"dark-palette": {"#82694c": "#c4a680", "#dfd8c6": "#675844"}},
   "redrawn-lets-ride-bc-campaign-site": {"light-palette": {"#ccdd27": "#82910c", "#ffffff": "#111721"}},
   "redrawn-alaska-highway-house-journey-2015": {"light-palette": {"#ffcf00": "#a76b00", "#ffffff": "#151514"}},
@@ -143,6 +143,8 @@
     "dark-palette": { "#000000": "#ede9e2", "#757575": "#bdb9b3" },
     "note": "Lighten the mountains and the small grey lettering for the dark gallery. Keep the source river blue."
   },
+  "recreated-krt-stacked": {"dark-palette": {"#000000": "#ede9e2", "#757575": "#bdb9b3"}, "note": "As krt-horizontal-vector, whose parts it is composed of."},
+  "nwcc-wordmark-2017-white": {"light-palette": {"#ffffff": "#0d0d0d"}, "note": "The source draws its letters twice, which hides most of them from the automatic redraw."},
   "drc-dogwood-oval-1970": {
     "light": false,
     "dark": false,
@@ -763,7 +765,7 @@
   "redrawn-sd10-tree-slogan-2017": {"dark-palette": {"#346734": "#8acc95", "#6d9d32": "#9fca64", "#5b7b31": "#b2d589"}},
   "redrawn-school-district-44-logo-current": {"dark-palette": {"#766340": "#ebd6ae", "#76a821": "#ace24c"}},
   "redrawn-sd45-1991-lighthouse": {"dark-palette": {"#282828": "#eceae6", "#ffffff": "#211e1a"}},
-  "redrawn-school-district-53-logo-current": {"dark-palette": {"#3e3d40": "#f4f3ee", "#006a8f": "#4bbbe3", "#567f50": "#94c785"}},
+  "redrawn-school-district-53-logo-current": {"dark-palette": {"#3a3a3c": "#f4f3ee", "#006a8f": "#4bbbe3", "#587e52": "#94c785"}},
   "redrawn-sd57-primary-black": {"dark-palette": {"#00203d": "#acd3f8"}},
   "redrawn-school-district-72-logo-current": {"dark-palette": {"#363638": "#f3f0eb", "#ffffff": "#241f1f"}},
   "redrawn-sd72-current-vertical": {"dark-palette": {"#191718": "#f3f0eb", "#ffffff": "#241f1f"}},
@@ -774,9 +776,131 @@
   "redrawn-school-district-87-logo-current": {"dark-palette": {"#050505": "#ffffff", "#000000": "#edece7", "#ffffff": "#151515"}},
   "redrawn-sd54-plain-feather-emblem-observed-2013": {"dark-palette": {"#000000": "#edece7", "#ffffff": "#171717"}},
   "redrawn-sd53-learning-today": {"dark": false},
+  "redrawn-school-district-83-logo-current": {"dark-palette": {"#395f72": "#5f91aa", "#6f9baf": "#93bccf"}, "note": "Lifts the arched name on the dark page and keeps the mountains apart from the sky."},
+  "redrawn-school-district-92-logo-current": {"dark-palette": {"#28231e": "#e9e3da", "#161617": "#e9e3da", "#ffffff": "#211e1a"}, "note": "The white parts of the emblem turn with its black formlines, so the drawing stays open on the dark page."},
+  "redrawn-sd92-emblem-from-policy": {"dark-palette": {"#28231e": "#e9e3da", "#ffffff": "#211e1a"}, "note": "The white parts of the emblem turn with its black formlines, so the drawing stays open on the dark page."},
+  "vanderhoof-riverside-2012": {"dark": false, "note": "White lettering in a black outline, as the guide prints it: it reads on the dark page as it is."},
   "redrawn-sd64-historical-landscape-2023": {"dark-palette": {"#666666": "#eeeae7"}},
   "redrawn-sd64-historical-landscape-colour-2021": {"dark-palette": {"#472715": "#eeeae7"}},
-  "redrawn-sd72-two-people-emblem-2009": {"dark-palette": {"#c9cacc": "#eeeae7"}},
+  "redrawn-sd72-two-people-emblem-2009": {"light-palette": {"#ffffff": "#171717"}},
   "redrawn-sd50-primary-2023-banner": {"light-palette": {"#ffffff": "#171717"}},
-  "redrawn-sd57-primary-reverse": {"light-palette": {"#ffffff": "#00203d"}}
+  "redrawn-sd57-primary-reverse": {"light-palette": {"#ffffff": "#00203d"}},
+  "bc-rail-2001-blue": {"dark": "all"},
+  "bc-rail-1996-white": {"light": "all"},
+  "bcr-group-2001-blue": {"dark": "all"},
+  "bcr-group-1997-black": {"dark": "all"},
+  "bcr-group-1996-white": {"light": "all"},
+  "bcrc-2002-blue": {"dark": "all"},
+  "bcrc-2003-full-name": {"dark": "all"},
+  "bcrc-2004-cover-white": {"light": "all"},
+  "british-columbia-railway-1996-white": {"light": "all"},
+  "british-columbia-railway-1997-grey": {"light": "all"},
+  "bcr-marine-2001-blue": {"dark": "all"},
+  "bcr-marine-2000-white": {"light": "all"},
+  "bcr-ventures-1996-white": {"light": "all"},
+  "bcr-ventures-1997-grey": {"light": "all"},
+  "westel-1996-white": {"light": "all"},
+  "vancouver-wharves-1996-white": {"light": "all"},
+  "bcr-properties-1996-white": {"light": "all"},
+  "bc-rail-2003-red-blue": {"dark": "all"},
+  "fpsc-2004-tagline": {
+    "dark-palette": {
+      "#696a6c": "#c4c5c7",
+      "#007ea2": "#2fa3c6"
+    },
+    "note": "The printed grey is too dark for the dark page, so it is lightened with the teal."
+  },
+  "fpsc-2003-tagline-pale-blue": {
+    "light": "all",
+    "dark-palette": {"#476690": "#7f9fcb", "#547099": "#8fadd6"},
+    "note": "Two pale blues printed on dark blue; on the dark page both are lightened by the same amount."
+  },
+  "fpsc-2005-tagline-white": {
+    "light": "all"
+  },
+  "fpsc-2002-name": {
+    "dark": "all"
+  },
+  "vccep-2004-blue": {
+    "dark-palette": {"#005488": "#8dbbe2"},
+    "dark-region-palette": [{"region": [0, 0, 1, 0.66], "map": {"#005488": "#005488"}}],
+    "note": "On the dark page only the name and rules are lightened. The panel keeps its printed blues."
+  },
+  "vccep-2005-grey": {
+    "dark": "plate",
+    "note": "The black panel, white sails and grey water lie over one another, so the grey printing is shown on a light plate."
+  },
+  "rtp2000-1999-white": {
+    "light": "all"
+  },
+  "wcb-1999-colour": {
+    "dark-palette": {
+      "#000000": "#ffffff"
+    },
+    "note": "The name turns white, as in the board’s own reversed printing; the province, hand and worker keep their colours."
+  },
+  "wcb-1997-white": {
+    "light": "all"
+  },
+  "wcb-2001-stacked-black": {
+    "dark": "all"
+  },
+  "wcb-1998-stacked-white": {
+    "light": "all"
+  },
+  "icbc-1999-square-sans": {
+    "dark": "plate",
+    "note": "A black badge, shown on a light plate so its square edge can be seen."
+  },
+  "bclc-2008-sun-colour": {
+    "dark": "all"
+  },
+  "bct-2000-flag-black": {
+    "dark": "all"
+  },
+  "rbcm-2003-one-line": {
+    "dark": "all"
+  },
+  "preparedbc-2024-blue": {
+    "light": "all",
+    "note": "Printed in one pale ink on black; darkened on the light page only as far as it needs to be read."
+  },
+  "preparedbc-2024-green": {
+    "light": "all"
+  },
+  "c2t2-2002-navy": {
+    "dark": "all"
+  },
+  "hctf-2022-horizontal": {
+    "dark-palette": {
+      "#000000": "#ffffff"
+    }
+  },
+  "hctf-2023-stacked-white": {
+    "light-region-palette": [
+      {
+        "region": [
+          0,
+          0.63,
+          1,
+          1
+        ],
+        "map": {
+          "#ffffff": "#000000"
+        }
+      }
+    ],
+    "note": "On the light page the name turns black, as in the foundation’s own logo files. The white water lines stay white."
+  },
+  "pcc-2012-blue": {
+    "dark": "all"
+  },
+  "pcc-2011-dome-colour": {
+    "dark": "all"
+  },
+  "bcpc-2000-signature-black": {
+    "dark-palette": {
+      "#231f20": "#ffffff"
+    }
+  }
 }

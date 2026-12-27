@@ -93,7 +93,8 @@ test('the added register records distinguish original vectors from print images'
     assert.equal(subject.entries.length, 1)
   }
   const trust = identitySubjectById('habitat-conservation-trust-foundation')
-  assert.equal(trust.state, 'raster-held')
+  // Its reports' vectors were found later (research/identity/archive-logos-2026-12-27).
+  assert.equal(trust.state, 'native-vector')
   assert.equal(trust.entries.length, 2)
 })
 

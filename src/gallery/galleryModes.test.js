@@ -2,10 +2,15 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { collectionById } from './collections.js'
 import { gallerySections } from './gallerySearch.js'
+import { LOGO_APPLICATIONS, familyOf, logoKeyOf } from './logoFamilies.js'
 import {
-  GALLERY_MODES, PRESENT_YEAR, SOURCE_GROUPINGS, allLogosOf, currentMarkOf, datedMarksOf, documentedCounts, firstMarkYear,
+  GALLERY_MODES, PRESENT_YEAR, SOURCE_GROUPINGS, allLogosOf, currentMarkOf, datedLogosOf, datedMarksOf, documentedCounts, firstMarkYear,
   isGalleryMode, lastMarkOf, logoChanges, logosInYear, organizationStatus, yearsOf
 } from './galleryModes.js'
+import { isCoatOfArms } from './markRoles.js'
+
+const everyCollection = () => gallerySections('').flatMap(({ collections }) => collections)
+const changesOf = (id) => logoChanges([collectionById(id)])
 
 test('date texts read as the years they name, and no more', () => {
   assert.deepEqual(yearsOf('1961–1990'), { from: 1961, to: 1990, open: false })
@@ -89,6 +94,52 @@ test('a logo change follows the mark in use before it, and leaves out marks that
     assert.ok(change.after.every(({ entry }) => !entry.markRole), `${change.collection.id} ${change.year} is the organization’s own logo`)
     assert.equal(change.alongside, change.before.to > change.year + 1)
   }
+})
+
+test('a logo’s layouts and colours are one logo in the timeline and in the changes', () => {
+  for (const collection of everyCollection()) {
+    const logos = datedLogosOf(collection)
+    assert.equal(new Set(logos.map(({ entry }) => logoKeyOf(entry))).size, logos.length, collection.id)
+    for (const { from, to, members } of logos) {
+      assert.equal(from, Math.min(...members.map((member) => member.from)))
+      assert.equal(to, Math.max(...members.map((member) => member.to)))
+    }
+  }
+  for (const { collection, year, before, after } of logoChanges(everyCollection())) {
+    for (const { entry } of after) {
+      assert.ok(!familyOf(entry) || familyOf(entry) !== familyOf(before.entry), `${collection.id} ${year}: a new layout is not a new logo`)
+    }
+  }
+})
+
+test('a change pairs logos only: not an application, a coat of arms, or another body’s mark', () => {
+  const applications = new Set(LOGO_APPLICATIONS.map(({ entry }) => entry))
+  const changes = logoChanges(everyCollection())
+  for (const { collection, year, before, after } of changes) {
+    for (const { entry } of [before, ...after]) {
+      const at = `${collection.id} ${year}: ${entry.id}`
+      assert.ok(!applications.has(entry.id), at)
+      assert.ok(!entry.markRole, at)
+      assert.ok(!isCoatOfArms(entry), at)
+    }
+  }
+  const paired = new Set(changes.flatMap(({ before, after }) => [before, ...after]).map(({ entry }) => entry.id))
+  for (const id of ['vancouver-talk-green-to-us', 'kitimat-tourism-script-2013']) assert.ok(!paired.has(id), id)
+  for (const id of ['duncan', 'midway', 'williams-lake']) {
+    for (const { before, after } of changesOf(`collected-municipality-${id}`)) assert.ok(![before, ...after].some(({ entry }) => isCoatOfArms(entry)), id)
+  }
+})
+
+test('a later reproduction does not date the design it reproduces', () => {
+  const dated = (id) => new Set(datedMarksOf(collectionById(id)).map(({ entry }) => entry.id))
+  const trades = dated('collected-thompson-rivers-university')
+  for (const id of ['recovered-cariboo-black-wheel-retrospective-2011', 'recovered-cariboo-orange-wheel-retrospective-2011', 'recovered-cariboo-colour-rings-retrospective-2011']) {
+    assert.ok(!trades.has(id), id)
+  }
+  assert.ok(!dated('collected-airport-cycd').has('airport-cycd-maple-leaf'))
+  assert.ok(!dated('collected-university-of-the-fraser-valley').has('recovered-fvc-1980s-shield-ufv-retrospective'))
+  assert.deepEqual(changesOf('collected-thompson-rivers-university').filter(({ year }) => year === 2011), [])
+  assert.deepEqual(changesOf('collected-university-of-the-fraser-valley').filter(({ year }) => year === 2016), [])
 })
 
 test('a former organization shows the last logo dated to it', () => {

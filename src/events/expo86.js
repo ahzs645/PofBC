@@ -35,7 +35,7 @@ export const expoMarks = [
   { id: 'expo86-cipo-1982-rebuilt', title: 'Official mark', note: '1982 filing and reconstruction' },
   { id: 'expo86-1986-wordmark-rebuilt', title: 'Leaflet wordmark', note: '1986 print and reconstruction' },
   { id: 'source-expo-86-corporation-expo86-symbol-svg', title: 'Stacked symbol', note: 'Reconstruction from souvenirs' },
-  { id: 'source-expo-86-corporation-expo86-wordmark-svg', title: 'Horizontal wordmark', note: 'Wikimedia drawing, 2008' }
+  { id: 'source-expo-86-corporation-expo86-wordmark-svg', title: '86 numerals', note: 'Wikimedia drawing, 2008; without the word EXPO' }
 ]
 export const expoPatches = [
   { id: 'S56-O23', title: 'Emergency Service', image: new URL('../../vendor/patcher/library/supplied/expo-emergency-service/preview-S56-O23.webp', import.meta.url).href },
