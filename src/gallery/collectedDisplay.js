@@ -5128,13 +5128,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-guide-outfitters-association-bc-wildlife-first-reverse": {
   "light": {
    "file": "identity-display/redrawn-guide-outfitters-association-bc-wildlife-first-reverse.light.svg",
-   "aspect": 1.1215,
-   "recoloured": true
+   "aspect": 1.1198,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-guide-outfitters-association-bc-wildlife-first-reverse.dark.svg",
-   "aspect": 1.1215,
-   "recoloured": false
+   "aspect": 1.1198,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "mountain-biking-bc-tagline-vector": {
@@ -20348,6 +20351,253 @@ export const COLLECTED_DISPLAY = {
    "aspect": 4.266,
    "recoloured": true,
    "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-lrb-lockup-2024": {
+  "light": {
+   "file": "identity-display/redrawn-lrb-lockup-2024.light.svg",
+   "aspect": 8.7935,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-lrb-lockup-2024.dark.svg",
+   "aspect": 8.7935,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-islands-fund-tagline-2006": {
+  "light": {
+   "file": "identity-display/redrawn-islands-fund-tagline-2006.light.svg",
+   "aspect": 1.5171,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-islands-fund-tagline-2006.dark.svg",
+   "aspect": 1.5171,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-rccbc-original-education-tagline": {
+  "light": {
+   "file": "identity-display/redrawn-rccbc-original-education-tagline.light.svg",
+   "aspect": 6.0333,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rccbc-original-education-tagline.dark.svg",
+   "aspect": 6.0333,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-rhsrnbc-mountains-river-emblem-reverse": {
+  "light": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river-emblem-reverse.light.svg",
+   "aspect": 1.5055,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river-emblem-reverse.dark.svg",
+   "aspect": 1.5055,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-rhsrnbc-mountains-river-reverse": {
+  "light": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river-reverse.light.svg",
+   "aspect": 1.1067,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-rhsrnbc-mountains-river-reverse.dark.svg",
+   "aspect": 1.1067,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-bc-milk-marketing-board-cow-emblem": {
+  "light": {
+   "file": "identity-display/redrawn-bc-milk-marketing-board-cow-emblem.light.svg",
+   "aspect": 1.1261,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-milk-marketing-board-cow-emblem.light.svg",
+   "aspect": 1.1261,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-bcirpu-anniversary-2024": {
+  "light": {
+   "file": "identity-display/redrawn-bcirpu-anniversary-2024.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bcirpu-anniversary-2024.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-asi-stepped-name": {
+  "light": {
+   "file": "identity-display/redrawn-asi-stepped-name.light.svg",
+   "aspect": 2.36,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-asi-stepped-name.dark.svg",
+   "aspect": 2.36,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-asi-full-name-2004": {
+  "light": {
+   "file": "identity-display/redrawn-asi-full-name-2004.light.svg",
+   "aspect": 4.5294,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-asi-full-name-2004.dark.svg",
+   "aspect": 4.5294,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-asi-anniversary-web": {
+  "light": {
+   "file": "identity-display/redrawn-asi-anniversary-web.light.svg",
+   "aspect": 1.0556,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-asi-anniversary-web.dark.svg",
+   "aspect": 1.0556,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-asi-fifteen-years": {
+  "light": {
+   "file": "identity-display/redrawn-asi-fifteen-years.light.svg",
+   "aspect": 3.1814,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-asi-fifteen-years.dark.svg",
+   "aspect": 3.1814,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-nbcta-stacked": {
+  "light": {
+   "file": "identity-display/redrawn-nbcta-stacked.light.svg",
+   "aspect": 1.4957,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-nbcta-stacked.dark.svg",
+   "aspect": 1.4957,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-nbcta-northern-bc-app": {
+  "light": {
+   "file": "identity-display/redrawn-nbcta-northern-bc-app.light.svg",
+   "aspect": 0.9577,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-nbcta-northern-bc-app.light.svg",
+   "aspect": 0.9577,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-tota-horizontal": {
+  "light": {
+   "file": "identity-display/redrawn-tota-horizontal.light.svg",
+   "aspect": 2,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tota-horizontal.dark.svg",
+   "aspect": 2,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-tota-stacked-current": {
+  "light": {
+   "file": "identity-display/redrawn-tota-stacked-current.light.svg",
+   "aspect": 1.601,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tota-stacked-current.light.svg",
+   "aspect": 1.601,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-nelson-kootenay-lake-tourism-far-out-2013": {
+  "light": {
+   "file": "identity-display/redrawn-nelson-kootenay-lake-tourism-far-out-2013.light.svg",
+   "aspect": 1.9345,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-nelson-kootenay-lake-tourism-far-out-2013.dark.svg",
+   "aspect": 1.9345,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-guide-outfitters-association-bc-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-guide-outfitters-association-bc-appendix-2024.light.svg",
+   "aspect": 1.1205,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-guide-outfitters-association-bc-appendix-2024.dark.svg",
+   "aspect": 1.1205,
+   "recoloured": true,
    "palette": true
   }
  }

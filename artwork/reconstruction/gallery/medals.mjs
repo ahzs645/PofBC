@@ -7,6 +7,9 @@ const blue = '#000099'
 // behind the head. The mottling in the halftone is paper, not extra spots.
 async function dairy({ drawing }) {
   const cow = await contour(drawing.native, (r, g, b, x, y) => {
+    // The archive now stores the upright cover. Only the hand-set coordinates
+    // below use the PDF image object's bottom-up vertical axis.
+    y = drawing.height - y
     if (y > 231 || x < 43 || x > 307 || y > 213 && x < 51 && x + y < 268 ||
         x > 230 && y > 160 && x > (y - 160) * .89 + 236 ||
         y < 31 || y < 80 && x > 227 && y < (x - 250) * .37 + 48) return 0
@@ -20,7 +23,9 @@ async function dairy({ drawing }) {
   <path d="${slats}" transform="translate(1.9 0)" stroke="#5b68bc"/>
   <path d="M${x} ${y}q${w / 2} 4 ${w} 0c0 23 ${-w} 23 ${-w} 0Zm0 2q${w / 2} 4 ${w} 0" fill="#dce2f7" stroke-width=".8"/>`
   }
-  return `<g id="dairy-farm" stroke="${blue}" stroke-linejoin="round">
+  const upright = `translate(0 ${drawing.height}) scale(1 -1)`
+  return `<g transform="${upright}">
+<g id="dairy-farm" stroke="${blue}" stroke-linejoin="round">
   <ellipse cx="198" cy="178" rx="150" ry="145" transform="rotate(-11 198 178)" stroke-width="5" fill="#dce1fa"/>
   <path d="M51 178L159 155L321 180V222L77 311L52 277L46 235L52 234L52 183Z" fill="#ffffff"/>
   <path d="M53 177L146 163L321 180V190L233 185L52 186Z" fill="#9da5d9"/>
@@ -33,10 +38,13 @@ async function dairy({ drawing }) {
   ${silo(174.5, 304, 35, 201)}
 </g>
 <path id="blaze" fill="#ffffff" d="M69 109L103 62Q137 36 161 42C193 43 221 78 249 65L270 66L288 103L294 119L276 124L236 160L234 174Q226 187 216 190L201 205Q188 219 157 211Z"/>
+</g>
 ${cow}
+<g transform="${upright}">
 <path fill="#ffffff" d="M275 104Q282 106 281 99Q285 110 275 104ZM167 165Q162 159 171 151Q177 145 186 149L182 142L191 148L182 163Z"/>
 <path fill="${blue}" d="M175 166C154 164 176 140 186 152C174 144 159 164 175 166Z M182 167C192 146 169 151 170 161L175 165Q169 160 177 155Q184 157 182 167Z M174 165C168 157 182 153 182 165Z"/>
-<path stroke="#c7cfeb" fill="none" stroke-width=".64" d="M202 201C209 193 232 188 239 175"/>`
+<path stroke="#c7cfeb" fill="none" stroke-width=".64" d="M202 201C209 193 232 188 239 175"/>
+</g>`
 }
 
 const tooth = (cx, cy, peaks, outer, inner) => Array.from({ length: peaks * 2 }, (_, i) => {
