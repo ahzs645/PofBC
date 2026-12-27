@@ -93,8 +93,8 @@ const finishes = {
   'cha-756-arms-1': [[255, 255, 255], '#452c0d', 1.4, 3.8],
   'cha-1541-arms-1': [[212, 167, 102], '#190f0d', 5, 2.5],
   'cha-1663-arms-1': [[232, 225, 210], '#17131e', 3, 2.4],
-  'cha-1707-arms-1': [[250, 246, 241], '#1c110f', 5.1, 2.6],
-  'cha-507-arms-1': [[230, 227, 219], '#966a57', 2.8, 1.9],
+  'cha-1707-arms-1': [[250, 246, 241], '#1c110f', 5.4, 2.6],
+  'cha-507-arms-1': [[230, 227, 219], '#a87e70', 1.9, 1.9],
   armstrong: [[255, 255, 255], '#0a0908', 0, 3],
 
   duncan: [[192, 190, 183], '#875e52', 1.9, 5.6]
@@ -142,6 +142,26 @@ export function clearLetters(id, { data, info }) {
   }
 }
 
+// The small serif capitals in the Armstrong, Midway and Kaslo scrolls
+// have flared stems. Widths follow each measured impression.
+const serif = {
+  A: 'M0 100V96Q8 96 13 85L47 0H52L89 87Q94 96 100 96V100H61V96Q77 96 71 83L65 68H29L23 84Q18 96 35 96V100ZM32 61H62L47 23Z',
+  B: 'M0 0H48Q96 0 96 24Q96 41 73 46Q100 51 100 71Q100 100 52 100H0V96Q15 95 15 86V14Q15 4 0 4ZM34 6V43Q76 46 76 25Q76 4 34 6ZM34 50V93Q79 98 79 72Q79 48 34 50Z',
+  D: 'M0 0H39C119 0 120 100 40 100H0V96Q12 96 12 85V15Q12 4 0 4ZM29 7V93C98 101 99 0 29 7Z',
+  E: 'M0 0H95L97 22H92Q88 6 76 6H34V44H64Q76 44 78 30H83V65H78Q76 51 64 51H34V85Q34 94 44 94H70Q88 94 95 77H100L92 100H0V96Q15 96 15 85V15Q15 4 0 4Z',
+  H: 'M0 0H43V4Q30 4 30 14V44H70V14Q70 4 57 4V0H100V4Q87 4 87 14V86Q87 96 100 96V100H57V96Q70 96 70 86V51H30V86Q30 96 43 96V100H0V96Q13 96 13 86V14Q13 4 0 4Z',
+  I: 'M0 0H100V4Q72 4 72 15V85Q72 96 100 96V100H0V96Q28 96 28 85V15Q28 4 0 4Z',
+  L: 'M0 0H53V4Q36 4 36 15V84Q36 94 46 94H65Q86 94 95 74H100L91 100H0V96Q15 96 15 85V15Q15 4 0 4Z',
+  M: 'M0 0H28L52 74 75 0H100V4Q90 4 90 14V86Q90 96 100 96V100H64V96Q75 96 75 86V19L48 100H45L18 19V83Q18 96 30 96V100H0V96Q11 96 11 83V15Q11 4 0 4Z',
+  N: 'M0 0H26L78 73V18Q78 4 63 4V0H100V4Q86 4 86 18V100H82L22 19V83Q22 96 37 96V100H0V96Q14 96 14 83V10Q10 4 0 4Z',
+  P: 'M0 0H50C119 0 117 61 37 56V85Q37 96 54 96V100H0V96Q16 96 16 85V15Q16 4 0 4ZM37 7V50C88 54 92 0 37 7Z',
+  R: 'M0 0H45C102 0 105 44 61 52L86 87Q94 96 100 96V100H74L42 55H32V85Q32 96 46 96V100H0V96Q14 96 14 85V15Q14 4 0 4ZM32 7V49C83 51 79 2 32 7Z',
+  T: 'M3 0H97L100 26H95Q91 7 76 7H59V84Q59 96 75 96V100H25V96Q41 96 41 84V7H24Q9 7 5 26H0Z',
+  U: 'M0 0H45V4Q31 4 31 15V60C31 106 81 102 81 61V16Q81 4 67 4V0H100V4Q89 4 89 16V61C89 114 13 114 13 61V15Q13 4 0 4Z',
+  V: 'M0 0H42V4Q27 4 32 15L55 76 78 15Q83 4 68 4V0H100V4Q92 4 87 16L51 100H47L11 16Q6 4 0 4Z',
+  Y: 'M0 0H43V4Q29 4 35 15L55 48 75 16Q82 4 68 4V0H100V4Q92 4 84 15L60 55V84Q60 96 76 96V100H26V96Q42 96 42 84V57L12 13Q6 4 0 4Z'
+}
+
 const roman = {
   P: 'M0 4Q18 0 45 0C116 0 111 60 41 59H28V100H9V10ZM28 9V50C90 55 93 1 28 9Z',
   R: 'M0 5Q18 0 43 0C100 0 100 43 58 49Q86 88 100 98Q77 106 40 53H26V100H9V10ZM26 9V45C79 48 83 1 26 9Z',
@@ -152,13 +172,14 @@ export function letterScroll(id, svg) {
   if (!scrolls[id]) return svg
   const [, ink, weight] = finishes[id] ?? [[], '#26231f', 0]
   const stroke = weight ? ' stroke="' + ink + '" stroke-width="' + weight + '" stroke-linejoin="round"' : ''
+  const serifed = ['cha-756-arms-1', 'cha-1663-arms-1', 'cha-1707-arms-1', 'armstrong'].includes(id)
   const panels = scrolls[id].map(([label, line], j) => {
     if (line.map(row => row[0]).join('') !== label.replaceAll(' ', '')) throw Error(label)
     const letters = line.map(([letter, x, y, angle, w, h], i) => {
       const transform = 'translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' +
         (w / 100).toFixed(4) + ' ' + (h / 100).toFixed(4) + ') translate(-50 -50)'
       if (!capitals[letter]) throw Error(letter)
-      const outline = (civicScrolls[id] && roman[letter]) || capitals[letter]
+      const outline = (serifed && serif[letter]) || (civicScrolls[id] && roman[letter]) || capitals[letter]
       return '    <path id="panel-' + (j + 1) + '-' + (i + 1) + '-' + letter +
         '" transform="' + transform + '" d="' + outline + '"/>'
     })
