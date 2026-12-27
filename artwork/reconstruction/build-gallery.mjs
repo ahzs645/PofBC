@@ -131,7 +131,12 @@ ${body}
   Object.assign(record, { sha256: hash(svg), notes, fidelityNote, reconstructionDate: '2026-12-27' })
   if (record.bytes) record.bytes = Buffer.byteLength(svg)
   const ground = details[id]?.paper ?? (record.darkBackground ? 'dark' : 'light')
-  const proof = height === originalHeight ? svg : placed(svg, [width, originalHeight, 0, 0, width, height])
+  // The source can include only part of a complete signature. Honour its
+  // published crop and any measured offset in both proofing and registration.
+  const fit = details[id]?.placement
+  const frame = fit ? [width, originalHeight, fit[0] - (crop?.[0] ?? 0), fit[1] - (crop?.[1] ?? 0), ...fit.slice(2)]
+    : height === originalHeight ? null : [width, originalHeight, 0, 0, width, height]
+  const proof = frame ? placed(svg, frame) : svg
   console.log(id, await compare({ ...drawing, svg: proof }, ground, process.env.PROOF_DIR, id))
 }
 writeFileSync(index, JSON.stringify(records, null, 2) + '\n')

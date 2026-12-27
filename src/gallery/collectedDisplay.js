@@ -22124,5 +22124,32 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true,
    "palette": true
   }
+ },
+ "redrawn-source-recovered-municipal-taylor-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-taylor-website-logo.light.svg",
+   "aspect": 1.1618,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-taylor-website-logo.light.svg",
+   "aspect": 1.1618,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-taylor-visitor-landscape-and-script-2015": {
+  "light": {
+   "file": "identity-display/redrawn-taylor-visitor-landscape-and-script-2015.light.svg",
+   "aspect": 2.324,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-taylor-visitor-landscape-and-script-2015.dark.svg",
+   "aspect": 2.324,
+   "recoloured": false
+  }
  }
 }

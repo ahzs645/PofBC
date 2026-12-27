@@ -22,6 +22,7 @@ export const details = {
   'queen-charlotte-visitor-centre-ad-2012': { rect: [90, 181, 130, 180] },
   'visit-terrace-community-signature-2015': { paper: '#668f40', placement: [0, 0, 233, 170] },
   'visit-terrace-2015': { paper: '#605550' },
+  'taylor-visitor-landscape-and-script-2015': { placement: [0, -48, 834, 294], paper: '#506745' },
   'kitimat-white-flower-2012': { paper: '#38362b' },
   'nbcta-choices-ahead-2015': { rect: [140, 66, 336, 335] },
   'bc-vqa-retail-green-2008': { paper: '#7f447d' },
