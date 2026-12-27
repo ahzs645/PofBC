@@ -22038,5 +22038,91 @@ export const COLLECTED_DISPLAY = {
    "preserveCanvas": true,
    "palette": true
   }
+ },
+ "redrawn-visit-terrace-2015": {
+  "light": {
+   "file": "identity-display/redrawn-visit-terrace-2015.light.svg",
+   "aspect": 2.1513,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-visit-terrace-2015.dark.svg",
+   "aspect": 2.1513,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-kitimat-white-flower-2012": {
+  "light": {
+   "file": "identity-display/redrawn-kitimat-white-flower-2012.light.svg",
+   "aspect": 0.9438,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-kitimat-white-flower-2012.dark.svg",
+   "aspect": 0.9438,
+   "recoloured": false
+  }
+ },
+ "redrawn-source-recovered-municipal-alert-bay-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-alert-bay-website-logo.light.svg",
+   "aspect": 3.7129,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-alert-bay-website-logo.dark.svg",
+   "aspect": 3.7129,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-chase-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-chase-website-logo.light.svg",
+   "aspect": 4.3143,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-chase-website-logo.dark.svg",
+   "aspect": 4.3143,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-source-recovered-municipal-gibsons-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-gibsons-website-logo.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-gibsons-website-logo.dark.svg",
+   "aspect": 1,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-source-recovered-municipal-chetwynd-website-logo": {
+  "light": {
+   "file": "identity-display/redrawn-source-recovered-municipal-chetwynd-website-logo.light.svg",
+   "aspect": 0.9422,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-source-recovered-municipal-chetwynd-website-logo.dark.svg",
+   "aspect": 0.9422,
+   "recoloured": true,
+   "palette": true
+  }
  }
 }

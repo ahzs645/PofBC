@@ -91,7 +91,7 @@ export const civicHeaders = {
   'kitimat-white-flower-2012': {
     notes: 'The district supplies thirty paths for the emblem and seven for the name. The 2012 guide stacks the two parts on a photograph. Its separate transparency mask gives the letter positions.',
     fidelityNote: 'The pale ink and wider strokes follow the print. The small mark at lower right spans only five pixels and is provisionally read as TM.',
-    body: kitimat,
+    body: () => `<g transform="translate(19.44 17.47) scale(1.79264 1.79883)">${kitimat()}</g>`,
   },
   'source-recovered-municipal-tumbler-ridge-website-logo': {
     notes: 'The district’s Municipal Logo page supplies a larger printing of the cascading R, black hill and diamond. Its text dates the monogram to 2004. The white surround follows the website header.',

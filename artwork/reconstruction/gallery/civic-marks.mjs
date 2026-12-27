@@ -4,22 +4,23 @@ import { published } from './native.mjs'
 const website = place => 'source-recovered-municipal-' + place + '-website-logo'
 export const civicMarks = {
   [website('alert-bay')]: {
-    notes: 'The whale and the three lines beneath it use the 42 outlines from the village’s active transportation plan. The larger brush lettering comes from the full website header.',
+    notes: 'The whale and the three lines beneath it use the 42 outlines from the village’s active transportation plan. The larger brush lettering follows the website header.',
     fidelityNote: 'The published emblem is printed in black here. The brush edges and the gap between the two parts are fitted to the header.',
     async body({ drawing: { native } }) {
+      const scale = native.info.width / 2500
       const whale = published('municipal-alert-bay-active-transportation-plan-2024-logo', 'village-emblem', {
         grid: [570, 670], fit: [-1.04, -.938, 1.009622, 1.008721], count: 42,
         colours: { '#333333': '#000000' },
       })
-      const name = await contour(native, (r, g, b, x, y, a) => x > 640 ? a / 255 : 0,
+      const name = await contour(native, (r, g, b, x, y, a) => x > 640 * scale ? a / 255 : 0,
         { id: 'brush-lettering', fill: '#000000', scale: 2, dust: 40, tolerance: .85 })
-      return whale + '\n' + name
+      return `<g transform="scale(${scale})">${whale}</g>\n${name}`
     },
   },
   [website('chase')]: {
     notes: 'The village’s annual report supplies the seal on page 1 and both lines of lettering on page 66. The website sets CHASE BC larger in proportion to A Shuswap Experience.',
-    fidelityNote: 'The seal and each line of lettering are positioned independently to match the full website header. The printed paths retain their original colours.',
-    body() {
+    fidelityNote: 'The seal and each line of lettering are positioned independently to match the website header. The printed paths retain their original colours.',
+    body({ drawing }) {
       const seal = published('municipal-chase-annual-report-2024-civic-seal', 'civic-seal', {
         grid: [600, 600], fit: [-2.23, -2.29, .996937, .997268], count: 214,
       })
@@ -27,8 +28,9 @@ export const civicMarks = {
       const line = (id, fit, upper) => published('municipal-chase-annual-report-2024-white-wordmark', id, {
         grid: [1200, 338], count: 13, fit, select: i => top.includes(i) === upper,
       })
-      return [seal, line('chase-bc', [660.132, 30.518, 1.7505, 1.731772], true),
+      const signature = [seal, line('chase-bc', [660.132, 30.518, 1.7505, 1.731772], true),
         line('a-shuswap-experience', [651.664, 46.926, 1.596939, 1.598564], false)].join('\n')
+      return `<g transform="scale(${drawing.width / 2560})">${signature}</g>`
     },
   },
   [website('coldstream')]: {
@@ -46,15 +48,15 @@ export const civicMarks = {
     },
   },
   [website('gibsons')]: {
-    notes: 'The town’s annual report supplies the ring, white lettering and salmon. The teal border and black fish follow the larger website file.',
+    notes: 'The town’s annual report supplies the ring, white lettering and salmon. The teal border and black fish follow the website file.',
     fidelityNote: 'The print has a white outer edge. The website has a second white rule inside the name. The two inks, the inner rule and the fit follow the web image.',
-    body: () => published('municipal-gibsons-annual-report-salmon-seal', 'salmon-seal', {
+    body: ({ drawing }) => `<g transform="scale(${drawing.width / 512})">\n` + published('municipal-gibsons-annual-report-salmon-seal', 'salmon-seal', {
       grid: [512, 523], fit: [-3.63, -3.42, 1.01505, .9921], count: 31,
       colours: { '#231f20': '#000000' },
       adapt(doc, paths) {
         paths[0].setAttribute('fill', '#003b49')
         paths[1].parentNode.removeChild(paths[1])
       },
-    }) + '\n<circle id="inner-rule" cx="256" cy="256" r="178.75" fill="none" stroke="#ffffff" stroke-width="2"/>',
+    }) + '\n<circle id="inner-rule" cx="256" cy="256" r="178.75" fill="none" stroke="#ffffff" stroke-width="2"/>\n</g>',
   },
 }
