@@ -15,14 +15,14 @@ export const studyImages = {
 export function comparisonFor(entry, selected = entry.asset) {
   // A separate impression may have its own scale and rotation. Its
   // comparison uses the same drawing as the primary published image.
-  if (selected.comparisonDrawing) {
+  if (selected?.comparisonDrawing) {
     const drawing = entry.versions.find(item => item.id === selected.comparisonDrawing)
     if (drawing) return {
       drawing, original: selected, reverse: selected.darkBackground,
       frame: selected.comparisonFrame, frameId: selected.id,
     }
   }
-  const pairs = []
+  if (!selected) return undefined
   for (const drawing of entry.versions ?? []) {
     const known = earlier[drawing.id]
     const registered = drawing.evidenceType === 'raster-reconstruction'
@@ -31,12 +31,15 @@ export function comparisonFor(entry, selected = entry.asset) {
     const sourceId = registered ? drawing.derivedFrom : native || known.source
     const original = studyImages[known?.reference] ?? entry.versions.find(item => item.id === sourceId)
     if (!original) continue
-    pairs.push({
+    // Colourways and alternate impressions can have unrelated crops.
+    // Never show another version’s comparison as the selected file’s.
+    if (drawing.id !== selected.id && original.id !== selected.id) continue
+    return {
       drawing, original, note: known?.note,
       frameId: registered ? entry.id : drawing.id,
       reverse: registered || native ? drawing.darkBackground : known.dark,
       frame: native ? drawing.comparisonFrame : undefined,
-    })
+    }
   }
-  return pairs.find(pair => pair.drawing.id === selected.id || pair.original.id === selected.id) ?? pairs[0]
+  return undefined
 }

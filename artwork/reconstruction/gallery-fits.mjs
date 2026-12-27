@@ -2,6 +2,13 @@
 // width, height). The surrounding photograph, rule or map is not part of a mark.
 // A placement, where needed, locates a differently framed drawing on that sheet.
 export const details = {
+  // The white guide examples include dark margins around the printed artwork.
+  'recreated-airport-cylw-guide-stacked-black': { placement: [0.17528, 0.07169, 351.648, 146.853] },
+  'recreated-airport-cylw-guide-stacked-reverse': { placement: [25.15307, 11.88956, 220.22955, 92.115], paper: '#231f20' },
+  'recreated-airport-cylw-guide-horizontal-reverse': { placement: [14.44921, 16.34717, 274.94314, 58.7187], paper: '#231f20' },
+  'recreated-airport-cylw-guide-vertical-reverse': { placement: [16.546, 20.0745, 120.482, 206.906], paper: '#231f20' },
+  'recreated-airport-cylw-guide-ylw-wordmark': { placement: [-0.0935, 0.35154, 187.187, 66.22] },
+  'recreated-krt-stacked': { placement: [0.56695, 0.23531, 270.85939, 243.25262] },
   'rd-squamish-lillooet-stacked': { rect: [55, 101, 610, 354] },
   'airport-cyyd-terminal-banner': { rect: [140, 226, 362, 222], paper: '#4182cc' },
   'north-peace-museum-2015': { rect: [445, 30, 274, 167], paper: '#688dbb' },

@@ -27,7 +27,7 @@ export function ArtworkComparison({ drawing, reference, title, reverse, preview,
   return (
     <div className="art-comparison">
       <div ref={viewport} className="art-comparison__viewport" data-ground={mode === 'drawing' && !source ? undefined : reverse ? 'dark' : 'light'}
-        style={paper && mode !== 'drawing' ? { backgroundColor: paper } : undefined}
+        style={paper && (source || mode !== 'drawing') ? { backgroundColor: paper } : undefined}
         role="img" aria-label={`${title} · ${modes.find((item) => item.value === mode).label}`}
         tabIndex={zoom > 1 ? 0 : undefined}>
         <div className="art-comparison__canvas" style={{ '--magnification': zoom }}>

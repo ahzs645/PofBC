@@ -119,14 +119,21 @@ for (const { id, file, source, dark, section = 'gallery' } of pairs) {
   const baseline = await compare({ native, svg: placed(svg, natural) }, ground, null, id, side)
   const measured = await compare({ native, svg: placed(svg, box) }, ground, null, id, side)
   const ratio = b[0].size * a[1].size / (a[0].size * b[1].size)
-  const use = !rect && !paper && (measured.mean + 0.35 < baseline.mean || Math.abs(1 - ratio) > 0.02)
+  const use = !rect && !paper && score > 0.18 &&
+    (measured.mean + 0.35 < baseline.mean || (Math.abs(1 - ratio) > 0.02 && measured.mean <= baseline.mean + 0.15))
   const { width, height } = native.info
   const [x, y, dw, dh, ...shear] = placement ?? []
   const final = placement ? [width, height, x - (rect?.[0] ?? 0), y - (rect?.[1] ?? 0), dw, dh, ...shear]
     : use ? box : natural
   const proof = await compare({ native, svg: placed(svg, final) }, ground, output, id, 590)
   const frame = placement || use ? final : undefined
-  if (frame || crop || paper) frames[section][id] = section === 'province' ? frame : { crop, frame, paper }
+  if (section === 'gallery' || frame || crop || paper) {
+    // The gallery uses the presence of a frame to offer comparison. Keep
+    // the original canvas explicit even when the files already coincide.
+    frames[section][id] = section === 'province'
+      ? frame
+      : { crop, frame: frame ?? [width, height, 0, 0, width, height], paper }
+  }
   report[id] = { ...proof, score, frame: final, crop, paper }
   console.log(id, proof.mean, proof.over64, score, use ? 'fit' : 'canvas')
 }
