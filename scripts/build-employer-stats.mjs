@@ -1,8 +1,8 @@
 // A small companion to the existing published employer exports. Those exports stay untouched.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { gzipSync, gunzipSync } from 'node:zlib'
-import { gzipContentMatches } from './lib/gzip-content.mjs'
+import { gunzipSync } from 'node:zlib'
+import { gzipContentMatches, gzipPublished } from './lib/gzip-content.mjs'
 import { buildEmployerStats } from '../src/salaries/employerStats.js'
 
 const root = new URL('../public/salaries/', import.meta.url)
@@ -21,5 +21,5 @@ const payload = JSON.stringify(result) + '\n'
 const current = existsSync(target) && gzipContentMatches(readFileSync(target), payload)
 if (process.argv.includes('--check')) {
   if (!current) throw new Error('Published employer statistics are stale; run npm run build:employer-stats')
-} else if (!current) writeFileSync(target, gzipSync(payload, { level: 9 }))
+} else if (!current) writeFileSync(target, gzipPublished(payload))
 console.log(`Employer statistics: ${Object.values(employers).filter((cells) => cells.length).length} employers, ${Object.values(employers).reduce((sum, cells) => sum + cells.length, 0)} annual periods → ${fileURLToPath(target)}`)

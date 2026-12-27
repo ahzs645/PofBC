@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "rowSchema": [
+    "employerSlug",
+    "name",
+    "position",
+    "remuneration",
+    "expenses",
+    "pdfPage"
+  ],
+  "coverageNotes": [
+    "Official schedules replacing five compiled groups that carried another employer’s or another year’s pay."
+  ],
+  "sources": [
+    {
+      "id": "columbia-basin-trust-2020-21-employees",
+      "employerSlug": "columbia-basin-trust",
+      "employerName": "Columbia Basin Trust",
+      "sector": "Crown corporations",
+      "year": "2020/21",
+      "slug": "2020-21",
+      "periodType": "fiscal",
+      "periodStart": "2020-04-01",
+      "periodEnd": "2021-03-31",
+      "title": "Columbia Basin Trust Statement of Financial Information 2020/21: employee remuneration and expenses",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/e5876074-d8ec-48ff-89b1-dd8a550bf047/content",
+      "sourceIndexUrl": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/302094",
+      "sha256": "74aff6e170ec45c68542265af2ff48b81fe5bb53013168b0cd824b01f5e14545",
+      "pdfBytes": 1580067,
+      "file": "columbia-basin-trust-2020-21-employees.json.gzip",
+      "dataSha256": "d95a73dbd062d3483af599374fa4b90e73ccdcc0548d8d388629d09c3de2dae6",
+      "normalizedSha256": "3a749b589b1378dd11c759a8c7f39634b0d0a41b2beed1b5b82411f1a90f08ff",
+      "category": "employee-remuneration",
+      "scope": "employee-remuneration",
+      "scopeDescription": "Published named employee schedule",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "whole-dollars",
+      "nameDisclosure": "published-name-as-disclosed",
+      "positionDisclosure": "not-published",
+      "threshold": 75000,
+      "thresholdComparison": ">",
+      "rowCount": 44,
+      "totalRemuneration": 4853605,
+      "totalExpenses": 62823,
+      "pages": [
+        50
+      ],
+      "status": "verified",
+      "sourceKind": "official-pdf",
+      "verifiedOn": "2026-12-27",
+      "completeEmployeeSchedule": true,
+      "notes": [
+        "Remuneration and expenses as published in whole dollars; not base salary or a staff roster. Printed dashes and blanks are unknown expenses, not zero.",
+        "Remuneration is the schedule’s Total Remuneration column: salaries (which include taxable benefits) plus the allowance paid in lieu of benefits. The $75,000 threshold applies to that column.",
+        "The filing prints a separate $4,613,120 total for the salaries column alone; the two are not interchangeable.",
+        "Board, supplier, below-threshold and reconciliation lines are not imported."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "completeEmployeeSchedule": true,
+        "independentReaders": [
+          "PyMuPDF positioned words",
+          "macOS PDFKit page text"
+        ],
+        "secondReaderFile": "second-reader.json",
+        "rowCountsByPdfPage": {
+          "50": 44
+        },
+        "printedControls": [
+          {
+            "field": "remuneration",
+            "rowSum": 4853605,
+            "printedControl": 4853605,
+            "residual": 0,
+            "basis": "Printed total for employees over $75,000"
+          },
+          {
+            "field": "expenses",
+            "rowSum": 62823,
+            "printedControl": 62823,
+            "residual": 0,
+            "basis": "Printed total for employees over $75,000"
+          }
+        ],
+        "nullExpenseRows": 4,
+        "zeroRemunerationRows": 0,
+        "approvalEvidence": {
+          "status": "Signed approval page in the archived copy",
+          "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/e5876074-d8ec-48ff-89b1-dd8a550bf047/content#page=5",
+          "signatoryDate": "2021-07-23"
+        }
+      }
+    },
+    {
+      "id": "columbia-power-2019-20-employees",
+      "employerSlug": "columbia-power",
+      "employerName": "Columbia Power Corporation",
+      "sector": "Crown corporations",
+      "year": "2019/20",
+      "slug": "2019-20",
+      "periodType": "fiscal",
+      "periodStart": "2019-04-01",
+      "periodEnd": "2020-03-31",
+      "title": "Columbia Power Corporation Statement of Financial Information 2019/20: employee remuneration and expenses",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a729d1db-1d19-4e97-b153-a4b8c7c00a5c/content",
+      "sourceIndexUrl": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/296840",
+      "sha256": "23496093a739ed0deb63e0b0c27068fc83ae1aae74cfd5de90f94124743b40fe",
+      "pdfBytes": 686366,
+      "file": "columbia-power-2019-20-employees.json.gzip",
+      "dataSha256": "c8ccef6dc8429db2054c0c0fffe24a7cb24b737cdb8b9466c14f856fa3944ba6",
+      "normalizedSha256": "76003128bcc611df7f93a21bccbbbce9f00e5661e3321db3d99d0c50391678b8",
+      "category": "employee-remuneration",
+      "scope": "employee-remuneration",
+      "scopeDescription": "Published named employee schedule",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "whole-dollars",
+      "nameDisclosure": "published-name-as-disclosed",
+      "positionDisclosure": "not-published",
+      "threshold": 75000,
+      "thresholdComparison": ">",
+      "rowCount": 8,
+      "totalRemuneration": 943948,
+      "totalExpenses": 3648,
+      "pages": [
+        51
+      ],
+      "status": "verified",
+      "sourceKind": "official-pdf",
+      "verifiedOn": "2026-12-27",
+      "completeEmployeeSchedule": true,
+      "publicWarning": "Columbia Power staff moved to Columbia Basin Trust on January 1, 2020, so most amounts cover part of the fiscal year. The chief executive’s total compensation is disclosed by both corporations and must not be added together.",
+      "notes": [
+        "Remuneration and expenses as published in whole dollars; not base salary or a staff roster. Printed dashes and blanks are unknown expenses, not zero.",
+        "The filing says Columbia Power staff were employed directly by Columbia Basin Trust from January 1, 2020.",
+        "The chief executive served both corporations. The filing says each paid half and both disclose the total.",
+        "Board, supplier, below-threshold and reconciliation lines are not imported."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "completeEmployeeSchedule": true,
+        "independentReaders": [
+          "PyMuPDF positioned words",
+          "macOS PDFKit page text"
+        ],
+        "secondReaderFile": "second-reader.json",
+        "rowCountsByPdfPage": {
+          "51": 8
+        },
+        "printedControls": [
+          {
+            "field": "remuneration",
+            "rowSum": 943948,
+            "printedControl": 943948,
+            "residual": 0,
+            "basis": "Printed total for employees over $75,000"
+          },
+          {
+            "field": "expenses",
+            "rowSum": 3648,
+            "printedControl": 3648,
+            "residual": 0,
+            "basis": "Printed total for employees over $75,000"
+          }
+        ],
+        "nullExpenseRows": 1,
+        "zeroRemunerationRows": 0,
+        "approvalEvidence": {
+          "status": "Signed approval page in the archived copy",
+          "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/a729d1db-1d19-4e97-b153-a4b8c7c00a5c/content#page=5",
+          "signatoryDate": "2020-07-15"
+        }
+      }
+    },
+    {
+      "id": "innovate-bc-2023-24-employees",
+      "employerSlug": "innovate-bc",
+      "employerName": "Innovate BC",
+      "sector": "Crown corporations",
+      "year": "2023/24",
+      "slug": "2023-24",
+      "periodType": "fiscal",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "title": "Innovate BC Statement of Financial Information 2023/24: employee remuneration and expenses",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/085c92cc-7f99-43bc-8a65-6b2e4c020669/content",
+      "sourceIndexUrl": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/227055",
+      "sha256": "e061c1f1b4ec3c4abd04e4122dcd57d6c8a448b4c8fdf33681a187d2d9a845b2",
+      "pdfBytes": 630373,
+      "file": "innovate-bc-2023-24-employees.json.gzip",
+      "dataSha256": "cc26fb462d20daacc432b508157ae7ada4bb5b95df7c5d21f74f12c32d47bbd0",
+      "normalizedSha256": "1f6cc98fbc916767daedf8eca4b213205b378dce39ec8055ae692a45ecc17a61",
+      "category": "employee-remuneration",
+      "scope": "employee-remuneration",
+      "scopeDescription": "Published named employee schedule",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "whole-dollars",
+      "nameDisclosure": "published-name-as-disclosed",
+      "positionDisclosure": "not-published",
+      "threshold": 75000,
+      "thresholdComparison": ">",
+      "rowCount": 14,
+      "totalRemuneration": 1635999,
+      "totalExpenses": 100637,
+      "pages": [
+        28
+      ],
+      "status": "verified",
+      "sourceKind": "official-pdf",
+      "verifiedOn": "2026-12-27",
+      "completeEmployeeSchedule": true,
+      "notes": [
+        "Remuneration and expenses as published in whole dollars; not base salary or a staff roster. Printed dashes and blanks are unknown expenses, not zero.",
+        "Names are printed given name first and are kept as published.",
+        "Board, supplier, below-threshold and reconciliation lines are not imported."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "completeEmployeeSchedule": true,
+        "independentReaders": [
+          "PyMuPDF positioned words",
+          "macOS PDFKit page text"
+        ],
+        "secondReaderFile": "second-reader.json",
+        "rowCountsByPdfPage": {
+          "28": 14
+        },
+        "printedControls": [
+          {
+            "field": "remuneration",
+            "rowSum": 1635999,
+            "printedControl": 1635999,
+            "residual": 0,
+            "basis": "Printed total for employees with remuneration greater than $75,000"
+          },
+          {
+            "field": "expenses",
+            "rowSum": 100637,
+            "printedControl": 100637,
+            "residual": 0,
+            "basis": "Printed total for employees with remuneration greater than $75,000"
+          }
+        ],
+        "nullExpenseRows": 0,
+        "zeroRemunerationRows": 0,
+        "approvalEvidence": {
+          "status": "Signed approval page in the archived copy",
+          "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/085c92cc-7f99-43bc-8a65-6b2e4c020669/content#page=4",
+          "signatoryDate": "2024-09-18"
+        }
+      }
+    },
+    {
+      "id": "royal-roads-university-2020-21-employees",
+      "employerSlug": "royal-roads-university",
+      "employerName": "Royal Roads University",
+      "sector": "Universities and colleges",
+      "year": "2020/21",
+      "slug": "2020-21",
+      "periodType": "fiscal",
+      "periodStart": "2020-04-01",
+      "periodEnd": "2021-03-31",
+      "title": "Royal Roads University Statement of Financial Information 2020/21: employee remuneration and expenses",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/c904935a-b915-4f21-b671-3e42a043cf16/content",
+      "sourceIndexUrl": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/239589",
+      "sha256": "37480b3e9b950c1158f34120193b23ed301dbe8c7cdf9632b7c5b37efcb3eb06",
+      "pdfBytes": 1022728,
+      "file": "royal-roads-university-2020-21-employees.json.gzip",
+      "dataSha256": "e3430a2e762703b9b54f7c26ccd2b9b275a453ed51440a2838e530bf64175a13",
+      "normalizedSha256": "1f67a0028a8294b494afb06c095462194ae7a53e21919896fc2d50ac0cb04409",
+      "category": "employee-remuneration",
+      "scope": "employee-remuneration",
+      "scopeDescription": "Published named employee schedule",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "whole-dollars",
+      "nameDisclosure": "published-name-as-disclosed",
+      "positionDisclosure": "as-published",
+      "threshold": 75000,
+      "thresholdComparison": ">=",
+      "rowCount": 205,
+      "totalRemuneration": 23538962,
+      "totalExpenses": 262154,
+      "pages": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "status": "verified",
+      "sourceKind": "official-pdf",
+      "verifiedOn": "2026-12-27",
+      "completeEmployeeSchedule": true,
+      "publicWarning": "Published employee cells differ from the printed control by -8 CAD remuneration and +1 CAD expenses. The rows are whole dollars as published.",
+      "notes": [
+        "Remuneration and expenses as published in whole dollars; not base salary or a staff roster. Printed dashes and blanks are unknown expenses, not zero.",
+        "Board members are listed separately with no remuneration or expenses and are not imported.",
+        "Board, supplier, below-threshold and reconciliation lines are not imported."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "completeEmployeeSchedule": true,
+        "independentReaders": [
+          "PyMuPDF positioned words",
+          "macOS PDFKit page text"
+        ],
+        "secondReaderFile": "second-reader.json",
+        "rowCountsByPdfPage": {
+          "34": 34,
+          "35": 55,
+          "36": 54,
+          "37": 51,
+          "38": 11
+        },
+        "printedControls": [
+          {
+            "field": "remuneration",
+            "rowSum": 23538962,
+            "printedControl": 23538970,
+            "residual": -8,
+            "basis": "Printed total for all employees (40,934,865 and 476,254) minus the printed total for employees earning less than $75,000 (17,395,895 and 214,101); the schedule prints no separate total for the named employees"
+          },
+          {
+            "field": "expenses",
+            "rowSum": 262154,
+            "printedControl": 262153,
+            "residual": 1,
+            "basis": "Printed total for all employees (40,934,865 and 476,254) minus the printed total for employees earning less than $75,000 (17,395,895 and 214,101); the schedule prints no separate total for the named employees"
+          }
+        ],
+        "nullExpenseRows": 106,
+        "zeroRemunerationRows": 0,
+        "approvalEvidence": {
+          "status": "Signed approval page in the archived copy",
+          "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/c904935a-b915-4f21-b671-3e42a043cf16/content#page=9",
+          "signatoryDate": null
+        }
+      }
+    },
+    {
+      "id": "camosun-college-2023-24-employees",
+      "employerSlug": "camosun-college",
+      "employerName": "Camosun College",
+      "sector": "Universities and colleges",
+      "year": "2023/24",
+      "slug": "2023-24",
+      "periodType": "fiscal",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "title": "Camosun College Statement of Financial Information 2023/24: employee remuneration and expenses",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/e49632aa-8a5d-46c2-a30f-8a2b127a9e3c/content",
+      "sourceIndexUrl": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/238899",
+      "sha256": "b349d2446bba88c6a646ce9f07cfedffba7172d80d8b18697b996a6c31b46895",
+      "pdfBytes": 838114,
+      "file": "camosun-college-2023-24-employees.json.gzip",
+      "dataSha256": "f429e4ba35e9a359285886f2ef60864de088ae8e7fc45d1d1cc500d15e7bd6c3",
+      "normalizedSha256": "5a868f54bcd1e03ba9471133278b612b72089dd8b54b931b29ac93eb5e573383",
+      "category": "employee-remuneration",
+      "scope": "employee-remuneration",
+      "scopeDescription": "Published named employee schedule, excluding board-member employees and severance",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "whole-dollars",
+      "nameDisclosure": "published-name-as-disclosed",
+      "positionDisclosure": "not-published",
+      "threshold": 75000,
+      "thresholdComparison": ">",
+      "rowCount": 594,
+      "totalRemuneration": 64382424,
+      "totalExpenses": 1445305,
+      "pages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "status": "verified",
+      "sourceKind": "official-pdf",
+      "verifiedOn": "2026-12-27",
+      "completeEmployeeSchedule": false,
+      "publicWarning": "This employee schedule excludes employees who are board members and amounts paid under severance agreements. Board remuneration is a separate disclosure. Published employee cells differ from the printed control by -4 CAD remuneration and +0 CAD expenses. The rows are whole dollars as published.",
+      "notes": [
+        "Remuneration and expenses as published in whole dollars; not base salary or a staff roster. Printed dashes and blanks are unknown expenses, not zero.",
+        "The schedule prints one employee with $0 remuneration and $506 in expenses; the row is kept as printed. An earlier extraction, held in continuation-education/held, skipped it, which was the whole of its $506 expenses difference.",
+        "Board, supplier, below-threshold and reconciliation lines are not imported."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "completeEmployeeSchedule": false,
+        "independentReaders": [
+          "PyMuPDF positioned words",
+          "macOS PDFKit page text"
+        ],
+        "secondReaderFile": "second-reader.json",
+        "rowCountsByPdfPage": {
+          "41": 34,
+          "42": 47,
+          "43": 47,
+          "44": 47,
+          "45": 47,
+          "46": 47,
+          "47": 47,
+          "48": 47,
+          "49": 47,
+          "50": 47,
+          "51": 47,
+          "52": 47,
+          "53": 43
+        },
+        "printedControls": [
+          {
+            "field": "remuneration",
+            "rowSum": 64382424,
+            "printedControl": 64382428,
+            "residual": -4,
+            "basis": "Printed total over $75,000"
+          },
+          {
+            "field": "expenses",
+            "rowSum": 1445305,
+            "printedControl": 1445305,
+            "residual": 0,
+            "basis": "Printed total over $75,000"
+          }
+        ],
+        "nullExpenseRows": 163,
+        "zeroRemunerationRows": 1,
+        "approvalEvidence": {
+          "status": "Signed approval page in the archived copy",
+          "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/e49632aa-8a5d-46c2-a30f-8a2b127a9e3c/content#page=34",
+          "signatoryDate": "2024-09-23"
+        }
+      }
+    }
+  ],
+  "aggregateOnlySources": [
+    {
+      "id": "columbia-power-2020-21-no-employees",
+      "employerSlug": "columbia-power",
+      "employerName": "Columbia Power Corporation",
+      "sector": "Crown corporations",
+      "year": "2020/21",
+      "slug": "2020-21",
+      "title": "Columbia Power Corporation Statement of Financial Information 2020/21: no employees",
+      "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/6e6e390b-e749-4d2f-9ce5-ad1c1cf5fe96/content",
+      "sourceIndexUrl": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/296834",
+      "sha256": "277311e6f765ce77552e2fd88c3ae5963d5253dbba77058c9eda5178ae0c7b20",
+      "pdfBytes": 2632505,
+      "periodType": "fiscal",
+      "periodStart": "2020-04-01",
+      "periodEnd": "2021-03-31",
+      "category": "employee-remuneration",
+      "scope": "aggregate-only-employee-schedule",
+      "threshold": 75000,
+      "thresholdComparison": ">",
+      "currency": "CAD",
+      "amountUnit": "dollars",
+      "amountPrecision": "whole-dollars",
+      "rowCount": 0,
+      "totalRemuneration": 0,
+      "totalExpenses": 0,
+      "pages": [
+        46
+      ],
+      "verifiedOn": "2026-12-27",
+      "status": "verified-aggregate-only",
+      "notes": [
+        "Columbia Power reported no employees for 2020/21: its employee schedule totals nil. The filing says all former Columbia Power staff were employed directly by Columbia Basin Trust from January 1, 2020, and that the Trust paid all remuneration, employee expenses and payroll expenses.",
+        "Directors’ fees of $57,792 appear in a separate board schedule and are not employee pay."
+      ],
+      "validation": {
+        "originalFingerprintVerified": true,
+        "explicitNilEmployeeScheduleVerified": true,
+        "visuallyReviewedPhysicalPages": [
+          46
+        ],
+        "sourceControls": {
+          "totalEmployeeRemuneration": 0,
+          "totalEmployeeExpenses": 0
+        },
+        "namedRemunerationSum": 0,
+        "namedExpensesSum": 0,
+        "approvalEvidence": {
+          "status": "Signed approval page in the archived copy",
+          "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/6e6e390b-e749-4d2f-9ce5-ad1c1cf5fe96/content#page=5",
+          "signatoryDate": "2021-07-21"
+        }
+      }
+    }
+  ],
+  "compiledReplacements": [
+    {
+      "employerSlug": "columbia-basin-trust",
+      "compiledYear": "2020/21",
+      "replacementYear": "2020/21",
+      "sourceIds": [
+        "columbia-basin-trust-2020-21-employees"
+      ],
+      "sourceSha256": {
+        "columbia-basin-trust-2020-21-employees": "74aff6e170ec45c68542265af2ff48b81fe5bb53013168b0cd824b01f5e14545"
+      },
+      "sourceDataSha256": {
+        "columbia-basin-trust-2020-21-employees": "d95a73dbd062d3483af599374fa4b90e73ccdcc0548d8d388629d09c3de2dae6"
+      },
+      "retainPositions": [],
+      "expectedRows": 306,
+      "expectedRetainedRows": 0,
+      "selectedRowsSha256": "714bc2f4bed967a2cb633a507fe5166e819c6b1500ebce2cc4d9f73344797f5e",
+      "kind": "wrong-employer",
+      "reason": "All 306 compiled rows are Community Living BC’s 2020/21 employee schedule, matching its official filing on every name, amount and expense. None is Columbia Basin Trust’s: its own filing names 44 employees.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "columbia-power",
+      "compiledYear": "2020/21",
+      "replacementYear": "2019/20",
+      "sourceIds": [
+        "columbia-power-2019-20-employees"
+      ],
+      "sourceSha256": {
+        "columbia-power-2019-20-employees": "23496093a739ed0deb63e0b0c27068fc83ae1aae74cfd5de90f94124743b40fe"
+      },
+      "sourceDataSha256": {
+        "columbia-power-2019-20-employees": "c8ccef6dc8429db2054c0c0fffe24a7cb24b737cdb8b9466c14f856fa3944ba6"
+      },
+      "retainPositions": [],
+      "expectedRows": 8,
+      "expectedRetainedRows": 0,
+      "selectedRowsSha256": "426f45e2b0fd37906ac4f01b271b42ccd87783c202c8550b660233f19df1b3a7",
+      "kind": "wrong-reporting-year",
+      "reason": "All 8 compiled rows are Columbia Power’s 2019/20 schedule, matching on every name, amount and expense. Its 2020/21 filing reports no employees.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "royal-roads-university",
+      "compiledYear": "2020/21",
+      "replacementYear": "2021/22",
+      "sourceIds": [
+        "rru-sofi-2021-22-employees"
+      ],
+      "sourceSha256": {
+        "rru-sofi-2021-22-employees": "ca0634bec6ffece72903f8dcfb622a6b082526afaf955fadebc80d910ace2258"
+      },
+      "sourceDataSha256": {
+        "rru-sofi-2021-22-employees": "50325afae13080cc3552e8ba9285ffee3320354f9f94f09e2b4aaa1d3ee3a547"
+      },
+      "retainPositions": [],
+      "expectedRows": 223,
+      "expectedRetainedRows": 0,
+      "selectedRowsSha256": "40e7e80d5126f72130c118575385a764e8cdf809489989591b7951ceaee3421a",
+      "kind": "wrong-reporting-year",
+      "reason": "The 223 compiled rows are a misread copy of the university’s 223-row 2021/22 schedule: 218 pay amounts are identical and the other five differ by one misread digit. None of the 223 name and pay pairs is in the 2020/21 filing.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    }
+  ],
+  "retiredPublishedCompiledGroups": [
+    {
+      "employerSlug": "columbia-basin-trust",
+      "year": "2020/21",
+      "sourceId": "pssdb-2026-10-22",
+      "rows": 306,
+      "rowMultisetSha256": "35455181d75a87c423a90a119ae869d272b43f4f9e0965f3ac15dc527ed0d1d0",
+      "selectedRowsSha256": "714bc2f4bed967a2cb633a507fe5166e819c6b1500ebce2cc4d9f73344797f5e",
+      "reason": "All 306 compiled rows are Community Living BC’s 2020/21 employee schedule, matching its official filing on every name, amount and expense. None is Columbia Basin Trust’s: its own filing names 44 employees.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "columbia-power",
+      "year": "2020/21",
+      "sourceId": "pssdb-2026-10-22",
+      "rows": 8,
+      "rowMultisetSha256": "7b5c3f05a97cb9df73a703ea2b02b3f6f271e2eacca8efb286e7a8ea881b0b17",
+      "selectedRowsSha256": "426f45e2b0fd37906ac4f01b271b42ccd87783c202c8550b660233f19df1b3a7",
+      "reason": "All 8 compiled rows are Columbia Power’s 2019/20 schedule, matching on every name, amount and expense. Its 2020/21 filing reports no employees.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "royal-roads-university",
+      "year": "2020/21",
+      "sourceId": "pssdb-2026-10-22",
+      "rows": 223,
+      "rowMultisetSha256": "1785c3d42a4496b18010c00d628bc387ee763192a06d14b5780e879177cc7ea4",
+      "selectedRowsSha256": "40e7e80d5126f72130c118575385a764e8cdf809489989591b7951ceaee3421a",
+      "reason": "The 223 compiled rows are a misread copy of the university’s 223-row 2021/22 schedule: 218 pay amounts are identical and the other five differ by one misread digit. None of the 223 name and pay pairs is in the 2020/21 filing.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "camosun-college",
+      "year": "2023/24",
+      "sourceId": "pssdb-2026-10-22",
+      "rows": 515,
+      "rowMultisetSha256": "eb2facc9a28b982185d2309895df4266a98da56bbd739b66fd92983b8c128414",
+      "selectedRowsSha256": "7cb4453f9e08e7cc6a1f2745206dc0d7e13cc6962655a5f4ab79388ddab05022",
+      "reason": "All 515 compiled rows repeat the college’s 2022/23 schedule, matching on every name, amount and expense. The 2023/24 filing lists 594 employees.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "innovate-bc",
+      "year": "2023/24",
+      "sourceId": "pssdb-2026-10-22",
+      "rows": 12,
+      "rowMultisetSha256": "19bcfe58f78f8adbaba77169ee5851db840dfad59407cac6d1fa9bb4b10ae957",
+      "selectedRowsSha256": "3f554ff0afe39fda0364fab52f8d95a798e2aebe39962718b3bc9d4cf90f15ab",
+      "reason": "All 12 compiled rows are Innovate BC’s 2022/23 schedule, matching its filing on every name, amount and expense. None is in the 2023/24 filing.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    }
+  ]
+}

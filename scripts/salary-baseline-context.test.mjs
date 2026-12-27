@@ -6,8 +6,9 @@ import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { salaryBaselineContext } from './lib/salary-baseline-context.mjs'
+import { gzipPublished } from './lib/gzip-content.mjs'
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
-const zip = (value) => gzipSync(JSON.stringify(value) + '\n', { level: 9, mtime: 0 })
+const zip = (value) => gzipPublished(JSON.stringify(value) + '\n')
 const original = ['Kim, Ada', 'Analyst', 100000, -5, 0, 0, 'old-source', 3]
 const oldIndex = { years: ['2020/21'], employers: [['A', 'Government', null, 'a']], sources: { 'old-source': { currency: 'CAD' } }, shards: { ki: 1 } }
 const current = { years: ['2019', '2020/21'], employers: [['New', 'Government', null, 'new'], ...oldIndex.employers], sources: { ...oldIndex.sources, 'new-source': { currency: 'CAD' } } }

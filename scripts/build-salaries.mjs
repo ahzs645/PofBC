@@ -4,7 +4,8 @@
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, rmSync, renameSync, existsSync, mkdtempSync } from 'node:fs'
 import { resolve, dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { gzipSync, gunzipSync } from 'node:zlib'
+import { gunzipSync } from 'node:zlib'
+import { gzipPublished } from './lib/gzip-content.mjs'
 import { surnameShard } from '../src/salaries/people.js'
 import { titleKey, titleShard } from '../src/salaries/positions.js'
 import { pooledGrowth, stayerRaises, typicalRaise } from '../src/salaries/growth.js'
@@ -236,7 +237,7 @@ if (retentionReview?.publishedCompiledBaseline) {
   if (relative(research, path).startsWith(`..${sep}`) || !/^[a-f0-9]{64}$/.test(reference.sha256 ?? '')) throw new Error('Published compiled baseline reference is invalid')
   const bytes = readFileSync(path)
   if (sha256(bytes) !== reference.sha256) throw new Error('Published compiled baseline fingerprint changed')
-  legacyRetained = preservePublishedCompiledRows(legacyRetained, JSON.parse(gunzipSync(bytes)))
+  legacyRetained = preservePublishedCompiledRows(legacyRetained, JSON.parse(gunzipSync(bytes)), manifests.flatMap(({ manifest }) => manifest.retiredPublishedCompiledGroups ?? []))
 }
 const rows = [...legacyRetained, ...official]
 validateRecordAnnotations(rows, sources, recordReviews)
@@ -262,7 +263,7 @@ const stage = mkdtempSync(join(dirname(out), '.salaries-build-'))
 const write = (path, value, gzip = false) => {
   const target = join(stage, path); mkdirSync(dirname(target), { recursive: true })
   const text = JSON.stringify(value) + '\n'
-  writeFileSync(target, gzip ? gzipSync(text, { level: 9 }) : text)
+  writeFileSync(target, gzip ? gzipPublished(text) : text)
 }
 const compiledNotes = ['Compiled edition; the employer’s exact reporting period and completeness have not been verified against its report.']
 const employerList = []

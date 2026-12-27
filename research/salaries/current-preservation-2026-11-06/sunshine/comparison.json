@@ -27,7 +27,7 @@
   "fingerprints": {
     "snapshotSha256": "5955544e5deef4dcc72fcb201137dd943053ef78deeca303026c4a4bc19124f1",
     "aliasesSha256": "f8fbabcea76dfaab15fcfcea12aac2eee5ba2e56203b89d7cb890ec4eec81b4d",
-    "repositoryInputsSha256": "b0f892ef0c1a0fb941ae9e425d76d6a901515a1a65c24fc640ee5ffcdd4fd6c8"
+    "repositoryInputsSha256": "2804863df6a066c87f4db74e175645a2e6283df55a0a1925fed3222bd74648d9"
   },
   "summary": {
     "referenceEmployers": 3,
@@ -42,15 +42,15 @@
     "recordLevelParityChecked": false,
     "repository": {
       "employers": 281,
-      "rows": 1465947,
-      "namedRows": 1458500,
-      "officialRows": 1237583,
-      "compiledRows": 228364,
-      "employeeRows": 1203453,
+      "rows": 1465748,
+      "namedRows": 1458301,
+      "officialRows": 1238448,
+      "compiledRows": 227300,
+      "employeeRows": 1204318,
       "availableEmployerYears": 1284
     },
-    "repositoryEmployersWithOfficial": 239,
-    "repositoryCompiledOnlyEmployers": 42,
+    "repositoryEmployersWithOfficial": 242,
+    "repositoryCompiledOnlyEmployers": 39,
     "repositorySourceTasks": 214,
     "externalReferenceTasks": 3
   },
@@ -1227,11 +1227,11 @@
         "Camosun College"
       ],
       "sector": "Universities and colleges",
-      "rows": 6383,
-      "namedRows": 6383,
-      "officialRows": 4934,
-      "compiledRows": 1449,
-      "employeeRows": 4934,
+      "rows": 6462,
+      "namedRows": 6462,
+      "officialRows": 5528,
+      "compiledRows": 934,
+      "employeeRows": 5528,
       "officialPeriods": [
         "2015/16",
         "2016/17",
@@ -1241,6 +1241,7 @@
         "2020/21",
         "2021/22",
         "2022/23",
+        "2023/24",
         "2024/25",
         "2025/26"
       ],
@@ -1253,17 +1254,18 @@
         "2020/21",
         "2021/22",
         "2022/23",
+        "2023/24",
         "2024/25",
         "2025/26"
       ],
       "compiledEditionLabels": [
         "2017/18",
-        "2020/21",
-        "2023/24"
+        "2020/21"
       ],
-      "acceptedPeriodCount": 10,
+      "acceptedPeriodCount": 11,
       "sourceLeadCount": 0,
       "partialSources": [
+        "camosun-college-2023-24-employees",
         "camosun-sofi-2015-16-employees",
         "camosun-sofi-2016-17-employees",
         "camosun-sofi-2017-18-employees",
@@ -3180,19 +3182,22 @@
         "Columbia Basin Trust"
       ],
       "sector": "Crown corporations",
-      "rows": 419,
-      "namedRows": 419,
-      "officialRows": 0,
-      "compiledRows": 419,
-      "employeeRows": 0,
-      "officialPeriods": [],
-      "officialEmployeePeriods": [],
+      "rows": 157,
+      "namedRows": 157,
+      "officialRows": 44,
+      "compiledRows": 113,
+      "employeeRows": 44,
+      "officialPeriods": [
+        "2020/21"
+      ],
+      "officialEmployeePeriods": [
+        "2020/21"
+      ],
       "compiledEditionLabels": [
         "2017/18",
-        "2020/21",
         "2023/24"
       ],
-      "acceptedPeriodCount": 0,
+      "acceptedPeriodCount": 1,
       "sourceLeadCount": 0,
       "partialSources": []
     },
@@ -3205,17 +3210,21 @@
       "sector": "Crown corporations",
       "rows": 8,
       "namedRows": 8,
-      "officialRows": 0,
-      "compiledRows": 8,
-      "employeeRows": 0,
-      "officialPeriods": [],
-      "officialEmployeePeriods": [],
-      "compiledEditionLabels": [
-        "2020/21"
+      "officialRows": 8,
+      "compiledRows": 0,
+      "employeeRows": 8,
+      "officialPeriods": [
+        "2019/20"
       ],
-      "acceptedPeriodCount": 0,
-      "sourceLeadCount": 0,
-      "partialSources": []
+      "officialEmployeePeriods": [
+        "2019/20"
+      ],
+      "compiledEditionLabels": [],
+      "acceptedPeriodCount": 1,
+      "sourceLeadCount": 1,
+      "partialSources": [
+        "columbia-power-2019-20-employees"
+      ]
     },
     {
       "slug": "community-living-bc",
@@ -4828,18 +4837,21 @@
         "Innovate B.C."
       ],
       "sector": "Crown corporations",
-      "rows": 21,
-      "namedRows": 21,
-      "officialRows": 0,
-      "compiledRows": 21,
-      "employeeRows": 0,
-      "officialPeriods": [],
-      "officialEmployeePeriods": [],
-      "compiledEditionLabels": [
-        "2020/21",
+      "rows": 23,
+      "namedRows": 23,
+      "officialRows": 14,
+      "compiledRows": 9,
+      "employeeRows": 14,
+      "officialPeriods": [
         "2023/24"
       ],
-      "acceptedPeriodCount": 0,
+      "officialEmployeePeriods": [
+        "2023/24"
+      ],
+      "compiledEditionLabels": [
+        "2020/21"
+      ],
+      "acceptedPeriodCount": 1,
       "sourceLeadCount": 0,
       "partialSources": []
     },
@@ -6534,12 +6546,13 @@
         "Royal Roads University"
       ],
       "sector": "Universities and colleges",
-      "rows": 1802,
-      "namedRows": 1802,
-      "officialRows": 1441,
-      "compiledRows": 361,
-      "employeeRows": 1441,
+      "rows": 1784,
+      "namedRows": 1784,
+      "officialRows": 1646,
+      "compiledRows": 138,
+      "employeeRows": 1646,
       "officialPeriods": [
+        "2020/21",
         "2021/22",
         "2022/23",
         "2023/24",
@@ -6547,6 +6560,7 @@
         "2025/26"
       ],
       "officialEmployeePeriods": [
+        "2020/21",
         "2021/22",
         "2022/23",
         "2023/24",
@@ -6554,12 +6568,12 @@
         "2025/26"
       ],
       "compiledEditionLabels": [
-        "2017/18",
-        "2020/21"
+        "2017/18"
       ],
-      "acceptedPeriodCount": 5,
+      "acceptedPeriodCount": 6,
       "sourceLeadCount": 0,
       "partialSources": [
+        "royal-roads-university-2020-21-employees",
         "rru-sofi-2021-22-employees",
         "rru-sofi-2022-23-employees",
         "rru-sofi-2023-24-employees",
@@ -9637,11 +9651,11 @@
     {
       "sector": "Crown corporations",
       "employers": 46,
-      "employersWithOfficial": 23,
-      "compiledOnlyEmployers": 23,
-      "officialRows": 150133,
-      "compiledRows": 35310,
-      "rows": 185443
+      "employersWithOfficial": 26,
+      "compiledOnlyEmployers": 20,
+      "officialRows": 150199,
+      "compiledRows": 34984,
+      "rows": 185183
     },
     {
       "sector": "Government",
@@ -9693,9 +9707,9 @@
       "employers": 24,
       "employersWithOfficial": 18,
       "compiledOnlyEmployers": 6,
-      "officialRows": 68655,
-      "compiledRows": 44857,
-      "rows": 113512
+      "officialRows": 69454,
+      "compiledRows": 44119,
+      "rows": 113573
     }
   ],
   "queue": [
@@ -13392,8 +13406,8 @@
   "inputs": [
     {
       "path": "public/salaries/coverage.json",
-      "bytes": 7745066,
-      "sha256": "852acdf6861edcf9b09f0b8d710a2a64fbc1503e7ac288680149091762b93711"
+      "bytes": 7758670,
+      "sha256": "3f87249422af0bedd4e848d5039ffbc70d95704c587f007ec1f8455d23a58201"
     },
     {
       "path": "public/salaries/employers/abbotsford-police.json.gzip",
@@ -13522,8 +13536,8 @@
     },
     {
       "path": "public/salaries/employers/camosun-college.json.gzip",
-      "bytes": 86674,
-      "sha256": "b9409050e4c1feb3407e98c23aed22b28cfcb6bf4e4dd7888a8a071dcba19f9d"
+      "bytes": 89300,
+      "sha256": "53d6308e9c686c600cfa820938d451038f5a968435a00938b2b3463af2bdc707"
     },
     {
       "path": "public/salaries/employers/capilano-university.json.gzip",
@@ -13787,13 +13801,13 @@
     },
     {
       "path": "public/salaries/employers/columbia-basin-trust.json.gzip",
-      "bytes": 7075,
-      "sha256": "97ff183efa317b1c44a901438b30f0556be732e622613d0b73b81c0066429575"
+      "bytes": 2609,
+      "sha256": "7165c81b1d3bad9a9d32a949701a81e17b44503144104057ff31ef2d952608ad"
     },
     {
       "path": "public/salaries/employers/columbia-power.json.gzip",
-      "bytes": 198,
-      "sha256": "58454df32a6edd5d2f477f9447c89cce38e2fc68e841b566f0ee24e0616ad3b0"
+      "bytes": 214,
+      "sha256": "55d0b5039fa6bccf91da9eedaa03bf5d1afa41392b2787ab060264bde6d6f2c7"
     },
     {
       "path": "public/salaries/employers/community-living-bc.json.gzip",
@@ -14057,8 +14071,8 @@
     },
     {
       "path": "public/salaries/employers/innovate-bc.json.gzip",
-      "bytes": 364,
-      "sha256": "72bca1efdbc3cdd6dd1ae9ae0653c9cf2f31455d85f4352c150dee56e2b7941e"
+      "bytes": 496,
+      "sha256": "cfd19ee045e8d9b5a2fd0a8e845cb9cf6d613c8e9fb5176d296b8d1a0747053b"
     },
     {
       "path": "public/salaries/employers/insurance-council-of-bc.json.gzip",
@@ -14277,8 +14291,8 @@
     },
     {
       "path": "public/salaries/employers/royal-roads-university.json.gzip",
-      "bytes": 35742,
-      "sha256": "8fd40bb069c756899c14c87f73fe192b764c7d83eca3bb696bffd79ec2296b03"
+      "bytes": 36370,
+      "sha256": "50971c4633300f2ad164c9e4398b0437a401f2186d631ab75ffe4573b5e23dd7"
     },
     {
       "path": "public/salaries/employers/saanich-police.json.gzip",
@@ -14802,8 +14816,8 @@
     },
     {
       "path": "public/salaries/index.json",
-      "bytes": 11867893,
-      "sha256": "fe646ada34dbdab08f50ff97dea187816ebc2d8cd8ad6f4753ce76d57af6cb11"
+      "bytes": 11886454,
+      "sha256": "1f7e959bcb4da1fc654d25569a784f1bdea4e63059a37656a5498ca81cac08fd"
     }
   ]
 }

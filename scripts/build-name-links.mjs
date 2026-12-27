@@ -9,13 +9,15 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { gunzipSync, gzipSync } from 'node:zlib'
+import { gunzipSync } from 'node:zlib'
+import { gzipPublished } from './lib/gzip-content.mjs'
 import { findNameLinks, LINK_RULES } from '../src/salaries/nameLinks.js'
-import { personKey, surnameShard } from '../src/salaries/people.js'
+import { nameOnly, personKey, surnameShard } from '../src/salaries/people.js'
 import { validateReviewedNameConnections } from './lib/reviewed-name-connections.mjs'
 import { validateRepeatNameConnections } from './lib/repeat-name-connections.mjs'
 import { validateHeldNameConnections } from './lib/held-name-connections.mjs'
 import { salaryBaselineContext } from './lib/salary-baseline-context.mjs'
+import { rowsBeforeCompiledCorrections } from './lib/retired-compiled-rows.mjs'
 import { validateFollowThroughNameReview } from './lib/follow-through-name-connections.mjs'
 import { validateBaselineLikelyConnections } from './lib/baseline-likely-connections.mjs'
 
@@ -36,9 +38,14 @@ const completedReview = JSON.parse(readFileSync(join(research, 'held-completion-
 // Validate frozen source-backed receipts against their byte-exact historical cohort.
 // Newly appended periods do not rewrite prior evidence or create new reviewed decisions.
 reviewed.push(...validateHeldNameConnections(completedReview, baseline.rows, baseline.index, root, { readInput: baseline.readInput }))
+// These pin compiled cohorts too, so they are checked against the rows as reviewed. A decision about a
+// compiled misspelling is then applied only while that compiled spelling is still published.
+const reviewedRows = rowsBeforeCompiledCorrections(rows, index, root)
+const compiledSpellings = new Set(rows.filter((row) => index.sources[row[6]].sourceKind === 'compiled').map((row) => `${index.employers[row[4]][3]}|${personKey(nameOnly(row[0]))}`))
 for (const name of ['name-review-rru.json', 'name-review-cnc.json']) {
   const followThroughReview = JSON.parse(readFileSync(join(root, 'research/salaries/source-follow-through-2026-11-02', name), 'utf8'))
-  reviewed.push(...validateFollowThroughNameReview(followThroughReview, rows, index, root))
+  reviewed.push(...validateFollowThroughNameReview(followThroughReview, reviewedRows, index, root)
+    .filter((entry) => compiledSpellings.has(`${entry.employer}|${entry.proof.aliasNameKey}`)))
 }
 // Compiled copies of a report's record under a misread spelling, each pair read and re-checked here.
 const repeatReview = JSON.parse(readFileSync(join(research, 'repeat-reviewed.json'), 'utf8'))
@@ -53,11 +60,11 @@ const note = 'Spellings of one name at one employer joined as one person. verifi
 const out = join(root, 'public/salaries/links')
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
-const packed = (list) => gzipSync(JSON.stringify({
+const packed = (list) => gzipPublished(JSON.stringify({
   note, rules: LINK_RULES,
   links: list.map((link) => [link.employer, link.key, link.name, link.aliases.map((alias) => [alias.key, alias.name, alias.status, alias.reason, ...(alias.evidence?.length ? [alias.evidence] : [])])]),
   ...(list.some((link) => link.reviewedName) ? { reviewedNames: list.filter((link) => link.reviewedName).map((link) => `${link.employer}|${link.key}`) } : {})
-}), { level: 9, mtime: 0 })
+}))
 const byShard = new Map()
 for (const link of links) {
   // Include the group in alias slices too, so an old misspelled URL still finds its reviewed name.

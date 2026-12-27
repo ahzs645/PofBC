@@ -1,9 +1,11 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { gunzipSync, gzipSync } from 'node:zlib'
+import { gunzipSync } from 'node:zlib'
+import { gzipPublished } from './gzip-content.mjs'
 import { createHash } from 'node:crypto'
 import { reverseWestVancouverTitleRecovery } from './west-vancouver-title-recovery.mjs'
 import { surnameShard } from '../../src/salaries/people.js'
+import { rowsBeforeCompiledCorrections } from './retired-compiled-rows.mjs'
 
 const digest = (data) => createHash('sha256').update(data).digest('hex')
 const area = 'research/salaries/source-follow-through-2026-11-02'
@@ -11,7 +13,8 @@ const area = 'research/salaries/source-follow-through-2026-11-02'
 /** Reconstruct prior named exports from unchanged original source IDs, never from new rows.
  * Old review receipts stay immutable. Every reconstructed byte must match its release pin.
  */
-export const salaryBaselineContext = (rows, index, root) => {
+export const salaryBaselineContext = (liveRows, index, root) => {
+  const rows = rowsBeforeCompiledCorrections(liveRows, index, root)
   const manifest = JSON.parse(gunzipSync(readFileSync(join(root, area, 'baseline.json.gzip'))))
   const bytes = gunzipSync(readFileSync(join(root, area, 'baseline-people-index.json.gzip')))
   if (digest(bytes) !== manifest.baselinePeopleIndexSha256) throw new Error('Historical people index changed')
@@ -42,7 +45,7 @@ export const salaryBaselineContext = (rows, index, root) => {
     if (list.length !== baseline.shards[shard]) throw new Error(`Original named observations changed: ${shard}`)
     list.sort((a, b) => a[0].localeCompare(b[0]) || a[5] - b[5] || b[2] - a[2] || a[4] - b[4])
     const path = `public/salaries/people/${shard}.json.gzip`
-    const bytes = gzipSync(JSON.stringify(list) + '\n', { level: 9, mtime: 0 })
+    const bytes = gzipPublished(JSON.stringify(list) + '\n')
     if (digest(bytes) !== expected.get(path)) throw new Error(`Original named export differs: ${shard}`)
     files.set(path, bytes)
   }

@@ -8,6 +8,7 @@ import { validateHeldNameConnections } from './lib/held-name-connections.mjs'
 import { nameRecordFingerprint, nameRowsFingerprint } from './lib/reviewed-name-connections.mjs'
 import { gzipSync } from 'node:zlib'
 import { salaryBaselineContext } from './lib/salary-baseline-context.mjs'
+import { gzipPublished } from './lib/gzip-content.mjs'
 import { personKey } from '../src/salaries/people.js'
 
 const index = { employers: [['Employer', 'Health authorities', null, 'employer']], years: ['2023/24'],
@@ -83,7 +84,7 @@ test('a qualified inference needs its exact pinned case receipt and cannot becom
 
 test('frozen held receipts survive additive earlier periods but original row mutations still reject', () => {
   const root = mkdtempSync(join(tmpdir(), 'held-historical-'))
-  const zip = (value) => gzipSync(JSON.stringify(value) + '\n', { level: 9, mtime: 0 })
+  const zip = (value) => gzipPublished(JSON.stringify(value) + '\n')
   const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
   try {
     const area = join(root, 'research/salaries/source-follow-through-2026-11-02')

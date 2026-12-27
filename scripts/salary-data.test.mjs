@@ -408,6 +408,23 @@ test('new official scopes preserve published compiled rows without resurrecting 
   ]) assert.throws(() => preservePublishedCompiledRows(mutation, baseline), /Published compiled observations changed/)
 })
 
+test('a published compiled group can be retired only whole, by its exact pinned rows', () => {
+  const kept = { slug: 'college', year: '2017/18', sourceId: 'compiled', name: 'Kept, A', position: null, pay: 100, expenses: null, page: null }
+  const wrong = { ...kept, year: '2020/21', name: 'Wrong, B', pay: 200 }
+  const multiset = (row) => sha256(JSON.stringify([row.name, null, row.pay * 100, null, null]))
+  const group = (row) => ({ employerSlug: row.slug, year: row.year, sourceId: 'compiled', rows: 1, rowMultisetSha256: multiset(row) })
+  const baseline = { schema: 'salary-gap-fill-baseline-v1', sourceMetadata: { compiled: { sourceKind: 'compiled' } }, overall: { compiledRecords: 2 }, groups: [group(kept), group(wrong)] }
+  const retirement = { ...group(wrong), reason: 'The rows are another employer’s.', evidence: 'package/comparison.json' }
+  assert.deepEqual(preservePublishedCompiledRows([kept], baseline, [retirement]), [kept])
+  assert.throws(() => preservePublishedCompiledRows([kept], baseline), /observations changed/, 'removal needs a decision')
+  assert.throws(() => preservePublishedCompiledRows([kept, wrong], baseline, [retirement]), /still published/)
+  assert.throws(() => preservePublishedCompiledRows([], baseline, [retirement]), /observations changed/, 'other groups stay pinned')
+  for (const change of [{ rows: 2 }, { rowMultisetSha256: multiset(kept) }, { year: '2023/24' }, { reason: '' }, { evidence: undefined }]) {
+    assert.throws(() => preservePublishedCompiledRows([kept], baseline, [{ ...retirement, ...change }]), /does not match its published rows/)
+  }
+  assert.throws(() => preservePublishedCompiledRows([kept], baseline, [retirement, retirement]), /does not match/)
+})
+
 test('employee and elected cohorts in one report retain distinct source-catalog entries', () => {
   const shared = { employerSlug: 'city-of-prince-george', year: '2025', file: 'data.gzip', sourceUrl: 'https://example.test/sofi.pdf' }
   const sources = [{ ...shared, id: 'staff', category: 'employee-remuneration', rowCount: 531 }, { ...shared, id: 'council', category: 'elected-officials', rowCount: 9 }]

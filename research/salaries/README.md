@@ -47,6 +47,7 @@ years of complete coverage. Coverage differs substantially by employer.
 
 ## Where to inspect the results
 
+- [Compiled corrections, 27 December 2026](compiled-corrections-2026-12-27/README.md): five employer-years that showed another employer's or year's pay, and the filings that replaced them.
 - [October 31 municipal expansion](municipal-audit/README.md): new accepted records, source caveats, validation and review priorities.
 - [All municipal jurisdictions](municipal-audit/coverage.md): province-wide coverage table, official archive links, missing schedules and next steps.
 - [Municipal machine-readable audit](municipal-audit/coverage.json): all 162 roster entries, accepted cohorts, held sources, and discovered links.
