@@ -341,7 +341,7 @@ for i, body_id, ministry in [
         (37, 'motor-carrier-commission', 'Ministry of Transportation'), (38, 'rapid-transit-project-2000', 'Ministry of Transportation'), (39, 'open-learning-agency', 'Ministry of Advanced Education'),
         (40, 'private-post-secondary-education-commission', 'Ministry of Advanced Education')]:
     observed(body_id, ministry, CM[i]['date'], CM[i])
-RESPONSIBLE['royal-bc-museum'][0]['note'] = 'Against the held period under Recreation and Conservation to December 1977: the department’s 1975 report expected the museum back “in the months ahead”, this paper lists it here, and OIC 3159/1977 is the order held for the return'
+RESPONSIBLE['royal-bc-museum'][0]['note'] = 'Agrees with the public accounts, which have the museum under the Provincial Secretary for all of 1976/77'
 
 for i, body_id, ministry in [
         (140, 'motor-carrier-commission', MTH), (141, 'motor-carrier-commission', MTH), (142, 'motor-carrier-commission', MTH), (143, 'motor-carrier-commission', MTH),
@@ -397,6 +397,31 @@ def correct_row(name, body_id, ministry, field, old, new, note=None):
 
 correct_row('responsible-2.json', 'bc-investment-management-corporation', 'Ministry of Finance and Corporate Relations', 'from', '1999-07-15', '1999-11-01')
 correct_row('responsible-2.json', 'civil-service-commission', 'Department of the Provincial Secretary', 'from', '1917', '1918-07-01')
+
+# The Provincial Museum left Recreation and Conservation between two fiscal years, not in December 1977.
+# The public accounts were read after the search, so they are cited here and not in findings/.
+REC, PSTI = 'Department of Recreation and Conservation', 'Ministry of the Provincial Secretary and Travel Industry'
+ACCOUNTS_1976 = 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88921'
+path = HISTORY / 'responsible-1.json'
+museum = json.loads(path.read_text())['records']['royal-bc-museum']  # not load(), which would reformat the file
+as_held = lambda: '"royal-bc-museum": ' + json.dumps(museum, ensure_ascii=False, indent=1).replace('\n', '\n  ')
+if not any(row['from'] == '1976-04-01' for row in museum):
+    text, old = path.read_text(), as_held()
+    assert text.count(old) == 1
+    before = next(row for row in museum if row['ministry'] == REC)
+    after = next(row for row in museum if row['ministry'] == PSTI)
+    assert before['to'] == after['from'] == '1977-12'
+    before.update({'to': '1976-03-31', 'note': before['note'] + '. Vote 242 of this department for all of 1975/76 (public accounts 1975/76, p. D 51). '
+                   'The end is that fiscal year’s: the day of the move has not been found'})
+    after.update({'from': '1976-10-29', 'note': 'Named in the October 1976 reorganization paper. OIC 3159/1977, approved 13 October 1977, charges this minister with the Provincial Museum Act, 1967'})
+    museum.insert(museum.index(after), {
+        'ministry': 'Department of the Provincial Secretary', 'from': '1976-04-01', 'to': '1976-10-29', 'source': ACCOUNTS_1976,
+        'locator': 'Public accounts 1976/77, p. C 9 (PDF p. 50): vote 170, British Columbia Provincial Museum',
+        'note': 'The accounts mark the votes that changed department during the year, and this is not one. The start is the fiscal year’s, an assumption: '
+                'the department’s 1975 report expected the museum back “in the months ahead”, and the day of the move has not been found'})
+    path.write_text(text.replace(old, as_held()))
+    changed.append(('royal-bc-museum', f'{REC} to', '1977-12', '1976-03-31'))
+    changed.append(('royal-bc-museum', f'{PSTI} from', '1977-12', '1976-10-29'))
 
 # ── Sub-agencies ─────────────────────────────────────────────────────────────────────────────────
 
