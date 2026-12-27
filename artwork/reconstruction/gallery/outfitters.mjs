@@ -26,10 +26,8 @@ function wildlife(print) {
 <path d="M67 77Q80.3 82.4 81.5 78.7L83.2 73M70.1 78Q78 92.5 99.6 87.6M141.3 80.7L150.8 82.1L154.5 75M131 62.9L133 69"/>
 </g>
 </g>`
-  // Keep the light type separate from the white knockout in the illustration
-  // so the gallery can darken the words alone on pale paper.
   const lettering = print ? type.replace(/fill="#ffffff"/g, (ink, at) =>
-    at > type.indexOf('Association of') && at < type.indexOf('Wildlife First') ? 'fill="#6b7b68"' : 'fill="#102958"') : type.replaceAll('#ffffff', '#fefefe')
+    at > type.indexOf('Association of') && at < type.indexOf('Wildlife First') ? 'fill="#6b7b68"' : 'fill="#102958"') : type
   const line = `<rect id="rule" x="2" y="169.4" width="211" height="3.2" rx="1.6" fill="${print ? '#102958' : '#fdb328'}"/>`
   const mark = [scene, place(lettering, [0,0,215 / 184,192 / 164]), line].join('\n')
   return print ? place(mark, [37.71, 6.43, .57193, .5753]) : mark

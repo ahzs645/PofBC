@@ -21,9 +21,7 @@ function oval(fit, colours) {
 }
 
 function horizontal(slogan) {
-  // A separate near-black lets the preview lift only the name and slogan,
-  // keeping the dark ridge behind the white initials in both themes.
-  const ink = slogan ? '#231f21' : '#000000'
+  const ink = slogan ? '#231f20' : '#000000'
   const name = published(report, 'district', {
     fit: slogan ? [32.114, -10.404, 1.776439, 1.7751] : [35.117, 39.345, 1.776376, 1.778764],
     grid: [900,182], count: 85, select: i => i < 27, colours: { '#ffffff': ink },
