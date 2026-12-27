@@ -1,4 +1,5 @@
-// npm ci in this directory. Requires Potrace 1.16 on PATH or in POTRACE.
+// Run npm install in this directory and npm ci at the repository root.
+// POFBC_FITTER=potrace selects the external Potrace 1.16 contour fitter.
 // Rebuilding the website itself uses only the committed paths and thumbnails.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -7,8 +8,11 @@ import sharp from 'sharp'
 import { hash, render } from './contours.mjs'
 import { compare, exportPng } from './proof.mjs'
 import { fitFor } from './nation-fits.mjs'
-import { shareParts } from './nation-parts.mjs'
+import { shareParts, componentSource } from './nation-parts.mjs'
 import { reviewFor } from './nation-review.mjs'
+import { enhancement, localFit } from './nation-adjustments.mjs'
+
+process.env.POFBC_FITTER ??= 'curves'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const dir = resolve(root, 'public/first-nations')
@@ -17,17 +21,21 @@ const index = resolve(root, 'research/first-nations/reconstructions.json')
 const requested = process.argv.slice(2)
 const catalogue = JSON.parse(readFileSync(resolve(dir, 'catalogue.json')))
 const manifest = requested.length && existsSync(index) ? JSON.parse(readFileSync(index)) : {}
+// Only fit components from sources held in the same catalogue revision.
 const vectors = new Map()
 const records = new Map()
 for (const nation of catalogue.nations) {
+  const held = new Set(nation.logos.filter(logo => !logo.preferredSource).map(logo => parse(logo.file).name))
   for (const logo of nation.logos) {
     const key = parse(logo.file).name
     const source = resolve(root, 'public', logo.file)
     if (logo.isVector) vectors.set(key, { logo, source })
     if (logo.isVector || logo.preferredSource) continue
-    const { note, attention } = reviewFor(key, logo)
+    const master = componentSource(key)
+    const localOnly = !master || !held.has(master)
+    const { note, attention } = reviewFor(key, logo, localOnly)
     const title = logo.label
-    records.set(key, { id: logo.id, source, title, note, attention, logo, settings: fitFor(key) })
+    records.set(key, { localOnly, id: logo.id, source, title, note, attention, logo, settings: localOnly ? localFit(key, fitFor(key)) : fitFor(key) })
   }
 }
 mkdirSync(output, { recursive: true })
@@ -39,6 +47,7 @@ for (const [key, record] of records) {
   const { id, logo, note, attention, settings } = record
   const drawing = await shareParts(key, record, records, vectors)
   if (settings.finish) drawing.svg = await settings.finish(drawing)
+  if (record.localOnly) drawing.svg = enhancement(key, drawing).svg
   const { svg, sourceSha256, width, height } = drawing
   const shared = [drawing.shared, drawing.sharedWords].filter(Boolean)
   if (sourceSha256 !== logo.sha256) throw Error('Source changed for ' + key)

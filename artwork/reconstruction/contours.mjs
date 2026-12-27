@@ -5,6 +5,9 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { Resvg } from '@resvg/resvg-js'
 import sharp from 'sharp'
+import { adjustInks, outline, sampleGrid } from './curves.mjs'
+
+const useCurves = () => process.env.POFBC_FITTER === 'curves'
 
 export const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 export const escapeXml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -189,18 +192,32 @@ export async function contour(native, density, options = {}) {
       ink[i] = Math.round(255 * Math.max(0, Math.min(1, value)))
     }
   }
-  const field = await sharp(ink, { raw: { width, height, channels: 1 } })
+  let field
+  if (useCurves()) {
+    // Sample the mask as opacity to preserve narrow lines on clear ground.
+    const rgba = new Uint8Array(4 * ink.length)
+    for (let i = 0; i < ink.length; i++) rgba[i * 4 + 3] = ink[i]
+    const grid = sampleGrid({ data: rgba, info: { width, height } }, Math.max(w, h))
+    field = new Uint8Array(w * h)
+    for (let i = 0; i < field.length; i++) field[i] = grid.data[4 * i + 3]
+  } else field = await sharp(ink, { raw: { width, height, channels: 1 } })
     .resize(w, h, { kernel: sharp.kernel.cubic }).greyscale().raw().toBuffer()
   const inked = field.map(v => Number(v >= (options.threshold ?? 128)))
   const pixels = options.component ? connected(inked, w, h, box => options.component({
     x: box.left / scale, y: box.top / scale, w: (box.right + 1 - box.left) / scale,
     h: (box.bottom + 1 - box.top) / scale, area: box.area / (scale * scale)
   })) : inked
-  const input = mask(pixels, w, h, 1, {})
-  const d = input && trace(input, { dust: scale * scale * 2, tolerance: 0.5, ...options })
+  const fit = { dust: scale * scale * 2, tolerance: 0.5, ...options }
+  const d = fitMask(pixels, w, h, 1, fit)
   if (!d) throw Error('Empty ink ' + options.id)
   const k = +(1 / (scale * 5)).toFixed(10)
   return `<path id="${options.id}" fill="${options.fill}" transform="translate(0 ${height}) scale(${k} -${k})" d="${d}"/>`
+}
+
+function fitMask(fields, width, height, number, options) {
+  if (useCurves()) return outline(fields, width, height, number, options)
+  const input = mask(fields, width, height, number, options)
+  return input && trace(input, options)
 }
 
 export async function draw({ source, title, id, note, settings = {} }) {
@@ -219,17 +236,16 @@ ${layers.join('\n')}
   if (settings.frameOnly) return frame()
   const native = settings.isolate ? { ...original, data: Buffer.from(original.data) } : original
   if (settings.isolate) settings.isolate(native)
-  const inks = sampleInks(native, settings)
+  const inks = adjustInks(sampleInks(native, settings), native, settings)
   const side = Math.max(native.info.width, native.info.height)
   const size = settings.size ?? Math.min(1700, Math.max(1100, Math.round(side * 1.6)))
-  const { data, info: { width: w, height: h } } = await sharp(native.data, { raw: native.info })
+  const { data, info: { width: w, height: h } } = useCurves() ? sampleGrid(native, size) : await sharp(native.data, { raw: native.info })
     .resize(size, size, { fit: 'inside', kernel: sharp.kernel.cubic })
     .raw().toBuffer({ resolveWithObject: true })
   const fields = assign(data, inks, settings)
   const layers = []
   for (const [i, rgb] of inks.entries()) {
-    const field = mask(fields, w, h, i + 1, settings)
-    const d = field && trace(field, settings)
+    const d = fitMask(fields, w, h, i + 1, settings)
     if (d) layers.push(`    <path id="ink-${i + 1}" fill="${colourCode(rgb)}" d="${d}"/>`)
   }
   if (!layers.length) throw Error('Empty drawing for ' + id)

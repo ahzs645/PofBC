@@ -249,9 +249,67 @@ const review = {
   'yunesitin-emblem': { attention: true, note: 'The central stripe divides two detailed profiles. Fine hair, feather lines and the shaded blue and red areas are approximate.' },
 }
 
-export function reviewFor(key, logo) {
-  const entry = review[key]
+// These files have also been seen in larger variants. Until the larger
+// file is present, review only the detail visible in the published source.
+const localNotes = {
+  "akisqnuk-logo": "Seven hanging feathers and the outlined mountain ridges follow the published emblem. Check the upper arc of the name and the thin sun rays.",
+  "binche-whuten-logo": "The two red fish turn toward a round sunset. Their face and fin lines are small in the web image. The light and dark bands in the sky are approximate.",
+  "carcross-tagish-logo": "The red and teal figures face each other above two lines of lettering. Check the small breaks along the upper black contours.",
+  "lax-kwalaams-emblem": "The red frame encloses two open hands and the centred copper. The fine black details inside the border remain provisional.",
+  "liard-logo": "The black bird overlaps the green land shape. Check the narrow white divisions in the wing and the serifs in the two arcs of lettering.",
+  "old-massett-emblem": "Paired black forms sit above a central face. Keep the open white spaces in each eye and the two lower curls.",
+  "osoyoos-logo": "The small published image is visibly blurred. Only the broad profile, headpiece and red and blue bands are supported. Facial features and feather details remain unresolved.",
+  "penelakut-logo": "A white head and a smaller perched bird surround the water and yellow sun. The lines separating the wing feathers and the trees are approximate.",
+  "prophet-river-logo": "The narrow horizontal layout puts a small multicoloured face beside the name. The fine outer elements and the second line are hard to resolve at this height.",
+  "sumas-logo": "The red and black forms circle an open centre. Check the small figure and narrow black lines beside the upper white opening.",
+  "simpcw-logo": "White script sits below two red and white feather groups. The shafts, fine white lines and the dot above each letter need a dark ground.",
+  "skwlax-te-secwepemculecw-logo": "A dark bear with a red fish stands in front of snowy peaks and conifers. Check the muzzle, the water lines and the marks above the name.",
+  "tsqescen-logo": "Four coloured arrows surround two contrasting profiles. The blue and black meet at the left edge. The thin mouth and chin lines need review.",
+  "yekooche-logo": "The portrait is surrounded by a cream band, a name and two sets of feathers. Check the facial details, lower inscription and fine outlines.",
+  "ucluelet-logo": "A circular black, white and red figure sits above a thin curved rule. Compare the small interior lines and every mark in the name with the published original.",
+  "blueberry-river-logo": "Both rows of lettering and the rule are white. Several strokes meet at the base. Check the small openings on a dark ground.",
+  "boston-bar-logo": "The two rows of black lettering, red circle and figure follow the colour header. Compare the inner hairlines against the web image.",
+  "cooks-ferry-logo": "The red figure is centred over three lines of type. Check the thin horizontal rule and small marks in the first line.",
+  "cowichan-logo": "Check the cutouts within the small central figure and the closely spaced capitals. The white field is part of this image.",
+  "gitxaala-logo": "The long name spans two lines. The small figures in the panel at left are approximate.",
+  "gwasala-nakwaxdaxw-logo": "The white name and large second line keep the proportions of the narrow header. The small red details and shadow of the figure are approximate.",
+  "kitselas-logo": "Check the narrow divisions of the red and black emblem. The black name sits above a red second line.",
+  "komoks-logo": "The white lettering and three small colour accents need a dark ground. Check the marks above the letters at full size.",
+  "lheidli-tenneh-logo": "The red details, white edging and name follow the header. The narrow joins in the two central faces need a closer check.",
+  "lilwat-logo": "Check the fine linework in the trees, roof and mountains and the lettering inside the red disc.",
+  "mamalilikulla-logo": "The pale blue wash is approximate. The square crop retains the white field.",
+  "mowachaht-muchalaht-logo": "The figure sits inside a pale surround at left. Check the small upper line, the gap before the name and the edges of the surround.",
+  "namgis-emblem": "Fine white lines within the orange disc are faint in the small emblem. Compare the open gaps in the central figure.",
+  "tsawout-logo": "The gold figure and the two lines of white text are on a transparent field. The raised marks above the letters are small in this file."
+}
+const otherLayouts = new Set([
+  "blueberry-river-logo",
+  "boston-bar-logo",
+  "cooks-ferry-logo",
+  "cowichan-logo",
+  "doig-river-logo",
+  "gitxaala-logo",
+  "gwasala-nakwaxdaxw-logo",
+  "kitselas-logo",
+  "komoks-logo",
+  "lheidli-tenneh-logo",
+  "lilwat-logo",
+  "mamalilikulla-logo",
+  "mowachaht-muchalaht-logo",
+  "namgis-emblem",
+  "seabird-island-logo",
+  "tsleil-waututh-logo",
+  "tahltan-logo-2",
+  "tsawout-logo",
+  "uchucklesaht-logo",
+  "wetsuweten-first-nation-emblem",
+  "xatsull-logo"
+])
+
+export function reviewFor(key, logo, localOnly = false) {
+  if (localOnly && localNotes[key]) return { note: localNotes[key], attention: true }
+  const entry = review[key] ?? (localNotes[key] && { note: localNotes[key], attention: true })
   if (!entry) throw Error('Compare the drawing with the published file and record a review for ' + key)
   const small = Math.max(logo.width, logo.height) < 212 && logo.format !== 'svg'
-  return { note: entry.note, attention: entry.attention || small }
+  return { note: entry.note, attention: entry.attention || small || (localOnly && otherLayouts.has(key)) }
 }

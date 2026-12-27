@@ -2,7 +2,7 @@
 // standalone SVG includes the paths. No external references are needed to edit it.
 import svgpath from 'svgpath'
 import { contour, draw } from './contours.mjs'
-import { nativeParts } from './nation-native.mjs'
+import { nativeParts, nativeSource } from './nation-native.mjs'
 import { lettering } from './nation-words.mjs'
 import { fitFor } from './nation-fits.mjs'
 import { spuzzum } from './nation-details.mjs'
@@ -171,6 +171,11 @@ function registration(core, show) {
 
 const group = /  <g id="artwork"[^>]+>\n([\s\S]*?)\n  <\/g>/
 const cached = new Map()
+export function componentSource(key) {
+  const family = uses[key]?.[0]
+  return nativeSource(key) ?? sources[family]?.key
+}
+
 export async function shareParts(key, entry, byKey, vectors) {
   const published = nativeParts(key, vectors)
   if (published) {
@@ -208,7 +213,7 @@ export async function shareParts(key, entry, byKey, vectors) {
     return drawing
   }
   const use = uses[key]
-  if (!use) {
+  if (!use || !byKey.has(sources[use[0]].key)) {
     const result = await draw(entry)
     if (entry.settings.opacity) result.svg = result.svg.replace('id="artwork"', `id="artwork" opacity="${entry.settings.opacity}"`)
     return result

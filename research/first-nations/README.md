@@ -90,3 +90,19 @@ A follow-up review found additional material for 19 governments and more variant
 `scripts/build-first-nations.mjs` fails if the registry copy was edited, if a hash, preview or source is missing, if a First Nation in
 the federal listing has no record, if an SVG carries a script, or if a file in
 `public/first-nations/logos` is not used.
+
+### Redrawing and proofing a source
+
+The website reads the reviewed SVGs directly. Rebuilding the catalogue does not retrace them. For a new study, install the root dependencies and the separate drawing tools, then run the fitter on a source filename without its extension. For example use the following from the repository root.
+
+```sh
+npm ci
+npm install --prefix artwork/reconstruction
+PROOF_DIR=./proofs node artwork/reconstruction/build-nations.mjs haida-nation-logo haida-nation-logo-2
+npm run build:first-nations
+npm run check:first-nations
+```
+
+The proof shows the original, a 50% overlay and the standalone drawing. Compare lettering, counters, ground, silhouette and the number of small features at full resolution. A lower colour difference cannot establish the shape of a missing feature. Keep uncertain details marked for review. Rebuild every use of a changed source together.
+
+The portable fitter in [curves.mjs](../../artwork/reconstruction/curves.mjs) walks each mask and fits line and quadratic segments. The source review used a separate JavaScript image reader. A local rebuild uses Sharp and Resvg, so small changes in antialiasing, colour conversion or SVG bounds can change paths and digests. Inspect the resulting files before committing them. Local rebuilds also generate optional WebP thumbnails. Set `POFBC_FITTER=potrace` with Potrace 1.16 available to compare the tracing methods.

@@ -133,9 +133,11 @@ const placements = {
   }
 }
 
+export const nativeSource = key => placements[key]?.master
+
 export function nativeParts(key, vectors) {
   const fit = placements[key]
-  if (!fit) return null
+  if (!fit || !vectors.has(fit.master)) return null
   const { source, logo } = vectors.get(fit.master)
   const text = readFileSync(source, 'utf8')
   if (hash(text) !== logo.sha256) throw Error('Changed published vector for ' + fit.master)
