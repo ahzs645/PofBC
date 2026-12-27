@@ -1,0 +1,117 @@
+{
+  "method": "Multiset comparison of each compiled group with the filings. Names are compared on letters and digits only; a compiled zero and a printed dash both count as no expenses. Counts only.",
+  "compiledSnapshot": "pssdb-2026-10-22",
+  "groups": {
+    "columbia-basin-trust": {
+      "year": "2020/21",
+      "rowsBelongTo": {
+        "employer": "community-living-bc",
+        "year": "2020/21",
+        "sourceId": "additional-source-clbc-2020-21-employees"
+      },
+      "match": {
+        "compiledRows": 306,
+        "scheduleRows": 306,
+        "sameNamePayAndExpenses": 306,
+        "sameNameAndPay": 306,
+        "samePay": 306
+      },
+      "againstOwnFiling": {
+        "compiledRows": 306,
+        "scheduleRows": 44,
+        "sameNamePayAndExpenses": 0,
+        "sameNameAndPay": 0,
+        "samePay": 0
+      }
+    },
+    "columbia-power": {
+      "year": "2020/21",
+      "rowsBelongTo": {
+        "employer": "columbia-power",
+        "year": "2019/20",
+        "sourceId": "columbia-power-2019-20-employees"
+      },
+      "match": {
+        "compiledRows": 8,
+        "scheduleRows": 8,
+        "sameNamePayAndExpenses": 8,
+        "sameNameAndPay": 8,
+        "samePay": 8
+      },
+      "againstOwnFiling": "The 2020/21 filing reports no employees."
+    },
+    "royal-roads-university": {
+      "year": "2020/21",
+      "rowsBelongTo": {
+        "employer": "royal-roads-university",
+        "year": "2021/22",
+        "sourceId": "rru-sofi-2021-22-employees"
+      },
+      "match": {
+        "compiledRows": 223,
+        "scheduleRows": 223,
+        "sameNamePayAndExpenses": 171,
+        "sameNameAndPay": 178,
+        "samePay": 218
+      },
+      "againstOwnFiling": {
+        "compiledRows": 223,
+        "scheduleRows": 205,
+        "sameNamePayAndExpenses": 0,
+        "sameNameAndPay": 0,
+        "samePay": 0
+      }
+    },
+    "camosun-college": {
+      "year": "2023/24",
+      "rowsBelongTo": {
+        "employer": "camosun-college",
+        "year": "2022/23",
+        "sourceId": "camosun-sofi-2022-23-employees"
+      },
+      "match": {
+        "compiledRows": 515,
+        "scheduleRows": 515,
+        "sameNamePayAndExpenses": 515,
+        "sameNameAndPay": 515,
+        "samePay": 515
+      },
+      "againstOwnFiling": {
+        "compiledRows": 515,
+        "scheduleRows": 594,
+        "sameNamePayAndExpenses": 0,
+        "sameNameAndPay": 0,
+        "samePay": 0
+      }
+    },
+    "innovate-bc": {
+      "year": "2023/24",
+      "rowsBelongTo": {
+        "employer": "innovate-bc",
+        "year": "2022/23",
+        "imported": false,
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/8712e491-16c4-4740-992a-622adff09f1b/content",
+        "sourceIndexUrl": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/227051",
+        "sha256": "a3df028fe0d70d4801f0b7a638b5ef347abb90fc266b62d5e3e048f6e03890a0",
+        "pages": [
+          28,
+          29
+        ]
+      },
+      "match": {
+        "compiledRows": 12,
+        "scheduleRows": 12,
+        "sameNamePayAndExpenses": 12,
+        "sameNameAndPay": 12,
+        "samePay": 12
+      },
+      "againstOwnFiling": {
+        "compiledRows": 12,
+        "scheduleRows": 14,
+        "sameNamePayAndExpenses": 0,
+        "sameNameAndPay": 0,
+        "samePay": 0
+      }
+    }
+  }
+}

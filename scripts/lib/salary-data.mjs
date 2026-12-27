@@ -205,8 +205,13 @@ export const applyCompiledRetentionDecisions = (sources, review) => {
   }
 }
 
-/** Keep precisely the published compiled multiset; a new board scope cannot revive retired rows. */
-export const preservePublishedCompiledRows = (rows, baseline) => {
+/**
+ * Keep precisely the published compiled multiset; a new board scope cannot revive retired rows.
+ * `retired` lists whole groups a reviewed correction removed (a manifest's
+ * retiredPublishedCompiledGroups). Each must name its group by the exact pinned rows, and none of
+ * those rows may still be published.
+ */
+export const preservePublishedCompiledRows = (rows, baseline, retired = []) => {
   if (baseline?.schema !== 'salary-gap-fill-baseline-v1') throw new Error('Published compiled baseline schema is invalid')
   const key = (slug, year, sourceId) => JSON.stringify([slug, year, sourceId])
   const wanted = new Map()
@@ -216,8 +221,17 @@ export const preservePublishedCompiledRows = (rows, baseline) => {
     if (wanted.has(id)) throw new Error('Published compiled baseline repeats a group')
     wanted.set(id, { ...group, rowsFound: [] })
   }
+  let retiredRows = 0
+  const gone = new Set()
+  for (const entry of retired) {
+    const id = key(entry.employerSlug, entry.year, entry.sourceId)
+    const group = wanted.get(id)
+    if (!group || !entry.reason?.trim() || !entry.evidence?.trim() || entry.rows !== group.rows || entry.rowMultisetSha256 !== group.rowMultisetSha256) throw new Error(`Retired compiled group does not match its published rows: ${entry.employerSlug} ${entry.year}`)
+    wanted.delete(id); gone.add(id); retiredRows += group.rows
+  }
   const selected = []
   for (const row of rows) {
+    if (gone.has(key(row.slug, row.year, row.sourceId))) throw new Error(`Retired compiled rows are still published: ${row.slug} ${row.year}`)
     const group = wanted.get(key(row.slug, row.year, row.sourceId))
     if (!group) continue
     group.rowsFound.push(JSON.stringify([row.name ?? null, row.position ?? null, cents(row.pay), row.expenses == null ? null : cents(row.expenses), row.page ?? null]))
@@ -227,7 +241,7 @@ export const preservePublishedCompiledRows = (rows, baseline) => {
     const serial = group.rowsFound.sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b))).join('\n')
     if (group.rowsFound.length !== group.rows || sha256(serial) !== group.rowMultisetSha256) throw new Error(`Published compiled observations changed: ${group.employerSlug} ${group.year} ${group.sourceId}`)
   }
-  if (selected.length !== baseline.overall.compiledRecords) throw new Error('Published compiled baseline count differs')
+  if (selected.length !== baseline.overall.compiledRecords - retiredRows) throw new Error('Published compiled baseline count differs')
   return selected
 }
 

@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { nameRecordFingerprint, nameRowsFingerprint } from './lib/reviewed-name-connections.mjs'
+import { rowsBeforeCompiledCorrections } from './lib/retired-compiled-rows.mjs'
 import { validateFollowThroughNameReview } from './lib/follow-through-name-connections.mjs'
 
 const root = resolve(import.meta.dirname, '..')
@@ -12,7 +13,9 @@ const payload = JSON.parse(readFileSync(resolve(root, 'research/salaries/source-
 const fullIndex = JSON.parse(readFileSync(resolve(root, 'public/salaries/people/index.json')))
 const at = fullIndex.employers.findIndex((e) => e[3] === 'royal-roads-university')
 const cncAt = fullIndex.employers.findIndex((e) => e[3] === 'college-of-new-caledonia')
-const relevantRows = Object.keys(fullIndex.shards).flatMap((s) => JSON.parse(gunzipSync(readFileSync(resolve(root, `public/salaries/people/${s}.json.gzip`)))).filter((r) => r[4] === at || r[4] === cncAt))
+// The reviews pin whole cohorts as they stood, so they are read with the compiled rows later retired put back.
+const liveRows = Object.keys(fullIndex.shards).flatMap((s) => JSON.parse(gunzipSync(readFileSync(resolve(root, `public/salaries/people/${s}.json.gzip`)))).filter((r) => r[4] === at || r[4] === cncAt))
+const relevantRows = rowsBeforeCompiledCorrections(liveRows, fullIndex, root).filter((r) => r[4] === at || r[4] === cncAt)
 const allRows = relevantRows.filter((r) => r[4] === at)
 const index = { years: fullIndex.years, employers: [fullIndex.employers[at]], sources: Object.fromEntries([...new Set(allRows.map((r) => r[6]))].map((id) => [id, fullIndex.sources[id]])) }
 const rows = allRows.map((r) => { const a = [...r]; a[4] = 0; return a })
@@ -271,7 +274,7 @@ with tempfile.TemporaryDirectory() as tmp:
  path=pathlib.Path(tmp)/'changed-outcomes.csv'
  with path.open('w',newline='') as f:
   writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
- result=subprocess.run(['python3','scripts/review_follow_through_names.py','--check','--outcomes',str(path)],capture_output=True,text=True)
+ result=subprocess.run(['python3','scripts/check_follow_through_name_replay.py','--check','--outcomes',str(path)],capture_output=True,text=True)
  assert result.returncode!=0,result.stdout
  assert 'Name-review output is stale:' in result.stderr,result.stderr
  assert 'name-review-original-outcomes.json.gzip' in result.stderr,result.stderr

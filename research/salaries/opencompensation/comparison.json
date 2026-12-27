@@ -36,11 +36,11 @@
     "namesMatchingOnlyWithPositiveRemunerationFilter": 5,
     "repository": {
       "employers": 281,
-      "rows": 1465947,
-      "namedRows": 1458500,
-      "officialRows": 1237583,
-      "compiledRows": 228364,
-      "employeeRows": 1203453,
+      "rows": 1465748,
+      "namedRows": 1458301,
+      "officialRows": 1238448,
+      "compiledRows": 227300,
+      "employeeRows": 1204318,
       "availableEmployerYears": 1284
     },
     "workforceCompletenessEstablished": false,
@@ -653,7 +653,7 @@
     {
       "slug": "innovate-bc",
       "name": "Innovate B.C.",
-      "rows": 21
+      "rows": 23
     },
     {
       "slug": "insurance-council-of-bc",
@@ -7755,52 +7755,49 @@
       "referencePeriodVerified": false,
       "recordLevelParityChecked": false,
       "countDifference": null,
-      "repositoryRowsAllPeriods": 6383,
+      "repositoryRowsAllPeriods": 6462,
       "candidates": [
         {
           "yearLabel": "2023/24",
           "candidateBasis": "normalized-edition-label-only",
-          "rows": 515,
-          "officialRows": 0,
-          "compiledRows": 515,
+          "rows": 594,
+          "officialRows": 594,
+          "compiledRows": 0,
           "cohorts": [
             {
-              "sourceId": "pssdb-2026-10-22",
-              "sourceKind": "compiled",
-              "scope": "compiled-unverified",
-              "rows": 515,
-              "periodType": "unverified",
-              "periodStart": null,
-              "periodEnd": null,
-              "threshold": null,
-              "thresholdComparison": null,
-              "url": null,
-              "hasPublicWarning": false,
-              "partialDisclosure": false,
+              "sourceId": "camosun-college-2023-24-employees",
+              "sourceKind": "official-pdf",
+              "scope": "employee-remuneration",
+              "rows": 594,
+              "periodType": "fiscal",
+              "periodStart": "2023-04-01",
+              "periodEnd": "2024-03-31",
+              "threshold": 75000,
+              "thresholdComparison": ">",
+              "url": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/e49632aa-8a5d-46c2-a30f-8a2b127a9e3c/content",
+              "hasPublicWarning": true,
+              "partialDisclosure": true,
               "signatures": {
-                "rows": 515,
-                "unknownExpenses": 0,
+                "rows": 594,
+                "unknownExpenses": 163,
                 "remuneration": {
-                  "recordCount": 515,
-                  "averageRounded": 100691,
-                  "highestRounded": 221500
+                  "recordCount": 593,
+                  "averageRounded": 108571,
+                  "highestRounded": 233292
                 },
                 "remunerationPlusKnownExpenses": {
-                  "recordCount": 515,
-                  "averageRounded": 102939,
-                  "highestRounded": 238874
+                  "recordCount": 594,
+                  "averageRounded": 110821,
+                  "highestRounded": 242486
                 },
                 "remunerationPlusKnownExpensesForPositiveRemuneration": {
-                  "recordCount": 515,
-                  "averageRounded": 102939,
-                  "highestRounded": 238874
+                  "recordCount": 593,
+                  "averageRounded": 111007,
+                  "highestRounded": 242486
                 },
-                "expenseTreatment": "All expense cells in this input are numeric; remuneration and expenses remain separate source fields."
+                "expenseTreatment": "Only reported numeric expenses are added; missing expenses remain unknown. This is an arithmetic diagnostic, not a complete compensation measure."
               },
-              "matchingAggregateDefinitions": [
-                "remunerationPlusKnownExpenses",
-                "remunerationPlusKnownExpensesForPositiveRemuneration"
-              ]
+              "matchingAggregateDefinitions": []
             }
           ]
         }
@@ -13589,7 +13586,7 @@
       "referencePeriodVerified": false,
       "recordLevelParityChecked": false,
       "countDifference": null,
-      "repositoryRowsAllPeriods": 419,
+      "repositoryRowsAllPeriods": 157,
       "candidates": [
         {
           "yearLabel": "2023/24",
@@ -15815,52 +15812,49 @@
       "referencePeriodVerified": false,
       "recordLevelParityChecked": false,
       "countDifference": null,
-      "repositoryRowsAllPeriods": 1802,
+      "repositoryRowsAllPeriods": 1784,
       "candidates": [
         {
           "yearLabel": "2020/21",
           "candidateBasis": "normalized-edition-label-only",
-          "rows": 223,
-          "officialRows": 0,
-          "compiledRows": 223,
+          "rows": 205,
+          "officialRows": 205,
+          "compiledRows": 0,
           "cohorts": [
             {
-              "sourceId": "pssdb-2026-10-22",
-              "sourceKind": "compiled",
-              "scope": "compiled-unverified",
-              "rows": 223,
-              "periodType": "unverified",
-              "periodStart": null,
-              "periodEnd": null,
-              "threshold": null,
-              "thresholdComparison": null,
-              "url": null,
-              "hasPublicWarning": false,
+              "sourceId": "royal-roads-university-2020-21-employees",
+              "sourceKind": "official-pdf",
+              "scope": "employee-remuneration",
+              "rows": 205,
+              "periodType": "fiscal",
+              "periodStart": "2020-04-01",
+              "periodEnd": "2021-03-31",
+              "threshold": 75000,
+              "thresholdComparison": ">=",
+              "url": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/c904935a-b915-4f21-b671-3e42a043cf16/content",
+              "hasPublicWarning": true,
               "partialDisclosure": false,
               "signatures": {
-                "rows": 223,
-                "unknownExpenses": 110,
+                "rows": 205,
+                "unknownExpenses": 106,
                 "remuneration": {
-                  "recordCount": 223,
-                  "averageRounded": 113307,
-                  "highestRounded": 298163
+                  "recordCount": 205,
+                  "averageRounded": 114824,
+                  "highestRounded": 290844
                 },
                 "remunerationPlusKnownExpenses": {
-                  "recordCount": 223,
-                  "averageRounded": 114468,
-                  "highestRounded": 322546
+                  "recordCount": 205,
+                  "averageRounded": 116103,
+                  "highestRounded": 290946
                 },
                 "remunerationPlusKnownExpensesForPositiveRemuneration": {
-                  "recordCount": 223,
-                  "averageRounded": 114468,
-                  "highestRounded": 322546
+                  "recordCount": 205,
+                  "averageRounded": 116103,
+                  "highestRounded": 290946
                 },
                 "expenseTreatment": "Only reported numeric expenses are added; missing expenses remain unknown. This is an arithmetic diagnostic, not a complete compensation measure."
               },
-              "matchingAggregateDefinitions": [
-                "remunerationPlusKnownExpenses",
-                "remunerationPlusKnownExpensesForPositiveRemuneration"
-              ]
+              "matchingAggregateDefinitions": []
             }
           ]
         }
@@ -20376,15 +20370,15 @@
   "fingerprints": {
     "snapshotSha256": "3c3a0fb9ef04e42aa58d4ea5f5d20084dc92fbdc6fe3162fc9eb336d6dec7f24",
     "aliasesSha256": "01bd579dd41abd3006f68cb9aec0daecdd5fe4a8a4ff8d15eb6ccefedaf72952",
-    "repositoryInputsSha256": "b0f892ef0c1a0fb941ae9e425d76d6a901515a1a65c24fc640ee5ffcdd4fd6c8",
+    "repositoryInputsSha256": "2804863df6a066c87f4db74e175645a2e6283df55a0a1925fed3222bd74648d9",
     "historicalCompilationSha256": "410bcae27c9755e387c473ab44d62081a50b46e7330f4d6d5c0b74979d392760",
     "historicalCompilationManifestSha256": "57d5444065bc037147368c4e6642b5f880dc10c784d7b390168a01145822a49b"
   },
   "repositoryInputs": [
     {
       "path": "public/salaries/coverage.json",
-      "bytes": 7745066,
-      "sha256": "852acdf6861edcf9b09f0b8d710a2a64fbc1503e7ac288680149091762b93711"
+      "bytes": 7758670,
+      "sha256": "3f87249422af0bedd4e848d5039ffbc70d95704c587f007ec1f8455d23a58201"
     },
     {
       "path": "public/salaries/employers/abbotsford-police.json.gzip",
@@ -20513,8 +20507,8 @@
     },
     {
       "path": "public/salaries/employers/camosun-college.json.gzip",
-      "bytes": 86674,
-      "sha256": "b9409050e4c1feb3407e98c23aed22b28cfcb6bf4e4dd7888a8a071dcba19f9d"
+      "bytes": 89300,
+      "sha256": "53d6308e9c686c600cfa820938d451038f5a968435a00938b2b3463af2bdc707"
     },
     {
       "path": "public/salaries/employers/capilano-university.json.gzip",
@@ -20778,13 +20772,13 @@
     },
     {
       "path": "public/salaries/employers/columbia-basin-trust.json.gzip",
-      "bytes": 7075,
-      "sha256": "97ff183efa317b1c44a901438b30f0556be732e622613d0b73b81c0066429575"
+      "bytes": 2609,
+      "sha256": "7165c81b1d3bad9a9d32a949701a81e17b44503144104057ff31ef2d952608ad"
     },
     {
       "path": "public/salaries/employers/columbia-power.json.gzip",
-      "bytes": 198,
-      "sha256": "58454df32a6edd5d2f477f9447c89cce38e2fc68e841b566f0ee24e0616ad3b0"
+      "bytes": 214,
+      "sha256": "55d0b5039fa6bccf91da9eedaa03bf5d1afa41392b2787ab060264bde6d6f2c7"
     },
     {
       "path": "public/salaries/employers/community-living-bc.json.gzip",
@@ -21048,8 +21042,8 @@
     },
     {
       "path": "public/salaries/employers/innovate-bc.json.gzip",
-      "bytes": 364,
-      "sha256": "72bca1efdbc3cdd6dd1ae9ae0653c9cf2f31455d85f4352c150dee56e2b7941e"
+      "bytes": 496,
+      "sha256": "cfd19ee045e8d9b5a2fd0a8e845cb9cf6d613c8e9fb5176d296b8d1a0747053b"
     },
     {
       "path": "public/salaries/employers/insurance-council-of-bc.json.gzip",
@@ -21268,8 +21262,8 @@
     },
     {
       "path": "public/salaries/employers/royal-roads-university.json.gzip",
-      "bytes": 35742,
-      "sha256": "8fd40bb069c756899c14c87f73fe192b764c7d83eca3bb696bffd79ec2296b03"
+      "bytes": 36370,
+      "sha256": "50971c4633300f2ad164c9e4398b0437a401f2186d631ab75ffe4573b5e23dd7"
     },
     {
       "path": "public/salaries/employers/saanich-police.json.gzip",
@@ -21793,8 +21787,8 @@
     },
     {
       "path": "public/salaries/index.json",
-      "bytes": 11867893,
-      "sha256": "fe646ada34dbdab08f50ff97dea187816ebc2d8cd8ad6f4753ce76d57af6cb11"
+      "bytes": 11886454,
+      "sha256": "1f7e959bcb4da1fc654d25569a784f1bdea4e63059a37656a5498ca81cac08fd"
     }
   ],
   "historicalCompilationNotes": [

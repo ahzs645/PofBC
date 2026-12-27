@@ -10,6 +10,36 @@
       "kind": "wrong-reporting-year",
       "reason": "All 10,633 compiled name/pay pairs match the official FY2019/20 Other Employees CSV, not FY2020/21. Replace with correctly dated official schedules.",
       "evidence": "public-accounts/sources.json#compiledYearCorrection"
+    },
+    {
+      "employer": "camosun-college",
+      "year": "2023/24",
+      "repeats": "2022/23",
+      "rows": 515,
+      "same": 515,
+      "kind": "wrong-reporting-year",
+      "reason": "All 515 compiled rows match the official 2022/23 employee schedule on every name, amount and expense, not 2023/24. Replace with the correctly dated official schedule.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "kind": "replace-partition-scope",
+      "employer": "camosun-college",
+      "year": "2023/24",
+      "sourceIds": [
+        "camosun-college-2023-24-employees"
+      ],
+      "reason": "The official 2023/24 schedule excludes employees who are board members and severance amounts, so it is not complete for all employees. The compiled group it replaces is a copy of the 2022/23 schedule, which has the same exclusions, and holds no 2023/24 record that would be lost.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employer": "innovate-bc",
+      "year": "2023/24",
+      "repeats": "2022/23",
+      "rows": 12,
+      "same": 12,
+      "kind": "wrong-reporting-year",
+      "reason": "All 12 compiled rows match Innovate BC’s 2022/23 filing on every name, amount and expense, and none is in its 2023/24 filing. Replace with the correctly dated official schedule.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
     }
   ]
 }

@@ -17,6 +17,31 @@ import review_follow_through_names as review
 LINKS_SHA256 = '9dc85ddd0e2ce4d6fb37f169990e0b35cd4d809675d402a7571d4ee40e456d05'
 
 
+def retired_compiled_rows(index):
+    """Compiled rows a later correction withdrew, back from the immutable snapshot.
+
+    The reviews pin whole cohorts as they stood. Mirrors scripts/lib/retired-compiled-rows.mjs.
+    """
+    research = ROOT / 'research/salaries'
+    manifests = (read(research / name / 'sources.json') for name in read(research / 'collections.json')['collections'])
+    groups = [group for manifest in manifests if isinstance(manifest, dict) for group in manifest.get('retiredPublishedCompiledGroups', [])]
+    if not groups:
+        return []
+    reference = read(research / 'baseline-manifest.json')
+    packed = (research / reference['file']).read_bytes()
+    require(digest(packed) == reference['sha256'], 'Compiled snapshot changed')
+    snapshot = json.loads(gzip.decompress(packed))
+    cohorts = {employer['slug']: employer['rows'] for employer in snapshot['employers']}
+    employers = {employer[3]: at for at, employer in enumerate(index['employers'])}
+    restored = []
+    for group in groups:
+        rows = [row[:4] for row in cohorts[group['employerSlug']] if snapshot['years'][row[4]] == group['year']]
+        require(len(rows) == group['rows'] and review.hashjson(rows) == group['selectedRowsSha256'], 'Retired compiled rows changed')
+        at, year = employers[group['employerSlug']], index['years'].index(group['year'])
+        restored.extend([*row, at, year, group['sourceId'], None] for row in rows if row[0])
+    return restored
+
+
 def main():
     require('--check' in sys.argv and '--overlay' not in sys.argv, 'Historical replay is read-only; --check is required')
     raw = (ROOT / AREA / 'baseline.json.gzip').read_bytes()
@@ -33,6 +58,7 @@ def main():
     # not incidental numerical dictionary positions. Filter only approved old IDs.
     for shard in index['shards']:
         rows.extend(row for row in read(ROOT / f'public/salaries/people/{shard}.json.gzip') if row[6] in baseline['sourceDefinitions'])
+    rows.extend(retired_compiled_rows(index))
     decoded = (observation(index['employers'][r[4]][3], index['years'][r[5]], *r[:4], r[6], r[7]) for r in rows)
     restored = inverse_corrections(decoded, corrections)
     for row, old in zip(rows, restored):
