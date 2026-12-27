@@ -18,12 +18,15 @@ export const NATION_LANGUAGES = inOrder(NATIONS.flatMap((nation) => nation.langu
 export const NATION_COUNCILS = inOrder(NATIONS.flatMap((nation) => nation.tribalCouncils))
 export const NATION_SHOW_OPTIONS = [
   { value: 'all', label: 'All Nations' },
-  { value: 'logo', label: 'With a logo' },
-  { value: 'open', label: 'Logo not yet collected' }
+  { value: 'logo', label: 'With artwork' },
+  { value: 'vector', label: 'With a source vector' },
+  { value: 'drawing', label: 'With a reconstruction' },
+  { value: 'review', label: 'Needs closer review' },
+  { value: 'open', label: 'Artwork not yet collected' }
 ]
 // Both orders run A to Z; by default the Nations with a logo come before the rest.
 export const NATION_SORT_OPTIONS = [
-  { value: 'logo', label: 'Logos first' },
+  { value: 'logo', label: 'Artwork first' },
   { value: 'name', label: 'Name, A to Z' }
 ]
 
@@ -44,8 +47,10 @@ export const nationById = (id) => byId.get(String(id ?? '')) ?? null
 export const nationPlace = (nation, extra = {}) => ({
   view: 'first-nations', ...(nation ? { nation: typeof nation === 'object' ? nation.id : nation } : {}), ...extra
 })
-/** A held vector opens first, then the order in the research, which puts each Nation's main logo first. */
-export const primaryNationLogo = (nation) => nation.logos.find((logo) => logo.isVector) ?? nation.logos[0] ?? null
+export { primaryNationLogo, nationDesigns } from './primaryLogo.js'
+// Prefer the published vector. The card for a bitmap uses the drawing,
+// while PGMaps and the publisher download continue to use the published file.
+export const nationPreview = (logo) => logo.reconstruction?.previewFile ?? logo.previewFile
 /** The village governments of a nation-level government. */
 export const nationMembers = (nation) => NATIONS.filter((other) => other.partOf === nation.id)
 
@@ -64,6 +69,9 @@ export const searchNations = ({ query = '', language = '', council = '', show = 
     if (language && !nation.languageGroups.includes(language)) return false
     if (council && !nation.tribalCouncils.includes(council)) return false
     if (show === 'logo' && !nation.logos.length || show === 'open' && nation.logos.length) return false
+    if (show === 'vector' && !nation.logos.some(logo => logo.isVector)) return false
+    if (show === 'drawing' && !nation.logos.some(logo => logo.reconstruction)) return false
+    if (show === 'review' && !nation.logos.some(logo => logo.reconstruction?.attention)) return false
     const text = searchText.get(nation.id)
     return words.every((word) => text.includes(word))
   })
@@ -92,6 +100,7 @@ export const nationOtherNames = (nation) => {
 export const nationSources = (nation) => {
   const sources = [
     ...(nation.website ? [{ title: `${nation.name} website`, url: nation.website }] : []),
+    ...(nation.logoUse ? [nation.logoUse] : []),
     ...nation.logos.map((logo) => ({ title: `${logo.publisher}: ${logo.kindLabel.toLowerCase()} source`, url: logo.sourcePage })),
     ...nation.acknowledgement.map(({ url }) => ({ title: `Acknowledgement wording (${new URL(url).hostname.replace(/^www\./, '')})`, url })),
     ...(nation.federalName ? [{
@@ -106,5 +115,7 @@ export const nationSources = (nation) => {
 export const NATION_COUNTS = {
   nations: NATIONS.length,
   withLogos: NATIONS.filter((nation) => nation.logos.length).length,
+  vectors: NATIONS.filter(nation => nation.logos.some(logo => logo.isVector)).length,
+  drawings: NATIONS.reduce((count, nation) => count + nation.logos.filter(logo => logo.reconstruction).length, 0),
   logos: NATIONS.reduce((sum, nation) => sum + nation.logos.length, 0)
 }

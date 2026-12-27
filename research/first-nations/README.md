@@ -59,7 +59,7 @@ Rules for every file:
   from. Tahltan's come from the Tahltan Central Government. No other site was used.
 - **Byte-exact.** A file is kept as it was served, with its address, SHA-256 and date.
 - **As published.** `ground` says whether the file was drawn for a light or a dark ground, and the
-  view gives it that ground in both themes. No logo is recoloured, redrawn or trimmed.
+  view gives it that ground in both themes. Published files remain intact alongside separate PofBC studies.
 - **No interpretation.** The records say where a logo was published. What a crest means, and who may
   use it, is for the Nation to say.
 - **No adoption dates.** The date is when the file was seen, not when the logo was adopted.
@@ -69,6 +69,16 @@ Rules for every file:
 
 Each logo belongs to the Nation that published it. If a Nation asks for its logo to be changed or
 removed, delete the file, change the record's status and rebuild.
+
+## Artwork review on 27 December 2026
+
+All 210 records were checked. The [catalogue](CATALOGUE.md) preserves the 178 published files available here for 165 governments. Eighteen source vectors open directly. For each of the other 160 files, the record opens on a preliminary vector study with the original, a 50% overlay, a comparison note and separate downloads. The two SVG files that embed bitmaps are in this latter group. The view keeps the light or dark ground specified by the publisher.
+
+The [study inventory](reconstructions.json) records source and drawing digests. The review filter covers 97 drawings across 94 records. It calls attention to such details as small lettering, crests on a narrow header, and features blurred by a small source. Every reconstruction remains unofficial. Ask the Nation before using it.
+
+Haida Nation, Kitsumkalum, Lyackson and Tobacco Plains each have a second layout that uses a component from another source in the same record. Follow the links under each drawing in either direction. Each exported SVG contains its own paths. A shared group names its source and carries that source’s SHA-256. The build checks the reference, publisher record and embedded group. The [PGMaps index](../../public/first-nations/logos.json) still points to the published files.
+
+A follow-up review found additional material for 19 governments and more variants for others. [Open leads](open-leads-2026-12-27.md) separates those 19 from the 26 still needing a first-party example. The wider review had 322 source files, including 144 additions that are absent from this branch. The catalogue only counts available originals. Some of the drawing instructions retain measurements for these further variants.
 
 ## Rebuilding
 

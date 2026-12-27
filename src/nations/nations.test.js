@@ -2,10 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { artworkLinks, versionName } from './logoVariants.js'
 import { fireDepartmentById } from '../fire/departments.js'
 import {
   ACKNOWLEDGEMENT_KINDS, LOGO_STATUS_NOTES, NATIONS, NATION_COUNCILS, NATION_COUNTS, NATION_LANGUAGES, NATION_PLACE_KEYS,
-  nationById, nationMembers, nationOtherNames, nationPlace, nationSources, primaryNationLogo, searchNations
+  nationById, nationDesigns, nationPreview, nationMembers, nationOtherNames, nationPlace, nationSources, primaryNationLogo, searchNations
 } from './nations.js'
 
 const repo = (path) => new URL(`../../${path}`, import.meta.url)
@@ -84,7 +85,7 @@ test('every logo is a held file with its recorded hash, a preview, a ground and 
       // A sighting dates the file, never the logo's adoption (AGENTS.md, Logo dates).
       for (const key of ['adoption', 'adoptionDate', 'adopted']) assert.equal(logo[key], undefined, logo.id)
       if (logo.isVector) assert.ok(logo.format === 'svg' && !logo.containsRaster, logo.id)
-      // Shown as published: no display copy stands in for the Nation's own colours.
+      // The published file always remains available in its own colours.
       assert.equal(logo.display, undefined, logo.id)
     }
     assert.equal(Boolean(primaryNationLogo(nation)), nation.logos.length > 0, nation.id)
@@ -120,5 +121,88 @@ test('each page cites its sources once, and lists no other name twice', () => {
     assert.ok(urls.every(web), nation.id)
     const names = nationOtherNames(nation)
     assert.ok(!names.includes(nation.name) && new Set(names).size === names.length, nation.id)
+  }
+})
+
+test('each design opens on a source vector or a separate, traceable reconstruction', () => {
+  const directory = new Set(readdirSync(repo('public/first-nations/reconstructions')))
+  for (const nation of NATIONS) {
+    const designs = nationDesigns(nation)
+    assert.equal(new Set(designs.map(logo => versionName(nation, logo))).size, designs.length, nation.id)
+    if (designs.some(logo => logo.isVector && !logo.detail)) assert.ok(primaryNationLogo(nation).isVector, nation.id)
+    for (const logo of nation.logos) {
+      const drawing = logo.reconstruction
+      assert.equal(Boolean(drawing), !logo.preferredSource && !logo.isVector, logo.id)
+      assert.equal(nationPreview(logo), drawing?.previewFile ?? logo.previewFile)
+      if (logo.preferredSource) {
+        const preferred = designs.find(item => item.id === logo.preferredSource)
+        assert.equal(preferred?.sameDesignAs, logo.id)
+        assert.ok(preferred.comparisonFrame || preferred.reconstruction, logo.id)
+      }
+      if (!drawing) continue
+      assert.equal(drawing.sourceSha256, logo.sha256, logo.id)
+      const files = [[drawing.file, drawing.sha256]]
+      if (drawing.previewSha256) files.push([drawing.previewFile, drawing.previewSha256])
+      else assert.equal(drawing.previewFile, drawing.file)
+      for (const [file, digest] of files) {
+        assert.ok(directory.delete(file.replace('first-nations/reconstructions/', '')), file)
+        assert.equal(createHash('sha256').update(readFileSync(repo('public/' + file))).digest('hex'), digest, file)
+      }
+      const text = readFileSync(repo('public/' + drawing.file), 'utf8')
+      assert.match(text, /preliminary reconstruction/i)
+      assert.match(text, /<path /)
+      assert.doesNotMatch(text, /<(?:\w+:)?(?:script|foreignObject|image|text)\b|\bhref\s*=|data:image/i)
+      const ids = [...text.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
+      assert.equal(ids.length, new Set(ids).size, drawing.file)
+      for (const [, id] of text.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id), `${drawing.file} · ${id}`)
+    }
+  }
+  assert.equal(directory.size, 0, [...directory].join(', '))
+})
+
+test('related artwork links are reciprocal and scoped to the same Nation', () => {
+  for (const nation of NATIONS) {
+    const designs = nationDesigns(nation)
+    for (const logo of designs) {
+      const { sources, uses } = artworkLinks(nation, logo)
+      const components = logo.reconstruction?.shared ?? []
+      assert.equal(components.length, sources.length, logo.id)
+      for (const source of sources) {
+        assert.ok(source !== logo && designs.includes(source), source.id)
+        assert.equal(components.find(part => part.source === source.id).sha256, source.sha256)
+        assert.ok(artworkLinks(nation, source).uses.includes(logo))
+      }
+      for (const related of uses) assert.ok(artworkLinks(nation, related).sources.includes(logo))
+    }
+  }
+  for (const [id, dependent, primary] of [
+    ['haida-nation', 'haida-nation-logo-2', 'haida-nation-logo'],
+    ['kitsumkalum', 'kitsumkalum-logo-2', 'kitsumkalum-emblem'],
+    ['lyackson', 'lyackson-logo', 'lyackson-emblem-2'],
+    ['tobacco-plains', 'tobacco-plains-emblem-2', 'tobacco-plains-logo']
+  ]) {
+    const nation = nationById(id)
+    const design = nation.logos.find(logo => logo.id === dependent)
+    assert.deepEqual(artworkLinks(nation, design).sources.map(s => s.id), [primary])
+  }
+})
+
+test('the artwork filters cover each matching record once', () => {
+  for (const [show, select] of [
+    ['vector', logo => logo.isVector],
+    ['drawing', logo => logo.reconstruction],
+    ['review', logo => logo.reconstruction?.attention]
+  ]) {
+    assert.deepEqual(searchNations({ show, sort: 'name' }), NATIONS.filter(n => n.logos.some(select)), show)
+  }
+})
+
+test('a source lead is separate from a published file or a drawing', () => {
+  for (const nation of NATIONS) {
+    if (!nation.artworkResearch) continue
+    assert.ok(['open', 'located'].includes(nation.artworkResearch.status))
+    assert.ok(nation.artworkResearch.note)
+    assert.equal(nation.logos.length, 0, nation.id)
+    assert.equal(primaryNationLogo(nation), null)
   }
 })

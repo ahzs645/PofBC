@@ -1,7 +1,9 @@
 import { treatyAct } from '../laws/recordLinks.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { Disclosure } from '../site/Disclosure.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink, SourceList } from '../site/SourceList.jsx'
 import { writeHistory } from '../site/browserHistory.js'
@@ -9,14 +11,15 @@ import { assetUrl } from '../site/assetUrl.js'
 import { usePageTitle } from '../site/pageTitle.js'
 import { RecordNotFound } from '../site/RecordNotFound.jsx'
 import { DirectoryFilter, DirectorySearch, DirectoryStatus, DirectoryTools, ShowMore, useShowMore } from '../site/ui/Directory.jsx'
+import { artworkLinks, logoVariant, versionName } from './logoVariants.js'
 import './nations.css'
 import {
   ACKNOWLEDGEMENT_KINDS, ACKNOWLEDGEMENT_TOOL, FEDERAL_LISTING, LOGO_STATUS_NOTES, NATIONS_NOTICE, NATIONS_RESEARCHED, NATION_COUNCILS,
   NATION_COUNTS, NATION_LANGUAGES, NATION_SHOW_OPTIONS, NATION_SORT_OPTIONS,
-  nationById, nationMembers, nationOtherNames, nationPlace, nationSources, primaryNationLogo, searchNations
+  nationById, nationDesigns, nationPreview, nationMembers, nationOtherNames, nationPlace, nationSources, primaryNationLogo, searchNations
 } from './nations.js'
 
-const DESCRIPTION = 'First Nations in British Columbia, with their names, languages and the logos they publish.'
+const DESCRIPTION = 'First Nations in British Columbia, with their names, languages, published artwork and provisional vector reconstructions.'
 const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
 
 const readPlace = () => {
@@ -36,12 +39,13 @@ const preserved = (place) => ({
   ...(place.show !== 'all' ? { 'nation-show': place.show } : {}), ...(place.sort !== 'logo' ? { 'nation-sort': place.sort } : {})
 })
 
-// A Nation's logo is always shown in the colours it was published in. Nothing is recoloured for the
-// dark page, as the gallery does with other vectors: the logo stands on the ground it was drawn for.
+// Keep the ground chosen for each design, including white lettering in a reverse version.
 const Logo = ({ nation, className = '' }) => {
   const logo = primaryNationLogo(nation)
+  const drawing = logo?.reconstruction
   return <div className={`nations__logo ${className}`} data-ground={logo?.ground} data-empty={logo ? undefined : ''}>
-    {logo ? <img src={assetUrl(logo.previewFile)} alt={logo.label} loading="lazy" /> : <span>Logo not yet collected</span>}
+    {logo ? <img src={assetUrl(nationPreview(logo))} alt={logo.label} loading="lazy" /> : <span>Artwork not yet collected</span>}
+    {drawing && <span className="nations__drawing-label">Reconstruction</span>}
   </div>
 }
 
@@ -53,27 +57,68 @@ const NationCard = ({ nation, place }) => <SiteLink className="nations__card" to
   </div>
 </SiteLink>
 
-const sourceBadge = (logo) => `${logo.isVector ? 'Source vector' : 'Published image'} · ${logo.format.toUpperCase()}${logo.width ? ` · ${logo.width} × ${logo.height}` : ''}`
+const sourceBadge = logo => `${logo.isVector ? 'Source vector' : 'Published image'} · ${logo.format.toUpperCase()}${logo.width ? ` · ${logo.width} × ${logo.height}` : ''}`
+const SourceFile = ({ logo }) => <>
+  {logo.notes && <p className="nations__muted">{datesInText(logo.notes)}</p>}
+  <p className="nations__muted">Seen {formatDate(logo.observedDate)} · {logo.publisher}</p>
+  <div className="nations__artwork-links">
+    <a href={assetUrl(logo.file)} download>Download {logo.extraction ? (logo.isVector ? 'source vector' : 'extracted image') : 'original'} ({logo.format.toUpperCase()})</a>
+    <ExternalLink href={logo.sourcePage}>Official source</ExternalLink>
+    {logo.extraction?.method === 'pdf' && <ExternalLink href={logo.sourceUrl}>PDF, page 1</ExternalLink>}
+  </div>
+</>
+
+const LogoArtwork = ({ logo, nation }) => {
+  const drawing = logo.reconstruction
+  const smaller = nation.logos.find(item => item.id === logo.sameDesignAs)
+  const related = artworkLinks(nation, logo)
+  const variant = nation.logos.length > 1 && logoVariant(nation, logo)
+  const linkTo = other => <a key={other.id} href={'#logo-' + other.id}>{versionName(nation, other)}</a>
+  const crop = drawing?.crop && { rect: drawing.crop, width: logo.width, height: logo.height }
+  return <figure id={'logo-' + logo.id} className="nations__artwork">
+    {drawing || logo.comparisonFrame
+      ? <ArtworkComparison source title={logo.label} drawing={assetUrl(drawing?.file ?? logo.file)}
+        reference={assetUrl(drawing ? logo.file : smaller.file)} reverse={logo.ground === 'dark'} crop={crop} frame={logo.comparisonFrame} />
+      : <div className="nations__artwork-image" data-ground={logo.ground}><img src={assetUrl(logo.previewFile)} alt={logo.label} loading="lazy" /></div>}
+    <figcaption>
+      <div className="nations__artwork-meta">
+        <strong>{logo.label}{variant && ' · ' + variant}</strong>
+        {drawing && <span className="nations__badge">Preliminary reconstruction · SVG{drawing.attention && ' · Needs closer review'}</span>}
+        <span className="nations__badge">{sourceBadge(logo)}</span>
+      </div>
+      {drawing && <>
+        <p>{datesInText(drawing.note)}</p>
+        <div className="nations__artwork-links">
+          <a href={assetUrl(drawing.file)} download>Download reconstruction (SVG)</a>
+        </div>
+      </>}
+      {related.sources.length > 0 && <div className="nations__artwork-links">
+        <span>Uses artwork from</span>{related.sources.map(linkTo)}
+      </div>}
+      {related.uses.length > 0 && <div className="nations__artwork-links">
+        <span>Artwork also used in</span>{related.uses.map(linkTo)}
+      </div>}
+      <SourceFile logo={logo} />
+      {smaller && <Disclosure className="nations__other-source" summary={`Same design · ${sourceBadge(smaller)}`}>
+        <div className="nations__artwork-image" data-ground={smaller.ground}><img src={assetUrl(smaller.previewFile)} alt={smaller.label} loading="lazy" /></div>
+        <SourceFile logo={smaller} />
+      </Disclosure>}
+    </figcaption>
+  </figure>
+}
 
 const Logos = ({ nation }) => <section className="nations__section" id="nation-logos" aria-labelledby="nation-logos-title">
-  <div className="nations__section-heading"><h3 id="nation-logos-title">Logos</h3></div>
+  <div className="nations__section-heading"><h3 id="nation-logos-title">Artwork</h3></div>
   {nation.logos.length
     ? <>
-      <div className="nations__artworks">{nation.logos.map((logo) => <figure key={logo.id} className="nations__artwork">
-        <div className="nations__artwork-image" data-ground={logo.ground}><img src={assetUrl(logo.previewFile)} alt={logo.label} loading="lazy" /></div>
-        <figcaption>
-          <div className="nations__artwork-meta"><strong>{logo.label}</strong><span className="nations__badge">{sourceBadge(logo)}</span></div>
-          {logo.notes && <p className="nations__muted">{datesInText(logo.notes)}</p>}
-          <p className="nations__muted">Seen {formatDate(logo.observedDate)} · published by {logo.publisher}</p>
-          <div className="nations__artwork-links">
-            <a href={assetUrl(logo.file)} download>Download {logo.format.toUpperCase()}</a>
-            <ExternalLink href={logo.sourcePage}>Official source</ExternalLink>
-          </div>
-        </figcaption>
-      </figure>)}</div>
+      {nation.logoUse && <p className="nations__notice"><ExternalLink href={nation.logoUse.url}>{nation.logoUse.title}</ExternalLink></p>}
+      <div className="nations__artworks">{nationDesigns(nation).map(logo => <LogoArtwork key={logo.id} logo={logo} nation={nation} />)}</div>
       <p className="nations__notice">{NATIONS_NOTICE}</p>
     </>
-    : <p className="nations__empty">{LOGO_STATUS_NOTES[nation.logoStatus]}{nation.logoNote ? ` ${nation.logoNote}` : ''}</p>}
+    : <div className="nations__empty">
+      {nation.artworkResearch?.status === 'located' && <strong>Source located · file pending</strong>}
+      <p>{nation.artworkResearch?.note ?? [LOGO_STATUS_NOTES[nation.logoStatus], nation.logoNote].filter(Boolean).join(' ')}</p>
+    </div>}
 </section>
 
 const Fact = ({ label, children }) => <div><dt>{label}</dt><dd>{children}</dd></div>
@@ -118,7 +163,7 @@ const NationDetail = ({ nation, place }) => <article className="nations__detail"
     </div>
   </div><Logo nation={nation} className="nations__hero-logo" /></header>
   <nav className="nations__section-nav" aria-label="Nation sections">
-    <a href="#nation-logos">Logos</a><a href="#nation-about">About</a>
+    <a href="#nation-logos">Artwork</a><a href="#nation-about">About</a>
     {nation.acknowledgement.length > 0 && <a href="#nation-acknowledgement">Acknowledgement</a>}
     <a href="#nation-sources">Sources</a>
   </nav>
@@ -161,7 +206,7 @@ export const FirstNationsView = () => {
         <option value="">All</option>
         {NATION_COUNCILS.map((council) => <option key={council} value={council}>{council}</option>)}
       </DirectoryFilter>
-      <DirectoryFilter label="Logo" value={place.show} onChange={(show) => changeFilters({ show })}>
+      <DirectoryFilter label="Artwork" value={place.show} onChange={(show) => changeFilters({ show })}>
         {NATION_SHOW_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
       </DirectoryFilter>
       {/* With only logos, or only Nations without one, both orders are the same. */}
@@ -169,16 +214,17 @@ export const FirstNationsView = () => {
         {NATION_SORT_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
       </DirectoryFilter>
     </DirectoryTools>
-    <DirectoryStatus count={`${plural(results.length, 'record')}${place.query ? ` matching “${place.query}”` : ''}${logosFirst ? ` · ${withLogo} with a logo, shown first` : ''}`}
+    <DirectoryStatus count={`${plural(results.length, 'record')}${place.query ? ` matching “${place.query}”` : ''}${logosFirst ? ` · ${withLogo} with artwork, shown first` : ''}`}
       onClear={filtered && (() => changeFilters({ query: '', language: '', council: '', show: 'all' }))}>
       <time dateTime={NATIONS_RESEARCHED}>Checked {formatDate(NATIONS_RESEARCHED)}</time>
     </DirectoryStatus>
+    <p className="nations__key">Source vectors appear first. Where only an image is available, you can compare the provisional drawing with the original. {NATION_COUNTS.vectors} Nations have source vectors. {NATION_COUNTS.drawings} drawings are available for comparison.</p>
     <h2 className="visually-hidden">First Nations</h2>
     <div className="nations__grid" ref={page.list}>{page.shown.map((nation) => <NationCard key={nation.id} nation={nation} place={place} />)}</div>
     <ShowMore page={page} noun="Nations" />
     {!results.length && <div className="nations__empty"><h3>No matching First Nations</h3><p>Try another spelling, a former name or a language. Accents and apostrophes can be left out.</p></div>}
     <footer className="nations__about">
-      <p className="nations__muted">{NATION_COUNTS.nations} records: the First Nations listed in British Columbia, six of them with offices in Yukon or the Northwest Territories, and the Haida and Nisg̱a’a national governments. {NATION_COUNTS.withLogos} have a logo collected from the Nation’s own site. {NATIONS_NOTICE}</p>
+      <p className="nations__muted">The {NATION_COUNTS.nations} records include the First Nations listed in British Columbia, six with offices in Yukon or the Northwest Territories, and the Haida and Nisg̱a’a national governments. {NATION_COUNTS.withLogos} have artwork collected from the Nation’s own site. {NATIONS_NOTICE}</p>
       <div className="nations__about-links">
         <ExternalLink href={FEDERAL_LISTING.url}>Federal First Nations listing</ExternalLink>
         <ExternalLink href={ACKNOWLEDGEMENT_TOOL.url}>Land acknowledgement research</ExternalLink>

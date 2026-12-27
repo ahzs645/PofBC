@@ -14,7 +14,7 @@ const server = await createServer({ root, configFile: false, plugins: [react()],
 const previousLocation = globalThis.location
 try {
   const { FirstNationsView } = await server.ssrLoadModule('/src/nations/FirstNationsView.jsx')
-  const { NATIONS, primaryNationLogo } = await server.ssrLoadModule('/src/nations/nations.js')
+  const { NATIONS, nationPreview, primaryNationLogo } = await server.ssrLoadModule('/src/nations/nations.js')
   const render = (params) => {
     globalThis.location = new URL(`https://example.test/PofBC/?${new URLSearchParams({ view: 'first-nations', ...params })}`)
     return renderToStaticMarkup(React.createElement(FirstNationsView))
@@ -46,16 +46,28 @@ try {
     served(html, nation.id)
     const logo = primaryNationLogo(nation)
     if (logo) {
-      assert.ok(html.includes(`src="/PofBC/${logo.previewFile}"`), `${nation.id}: preview`)
+      assert.ok(html.includes(`src="/PofBC/${nationPreview(logo)}"`), `${nation.id}: preview`)
       assert.ok(html.includes(`href="/PofBC/${logo.file}" download`), `${nation.id}: download`)
+      for (const item of nation.logos) {
+        assert.ok(html.includes(`href="/PofBC/${item.file}" download`), item.id)
+        if (item.reconstruction) {
+          assert.ok(html.includes(`src="/PofBC/${item.reconstruction.file}"`), item.id)
+          assert.ok(html.includes(`href="/PofBC/${item.reconstruction.file}" download`), item.id)
+          assert.ok(html.includes('Preliminary reconstruction'), item.id)
+          for (const part of item.reconstruction.shared ?? []) {
+            assert.ok(html.includes(`id="logo-${part.source}"`), item.id)
+            for (const id of [item.id, part.source]) assert.ok(html.includes(`href="#logo-${id}"`), item.id)
+          }
+        }
+      }
       assert.ok(html.includes('Ask the Nation before using it.'), `${nation.id}: whose logo it is`)
     } else {
-      assert.ok(html.includes('Logo not yet collected'), `${nation.id}: empty plate`)
+      assert.ok(html.includes('Artwork not yet collected'), `${nation.id}: empty plate`)
     }
   }
   assert.ok(render({ nation: 'not-a-nation' }).includes('First Nation not found'))
   assert.ok(render({ 'nation-query': 'zzzz-no-such-nation' }).includes('No matching First Nations'))
-  console.log(`Rendered the directory and ${NATIONS.length} Nations' pages; ${withLogo} show a logo.`)
+  console.log(`Rendered the directory and ${NATIONS.length} Nations' pages; ${withLogo} show artwork.`)
 } finally {
   globalThis.location = previousLocation
   delete globalThis.history
