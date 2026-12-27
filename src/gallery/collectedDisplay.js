@@ -21462,5 +21462,35 @@ export const COLLECTED_DISPLAY = {
    "preserveCanvas": true,
    "palette": true
   }
+ },
+ "redrawn-municipal-anmore-handbook-2025-social-stacked-tagline": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-anmore-handbook-2025-social-stacked-tagline.light.svg",
+   "aspect": 0.9302,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-anmore-handbook-2025-social-stacked-tagline.dark.svg",
+   "aspect": 0.9302,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-municipal-anmore-handbook-2025-social-short-colour": {
+  "light": {
+   "file": "identity-display/redrawn-municipal-anmore-handbook-2025-social-short-colour.light.svg",
+   "aspect": 1.1333,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-municipal-anmore-handbook-2025-social-short-colour.dark.svg",
+   "aspect": 1.1333,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
  }
 }
