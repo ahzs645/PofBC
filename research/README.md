@@ -318,6 +318,6 @@ left out or conflicts (`INTEGRATION.md`). Its `convert.py` runs after the Round 
 - `history/responsible-legislative-library-2026-12-27.json`
 - `history/bodies-legislative-library-2026-12-27.json`
 
-It also corrects 58 held values and adds dated parents and first sightings to the sub-agencies. One
+It also corrects 60 held values and adds dated parents and first sightings to the sub-agencies. One
 convention is new: a **ministry seen answering for a body on one date** (`coverage:
 "observation_only"` in `responsible-*.json`), which was already the form for a sub-agency's parents.

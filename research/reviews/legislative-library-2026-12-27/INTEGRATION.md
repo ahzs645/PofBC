@@ -25,7 +25,7 @@ The Land Title and Survey Authority is a related body, not a drawn one, so its d
 record in `src/government/relatedBodies.js`. The 1976 PRHC report that the November review could not
 retrieve is now cited on its event in `atlas/events-prhc-2026-11-12.json` (E3).
 
-58 held values were corrected. The converter prints each one when it changes it, and each corrected
+60 held values were corrected. The converter prints each one when it changes it, and each corrected
 record cites its new source.
 
 ## A ministry seen on one date
@@ -59,8 +59,11 @@ the volume itself describes.
 - **BC Rail Ltd.'s purchase of the railway:** 19 June 1984 by its audited statements; the Environmental
   Appeal Board's later account gives 12 June.
 - **Vancouver Wharves' price** is stated two ways, both on the event.
-- **Royal BC Museum:** the October 1976 paper puts it under the Provincial Secretary and Travel
-  Industry, against the held period to December 1977. The period is kept and the observation noted.
+- **Royal BC Museum:** the October 1976 paper puts it under the Provincial Secretary, against a held
+  period under Recreation and Conservation to December 1977. Settled from the public accounts: vote 242 of
+  Recreation and Conservation for all of 1975/76, then vote 170 of the Provincial Secretary for all of
+  1976/77. The change is drawn on 1 April 1976, the start of that fiscal year, as an assumption: the day of
+  the move has not been found. OIC 3159/1977, the order behind the held December 1977, is dated 13 October 1977.
 - **Ombudsman:** operating from 1 July 1979 (the 1994 report) and opened 1 October 1979 are both kept.
 
 ## Left out
