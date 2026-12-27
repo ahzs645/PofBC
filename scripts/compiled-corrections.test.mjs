@@ -1,4 +1,4 @@
-// The 27 December 2026 corrections: five compiled groups that carried another employer's or another
+// The 27 December 2026 corrections: six compiled groups that carried another employer's or another
 // year's pay, replaced by the employers' own filings.
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -49,6 +49,13 @@ test('the corrected employer-years show only their own filing, and the nil year 
   assert.match(nil.notes[0], /reported no employees/)
 })
 
+test('the museum’s 2023/24 shows only that year’s filing', () => {
+  const rows = published('royal-bc-museum', '2023/24')
+  assert.equal(rows.length, 55)
+  assert.ok(rows.every((row) => row[5] === 'continuation-crowns-royal-bc-museum-2023-24'))
+  assert.equal(coverage('royal-bc-museum', '2023/24').repeatedRows, undefined)
+})
+
 test('Community Living BC keeps its own 2020/21 schedule and none of it is shown under Columbia Basin Trust', () => {
   const own = published('community-living-bc', '2020/21').filter((row) => row[5] === 'additional-source-clbc-2020-21-employees')
   assert.equal(own.length, 306)
@@ -58,12 +65,12 @@ test('Community Living BC keeps its own 2020/21 schedule and none of it is shown
 
 test('earlier reviews see the retired rows again, and only those', () => {
   const retired = manifest.retiredPublishedCompiledGroups
-  assert.equal(retired.reduce((sum, group) => sum + group.rows, 0), 1064)
+  assert.equal(retired.reduce((sum, group) => sum + group.rows, 0), 1097)
   const people = json('public/salaries/people/index.json')
   const at = people.employers.findIndex((entry) => entry[3] === 'columbia-power')
   const live = published('columbia-power', '2019/20').map(([name, position, pay, expenses, year, source, page]) => [name, position, pay, expenses, at, year, source, page])
   const before = rowsBeforeCompiledCorrections(live, people, root)
-  assert.equal(before.length, 1064, 'the new schedule is left out and every retired row is back')
+  assert.equal(before.length, 1097, 'the new schedule is left out and every retired row is back')
   assert.equal(before.filter((row) => row[4] === at).length, 8)
   assert.throws(() => rowsBeforeCompiledCorrections([...live, before.find((row) => row[4] === at)], people, root), /still published/)
 })

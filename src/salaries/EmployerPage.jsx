@@ -14,6 +14,7 @@ import { formatDate } from '../site/dates.js'
 import { displayName, EMPLOYER_LAYOUT, personKey, withoutCompiledRepeats } from './people.js'
 import { employerNameKeys } from './nameLinks.js'
 import { meanMoney, titleKey, titleLabel, titleRecords } from './positions.js'
+import { countedRows } from './repeats.js'
 import { categoryCoverage, coverageAt, expenseLabel, openingYear, scopeLabel } from './coverage.js'
 import { DisclosureSummary } from './DisclosureEvidence.jsx'
 import { formatMoney as money, formatSummaryMoney as summary, medianMoney as median } from './money.js'
@@ -95,11 +96,11 @@ export const EmployerPage = ({ entry, onCompare, onCouncil, years, sources, year
     const key = personKey(row[0] ?? '')
     return nameLinks?.get(key) ?? key
   }, [nameLinks])
-  // A compiled copy of a payment the employer's own report discloses, under the same name or a
-  // joined spelling, is listed once: the report's record stays.
+  // A compiled copy of a payment the employer's own report discloses is listed once: the report's
+  // record stays, and the year's count is the published one (repeats.js).
   const rows = useMemo(() => {
     if (!cadRows) return null
-    return withoutCompiledRepeats(cadRows, sources, undefined, { layout: EMPLOYER_LAYOUT, nameKey })
+    return withoutCompiledRepeats(countedRows(cadRows, sources), sources, undefined, { layout: EMPLOYER_LAYOUT, nameKey })
   }, [cadRows, sources, nameKey])
   const foreignRows = useMemo(() => sourceRows?.filter((row) => !isCadEmployer(row, entry.slug, years, sources)) ?? [], [sourceRows, entry.slug, years, sources])
   const [failed, setFailed] = useState(false)

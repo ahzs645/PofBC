@@ -9,7 +9,7 @@
     "pdfPage"
   ],
   "coverageNotes": [
-    "Official schedules replacing five compiled groups that carried another employer’s or another year’s pay."
+    "Official schedules replacing six compiled groups that carried another employer’s or another year’s pay."
   ],
   "sources": [
     {
@@ -563,6 +563,27 @@
       "kind": "wrong-reporting-year",
       "reason": "The 223 compiled rows are a misread copy of the university’s 223-row 2021/22 schedule: 218 pay amounts are identical and the other five differ by one misread digit. None of the 223 name and pay pairs is in the 2020/21 filing.",
       "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "royal-bc-museum",
+      "compiledYear": "2023/24",
+      "replacementYear": "2022/23",
+      "sourceIds": [
+        "continuation-crowns-royal-bc-museum-2022-23"
+      ],
+      "sourceSha256": {
+        "continuation-crowns-royal-bc-museum-2022-23": "24c874447dcef23606c91848b61b211b6c72fd7d278e04fa4ac88a9cf2a7fb5d"
+      },
+      "sourceDataSha256": {
+        "continuation-crowns-royal-bc-museum-2022-23": "ee71a018b9d7295d2344a1ea7fafc158b81a24cd0a3be598d4d62ab9cbafdcc1"
+      },
+      "retainPositions": [],
+      "expectedRows": 33,
+      "expectedRetainedRows": 0,
+      "selectedRowsSha256": "1a4029d3be76b51dd403fc7379077d325538ab0109d8f22d2dfa18aa6d39f673",
+      "kind": "wrong-reporting-year",
+      "reason": "The 33 compiled rows are the museum’s 33-row 2022/23 schedule in whole dollars. None of the 33 name and pay pairs is in the 2023/24 filing, which names 55 employees and was already published.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
     }
   ],
   "retiredPublishedCompiledGroups": [
@@ -614,6 +635,16 @@
       "rowMultisetSha256": "19bcfe58f78f8adbaba77169ee5851db840dfad59407cac6d1fa9bb4b10ae957",
       "selectedRowsSha256": "3f554ff0afe39fda0364fab52f8d95a798e2aebe39962718b3bc9d4cf90f15ab",
       "reason": "All 12 compiled rows are Innovate BC’s 2022/23 schedule, matching its filing on every name, amount and expense. None is in the 2023/24 filing.",
+      "evidence": "compiled-corrections-2026-12-27/comparison.json"
+    },
+    {
+      "employerSlug": "royal-bc-museum",
+      "year": "2023/24",
+      "sourceId": "pssdb-2026-10-22",
+      "rows": 33,
+      "rowMultisetSha256": "5db45259babf4912d761e1795e7656bda0f3fae50fa7675eadf27474a77cb135",
+      "selectedRowsSha256": "1a4029d3be76b51dd403fc7379077d325538ab0109d8f22d2dfa18aa6d39f673",
+      "reason": "The 33 compiled rows are the museum’s 33-row 2022/23 schedule in whole dollars. None of the 33 name and pay pairs is in the 2023/24 filing, which names 55 employees and was already published.",
       "evidence": "compiled-corrections-2026-12-27/comparison.json"
     }
   ]

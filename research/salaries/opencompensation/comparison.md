@@ -4,7 +4,7 @@ Observed 2026-11-04T20:33:23Z. Status: **filtered-directory-compared-periods-unv
 
 The [published employer directory](https://www.opencompensation.org/british-columbia/employer) contains **158 published names** selected by its minimum of 15 positive compensation records and latest period per name. **158 names map to 119 PofBC employer IDs**; 0 are unmatched and 0 are ambiguous. Employer IDs are the repository's identities, not an independent legal-entity census.
 
-The comparison reconciles **1,465,748 PofBC disclosure observations**, including **1,238,448 official-source observations** and **227,300 compiled observations**, across **281 employers** and **1284 populated employer/periods**. These totals span different years and scopes from the external table and are not subtracted.
+The comparison reconciles **1,465,715 PofBC disclosure observations**, including **1,238,448 official-source observations** and **227,267 compiled observations**, across **281 employers** and **1284 populated employer/periods**. These totals span different years and scopes from the external table and are not subtracted.
 
 The saved site coverage statement reports **171,863 B.C. salary records** under **2023-2024**. Its national record total also includes other provinces and physician-payment datasets. The B.C. latest snapshot does not imply continuous annual coverage.
 
@@ -217,5 +217,5 @@ npm run check:opencompensation
 
 [Detailed comparison](comparison.json) · [Directory comparison CSV](comparison.csv) · [Observed input](observed-snapshot.json) · [Methods and source findings](README.md)
 
-Repository salary input SHA-256: `2804863df6a066c87f4db74e175645a2e6283df55a0a1925fed3222bd74648d9`.
+Repository salary input SHA-256: `c080a30ad0d8fa34e6c79b346dba1df0d6eb3182c0b8db33260cc96a9d0d566c`.
 Saved directory input SHA-256: `3c3a0fb9ef04e42aa58d4ea5f5d20084dc92fbdc6fe3162fc9eb336d6dec7f24`.

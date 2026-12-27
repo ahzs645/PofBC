@@ -313,6 +313,10 @@ def main():
     clbc_source, clbc = accepted("follow-through-clbc", "additional-source-clbc-2020-21-employees")
     rru_source, rru = accepted("follow-through-rru", "rru-sofi-2021-22-employees")
     cam_source, cam = accepted("continuation-education", "camosun-sofi-2022-23-employees")
+    museum_source, museum = accepted("continuation-crowns", "continuation-crowns-royal-bc-museum-2022-23")
+    _, museum_own = accepted("continuation-crowns", "continuation-crowns-royal-bc-museum-2023-24")
+    # The museum prints cents and the compilation whole dollars.
+    dollars = lambda rows: [[*r[:3], round(r[3]), None if r[4] is None else round(r[4]), *r[5:]] for r in rows]
     innovate, totals = extract(open_pdf(args.pdfs, INNOVATE_2022_23), INNOVATE_2022_23)
     require(totals == [list(INNOVATE_2022_23["controls"].values())] == [[sum(r[3] for r in innovate), sum(r[4] or 0 for r in innovate)]],
             "Innovate BC 2022/23: rows do not equal the printed totals")
@@ -334,6 +338,10 @@ def main():
                                                               sha256=INNOVATE_2022_23["sha256"], pages=list(INNOVATE_2022_23["pages"])),
                              match=compare(group("innovate-bc", "2023/24")[0], innovate),
                              againstOwnFiling=compare(group("innovate-bc", "2023/24")[0], extracted["innovate-bc-2023-24"]))
+    ran["royal-bc-museum"] = dict(year="2023/24", rowsBelongTo=dict(employer="royal-bc-museum", year="2022/23", sourceId=museum_source["id"]),
+                                 comparedIn="whole dollars",
+                                 match=compare(group("royal-bc-museum", "2023/24")[0], dollars(museum)),
+                                 againstOwnFiling=compare(group("royal-bc-museum", "2023/24")[0], dollars(museum_own)))
     for slug in ("columbia-basin-trust", "columbia-power", "camosun-college", "innovate-bc"):
         match = ran[slug]["match"]
         require(match["compiledRows"] == match["scheduleRows"] == match["sameNamePayAndExpenses"], f"{slug}: compiled rows are not that schedule")
@@ -344,12 +352,14 @@ def main():
         "royal-roads-university": "The 223 compiled rows are a misread copy of the university’s 223-row 2021/22 schedule: 218 pay amounts are identical and the other five differ by one misread digit. None of the 223 name and pay pairs is in the 2020/21 filing.",
         "camosun-college": "All 515 compiled rows repeat the college’s 2022/23 schedule, matching on every name, amount and expense. The 2023/24 filing lists 594 employees.",
         "innovate-bc": "All 12 compiled rows are Innovate BC’s 2022/23 schedule, matching its filing on every name, amount and expense. None is in the 2023/24 filing.",
+        "royal-bc-museum": "The 33 compiled rows are the museum’s 33-row 2022/23 schedule in whole dollars. None of the 33 name and pay pairs is in the 2023/24 filing, which names 55 employees and was already published.",
     }
     evidence = f"{NAME}/comparison.json"
     replacements, retired = [], []
     targets = {"columbia-basin-trust": ("2020/21", sources["columbia-basin-trust-2020-21"], "wrong-employer"),
                "columbia-power": ("2019/20", sources["columbia-power-2019-20"], "wrong-reporting-year"),
-               "royal-roads-university": ("2021/22", rru_source, "wrong-reporting-year")}
+               "royal-roads-university": ("2021/22", rru_source, "wrong-reporting-year"),
+               "royal-bc-museum": ("2022/23", museum_source, "wrong-reporting-year")}
     for slug, reason in reasons.items():
         year = ran[slug]["year"]
         rows, pin = group(slug, year)
@@ -364,7 +374,7 @@ def main():
                                      retainPositions=[], expectedRows=len(rows), expectedRetainedRows=0, selectedRowsSha256=selected,
                                      kind=kind, reason=reason, evidence=evidence))
     manifest = dict(version=1, rowSchema=["employerSlug", "name", "position", "remuneration", "expenses", "pdfPage"],
-                    coverageNotes=["Official schedules replacing five compiled groups that carried another employer’s or another year’s pay."],
+                    coverageNotes=["Official schedules replacing six compiled groups that carried another employer’s or another year’s pay."],
                     sources=list(sources.values()), aggregateOnlySources=[nil], compiledReplacements=replacements, retiredPublishedCompiledGroups=retired)
     pretty = lambda value: (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
     outputs["sources.json"] = pretty(manifest)

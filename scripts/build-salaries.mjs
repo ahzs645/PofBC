@@ -8,6 +8,7 @@ import { gunzipSync } from 'node:zlib'
 import { gzipPublished } from './lib/gzip-content.mjs'
 import { surnameShard } from '../src/salaries/people.js'
 import { titleKey, titleShard } from '../src/salaries/positions.js'
+import { compiledRepeats, countedRows } from '../src/salaries/repeats.js'
 import { pooledGrowth, stayerRaises, typicalRaise } from '../src/salaries/growth.js'
 import { BODIES, EMPLOYER_ALIASES, bodyOfEmployer, canonicalSlug, employerSector, employerSlug, sectorOf } from './lib/salary-employers.mjs'
 import { governmentSalaryPeriods, salaryIndexModule } from './lib/salary-government.mjs'
@@ -247,6 +248,9 @@ const years = labels.map((label) => ({ label, slug: yearSlug(label), periodType:
 const yearAt = new Map(labels.map((label, at) => [label, at]))
 const bySlug = new Map()
 for (const row of rows) { if (!bySlug.has(row.slug)) bySlug.set(row.slug, []); bySlug.get(row.slug).push(row) }
+// Compiled copies of payments the employer's own report discloses (src/salaries/repeats.js): published, not counted.
+const readRow = (row) => ({ name: row.name, position: row.position, pay: row.pay, year: row.year, source: row.sourceId })
+const repeatOf = new Map([...bySlug.values()].flatMap((list) => [...compiledRepeats(list, sources, readRow)]))
 const audit = {
   version: 1, baseline: { rows: baseline.length, employers: snapshot.employers.length, years: snapshot.years, commit: baselineManifest.repositoryCommit },
   imports: importStats, legacyRowsRetained: legacyRetained.length, officialRows: official.length,
@@ -274,7 +278,9 @@ try {
     const periodTypes = new Set(list.map((row) => sources[row.sourceId]?.periodType).filter((type) => ['calendar', 'fiscal'].includes(type)))
     if (!periodTypes.size) for (const row of list) periodTypes.add(reportingPeriodType(row.year))
     const coverage = labels.map((label) => {
-      const subset = list.filter((row) => row.year === label)
+      const held = list.filter((row) => row.year === label)
+      const subset = held.filter((row) => !repeatOf.has(row))
+      const repeatedRows = held.length - subset.length
       const sourceLeads = sourceLeadsFor(catalog, slug, label)
       if (!subset.length) {
         const aggregate = aggregateSources.find((entry) => entry.employerSlug === slug && entry.year === label)
@@ -285,13 +291,13 @@ try {
         if (!sourceLeads.length && !excluded.has(`${slug}|${label}`) && !periodTypes.has(reportingPeriodType(label))) return {
           status: 'not-applicable', sourceIds: [], sourceLeads: [], rows: 0, namedRows: 0, positions: 0, duplicateRows: 0,
           notes: ['This label uses a different reporting-period type from this employer’s imported sources. Use its corresponding calendar or fiscal periods.'] }
-        const held = deferred.filter((entry) => (entry.slug ?? entry.employerSlug) === slug && entry.year === label)
+        const heldSources = deferred.filter((entry) => (entry.slug ?? entry.employerSlug) === slug && entry.year === label)
         const heldLeads = sourceLeads.filter((entry) => ['held-for-review', 'held-unparsed', 'scope-review-required'].includes(entry.status))
-        return { status: held.length || heldLeads.length || excluded.has(`${slug}|${label}`) ? 'excluded' : hasLocatedSource(sourceLeads) ? 'source-found' : 'missing', sourceIds: held.map((entry) => entry.sourceId).filter((id) => sources[id]), sourceLeads, scope: held.length || hasLocatedSource(sourceLeads) ? 'employee-remuneration' : undefined,
+        return { status: heldSources.length || heldLeads.length || excluded.has(`${slug}|${label}`) ? 'excluded' : hasLocatedSource(sourceLeads) ? 'source-found' : 'missing', sourceIds: heldSources.map((entry) => entry.sourceId).filter((id) => sources[id]), sourceLeads, scope: heldSources.length || hasLocatedSource(sourceLeads) ? 'employee-remuneration' : undefined,
           rows: 0, namedRows: 0, positions: 0, duplicateRows: 0,
-          notes: held.length ? held.map((entry) => entry.reason ?? 'The source was found but held for reconciliation; its records are not published here.') : heldLeads.length ? heldLeads.map((entry) => entry.nextAction) : hasLocatedSource(sourceLeads) ? ['A potential official source has been located, but its employee records have not yet passed extraction and validation.'] : ['No imported records for this employer and year; this is not evidence that it had no employees.'] }
+          notes: heldSources.length ? heldSources.map((entry) => entry.reason ?? 'The source was found but held for reconciliation; its records are not published here.') : heldLeads.length ? heldLeads.map((entry) => entry.nextAction) : hasLocatedSource(sourceLeads) ? ['A potential official source has been located, but its employee records have not yet passed extraction and validation.'] : ['No imported records for this employer and year; this is not evidence that it had no employees.'] }
       }
-      const sourceIds = [...new Set(subset.map((row) => row.sourceId))].sort()
+      const sourceIds = [...new Set(held.map((row) => row.sourceId))].sort()
       const details = sourceIds.map((id) => sources[id])
       const isLegacy = details.some((detail) => detail.sourceKind === 'compiled' || detail.scope === 'compiled-unverified')
       const scope = slug === 'bc-investment-management-corporation' && label === '2023/24' && isLegacy ? 'executive-only' : details.every((detail) => detail.scope === details[0].scope) ? details[0].scope : 'mixed-disclosure'
@@ -304,33 +310,37 @@ try {
         ...(isLegacy ? compiledNotes : []), ...details.flatMap((detail) => detail.notes ?? []),
         ...(scope === 'executive-only' ? ['Executive positions only; this is not a full employee disclosure.'] : []),
         ...(duplicates.duplicateRows ? [`${duplicates.duplicateRows} identical-looking extra rows require source review; totals include these rows.`] : []),
+        ...(repeatedRows ? [`${repeatedRows} compiled copies of payments in the employer’s own report are kept with the records and not counted again.`] : []),
         ...(subset.some((row) => row.name && !row.name.includes(',')) ? ['Some source names lack a verified surname/given-name separator; matches across years may be incomplete.'] : []),
         ...(scope === 'mixed-disclosure' ? ['Includes separate disclosure categories. Select a category to compare records with the same coverage rules.'] : [])
       ])]
       return { status: 'available', scope, sourceIds, sourceLeads, periodType: isLegacy ? 'unverified' : reportingPeriodType(label), periodStart: periods.size === 1 ? details[0].periodStart ?? null : null, periodEnd: periods.size === 1 ? details[0].periodEnd ?? null : null,
         threshold: thresholds.size === 1 ? details[0].threshold : null, rows: subset.length, namedRows: subset.filter((row) => row.name).length,
         thresholdComparison: thresholds.size === 1 && thresholdComparisons.size === 1 ? details[0].thresholdComparison ?? null : null,
-        positions: subset.filter((row) => row.position).length, ...duplicates, notes }
+        positions: subset.filter((row) => row.position).length, ...duplicates, ...(repeatedRows ? { repeatedRows } : {}), notes }
     })
     const exported = list.map((row) => [row.name, row.position, row.pay, row.expenses, yearAt.get(row.year), row.sourceId, row.page ?? null])
       .sort((a, b) => a[4] - b[4] || b[2] - a[2] || String(a[0]).localeCompare(String(b[0])) || String(a[1]).localeCompare(String(b[1])))
     write(`employers/${slug}.json.gzip`, exported, true)
     employerList.push({ ...info, counts: coverage.map((entry) => entry.rows), repeated: index.repeated.filter((entry) => entry.employer === slug).map((entry) => entry.year), coverage })
     if (!info.body) index.unmatched[slug] = list.length
-    for (const period of governmentSalaryPeriods({ info, exported, coverage, years, sources })) {
+    for (const period of governmentSalaryPeriods({ info, exported: countedRows(exported, sources), coverage, years, sources })) {
       write(`${period.slug}/${info.body}.json`, period.data)
       ;(index.bodies[info.body] ??= {})[period.slug] = period.totals
     }
   }
   const coverage = Object.fromEntries(employerList.map((entry) => [entry.slug, entry.coverage]))
-  write('employers/index.json', { schemaVersion: 2, note: 'Rows: [disclosed name, position, remuneration, expenses, year index, source id, physical PDF page or null]. Counts are disclosure rows, not a workforce census.', years: labels, recordCounts: { official: official.length, compiled: legacyRetained.length }, sources, aliases: EMPLOYER_ALIASES, employers: employerList })
+  write('employers/index.json', { schemaVersion: 2, note: 'Rows: [disclosed name, position, remuneration, expenses, year index, source id, physical PDF page or null]. Counts are disclosure rows, not a workforce census, and leave out compiled copies of a payment the employer’s own report discloses (repeatedRows; src/salaries/repeats.js).', years: labels, recordCounts: { official: official.length, compiled: legacyRetained.length, repeated: repeatOf.size }, sources, aliases: EMPLOYER_ALIASES, employers: employerList })
   const employerAt = new Map(employerList.map((employer, at) => [employer.slug, at]))
   const shards = new Map()
+  const repeatedRecords = new Set()
   for (const row of rows) {
     if (!row.name) continue
     const shard = surnameShard(row.name)
     if (!shards.has(shard)) shards.set(shard, [])
-    shards.get(shard).push([row.name, row.position, row.pay, row.expenses, employerAt.get(row.slug), yearAt.get(row.year), row.sourceId, row.page ?? null])
+    const record = [row.name, row.position, row.pay, row.expenses, employerAt.get(row.slug), yearAt.get(row.year), row.sourceId, row.page ?? null]
+    shards.get(shard).push(record)
+    if (repeatOf.has(row)) repeatedRecords.add(record)
   }
   const shardCounts = {}
   for (const [shard, list] of [...shards].sort(([a], [b]) => a.localeCompare(b))) {
@@ -338,17 +348,27 @@ try {
     write(`people/${shard}.json.gzip`, list, true); shardCounts[shard] = list.length
   }
   const peopleContext = { years: labels, sources, employers: employerList.map(({ slug, names, sector, body }) => [names.at(-1), sector, body, slug]) }
-  const namedRows = [...shards.values()].flat()
-  write('people/top.json.gzip', { note: `Each period's ${TOP_PER_PERIOD} highest CAD named records across every employer. Other currencies are retained separately without a CAD rank. No exchange rate is assumed.`, perPeriod: TOP_PER_PERIOD,
+  const namedRows = [...shards.values()].flat().filter((record) => !repeatedRecords.has(record))
+  write('people/top.json.gzip', { note: `Each period's ${TOP_PER_PERIOD} highest CAD named records across every employer, each payment once. Other currencies are retained separately without a CAD rank. No exchange rate is assumed.`, perPeriod: TOP_PER_PERIOD,
     rows: topRecords(namedRows.filter((row) => isCadPerson(row, peopleContext))), unrankedRows: namedRows.filter((row) => !isCadPerson(row, peopleContext)), comparisonCurrency: 'CAD' }, true)
   write('people/index.json', { schemaVersion: 2, note: 'Rows: [disclosed name, position, remuneration, expenses, employer index, year index, source id, physical PDF page or null]. Names are not personal identifiers.', years: labels, sources, coverage, employers: employerList.map(({ slug, names, sector, body }) => [names.at(-1), sector, body, slug]), shards: shardCounts })
   // Every position title across employers (src/salaries/positions.js reads one title however it was
   // spelled): a list to search, then each title's employers and years in slices by its first letters.
   const titles = new Map()
+  // Repeats are found within each title, as its page does (titleRecords): a copy stays under a title
+  // the report itself does not print.
+  const titledBy = new Map()
+  for (const row of rows) {
+    const key = row.position ? `${titleKey(row.position)}|${row.slug}` : null
+    if (!key) continue
+    if (!titledBy.has(key)) titledBy.set(key, [])
+    titledBy.get(key).push(row)
+  }
+  const repeatedTitles = new Set([...titledBy.values()].flatMap((list) => [...compiledRepeats(list, sources, readRow).keys()]))
   for (const row of rows) {
     if (decodedCurrency(row, sources) !== 'CAD') continue
     const key = row.position ? titleKey(row.position) : ''
-    if (!key) continue
+    if (!key || repeatedTitles.has(row)) continue
     if (!titles.has(key)) titles.set(key, { spellings: new Map(), cells: new Map(), employers: new Set(), rows: 0, records: [] })
     const title = titles.get(key)
     const cell = `${employerAt.get(row.slug)}|${yearAt.get(row.year)}`
@@ -416,7 +436,7 @@ try {
   for (const [shard, entries] of titleShards) write(`positions/${shard}.json.gzip`, entries, true)
   write('position-scopes.json.gzip', titleScopes, true)
   write('positions/index.json.gzip', { note: 'CAD comparisons only; observations in other currencies remain in the employer and people exports with record-annotations.json. Titles: [most common spelling, rows, employers, first year index, last year index, average in the last period, average growth a year (each employer from its first to its last period with 5 or more records, 3 or more years apart, weighed by records; src/salaries/growth.js), records weighing it, employers in it, its first year index, its last year index, median yearly raise of a name kept under the title at one employer, raises in it, names in it]; growth and raise are null where none could be measured, and an entry ends where its remaining fields would all be empty. Slices by key: cells [employer index in employers/index.json, year index, rows, mean, median, lowest, highest]. Medians, where several employers share a year: { all, or a sector where the title spans several: [[year index, median of every record that year]] }; a year with one employer has that cell’s median. Rows are disclosure records, not positions filled.', years: labels, titles: titleList, shards: [...titleShards.keys()].sort() }, true)
-  audit.output = { rows: rows.length, namedRows: Object.values(shardCounts).reduce((sum, count) => sum + count, 0), employers: employerList.length, atlasBodies: Object.keys(index.bodies).length, years: labels, availableEmployerYears: employerList.reduce((sum, entry) => sum + entry.coverage.filter((year) => year.status === 'available').length, 0) }
+  audit.output = { rows: rows.length, repeatedRows: repeatOf.size, namedRows: Object.values(shardCounts).reduce((sum, count) => sum + count, 0), employers: employerList.length, atlasBodies: Object.keys(index.bodies).length, years: labels, availableEmployerYears: employerList.reduce((sum, entry) => sum + entry.coverage.filter((year) => year.status === 'available').length, 0) }
   write('coverage.json', { ...audit, employers: employerList.map(({ slug, names, sector, coverage }) => ({ slug, names, sector, coverage })) })
   index.coverage = Object.fromEntries(employerList.filter((entry) => entry.body).map((entry) => [entry.body, entry.coverage]))
   index.employers = Object.fromEntries(employerList.filter((entry) => entry.body).map((entry) => [entry.body, entry.slug]))

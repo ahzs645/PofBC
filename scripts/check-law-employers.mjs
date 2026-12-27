@@ -1,5 +1,6 @@
 // Run node scripts/check-law-employers.mjs [project] [--write].
 // These are links between directories. No employee or pay amount is associated with an Act.
+import { countedRows } from '../src/salaries/repeats.js'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -25,7 +26,7 @@ let total = 0, compiled = 0
 function check(id, entry) {
   assert.equal(readSalaryPlace('?view=salaries&employer=' + entry.slug).employer, entry.slug)
   const records = unzip('salaries/employers/' + entry.slug + '.json.gzip')
-  assert.equal(records.length, entry.counts.reduce((a,b) => a+b,0))
+  assert.equal(countedRows(records, sources).length, entry.counts.reduce((a,b) => a+b,0))
   assert.ok(records.length)
   total += records.length
   compiled += records.filter(r => sources[r[5]]?.scope === 'compiled-unverified').length
@@ -71,7 +72,7 @@ for(const [i,block] of disclosures.entries()) {
   if (!employer) continue
   if (!entry) assert.ok(employer.names.some(n=>n.replace('B.C.','British Columbia')===name))
   const records=unzip('salaries/employers/'+employer.slug+'.json.gzip')
-  assert.equal(records.length,employer.counts.reduce((a,b)=>a+b,0))
+  assert.equal(countedRows(records, sources).length,employer.counts.reduce((a,b)=>a+b,0))
   assert.equal(readSalaryPlace('?view=salaries&employer='+employer.slug).employer,employer.slug)
   const compiled = records.filter(r=>sources[r[5]]?.scope==='compiled-unverified').length
   financial[employer.slug]=[name,i+1,entry?.[0]||null,records.length,compiled]

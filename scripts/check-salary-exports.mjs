@@ -9,6 +9,7 @@ import { resolve, dirname, join } from 'node:path'
 import { SALARY_YEARS, SALARY_INDEX, SALARY_SOURCES, SALARY_COVERAGE } from '../src/government/salaryIndex.js'
 import { applyWestVancouverTitleRecovery } from './lib/west-vancouver-title-recovery.mjs'
 import { titleKey, titleShard } from '../src/salaries/positions.js'
+import { compiledRepeats, isCompiled } from '../src/salaries/repeats.js'
 import { periodMean, topRecords } from './lib/salary-data.mjs'
 import { isCadEmployer, isCadPerson, currencyOf, governmentAnnotation, RECORD_ANNOTATIONS } from '../src/salaries/recordAnnotations.js'
 
@@ -43,6 +44,7 @@ assert.deepEqual(SALARY_COVERAGE, atlas.coverage, 'Generated atlas module has st
 assert.deepEqual(people.employers.map((entry) => entry[3]), employers.employers.map((entry) => entry.slug))
 
 let totalRows = 0; let namedRows = 0; let officialRows = 0; let duplicateRows = 0
+let repeatedRows = 0; const repeatedNamed = new Map()
 let availableEmployerYears = 0; let atlasFiles = 0
 const named = new Map(); const official = new Map(); const bodyRows = new Map(); const titled = new Map()
 const employerFiles = new Set()
@@ -53,7 +55,13 @@ for (const employer of employers.employers) {
   const rows = gzip(join(published, 'employers', file))
   if (employer.body) assert.deepEqual(atlas.coverage[employer.body], employer.coverage, `Atlas coverage differs for ${employer.body}`)
   totalRows += rows.length
+  const repeats = compiledRepeats(rows, employers.sources)
+  repeatedRows += repeats.size
+  const byTitle = new Map()
+  for (const row of rows) if (row[1]) byTitle.set(titleKey(row[1]), [...(byTitle.get(titleKey(row[1])) ?? []), row])
+  const repeatedTitles = new Set([...byTitle.values()].flatMap((list) => [...compiledRepeats(list, employers.sources).keys()]))
   const byYear = years.map(() => [])
+  const repeatedByYear = years.map(() => 0)
   for (const row of rows) {
     const [name, position, pay, expenses, year, sourceId, page] = row
     assert.equal(row.length, 7, `${employer.slug}: row schema`)
@@ -61,10 +69,16 @@ for (const employer of employers.employers) {
     assert.ok(Number.isInteger(year) && year >= 0 && year < years.length, `${employer.slug}: year index`)
     assert.ok(employers.sources[sourceId], `${employer.slug}: missing source ${sourceId}`)
     assert.ok(Number.isFinite(pay) && (expenses === null || Number.isFinite(expenses)), `${employer.slug}: money`)
-    byYear[year].push(row)
+    if (repeats.has(row)) {
+      const kept = repeats.get(row)
+      assert.ok(isCompiled(employers.sources[sourceId]) && !isCompiled(employers.sources[kept[5]]) && kept[4] === year, `${employer.slug}: only a compiled copy of a payment in the same year's report is left out of the counts`)
+      repeatedByYear[year] += 1
+    } else byYear[year].push(row)
     const key = JSON.stringify([employer.slug, years[year], name, position, pay, expenses, sourceId, page])
     if (name !== null) { namedRows += 1; add(named, key) }
-    if (position && titleKey(position) && isCadEmployer(row, employer.slug, years, employers.sources)) {
+    const original = repeats.get(row)
+    if (original && name !== null) add(repeatedNamed, key)
+    if (position && titleKey(position) && !repeatedTitles.has(row) && isCadEmployer(row, employer.slug, years, employers.sources)) {
       const cell = `${titleKey(position)}|${employers.employers.indexOf(employer)}|${year}`
       if (!titled.has(cell)) titled.set(cell, [])
       titled.get(cell).push(pay)
@@ -74,7 +88,7 @@ for (const employer of employers.employers) {
       add(official, key)
       add(acceptedPartitions, JSON.stringify([employer.slug, years[year], sourceId]))
     }
-    if (employer.body) {
+    if (employer.body && !original) {
       const bodyKey = `${years[year]}|${employer.body}`
       if (!bodyRows.has(bodyKey)) bodyRows.set(bodyKey, [])
       bodyRows.get(bodyKey).push([name, position, pay, expenses, sourceId, page])
@@ -84,6 +98,7 @@ for (const employer of employers.employers) {
     const coverage = employer.coverage[year]
     assert.equal(employer.counts[year], rowsForYear.length, `${employer.slug} ${years[year]}: count`)
     assert.equal(coverage.rows, rowsForYear.length)
+    assert.equal(coverage.repeatedRows ?? 0, repeatedByYear[year], `${employer.slug} ${years[year]}: compiled copies`)
     assert.equal(coverage.status === 'available', rowsForYear.length > 0)
     assert.equal(coverage.namedRows, rowsForYear.filter((row) => row[0] !== null).length)
     assert.equal(coverage.positions, rowsForYear.filter((row) => row[1]).length)
@@ -111,9 +126,16 @@ for (const [shard, expected] of Object.entries(people.shards)) {
 }
 assert.equal(named.size, 0, 'Named employer rows are absent from the people index')
 // The landing page's highest-paid records are exactly each period's top of the named records.
+const countedPeople = personRows.filter(([name, position, pay, expenses, employer, year, sourceId, page]) => {
+  const key = JSON.stringify([people.employers[employer][3], years[year], name, position, pay, expenses, sourceId, page])
+  if (!repeatedNamed.has(key)) return true
+  consume(repeatedNamed, key, 'Compiled copies')
+  return false
+})
+assert.equal(repeatedNamed.size, 0, 'Compiled copies are absent from the people index')
 const top = gzip(join(published, 'people/top.json.gzip'))
-assert.deepEqual(top.rows, topRecords(personRows.filter((row) => isCadPerson(row, people)), top.perPeriod), 'CAD rankings differ from the people index')
-assert.deepEqual(top.unrankedRows, personRows.filter((row) => !isCadPerson(row, people)), 'Other-currency observations must remain accessible without a CAD rank')
+assert.deepEqual(top.rows, topRecords(countedPeople.filter((row) => isCadPerson(row, people)), top.perPeriod), 'CAD rankings differ from the people index')
+assert.deepEqual(top.unrankedRows, countedPeople.filter((row) => !isCadPerson(row, people)), 'Other-currency observations must remain accessible without a CAD rank')
 assert.deepEqual(new Set(readdirSync(join(published, 'people')).filter((file) => file.endsWith('.gzip'))), new Set([...Object.keys(people.shards).map((shard) => `${shard}.json.gzip`), 'top.json.gzip']))
 
 // Each title's employer/years hold exactly the positioned rows read independently from the employer files.
@@ -210,6 +232,8 @@ for (const row of applyWestVancouverTitleRecovery(normalizedOfficial, json(join(
 assert.equal(consumedTravelCorrections.size, (audit.travelJoinCorrections ?? []).length, 'Unapplied travel correction')
 assert.equal(official.size, 0, 'Published official rows have no normalized source record')
 assert.equal(audit.output.rows, totalRows)
+assert.equal(audit.output.repeatedRows, repeatedRows)
+assert.equal(employers.recordCounts.repeated, repeatedRows)
 assert.equal(audit.output.namedRows, namedRows)
 assert.equal(audit.output.availableEmployerYears, availableEmployerYears)
 assert.equal(audit.officialRows, officialRows)
@@ -254,8 +278,8 @@ if (process.argv.includes('--write-inventory')) {
   const lines = [
     '# Employer coverage inventory', '',
     'Generated by `node scripts/check-salary-exports.mjs --write-inventory` after reconciling all employer, person and atlas exports against the accepted normalized sources.', '',
-    `The dataset contains **${count(totalRows)} disclosure rows**, including **${count(officialRows)} rows from official schedules**, across **${employers.employers.length} employers** and **${availableEmployerYears} populated employer/years**. There are **${count(duplicateRows)} duplicate-looking extra rows** still flagged for source review. These are records, not verified distinct people or a workforce census.`, '',
-    'The three count columns are the original compiled edition labels. Official replacements use their verified reporting periods; retained compiled rows still have unverified reporting periods. A dash means no imported records. “Held” means a source was found but its records failed the stated validation gate. Blank cells and missing years do not establish that an employer had no employees. The earliest and latest years in the catalog do not establish an employer’s dates of existence.', '',
+    `The dataset contains **${count(totalRows)} disclosure rows**, including **${count(officialRows)} rows from official schedules**. ${count(repeatedRows)} compiled rows repeat a payment in the employer’s own report for the same year; they stay in the exports and are left out of the counts, totals and averages. The rows are spread across **${employers.employers.length} employers** and **${availableEmployerYears} populated employer/years**. There are **${count(duplicateRows)} duplicate-looking extra rows** still flagged for source review. These are records, not verified distinct people or a workforce census.`, '',
+    'The three count columns are the original compiled edition labels, with each payment counted once. Official replacements use their verified reporting periods; retained compiled rows still have unverified reporting periods. A dash means no imported records. “Held” means a source was found but its records failed the stated validation gate. Blank cells and missing years do not establish that an employer had no employees. The earliest and latest years in the catalog do not establish an employer’s dates of existence.', '',
     '“Official years” lists periods with records from an accepted schedule. A period appears in both columns when it also contains retained compiled records. Aggregate-only reports appear under review flags. See [coverage.json](../../public/salaries/coverage.json) for source-specific thresholds and cohorts. Gaps are assessed within the employer’s corresponding calendar or fiscal periods; an incompatible period type is not an additional annual gap. Historical periods before 2006/07 require separate source work.', '',
     '| Employer | Sector | 2017/18 rows | 2020/21 rows | 2023/24 rows | Official years | Retained compiled years | Review flags |',
     '|---|---|---:|---:|---:|---|---|---|'
@@ -297,4 +321,4 @@ if (process.argv.includes('--write-inventory')) {
     'Employers and periods without a source entry still require source discovery; see [coverage-inventory.md](coverage-inventory.md). Source metadata never invents employee records or establishes that an employer had no employees.', '']
   writeFileSync(join(research, 'source-inventory.md'), sourceLines.join('\n'))
 }
-console.log(JSON.stringify({ status: 'passed', rows: totalRows, namedRows, officialRows, retainedCompiledRows: totalRows - officialRows, employers: employers.employers.length, availableEmployerYears, atlasFiles, peopleShards: Object.keys(people.shards).length, sourceFiles, duplicateLookingExtras: duplicateRows }, null, 2))
+console.log(JSON.stringify({ status: 'passed', rows: totalRows, namedRows, officialRows, repeatedRows, retainedCompiledRows: totalRows - officialRows, employers: employers.employers.length, availableEmployerYears, atlasFiles, peopleShards: Object.keys(people.shards).length, sourceFiles, duplicateLookingExtras: duplicateRows }, null, 2))

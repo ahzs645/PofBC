@@ -1,6 +1,7 @@
 // Rebuild government links from accepted employer exports without rerunning salary acquisition.
 // The three reviewed mappings are also applied by build-salaries.mjs. No employer rows, source
 // decisions, name links, periods or disclosure scopes are modified by this bounded projection.
+import { countedRows } from '../src/salaries/repeats.js'
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -38,15 +39,15 @@ export const relinkSalaryBodies = ({
     const bytes = readFileSync(join(salaries, `employers/${slug}.json.gzip`))
     const exported = JSON.parse(gunzipSync(bytes).toString('utf8'))
     assert.ok(Array.isArray(exported), `Invalid accepted records for ${slug}`)
-    assert.equal(exported.length, info.counts.reduce((sum, count) => sum + count, 0), `${slug}: count changed`)
+    assert.equal(exported.length, info.counts.reduce((sum, count) => sum + count, 0) + info.coverage.reduce((sum, entry) => sum + (entry.repeatedRows ?? 0), 0), `${slug}: count changed`)
     for (const row of exported) {
       assert.ok(Array.isArray(row) && row.length === 7 && Number.isFinite(row[2]), `${slug}: invalid accepted row`)
       assert.ok(Number.isInteger(row[4]) && index.years[row[4]] && employers.sources[row[5]], `${slug}: unresolved period or source`)
     }
     for (const [at, coverage] of info.coverage.entries()) {
       const rows = exported.filter((row) => row[4] === at)
-      assert.equal(rows.length, coverage.rows, `${slug}: coverage changed in ${employers.years[at]}`)
-      assert.equal(rows.length, info.counts[at], `${slug}: indexed count changed in ${employers.years[at]}`)
+      assert.equal(rows.length - (coverage.repeatedRows ?? 0), coverage.rows, `${slug}: coverage changed in ${employers.years[at]}`)
+      assert.equal(rows.length - (coverage.repeatedRows ?? 0), info.counts[at], `${slug}: indexed count changed in ${employers.years[at]}`)
       if (rows.length) assert.deepEqual([...new Set(rows.map((row) => row[5]))].sort(), [...coverage.sourceIds].sort(), `${slug}: coverage sources changed`)
     }
     if (index.unmatched[slug] != null) assert.equal(index.unmatched[slug], exported.length, `${slug}: unmatched count changed`)
@@ -55,7 +56,7 @@ export const relinkSalaryBodies = ({
     assert.ok(peopleEmployer, `${slug}: missing people-index employer`)
     assert.ok(!peopleEmployer[2] || peopleEmployer[2] === body, `${slug}: conflicting people-index body`)
     peopleEmployer[2] = body
-    const periods = governmentSalaryPeriods({ info, exported, coverage: info.coverage, years: index.years, sources: employers.sources })
+    const periods = governmentSalaryPeriods({ info, exported: countedRows(exported, employers.sources), coverage: info.coverage, years: index.years, sources: employers.sources })
     index.bodies[body] = Object.fromEntries(periods.map((period) => [period.slug, period.totals]))
     index.coverage[body] = info.coverage
     delete index.unmatched[slug]
