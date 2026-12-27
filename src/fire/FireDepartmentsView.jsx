@@ -1,4 +1,5 @@
 import { PlaceLinks } from '../places/PlaceLinks.jsx'
+import { placesForRecord } from '../places/localObjects.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
@@ -27,7 +28,7 @@ const readPlace = () => {
   const sort = params.get('fire-sort')
   const region = params.get('fire-region') ?? ''
   return {
-    fire: params.get('fire') ?? '', query: params.get('fire-query') ?? '',
+    fire: params.get('fire') ?? '', query: params.get('fire-query') ?? '', specimen: params.get('specimen') ?? '',
     region: FIRE_REGIONS.includes(region) ? region : '',
     show: FIRE_SHOW_OPTIONS.some((option) => option.value === show) ? show : 'all',
     sort: FIRE_SORT_OPTIONS.some((option) => option.value === sort) ? sort : 'emblem'
@@ -71,7 +72,7 @@ const DepartmentCard = ({ department, place }) => <SiteLink className="fire__car
 
 const sourceBadge = (logo) => `${logo.isVector ? 'Source vector' : 'Published image'} · ${logo.format.toUpperCase()}${logo.width ? ` · ${logo.width} × ${logo.height}` : ''}`
 
-const Emblems = ({ department }) => {
+const Emblems = ({ department, places }) => {
   const theme = useSiteTheme().name
   return <section className="fire__section" id="department-emblems" aria-labelledby="department-emblems-title">
   <div className="fire__section-heading"><div className="ui-titled">
@@ -80,9 +81,9 @@ const Emblems = ({ department }) => {
       {department.logos.length > 0 && <p>Each file is kept as its publisher served it. The date is when the file was seen on the source, not when the emblem was adopted.</p>}
       {department.leads.length > 0 && <><h3>Leads for further research</h3><ul className="fire__notes">{department.leads.map((lead, at) => <li key={at}>{lead}</li>)}</ul></>}
     </InfoDialog>}
-  </div>{department.operatorCollection && <SiteLink to={{ view: 'gallery', logos: department.operatorCollection }}>{department.operator.name} in Logos →</SiteLink>}</div>
+  </div>{department.operatorCollection && !places.some(id => `collected-${id}` === department.operatorCollection) && <SiteLink to={{ view: 'gallery', logos: department.operatorCollection }}>{department.operator.name} in Logos →</SiteLink>}</div>
   {department.logos.length
-    ? <div className="fire__artworks">{department.logos.map((logo) => <figure key={logo.id} className="fire__artwork">
+    ? <div className="fire__artworks">{department.logos.map((logo) => <figure key={logo.id} id={`fire-emblem-${logo.id}`} tabIndex={-1} className="fire__artwork">
         <div className="fire__artwork-image" data-drawn={logo.display ? '' : undefined}><img src={emblemSrc(logo, theme)} alt={logo.label} loading="lazy" /></div>
         <figcaption>
           <div className="fire__artwork-meta"><strong>{logo.kindLabel}</strong><span className="fire__badge">{sourceBadge(logo)}</span></div>
@@ -115,7 +116,7 @@ const Halls = ({ department }) => <section className="fire__section" id="departm
 
 const STATUS_NOTES = { renamed: 'Renamed since the Province’s listing', merged: 'Merged since the Province’s listing', closed: 'Reported closed', unverified: 'Not yet verified against a first-party source' }
 
-const DepartmentDetail = ({ department, place }) => <article className="fire__detail">
+const DepartmentDetail = ({ department, place, places }) => <article className="fire__detail">
   <Breadcrumbs label="Fire Departments" steps={[{ label: 'All fire departments', to: fireDepartmentPlace(null, preserved(place)) }, { label: department.name }]} />
   <header className="fire__detail-head"><div>
     <p className="fire__eyebrow">Fire department · {department.operator.typeLabel}</p>
@@ -128,7 +129,7 @@ const DepartmentDetail = ({ department, place }) => <article className="fire__de
       <div><span>Emblems</span><strong>{department.logos.length ? plural(department.logos.length, 'file') : 'None collected yet'}</strong></div>
     </div>
     {department.status !== 'active' && <p className="fire__date-note">{STATUS_NOTES[department.status]}{department.statusNote ? `. ${department.statusNote}` : '.'}</p>}
-    <PlaceLinks view="fire-departments" field="fire" id={department.id} />
+    <PlaceLinks subjects={places} />
     <div className="fire__actions">
       {department.website && <ExternalLink href={department.website}>Official website</ExternalLink>}
       {department.operatorSource && <ExternalLink href={department.operatorSource.url}>Operator’s page</ExternalLink>}
@@ -136,7 +137,8 @@ const DepartmentDetail = ({ department, place }) => <article className="fire__de
     </div>
   </div><Logo department={department} className="fire__hero-logo" /></header>
   <nav className="fire__section-nav" aria-label="Department sections"><a href="#department-emblems">Emblems</a><a href="#department-halls">Halls</a><a href="#department-sources">Sources</a></nav>
-  <Emblems department={department} /><Halls department={department} />
+  {place.specimen && !department.logos.some(logo => logo.id === place.specimen) && <RecordNotFound noun="Emblem" />}
+  <Emblems department={department} places={places} /><Halls department={department} />
   <section className="fire__section" id="department-sources" aria-labelledby="department-sources-title">
     <div className="fire__section-heading"><div className="ui-titled">
       <h3 id="department-sources-title">Sources</h3>
@@ -154,6 +156,12 @@ export const FireDepartmentsView = () => {
     globalThis.addEventListener('popstate', restore)
     return () => globalThis.removeEventListener('popstate', restore)
   }, [])
+  useEffect(() => {
+    if (!selected || !place.specimen) return
+    const emblem = document.getElementById(`fire-emblem-${place.specimen}`)
+    emblem?.focus({ preventScroll: true })
+    emblem?.scrollIntoView({ block: 'center' })
+  }, [selected, place.specimen])
   usePageTitle(selected?.name ?? (place.fire && 'Fire department not found'), DESCRIPTION)
   const changeFilters = (patch) => {
     const next = { ...place, ...patch }; setPlace(next); page.reset()
@@ -163,7 +171,10 @@ export const FireDepartmentsView = () => {
   const results = searchFireDepartments(place)
   const page = useShowMore(results)
   if (place.fire && !selected) return <div className="fire"><RecordNotFound noun="Fire department"><SiteLink to={fireDepartmentPlace()}>Browse all fire departments →</SiteLink></RecordNotFound></div>
-  if (selected) return <div className="fire"><DepartmentDetail department={selected} place={place} /></div>
+  if (selected) {
+    const places = placesForRecord('fire-departments', 'fire', selected.id)
+    return <div className="fire"><DepartmentDetail department={selected} place={place} places={places} /></div>
+  }
   const withEmblem = results.filter(({ logos }) => logos.length).length
   const emblemsFirst = place.sort === 'emblem' && withEmblem > 0 && withEmblem < results.length
   const filtered = Boolean(place.query || place.region || place.show !== 'all')

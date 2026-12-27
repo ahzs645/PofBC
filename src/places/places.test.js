@@ -46,7 +46,12 @@ test('each local object opens its own record and the same record leads back to e
   const patches = [...Object.values(data('src/patches/additions/additions.json').orgs).flat(),
     ...data('vendor/patcher/library/manifest.json').orgs.flatMap(o => o.patches)]
   const routes = {
-    'fire-departments': ['fire', id => departments.find(d => d.id === id)],
+    'fire-departments': ['fire', (id, to) => {
+      const department = departments.find(d => d.id === id)
+      return department && (department.logos.length
+        ? department.logos.some(logo => logo.id === to.specimen)
+        : !to.specimen)
+    }],
     'school-districts': ['district', id => [...districts, ...historical].find(d => d.id === id)],
     police: ['police', policeRecordById],
     gallery: ['logos', (id, to) => {
@@ -70,6 +75,7 @@ test('each local object opens its own record and the same record leads back to e
     assert.ok(subjects.length && new Set(subjects).size === subjects.length, id)
     const [field, exists] = routes[to.view]
     assert.ok(exists(to[field], to), id)
+    if (to.fire && to.specimen) assert.equal(to.specimen, id)
     for (const target of subjects) {
       assert.ok(places.has(target), target)
       const linked = to.view === 'gallery' ? placesForLogo(to.logos, to.mark) : placesForRecord(to.view, field, to[field])

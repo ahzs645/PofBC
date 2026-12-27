@@ -40,6 +40,7 @@
 .fire__notes li + li { margin-top: 8px; }
 .fire__artworks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .fire__artwork { margin: 0; border: 1px solid var(--mid); border-radius: 8px; overflow: hidden; }
+.fire__artwork:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
 .fire__artwork-image { height: 260px; display: flex; align-items: center; justify-content: center; background: #fff; padding: 26px; }
 .fire__artwork-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
 /* A drawn emblem is shown by its display copy (scripts/build_collected_display.py --fire), trimmed and

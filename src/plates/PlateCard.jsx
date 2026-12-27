@@ -14,7 +14,7 @@ export const onPlainClick = (run) => (event) => { if (isPlainClick(event)) { eve
  * A thumbnail drawn once it nears the screen: a family can hold eighty plates, each a full SVG
  * scene, and most of the page is below the fold. `plate` is one to draw instead of the design's sample.
  */
-const LazyPlate = ({ format, plate }) => {
+export const LazyPlate = ({ format, plate, detail = 600 }) => {
   const box = useRef(null)
   const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined')
   useEffect(() => {
@@ -27,7 +27,7 @@ const LazyPlate = ({ format, plate }) => {
   }, [shown])
   return (
     <span ref={box} className="plates__thumb">
-      {shown && <PlateDrawing plate={plate?.() ?? samplePlate(BRITISH_COLUMBIA, format)} detail={600} className="plates__art" />}
+      {shown && <PlateDrawing plate={plate?.() ?? samplePlate(BRITISH_COLUMBIA, format)} detail={detail} className="plates__art" />}
     </span>
   )
 }

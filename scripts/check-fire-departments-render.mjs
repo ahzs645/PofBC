@@ -45,6 +45,12 @@ try {
     for (const section of ['emblems', 'halls', 'sources']) assert.ok(html.includes(`id="department-${section}"`), `${department.id}: ${section}`)
     served(html, department.id)
     assert.ok(html.includes('catalogue.data.gov.bc.ca/dataset/first-responders'), `${department.id}: roster source`)
+    for (const emblem of department.logos) {
+      assert.ok(html.includes(`id="fire-emblem-${emblem.id}"`), emblem.id)
+    }
+    if (department.operatorCollection?.startsWith('collected-municipality-')) {
+      assert.equal(html.split(`logos=${department.operatorCollection}"`).length - 1, 1, department.id)
+    }
     const logo = primaryFireLogo(department)
     if (logo) {
       // A drawn emblem shows its display copy for the page (light when rendered without a theme).

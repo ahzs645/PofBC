@@ -1,11 +1,15 @@
 import { useEffect } from 'react'
 import { BRITISH_COLUMBIA } from 'plateforge/bc'
-import { PlateDrawing, samplePlate, setupPlates } from 'plateforge'
+import { samplePlate, setupPlates } from 'plateforge'
+import { LazyPlate } from '../plates/PlateCard.jsx'
 import { localPlates } from './platePlaces.js'
 
 function Drawing({ row }) {
-  const plate = samplePlate(BRITISH_COLUMBIA, row.format)
-  return <PlateDrawing plate={{ ...plate, parts: { ...plate.parts, ...row.specimen?.parts } }} detail={400} />
+  const specimen = () => {
+    const plate = samplePlate(BRITISH_COLUMBIA, row.format)
+    return { ...plate, parts: { ...plate.parts, ...row.specimen?.parts } }
+  }
+  return <LazyPlate format={row.format} plate={specimen} detail={400} />
 }
 
 // Keep PlateForge off the gallery index and places without plate specimens.
