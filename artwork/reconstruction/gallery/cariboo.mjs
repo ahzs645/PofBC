@@ -2,9 +2,11 @@ import { reconstructed } from './native.mjs'
 
 // The printing dots are a distinct layer, so the unshaded monogram remains
 // editable underneath. Positions are on the 442 × 455 newsletter crop.
+// A pair of dots per tile covers 39% of the open paper, matching the lower crescent.
 const shade = `<defs>
   <pattern id="screen" patternUnits="userSpaceOnUse" width="7.7" height="7.7">
-    <path d="M1.93 0 3.86 1.93 1.93 3.86 0 1.93ZM5.78 3.85 7.7 5.78 5.78 7.7 3.85 5.78Z" fill="#171515"/>
+    <circle cx="1.925" cy="1.925" r="1.92" fill="#171515"/>
+    <circle cx="5.775" cy="5.775" r="1.92" fill="#171515"/>
   </pattern>
 </defs>
 <path id="shading" fill="url(#screen)" d="M192 92 216 70 239 93Q217 86 192 92ZM82 208 61 230 83 252Q80 230 82 208ZM357 204 380 228 358 252Q360 226 357 204ZM197 365 219 385 240 365Q220 369 197 365Z

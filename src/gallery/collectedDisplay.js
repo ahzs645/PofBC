@@ -3421,13 +3421,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-outside-play-2024": {
   "light": {
    "file": "identity-display/redrawn-outside-play-2024.light.svg",
-   "aspect": 2.1794,
-   "recoloured": false
+   "aspect": 2.1818,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-outside-play-2024.light.svg",
-   "aspect": 2.1794,
-   "recoloured": false
+   "aspect": 2.1818,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "rccbc-original-horizontal-vector": {
@@ -5323,13 +5325,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-bc-fishing-tourism-association-association-site": {
   "light": {
    "file": "identity-display/redrawn-bc-fishing-tourism-association-association-site.light.svg",
-   "aspect": 3.7975,
-   "recoloured": false
+   "aspect": 3.5714,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-bc-fishing-tourism-association-association-site.dark.svg",
-   "aspect": 3.7975,
+   "aspect": 3.5714,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   }
  },
@@ -6323,13 +6327,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cybl-colour": {
   "light": {
    "file": "identity-display/redrawn-airport-cybl-colour.light.svg",
-   "aspect": 4.4251,
-   "recoloured": false
+   "aspect": 4.451,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cybl-colour.dark.svg",
-   "aspect": 4.4251,
-   "recoloured": true
+   "aspect": 4.451,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-airport-cybl-campbell-river-eagle-2017": {
@@ -6347,13 +6354,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cybl-ybl-stacked-2024": {
   "light": {
    "file": "identity-display/redrawn-airport-cybl-ybl-stacked-2024.light.svg",
-   "aspect": 1.6221,
-   "recoloured": false
+   "aspect": 1.6234,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cybl-ybl-stacked-2024.dark.svg",
-   "aspect": 1.6221,
-   "recoloured": true
+   "aspect": 1.6234,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-airport-cyxc-four-panel": {
@@ -6371,13 +6381,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cyxc-bird-wordmark": {
   "light": {
    "file": "identity-display/redrawn-airport-cyxc-bird-wordmark.light.svg",
-   "aspect": 2.4191,
-   "recoloured": true
+   "aspect": 1.9,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cyxc-bird-wordmark.dark.svg",
-   "aspect": 2.4191,
-   "recoloured": false
+   "aspect": 1.9,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "redrawn-airport-cycw-signature": {
@@ -6497,13 +6510,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cycz-cycz-wing-script-2023": {
   "light": {
    "file": "identity-display/redrawn-airport-cycz-cycz-wing-script-2023.light.svg",
-   "aspect": 1.6948,
-   "recoloured": false
+   "aspect": 1.6878,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cycz-cycz-wing-script-2023.dark.svg",
-   "aspect": 1.6948,
-   "recoloured": true
+   "aspect": 1.6878,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "airport-cbq2-signature": {
@@ -12645,13 +12661,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-municipal-spallumcheen-website-logo": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-municipal-spallumcheen-website-logo.light.svg",
-   "aspect": 1.5505,
-   "recoloured": false
+   "aspect": 1.6667,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-spallumcheen-website-logo.dark.svg",
-   "aspect": 1.5505,
-   "recoloured": true
+   "aspect": 1.6667,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "recovered-sparwood-unbounded-charcoal": {
@@ -13665,13 +13684,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-municipal-granisle-publication-logo": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-municipal-granisle-publication-logo.light.svg",
-   "aspect": 2.5394,
-   "recoloured": false
+   "aspect": 2.2527,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-granisle-publication-logo.dark.svg",
-   "aspect": 2.5394,
-   "recoloured": true
+   "aspect": 2.2527,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "source-recovered-seabus-official": {
@@ -15431,13 +15453,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-57-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-57-logo-current.light.svg",
-   "aspect": 0.8336,
-   "recoloured": false
+   "aspect": 0.8462,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-school-district-57-logo-current.dark.svg",
-   "aspect": 0.8336,
-   "recoloured": true
+   "aspect": 0.8462,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-school-district-57-sd057-observed-2024": {
@@ -15455,27 +15480,31 @@ export const COLLECTED_DISPLAY = {
  "redrawn-sd57-primary-black": {
   "light": {
    "file": "identity-display/redrawn-sd57-primary-black.light.svg",
-   "aspect": 0.8464,
-   "recoloured": false
+   "aspect": 0.8188,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd57-primary-black.dark.svg",
-   "aspect": 0.8464,
+   "aspect": 0.8188,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   }
  },
  "redrawn-sd57-primary-reverse": {
   "light": {
    "file": "identity-display/redrawn-sd57-primary-reverse.light.svg",
-   "aspect": 0.8486,
+   "aspect": 0.8253,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-sd57-primary-reverse.dark.svg",
-   "aspect": 0.8486,
-   "recoloured": false
+   "aspect": 0.8253,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "school-district-58-logo-current": {
@@ -21488,6 +21517,66 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/redrawn-municipal-anmore-handbook-2025-social-short-colour.dark.svg",
    "aspect": 1.1333,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-wcb-1968-hands": {
+  "light": {
+   "file": "identity-display/redrawn-wcb-1968-hands.light.svg",
+   "aspect": 3.2941,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-wcb-1968-hands.dark.svg",
+   "aspect": 3.2941,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-lsc-1978-red": {
+  "light": {
+   "file": "identity-display/redrawn-lsc-1978-red.light.svg",
+   "aspect": 2.0909,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-lsc-1978-red.dark.svg",
+   "aspect": 2.0909,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-cariboo-pge-square-diamond-shaded-1935": {
+  "light": {
+   "file": "identity-display/redrawn-cariboo-pge-square-diamond-shaded-1935.light.svg",
+   "aspect": 0.9714,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cariboo-pge-square-diamond-shaded-1935.dark.svg",
+   "aspect": 0.9714,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-fwcp-columbia-ten-years": {
+  "light": {
+   "file": "identity-display/redrawn-fwcp-columbia-ten-years.light.svg",
+   "aspect": 0.9375,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-fwcp-columbia-ten-years.dark.svg",
+   "aspect": 0.9375,
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true

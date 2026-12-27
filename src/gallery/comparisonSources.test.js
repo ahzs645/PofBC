@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { findGalleryEntry } from './collections.js'
+import { collectionById, findGalleryEntry } from './collections.js'
 import { comparisonFor } from './comparisonSources.js'
 import earlier from './comparisonSources.json' with { type: 'json' }
 import frames from './reconstructionFrames.json' with { type: 'json' }
@@ -62,4 +62,12 @@ test('a different version never displays a comparison for its neighbour', () => 
   assert.ok(navy)
   assert.equal(comparisonFor(entry, navy), undefined)
   assert.equal(comparisonFor(entry, entry.versions.find(item => item.id === 'c2t2-wave')).drawing.id, 'redrawn-c2t2-wave')
+})
+
+test('the protective hands stay in the 1968 era when their reconstruction opens first', () => {
+  const era = collectionById('worksafebc').eras.find(item => item.id === 'wcb-1968')
+  const entry = era.entries.find(item => item.id === 'wcb-1968-hands')
+  assert.equal(entry?.asset.id, 'redrawn-wcb-1968-hands')
+  assert.equal(findGalleryEntry('wcb-1969-calendar'), entry)
+  assert.equal(comparisonFor(entry, entry.asset).original.id, 'wcb-1968-hands')
 })
