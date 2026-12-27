@@ -1,25 +1,58 @@
 {
   "title": "The Birds of British Columbia: Gulls, Terns, Jaegers and Skua",
   "subtitle": "5) Gulls, Terns, Jaegers and Skua",
+  "authors": [
+    "C. J. Guiguet"
+  ],
+  "edition": "Yellow cover",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 13
   },
+  "artworkCode": "HB13B",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1974. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 13 of the Provincial Museum’s handbooks, as one photographed copy shows it: a mustard-yellow cover with no subject emblem beside the number.",
-  "stock": "#e5c056",
+  "binding": "stapled",
+  "pageCount": 42,
+  "blurb": "A gull in dark ink leads three lighter impressions of the same flight. There is no ram stamp beneath the number.",
+  "stock": "#e4b955",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 2.7,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 42 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/07_HB13_Birds_Gulls.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The lighter flight sequence is separate from the dark gull. Only the number appears in the title corner.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/07_HB13_Birds_Gulls.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246731335",
       "href": "https://www.abebooks.com/Birds-British-Columbia-Gulls-Terns-Jaegers/32246731335/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

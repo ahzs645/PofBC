@@ -4,10 +4,19 @@ Books, handbooks and reports at `?view=publications`. Each publication is one fo
 
 ## Browsing
 
-The shelf opens by series, ordered by volume number. Up to four publications stand cover out.
+The shelf opens by series, ordered by volume number. Short rows show the covers. The museum
+handbook row mixes illustrated fronts with spines and keeps printings of one number together.
 Use the book icon on a row to turn just that row, or the switch at the top to change all rows.
 Drag, swipe or use the arrow keys to browse. Select a publication to see its summary, inspect
 the cover or open the record and 3D model. Escape returns focus to the selected book.
+
+Search for `HB05`, `No. 5` or `Handbook 5` to see all the copies of one number. Enter an
+artwork code such as `HB05B` or a full export filename to locate one printing. A search can
+also include names, title words and dates. The Series and Artwork filters narrow the list
+to a single series, to recorded spines, to books with back covers or to gaps in the evidence.
+**View spine** turns the recorded edge horizontally for reading. **Enlarge front** and
+**Enlarge back** open the same viewer. Use +, − and 0 to zoom or fit. Downloads keep the
+orientation of the file. Vector artwork also has a PNG download at 2,400 px on its long side.
 
 The shelf widens slim volumes and varies the height of books with unknown dimensions. The short
 titles, symbols and paper tones on generated spines are navigation aids. The original surface
@@ -28,6 +37,7 @@ files, record measurements and evidence labels remain available in the detailed 
 {
   "title": "Wilderness Survival",
   "subtitle": "…",                       // optional
+  "authors": ["…", "…"],                // optional, in credited order
   "edition": "Second printing",          // optional; shown beside the title
   "kind": "Handbook",                    // what it is: Handbook, Annual report, Guide, Map…
   "binding": "paperback",                // paperback | hardcover | stapled | spiral | ring-binder | folded | unknown
@@ -64,6 +74,12 @@ files, record measurements and evidence labels remain available in the detailed 
 - **evidence**: `photograph`, `scan`, `reconstruction`, `generated` or `missing`. The page shows it next to each cover, so a reconstruction is never passed off as a scan.
 - **crop**: in the image's own pixels. Use it to cut a cover out of a photograph without editing the file. The thumbnail script warns if the cut shape is more than 3% off `size`.
 - **orientation**: `horizontal` for a spine drawn or photographed lying down. It is turned to read top to bottom on the book.
+- On a recorded spine set at most one of `printed`, `handwritten` or `plain` to `true`.
+  Use `plain` for an observed edge or back with no legible print. If no view exists, omit the
+  surface entirely. A surface can have its own `stock` colour in six-digit hex.
+- `artworkCode` identifies one copy across the museum artwork, proofs and catalogue.
+  Assign the next unused letter for its number, for example `HB03E` after `HB03D`.
+  Keep the code if the date changes or an earlier printing comes to light.
 
 ## Source artwork and reconstructions
 
@@ -133,11 +149,10 @@ folders; add a folder to both. The test checks every such file exists and holds 
 
 ## What is here
 
-- **Provincial Museum handbooks** (`museum-handbook-*`, series `bc-provincial-museum-handbooks`):
-  24 copies of 23 numbers, from the Recreation and Conservation package (21 November 2026). Their
-  fronts are the package's branding panels in `artwork/recreation-conservation/handbook_templates/`,
-  with the illustration open. The booksellers' photographs they were drawn from are not kept here;
-  replace a front with a photograph or scan when one is cleared.
+- **Provincial Museum handbooks** cover Nos. 1–45 of `bc-provincial-museum-handbooks`.
+  The 86 reconstructions include different printings and designs. Fifteen books have a documented
+  spine and four have a back. The earlier 24 branding panels remain available on their records.
+  See the [series inventory and review](../../research/publications/museum-handbooks.md).
 - **Department of Recreation and Conservation annual reports, 1970–1973**
   (`recreation-conservation-annual-report-*`): front and back covers from the Royal BC Museum's
   public scans. The package's reconstructed cover blocks and back-cover stacks stay in
@@ -149,12 +164,21 @@ folders; add a folder to both. The test checks every such file exists and holds 
 
 Photographs taken by booksellers or other people stay out of the repository unless their use is cleared. The repository is public.
 
+## Exporting the museum handbooks
+
+Run `node scripts/export-handbooks.mjs tmp/handbooks` from the project root with the dependencies
+installed. Use a new destination for each release. The script copies the primary SVGs to `artwork/`,
+renders complete PNGs to `complete/` and drops just the outer paper path for `transparent/`.
+Plain faces only have a complete export. The generated `catalogue.json` ties each surface to
+its record ID, evidence and sources. Keep using the record IDs in links.
+
 ## How it fits together
 
 - `catalogue.js`: the vocabulary and every rule for reading a record. Pure, so the tests read the folders exactly as the site does.
 - `records.js` and `assets.js`: find the folders and their files with Vite.
 - `PublicationsView.jsx`: the index (covers or shelves; search, filters, sort, shelving) and each book's page.
 - `Shelf.jsx` and `SpineLabel.jsx` handle row navigation, orientation and generated spine labels.
+- `Artwork.jsx` handles inspection, zoom and downloads from the shelf and individual records.
 - `CssBook.jsx`: the CSS 3D book on the shelf, the flat card cover, and the fallback where WebGL is off.
 - `Lectern.jsx`: a book taken down from the shelf, in place: it comes forward to its cover, the cover
   opens on a lettered title page (marked generated until the inside is scanned), it turns over, and

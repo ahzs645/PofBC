@@ -1,18 +1,43 @@
 {
   "title": "Some Common Marine Fishes",
+  "authors": [
+    "G. C. Carl"
+  ],
+  "edition": "Short title",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 23
   },
+  "artworkCode": "HB23B",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1973. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 23 of the Provincial Museum’s handbooks, as one photographed copy shows it: a blue cover with the crab emblem beside the number.",
-  "stock": "#91b0c5",
+  "binding": "stapled",
+  "pageCount": 86,
+  "blurb": "A fish rises toward a fly in the upper left. The short title on the cover ends with “Marine Fishes”.",
+  "stock": "#99b3cc",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 4.9,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 86 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/15_HB23_Marine_Fishes.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The title ends after “Marine Fishes” on this front. The shaded illustration uses five flat tones.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/15_HB23_Marine_Fishes.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
     }
   },
   "notes": [
@@ -20,8 +45,16 @@
   ],
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246733201",
       "href": "https://www.abebooks.com/Common-Marine-Fishes-British-Columbia-Handbook/32246733201/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

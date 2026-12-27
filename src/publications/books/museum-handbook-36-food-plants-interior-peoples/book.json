@@ -1,28 +1,67 @@
 {
   "title": "Food Plants of British Columbia Indians",
   "subtitle": "Part 2: Interior Peoples",
+  "authors": [
+    "Nancy J. Turner"
+  ],
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 36
   },
+  "artworkCode": "HB36A",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1978. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 36 of the Provincial Museum’s handbooks, as one photographed copy shows it: an olive-green cover with no subject emblem beside the number, and no BCPM monogram in the museum panel.",
-  "stock": "#a1a73f",
+  "binding": "paperback",
+  "pageCount": 259,
+  "blurb": "Clusters of fruit appear in green against a dark background. This second part of Nancy Turner’s study covers Interior peoples.",
+  "stock": "#a9af3f",
+  "size": {
+    "width": 1000,
+    "height": 1400,
+    "thickness": 100,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "The drawing uses a 5∶7 frame. The physical trim size for this copy is unconfirmed. The display thickness uses 259 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers at a nominal 19 cm height."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/23_HB36_Food_Plants_Interior_Peoples.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The photographed berry image is reduced to flat ink layers. The imprint has no BCPM square.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/23_HB36_Food_Plants_Interior_Peoples.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "The edge reads “36 Food Plants Part 2 Turner”. The edge is yellower than the front. No square appears before the number.",
+      "stock": "#ecda75",
+      "printed": true
     }
   },
   "notes": [
-    "This cover has no BCPM monogram in the museum panel, as photographed; none is added."
+    "This cover has no BCPM monogram in the museum panel, as photographed. None is added."
   ],
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 31225666202",
       "href": "https://www.abebooks.com/first-edition/Food-Plants-British-Columbia-B.C-Indians/31225666202/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

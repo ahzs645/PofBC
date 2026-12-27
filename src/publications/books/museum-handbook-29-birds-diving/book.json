@@ -1,25 +1,66 @@
 {
   "title": "The Birds of British Columbia: Diving Birds and Tube-nosed Swimmers",
   "subtitle": "9) Diving Birds and Tube-nosed Swimmers",
+  "authors": [
+    "C. J. Guiguet"
+  ],
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 29
   },
+  "artworkCode": "HB29A",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1972. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 29 of the Provincial Museum’s handbooks, as one photographed copy shows it: a mustard-yellow cover with the ram’s-head emblem beside the number.",
-  "stock": "#ebc75b",
+  "binding": "stapled",
+  "pageCount": 104,
+  "blurb": "A dark diving bird spreads its wings on a post. The reverse on a second copy shows the same bird facing the other way.",
+  "stock": "#edc55e",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 5.8,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 104 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/19_HB29_Birds_Diving.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The bird and wooden post are separated from the low ochre bank.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/19_HB29_Birds_Diving.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
+    },
+    "back": {
+      "file": "back.svg",
+      "evidence": "reconstruction",
+      "note": "The bird faces the other way on its post, with the BCPM square at lower left. A microfilm copy supplies the design. The colours follow the photographed front. The two copies may be different printings."
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246743715",
       "href": "https://www.abebooks.com/Birds-British-Columbia-Diving-Tube-nosed-Swimmers/32246743715/bd"
+    },
+    {
+      "label": "Internet Archive · back cover on microfilm, frame n107",
+      "href": "https://archive.org/details/micro_IA40243310_0663/page/n107/mode/1up"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

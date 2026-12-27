@@ -9,10 +9,11 @@
 // The inside is not scanned for any book yet, so the opened cover shows the inside board in the
 // paper colour and a title page lettered from the record, and says so.
 
-import { datesInText } from '../site/dates.js'
+import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useRef, useState } from 'react'
 import { SiteLink } from '../site/navigation.jsx'
-import { BINDINGS, EVIDENCE, proportionsOf, wrapRegions } from './catalogue.js'
+import { BINDINGS, EVIDENCE, bylineOf, proportionsOf, wrapRegions } from './catalogue.js'
+import { ArtworkDialog, inspectable } from './Artwork.jsx'
 import { assetUrl, previewOf } from './assets.js'
 
 const SWIPE = 50
@@ -55,16 +56,17 @@ export const OpenableBook = ({ record, surfaces, open, side }) => {
           <div className="ob__face ob__edge ob__edge--foot" />
           <div className="ob__face ob__page" aria-hidden={!open}>
             <span className="ob__page-title">{record.title}</span>
+            {record.authors.length > 0 && <span className="ob__page-sub">{bylineOf(record)}</span>}
             {record.subtitle && <span className="ob__page-sub">{record.subtitle}</span>}
             {issuer && <span className="ob__page-issuer">{issuer}</span>}
-            {record.when && <span className="ob__page-when">{datesInText(record.when)}</span>}
-            <span className="ob__page-note">Title page lettered from the record; the inside has not been scanned.</span>
+            {record.when && <span className="ob__page-when">{formatDate(record.when)}</span>}
+            <span className="ob__page-note">This title page is generated from the catalogue.</span>
           </div>
           <div className="ob__cover">
             <div className="ob__face ob__cover-out">
               {surfaces.front.file
                 ? <Art record={record} name="front" surface={surfaces.front} />
-                : <span className="ob__placeholder">{record.title}</span>}
+                : <span className="ob__placeholder">{record.title}<small>Cover missing</small></span>}
             </div>
             <div className="ob__face ob__cover-in" />
           </div>
@@ -86,6 +88,7 @@ export const OpenableBook = ({ record, surfaces, open, side }) => {
 export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) => {
   const [open, setOpen] = useState(false)
   const [side, setSide] = useState('front')
+  const [inspect, setInspect] = useState(null)
   const [handling, setHandling] = useState(false)
   const heading = useRef(null)
   const panel = useRef(null)
@@ -128,6 +131,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
 
   const binding = BINDINGS[record.binding]
   const inside = open && side === 'front'
+  const hasSpine = inspectable(record, surfaces.spine)
   return (
     <div className="lectern" onKeyDown={onKeyDown}>
       <section
@@ -145,9 +149,9 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
         <div className="lectern__info">
           <p className="lectern__kind">{kindLine}{record.pageCount ? ` · ${record.pageCount} pages` : ''}</p>
           <h3 id={`lectern-${record.id}`} ref={heading} tabIndex={-1}>
-            {record.title}{record.edition ? <span className="lectern__edition"> · {record.edition}</span> : null}
+            {record.title}{record.edition ? <span className="lectern__edition"> · {datesInText(record.edition)}</span> : null}
           </h3>
-          {record.issuers[0] && <p className="lectern__issuer">{record.issuers[0].name}</p>}
+          {(record.authors.length > 0 || record.issuers[0]) && <p className="lectern__issuer">{bylineOf(record) || record.issuers[0].name}</p>}
           {record.blurb && <p className="lectern__blurb">{datesInText(record.blurb)}</p>}
           <div className="lectern__actions" role="group" aria-label="Handle the book">
             <button type="button" aria-pressed={inside} onClick={() => { setHandling(true); setSide('front'); setOpen((value) => side === 'back' ? true : !value) }}>
@@ -156,10 +160,17 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
             <button type="button" aria-pressed={side === 'back'} onClick={() => { setHandling(true); setOpen(false); setSide((value) => (value === 'back' ? 'front' : 'back')) }}>
               {side === 'back' ? 'Show the front' : 'Turn it over'}
             </button>
+            {inspectable(record, surfaces[side]) && (
+              <button type="button" aria-haspopup="dialog" onClick={() => setInspect(side)}>Enlarge {side}</button>
+            )}
+            {hasSpine && <button type="button" aria-haspopup="dialog" onClick={() => setInspect('spine')}>View spine</button>}
           </div>
           <p className="lectern__evidence">
-            {side === 'back' ? 'Back' : 'Front'}: {EVIDENCE[(side === 'back' ? surfaces.back : surfaces.front).evidence]}
-            {inside ? ' · inside: generated' : ''}
+            {side === 'back' ? 'Back' : 'Front'} · {EVIDENCE[surfaces[side].evidence]}
+            {inside ? ' · Generated title page' : ''}
+            {surfaces.spine.evidence === 'generated' ? ' · Spine unrecorded' : ''}
+            {surfaces.spine.handwritten ? ' · Handwritten spine' : ''}
+            {surfaces.spine.plain ? ' · No legible spine lettering' : ''}
             {binding && !binding.built ? ` · ${binding.label}, drawn as a plain block` : ''}
           </p>
           <div className="lectern__nav">
@@ -169,6 +180,7 @@ export const Lectern = ({ record, surfaces, previous, next, onOpen, kindLine }) 
           </div>
         </div>
       </section>
+      {inspect && <ArtworkDialog record={record} name={inspect} surface={surfaces[inspect]} onClose={() => setInspect(null)} />}
     </div>
   )
 }

@@ -51,7 +51,7 @@ export const CssBook = ({ record, surfaces, size = 'shelf', turned = false }) =>
   const height = shelfHeightOf(record, size)
   const width = Math.round(p.width * height)
   const spine = Math.max(MIN_SPINE, Math.round(p.thickness * height))
-  const generated = !surfaces.spine.file
+  const generated = !surfaces.spine.file || (size === 'shelf' && surfaces.spine.plain)
   const dimensions = size === 'shelf'
     ? { '--ratio': p.width, ...(heightInMm(record) ? { '--h': `${height}px` } : {}) }
     : { '--w': `${width}px`, '--h': `${height}px`, '--t': `${spine}px` }
@@ -62,7 +62,7 @@ export const CssBook = ({ record, surfaces, size = 'shelf', turned = false }) =>
       style={{ ...dimensions, '--stock': record.stock ?? '#e9e4d8', '--pages': record.pages ?? '#f1ece0' }}
     >
       <span className="css-book__body">
-        <span className="css-book__spine" title={generated && size !== 'shelf' ? 'Spine lettered from the title; not photographed' : undefined}>
+        <span className="css-book__spine" style={{ backgroundColor: surfaces.spine.stock }} title={generated && size !== 'shelf' ? 'Spine label generated from the title' : undefined}>
           {generated
             ? size === 'shelf' ? <SpineLabel record={record} /> : <span className="css-book__lettered">{record.title}</span>
             : <Face record={record} name="spine" surface={surfaces.spine} />}
@@ -70,7 +70,7 @@ export const CssBook = ({ record, surfaces, size = 'shelf', turned = false }) =>
         <span className="css-book__front">
           {surfaces.front.file
             ? <Face record={record} name="front" surface={surfaces.front} />
-            : <span className="css-book__placeholder">{record.title}</span>}
+            : <span className="css-book__placeholder">{record.title}<small>Cover missing</small></span>}
         </span>
       </span>
     </span>
@@ -94,5 +94,5 @@ export const FlatCover = ({ record, surfaces }) => {
     const part = wrapRegions(record).front
     return <span className={`flat-cover${shape}`} style={{ ...style, backgroundImage: `url("${preview.url}")`, backgroundSize: `${100 / part.w}% 100%`, backgroundPosition: `${(part.x / (1 - part.w)) * 100}% 0` }} />
   }
-  return <span className={`flat-cover flat-cover--lettered${shape}`} style={style}><span>{record.title}</span></span>
+  return <span className={`flat-cover flat-cover--lettered${shape}`} style={style}><span>{record.title}<small>Cover missing</small></span></span>
 }

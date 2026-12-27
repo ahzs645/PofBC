@@ -1,25 +1,58 @@
 {
   "title": "The Birds of British Columbia: The Shorebirds",
   "subtitle": "3) The Shorebirds",
+  "authors": [
+    "C. J. Guiguet"
+  ],
+  "edition": "Yellow cover",
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 8
   },
+  "artworkCode": "HB08B",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1973. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 8 of the Provincial Museum’s handbooks, as one photographed copy shows it: an ochre-yellow cover with the ram’s-head emblem (very faint) beside the number.",
-  "stock": "#d3b25f",
+  "binding": "stapled",
+  "pageCount": 54,
+  "blurb": "One shorebird flies across the horizon above two waders on a strip of yellow sand.",
+  "stock": "#e2b84f",
+  "size": {
+    "width": 135.7,
+    "height": 190,
+    "thickness": 3.3,
+    "unit": "mm",
+    "measure": "estimated",
+    "note": "The seller gives the height as 19 cm. Width follows the 5∶7 cover reconstruction. The display thickness uses 54 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/04_HB08_Birds_Shorebirds.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The pale bird detail and faint ram icon are reconstructed from the yellow print.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/04_HB08_Birds_Shorebirds.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32246735211",
       "href": "https://www.abebooks.com/Birds-British-Columbia-Shorebirds-Handbook-C.J/32246735211/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

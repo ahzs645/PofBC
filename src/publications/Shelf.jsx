@@ -1,5 +1,6 @@
 // Each shelf keeps its own scroll position. When its books turn, keep the same book in view.
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { datesInText } from '../site/dates.js'
 import { SiteLink } from '../site/navigation.jsx'
 import { surfacesOf } from './catalogue.js'
 import { CssBook } from './CssBook.jsx'
@@ -10,16 +11,40 @@ const TITLES = {
   'recreation-conservation-annual-report': 'Recreation & Conservation Reports'
 }
 
-// Vary the paper tones and label sizes consistently across filtering and sorting. The
-// collection has a single estimated thickness for the entire museum series.
+// Display sizes keep narrow titles legible. The record holds the binding estimates.
 const displayProps = (record) => {
   const n = Number(record.series?.number) || 0
-  const tone = [5, 15, 17, 22, 29, 1971, 1972].includes(n) ? 'ink'
-    : [8, 12, 20, 23, 32].includes(n) && !record.year ? 'cream' : n === 35 ? 'red' : undefined
+  const tone = [5, 15, 17, 22, 29, 1971, 1972].includes(n) && !record.year ? 'ink'
+    : [8, 12, 20, 23, 32].includes(n) && !record.year ? 'cream' : [35, 39, 40].includes(n) ? 'red' : undefined
+  const seed = n * 13 + (record.year ?? 0)
   return {
     'data-tone': tone,
-    style: { '--rise': `${7 - (n * 13) % 33}px`, '--extra': `${5 - (n * 7) % 12}px` }
+    style: { '--rise': `${7 - seed % 33}px`, '--extra': `${5 - seed % 12}px` }
   }
+}
+
+// Mix colour and monochrome printings without disturbing series order. Leave
+// photographed spine lettering visible when a nearby illustration can face out.
+const coversToShow = (records) => {
+  const exposed = new Set()
+  let start = 0
+  while (start < records.length) {
+    let best = start
+    let score = -Infinity
+    for (let i = start; i < Math.min(start + 5, records.length); i++) {
+      const { stock, surfaces } = records[i]
+      if (!surfaces.front?.file) continue
+      const channels = stock?.match(/[a-f\d]{2}/gi)?.map(value => parseInt(value, 16)) ?? [0]
+      const colour = Math.max(...channels) - Math.min(...channels)
+      // For similar colour ranges, favour a cool paper against the warm shelf.
+      const contrast = channels[1] > channels[0] || channels[2] > channels[0] ? 12 : 0
+      const rank = colour + contrast + (surfaces.spine?.plain ? 20 : surfaces.spine?.file ? -160 : 0)
+      if (rank > score) { best = i; score = rank }
+    }
+    if (score > -Infinity) exposed.add(records[best])
+    start = best + 4
+  }
+  return exposed
 }
 
 const ICONS = {
@@ -51,6 +76,10 @@ export const Shelf = ({ group, covers, openId, onOpen, face, onFace, kindLine })
   const down = records[at]
   const short = records.length <= 4
   const faceOut = face ?? (covers || short)
+  // Give the long run some face-out illustrations at first. A deliberate turn of the
+  // row always wins, including an explicit “Show spines”.
+  const mixed = face == null && !faceOut && group.id === 'bc-provincial-museum-handbooks'
+  const samples = useMemo(() => mixed ? coversToShow(records) : null, [mixed, records])
   const row = useRef(null)
   const drag = useRef(null)
   const anchor = useRef(null)
@@ -94,7 +123,7 @@ export const Shelf = ({ group, covers, openId, onOpen, face, onFace, kindLine })
       anchor.current = strip.querySelector('[data-out]') ?? [...strip.firstElementChild.children]
         .find(book => book.offsetLeft + book.offsetWidth >= mid)
     }
-  }, [down, faceOut, firstId])
+  }, [down, faceOut, firstId, mixed])
 
   const page = (direction) => {
     const strip = row.current
@@ -162,9 +191,9 @@ export const Shelf = ({ group, covers, openId, onOpen, face, onFace, kindLine })
               {...displayProps(record)}
               data-book={record.id}
               data-out={record === down || undefined}
-              data-face={faceOut || record === down || undefined}
-              title={[record.title, record.edition].filter(Boolean).join(' · ')}
-              aria-label={[record.title, record.edition, kindLine(record)].filter(Boolean).join(', ')}
+              data-face={faceOut || record === down || samples?.has(record) || undefined}
+              title={[record.title, datesInText(record.edition)].filter(Boolean).join(' · ')}
+              aria-label={[record.title, datesInText(record.edition), kindLine(record)].filter(Boolean).join(', ')}
               aria-expanded={record === down}
               onClick={(event) => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return

@@ -1,24 +1,72 @@
 {
   "title": "The Dragonflies of British Columbia",
+  "authors": [
+    "Robert A. Cannings",
+    "Kathleen M. Stuart"
+  ],
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 35
   },
+  "artworkCode": "HB35A",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1977. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 35 of the Provincial Museum’s handbooks, as one photographed copy shows it: an orange-red cover with pink panels, and no subject emblem beside the number.",
-  "stock": "#b64317",
+  "binding": "paperback",
+  "pageCount": 254,
+  "blurb": "Fine veins run through four wings that extend past the illustration frame. This handbook uses salmon panels on orange-red card.",
+  "stock": "#bf471f",
+  "size": {
+    "width": 1000,
+    "height": 1400,
+    "thickness": 98,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "The drawing uses a 5∶7 frame. The physical trim size for this copy is unconfirmed. The display thickness uses 254 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers at a nominal 19 cm height."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/22_HB35_Dragonflies.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The individual wing veins follow a clearer matching copy. Some of the smallest cells merge in the print.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/22_HB35_Dragonflies.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "The museum square, number, short title and two surnames appear on two copies.",
+      "stock": "#cd5229",
+      "printed": true
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 30890355070",
       "href": "https://www.abebooks.com/first-edition/Dragonflies-British-Columbia-Handbook-No-35/30890355070/bd"
+    },
+    {
+      "label": "AbeBooks · seller photograph and description, item 32043603069",
+      "href": "https://www.abebooks.com/first-edition/DRAGONFLIES-BRITISH-COLUMBIA-PROVINCIAL-MUSEUM-HANDBOOK/32043603069/bd"
+    },
+    {
+      "label": "AbeBooks · seller photograph and description, item 32484758358",
+      "href": "https://www.abebooks.com/Dragonflies-British-Columbia-Cannings-Robert-Kathleen/32484758358/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

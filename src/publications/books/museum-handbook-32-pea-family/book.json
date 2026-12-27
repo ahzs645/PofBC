@@ -1,24 +1,67 @@
 {
   "title": "The Pea Family of British Columbia",
+  "authors": [
+    "T. M. C. Taylor"
+  ],
   "series": {
     "id": "bc-provincial-museum-handbooks",
     "number": 32
   },
+  "artworkCode": "HB32A",
   "when": "Copy not dated",
   "dateNote": "The seller lists this copy as 1974. That is the seller’s date, not an edition notice read from the copy, so the printing is not dated here.",
-  "blurb": "No. 32 of the Provincial Museum’s handbooks, as one photographed copy shows it: an olive-green cover with no subject emblem beside the number.",
-  "stock": "#9fa66b",
+  "binding": "paperback",
+  "pageCount": 251,
+  "blurb": "Two flower spikes rise above the leaves. The cover uses the family’s common name, while the spine adds the botanical name.",
+  "stock": "#b4b66d",
+  "size": {
+    "width": 1000,
+    "height": 1400,
+    "thickness": 97,
+    "unit": "proportional",
+    "measure": "proportional",
+    "note": "The drawing uses a 5∶7 frame. The physical trim size for this copy is unconfirmed. The display thickness uses 251 numbered pages, about 0.1 mm per leaf and 0.6 mm for the covers at a nominal 19 cm height."
+  },
   "surfaces": {
     "front": {
-      "file": "/artwork/recreation-conservation/handbook_templates/20_HB32_Pea_Family.svg",
+      "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The series’ branding panel, redrawn from a photograph of this copy; the illustration field is left open."
+      "note": "The number panel and type follow this copy. A clearer second photograph supplies the same flower spikes.",
+      "label": "Illustrated cover",
+      "variants": [
+        {
+          "id": "branding",
+          "label": "Branding panel",
+          "file": "/artwork/recreation-conservation/handbook_templates/20_HB32_Pea_Family.svg",
+          "evidence": "reconstruction",
+          "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
+        }
+      ]
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "The square, number and short title can be made out. The parenthesis and surname are readings from soft print, checked against the title and author.",
+      "stock": "#adb362",
+      "printed": true
     }
   },
   "sources": [
     {
-      "label": "Bookseller’s listing with photographs of this copy (AbeBooks); the photographs are not kept here",
+      "label": "AbeBooks · photographed copy and binding, item 32484756343",
       "href": "https://www.abebooks.com/Pea-Family-British-Columbia-Taylor-T.M.C/32484756343/bd"
+    },
+    {
+      "label": "AbeBooks · seller photograph and description, item 22823143573",
+      "href": "https://www.abebooks.com/first-edition/Pea-Family-Leguminosae-British-Columbia-Taylor/22823143573/bd"
+    },
+    {
+      "label": "Handbook inventory: each photographed copy, its seller’s page and what its cover shows (research package, 21 November 2026)",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv"
+    },
+    {
+      "label": "Notes on the 24 branding panels and how they were drawn",
+      "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
     }
   ]
 }

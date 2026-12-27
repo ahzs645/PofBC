@@ -104,6 +104,15 @@ export default function BookStage ({ record, surfaces, theme }) {
 
   const hint = coarse ? 'Swipe sideways to turn · pinch to zoom' : 'Drag to turn · pinch or Ctrl-scroll to zoom · double-click to reset'
 
+  const viewNotes = {
+    spine: surfaces.spine.evidence === 'generated'
+      ? 'The original spine is unconfirmed. This label comes from the title.'
+      : surfaces.spine.plain ? 'No lettering is legible on the photographed edge.'
+        : surfaces.spine.handwritten ? 'The title was added by hand on this copy.' : null,
+    back: surfaces.back.evidence === 'missing'
+      ? 'Back cover unrecorded. The model shows the paper colour.'
+      : surfaces.back.plain ? 'The photographed back cover is unprinted.' : null
+  }
   return (
     <div className="pub-stage" data-phase={phase}>
       <div className="pub-stage__frame" ref={frame}>
@@ -133,7 +142,7 @@ export default function BookStage ({ record, surfaces, theme }) {
           <button type="button" disabled={phase !== 'ready'} onClick={() => sceneRef.current?.zoomBy(1.25)} aria-label="Zoom in">+</button>
         </div>
       </div>
-      <p className="pub-stage__hint">{hint}</p>
+      <p className="pub-stage__hint" aria-live="polite">{viewNotes[active] ?? hint}</p>
     </div>
   )
 }

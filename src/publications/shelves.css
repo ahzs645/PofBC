@@ -183,6 +183,7 @@ body:has(.pubs) { background: color-mix(in srgb, var(--surface) 68%, var(--page)
   backface-visibility: hidden;
 }
 .css-book--shelf .css-book__spine { transform-origin: right center; }
+.css-book--shelf .css-book__spine img { object-fit: contain; }
 .pubs__book[data-face] .css-book__spine { left: calc(0px - var(--t)); transform: rotateY(-90deg); }
 .pubs__book[data-face] .css-book__front { left: 0; transform: rotateY(0deg); }
 .css-book--shelf .css-book__spine::after {

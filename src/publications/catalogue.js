@@ -73,9 +73,9 @@ export const SHARED_ARTWORK = /^\/artwork\/recreation-conservation\/handbook_tem
 export const isShared = (file) => String(file ?? '').startsWith('/')
 
 const FIELDS = new Set([
-  'title', 'subtitle', 'edition', 'kind', 'binding', 'when', 'year', 'dateNote', 'pageCount', 'series',
+  'title', 'subtitle', 'authors', 'edition', 'kind', 'binding', 'when', 'year', 'dateNote', 'pageCount', 'series',
   'issuers', 'distribution', 'blurb', 'stock', 'pages', 'size', 'surfaces', 'wrap', 'notes', 'sources',
-  'related', 'unlisted'
+  'related', 'unlisted', 'artworkCode'
 ])
 
 /** The first four-figure year in a date as written ("c. 1976", "1985–86"), or null. */
@@ -86,7 +86,7 @@ export const yearIn = (when) => {
 
 /** What a series file holds. Its `defaults` may set any book field but these. */
 const SERIES_FIELDS = new Set(['title', 'blurb', 'notes', 'sources', 'defaults'])
-const NOT_INHERITED = new Set(['title', 'subtitle', 'edition', 'series', 'unlisted', 'wrap'])
+const NOT_INHERITED = new Set(['title', 'subtitle', 'edition', 'series', 'unlisted', 'wrap', 'artworkCode'])
 /** Lists a book adds to rather than replaces: its own first, then the series'. */
 const ADDED = ['notes', 'sources', 'related']
 
@@ -123,6 +123,7 @@ export const normaliseRecord = (id, book, seriesById) => normaliseOwn(id, withSe
 const normaliseOwn = (id, raw) => ({
   ...raw,
   id,
+  authors: raw.authors ?? [],
   issuers: raw.issuers ?? [],
   notes: raw.notes ?? [],
   sources: raw.sources ?? [],
@@ -151,13 +152,23 @@ export const SORTS = {
 
 /** Everything a search matches against, lowercased. */
 export const searchTextOf = (record) => [
-  record.title, record.subtitle, record.edition, record.kind, record.when, record.series?.title, record.series?.number,
+  record.title, record.subtitle, ...(record.authors ?? []), record.edition, record.artworkCode, record.kind, record.when, record.series?.title, record.series?.number,
   BINDINGS[record.binding]?.label, ...record.issuers.map((issuer) => issuer.name)
 ].filter(Boolean).join(' ').toLowerCase()
 
 /** Does a record match a search? Every word must appear somewhere in it. */
 export const matchesQuery = (record, query) => {
-  const words = String(query ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  // Explicit handbook numbers are exact, even when other words are present. A plain
+  // four-digit year or a title containing digits stays a normal search.
+  const input = String(query ?? '').toLowerCase().trim()
+  if (/^\d{1,2}$/.test(input)) return Number(input) === record.series?.number
+  // The PDF, proof sheets and SVG exports use the same copy codes. A short code
+  // like 5B must never match 15B. A pasted export filename also selects the copy.
+  const copy = input.match(/^(?:hb\s*)?(\d{1,2})([a-z])(?:-[a-z0-9-]+-(?:front|spine|back)\.(?:svg|png))?$/)
+  if (copy) return record.artworkCode === 'HB' + copy[1].padStart(2, '0') + copy[2].toUpperCase()
+  const number = input.match(/(?:^|\s)(#\s*|no\.?\s*|hb\s*|handbook\s+(?:no\.?\s*)?)(\d{1,4})(?=\s|$)/)
+  if (number && (Number(number[2]) !== record.series?.number || (number[1].startsWith('h') && record.kind !== 'Handbook'))) return false
+  const words = (number ? input.replace(number[0], ' ') : input).split(/\s+/).filter(Boolean)
   if (!words.length) return true
   const text = searchTextOf(record)
   return words.every((word) => text.includes(word))
@@ -171,7 +182,18 @@ export const FACETS = [
   { key: 'kind', label: 'Kind', valuesOf: (record) => [record.kind].filter(Boolean) },
   { key: 'issuer', label: 'Issued by', valuesOf: (record) => record.issuers.map((issuer) => issuer.name) },
   { key: 'decade', label: 'Decade', valuesOf: (record) => [decadeOf(record)] },
-  { key: 'binding', label: 'Binding', valuesOf: (record) => [BINDINGS[record.binding]?.label ?? record.binding] }
+  { key: 'binding', label: 'Binding', valuesOf: (record) => [BINDINGS[record.binding]?.label ?? record.binding] },
+  { key: 'series', label: 'Series', valuesOf: (record) => [record.series?.title].filter(Boolean) },
+  { key: 'artwork', label: 'Artwork', valuesOf: (record) => [
+    record.surfaces.front?.file?.endsWith('.svg') && 'Vector cover',
+    record.surfaces.front?.variants?.length && 'Alternate cover',
+    record.surfaces.spine?.file || record.wrap?.file ? 'Spine artwork' : 'Spine unrecorded',
+    record.surfaces.spine?.printed && 'Printed spine',
+    record.surfaces.spine?.handwritten && 'Handwritten spine',
+    record.surfaces.spine?.plain && 'Plain spine',
+    (record.surfaces.back?.file || record.wrap?.file) && 'Back cover',
+    !record.surfaces.front?.file && !record.wrap?.file && 'Cover missing'
+  ].filter(Boolean) }
 ]
 
 /** Does a record pass every chosen facet? `filters` is `{ [facet key]: value }`. */
@@ -180,7 +202,7 @@ export const matchesFilters = (record, filters) => FACETS.every(({ key, valuesOf
 /** Each facet's values across some records, in order, for facets with two or more. */
 export const facetOptions = (records) => FACETS
   .map((facet) => ({ ...facet, values: [...new Set(records.flatMap(facet.valuesOf))].sort() }))
-  .filter((facet) => facet.values.length > 1)
+  .filter(({ values, valuesOf }) => values.length > 1 && records.some(record => valuesOf(record).length < values.length))
 
 /** How the shelf can be divided. A record with no value for the grouping goes under `other`. */
 export const GROUPINGS = {
@@ -189,6 +211,8 @@ export const GROUPINGS = {
   issuer: { label: 'Issuer', of: (record) => record.issuers[0] ? [record.issuers[0].name, record.issuers[0].name] : null, other: 'Issuer not recorded' },
   none: { label: 'One shelf', of: () => ['all', 'All publications'], other: '' }
 }
+
+export const bylineOf = (record) => record.authors?.length ? new Intl.ListFormat('en-CA').format(record.authors) : ''
 
 const byVolume = (a, b) => (a.series?.number ?? Infinity) - (b.series?.number ?? Infinity) || compareRecords(a, b)
 
@@ -239,9 +263,9 @@ export const surfacesOf = (record, selected = {}) => Object.fromEntries(SURFACES
   if (variant?.file) return [name, { ...variant, variantId: variant.id, from: 'file' }]
   if (own?.file) return [name, { ...own, from: 'file' }]
   if (record.wrap?.file) return [name, { file: record.wrap.file, crop: record.wrap.crop, evidence: record.wrap.evidence, from: 'wrap', note: `Cut from the flattened cover. ${record.wrap.note ?? ''}`.trim() }]
-  if (name === 'spine') return [name, { evidence: 'generated', from: 'title', note: 'Lettered from the record’s title so the book can be found on the shelf. Not the real spine.' }]
-  if (name === 'front') return [name, { evidence: 'missing', from: 'placeholder', note: 'No cover artwork recorded yet.' }]
-  return [name, { evidence: 'missing', from: 'plain', note: 'Not recorded; shown in the paper colour.' }]
+  if (name === 'spine') return [name, { evidence: 'generated', from: 'title', note: 'The spine is unconfirmed. The shelf and model use the title as a browsing label.' }]
+  if (name === 'front') return [name, { evidence: 'missing', from: 'placeholder', note: own?.note ?? 'No cover artwork recorded yet.' }]
+  return [name, { evidence: 'missing', from: 'plain', note: 'Back cover unrecorded. The model shows the paper colour.' }]
 }))
 
 /** A surface's source artwork and separately documented alternatives, in display order. */
@@ -286,6 +310,8 @@ export const recordProblems = (record) => {
   for (const key of Object.keys(record)) if (!FIELDS.has(key) && key !== 'id') problems.push(`unknown field ${key}`)
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(record.id ?? '')) problems.push('the folder name must be lowercase words joined by hyphens')
   if (!record.title) problems.push('no title')
+  if (record.artworkCode != null && (typeof record.artworkCode !== 'string' || !/^[A-Z][A-Z0-9]+$/.test(record.artworkCode))) problems.push('artworkCode needs an uppercase letter followed by uppercase letters or digits')
+  if (record.authors != null && (!Array.isArray(record.authors) || record.authors.some(name => typeof name !== 'string' || !name.trim()))) problems.push('authors must be a list of names')
   if (!record.sources?.length) problems.push('no source')
   for (const source of record.sources ?? []) if (!source.label || !/^https?:\/\//.test(source.href ?? '')) problems.push('a source needs a label and a web address')
   const { size } = record
@@ -321,6 +347,10 @@ export const recordProblems = (record) => {
         if (!surface.file) problems.push(`${label}: needs a primary surface file`)
       }
       if (!EVIDENCE[version.evidence]) problems.push(`${label}: unknown evidence ${version.evidence}`)
+      if (version.plain != null && (!['back', 'spine'].includes(name) || !version.file || typeof version.plain !== 'boolean')) problems.push(label + ': plain is a flag for a recorded spine or back')
+      if (version.handwritten != null && (name !== 'spine' || !version.file || typeof version.handwritten !== 'boolean' || (version.handwritten && version.plain))) problems.push(label + ': handwritten is a flag for a recorded spine with writing')
+      if (version.printed != null && (name !== 'spine' || !version.file || typeof version.printed !== 'boolean' || (version.printed && (version.handwritten || version.plain)))) problems.push(label + ': printed is a flag for a spine with publisher lettering')
+      if (version.stock != null && !/^#[0-9a-f]{6}$/i.test(version.stock)) problems.push(label + ': use a six-digit hex colour for stock')
       if (version.orientation && !['upright', 'horizontal'].includes(version.orientation)) problems.push(`${label}: orientation is upright or horizontal`)
       if (version.crop && (!['x', 'y', 'w', 'h'].every((key) => Number.isFinite(version.crop[key])) || version.crop.w <= 0 || version.crop.h <= 0)) problems.push(`${label}: a crop needs finite x, y, w and h, with positive width and height`)
       if (version.downloads != null && !Array.isArray(version.downloads)) problems.push(`${label}: downloads must be a list`)
