@@ -16876,12 +16876,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-energy-commission-seal": {
   "light": {
    "file": "identity-display/redrawn-energy-commission-seal.light.svg",
-   "aspect": 0.99,
+   "aspect": 0.9885,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-energy-commission-seal.dark.svg",
-   "aspect": 0.99,
+   "aspect": 0.9885,
    "recoloured": true
   }
  },

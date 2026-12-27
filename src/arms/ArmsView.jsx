@@ -1,3 +1,4 @@
+import { galleryLinksForArms } from '../site/armorialLinks.js'
 // Coats of arms: the Province's, with its dated specimens, and the arms of the public bodies,
 // universities and local governments around it, each with the artwork acquired for it.
 //
@@ -103,6 +104,10 @@ const HolderCard = ({ holder, onOpen, feature = false }) => (
     </button>
   </li>
 )
+
+const GalleryLinks = ({ id }) => galleryLinksForArms(id).map(({ gallery, shared, title }) => (
+  <p key={gallery.mark} className="arms__credit">{shared ? 'Shared drawing' : 'Related artwork'} · <SiteLink to={gallery}>{datesInText(title)}</SiteLink></p>
+))
 
 const Index = ({ onOpen }) => (
   <>
@@ -228,6 +233,7 @@ const ArtworkItem = ({ item, shared = [] }) => {
         <figcaption>
           <span className="arms__specimen-class">{[KINDS[item.kind] ?? item.kind, item.historical && 'historical', item.vector && 'vector'].filter(Boolean).join(' · ')}</span>
           <strong>{item.title}</strong>
+          <GalleryLinks id={item.id} />
           {item.date && <span className="arms__specimen-date">{datesInText(item.date)}</span>}
           <p className="arms__credit">
             {item.author}
@@ -345,6 +351,7 @@ const StoryEntry = ({ entry }) => {
           <strong>{entry.title}</strong>
           <span className="arms__specimen-date">{datesInText(entry.date)}</span>
           <span className="arms__specimen-class">{[entry.classification ?? kind, entry.lead.vector && 'vector'].filter(Boolean).join(' · ')}</span>
+          <GalleryLinks id={entry.id} />
           {entry.description && <p>{datesInText(entry.description)}</p>}
           {isCrest && <p>{entry.dating}</p>}
           {/* The generator reads a shared configuration on page load. */}

@@ -1,3 +1,9 @@
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
+import { armsLinkForMark } from '../site/armorialLinks.js'
+import { comparisonFor } from './comparisonSources.js'
+import { SiteLink } from '../site/navigation.jsx'
+import frames from './reconstructionFrames.json' with { type: 'json' }
+
 import { datesInText, formatDate } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
@@ -75,6 +81,8 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
   const asset = entry.versions?.find((each) => each.id === version) ?? defaultCollectedAsset(entry, theme)
+  const arms = armsLinkForMark(entry.id)
+  const { drawing: reconstruction, original, frameId, frame, reverse, note: comparisonNote } = comparisonFor(entry, asset) ?? {}
   const study = !entry.asset.isVector && vectorOptions[asset.id]
   const specimenDate = parseSpecimenDate(specimenDateOf(asset))
   // A reprint's own date, beside the use it reports.
@@ -158,6 +166,21 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
         </div>
       ) : preview}
       <p>{datesInText(asset.notes)}</p>
+      {arms && <p className="gallery__note">{arms.shared ? 'Shared drawing' : 'Related arms'} · <SiteLink to={arms.arms}>{arms.description}</SiteLink></p>}
+      {reconstruction?.references?.map(({ label, url }) => <p className="gallery__note" key={url}>
+        <a href={url} target="_blank" rel="noreferrer">{datesInText(label)}</a>
+      </p>)}
+      {original && (frame || frames[frameId]) && <Disclosure summary={original.url ? 'Compare the reconstruction with its reference'
+        : reconstruction.reconstruction ? 'Compare the reconstruction with the published image'
+          : reconstruction.comparedWith ? 'Compare the original outlines with the printed page'
+            : 'Compare the colour adaptation with the published image'}>
+        {() => <>
+          <p className="gallery__note">{datesInText(reconstruction.versionLabel)} · {datesInText(original.versionLabel)}</p>
+          {comparisonNote && <p className="gallery__note">{datesInText(comparisonNote)}</p>}
+          <ArtworkComparison key={frameId} source title={entry.label} initialMode="overlay" {...(frame ? { frame } : frames[frameId])}
+            reverse={reverse} drawing={assetUrl(reconstruction.file)} reference={original.url ?? assetUrl(original.file)} />
+        </>}
+      </Disclosure>}
       <div className="row gallery__asset-downloads">
         <a className="button" href={assetUrl(asset.file)} download>{downloadLabel} {asset.format.toUpperCase()}</a>
         {display && !display.plate && (
