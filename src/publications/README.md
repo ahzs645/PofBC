@@ -2,6 +2,17 @@
 
 Books, handbooks and reports at `?view=publications`. Each publication is one folder in `books/`. The site finds the folders automatically, so adding a book never touches the code.
 
+## Browsing
+
+The shelf opens by series, ordered by volume number. Up to four publications stand cover out.
+Use the book icon on a row to turn just that row, or the switch at the top to change all rows.
+Drag, swipe or use the arrow keys to browse. Select a publication to see its summary, inspect
+the cover or open the record and 3D model. Escape returns focus to the selected book.
+
+The shelf widens slim volumes and varies the height of books with unknown dimensions. The short
+titles, symbols and paper tones on generated spines are navigation aids. The original surface
+files, record measurements and evidence labels remain available in the detailed view.
+
 ## Adding a book
 
 1. Make a folder `books/<id>/`. The id is the book's address (`?view=publications&publication=<id>`), so use lowercase words joined by hyphens and don't change it later. For an edition or an annual issue, put the year in the id: `annual-report-1981-82`.
@@ -143,9 +154,9 @@ Photographs taken by booksellers or other people stay out of the repository unle
 - `catalogue.js`: the vocabulary and every rule for reading a record. Pure, so the tests read the folders exactly as the site does.
 - `records.js` and `assets.js`: find the folders and their files with Vite.
 - `PublicationsView.jsx`: the index (covers or shelves; search, filters, sort, shelving) and each book's page.
+- `Shelf.jsx` and `SpineLabel.jsx` handle row navigation, orientation and generated spine labels.
 - `CssBook.jsx`: the CSS 3D book on the shelf, the flat card cover, and the fallback where WebGL is off.
 - `Lectern.jsx`: a book taken down from the shelf, in place: it comes forward to its cover, the cover
   opens on a lettered title page (marked generated until the inside is scanned), it turns over, and
-  steps along its shelf. Under the shelf on a wide screen; a bottom sheet on a phone (swipe the
-  handle down to put it back). Its address is `?view=publications&open=<id>`, replaced in place.
+  steps along its shelf. On every screen the summary sits below its own row. Its address is `?view=publications&open=<id>`, replaced in place.
 - `BookStage.jsx`, `bookScene.js` and `bookModel.js`: the WebGL book. three.js loads only when a book is opened.

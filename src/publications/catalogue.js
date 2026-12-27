@@ -151,7 +151,7 @@ export const SORTS = {
 
 /** Everything a search matches against, lowercased. */
 export const searchTextOf = (record) => [
-  record.title, record.subtitle, record.edition, record.kind, record.when, record.series?.title,
+  record.title, record.subtitle, record.edition, record.kind, record.when, record.series?.title, record.series?.number,
   BINDINGS[record.binding]?.label, ...record.issuers.map((issuer) => issuer.name)
 ].filter(Boolean).join(' ').toLowerCase()
 
@@ -190,7 +190,9 @@ export const GROUPINGS = {
   none: { label: 'One shelf', of: () => ['all', 'All publications'], other: '' }
 }
 
-/** Records in groups, each `{ id, title, records }`, in the order the records came. */
+const byVolume = (a, b) => (a.series?.number ?? Infinity) - (b.series?.number ?? Infinity) || compareRecords(a, b)
+
+/** Records in groups, each `{ id, title, records }`, in incoming order except for numbered series. */
 export const groupRecords = (records, grouping) => {
   const rule = GROUPINGS[grouping] ?? GROUPINGS.none
   const groups = new Map()
@@ -199,8 +201,16 @@ export const groupRecords = (records, grouping) => {
     if (!groups.has(id)) groups.set(id, { id, title, records: [] })
     groups.get(id).records.push(record)
   }
+  // Numbered series read in volume order, including copies without dates. Keep separate
+  // printings of the same number beside one another in date order.
+  if (grouping === 'series') {
+    for (const group of groups.values()) {
+      if (group.id !== '~other') group.records.sort(byVolume)
+    }
+  }
   // The leftovers go last, whatever order the records came in.
-  return [...groups.values()].sort((a, b) => (a.id === '~other') - (b.id === '~other'))
+  return [...groups.values()].sort((a, b) =>
+    (a.id === '~other') - (b.id === '~other') || (grouping === 'series' ? b.records.length - a.records.length : 0))
 }
 
 /** The record's width, height and thickness as a ratio of its height, whatever its units. */
@@ -267,7 +277,7 @@ export const wrapRegions = (record) => {
 
 /** The other members of a record's series, with it, in order; none if it is in no series. */
 export const seriesMembers = (record, records) => (record.series
-  ? records.filter((other) => other.series?.id === record.series.id).sort(compareRecords)
+  ? records.filter((other) => other.series?.id === record.series.id).sort(byVolume)
   : [])
 
 /** Problems with a record, in words. An empty list means it can be shown. */

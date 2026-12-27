@@ -233,3 +233,18 @@ test('shared artwork is named from the repository root, and only from the shared
   const stray = made('a', { surfaces: { front: { file: '/artwork/elsewhere/x.svg', evidence: 'reconstruction' } } })
   assert.ok(recordProblems(stray).some((problem) => problem.includes('outside the shared artwork folders')))
 })
+
+test('numbered shelves keep printings together and the largest series first without changing grid order', () => {
+  const handbook = { id: 'museum', title: 'Museum Handbooks' }
+  const books = [
+    made('annual', { series: { id: 'reports', title: 'Annual reports', number: 1971 } }),
+    made('dated', { series: { ...handbook, number: 20 }, year: 1972 }),
+    made('single'),
+    made('undated', { series: { ...handbook, number: 5 } }),
+    made('second', { series: { ...handbook, number: 20 } })
+  ]
+  const grouped = groupRecords(books, 'series')
+  assert.deepEqual(grouped.map(group => group.records.map(book => book.id)), [['undated', 'dated', 'second'], ['annual'], ['single']])
+  assert.deepEqual(groupRecords(books, 'none')[0].records.map(book => book.id), ['annual', 'dated', 'single', 'undated', 'second'])
+  assert.deepEqual(books.filter(book => matchesQuery(book, 'museum 20')).map(book => book.id), ['dated', 'second'])
+})
