@@ -56,12 +56,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Agriculture and Food. Official site: https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/animals-and-crops/animal-health/animal-health-centre
 - **Collected from:** https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/animals-and-crops/animal-health/animal-health-centre
 - **What it does:** The Province's animal health diagnostic laboratory, providing pathology, bacteriology, virology, toxicology and other testing for animals in B.C.
-- **Held:** no start date; first seen 2010
-- **Events on file:** 2010 name first observed
+- **Held:** no start date; first seen 1999; parents on file: Ministry of Agriculture, Food and Fisheries (seen 1999)
+- **Events on file:** 1999 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Animal Health Centre"
 - **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1999. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
@@ -112,7 +112,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Agriculture and Food. Official site: https://buybc.gov.bc.ca/
 - **Collected from:** https://buybc.gov.bc.ca/
 - **What it does:** Provincial food-marketing program that helps British Columbians identify and choose food and beverages grown, raised or made in B.C.
-- **Held:** began 1993 (The government launched the Buy BC marketing program (a program launch, stated retrospectively in a June 2023 internal audit; a program, not an organisation)); parents on file: Ministry of Agriculture and Food (seen 2023-06)
+- **Held:** began 1993 (The government launched the Buy BC marketing program (a program launch, stated retrospectively in a June 2023 internal audit; a program, not an organisation)); parents on file: Ministry of Agriculture, Food and Fisheries (seen 1999), Ministry of Agriculture and Food (seen 2023-06)
 - **Events on file:** 1993 established; 2002 administration transferred; 2018 program relaunched
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Buy BC"
@@ -125,8 +125,8 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Agriculture and Food. Official site: https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/af.pdf
 - **What it does:** Regulates and licenses the provincial liquor and cannabis sectors under the Liquor Control and Licensing Act and the Cannabis Control and Licensing Act.
-- **Held:** began 1976-12-31 (Established by section 2(1) of the Liquor Control and Licensing Act (S.B.C. 1975, c. 38) when the Act came into force); first seen 1977-09-01; names on file: Liquor Control and Licensing Branch (1976-12-31–2018-07-05), Liquor Control and Licensing Branch (seen 1977-09-01)
-- **Events on file:** 1976-12-31 statute in force; 1976-12-31 established; 1977-09-01 name first observed; 2018-07-05 renamed by
+- **Held:** began 1976-12-31 (Established by section 2(1) of the Liquor Control and Licensing Act (S.B.C. 1975, c. 38) when the Act came into force); first seen 1977-09-01; names on file: Liquor Control and Licensing Branch (1976-12-31–2018-07-05), Liquor Control and Licensing Branch (seen 1977-09-01); parents on file: Ministry of Consumer and Corporate Affairs (seen 1978), Ministry of Consumer and Corporate Affairs (seen 1981), Ministry of Consumer and Corporate Affairs (seen 1984), Ministry of Labour and Consumer Services (seen 1987-03-31), Ministry of Labour and Consumer Services (seen 1988), Ministry of Labour and Consumer Services (seen 1990), Ministry of Attorney General (seen 1992-03-31), Ministry of Attorney General (seen 1993-03-31), Ministry of Attorney General (seen 1999), Ministry of Attorney General (seen 2000), Ministry of Public Safety and Solicitor General (seen 2001)
+- **Events on file:** 1976-12-31 statute in force; 1976-12-31 established; 1977-09-01 name first observed; 1986-04-01 functions transferred; 1991-04-01 functions transferred; 2018-07-05 renamed by
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Liquor and Cannabis Regulation Branch", "LCRB", "Liquor Control and Licensing Branch", "Liquor Control and Licensing Branch"
 - **Questions:**

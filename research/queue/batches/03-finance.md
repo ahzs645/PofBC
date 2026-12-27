@@ -90,12 +90,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance.
 - **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/office-of-the-comptroller-general
 - **What it does:** Carries out internal audits of ministries, Crown corporations and the broader public sector.
-- **Held:** no start date; first seen 2002; names on file: Internal Audit and Advisory Services (seen 2002), Internal Audit and Advisory Services (seen 2005), Internal Audit and Advisory Services (seen 2015), Internal Audit and Advisory Services (seen 2020), Internal Audit and Advisory Services (seen 2025); parents on file: Ministry of Finance (seen 2006)
-- **Events on file:** 2002 name first observed; 2026-09-30 contextual placement observed
+- **Held:** no start date; first seen 2000; names on file: Internal Audit and Advisory Services (seen 2002), Internal Audit and Advisory Services (seen 2005), Internal Audit and Advisory Services (seen 2015), Internal Audit and Advisory Services (seen 2020), Internal Audit and Advisory Services (seen 2025); parents on file: Ministry of Finance and Corporate Relations (seen 2000), Ministry of Finance (seen 2001), Ministry of Finance (seen 2006)
+- **Events on file:** 2000 name first observed; 2026-09-30 contextual placement observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Internal Audit & Advisory Services", "Internal Audit and Advisory Services", "Internal Audit and Advisory Services", "Internal Audit and Advisory Services", "Internal Audit and Advisory Services", "Internal Audit and Advisory Services"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 2000. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -105,12 +105,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/office-of-the-comptroller-general
 - **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/office-of-the-comptroller-general
 - **What it does:** Maintains the government's financial control framework, administers the central accounts and prepares the Public Accounts.
-- **Held:** no start date; first seen 2002; names on file: Office of the Comptroller General (seen 2002), Office of the Comptroller General (seen 2005), Office of the Comptroller General (seen 2010), Office of the Comptroller General (seen 2015), Office of the Comptroller General (seen 2020), Office of the Comptroller General (seen 2025)
-- **Events on file:** 2002 name first observed; 2026-09-30 reporting relationship observed
+- **Held:** no start date; first seen 1984; names on file: Office of the Comptroller General (seen 2002), Office of the Comptroller General (seen 2005), Office of the Comptroller General (seen 2010), Office of the Comptroller General (seen 2015), Office of the Comptroller General (seen 2020), Office of the Comptroller General (seen 2025); parents on file: Ministry of Finance (seen 1984), Ministry of Finance and Corporate Relations (seen 1986), Ministry of Finance and Corporate Relations (seen 1988), Ministry of Finance and Corporate Relations (seen 2000-03-31), Ministry of Finance (seen 2001)
+- **Events on file:** 1984 name first observed; 2026-09-30 reporting relationship observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Office of the Comptroller General", "OCG"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1984. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -120,13 +120,13 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/housing-tenancy/owning-a-home/property-assessment-review-panels2
 - **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/tribunal-sector
 - **What it does:** First level of appeal for BC property assessments under the Assessment Act, hearing owners' complaints each year from February 1 to March 15.
-- **Held:** no start date; first seen 2005; names on file: Property Assessment Review Panels (seen 2025), Property Assessment Review Panels (seen 2005), Property Assessment Review Panels (seen 2010), Property Assessment Review Panels (seen 2015), Property Assessment Review Panels (seen 2020)
-- **Events on file:** 2005 name first observed
+- **Held:** no start date; first seen 2001; names on file: Property Assessment Review Panels (seen 2025), Property Assessment Review Panels (seen 2005), Property Assessment Review Panels (seen 2010), Property Assessment Review Panels (seen 2015), Property Assessment Review Panels (seen 2020); parents on file: Ministry of Community, Aboriginal and Women's Services (seen 2001), Ministry of Sustainable Resource Management (seen 2002-04-01)
+- **Events on file:** 2001 name first observed; 2002-04-01 responsibility changed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Property Assessment Review Panels", "PARP"
 - **Questions:**
-  - A. It is already seen in 2005. Look earlier: the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - A. It is already seen in 2001. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
 ### 8. Provincial Treasury
@@ -135,12 +135,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/provincial-treasury
 - **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/provincial-treasury
 - **What it does:** Handles the Province's borrowing, debt management, banking and cash management.
-- **Held:** no start date; first seen 1986-04-10; names on file: Provincial Treasury Division (seen 1985-06-28), Provincial Treasury (seen 1986-04-10); parents on file: Ministry of Finance (seen 1986-04-10), Ministry of Finance and Corporate Relations (seen 1996-07-29)
-- **Events on file:** 1985-06-28 named in assented statute; 1986-04-10 name first observed
+- **Held:** no start date; first seen 1984; names on file: Provincial Treasury Division (seen 1985-06-28), Provincial Treasury (seen 1986-04-10); parents on file: Ministry of Finance (seen 1984), Ministry of Finance (seen 1986-04-10), Ministry of Finance and Corporate Relations (seen 1988), Ministry of Finance and Corporate Relations (seen 1990), Ministry of Finance and Corporate Relations (seen 1993), Ministry of Finance and Corporate Relations (seen 1996-07-29), Ministry of Finance and Corporate Relations (seen 2000-03-31), Ministry of Finance (seen 2001)
+- **Events on file:** 1984 name first observed; 1985-06-28 named in assented statute
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Provincial Treasury", "Provincial Treasury Division"
 - **Questions:**
-  - A. It is already seen in 1986-04-10. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1984. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -150,7 +150,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/public-sector-employers-council-secretariat
 - **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/public-sector-employers-council-secretariat
 - **What it does:** Coordinates labour relations, compensation planning and HR management across the broader provincial public sector.
-- **Held:** no start date; first seen 2002; names on file: Public Sector Employers' Council Secretariat (seen 2015), Public Sector Employers' Council Secretariat (seen 2020), Public Sector Employers' Council Secretariat (seen 2025), Public Sector Employers' Council Secretariat (seen 2002), Public Sector Employers' Council Secretariat (seen 2010), Public Sector Employers’ Council Secretariat (seen 2015), Public Sector Employers’ Council Secretariat (seen 2020), Public Sector Employers’ Council Secretariat (seen 2025)
+- **Held:** no start date; first seen 2002; names on file: Public Sector Employers' Council Secretariat (seen 2015), Public Sector Employers' Council Secretariat (seen 2020), Public Sector Employers' Council Secretariat (seen 2025), Public Sector Employers' Council Secretariat (seen 2002), Public Sector Employers' Council Secretariat (seen 2010), Public Sector Employers’ Council Secretariat (seen 2015), Public Sector Employers’ Council Secretariat (seen 2020), Public Sector Employers’ Council Secretariat (seen 2025); parents on file: Ministry of Public Safety and Solicitor General (seen 2011-04-28)
 - **Events on file:** 2002 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Public Sector Employers' Council Secretariat", "PSEC Secretariat", "Public Sector Employers’ Council Secretariat", "Public Sector Employers’ Council Secretariat", "Public Sector Employers’ Council Secretariat"
@@ -165,12 +165,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance. Official site: https://billing-and-payment.revenueservicesbc.gov.bc.ca/
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Estimates.pdf
 - **What it does:** Administers and enforces provincial tax and revenue statutes and related benefit, loan and collection programs.
-- **Held:** no start date; first seen 2015; names on file: Revenue Division (seen 2015), Revenue Division (seen 2020), Revenue Division (seen 2025)
-- **Events on file:** 2015 name first observed
+- **Held:** no start date; first seen 2000-03-31; names on file: Revenue Division (seen 2015), Revenue Division (seen 2020), Revenue Division (seen 2025); parents on file: Ministry of Finance and Corporate Relations (seen 2000-03-31)
+- **Events on file:** 2000-03-31 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Revenue Division"
 - **Questions:**
-  - A. It is already seen in 2015. Look earlier: the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 2000-03-31. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -180,12 +180,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance.
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Estimates.pdf
 - **What it does:** Advises Treasury Board and builds the provincial budget, three-year fiscal plan, Estimates and quarterly reports.
-- **Held:** no start date; first seen 2002; names on file: Treasury Board Staff (seen 2002), Treasury Board Staff (seen 2005), Treasury Board Staff (seen 2010), Treasury Board Staff (seen 2015), Treasury Board Staff (seen 2020), Treasury Board Staff (seen 2025); parents on file: Ministry of Finance (seen 2006)
-- **Events on file:** 2002 name first observed
+- **Held:** no start date; first seen 1984; names on file: Treasury Board Staff (seen 2002), Treasury Board Staff (seen 2005), Treasury Board Staff (seen 2010), Treasury Board Staff (seen 2015), Treasury Board Staff (seen 2020), Treasury Board Staff (seen 2025); parents on file: Ministry of Finance (seen 1984), Ministry of Finance and Corporate Relations (seen 1986), Ministry of Finance and Corporate Relations (seen 1988), Ministry of Finance and Corporate Relations (seen 2000-03-31), Ministry of Finance (seen 2001), Ministry of Finance (seen 2003-02-14), Ministry of Finance (seen 2006)
+- **Events on file:** 1984 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Treasury Board Staff", "TBS"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1984. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -195,8 +195,8 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Finance. Official site: https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat
 - **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/central-government-agencies/crown-agencies-secretariat
 - **What it does:** Central agency in the Ministry of Finance that provides governance support and oversight for public sector organizations.
-- **Held:** began 1992 (Established as the Crown Corporations Secretariat, to advise the ministers responsible for each Crown corporation and the Cabinet Committee on Crown Corporations); first seen 2002; names on file: Crown Corporations Secretariat (1992–2001-12), Crown Agencies Secretariat (seen 2001-12), Crown Agencies Secretariat (seen 2025); parents on file: Ministry of Finance and Corporate Relations (seen 1993), Ministry of Finance (seen 2006), Office of the Premier (seen 2002)
-- **Events on file:** 1992 established; 2002 mandate change; 2002 name first observed
+- **Held:** began 1992 (Established as the Crown Corporations Secretariat, to advise the ministers responsible for each Crown corporation and the Cabinet Committee on Crown Corporations); first seen 2002; names on file: Crown Corporations Secretariat (1992–2001-12), Crown Agencies Secretariat (seen 2001-12), Crown Agencies Secretariat (seen 2025); parents on file: Ministry of Finance and Corporate Relations (seen 1993), Ministry of Employment and Investment (seen 1994-03-31), Ministry of Employment and Investment (seen 1996), Ministry of Finance and Corporate Relations (seen 2000-03-31), Office of the Premier (seen 2001), Office of the Premier (seen 2002), Office of the Premier (seen 2004-01-13), Ministry of Finance (seen 2006), Ministry of Finance (seen 2021-07-12)
+- **Events on file:** 1992 established; 1993-04-01 functions transferred; 2001 functions transferred; 2002 mandate change; 2002 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Crown Agencies Secretariat", "CAS", "Crown Corporations Secretariat"
 - **Questions:**

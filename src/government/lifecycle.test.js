@@ -12,23 +12,37 @@ import { governmentIn, lifeOf, lifespanOf, lifeYears, pathToPeople, PRESENT_YEAR
 
 const find = (year, id, options) => governmentIn(year, options).nodes.find((node) => node.id === id)
 const BOARD = 'cariboo-regional-health-board'
+// Last shown in 1982; no source found says when it ended.
+const UNTRACED = 'law-reform-commission'
 
-test('a rural board with an untraced end stands as far as a source shows it, and no further', () => {
-  // Designated 3 November 1994 (M339/1994); one of the twenty boards of M597/1995.
+test('a body with an untraced end stands as far as a source shows it, and no further', () => {
+  assert.ok(!find(1968, UNTRACED))
+  assert.ok(find(1969, UNTRACED) && find(1982, UNTRACED))
+  assert.ok(!find(1983, UNTRACED, { includeUndated: false }), 'not confirmed after its last sighting')
+  assert.ok(find(1983, UNTRACED, { includeUndated: true })?.uncertain, 'shown on the layer for bodies not confirmed that year')
+  assert.ok(!find(PRESENT_YEAR, UNTRACED, { includeUndated: false }), 'a missing end is not survival to today')
+})
+
+test('a rural health board stands until its designation ended, which is said to be a deduction', () => {
+  // Designated 3 November 1994 (M339/1994). M45/1999 repealed the designation regulation on
+  // 28 February 1999, and no earlier order takes the board out of it.
   assert.ok(!find(1993, BOARD))
-  assert.ok(find(1994, BOARD) && find(1995, BOARD))
-  assert.ok(!find(1996, BOARD, { includeUndated: false }), 'not confirmed after its last sighting')
-  assert.ok(find(1996, BOARD, { includeUndated: true })?.uncertain, 'shown on the layer for bodies not confirmed that year')
-  assert.ok(!find(PRESENT_YEAR, BOARD, { includeUndated: false }), 'a missing end is not survival to today')
+  assert.ok(find(1994, BOARD) && find(1998, BOARD))
+  assert.ok(!find(1999, BOARD, { includeUndated: true }))
+  assert.match(HISTORICAL_BODIES.find((body) => body.id === BOARD).endedMeaning, /by deduction: M45\/1999/)
+  // The one board a source says was disbanded earlier keeps that apart from its legal end.
+  const kootenay = HISTORICAL_BODIES.find((body) => body.id === 'west-kootenay-boundary-regional-health-board')
+  assert.equal(lifespanOf(kootenay).operationalEnd, '1996')
+  assert.equal(kootenay.ended, '1999-02-28')
+  assert.ok(find(1997, kootenay.id).evidence.some((entry) => entry.claim.startsWith('Its operations passed elsewhere in 1996')))
 })
 
 test('an untraced end is said as such, and is not a proved end on an unknown day', () => {
-  const board = HISTORICAL_BODIES.find((body) => body.id === BOARD)
-  const life = lifespanOf(board)
+  const life = lifespanOf(HISTORICAL_BODIES.find((body) => body.id === UNTRACED))
   assert.equal(life.toKind, 'untraced')
-  assert.equal(life.lastSeen, '1995-12-18') // M646/1995 (research package, 29 Nov 2026)
-  assert.equal(lifeYears(life), '1994–?')
-  const timeline = lifeOf(BOARD)
+  assert.equal(life.lastSeen, '1982')
+  assert.equal(lifeYears(life), '1969–?')
+  const timeline = lifeOf(UNTRACED)
   assert.equal(timeline.toKind, 'untraced')
   assert.equal(timeline.to, null)
 })
@@ -48,8 +62,8 @@ test('ownership is drawn as ownership, and is not a path to the people', () => {
 })
 
 test('a body known only from a sighting is found, and says so', () => {
-  const harbours = HISTORICAL_BODIES.find((body) => body.id === 'bc-harbours-board')
-  assert.equal(lifeYears(lifespanOf(harbours)), 'known 1983–1985')
+  const racing = HISTORICAL_BODIES.find((body) => body.id === 'bc-racing-commission')
+  assert.equal(lifeYears(lifespanOf(racing)), 'known 2002–2003')
 })
 
 test('an event is found from every body it names, not only its subject', () => {

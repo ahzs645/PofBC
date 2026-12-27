@@ -33,3 +33,27 @@ test('the operative November 2020 order supports the responsibility periods', ()
   assert.match(before[0], /Children and Family Development/)
   assert.match(after[0], /Forests, Lands, Natural Resource Operations and Rural Development/)
 })
+
+test('a ministry seen answering for a body on one date places it that year, and no other', () => {
+  const at = (year, id) => governmentIn(year).nodes.find((node) => node.id === id)
+  const answered = (node) => node.evidence.filter((entry) => entry.claim.startsWith('Answered to')).map((entry) => entry.claim)
+  // The Civil Service Commission: a period to 1947, then the Public Accounts year by year.
+  assert.equal(at(1960, 'civil-service-commission').group, 'department-of-the-provincial-secretary-1872')
+  assert.equal(at(1960, 'civil-service-commission').inferredGroup, false)
+  assert.deepEqual(answered(at(1960, 'civil-service-commission')), ['Answered to the Department of the Provincial Secretary (observed 1960)'])
+  // The Liquor Distribution Branch is seen under the Solicitor General in 2005 and not in 2004, so
+  // 2004 says nothing: the gap is not filled from either side.
+  assert.deepEqual(answered(at(2005, 'liquor-distribution-branch')), ['Answered to the Ministry of Public Safety and Solicitor General (observed 2005-03-31)'])
+  assert.equal(at(2004, 'liquor-distribution-branch').inferredGroup, true)
+  assert.deepEqual(answered(at(2004, 'liquor-distribution-branch')), [])
+})
+
+test('an observation is not a period: it has one date and a source, and is held apart from the periods', () => {
+  const observed = HISTORICAL_BODIES.flatMap((body) => (body.responsibleObserved ?? []).map((row) => [body, row]))
+  assert.ok(observed.length > 100)
+  for (const [body, [ministry, on, source, locator]] of observed) {
+    assert.match(on, /^\d{4}(-\d{2}){0,2}$/, `${body.id} ${ministry}`)
+    assert.ok(HISTORY_SOURCES[source] && locator, `${body.id} ${ministry} ${on}`)
+    assert.ok(!body.established || on >= String(body.established).slice(0, on.length), `${body.id} is seen before it began: ${on}`)
+  }
+})

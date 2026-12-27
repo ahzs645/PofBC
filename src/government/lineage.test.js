@@ -136,7 +136,12 @@ test('a historical year says who the franchise left out', () => {
 
 test('the 1997 framework is 11 boards, 34 councils and 7 societies; 2000 has 51 after Nisga’a', () => {
   const health = (year) => governmentIn(year).nodes.filter((node) => node.kind === 'health-authority')
-  assert.equal(health(1997).length, 52)
+  // Seven rural boards of 1994 kept their legal designation until 28 February 1999, though the
+  // framework no longer used them: drawn, and counted apart from the 52 bodies that ran the system.
+  const boards = new Set(HISTORICAL_BODIES.filter((body) => body.kind === 'health-authority' && body.ended === '1999-02-28' && /by deduction: M45\/1999/.test(body.endedMeaning ?? '')).map((body) => body.id))
+  assert.equal(boards.size, 7)
+  assert.equal(health(1997).filter((node) => !boards.has(node.id)).length, 52)
+  assert.equal(health(1997).length, 59)
   assert.equal(health(2000).length, 51)
   assert.ok(find(1998, 'nisgaa-community-health-council'))
   assert.ok(!find(2000, 'nisgaa-community-health-council'))
@@ -173,6 +178,8 @@ test('the 1946 department came into force on 1 October, apart from its April ass
 
 test('the Homeowner Protection Office stands from its 1998 establishment to the 2010 split', () => {
   assert.ok(!find(1997, 'homeowner-protection-office'))
-  assert.equal(find(1999, 'homeowner-protection-office').group, 'ministry-of-municipal-affairs-1998')
+  assert.equal(find(1998, 'homeowner-protection-office').group, 'ministry-of-municipal-affairs-1998')
+  // OIC 897/1999, appendix s. 25: to Social Development and Economic Security on 21 July 1999.
+  assert.equal(find(1999, 'homeowner-protection-office').group, 'ministry-of-social-development-and-economic-security-1999')
   assert.ok(!find(2010, 'homeowner-protection-office'))
 })

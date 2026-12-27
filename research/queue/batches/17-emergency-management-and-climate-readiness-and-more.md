@@ -102,7 +102,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Emergency Management and Climate Readiness. Official site: https://www2.gov.bc.ca/gov/content/safety/emergency-management/preparedbc/evacuation-recovery/disaster-financial-assistance
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Estimates.pdf
 - **What it does:** Financial help for homeowners, renters, businesses and local governments recovering from uninsurable disaster losses under the Emergency and Disaster Management Act.
-- **Held:** began 1995 (The provincial Disaster Financial Assistance program was established, as stated retrospectively in a July 2016 government bulletin (a program start, not an organisation))
+- **Held:** began 1995 (The provincial Disaster Financial Assistance program was established, as stated retrospectively in a July 2016 government bulletin (a program start, not an organisation)); parents on file: Ministry of Public Safety and Solicitor General (seen 2001)
 - **Events on file:** 1995 established; 1995-03-30 regulation made; 1995-03-31 regulation deposited; 2016-07-07 administration observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Disaster Financial Assistance", "DFA"
@@ -148,12 +148,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Indigenous Relations and Reconciliation.
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Estimates.pdf
 - **What it does:** Special account supporting Indigenous cultural, educational and economic initiatives.
-- **Held:** no start date; first seen 2002
-- **Events on file:** 2002 name first observed
+- **Held:** no start date; first seen 1990; parents on file: Ministry of Native Affairs (seen 1990), Ministry of Community, Aboriginal and Women's Services (seen 2001)
+- **Events on file:** 1990 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "First Citizens Fund"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1990. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 

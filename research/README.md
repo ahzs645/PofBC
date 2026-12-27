@@ -43,7 +43,7 @@ These come from the atlas research package (`package/MODEL_NOTES.md`) and are ch
 | `history/ministers-<era>.json` | Every cabinet appointment: `{portfolio, holder, from, to, premier, acting, party, source}` | `build:government-history` |
 | `history/bodies.json` | Crown corporations and agencies since 1871: `{id, name, kind, established, ended, becameId, predecessorIds, responsible: [{ministry, from, to}], description, source}` | `build:government-history` |
 | `history/bodies-*.json` | Further bodies in the same shape, one file per research round. Optional fields: `names: [{name, from, to, source, locator}]` for the names an order gave a body, period by period (drawn under the name of the year); `firstSeen: {date, source, locator}` for a body whose start is unknown (drawn from that day and marked as seen, not started), and `serviceSuccessorIds` for a body whose services passed to others without amalgamating (shown as "Its services passed to", never as `becameId`) | `build:government-history` |
-| `history/responsible-*.json` | Which ministry answered for a body, by period: `{records: [{<body id>: [{ministry, from, to, source, note}]}], gaps}` | `build:government-history` |
+| `history/responsible-*.json` | Which ministry answered for a body, by period: `{records: [{<body id>: [{ministry, from, to, source, note}]}], gaps}`. A source that shows it on one date only is `{ministry, observed_on, coverage: "observation_only", source, locator, note}`, with no `from` or `to` | `build:government-history` |
 | `history/holders.json` | Speakers, officers of the Legislature, chief justices: `{offices: [{id, title, holders: [{name, from, to, acting, source}]}]}` | `build:government-history` |
 | `history/sub-divisions.json`, `sub-tribunals.json`, `sub-subsidiaries.json` | Today's sub-agencies as collected: `{id, name, shortName, parent, kind, established, description, url, source}` | `build:government-history` |
 | `history/sub-agencies-researched.json` | Reviewed sub-agency history (schema `sub-agencies-research/1`): dated claims, names and parents over time, succession, and bodies that are gone | `build:government-history`, `build:government-events` |
@@ -73,7 +73,10 @@ and `note`). A body that no longer exists goes in `gone`. Put each new source in
 `history/sub-agencies-sources.json`.
 
 **Which ministry answered for a body.** Add a period to one of the `history/responsible-*.json`
-files, or start `responsible-4.json` — every `responsible-*.json` file is read.
+files, or start `responsible-4.json` — every `responsible-*.json` file is read. A report addressed to a
+minister, or a list of a ministry's bodies, shows one date: record it as an observation (rule 6). It is
+drawn in that year only, and a stated period comes before it. A run of yearly observations stays a run of
+observations unless a source states the period.
 
 **Events.** Add a file `atlas/events-<topic>.json` with an `events` array; every `events-*.json` file
 is read. Use the event types in `src/government/events.js` where one fits, or a descriptive
@@ -304,3 +307,17 @@ changed, six conflicts and what was left out. Two conventions are new:
 - **`holds_minority_shares`** is a link for voting shares short of control (PHSA's 15% of the
   Abbotsford hospital company), drawn as a stake.
 
+
+## Legislative Library findings of 27 December 2026
+
+`reviews/legislative-library-2026-12-27/` holds a search of the Legislative Library's digital
+collections against WANTED.md: the findings, the review decisions (`README.md`) and what was entered,
+left out or conflicts (`INTEGRATION.md`). Its `convert.py` runs after the Round 4, LLBC and
+29 November converters. It writes:
+- `atlas/events-legislative-library-2026-12-27.json` (85 events)
+- `history/responsible-legislative-library-2026-12-27.json`
+- `history/bodies-legislative-library-2026-12-27.json`
+
+It also corrects 58 held values and adds dated parents and first sightings to the sub-agencies. One
+convention is new: a **ministry seen answering for a body on one date** (`coverage:
+"observation_only"` in `responsible-*.json`), which was already the form for a sub-agency's parents.

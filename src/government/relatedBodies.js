@@ -206,8 +206,11 @@ export const RELATED_BODIES = [
   {
     id: 'land-title-and-survey-authority', name: 'Land Title and Survey Authority of British Columbia', shortName: 'LTSA', aliases: ['LTSA'],
     kind: 'statutory-authority', officialUrl: 'https://ltsa.ca/',
-    description: 'A non-governmental, self-funded statutory corporation operating British Columbia’s land title and survey systems and other land-related registries. LandSure Systems Ltd. is its wholly-owned subsidiary.',
-    sources: [source('LTSA — About us', 'https://ltsa.ca/about-ltsa/'), source('LTSA — Our mandate', 'https://ltsa.ca/about-ltsa/ltsa-mandate/')],
+    description: 'A non-governmental, self-funded statutory corporation operating British Columbia’s land title and survey systems and other land-related registries. It began operating on 20 January 2005, the day the operative sections of its Act came into force, under a 60-year agreement with the Province. LandSure Systems Ltd. is its wholly-owned subsidiary.',
+    sources: [source('LTSA — About us', 'https://ltsa.ca/about-ltsa/'), source('LTSA — Our mandate', 'https://ltsa.ca/about-ltsa/ltsa-mandate/'),
+      source('LTSA — Annual report, 20 January to 31 March 2005 (PDF p. 27)', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/313058'),
+      source('B.C. Regulations Bulletin No. 3, 24 January 2005 (B.C. Reg. 16/2005)', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/276766'),
+      source('LTSA operating agreement with the Province (PDF p. 6)', 'https://digitalcollections.llbc.leg.bc.ca/handle/123456789/313037')],
     salaryEmployers: [],
     relationships: [relation('landsure-systems', 'LandSure Systems Ltd.', 'Wholly-owned subsidiary that develops and operates LTSA’s land-registry technology')]
   },

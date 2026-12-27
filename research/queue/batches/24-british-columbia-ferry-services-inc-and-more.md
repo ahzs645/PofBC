@@ -49,12 +49,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under British Columbia Railway Company.
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/tran.pdf
 - **What it does:** BCRC subsidiary that owns port-related lands leased to industrial tenants and terminal operators, including Vancouver Wharves and Squamish Terminals.
-- **Held:** no start date; first seen 2015; parents on file: British Columbia Railway Company (seen 2015)
-- **Events on file:** 2015 name first observed
+- **Held:** no start date; first seen 1984-06-19; parents on file: British Columbia Railway Company (seen 1984-06-19), British Columbia Railway Company (seen 1995-03-31), British Columbia Railway Company (seen 2015)
+- **Events on file:** 1984-06-19 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "BCR Properties Ltd."
 - **Questions:**
-  - A. It is already seen in 2015. Look earlier: the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1984-06-19. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period.
 

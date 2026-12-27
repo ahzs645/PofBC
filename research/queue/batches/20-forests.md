@@ -75,12 +75,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Forests. Official site: https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/tree-seed
 - **Collected from:** https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/tree-seed
 - **What it does:** Protects, manages and conserves B.C.'s forest genetic resources, including tree seed.
-- **Held:** no start date; first seen 2006; parents on file: Ministry of Forests and Range (seen 2006)
-- **Events on file:** 2006 name first observed
+- **Held:** no start date; first seen 2001-05; parents on file: Ministry of Forests (seen 2001-05), Ministry of Forests and Range (seen 2006)
+- **Events on file:** 2001-05 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Tree Improvement Branch"
 - **Questions:**
-  - A. It is already seen in 2006. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 2001-05. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 

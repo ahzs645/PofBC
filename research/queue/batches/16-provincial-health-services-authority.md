@@ -26,13 +26,13 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Provincial Health Services Authority. Official site: https://www.phsa.ca/our-services/programs-services/bc-centre-for-disease-control
 - **Collected from:** https://www.phsa.ca/our-services/programs-services/bc-centre-for-disease-control
 - **What it does:** Provides provincial and national public health leadership through surveillance, detection, treatment, prevention and consultation services.
-- **Held:** no start date; first seen 2010; names on file: BC Centre for Disease Control (seen 2010)
-- **Events on file:** 1955 co location; 1977 administrative consolidation; 1986 name change; 1997 name first observed; 1997 governance transferred; 1997-08-06 registration; 1999-07-15 name observed; 2001-04-02 amalgamation; 2001-12 governance transferred; 2010 name first observed; 2018-04-01 legal status change
+- **Held:** no start date; first seen 1990; names on file: BC Centre for Disease Control (seen 2010); parents on file: Ministry of Health (seen 1990), Ministry of Health and Ministry Responsible for Seniors (seen 1991), Ministry of Health (seen 1993)
+- **Events on file:** 1955 co location; 1977 administrative consolidation; 1986 name change; 1990 name first observed; 1997 name first observed; 1997 governance transferred; 1997-08-06 registration; 1999-07-15 name observed; 2001-04-02 amalgamation; 2001-12 governance transferred; 2002-04-01 financial provision; 2018-04-01 legal status change
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "BC Centre for Disease Control", "BCCDC"
 - **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 11 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - A. It is already seen in 1990. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 12 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period.
 
 ### 2. BC Children's Hospital and Sunny Hill Health Centre (BC Children's)
@@ -41,13 +41,13 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Provincial Health Services Authority. Official site: https://www.phsa.ca/our-services/programs-services/bc-childrens-hospital-and-sunny-hill-health-centre-for-children
 - **Collected from:** https://www.phsa.ca/our-services/programs-services/bc-childrens-hospital-and-sunny-hill-health-centre-for-children
 - **What it does:** BC's major treatment, teaching and research facilities for child health, caring for the most seriously ill or injured children in the province.
-- **Held:** no start date; first seen 2010; names on file: BC Children's Hospital and Sunny Hill Health Centre for Children (seen 2010)
-- **Events on file:** 1925-05-06 registration; 1931-07-29 registration; 1932-02-03 legal name change; 1947-03-31 legal name change; 1961-09-11 legal name change; 1988-10-24 legal name change; 1993-11-29 legal name change; 1997-06-24 designation order made; 1997-06-24 amalgamation authorized; 1997-07-15 amalgamation; 1997-07-15 dissolution; 1997-07-15 dissolution; 2004-04-22 asset grant; 2010 name first observed
+- **Held:** no start date; first seen 2003-10-24; names on file: BC Children's Hospital and Sunny Hill Health Centre for Children (seen 2010); parents on file: Provincial Health Services Authority (seen 2003-10-24)
+- **Events on file:** 1925-05-06 registration; 1931-07-29 registration; 1932-02-03 legal name change; 1947-03-31 legal name change; 1961-09-11 legal name change; 1988-10-24 legal name change; 1993-11-29 legal name change; 1997-06-24 designation order made; 1997-06-24 amalgamation authorized; 1997-07-15 amalgamation; 1997-07-15 dissolution; 1997-07-15 dissolution; 2003-10-24 roster observed; 2003-10-24 name first observed; 2004-04-22 asset grant
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "BC Children's Hospital and Sunny Hill Health Centre", "BC Children's", "BC Children's Hospital and Sunny Hill Health Centre for Children"
 - **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 14 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - A. It is already seen in 2003-10-24. Look earlier: the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 15 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period.
 
 ### 3. BC Mental Health and Substance Use Services (BCMHSUS)
@@ -87,12 +87,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Collected from:** https://www.phsa.ca/our-services/programs-services/cardiac-services-bc
 - **What it does:** Works to improve how cardiac services are managed and accessed throughout the province.
 - **Held:** no start date; first seen 2010; parents on file: Provincial Health Services Authority (seen 2010)
-- **Events on file:** 2010 name first observed
+- **Events on file:** 2003-08 organizational milestone; 2010 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Cardiac Services BC"
 - **Questions:**
   - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period.
 
 ### 6. Health Emergency Management BC (HEMBC)
@@ -130,7 +130,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Collected from:** https://www.phsa.ca/our-services/programs-services/bc-renal
 - **What it does:** Plans and coordinates the care of patients with kidney disease throughout the province.
 - **Held:** began 1997 (Provincial kidney-care network founding); parents on file: Provincial Health Services Authority (2002–)
-- **Events on file:** 1997 established; 2002-03-31 roster observed
+- **Events on file:** 1997 established; 2002-03-31 roster observed; 2002-04-01 governance observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "BC Renal"
 - **Questions:**

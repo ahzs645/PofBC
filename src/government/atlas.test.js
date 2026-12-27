@@ -90,15 +90,15 @@ test('QA 19: an unknown start is not rendered as "did not exist" when undated bo
 })
 
 test('a budget sighting draws a body from that year, with its start still unknown', () => {
-  // Treasury Board Staff: no start on file, named in the 2002 Estimates.
-  const seen = find(2002, 'sub-treasury-board-staff')
+  // Treasury Board Staff: no start on file, first named in the 1984 volume (Legislative Library).
+  const seen = find(1984, 'sub-treasury-board-staff')
   assert.equal(seen?.presence, 'seen')
   assert.equal(seen.uncertain, false)
-  assert.equal(seen.firstSeen, '2002')
-  assert.ok(seen.evidence.some((entry) => /^First seen 2002/.test(entry.claim) && entry.source?.url))
+  assert.equal(seen.firstSeen, '1984')
+  assert.ok(seen.evidence.some((entry) => /^First seen 1984/.test(entry.claim) && entry.source?.url))
   // Before the sighting nothing says either way: drawn faint when asked, never as known.
-  assert.equal(find(2001, 'sub-treasury-board-staff'), undefined)
-  assert.equal(find(2001, 'sub-treasury-board-staff', { includeUndated: true })?.presence, 'unconfirmed')
+  assert.equal(find(1983, 'sub-treasury-board-staff'), undefined)
+  assert.equal(find(1983, 'sub-treasury-board-staff', { includeUndated: true })?.presence, 'unconfirmed')
 })
 
 test('only a start after the year rules a body out; no evidence leaves it unconfirmed', () => {
@@ -259,7 +259,8 @@ test('Parks is held only by the ministries its sources name, and called what the
   assert.ok(find(1946, 'sub-bc-parks').unplacedSub)
   // The 1976/77 annual report places it in Recreation and Conservation (research package, 29 Nov 2026).
   assert.equal(find(1977, 'sub-bc-parks').parent, 'ministry-of-recreation-and-conservation-1976')
-  assert.ok(find(1990, 'sub-bc-parks').unplacedSub)
+  // The 1990 volume names the Ministry of Parks, which had stood since 1988 (Legislative Library).
+  assert.equal(find(1990, 'sub-bc-parks').parent, 'ministry-of-parks-1988')
   // A name whose end is not recorded gives way to a later one, and today's is today's.
   assert.equal(find(1985, 'sub-bc-parks').name, 'Parks and Outdoor Recreation Division')
   assert.equal(find(PRESENT_YEAR, 'sub-bc-parks').name, 'BC Parks')
@@ -324,8 +325,9 @@ test('the Crown corporations committees sit in the Legislature, appointed by the
   assert.equal(at(1986, 'crown-corporations-committee-1977').node, undefined)
   assert.equal(at(1995, 'crown-corporations-committee-2001').node, undefined)
   assert.equal(at(2005, 'crown-corporations-committee-2001').node?.kind, 'committee')
-  // Its end is untraced: drawn to its last sighting (2007), not on to today.
-  assert.equal(at(2010, 'crown-corporations-committee-2001').node, undefined)
+  // Its end is untraced: drawn to its last sighting (21 February 2019), not on to today.
+  assert.equal(at(2010, 'crown-corporations-committee-2001').node?.kind, 'committee')
+  assert.equal(at(2020, 'crown-corporations-committee-2001').node, undefined)
 })
 
 test('the Western Canada Lottery Foundation is drawn outside government while B.C. was a member, under no ministry', () => {

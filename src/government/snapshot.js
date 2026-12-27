@@ -454,9 +454,17 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
     return near.length === 1 ? near[0].id : null
   }
   const statedPeriod = (record) => (record?.responsible ?? []).filter(([, from, to]) => stands(from ?? '1871', to)).at(-1) ?? null
-  const statedGroup = (record) => {
+  // Where no period covers the year, or the one that does names a ministry already gone (its end was
+  // never found), the latest day in the year that a source shows the body under a standing ministry.
+  // It speaks for that year alone and is never carried into the next.
+  const observedMinistry = (record) => {
     const period = statedPeriod(record)
-    return period ? ministryNamed(period[0]) : null
+    if (period && ministryNamed(period[0])) return null
+    return (record?.responsibleObserved ?? []).filter(([name, on]) => on.startsWith(String(year)) && ministryNamed(name)).at(-1) ?? null
+  }
+  const statedGroup = (record) => {
+    const named = (observedMinistry(record) ?? statedPeriod(record))?.[0]
+    return named ? ministryNamed(named) : null
   }
   // The present body a record is, or became.
   const presentOf = (record, seen = new Set()) => {
@@ -480,11 +488,12 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
   })
   const placed = new Set()
   const place = (body, record, { uncertain = false } = {}) => {
-    const priorName = statedPeriod(record)?.[0]
+    const priorName = (observedMinistry(record) ?? statedPeriod(record))?.[0]
     const previousParent = previousMinistries.get(fold(priorName)) ?? previousMinistries.get(fold(body.responsibleMinistry))
     const transfer = transferFor(body.id, previousParent)
     const stated = transfer ? null : statedGroup(record)
-    const period = stated ? statedPeriod(record) : null
+    const sighting = stated ? observedMinistry(record) : null
+    const period = stated && !sighting ? statedPeriod(record) : null
     // FNHA is governed by First Nations, not by a ministry: it is a partner, never a child.
     const partnerOnly = PARTNERS.some((partner) => partner.body === body.id)
     // A body drawn outside government answers to a ministry only where a source says so: it is never
@@ -526,7 +535,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
           ? claim(`Last shown standing ${record.lastSeen[0]}${record.lastSeen[3] ? ` (${record.lastSeen[3]})` : ''}; ${record.endStatus === 'occurred_date_unknown' ? 'it ended later, on a day not found' : 'its later legal status is untraced'}`, historySource(record.lastSeen[1]), record.lastSeen[2] ? { note: record.lastSeen[2] } : {})
           : null,
         record?.operationalEnd
-          ? claim(`Its operations passed elsewhere on ${record.operationalEnd[0]}, which was not its legal end${record.operationalEnd[1] ? `: ${record.operationalEnd[1]}` : ''}`, historySource(record.operationalEnd[2]), record.operationalEnd[3] ? { note: record.operationalEnd[3] } : {})
+          ? claim(`Its operations passed elsewhere ${record.operationalEnd[0].length === 10 ? 'on' : 'in'} ${record.operationalEnd[0]}, which was not its legal end${record.operationalEnd[1] ? `: ${record.operationalEnd[1]}` : ''}`, historySource(record.operationalEnd[2]), record.operationalEnd[3] ? { note: record.operationalEnd[3] } : {})
           : null,
         ...(record?.names ?? []).filter(([, from]) => from).map(([name, from, , source, locator, bounds]) => claim(bounds?.after ? `Known as ${name} by ${from}; renamed on a day after ${bounds.after} that is not known` : `Known as ${name} from ${from}`, historySource(source), locator ? { note: locator } : {})),
         record?.firstSeen && !record.established
@@ -534,6 +543,7 @@ export const governmentIn = (year, { includeUndated = false, includeLocal = fals
           : null,
         transfer?.evidence,
         period ? claim(`Answered to the ${period[0]}${period[1] ? ` from ${period[1]}` : ''}${period[2] ? ` to ${period[2]}` : ''}`, historySource(period[3]), [period[4], period[5]].filter(Boolean).length ? { note: [period[4], period[5]].filter(Boolean).join('. ') } : {}) : null,
+        sighting ? claim(`Answered to the ${sighting[0]} (observed ${sighting[1]})`, historySource(sighting[2]), [sighting[3], sighting[4]].filter(Boolean).length ? { note: [sighting[3], sighting[4]].filter(Boolean).join('. ') } : {}) : null,
         present && body.head?.person ? claim(`${body.head.person}, ${body.head.title}`, { title: body.name, url: body.officialUrl }, { checked: BODY_CHECKED }) : null,
         !present && body.head?.source ? claim(`${body.head.person}, ${body.head.title}`, body.head.source) : null
       ].filter(Boolean)

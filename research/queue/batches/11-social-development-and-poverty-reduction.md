@@ -45,12 +45,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Social Development and Poverty Reduction. Official site: https://www2.gov.bc.ca/gov/content/transportation/passenger-travel/buses-taxis-limos/bus-pass
 - **Collected from:** https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/social-development-poverty-reduction
 - **What it does:** Reduced-cost annual TransLink or BC Transit bus pass for eligible low-income seniors and people on disability assistance.
-- **Held:** no start date; first seen 2025; names on file: BC Bus Pass Program (seen 2025)
-- **Events on file:** 2025 name first observed
+- **Held:** no start date; first seen 1984; names on file: BC Bus Pass Program (seen 2025); parents on file: Ministry of Human Resources (seen 1984), Ministry of Social Services and Housing (seen 1986), Ministry of Human Resources (seen 2001)
+- **Events on file:** 1984 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "BC Bus Pass Program"
 - **Questions:**
-  - A. It is already seen in 2025. Look earlier: the 2020 checkpoint, then the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1984. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 

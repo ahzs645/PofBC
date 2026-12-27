@@ -45,12 +45,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Tourism, Arts, Culture and Sport. Official site: https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places
 - **Collected from:** https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/historic-places
 - **What it does:** Supports the conservation of heritage values on the land base through policy, programs, provincial heritage sites and partnerships.
-- **Held:** no start date; first seen 2005; parents on file: Ministry of Community, Aboriginal and Women’s Services (seen 2005)
-- **Events on file:** 2005 name first observed
+- **Held:** no start date; first seen 2001; parents on file: Ministry of Community, Aboriginal and Women's Services (seen 2001), Ministry of Community, Aboriginal and Women’s Services (seen 2005)
+- **Events on file:** 2001 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Heritage Branch"
 - **Questions:**
-  - A. It is already seen in 2005. Look earlier: the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 2001. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
@@ -105,13 +105,13 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Tourism, Arts, Culture and Sport.
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Estimates.pdf
 - **What it does:** Special account supporting sport and physical activity in B.C.
-- **Held:** no start date; first seen 2002
-- **Events on file:** 2002 name first observed
+- **Held:** no start date; first seen 1981; parents on file: Ministry of Provincial Secretary and Government Services (seen 1981), Ministry of Provincial Secretary and Government Services (seen 1984), Ministry of Tourism, Recreation and Culture (seen 1987-03-31), Ministry of Municipal Affairs, Recreation and Culture (seen 1989-03-31), Ministry of Municipal Affairs, Recreation and Culture (seen 1990), Ministry of Municipal Affairs, Recreation and Housing (seen 1992-03-31), Ministry of Government Services and Sports (seen 1994-03-31), Ministry of Small Business, Tourism and Culture (seen 1996), Ministry of Community, Aboriginal and Women's Services (seen 2001)
+- **Events on file:** 1981 name first observed; 1986-04-01 functions transferred; 1988-04-01 functions transferred; 1993-04-01 functions transferred
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Physical Fitness and Amateur Sports Fund"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - A. It is already seen in 1981. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 4 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
 ### 7. BC Arts and Culture Endowment

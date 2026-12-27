@@ -30,13 +30,13 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General.
 - **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/publications/ag-org-chart
 - **What it does:** Provides court security, prisoner escort, document service and warrant services under the Sheriff Act.
-- **Held:** no start date; first seen 1975
-- **Events on file:** 1860-03-08 legislation enacted; 1873-02-21 legislation assented; 1878-04-10 legislation assented; 1880-05-08 legislation assented; 1888-04-28 office retitled; 1892-04-23 legislation assented; 1892-10-26 executive appointment; 1893-07-03 executive appointment; 1895-10-01 statute in force; 1905-03-08 statute in force; 1920-04-17 legislation assented; 1973-07-05 roster observed; 1973-12 expansion planning; 1974 amalgamation; 1974-04-01 duties expanded; 1974-06-20 legislation assented; 1974-07-05 training milestone; 1975 name first observed; 1975-01-01 staffing snapshot; 1976-06-30 royal assent; 1978-07 administrative placement; 2011-08-15 symbol granted
+- **Held:** no start date; first seen 1975; parents on file: Ministry of Attorney-General (seen 1978), Ministry of Attorney General (seen 1986), Ministry of Attorney General (seen 1988), Ministry of Attorney General (seen 1990), Ministry of Attorney General (seen 1991), Ministry of Attorney General (seen 1993), Ministry of Attorney General (seen 1999)
+- **Events on file:** 1860-03-08 legislation enacted; 1873-02-21 legislation assented; 1878-04-10 legislation assented; 1880-05-08 legislation assented; 1888-04-28 office retitled; 1892-04-23 legislation assented; 1892-10-26 executive appointment; 1893-07-03 executive appointment; 1895-10-01 statute in force; 1905-03-08 statute in force; 1920-04-17 legislation assented; 1973-04 organizational milestone; 1973-07-05 roster observed; 1973-12 expansion planning; 1974 amalgamation; 1974-04-01 duties expanded; 1974-06-20 legislation assented; 1974-07-05 training milestone; 1975 name first observed; 1975-01-01 staffing snapshot; 1976-06-30 royal assent; 1978-07 administrative placement; 2011-08-15 symbol granted
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "BC Sheriff Services"
 - **Questions:**
   - A. It is already seen in 1975. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 22 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - B. Start: 23 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
 ### 2. British Columbia Review Board (BCRB)
@@ -45,12 +45,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www.bcrb.ca/
 - **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/tribunal-sector
 - **What it does:** Tribunal constituted under the Criminal Code that makes and reviews dispositions for accused persons found unfit to stand trial or not criminally responsible on account of mental disorder.
-- **Held:** no start date; first seen 2010; names on file: BC Review Board (seen 2010), British Columbia Review Board (seen 2015), British Columbia Review Board (seen 2020), British Columbia Review Board (seen 2025)
-- **Events on file:** 2010 name first observed
+- **Held:** no start date; first seen 1993-03-31; names on file: BC Review Board (seen 2010), British Columbia Review Board (seen 2015), British Columbia Review Board (seen 2020), British Columbia Review Board (seen 2025); parents on file: Ministry of Attorney General (seen 1993-03-31), Ministry of Attorney General (seen 1999)
+- **Events on file:** 1993-03-31 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "British Columbia Review Board", "BCRB", "BC Review Board"
 - **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1993-03-31. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -60,12 +60,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/industry/construction-industry/building-codes-standards/building-code-appeal-board
 - **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/tribunal-sector
 - **What it does:** Resolves disputes under the Building Act about whether a matter conforms to a provincial building regulation such as the BC Building and Plumbing Codes.
-- **Held:** no start date; first seen 2010; names on file: Building Code Appeal Board (seen 2010), Building Code Appeal Board (seen 2015), Building Code Appeal Board (seen 2020), Building Code Appeal Board (seen 2025)
-- **Events on file:** 2010 name first observed
+- **Held:** no start date; first seen 2001; names on file: Building Code Appeal Board (seen 2010), Building Code Appeal Board (seen 2015), Building Code Appeal Board (seen 2020), Building Code Appeal Board (seen 2025); parents on file: Ministry of Community, Aboriginal and Women's Services (seen 2001)
+- **Events on file:** 2001 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Building Code Appeal Board"
 - **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 2001. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -90,12 +90,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/justice/courthouse-services
 - **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/publications/ag-org-chart
 - **What it does:** Provides court registries, court administration, juror support, transcript services and sheriff services to the Court of Appeal, Supreme Court and Provincial Court.
-- **Held:** no start date; first seen 2003; names on file: Court Services Branch (seen 2003); parents on file: Ministry of Attorney General (seen 2003)
-- **Events on file:** 2003 name first observed
+- **Held:** no start date; first seen 1984; names on file: Court Services Branch (seen 2003); parents on file: Ministry of Attorney General (seen 1984), Ministry of Attorney General (seen 1986), Ministry of Attorney General (seen 1988), Ministry of Attorney General (seen 1990), Ministry of Attorney General (seen 1993-03-31), Ministry of Attorney General (seen 1999), Ministry of Attorney General (seen 2000), Ministry of Attorney General and Minister Responsible for Treaty Negotiations (seen 2001), Ministry of Attorney General (seen 2003)
+- **Events on file:** 1984 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Court Services Branch"
 - **Questions:**
-  - A. It is already seen in 2003. Look earlier: the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1984. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
@@ -105,13 +105,13 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/life-events/divorce/family-justice/who-can-help/family-justice-services-division
 - **Collected from:** https://www2.gov.bc.ca/gov/content/life-events/divorce/family-justice/who-can-help/family-justice-services-division
 - **What it does:** Promotes the timely and just resolution of family disputes through information, dispute resolution and parenting programs, and runs the Justice Access Centres.
-- **Held:** no start date; first seen 2020; parents on file: Ministry of Attorney General (seen 2020)
-- **Events on file:** 2020 name first observed
+- **Held:** no start date; first seen 1999; parents on file: Ministry of Attorney General (seen 1999), Ministry of Attorney General (seen 2000), Ministry of Attorney General (seen 2001), Ministry of Attorney General (seen 2020)
+- **Events on file:** 1999 name first observed; 2001 functions transferred
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Family Justice Services Division"
 - **Questions:**
-  - A. It is already seen in 2020. Look earlier: the 2015 checkpoint, then the 2010 checkpoint, then the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - A. It is already seen in 1999. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
 ### 7. Indigenous Justice Secretariat
@@ -135,12 +135,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www2.gov.bc.ca/gov/content/justice/for-legal-professionals/articled-student-program/articles-with-legal-services-branch
 - **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/publications/ag-org-chart
 - **What it does:** Government's in-house law office, giving legal advice, conducting civil litigation for the Province and drafting legislation through the Office of Legislative Counsel.
-- **Held:** no start date; first seen 2002; parents on file: Ministry of Attorney General and Minister Responsible for Treaty Negotiations (seen 2002)
-- **Events on file:** 2002 name first observed
+- **Held:** no start date; first seen 1988; parents on file: Ministry of Attorney General (seen 1988), Ministry of Attorney General (seen 1990), Ministry of Attorney General (seen 1993-03-31), Ministry of Attorney General (seen 1999), Ministry of Attorney General and Minister Responsible for Treaty Negotiations (seen 2002)
+- **Events on file:** 1988 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Legal Services Branch"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1988. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 
@@ -165,13 +165,13 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www.assessmentappeal.bc.ca/
 - **Collected from:** https://www2.gov.bc.ca/gov/content/justice/about-bcs-justice-system/tribunal-sector
 - **What it does:** Second level of appeal for BC property assessments under the Assessment Act, after the Property Assessment Review Panels.
-- **Held:** no start date; first seen 2005; names on file: Property Assessment Appeal Board (seen 2005), Property Assessment Appeal Board (seen 2010), Property Assessment Appeal Board (seen 2015), Property Assessment Appeal Board (seen 2020), Property Assessment Appeal Board (seen 2025)
-- **Events on file:** 2005 name first observed
+- **Held:** no start date; first seen 2001; names on file: Property Assessment Appeal Board (seen 2005), Property Assessment Appeal Board (seen 2010), Property Assessment Appeal Board (seen 2015), Property Assessment Appeal Board (seen 2020), Property Assessment Appeal Board (seen 2025); parents on file: Ministry of Community, Aboriginal and Women's Services (seen 2001), Ministry of Sustainable Resource Management (seen 2002-04-01)
+- **Events on file:** 2001 name first observed; 2002-04-01 responsibility changed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Property Assessment Appeal Board", "PAAB"
 - **Questions:**
-  - A. It is already seen in 2005. Look earlier: the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
-  - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
+  - A. It is already seen in 2001. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - B. Start: 2 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
 ### 11. Safety Standards Appeal Board (SSAB)

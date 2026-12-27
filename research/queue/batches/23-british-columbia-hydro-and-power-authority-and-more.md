@@ -82,8 +82,8 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under British Columbia Hydro and Power Authority. Official site: https://www.powertechlabs.com
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/agency/bchydro.pdf
 - **What it does:** Wholly owned BC Hydro subsidiary providing specialized testing and technical expertise to the energy sector, including hydrogen refuelling technology.
-- **Held:** began 1988-09-29 (Incorporation of the company registered as BC0352143, under the numbered name 352143 B.C. LTD.; it took the name Powertech Labs Inc. on 6 January 1989. A legal start, not the start of the laboratory's work); names on file: 352143 B.C. LTD. (1988-09-29–1989-01-06), Powertech Labs Inc. (1989-01-06–), 352143 B.C. LTD. (1988-09-29–1989-01-06), POWERTECH LABS INC. (1989-01-06–); parents on file: BC Hydro (seen 2009-09-09), BC Hydro (seen 2026-09-26), BC Hydro (seen 2026-09-30), BC Hydro and Power Authority (seen 2020)
-- **Events on file:** 1979 function origin claim; 1979 function origin; 1988-09-29 established; 1988-09-29 incorporated; 1989 operational history claim; 1989-01-06 renamed
+- **Held:** began 1988-09-29 (Incorporation of the company registered as BC0352143, under the numbered name 352143 B.C. LTD.; it took the name Powertech Labs Inc. on 6 January 1989. A legal start, not the start of the laboratory's work); names on file: 352143 B.C. LTD. (1988-09-29–1989-01-06), Powertech Labs Inc. (1989-01-06–), 352143 B.C. LTD. (1988-09-29–1989-01-06), POWERTECH LABS INC. (1989-01-06–); parents on file: BC Hydro (seen 1989-03-31), BC Hydro (seen 2009-09-09), BC Hydro and Power Authority (seen 2020), BC Hydro (seen 2026-09-26), BC Hydro (seen 2026-09-30)
+- **Events on file:** 1979 function origin claim; 1979 function origin; 1988-09-29 established; 1988-09-29 incorporated; 1989 retrospective origin claim; 1989 operational history claim; 1989-01-06 renamed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Powertech Labs Inc.", "Powertech", "352143 B.C. LTD.", "352143 B.C. LTD.", "POWERTECH LABS INC."
 - **Questions:**
@@ -185,12 +185,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Royal British Columbia Museum Corporation. Official site: https://royalbcmuseum.bc.ca/bc-archives
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/agency/rbcm.pdf
 - **What it does:** The provincial archives, part of the Royal BC Museum under the Museum Act, holding the recorded heritage of British Columbia and the archives of government.
-- **Held:** no start date; first seen 2002; names on file: BC Archives (seen 2002)
-- **Events on file:** 2002 name first observed
+- **Held:** no start date; first seen 2001; names on file: BC Archives (seen 2002); parents on file: Ministry of Management Services (seen 2001)
+- **Events on file:** 2001 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "BC Archives"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 2001. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period.
 
