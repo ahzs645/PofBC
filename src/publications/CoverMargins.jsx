@@ -35,6 +35,6 @@ export const MarginTable = ({ data }) => (
         ))}
       </tbody>
     </table>
-    <p>{guides[data.layout]} on a 1,000 × 1,400 frame. The solid line marks the first text. Gap is measured from the {data.guide}.{data.photo.includes(null) && ' A dash means no recorded measurement.'}</p>
+    <p>{guides[data.layout]} on a 1,000 × 1,400 frame. The solid line marks the first text. Gap is measured from the {data.guide}.{data.guide !== 'top trim' && ' Its inner edge is at ' + data.border[0] + ' on the source and ' + data.border[1] + ' on the SVG.'}{data.photo.includes(null) && ' A dash means no recorded measurement.'}</p>
   </div>
 )

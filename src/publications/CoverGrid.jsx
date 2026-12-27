@@ -6,13 +6,16 @@ import { Segmented } from '../site/Segmented.jsx'
 import { assetUrl, previewOf, readHandbook } from './assets.js'
 import { surfacesOf, wrapRegions } from './catalogue.js'
 import { ArtworkDialog, artworkShape, inspectable } from './Artwork.jsx'
+import { MarginGuides, measurementFor } from './CoverMargins.jsx'
+import { FlatCover } from './CssBook.jsx'
 import { BINDING_ORDER, canUnfold, inferredParts } from './handbook.js'
 
 export const PARTS = [
   { value: 'front', label: 'Fronts' },
   { value: 'spine', label: 'Spines' },
   { value: 'back', label: 'Backs' },
-  { value: 'binding', label: 'Full covers' }
+  { value: 'binding', label: 'Full covers' },
+  { value: 'margins', label: 'Margins' }
 ]
 
 const Download = ({ books }) => {
@@ -61,6 +64,16 @@ export const CoverGridTools = ({ records, part, onChange }) => {
 }
 
 const Preview = ({ record, surfaces, part }) => {
+  if (part === 'margins') {
+    const data = measurementFor(record.artworkCode)
+    if (!data) return <FlatCover record={record} surfaces={surfaces} />
+    return (
+      <span className="pubs__proof">
+        <img loading="lazy" decoding="async" alt="" src={assetUrl(record, surfaces.front.file)} />
+        <MarginGuides data={data} />
+      </span>
+    )
+  }
   if (part === 'binding') {
     if (!canUnfold(record, surfaces)) {
       const wrap = assetUrl(record, record.wrap?.file)
@@ -97,18 +110,28 @@ const Preview = ({ record, surfaces, part }) => {
 
 export const CoverGrid = ({ records, part, linkTo }) => {
   const [inspect, setInspect] = useState(null)
+  const margins = part === 'margins'
+  const name = margins ? 'front' : part
   return (
     <div className="pubs__panel">
+      {margins && (
+        <p className="pubs__guide-note">
+          The dashed guides follow each design’s printed frame or rules. The solid line marks the first text.
+          The numbers below each handbook use the source image on a 1,000 × 1,400 frame. Select a cover to compare it with the SVG.
+        </p>
+      )}
       <div className="pubs__grid" data-part={part}>
         {records.map(record => {
           const surfaces = surfacesOf(record)
           const full = part === 'binding'
-          const enlarge = full ? canUnfold(record, surfaces) : inspectable(record, surfaces[part])
+          const data = margins && measurementFor(record.artworkCode)
+          const enlarge = full ? canUnfold(record, surfaces) : inspectable(record, surfaces[name])
           const inferred = inferredParts(surfaces).filter(side => full || side === part)
           const label = full ? 'full cover' : part
           const identity = record.artworkCode ?? record.title
-          const evidence = inferred.length ? 'Inferred ' + inferred.join(' and ') :
-            (full ? enlarge || (record.wrap?.file && !record.wrap.crop) : surfaces[part].file) ? 'Documented' : ''
+          const documented = full ? enlarge || (record.wrap?.file && !record.wrap.crop) : surfaces[name].file
+          const evidence = margins ? (data ? 'First text ' + data.first[0] + ' from top' : 'Margins unavailable') :
+            inferred.length ? 'Inferred ' + inferred.join(' and ') : documented ? 'Documented' : ''
           const image = <Preview record={record} surfaces={surfaces} part={part} />
           return (
             <article key={record.id} className="pubs__card">
@@ -117,6 +140,7 @@ export const CoverGrid = ({ records, part, linkTo }) => {
               ) : <span className="pubs__thumb">{image}</span>}
               <SiteLink to={linkTo(record.id)} className="pubs__card-text">
                 <span className="pubs__dated" data-inferred={inferred.length > 0 || undefined}>{[record.artworkCode, evidence].filter(Boolean).join(' · ')}</span>
+                {data && data.guide !== 'top trim' && <span className="pubs__dated">Gap from {data.guide} · {data.gap[0]}</span>}
                 <span className="pubs__title">{record.title}</span>
                 <span className="pubs__issuer">{[record.edition && datesInText(record.edition), formatDate(record.when)].filter(Boolean).join(' · ')}</span>
               </SiteLink>
@@ -124,7 +148,7 @@ export const CoverGrid = ({ records, part, linkTo }) => {
           )
         })}
       </div>
-      {inspect && <ArtworkDialog record={inspect} initial={part} surfaces={surfacesOf(inspect)} onClose={() => setInspect(null)} />}
+      {inspect && <ArtworkDialog record={inspect} initial={name} showGuides={margins} surfaces={surfacesOf(inspect)} onClose={() => setInspect(null)} />}
     </div>
   )
 }

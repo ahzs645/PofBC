@@ -61,9 +61,9 @@ const useBinding = (record, enabled) => {
   return result
 }
 
-export const ArtworkDialog = ({ record, initial, surfaces, onClose }) => {
+export const ArtworkDialog = ({ record, initial, surfaces, onClose, showGuides = false }) => {
   const [name, setName] = useState(initial)
-  const [guides, setGuides] = useState(false)
+  const [guides, setGuides] = useState(showGuides)
   const surface = surfaces[name]
   const unfolded = name === 'binding'
   const binding = useBinding(record, unfolded)

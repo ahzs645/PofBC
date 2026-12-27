@@ -1,5 +1,7 @@
 # British Columbia Provincial Museum handbooks
 
+[Compare the complete covers](https://projects.ahmadjalil.com/PofBC/?view=publications&q=HB&part=binding) · [Compare front margins](https://projects.ahmadjalil.com/PofBC/?view=publications&q=HB07&part=margins)
+
 The museum lists Nos. 1–44 on [page 101 of Handbook 45](https://archive.org/details/micro_IA40243512_2428/page/n110/mode/1up).
 Including the book containing that list gives 45 numbers. All have a front in the
 [publications catalogue](../../src/publications/books/). The 88 records describe the
@@ -21,6 +23,10 @@ does not establish a printing date. The permanent key is the folder name in `boo
 | Spine without legible print | 8 | Nos. 5, 11, 12, 21, 23, 24, 27 and 28 show card in the visible area. |
 | Plain back | 3 | Nos. 3, 7 and 11 show plain card where visible. |
 | Illustrated back | 3 | Microfilm gives the designs for Nos. 14, 29 and 30. |
+
+The review included the end sequences of 35 public microfilms, other editions, publicly
+visible catalogue covers and bookseller photographs. Each film is linked at the relevant
+frame in the record’s sources. A seller’s date alone does not establish the printing.
 
 The 18 spines and six backs above have visual evidence. A partial view cannot establish
 that a whole side was unprinted. Even a clear microfilm can be a different printing from the
@@ -60,7 +66,8 @@ file name, title, description and catalogue. A comparison code links to a docume
   reproduces the list of four books at 25 cents each. The film does not settle which face
   carried the list, so its placement on the back is a proposal.
 - 40 backs continue the paper without adding unseen print. A blank end frame may be an
-  endpaper. A seller mentions a mark on the 1972 No. 20 without enough detail to reproduce it.
+  endpaper. The [inventory](../identity/recreation-conservation-2026-11-21/reference/BC_Handbook_Variants_Inventory.csv)
+  describes a dark green BCPM square at lower left on HB20B. Its strawberry panel is inferred.
 
 Most drawings share a 5∶7 frame. Twenty-one records have estimated dimensions and
 67 use relative dimensions. Thickness often follows the page count. A monochrome
@@ -102,7 +109,19 @@ edges from the text. Among 44 rounded panels the source gap ranges from 19 to 44
 with a median of 32. Individual differences can reflect layout, trimming, perspective and
 the digitisation crop. These are observations of copies, not a single printer’s specification.
 
-Choose **Show margins** on a front to compare the reference and SVG. In the
+| Barnacles printing | First text from top | Top rule centre | Gap inside rule |
+| --- | ---: | ---: | ---: |
+| HB07A · 1955 | 123 | No panel | — |
+| HB07B · plain number | 83 | 48 | 32 |
+| HB07C · crab emblem | 85 | 47 | 33 |
+
+The first edge comparison used 347 of 352 possible readings. The median absolute difference
+from the drawings was 1 unit and the maximum was 6. A binding strip, stamp, cropped image
+or glare obscured one or both sides of HB02B, HB03A, HB24C and HB43A. The published table retains 170 individual source edge readings
+from that review, plus first text and gap measurements for all 88 fronts. Blank cells
+include readings for which only the aggregate comparison survives.
+
+Choose **Margins** in Grid or **Show margins** on a front to compare the reference and SVG. In the
 [guide data](handbook-margins.json), each four-value row reads left, top, right, bottom.
 The dashed lines follow rule centres, the first line or ornaments, as named in the viewer.
 Panel designs use the upper title rule, the illustration sides and the lower imprint rule.

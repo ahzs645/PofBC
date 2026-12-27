@@ -14,9 +14,10 @@ Search for `HB05`, `No. 5` or `Handbook 5` to see all the copies of one number. 
 artwork code such as `HB05B` or a full export filename to locate one printing. A search can
 also include names, title words and dates. The Series and Artwork filters narrow the list
 to a single series, to recorded spines, to books with back covers or to gaps in the evidence.
-Search for `HB` in Grid to see all the printings. Select Fronts, Spines, Backs or Full covers.
+Search for `HB` in Grid to see all the printings. Select Fronts, Spines, Backs, Full covers or Margins.
 A link such as `?view=publications&q=HB07&part=binding` opens a comparison. Download the visible
 handbooks as a ZIP of individual drawings, assembled covers and a source catalogue.
+`?view=publications&q=HB07&part=margins` compares the positions of the three headings.
 **Show margins** in the front viewer compares the drawing with the source on a common frame.
 **View spine** turns the recorded edge horizontally for reading. **Enlarge front** and
 **Enlarge back** open the same viewer. Use +, − and 0 to zoom or fit. Downloads keep the
@@ -33,7 +34,7 @@ files, record measurements and evidence labels remain available in the detailed 
    When the covers are separate SVGs and the book also has a `wrap`, rebuild it from them with `python3 scripts/build-publication-wrap.py src/publications/books/<id>` rather than editing it by hand.
 3. Write `book.json` (fields below). Only `title`, `size` and one entry in `sources` are required. A book with no artwork yet still shows, with a lettered cover and spine that are marked as generated.
 4. If any artwork is a photograph or scan, run `npm run build:publication-thumbs`. It makes the small copies the index and the shelf load instead of the full scans.
-5. Run `node --test src/publications/catalogue.test.js`. It checks every book and says in words what to fix.
+5. Run `node --test src/publications/catalogue.test.js` and `NODE_ENV=production node scripts/check-publications-render.mjs` to check the records, grid, viewer and exports.
 
 ## book.json
 
