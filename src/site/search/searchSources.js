@@ -179,11 +179,17 @@ export const SEARCH_SOURCES = [
     id: 'laws', label: 'BC laws', view: 'laws',
     load: async () => {
       const { documents, recordKind } = await import('../../laws/directory.js')
-      return documents.map(law => ({
+      const { SITUATIONS } = await import('../../laws/lawSituations.js')
+      const { BODIES, whatGoverns } = await import('../../laws/publicBodies.js')
+      return [...documents.map(law => ({
         id: law.key, title: law.title, subtitle: recordKind(law),
         keywords: list(law.key, law.printed, law.feature?.label, law.feature?.keywords),
         to: { view: 'laws', law: law.key }
-      }))
+      })), ...SITUATIONS.map(({ id, title, words }) => ({
+        id: 'situation-' + id, title, subtitle: 'What governs this?', keywords: list(words), to: { view: 'laws', lawFor: id }
+      })), ...BODIES.map(body => ({
+        id: 'situation-' + body.id, title: whatGoverns(body), subtitle: 'Laws a public body works under', keywords: [], to: { view: 'laws', lawFor: body.id }
+      }))]
     }
   },
   {

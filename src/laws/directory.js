@@ -18,6 +18,8 @@ export const canonical = key => first.get(key) || key
 export const documents = laws.filter(law => canonical(law.key) === law.key)
 export const visibleHeadings = rows => rows.filter(([key]) => canonical(key) === key)
 export const retired = law => law.key === '234_2012' && law.flag === 'Repealed'
+/** In force as published, so it has a page of its own (LawPage.jsx). Others open in the reader. */
+export const isCurrent = law => (!law.status || law.status.label === 'Outside the outline') && !retired(law)
 
 // Keep the printed index intact. A reviewed BC title can supplement the
 // reader in both directions. Two mentions in a section share one location.

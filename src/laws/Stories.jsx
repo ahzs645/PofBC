@@ -12,6 +12,7 @@ import { healthSchedule } from './discover.js'
 import { organizationPage } from './organizations.js'
 import { governmentLink, lawLink, maps, portfolioLink, portfolios, regions } from './links.js'
 import { assignments, namedInExample } from './laws.js'
+import { storyLink } from './lawStories.js'
 import poster from '../posters/wildlife-trees/thumbnail.jpg'
 import bear from './art/parks.webp'
 import cove from './art/cove.webp'
@@ -230,7 +231,7 @@ export function StoryFor({ law, pair, choose, plate, choosePlate, section, area,
       ? <Story label="School District 93" title="Which areas does the francophone board serve?"
         summary="The Conseil scolaire francophone serves all seven wards. The regulation groups 59 school districts into those wards to elect trustees."
         art={<div className="law-stack">
-          <SiteLink to={lawLink('213_99')}>Explore the seven wards</SiteLink>
+          <SiteLink to={storyLink('213_99')}>Explore the seven wards</SiteLink>
           <SiteLink to={lawLink('96412', 'body:166.12')}>Francophone school district boundaries</SiteLink>
           <SiteLink to={{ view: 'school-districts', district: 'school-district-93' }}>School District 93</SiteLink>
         </div>} />

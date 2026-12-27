@@ -2,6 +2,7 @@ import { formatDate, datesInText } from '../site/dates.js'
 import maps from './mapReferences.json' with { type: 'json' }
 import { normalize } from './laws.js'
 import { lawLink } from './links.js'
+import { storyLink, storyOf } from './lawStories.js'
 
 // Points are municipal reference locations, Bay A and the creek mouth.
 // Do not infer property boundaries, pit locations or areas of harvest.
@@ -89,7 +90,7 @@ export const places = maps.trails.map(trail => {
   const object = id === 'road'
     ? { label: '1921 plate', to: { view: 'plates', plate: '1921-tab' } }
     : { label: collection, to: collectionLink }
-  return { ...visit, id, sections, object, url: pgmaps, topic: visit.story && lawLink(origin.key) }
+  return { ...visit, id, sections, object, url: pgmaps, topic: visit.story && (storyOf(origin.key) ? storyLink(origin.key) : lawLink(origin.key)) }
 })
 
 export const placesPage = (id = '') => ({ view: 'laws', lawScope: 'places', lawPlace: id })

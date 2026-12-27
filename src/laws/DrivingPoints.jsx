@@ -34,7 +34,7 @@ export function DrivingPoints() {
   const open = to => ({ ...to, lawFrom: 'points', lawQuery: query, lawPoints: value })
   return <>
     <nav aria-label="Browse laws" className="law-toolbar law-nav">
-      <SiteLink to={{ view: 'laws' }}>← Topics</SiteLink>
+      <SiteLink to={{ view: 'laws', lawScope: 'look' }}>← Look up</SiteLink>
       <SiteLink to={open(fullTable)}>See all five tables</SiteLink>
       <CopyLaw />
     </nav>

@@ -67,7 +67,7 @@ export function Places({ id, showMaps }) {
   const labels = place && markers[place.id]
   return <>
     <nav className="law-toolbar law-nav" aria-label="Explore by place">
-      <SiteLink to={{ view: 'laws' }}>← Topics</SiteLink>
+      <SiteLink to={{ view: 'laws', lawScope: 'look' }}>← Look up</SiteLink>
       <span className="law-tag">Explore by place</span>
       <CopyLaw />
     </nav>

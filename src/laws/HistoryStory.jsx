@@ -3,6 +3,7 @@ import { Select } from '../site/ui/Select.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { byKey } from './laws.js'
 import { lawLink, governmentLink } from './links.js'
+import { storyLink, storyOf } from './lawStories.js'
 import { electoralDistricts } from './electoralDistricts.js'
 
 const names = [
@@ -62,7 +63,7 @@ export default function HistoryStory({ law, params, change }) {
     <div className="law-art">
       <ol className="law-steps" aria-label={council ? 'Act titles by year' : 'Electoral districts by year of the Act'}>
         {rows.map(([key, year, caption]) => <li key={key}>
-          <SiteLink to={lawLink(key)} aria-current={key === law.key ? 'step' : undefined}
+          <SiteLink to={storyOf(key) ? storyLink(key) : lawLink(key)} aria-current={key === law.key ? 'step' : undefined}
             aria-label={council ? undefined : 'Electoral Districts Act, ' + formatDate(year) + ', ' + caption}>
             <b>{formatDate(year)}</b><span>{caption}</span>
           </SiteLink>

@@ -86,7 +86,7 @@
 
 /* Collection shelves */
 .law-shelf__head { margin-bottom: 15px; }
-.law-shelf__head h2, .law-shelf > h2 { font-size: 20px; }
+.law-shelf__head h2, .law-shelf > h2 { font-size: var(--section-size); }
 .law-shelf__head a { font-size: 14px; }
 .law-shelf__grid { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .law-topic {
@@ -661,7 +661,6 @@
   .topic-amount b { font-size: clamp(17px, 5vw, 24px); }
   .topic-school > .topic-school { font-size: 12px; }
   .topic-school b { font-size: 24px; }
-  .law-shelf__head h2 { font-size: 18px; }
   .law-shelf__head { margin-bottom: 12px; }
   .law-toolbar { padding: 12px; }
   .law-toolbar .law-filter { flex-grow: 1; }
@@ -681,7 +680,6 @@
   .laws .ui-tabs > button[role=tab] { font-size: 14px; }
 }
 @media (max-width: 410px) {
-  .laws .law-tools .segmented { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .law-nav { column-gap: 10px; }
   .law-nav .law-copy span { font-size: 13px; }
 }

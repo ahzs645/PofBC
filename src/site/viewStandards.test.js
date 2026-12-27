@@ -20,7 +20,7 @@ const files = readdirSync(src, { recursive: true }).filter((file) => file.endsWi
 
 /** The views with records of their own, by the file that reads the record from the address. */
 const RECORD_VIEWS = [
-  'laws/LawsView.jsx',
+  'laws/LawsView.jsx', 'laws/LawPage.jsx', 'laws/LawSituation.jsx', 'laws/LawReader.jsx',
   'airports/AirportsView.jsx', 'arms/ArmsView.jsx', 'courts/CourtsView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx',
   'flags/FlagsView.jsx', 'gallery/GalleryView.jsx', 'government/GovernmentView.jsx', 'guides/GuidesView.jsx', 'health/HealthStoryView.jsx',
   'initiatives/InitiativesView.jsx', 'internal/InternalLogosView.jsx', 'nations/FirstNationsView.jsx', 'paper-models/PaperModelsView.jsx', 'parties/PartiesView.jsx',
@@ -34,7 +34,7 @@ const COVERED = [
   // Loads its records a file at a time, and says what it could not find beside its own search.
   'salaries/SalariesView.jsx'
 ]
-const DIRECTORIES = ['laws/LawsView.jsx', 'airports/AirportsView.jsx', 'careers/CareersView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
+const DIRECTORIES = ['laws/LawTools.jsx', 'laws/AllLaws.jsx', 'laws/LawLibrary.jsx', 'laws/LawSearch.jsx', 'airports/AirportsView.jsx', 'careers/CareersView.jsx', 'events/EventsView.jsx', 'fire/FireDepartmentsView.jsx', 'flags/FlagsView.jsx',
   'nations/FirstNationsView.jsx', 'parties/PartiesView.jsx', 'police/PoliceView.jsx', 'police/PoliceHistory.jsx', 'police/PoliceMap.jsx', 'schools/SchoolDistrictsView.jsx']
 /** The shelves of artwork, which take the same toolbar as the directories. */
 const SHELVES = ['patches/PatchesView.jsx', 'pins/PinFilters.jsx', 'plates/PlatesView.jsx', 'posters/ShelfView.jsx', 'publications/PublicationsView.jsx']

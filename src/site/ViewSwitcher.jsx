@@ -23,7 +23,7 @@ export const VIEWS = [
   { id: 'stationery', label: 'Stationery', group: 'identity', description: 'The 1977 calling card, letterhead and envelope, filled in' },
   { id: 'government', label: 'Government', group: 'government', description: 'The Province’s structure, back to 1871' },
   { id: 'first-nations', label: 'First Nations', group: 'government', description: 'First Nations in British Columbia, with their names, languages and the logos they publish' },
-  { id: 'laws', label: 'Laws', group: 'government', description: 'Explore BC laws by topic, section or ministry' },
+  { id: 'laws', label: 'Laws', group: 'government', description: 'Every BC law on a map, by situation and by year' },
   { id: 'courts', label: 'Courts & Tribunals', group: 'government', description: 'Court and tribunal jurisdictions, appeals, judicial reviews and internal reviews' },
   { id: 'parties', label: 'Political Parties', group: 'government', description: 'Provincial parties’ logos over time, with their formations and renamings' },
   { id: 'school-districts', label: 'School Districts', group: 'government', description: 'District histories, predecessor connections, original logos and salary records' },

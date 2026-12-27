@@ -1,6 +1,8 @@
 // Shared by the collection panels. Keep the index and the document shards out
 // of their initial downloads. The public body ids refer to the dated diagram.
 import { formatDate } from '../site/dates.js'
+import { bodyOf, whatGoverns } from './publicBodies.js'
+import { storyLink } from './lawStories.js'
 import connections from './connections.generated.json' with { type: 'json' }
 
 export const { regions, portfolios } = connections
@@ -49,12 +51,14 @@ export function lawsForBody(id) {
   }
   if (['science-council-of-bc', 'bc-innovation-council', 'innovate-bc'].includes(id)) {
     const first = { 'science-council-of-bc': '96415tca', 'bc-innovation-council': '96415a', 'innovate-bc': '96415' }
-    links.push({ label: 'From Science Council to Innovate BC', to: lawLink(first[id]) })
+    links.push({ label: 'From Science Council to Innovate BC', to: id === 'innovate-bc' ? storyLink('96415') : lawLink(first[id]) })
   }
-  if (id === 'chief-electoral-officer') links.push({ label: 'Find an electoral district', to: lawLink('23015') })
+  if (id === 'chief-electoral-officer') links.push({ label: 'Find an electoral district', to: storyLink('23015') })
   if (id === 'agricultural-land-commission') links.push({ label: 'Gravel removal at Wells', to: lawLink('30_2019', 'body:26') })
   if (id === 'forest-practices-board') links.push({ label: 'Cutblock size limits at Dry Creek', to: lawLink('14_2004', 'body:64') })
   if (id === 'icbc' || id === 'sub-bc-parks') links.push({ label: 'How licence plates help parks', to: parksLink })
+  const body = bodyOf(regions.some(region => region.id === id) ? 'health-authority' : id)
+  if (body) links.push({ label: whatGoverns(body), to: { view: 'laws', lawFor: body.id } })
   return links
 }
 
