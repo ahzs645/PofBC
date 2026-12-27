@@ -8,6 +8,18 @@ The Commission printed an achievement inside a circular inscription. The governm
 
 The [builder](../../../artwork/shared/energy-seal.mjs) reads the existing reconstruction. Changing that drawing and rebuilding updates the related artwork. The forecast cover remains the primary comparison. The 1975 annual report also shows the ram and the clear centre of the sun. The label **reconstruction** applies to the assembled drawing. No. 33 was supplied to the project. Neither the date it was supplied nor the date of the report records the original adoption of this drawing.
 
+### Annual report covers
+
+| Cover | Detail visible on page 2 |
+| --- | --- |
+| [1973](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77168) | Brown on green. The crown and the supporter on the right retain fine inner lines. |
+| [1974](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77166) | The red printing has a pen mark beside the stag. Leave the pen mark out of the drawing. |
+| [1975](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77163) | Heavy black ink makes the ram’s back, clear sun and lower scroll easier to read. |
+
+The [measurements](../../../artwork/shared/energy-impressions.json) describe three different placements of the same seal. The crop coordinates are in pixels at 300 dpi. The last two numbers of each comparison frame compensate for the tilt of the scan. The downloadable seal stays level. The 1978 cover keeps its own 403 × 391 canvas.
+
+Run `node artwork/shared/energy-impressions.mjs` to compare the report crops with the recorded SHA-256 values. Poppler supplies `pdftoppm`. The script accepts a directory of local PDFs named by Library record number. Adding `--write` installs verified crops as alternate impressions of the same design. The gallery also links to the source PDFs directly.
+
 ## Which parts travel together
 
 | Catalogue numbers | Decision and evidence |
