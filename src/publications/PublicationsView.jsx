@@ -37,6 +37,8 @@ import { LISTED, PUBLICATIONS } from './records.js'
 import { assetUrl, previewOf } from './assets.js'
 import { FlatCover } from './CssBook.jsx'
 import { ArtworkDialog, artworkShape, fileName, inspectable } from './Artwork.jsx'
+import { canUnfold } from './handbook.js'
+import { CoverGrid, CoverGridTools, PARTS } from './CoverGrid.jsx'
 import { LayoutIcon, Shelf } from './Shelf.jsx'
 import './publications.css'
 
@@ -52,7 +54,7 @@ const LAYOUTS = ['shelf', 'covers', 'grid'].map((value) => {
   const name = value[0].toUpperCase() + value.slice(1)
   return { value, title: name, ariaLabel: name, label: <><LayoutIcon layout={value} /><span>{name}</span></> }
 })
-const BROWSE_DEFAULTS = { layout: 'shelf', query: '', filters: {}, sort: 'date', grouping: 'series', facing: {} }
+const BROWSE_DEFAULTS = { layout: 'shelf', part: 'front', query: '', filters: {}, sort: 'series', grouping: 'series', facing: {} }
 
 const readPlace = () => {
   const id = new URLSearchParams(globalThis.location?.search ?? '').get(PARAM)
@@ -67,6 +69,11 @@ const readOpen = () => {
 const readBrowse = () => {
   const saved = globalThis.history?.state?.publicationsIndex
   const browse = { ...BROWSE_DEFAULTS, ...saved, query: readAddressText() }
+  const part = readAddressText('part')
+  if (PARTS.some(option => option.value === part)) {
+    browse.layout = 'grid'
+    browse.part = part
+  }
   if (readOpen() && browse.layout === 'grid') browse.layout = 'shelf'
   return browse
 }
@@ -104,7 +111,10 @@ export const PublicationsView = () => {
     setBrowse((before) => {
       const next = { ...before, ...patch }
       const state = { ...(globalThis.history?.state ?? {}), publicationsIndex: next }
-      globalThis.history?.replaceState?.(state, '', globalThis.location.href)
+      const url = new URL(globalThis.location.href)
+      if (next.layout === 'grid') url.searchParams.set('part', next.part)
+      else url.searchParams.delete('part')
+      writeHistory(url, { state, replace: true })
       return next
     })
   }, [])
@@ -116,11 +126,16 @@ export const PublicationsView = () => {
     if (next) url.searchParams.set(PARAM, next)
     else url.searchParams.delete(PARAM)
     url.searchParams.delete(OPEN)
+    url.searchParams.delete('part')
     url.searchParams.delete(SEARCH_KEY)
+    if (!next) {
+      if (browse.layout === 'grid') url.searchParams.set('part', browse.part)
+      if (browse.query) url.searchParams.set(SEARCH_KEY, browse.query)
+    }
     setOpenId(null)
     writeHistory(url)
     globalThis.scrollTo?.({ top: 0 })
-  }, [])
+  }, [browse])
 
   // Links to this view land here; links elsewhere go to the App.
   const navigate = useCallback((params) => {
@@ -209,10 +224,11 @@ const PublicationIndex = ({ browse, onBrowse, openId, onOpen }) => {
       </DirectoryTools>
       <div role="tabpanel" id={`pub-kind-panel-${selected}`} aria-labelledby={`pub-kind-tab-${selected}`}>
         {narrowed && <DirectoryStatus count={`${found.length} of ${plural(LISTED.length)}`} onClear={clear} />}
+        {layout === 'grid' && <CoverGridTools records={found} part={browse.part} onChange={part => change({ part })} />}
         {!found.length
           ? <div className="pubs__panel"><p className="pubs__none">No publication matches.</p></div>
           : layout === 'grid'
-            ? <Covers records={found} />
+            ? browse.part === 'front' ? <Covers records={found} /> : <CoverGrid records={found} part={browse.part} linkTo={linkTo} />
             : <Shelves records={found} grouping={grouping} covers={layout === 'covers'} openId={openId} onOpen={onOpen}
                 facing={facing} onFace={(id, face) => onBrowse({ facing: { ...facing, [id]: face } })} />}
       </div>
@@ -230,7 +246,7 @@ const Covers = ({ records }) => (
             <span className="pubs__title">{record.title}{record.edition ? <span className="pubs__edition"> · {datesInText(record.edition)}</span> : null}</span>
             {record.authors.length > 0 ? <span className="pubs__issuer">{bylineOf(record)}</span> :
               record.issuers[0] && !record.title.includes(record.issuers[0].name) && <span className="pubs__issuer">{record.issuers[0].name}</span>}
-            <span className="pubs__dated">{[kindOf(record), formatDate(record.when)].filter(Boolean).join(' · ')}</span>
+            <span className="pubs__dated">{[record.artworkCode ?? kindOf(record), formatDate(record.when)].filter(Boolean).join(' · ')}</span>
           </span>
         </SiteLink>
       ))}
@@ -261,7 +277,7 @@ const Shelves = ({ records, grouping, covers, openId, onOpen, facing, onFace }) 
         <InfoDialog title="How the shelf works" label="How the shelf works">
           <p>Swipe or drag a row to browse. Select a book to see its cover and details, or use the arrow keys to move between books. Escape puts it back.</p>
           <p>Search for HB11 to see the covers of Handbook 11. Use the artwork code HB11B to find the April 1960 copy with a handwritten title on its spine.</p>
-          <p>The handbook shelf mixes illustrated covers and spines. In Filters, use Series to find the museum handbooks and Artwork to find recorded spines. The numbers and symbols on otherwise unlettered spines are browsing aids. Open a record for the actual artwork, sources and estimated dimensions.</p>
+          <p>Search for HB and choose Grid to compare fronts, spines, backs and full covers. Filters can separate documented sides from inferred designs. Plain and inferred spines have browsing labels on the shelf. Open the book for the drawings, sources and estimates.</p>
         </InfoDialog>
       </div>
     </div>
@@ -309,6 +325,7 @@ const PublicationPage = ({ record }) => {
             <BookStage record={record} surfaces={surfaces} theme={theme.name} />
           </Suspense>
           {available.length > 0 && <div className="pub__stage-links" role="group" aria-label="Inspect artwork">
+            {canUnfold(record, surfaces) && <button type="button" aria-haspopup="dialog" onClick={() => setInspect('binding')}>Full cover</button>}
             {available.map(name => <button type="button" key={name} aria-haspopup="dialog" onClick={() => setInspect(name)}>View {SURFACE_LABELS[name].toLowerCase()}</button>)}
           </div>}
           {binding && !binding.built && (
@@ -396,6 +413,7 @@ const PublicationPage = ({ record }) => {
             <ul className="pub__surfaces">
               {SURFACES.map((name) => {
                 const surface = surfaces[name]
+                const model = surface.modelCode && series.find(other => other.artworkCode === surface.modelCode)
                 const choices = surfaceChoicesOf(record, name)
                 const preview = previewOf(record, name, surface)
                 const original = surface.from === 'file' ? assetUrl(record, surface.file) : null
@@ -432,6 +450,7 @@ const PublicationPage = ({ record }) => {
                         </span>
                       )}
                       {surface.note && <span className="pub__small">{datesInText(surface.note)}</span>}
+                      {model && <SiteLink to={linkTo(model.id)} className="pub__download">Compare with {model.artworkCode} · {model.title}</SiteLink>}
                       {original && <span className="pub__art-actions">
                         {canInspect && <button type="button" className="pub__download" onClick={() => setInspect(name)} aria-haspopup="dialog">Enlarge</button>}
                         <a className="pub__download" href={original} download={fileName(record, name, surface)}>Download {extensionOf(surface.file)}</a>
@@ -494,7 +513,7 @@ const PublicationPage = ({ record }) => {
           )}
         </div>
       </div>
-      {inspect && <ArtworkDialog record={record} name={inspect} surface={surfaces[inspect]} onClose={() => setInspect(null)} />}
+      {inspect && <ArtworkDialog record={record} initial={inspect} surfaces={surfaces} onClose={() => setInspect(null)} />}
     </article>
   )
 }

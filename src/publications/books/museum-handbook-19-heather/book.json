@@ -28,12 +28,34 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The number panel is clear below No. 19. The leaf and flower detail follows this printing."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The plain edge of the olive Ferns volume supplies the model. The colour comes from this Heather Family front.",
+      "plain": true,
+      "modelCode": "HB12B",
+      "stock": "#8da058"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The flowering branch from the front forms a lower-right study, following the Rose Family back.",
+      "modelCode": "HB30A"
     }
   },
   "sources": [
     {
       "label": "AbeBooks · seller photograph and description, item 30093672541",
       "href": "https://www.abebooks.com/Heather-Family-British-Columbia-Szczawinski-Provincial/30093672541/bd"
+    },
+    {
+      "label": "Comparison · HB12B spine (The Ferns and Fern-allies of British Columbia)",
+      "href": "https://www.abebooks.com/Ferns-Fern-allies-British-Columbia-Handbook-T.M.C/32246738134/bd"
+    },
+    {
+      "label": "Comparison · HB30A back cover (The Rose Family of British Columbia)",
+      "href": "https://archive.org/details/micro_IA40243310_0667/page/n227/mode/1up"
     }
   ]
 }

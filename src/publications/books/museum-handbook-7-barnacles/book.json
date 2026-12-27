@@ -27,7 +27,7 @@
     "front": {
       "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The blue bank, shells and clear space below the number follow this copy.",
+      "note": "The number sits alone above the open water. The blue bank, shell outlines and narrow outer margins follow the photographed copy.",
       "label": "Illustrated cover",
       "variants": [
         {
@@ -38,6 +38,20 @@
           "note": "The earlier study isolates the title, number, emblems and imprint. It leaves out the byline and illustration."
         }
       ]
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The drawing continues the cover colour across a narrow fold, following the stapled Marine Fishes example. No spine lettering is known for this copy.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#95b6d1"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The barnacles face the other way, following the reversed illustration on Alien Animals. The BCPM square sits at lower left as on the filmed copies of Alien Animals and Diving Birds.",
+      "modelCode": "HB14A"
     }
   },
   "sources": [
@@ -52,6 +66,22 @@
     {
       "label": "Notes on the 24 branding panels and how they were drawn",
       "href": "https://github.com/ahzs645/PofBC/blob/main/research/identity/recreation-conservation-2026-11-21/notes/Handbook_24_Templates.md"
+    },
+    {
+      "label": "Richard Droker on Flickr · second blue cover with narrow margins",
+      "href": "https://www.flickr.com/photos/wanderflechten/49949779248/"
+    },
+    {
+      "label": "eBay · second view of the plain number panel, item 117503797625",
+      "href": "https://www.ebay.ca/itm/117503797625"
+    },
+    {
+      "label": "Comparison · HB23A spine (Some Common Marine Fishes of British Columbia)",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
+    },
+    {
+      "label": "Comparison · HB14A back cover (Alien Animals in British Columbia)",
+      "href": "https://archive.org/details/micro_IA40243309_3367/page/n106/mode/1up"
     }
   ]
 }

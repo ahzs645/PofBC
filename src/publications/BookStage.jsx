@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BookScene, PRESETS, webglAvailable } from './bookScene.js'
 import { buildBook, paintBook } from './bookModel.js'
+import { inferredParts } from './handbook.js'
 import { CssBook } from './CssBook.jsx'
 import { useMedia } from '../posters/hooks/useMedia.js'
 
@@ -91,13 +92,15 @@ export default function BookStage ({ record, surfaces, theme }) {
   useEffect(() => { sceneRef.current?.setTheme(theme) }, [theme])
   useEffect(() => { if (sceneRef.current) sceneRef.current.reducedMotion = reducedMotion }, [reducedMotion])
 
+  const inferred = inferredParts(surfaces)
+  const caution = inferred.length ? 'Inferred ' + inferred.join(' and ') + '. ' : ''
   if (phase === 'unavailable') {
     return (
       <div className="pub-stage pub-stage--flat">
         <div className="pub-stage__flat">
           <CssBook record={record} surfaces={surfaces} size="large" turned />
         </div>
-        <p className="pub-stage__hint">This browser can’t show 3D (WebGL is off or unavailable), so the book is drawn flat.</p>
+        <p className="pub-stage__hint">{caution}This browser can’t show 3D (WebGL is off or unavailable), so the book is drawn flat.</p>
       </div>
     )
   }
@@ -107,11 +110,13 @@ export default function BookStage ({ record, surfaces, theme }) {
   const viewNotes = {
     spine: surfaces.spine.evidence === 'generated'
       ? 'The original spine is unconfirmed. This label comes from the title.'
+      : surfaces.spine.evidence === 'inferred' ? 'The spine design is an estimate.'
       : surfaces.spine.plain ? 'No lettering is legible on the photographed edge.'
         : surfaces.spine.handwritten ? 'The title was added by hand on this copy.' : null,
     back: surfaces.back.evidence === 'missing'
       ? 'Back cover unrecorded. The model shows the paper colour.'
-      : surfaces.back.plain ? 'The photographed back cover is unprinted.' : null
+      : surfaces.back.evidence === 'inferred' ? 'The back design is an estimate.'
+      : surfaces.back.plain ? 'No printing is visible on the photographed area of the back.' : null
   }
   return (
     <div className="pub-stage" data-phase={phase}>
@@ -142,7 +147,7 @@ export default function BookStage ({ record, surfaces, theme }) {
           <button type="button" disabled={phase !== 'ready'} onClick={() => sceneRef.current?.zoomBy(1.25)} aria-label="Zoom in">+</button>
         </div>
       </div>
-      <p className="pub-stage__hint" aria-live="polite">{viewNotes[active] ?? hint}</p>
+      <p className="pub-stage__hint" aria-live="polite">{viewNotes[active] ?? caution + hint}</p>
     </div>
   )
 }

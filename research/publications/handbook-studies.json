@@ -1141,5 +1141,55 @@
       }
     ],
     "prompt": "Use the four attached registered photographs to create one flat, high-resolution reference sheet for a museum bibliography. Make a landscape sheet with three full rectangular book covers of width 5 and height 7 in a row and a long narrow handwritten paper strip beneath. Plain white background, clean separate edges and no captions. Work in reading order. These are reconstruction studies of mid-century natural history publications, not a redesign. Retain the printed Canadian spelling, tiny text, exact divisions, alignments, distinctive geometric letterforms and the animal silhouettes. Do not crop any cover, join any separate forms or make up new symbols. Render flat, uniform paper and clean solid shapes for a later editable vector drawing. Remove photographic shadows, convex curvature, wear, creases and foxing.\n1 Left. Light warm cream paper with a single soft brown ink. Retain the extra two departmental lines and the small “with the co-operation of” line, the rules enclosing HANDBOOK No. 11, the finely crosshatched profile of the bear walking left in the mountains, the angular splayed M characters of THE MAMMALS and “OF BRITISH COLUMBIA”. Preserve every name in the bylines, their departments and “Illustrations by Frank L. Beebe”. Keep VICTORIA, B.C. at left, SECOND EDITION centred, APRIL, 1960 at right between horizontal rules.\n2 Middle. Very pale warm grey paper. Lettering in soft charcoal: BRITISH COLUMBIA PROVINCIAL MUSEUM, DEPARTMENT OF EDUCATION, HANDBOOK No. 3. A thin rectangular keyline around a pencil drawing of two turtles on a branch, one in three-quarter profile and one from underneath. Match the feet, head angles and scutes. Approximate the pencil in five flat warm grey tones. “THE REPTILES / OF BRITISH COLUMBIA / By G. CLIFFORD CARL / Illustrations by Frank L. Beebe”. Last ruled line “VICTORIA, B.C. / Third Edition (Revised) / JUNE, 1968”. Do not omit the small line PRICE, 50 CENTS centred below.\n3 Right. Plain unprinted light warm grey back of that Reptiles book, no letters or emblems. The two staples are binding hardware. No lettering.\n4 Below. Preserve the exact freely handwritten red strokes on a peach-tan strip from this copy of Mammals, “MAMMALS of BRITISH COLUMBIA”. Keep BRITISH and COLUMBIA in two rows and keep all odd letter shapes, relative scale, slants and the generous unwritten area to the right. No type substitution or extra words."
+  },
+  {
+    "num": 28,
+    "annotation": "The film gives the alignment, prices, text and rules. The drawing resets the lettering in outlines. The page may be inside the book. Its use as an exterior back and the stock colour are inferred.",
+    "inputs": [
+      {
+        "path": "ia/end-0460.jpg",
+        "position": "Full page",
+        "key": "HB04A-back",
+        "code": "HB04A",
+        "side": "back",
+        "record": "museum-handbook-4-some-mushrooms",
+        "primary": true
+      }
+    ],
+    "prompt": "Make a conservation reference for a manual vector reconstruction of the back of the 1946 British Columbia Provincial Museum Handbook No. 4. Use the attached microfilm image alone. Render the entire sheet flat, square to camera on a 5:7 portrait canvas. Trim away only the black scanner surround, dirt, microfilm scratches and noise. The untinted off-white stock is edge to edge, no border, shadow, paper texture or dark surround. Set only the same charcoal letterpress serif lettering. Preserve the generous margins and off-centre printing, rule lengths, italic 'of the', initial caps with small capitals, exact spelling, capitalization, all four author lines and all 25 cents prices. Do not modernize or make additions. All the text fits on the page. The top line is 14% down. The last line is about 83% down. The evidence is the source scan, which I will compare against the result when drawing paths. No logos, vignette or book mock-up."
+  },
+  {
+    "num": 29,
+    "annotation": "Compare the crab below the 7 with the copy with a plain number. Check both surnames and the unnumbered Royal Museum imprint on the photograph of No. 44. The earlier printings supply the shared illustration contours. The spine type is approximate.",
+    "inputs": [
+      {
+        "path": "photos/hd2-052.jpg",
+        "position": "Left",
+        "key": "HB07C-front",
+        "code": "HB07C",
+        "side": "front",
+        "record": "museum-handbook-7-barnacles-crab",
+        "primary": true
+      },
+      {
+        "path": "photos/tb-31192885.jpg",
+        "position": "Right",
+        "key": "HB44B-front",
+        "code": "HB44B",
+        "side": "front",
+        "record": "museum-handbook-44-reptiles-royal",
+        "primary": true
+      },
+      {
+        "path": "photos/tb-31192885.jpg",
+        "position": "Edge of right copy",
+        "key": "HB44B-spine",
+        "code": "HB44B",
+        "side": "spine",
+        "record": "museum-handbook-44-reptiles-royal",
+        "primary": true
+      }
+    ],
+    "prompt": "Create a flat conservation reference sheet for outlining two different Canadian natural-history paperbacks. Landscape sheet, two covers, handbooks 7 and 44 side by side, with their complete outer edges. Keep each specific edition exactly as photographed. Leave a white gutter, no extra captions. Left: pale blue PAPER and indigo ink, \"The Barnacles / of British Columbia / by I. E. Cornwall\". On the left book there is a small outlined square 7 with a separate rounded square containing a crab UNDER it, both in light blue over off-white. Keep the letter proportions and small, uneven trim, the barnacle bank and the bottom imprint and BCPM monogram. Remove only the owner's name stamped across the top, dirt and creases. Right: Royal British Columbia Museum's pale cream \"The Reptiles / of British Columbia\" with the thin vertical spine strip ATTACHED at its left as in the reference and the standing turtle facing right on a diagonal branch. Keep “Patrick T. Gregory and / R. Wayne Campbell” and the little “ROYAL BRITISH COLUMBIA MUSEUM HANDBOOK” imprint. Its spine reads “REPTILES OF B.C. · GREGORY & CAMPBELL”, running down the spine. No new numbers, symbols, captions or decoration. Both are flat prints perfectly frontal and proportional, free of camera shadows and surface wear. Do not modernize. A conservator will correct the study against the sources and manually draw SVGs."
   }
 ]

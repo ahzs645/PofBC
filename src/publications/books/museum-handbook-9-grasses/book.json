@@ -28,6 +28,21 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The title and green plate follow the September 1969 copy, checked against a second photograph."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The 1960 Mammals copy had no printed spine title. This proposed edge continues the front stock and omits the reader’s handwriting.",
+      "plain": true,
+      "modelCode": "HB11B",
+      "stock": "#f0e9d9"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The available references do not show this back. The drawing assumes plain card like the photographed June 1968 Reptiles booklet.",
+      "plain": true,
+      "modelCode": "HB03D"
     }
   },
   "sources": [
@@ -38,6 +53,14 @@
     {
       "label": "AbeBooks · seller photograph and description, item 31393970313",
       "href": "https://www.abebooks.com/grasses-British-Columbia-Hubbard-William-Victoria/31393970313/bd"
+    },
+    {
+      "label": "Comparison · HB11B spine (The Mammals of British Columbia)",
+      "href": "https://i.etsystatic.com/16557285/r/il/f47149/4404172260/il_fullxfull.4404172260_qs9g.jpg"
+    },
+    {
+      "label": "Comparison · HB03D back cover (The Reptiles of British Columbia)",
+      "href": "https://i.etsystatic.com/16557285/r/il/6e00b5/6376368054/il_fullxfull.6376368054_i0yu.jpg"
     }
   ]
 }

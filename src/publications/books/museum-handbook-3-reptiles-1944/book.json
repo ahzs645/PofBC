@@ -27,6 +27,20 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The monochrome microfilm preserves the printed date and price. The original paper colour is unknown."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The plain edge follows the narrow Marine Fishes fold. The paper colour comes from this front. The original binding is unconfirmed.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#f4f3ed"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The last frame follows the handbook list and appears blank. The film does not name the outer face. The proposed back uses the front stock.",
+      "plain": true
     }
   },
   "sources": [
@@ -37,6 +51,14 @@
     {
       "label": "AbeBooks · seller photograph and description, item 847019677",
       "href": "https://www.abebooks.com/Reptiles-British-Columbia-Handbook-No-3/847019677/bd"
+    },
+    {
+      "label": "Internet Archive · last frame of the microfilm, n63",
+      "href": "https://archive.org/details/micro_IA40243310_0665/page/n63/mode/1up"
+    },
+    {
+      "label": "Comparison · HB23A spine (Some Common Marine Fishes of British Columbia)",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
     }
   ]
 }

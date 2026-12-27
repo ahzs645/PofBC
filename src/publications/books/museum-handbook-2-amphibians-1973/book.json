@@ -27,6 +27,21 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The cream cover and department line follow the 1973 copy. The 1959 scan supplies the same frog in more detail."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The plain edge follows the narrow Marine Fishes fold. The paper colour comes from this front. The original binding is unconfirmed.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#ebebca"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The available references do not show this back. The drawing assumes plain card like the photographed June 1968 Reptiles booklet.",
+      "plain": true,
+      "modelCode": "HB03D"
     }
   },
   "sources": [
@@ -37,6 +52,14 @@
     {
       "label": "Internet Archive · colour cover scan",
       "href": "https://archive.org/details/trent_0116400212027"
+    },
+    {
+      "label": "Comparison · HB23A spine (Some Common Marine Fishes of British Columbia)",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
+    },
+    {
+      "label": "Comparison · HB03D back cover (The Reptiles of British Columbia)",
+      "href": "https://i.etsystatic.com/16557285/r/il/6e00b5/6376368054/il_fullxfull.6376368054_i0yu.jpg"
     }
   ]
 }

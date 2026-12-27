@@ -27,6 +27,20 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "Page 173 confirms the three drawings, the 2 cm scale and the PDB initials. The title page confirms the illustrator’s credit."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The 1960 Mammals copy had no printed spine title. This proposed edge continues the front stock and omits the reader’s handwriting.",
+      "plain": true,
+      "modelCode": "HB11B",
+      "stock": "#fffcec"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The last frame follows the handbook list and appears blank. The film does not name the outer face. The proposed back uses the front stock.",
+      "plain": true
     }
   },
   "sources": [
@@ -41,6 +55,14 @@
     {
       "label": "Internet Archive · Mnium insigne and 2 cm scale on page 173",
       "href": "https://archive.org/details/micro_IA40243310_0662/page/173/mode/1up"
+    },
+    {
+      "label": "Internet Archive · last frame of the microfilm, n267",
+      "href": "https://archive.org/details/micro_IA40243310_0662/page/n267/mode/1up"
+    },
+    {
+      "label": "Comparison · HB11B spine (The Mammals of British Columbia)",
+      "href": "https://i.etsystatic.com/16557285/r/il/f47149/4404172260/il_fullxfull.4404172260_qs9g.jpg"
     }
   ]
 }

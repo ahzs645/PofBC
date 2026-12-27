@@ -27,7 +27,20 @@
     "front": {
       "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "Two library labels hide part of the byline, imprint and tail. The names follow the title page, the place line follows No. 39 and the tail tip is approximate."
+      "note": "Labels cover part of the byline, imprint and turtle’s tail. The Royal Museum printing supplies the missing byline and tail contours. The shared place line follows No. 39. The newly set byline is approximate."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The cream Royal Museum printing shows the abbreviated title and both surnames. Their placement on the earlier brown printing is inferred.",
+      "modelCode": "HB44B",
+      "stock": "#c29e5b"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The microfilm does not show the outer back. The drawing continues the brown card without adding a publisher’s notice or price.",
+      "plain": true
     }
   },
   "sources": [
@@ -42,6 +55,19 @@
     {
       "label": "Internet Archive · title page with both authors",
       "href": "https://archive.org/details/micro_IA40243511_0968"
+    },
+    {
+      "label": "ThriftBooks · same turtle, unobstructed byline and spine of the Royal Museum printing",
+      "href": "https://www.thriftbooks.com/w/the-reptiles-of-british-columbia-handbook--british-columbia-provincial-museum_r-wayne-campbell_patrick-t-gregory/31192885/"
+    },
+    {
+      "label": "Bookseller image · Royal printing used for the hidden details",
+      "href": "https://m.media-amazon.com/images/I/51AYeOvr8SL.jpg"
+    },
+    {
+      "label": "Internet Archive · last available page, n113",
+      "href": "https://archive.org/details/micro_IA40243511_0968/page/n113/mode/1up"
     }
-  ]
+  ],
+  "edition": "Provincial Museum printing"
 }

@@ -27,12 +27,34 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "Library ink partly hides the handbook number. The numbered list confirms No. 9. The department line follows the 1955 cover. The microfilm is monochrome. Original paper and ink colours are unknown."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The 1960 Mammals copy had no printed spine title. This proposed edge continues the front stock and omits the reader’s handwriting.",
+      "plain": true,
+      "modelCode": "HB11B",
+      "stock": "#f6f5f1"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The last frame follows the handbook list and appears blank. The film does not name the outer face. The proposed back uses the front stock.",
+      "plain": true
     }
   },
   "sources": [
     {
       "label": "Internet Archive · front cover on microfilm",
       "href": "https://archive.org/details/micro_IA40243309_3442"
+    },
+    {
+      "label": "Internet Archive · last frame of the microfilm, n209",
+      "href": "https://archive.org/details/micro_IA40243309_3442/page/n209/mode/1up"
+    },
+    {
+      "label": "Comparison · HB11B spine (The Mammals of British Columbia)",
+      "href": "https://i.etsystatic.com/16557285/r/il/f47149/4404172260/il_fullxfull.4404172260_qs9g.jpg"
     }
   ]
 }

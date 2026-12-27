@@ -5,8 +5,8 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Resvg } from '@resvg/resvg-js'
 import { normaliseRecord, seriesMembers } from '../src/publications/catalogue.js'
+import { BINDING_ORDER, HANDBOOK_SERIES as seriesId, handbookFile, unfoldHandbook } from '../src/publications/handbook.js'
 
-const seriesId = 'bc-provincial-museum-handbooks'
 const library = fileURLToPath(new URL('../src/publications/', import.meta.url))
 const books = join(library, 'books')
 const destination = resolve(process.argv[2] ?? 'tmp/handbooks')
@@ -16,10 +16,10 @@ const records = readdirSync(books, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(({ name }) => normaliseRecord(name, json(join(books, name, 'book.json')), series))
 
-for (const folder of ['artwork', 'complete', 'transparent']) mkdirSync(join(destination, folder), { recursive: true })
+for (const folder of ['artwork', 'complete', 'transparent', 'bindings']) mkdirSync(join(destination, folder), { recursive: true })
 
-const render = (svg, file) => {
-  const page = new Resvg(svg, { font: { loadSystemFonts: false }, fitTo: { mode: 'height', value: 2400 } }).render()
+const render = (svg, file, mode = 'height') => {
+  const page = new Resvg(svg, { font: { loadSystemFonts: false }, fitTo: { mode, value: 2400 } }).render()
   writeFileSync(file, page.asPng())
 }
 
@@ -35,11 +35,12 @@ for (const record of seriesMembers({ series: { id: seriesId } }, records)) {
   }
   numbers.add(number)
   codes.add(code)
-  const stem = code + '-' + id.replace(/^museum-handbook-\d+-/, '')
-  for (const [side, surface] of Object.entries(surfaces)) {
-    if (surface.evidence !== 'reconstruction' || !surface.file?.endsWith('.svg')) continue
+  const artwork = {}
+  for (const side of BINDING_ORDER) {
+    const surface = surfaces[side]
     const svg = readFileSync(join(books, id, surface.file), 'utf8')
-    const file = stem + '-' + side
+    artwork[side] = svg
+    const file = handbookFile(record, side).slice(0, -4)
     writeFileSync(join(destination, 'artwork', file + '.svg'), svg)
     render(svg, join(destination, 'complete', file + '.png'))
     // Drop only the outer stock. Printed backgrounds, knock-outs and inner panels stay intact.
@@ -47,8 +48,13 @@ for (const record of seriesMembers({ series: { id: seriesId } }, records)) {
     if (ink === svg) throw new Error('Missing paper path in ' + id + '/' + surface.file)
     if (!surface.plain) render(ink, join(destination, 'transparent', file + '.png'))
     entries.push({ code, id, file, number, title, subtitle, authors, edition, when, size, side,
-      note: surface.note, evidence: surface.evidence, transparent: !surface.plain, sources })
+      note: surface.note, evidence: surface.evidence, modelCode: surface.modelCode, transparent: !surface.plain, sources })
   }
+  const full = unfoldHandbook(record, artwork)
+  const file = handbookFile(record, 'binding').slice(0, -4)
+  writeFileSync(join(destination, 'bindings', file + '.svg'), full)
+  render(full, join(destination, 'bindings', file + '.png'), 'width')
+  entries.push({ code, id, file, number, title, subtitle, authors, edition, when, size, side: 'binding', surfaces, sources })
 }
 writeFileSync(join(destination, 'catalogue.json'), JSON.stringify(entries, null, 2) + '\n')
-console.log('Exported ' + entries.length + ' surfaces for ' + numbers.size + ' handbook numbers to ' + destination)
+console.log('Exported ' + (entries.length - codes.size) + ' faces and ' + codes.size + ' full covers for ' + numbers.size + ' handbook numbers to ' + destination)

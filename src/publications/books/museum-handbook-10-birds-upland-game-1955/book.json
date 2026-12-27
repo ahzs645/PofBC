@@ -28,12 +28,34 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "A stamp near the ridge has been removed. The mountain hatching and fine plumage are simplified. The microfilm is monochrome. Original paper and ink colours are unknown."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The plain edge follows the narrow Marine Fishes fold. The paper colour comes from this front. The original binding is unconfirmed.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#f6f5f1"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The last frame follows the handbook list and appears blank. The film does not name the outer face. The proposed back uses the front stock.",
+      "plain": true
     }
   },
   "sources": [
     {
       "label": "Internet Archive · front cover on microfilm",
       "href": "https://archive.org/details/micro_IA40243309_3369"
+    },
+    {
+      "label": "Internet Archive · last frame of the microfilm, n51",
+      "href": "https://archive.org/details/micro_IA40243309_3369/page/n51/mode/1up"
+    },
+    {
+      "label": "Comparison · HB23A spine (Some Common Marine Fishes of British Columbia)",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
     }
   ]
 }

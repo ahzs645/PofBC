@@ -28,6 +28,20 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The 1966–67 centennial mark uses the project’s existing paths. Fine lines in the photo and the parenthetical botanical name are redrawn. The microfilm is monochrome. Original paper and ink colours are unknown."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The plain edge follows the narrow Marine Fishes fold. The paper colour comes from this front. The original binding is unconfirmed.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#f6f5f1"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The last frame follows the handbook list and appears blank. The film does not name the outer face. The proposed back uses the front stock.",
+      "plain": true
     }
   },
   "sources": [
@@ -38,6 +52,14 @@
     {
       "label": "PofBC · British Columbia centennial mark, 1966–67",
       "href": "https://github.com/ahzs645/PofBC/blob/main/artwork/posters/matches-not-for-children/BCFS_Centennial_Mark.svg"
+    },
+    {
+      "label": "Internet Archive · last frame of the microfilm, n113",
+      "href": "https://archive.org/details/micro_IA40243309_3439/page/n113/mode/1up"
+    },
+    {
+      "label": "Comparison · HB23A spine (Some Common Marine Fishes of British Columbia)",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
     }
   ]
 }

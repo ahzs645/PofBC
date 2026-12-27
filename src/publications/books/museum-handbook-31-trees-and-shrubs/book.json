@@ -28,6 +28,20 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The only front located is 99 × 140 pixels. The hills and five foreground trees follow that image. Branches, faint byline, flower and museum mark are interpretive."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The front reference measures only 99 by 140 pixels. This proposed edge follows the olive Ferns handbook.",
+      "plain": true,
+      "modelCode": "HB12B",
+      "stock": "#a29955"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "A single landscape panel and a lower-left monogram follow Alien Animals. The tiny front reference limits the tree detail.",
+      "modelCode": "HB14A"
     }
   },
   "sources": [
@@ -46,6 +60,14 @@
     {
       "label": "Google Books · E. H. Garman, 1973",
       "href": "https://books.google.com/books?id=SYdFNAEACAAJ"
+    },
+    {
+      "label": "Comparison · HB12B spine (The Ferns and Fern-allies of British Columbia)",
+      "href": "https://www.abebooks.com/Ferns-Fern-allies-British-Columbia-Handbook-T.M.C/32246738134/bd"
+    },
+    {
+      "label": "Comparison · HB14A back cover (Alien Animals in British Columbia)",
+      "href": "https://archive.org/details/micro_IA40243309_3367/page/n106/mode/1up"
     }
   ]
 }

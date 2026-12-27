@@ -38,7 +38,7 @@ const coversToShow = (records) => {
       const colour = Math.max(...channels) - Math.min(...channels)
       // For similar colour ranges, favour a cool paper against the warm shelf.
       const contrast = channels[1] > channels[0] || channels[2] > channels[0] ? 12 : 0
-      const rank = colour + contrast + (surfaces.spine?.plain ? 20 : surfaces.spine?.file ? -160 : 0)
+      const rank = colour + contrast + (surfaces.spine?.evidence === 'inferred' ? 0 : surfaces.spine?.plain ? 20 : surfaces.spine?.file ? -160 : 0)
       if (rank > score) { best = i; score = rank }
     }
     if (score > -Infinity) exposed.add(records[best])

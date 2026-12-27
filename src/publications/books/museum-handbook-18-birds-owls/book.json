@@ -27,12 +27,34 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The front scan supplies the lettering, eye colour, owl and hare. The library crop leaves a narrow outer margin."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The drawing continues the cover colour across a narrow fold, following the stapled Marine Fishes example. No spine lettering is known for this copy.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#e3b24a"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The bird illustration is reversed in a single panel, following the Diving Birds back on microfilm.",
+      "modelCode": "HB29A"
     }
   },
   "sources": [
     {
       "label": "Internet Archive · colour cover scan",
       "href": "https://archive.org/details/bwb_KR-582-101"
+    },
+    {
+      "label": "Comparison · HB23A spine (Some Common Marine Fishes of British Columbia)",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
+    },
+    {
+      "label": "Comparison · HB29A back cover (The Birds of British Columbia: Diving Birds and Tube-nosed Swimmers)",
+      "href": "https://archive.org/details/micro_IA40243310_0663/page/n107/mode/1up"
     }
   ]
 }

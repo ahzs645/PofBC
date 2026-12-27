@@ -11,7 +11,7 @@
   "artworkCode": "HB23A",
   "when": "1964-07",
   "dateNote": "The date is printed on the front cover.",
-  "binding": "unknown",
+  "binding": "stapled",
   "blurb": "The 1964 printing gives the full title and illustration credit beneath a fish leaping for a fly. The blue cover shortens the title.",
   "stock": "#f4e4cd",
   "size": {
@@ -26,7 +26,20 @@
     "front": {
       "file": "front.svg",
       "evidence": "reconstruction",
-      "note": "The microfilm supplies the print and date. Colours follow a small photograph of a second copy. The fly and fine texture are approximate."
+      "note": "The microfilm supplies the print and date. Two colour photographs show the sea-green fish. The fly and fine texture are approximate."
+    },
+    "spine": {
+      "file": "spine.svg",
+      "evidence": "reconstruction",
+      "note": "The photograph of the July 1964 printing shows a plain fold and two staples. The model adds the wire separately.",
+      "plain": true,
+      "stock": "#eedfc9"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The 1964 film includes extra preliminary frames. The final blank follows the series list. Colour follows the dated seller photograph.",
+      "plain": true
     }
   },
   "sources": [
@@ -37,6 +50,18 @@
     {
       "label": "LibraryThing · colour cover of Handbook 23",
       "href": "https://www.librarything.com/work/433621"
+    },
+    {
+      "label": "eBay · July 1964 printing, exposed fold and staples, item 174138138497",
+      "href": "https://www.ebay.ca/itm/174138138497"
+    },
+    {
+      "label": "Bookseller photograph · July date and both wire staples on the fold",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
+    },
+    {
+      "label": "Internet Archive · last frame, n91",
+      "href": "https://archive.org/details/micro_IA40243309_3446/page/n91/mode/1up"
     }
   ]
 }

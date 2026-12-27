@@ -11,6 +11,7 @@ const CHECKS = [
   'check-first-nations-render.mjs',
   'check-courts-render.mjs',
   'check-flags-render.mjs',
+  'check-publications-render.mjs',
   'check-bc-electric-railway-render.mjs',
   'check-record-links.mjs'
 ]

@@ -27,6 +27,20 @@
       "file": "front.svg",
       "evidence": "reconstruction",
       "note": "The 1943 microfilm shows the date, price and double frame. The clearer frog from 1959 supplies details hidden by library stamps. Paper and ink colours are unknown."
+    },
+    "spine": {
+      "file": "spine-inferred.svg",
+      "evidence": "inferred",
+      "note": "The plain edge follows the narrow Marine Fishes fold. The paper colour comes from this front. The original binding is unconfirmed.",
+      "plain": true,
+      "modelCode": "HB23A",
+      "stock": "#f3f2ed"
+    },
+    "back": {
+      "file": "back-inferred.svg",
+      "evidence": "inferred",
+      "note": "The film ends on two blank frames after the colophon. This study uses unprinted card. The film does not identify the outer face.",
+      "plain": true
     }
   },
   "sources": [
@@ -37,6 +51,14 @@
     {
       "label": "Internet Archive · colour cover scan",
       "href": "https://archive.org/details/trent_0116400212027"
+    },
+    {
+      "label": "Internet Archive · last frame of the microfilm, n65",
+      "href": "https://archive.org/details/micro_IA40243310_0664/page/n65/mode/1up"
+    },
+    {
+      "label": "Comparison · HB23A spine (Some Common Marine Fishes of British Columbia)",
+      "href": "https://i.ebayimg.com/images/g/PG8AAOSwPqpeBbI4/s-l1600.jpg"
     }
   ]
 }
