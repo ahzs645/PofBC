@@ -1,5 +1,10 @@
 # South Cariboo Community Health Council, vector reconstruction, 22 November 2026
 
+**Replaced on 27 December 2026** by [a closer redraw](../south-cariboo-vector-2026-12-27/README.md), in which the pale tree is
+its own drawing. This package is kept as history: the build no longer reads its record, and the files it
+describes as published are its own copies here (`South_Cariboo_Reconstructed.svg`, `South_Cariboo_Expanded.svg`,
+`South_Cariboo_Tree_Master.svg` and `South_Cariboo_Vector.pdf`).
+
 This is a supplied vector reconstruction of the council's green two-tree logo (revision
 `shared-master-soft-crown-v2`). The original artwork has not been found.
 `scripts/build-collected-marks.mjs` reads `proposed-assets.json` (VECTOR_SEARCHES). The package's

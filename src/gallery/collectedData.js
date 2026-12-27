@@ -7596,7 +7596,7 @@ export const COLLECTED_BODIES = [
     "current": false,
     "status": "asset-collected",
     "observedDate": "2026-10-31",
-    "notes": "The 1999 health plan supplies the complete green trees and council name; the original 2000 website supplies the black standalone tree emblem. Both are raster specimens for the Community Health Council; the green mark is also redrawn as a vector reconstruction (south-cariboo-vector-2026-11-22).",
+    "notes": "The 1999 health plan supplies the complete green trees and council name; the original 2000 website supplies the black standalone tree emblem. Both are raster specimens for the Community Health Council; the green mark is also redrawn as a vector reconstruction (south-cariboo-vector-2026-12-27).",
     "assets": [
       {
         "id": "historical-south-cariboo-thankyou-monochrome",
@@ -7643,27 +7643,27 @@ export const COLLECTED_BODIES = [
         "observedDate": "2026-11-22",
         "dateNote": "The Health Plan’s approval date, printed on its cover; not the logo’s adoption.",
         "evidenceType": "vector-reconstruction",
-        "notes": "Two brush-drawn trees, a dark green one and a smaller pale green one behind it to the right, beside “South Cariboo Community Health Council” on four lines in a soft serif.",
-        "fidelityNote": "A vector reconstruction, not original artwork, which has not been found. The trees are redrawn by hand over a 315 × 141 image, so the brush texture is interpreted, not recovered (no automatic tracing). The pale tree is a linked copy of the dark one at five-sixths scale, on the assumption that the artwork reused one tree; the source’s pale tree looks fuller on the right, so that tree matches it less closely (about 0.66 overlap against 0.89 for the dark tree and the lettering). The earlier, closer-fitted drawing is kept in the research package. The lettering is outlined after ITC Souvenir Demi, the closest typeface tested; the original typeface is not identified. The greens #417A3A and #9BBC95 are sampled from the image, not print specifications.",
-        "sha256": "43bafd8e7811198e196b51a096f27f8994f0e7cad3818a6536f835134940eae6",
-        "bytes": 128202,
+        "notes": "Two brush-drawn trees, a dark green one and a smaller, fuller pale green one behind it to the right, which carries on behind “South Cariboo Community Health Council”, set on four lines in a soft serif.",
+        "fidelityNote": "A vector reconstruction, not original artwork, which has not been found. Both trees were redrawn in December 2026 from points placed by eye over the enlarged 315 × 141 image and checked by overlay (no automatic tracing). They are two separate drawings; an earlier redraw used one tree twice. Drawn at the image’s size, the dark tree overlaps it by 95%, the pale tree by 96% and the lettering by 95%. Brush detail finer than the image’s pixels is interpreted, and the parts of the pale tree behind the letters are inferred. The lettering is outlined after ITC Souvenir Demi, the closest typeface tested, with some letters widened or moved slightly to fit the image; the original typeface is not identified. The greens #417A3A and #9BBC95 are sampled from the image, not print specifications.",
+        "sha256": "beec267d9dfafff579295a97034a6cef21e55daf565f61c7e41eed6d3cf6f102",
+        "bytes": 107620,
         "darkBackground": false,
-        "search": "south-cariboo-vector-2026-11-22",
+        "search": "south-cariboo-vector-2026-12-27",
         "downloads": [
           {
             "label": "Download vector PDF",
             "file": "identity-collected/south-cariboo-community-health-council/south-cariboo-chc-rebuilt.pdf",
-            "sha256": "b0ab5b213c694e4a2e4f79bffda303a3c0bf532d789c17498476635222d0c4e4"
+            "sha256": "d2fc2609148ca5d6e6e94d694fb3f06e68cc08ed950f464bd20cabb1761bb9d7"
           },
           {
-            "label": "Download expanded SVG",
+            "label": "Download flat SVG, one path for each colour",
             "file": "identity-collected/south-cariboo-community-health-council/south-cariboo-chc-rebuilt-expanded.svg",
-            "sha256": "91af0390517f7298675bf4f6d5674f255f461ef4a590ab49bb54d62db1abbeaf"
+            "sha256": "2984c9297621ed8a39aef5ecea44058ce03002343d394e44430cef01074a9f0e"
           },
           {
-            "label": "Download tree SVG",
+            "label": "Download the two trees (SVG)",
             "file": "identity-collected/south-cariboo-community-health-council/south-cariboo-chc-tree-rebuilt.svg",
-            "sha256": "9167608c58a82435c0a7f061a42f11ef29843067134357101fd621802bbd9d6e"
+            "sha256": "2251a36625dc7525c383e9159a2ee236c057ed172f49641ef21f49a4275d34ee"
           }
         ],
         "versionLabel": "Vector reconstruction"
