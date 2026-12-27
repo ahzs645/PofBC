@@ -6,17 +6,18 @@
 // largest, are fetched when its panel is opened, and kept for the visit.
 
 import { useEffect, useMemo, useState } from 'react'
-import { Card, CardSection, KindIcon } from './PanelCards.jsx'
+import { Card, CardSection, KindIcon, Tiles } from './PanelCards.jsx'
 import * as salaryData from './salaryIndex.js'
 import { PUBLIC_SERVICE, salaryKeyOf, salaryEmployerOf } from './salaries.js'
 import { displayName, personKey } from '../salaries/people.js'
 import { DisclosureSummary, SourceLink } from '../salaries/DisclosureEvidence.jsx'
 import { coverageStatus, expenseLabel } from '../salaries/coverage.js'
-import { formatMoney } from '../salaries/money.js'
+import { formatMoney, formatTileMoney } from '../salaries/money.js'
 import { governmentAnnotation, currencyOf } from '../salaries/recordAnnotations.js'
 import { YearPicker } from '../salaries/parts.jsx'
 import { hasExpenseAmount } from '../salaries/viewState.js'
 import { SiteLink, searchFor, useNavigate } from '../site/navigation.jsx'
+import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 
 const { SALARY_INDEX, SALARY_YEARS, SALARY_SOURCES = {}, SALARY_COVERAGE = {} } = salaryData
 
@@ -24,7 +25,6 @@ const PAGE = 12
 const fetched = new Map()
 
 const money = (value) => formatMoney(value, null)
-const compact = (value) => (value >= 1e9 ? `$${(value / 1e9).toFixed(2)}B` : value >= 1e6 ? `$${(value / 1e6).toFixed(1)}M` : money(value))
 
 /** The disclosure year nearest the year on screen, among those this body has. */
 const nearest = (slugs, year) => {
@@ -98,24 +98,33 @@ export const Salaries = ({ node, year }) => {
   return (
     <section className="gov-card gov-salaries" aria-labelledby={`salaries-${node.id}`}>
       <div className="gov-salaries__head">
-        <h2 id={`salaries-${node.id}`} className="gov-card__heading">Salaries</h2>
+        <div className="ui-titled">
+          <h2 id={`salaries-${node.id}`} className="gov-card__heading">Salaries</h2>
+          {totals && <InfoDialog title="About these figures">
+            <p>{label}: {totals.count.toLocaleString('en-CA')} {totals.count === 1 ? 'record' : 'records'}, {money(totals.total)} in total, median {money(totals.median)}. They count the payments listed here, not everyone the employer paid.</p>
+            {compiled && <>
+              <p>Some or all of these records come from an earlier compilation of salary lists, not from the employer’s own report, and have not been checked against one.</p>
+              <p>“{label}” is the year that compilation gives. The exact period the payments cover has not been confirmed.</p>
+            </>}
+          </InfoDialog>}
+        </div>
         <SiteLink className="gov-salaries__open" to={{ view: 'salaries', employer, 'employer-year': label }}>Open in Salaries →</SiteLink>
       </div>
       {key === PUBLIC_SERVICE && <p className="gov-muted gov-salaries__about">The Province discloses its public service as one employer, so every ministry shows the same records.</p>}
       <YearPicker years={SALARY_YEARS.map((each) => each.label)} counts={counts} coverage={SALARY_COVERAGE[key]} value={selectedIndex} onChange={(at) => { setSlug(SALARY_YEARS[at].slug); setShown(PAGE) }} />
       {!totals && <>
         <p className="gov-muted gov-salaries__about">{coverage?.status === 'aggregate-only' ? `The verified ${label} report publishes aggregate payroll without named employee records.` : `No records have been imported for ${label}.`} That does not mean no one was employed or paid.</p>
-        {coverage && <DisclosureSummary coverage={coverage} sources={SALARY_SOURCES} className="gov-salaries__disclosure" />}
+        {coverage?.sourceIds?.length > 0 && <DisclosureSummary coverage={coverage} sources={SALARY_SOURCES} className="gov-salaries__disclosure" />}
       </>}
       {totals && (
         <>
-          {compiled && <p className="gov-muted gov-salaries__about"><strong>Compiled records · source review pending.</strong> The selected edition label is not a verified reporting period.</p>}
-          <dl className="gov-tiles">
-            <div><dt>Records</dt><dd>{totals.count.toLocaleString('en-CA')}</dd></div>
-            <div><dt>{compiled ? 'Recorded total' : 'Disclosed total'}</dt><dd>{compact(totals.total)}</dd></div>
-            <div><dt>Median</dt><dd>{money(totals.median)}</dd></div>
-          </dl>
-          {totals.nonCadRecords > 0 && <p className="gov-muted">Totals and medians use CAD observations only. Other currencies remain listed with their original amounts; no conversion is applied.</p>}
+          <Tiles tiles={[
+            { label: 'Records', value: totals.count.toLocaleString('en-CA') },
+            { label: 'Total', value: formatTileMoney(totals.total), exact: money(totals.total) },
+            { label: 'Median', value: formatTileMoney(totals.median), exact: money(totals.median) }
+          ]} />
+          {compiled && <p className="gov-muted gov-salaries__about">Not yet checked against the employer’s own report. The year may not be the exact period covered.</p>}
+          {totals.nonCadRecords > 0 && <p className="gov-muted gov-salaries__about">The total and median count payments in Canadian dollars only. Payments in other currencies are listed as disclosed, not converted.</p>}
           <DisclosureSummary
             coverage={disclosure}
             sources={SALARY_SOURCES}
@@ -124,7 +133,7 @@ export const Salaries = ({ node, year }) => {
           <input
             type="search"
             className="gov-salaries__search"
-            placeholder="Search a name or a position"
+            placeholder="Name or position"
             aria-label={`Search ${label} salaries`}
             value={query}
             onChange={(event) => { setQuery(event.target.value); setShown(PAGE) }}

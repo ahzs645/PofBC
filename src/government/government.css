@@ -164,7 +164,10 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
+/* “Intergovernmental” is wider than the narrowest phone's card. */
+@media (max-width: 360px) { .gov-title { hyphens: auto; } }
 
 .gov-description {
   margin: 20px 0 0;
@@ -277,14 +280,19 @@
   overflow: hidden;
 }
 
+/* A body's figures (Tiles in PanelCards.jsx), sized by the card they are in and not by the screen:
+   the panel is 400px wide on a laptop and a phone's sheet is as wide as the phone. The amount shrinks
+   with its tile. Below 340px a third of the row is too narrow for one, so each figure has the row. */
+.gov-tiles-wrap { container: gov-tiles / inline-size; margin: 20px 0 0; }
 .gov-tiles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin: 20px 0 0;
+  margin: 0;
 }
 
 .gov-tiles div {
+  min-width: 0;
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--gov-hover);
@@ -297,7 +305,13 @@
   color: var(--gov-ink-4);
 }
 
-.gov-tiles dd { margin: 4px 0 0; font-size: 22px; font-weight: 600; }
+.gov-tiles dd { margin: 4px 0 0; font-size: clamp(16px, 5cqi, 22px); line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@container gov-tiles (max-width: 339px) {
+  .gov-tiles { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .gov-tiles div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 12px; }
+  .gov-tiles dt { flex: none; }
+  .gov-tiles dd { min-width: 0; margin: 0; text-align: right; }
+}
 
 /* Links that are cards: lineage, connections. */
 .gov-lineage ul, .gov-connections__grid, .gov-plain-list, .gov-feed {
@@ -1047,11 +1061,12 @@
 .gov-timeline__swatch--churn { background: var(--gov-executive); opacity: 0.6; }
 
 /* Holders of a post, newest first; the one in office on the day shown is marked. */
-.gov-holders { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 14px; }
-.gov-holders li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; border-radius: 8px; }
-.gov-holders li > span:first-child { display: grid; }
+.gov-holders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 14px; }
+/* The dates go under a name they leave no room beside, on a phone. */
+.gov-holders li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 6px 10px; border-radius: 8px; }
+.gov-holders li > span:first-child { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .gov-holders li[aria-current='true'] { background: var(--gov-hover); font-weight: 500; }
-.gov-holders li > span:last-child { flex: none; font-size: 12px; font-variant-numeric: tabular-nums; }
+.gov-holders li > span:last-child { flex: 0 1 auto; font-size: 12px; font-variant-numeric: tabular-nums; }
 .gov-holders__title { font-size: 12px; font-weight: 400; color: var(--gov-ink-3); }
 .gov-card p.gov-sources__licence { margin-top: 0; font-size: 12px; overflow-wrap: anywhere; }
 
@@ -1180,7 +1195,7 @@
 .gov-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .gov-events__item {
   display: grid;
-  grid-template-columns: 116px 1fr;
+  grid-template-columns: 116px minmax(0, 1fr);
   gap: 12px;
   padding: 10px 0;
   border-top: 1px solid var(--gov-outline);
@@ -1188,7 +1203,8 @@
 .gov-events__item:first-child { border-top: 0; padding-top: 0; }
 .gov-events__item[data-ahead] { opacity: 0.75; }
 .gov-events__date { font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gov-ink-3); }
-.gov-events__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; }
+/* A citation or an address in a note is one long word: it breaks rather than leave the card. */
+.gov-events__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 /* Narrow, the date sits over its event rather than beside it, so the text has the card's width. */
 @media (max-width: 559px) { .gov-events__item { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .gov-events__more { margin: 0; }
@@ -1284,14 +1300,17 @@
 /* ── The panel's lists as cards (PanelCards.jsx) ──────────────────────────────────────────── */
 
 .gov-cards { container-type: inline-size; display: grid; gap: 8px; margin-top: 20px; }
-.gov-cards__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gov-cards__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
 .gov-cards__title { margin: 0; font-size: 15px; font-weight: 600; color: var(--gov-ink); }
 .gov-cards__meta { margin: 0; font-size: 13px; color: var(--gov-ink-4); text-align: right; }
-.gov-cards__grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-@container (min-width: 420px) { .gov-cards__grid { grid-template-columns: 1fr 1fr; } }
+.gov-cards__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@container (min-width: 420px) { .gov-cards__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The name keeps at least 6em: where the amount beside it would leave less, it drops under the name. */
 .gov-cards__card {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
+  align-content: flex-start;
   gap: 6px;
   height: 100%;
   padding: 8px 14px 8px 10px;
@@ -1309,19 +1328,19 @@
 .gov-cards__card--still, .gov-cards__card--still:hover { cursor: default; background: none; }
 .gov-cards__lead { flex: none; width: 1em; height: 1em; margin-top: 0.2em; }
 .gov-cards__icon { display: block; width: 1em; height: 1em; overflow: visible; }
-.gov-cards__text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.gov-cards__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; flex: 1 1 6em; min-width: 0; overflow-wrap: anywhere; }
 .gov-cards__name { line-height: 1.25; color: var(--gov-ink); overflow-wrap: anywhere; }
 .gov-cards__line { font-size: 12px; line-height: 1.3; color: var(--gov-ink-4); }
-.gov-cards__aside { flex: none; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--gov-ink); }
+.gov-cards__aside { flex: none; max-width: 100%; margin-left: auto; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--gov-ink); }
 .gov-cards__more { justify-self: start; }
 
 /* ── Salaries (Salaries.jsx) ─────────────────────────────────────────────────────────────── */
 
-.gov-salaries__about { margin: 4px 0 12px; font-size: 13px; line-height: 1.45; }
+.gov-salaries p.gov-salaries__about { margin: 10px 0 0; font-size: 13px; line-height: 1.45; }
 .gov-salaries__search {
   box-sizing: border-box;
   width: 100%;
-  margin-top: 12px;
+  margin-top: 20px;
   padding: 9px 12px;
   border: 1px solid var(--gov-outline);
   border-radius: 10px;
@@ -1333,14 +1352,15 @@
 /* The shared picker and summary (src/salaries/parts.jsx) in this view's colours. */
 .gov-salaries { --sp-ink: var(--gov-executive); --sp-mid: var(--gov-mid); --sp-faint: var(--gov-ink-4); --sp-hover: var(--gov-hover); --sp-surface: var(--gov-surface); --sp-text: var(--gov-ink); }
 .gov-salaries .salaries-picker, .gov-salaries .salaries-disclosure { --sp-ink: inherit; --sp-mid: inherit; --sp-faint: inherit; --sp-hover: inherit; --sp-surface: inherit; --sp-text: inherit; }
-.gov-salaries__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gov-salaries__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gov-salaries__head .ui-titled { margin: -6px 0; }
+.gov-salaries .salaries-picker-wrap { margin-top: 14px; }
 .gov-salaries__head .gov-card__heading { margin: 0; }
 .gov-salaries__open { font-size: 13px; color: var(--gov-ink-3); white-space: nowrap; }
-.gov-salaries .gov-tiles { margin-top: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-/* A dollar total in a third of a phone's sheet: smaller, so it fits its tile. */
-@media (max-width: 480px) { .gov-salaries .gov-tiles dd { font-size: 17px; } }
+.gov-salaries .gov-tiles-wrap { margin-top: 16px; }
 .gov-salaries__disclosure { margin-top: 10px; }
-.gov-salaries .gov-cards { margin-top: 16px; }
+.gov-salaries ul.salaries__caveats { margin: 10px 0 0; padding-left: 18px; }
+.gov-salaries .gov-cards { margin-top: 20px; }
 .gov-cards__card--linked { position: relative; }
 .gov-cards__stretch { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
 .gov-cards__stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
@@ -1354,7 +1374,7 @@
 .gov-story { display: block; }
 .gov-story:not(.gov-story--plain) { display: grid; gap: 6px; }
 /* Every step in one cell, so the box is as tall as the longest and does not jump between them. */
-.gov-story__steps { display: grid; }
+.gov-story__steps { display: grid; grid-template-columns: minmax(0, 1fr); }
 .gov-story__step { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 160ms ease-out; }
 .gov-story__step[data-shown] { visibility: visible; opacity: 1; }
 
@@ -1453,11 +1473,12 @@
 /* Pay disclosed only as a total (PayTotals.jsx): the latest year as tiles, every year as a table. */
 .gov-pay-totals .gov-card__heading { margin-bottom: 6px; }
 .gov-pay-totals__year { margin: 14px 0 0; font-size: 13px; color: var(--gov-ink-3); }
-.gov-pay-totals .gov-tiles { margin-top: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 480px) { .gov-pay-totals .gov-tiles dd { font-size: 17px; } }
+.gov-pay-totals .gov-tiles-wrap { margin-top: 8px; }
 .gov-pay-totals__table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .gov-pay-totals__table caption { caption-side: bottom; padding-top: 8px; text-align: left; font-size: 12px; }
 .gov-pay-totals__table th, .gov-pay-totals__table td { padding: 7px 8px 7px 0; border-top: 1px solid var(--gov-outline); text-align: left; vertical-align: top; }
+.gov-pay-totals__table td:last-child { overflow-wrap: anywhere; }
+@media (max-width: 360px) { .gov-pay-totals__table th, .gov-pay-totals__table td { padding-right: 5px; } .gov-pay-totals__table thead th { letter-spacing: 0; } }
 .gov-pay-totals__table thead th { border-top: 0; font: 500 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gov-ink-4); }
 .gov-pay-totals__table tbody th { font-weight: 600; white-space: nowrap; }
 @media (max-width: 480px) { .gov-pay-totals__table { font-size: 12px; } .gov-pay-totals__table tbody th { white-space: normal; } }

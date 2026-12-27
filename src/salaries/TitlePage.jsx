@@ -354,7 +354,7 @@ export const TitlePage = ({ titleKey: key, employers, years, sources, sector, ye
                   <div><dt>Records</dt><dd>{overall.records.toLocaleString('en-CA')}</dd></div>
                   {allYears
                     ? <div><dt>Periods</dt><dd>{seen.length.toLocaleString('en-CA')}</dd></div>
-                    : <div><dt>Median</dt><dd>{money(medians[year])}</dd></div>}
+                    : <div><dt>Median</dt><dd title={money(medians[year])}>{summary(medians[year])}</dd></div>}
                   <div><dt>Range</dt><dd className="salaries__range">{overall.records > 1 ? `${money(overall.low)}–${money(overall.high)}` : money(overall.low)}</dd></div>
                 </dl>
               )

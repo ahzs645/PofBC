@@ -6,6 +6,7 @@ import { datesInText, formatDate } from '../site/dates.js'
 import { Fragment } from 'react'
 import { PAY_LAW, PAY_RULES, payTotalsOf } from './payTotals.js'
 import { formatMoney } from '../salaries/money.js'
+import { Tiles } from './PanelCards.jsx'
 
 const money = (value) => formatMoney(value, null)
 const compact = (value) => (value >= 1e6 ? `$${(value / 1e6).toFixed(2)}M` : `$${Math.round(value).toLocaleString('en-CA')}`)
@@ -33,11 +34,11 @@ export const PayTotals = ({ id }) => {
 
       {latest && <>
         <p className="gov-pay-totals__year">Year ended {formatDate(latest.end)} · each paid {money(latest.threshold)} or more</p>
-        <dl className="gov-tiles">
-          <div><dt>People</dt><dd>{people ?? '—'}</dd></div>
-          <div><dt>Total paid</dt><dd>{compact(latest.total)}</dd></div>
-          <div><dt>Average</dt><dd>{people ? compact(latest.total / people) : '—'}</dd></div>
-        </dl>
+        <Tiles tiles={[
+          { label: 'People', value: people ?? '—' },
+          { label: 'Total paid', value: compact(latest.total), exact: money(latest.total) },
+          { label: 'Average', value: people ? compact(latest.total / people) : '—' }
+        ]} />
         <table className="gov-pay-totals__table">
           <caption className="gov-muted">Paid $75,000 or more, as each year’s audited statements print it. A dash: the note gives a total without a count.</caption>
           <thead><tr><th scope="col">Year ended</th><th scope="col">People</th><th scope="col">Total</th><th scope="col">Source</th></tr></thead>
