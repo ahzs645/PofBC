@@ -3996,13 +3996,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-bcer-script-wordmark-1915": {
   "light": {
    "file": "identity-display/redrawn-bcer-script-wordmark-1915.light.svg",
-   "aspect": 4.7369,
-   "recoloured": false
+   "aspect": 4.284,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-bcer-script-wordmark-1915.dark.svg",
-   "aspect": 4.7369,
-   "recoloured": true
+   "aspect": 4.284,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "bce-thunderbird-script-reconstruction": {
@@ -4032,13 +4035,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-bce-thunderbird-right-initials-report-1959": {
   "light": {
    "file": "identity-display/redrawn-bce-thunderbird-right-initials-report-1959.light.svg",
-   "aspect": 0.8275,
-   "recoloured": false
+   "aspect": 0.8716,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-bce-thunderbird-right-initials-report-1959.light.svg",
-   "aspect": 0.8275,
-   "recoloured": false
+   "aspect": 0.8716,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "iaf-curled-leaves": {
@@ -5933,14 +5938,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-alaska-highway-house-journey-2015": {
   "light": {
    "file": "identity-display/redrawn-alaska-highway-house-journey-2015.light.svg",
-   "aspect": 4.3723,
+   "aspect": 3.7907,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-alaska-highway-house-journey-2015.dark.svg",
-   "aspect": 4.3723,
-   "recoloured": false
+   "aspect": 3.7907,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "dawson-creek-the-granary-2015": {
@@ -5958,39 +5965,45 @@ export const COLLECTED_DISPLAY = {
  "redrawn-bulkley-nechako-picture-it-2015": {
   "light": {
    "file": "identity-display/redrawn-bulkley-nechako-picture-it-2015.light.svg",
-   "aspect": 2.7968,
+   "aspect": 2.6504,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-bulkley-nechako-picture-it-2015.dark.svg",
-   "aspect": 2.7968,
-   "recoloured": false
+   "aspect": 2.6504,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "redrawn-bulkley-nechako-map-pin-2015": {
   "light": {
    "file": "identity-display/redrawn-bulkley-nechako-map-pin-2015.light.svg",
-   "aspect": 1.0731,
-   "recoloured": false
+   "aspect": 1.1691,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-bulkley-nechako-map-pin-2015.light.svg",
-   "aspect": 1.0731,
-   "recoloured": false
+   "aspect": 1.1691,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "redrawn-bulkley-nechako-map-pin-callout-2015": {
   "light": {
    "file": "identity-display/redrawn-bulkley-nechako-map-pin-callout-2015.light.svg",
-   "aspect": 1.2924,
+   "aspect": 1.3146,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-bulkley-nechako-map-pin-callout-2015.dark.svg",
-   "aspect": 1.2924,
-   "recoloured": false
+   "aspect": 1.3146,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "tourism-smithers-orange-figure-2015": {
@@ -6032,14 +6045,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-ksan-museum-2012": {
   "light": {
    "file": "identity-display/redrawn-ksan-museum-2012.light.svg",
-   "aspect": 2.5759,
+   "aspect": 2.5634,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-ksan-museum-2012.dark.svg",
-   "aspect": 2.5759,
-   "recoloured": false
+   "aspect": 2.5634,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "stewart-bear-arts-2015": {
@@ -6069,13 +6084,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-stewart-cassiar-red-2015": {
   "light": {
    "file": "identity-display/redrawn-stewart-cassiar-red-2015.light.svg",
-   "aspect": 2.6213,
-   "recoloured": false
+   "aspect": 2.52,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-stewart-cassiar-red-2015.light.svg",
-   "aspect": 2.6213,
-   "recoloured": false
+   "aspect": 2.52,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "redrawn-riverboat-days-2013": {
@@ -6093,14 +6110,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-heritage-park-museum-2015": {
   "light": {
    "file": "identity-display/redrawn-heritage-park-museum-2015.light.svg",
-   "aspect": 1.2586,
+   "aspect": 1.236,
    "recoloured": true,
+   "preserveCanvas": true,
    "palette": true
   },
   "dark": {
    "file": "identity-display/redrawn-heritage-park-museum-2015.dark.svg",
-   "aspect": 1.2586,
-   "recoloured": false
+   "aspect": 1.236,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "kitimat-museum-archives-2012": {
@@ -6118,13 +6137,15 @@ export const COLLECTED_DISPLAY = {
  "redrawn-seafest-harbour-2015": {
   "light": {
    "file": "identity-display/redrawn-seafest-harbour-2015.light.svg",
-   "aspect": 2.0775,
-   "recoloured": false
+   "aspect": 1.9818,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
-   "file": "identity-display/redrawn-seafest-harbour-2015.dark.svg",
-   "aspect": 2.0775,
-   "recoloured": true
+   "file": "identity-display/redrawn-seafest-harbour-2015.light.svg",
+   "aspect": 1.9818,
+   "recoloured": false,
+   "preserveCanvas": true
   }
  },
  "gwaii-haanas-blue-panel-2012": {
@@ -6202,13 +6223,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-hawkair-script-2015": {
   "light": {
    "file": "identity-display/redrawn-hawkair-script-2015.light.svg",
-   "aspect": 3.2337,
-   "recoloured": false
+   "aspect": 2.8804,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-hawkair-script-2015.dark.svg",
-   "aspect": 3.2337,
-   "recoloured": true
+   "aspect": 2.8804,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "helijet-blue-charters-2015": {
@@ -6226,25 +6250,31 @@ export const COLLECTED_DISPLAY = {
  "redrawn-visit-robson-valley-2015": {
   "light": {
    "file": "identity-display/redrawn-visit-robson-valley-2015.light.svg",
-   "aspect": 8.4922,
-   "recoloured": false
+   "aspect": 8.381,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-visit-robson-valley-2015.dark.svg",
-   "aspect": 8.4922,
-   "recoloured": true
+   "aspect": 8.381,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-cassiar-cannery-historic-resort-2015": {
   "light": {
    "file": "identity-display/redrawn-cassiar-cannery-historic-resort-2015.light.svg",
-   "aspect": 6.632,
-   "recoloured": false
+   "aspect": 5.3229,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-cassiar-cannery-historic-resort-2015.dark.svg",
-   "aspect": 6.632,
-   "recoloured": true
+   "aspect": 5.3229,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-airport-cyxx-signature": {
@@ -6482,13 +6512,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-airport-cak3-website-header": {
   "light": {
    "file": "identity-display/redrawn-airport-cak3-website-header.light.svg",
-   "aspect": 2.0422,
-   "recoloured": false
+   "aspect": 1.8959,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-airport-cak3-website-header.dark.svg",
-   "aspect": 2.0422,
-   "recoloured": true
+   "aspect": 1.8959,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-airport-cak3-delta-heritage-2020-wordmark": {
@@ -13426,13 +13459,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-visit-masset-script-2013": {
   "light": {
    "file": "identity-display/redrawn-visit-masset-script-2013.light.svg",
-   "aspect": 3.2282,
-   "recoloured": false
+   "aspect": 2.3367,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-visit-masset-script-2013.dark.svg",
-   "aspect": 3.2282,
-   "recoloured": true
+   "aspect": 2.3367,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
   }
  },
  "redrawn-source-recovered-municipal-port-mcneill-website-logo": {
@@ -21926,6 +21962,78 @@ export const COLLECTED_DISPLAY = {
   "dark": {
    "file": "identity-display/redrawn-recovered-nvit-eagle-monochrome-2006.dark.svg",
    "aspect": 1.2814,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-cccta-mountains": {
+  "light": {
+   "file": "identity-display/redrawn-cccta-mountains.light.svg",
+   "aspect": 1.3125,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cccta-mountains.dark.svg",
+   "aspect": 1.3125,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-alaska-highway-house-blue-2015": {
+  "light": {
+   "file": "identity-display/redrawn-alaska-highway-house-blue-2015.light.svg",
+   "aspect": 0.4328,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-alaska-highway-house-blue-2015.light.svg",
+   "aspect": 0.4328,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-bce-thunderbird-initials-guide-1957": {
+  "light": {
+   "file": "identity-display/redrawn-bce-thunderbird-initials-guide-1957.light.svg",
+   "aspect": 0.76,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bce-thunderbird-initials-guide-1957.light.svg",
+   "aspect": 0.76,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-legislative-library-entrance": {
+  "light": {
+   "file": "identity-display/redrawn-legislative-library-entrance.light.svg",
+   "aspect": 0.6659,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-legislative-library-entrance.light.svg",
+   "aspect": 0.6659,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-cariboo-bcr-dogwood-stacked-wordmark-masthead-1991": {
+  "light": {
+   "file": "identity-display/redrawn-cariboo-bcr-dogwood-stacked-wordmark-masthead-1991.light.svg",
+   "aspect": 3.7074,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-cariboo-bcr-dogwood-stacked-wordmark-masthead-1991.dark.svg",
+   "aspect": 3.7074,
    "recoloured": true,
    "preserveCanvas": true,
    "palette": true

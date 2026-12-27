@@ -54,7 +54,15 @@ test('reviewed reconstructions open first on cards and detail pages while retain
     assert.equal(drawing.containsRaster, false)
     assert.equal(drawing.sourceUrl, source.sourceUrl)
     assert.ok(!options[source.id], 'an earlier vector study already covers this source')
-    assert.ok(!['bc-housing', 'bc-railway-company'].includes(entry.owner))
+    assert.notEqual(entry.owner, 'bc-housing')
+    if (entry.owner === 'bc-railway-company') {
+      // The newsletter uses different spacing and a one-colour dogwood.
+      // The earlier drawing supplies every petal and all 22 letter outlines.
+      assert.equal(entry.id, 'cariboo-bcr-dogwood-stacked-wordmark-masthead-1991')
+      const master = findGalleryEntry('bcr-dogwood-white').versions.find(v => v.id === 'bcr-dogwood-white')
+      const hash = createHash('sha256').update(read(master.file)).digest('hex')
+      assert.ok(read(drawing.file).toString().includes(`data-source="${master.id}" data-sha256="${hash}"`))
+    }
   }
   assert.deepEqual(replaced.sort(), ['redrawn-c2t2-wave', 'redrawn-hctf-foundation-horizontal',
     'redrawn-hctf-foundation-stacked', 'redrawn-historical-source-provincial-capital-2014-grey'])

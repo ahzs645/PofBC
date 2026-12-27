@@ -328,7 +328,7 @@ export const BCE_INITIALS_LOGO = {
   alsoSeen: [{ date: '1954-03-01', label: 'Vancouver Public Library, Artray 82465: bus with new insignia, 1 March 1954', source: 'https://localhistory.vpl.ca/link/photos14428' }],
   notes: 'Red thunderbird with a “BCE” initials oval on a bus in the BC Electric Guide to Greater Vancouver. The museum identifies the mark and BCER routes. This layout differs from the script oval in the annual report; the complete guide preserves its dated transit context.',
   dateNote: 'The guide is printed “October 18th, 2nd Edition of 1957”. This dates the specimen, not the mark’s adoption.',
-  fidelityNote: 'Native-resolution 57 × 75 pixel crop of the emblem on the bus, from the museum’s 345 × 400 JPEG. It is too small to redraw its lettering reliably, so it is shown as published; the whole guide cover is a download. No matching source vector was found.',
+  fidelityNote: 'Native-resolution 57 × 75 pixel crop of the emblem on the bus, from the museum’s 345 × 400 JPEG. The separate preliminary drawing uses the three initials from the right-facing version. Their exact outlines are unclear here. The full guide cover is available to download. No matching source vector was found.',
   previewWidth: 57,
   previewHeight: 75,
   bytes: 9253,

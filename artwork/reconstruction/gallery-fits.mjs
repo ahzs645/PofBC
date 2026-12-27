@@ -52,7 +52,6 @@ export const details = {
   'human-rights-open-book': { paper: '#0170c2' },
   'historical-source-human-rights-2001-lockup': { paper: '#456baf' },
   'stewart-cassiar-red-2015': { rect: [30, 56, 630, 250] },
-  'bce-thunderbird-initials-guide-1957': { rect: [228, 217, 58, 75] },
   'minfile-early-web': { rect: [12, 9, 158, 39], placement: [21, 17, 142, 25] },
   'bulkley-nechako-map-pin-callout-2015': { rect: [4, 68, 234, 178] },
   'alaska-highway-house-journey-2015': { rect: [0, 48, 652, 172] },

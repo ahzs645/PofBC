@@ -30,13 +30,15 @@ function version(left) {
       : 'The bird faces right in the annual report. The tiny printed joins and the eye cannot be read with certainty.',
     fill: left ? '#da2f17' : '#fc501a',
     body() {
-      const transform = left ? 'matrix(-.118 0 0 .1365 63.75 -3.4)' : 'matrix(.18 0 0 .18 -8.1 .7)'
+      // Register the bird, backing and initials independently on the museum’s
+      // 57 × 75 crop. Only the bird changes direction on this printing.
+      const transform = left ? 'matrix(-.11564 0 0 .1365 62.075 -.9)' : 'matrix(.18 0 0 .18 -8.1 .7)'
       const oval = left
         ? 'M5.7 53C7 43 16 40 28 39C43 36 51 38 53.8 46C56 57 43 69 29 69.8C13 71 5 65 5.7 53Z'
         : 'M11 74C11 61 25 57 43 56.4C70 55 84.6 59 84.6 72C84.6 86 67 96.5 45 96.5C25 96.5 11 87 11 74Z'
-      const lettering = left ? 'translate(15.7 48.3) rotate(-3.5) scale(.089 .108)' : 'translate(24.9 67.2) scale(.143 .142)'
+      const lettering = left ? 'translate(14.539 50.2035) scale(1.02 .995) rotate(-3.5) scale(.089 .108)' : 'translate(24.9 67.2) scale(.143 .142)'
       return `<path id="thunderbird" data-master="${source}" data-master-sha256="${hash(emblem)}" transform="${transform}" d="${head}"/>
-<path id="oval" d="${oval}"/>
+<path id="oval"${left ? ' transform="matrix(.98 0 0 .98 -.2325 3.33)"' : ''} d="${oval}"/>
 <g transform="${lettering}">${code}</g>`
     }
   }
