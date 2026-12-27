@@ -9,11 +9,12 @@ import { hash, decode } from './contours.mjs'
 import { drawArm } from './arm-components.mjs'
 import { masterFor, sharedParts } from './arm-shares.mjs'
 import { letterScroll } from './civic-lettering.mjs'
-import { armFit } from './arm-fits.mjs'
+import { armFit, curveArmFit } from './arm-fits.mjs'
 import { armReview } from './arm-review.mjs'
 import { vectorMatches } from '../../src/arms/vectorMatches.js'
 import { compare, exportPng, placed } from './proof.mjs'
 
+process.env.POFBC_FITTER ??= 'curves'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const { records } = JSON.parse(readFileSync(resolve(root, ACQUISITION_DIR, 'provenance/registry-manifest.json')))
 const register = new Map(records.map(record => [record.project_id, record]))
@@ -100,7 +101,7 @@ for (const item of ordered) {
   if (requested.length && !requested.includes(id)) continue
   const { width, height } = await sharp(source).metadata()
   const side = Math.max(width, height)
-  const settings = armFit(item, side)
+  const settings = process.env.POFBC_FITTER === 'curves' ? curveArmFit(item, side) : armFit(item, side)
   const ref = existing[id] ?? shared[id]
   const file = ref ? gallery[ref].file : 'arms/reconstructions/' + id + '.svg'
   const { note, attention } = armReview(item, side)

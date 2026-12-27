@@ -1,0 +1,90 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { Resvg } from '@resvg/resvg-js'
+import { ACQUISITION_DIR, HOLDERS } from './armsData.js'
+import drawings from './reconstructions.json' with { type: 'json' }
+import { vectorMatches } from './vectorMatches.js'
+import { cityArms, policeBadge } from '../../artwork/shared/vancouver.mjs'
+import gallery from '../gallery/rasterReconstructions.json' with { type: 'json' }
+
+const read = path => readFileSync(new URL('../../' + path, import.meta.url))
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+
+function verify(id, drawing, source) {
+  assert.equal(hash(read(source)), drawing.sourceSha256, id)
+  const bytes = read('public/' + drawing.file)
+  assert.equal(hash(bytes), drawing.sha256, id)
+  const svg = bytes.toString('utf8')
+  assert.match(svg, /<path\b/, id)
+  assert.doesNotMatch(svg, /<(?:image|script|text|foreignObject)\b|data:image|\bhref=["'](?!#)|\bNaN\b/i, id)
+  const ids = [...svg.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])
+  assert.equal(new Set(ids).size, ids.length, id + ' has duplicate element IDs')
+  for (const ref of svg.matchAll(/(?:url\(#|href="#)([^)"]+)/g)) assert.ok(ids.includes(ref[1]), id + ' → ' + ref[1])
+}
+
+test('the armorial drawings match the published files, with a single download per shared drawing', () => {
+  const files = HOLDERS.flatMap(holder => holder.artwork)
+  // The complete photograph of the Legislature window is compared in the provincial story.
+  const items = files.filter(item => !item.vector && !vectorMatches[item.id] && item.kind !== 'letters-patent' && item.id !== 'province-older-arms-window-makaristos')
+  assert.deepEqual(Object.keys(drawings).sort(), items.map(i => i.id).sort())
+  for (const { id, original, file } of items) {
+    const drawing = drawings[id]
+    verify(id, drawing, original ? ACQUISITION_DIR + '/assets/' + original : 'src/arms/images/' + file)
+    assert.ok(drawing.note && drawing.width > 0 && drawing.height > 0, id)
+    if (drawing.sharedWith) assert.equal(drawing.file, drawings[drawing.sharedWith].file, id)
+    if (drawing.gallery) assert.equal(drawing.file, gallery[drawing.gallery].file, id)
+    if (drawing.master) {
+      const master = drawings[drawing.master]
+      assert.ok(drawing.component?.records.includes(drawing.master), id)
+      const svg = read('public/' + drawing.file).toString()
+      assert.ok(svg.includes(master.sha256) && svg.includes('="' + drawing.master + '"'), id)
+    }
+    for (const other of drawing.component?.records ?? []) {
+      assert.notEqual(id, other)
+      assert.ok(files.some(item => item.id === other), id + ' → ' + other)
+      assert.ok(drawings[other].component?.records.includes(id), id)
+    }
+  }
+})
+
+test('painted whites remain opaque and paper openings remain clear on a dark ground', () => {
+  const samples = [
+    ['cha-1449-arms-1', [[81, 196], [435, 120], [427, 238], [197, 539]], [[365, 328], [110, 360]]],
+    ['cha-925-badge-3', [[151, 34], [152, 276]], []],
+    ['cha-1458-flag-2', [[90, 231], [330, 232]], []],
+    ['cha-357-badge-3', [[244, 569], [242, 467]], []],
+    ['cha-610-arms-1', [[217, 501], [298, 517]], []],
+    ['cha-370-badge-3', [], [[119, 162], [102, 90]]],
+    ['institution-cnc-official-art', [], [[311, 105], [160, 376]]]
+  ]
+  for (const [id, whites, gaps] of samples) {
+    const { pixels, width } = new Resvg(read('public/' + drawings[id].file)).render()
+    const offset = ([x, y]) => 4 * (y * width + x)
+    for (const point of whites) {
+      const i = offset(point)
+      assert.ok(Math.min(...pixels.subarray(i, i + 4)) >= 235, id + ' white ' + point)
+    }
+    for (const point of gaps) assert.equal(pixels[offset(point) + 3], 0, id + ' clear ' + point)
+  }
+})
+
+test('all three Conservation Officer Service drawings use the brochure shield', () => {
+  const sha = hash(read('public/identity-collected/conservation-officer-service/cos-badge-native.svg'))
+  const source = 'data-source="cos-badge-native" data-sha256="' + sha + '"'
+  for (const id of ['cha-357-flag-2', 'cha-357-arms-1', 'cha-357-badge-3']) {
+    const svg = read('public/' + drawings[id].file).toString()
+    assert.ok(svg.includes(source), id)
+  }
+})
+
+test('the matched source vectors and the isolated outlines remain available under the same holder', () => {
+  for (const [id, match] of Object.entries(vectorMatches)) {
+    const holder = HOLDERS.find(h => h.artwork.some(item => item.id === id))
+    assert.ok(holder.artwork.find(item => item.id === match.source)?.vector, id)
+    assert.ok(!drawings[id] && match.frame.every(Number.isFinite))
+  }
+  assert.equal(read('src/arms/images/vancouver-city-guide.svg').toString(), cityArms())
+  assert.equal(read('src/arms/images/vancouver-police-guide.svg').toString(), policeBadge())
+})

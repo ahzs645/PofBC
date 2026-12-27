@@ -216,6 +216,7 @@ const notes = {
   'vancouver-1903-arms': { attention: true, note: 'The two figures, sails and lower inscription follow the early monochrome printing. Narrow breaks in the lettering are indistinct.' },
   'vancouver-c1889-seal': { attention: true, note: 'The grainy impression has a different skyline and lower ribbons from the earlier seal. Fine type and trees merge in places.' },
   'cha-502-arms-1': { attention: true, note: 'Two pale winged supporters flank a red and blue shield. The small crown, upper rays and lettering near the waves are simplified.' },
+  'victoria-current': { attention: true, note: 'This transparent copy uses the registered drawing with 19 pixels removed at the left and 16 at the top. Check the crown, rays and lettering against this narrower margin.' },
   'victoria-earlier-rendering': { attention: true, note: 'The older rendering uses darker wings, heavier outlines and a gold SEMPER LIBER ribbon. The upper rays have fine breaks.' },
   'cha-1507-arms-1': { attention: true, note: 'Two pale supporters flank the ship, chevron and three blue shapes. The red and gold scroll and small ship details are simplified.' },
   'cha-1507-flag-2': { note: 'The three blue martlets sit above a broad chevron on a square field. Fine lines inside the ship are approximate.' },

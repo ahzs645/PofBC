@@ -111,3 +111,71 @@ export function armFit(item, side) {
     ...options
   }
 }
+
+// Small ornaments and faint outlines need different colour separation
+// and island limits from the larger, plainly painted fields.
+const impressions = {
+  'cha-1321-flag-3': {"inkCodes":"345bce fffffe 1e2e4d afa7a1 ffaae1 1a1818 c1c7d2 252636 9aa4b5 352c2b 5d7441 32862a 648552 f2b6db 90a06d","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1458-arms-1': {"inkCodes":"ffffff 2d568a cda271 af3439 ceddc6 001112 7ea581 29523e 714e39 a57551 878686 000509 4b5860 7d8392 8e9b7f d7e1f0","size":1110,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1501-flag-2': {"inkCodes":"fefefe 000075 8e8783 000115 cec1b5 c59c40 80713a 000034 001648 063a89 001a96 403936 2c349c","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-1502-arms-1': {"inkCodes":"ffffff 000041 d6b176 000000 9d0201 72716e 4e0100 d5cec5 9d601e a5a199 494a4a 003425 074216 233828 303037","size":1110,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1507-flag-2': {"inkCodes":"f1ede2 1a598a 000156 868da2 878686 cd9c50 e6b94e b39362 b7afa1 053967 140c04 372b27 a98331","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-1508-flag-1': {"inkCodes":"00497e f1ede2 858699 396996 cd9c50 e6b94e b39362 b7afa1 022957 140c04 372b27 a98331","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-1541-flag-2': {"inkCodes":"f8f3e8 314e7d 000000 d1aa62 6d4316 9daab4 f9f6ef 1c315a 242325 81612b b1a599 496790 c99757 442c14","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-1564-arms-1': {"inkCodes":"ffffff 06211a cd9245 2e4192 f9e2ac 6e5959 a59699 761d01 422f30 e9c177 36714a 111111 233c35","size":1110,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1606-flag-2': {"inkCodes":"ffffff 012169 a59f9a 4d0501 516e5d 1a1818 cdcdce 005726 b66142 375797 304461 6b331d","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1644-badge-3': {"inkCodes":"ffffff b94201 220000 ad823d f2b28e 6e3d00 1a1818 be733d efbb91 874315 97380a 812200 6e2e02 b49c64","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1644-badge-4': {"inkCodes":"ffffff b94200 edae8a e2a98a 9d310d 812101 501d09 b4460b f4c8b3","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1707-badge-3': {"inkCodes":"ffffff 000100 b18200 ca99a5 a10159 6a0100 aa5672 878686 efad8e d05377 5e0c1d c86b83 951822 673622","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-1739-arms-1': {"colours":19,"cutoff":1,"separation":31,"neutral":0,"dust":4,"size":1290,"keepGreys":false,"paperLimit":244,"inkCodes":"004e27 fffefe c9a25e 000000 f6dda6 000a69 ae6500 bab9aa e9be7d 7d998e 012e09 f6eed2 651e00 00417a 000035 c58132 564e45 d1cab9 b6914a 777369 e0dfd3 3a3831"},
+  'cha-1739-flag-2': {"colours":13,"cutoff":4,"separation":48,"neutral":0,"dust":4,"size":1190,"keepGreys":false,"paperLimit":242,"inkCodes":"004e27 ffffff d1aa66 000100 7a0101 b67200 598164 d9d5c5 b2aaa2 b18a51 355e3e 777369 e2dfd7 3b3831"},
+  'cha-1831-arms-1': {"inkCodes":"ffffff c12e39 213da6 d1aa7a 162a2a 656a71 b6b6b5 662129 2d624d b57151 c9e3ee 919191 17191a","size":1110,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-1844-flag-2': {"inkCodes":"b9a24d 427d3d feffff 1e69b2 1a1818 878686 efebcf 367695 31456f f5eee4 fbd95f 12618f","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-2023-badge-3': {"inkCodes":"d12632 015631 ebefed c19649 552a21 1a1818 878686 ac1e22 831a21 680f18 e6352a b92f22 045c40 006042 04703e 254836 469b60","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-2209-badge-3': {"inkCodes":"ffffff 0f2778 232a86 442918 181518 cc9b53 d7aa61 8a4c1b e3b761 c11b0d 752011 675533 031b4e b2aa9e fbdc8c 615339","size":1180,"dust":5,"cutoff":3,"accuracy":0.69},
+  'cha-2209-flag-2': {"inkCodes":"222d96 010001 fffeed be9146 878686 f9f8ed fffefe 222b87 353168 696173 a91e28 583f22 d2bb8a 22316e 65542a 15153e","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-2277-badge-3': {"inkCodes":"01559e 010000 c19142 dabe01 428eca 002259 5c491a d6eeff 878686 523707 522911 89612b 014179 3380ad cc9445 6e4e2f","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-2277-flag-2': {"inkCodes":"015da9 fefffe 010000 ba8d41 c2c9c5 878686 372114 b0853c d0973e 154967 2793ac 826331 674313 512200 ae7214","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-350-badge-2': {"size":1270,"dust":4,"cutoff":4,"accuracy":0.7,"inkCodes":"ffffff 130f16 cbaa60 2465b2 aa2512 c8becc 562f30 867570 10441f 267038 92b77c e0bd76 9b5734 07347a f3dd9f cab259"},
+  'cha-350-flag-1': {"inkCodes":"ffffff 2463b1 170f17 d2a96b 164e2e 09367c 8b4a3c 8a7f72 7391c0 060e22 2464bc 3d2920 d2c7cb f4d27b","size":989,"cutoff":3,"dust":4,"accuracy":0.65},
+  'cha-357-arms-1': {"inkCodes":"ffffff 0e4aa4 aa1a09 5e5561 d2d1d2 010001 d1a246 39323e 86818a c18925 264629 878b48 f2d38e 541913 643815 012657 e6e8ea","accuracy":0.71,"dust":5,"cutoff":4,"size":1180},
+  'cha-357-badge-3': {"inkCodes":"ffffff 0e4aa4 aa1a09 103226 20512c 477938 d1ad61 c2bec1 655f6a 1a1818 e9c680 a46f3d 371110 bcb284 886437 f4e2ae 002262","accuracy":0.71,"dust":5,"cutoff":4,"size":1180},
+  'cha-587-arms-1': {"inkCodes":"ffffff 000100 0101d9 f1de3a 6e0101 31c220 01016d e9d0ad 955437 fffe82 4473f5 eb0500 d47b00 853525 efb68a 86a642 dbd4c3 334f19","accuracy":0.71,"dust":5,"cutoff":4,"size":1180},
+  'cha-610-badge-3': {"inkCodes":"005ab9 fffffe 211a16 ffc747 a21e09 ffe998 676256 b67932 985729","dust":6,"size":1150},
+  'cha-621-arms-1': {"inkCodes":"f0efea 297a9d b59a55 aa3619 6d7d75 a2aaa1 152126 395251 becdce 005282 714635 6698ad 171718 615749 747681 2e4d5f","size":1130,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-675-badge-3': {"inkCodes":"ffffff 000100 ff2d53 fafe2c 764a0d 878686 694424 91683a ca996d d0ad81 341d09 61370f fbc935 538e1e","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-675-flag-2': {"inkCodes":"ffffff 000100 e5ca4d 2e4dcd 764e25 21963e 878686 64412e 8b5836 967258 c29d79 321e11 e4c18a","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-686-flag-1': {"inkCodes":"ffffff 0609a1 b58921 887677 1a1818 a68f88 371c15 19182b d1c0bf 001c77","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-756-flag-2': {"inkCodes":"00823a ffee45 fffefe 002e00 52dfc1 b45600 1a1818 463826 aa7d53 e8cf92 fbf7d3","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-822-flag-2': {"inkCodes":"ffffff 010000 1612b6 d5b149 912200 7e8e9b 0a0e5e ffee81 878686 057a08 003c08 61521d","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-914-badge-2': {"inkCodes":"1146d5 fffeff d1a24a 000115 7d4e01 878686 161519 43270f 514023 eecb9a","size":964,"dust":4,"accuracy":0.74,"paperLimit":240,"neutral":0,"keepGreys":false},
+  'cha-925-flag-2': {"inkCodes":"005e2d fefffe d2a13d 012202 697976 1951c5 7e4602 1a1818 e7b351 3e2711 3b1f06","size":920,"dust":4,"accuracy":0.78,"paperLimit":231,"neutral":0,"keepGreys":false},
+  'cha-94-arms-1': {"neutral":0,"inkCodes":"fafaf9 0545a5 111626 7bb1b5 115162 297f91 c5cdda dda983 878686 181819 2e79ad bba38e","dust":4,"size":1240},
+  'institution-unbc-full-arms-colour-source': {"size":1480,"accuracy":0.77,"colours":15,"cutoff":9,"separation":56,"dust":7,"paperLimit":243,"inkCodes":"fffefe 0135fe 42710d fefe7a c53e01 fda649 7d8aa5 2e2221 911a01 3e92fe c6fafe aeb4c3 384062 fdeec5 fed03a c18f56 303c20 ad6508 e8b680"}
+}
+
+export function curveArmFit(item, side) {
+  const { id, kind } = item
+  const settings = armFit(item, side)
+  const registered = id.startsWith('cha-')
+  if (!settings.inks && registered) {
+    const detailed = kind === 'arms'
+    Object.assign(settings, {
+      colours: detailed ? 13 : 8, separation: detailed ? 62 : 69,
+      accuracy: detailed ? .82 : .7, cutoff: detailed ? 7 : 13,
+      dust: Math.max(6, Math.floor(Math.min(side / 63 + 2, 13))),
+      size: Math.round(Math.min(detailed ? 1200 : 1030, Math.max(770, side * 1.82)))
+    })
+  }
+  if (id === 'cha-345-badge-4') Object.assign(settings, { inks: ['#050404', '#ca9c48', '#733901'], accuracy: .6 })
+  if (id === 'institution-ufv-full-arms-colour-2019-source') {
+    settings.inks = 'fefefe 359744 fec62f 292929 5a99c9 8e423a b1bdd6 22356a 6b7483 dadde6 76c566 9199a5 515152 729246 db423d cda99a 2a693e'.split(' ').map(i => '#' + i)
+  }
+  if (!settings.inks && registered) settings.keepGreys = true
+  if (id === 'cha-1353-arms-1' || id === 'cha-1104-arms-1') settings.accuracy = .84
+  const { omitPaper, inkCodes, paperLimit, ...rest } = impressions[id] ?? {}
+  if (omitPaper) delete settings.isolate
+  if (paperLimit) settings.isolate = image => removePaper(image, [], paperLimit)
+  if (inkCodes) settings.inks = inkCodes.split(' ').map(c => '#' + c)
+  return Object.assign(settings, rest)
+}

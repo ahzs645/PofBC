@@ -29,7 +29,7 @@ const EXTRAS = {
     name: 'University of British Columbia',
     salaries: 'university-of-bc',
     subject: 'university-of-british-columbia',
-    artwork: [{ id: 'commons-ubc-shield', file: 'ubc-shield.svg', title: 'Shield of the University of British Columbia', kind: 'shield', date: '1915 arms', author: 'Unknown, from an idea of UBC’s first president Frank F. Wesbrook · Wikimedia Commons', licence: 'Public domain', page: 'https://commons.wikimedia.org/wiki/File:British_columbia_univ_coat_arms.svg' }]
+    artwork: [{ id: 'commons-ubc-shield', file: 'ubc-shield.svg', vector: true, title: 'Shield of the University of British Columbia', kind: 'shield', date: '1915 arms', author: 'Unknown, from an idea of UBC’s first president Frank F. Wesbrook · Wikimedia Commons', licence: 'Public domain', page: 'https://commons.wikimedia.org/wiki/File:British_columbia_univ_coat_arms.svg' }]
   },
   'Faculty of Law, University of British Columbia': { id: 'ubc-faculty-of-law', name: 'UBC Faculty of Law' },
   'Green College, University of British Columbia': { id: 'ubc-green-college', name: 'Green College, UBC' },
@@ -76,7 +76,16 @@ const EXTRAS = {
     salaries: 'metro-vancouver-transit-police',
     subject: 'metro-vancouver-transit-police'
   },
-  'Vancouver Police Department': { id: 'vancouver-police', salaries: 'vancouver-police' },
+  'Vancouver Police Department': {
+    id: 'vancouver-police', salaries: 'vancouver-police',
+    artwork: [{
+      id: 'vancouver-police-colour-guide', file: 'vancouver-police-guide.svg', vector: true,
+      title: 'Vancouver Police badge from the City’s Visual Standards Guide', kind: 'badge', date: 'Seen in 2018-02',
+      author: 'City of Vancouver · Visual Standards Guide, page 7. The 278 paths of the badge are taken from the colour signature.',
+      licence: 'Official artwork. No open reuse licence identified.',
+      page: 'https://policy.vancouver.ca/CP00103P2.pdf#page=7'
+    }]
+  },
   'Victoria Police Department': { id: 'victoria-police', salaries: 'victoria-police' },
   'Surrey Police Service': { id: 'surrey-police', salaries: 'surrey-police' },
   'Saanich Police Department': { id: 'saanich-police', salaries: 'saanich-police' },

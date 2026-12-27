@@ -14,6 +14,12 @@
 }
 .arms__grid--feature { grid-template-columns: minmax(0, 640px); }
 
+.arms__index-links { padding: 8px 16px; background: var(--surface); border-radius: var(--radius); }
+.arms__index-links h2 { font-size: var(--section-size); font-weight: var(--section-weight); margin: 0; }
+.arms__index-links ul { list-style: none; padding: 0; margin: 8px 0; line-height: 1.6; }
+.arms__index-links li { break-inside: avoid; margin: 0 0 4px; }
+.arms__review-list { columns: 22rem; column-gap: var(--gap); }
+
 .arms__card { min-width: 0; }
 .arms__open {
   display: grid;
@@ -168,3 +174,15 @@
 .arms__sources { display: grid; gap: 4px; margin: 6px 0 0; padding: 0 0 0 18px; font-size: 13px; }
 .arms__sources a { color: var(--ink-2); }
 .arms__links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font-size: 13px; }
+
+.arms__specimen { min-width: 0; scroll-margin-block-start: 56px; }
+.arms__specimen figcaption { grid-template-columns: minmax(0, 1fr); }
+.arms__specimen:focus { outline: 2px solid var(--ink-muted); outline-offset: 5px; }
+.arms__related, .arms__drawing { font-size: 13px; line-height: 1.45; }
+.arms__drawing { display: grid; gap: 6px; margin-top: 8px; min-width: 0; }
+.arms__specimen .disclosure { min-width: 0; }
+.arms__specimen .art-comparison__viewport { height: clamp(220px, 23vw, 360px); }
+.arms__specimen .art-comparison__controls .field { flex: 1 1 190px; min-width: 0; }
+.arms__specimen .art-comparison__controls .segmented { flex-wrap: wrap; }
+.arms__specimen .art-comparison__controls button { padding-inline: 9px; }
+.arms__specimen .art-comparison__blend { flex-wrap: wrap; }
