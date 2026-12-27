@@ -25,7 +25,9 @@ test('event IDs and legal locators never become organization IDs', () => {
 test('a disputed past event keeps its certainty apart from its temporal status', async () => {
   const { isConflicting, isAhead } = await import('../src/government/events.js')
   const disputed = EVENTS.filter((entry) => entry.certainty === 'conflicting')
-  assert.equal(disputed.length, 15)
+  // 15, and two the Legislative Library’s reports date differently: the Ombudsman’s operating day and
+  // the Emergency Health Services Commission’s 1 July 1974.
+  assert.equal(disputed.length, 17)
   const corrections = EVENTS.find((entry) => entry.id === 'atlas:corr-branch-1950')
   assert.equal(corrections.status, 'source_reported_past')
   assert.ok(isConflicting(corrections))

@@ -31,7 +31,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/ag.pdf
 - **What it does:** Independent regulator under the Coastal Ferry Act that sets the price cap on fares for BC's coastal ferry operators and approves major capital expenditures.
 - **Held:** began 2003-04-01 (the office of the British Columbia Ferries Commissioner, which the Coastal Ferry Act required the Lieutenant Governor in Council to appoint, from the Act's coming into force; the first appointment is not yet traced); first seen 2010; names on file: BC Ferry Commission (seen 2010), British Columbia Ferry Commission (seen 2015), British Columbia Ferry Commission (seen 2020), British Columbia Ferry Commission (seen 2025)
-- **Events on file:** 2003-04-01 established; 2003-08-11 executive appointment; 2010 name first observed
+- **Events on file:** 2003-04-01 established; 2003-08-11 executive appointment; 2003-10-31 function milestone; 2010 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "British Columbia Ferry Commission", "BC Ferry Commission"
 - **Questions:**
@@ -69,7 +69,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www.bceab.ca/
 - **Collected from:** https://www.bceab.ca/
 - **What it does:** Decides appeals of certain government decisions under nine provincial statutes on environmental issues such as water licences, contaminated sites, pesticides and hunting licences.
-- **Held:** began 1982-01-01 (The day OIC 2603/1981 establishes the Environmental Appeal Board under s. 11 of the Environment Management Act, SBC 1981 c. 14 ('effective January 1, 1982, there be established an Environmental Appeal Board'); the order was approved 18 December 1981, which is not the start); first seen 2020; names on file: Environmental Appeal Board (seen 2020), Environmental Appeal Board (seen 2025)
+- **Held:** began 1982-01-01 (The day OIC 2603/1981 establishes the Environmental Appeal Board under s. 11 of the Environment Management Act, SBC 1981 c. 14 ('effective January 1, 1982, there be established an Environmental Appeal Board'); the order was approved 18 December 1981, which is not the start); first seen 2020; names on file: Environmental Appeal Board (seen 2020), Environmental Appeal Board (seen 2025); parents on file: Ministry of Environment (seen 1990), Ministry of Environment, Lands and Parks (seen 1991), Ministry of Environment, Lands and Parks (seen 1993), Ministry of Environment, Lands and Parks (seen 1995), Ministry of Water, Land and Air Protection (seen 2001)
 - **Events on file:** 1981 legal basis year observed; 1982 establishment claim; 1982-01-01 established; 1982-01-01 legislation in force; 1982-01-01 first members appointed; 1982-01-01 legislation in force; 1982-01-01 first members appointed; 2020 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Environmental Appeal Board", "EAB"
@@ -186,7 +186,7 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Attorney General. Official site: https://www.trustee.bc.ca/
 - **Collected from:** https://www.trustee.bc.ca/
 - **What it does:** Helps people who need assistance with decision-making or are under 19 and administers deceased estates.
-- **Held:** began 1963 (Public Trustee office / PGT lineage); first seen 2002; names on file: Public Trustee of British Columbia (seen 1999-03-19), Public Guardian and Trustee of British Columbia (seen 2002), Public Guardian and Trustee of BC (seen 2010)
+- **Held:** began 1963 (Public Trustee office / PGT lineage); first seen 2002; names on file: Public Trustee of British Columbia (seen 1999-03-19), Public Guardian and Trustee of British Columbia (seen 2002), Public Guardian and Trustee of BC (seen 2010); parents on file: Ministry of Attorney-General (seen 1978), Ministry of Attorney General (seen 1981), Ministry of Attorney General (seen 1984), Ministry of Attorney General (seen 1986), Ministry of Attorney General (seen 1988), Ministry of Attorney General (seen 1993-03-31), Ministry of Attorney General (seen 1996), Ministry of Attorney General (seen 1999), Ministry of Attorney General (seen 2000)
 - **Events on file:** 1963 unit established; 1989 functions transferred; 2000 legal name change; 2000-02-28 legislation repealed; 2002 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Public Guardian and Trustee of British Columbia", "PGT", "Public Trustee of British Columbia", "Public Guardian and Trustee of BC"

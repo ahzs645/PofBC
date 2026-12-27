@@ -75,12 +75,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Energy and Climate Solutions.
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2025/sp/pdf/ministry/ecs.pdf
 - **What it does:** Leads the Province's climate policy, greenhouse gas reporting and climate accountability work.
-- **Held:** no start date; first seen 2010; names on file: Climate Action Secretariat (seen 2010)
-- **Events on file:** 2010 name first observed
+- **Held:** no start date; first seen 2008-01-07; names on file: Climate Action Secretariat (seen 2010); parents on file: Office of the Premier (seen 2008-01-07), Ministry of Environment (seen 2009-01-27)
+- **Events on file:** 2008-01-07 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Climate Action Secretariat", "CAS"
 - **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 2008-01-07. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: each earlier name, and the ministry or Crown it sat under, by period — the cabinet shuffles of 2001, 2005, 2017, 2020, 2022 and 2024 moved many branches.
 

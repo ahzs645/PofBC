@@ -1,9 +1,9 @@
 {
   "schema": "import-accounting/1",
   "counts": {
-    "accepted": 1343,
+    "accepted": 1445,
     "corroborating_duplicate": 16,
-    "unresolved_unmapped": 23
+    "unresolved_unmapped": 14
   },
   "rows": [
     {
@@ -14659,6 +14659,2213 @@
       "output_id": "atlas:institutional-history-sheriffs-1974"
     },
     {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:richmond-hospital-1997",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:richmond-hospital-1997",
+        "subject_id": "vancouver-richmond-health-board",
+        "event_type": "amalgamation",
+        "title": "Richmond Hospital amalgamates with the board, through the Richmond Health Services Society",
+        "date": {
+          "start": "1997-05-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/209392",
+          "source_title": "Making it Work, Vancouver/Richmond Health Board, August 1997",
+          "locator": "PDF p. 4: “The first was the Richmond Hospital, which amalgamated on May 1, 1997, followed by the Richmond Health Department on June 1st”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:richmond-hospital-1997"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:richmond-health-department-1997",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:richmond-health-department-1997",
+        "subject_id": "vancouver-richmond-health-board",
+        "event_type": "functions_transferred",
+        "title": "The Richmond Health Department follows into the board",
+        "date": {
+          "start": "1997-06-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/209392",
+          "source_title": "Making it Work, Vancouver/Richmond Health Board, August 1997",
+          "locator": "PDF p. 4: “The first was the Richmond Hospital, which amalgamated on May 1, 1997, followed by the Richmond Health Department on June 1st”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:richmond-health-department-1997"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:fnhc-2007",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:fnhc-2007",
+        "subject_id": "first-nations-health-authority",
+        "event_type": "related_body_origin",
+        "title": "First Nations Health Council established",
+        "date": {
+          "start": "2007-02",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/217224",
+          "source_title": "Our story: the made-in-BC tripartite health transformation journey (FNHA, 2013)",
+          "locator": "PDF p. 24: “In February 2007 the First Nations Health Council (FNHC) was established”"
+        },
+        "interpretation_notes": "The Authority’s own later history, which says the Council was a political body, not a legal entity. No day found.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:fnhc-2007"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:tripartite-plan-2007",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:tripartite-plan-2007",
+        "subject_id": "first-nations-health-authority",
+        "event_type": "agreement_signed",
+        "title": "Tripartite First Nations Health Plan signed",
+        "date": {
+          "start": "2007-06-11",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/320718",
+          "source_title": "Tripartite First Nations Health Plan (2007)",
+          "locator": "PDF p. 8: “Approved by the Parties on the 27th day of May, 2007, and signed on the 11th day of June, 2007”"
+        },
+        "interpretation_notes": "Approved by the parties on 27 May 2007.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:tripartite-plan-2007"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:tripartite-framework-2011",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:tripartite-framework-2011",
+        "subject_id": "first-nations-health-authority",
+        "event_type": "agreement_signed",
+        "title": "British Columbia Tripartite Framework Agreement on First Nation Health Governance made",
+        "date": {
+          "start": "2011-10-13",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/89819",
+          "source_title": "British Columbia Tripartite Framework Agreement on First Nation Health Governance (2011)",
+          "locator": "PDF p. 2: “Made as of the 13th day of October, 2011”"
+        },
+        "interpretation_notes": "“Made as of” this day, between Canada, British Columbia and the First Nations Health Society.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:tripartite-framework-2011"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:renal-phsa-agreement-2002",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:renal-phsa-agreement-2002",
+        "subject_id": "sub-bc-renal",
+        "related_subject_ids": [
+          "provincial-health-services-authority"
+        ],
+        "event_type": "governance_observed",
+        "title": "PHSA’s first performance agreement lists the BC Provincial Renal Agency among the agencies it governs, manages and funds",
+        "date": {
+          "start": "2002-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/301633",
+          "source_title": "Performance agreement between the Ministry of Health Services and the Provincial Health Services Authority, 2002/2003",
+          "locator": "PDF p. 10: “BC Provincial Renal Agency”"
+        },
+        "interpretation_notes": "The agreement runs from this day; it is not the instrument that transferred the agency.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:renal-phsa-agreement-2002"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:bccdc-funding-phsa-2002",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:bccdc-funding-phsa-2002",
+        "subject_id": "sub-bc-centre-for-disease-control",
+        "related_subject_ids": [
+          "provincial-health-services-authority"
+        ],
+        "event_type": "financial_provision",
+        "title": "BCCDC’s funding from the Ministry of Health Services begins to come through PHSA",
+        "date": {
+          "start": "2002-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/299004",
+          "source_title": "British Columbia Centre for Disease Control, Performance Plan 2002/2003",
+          "locator": "PDF p. 93: “of Health Services through the PHSA beginning April 1,”"
+        },
+        "interpretation_notes": "A funding relation, not accountability.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:bccdc-funding-phsa-2002"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:fpsc-phsa-grants-2002",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:fpsc-phsa-grants-2002",
+        "subject_id": "forensic-psychiatric-services-commission",
+        "related_subject_ids": [
+          "provincial-health-services-authority"
+        ],
+        "event_type": "financial_provision",
+        "title": "PHSA pays the Commission’s operating grants, $49.9 million in 2002/03; the ministry paid them the year before",
+        "date": {
+          "start": "2002-04-01",
+          "end": "2003-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/270841",
+          "source_title": "Forensic Psychiatric Services Commission, Annual Report 2002/2003",
+          "locator": "PDF p. 17: “Provincial Health Services Authority operating grants”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:fpsc-phsa-grants-2002"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:fpsc-riverside-1975",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:fpsc-riverside-1975",
+        "subject_id": "forensic-psychiatric-services-commission",
+        "event_type": "functions_transferred",
+        "title": "Administration of the Riverside Unit at Essondale formally passes to the Commission",
+        "date": {
+          "start": "1975-12",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77160",
+          "source_title": "Annual report - Department of Health, 1975",
+          "locator": "PDF p. 160: “The administration of the Riverside Unit was formally […] passed to the Commission in December.”"
+        },
+        "interpretation_notes": "Not the start of the corporation.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:fpsc-riverside-1975"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ehsc-phsa-announced-2010",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ehsc-phsa-announced-2010",
+        "subject_id": "emergency-health-services-commission",
+        "related_subject_ids": [
+          "provincial-health-services-authority"
+        ],
+        "event_type": "policy_announced",
+        "title": "The Health Services Minister announces that the Commission and the BC Ambulance Service will move to PHSA",
+        "date": {
+          "start": "2010-03-11",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/51639",
+          "source_title": "New ambulance service model to benefit patients (News release 2010HSERV0014-000256)",
+          "locator": "PDF p. 2: “BCAS will be transferred to the Provincial Health Services Authority.”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ehsc-phsa-announced-2010"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ehsc-effective-1974",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ehsc-effective-1974",
+        "subject_id": "emergency-health-services-commission",
+        "event_type": "legal_establishment",
+        "title": "The Department of Health’s report has the Commission established effective 1 July 1974",
+        "date": {
+          "start": "1974-07-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "conflicting",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77160",
+          "source_title": "Annual report - Department of Health, 1975",
+          "locator": "PDF p. 154: “The Commission was established pursuant to an Act of the Legislature, effec- […] tive July 1, 1974, with the powers and authorities”"
+        },
+        "interpretation_notes": "Kept beside the royal assent of its Act on 30 May 1974, which had no deferred commencement, and the members’ appointments of 12 June. The report ties this day to the ambulance takeover, so it may date the start of operations.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ehsc-effective-1974"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:cardiac-program-2003",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:cardiac-program-2003",
+        "subject_id": "sub-cardiac-services-bc",
+        "related_subject_ids": [
+          "provincial-health-services-authority"
+        ],
+        "event_type": "organizational_milestone",
+        "title": "PHSA has appointed Dr. Robert Halpenny to lead the establishment of a provincial cardiac services program",
+        "date": {
+          "start": "2003-08",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/317797",
+          "source_title": "Steps forward : a progress report, August 2003",
+          "locator": "PDF p. 5: “The PHSA has appointed a provincial executive director, Dr. Robert Halpenny, to lead the establishment […] of a provincial cardiac services program.”"
+        },
+        "interpretation_notes": "A progress report of August 2003: the program was then being set up.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:cardiac-program-2003"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:childrens-agency-2003",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:childrens-agency-2003",
+        "subject_id": "sub-bc-childrens-hospital",
+        "related_subject_ids": [
+          "provincial-health-services-authority"
+        ],
+        "event_type": "roster_observed",
+        "title": "PHSA’s agreement lists BC Children’s Hospital with Sunny Hill, and BC Women’s Hospital, as separate agencies",
+        "date": {
+          "start": "2003-10-24",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/301630",
+          "source_title": "Performance agreement between the Ministry of Health Services and the Provincial Health Services Authority, 2003/2004",
+          "locator": "PDF p. 9: “BC Children’s Hospital and Sunny Hill Health Centre”"
+        },
+        "interpretation_notes": "The 2002/03 agreement listed one Children’s and Women’s Health Centre. The society stayed one body.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:childrens-agency-2003"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:correctional-health-instrument-2017",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:correctional-health-instrument-2017",
+        "subject_id": "provincial-health-services-authority",
+        "related_subject_ids": [
+          "sub-bc-mental-health-and-substance-use-services"
+        ],
+        "event_type": "agreement_effective",
+        "title": "PHSA takes on health care in provincial correctional centres under an operational agreement and a direction from the Ministry of Health",
+        "date": {
+          "start": "2017-10-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/304704",
+          "source_title": "Provincial Health Services Authority, Consolidated Financial Statements Year Ended March 31, 2018",
+          "locator": "PDF p. 44: “October 1, 2017, and pursuant to a direction issued by the Ministry of Health, the Authority […] has the operational responsibility of providing inmate health care services”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:correctional-health-instrument-2017"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:hibc-2005",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:hibc-2005",
+        "subject_id": "sub-bc-pharmacare",
+        "related_subject_ids": [
+          "sub-medical-services-plan"
+        ],
+        "event_type": "administration_contracted",
+        "title": "Administration of the Medical Services Plan and PharmaCare passes to MAXIMUS BC, as Health Insurance BC",
+        "date": {
+          "start": "2005-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/313464",
+          "source_title": "HIBC quarterly status report, April/May/June 2005",
+          "locator": "PDF p. 2: “and PharmaCare services were transferred to MAXIMUS BC effective April 1, 2005. The new program […] name is Health Insurance BC (HIBC).”"
+        },
+        "interpretation_notes": "An administrative contract, not an incorporation; policy stayed with the ministry.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:hibc-2005"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:hospital-insurance-plan-1949",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:hospital-insurance-plan-1949",
+        "subject_id": "bc-hospital-insurance-service",
+        "event_type": "program_launch",
+        "title": "Provincial hospital insurance begins",
+        "date": {
+          "start": "1949-01-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88972",
+          "source_title": "Report on hospital statistics and administration of the \"Hospital Act\", 1948",
+          "locator": "PDF p. 8: “and the fact that it was to come into existence […] on January 1st, 1949,”"
+        },
+        "interpretation_notes": "The day set for the plan. The body was at work before it.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:hospital-insurance-plan-1949"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:hospital-act-moved-1948",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:hospital-act-moved-1948",
+        "subject_id": "bc-hospital-insurance-service",
+        "event_type": "functions_transferred",
+        "title": "Administration of the Hospital Act passes from the Provincial Secretary to the Minister of Health and Welfare",
+        "date": {
+          "start": "1948",
+          "end": null,
+          "precision": "year",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88972",
+          "source_title": "Report on hospital statistics and administration of the \"Hospital Act\", 1948",
+          "locator": "PDF p. 8: “The other change was transferring the whole […] administration of the Act from the Provincial Secretary to the Minister of Health and Welfare.”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:hospital-act-moved-1948"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:hospital-act-merged-1949",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:hospital-act-merged-1949",
+        "subject_id": "bc-hospital-insurance-service",
+        "event_type": "functions_transferred",
+        "title": "Administration of the Hospital Act is merged with the Hospital Insurance Act’s, under the Commissioner of Hospital Insurance",
+        "date": {
+          "start": "1949",
+          "end": null,
+          "precision": "year",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88991",
+          "source_title": "Report on hospital statistics and administration of the \"Hospital Act\", 1949",
+          "locator": "PDF p. 10: “During 1949, the activities associated with the administration of the \" Hospital Act \" were merged with […] the administration of the \" Hospital Insurance Act \" under the Commissioner of Hospital Insurance.”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:hospital-act-merged-1949"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:board-of-health-1943",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:board-of-health-1943",
+        "subject_id": "sub-office-of-the-provincial-health-officer",
+        "event_type": "administrative_placement",
+        "title": "The Provincial Board of Health’s services are organized as a branch of the Provincial Secretary’s Department, the Provincial Health Officer serving as the Board’s Secretary",
+        "date": {
+          "start": "1943",
+          "end": null,
+          "precision": "year",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/341415",
+          "source_title": "Administration of the Provincial Health Services of the Provincial Board of Health, Victoria, B.C., 1943",
+          "locator": "PDF p. 4: “British Columbia are organized as a branch of the Provincial Secretary’s Department,”"
+        },
+        "interpretation_notes": "The Board itself was the Lieutenant Governor in Council. Seen for this year only.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:board-of-health-1943"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:motor-vehicle-department-1988",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:motor-vehicle-department-1988",
+        "subject_id": "sub-motor-vehicle-branch",
+        "event_type": "functions_transferred",
+        "title": "The Motor Vehicle Department, with its Motor Carrier Branch, moves from Transportation and Highways to the Solicitor General",
+        "date": {
+          "start": "1988-04-01",
+          "end": "1989-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271180",
+          "source_title": "Public Accounts of British Columbia 1988/89",
+          "locator": "PDF p. 228: “Standards and Compliance / Motor Carrier Commission / Motor Carrier Branch”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:motor-vehicle-department-1988"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:corrections-1988",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:corrections-1988",
+        "subject_id": "sub-bc-corrections",
+        "event_type": "functions_transferred",
+        "title": "Corrections moves from the Attorney General to the Solicitor General",
+        "date": {
+          "start": "1988-04-01",
+          "end": "1989-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271180",
+          "source_title": "Public Accounts of British Columbia 1988/89",
+          "locator": "PDF p. 227: “—Transfer from the Ministry of Attorney General”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:corrections-1988"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:security-programs-1988",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:security-programs-1988",
+        "subject_id": "sub-security-programs",
+        "event_type": "functions_transferred",
+        "title": "Police Services, with the Security Programs Division, moves from the Attorney General to the Solicitor General",
+        "date": {
+          "start": "1988-04-01",
+          "end": "1989-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271180",
+          "source_title": "Public Accounts of British Columbia 1988/89",
+          "locator": "PDF p. 133: “(100,717,975) —Transfer to the Ministry of Solicitor General”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:security-programs-1988"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:corrections-1991",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:corrections-1991",
+        "subject_id": "sub-bc-corrections",
+        "event_type": "functions_transferred",
+        "title": "Corrections moves with the rest of the Solicitor General’s ministry to the Attorney General",
+        "date": {
+          "start": "1991-04-01",
+          "end": "1992-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271182",
+          "source_title": "Public Accounts of British Columbia 1991/92",
+          "locator": "PDF p. 110: “Transfer to the Ministry of Attorney General (386,237,780)”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:corrections-1991"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:security-programs-1991",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:security-programs-1991",
+        "subject_id": "sub-security-programs",
+        "event_type": "functions_transferred",
+        "title": "Security Programs moves with the rest of the Solicitor General’s ministry to the Attorney General",
+        "date": {
+          "start": "1991-04-01",
+          "end": "1992-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271182",
+          "source_title": "Public Accounts of British Columbia 1991/92",
+          "locator": "PDF p. 72: “Transfer from the Ministry of Solicitor General / Administration and Support Services”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:security-programs-1991"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:liquor-licensing-1991",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:liquor-licensing-1991",
+        "subject_id": "sub-liquor-and-cannabis-regulation-branch",
+        "event_type": "functions_transferred",
+        "title": "Liquor administration moves from Labour and Consumer Services to the Attorney General",
+        "date": {
+          "start": "1991-04-01",
+          "end": "1992-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271182",
+          "source_title": "Public Accounts of British Columbia 1991/92",
+          "locator": "PDF p. 98: “Liquor Administration 4,241,647 / Transfer to the Ministry of Attorney General (4,241,647)”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:liquor-licensing-1991"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:liquor-licensing-1986",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:liquor-licensing-1986",
+        "subject_id": "sub-liquor-and-cannabis-regulation-branch",
+        "event_type": "functions_transferred",
+        "title": "Liquor Control and Licensing moves from Consumer and Corporate Affairs to Labour and Consumer Services",
+        "date": {
+          "start": "1986-04-01",
+          "end": "1987-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271191",
+          "source_title": "Public Accounts of British Columbia 1986/87",
+          "locator": "PDF p. 134: “(1,957,061) —Transfer to the Ministry of Labour and Consumer”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:liquor-licensing-1986"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:crown-corporations-secretariat-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:crown-corporations-secretariat-1993",
+        "subject_id": "sub-crown-agencies-secretariat",
+        "event_type": "functions_transferred",
+        "title": "The Crown Corporations Secretariat moves from Finance and Corporate Relations to the new Ministry of Employment and Investment",
+        "date": {
+          "start": "1993-04-01",
+          "end": "1994-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271188",
+          "source_title": "Public Accounts of British Columbia 1993/94",
+          "locator": "PDF p. 84: “Crown Corporations Secretariat (Vote 37)”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:crown-corporations-secretariat-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:sports-fund-1988",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:sports-fund-1988",
+        "subject_id": "sub-physical-fitness-and-amateur-sports-fund",
+        "event_type": "functions_transferred",
+        "title": "The Physical Fitness and Amateur Sports Fund moves from Tourism and Provincial Secretary to Municipal Affairs, Recreation and Culture",
+        "date": {
+          "start": "1988-04-01",
+          "end": "1989-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271180",
+          "source_title": "Public Accounts of British Columbia 1988/89",
+          "locator": "PDF p. 235: “(24,619,841) —Transfer to the Ministry of Municipal Affairs, Recreation and”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:sports-fund-1988"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:sports-fund-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:sports-fund-1993",
+        "subject_id": "sub-physical-fitness-and-amateur-sports-fund",
+        "event_type": "functions_transferred",
+        "title": "The Physical Fitness and Amateur Sports Fund moves from Municipal Affairs to Government Services and Sports",
+        "date": {
+          "start": "1993-04-01",
+          "end": "1994-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271188",
+          "source_title": "Public Accounts of British Columbia 1993/94",
+          "locator": "PDF p. 98: “Physical Fitness and Amateur Sports Fund”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:sports-fund-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:sports-fund-1986",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:sports-fund-1986",
+        "subject_id": "sub-physical-fitness-and-amateur-sports-fund",
+        "event_type": "functions_transferred",
+        "title": "Recreation and Sport, which administers the Physical Fitness and Amateur Sports Fund, moves to Tourism, Recreation and Culture",
+        "date": {
+          "start": "1986-04-01",
+          "end": "1987-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271191",
+          "source_title": "Public Accounts of British Columbia 1986/87",
+          "locator": "PDF p. 226: “(1,256,496) —Transfer to the Ministry of Tourism”"
+        },
+        "interpretation_notes": "The Public Accounts give the fiscal year of the transfer, not the day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:sports-fund-1986"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:family-justice-2001",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:family-justice-2001",
+        "subject_id": "sub-family-justice-services-division",
+        "event_type": "functions_transferred",
+        "title": "The Family Justice Services Division, until then in Corrections, goes to the Attorney General in the 2001 reorganization",
+        "date": {
+          "start": "2001",
+          "end": null,
+          "precision": "year",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275078",
+          "source_title": "Estimates 2001/2002 (British Columbia)",
+          "locator": "PDF p. 282: “Corrections - Family Justice Services Division (7,779) (96) (2)”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:family-justice-2001"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:crown-secretariat-premier-2001",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:crown-secretariat-premier-2001",
+        "subject_id": "sub-crown-agencies-secretariat",
+        "event_type": "functions_transferred",
+        "title": "The Crown Corporations Secretariat goes from Finance to the Office of the Premier in the 2001 reorganization",
+        "date": {
+          "start": "2001",
+          "end": null,
+          "precision": "year",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275078",
+          "source_title": "Estimates 2001/2002 (British Columbia)",
+          "locator": "PDF p. 277: “Crown Corporations Secretariat (1) (19)”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:crown-secretariat-premier-2001"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:paab-2002",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:paab-2002",
+        "subject_id": "sub-property-assessment-appeal-board",
+        "event_type": "responsibility_changed",
+        "title": "The Property Assessment Appeal Board moves to the Ministry of Sustainable Resource Management",
+        "date": {
+          "start": "2002-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298640",
+          "source_title": "Ministry of Sustainable Resource Management 2001/02 Annual Report",
+          "locator": "PDF p. 37: “The Property Assessment Appeal Board (PAAB) and the Property Assessment Review Panel (PARP) were transferred to the Ministry as of April 1, 2002”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:paab-2002"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:parp-2002",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:parp-2002",
+        "subject_id": "sub-property-assessment-review-panels",
+        "event_type": "responsibility_changed",
+        "title": "The Property Assessment Review Panels move to the Ministry of Sustainable Resource Management",
+        "date": {
+          "start": "2002-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298640",
+          "source_title": "Ministry of Sustainable Resource Management 2001/02 Annual Report",
+          "locator": "PDF p. 37: “The Property Assessment Appeal Board (PAAB) and the Property Assessment Review Panel (PARP) were transferred to the Ministry as of April 1, 2002”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:parp-2002"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:gaming-secretariat-2001",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:gaming-secretariat-2001",
+        "subject_id": "sub-gaming-policy-secretariat",
+        "event_type": "responsibility_changed",
+        "title": "The Gaming Policy Secretariat moves from the labour ministry to Public Safety and Solicitor General",
+        "date": {
+          "start": "2001-06-05",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298629",
+          "source_title": "Ministry of Skills Development and Labour 2001/02 Annual Report",
+          "locator": "PDF p. 22: “Gaming Policy Secretariat, British Columbia Lottery Corporation (BCLC), British Columbia Gaming Commission, and the British Columbia Racing Commission, along with the Lottery Act and Lottery Corporation Act, were transfe…”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:gaming-secretariat-2001"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:gaming-commission-2001",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:gaming-commission-2001",
+        "subject_id": "sub-bc-gaming-commission",
+        "event_type": "responsibility_changed",
+        "title": "The BC Gaming Commission moves from the labour ministry to Public Safety and Solicitor General",
+        "date": {
+          "start": "2001-06-05",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298629",
+          "source_title": "Ministry of Skills Development and Labour 2001/02 Annual Report",
+          "locator": "PDF p. 22: “Gaming Policy Secretariat, British Columbia Lottery Corporation (BCLC), British Columbia Gaming Commission, and the British Columbia Racing Commission, along with the Lottery Act and Lottery Corporation Act, were transfe…”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:gaming-commission-2001"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:gaming-labour-1999",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:gaming-labour-1999",
+        "subject_id": "sub-bc-gaming-commission",
+        "related_subject_ids": [
+          "bclc",
+          "bc-racing-commission"
+        ],
+        "event_type": "responsibility_changed",
+        "title": "The Gaming Commission, the Racing Commission, the Lottery Corporation and gaming, except audit and investigation, move from Employment and Investment to Labour",
+        "date": {
+          "start": "1999-07-21",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/0897_1999",
+          "source_title": "Order in Council 897/1999",
+          "locator": "Approved 21 July 1999, appendix s. 13 (PDF p. 4)"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:gaming-labour-1999"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:motor-vehicle-icbc-announced-1996",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:motor-vehicle-icbc-announced-1996",
+        "subject_id": "sub-motor-vehicle-branch",
+        "related_subject_ids": [
+          "icbc"
+        ],
+        "event_type": "policy_announced",
+        "title": "The Premier announces that the Motor Vehicle Branch will be merged with ICBC",
+        "date": {
+          "start": "1996-03-04",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/272836",
+          "source_title": "Ministry of Transportation and Highways Report for the Fiscal Year 1995/1996",
+          "locator": "PDF p. 12: “March 4, 1996, the Motor Vehicle Branch will be merged with the”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:motor-vehicle-icbc-announced-1996"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:youth-mental-health-1997",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:youth-mental-health-1997",
+        "subject_id": "sub-child-and-youth-mental-health-services",
+        "event_type": "functions_transferred",
+        "title": "Child and youth mental health staff and programs move from the Ministry of Health to the new Ministry for Children and Families",
+        "date": {
+          "start": "1997",
+          "end": null,
+          "precision": "year",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271787",
+          "source_title": "Ministry of Health and Ministry Responsible for Seniors Annual Report 1996/1997",
+          "locator": "PDF p. 17: “of the fiscal year, the Health Ministry transferred staff and programs in the areas of / child and youth mental health, speech, audiology, nutrition and dental services to / the new ministry”"
+        },
+        "interpretation_notes": "In the final months of the fiscal year 1996/97; no day is given.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:youth-mental-health-1997"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:sheriffs-fees-1973",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:sheriffs-fees-1973",
+        "subject_id": "sub-bc-sheriff-services",
+        "event_type": "organizational_milestone",
+        "title": "The last sheriffs paid by fees are replaced with public servants",
+        "date": {
+          "start": "1973-04",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/282992",
+          "source_title": "The office of the sheriff (Law Reform Commission of British Columbia, 1983)",
+          "locator": "PDF p. 24: “The last \"fees\" sheriffs had in fact been replaced with public servants in April 1973”"
+        },
+        "interpretation_notes": "Second-hand: the source cites the Sheriff Services Program Inventory and Review.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:sheriffs-fees-1973"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:parks-offices-1991",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:parks-offices-1991",
+        "subject_id": "sub-bc-parks",
+        "event_type": "office_abolished",
+        "title": "The separate offices of the Minister of Crown Lands and the Minister of Parks end; a Minister of Lands and Parks follows",
+        "date": {
+          "start": "1991-04-15",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271182",
+          "source_title": "Public Accounts of British Columbia 1991/92",
+          "locator": "PDF p. 148: “vote also provides for the offices of the Minister of Crown Lands and the Minister of Parks for the period ending”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:parks-offices-1991"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:crown-committee-members-1977",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:crown-committee-members-1977",
+        "subject_id": "crown-corporations-committee-1977",
+        "event_type": "executive_appointment",
+        "title": "The committee’s first fourteen members are appointed",
+        "date": {
+          "start": "1977-10-21",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/296584",
+          "source_title": "Select Standing Committee on Crown Corporations report; British Columbia. Legislative Assembly. Select Standing Committee on Crown Corporations; Stewart, Ken",
+          "locator": "PDF p. 14: “Fourteen members appointed by the Special Committee on Selection”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:crown-committee-members-1977"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:crown-committee-2004",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:crown-committee-2004",
+        "subject_id": "crown-corporations-committee-2001",
+        "event_type": "governance_change",
+        "title": "The committee is appointed again",
+        "date": {
+          "start": "2004-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/311161",
+          "source_title": "First report; First Report; British Columbia. Legislative Assembly. Select Standing Committee on Crown Corporations; Stewart, Ken",
+          "locator": "PDF p. 9: “On April 1, 2004, the Select Standing Committee on Crown Corporations was appointed”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:crown-committee-2004"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:crown-committee-2018",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:crown-committee-2018",
+        "subject_id": "crown-corporations-committee-2001",
+        "event_type": "governance_change",
+        "title": "The Assembly gives the committee terms of reference on transportation network services",
+        "date": {
+          "start": "2018-11-27",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/227265",
+          "source_title": "Transportation network services : boundaries, supply, fares, and driver's licences; British Columbia. Legislative Assembly. Select Standing Committee on Crown Corporati",
+          "locator": "PDF p. 9: “On November 27, 2018 and February 21, 2019, the Legislative Assembly agreed that the Select Standing Committee on Crown Corporations be authorized to examine”"
+        },
+        "interpretation_notes": "Extended on 21 February 2019.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:crown-committee-2018"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:gaming-act-2003",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:gaming-act-2003",
+        "subject_id": "sub-gaming-policy-and-enforcement-branch",
+        "related_subject_ids": [
+          "bc-racing-commission"
+        ],
+        "event_type": "statute_in_force",
+        "title": "The remaining cited sections of the Gaming Control Act come into force (B.C. Reg. 59/2003)",
+        "date": {
+          "start": "2003-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/277193",
+          "source_title": "B.C. regulations bulletin; Bulletin No. 6 - February 20, 2003; British Columbia. Registrar of Regulations",
+          "locator": "PDF p. 3: “15 to 17, 110 and 111 in force April 1, 2003”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:gaming-act-2003"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:bclc-bingo-2001",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:bclc-bingo-2001",
+        "subject_id": "bclc",
+        "event_type": "function_added",
+        "title": "BCLC takes over the management of commercial bingo during 2001/02",
+        "date": {
+          "start": "2001-04-01",
+          "end": "2002-03-31",
+          "precision": "day_range",
+          "range_end_inclusive": true
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274888",
+          "source_title": "Annual report; 2001/2002 Annual Report; British Columbia Lottery Corporation",
+          "locator": "PDF p. 6: “greater management responsibilities for commercial bingo halls”"
+        },
+        "interpretation_notes": "Fits the transfer scheduled for 15 January 2002; the report gives no day.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:bclc-bingo-2001"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:vancouver-wharves-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:vancouver-wharves-1993",
+        "subject_id": "bc-railway-company",
+        "event_type": "acquisition",
+        "title": "BC Rail Ltd. buys all the common shares of Vancouver Wharves Ltd.",
+        "date": {
+          "start": "1993-03-25",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271183",
+          "source_title": "Public accounts of British Columbia; 1992/1993; 1992/1993 Volume 1 - Consolidated Reporting Entity, Trust Funds and Summaries of Financial Information Reports; British Col",
+          "locator": "PDF p. 196: “On March 25, 1993 BC Rail Ltd. purchased all of the common shares of Vancouver Wharves Ltd. for $15,750,000 cash”"
+        },
+        "interpretation_notes": "The price is stated two ways: $15.75 million cash in these accounts, and $5.8 million cash with $10.3 million in loans to the subsidiary in the next year’s (Legislative Library item 271192, PDF p. 195).",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:vancouver-wharves-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:vancouver-wharves-shares-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:vancouver-wharves-shares-1993",
+        "subject_id": "bc-railway-company",
+        "event_type": "ownership_transferred",
+        "title": "The shares of Vancouver Wharves pass from BC Rail Ltd. to British Columbia Railway Company",
+        "date": {
+          "start": "1993-12-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271192",
+          "source_title": "Public accounts of British Columbia; 1993/1994; 1993/1994 Volume 1 - Consolidated Reporting Entity, Trust Funds and Summaries of Financial Information Reports; British Col",
+          "locator": "PDF p. 197: “were transferred from BC Rail Ltd. to British Columbia Railway Company on December 3 and 31, 1993 respectively”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:vancouver-wharves-shares-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:bc-rail-ltd-1984",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:bc-rail-ltd-1984",
+        "subject_id": "bc-railway-company",
+        "related_subject_ids": [
+          "sub-bcr-properties"
+        ],
+        "event_type": "assets_transferred",
+        "title": "British Columbia Railway Company sells its railway undertaking to BC Rail Ltd., and its undeveloped land and industrial parks to BCR Properties Ltd.",
+        "date": {
+          "start": "1984-06-19",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88926",
+          "source_title": "Public accounts of British Columbia; 1984/1985 volume 3; Trust Funds, Crown Corporations and Agencies, for fiscal year ended March 31, 1985; British Columbia. Department of",
+          "locator": "PDF p. 158: “On June 19, 1984, the company sold all its railway assets and undertaking except industrial parks and certain undeveloped land to BC Rail Ltd.”"
+        },
+        "interpretation_notes": "By the company’s audited statements. The Environmental Appeal Board’s later account, also held, gives 12 June 1984.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:bc-rail-ltd-1984"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:hcbc-subsidiaries-1989",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:hcbc-subsidiaries-1989",
+        "subject_id": "housing-corporation-of-bc",
+        "event_type": "dissolution",
+        "title": "Two subsidiaries, Dunhill Development Corporation and HCBC Construction Ltd., are wound up",
+        "date": {
+          "start": "1989-02-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271159",
+          "source_title": "Public accounts of British Columbia; 1989/1990; 1989/1990 Volume 2 - Trust Funds, Crown Corporations and Other Public Sector Agencies; British Columbia. Ministry of Financ",
+          "locator": "PDF p. 226: “which were wound up effective February 1, 1989”"
+        },
+        "interpretation_notes": "The registry struck company No. 91003 off on 12 June 1989.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:hcbc-subsidiaries-1989"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:duke-point-shares-1989",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:duke-point-shares-1989",
+        "subject_id": "sub-duke-point-development",
+        "event_type": "ownership_transferred",
+        "title": "Duke Point Development’s shares, passed from BC Development Corporation to BC Enterprise Corporation, go to the Minister of Finance",
+        "date": {
+          "start": "1989-08-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271159",
+          "source_title": "Public accounts of British Columbia; 1989/1990; 1989/1990 Volume 2 - Trust Funds, Crown Corporations and Other Public Sector Agencies; British Columbia. Ministry of Financ",
+          "locator": "PDF p. 210: “The Company was incorporated under the Company Act of the Province on October 26, 1977”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:duke-point-shares-1989"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ferry-commissioner-first-order-2003",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ferry-commissioner-first-order-2003",
+        "subject_id": "sub-bc-ferry-commission",
+        "event_type": "function_milestone",
+        "title": "The Ferries Commissioner makes Order 03-01, the earliest found",
+        "date": {
+          "start": "2003-10-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/310492",
+          "source_title": "Orders made; Order or Memo Name and Section of Coastal Ferry Act (where applicable); Order 03-01 under Section 43 of the Act; Authorization for temporary reduction in serv",
+          "locator": "PDF p. 2: “Martin Crilly, Commissioner on October 31, 2003”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ferry-commissioner-first-order-2003"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:partnerships-bc-start-2002",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:partnerships-bc-start-2002",
+        "subject_id": "partnerships-bc",
+        "event_type": "operational_start",
+        "title": "Partnerships BC begins operating",
+        "date": {
+          "start": "2002-06-30",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/303968",
+          "source_title": "Annual report; 2002/2003 Annual Report; Partnerships British Columbia",
+          "locator": "PDF p. 6: “It began operations on June 30, 2002”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:partnerships-bc-start-2002"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:bciif-2000",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:bciif-2000",
+        "subject_id": "inbc",
+        "event_type": "related_body_origin",
+        "title": "BC Immigrant Investment Fund Ltd., the company later renamed InBC, incorporated",
+        "date": {
+          "start": "2000-09-19",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/241079",
+          "source_title": "Annual service plan report; 2020/2021 Annual Service Plan Report; InBC Investment Corp",
+          "locator": "PDF p. 30: “was created on September 17, 2020 by renaming the BC Immigrant Investment Fund Ltd.”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:bciif-2000"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:forest-practices-start-1995",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:forest-practices-start-1995",
+        "subject_id": "forest-practices-board",
+        "event_type": "operational_start",
+        "title": "The Forest Practices Board begins work",
+        "date": {
+          "start": "1995-01",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/272079",
+          "source_title": "Annual report; 1995; British Columbia. Forest Practices Board",
+          "locator": "PDF p. 6: “We began in January with little more than a piece of legislation”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:forest-practices-start-1995"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:harbours-bcdc-1983",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:harbours-bcdc-1983",
+        "subject_id": "bc-harbours-board",
+        "related_subject_ids": [
+          "bc-development-corporation"
+        ],
+        "event_type": "assets_transferred",
+        "title": "The Board’s other assets and liabilities pass to British Columbia Development Corporation (OIC 1703/1983)",
+        "date": {
+          "start": "1983-10-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88879",
+          "source_title": "Public accounts of British Columbia; 1983/1984 volume 3; Trust Funds, Crown Corporations and Agencies, for fiscal year ended March 31, 1984; British Columbia. Department of",
+          "locator": "PDF p. 57: “The Order fixed the date of the transfer as 31 October 1983”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:harbours-bcdc-1983"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:eao-act-proclaimed-1995",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:eao-act-proclaimed-1995",
+        "subject_id": "sub-environmental-assessment-office",
+        "event_type": "statute_in_force",
+        "title": "Environmental Assessment Act proclaimed",
+        "date": {
+          "start": "1995-06-30",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/283438",
+          "source_title": "Annual report; 1995/1997; British Columbia. Environmental Assessment Office",
+          "locator": "PDF p. 5: “During the winter of 1994-95, the EAO was established”"
+        },
+        "interpretation_notes": "The office’s own report has it established during the winter of 1994–95.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:eao-act-proclaimed-1995"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:powertech-origin-1989",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:powertech-origin-1989",
+        "subject_id": "sub-powertech-labs",
+        "event_type": "retrospective_origin_claim",
+        "title": "BC Hydro dates Powertech’s formation, from its research and development unit, to 1989",
+        "date": {
+          "start": "1989",
+          "end": null,
+          "precision": "year",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274766",
+          "source_title": "Annual report; 1997 Annual Report; B.C. Hydro",
+          "locator": "PDF p. 16: “Powertech Labs a subsidiary formed in 1989”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:powertech-origin-1989"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ombudsman-operating-1979",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ombudsman-operating-1979",
+        "subject_id": "ombudsperson",
+        "event_type": "operational_start",
+        "title": "The Ombudsman’s 1994 report has the office operating from 1 July 1979",
+        "date": {
+          "start": "1979-07-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "conflicting",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/282599",
+          "source_title": "Ombudsreport 1994",
+          "locator": "PDF p. 4: “July 1, 1979”"
+        },
+        "interpretation_notes": "Kept beside 1 October 1979, when the office opened. The two may date different steps.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ombudsman-operating-1979"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ombudsman-schools-1992",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ombudsman-schools-1992",
+        "subject_id": "ombudsperson",
+        "event_type": "jurisdiction_expansion",
+        "title": "The Ombudsman’s jurisdiction extends to schools and school boards",
+        "date": {
+          "start": "1992-11-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/223259",
+          "source_title": "Ombudsman of British Columbia, 1992 Annual Report",
+          "locator": "PDF p. 16: “were proclaimed November 1,1992”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ombudsman-schools-1992"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ombudsman-hospitals-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ombudsman-hospitals-1993",
+        "subject_id": "ombudsperson",
+        "event_type": "jurisdiction_expansion",
+        "title": "The Ombudsman’s jurisdiction extends to hospitals, universities and colleges",
+        "date": {
+          "start": "1993-04",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/282605",
+          "source_title": "Ombudsreport 1993",
+          "locator": "PDF p. 26: “Self-regulating Bodies”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ombudsman-hospitals-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ombudsman-professions-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ombudsman-professions-1993",
+        "subject_id": "ombudsperson",
+        "event_type": "jurisdiction_expansion",
+        "title": "The Ombudsman’s jurisdiction extends to self-regulating professional bodies",
+        "date": {
+          "start": "1993-10",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/282605",
+          "source_title": "Ombudsreport 1993",
+          "locator": "PDF p. 26: “Self-regulating Bodies”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ombudsman-professions-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ombudsman-local-1995",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ombudsman-local-1995",
+        "subject_id": "ombudsperson",
+        "event_type": "jurisdiction_expansion",
+        "title": "The Ombudsman acquires jurisdiction over local governments",
+        "date": {
+          "start": "1995-06-15",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/282604",
+          "source_title": "Ombudsreport 1995",
+          "locator": "PDF p. 7: “On June 15, 1995 the Ombudsman acquired jurisdiction over local governments”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ombudsman-local-1995"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:foippa-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:foippa-1993",
+        "subject_id": "information-and-privacy-commissioner",
+        "event_type": "statute_in_force",
+        "title": "The Freedom of Information and Protection of Privacy Act is proclaimed, for ministries, agencies and Crown corporations",
+        "date": {
+          "start": "1993-10-04",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/280596",
+          "source_title": "Information and Privacy Commissioner, Annual Report 1995/1996",
+          "locator": "PDF p. 5: “The Act was proclaimed on October 4, 1993. At the time, it applied to government ministries, agencies, and Crown corporations”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:foippa-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:foippa-professions-1995",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:foippa-professions-1995",
+        "subject_id": "information-and-privacy-commissioner",
+        "event_type": "jurisdiction_expansion",
+        "title": "The Freedom of Information and Protection of Privacy Act extends to self-governing professional bodies",
+        "date": {
+          "start": "1995-11-06",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/280596",
+          "source_title": "Information and Privacy Commissioner, Annual Report 1995/1996",
+          "locator": "PDF p. 5: “On November 6, 1995, the Act was expanded to include all self-governing professional bodies”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:foippa-professions-1995"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:auditor-appointed-1978",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:auditor-appointed-1978",
+        "subject_id": "auditor-general",
+        "event_type": "roster_observed",
+        "title": "The first annual report lists 25 public bodies of which the Auditor General is the appointed auditor",
+        "date": {
+          "start": "1978-03-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274620",
+          "source_title": "Auditor General, Annual Report, year ended 31 March 1978",
+          "locator": "PDF p. 55: “Public Bodies of Which the Auditor General was the Appointed Auditor”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:auditor-appointed-1978"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:auditor-appointed-1979",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:auditor-appointed-1979",
+        "subject_id": "auditor-general",
+        "event_type": "roster_observed",
+        "title": "The Auditor General is the appointed auditor of 27 public bodies",
+        "date": {
+          "start": "1979-03-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274591",
+          "source_title": "Auditor General, Annual Report, year ended 31 March 1979",
+          "locator": "PDF p. 71: “as at 31 March 1979”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:auditor-appointed-1979"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:auditor-appointed-1993",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:auditor-appointed-1993",
+        "subject_id": "auditor-general",
+        "event_type": "roster_observed",
+        "title": "The Auditor General lists the government entities and trust funds the office audits, and those with private auditors",
+        "date": {
+          "start": "1993-03",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274588",
+          "source_title": "Auditor General, Annual Report, March 1993",
+          "locator": "PDF p. 144: “British Columbia Assessment Authority”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:auditor-appointed-1993"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:wcb-governors-1991",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:wcb-governors-1991",
+        "subject_id": "workers-compensation-board",
+        "event_type": "governance_change",
+        "title": "All 13 governors of the Board are appointed by the Lieutenant Governor in Council",
+        "date": {
+          "start": "1991-06-03",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273657",
+          "source_title": "An overview of the historical development and current structure of the Workers' Compensation Board of British Columbia — (Workers' Compensation Board of British Columbia. Policy and Regulation Development Bureau; Royal Commission on Workers' Compensation in British Columbia)",
+          "locator": "PDF p. 13: “All governors were to be appointed by the Lieutenant Governor in Council”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:wcb-governors-1991"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:apprenticeship-board-1980",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:apprenticeship-board-1980",
+        "subject_id": "provincial-apprenticeship-board",
+        "event_type": "executive_appointment",
+        "title": "The Minister of Labour appoints the 13 members of the new Provincial Apprenticeship Board",
+        "date": {
+          "start": "1980-01-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/87983",
+          "source_title": "Annual report — 1980 (British Columbia. Provincial Apprenticeship Board)",
+          "locator": "PDF p. 3: “appointed by the | Minister of Labour”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:apprenticeship-board-1980"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:franchise-registration-1859",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:franchise-registration-1859",
+        "subject_id": "legislative-assembly",
+        "event_type": "franchise_change",
+        "title": "Vancouver Island’s Registration of Voters Act passed: a voter must first be registered",
+        "date": {
+          "start": "1859-10-07",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/253799",
+          "source_title": "Government Gazette (Vancouver Island), No. 9, 5 November 1859",
+          "locator": "PDF p. 3: “No person shall hereafter vote at any election”"
+        },
+        "interpretation_notes": "A colonial Act, before the province.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:franchise-registration-1859"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:franchise-vancouver-island-1859",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:franchise-vancouver-island-1859",
+        "subject_id": "legislative-assembly",
+        "event_type": "franchise_change",
+        "title": "Vancouver Island’s Franchise Act passed: male British subjects of full age, four months resident, who meet a property or professional test",
+        "date": {
+          "start": "1859-11-03",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/253680",
+          "source_title": "Government Gazette (Vancouver Island), No. 10, 12 November 1859",
+          "locator": "PDF p. 7: “Every male British subject of full age, who shall have resided in Vancouver Island or its dependencies for a space of four calendar months”"
+        },
+        "interpretation_notes": "A colonial Act, before the province. The day it passed; the assent is not printed.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:franchise-vancouver-island-1859"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:franchise-colony-1870",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:franchise-colony-1870",
+        "subject_id": "legislative-assembly",
+        "event_type": "franchise_change",
+        "title": "The united colony’s vote goes to men of 21 with a British subject’s privileges who can read English, with no property test stated",
+        "date": {
+          "start": "1870-08-09",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/254397",
+          "source_title": "Government Gazette Extraordinary, 13 October 1870",
+          "locator": "PDF p. 3: “every Male of the full Age of Twenty-one Years, being entitled within the said Colony to the Privileges of a Natural-born British subject, and being able to read English”"
+        },
+        "interpretation_notes": "For the elected members of the Legislative Council. No racial exclusion is stated.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:franchise-colony-1870"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:franchise-residence-1870",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:franchise-residence-1870",
+        "subject_id": "legislative-assembly",
+        "event_type": "franchise_change",
+        "title": "Voters must have lived three months in their district",
+        "date": {
+          "start": "1870-10-13",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/254397",
+          "source_title": "Government Gazette Extraordinary, 13 October 1870",
+          "locator": "PDF p. 5: “unless he has resided in such District for Three Months previous to the day of Election”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:franchise-residence-1870"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:election-regulation-1871",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:election-regulation-1871",
+        "subject_id": "legislative-assembly",
+        "event_type": "legislation_enacted",
+        "title": "The Election Regulation Act, 1871 regulates elections to the Legislature",
+        "date": {
+          "start": "1871-03-22",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/254361",
+          "source_title": "Gazette supplement, Victoriae Reginae No. 13, 1 April 1871 (catalogued 1870-04-01)",
+          "locator": "PDF p. 2: “An Act to regulate Elections of Members of the Legislature of this Colony”"
+        },
+        "interpretation_notes": "The date the Act carries. Who could vote was in the separate Qualification and Registration of Voters Act, 1871.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:election-regulation-1871"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:franchise-repeal-1871",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:franchise-repeal-1871",
+        "subject_id": "legislative-assembly",
+        "event_type": "legislation_repealed",
+        "title": "The Statute Repeal Act, 1871 repeals Vancouver Island’s franchise, representation and registration Acts",
+        "date": {
+          "start": "1871-03-27",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/254409",
+          "source_title": "Gazette supplement, Victoriae Reginae No. 17, 15 April 1871 (catalogued 1870-04-15)",
+          "locator": "PDF p. 3: “Franchise Act”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:franchise-repeal-1871"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:franchise-language-1985",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:franchise-language-1985",
+        "subject_id": "legislative-assembly",
+        "event_type": "legislation_assented",
+        "title": "The Charter of Rights Amendment Act, 1985 removes gender differences from the Election Act",
+        "date": {
+          "start": "1985-12-02",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298505",
+          "source_title": "Electoral History of British Columbia, Supplement 1987-2001",
+          "locator": "PDF p. 78: “Changes language of the Election Act to remove gender differences”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:franchise-language-1985"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:franchise-prisoners-2003",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:franchise-prisoners-2003",
+        "subject_id": "legislative-assembly",
+        "event_type": "legislation_assented",
+        "title": "The disqualification of prisoners serving two years or more is removed from provincial elections (S.B.C. 2003, c. 37)",
+        "date": {
+          "start": "2003-05-29",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/82987",
+          "source_title": "Electoral History of British Columbia, Supplement 2002-2013",
+          "locator": "PDF p. 122: “the disqualification of prisoners serving sentences of two or more years from voting in provincial elections”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:franchise-prisoners-2003"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:legislative-library-1894",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:legislative-library-1894",
+        "subject_id": "legislative-assembly",
+        "event_type": "unit_established",
+        "title": "The Legislative Library is established by statute, under a committee chaired by the Speaker",
+        "date": {
+          "start": "1894-04-11",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88507",
+          "source_title": "Legislative Library and Bureau of Statistics Act, 1894 (S.B.C. 1894, c. 27)",
+          "locator": "PDF p. 2: “shall be known as the Legislative Library of British Columbia”"
+        },
+        "interpretation_notes": "Its statutory footing: the Act takes in a collection the Assembly already had.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:legislative-library-1894"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:civil-service-1948",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:civil-service-1948",
+        "subject_id": "civil-service-commission",
+        "event_type": "measure_context",
+        "title": "6,417 civil servants are enrolled under the Civil Service Act",
+        "date": {
+          "start": "1948-12-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/336818",
+          "source_title": "Civil Service Commission, Annual Report 1948",
+          "locator": "PDF p. 25: “6,417”"
+        },
+        "interpretation_notes": "Enrolment under the Act, not all government workers.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:civil-service-1948"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:civil-service-1963",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:civil-service-1963",
+        "subject_id": "civil-service-commission",
+        "event_type": "measure_context",
+        "title": "The civil service numbers 10,445",
+        "date": {
+          "start": "1963-12-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/336797",
+          "source_title": "Civil Service Commission, Annual Report 1963",
+          "locator": "PDF p. 29: “10,445”"
+        },
+        "interpretation_notes": "8,988 permanent or probationary and 1,457 casual.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:civil-service-1963"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:civil-service-1970",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:civil-service-1970",
+        "subject_id": "civil-service-commission",
+        "event_type": "measure_context",
+        "title": "Departments employ 22,763, and 26,790 with the Liquor Control Board and BC Ferries",
+        "date": {
+          "start": "1970-12-31",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/336792",
+          "source_title": "Civil Service Commission, Annual Report 1970",
+          "locator": "PDF p. 30: “26,790”"
+        },
+        "interpretation_notes": "A wider measure than the earlier reports’: the two series do not join.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:civil-service-1970"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ola-divisions-2004",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ola-divisions-2004",
+        "subject_id": "open-learning-agency",
+        "event_type": "functions_transferred",
+        "title": "International Credit and Evaluation Services joins BCIT, and Open School moves to a ministry",
+        "date": {
+          "start": "2004-05",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/321006",
+          "source_title": "Open Learning Agency, Annual Service Plan Report 2006/2007",
+          "locator": "PDF p. 7: “In May 2004, International Credit and Evaluation Services (ICES) joined the British Columbia Institute of Technology”"
+        },
+        "interpretation_notes": "The Agency’s 2006/07 report names the Ministry of Labour and Citizens’ Services, which was formed in 2005.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ola-divisions-2004"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ola-skills-centres-2004",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ola-skills-centres-2004",
+        "subject_id": "open-learning-agency",
+        "event_type": "function_ended",
+        "title": "The Agency’s Skills Centres close",
+        "date": {
+          "start": "2004-08",
+          "end": null,
+          "precision": "month",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/321006",
+          "source_title": "Open Learning Agency, Annual Service Plan Report 2006/2007",
+          "locator": "PDF p. 7: “In May 2004, International Credit and Evaluation Services (ICES) joined the British Columbia Institute of Technology”"
+        },
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ola-skills-centres-2004"
+    },
+    {
+      "origin": "atlas/events-legislative-library-2026-12-27.json#llbc2026:ola-tru-2005",
+      "disposition": "accepted",
+      "input": {
+        "id": "llbc2026:ola-tru-2005",
+        "subject_id": "open-learning-agency",
+        "event_type": "functions_transferred",
+        "title": "BC Open University and Open College pass to Thompson Rivers University",
+        "date": {
+          "start": "2005-04-01",
+          "end": null,
+          "precision": "day",
+          "range_end_inclusive": false
+        },
+        "temporal_status": "source_reported_past",
+        "certainty": "documented",
+        "evidence": {
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/295308",
+          "source_title": "Open Learning Agency financial statements, 31 March 2006 (Public Accounts 2005/06)",
+          "locator": "PDF p. 10: “Transferred to Thompson Rivers University”"
+        },
+        "interpretation_notes": "The day the audited statements give for the transfer of $2.2 million of deferred contributions. The ministry had written on 28 February 2005 that the University would take legal responsibility on 31 March.",
+        "reviewed_on": "2026-12-27"
+      },
+      "output_id": "llbc2026:ola-tru-2005"
+    },
+    {
       "origin": "atlas/events-llbc-crown-timelines-2008.json#llbc2008:pge-select-committee-1917",
       "disposition": "accepted",
       "input": {
@@ -18378,7 +20585,7 @@
         "subject_id": "provincial-rental-housing-corporation",
         "related_subject_ids": [],
         "event_type": "name_observed",
-        "title": "Reported PRHC name treatment in the 1976 ministry annual report (source not retrieved)",
+        "title": "Named “Provincial Rental Housing Corporation” in the 1976 ministry annual report",
         "date": {
           "start": "1976",
           "end": null,
@@ -18387,14 +20594,13 @@
         },
         "temporal_status": "source_reported_past",
         "evidence": {
-          "source_url": null,
-          "locator": "Ministry of Municipal Affairs and Housing, annual report 1976, printed page 70 (PDF page 73); Legislative Library of British Columbia",
-          "basis": "supplied_research_summary",
-          "review_status": "source_not_retrieved",
-          "date_basis": "reporting_year_from_supplied_summary"
+          "source_url": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77178",
+          "locator": "Ministry of Municipal Affairs and Housing, annual report 1976, printed page 70 (PDF page 73)",
+          "basis": "page_read",
+          "date_basis": "reporting_year"
         },
-        "interpretation_notes": "The supplied summary describes three lines of bold serif capitals on printed page 70 (PDF page 73). The original report was not retrieved in this verification pass, so the name treatment remains unverified. The year is the reported coverage year, not an established publication or logo-adoption date. No replacement URL has been guessed.",
-        "reviewed_on": null
+        "interpretation_notes": "The name heads both columns of the page in three lines of bold capitals: a page heading, not shown to be a corporate mark. The page lists Hon. Hugh A. Curtis as president; PDF page 52 puts the corporation under the Department of Housing. The year is the one reported on, not a publication or logo-adoption date.",
+        "reviewed_on": "2026-12-27"
       },
       "output_id": "atlas:prhc-name-1976-report"
     },
@@ -29064,14 +31270,14 @@
       "origin": "history/sub-agencies-researched.json#gaming-policy-and-enforcement-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2001-11-20",
-        "precision": "day",
-        "meaning": "Named in the minister's letter to BCLC of 20 November 2001; a sighting, not its start",
-        "evidence": "letter",
-        "source": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/gambling/gambling-in-bc/news/2001-11-20-letter-bclc-bingo-transfer.pdf",
-        "source_id": "pkg20261129-ROOT-020",
-        "locator": "Letter dated November 20, 2001, branch responsibilities",
-        "checked": "2026-11-29"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298618",
+        "source_id": "llbc-298618",
+        "locator": "for the fiscal year 2001/2002, printed “Gaming Policy and Enforcement”, PDF p. 10: “The ministry operates a number of major business areas and programs in order to fulfil its mandate. / Gaming Policy and Enforcement”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:gaming-policy-and-enforcement-branch:first-observed"
     },
@@ -30171,14 +32377,14 @@
       "origin": "history/sub-agencies-researched.json#court-services-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2003",
+        "date": "1984",
         "precision": "year",
-        "evidence": "service_plan",
-        "source": "https://www.bcbudget.gov.bc.ca/2003/sp/ag/ag.pdf",
-        "source_id": "r2-ag-plan-2003",
-        "locator": "PDF page 17 / printed page 11, Judiciary paragraph",
-        "checked": "2026-09-26",
-        "meaning": "Court Services Branch named in the 2003 plan; not a founding claim"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Court Services”, PDF p. 137: “Court Services—This sub-vote provides for the administration and operation of the courts”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:court-services-branch:first-observed"
     },
@@ -30186,14 +32392,14 @@
       "origin": "history/sub-agencies-researched.json#bc-corrections/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1981",
         "precision": "year",
-        "meaning": "Core Business Areas and Programs identifies the Corrections Branch as a ministry branch; historical name is already held.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-220",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/pssg.pdf",
-        "locator": "PDF p. 9 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88877",
+        "source_id": "llbc-88877",
+        "locator": "for the fiscal year 1981/82, printed “Corrections Branch”, PDF p. 131: “The Corrections Branch provides secure facilities”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-corrections:first-observed"
     },
@@ -30201,14 +32407,14 @@
       "origin": "history/sub-agencies-researched.json#bc-coroners-service/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1978",
         "precision": "year",
-        "meaning": "The ministry’s explicit protective-program list includes the Coroners Service and describes its investigation and prevention duties. Does not remove coroners’ statutory decision independence.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-220",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/pssg.pdf",
-        "locator": "PDF p. 10 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88890",
+        "source_id": "llbc-88890",
+        "locator": "for the fiscal year 1978/79, printed “Coroners”, PDF p. 72: “26 Coroners”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-coroners-service:first-observed"
     },
@@ -30339,6 +32545,21 @@
       "output_id": "sub:civil-forfeiture-office:established"
     },
     {
+      "origin": "history/sub-agencies-researched.json#bc-pharmacare/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1974-01-01",
+        "precision": "day",
+        "meaning": "The program commenced, under the Department of Human Resources",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77147",
+        "source_id": "llbc-77147",
+        "locator": "PDF p. 123: “Pharmacare program commenced January 1, 1974.”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:bc-pharmacare:established"
+    },
+    {
       "origin": "history/sub-agencies-researched.json#bc-pharmacare/first-observed",
       "disposition": "accepted",
       "input": {
@@ -30357,14 +32578,14 @@
       "origin": "history/sub-agencies-researched.json#medical-services-plan/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1986",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_HEALTH_SERVICES.htm",
-        "source_id": "hc-est-2002-health-services",
-        "locator": "Vote 31(c)–(f)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2002 Estimates as \"Medical Services Plan\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271191",
+        "source_id": "llbc-271191",
+        "locator": "for the fiscal year 1986/87, printed “Medical Services Plan”, PDF p. 173: “This sub-vote provides for the administration of”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:medical-services-plan:first-observed"
     },
@@ -30448,14 +32669,14 @@
       "origin": "history/sub-agencies-researched.json#internal-audit-and-advisory-services/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "2000",
         "precision": "year",
-        "meaning": "Earliest named budget observation located in this limited six-checkpoint Finance review; not a founding date or claim of globally earliest evidence.",
+        "meaning": "Named in the source on this date; a sighting, not its start",
         "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_FINANCE.htm",
-        "source_id": "FIN-2002",
-        "locator": "Vote 26, sub-vote classification and description (d)(iii)",
-        "checked": "2026-09-30"
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275045",
+        "source_id": "llbc-275045",
+        "locator": "for the fiscal year 2000/2001, printed “Internal Audit Services”, PDF p. 137: “Internal Audit Services – provides for internal audit services”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:internal-audit-and-advisory-services:first-observed"
     },
@@ -30480,14 +32701,14 @@
       "origin": "history/sub-agencies-researched.json#office-of-the-comptroller-general/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1984",
         "precision": "year",
-        "meaning": "Earliest named budget observation located in this limited six-checkpoint Finance review; not a founding date or claim of globally earliest evidence.",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_FINANCE.htm",
-        "source_id": "FIN-2002",
-        "locator": "Vote 26, sub-vote classification and description (d)",
-        "checked": "2026-09-30"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Office of the Comptroller General”, PDF p. 168: “Office of the Comptroller General—This sub-vote provides for the auditing”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:office-of-the-comptroller-general:first-observed"
     },
@@ -30512,14 +32733,14 @@
       "origin": "history/sub-agencies-researched.json#property-assessment-review-panels/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2005",
+        "date": "2001",
         "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
         "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2005/est/35-36_SustainableResourceManagement.pdf",
-        "source_id": "hc-est-2005-sustainable-resource-management",
-        "locator": "Printed p. 143; PDF p. 3 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2005 Estimates as \"Property Assessment Review Panels\"; the earliest of six checkpoints read, not a founding date"
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275078",
+        "source_id": "llbc-275078",
+        "locator": "for the fiscal year 2001/2002, printed “Property Assessment Review Panels”, PDF p. 101: “Property Assessment Review Panels and Property Assessment Appeal Board”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:property-assessment-review-panels:first-observed"
     },
@@ -30542,14 +32763,14 @@
       "origin": "history/sub-agencies-researched.json#revenue-division/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2015",
-        "precision": "year",
-        "meaning": "Earliest named budget observation located in this limited six-checkpoint Finance review; not a founding date or claim of globally earliest evidence.",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2015/estimates/2015_Estimates.pdf",
-        "source_id": "FIN-2015",
-        "locator": "PDF p. 98 / printed p. 88, Revenue Division",
-        "checked": "2026-09-30"
+        "date": "2000-03-31",
+        "precision": "day",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274235",
+        "source_id": "llbc-274235",
+        "locator": "printed “Revenue Division”, PDF p. 8: “Revenue”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:revenue-division:first-observed"
     },
@@ -30557,14 +32778,14 @@
       "origin": "history/sub-agencies-researched.json#treasury-board-staff/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1984",
         "precision": "year",
-        "meaning": "Earliest named budget observation located in this limited six-checkpoint Finance review; not a founding date or claim of globally earliest evidence.",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_FINANCE.htm",
-        "source_id": "FIN-2002",
-        "locator": "Vote 26, sub-vote classification and description (c)",
-        "checked": "2026-09-30"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Treasury Board Staff”, PDF p. 168: “Treasury Board Staff—This sub-vote provides for analysis”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:treasury-board-staff:first-observed"
     },
@@ -30781,14 +33002,14 @@
       "origin": "history/sub-agencies-researched.json#kings-printer/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2006",
+        "date": "1978",
         "precision": "year",
-        "meaning": "Earlier held name Queen’s Printer appears in the explicit list of procurement and supply services. Name continuity is already held by the repository.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-243",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2005_2006/lcs/lcs.pdf",
-        "locator": "PDF p. 33 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88890",
+        "source_id": "llbc-88890",
+        "locator": "for the fiscal year 1978/79, printed “Queen’s Printer”, PDF p. 222: “Queen's Printer”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:kings-printer:first-observed"
     },
@@ -30813,14 +33034,14 @@
       "origin": "history/sub-agencies-researched.json#climate-action-secretariat/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2010",
-        "precision": "year",
-        "meaning": "Named in the 2010/11 Estimates (Environment); a sighting from one page read, not a founding date",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2010/estimates/2010_Estimates.pdf",
-        "source_id": "wr-est-2010-env",
-        "locator": "PDF page 110 / printed page 100, Climate Action Secretariat",
-        "checked": "2026-09-30"
+        "date": "2008-01-07",
+        "precision": "day",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275794",
+        "source_id": "llbc-275794",
+        "locator": "half-yearly list of ministers and deputy ministers, PDF p. 2: “Climate Action Secretariat”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:climate-action-secretariat:first-observed"
     },
@@ -30843,14 +33064,14 @@
       "origin": "history/sub-agencies-researched.json#legal-services-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1988",
         "precision": "year",
-        "meaning": "The report explicitly calls it the ministry’s Legal Services Branch; structural observation only.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-200",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/ag.pdf",
-        "locator": "PDF p. 9 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271180",
+        "source_id": "llbc-271180",
+        "locator": "for the fiscal year 1988/89, printed “Legal Services”, PDF p. 132: “This sub-vote provides for legal services to the province and various boards, committees and societies”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:legal-services-branch:first-observed"
     },
@@ -30858,29 +33079,44 @@
       "origin": "history/sub-agencies-researched.json#family-justice-services-division/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2020",
+        "date": "1999",
         "precision": "year",
-        "meaning": "Data-source footnote explicitly identifies the division and its ministry.",
-        "evidence": "service_plan",
-        "source_id": "R3F-DOC-127",
-        "source": "https://www.bcbudget.gov.bc.ca/2020/sp/pdf/ministry/ag-pssg.pdf",
-        "locator": "PDF p. 7 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274680",
+        "source_id": "llbc-274680",
+        "locator": "for the fiscal year 1999/2000, printed “Family Justice Services”, PDF p. 22: “Corrections / Family Justice Services”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:family-justice-services-division:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#mcfd-adoption-services/first-observed",
+      "disposition": "accepted",
+      "input": {
+        "date": "1999",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/283098",
+        "source_id": "llbc-283098",
+        "locator": "for the fiscal year 1999/2000, printed “Adoption Services”, PDF p. 14: “Five branches or work teams carry out these responsibilities: Adoption Services, Child Protection Policy and Standards”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:mcfd-adoption-services:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#office-of-the-fire-commissioner/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1981",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_COMMUNITY.htm",
-        "source_id": "hc-est-2002-community-aboriginal-and-women-s-services",
-        "locator": "Vote 19 classification and descriptions",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2002 Estimates as \"Office of the Fire Commissioner\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88877",
+        "source_id": "llbc-88877",
+        "locator": "for the fiscal year 1981/82, printed “office of the Fire Commissioner”, PDF p. 138: “The office of the Fire Commissioner administers the Fire Services Act”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:office-of-the-fire-commissioner:first-observed"
     },
@@ -30888,14 +33124,14 @@
       "origin": "history/sub-agencies-researched.json#university-endowment-lands/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1984",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_COMMUNITY.htm",
-        "source_id": "hc-est-2002-community-aboriginal-and-women-s-services",
-        "locator": "Vote 19 classification and descriptions",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2002 Estimates as \"University Endowment Lands\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “University Endowment Lands”, PDF p. 205: “the administration of the University Endowment Lands”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:university-endowment-lands:first-observed"
     },
@@ -30903,14 +33139,14 @@
       "origin": "history/sub-agencies-researched.json#office-of-the-provincial-health-officer/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1996",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_HEALTH_PLANNING.htm",
-        "source_id": "hc-est-2002-health-planning",
-        "locator": "Vote 30(b)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2002 Estimates as \"Office of the Provincial Health Officer\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271787",
+        "source_id": "llbc-271787",
+        "locator": "for the fiscal year 1996/1997, printed “Office of the Provincial Health Officer”, PDF p. 20: “Office of the Provincial Health Officer”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:office-of-the-provincial-health-officer:first-observed"
     },
@@ -30918,14 +33154,14 @@
       "origin": "history/sub-agencies-researched.json#bc-archives/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "2001",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_MANAGEMENT_SERVICES.htm",
-        "source_id": "hc-est-2002-management-services",
-        "locator": "Vote 34(c), (e)–(h)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2002 Estimates as \"BC Archives\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298596",
+        "source_id": "llbc-298596",
+        "locator": "for the fiscal year 2001/2002, printed “BC Archives”, PDF p. 11: “Corporate Privacy and Information Access, BC Stats, BC Archives”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-archives:first-observed"
     },
@@ -30933,14 +33169,14 @@
       "origin": "history/sub-agencies-researched.json#bc-stats/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "2000",
         "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
         "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_MANAGEMENT_SERVICES.htm",
-        "source_id": "hc-est-2002-management-services",
-        "locator": "Vote 34(c), (e)–(h)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2002 Estimates as \"BC Stats\"; the earliest of six checkpoints read, not a founding date"
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275045",
+        "source_id": "llbc-275045",
+        "locator": "for the fiscal year 2000/2001, printed “BC Stats”, PDF p. 137: “BC Stats − provides for the production of economic”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-stats:first-observed"
     },
@@ -30962,14 +33198,14 @@
       "origin": "history/sub-agencies-researched.json#bc-online/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "2001",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/Estimates/html/MINISTRY_OF_MANAGEMENT_SERVICES.htm",
-        "source_id": "hc-est-2002-management-services",
-        "locator": "Vote 34(c), (e)–(h)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2002 Estimates as \"BC Online\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298596",
+        "source_id": "llbc-298596",
+        "locator": "for the fiscal year 2001/2002, printed “BC OnLine”, PDF p. 11: “BC Connects (including Enquiry BC and BC OnLine)”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-online:first-observed"
     },
@@ -30977,14 +33213,14 @@
       "origin": "history/sub-agencies-researched.json#first-citizens-fund/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1990",
         "precision": "year",
-        "meaning": "Dated annual chronology records legislation doubling existing fund in August 2001; does not establish fund creation or structural parent.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-203",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/caws.pdf",
-        "locator": "PDF p. 10 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271160",
+        "source_id": "llbc-271160",
+        "locator": "for the fiscal year 1990/91, printed “First Citizens’ Fund Special Account”, PDF p. 151: “and administration of the First Citizens”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:first-citizens-fund:first-observed"
     },
@@ -31022,14 +33258,14 @@
       "origin": "history/sub-agencies-researched.json#property-assessment-appeal-board/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2005",
+        "date": "2001",
         "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
         "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2005/est/35-36_SustainableResourceManagement.pdf",
-        "source_id": "hc-est-2005-sustainable-resource-management",
-        "locator": "Printed p. 143; PDF p. 3 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2005 Estimates as \"Property Assessment Appeal Board\"; the earliest of six checkpoints read, not a founding date"
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275078",
+        "source_id": "llbc-275078",
+        "locator": "for the fiscal year 2001/2002, printed “Property Assessment Appeal Board”, PDF p. 101: “Property Assessment Review Panels and Property Assessment Appeal Board”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:property-assessment-appeal-board:first-observed"
     },
@@ -31082,14 +33318,14 @@
       "origin": "history/sub-agencies-researched.json#bc-provincial-nominee-program/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2015",
+        "date": "2001",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2015/estimates/2015_Estimates.pdf",
-        "source_id": "FIN-2015",
-        "locator": "Printed p. 123; PDF p. 133 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2015 Estimates as \"BC Provincial Nominee Program\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, printed “Provincial Nominee Program”, PDF p. 20: “The Immigration Division is also responsible for the design and delivery of the Provincial Nominee Program”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-provincial-nominee-program:first-observed"
     },
@@ -31126,14 +33362,14 @@
       "origin": "history/sub-agencies-researched.json#bc-review-board/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2010",
-        "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2010/estimates/2010_estimates.pdf",
-        "source_id": "hc-est-2010",
-        "locator": "Printed p. 56; PDF p. 66 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2010 Estimates as \"BC Review Board\"; the earliest of six checkpoints read, not a founding date"
+        "date": "1993-03-31",
+        "precision": "day",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274681",
+        "source_id": "llbc-274681",
+        "locator": "printed “B.C. Review Board”, PDF p. 7: “Norman J. Prelypchan”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-review-board:first-observed"
     },
@@ -31141,14 +33377,14 @@
       "origin": "history/sub-agencies-researched.json#residential-tenancy-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2010",
+        "date": "1999",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2010/estimates/2010_estimates.pdf",
-        "source_id": "hc-est-2010",
-        "locator": "Printed p. 143; PDF p. 153 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2010 Estimates as \"residential tenancy branch\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274680",
+        "source_id": "llbc-274680",
+        "locator": "for the fiscal year 1999/2000, printed “Residential Tenancy”, PDF p. 22: “Community Justice / Residential Tenancy”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:residential-tenancy-branch:first-observed"
     },
@@ -31156,14 +33392,14 @@
       "origin": "history/sub-agencies-researched.json#building-code-appeal-board/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2010",
+        "date": "2001",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2010/estimates/2010_estimates.pdf",
-        "source_id": "hc-est-2010",
-        "locator": "Printed p. 143; PDF p. 153 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2010 Estimates as \"Building Code Appeal Board\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, printed “BC Building Code Appeal Board”, PDF p. 18: “acting as the secretariat to the BC Building Code Appeal Board”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:building-code-appeal-board:first-observed"
     },
@@ -31201,14 +33437,14 @@
       "origin": "history/sub-agencies-researched.json#child-and-youth-mental-health-services/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2015",
+        "date": "1999",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2015/estimates/2015_Estimates.pdf",
-        "source_id": "FIN-2015",
-        "locator": "Printed p. 49; PDF p. 59 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2015 Estimates as \"Child and Youth Mental Health Services\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/283098",
+        "source_id": "llbc-283098",
+        "locator": "for the fiscal year 1999/2000, printed “Child and Youth Mental Health Services”, PDF p. 11: “Child and Youth Mental Health Services 37.151”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:child-and-youth-mental-health-services:first-observed"
     },
@@ -31630,14 +33866,14 @@
       "origin": "history/sub-agencies-researched.json#bc-bus-pass-program/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2025",
+        "date": "1984",
         "precision": "year",
-        "evidence": "estimates",
-        "source": "https://www.bcbudget.gov.bc.ca/2025/pdf/2025_Estimates.pdf",
-        "source_id": "FIN-2025",
-        "locator": "Printed p. 175; PDF p. 185 (1-based)",
-        "checked": "2026-10-01",
-        "meaning": "Named in the 2025 Estimates as \"BC Bus Pass Program\"; the earliest of six checkpoints read, not a founding date"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Bus Pass Program”, PDF p. 188: “Bus Pass Program”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-bus-pass-program:first-observed"
     },
@@ -31809,14 +34045,14 @@
       "origin": "history/sub-agencies-researched.json#provincial-treasury/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "1986-04-10",
-        "precision": "day",
-        "meaning": "The Auditor General's 1986 Report (transmitted 10 April 1986) describes officials and branches of Provincial Treasury, Ministry of Finance. A sighting, not a founding",
-        "evidence": "annual_report",
-        "source": "https://www.oag.bc.ca/app/uploads/sites/963/2024/08/OAGBC-19850301-report-auditor-general-1985.pdf",
-        "source_id": "r4-r4b-027",
-        "locator": "Transmittal letter dated 10 April 1986, PDF p. 3; printed p. 16 para. 3.19 and p. 20 para. 3.41 / PDF pp. 22, 26. The file name says 1985; the document is the 1986 report on the year ended 31 March 1985",
-        "checked": "2026-10-21"
+        "date": "1984",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Provincial Treasury”, PDF p. 168: “Provincial Treasury—This sub-vote provides for management”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:provincial-treasury:first-observed"
     },
@@ -32067,14 +34303,14 @@
       "origin": "history/sub-agencies-researched.json#bc-centre-for-disease-control/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2010",
+        "date": "1990",
         "precision": "year",
-        "meaning": "BC Centre for Disease Control listed among the agencies through which PHSA delivers province-wide programs in the Ministry of Health Services 2009/10 Annual Service Plan Report (year ended 31 March 2010; published 2010). A service-node sighting, not a founding",
-        "evidence": "annual_report",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2009_2010/hs/hs.pdf",
-        "source_id": "r4-r3h-099",
-        "locator": "Ministry of Health Services 2009/10 Annual Service Plan Report, PDF/printed p. 9, list of PHSA agencies",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271160",
+        "source_id": "llbc-271160",
+        "locator": "for the fiscal year 1990/91, printed “British Columbia Centre for Disease Control”, PDF p. 145: “British Columbia Centre for Disease Control—Provides for management and operation of programs”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-centre-for-disease-control:first-observed"
     },
@@ -32082,14 +34318,14 @@
       "origin": "history/sub-agencies-researched.json#bc-childrens-hospital/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2010",
-        "precision": "year",
-        "meaning": "BC Children's Hospital and Sunny Hill Health Centre for Children listed among the agencies through which PHSA delivers province-wide programs in the Ministry of Health Services 2009/10 Annual Service Plan Report (year ended 31 March 2010; published 2010). A service-node sighting, not a founding",
-        "evidence": "annual_report",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2009_2010/hs/hs.pdf",
-        "source_id": "r4-r3h-099",
-        "locator": "Ministry of Health Services 2009/10 Annual Service Plan Report, PDF/printed p. 9, list of PHSA agencies",
-        "checked": "2026-10-21"
+        "date": "2003-10-24",
+        "precision": "day",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/301630",
+        "source_id": "llbc-301630",
+        "locator": "PDF p. 9: “BC Children’s Hospital and Sunny Hill Health Centre”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bc-childrens-hospital:first-observed"
     },
@@ -32269,14 +34505,14 @@
       "origin": "history/sub-agencies-researched.json#animal-health-centre/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2010",
+        "date": "1999",
         "precision": "year",
-        "meaning": "Named diagnostic facility and current service description. Ministry placement needs the organizational context, not merely the report cover.",
-        "evidence": "service_plan",
-        "source_id": "R3F-DOC-056",
-        "source": "https://www.bcbudget.gov.bc.ca/2010/sp/pdf/ministry/al.pdf",
-        "locator": "PDF p. 19 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/285501",
+        "source_id": "llbc-285501",
+        "locator": "for the fiscal year 1999/2000, printed “Animal Health Centre”, PDF p. 53: “Animal Health Centre 1,848,363”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:animal-health-centre:first-observed"
     },
@@ -32495,14 +34731,14 @@
       "origin": "history/sub-agencies-researched.json#maples-adolescent-treatment-centre/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1984",
         "precision": "year",
-        "meaning": "Listed under ministry primary service areas as an operated treatment centre.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-204",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/cfd.pdf",
-        "locator": "PDF p. 23 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Maples Adolescent Treatment Centre”, PDF p. 182: “Maples Adolescent Treatment Centre, the Forensic Psychiatric Institute”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:maples-adolescent-treatment-centre:first-observed"
     },
@@ -32909,14 +35145,14 @@
       "origin": "history/sub-agencies-researched.json#tree-improvement-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2006",
-        "precision": "year",
-        "meaning": "AppendixA6 explicitly places branch in Forest Stewardship Division and describes Tree Seed Centre and five seed orchards.",
+        "date": "2001-05",
+        "precision": "month",
+        "meaning": "Named in the source on this date; a sighting, not its start",
         "evidence": "annual_report",
-        "source_id": "R3F-DOC-240",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2005_2006/for/for.pdf",
-        "locator": "PDF p. 112 (one-based)",
-        "checked": "2026-10-21"
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298508",
+        "source_id": "llbc-298508",
+        "locator": "printed “Tree Improvement Branch”, PDF p. 13: “MINISTRY OF FORESTS ORGANIZATIONAL CHART / TREE IMPROVEMENT BRANCH”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:tree-improvement-branch:first-observed"
     },
@@ -33138,14 +35374,14 @@
       "origin": "history/sub-agencies-researched.json#employment-standards-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1984",
         "precision": "year",
-        "meaning": "The ministry’s Core Business Areas section identifies the Employment Standards Branch and its administration, complaint, mediation and enforcement duties. The Employment Standards Tribunal is expressly described as an independent tribunal within the ministry.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-221",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/sdl.pdf",
-        "locator": "PDF p. 9 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Employment Standards Branch”, PDF p. 201: “This sub-vote provides for the administration of the Employment Standard”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:employment-standards-branch:first-observed"
     },
@@ -33153,14 +35389,14 @@
       "origin": "history/sub-agencies-researched.json#workers-advisers-office/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1999",
         "precision": "year",
-        "meaning": "The service plan expressly says the Workers’ Advisers and Employers’ Advisers offices are administered by the ministry and funded through the accident fund. Administration and funding are distinct relationships.",
-        "evidence": "service_plan",
-        "source_id": "R3F-DOC-025",
-        "source": "https://www.bcbudget.gov.bc.ca/2002/sp/sdl.pdf",
-        "locator": "PDF p. 11 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273572",
+        "source_id": "llbc-273572",
+        "locator": "for the fiscal year 1999/2000, printed “Workers’ Advisers Branch”, PDF p. 2: “LABOUR PROGRAMS DIVISION / Workers’ Advisers Branch”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:workers-advisers-office:first-observed"
     },
@@ -33168,14 +35404,14 @@
       "origin": "history/sub-agencies-researched.json#employers-advisers-office/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1999",
         "precision": "year",
-        "meaning": "Named ministry service, with retrospective activity figures for 1999/00,2000/01,2001/02; observed 2002, not founded 2002.",
+        "meaning": "Named in the source on this date; a sighting, not its start",
         "evidence": "annual_report",
-        "source_id": "R3F-DOC-221",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/sdl.pdf",
-        "locator": "PDF p. 13 (one-based)",
-        "checked": "2026-10-21"
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273572",
+        "source_id": "llbc-273572",
+        "locator": "for the fiscal year 1999/2000, printed “Employers’ Advisers Branch”, PDF p. 2: “LABOUR PROGRAMS DIVISION / Employers’ Advisers Branch”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:employers-advisers-office:first-observed"
     },
@@ -33461,14 +35697,14 @@
       "origin": "history/sub-agencies-researched.json#security-programs/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1984",
         "precision": "year",
-        "meaning": "Named program in ministry regulatory service description, licensing security industries.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-220",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/pssg.pdf",
-        "locator": "PDF p. 11 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88894",
+        "source_id": "llbc-88894",
+        "locator": "for the fiscal year 1984/85, printed “Security Programs Branch”, PDF p. 137: “Coordinated Law Enforcement Unit and for the Security Programs Branch”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:security-programs:first-observed"
     },
@@ -33476,14 +35712,14 @@
       "origin": "history/sub-agencies-researched.json#criminal-records-review-program/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1999",
         "precision": "year",
-        "meaning": "Named ministry protective program; also names Protection Order Registry and Community Notification Advisory Program.",
+        "meaning": "Named in the source on this date; a sighting, not its start",
         "evidence": "annual_report",
-        "source_id": "R3F-DOC-220",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/pssg.pdf",
-        "locator": "PDF p. 10 (one-based)",
-        "checked": "2026-10-21"
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274680",
+        "source_id": "llbc-274680",
+        "locator": "for the fiscal year 1999/2000, printed “Criminal Records Review”, PDF p. 22: “Public Safety and Regulatory / Criminal Records Review”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:criminal-records-review-program:first-observed"
     },
@@ -33631,14 +35867,14 @@
       "origin": "history/sub-agencies-researched.json#heritage-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2005",
+        "date": "2001",
         "precision": "year",
-        "meaning": "Named branch reviews historic place records in ministry heritage delivery context.",
-        "evidence": "service_plan",
-        "source_id": "R3F-DOC-035",
-        "source": "https://www.bcbudget.gov.bc.ca/2005/sp/caws/caws.pdf",
-        "locator": "PDF p. 18 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, printed “Heritage (branch)”, PDF p. 19: “Heritage is responsible for preserving historical artifacts, providing public programs in 30 provincial historic sites.”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:heritage-branch:first-observed"
     },
@@ -33661,16 +35897,31 @@
       "origin": "history/sub-agencies-researched.json#physical-fitness-and-amateur-sports-fund/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2002",
+        "date": "1981",
         "precision": "year",
-        "meaning": "Dated chronology records legislation increasing existing fund; no creation claim.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-203",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2001_2002/caws.pdf",
-        "locator": "PDF p. 10 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88877",
+        "source_id": "llbc-88877",
+        "locator": "for the fiscal year 1981/82, printed “Physical Fitness and Amateur Sports Fund”, PDF p. 255: “including administration of the Physical Fitness and Amateur Sports Fund”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:physical-fitness-and-amateur-sports-fund:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#inland-ferries/first-observed",
+      "disposition": "accepted",
+      "input": {
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "estimates",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/275078",
+        "source_id": "llbc-275078",
+        "locator": "for the fiscal year 2001/2002, printed “Inland Ferries”, PDF p. 223: “This sub-vote provides for the operation and maintenance of cable ferries”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:inland-ferries:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#bc-river-forecast-centre/first-observed",
@@ -33818,14 +36069,14 @@
       "origin": "history/sub-agencies-researched.json#emergency-medical-assistants-licensing-board/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2021",
+        "date": "1993",
         "precision": "year",
-        "meaning": "Named statutory licensing board; report page alone does not establish structural subordination.",
-        "evidence": "annual_report",
-        "source_id": "R3F-DOC-281",
-        "source": "https://www.bcbudget.gov.bc.ca/Annual_Reports/2020_2021/pdf/ministry/hlth.pdf",
-        "locator": "PDF p. 30 (one-based)",
-        "checked": "2026-10-21"
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271188",
+        "source_id": "llbc-271188",
+        "locator": "for the fiscal year 1993/94, printed “Emergency Medical Assistants Licensing Board”, PDF p. 153: “Emergency Medical Assistants Licensing Board provides for the examination and licensing”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:emergency-medical-assistants-licensing-board:first-observed"
     },
@@ -34103,14 +36354,14 @@
       "origin": "history/sub-agencies-researched.json#bcr-properties/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "2015",
-        "precision": "year",
-        "meaning": "Explicit BCRC subsidiary. Page also states BCRC became wholly owned BCTFA subsidiary 2010-04-01; operations staff inTransport ministry distinct from ownership.",
-        "evidence": "service_plan",
-        "source_id": "R3F-DOC-094",
-        "source": "https://www.bcbudget.gov.bc.ca/2015/sp/pdf/ministry/tran.pdf",
-        "locator": "PDF p. 18 (one-based)",
-        "checked": "2026-10-21"
+        "date": "1984-06-19",
+        "precision": "day",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88926",
+        "source_id": "llbc-88926",
+        "locator": "PDF p. 158: “the company sold its undeveloped land and industrial parks to BCR Properties Ltd.”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:bcr-properties:first-observed"
     },
@@ -34519,6 +36770,21 @@
       "output_id": "sub:small-business-forest-enterprise-program:ended"
     },
     {
+      "origin": "history/sub-agencies-researched.json#small-business-forest-enterprise-program/first-observed",
+      "disposition": "accepted",
+      "input": {
+        "date": "1988",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271180",
+        "source_id": "llbc-271180",
+        "locator": "for the fiscal year 1988/89, printed “Small Business Forest Enterprise program”, PDF p. 175: “Small Business Forest Enterprise program are recovered from the Small Business Forest Enterprise Special”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:small-business-forest-enterprise-program:first-observed"
+    },
+    {
       "origin": "history/sub-agencies-researched.json#small-business-forest-enterprise-program/claim-0",
       "disposition": "accepted",
       "input": {
@@ -34551,17 +36817,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#electrical-safety-advisory-committee/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "1989",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/227734",
+        "source_id": "llbc-227734",
+        "locator": "catalogued “1989, c1991”, PDF p. 129: “issued by the Electrical Safety Advisory Committee of the Province of British / Columbia”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:electrical-safety-advisory-committee:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#electrical-safety-appeal-board/ended",
@@ -34580,17 +36847,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#electrical-safety-appeal-board/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Electrical Safety Appeal Board”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:electrical-safety-appeal-board:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#electrical-safety-board-of-review/ended",
@@ -34609,17 +36877,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#electrical-safety-board-of-review/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Electrical Safety Board of Review”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:electrical-safety-board-of-review:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#elevating-devices-advisory-committee/ended",
@@ -34638,17 +36907,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#elevating-devices-advisory-committee/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Elevating Devices Safety Advisory Committee”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:elevating-devices-advisory-committee:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#elevating-devices-appeal-board/ended",
@@ -34667,17 +36937,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#elevating-devices-appeal-board/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Elevating Devices Safety Appeal Board”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:elevating-devices-appeal-board:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#gas-safety-advisory-committee/ended",
@@ -34696,17 +36967,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#gas-safety-advisory-committee/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Gas Safety Advisory Committee”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:gas-safety-advisory-committee:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#gas-safety-appeal-board/ended",
@@ -34725,17 +36997,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#gas-safety-appeal-board/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Gas Safety Appeal Board”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:gas-safety-appeal-board:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#power-engineers-boiler-pressure-vessel-safety-advisory-committee/ended",
@@ -34754,17 +37027,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#power-engineers-boiler-pressure-vessel-safety-advisory-committee/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Power Engineers and Boiler and Pressure Vessel Safety Advisory Committee”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:power-engineers-boiler-pressure-vessel-safety-advisory-committee:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#power-engineers-boiler-pressure-vessel-safety-appeal-board/ended",
@@ -34783,17 +37057,18 @@
     },
     {
       "origin": "history/sub-agencies-researched.json#power-engineers-boiler-pressure-vessel-safety-appeal-board/first-observed",
-      "disposition": "unresolved_unmapped",
+      "disposition": "accepted",
       "input": {
-        "date": null,
-        "precision": null,
-        "meaning": "Listed in a fiscal-year report with no exact observation day; not founding",
-        "source": "https://www.bcbudget.gov.bc.ca/annual_reports/2002_2003/caws/caws_appendixa.htm",
-        "locator": "Appendix A, Safety and Standards",
-        "checked": "2026-09-30",
-        "report_period": "2002/03"
+        "date": "2001",
+        "precision": "year",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298496",
+        "source_id": "llbc-298496",
+        "locator": "for the fiscal year 2001/2002, PDF p. 39: “Agencies, Boards and Commissions / Power Engineers and Boiler and Pressure Vessel Safety Appeal Board”",
+        "checked": "2026-12-27"
       },
-      "reason": "No supported event date; claim retained without inventing a timestamp"
+      "output_id": "sub:power-engineers-boiler-pressure-vessel-safety-appeal-board:first-observed"
     },
     {
       "origin": "history/sub-agencies-researched.json#first-capital-city-development-company/established",
@@ -34822,6 +37097,21 @@
         "checked": "2026-11-14"
       },
       "output_id": "sub:lonsdale-quay-development-company:established"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#duke-point-development/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1977-10-26",
+        "precision": "day",
+        "meaning": "Incorporated under the Company Act",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271159",
+        "source_id": "llbc-271159",
+        "locator": "PDF p. 210: “The Company was incorporated under the Company Act of the Province on October 26, 1977”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:duke-point-development:established"
     },
     {
       "origin": "history/sub-agencies-researched.json#duke-point-development/first-observed",
@@ -35174,6 +37464,21 @@
       "output_id": "sub:kootenay-forest-products:first-observed"
     },
     {
+      "origin": "history/sub-agencies-researched.json#gaming-policy-secretariat/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1998-04",
+        "precision": "month",
+        "meaning": "Formed",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273572",
+        "source_id": "llbc-273572",
+        "locator": "PDF p. 55: “The Gaming Policy Secretariat was formed in April of 1998 to oversee the implementation of provincial gaming policies.”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:gaming-policy-secretariat:established"
+    },
+    {
       "origin": "history/sub-agencies-researched.json#gaming-policy-secretariat/first-observed",
       "disposition": "accepted",
       "input": {
@@ -35189,6 +37494,21 @@
       "output_id": "sub:gaming-policy-secretariat:first-observed"
     },
     {
+      "origin": "history/sub-agencies-researched.json#bc-gaming-commission/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1987-04-01",
+        "precision": "day",
+        "meaning": "Established (OIC 612/1987, as the Cullen Commission’s overview report cites it; the order was not read)",
+        "evidence": "secondary",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/243864",
+        "source_id": "llbc-243864",
+        "locator": "PDF p. 28: “On April 1, 1987, the British Columbia Gaming Commission was established by Order-in-Council”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:bc-gaming-commission:established"
+    },
+    {
       "origin": "history/sub-agencies-researched.json#bc-gaming-commission/first-observed",
       "disposition": "accepted",
       "input": {
@@ -35202,6 +37522,21 @@
         "checked": "2026-11-29"
       },
       "output_id": "sub:bc-gaming-commission:first-observed"
+    },
+    {
+      "origin": "history/sub-agencies-researched.json#gaming-audit-and-investigation-office/established",
+      "disposition": "accepted",
+      "input": {
+        "date": "1995-11",
+        "precision": "month",
+        "meaning": "Created under the Attorney General",
+        "evidence": "annual_report",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273572",
+        "source_id": "llbc-273572",
+        "locator": "PDF p. 56: “The Gaming Audit and Investigation Office was created in November 1995 under the authority of the Attorney General for British Columbia”",
+        "checked": "2026-12-27"
+      },
+      "output_id": "sub:gaming-audit-and-investigation-office:established"
     },
     {
       "origin": "history/sub-agencies-researched.json#gaming-audit-and-investigation-office/first-observed",
@@ -35222,14 +37557,14 @@
       "origin": "history/sub-agencies-researched.json#motor-vehicle-branch/first-observed",
       "disposition": "accepted",
       "input": {
-        "date": "1996",
-        "precision": "year",
-        "meaning": "Named in the announcement of its amalgamation with ICBC; a sighting, not its start",
-        "evidence": "secondary",
-        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323848",
-        "source_id": "llbc-crown-timelines-2008",
-        "locator": "LLBC Background Paper 2007:01 (2008), p. 9, entry 1996; crediting Glenn Bohn, “ICBC, motor vehicle branch to amalgamate,” Vancouver Sun, 5 March 1996, p. B1",
-        "checked": "2026-11-29"
+        "date": "1989-03-31",
+        "precision": "day",
+        "meaning": "Named in the source on this date; a sighting, not its start",
+        "evidence": "public_accounts",
+        "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271180",
+        "source_id": "llbc-271180",
+        "locator": "after a transfer of the vote during 1988/89, PDF p. 228: “Standards and Compliance / Motor Carrier Commission / Motor Carrier Branch”",
+        "checked": "2026-12-27"
       },
       "output_id": "sub:motor-vehicle-branch:first-observed"
     },

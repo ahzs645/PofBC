@@ -240,6 +240,7 @@ const bodies = researched
 // Every responsible-*.json file, so a new round of research is a new file.
 const responsibleFiles = readdirSync(SOURCE).filter((name) => /^responsible-.*\.json$/.test(name)).sort()
 let periods = 0
+let observations = 0
 for (const name of responsibleFiles) {
   for (const [researchId, list] of Object.entries(read(name).records ?? {})) {
     const id = idOf(researchId)
@@ -250,6 +251,19 @@ for (const name of responsibleFiles) {
     }
     for (const period of list ?? []) {
       if (!period?.ministry) { accounting.record(`${name}#${researchId}`, 'unresolved_unmapped', period, { reason: 'No ministry' }); continue }
+      // A source that shows the ministry on one date only is a sighting, not a period: it is kept
+      // apart, and the diagram uses it in that year alone (the form sub-agency parents already have).
+      if (period.coverage === 'observation_only') {
+        if (!period.observed_on || period.from || period.to) { accounting.record(`${name}#${researchId}`, 'unresolved_unmapped', period, { reason: 'An observation needs observed_on and no bounds' }); console.warn(`${name}: ${researchId} has an observation with no date, or with bounds`); continue }
+        accounting.record(`${name}#${researchId}`, 'accepted', period)
+        const sighting = [period.ministry, String(period.observed_on), sourceIndex(period.source), period.locator ?? null, ...(period.note ? [period.note] : [])]
+        const held = (body.responsibleObserved ??= [])
+        if (!held.some((existing) => JSON.stringify(existing) === JSON.stringify(sighting))) {
+          held.push(sighting)
+          observations += 1
+        }
+        continue
+      }
       const competing = body.responsible.some((r) => r[0] === period.ministry && r[1] === period.from && r[2] !== (period.to ?? null))
       accounting.record(`${name}#${researchId}`, competing ? 'conflicting' : 'accepted', period)
       const row = [period.ministry, period.from ? String(period.from) : null, period.to ? String(period.to) : null, sourceIndex(period.source), period.locator ?? null, ...(period.note ? [period.note] : [])]
@@ -259,6 +273,7 @@ for (const name of responsibleFiles) {
       }
     }
     body.responsible.sort((a, b) => String(a[1] ?? '').localeCompare(String(b[1] ?? '')))
+    body.responsibleObserved?.sort((a, b) => a[1].localeCompare(b[1]))
   }
 }
 
@@ -577,7 +592,8 @@ const lines = [
   '}',
   '',
   '/** Bodies that stood in some year: established and ended as precisely as known; `responsible` is',
-  ' *  [ministry as styled then, from, to, source] where a source states it. A record with no name',
+  ' *  [ministry as styled then, from, to, source] where a source states it, and `responsibleObserved`',
+  ' *  [ministry, observed on, source, locator, note] where one shows it on that date only. A record with no name',
   ' *  only adds those periods to a body the present already draws. */',
   'export const HISTORICAL_BODIES = [',
   ...bodies.map((body) => `  ${json(body)},`),
@@ -617,7 +633,7 @@ console.log(`${matched}/${terms.length} minister terms matched to ${byEpisode.si
 console.log(`${bodies.length} bodies, ${Object.keys(offices).length} offices, ${sources.length} sources`)
 console.log(`${subAgencies.length} sub-agencies from ${subFiles.length} files (${researchedCount} with reviewed history, ${goneCount} gone); ${typedRelations} typed relations for BC Rail and the WCB`)
 for (const warning of mergeWarnings) console.warn(`sub-agency merge: ${warning}`)
-console.log(`${periods} responsible-ministry periods from ${responsibleFiles.length} follow-up files; ${bodies.filter((body) => body.responsible.length).length} bodies have at least one`)
+console.log(`${periods} responsible-ministry periods and ${observations} dated observations from ${responsibleFiles.length} follow-up files; ${bodies.filter((body) => body.responsible.length).length} bodies have at least one`)
 console.log(`${bodyLinks.length} relationships between bodies from ${linkFiles.length} files`)
 for (const problem of linkProblems) console.warn(`relationship left out: ${problem}`)
 if (unmatched.size) {

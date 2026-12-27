@@ -52,13 +52,16 @@
       "id": "civil-service-commission",
       "name": "Civil Service Commission",
       "kind": "agency",
-      "established": "1917",
+      "established": "1918-07-01",
       "ended": "1973",
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
       "description": "Established under the Civil Service Act of 1917 to administer testing for admission and promotion in the civil service; renamed the Public Service Commission by the Public Service Act of 1973.",
-      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-civil-service-commission"
+      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-civil-service-commission",
+      "establishedMeaning": "the Civil Service Act, 1917 came into force under OIC 1792, approved 17 May 1918, and the Commissioner’s appointment took effect; 1917 is the year of the Act",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/336823",
+      "establishedLocator": "PDF p. 4: “Under authority of Order in Council No. 1792, approved May 17th, 1918”"
     },
     {
       "id": "pacific-great-eastern-railway",
@@ -168,12 +171,14 @@
           "to": "1986",
           "source": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/3495_1976",
           "locator": "OIC 3495/1976, operative paragraph (approved 2 December 1976)",
-          "note": "Express assignment of the Liquor Distribution Act, from its commencement (OIC 3495/1976). Capped at 1986, when the Ministry of Consumer and Corporate Affairs itself ended; who answered for the branch from then until the Ministry of Agriculture and Food in 2025 is not in this research."
+          "note": "Express assignment of the Liquor Distribution Act, from its commencement (OIC 3495/1976). Capped at 1986, when the Ministry of Consumer and Corporate Affairs itself ended; from then to 2000 no source found names its minister."
         },
         {
           "ministry": "Ministry of Agriculture and Food",
-          "from": "2025",
-          "to": null
+          "from": "2025-07-17",
+          "to": null,
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274304",
+          "locator": "PDF p. 7: “ffective July 17, 2025, the LDB and the LCRB moved from the Ministry of Public Safety and Solicitor General to the Ministry of Agriculture and Food”"
         }
       ],
       "description": "Government branch that took over the Liquor Control Board's store operations in 1973 (first as the Liquor Administration Branch) and now runs BC Liquor and BC Cannabis Stores.",
@@ -606,12 +611,16 @@
       "name": "Ocean Falls Corporation",
       "kind": "crown-corporation",
       "established": "1973",
-      "ended": "1986",
+      "ended": "1986-04-01",
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
       "description": "Formed in 1973 when the province bought the town of Ocean Falls and its pulp mill from Crown Zellerbach; the mill closed in 1980 and the corporation was dissolved in 1986.",
-      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/ocean-falls-corporation"
+      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/ocean-falls-corporation",
+      "endedMeaning": "dissolved; the Ocean Falls Corporation Repeal Act came into force the day before",
+      "otherSources": [
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274601"
+      ]
     },
     {
       "id": "bc-petroleum-corporation",
@@ -629,13 +638,16 @@
       "id": "human-rights-commission-1973",
       "name": "Human Rights Commission",
       "kind": "tribunal",
-      "established": "1973",
+      "established": "1974-01-01",
       "ended": "1984",
       "becameId": "council-of-human-rights",
       "predecessorIds": [],
       "responsible": [],
       "description": "Established by the Human Rights Code of British Columbia Act of 1973; replaced by the BC Council of Human Rights in 1984.",
-      "source": "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/human-rights-decisions-bc"
+      "source": "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/human-rights-decisions-bc",
+      "establishedMeaning": "its first members took office; the Human Rights Code, passed in 1973, was proclaimed on 11 October 1974",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/89101",
+      "establishedLocator": "PDF p. 5: “assumed their office on January 1, 1974”"
     },
     {
       "id": "bc-assessment-authority",
@@ -858,19 +870,23 @@
       "shortName": "OLI",
       "kind": "agency",
       "established": "1978",
-      "ended": "1988",
+      "ended": "1988-04-01",
       "becameId": "open-learning-agency",
       "predecessorIds": [],
       "responsible": [],
       "description": "Distance-education institute created in 1978 under the BC Colleges and Provincial Institutes Act; combined with the Knowledge Network into the Open Learning Agency in 1988.",
-      "source": "https://inside.tru.ca/2018/06/01/40-years-of-open-learning/"
+      "source": "https://inside.tru.ca/2018/06/01/40-years-of-open-learning/",
+      "endedMeaning": "dissolved, with the Knowledge Network of the West Communications Authority, as the Open Learning Agency was established",
+      "otherSources": [
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271127"
+      ]
     },
     {
       "id": "science-council-of-bc",
       "name": "Science Council of British Columbia",
       "shortName": "SCBC",
       "kind": "agency",
-      "established": "1978",
+      "established": "1978-06",
       "ended": "2004",
       "becameId": "bc-innovation-council",
       "predecessorIds": [],
@@ -879,6 +895,21 @@
       "source": "https://www.bcbudget.gov.bc.ca/2003/sp/crowncorps/scbc.pdf",
       "otherSources": [
         "https://en.wikipedia.org/wiki/Innovate_BC"
+      ],
+      "establishedMeaning": "established, as the Council’s statements put it; its Act was assented to on 29 June 1978",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271158",
+      "establishedLocator": "PDF p. 278: “were established in June 1978 under the Science Council of British Columbia Act”",
+      "names": [
+        {
+          "name": "Science Council of British Columbia",
+          "to": "2003-03-12"
+        },
+        {
+          "name": "Innovation and Science Council of British Columbia",
+          "from": "2003-03-12",
+          "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/312781",
+          "locator": "PDF p. 37: “through Royal Assent on 12 March 2003”"
+        }
       ]
     },
     {
@@ -897,8 +928,8 @@
       "id": "expo-86-corporation",
       "name": "Expo 86 Corporation",
       "kind": "crown-corporation",
-      "established": "1979",
-      "ended": "1987",
+      "established": "1981-02-12",
+      "ended": "1987-06-30",
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
@@ -907,10 +938,14 @@
       "otherSources": [
         "https://en.wikipedia.org/wiki/Expo_86",
         "https://www.oag.bc.ca/app/uploads/sites/963/2024/08/OAGBC-19940501-compliance-authorities-audits.pdf",
-        "https://www.bclaws.gov.bc.ca/civix/document/id/94consol18/94consol18/80059"
+        "https://www.bclaws.gov.bc.ca/civix/document/id/94consol18/94consol18/80059",
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271127"
       ],
-      "endedMeaning": "dissolved in 1987: the dissolution order was approved on 9 October 1987, while its attached agreement takes 30 June 1987 as its effective date and the Auditor General later gives 30 June. The day is drawn at year precision until the two are reconciled",
-      "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1989_1987"
+      "endedMeaning": "dissolved as at that day by OIC 1989/1987, which was approved on 9 October 1987: the audited statements give both dates",
+      "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/oic/arc_oic/1989_1987",
+      "establishedMeaning": "the Transpo 86 Corporation Act, which incorporates it, came into force; BC Archives gives 1979, which no instrument found supports",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88908",
+      "establishedLocator": "PDF p. 304: “proclaimed to come into force on February 12, 1981”"
     },
     {
       "id": "urban-transit-authority",
@@ -1031,7 +1066,7 @@
       "name": "British Columbia Utilities Commission",
       "shortName": "BCUC",
       "kind": "tribunal",
-      "established": "1980",
+      "established": "1980-09-11",
       "ended": null,
       "becameId": null,
       "predecessorIds": [
@@ -1042,19 +1077,26 @@
       "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-utilities-commission",
       "otherSources": [
         "https://www.bcuc.com/AboutUs/WhoWeAre"
-      ]
+      ],
+      "establishedMeaning": "the Utilities Commission Act, which establishes it, was proclaimed",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/88908",
+      "establishedLocator": "PDF p. 85: “On September 11, 1980 the Utilities Commission Act was proclaimed”"
     },
     {
       "id": "wlc-developments",
       "name": "W.L.C. Developments Ltd.",
       "kind": "crown-corporation",
-      "established": "1983-01",
-      "ended": "1998-03-27",
+      "established": "1983-01-05",
+      "ended": "1998-06-01",
       "becameId": "bc-assets-and-land-corporation",
       "predecessorIds": [],
       "responsible": [],
       "description": "Crown-owned company established January 1983 to develop and sell Crown land in Whistler; its mandate was broadened in 1997 and it was renamed in 1998.",
-      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-assets-and-land-corporation"
+      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-assets-and-land-corporation",
+      "establishedMeaning": "incorporated",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298461",
+      "establishedLocator": "PDF p. 42: “on January 5, 1983, as W.L.C. Developments Ltd.”",
+      "endedMeaning": "renamed British Columbia Assets and Land Corporation, by the company’s own statements; BC Archives gives 27 March 1998, and the registry’s name history would decide"
     },
     {
       "id": "bc-pavilion-corporation",
@@ -1098,14 +1140,18 @@
       "name": "BC Council of Human Rights",
       "kind": "tribunal",
       "established": "1984",
-      "ended": "1997",
+      "ended": "1997-01-01",
       "becameId": "bc-human-rights-tribunal",
       "predecessorIds": [
         "human-rights-commission-1973"
       ],
       "responsible": [],
       "description": "Body that replaced the Human Rights Commission in 1984; replaced in 1997 by a new Human Rights Commission, Advisory Council and Tribunal.",
-      "source": "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/human-rights-decisions-bc"
+      "source": "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/human-rights-decisions-bc",
+      "endedMeaning": "the BC Human Rights Commission began operating in its place",
+      "otherSources": [
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273921"
+      ]
     },
     {
       "id": "bc-enterprise-corporation",
@@ -1139,7 +1185,7 @@
       "name": "Open Learning Agency",
       "shortName": "OLA",
       "kind": "agency",
-      "established": "1988",
+      "established": "1988-04-01",
       "ended": "2007-05-31",
       "becameId": "knowledge-network-corporation",
       "predecessorIds": [
@@ -1151,7 +1197,10 @@
       "otherSources": [
         "https://en.wikipedia.org/wiki/Open_Learning_Agency",
         "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/07022_01"
-      ]
+      ],
+      "establishedMeaning": "established",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271127",
+      "establishedLocator": "PDF p. 266: “Effective April 1, 1988, the Open Learning Agency was established”"
     },
     {
       "id": "financial-institutions-commission",
@@ -1177,7 +1226,13 @@
       "predecessorIds": [],
       "responsible": [],
       "description": "First Nations-governed Crown corporation established in 1990 under the First Peoples' Heritage, Language and Culture Act to support Indigenous language, arts and culture.",
-      "source": "https://en.wikipedia.org/wiki/First_Peoples'_Cultural_Council"
+      "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/297872",
+      "establishedMeaning": "formed as a Crown corporation",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/297872",
+      "establishedLocator": "PDF p. 4: “was formed as a Provincial Crown Corporation in 1990”",
+      "otherSources": [
+        "https://en.wikipedia.org/wiki/First_Peoples'_Cultural_Council"
+      ]
     },
     {
       "id": "bc-treaty-commission",
@@ -1207,14 +1262,15 @@
       "description": "Crown corporation established in 1993 under the Build BC Act (the Transportation Act replaced it as its basis on 31 December 2004) to plan, acquire, build and hold transportation infrastructure. It owns BC Railway Company (from 1 April 2010) and Transportation Investment Corporation (from 1 April 2018).",
       "source": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/public-accounts/2025-26/sup-e/bc-transportation-financing-authority-fs-2025-26.pdf",
       "otherSources": [
-        "https://www2.gov.bc.ca/gov/content/transportation/transportation-reports-and-reference/ministry-reporting/bctfa"
+        "https://www2.gov.bc.ca/gov/content/transportation/transportation-reports-and-reference/ministry-reporting/bctfa",
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271936"
       ]
     },
     {
       "id": "columbia-power-corporation",
       "name": "Columbia Power Corporation",
       "kind": "crown-corporation",
-      "established": "1994",
+      "established": "1994-04-18",
       "ended": null,
       "becameId": null,
       "predecessorIds": [],
@@ -1223,7 +1279,10 @@
       "source": "https://www.bcbudget.gov.bc.ca/2005/sp/crownagency/cpc.pdf",
       "otherSources": [
         "https://columbiapower.org/about/company/"
-      ]
+      ],
+      "establishedMeaning": "incorporated",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/271740",
+      "establishedLocator": "PDF p. 29: “was incorporated on April 18, 1994 under the Company Act”"
     },
     {
       "id": "forest-renewal-bc",
@@ -1311,18 +1370,23 @@
       "id": "bc-human-rights-commission",
       "name": "BC Human Rights Commission",
       "kind": "agency",
-      "established": "1997",
-      "ended": "2003",
+      "established": "1997-01-01",
+      "ended": "2003-03-31",
       "becameId": null,
       "predecessorIds": [
         "council-of-human-rights"
       ],
       "responsible": [],
       "description": "Commission created by the Human Rights Amendment Act of 1995 to investigate complaints alongside the new Tribunal; abolished by the Campbell government in 2003.",
-      "source": "https://en.wikipedia.org/wiki/British_Columbia_Human_Rights_Tribunal",
+      "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/277259",
       "otherSources": [
-        "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/human-rights-decisions-bc"
-      ]
+        "https://www.courthouselibrary.ca/how-we-can-help/our-legal-knowledge-base/human-rights-decisions-bc",
+        "https://en.wikipedia.org/wiki/British_Columbia_Human_Rights_Tribunal"
+      ],
+      "establishedMeaning": "began operating, taking over from the BC Council of Human Rights",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273921",
+      "establishedLocator": "PDF p. 3: “It began operating on January 1, 1997”",
+      "endedMeaning": "the Human Rights Code Amendment Act, 2002 (S.B.C. 2002, c. 62) came into force (OIC 213/2003, B.C. Reg. 79/2003)"
     },
     {
       "id": "bc-human-rights-tribunal",
@@ -1393,28 +1457,35 @@
       "name": "British Columbia Assets and Land Corporation",
       "shortName": "BCAL",
       "kind": "crown-corporation",
-      "established": "1998-03-27",
-      "ended": "2002",
+      "established": "1998-06-01",
+      "ended": "2002-02-15",
       "becameId": "land-and-water-bc",
       "predecessorIds": [
         "wlc-developments"
       ],
       "responsible": [],
       "description": "Renamed from W.L.C. Developments in 1998 to sell surplus Crown land and administer Crown land tenures; renamed Land and Water British Columbia Inc. in 2002.",
-      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-assets-and-land-corporation"
+      "source": "https://search-bcarchives.royalbcmuseum.bc.ca/british-columbia-assets-and-land-corporation",
+      "establishedMeaning": "W.L.C. Developments Ltd. renamed, by the company’s own statements; BC Archives gives 27 March 1998, and the registry’s name history would decide",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298461",
+      "establishedLocator": "PDF p. 42: “Effective June 1, 1998, the corporation’s name changed to British Columbia Assets and Land Corporation”",
+      "endedMeaning": "renamed Land and Water British Columbia Inc.: one company throughout"
     },
     {
       "id": "greater-vancouver-transportation-authority",
       "name": "Greater Vancouver Transportation Authority",
       "shortName": "TransLink",
       "kind": "agency",
-      "established": "1998",
+      "established": "1998-10-01",
       "ended": "2007-11-29",
       "becameId": "south-coast-bc-transportation-authority",
       "predecessorIds": [],
       "responsible": [],
       "description": "Statutory regional transportation authority created in 1998 and fully in operation in April 1999, replacing BC Transit in Greater Vancouver.",
-      "source": "https://en.wikipedia.org/wiki/TransLink_(British_Columbia)"
+      "source": "https://en.wikipedia.org/wiki/TransLink_(British_Columbia)",
+      "establishedMeaning": "the first sections of its Act, 1 to 3 among them, came into force (OIC 1175/1998, B.C. Reg. 308/98); most of the rest followed on 31 March 1999",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/277227",
+      "establishedLocator": "PDF p. 4: “308/98 Sept 17/98 1998, c. 30 (Bill 36) - sections 1 to 3”"
     },
     {
       "id": "oil-and-gas-commission",
@@ -1443,32 +1514,46 @@
       "name": "British Columbia Investment Management Corporation",
       "shortName": "BCI",
       "kind": "crown-corporation",
-      "established": "1999-07-15",
+      "established": "1999-11-01",
       "ended": null,
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
       "description": "Investment manager for public-sector pension plans, created by the Public Sector Pension Plans Act of 1999 to take over assets managed by the Ministry of Finance.",
-      "source": "https://en.wikipedia.org/wiki/British_Columbia_Investment_Management_Corporation"
+      "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/276978",
+      "establishedMeaning": "established by section 16 of the Public Sector Pension Plans Act, in force that day (OIC 1441/1999, B.C. Reg. 345/99); the corporation’s own first report gives the same day",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/276978",
+      "establishedLocator": "PDF p. 70: “in force November 1, 1999”",
+      "otherSources": [
+        "https://en.wikipedia.org/wiki/British_Columbia_Investment_Management_Corporation",
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/291467"
+      ]
     },
     {
       "id": "bc-pension-corporation",
       "name": "British Columbia Pension Corporation",
       "kind": "agency",
-      "established": "2000",
+      "established": "2000-03-01",
       "ended": null,
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
       "description": "Pension administration agent for the College, Municipal, Public Service, Teachers' and WorkSafeBC plans, created in 2000 under the Public Sector Pension Plans Act.",
-      "source": "https://en.wikipedia.org/wiki/BC_Pension_Corporation"
+      "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/277025",
+      "establishedMeaning": "established by section 5 of the Public Sector Pension Plans Act, in force that day (OIC 190/2000, B.C. Reg. 66/2000); the corporation’s 2001/02 statements date it a month later, 1 April 2000",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/277025",
+      "establishedLocator": "PDF p. 4: “sections 1 (2), 2, 4 to 6, 7 (4), 8, 9, 10 (1)”",
+      "otherSources": [
+        "https://en.wikipedia.org/wiki/BC_Pension_Corporation",
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/289939"
+      ]
     },
     {
       "id": "merit-commissioner",
       "name": "Merit Commissioner",
       "kind": "agency",
       "established": "2001",
-      "ended": "2026",
+      "ended": "2026-06-30",
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
@@ -1476,8 +1561,10 @@
       "source": "https://thetyee.ca/News/2026/02/19/BC-Quietly-Kills-Office-Merit-Based-Hiring/",
       "otherSources": [
         "https://www.bclaws.gov.bc.ca/civix/document/id/lc/billscurrent/2nd43rd:gov02-1",
-        "https://trailtimes.ca/2026/03/10/acting-merit-commissioner-selected-for-transition-to-b-c-s-public-service-agency/"
-      ]
+        "https://trailtimes.ca/2026/03/10/acting-merit-commissioner-selected-for-transition-to-b-c-s-public-service-agency/",
+        "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/346346"
+      ],
+      "endedMeaning": "sections 5.01 to 5.14 of the Public Service Act were repealed (S.B.C. 2026, c. 5, s. 16; B.C. Reg. 94/2026)"
     },
     {
       "id": "fraser-health",
@@ -1581,20 +1668,23 @@
       "name": "Partnerships British Columbia",
       "shortName": "Partnerships BC",
       "kind": "crown-corporation",
-      "established": "2002",
+      "established": "2002-05",
       "ended": "2021-01",
       "becameId": "infrastructure-bc",
       "predecessorIds": [],
       "responsible": [],
       "description": "Crown corporation created in 2002 to plan and procure public-private partnership infrastructure projects; began operating as Infrastructure BC in January 2021.",
-      "source": "https://en.wikipedia.org/wiki/Partnerships_BC"
+      "source": "https://en.wikipedia.org/wiki/Partnerships_BC",
+      "establishedMeaning": "established under the Company Act; it began operating on 30 June 2002",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/303968",
+      "establishedLocator": "PDF p. 6: “Established under the Company Act in May 2002”"
     },
     {
       "id": "land-and-water-bc",
       "name": "Land and Water British Columbia Inc.",
       "shortName": "LWBC",
       "kind": "crown-corporation",
-      "established": "2002",
+      "established": "2002-02-15",
       "ended": "2006-03-31",
       "becameId": null,
       "predecessorIds": [
@@ -1608,14 +1698,17 @@
         "https://www.bcbudget.gov.bc.ca/2005_sept_update/bfp/3_three-year_fiscal_plan.htm"
       ],
       "endedMeaning": "dissolved, as the Registrar's notice records under that day (company 0258741). Its responsibilities were stated as transferred to eight ministries effective 30 September 2005",
-      "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn0330fin0706"
+      "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/corpreg/corpreg/crpn0330fin0706",
+      "establishedMeaning": "British Columbia Assets and Land Corporation renamed: one company throughout",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/298461",
+      "establishedLocator": "PDF p. 42: “on February 15, 2002, the company name changed to Land and Water”"
     },
     {
       "id": "bc-transmission-corporation",
       "name": "British Columbia Transmission Corporation",
       "shortName": "BCTC",
       "kind": "crown-corporation",
-      "established": "2003",
+      "established": "2003-05-02",
       "ended": "2010-07-05",
       "becameId": "bc-hydro",
       "predecessorIds": [],
@@ -1624,9 +1717,9 @@
       "source": "https://en.wikipedia.org/wiki/BC_Transmission_Corporation",
       "endedMeaning": "drawn until its shares, employees and specified property and obligations passed to BC Hydro under Part 7 of the Clean Energy Act, in force that day. The company itself was not dissolved: BC Hydro lists it among its dormant subsidiaries on 31 March 2025",
       "endedSource": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/10022_01",
-      "establishedMeaning": "the year its statute took effect (25 July 2003) and it began operating (1 August 2003); its incorporation day is not recovered",
-      "establishedSource": "https://www.bcbudget.gov.bc.ca/2004/sp/crownagency/bchydro.pdf",
-      "establishedLocator": "BC Hydro Service Plan 2004/05-2006/07, Relationship Development, Transmission Corporation: \"officially began operation on August 1, 2003\"",
+      "establishedMeaning": "incorporated, before its Act was assented to (29 May 2003); the Act took effect on 25 July 2003 and it began operating on 1 August 2003",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/309036",
+      "establishedLocator": "PDF p. 23: “The Company was incorporated on May 2, 2003 and commenced operation on August 1, 2003 under the Transition Agreement”",
       "otherSources": [
         "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03044_pit",
         "https://bcbudget.gov.bc.ca/Annual_Reports/2024_2025/pdf/agency/bchydro.pdf"
@@ -1672,41 +1765,52 @@
       "shortName": "BCIC",
       "kind": "agency",
       "established": "2004",
-      "ended": "2018",
+      "ended": "2018-03-15",
       "becameId": "innovate-bc",
       "predecessorIds": [
         "science-council-of-bc"
       ],
       "responsible": [],
       "description": "Crown agency formed in 2004 by merging the Advanced Science Institute BC (as Wikipedia styles it) and the Innovation and Science Council of British Columbia; renamed Innovate BC in 2018.",
-      "source": "https://en.wikipedia.org/wiki/Innovate_BC",
+      "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/227056",
       "otherSources": [
-        "https://news.gov.bc.ca/releases/2014MTICS0021-001549"
-      ]
+        "https://news.gov.bc.ca/releases/2014MTICS0021-001549",
+        "https://en.wikipedia.org/wiki/Innovate_BC"
+      ],
+      "establishedMeaning": "the year the name came into use, for the Innovation and Science Council working with the Advanced Systems Institute; the two had not legally merged, and the Council’s own history dates its legal establishment to the 2006 amendment of its Act",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/312781",
+      "establishedLocator": "PDF p. 37: “During 2004, the Innovation and Science Council of British Columbia merged with the Advanced Systems Institute of BC (\"ASI\") to operate under the name of BC Innovation Council”",
+      "endedMeaning": "renamed Innovate BC"
     },
     {
       "id": "bc-safety-authority",
       "name": "BC Safety Authority",
       "kind": "agency",
-      "established": "2004",
+      "established": "2003-05-08",
       "ended": "2017-09-20",
       "becameId": "technical-safety-bc",
       "predecessorIds": [],
       "responsible": [],
       "description": "Independent technical-safety regulator since 2004; adopted the operating name Technical Safety BC on 20 September 2017.",
-      "source": "https://www.newswire.ca/news-releases/bc-safety-authority-is-now-technical-safety-bc-646053913.html"
+      "source": "https://www.newswire.ca/news-releases/bc-safety-authority-is-now-technical-safety-bc-646053913.html",
+      "establishedMeaning": "incorporated; it took over its delegated powers on 1 April 2004",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/312602",
+      "establishedLocator": "PDF p. 29: “was incorporated on May 8, 2003 through the Safety Authority Act”"
     },
     {
       "id": "northern-development-initiative-trust",
       "name": "Northern Development Initiative Trust",
       "kind": "agency",
-      "established": "2004",
+      "established": "2004-11-01",
       "ended": null,
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
       "description": "Regional economic-development trust for central and northern B.C., created by the Northern Development Initiative Trust Act (Bill 59, introduced 6 October 2004) with proceeds from the BC Rail deal.",
-      "source": "https://www.northerndevelopment.bc.ca/about/"
+      "source": "https://www.northerndevelopment.bc.ca/about/",
+      "establishedMeaning": "the Northern Development Initiative Trust Act came into force (B.C. Reg. 483/2004)",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/276830",
+      "establishedLocator": "PDF p. 4: “c. 69 - Act in force November 1, 2004”"
     },
     {
       "id": "community-living-bc",
@@ -1726,13 +1830,16 @@
       "name": "Island Coastal Economic Trust",
       "shortName": "ICET",
       "kind": "agency",
-      "established": "2006",
+      "established": "2006-02-27",
       "ended": null,
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
       "description": "One of three provincially funded regional economic trusts, created in 2006 for Vancouver Island and the coast.",
-      "source": "https://news.gov.bc.ca/releases/2021JERI0014-000278"
+      "source": "https://news.gov.bc.ca/releases/2021JERI0014-000278",
+      "establishedMeaning": "created",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/51009",
+      "establishedLocator": "PDF p. 5: “on February 27, 2006 under Bill 7”"
     },
     {
       "id": "knowledge-network-corporation",
@@ -1790,13 +1897,19 @@
       "name": "Transportation Investment Corporation",
       "shortName": "TI Corp",
       "kind": "crown-corporation",
-      "established": "2008",
+      "established": "2008-06-25",
       "ended": null,
       "becameId": null,
       "predecessorIds": [],
       "responsible": [],
       "description": "Crown corporation established in 2008 under the Transportation Investment Act to deliver the Port Mann/Highway 1 project, later other major transportation projects.",
-      "source": "https://en.wikipedia.org/wiki/Transportation_Investment_Corporation"
+      "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/59109",
+      "establishedMeaning": "established under the Transportation Investment Act",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/59109",
+      "establishedLocator": "PDF p. 24: “was established on June 25, 2008”",
+      "otherSources": [
+        "https://en.wikipedia.org/wiki/Transportation_Investment_Corporation"
+      ]
     },
     {
       "id": "destination-bc",
@@ -1863,7 +1976,7 @@
       "id": "innovate-bc",
       "name": "Innovate BC",
       "kind": "crown-corporation",
-      "established": "2018",
+      "established": "2018-03-15",
       "ended": null,
       "becameId": null,
       "predecessorIds": [
@@ -1871,7 +1984,13 @@
       ],
       "responsible": [],
       "description": "Crown agency funding technology start-up and commercialization programs, renamed from the BC Innovation Council in 2018.",
-      "source": "https://en.wikipedia.org/wiki/Innovate_BC"
+      "source": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/227056",
+      "establishedMeaning": "the BC Innovation Council renamed",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/227056",
+      "establishedLocator": "PDF p. 13: “Innovate BC was established on March 15, 2018 by an amendment”",
+      "otherSources": [
+        "https://en.wikipedia.org/wiki/Innovate_BC"
+      ]
     },
     {
       "id": "bc-financial-services-authority",
@@ -1907,7 +2026,7 @@
       "name": "InBC Investment Corp.",
       "shortName": "InBC",
       "kind": "crown-corporation",
-      "established": "2021",
+      "established": "2020-09-17",
       "ended": null,
       "becameId": null,
       "predecessorIds": [],
@@ -1916,7 +2035,10 @@
       "source": "https://news.gov.bc.ca/releases/2021JERI0032-000854",
       "otherSources": [
         "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/crown-corporations"
-      ]
+      ],
+      "establishedMeaning": "the BC Immigrant Investment Fund Ltd., incorporated on 19 September 2000, renamed InBC Investment Corp. (another page of the same report implies 16 September); its board was appointed on 6 May 2021",
+      "establishedSource": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/241079",
+      "establishedLocator": "PDF p. 30: “was created on September 17, 2020 by renaming the BC Immigrant Investment Fund Ltd.”"
     },
     {
       "id": "skilledtradesbc",

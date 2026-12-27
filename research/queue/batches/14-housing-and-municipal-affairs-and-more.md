@@ -77,12 +77,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Housing and Municipal Affairs. Official site: https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/hous.pdf
 - **What it does:** Provides information and dispute resolution for landlords and tenants under the Residential Tenancy and Manufactured Home Park Tenancy Acts.
-- **Held:** no start date; first seen 2010; names on file: residential tenancy branch (seen 2010), residential tenancy branch (seen 2015), residential tenancy branch (seen 2020), Residential Tenancy Branch (seen 2025); parents on file: Ministry of Natural Gas Development and Minister Responsible for Housing (seen 2015), Homelessness, Partnerships and Housing Supports Division, Ministry of Housing (seen 2024)
-- **Events on file:** 1974 legislation enacted; 1984 unit established; 2010 name first observed
+- **Held:** no start date; first seen 1999; names on file: residential tenancy branch (seen 2010), residential tenancy branch (seen 2015), residential tenancy branch (seen 2020), Residential Tenancy Branch (seen 2025); parents on file: Ministry of Attorney General (seen 1999), Ministry of Public Safety and Solicitor General (seen 2001), Ministry of Natural Gas Development and Minister Responsible for Housing (seen 2015), Homelessness, Partnerships and Housing Supports Division, Ministry of Housing (seen 2024)
+- **Events on file:** 1974 legislation enacted; 1984 unit established; 1999 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "Residential Tenancy Branch", "RTB", "residential tenancy branch", "residential tenancy branch", "residential tenancy branch"
 - **Questions:**
-  - A. It is already seen in 2010. Look earlier: the 2005 checkpoint, then the 2002 checkpoint, then before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1999. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 3 dated events are already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
@@ -107,12 +107,12 @@ This is a self-contained work packet for the **PofBC government atlas**, a site 
 - **Today:** under Ministry of Housing and Municipal Affairs.
 - **Collected from:** https://www.bcbudget.gov.bc.ca/2026/sp/pdf/ministry/hous.pdf
 - **What it does:** The ministry provides local services and oversees land use in the University Endowment Lands.
-- **Held:** no start date; first seen 2002; names on file: University Endowment Lands (seen 2002), University Endowment Lands (seen 2005), University Endowment Lands (seen 2010), University Endowment Lands (seen 2015), University Endowment Lands (seen 2020), University Endowment Lands (seen 2025)
-- **Events on file:** 2002 name first observed
+- **Held:** no start date; first seen 1984; names on file: University Endowment Lands (seen 2002), University Endowment Lands (seen 2005), University Endowment Lands (seen 2010), University Endowment Lands (seen 2015), University Endowment Lands (seen 2020), University Endowment Lands (seen 2025); parents on file: Ministry of Lands, Parks and Housing (seen 1984), Ministry of Lands, Parks and Housing (seen 1986), Ministry of Municipal Affairs, Recreation and Culture (seen 1988), Ministry of Municipal Affairs, Recreation and Culture (seen 1990), Ministry of Municipal Affairs, Recreation and Housing (seen 1991), Ministry of Municipal Affairs (seen 1993), Ministry of Community, Aboriginal and Women's Services (seen 2001)
+- **Events on file:** 1984 name first observed
 - **Review:** partly reviewed (documented_partial): extend the existing record, do not start again
 - **Search for:** "University Endowment Lands", "UEL"
 - **Questions:**
-  - A. It is already seen in 2002. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
+  - A. It is already seen in 1984. Look earlier: before 2002, the ministry annual reports and Estimates held by the Legislative Library. Record every source you look at, whatever the outcome; a non-match does not date a start.
   - B. Start: 1 dated event is already on file (listed above). Which, if any, is the start of this body rather than of its function or a predecessor? If none, find the Act, order in council or announcement that created it.
   - C. Names and parents: extend what is on file; fill the years between observations.
 
