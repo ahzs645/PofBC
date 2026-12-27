@@ -2,6 +2,7 @@
 // retains its own background, pole, canton, fringe and corner ornaments.
 // [badge, background, clearance x/y/x2/y2, destination x/y/width/height].
 const placements = {
+  'cha-2209-flag-2': ['cha-2209-badge-3', '222d96', [127, 55, 280, 248], [109.72, 52.219, 192.04, 215.1]],
   'cha-2322-flag-1': ['cha-2322-badge-2', '111962', [142, 64, 270, 240], [146.7, 69.3, 120.7, 162.4]],
   'cha-1394-flag-1': ['cha-1394-badge-2', '1a569d', [187, 55, 339, 226], [189.79, 55.01, 140.6, 172.78]],
   'cha-350-flag-1': ['cha-350-badge-2', '1d62b9', [208, 82, 360, 251], [213.93, 85.64, 135.6, 161.48]],
@@ -13,6 +14,9 @@ const placements = {
 }
 
 const families = [
+  ['Bald eagle', 'cha-675-flag-2', 'cha-675-badge-3'],
+  ['Houses, chain and dogwood', 'cha-914-flag-1', 'cha-914-badge-2'],
+  ['Canton of the arms', 'cha-1507-flag-2', 'cha-1508-flag-1'],
   ['Port Moody arms', 'port-moody-full-2018', 'port-moody-bailey-1988', 'port-moody-simplified-colour-2024', 'port-moody-simplified-mono-2020'],
   ['Four hearts', 'cha-1690-badge-3', 'cha-1690-flag-2', 'cha-1690-arms-1'],
   ['Swan', 'cha-1321-flag-2', 'cha-1321-flag-3'],
@@ -41,9 +45,11 @@ const colourways = {
     inks: 'ffffff 5d934a efc343 262626 7198c7 7d443c b0bad2 2d3965 6b727d d8dce5 8dbb67 8d939f 525451 7a8f3d c94640 bda499 486a46'
   }
 }
-export const masterFor = id => colourways[id] ? colourPrint : placements[id]?.[0]
+export const masterFor = id => id === 'cha-1508-flag-1' ? 'cha-1507-flag-2'
+  : colourways[id] ? colourPrint : placements[id]?.[0]
 
 export function fromMaster(id, master) {
+  if (id === 'cha-1508-flag-1') return westVancouver(master)
   const layout = colourways[id]
   if (!layout) return fittedBadge(id, master)
   const ink = layout.inks.split(' ')
@@ -65,6 +71,14 @@ function fittedBadge(id, badge) {
     .replaceAll('id="', 'id="badge-').replaceAll('url(#', 'url(#badge-')
   let group = '  <g id="badge" data-source="' + key + '" data-sha256="' + badge.sha256 +
     '" transform="' + transform + '">' + content + '  </g>\n'
+  // Only the badge above the title ribbon appears in this impression.
+  // Clip the wreath above the returning scroll. Retain the dogwood tip.
+  if (id === 'cha-2209-flag-2') {
+    group = group.replace(/<g aria-label="BRITISH COLUMBIA SHERIFF SERVICE"[\s\S]*?<\/g>/, '')
+    const edge = 'M125 50H282V207H263L262 216L258 217L254 225L246 224L243 233L235 232L231 237L219 237L218 240L200 242L192 240L183 236L174 235L165 230L157 221L153 214L145 210H125Z'
+    group = '  <clipPath id="wreath"><path d="' + edge + '"/></clipPath>\n' +
+      '  <g clip-path="url(#wreath)">\n' + group + '  </g>\n'
+  }
   // Port Coquitlam prints its three salmon on a plain white circle. The
   // thin red perimeter of the stand-alone badge is absent from the flag.
   if (id === 'cha-1644-flag-2') {
@@ -80,4 +94,18 @@ function fittedBadge(id, badge) {
     },
     add: group
   }
+}
+
+// Both grants describe the West Vancouver arms. The second print
+// compresses the square banner to the aspect of its blue flag's canton.
+function westVancouver(master) {
+  const content = master.svg.split('</desc>')[1].split('</svg>')[0]
+    .replaceAll('id="', 'id="canton-').replaceAll('url(#', 'url(#canton-')
+  return { full: `  <path fill="#074782" stroke="#191d3a" stroke-width="2.3" d="M14.6 13.2H387.4L386.8 233.7L12.9 234.7Z"/>
+  <path fill="#f3ede0" d="M14.1 13H199V128H14Z"/>
+  <clipPath id="panel"><path d="M14 13H199V128H14Z"/></clipPath>
+  <g id="banner" data-master="cha-1507-flag-2" data-master-sha256="${master.sha256}" clip-path="url(#panel)">
+    <g transform="matrix(.757 -.001 -.002 .457 -1.6 4.3)">${content}</g>
+  </g>
+  <path stroke="#18203e" fill="none" stroke-width="1.65" d="M14.6 12.8L199.5 13.3L198.7 128L13.8 127.5Z"/>` }
 }

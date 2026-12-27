@@ -10,6 +10,15 @@ const deg = Math.PI / 180
 const ink = hex => [1, 3, 5].map(n => parseInt(hex.slice(n, n + 2), 16))
 const number = n => +n.toFixed(3)
 const badges = {
+  'cha-2209-badge-3': {
+    paper: '#ffffff', ink: '#0f2878', font: bold,
+    arcs: [
+      ['HONOUR', 237.9, 295, 100.3, -155.4, -81.5, 20.4],
+      ['INTEGRITY', 237.9, 295, 100.3, -69, 23.6, 20.5],
+      ['COMMITMENT', 237.9, 295, 100.3, 36.2, 156.2, 20.5],
+      ['BRITISH COLUMBIA SHERIFF SERVICE', 237.3, 1021.3, 533, -16.4, 16.35, 12.5]
+    ]
+  },
   'cha-357-badge-3': {
     paper: '#ffffff', ink: '#124a91', font: bold,
     arcs: [
@@ -40,7 +49,7 @@ const badges = {
     ]
   },
   'cha-350-badge-2': {
-    paper: '#ffffff', ink: '#1e61b4', outline: '#472d26', weight: 1.7, font: bold,
+    paper: '#ffffff', ink: '#ffffff', outline: '#472d26', weight: 2.32, font: bold,
     arcs: [
       ['COURAGE', 253, 284, 118.3, -159, -72, 19.8],
       ['INTEGRITY', 253, 284, 117.4, -34.5, 34.5, 18.6],
@@ -119,10 +128,11 @@ function clearRing(id, image, spec) {
   const paper = ink(spec.paper)
   for (const [, cx, cy, radius, from, to, height] of spec.arcs) {
     const sign = Math.sign(radius)
+    const sheriff = id === 'cha-2209-badge-3'
     const port = id === 'cha-350-badge-2' && radius < 200
     const vpd = id === 'cha-113-badge-1'
     const service = id === 'cha-357-badge-3'
-    const gap = service ? (radius > 200 ? 16 : 13.35) : height / 2 + (spec.weight ?? 0) / 2 + 2.3
+    const gap = sheriff ? (radius > 300 ? 9.45 : 14.7) : service ? (radius > 200 ? 16 : 13.35) : height / 2 + (spec.weight ?? 0) / 2 + 2.3
     const escape = 3 / Math.abs(radius) / deg
     for (let row = 0; row < info.height; row++) {
       for (let col = 0; col < info.width; col++) {
@@ -142,6 +152,7 @@ function clearRing(id, image, spec) {
         const x = (row * info.width + col) * 4
         // The lettering in these upper rings flanks the projecting corners
         // of the shield, which meet the inner edge of the letter band.
+        if (sheriff && row >= 224 && row < 330 && col >= 167 && col <= 308 && radius < 200) continue
         if (service && row < 235 && col >= 157 && col <= 336 && row >= 202.8 && row < 230) continue
         if (port && row < 249 && col > 168 && col < 341) {
           const dx = Math.abs(col - 255)
@@ -150,7 +161,7 @@ function clearRing(id, image, spec) {
         if (id === 'cha-2322-badge-2' && row >= 259 && row <= 320 && col >= 148 && col < 342) continue
         if (vpd && row >= 217 && row <= 276 && col >= 150 && col < 330) continue
         if (id === 'cha-3642-badge-3' && row >= 194 && row < 259 && col >= 150 && col < 339) continue
-        data.set(paper, x)
+        data.set(sheriff && radius > 300 ? [23, 42, 131] : paper, x)
         data[x + 3] = 255
       }
     }
@@ -200,8 +211,14 @@ function type(spec, [label, cx, cy, radius, from, to, height], row) {
     return '    <path id="inscription-' + row + '-' + (i + 1) + '" transform="translate(' + number(x) + ' ' + number(y) +
       ') rotate(' + number(angle * sign) + ')" d="' + outline + '"/>'
   })
+  const colour = spec === badges['cha-2209-badge-3'] && row === 4 ? '#e3bf60' : spec.ink
   const stroke = spec.outline ? ' paint-order="stroke" stroke-linejoin="round" stroke="' + spec.outline + '" stroke-width="' + spec.weight + '"' : ''
-  return '  <g aria-label="' + label + '" fill="' + spec.ink + '"' + stroke + '>\n' + letters.filter(Boolean).join('\n') + '\n  </g>'
+  // A blue offset impression sits behind the white outlined capitals.
+  const shade = spec === badges['cha-350-badge-2']
+    ? '  <g aria-hidden="true" transform="translate(1.4 1.7)" fill="#1e61b4" stroke="#1e61b4" stroke-width="3.3">' +
+      letters.join('').replace(/ id="[^"]+"/g, '') + '</g>\n'
+    : ''
+  return shade + '  <g aria-label="' + label + '" fill="' + colour + '"' + stroke + '>\n' + letters.filter(Boolean).join('\n') + '\n  </g>'
 }
 
 // The tops of the shields stand proud of the text bands. Follow the
@@ -214,6 +231,7 @@ const bands = {
   </g>`,
   'cha-350-badge-2': `  <g id="upper-ring">
     <path fill="#ffffff" d="M138 221A132.5 132.5 0 0 1 368.5 221L345 230L339 189Q301 211 255 185Q209 213 171 189L168 228Z"/>
+    <path fill="none" stroke="#2164b0" stroke-width="6.6" d="M145 218A128.5 128.5 0 0 1 362 218"/>
     <path fill="none" stroke="#35262a" stroke-width="1.6" d="M202 201Q260 166 306 201Q276 202 255 186Q237 201 202 201Z"/>
     <path fill="none" stroke="#1b1a21" stroke-width="4.8" stroke-linejoin="round" d="M171 226V189Q214 218 255 186Q292 218 339 189V226L339 241M171 229V242"/>
     <path fill="#ffffff" stroke="#36242b" stroke-width="1.7" d="M129 247L153 254Q155 240 165 229L143 216Q133 228 129 247ZM361 216Q372 230 377 245L354 252Q350 239 343 230Z"/>

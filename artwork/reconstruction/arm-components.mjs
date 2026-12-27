@@ -6,6 +6,7 @@ import { fromMaster } from './arm-shares.mjs'
 import { portMoody } from './port-moody.mjs'
 import { mottoScroll } from './arm-scrolls.mjs'
 import { simonFraser } from './fraser.mjs'
+import { municipalDevice } from './municipal-devices.mjs'
 import { conservation } from './conservation.mjs'
 
 const repeat = (n, render) => Array.from({ length: n }, (_, i) => render(i)).join('\n')
@@ -160,7 +161,7 @@ const parts = {
 export async function drawArm(options) {
   const { id, source, title, note, settings } = options
   const component = options.master ? fromMaster(id, options.master)
-    : parts[id] ?? simonFraser(id) ?? conservation(id) ?? mottoScroll(id) ?? policeInscription(id) ?? portMoody(id, options.motto)
+    : parts[id] ?? municipalDevice(id) ?? simonFraser(id) ?? conservation(id) ?? mottoScroll(id) ?? policeInscription(id) ?? portMoody(id, options.motto)
   if (!component) return draw(options)
   if (component.full) {
     const { native, bytes, width, height } = await decode(source, {})
