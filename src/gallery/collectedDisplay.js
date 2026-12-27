@@ -824,12 +824,12 @@ export const COLLECTED_DISPLAY = {
  "rbcm-2003-square": {
   "light": {
    "file": "identity-display/rbcm-2003-square.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/rbcm-2003-square.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -1460,72 +1460,72 @@ export const COLLECTED_DISPLAY = {
  "pge-circular-script-monogram-1935-rebuilt": {
   "light": {
    "file": "identity-display/pge-circular-script-monogram-1935-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/pge-circular-script-monogram-1935-rebuilt.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
  "pge-caribou-rolling-stock-1945-rebuilt": {
   "light": {
    "file": "identity-display/pge-caribou-rolling-stock-1945-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/pge-caribou-rolling-stock-1945-rebuilt.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
  "pge-caribou-corporate-light-1946-rebuilt": {
   "light": {
    "file": "identity-display/pge-caribou-corporate-light-1946-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/pge-caribou-corporate-light-1946-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "pge-caribou-corporate-bold-1948-rebuilt": {
   "light": {
    "file": "identity-display/pge-caribou-corporate-bold-1948-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/pge-caribou-corporate-bold-1948-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "pge-caribou-rolling-stock-mid1946-rebuilt": {
   "light": {
    "file": "identity-display/pge-caribou-rolling-stock-mid1946-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/pge-caribou-rolling-stock-mid1946-rebuilt.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
  "pge-caribou-passenger-roman-1947-rebuilt": {
   "light": {
    "file": "identity-display/pge-caribou-passenger-roman-1947-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/pge-caribou-passenger-roman-1947-rebuilt.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
@@ -1556,12 +1556,12 @@ export const COLLECTED_DISPLAY = {
  "pge-scenic-route-brochure-logo-rebuilt": {
   "light": {
    "file": "identity-display/pge-scenic-route-brochure-logo-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/pge-scenic-route-brochure-logo-rebuilt.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -1712,12 +1712,12 @@ export const COLLECTED_DISPLAY = {
  "bc-steamship-round-logo": {
   "light": {
    "file": "identity-display/bc-steamship-round-logo.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/bc-steamship-round-logo.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
@@ -2295,24 +2295,24 @@ export const COLLECTED_DISPLAY = {
  "fvhr-emblem-colour": {
   "light": {
    "file": "identity-display/fvhr-emblem-colour.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/fvhr-emblem-colour.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
  "fvhr-emblem-black": {
   "light": {
    "file": "identity-display/fvhr-emblem-black.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/fvhr-emblem-black.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
@@ -2477,12 +2477,12 @@ export const COLLECTED_DISPLAY = {
  "thompson-health-region-rebuilt-symbol-colour": {
   "light": {
    "file": "identity-display/thompson-health-region-rebuilt-symbol-colour.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/thompson-health-region-rebuilt-symbol-colour.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
@@ -4476,12 +4476,12 @@ export const COLLECTED_DISPLAY = {
  "nbcta-symbol": {
   "light": {
    "file": "identity-display/nbcta-symbol.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   },
   "dark": {
    "file": "identity-display/nbcta-symbol.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -4791,12 +4791,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-bctsn-square": {
   "light": {
    "file": "identity-display/redrawn-bctsn-square.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-bctsn-square.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -9359,12 +9359,12 @@ export const COLLECTED_DISPLAY = {
  "source-expanded-translink-t-marker-toolkit-t-marker": {
   "light": {
    "file": "identity-display/source-expanded-translink-t-marker-toolkit-t-marker.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/source-expanded-translink-t-marker-toolkit-t-marker.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -9653,12 +9653,12 @@ export const COLLECTED_DISPLAY = {
  "rd-bulkley-nechako-navy-native-2025": {
   "light": {
    "file": "identity-display/rd-bulkley-nechako-navy-native-2025.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/rd-bulkley-nechako-navy-native-2025.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true,
    "palette": true
   }
@@ -9824,12 +9824,12 @@ export const COLLECTED_DISPLAY = {
  "rd-east-kootenay-mountain-emblem": {
   "light": {
    "file": "identity-display/rd-east-kootenay-mountain-emblem.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   },
   "dark": {
    "file": "identity-display/rd-east-kootenay-mountain-emblem.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -10199,12 +10199,12 @@ export const COLLECTED_DISPLAY = {
  "rd-sunshine-coast-website": {
   "light": {
    "file": "identity-display/rd-sunshine-coast-website.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/rd-sunshine-coast-website.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true,
    "fillsHoles": true
   }
@@ -11362,7 +11362,7 @@ export const COLLECTED_DISPLAY = {
   },
   "dark": {
    "file": "identity-display/municipal-cumberland-official-community-plan-2014-colour-crest.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true,
    "field": true
   }
@@ -11972,12 +11972,12 @@ export const COLLECTED_DISPLAY = {
  "metchosin-district-seal-colour-reconstruction": {
   "light": {
    "file": "identity-display/metchosin-district-seal-colour-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/metchosin-district-seal-colour-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -13159,12 +13159,12 @@ export const COLLECTED_DISPLAY = {
  "vancouver-fire-rescue-2018": {
   "light": {
    "file": "identity-display/vancouver-fire-rescue-2018.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/vancouver-fire-rescue-2018.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -13353,13 +13353,16 @@ export const COLLECTED_DISPLAY = {
  "redrawn-source-recovered-municipal-lake-cowichan-website-logo": {
   "light": {
    "file": "identity-display/redrawn-source-recovered-municipal-lake-cowichan-website-logo.light.svg",
-   "aspect": 0.8192,
-   "recoloured": false
+   "aspect": 0.8086,
+   "recoloured": false,
+   "preserveCanvas": true
   },
   "dark": {
    "file": "identity-display/redrawn-source-recovered-municipal-lake-cowichan-website-logo.dark.svg",
-   "aspect": 0.8192,
-   "recoloured": true
+   "aspect": 0.8086,
+   "recoloured": false,
+   "preserveCanvas": true,
+   "plate": true
   }
  },
  "redrawn-source-recovered-municipal-masset-website-logo": {
@@ -13401,12 +13404,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-municipal-port-mcneill-experience-2023": {
   "light": {
    "file": "identity-display/redrawn-municipal-port-mcneill-experience-2023.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-municipal-port-mcneill-experience-2023.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -13425,12 +13428,12 @@ export const COLLECTED_DISPLAY = {
  "clearwater-love-where-u-live-profile": {
   "light": {
    "file": "identity-display/clearwater-love-where-u-live-profile.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/clearwater-love-where-u-live-profile.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -13654,60 +13657,60 @@ export const COLLECTED_DISPLAY = {
  "source-recovered-seabus-official": {
   "light": {
    "file": "identity-display/source-recovered-seabus-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/source-recovered-seabus-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "source-recovered-expo-line-official": {
   "light": {
    "file": "identity-display/source-recovered-expo-line-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/source-recovered-expo-line-official.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
  "source-recovered-millennium-line-official": {
   "light": {
    "file": "identity-display/source-recovered-millennium-line-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/source-recovered-millennium-line-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "source-recovered-canada-line-official": {
   "light": {
    "file": "identity-display/source-recovered-canada-line-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/source-recovered-canada-line-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "source-recovered-nightbus-official": {
   "light": {
    "file": "identity-display/source-recovered-nightbus-official.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/source-recovered-nightbus-official.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
@@ -15100,12 +15103,12 @@ export const COLLECTED_DISPLAY = {
  "school-district-46-strategic-plan-raven": {
   "light": {
    "file": "identity-display/school-district-46-strategic-plan-raven.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/school-district-46-strategic-plan-raven.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -16098,12 +16101,12 @@ export const COLLECTED_DISPLAY = {
  "redrawn-school-district-81-logo-current": {
   "light": {
    "file": "identity-display/redrawn-school-district-81-logo-current.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/redrawn-school-district-81-logo-current.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -16453,24 +16456,24 @@ export const COLLECTED_DISPLAY = {
  "ius-northern-u-button": {
   "light": {
    "file": "identity-display/ius-northern-u-button.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/ius-northern-u-button.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "ius-say-yes-button": {
   "light": {
    "file": "identity-display/ius-say-yes-button.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/ius-say-yes-button.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
@@ -19729,12 +19732,12 @@ export const COLLECTED_DISPLAY = {
  "buy-bc-icon-colour": {
   "light": {
    "file": "identity-display/buy-bc-icon-colour.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/buy-bc-icon-colour.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true
   }
  },
@@ -19989,36 +19992,36 @@ export const COLLECTED_DISPLAY = {
  "bc-e-team-flat-reconstruction": {
   "light": {
    "file": "identity-display/bc-e-team-flat-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/bc-e-team-flat-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "bc-e-team-pin-reconstruction": {
   "light": {
    "file": "identity-display/bc-e-team-pin-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/bc-e-team-pin-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
  "bc-e-team-monochrome-reconstruction": {
   "light": {
    "file": "identity-display/bc-e-team-monochrome-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/bc-e-team-monochrome-reconstruction.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   }
  },
@@ -20149,12 +20152,12 @@ export const COLLECTED_DISPLAY = {
  "initiative-jepp-jepp-1993": {
   "light": {
    "file": "identity-display/initiative-jepp-jepp-1993.light.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": false
   },
   "dark": {
    "file": "identity-display/initiative-jepp-jepp-1993.dark.svg",
-   "aspect": 1.0,
+   "aspect": 1,
    "recoloured": true,
    "palette": true
   }
