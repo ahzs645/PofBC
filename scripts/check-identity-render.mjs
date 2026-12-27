@@ -16,7 +16,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const server = await createServer({
   root, configFile: false, plugins: [react()], base: '/PofBC/',
   optimizeDeps: { noDiscovery: true, entries: [] },
-  server: { middlewareMode: true }, appType: 'custom'
+  server: { middlewareMode: true, watch: null, ws: false }, appType: 'custom'
 })
 try {
   const components = await server.ssrLoadModule('/src/gallery/IdentityCoverage.jsx')

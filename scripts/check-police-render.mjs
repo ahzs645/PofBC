@@ -32,7 +32,7 @@ const exportsDisabled = (html) => {
 
 const server = await createServer({
   configFile: false, plugins: [react()],
-  server: { middlewareMode: true }, appType: 'custom',
+  server: { middlewareMode: true, watch: null, ws: false }, appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] }
 })
 const previousLocation = Object.getOwnPropertyDescriptor(globalThis, 'location')

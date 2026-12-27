@@ -130,7 +130,7 @@ const assertMark = (html, asset) => {
 const server = await createServer({
   root, configFile: false, plugins: [react()], base,
   optimizeDeps: { noDiscovery: true, entries: [] },
-  server: { middlewareMode: true }, appType: 'custom'
+  server: { middlewareMode: true, watch: null, ws: false }, appType: 'custom'
 })
 try {
   const { IdentitySubjectDetail } = await server.ssrLoadModule('/src/gallery/IdentityCoverage.jsx')

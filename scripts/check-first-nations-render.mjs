@@ -10,7 +10,7 @@ import react from '@vitejs/plugin-react'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const server = await createServer({ root, configFile: false, plugins: [react()], base: '/PofBC/',
-  optimizeDeps: { noDiscovery: true, entries: [] }, server: { middlewareMode: true }, appType: 'custom' })
+  optimizeDeps: { noDiscovery: true, entries: [] }, server: { middlewareMode: true, watch: null, ws: false }, appType: 'custom' })
 const previousLocation = globalThis.location
 try {
   const { FirstNationsView } = await server.ssrLoadModule('/src/nations/FirstNationsView.jsx')
