@@ -22180,5 +22180,20 @@ export const COLLECTED_DISPLAY = {
    "preserveCanvas": true,
    "palette": true
   }
+ },
+ "redrawn-district-of-port-hardy-crest": {
+  "light": {
+   "file": "identity-display/redrawn-district-of-port-hardy-crest.light.svg",
+   "aspect": 1.1578,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-district-of-port-hardy-crest.dark.svg",
+   "aspect": 1.1578,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
  }
 }

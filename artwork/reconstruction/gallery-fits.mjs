@@ -2,6 +2,9 @@
 // width, height). The surrounding photograph, rule or map is not part of a mark.
 // A placement, where needed, locates a differently framed drawing on that sheet.
 export const details = {
+  // The unmodified fire badge remains downloadable. Its roundel contains
+  // this impression of the district crest, with the ends of the ribbon visible.
+  'district-of-port-hardy-crest': { rect: [175, 184, 180, 162], placement: [175.60, 185.12, 179.12, 160.98] },
   // The white guide examples include dark margins around the printed artwork.
   'recreated-airport-cylw-guide-stacked-black': { placement: [0.17528, 0.07169, 351.648, 146.853] },
   'recreated-airport-cylw-guide-stacked-reverse': { placement: [25.15307, 11.88956, 220.22955, 92.115], paper: '#231f20' },

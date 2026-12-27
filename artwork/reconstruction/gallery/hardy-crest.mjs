@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { hash } from '../contours.mjs'
 import { inscribe } from './type-on-curve.mjs'
-import { place } from './layers.mjs'
 import motto from './hardy-motto.json' with { type: 'json' }
 
 // Work on the same 850-unit grid as the enlarged detail checks.
@@ -25,7 +26,7 @@ ${paint('hind-leg',[76,410],[166,416],['582820','a44828','c25c32','cb6736','a145
 ${paint('hock',[162,305],[208,359],['763124','b2542c','ce6238','6e3125'])}
 ${radial('neck',129,211,77,['d57645','b6552f','813728','4d2524'])}
 ${paint('horn',[127,59],[159,82],['a35631','f4c398','bd633a'])}
-${paint('right-fur',[635,225],[664,298],['bf6326','fa9849','e4792d','af4d22'])}
+${paint('right-fur',[635,225],[664,298],['ac5826','f8ac58','e18b3f','ac5226'])}
 ${paint('leg',[707,396],[773,369],['b65c2a','ef8b3e','ffab5a','d26726'])}
 ${paint('ribs',[788,550],[829,558],['e57b2a','fe9c4c','ca682b'])}
 ${paint('cedar',[305,255],[308,305],['057270','008071','005b52'])}
@@ -36,12 +37,12 @@ ${radial('deer-head',115,154,67,['d16c3d','bc5a30','823927'])}
 ${radial('lower-hoof',218,425,51,['d97344','b95830','733225'])}
 ${radial('near-paw',652,414,40,['fcac57','ef903c','bb5721'])}
 ${radial('near-arm',627,311,77,['f7994f','f18b3f','b25525'])}
-${radial('upper-face',697,122,71,['f9a35d','ea8037','bd612a'])}
+${radial('upper-face',697,122,71,['f9b45d','e49041','b66029'])}
 ${radial('brow',689,317,43,['fcaa5e','f38e3e','ae4c23'])}
-${paint('grass-tips',[672,510],[690,601],['006442','027456','005042'])}
+${paint('grass-tips',[672,510],[690,601],['24764c','34875e','146048'])}
 ${paint('small-shadow',[131,564],[105,598],['763423','db7d42','d37440'])}
-${paint('bank',[425,505],[422,653],['008169','004937','008465','00604c'])}
-${radial('hill-light',410,604,256,['008462','00805b','003c31'])}
+${paint('bank',[425,505],[422,653],['34876a','206449','4a9067','286446'])}
+${radial('hill-light',410,604,256,['65a47e','45956b','005644'])}
 ${radial('wing-metal',422,104,145,['e4b274','c48544','d9b478'])}
 </defs>`
 
@@ -126,7 +127,7 @@ function grass() {
     ${p('M131 582L113 553L152 582L145 564L172 589Q224 564 272 527Q327 573 443 561Q556 531 636 565Q683 603 752 570L795 635L398 674L109 598Z','url(#hill-light)')}
     ${p('M471 617Q544 589 533 563L549 583Q571 542 597 570Q642 527 698 570L724 598L690 607L646 621Q568 641 471 617Z','url(#grass-tips)')}
     ${p('M112 559Q167 607 223 568Q240 532 293 568Q271 533 231 537L169 584L124 558ZM430 599Q405 549 346 584Q400 560 430 599ZM693 600Q705 557 755 557Q715 549 680 587Z','#005041')}
-    ${p(blades,'#005747')}
+    ${p(blades,'#28694f')}
     ${pen('M143 551Q168 551 179 568Q172 548 161 541L186 554M205 530L213 540M234 519L250 531L243 516M705 559Q717 551 733 551M722 570L736 569M679 542L700 531',3.5,'#c8ab6e')}
   </g>`
 }
@@ -188,7 +189,7 @@ function stag() {
 function ribbon() {
   const label = 'PER-MARE-PER-TERRAS'
   let i = 0
-  const words = inscribe(label,motto,{id:'motto',fill:ink}).replace(
+  const words = inscribe(label, motto, { id: 'motto', fill: ink }).replace(
     /(<path transform="translate\([^)]*\) rotate\([^)]*\)) /g,
     (_, start) => start + (label[i++] === '-' ? ' skewX(-22) ' : ' '))
   if (i !== label.length) throw Error('Check the district inscription')
@@ -201,20 +202,115 @@ function ribbon() {
     ${pair(fold,424)}
     ${p('M41 656C30 627 77 625 82 593Q93 585 158 606Q424 694 692 606Q747 586 766 593C769 626 817 627 808 656C796 625 762 648 705 666C524 731 316 731 138 663C77 642 47 630 41 656Z','url(#scroll)',4.2)}
     ${pen('M42 646Q56 630 106 648C337 730 510 737 742 648Q795 631 805 647',1.3,'#f8c381')}
-    ${inscribe('PER-MARE-PER-TERRAS',motto,{id:'motto',fill:ink})}
+    ${words}
   </g>`
 }
 
-function supporter() { return '' }
+// The left supporter, tail and hind paw follow the district's own print.
+// Keep the right supporter's breast, foreleg and head tied to the editable
+// paths in the Port Hardy Fire Rescue crest. The transformations below map
+// that badge's central roundel onto the district illustration.
+function forequarters() {
+  const key = 'port-hardy-fire-rescue--crest'
+  const source = new URL('../../../public/fire-departments/emblem-specs.json', import.meta.url)
+  const { parts } = JSON.parse(readFileSync(source, 'utf8'))[key].spec
+  const lion = parts.slice(64, 71)
+  if (lion.length !== 7 || !lion[0].d.startsWith('M13.4 -11.4') || !lion[6].d.startsWith('M18 -20.2')) {
+    throw Error('Check the Port Hardy Fire Rescue supporter')
+  }
+  const draw = (idx, fill) => {
+    const { d, ink: stroke } = lion[idx]
+    return p(d, fill ?? lion[idx].fill ?? 'none', stroke ? Math.min(stroke[1], .34) : 0, ink)
+  }
+  return `<g id="forequarters" data-fire-emblem="${key}" data-sha256="${hash(JSON.stringify(lion))}"
+    transform="translate(424 369) scale(12.56 12.15)" fill-rule="nonzero">
+    ${draw(0, '#ed8936')}${draw(1, '#a34820')}${draw(2)}
+    ${draw(3, '#f4943f')}${draw(4)}${draw(5)}${draw(6)}
+  </g>`
+}
+
+function supporter() {
+  const claws = '#685044'
+  return `<g id="right-supporter">
+    <g id="tail">
+      ${p('M712 349Q744 407 773 412C808 419 814 388 799 370C787 354 754 347 756 380Q735 371 735 349C735 334 747 325 766 329C704 252 773 237 774 193Q773 168 795 166C785 175 802 189 795 204Q837 191 841 172C850 185 850 198 844 203Q851 222 823 237Q831 240 841 235C833 282 761 242 762 282C765 324 830 355 827 392Q824 428 787 432Q796 451 786 459C780 438 760 433 744 422L711 379Z','url(#leg)',4.4)}
+      ${p('M721 365C772 464 854 399 783 352C757 334 739 354 746 367Q724 319 786 344C740 299 732 261 767 231C784 211 808 207 840 187C840 220 806 210 787 226Q825 219 842 207C825 250 782 224 757 252C779 232 803 243 835 243C820 269 790 234 762 264Q730 290 794 345Q836 400 799 419Q771 437 721 365Z','#ef8c41')}
+      ${pen('M760 242Q776 214 797 204M841 188C843 214 806 210 789 225Q810 216 818 218Q838 213 846 198M824 237C798 243 786 224 757 254Q767 241 783 240Q812 240 824 237ZM842 237C821 271 786 232 759 267M735 349Q749 324 795 353Q763 335 741 363M773 422Q785 426 806 415M765 428L787 444',3.1)}
+      ${p('M754 313L773 329L798 349Q765 332 754 313ZM782 188C784 201 781 213 767 224L775 205Z','#9a4120')}
+    </g>
+    <g id="far-paw">
+      ${p('M680 392C672 399 637 387 624 399Q612 413 620 441L608 458Q626 453 631 459L646 478L661 470L682 486L697 442L688 405Z','url(#leg)',4.5)}
+      ${p('M680 404Q625 376 625 430Q628 415 641 415L648 434L650 418Q665 439 685 436Z','#f8a348')}
+      ${p('M613 453L621 431L635 424L643 452L661 463L644 472L630 451Z','#934724',2.6)}
+      ${pen('M624 411L631 404Q664 403 671 431M629 439Q639 437 643 463M636 431L638 438M662 434L666 456',3.4)}
+      ${p('M646 440L669 450L683 485L674 492L682 514C685 524 660 539 644 540Q630 550 598 544L579 545L565 542L553 515L563 501L570 502L577 508C607 509 622 485 654 475L641 455Z','url(#leg)',4.6)}
+      ${p('M638 450L655 460L665 478L676 485Q657 492 648 506Q625 514 603 516Q647 503 656 489L673 484L657 455Z','#f69037')}
+      ${p('M566 506L565 512Q609 523 652 486L645 496L671 485L658 509L641 517Q629 517 609 522Q600 522 599 530L571 540L562 515Z','#ae501f')}
+      ${pen('M567 503Q573 516 599 511C581 515 580 517 558 509M601 521Q635 516 651 503M654 475L668 472M659 463Q677 480 662 491L650 496L639 508Q623 514 594 518M616 519Q614 532 603 544M628 518Q624 537 614 544M637 517Q634 534 627 543M645 513Q649 533 637 540M655 509Q663 525 653 538M664 497Q680 524 663 531',3.4)}
+      ${p('M558 507C548 512 549 520 551 526L561 518L564 511ZM566 520Q556 526 564 544L574 532L572 519Z',claws,3.1)}
+      ${p('M572 518Q576 542 588 530L601 522Q599 540 590 544Q574 548 570 542Z','#6e331e',2)}
+    </g>
+    ${forequarters()}
+    <g id="breast">
+      ${p('M695 260C705 317 745 395 758 448L779 479Q799 469 811 500C837 552 813 595 773 607L757 599C781 592 786 536 763 512Q748 487 726 498C692 466 692 444 686 409Q695 357 658 312L676 254Z','url(#leg)',3.8)}
+      ${p('M679 273Q683 320 706 357C693 332 686 304 700 317L747 427Q720 424 718 399Q703 397 692 367Q683 334 666 304Z','#b65024')}
+      ${p('M728 447Q740 435 748 449L739 416Q729 388 722 388Q723 429 699 431Q706 441 714 441L709 461L728 488L725 471L758 482L742 462L746 442Z','#ffad51')}
+      ${p('M696 376Q698 417 710 437Q701 466 731 492L723 476L759 496L776 505L784 545Q780 517 768 513L745 498L724 505C693 474 685 415 696 376Z','#8b3f24',2)}
+      ${p('M757 473L780 481Q788 459 796 484C813 491 827 517 826 555Q824 591 791 611L765 609Q794 558 767 504Z','url(#ribs)',3.3)}
+      ${p('M777 484Q807 514 799 571L791 594Q809 535 786 500L814 531L811 514L794 487Q782 481 787 478Z','#ffb667')}
+      ${pen('M779 481Q793 487 801 498M776 487Q798 514 798 552Q798 591 774 605M788 512L808 505M796 528L818 521M804 546L824 545M803 563L825 569M797 579L816 585M789 593L802 603M722 432L713 449L716 444M695 415L699 430M758 446Q763 465 782 473M735 373Q747 404 747 422',3.5)}
+      ${p('M762 596L733 592Q721 599 717 612L740 609Q746 614 765 614L781 606L775 593Z','#a44820',3.6)}
+      ${p('M722 600Q711 602 710 615L721 611L729 601ZM741 597Q723 598 724 616L740 610Z',claws,2.9)}
+      ${p('M614 280Q609 342 593 362L548 385L564 419L585 424L585 404Q642 354 656 312L665 271Z','url(#near-arm)',3.9)}
+      ${p('M652 301C650 352 608 351 605 383Q629 339 624 328L650 288Z','#ffc472')}
+      ${pen('M621 313Q625 342 597 368M651 314Q648 341 620 358M638 307L644 324M606 370Q595 393 574 398M603 352L610 334',3.4)}
+      <g id="far-foreleg" transform="translate(14 -2)">
+        ${p('M584 247Q566 246 558 233L550 245L559 254L551 262L560 279L582 269L596 247Z','#c56a27',3.5)}
+        ${p('M561 247L551 234Q539 238 542 250L559 253M561 257Q544 252 548 266L554 264L563 269Z',claws,2.9)}
+        ${p('M571 250Q584 236 604 241L594 261L579 261Z','#feb355',2.5)}
+      </g>
+      ${p('M590 256Q591 279 609 304Q619 320 599 367Q593 384 580 401C595 398 583 422 568 422L559 435L531 423L525 411L540 390L563 385C584 346 584 321 577 291Q573 276 590 256Z','url(#near-paw)',4.4)}
+      ${p('M606 315Q599 357 580 373L588 352L590 319L585 301L594 309L598 295Z','#fdb65a')}
+      ${p('M595 270Q579 285 593 318L586 346Q582 342 582 321L576 281Z','#864021')}
+      ${pen('M578 380Q575 392 561 402M580 406L578 418M568 397Q564 411 557 417M544 395L552 405M607 302Q605 295 601 293M601 332L589 369M593 310L589 284',3.2)}
+      ${p('M537 394Q517 391 521 413Q528 406 540 408L547 395ZM545 410Q527 413 536 434L552 423L556 413ZM568 418Q549 423 558 442L568 437Z',claws,3.2)}
+    </g>
+    <g id="mane">
+      ${p('M654 175Q666 183 666 202C646 215 622 209 601 225L583 245L577 259L603 249L594 266L604 262L608 287L624 270L632 298L661 263L669 288L684 257L693 264L700 246L712 252L718 218L737 215L732 192L753 185L747 166Z','url(#right-fur)',4)}
+      ${p('M664 219C631 215 616 226 604 238L617 236L600 255L612 249L615 267L626 254L628 270Q653 258 670 232L662 258L688 235L692 214L679 198Z','#ffb85a')}
+      ${p('M681 226Q671 257 670 275L686 243L687 258L694 248L698 214L701 238L709 206L708 243L697 240L693 256L685 254L668 280L660 264L641 279L655 254Z','#994324')}
+      ${pen('M586 243Q608 226 622 229M623 267Q632 247 646 243M645 273L662 248M675 265L686 242M696 234L699 206M707 232L715 207M715 219L726 212M638 223L654 220',3.2)}
+    </g>
+    <g id="face">
+      ${p('M667 189Q660 173 661 160L650 147L649 124Q674 93 716 106L747 93L742 122L759 137L744 165L750 185L735 198L739 212L721 206L714 221L707 193L690 222L690 192Q670 205 659 211Z','url(#upper-face)',4.2)}
+      ${p('M651 127L675 112Q692 105 707 111L731 106L709 118L722 119L706 131L696 122Q678 124 662 139L653 136Z','#ffc478')}
+      ${p('M648 122Q662 111 668 118L664 129L650 134Z')}
+      ${p('M658 152Q686 156 691 149L699 154L685 167L697 177L678 193L689 182L665 182Z','#793723')}
+      ${p('M662 163L681 162L683 178L663 176Z','#34171c')}
+      ${p('M689 159Q642 155 627 143C646 175 668 169 687 170Z','#b6222f',3.1)}
+      ${p('M633 149Q653 162 671 161Q647 165 633 149Z','#ff6c64')}
+      ${p('M667 178Q679 183 688 174L684 182L673 185Z','#ffbd6b')}
+      ${p('M672 121L709 119L700 126L688 131Q679 139 672 121Z')}
+      ${p('M678 124L695 123L688 129Q680 132 678 124Z','#fff4ce')}
+      ${dot(685,126,3.9)}
+      ${dot(686,124,1.4,'#ffffff')}
+      ${p('M738 107L730 124L720 121Z','#82391d',2.5)}
+      ${p('M716 132L736 130L729 144L736 166L731 185L725 168L719 159L723 143Z','#b65c27')}
+      ${p('M698 141L707 139L706 165L701 183L699 159Z','#ffbf66')}
+      ${pen('M655 142L669 139L686 152L697 145M666 148L677 152M672 116L704 113M698 130L694 142L706 135M712 137Q703 159 708 171L702 192M727 140L721 151L727 175M740 139L735 150L738 160M729 196Q718 188 718 175M697 189L693 170M666 196Q677 205 683 187M742 127L731 126',3.3)}
+    </g>
+  </g>`
+}
 
 export const districtCrest = {
   'district-of-port-hardy-crest': {
-    notes: 'The district’s crest has a winged figure above the shield, seven trees, a shovel and pick, a fish and two supporters. The ribbon reads PER-MARE-PER-TERRAS.',
-    fidelityNote: 'Preliminary. The repeated trees, eyes, claws and fin lines are interpreted from a 509-pixel print. The ribbon uses fitted Tinos Bold. The district calls the image its crest.',
-    body({ drawing: {width,height} }) {
-      return place(`<g id="district-crest" stroke-linejoin="round" stroke-linecap="round">
+    notes: 'The district’s crest shows a winged figure, seven trees, a shovel and pick, a fish and two supporters. The ribbon reads PER-MARE-PER-TERRAS. The same crest appears inside the Fire Rescue badge. Its earlier reconstruction supplies the right supporter’s head and forequarters.',
+    fidelityNote: 'Preliminary. The district’s 509-pixel print supplied the layout. Compare the central detail of the Fire Rescue badge here. Fine lines in the figures, tools and fins are approximate. The ribbon uses fitted Tinos Bold lettering.',
+    canvas: [866, 748],
+    body() {
+      return `<g id="district-crest" transform="translate(8 6)" stroke-linejoin="round" stroke-linecap="round">
         ${palette}${grass()}${stag()}${escutcheon()}${supporter()}${crest()}${ribbon()}
-      </g>`,[0,0,width/850,height/736])
+      </g>`
     },
   },
 }
