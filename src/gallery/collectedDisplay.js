@@ -20600,5 +20600,285 @@ export const COLLECTED_DISPLAY = {
    "recoloured": true,
    "palette": true
   }
+ },
+ "redrawn-vancouver-island-north-fish-2016": {
+  "light": {
+   "file": "identity-display/redrawn-vancouver-island-north-fish-2016.light.svg",
+   "aspect": 2.6271,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-vancouver-island-north-fish-2016.dark.svg",
+   "aspect": 2.6271,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-nbcta-choices-ahead-2015": {
+  "light": {
+   "file": "identity-display/redrawn-nbcta-choices-ahead-2015.light.svg",
+   "aspect": 1.003,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-nbcta-choices-ahead-2015.light.svg",
+   "aspect": 1.003,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-tota-multicolour-2017": {
+  "light": {
+   "file": "identity-display/redrawn-tota-multicolour-2017.light.svg",
+   "aspect": 2.2314,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tota-multicolour-2017.dark.svg",
+   "aspect": 2.2314,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-tvi-wave-2017": {
+  "light": {
+   "file": "identity-display/redrawn-tvi-wave-2017.light.svg",
+   "aspect": 3.2936,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tvi-wave-2017.dark.svg",
+   "aspect": 3.2936,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-tourism-vancouver-island-signature": {
+  "light": {
+   "file": "identity-display/redrawn-tourism-vancouver-island-signature.light.svg",
+   "aspect": 3.918,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tourism-vancouver-island-signature.dark.svg",
+   "aspect": 3.918,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-tourism-vancouver-compass": {
+  "light": {
+   "file": "identity-display/redrawn-tourism-vancouver-compass.light.svg",
+   "aspect": 1.0914,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-tourism-vancouver-compass.dark.svg",
+   "aspect": 1.0914,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-backcountry-lodges-of-bc-red-2015": {
+  "light": {
+   "file": "identity-display/redrawn-backcountry-lodges-of-bc-red-2015.light.svg",
+   "aspect": 1.5333,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-backcountry-lodges-of-bc-red-2015.dark.svg",
+   "aspect": 1.5333,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-backcountry-lodges-of-bc-blbca-site": {
+  "light": {
+   "file": "identity-display/redrawn-backcountry-lodges-of-bc-blbca-site.light.svg",
+   "aspect": 1.8416,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-backcountry-lodges-of-bc-blbca-site.dark.svg",
+   "aspect": 1.8416,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-bc-ale-trail-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-bc-ale-trail-appendix-2024.light.svg",
+   "aspect": 1.1889,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-ale-trail-appendix-2024.dark.svg",
+   "aspect": 1.1889,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-bc-bird-trail-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-bc-bird-trail-appendix-2024.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-bird-trail-appendix-2024.light.svg",
+   "aspect": 1,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-gardens-bc-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-gardens-bc-appendix-2024.light.svg",
+   "aspect": 1.8862,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-gardens-bc-appendix-2024.light.svg",
+   "aspect": 1.8862,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-paddle-bc-appendix-2024": {
+  "light": {
+   "file": "identity-display/redrawn-paddle-bc-appendix-2024.light.svg",
+   "aspect": 3.5124,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-paddle-bc-appendix-2024.dark.svg",
+   "aspect": 3.5124,
+   "recoloured": true,
+   "palette": true
+  }
+ },
+ "redrawn-paddle-bc-round-patch-2024": {
+  "light": {
+   "file": "identity-display/redrawn-paddle-bc-round-patch-2024.light.svg",
+   "aspect": 0.9884,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-paddle-bc-round-patch-2024.light.svg",
+   "aspect": 0.9884,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-bc-wine-route-wr001": {
+  "light": {
+   "file": "identity-display/redrawn-bc-wine-route-wr001.light.svg",
+   "aspect": 0.8004,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-wine-route-wr001.light.svg",
+   "aspect": 0.8004,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-bc-wine-route-wr002": {
+  "light": {
+   "file": "identity-display/redrawn-bc-wine-route-wr002.light.svg",
+   "aspect": 0.833,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-bc-wine-route-wr002.light.svg",
+   "aspect": 0.833,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-discover-naramata-illustrated-badge": {
+  "light": {
+   "file": "identity-display/redrawn-discover-naramata-illustrated-badge.light.svg",
+   "aspect": 1.2871,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/redrawn-discover-naramata-illustrated-badge.light.svg",
+   "aspect": 1.2871,
+   "recoloured": false
+  }
+ },
+ "redrawn-queen-charlotte-visitor-centre-ad-2012": {
+  "light": {
+   "file": "identity-display/redrawn-queen-charlotte-visitor-centre-ad-2012.light.svg",
+   "aspect": 0.7222,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-queen-charlotte-visitor-centre-ad-2012.light.svg",
+   "aspect": 0.7222,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
+ },
+ "redrawn-visit-terrace-community-signature-2015": {
+  "light": {
+   "file": "identity-display/redrawn-visit-terrace-community-signature-2015.light.svg",
+   "aspect": 1.5838,
+   "recoloured": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-visit-terrace-community-signature-2015.dark.svg",
+   "aspect": 1.5838,
+   "recoloured": false
+  }
+ },
+ "redrawn-dawson-creek-art-gallery-title-2015": {
+  "light": {
+   "file": "identity-display/redrawn-dawson-creek-art-gallery-title-2015.light.svg",
+   "aspect": 9.2368,
+   "recoloured": false,
+   "preserveCanvas": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-dawson-creek-art-gallery-title-2015.dark.svg",
+   "aspect": 9.2368,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  }
+ },
+ "redrawn-north-peace-museum-2015": {
+  "light": {
+   "file": "identity-display/redrawn-north-peace-museum-2015.light.svg",
+   "aspect": 1.6407,
+   "recoloured": true,
+   "preserveCanvas": true,
+   "palette": true
+  },
+  "dark": {
+   "file": "identity-display/redrawn-north-peace-museum-2015.dark.svg",
+   "aspect": 1.6407,
+   "recoloured": false,
+   "preserveCanvas": true
+  }
  }
 }
