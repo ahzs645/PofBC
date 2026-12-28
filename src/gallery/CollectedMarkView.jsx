@@ -1,3 +1,9 @@
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
+import { RelatedArtwork } from './RelatedArtwork.jsx'
+import { additionalSources } from './artworkRelationships.js'
+import { comparisonFor } from './comparisonSources.js'
+import frames from './reconstructionFrames.json' with { type: 'json' }
+
 import { datesInText, formatDate } from '../site/dates.js'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
@@ -13,8 +19,9 @@ import vectorOptions from './vectorOptions.json' with { type: 'json' }
 import logoSources from './logoSources.json' with { type: 'json' }
 
 const PublishedSources = ({ designId }) => {
-  const sources = logoSources[designId]
-  if (!sources) return null
+  const sources = [...(logoSources[designId] ?? []), ...additionalSources(designId)]
+    .filter(({ url }, index, rows) => rows.findIndex(row => row.url === url) === index)
+  if (!sources.length) return null
   return (
     <Disclosure summary="Published sources">
       <dl className="gallery__asset-source">
@@ -22,7 +29,7 @@ const PublishedSources = ({ designId }) => {
           <div key={url}>
             <dt>{relation}</dt>
             <dd>
-              <a href={url} target="_blank" rel="noreferrer">{label}</a>
+              <a href={url} target="_blank" rel="noreferrer">{datesInText(label)}</a>
               {file && <><br /><a href={assetUrl(file)} download>Download archived {file.split('.').pop().toUpperCase()}</a></>}
             </dd>
           </div>
@@ -36,9 +43,9 @@ const PublishedSources = ({ designId }) => {
  * A collected mark. For a logo held in several layouts or colours, `setup` is the version open,
  * `choices` its controls and `title` the logo's name; one held as a single entry has its own.
  */
-export const CollectedMarkView = ({ entry, setup, choices, title }) => entry.paletteGroup
+export const CollectedMarkView = ({ entry, setup, choices, title, onChooseFile }) => entry.paletteGroup
   ? <CollectedPaletteView key={entry.id} entry={entry} choices={choices} title={title} />
-  : <SourceMarkView entry={entry} setup={setup} choices={choices} title={title} />
+  : <SourceMarkView entry={entry} setup={setup} choices={choices} title={title} onChooseFile={onChooseFile} />
 
 /** How the file was made and what the preview does to it, for the "i" beside the name. */
 export const AboutArtwork = ({ asset, display, theme }) => (
@@ -63,18 +70,13 @@ export const AboutArtwork = ({ asset, display, theme }) => (
   </dl>
 )
 
-const SourceMarkView = ({ entry, setup, choices, title }) => {
-  const [chosen, setVersion] = useState(() => {
-    const requested = new URLSearchParams(globalThis.location?.search ?? '').get('mark')
-    // A design link opens its default artwork. Individual alternate versions remain selectable.
-    if (requested === entry.id || (requested && requested === entry.asset.reconstructionOf)) return null
-    return entry.versions?.find((each) => each.id === requested)?.id ?? null
-  })
-  const version = setup ? setup.version : chosen
+const SourceMarkView = ({ entry, setup, choices, title, onChooseFile }) => {
+  const version = setup?.version
   const { name: siteTheme } = useSiteTheme()
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
   const asset = entry.versions?.find((each) => each.id === version) ?? defaultCollectedAsset(entry, theme)
+  const { drawing: reconstruction, original, frameId, frame, crop, paper, reverse, note: comparisonNote } = comparisonFor(entry, asset) ?? {}
   const study = !entry.asset.isVector && vectorOptions[asset.id]
   const specimenDate = parseSpecimenDate(specimenDateOf(asset))
   // A reprint's own date, beside the use it reports.
@@ -134,8 +136,9 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
               type="button"
               aria-pressed={each.id === asset.id}
               onClick={(event) => {
-                if (each.id !== asset.id) holdScrollFrom(event)
-                setVersion(each.id)
+                if (each.id === asset.id) return
+                holdScrollFrom(event)
+                onChooseFile(each.id)
               }}
             >
               {each.versionLabel}
@@ -158,6 +161,22 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
         </div>
       ) : preview}
       <p>{datesInText(asset.notes)}</p>
+      <RelatedArtwork id={entry.id} />
+      {reconstruction?.references?.map(({ label, url }) => <p className="gallery__note" key={url}>
+        <a href={url} target="_blank" rel="noreferrer">{datesInText(label)}</a>
+      </p>)}
+      {original && (frame || frames[frameId]) && <Disclosure summary={reconstruction.badgeDetail ? 'Compare the arms with the full badge'
+        : original.url ? 'Compare the reconstruction with its reference'
+        : reconstruction.reconstruction ? 'Compare the reconstruction with the published image'
+          : reconstruction.comparedWith ? 'Compare the original outlines with the printed page'
+            : 'Compare the colour adaptation with the published image'}>
+        {() => <>
+          <p className="gallery__note">{datesInText(reconstruction.versionLabel)} · {datesInText(original.versionLabel)}</p>
+          {comparisonNote && <p className="gallery__note">{datesInText(comparisonNote)}</p>}
+          <ArtworkComparison key={frameId} source title={entry.label} initialMode="overlay" {...(frame ? { frame, crop, paper } : frames[frameId])}
+            reverse={reverse} drawing={assetUrl(reconstruction.file)} reference={original.url ?? assetUrl(original.file)} />
+        </>}
+      </Disclosure>}
       <div className="row gallery__asset-downloads">
         <a className="button" href={assetUrl(asset.file)} download>{downloadLabel} {asset.format.toUpperCase()}</a>
         {display && !display.plate && (

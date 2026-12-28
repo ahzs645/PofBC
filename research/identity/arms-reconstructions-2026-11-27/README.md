@@ -11,7 +11,7 @@ pointing to the dated specimen it follows.
 | Catalogue entry | File | Follows | Supplied as |
 | --- | --- | --- | --- |
 | `reconstruction-colour-ornate` | `reference/reconstruction-colour-ornate.svg` (SHA-256 `664e20fa…f908895`) | No. 17, the government history illustration (same drawing, cleaner print) | `historical-bc-coat-of-arms-vector-package.zip`, revision 2: 104 paths, 20 ellipses, 10 circles; no images or live text |
-| `reconstruction-monochrome-engraved` | `reference/reconstruction-monochrome-engraved.svg` (`318360e6…c8266e4967`) | No. 11, the 1935 museum report's fine engraving (printed 1936) | `BC-Historical-Coat-of-Arms-Package.zip`: 40 filled paths in 14 named groups; no images or live text |
+| `reconstruction-monochrome-engraved` | `reference/reconstruction-monochrome-engraved.svg` (`318360e6…c8266e4967`) | Compare No. 11, printed in 1936. The antler tips, crown height and scroll folds differ. The supplied reference is undated. | `BC-Historical-Coat-of-Arms-Package.zip`: 40 filled paths in 14 named groups; no images or live text |
 | `reconstruction-beanlands-colour` | `reference/reconstruction-beanlands-colour.svg` (`918849d0…e1fe67145`) | No. 5, the Beanlands line drawing (same composition; the colours are the supplied picture's) | `heraldic-emblem-vector-package.zip`: 145 paths, 51 ellipses, outlined motto; no images or live text. Its supplied picture survives only in `beanlands-colour/source-comparison.png` |
 | `reconstruction-monochrome-line` | `reference/reconstruction-monochrome-line.svg` (`e99ce07b…c2bd5ed2`) | No dated specimen in the catalogue | `historic-bc-coat-of-arms.svg` alone; its source cutout was not supplied |
 

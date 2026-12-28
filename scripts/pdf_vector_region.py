@@ -132,6 +132,11 @@ def references(node):
 def produce(recipe, document):
     page = document[recipe['page'] - 1]
     root = ET.fromstring(page.get_svg_image(text_as_path=True))
+    return select_artwork(recipe, root)
+
+
+def select_artwork(recipe, root):
+    """Use the same region and dependency rules on pages with converted gradients."""
     x0, y0, x1, y1 = recipe['region']
     excluded = {colour.lower() for colour in recipe.get('excludeFills', [])}
     tolerance = 0.5

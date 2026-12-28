@@ -96,13 +96,22 @@ const displayFor = (name, hash) => {
 // Match the exact source filename, never the order in the directory or the department slug.
 const specs = JSON.parse(readFileSync(resolve(root, 'public/fire-departments/emblem-specs.json'), 'utf8'))
 const unmatched = new Set(Object.keys(specs))
+// A download can extend beyond the original frame to preserve an outer line.
+// Place those extra margins outside the photograph for a registered overlay.
+const comparisonFrame = ({ W, H, v: [ox, oy, span], box }) => {
+  if (!box) return {}
+  const pixels = Math.max(W, H) / span
+  const [left, top, width, height] = box
+  const frame = [W, H, W * ox + left * pixels, H * oy + top * pixels, width * pixels, height * pixels]
+  return { frame: frame.map(n => +n.toFixed(4)) }
+}
 const reconstructionFor = (filename) => {
   const key = filename.slice(0, -extname(filename).length)
   if (!Object.hasOwn(specs, key)) return null
   if (!unmatched.delete(key)) fail(`${key}: ambiguous fire emblem reconstruction`)
   const file = `fire-departments/redraws/${key}.svg`
   const hash = sha256(resolve(root, 'public', file))
-  return { key, file, sha256: hash, display: displayFor(`redraw-${key}.svg`, hash) }
+  return { key, file, sha256: hash, display: displayFor(`redraw-${key}.svg`, hash), ...comparisonFrame(specs[key].spec) }
 }
 
 const FORMATS = { '.png': 'png', '.jpg': 'jpg', '.jpeg': 'jpg', '.gif': 'gif', '.webp': 'webp', '.svg': 'svg', '.pdf': 'pdf' }

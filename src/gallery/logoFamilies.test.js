@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { GALLERY_COLLECTIONS, collectionById, entriesOf, findGalleryEntry } from './collections.js'
 import {
   LOGO_APPLICATIONS, LOGO_FAMILIES, UNSETTLED_LOGOS, applicationOf, colourNamed, familyOf, isLogo, logoKeyOf,
-  nextSetup, preferredEntry, setupAt, setupsOf
+  nextSetup, preferredEntry, setupAddress, setupAt, setupsOf, versionAt
 } from './logoFamilies.js'
 
 const held = new Map(GALLERY_COLLECTIONS.map((collection) => [collection.id, new Set(entriesOf(collection).map(({ id }) => id))]))
@@ -60,11 +60,33 @@ test('an application is kept on its collection’s page, in a section of its own
   }
 })
 
+test('standalone marks keep their preferred artwork and give every source a working address', () => {
+  for (const entry of GALLERY_COLLECTIONS.flatMap(entriesOf)) {
+    if (entry.kind !== 'collected' || familyOf(entry) || entry.paletteGroup || !entry.versions) continue
+    assert.equal(versionAt(entry, entry.id), null, entry.id)
+    if (entry.asset.reconstructionOf) assert.equal(versionAt(entry, entry.asset.reconstructionOf), null)
+    for (const { id } of entry.versions) {
+      const { mark, asFile } = setupAddress({ entry, version: id })
+      assert.equal(findGalleryEntry(mark).id, entry.id)
+      assert.equal(versionAt(entry, mark, asFile), id, entry.id)
+    }
+  }
+  const seal = findGalleryEntry('energy-commission-seal')
+  assert.equal(seal.asset.id, 'redrawn-energy-commission-seal')
+  assert.equal(versionAt(seal, seal.id, true), seal.id)
+  assert.equal(versionAt(seal, 'energy-commission-seal-1973'), 'energy-commission-seal-1973')
+  assert.equal(versionAt(seal, 'fisheries-renewal-black', true), null)
+})
+
 test('a family’s page offers each file of each entry once, by layout and colour', () => {
   for (const family of LOGO_FAMILIES) {
     const entries = entriesOf(collectionById(family.collection))
     const setups = setupsOf(family, entries)
     assert.equal(new Set(setups.map(({ key }) => key)).size, setups.length, family.id)
+    for (const setup of setups) {
+      const { mark, asFile } = setupAddress(setup)
+      assert.equal(setupAt(setups, setup.entry, mark, asFile), setup, family.id + ' / ' + setup.key)
+    }
     for (const { entry } of family.members) {
       const own = entries.find(({ id }) => id === entry)
       // The address of an entry opens that entry, in its default artwork.

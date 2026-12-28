@@ -3,7 +3,11 @@
 .art-comparison__viewport[data-ground="light"] { background: #fff; }
 .art-comparison__viewport[data-ground="dark"] { background: #1d3048; }
 .art-comparison__canvas { width: calc(100% * var(--magnification)); height: calc(100% * var(--magnification)); position: relative; }
-.art-comparison__canvas img { position: absolute; inset: 5%; width: 90%; height: 90%; object-fit: contain; }
+.art-comparison__canvas img, .art-comparison__crop { position: absolute; inset: 5%; width: 90%; height: 90%; object-fit: contain; }
+/* Give both layers an opaque ground. Otherwise the source is visible through
+   open spaces in the drawing even at the slider's 100% endpoint. */
+.art-comparison__viewport[data-ground] .art-comparison__canvas,
+.art-comparison__painting { background-color: inherit; }
 .art-comparison__controls, .art-comparison__controls label, .art-comparison__blend { display: flex; align-items: center; gap: 8px; color: var(--ink-muted); font-size: 13px; }
 .art-comparison__controls { flex-wrap: wrap; justify-content: space-between; }
 .art-comparison__controls .field { margin: 0; flex: 1 0 auto; }

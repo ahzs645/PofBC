@@ -3,7 +3,7 @@
   "title": "British Columbia arms: a visual catalogue",
   "subtitle": "38 specimens, proposals, objects, reproduction treatments and reconstructions",
   "createdOn": "2026-11-14",
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-27",
   "scope": "A bounded survey of variants found in accessible public sources and the supplied document crops. Specimen count is not a count of official redesigns.",
   "datePolicy": "Design/adoption dates, object dates, report periods, imprint years, artwork dates, image publication and retrieval dates are separate. An attested use is not an introduction date.",
   "taxonomy": [
@@ -249,6 +249,62 @@
       "kind": "Policy enclosure, linked to the reconstructed page",
       "credit": "Visual Identity Program, Guidelines on the Use of Symbols, sections 1 and 2.",
       "sourceSha256": "d588b985a211454f20d85f6fd0e89b6d8c0738be9a30f15d85026aac0444f5b3"
+    },
+    {
+      "id": "S36",
+      "title": "Provincial Museum report for 1939 · page 1 · printed 1940",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1939.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "f8432970d5f34c79a78fc2884c65fb9fcf309dc828d06b8f40fd8ba35ead8e35"
+    },
+    {
+      "id": "S37",
+      "title": "Provincial Museum report for 1940 · page 1 · printed 1941",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1940.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "fd949f245ae67c6fa4fa1601d2e79c01ac08b4a4806b0e4158c313219465f9f1"
+    },
+    {
+      "id": "S38",
+      "title": "Provincial Museum report for 1941 · page 1 · printed 1942",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1941.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "7cf59fac1628cb0e606a43614a0db810089a59776d9c06ac0d6d50797ece841e"
+    },
+    {
+      "id": "S39",
+      "title": "Provincial Museum report for 1942 · page 1 · printed 1943",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1942.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "b6c9f2d4427f584c6a97dbd7c720f7e3d1f39a35f3cd19f7d99e921916c05077"
+    },
+    {
+      "id": "S40",
+      "title": "Provincial Museum report for 1944 · page 1 · printed 1945",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1944.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "f71efa1e43a9a8a6d67e29eac38d26a224cf843a504a6253c6e0e451a510ef18"
+    },
+    {
+      "id": "S41",
+      "title": "Provincial Museum report for 1950 · page 1 · printed 1951",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1950.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "cdf9b75efd4d7ec8080624d330545fd90ffcc8b7260ac7d150f58a08f445f22c"
+    },
+    {
+      "id": "S42",
+      "title": "Provincial Museum report for 1968 · page 1 · printed 1969",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1968.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "b1105749728d3e436c2a8a7ba2b9551d53f08c5e45252f85bf3074259ed073f4"
+    },
+    {
+      "id": "S43",
+      "title": "Provincial Museum report for 1969 · page 1",
+      "url": "https://rbcm.ca/wp-content/uploads/2025/07/annual_report_1969.pdf#page=1",
+      "kind": "Comparative print · Royal BC Museum archive",
+      "sourceSha256": "2d27e2385d18cf439a70062b613a05cfb3814bcb9d10ce2db242ad66c849730a"
     }
   ],
   "entries": [
@@ -403,7 +459,7 @@
       "section": "02 · The 1895 arms",
       "dateLabel": "1897 window · modern photograph",
       "classification": "Dated physical rendition",
-      "description": "The older shield is rendered in glass, with the motto wrapped around it and the supporters integrated into the window’s ornament.",
+      "description": "The older shield is rendered in glass, with an ornamented circular border. The motto runs across a scroll below three roses.",
       "datingNote": "The Legislature dates the commissioned window to the 1897 Diamond Jubilee. It preserves the 1895 design family.",
       "imagePath": "reference/diamond-jubilee-window.jpg",
       "sources": [
@@ -427,7 +483,7 @@
       "section": "02 · The 1895 arms",
       "dateLabel": "1890s chair and canopy · photo published 2012",
       "classification": "Carved rendition",
-      "description": "The arms become a wooden relief: broad antlers, rounded supporters and deep scrollwork. The shield retains the original sun-above-flag arrangement.",
+      "description": "The carved wooden relief has rounded supporters and deep scrollwork. The shield retains the original sun-above-flag arrangement.",
       "datingNote": "Official history dates the chair and canopy to the 1890s and credits Muirhead & Mann; the precise carving year is not established.",
       "imagePath": "reference/speakers-chair.jpeg",
       "sources": [
@@ -510,7 +566,10 @@
       "datingNote": "A dated use of this drawing; its introduction date and artist are unknown.",
       "imagePath": "reference/museum-report-1935.png",
       "sources": [
-        "S15"
+        "S15",
+        "S36",
+        "S37",
+        "S38"
       ],
       "designFamily": "1906-shield-with-assumed-full-arms",
       "visualSha256": "8d7c9a61159d2c97fe6af0bdd4e8e47c58fae9154290517372ec664d90e8e1fe",
@@ -568,7 +627,8 @@
       "datingNote": "The dated report documents use, not a new grant or adoption.",
       "imagePath": "reference/museum-report-1952.png",
       "sources": [
-        "S17"
+        "S17",
+        "S42"
       ],
       "designFamily": "1906-shield-with-assumed-full-arms",
       "visualSha256": "7f49aa9c8401f3524cd2bf9e084f562c00b000933c7e362df8646bad82274838",
@@ -597,7 +657,8 @@
       "datingNote": "Broad family match; identical master or printing block not established.",
       "imagePath": "reference/museum-report-1960.png",
       "sources": [
-        "S18"
+        "S18",
+        "S42"
       ],
       "designFamily": "1906-shield-with-assumed-full-arms",
       "visualSha256": "467b14df6ff4d718871cddcf78f232149b1b56887e834671ce67a68d4cc5e219",
@@ -626,7 +687,8 @@
       "datingNote": "The title page of the same report supplies the arms-only counterpart.",
       "imagePath": "reference/recreation-conservation-report-1970-cover.png",
       "sources": [
-        "S19"
+        "S19",
+        "S43"
       ],
       "designFamily": "1906-shield-with-assumed-full-arms",
       "visualSha256": "4d554129324d0ecb85b16925a774e8326eed0bb913013d71c37e27a8441943b1",
@@ -655,7 +717,8 @@
       "datingNote": "A layout difference within one publication, not a separate historical arms design.",
       "imagePath": "reference/recreation-conservation-report-1970-title.png",
       "sources": [
-        "S19"
+        "S19",
+        "S42"
       ],
       "designFamily": "1906-shield-with-assumed-full-arms",
       "visualSha256": "145f4e28629379bd61b30d3c7e4aee381fdbaa38e223e4709c50c7be5bb309dc",
@@ -753,7 +816,8 @@
       "imagePath": "reference/supplied-government-caption.png",
       "sources": [
         "S20",
-        "S30"
+        "S30",
+        "S43"
       ],
       "designFamily": "1906-shield-with-assumed-full-arms",
       "visualSha256": "0c39ca67b02f5a47993c011784ace052c3c5a74f5ae957eb45b3fc6223479f10",
@@ -808,7 +872,8 @@
       "datingNote": "Ceremony dated 15 October 1987. The report plate is not a verified original signed warrant.",
       "imagePath": "reference/full-1987-period-report.png",
       "sources": [
-        "S21"
+        "S21",
+        "S07"
       ],
       "designFamily": "1987-full-arms",
       "visualSha256": "f4eedbbaeb7ef847694f599e1ada6b14d6c86595fed9f5c6835ca8a313a7bded",
@@ -1251,7 +1316,8 @@
       "credit": "Vector reconstruction supplied to the project (revision 2); reference and build sources in research/identity/arms-reconstructions-2026-11-27/colour-ornate",
       "imagePath": "reference/reconstruction-colour-ornate.svg",
       "sources": [
-        "S01"
+        "S01",
+        "S07"
       ],
       "visualSha256": "664e20faf1eac3bb0a8320ff25c3aa0d4151b1d069d6a375644ac1bf5f908895",
       "follows": "old-full-arms-government"
@@ -1265,13 +1331,15 @@
       "id": "reconstruction-monochrome-engraved",
       "catalogueNumber": 34,
       "title": "Engraved monochrome reconstruction",
-      "dateLabel": "Reconstruction supplied 2026 · drawing as printed 1936",
-      "description": "A black-and-white vector redraw of the fine engraved achievement: low open crown, slender stag and ram, narrow shield and long forked scroll. It follows the same engraving as no. 11, the 1935 museum report printed in 1936; the 18 motto letters are outlined from the drawing, not set in a font.",
-      "datingNote": "The reconstruction dates from November 2026. The matching engraving is dated by its 1936 printing, not by any adoption.",
+      "dateLabel": "Reconstruction supplied 2026 · reference undated",
+      "description": "A black-and-white redraw of a supplied engraving with 18 individually outlined motto letters. Compare the forked scroll with no. 11 in the 1935 museum report. The antler tips, crown and folds of the ribbon differ between the two drawings.",
+      "datingNote": "The reconstruction dates from November 2026. The 1936 imprint dates the museum example alone.",
       "credit": "Vector reconstruction supplied to the project; notes and reference in research/identity/arms-reconstructions-2026-11-27/monochrome-engraved",
       "imagePath": "reference/reconstruction-monochrome-engraved.svg",
       "sources": [
-        "S15"
+        "S15",
+        "S39",
+        "S40"
       ],
       "visualSha256": "318360e6dba18411bc617f782246df6117d0d65d8666cff3fa241d8c266e4967",
       "follows": "museum-report-1935"
@@ -1327,7 +1395,10 @@
       "datingNote": "The reconstruction dates from December 2026. Its main reference is a generated picture and dates nothing; the historical printing that guided the scroll tail is unidentified and undated.",
       "credit": "Vector reconstruction supplied to the project as the historical right-ribbon variant (429 paths, no images or live text); references, rebuild sources and checks in research/identity/arms-reconstructions-2026-12-01/hatched-line",
       "imagePath": "reference/reconstruction-hatched-line.svg",
-      "sources": [],
+      "sources": [
+        "S41",
+        "S42"
+      ],
       "visualSha256": "3176f0cacf6024fc9c84c49157e14c2668a53dfab4e6438c346074cb7671159d"
     },
     {

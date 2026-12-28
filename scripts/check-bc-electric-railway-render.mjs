@@ -94,7 +94,13 @@ const assertMark = (html, asset) => {
   // A design that opens on its redrawing says so.
   if (asset.reconstruction) {
     assert.ok(html.includes(`identity-display/${asset.id}.`), asset.id)
-    assert.match(html, /The download is the reconstruction, not original artwork\./)
+    assert.ok(html.includes(`href="${base}${asset.file}" download`), asset.id)
+    if (asset.preliminary) {
+      assert.match(html, /This drawing is an approximation/)
+      assert.match(html, /Download preliminary drawing SVG/)
+    } else {
+      assert.match(html, /The download is the reconstruction, not original artwork\./)
+    }
     return
   }
   assert.ok(html.includes(`src="${base}${asset.file}"`), asset.id)
@@ -156,7 +162,7 @@ try {
       collection: sharedCollection, theme, onOpen() {}, href: `?view=gallery&logos=${sharedCollection.id}`
     })), `shared identity collection card: ${theme}`)
     assert.ok(card.includes(`src="${base}${shownFile(BCE_SCRIPT_CLEAN_LOGO)}`), 'collection cover must use the cleaner documented script specimen')
-    assert.match(card, /8 artwork files/)
+    assert.match(card, /9 artwork files/)
     assert.match(card, /Private-era specimens · 1946–1959/)
     assert.match(card, /href="\?view=gallery&amp;logos=collected-bc-electric-historical-identity"/)
     assert.ok(!card.includes(BCER_HANDBILL.file))
@@ -185,6 +191,12 @@ try {
   for (const entry of [...collectedEntriesOf(BCER_ID), ...collectedEntriesOf(BCE_IDENTITY_ID)]) {
     const direct = renderToStaticMarkup(React.createElement(CollectedMarkView, { entry }))
     assertMark(validateAssets(direct, entry.id), entry.asset)
+    if (entry.id === BCE_INITIALS_LOGO.id) {
+      const published = renderToStaticMarkup(React.createElement(CollectedMarkView, {
+        entry, setup: { version: BCE_INITIALS_LOGO.id }
+      }))
+      assertMark(validateAssets(published, BCE_INITIALS_LOGO.id), BCE_INITIALS_LOGO)
+    }
     const linked = renderGallery(`?view=gallery&logos=collected-${entry.owner}&mark=${entry.id}`)
     assertMark(linked, entry.asset)
     assert.ok(linked.includes(`subject=${entry.owner}`))

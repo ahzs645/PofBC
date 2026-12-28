@@ -1,4 +1,5 @@
 import specimens from './bearAwareSpecimens.json' with { type: 'json' }
+import { fittedPrint } from './fittedPrint.js'
 import {
   bearAwareArchive, bearAwareFolder, bearAwareMarkId, bearAwareReport,
   bearAwareWindowId, bearAwareWindowTitle
@@ -101,7 +102,11 @@ const componentRecord = (specimen) => {
       ? 'The paw and stacked “Be Bear Aware” lettering appear together on the checklist. The supplied SVG redraws the claw shapes and lettering by hand.'
       : 'The report crop shows the mark in its printed setting. The supplied SVG redraws its details by hand.',
     artworkNote: 'Report scan and vector reconstruction',
-    images: specimensOf(specimen, title)
+    images: specimensOf(specimen, title),
+    ...(id === bearAwareMarkId && {
+      ...fittedPrint(id, specimensOf(specimen, title)[0]),
+      links: [{ label: 'Earlier campaign drawing (SVG)', url: bearAwareFolder + specimen.file }]
+    }),
   }
 }
 

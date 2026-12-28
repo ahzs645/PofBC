@@ -27,4 +27,6 @@ for (const i of ids) {
     for (const [k, B, gg] of [[0, a, 1], [1, b, 0], [2, c, 1]]) { let I2 = sharp(B, { raw: { width: hi.w, height: hi.h, channels: 3 } }); if (gg) I2 = I2.composite([{ input: G }]); comp.push({ input: await I2.png().toBuffer(), left: k * (C + 6), top: Y }) } comp.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="16"><text x="3" y="13" font-size="13" font-weight="bold" font-family="Arial">${i}: published | ours | mismatch (red = ours too dark, magenta = ours too light)</text></svg>`), left: 0, top: Y + hi.h }); Y += hi.h + 18 }
 }
 if (out) await sharp({ create: { width: 3 * (C + 6), height: Y, channels: 3, background: '#ddd' } }).composite(comp).png().toFile(out);
+// A targeted merge must only update the scores for the emblems under review.
+if (!all && arg('--json')) fs.writeFileSync(arg('--json'), JSON.stringify(res));
 if (all) { fs.writeFileSync(arg('--json') || 'overlap.json', JSON.stringify(res)); const v = Object.values(res), q = k => v.map(r => r[k]).sort((a, b) => a - b); console.log('median colour overlap', q('iou')[v.length >> 1], 'worst', Object.entries(res).sort((a, b) => a[1].iou - b[1].iou).slice(0, 25).map(([i, r]) => `${i}:${r.iou}`).join(' '), '| median clearly wrong', q('miss')[v.length >> 1]) }

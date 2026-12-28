@@ -1,8 +1,11 @@
+import { linksForFireEmblem } from '../site/fireArtwork.js'
 import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { placesForRecord } from '../places/localObjects.js'
 import { datesInText, formatDate } from '../site/dates.js'
 import { useEffect, useState } from 'react'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
+import { Disclosure } from '../site/Disclosure.jsx'
 import { Segmented } from '../site/Segmented.jsx'
 import { SiteLink } from '../site/navigation.jsx'
 import { ExternalLink, SourceList } from '../site/SourceList.jsx'
@@ -101,8 +104,16 @@ const Emblem = ({ logo }) => {
       <div className="fire__artwork-links">
         {redrawn ? drawing : published}
         {redrawn ? published : drawing}
+        {linksForFireEmblem(logo.id).map(({ title, to }) => (
+          <SiteLink key={title} to={to}>{datesInText(title)} →</SiteLink>
+        ))}
         {reconstruction && <a href={`${studio}#${reconstruction.key}`}>Edit in emblem studio →</a>}
       </div>
+      {reconstruction && <Disclosure summary="Compare the original and reconstruction" className="fire__comparison">
+        {() => <ArtworkComparison source title={logo.label} initialMode="overlay"
+          reference={assetUrl(logo.file)} drawing={assetUrl(reconstruction.file)}
+          frame={reconstruction.frame} reverse={reconstruction.display.light.recoloured} />}
+      </Disclosure>}
       <div className="fire__source">
         <span className="fire__badge">{sourceBadge(logo)}</span>
         <p>{datesInText(logo.description)}</p>

@@ -223,7 +223,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8892,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1191,
+              1343,
+              -9.8647,
+              -6.1396,
+              1207.7248,
+              1359.5927
+            ]
           },
           "publisher": "100 Mile House Fire-Rescue",
           "sourceUrl": "https://100milefire.com/files/5417/7014/6689/Fire-Rescue_Recruitment_Package-FILLABLE.pdf",
@@ -316,7 +324,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0017,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              588,
+              587,
+              -2.9208,
+              -4.1546,
+              593.8709,
+              595.3386
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/50be8003-a2cd-4fa0-98ac-ac3900f72e64/Content/VFD%20Logos/108%20Mile%20VFD%20logo.jpg",
@@ -710,7 +726,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 3.329,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              420,
+              127,
+              -0.0032,
+              -0.1984,
+              421.0022,
+              127.2056
+            ]
           },
           "publisher": "District of Kent",
           "sourceUrl": "https://www.kentbc.ca/media/tanhgt4n/fdapplicationform.pdf",
@@ -899,7 +923,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.4825,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              3600,
+              2442,
+              -11.0831,
+              -9.5523,
+              3631.1434,
+              2461.2154
+            ]
           },
           "publisher": "Regional District of Okanagan-Similkameen",
           "sourceUrl": "https://www.rdos.bc.ca/sites/default/files/2026-12/amf.png",
@@ -1034,7 +1066,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.941,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1163,
+              1238,
+              -6.4916,
+              -7.8227,
+              1175.9832,
+              1254.4773
+            ]
           },
           "publisher": "Armstrong Spallumcheen Fire Department",
           "sourceUrl": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQc8pssTVqYTjwYzsX0UlV5W41Bk7F2KLEV-1I_5U43bSOHkTolF-fuozMkOC7BfGjGvYdm4NfEs-NwvnjJLD6AZcdTxScQvjBDlbm63PszVToSiKZ5peIc4zZx1Njd4Wqx4zdS4kc7vAeZnVJnhrax3m7k7xX9k8zOMHoE1qn-cfBidapMTm7bxDX2kc_M=w16383",
@@ -1215,7 +1255,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8616,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              480,
+              552,
+              -15.7281,
+              -20.525,
+              511.4556,
+              593.0499
+            ]
           },
           "publisher": "Atlin Community Improvement District",
           "sourceUrl": "https://atlincid.weebly.com/uploads/1/8/8/7/18873196/8938335_orig.jpg",
@@ -1467,7 +1515,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0018,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              450,
+              452,
+              -8.89,
+              -7.1377,
+              466.6448,
+              467.7783
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/566b887d-7030-42a5-97bd-c1175d2d16d6/Content/Barlow%20Creek%20VFD%20Logo%20New%202020%20small.png",
@@ -1639,7 +1695,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.2989,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              912,
+              684,
+              -3.4884,
+              -12.6006,
+              918.9767,
+              709.2209
+            ]
           },
           "publisher": "Regional District of East Kootenay",
           "sourceUrl": "https://www.rdek.bc.ca/web/FireDepartments/25.10.22_EVSC_Recruitment_Combo.pdf",
@@ -1825,7 +1889,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0251,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              2356,
+              2296,
+              -9.5669,
+              -12.282,
+              2375.2272,
+              2322.2563
+            ]
           },
           "publisher": "Beaver Creek Volunteer Fire Department",
           "sourceUrl": "https://images.squarespace-cdn.com/content/v1/667c409c562a075d2d51b700/2ccc86f4-f2cd-4605-9262-a07efb7d719e/Beaver+Creek+Malt-Cs+Rev-4.png?format=original",
@@ -2574,7 +2646,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9954,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              161,
+              161,
+              0.0021,
+              -0.7721,
+              161.3696,
+              161.77
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/c670f4ef-2f99-47b4-904a-fc3886e297b9/Content/bouchie.png",
@@ -2752,7 +2832,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              800,
+              800,
+              -3.5521,
+              -3.5521,
+              807.1042,
+              807.1042
+            ]
           },
           "publisher": "Bowen Island Municipality",
           "sourceUrl": "https://bowenislandmunicipality.ca/wp-content/uploads/2026/08/Bowen-Island-Fire-Rescue-New-Logo_2015.jpg",
@@ -3062,7 +3150,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9996,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              39,
+              39,
+              -0.1978,
+              -0.1978,
+              39.3975,
+              39.4949
+            ]
           },
           "publisher": "City of Burnaby (Burnaby Fire Department)",
           "sourceUrl": "https://www.burnaby.ca/sites/default/files/acquiadam/2025-09/Fire-Safety-Activity-Book.pdf",
@@ -3367,7 +3463,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0003,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              854,
+              854,
+              -14.9003,
+              -12.7397,
+              879.4995,
+              877.3921
+            ]
           },
           "publisher": "City of Campbell River",
           "sourceUrl": "https://www.campbellriver.ca/media/file/crfd-50-years-service",
@@ -3769,7 +3873,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.1992,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              88,
+              73,
+              -0.3118,
+              -0.3011,
+              88.4012,
+              73.6625
+            ]
           },
           "publisher": "Peace River Regional District",
           "sourceUrl": "https://www.prrd.bc.ca/media/soyncsfp/clfd_recruit_manual-f.pdf",
@@ -4235,7 +4347,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.5091,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              300,
+              200,
+              -1.7096,
+              -0.7096,
+              304.1731,
+              201.4231
+            ]
           },
           "publisher": "Chilliwack River Valley Fire Department",
           "sourceUrl": "https://crvfd.com/wp-content/uploads/2015/04/crvfd-logo-2.png",
@@ -4839,7 +4959,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.001,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              200,
+              201,
+              -0.3951,
+              -0.004,
+              200.7773,
+              201
+            ]
           },
           "publisher": "District of Coldstream",
           "sourceUrl": "https://www.coldstream.ca/sites/default/files/2023-06/Coldstream%20FH%20logo%20in%20JPG.jpg",
@@ -4877,7 +5005,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0004,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              200,
+              201,
+              -0.8873,
+              -0.1393,
+              202.2817,
+              201.7829
+            ]
           },
           "publisher": "District of Coldstream",
           "sourceUrl": "https://www.coldstream.ca/sites/default/files/2022-09/Lavington%20FH%20logo.gif",
@@ -5078,7 +5214,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9145,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              108,
+              121,
+              -0.4982,
+              -0.2388,
+              109.8072,
+              121.2371
+            ]
           },
           "publisher": "City of Colwood",
           "sourceUrl": "https://www.colwood.ca/sites/default/files/fire/documents/volunteer-fire-brochure.pdf",
@@ -5171,7 +5315,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9752,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              260,
+              260,
+              0.0063,
+              -1.2875,
+              260,
+              267.1249
+            ]
           },
           "publisher": "Comox Fire Rescue",
           "sourceUrl": "https://images.squarespace-cdn.com/content/v1/53c56edfe4b04c085e367762/1588951467569-RGDSAEN1UXJ807Y21NFT/favicon.ico",
@@ -5209,7 +5361,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.3674,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              390,
+              280,
+              -0.0077,
+              -0.648,
+              390,
+              284.4366
+            ]
           },
           "publisher": "Comox Fire Rescue",
           "sourceUrl": "https://images.squarespace-cdn.com/content/v1/53c56edfe4b04c085e367762/1416506805363-7PUMOJC07VS9C3TVMH7K/image-asset.png",
@@ -5704,7 +5864,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0095,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              271,
+              267,
+              -0.5961,
+              -0.9524,
+              271.5991,
+              267.9536
+            ]
           },
           "publisher": "Cranberry Fire Protection District",
           "sourceUrl": "https://www.cfpd.ca/images/cranberry-fire-protection-district1.png",
@@ -5913,7 +6081,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0388,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              198,
+              189,
+              -0.9462,
+              -1.1697,
+              198.9477,
+              191.9727
+            ]
           },
           "publisher": "Town of Creston",
           "sourceUrl": "https://www.creston.ca/sites/default/files/2024-08/27AUG24%20CV_Master%20Plan%20RFP.pdf",
@@ -6224,7 +6400,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.981,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              901,
+              721,
+              0.0173,
+              -12.5228,
+              901,
+              745.7255
+            ]
           },
           "publisher": "Dashwood Volunteer Fire Department",
           "sourceUrl": "http://dashwoodvfd.com/wp-content/uploads/Dashwood-Fire-Rescue-Maltese-Cross.png",
@@ -6447,7 +6631,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9975,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1000,
+              998,
+              -4.9643,
+              -7.0121,
+              1009.9785,
+              1012.4732
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/b8def0ed-c4f5-4294-bf74-24f2e6095e22/Content/Deka%20Lake%20VFD%20logo.jpg",
@@ -6594,7 +6786,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9996,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              285,
+              280,
+              0.0037,
+              -0.0043,
+              286.8867,
+              280.0002
+            ]
           },
           "publisher": "City of Delta (Delta Fire & Emergency Services)",
           "sourceUrl": "https://www.delta.ca/media/4431",
@@ -6687,7 +6887,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9981,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              748,
+              751,
+              -1.6862,
+              -8.0301,
+              749.6859,
+              759.0268
+            ]
           },
           "publisher": "Denman Island Fire Rescue",
           "sourceUrl": "https://denmanfire.ca/wp-content/uploads/Denman-Island-Fire-Rescue-LOGO-HI-RES.png",
@@ -6794,7 +7002,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0071,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              187,
+              187,
+              -0.9598,
+              -0.4961,
+              188.9226,
+              187.9818
+            ]
           },
           "publisher": "District of Hope",
           "sourceUrl": "https://hopebc.web.catalisgov.ca/uploads/dm/72431/HFDApplication2025FillableFlMAcz.pdf",
@@ -6838,7 +7054,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9983,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              353,
+              354,
+              -1.7416,
+              -0.2405,
+              356.5006,
+              355.6088
+            ]
           },
           "publisher": "District of Hope",
           "sourceUrl": "https://hopebc.web.catalisgov.ca/uploads/dm/72431/HFDApplication2025FillableFlMAcz.pdf",
@@ -6934,7 +7158,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9933,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              307,
+              306,
+              -1.5271,
+              -1.2895,
+              310.0695,
+              310.8369
+            ]
           },
           "publisher": "District of Mackenzie",
           "sourceUrl": "https://districtofmackenzie.ca/wp-content/uploads/2018/03/fire.png",
@@ -7084,7 +7316,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              108,
+              108,
+              -0.7607,
+              -0.4942,
+              109.5279,
+              109.5279
+            ]
           },
           "publisher": "District of North Vancouver Fire & Rescue Services",
           "sourceUrl": "https://docs.dnv.org/documents/2025-fire-annual-report.pdf",
@@ -7640,7 +7880,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8029,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              288,
+              361,
+              -2.6107,
+              -2.1399,
+              292.5129,
+              364.501
+            ]
           },
           "publisher": "District of Elkford",
           "sourceUrl": "https://www.elkford.ca/sites/default/files/2025-08/NEW%20EFR%20Paid-on-Call%20Firefighter%20Application%202025_2.pdf",
@@ -7731,7 +7979,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.2989,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              912,
+              684,
+              -3.4884,
+              -12.6006,
+              918.9767,
+              709.2209
+            ]
           },
           "publisher": "Regional District of East Kootenay",
           "sourceUrl": "https://www.rdek.bc.ca/web/FireDepartments/25.10.22_EVSC_Recruitment_Combo.pdf",
@@ -7918,7 +8174,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.103,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              718,
+              642,
+              -16.2931,
+              -18.8331,
+              752.3848,
+              682.3775
+            ]
           },
           "publisher": "City of Enderby",
           "sourceUrl": "https://www.cityofenderby.com/wp-content/uploads/2026/01/Enderby-Firefighter-Information-Package-Update-January-2026.pdf",
@@ -8107,7 +8371,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9946,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              700,
+              700,
+              -3.3921,
+              -5.1517,
+              706.7843,
+              712.0421
+            ]
           },
           "publisher": "Erris Volunteer Fire Association",
           "sourceUrl": "https://evfa.ca/wp-content/uploads/2023/04/307482718_469558765217054_3642247307019228008_n.jpg",
@@ -8205,7 +8477,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9898,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              118,
+              119,
+              -0.5529,
+              -1.0966,
+              119.3978,
+              120.8728
+            ]
           },
           "publisher": "Corporation of the Township of Esquimalt",
           "sourceUrl": "https://www.esquimalt.ca/sites/default/files/docs/public-safety/Fire/Esquimalt-fire-rescue-strategic-plan-2023.pdf",
@@ -8563,7 +8843,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              378,
+              378,
+              -1.843,
+              -1.843,
+              381.7046,
+              381.7046
+            ]
           },
           "publisher": "Ferndale Tabor Fire Rescue (ftfr.ca)",
           "sourceUrl": "https://ftfr.ca/training/assets/ftfrlogo.png",
@@ -8758,7 +9046,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0004,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1000,
+              999,
+              -4.8008,
+              -4.5496,
+              1009.6015,
+              1007.1051
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/997b018b-0c39-4095-b302-4fe3c2926335/Content/Forest%20Grove%20VFD%20logo.jpg",
@@ -8890,7 +9186,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.2179,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1419,
+              1200,
+              -5.3806,
+              -0.0197,
+              1436.897,
+              1200.0185
+            ]
           },
           "publisher": "District of Fort St. James",
           "sourceUrl": "https://www.fortstjames.ca/sites/default/files/2021-09/2006FDLOGO.jpg",
@@ -8989,7 +9293,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9922,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              112,
+              113,
+              -0.7572,
+              -0.7249,
+              113.2338,
+              114.3552
+            ]
           },
           "publisher": "City of Fort St. John",
           "sourceUrl": "https://www.fortstjohn.ca/media/file/after-fire-brochure",
@@ -9128,7 +9440,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.6398,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              1442,
+              879,
+              -8.3013,
+              -4.5401,
+              1458.5559,
+              888.9675
+            ]
           },
           "publisher": "Gabriola Volunteer Fire Department",
           "sourceUrl": "https://static.wixstatic.com/media/819d7f_68c52e9fd4894f799bae986dff6679dc~mv2.jpg",
@@ -9166,7 +9486,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0021,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              713,
+              712,
+              -7.143,
+              -6.8932,
+              723.6859,
+              723.6859
+            ]
           },
           "publisher": "Gabriola Volunteer Fire Department",
           "sourceUrl": "https://static.wixstatic.com/media/819d7f_744c07f243bc4d7d86bfcd8beb5c18f2~mv2.png",
@@ -9282,7 +9610,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9995,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              520,
+              516,
+              0.0076,
+              -1.4304,
+              522.4239,
+              518.3517
+            ]
           },
           "publisher": "Galiano Fire Departments (gvfd.ca)",
           "sourceUrl": "https://gvfd.ca/wp-content/uploads/2023/03/Galiano_Fire_Department.svg",
@@ -9514,7 +9850,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.3002,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              195,
+              147,
+              -0.9511,
+              -1.6246,
+              196.9065,
+              151.5692
+            ]
           },
           "publisher": "Gillies Bay Improvement District",
           "sourceUrl": "https://gillies-bay.ca/wp-content/uploads/2026-AGM-Fire-Chiefs-Report.pdf",
@@ -10447,7 +10791,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.006,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              1088,
+              1066,
+              -0.021,
+              0.0081,
+              1088,
+              1066.1349
+            ]
           },
           "publisher": "Village of Harrison Hot Springs",
           "sourceUrl": "https://www.harrisonhotsprings.ca/sites/default/files/2025-02/Fire-Department-Logo-Transparent-bkg.png",
@@ -11046,7 +11398,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.2989,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              912,
+              684,
+              -3.4884,
+              -12.6006,
+              918.9767,
+              709.2209
+            ]
           },
           "publisher": "Regional District of East Kootenay",
           "sourceUrl": "https://www.rdek.bc.ca/web/FireDepartments/25.10.22_EVSC_Recruitment_Combo.pdf",
@@ -11391,7 +11751,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.1603,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1000,
+              864,
+              -4.2786,
+              -5.3134,
+              1008.6003,
+              873.6186
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/296abf85-3f68-45d4-aba4-11a54c7beb5b/Content/Interlakes%20Fire%20new.jpg",
@@ -11569,7 +11937,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.2989,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              912,
+              684,
+              -3.4884,
+              -12.6006,
+              918.9767,
+              709.2209
+            ]
           },
           "publisher": "Regional District of East Kootenay",
           "sourceUrl": "https://www.rdek.bc.ca/web/FireDepartments/25.10.22_EVSC_Recruitment_Combo.pdf",
@@ -11670,7 +12046,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.5517,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              163,
+              106,
+              0.0014,
+              -0.0363,
+              163.0216,
+              106.0373
+            ]
           },
           "publisher": "Regional District of Central Okanagan",
           "sourceUrl": "https://www.rdco.com/media/umvf0rkr/joe-rich-fire-dept-equipment.pdf",
@@ -11932,7 +12316,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9943,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              148,
+              149,
+              -1.1074,
+              -1.361,
+              150.222,
+              151.7033
+            ]
           },
           "publisher": "City of Kamloops",
           "sourceUrl": "https://www.kamloops.ca/sites/default/files/docs/KFR_AnnualReport2025_8-5x11_July2026_WEB.pdf",
@@ -12025,7 +12417,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9997,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              196,
+              195,
+              0.0022,
+              -0.2514,
+              196,
+              195.2482
+            ]
           },
           "publisher": "Kaslo Fire Department (kaslofire.ca)",
           "sourceUrl": "https://www.kaslofire.ca/wp-content/uploads/2024/11/Kaslo-Fire-Logo-Circle.jpg",
@@ -12309,7 +12709,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.3218,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1000,
+              753,
+              -3.7728,
+              -4.5379,
+              1007.5835,
+              762.5981
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/666d2656-c042-471c-8ace-5047541b342d/Content/Kersley%20VFD%20logo.jpg",
@@ -12406,7 +12814,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              509,
+              509,
+              -2.2938,
+              -2.2938,
+              513.5877,
+              513.5877
+            ]
           },
           "publisher": "City of Kimberley",
           "sourceUrl": "https://www.kimberley.ca/sites/default/files/images/2.png",
@@ -12740,7 +13156,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0384,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              1000,
+              958,
+              -1.7723,
+              -6.2513,
+              1006.0151,
+              971.018
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/1bb0f789-de09-4d31-9732-3733146935d7/Content/LLH%20FD%20logo.jpg",
@@ -13053,7 +13477,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9188,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              388,
+              404,
+              0.0088,
+              -3.14,
+              391.0293,
+              408.5972
+            ]
           },
           "publisher": "City of Langford",
           "sourceUrl": "https://langford.ca/wp-content/uploads/2025/10/langford-fire-rescue.jpg",
@@ -13142,7 +13574,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0594,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              239,
+              229,
+              -0.9868,
+              0.0047,
+              241.563,
+              230.5351
+            ]
           },
           "publisher": "City of Langley (Langley City Fire Rescue Service)",
           "sourceUrl": "https://www.langleycity.ca/media/file/preparing-your-fire-safety-inspection",
@@ -13380,7 +13820,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0667,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              410,
+              390,
+              -15.2451,
+              -16.3884,
+              443.572,
+              416.9189
+            ]
           },
           "publisher": "Laxgalts'ap Village Government",
           "sourceUrl": "https://laxgaltsap.ca/wp-content/uploads/2026/03/644492073_10173668759485234_712276662678373833_n.jpg",
@@ -13471,7 +13919,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              181,
+              181,
+              -0.9006,
+              -0.9014,
+              183.2543,
+              183.2543
+            ]
           },
           "publisher": "Lillooet Fire Department",
           "sourceUrl": "https://lillooetfiredept.ca/wp-content/uploads/2018/10/LFD_crest1502BLACK.png",
@@ -13786,7 +14242,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0408,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              540,
+              521,
+              -3.7318,
+              -4.3799,
+              547.4483,
+              527.1909
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/c1d567f6-abc7-4916-86a4-3ada070e3343/Content/LBFD%20Logo.jpg",
@@ -14005,7 +14469,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9246,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              400,
+              435,
+              -3.0142,
+              -1.7528,
+              407.0295,
+              439.0216
+            ]
           },
           "publisher": "Regional District of North Okanagan",
           "sourceUrl": "https://www.rdno.ca/sites/default/files/2025-05/2024%20RDNO%20Fire%20Service%20Report.pdf",
@@ -14326,7 +14798,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8858,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              266,
+              300,
+              -0.0057,
+              -0.7606,
+              265.9972,
+              300.7586
+            ]
           },
           "publisher": "qathet Regional District",
           "sourceUrl": "https://qathet.ca/wp-content/uploads/2019/12/Malaspina-Crest.png",
@@ -14584,7 +15064,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.995,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              4193,
+              4204,
+              -19.7578,
+              -33.1697,
+              4243.0839,
+              4264.1138
+            ]
           },
           "publisher": "Mayne Island Fire Rescue",
           "sourceUrl": "https://mayneislandfire.com/wp-content/uploads/2020/05/Mayne-Island-Fire-Rescue-Logo_14inch.png",
@@ -14803,7 +15291,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0001,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              147,
+              145,
+              0.0024,
+              0.0029,
+              147,
+              145.168
+            ]
           },
           "publisher": "Merritt Fire Rescue Department (City of Merritt)",
           "sourceUrl": "https://firerescue.merritt.ca/wp-content/uploads/2016/07/Merritt_Fire_and_Rescue_Logo.png",
@@ -15239,7 +15735,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0204,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              320,
+              312,
+              -0.658,
+              -1.0637,
+              321.3127,
+              314.9241
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/0601203d-e42c-40f9-862f-fb623a03a3a3/Content/MVFD%20LOGO%20CREST%20(2)@4x.png",
@@ -15659,7 +16163,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0034,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              72,
+              73,
+              -0.1729,
+              0.0009,
+              73.248,
+              73.0039
+            ]
           },
           "publisher": "City of Nanaimo",
           "sourceUrl": "https://www.nanaimo.ca/images/services-images/emergency-services/firetruck.gif",
@@ -15794,7 +16306,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9979,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              1997,
+              1996,
+              -14.549,
+              -14.3014,
+              2026.1939,
+              2026.1939
+            ]
           },
           "publisher": "Regional District of Okanagan-Similkameen",
           "sourceUrl": "https://www.rdos.bc.ca/sites/default/files/2026-12/Naramata-Fire-Dept.jpg",
@@ -15881,7 +16401,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9116,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              150,
+              165,
+              -1.0846,
+              -0.3351,
+              151.7912,
+              166.4195
+            ]
           },
           "publisher": "City of Nelson",
           "sourceUrl": "https://www.nelson.ca/ImageRepository/Document?documentID=486",
@@ -16137,7 +16665,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.1137,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              471,
+              424,
+              -0.0006,
+              -1.64,
+              474.9741,
+              425.9598
+            ]
           },
           "publisher": "City of New Westminster (New Westminster Fire and Rescue Services)",
           "sourceUrl": "https://www.newwestcity.ca/media/file/firefighter-recruitment-checklist",
@@ -16334,7 +16870,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9913,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              740,
+              740,
+              -0.0176,
+              -1.6729,
+              740,
+              743.3459
+            ]
           },
           "publisher": "North Cedar Improvement District",
           "sourceUrl": "https://ncid.ca/wp-content/uploads/2021/02/badge.png",
@@ -16452,7 +16996,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0551,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              418,
+              395,
+              -2.4802,
+              -2.9919,
+              422.9605,
+              401.011
+            ]
           },
           "publisher": "Municipality of North Cowichan",
           "sourceUrl": "https://www.northcowichan.ca/media/1798",
@@ -16614,7 +17166,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              225,
+              225,
+              -1.06,
+              -1.06,
+              227.1173,
+              227.1173
+            ]
           },
           "publisher": "North Oyster Fire Rescue",
           "sourceUrl": "https://static.wixstatic.com/media/3e230b_3c62acdb9db749fcbe07e8c6966553f1.png",
@@ -16807,7 +17367,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9901,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1806,
+              1810,
+              -12.7926,
+              -9.296,
+              1827.0622,
+              1845.1183
+            ]
           },
           "publisher": "City of North Vancouver",
           "sourceUrl": "https://www.cnv.org/-/media/City-of-North-Vancouver/Images/Page-Images/Fire/Fire-Department-crest.png",
@@ -16891,7 +17459,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0267,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              268,
+              259,
+              -0.0012,
+              -1.0039,
+              268.5707,
+              261.1024
+            ]
           },
           "publisher": "Regional District of Central Okanagan",
           "sourceUrl": "https://www.rdco.com/media/yladwk0q/north-westside-fire-dept-equipment.pdf",
@@ -17047,7 +17623,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9901,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              296,
+              300,
+              -1.4315,
+              -0.945,
+              298.8453,
+              301.8104
+            ]
           },
           "publisher": "qathet Regional District",
           "sourceUrl": "https://qathet.ca/wp-content/uploads/2019/12/Northside-VFD.png",
@@ -17226,7 +17810,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              3606,
+              3606,
+              -16.3342,
+              -16.3342,
+              3647.5081,
+              3647.5081
+            ]
           },
           "publisher": "District of Oak Bay",
           "sourceUrl": "https://www.oakbay.ca/wp-content/uploads/2025/08/OB-Fire-Logo-FINAL.jpg",
@@ -17396,7 +17988,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.3481,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1801,
+              1342,
+              -10.9785,
+              -8.8249,
+              1827.5044,
+              1359.26
+            ]
           },
           "publisher": "Regional District of Okanagan-Similkameen",
           "sourceUrl": "https://www.rdos.bc.ca/sites/default/files/2026-12/OLD-Ok-Falls-FD-Logo_08.30.24.png",
@@ -17485,7 +18085,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0023,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              2176,
+              2116,
+              -10.4323,
+              -11.7769,
+              2186.4115,
+              2136.9569
+            ]
           },
           "publisher": "Oliver Volunteer Fire Rescue Society",
           "sourceUrl": "https://static.wixstatic.com/media/c243b9_87ada9c2f07d4c9eaee3a334396c1397~mv2.png",
@@ -18389,7 +18997,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.008,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1172,
+              1162,
+              -2.7719,
+              -3.181,
+              1180.4128,
+              1168.7031
+            ]
           },
           "publisher": "Pender Harbour Volunteer Fire Department",
           "sourceUrl": "https://penderharbourfire.com/wp-content/uploads/2021/09/PHF_Crest_Final2.jpg",
@@ -18591,7 +19207,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8702,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              186,
+              210,
+              -0.005,
+              -1.4326,
+              185.9994,
+              211.4356
+            ]
           },
           "publisher": "City of Penticton",
           "sourceUrl": "https://www.penticton.ca/sites/default/files/docs/city-services/fire%20services/Fire%20Safety%20Plan%20Guidelines.pdf",
@@ -18901,7 +19525,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9979,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              139,
+              139,
+              -0.7056,
+              -0.7075,
+              140.4131,
+              140.4131
+            ]
           },
           "publisher": "City of Pitt Meadows (Pitt Meadows Fire and Rescue Service)",
           "sourceUrl": "https://www.pittmeadows.ca/sites/default/files/2026-10/Fireworks-and-Pyrotechnics-Permit-No-3063%2C-2026.pdf",
@@ -19045,7 +19677,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0157,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              268,
+              265,
+              -1.1831,
+              -0.4407,
+              270.3709,
+              265.6756
+            ]
           },
           "publisher": "City of Port Alberni",
           "sourceUrl": "https://portalberni.ca/sites/default/files/users/rthoen/Annual%20Report%202015%20-%20web%20version.pdf",
@@ -19247,7 +19887,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9996,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              585,
+              585,
+              -5.7688,
+              -4.2975,
+              592.1483,
+              593.595
+            ]
           },
           "publisher": "City of Port Coquitlam (Port Coquitlam Fire & Emergency Services)",
           "sourceUrl": "https://www.portcoquitlam.ca/media/file/2025-firefighter-application-guide",
@@ -19398,7 +20046,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9905,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              533,
+              535,
+              -2.6121,
+              -4.4451,
+              535.6294,
+              539.5892
+            ]
           },
           "publisher": "Port Hardy Fire Rescue",
           "sourceUrl": "https://static.wixstatic.com/media/21a8ae_847b8960d26d4dbfbbc55ed9fb3a6594.jpg",
@@ -19485,7 +20141,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9998,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              310,
+              310,
+              -0.7179,
+              -1.4806,
+              311.426,
+              311.4855
+            ]
           },
           "publisher": "Town of Port McNeill",
           "sourceUrl": "https://portmcneill.ca/wp-content/uploads/2021/06/Fire-Rescue-Crest.png",
@@ -19570,7 +20234,7 @@ export const FIRE_DEPARTMENT_DATA = {
           "reconstruction": {
             "key": "port-moody-fire-rescue--logo",
             "file": "fire-departments/redraws/port-moody-fire-rescue--logo.svg",
-            "sha256": "951468bea4df85c8d2c9a15ff4aae1f4f8f8aafa1541f942b45bbb17adcf260b",
+            "sha256": "d41a3aa0a75b86caa95b1e4186f980375365434dc3f4cb34d0ca4133328ac54b",
             "display": {
               "light": {
                 "file": "fire-departments/display/redraw-port-moody-fire-rescue--logo.light.svg",
@@ -19582,7 +20246,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.005,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              400,
+              400,
+              -1.9587,
+              -0.9597,
+              403.9173,
+              401.9195
+            ]
           },
           "publisher": "City of Port Moody",
           "sourceUrl": "https://www.portmoody.ca/media/rxmjhctu/port-moody-fire-rescue_2012_4c_red-black.png",
@@ -19715,7 +20387,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              814,
+              814,
+              -22.3458,
+              -22.3458,
+              858.6916,
+              858.6916
+            ]
           },
           "publisher": "Village of Pouce Coupe",
           "sourceUrl": "https://poucecoupe.ca/wp-content/uploads/2022/08/pouce-coupe-fire-dept.jpeg",
@@ -19940,7 +20620,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9958,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              350,
+              350,
+              -0.8382,
+              -0.8297,
+              351.6764,
+              351.6764
+            ]
           },
           "publisher": "Prince George Regional Highway Rescue Society",
           "sourceUrl": "https://pgrhr.ca/wp-content/uploads/2021/02/crest-resize.png",
@@ -20136,7 +20824,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8261,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1150,
+              1359,
+              0.0211,
+              -9.852,
+              1149.9981,
+              1375.7722
+            ]
           },
           "publisher": "Thompson-Nicola Regional District",
           "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2026/03/05084357/Pritchard-FD-Logo-2026.png",
@@ -20744,7 +21440,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.3402,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              313,
+              248,
+              0.0056,
+              -0.0047,
+              313.4768,
+              247.9982
+            ]
           },
           "publisher": "City of Revelstoke",
           "sourceUrl": "https://revelstoke.ca/DocumentCenter/View/8046/FD-Application-2021--fillable-Webform",
@@ -20899,7 +21603,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.3287,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              117,
+              88,
+              -0.7077,
+              -0.771,
+              118.4195,
+              89.1674
+            ]
           },
           "publisher": "City of Richmond (Richmond Fire-Rescue)",
           "sourceUrl": "https://firerescue.richmond.ca/wp-content/themes/richmondfirerescue/assets/richmond-fire-rescue-logo.svg",
@@ -21078,7 +21790,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              300,
+              300,
+              -2.9474,
+              -2.9474,
+              305.904,
+              305.904
+            ]
           },
           "publisher": "Roberts Creek Volunteer Fire Department",
           "sourceUrl": "https://robertscreekfire.ca/images/rcvfd-xwesam-logo.png",
@@ -21233,7 +21953,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.7925,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              170,
+              170,
+              0.0006,
+              -0.4113,
+              170,
+              170.4106
+            ]
           },
           "publisher": "District of Saanich",
           "sourceUrl": "https://www.saanich.ca/assets/Local~Government/Images/dept-landing-fire-coat-of-arms-th.jpg",
@@ -21705,7 +22433,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9402,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              960,
+              720,
+              -0.0111,
+              -0.0015,
+              960,
+              720.6706
+            ]
           },
           "publisher": "Sasamat Fire Department",
           "sourceUrl": "https://www.svfd.ca/wp-content/uploads/2024/11/SVFD-logo-black.jpg",
@@ -21743,7 +22479,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.023,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              125,
+              123,
+              0.0002,
+              -0.0028,
+              125.2759,
+              122.9985
+            ]
           },
           "publisher": "Village of Belcarra",
           "sourceUrl": "https://belcarra.ca/assets/media/2019/05/logo-sasamat-fire-dep.jpg",
@@ -21837,7 +22581,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0021,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              433,
+              434,
+              -3.1058,
+              -2.2744,
+              438.1426,
+              438.1426
+            ]
           },
           "publisher": "Saturna Fire Rescue (Saturna Island Fire Protection Society)",
           "sourceUrl": "https://saturnafirerescue.ca/wp-content/uploads/2024/05/VFD.gif",
@@ -21941,7 +22693,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              1200,
+              1200,
+              -8.2828,
+              -8.2828,
+              1216.5655,
+              1216.5655
+            ]
           },
           "publisher": "qathet Regional District",
           "sourceUrl": "https://qathet.ca/wp-content/uploads/2024/04/SIVFD_Logo_Final.png",
@@ -22083,7 +22843,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              500,
+              500,
+              -2.4863,
+              -2.4863,
+              504.9727,
+              504.9727
+            ]
           },
           "publisher": "Sayward Volunteer Fire Department",
           "sourceUrl": "https://blogger.googleusercontent.com/img/a/AVvXsEi8SLg1GGUfGvRBxSeL2f_JsOZS9EULpPEmsghnmQVeQ0u4bIWUxgxUS2QRSQrKQlKf8yjgKH3swpXmDdq1PcOuuS85QsU15Iojm3XJ7t10DRn5fhtYW-CqBs3LdB55rFC-jr_4ZcL1NBA8vr0oQgKleYJ8Rn2a71jZj7-jQKuAZ3Ds5olC6HCg6mKix2M=s0",
@@ -22448,7 +23216,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8884,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              5214,
+              5214,
+              0,
+              -13.4452,
+              5214,
+              5227.7628
+            ]
           },
           "publisher": "Shawnigan Lake Fire Department",
           "sourceUrl": "https://www.shawniganfire.com/wp-content/uploads/2018/10/SLFD-Logo-Square.png",
@@ -23036,7 +23812,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9923,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              613,
+              649,
+              -5.7422,
+              0.0024,
+              630.63,
+              649
+            ]
           },
           "publisher": "Regional District of North Okanagan",
           "sourceUrl": "https://www.rdno.ca/sites/default/files/2025-05/2024%20RDNO%20Fire%20Service%20Report.pdf",
@@ -23555,7 +24339,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              363,
+              362,
+              -1.6918,
+              -2.3441,
+              366.3837,
+              366.3837
+            ]
           },
           "publisher": "Thompson-Nicola Regional District",
           "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/12/17133242/badge-south-green-lake-fire-dept.png",
@@ -23853,7 +24645,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0827,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              547,
+              505,
+              -1.207,
+              -3.0088,
+              550.7751,
+              511.0983
+            ]
           },
           "publisher": "Alberni-Clayoquot Regional District",
           "sourceUrl": "https://www.acrd.bc.ca/dms/documents/emergency-planning/2026/2025_fire_service_annual_report.pdf",
@@ -24144,7 +24944,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9967,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              167,
+              167,
+              -0.7685,
+              -1.1905,
+              168.1208,
+              169.3757
+            ]
           },
           "publisher": "Sun Peaks Mountain Resort Municipality",
           "sourceUrl": "https://www.sunpeaksmunicipality.ca/sites/4/files/2025-12/WEP%20APPLICATION%202026.pdf",
@@ -24763,7 +25571,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0122,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              202,
+              200,
+              -0.9095,
+              -0.0023,
+              203.3225,
+              200.8873
+            ]
           },
           "publisher": "District of Taylor",
           "sourceUrl": "https://districtoftaylor.com/wp-content/uploads/2022/02/Taylor-Fire-Press-Release-2.pdf",
@@ -24858,7 +25674,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.859,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              225,
+              225,
+              -0.0002,
+              -0.8226,
+              225,
+              226.0859
+            ]
           },
           "publisher": "Village of Telkwa",
           "sourceUrl": "https://static.wixstatic.com/media/a93d86_bb953436312c4a6c81f044099525e372~mv2.jpg",
@@ -24943,7 +25767,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0075,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1000,
+              992,
+              -7.2668,
+              -7.7287,
+              1014.4907,
+              1006.984
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/87f74e3a-d70a-437d-9c91-78640087c868/Content/tenmileVFDLogo.png",
@@ -25850,7 +26682,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0053,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              292,
+              292,
+              -2.1674,
+              0.001,
+              296.3368,
+              294.1684
+            ]
           },
           "publisher": "District of Tumbler Ridge",
           "sourceUrl": "http://districtoftumblerridge.ca/Home/DownloadDocument?docId=815e53e5-df3e-47b2-bee0-0137b28791fd",
@@ -26093,7 +26933,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.9913,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              339,
+              294,
+              0,
+              -0.326,
+              339,
+              294.3279
+            ]
           },
           "publisher": "Union Bay / Fanny Bay Fire Rescue",
           "sourceUrl": "https://unionbayfirerescue.ca/wp-content/uploads/2024/03/union-bay-fanny-bay-fire-rescue.png",
@@ -26169,7 +27017,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.3288,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              284,
+              216,
+              -2.1038,
+              -0.7132,
+              288.2016,
+              217.9089
+            ]
           },
           "publisher": "Union Bay / Fanny Bay Fire Rescue",
           "sourceUrl": "https://unionbayfirerescue.ca/wp-content/uploads/2023/07/ubfr-fbfd-logos500.png",
@@ -26659,7 +27515,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.1305,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              578,
+              511,
+              -8.6018,
+              -6.3068,
+              593.7894,
+              525.8694
+            ]
           },
           "publisher": "Thompson-Nicola Regional District",
           "sourceUrl": "https://wpcdn.tnrd.ca/wp-content/uploads/2022/12/17133234/VFD-logo.png",
@@ -26940,7 +27804,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              82,
+              82,
+              -0.4121,
+              -0.4121,
+              82.8241,
+              82.8241
+            ]
           },
           "publisher": "City of Victoria",
           "sourceUrl": "https://www.victoria.ca/media/file/2026-firefighter-application-guide",
@@ -27033,7 +27905,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0055,
                 "recoloured": true
               }
-            }
+            },
+            "frame": [
+              420,
+              415,
+              -2.0382,
+              -2.9038,
+              423.0512,
+              419.8976
+            ]
           },
           "publisher": "Town of View Royal",
           "sourceUrl": "https://www.viewroyal.ca/assets/Municipal~Services/POC%20Application%20Guide%202027.pdf",
@@ -27343,7 +28223,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 0.8254,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              260,
+              315,
+              -1.5436,
+              -2.288,
+              263.0846,
+              318.9864
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/5f6adaa0-a28a-4da2-af99-dbd9e3873666/Content/WESTFRASER.png",
@@ -27540,7 +28428,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0908,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              284,
+              267,
+              -3.1479,
+              -1.0226,
+              291.008,
+              268.0312
+            ]
           },
           "publisher": "District of West Vancouver (West Vancouver Fire & Rescue Services)",
           "sourceUrl": "https://www.westvancouver.ca/sites/default/files/media/documents/fire-safety-plan-pre-incident-plan-and-construction-fire-safety-plan-guidelines-2026-feb-27.pdf",
@@ -27801,7 +28697,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.1665,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              1000,
+              865,
+              -8.2716,
+              -4.5205,
+              1016.5106,
+              874.017
+            ]
           },
           "publisher": "Cariboo Regional District",
           "sourceUrl": "https://forms.cariboord.ca/Uploads/Cariboo%20Regional%20District/837f22bc-d18a-45b6-9933-57da152882b1/Content/Wildwood%20fire%20dept%20with%20colour.JPG",
@@ -27926,7 +28830,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.0021,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              898,
+              898,
+              -4.1769,
+              -4.1561,
+              904.0983,
+              904.0983
+            ]
           },
           "publisher": "City of Williams Lake",
           "sourceUrl": "https://www.williamslake.ca/DocumentCenter/View/6634/WLFD-RecruitmentInfoBooklet-2026",
@@ -28187,7 +29099,15 @@ export const FIRE_DEPARTMENT_DATA = {
                 "aspect": 1.4095,
                 "recoloured": false
               }
-            }
+            },
+            "frame": [
+              205,
+              146,
+              -1.5341,
+              -1.142,
+              207.5639,
+              148.112
+            ]
           },
           "publisher": "Regional District of Central Okanagan",
           "sourceUrl": "https://www.rdco.com/media/wt4mpsks/wlfd_equipmentlist_2026.pdf",

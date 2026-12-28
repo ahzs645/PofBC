@@ -13,6 +13,9 @@ export const withRasterReconstructions = (body) => {
       throw new Error(`Missing raster source for ${asset.id}`)
     }
     const reverse = asset.darkVariant && assets.find((version) => version.id === asset.darkVariant)
+    const mixed = asset.preferredReconstruction && assets.find(version =>
+      version.id === asset.preferredReconstruction && version.variantOf === asset.id &&
+      version.reconstruction && version.containsRaster)
     const id = `redrawn-${asset.id}`
     versions.push({
       ...drawing,
@@ -38,6 +41,12 @@ export const withRasterReconstructions = (body) => {
       sourceLocator: source.sourceLocator,
       observedDate: source.observedDate,
       sourceDate: source.sourceDate,
+      // A magazine can show an earlier design. Keep both the date of
+      // the printing and the historical label when the drawing opens.
+      ...(source.sourceReproduction && {
+        sourceReproduction: true, historicalDateLabel: source.historicalDateLabel,
+      }),
+      ...('useDate' in source && { useDate: source.useDate }),
       role: asset.role,
       dateNote: source.dateNote,
       rights: source.rights,
@@ -48,7 +57,7 @@ export const withRasterReconstructions = (body) => {
     return {
       ...asset,
       versionLabel: asset.versionLabel ?? 'Published image',
-      preferredReconstruction: asset.preferredReconstruction ?? id,
+      preferredReconstruction: mixed ? id : asset.preferredReconstruction ?? id,
     }
   })
   return versions.length ? { ...body, assets: [...originals, ...versions] } : body

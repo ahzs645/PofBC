@@ -1,4 +1,5 @@
 import { ADVANCED_EDUCATION_1986, EDUCATION_1979, ENVIRONMENT_1988, SOCIAL_SERVICES_1986 } from './youthProgramsIndex.js'
+import frames from '../gallery/reconstructionFrames.json' with { type: 'json' }
 import {
   environmentYouthCorpsAd, environmentYouthCorpsId,
   environmentYouthCorpsReprint, environmentYouthCorpsScan, environmentYouthCorpsVector
@@ -85,6 +86,10 @@ const environmentYouthCorpsLogos = {
     description: 'The Corps placed this mark below the application instructions in its “Working for a better world” recruitment advertisement.',
     artworkNote: 'SVG reconstruction and newspaper scan',
     compareSpecimens: true,
+    comparison: {
+      label: 'Compare the drawing with the newspaper scan',
+      frame: frames[environmentYouthCorpsVector.id].frame,
+    },
     images: [environmentYouthCorpsVector, environmentYouthCorpsScan].map(({ versionLabel, sourcePage, ...asset }) => ({
       ...asset, label: versionLabel, date: asset.sourceDate, dateLabel: 'Advertisement publication',
       sourceUrl: sourcePage, displayId: asset.isVector ? asset.id : undefined

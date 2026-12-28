@@ -84,12 +84,8 @@ test('six original raster specimens form five designs in two separately attribut
   assert.equal(new Set(artworkAssets.map(({ file }) => file)).size, 6)
   const versions = entries.flatMap((entry) => entry.versions ?? [entry.asset])
   assert.equal(versions.filter((asset) => !asset.reconstruction).length, 6)
-  assert.equal(versions.filter((asset) => asset.reconstruction).length, 4)
-  // The 1957 bus emblem is 57 × 75 pixels, too small to redraw its lettering, so the published crop leads.
-  const [transit] = entries.filter(({ id }) => id === BCE_INITIALS_LOGO.id)
-  assert.equal(transit.asset.file, BCE_INITIALS_LOGO.file)
-  assert.equal(transit.versions, undefined)
-  for (const entry of entries.filter((each) => each !== transit)) {
+  assert.equal(versions.filter((asset) => asset.reconstruction).length, 5)
+  for (const entry of entries) {
     assert.equal(entry.identity.provenance, 'reconstructed')
     const drawings = entry.versions.filter((asset) => asset.reconstruction)
     assert.equal(drawings.length, 1)
@@ -141,7 +137,11 @@ test('left- and right-facing initials stay distinct, with the whole guide kept a
   assert.equal(right.asset.variantOf, right.id)
   assert.deepEqual(right.versions.map((v) => v.id), [`redrawn-${right.id}`, right.id],
     'the layout keeps its own original and reconstruction')
-  assert.equal(transit.asset.file, BCE_INITIALS_LOGO.file)
+  // The 57 × 75 bus photograph needs the script emblem and the other initials as references.
+  assert.equal(transit.asset.preliminary, true)
+  assert.equal(transit.versions.find(v => v.id === transit.id).file, BCE_INITIALS_LOGO.file)
+  assert.match(transit.asset.fidelityNote, /faces left/)
+  assert.notEqual(transit.asset.file, right.asset.file)
   assert.match(BCE_RIGHT_INITIALS_LOGO.notes, /right-facing/)
   assert.match(BCE_RIGHT_INITIALS_LOGO.notes, /differs from the left-facing transit insignia/)
   const guide = BCE_INITIALS_LOGO.downloads[0]

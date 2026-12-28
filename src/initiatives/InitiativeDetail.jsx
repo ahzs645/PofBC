@@ -10,6 +10,8 @@ import { InitiativeParts, RelatedLinks, coverFile, openLabel } from './Initiativ
 import './initiativeDetail.css'
 import { assetUrl } from '../site/assetUrl.js'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
+import { Disclosure } from '../site/Disclosure.jsx'
 import { Select } from '../site/ui/Select.jsx'
 
 const InitiativeContext = createContext(null)
@@ -141,6 +143,10 @@ const SpecimenDialog = ({ item, requestedRecord, onClose, textOnly }) => {
           <button key={fileOf(specimen)} type="button" aria-pressed={selected === index} title={specimen.title ?? specimen.label} onClick={() => setSelected(index)}>{specimen.shortLabel ?? (specimen.label ?? specimen.title ?? specimen.date ?? `Specimen ${index + 1}`).slice(commonPrefix.length)}</button>
         )}</div>}
       </>}
+      {item.comparison && !textOnly && <Disclosure summary={item.comparison.label}>
+        {() => <ArtworkComparison source title={item.title} initialMode="overlay" frame={item.comparison.frame}
+          drawing={assetUrl(fileOf(images[0]))} reference={item.comparison.alignedPhoto ?? assetUrl(fileOf(images[1]))} />}
+      </Disclosure>}
       <p className="initiative__dialog-description">{datesInText(item.description)}</p>
       {item.current && <section><h3>Current status</h3><p className="initiative__date-note">{item.current}</p></section>}
       {item.dateNote && <p className="initiative__date-note">{datesInText(item.dateNote)}</p>}

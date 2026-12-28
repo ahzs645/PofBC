@@ -24,7 +24,7 @@ test('matching publication vectors are the defaults on the original gallery link
 })
 
 test('alternate artwork remains accessible without displacing the current designs', () => {
-  assert.equal(findGalleryEntry('sunshine-coast-tourism-white').asset.id, 'sunshine-coast-signature')
+  assert.equal(findGalleryEntry('sunshine-coast-tourism-white').asset.id, 'redrawn-sunshine-coast-signature')
   assert.equal(findGalleryEntry('qualicum-beach-earlier-two-line').id, 'qualicum-beach-earlier-two-line')
   assert.equal(collectionById('collected-municipality-qualicum-beach').cover, 'source-recovered-municipal-qualicum-beach-website-logo')
   assert.equal(collectionById('collected-regional-district-north-okanagan').cover, 'rd-north-okanagan-website')

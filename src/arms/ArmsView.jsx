@@ -15,15 +15,34 @@ import { ARMS } from '../assets/crestMark.js'
 import { SiteLink, searchFor } from '../site/navigation.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import {
-  ACQUISITION_DIR, CATALOGUE_DIR, GROUPS, PROVINCE, PROVINCE_STORY, STYLIZED_ARMS, holderById, holdersInGroup
+  ACQUISITION_DIR, CATALOGUE_DIR, GROUPS, HOLDERS, PROVINCE, PROVINCE_STORY, provinceStoryEntries, STYLIZED_ARMS, holderById, holdersInGroup
 } from './armsData.js'
 import './arms.css'
 import { SourceList } from '../site/SourceList.jsx'
 import { Disclosure } from '../site/Disclosure.jsx'
 import { InfoDialog } from '../site/ui/InfoDialog.jsx'
+import { assetUrl } from '../site/assetUrl.js'
+import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
+import { galleryLinksForArms, armorialExamples } from '../site/armorialLinks.js'
+import { fireEmblemsForArms, portMoodyArms, portMoodyPlan } from '../site/fireArtwork.js'
+import drawings from './reconstructions.json' with { type: 'json' }
+import frames from './reconstructionFrames.json' with { type: 'json' }
+import provincialDrawings from './provinceDrawings.json' with { type: 'json' }
+import { vectorMatches } from './vectorMatches.js'
+import { provinceReview } from './provinceReview.js'
+import { provinceComparisons } from './provinceComparisons.js'
+import { documentLayoutFor } from '../documentArms/specimens.js'
 
 const SPECIMEN_IMAGES = import.meta.glob('../../research/identity/arms-variants-2026-11-14/reference/*', { eager: true, query: '?url', import: 'default' })
 const HOLDER_IMAGES = import.meta.glob('./images/*', { eager: true, query: '?url', import: 'default' })
+const COMPARISON_IMAGES = import.meta.glob([
+  '../../research/identity/arms-review-2026-12-27/*.jpg',
+  '../../research/identity/arms-review-2026-12-27/museum-*.png',
+  '../../research/identity/arms-review-2026-12-27/blazon-*.jpeg',
+  '../../research/identity/arms-acquisition-2026-11-16/assets/provincial/bc-1895-window-makaristos.jpg',
+  '../../research/identity/arms-reconstructions-2026-11-27/*/*.png',
+  '../../research/identity/arms-reconstructions-2026-12-01/hatched-line/reference/supplied-reference.jpg'
+], { eager: true, query: '?url', import: 'default' })
 const ARTWORK_IMAGES = import.meta.glob('./artwork/*.webp', { eager: true, query: '?url', import: 'default' })
 // The originals of artwork that is an SVG (build-arms-artwork.py copies them beside their WebPs).
 // A rendering is shown as the vector it is; the lighter WebP stays the thumbnail in lists of holders.
@@ -33,7 +52,7 @@ const holderImageUrl = (file) => HOLDER_IMAGES[`./images/${file}`] ?? null
 const artworkUrl = (id) => ARTWORK_IMAGES[`./artwork/${id}.webp`] ?? null
 /** An artwork record's display copy: the acquisition's, or a file kept in ./images/. */
 const artworkVectorUrl = (item) => (item.vectorImage ? ARTWORK_VECTORS[`./artwork/${item.vectorImage}`] ?? null : null)
-const artworkImageUrl = (item) => (item.file ? holderImageUrl(item.file) : artworkVectorUrl(item) ?? artworkUrl(item.id))
+const artworkImageUrl = (item) => holderImageUrl(item.file ?? drawings[item.id]?.reference) ?? artworkVectorUrl(item) ?? artworkUrl(item.id)
 
 const REPOSITORY = 'https://github.com/ahzs645/PofBC/blob/main'
 
@@ -104,11 +123,60 @@ const HolderCard = ({ holder, onOpen, feature = false }) => (
   </li>
 )
 
+const story = provinceStoryEntries()
+const specimenPlace = entry => ({ view: 'arms', holder: PROVINCE.id, specimen: entry.id })
+const byNumber = new Map(story.flatMap(entry => entry.files.filter(file => file.number).map(file => [file.number, entry])))
+
+// The address points at the receiving card, even where a later print or
+// registration has been filed with a different copy of the same design.
+const toReview = GROUPS.map(group => {
+  const entries = group.id === 'province'
+    ? story.flatMap(entry => entry.files
+      .filter(file => provinceReview[file.number]?.attention || drawings[file.id]?.attention)
+      .map(file => ({
+        to: specimenPlace(entry), label: (entry.number ? `No. ${file.number ?? entry.number} · ` : '') + file.title
+      })))
+    : holdersInGroup(group.id).flatMap(holder => holder.artwork.filter(item => drawings[item.id]?.attention)
+      .map(item => ({ to: { view: 'arms', holder: holder.id, specimen: item.id }, label: item.title })))
+  return { ...group, entries }
+}).filter(group => group.entries.length)
+
+const IndexLinks = () => (
+  <div className="arms__index-links">
+    <Disclosure summary="Drawings that need closer review" hint={`${toReview.reduce((n, group) => n + group.entries.length, 0)} comparisons`}>
+      {() => <>
+        <p>Open a drawing to see it over its source. The notes identify details to check, including lettering, contours and colour.</p>
+        {toReview.map(({ id, title, entries }) => (
+          <Disclosure key={id} summary={`${title} · ${entries.length}`}>
+            {() => <ul className="arms__review-list">
+              {entries.map(({ to, label }) => <li key={to.specimen + label}><SiteLink to={to}>{datesInText(label)}</SiteLink></li>)}
+            </ul>}
+          </Disclosure>
+        ))}
+      </>}
+    </Disclosure>
+    <Disclosure summary="More crests, shields and seals" hint="Examples from the gallery">
+      <p>These examples show how the organizations use the artwork. A published crest or seal alone does not establish a grant of arms.</p>
+      <div className="arms__grid">
+        {armorialExamples.map(({ title, links }) => (
+          <section key={title}>
+            <h2>{title}</h2>
+            <ul>
+              {links.map(({ name, to }) => <li key={to.mark}><SiteLink to={to}>{name}</SiteLink></li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </Disclosure>
+  </div>
+)
+
 const Index = ({ onOpen }) => (
   <>
     <ul className="arms__grid arms__grid--feature">
       <HolderCard holder={PROVINCE} onOpen={onOpen} feature />
     </ul>
+    <IndexLinks />
     {GROUPS.filter(({ id }) => id !== 'province').map((group) => {
       const holders = holdersInGroup(group.id)
       if (!holders.length) return null
@@ -216,6 +284,84 @@ const sharedTerms = (items) => {
   })
 }
 
+const ArtworkLinks = ({ id }) => {
+  const links = [
+    ...galleryLinksForArms(id).map(({ gallery, shared, title }) => ({ to: gallery, shared, title })),
+    ...fireEmblemsForArms(id),
+  ]
+  if (specimenById.get(id)?.holder === portMoodyArms.holder) {
+    links.push({ title: 'Ship from the Port Moody Police strategic plan cover', to: portMoodyPlan, shared: true })
+  }
+  return links.map(({ to, shared, title }) => (
+    <p key={to.mark ?? to.specimen ?? to.police} className="arms__related">
+      {shared ? 'Shared drawing' : 'Related artwork'} · <SiteLink to={to}>{datesInText(title)}</SiteLink>
+    </p>
+  ))
+}
+
+const copiesByFile = new Map()
+const specimenById = new Map(HOLDERS.flatMap(holder => holder.artwork.map(item =>
+  [item.id, { holder: holder.id, kind: item.kind, item }]
+)))
+for (const [id, drawing] of Object.entries(drawings)) {
+  if (!copiesByFile.has(drawing.file)) copiesByFile.set(drawing.file, [])
+  copiesByFile.get(drawing.file).push(id)
+}
+
+const MatchingVector = ({ item }) => {
+  const match = vectorMatches[item.id]
+  if (!match) return Object.entries(vectorMatches).filter(([, pair]) => pair.source === item.id).map(([id]) =>
+    <p key={id} className="arms__related"><SiteLink to={{ view: 'arms', holder: specimenById.get(id).holder, specimen: id }}>Compare the matching published image</SiteLink></p>)
+  const { holder, item: master } = specimenById.get(match.source)
+  const url = match.file ? holderImageUrl(match.file) : artworkVectorUrl(master)
+  return <div className="arms__drawing">
+    <a href={url} download>Download matching source SVG</a>
+    <p>Source · <SiteLink to={{ view: 'arms', holder, specimen: match.source }}>{match.label}</SiteLink></p>
+    <Disclosure summary="Compare with the source vector" defaultOpen={readAddressText('specimen') === item.id}>
+      {() => <>
+        <ArtworkComparison source drawing={url} reference={artworkImageUrl(item)} frame={match.frame} title={item.title} initialMode="overlay" />
+        <p>{datesInText(match.note)}</p>
+      </>}
+    </Disclosure>
+  </div>
+}
+
+function componentLabel(id, drawing, item) {
+  if (id.startsWith('port-moody-')) return id.slice(-4)
+  const { kind, item: target } = specimenById.get(id)
+  if (drawing.component.records.some(other => other !== id && specimenById.get(other).kind === kind)) {
+    return id.startsWith('cha-') ? 'register entry ' + id.split('-')[1] : datesInText(target.title)
+  }
+  return kind === item.kind ? 'the other ' + kind : 'the ' + kind
+}
+
+const Reconstruction = ({ item, target = item.id }) => {
+  const drawing = drawings[item.id]
+  if (!drawing) return null
+  const url = assetUrl(drawing.file)
+  const copies = copiesByFile.get(drawing.file).filter(id => id !== item.id)
+  return <div className="arms__drawing">
+    <a href={url} download>Download preliminary SVG</a>
+    {drawing.component && <p>
+      {drawing.component.label} also used in {drawing.component.records.map((id, i) => {
+        const { holder } = specimenById.get(id)
+        const name = componentLabel(id, drawing, item)
+        return <span key={id}>{i > 0 && (i === drawing.component.records.length - 1 ? ' and ' : ', ')}<SiteLink to={{ view: 'arms', holder, specimen: id }}>{name}</SiteLink></span>
+      })}
+    </p>}
+    {copies.map(id => <p key={id}>Same drawing in <SiteLink to={{ view: 'arms', holder: specimenById.get(id).holder, specimen: id }}>{id.startsWith('cha-') ? 'register entry ' + id.split('-')[1] : datesInText(specimenById.get(id).item.title)}</SiteLink></p>)}
+    <Disclosure summary="Compare with original" defaultOpen={readAddressText('specimen') === target} hint={drawing.attention ? 'Needs closer review' : undefined}>
+      {() => <>
+        <ArtworkComparison source drawing={url} reference={artworkImageUrl(item)} frame={drawing.frame} title={item.title} initialMode="overlay" />
+        <p>{datesInText(drawing.note)}</p>
+        {drawing.mottos && <p className="arms__credit">
+          {drawing.mottos.length === 1 ? 'Registered motto' : 'Registered mottos'} · {drawing.mottos.join(' / ')}
+        </p>}
+      </>}
+    </Disclosure>
+  </div>
+}
+
 const ArtworkItem = ({ item, shared = [] }) => {
   const url = artworkImageUrl(item)
   const short = shared.find(({ licence }) => licence === item.licence)?.head
@@ -235,9 +381,13 @@ const ArtworkItem = ({ item, shared = [] }) => {
           </p>
           <ul className="arms__sources">
             {item.page && <li><External href={item.page}>Source</External></li>}
+            {item.vector && url && <li><a href={url} download>Download SVG</a></li>}
             {item.original && <li><External href={`${REPOSITORY}/${ACQUISITION_DIR}/assets/${item.original}`}>Original file ({item.format})</External></li>}
             {item.alternates?.map((file) => <li key={file}><External href={`${REPOSITORY}/${ACQUISITION_DIR}/assets/${file}`}>Also as {file.split('.').at(-1).toUpperCase()}</External></li>)}
           </ul>
+          <MatchingVector item={item} />
+          <Reconstruction item={item} />
+          <ArtworkLinks id={item.id} />
         </figcaption>
       </figure>
     </li>
@@ -252,7 +402,7 @@ const Artwork = ({ items }) => {
     <section className="arms__section" aria-labelledby="arms-artwork">
       <h3 id="arms-artwork">Artwork</h3>
       <p className="arms__group-description">
-        Every rendering acquired for this page, unretouched; a rendering’s date is not always the design’s.
+        Each picture shows the source artwork. Preliminary SVGs are independent drawings. Compare them with the originals to check the lettering and detail.
       </p>
       {shared.map(({ licence, head, tail }) => (
         <p key={licence} className="arms__credit arms__terms"><strong>{head}</strong>: {tail}</p>
@@ -328,6 +478,75 @@ const Copies = ({ entry }) => (
   </div>
 )
 
+const ProvincialDrawing = ({ file, entry }) => {
+  const drawing = provincialDrawings[file.id]
+  const review = provinceReview[file.number]
+  if (!drawing) return null
+  const url = assetUrl(drawing.file)
+  const first = entry.files.find(other => provincialDrawings[other.id]?.file === drawing.file)
+  return <div className="arms__drawing">
+    {file === first && <a href={url} download>Download preliminary SVG{entry.number === 22 && (file.number === 25 ? ' · No. 25 with SAMPLE' : ' · Nos. 22 and 24')}</a>}
+    <Disclosure defaultOpen={readAddressText('specimen') === entry.id && file.number === entry.number} summary={`Compare with No. ${file.number}`} hint={review?.attention ? 'Needs closer review' : undefined}>
+      {() => <>
+        <ArtworkComparison source drawing={url} reference={fileImageUrl(file)} title={file.title}
+          crop={drawing.crop} frame={drawing.frame} initialMode="overlay" />
+        {review && <p>{datesInText(review.note)}</p>}
+      </>}
+    </Disclosure>
+  </div>
+}
+const SpecimenLinks = ({ entry }) => {
+  const links = provinceReview[entry.number]?.links
+  if (!links) return null
+  return <p className="arms__related">Compare with {links.map((number, i) => {
+    const target = byNumber.get(number)
+    return <span key={number}>{i > 0 && ', '}<SiteLink to={specimenPlace(target)} title={target.title}>No. {number}</SiteLink></span>
+  })}</p>
+}
+const RelatedSpecimens = ({ entry }) => {
+  const previous = entry.follows && story.find(item => item.number === entry.follows)
+  const next = entry.number && story.find(item => item.follows === entry.number)
+  const drawing = previous ? entry : next
+  const original = previous || entry
+  const crown = [35, 37].includes(entry.number) && story.find(item => item.number === (entry.number === 35 ? 37 : 35))
+  const poster = ({ 33: 'coat-of-arms-1906', 36: 'coat-of-arms-1895' })[entry.number]
+  const documentLayout = documentLayoutFor(entry.id)
+  return <>
+    {previous && <p className="arms__credit">Redrawn from <SiteLink to={specimenPlace(previous)}>No. {previous.number} · {previous.title}</SiteLink></p>}
+    {next && <p className="arms__credit">Reconstructed in <SiteLink to={specimenPlace(next)}>No. {next.number} · {next.title}</SiteLink></p>}
+    {crown && <p className="arms__credit">The crown on the Union Flag is shared with <SiteLink to={specimenPlace(crown)}>No. {crown.number}</SiteLink>.</p>}
+    {entry.lead.vector && <p className="arms__related"><a href={fileImageUrl(entry.lead)} download={entry.lead.image}>Download SVG</a></p>}
+    {drawing && <Disclosure defaultOpen={readAddressText('specimen') === entry.id && !provincialDrawings[entry.id]} summary={`Compare Nos. ${original.number} and ${drawing.number}`}>
+      {() => <ArtworkComparison source title={drawing.title} drawing={fileImageUrl(drawing.lead)}
+        reference={fileImageUrl(original.lead)} frame={frames[drawing.id]} initialMode="overlay" />}
+    </Disclosure>}
+    {entry.files.filter(file => file.item && drawings[file.id]).map(file => <Reconstruction key={file.id} item={file.item} target={entry.id} />)}
+    {entry.files.map(file => <ProvincialDrawing key={file.id} file={file} entry={entry} />)}
+    {entry.files.map(file => {
+      const url = provincialDrawings[file.id] ? assetUrl(provincialDrawings[file.id].file) : entry.lead.vector ? fileImageUrl(entry.lead) : null
+      if (!url) return null
+      return (provinceComparisons[file.number] ?? []).map(({ label, image, catalogue, crop, frame, url: publication }) => {
+        const reference = catalogue ? fileImageUrl(file) : COMPARISON_IMAGES['../../research/identity/' + image]
+        if (!reference) return null
+        return <Disclosure key={file.id + label} defaultOpen={readAddressText('specimen') === entry.id && !drawing && !provincialDrawings[entry.id]} summary={label}>
+          {() => <>
+            <ArtworkComparison source drawing={url} reference={reference} title={entry.title}
+              reverse={file.number === 30} crop={crop} frame={frame} initialMode="overlay" />
+            {publication && <p><External href={publication}>Source publication</External></p>}
+          </>}
+        </Disclosure>
+      })
+    })}
+    {(entry.lead.vector || !provincialDrawings[entry.id]) && provinceReview[entry.number]?.note && <p className="arms__credit">{datesInText(provinceReview[entry.number].note)}</p>}
+    <SpecimenLinks entry={entry} />
+    <ArtworkLinks id={entry.id} />
+    {documentLayout && <p className="arms__related">
+      <a href={searchFor({ c: JSON.stringify({ era: 'document', documentLayout }) })}>Open the layout study in the generator</a>
+    </p>}
+    {poster && <p className="arms__related"><SiteLink to={{ view: 'posters', poster }}>See the arms on the poster</SiteLink></p>}
+  </>
+}
+
 const StoryEntry = ({ entry }) => {
   const isCrest = entry.id === STYLIZED_ARMS
   const url = fileImageUrl(entry.lead)
@@ -353,7 +572,7 @@ const StoryEntry = ({ entry }) => {
               Open Crest in the generator <span aria-hidden="true">→</span>
             </a>
           )}
-          {entry.follows && <p className="arms__credit">Redrawn from no. {entry.follows}; a reconstruction, not original artwork.</p>}
+          <RelatedSpecimens entry={entry} />
           {/* The entry's credit is its own file's; when another copy is shown, the copies list credits each. */}
           {entry.credit && entry.lead.id === entry.id && <p className="arms__credit">{datesInText(entry.credit)}</p>}
           {single?.from === 'artwork' && (

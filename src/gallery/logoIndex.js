@@ -24,8 +24,8 @@ import { GALLERY_COLLECTIONS, entriesOf } from './collections.js'
 import { datedLogosOf, spanOf, yearsOf } from './galleryModes.js'
 import { gallerySections, searchGallery, scopesOf, textMatches, wordsOf } from './gallerySearch.js'
 import { DEPARTMENTS_CATEGORY, DIRECTORY_CATEGORIES } from './logoCategories.js'
-import { familyOf, isLogo, logoKeyOf, preferredEntry, setupsOf } from './logoFamilies.js'
-import { DEPARTMENTAL_COLLECTIONS, isProgramCollection, movedGalleryPlace } from './movedGalleryPlaces.js'
+import { familyOf, isLogo, logoKeyOf, preferredEntry, setupAddress, setupsOf } from './logoFamilies.js'
+import { DEPARTMENTAL_COLLECTIONS, departmentalArtwork, isProgramCollection, movedGalleryPlace } from './movedGalleryPlaces.js'
 
 /**
  * Directory logos whose record says they show another one's artwork, by the holding each repeats. The
@@ -51,8 +51,13 @@ export const placeOfEntry = (collection, entry, version) => {
     return movedGalleryPlace(place) ?? place
   }
   const own = at(entry.id)
-  // Departments and initiatives address a mark by its entry; everywhere else a version has its own.
-  return !version || (own.view !== 'gallery' && !isProgramCollection(collection.id)) ? own : at(version)
+  if (!version || own.view === 'initiatives') return own
+  const choice = setupAddress({ entry, version })
+  if (own.view === 'internal' && (DEPARTMENTAL_COLLECTIONS.includes(collection.id) || isProgramCollection(collection.id)))
+    return departmentalArtwork(collection.id, entry.id, choice)
+  if (own.view !== 'gallery') return own
+  const destination = at(choice.mark)
+  return choice.asFile ? { ...destination, 'mark-file': '1' } : destination
 }
 
 const versionsOf = (collection, entry) => {

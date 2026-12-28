@@ -17,7 +17,7 @@ import { IdentityCollectionLinks } from '../gallery/IdentityCoverage.jsx'
 import { collectionById, entriesOf, findGalleryEntry } from '../gallery/collections.js'
 import { galleryHistoryOf } from '../gallery/galleryHistory.js'
 import { tileArt } from '../gallery/tileArt.js'
-import { DEPARTMENTAL_ROOT, departmentalPlace, FOREST_SERVICE_COLLECTION, isProgramCollection } from '../gallery/movedGalleryPlaces.js'
+import { DEPARTMENTAL_ROOT, departmentalArtwork, departmentalPlace, FOREST_SERVICE_COLLECTION } from '../gallery/movedGalleryPlaces.js'
 import { Breadcrumbs } from '../site/Breadcrumbs.jsx'
 import { writeHistory } from '../site/browserHistory.js'
 import { usePageTitle } from '../site/pageTitle.js'
@@ -78,15 +78,21 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
   const entries = entriesOf(collection)
   // Another layout or colour chosen on a mark's page; the page stays where it is and its address follows.
   const [setup, setSetup] = useState(null)
-  const shownId = setup?.from === markId ? setup.id : markId
+  const file = new URLSearchParams(globalThis.location?.search).get('mark-file')
+  const requested = file && findGalleryEntry(file)?.id === markId ? file : null
+  const shownId = setup?.from === markId ? setup.id : requested ?? markId
   const held = shownId ? findGalleryEntry(shownId) : null
   const open = held && entries.some((entry) => entry.id === held.id) ? held : null
   const place = departmentalPlace(collection.id)
   const openMark = (mark) => navigate(departmentalPlace(collection.id, mark))
-  const chooseSetup = (chosen) => {
-    setSetup({ from: markId, id: chosen })
+  const asFile = setup?.from === markId ? setup.asFile : file === '1' || Boolean(requested)
+  const chooseSetup = (chosen, asFile) => {
+    setSetup({ from: markId, id: chosen, asFile })
+    const destination = departmentalArtwork(collection.id, findGalleryEntry(chosen).id, { mark: chosen, asFile })
     const url = new URL(globalThis.location.href)
-    url.searchParams.set('internal-logo', isProgramCollection(collection.id) ? chosen : findGalleryEntry(chosen).id)
+    url.searchParams.set('internal-logo', destination['internal-logo'])
+    if (destination['mark-file']) url.searchParams.set('mark-file', destination['mark-file'])
+    else url.searchParams.delete('mark-file')
     writeHistory(url, { replace: true })
   }
   const markHref = (mark) => searchFor(departmentalPlace(collection.id, mark))
@@ -144,7 +150,7 @@ export default function DepartmentCollection({ id, markId, onOpenInGenerator }) 
             ? [DEPARTMENTAL_ROOT, { label: collection.label }]
             : [DEPARTMENTAL_ROOT, { label: TRAIL_LABEL[collection.id] ?? collection.label, to: place }, { label: open.label }]} />
         {timeline}
-        <OpenMark entry={open} openId={shownId} onChooseVersion={openMark} onSetup={chooseSetup} />
+        <OpenMark entry={open} openId={shownId} asFile={asFile} onChooseVersion={openMark} onSetup={chooseSetup} />
         <EventLinks kind="marks" id={open.id} className="gallery__graph-link" />
         {links}
         <GalleryHistory hasTimeline={Boolean(collection.eras)} id={historyId} theme={theme} onChooseCollection={openCollection} onOpenSubject={openSubject} successorsOnly />

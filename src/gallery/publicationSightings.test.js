@@ -24,7 +24,8 @@ test('collected publication marks leave separate shared and uncollected subjects
   for (const id of ['private-post-secondary-education-commission', 'fisheries-renewal-bc',
     'bc-energy-commission', 'childrens-commission', 'human-rights-commission-1973', 'sub-bc-gaming-commission']) {
     const row = identitySubjectById(id)
-    assert.equal(row.state, id === 'private-post-secondary-education-commission' ? 'native-vector' : 'raster-held', id)
+    const native = ['private-post-secondary-education-commission', 'childrens-commission', 'fisheries-renewal-bc'].includes(id)
+    assert.equal(row.state, native ? 'native-vector' : 'raster-held', id)
     assert.equal(row.hasArtwork, true, id)
     assert.ok(row.entries.some((entry) => entry.owner === id), id)
   }

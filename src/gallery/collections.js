@@ -995,6 +995,11 @@ const provincial = (entry) => withTimeline(withIdentity(withNode(entry)))
 /** A collection's researched eras (timelines.js), with the gallery's marks put into the held ones. */
 const withMarks = (eras, marks) => eras.map((each) => ({ ...each, entries: marks[each.id] ?? [] }))
 
+// The design record owns its place in history, including when a newer
+// reconstruction or a source vector opens first in the gallery.
+const timelineEraOf = (entry) =>
+  entry.versions?.find((version) => version.id === entry.id)?.timelineEra ?? entry.asset.timelineEra
+
 /**
  * Add a body's collected files to an era: its own artwork, or files under an earlier name that the
  * government history records it continuing from.
@@ -1002,7 +1007,7 @@ const withMarks = (eras, marks) => eras.map((each) => ({ ...each, entries: marks
 const withCollected = (marks, earlier) => {
   // A file whose record names its own era (timelineEra) goes there, not to the era its body is listed under.
   const collected = Object.entries(earlier).flatMap(([era, bodies]) => bodies.flatMap(collectedEntriesOf)
-    .map((entry) => ({ era: entry.asset.timelineEra ?? era, entry })))
+    .map((entry) => ({ era: timelineEraOf(entry) ?? era, entry })))
   return Object.fromEntries([...new Set([...Object.keys(marks), ...Object.keys(earlier), ...collected.map(({ era }) => era)])]
     .map((era) => [era, [...(marks[era] ?? []), ...collected.filter((each) => each.era === era).map(({ entry }) => entry)]]))
 }
@@ -1015,8 +1020,8 @@ const sourceFirst = (eras, eraId, ids) => eras.map((era) => era.id !== eraId ? e
 /** Add published specimens outside the body inventory to their recorded collection eras. */
 const withSpecimens = (marks, program) => {
   const specimens = specimenEntriesOf(program)
-  return Object.fromEntries([...new Set([...Object.keys(marks), ...specimens.map((entry) => entry.asset.timelineEra)])]
-    .map((era) => [era, [...(marks[era] ?? []), ...specimens.filter((entry) => entry.asset.timelineEra === era)]]))
+  return Object.fromEntries([...new Set([...Object.keys(marks), ...specimens.map(timelineEraOf)])]
+    .map((era) => [era, [...(marks[era] ?? []), ...specimens.filter((entry) => timelineEraOf(entry) === era)]]))
 }
 
 // Each event or initiative opens directly to its drawing. The different print

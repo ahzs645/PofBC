@@ -222,7 +222,35 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "The 566 × 785 pixel business plan image with the PDF’s black and white polarity restored.",
         "notes": "The business plan pairs the white fish with heavier lettering.",
-        "sourceDate": "2001/02"
+        "sourceDate": "2001/02",
+        "preferredVector": "fisheries-renewal-black-1998",
+        "versionLabel": "2001/02 print"
+      },
+      {
+        "id": "fisheries-renewal-black-1998",
+        "variantOf": "fisheries-renewal-black",
+        "label": "Fish in black and white",
+        "versionLabel": "1998/99 vector",
+        "file": "identity-archival-reports/fisheries-renewal-black-1998.svg",
+        "sha256": "6057149583138aea47f51d02dbb14a453537dd5fa161721206e0254ea9645d4f",
+        "publisher": "Fisheries Renewal BC",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2e89ae88-09aa-4248-b188-d0960caae191/content#page=2",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/274012",
+        "sourceLocator": "Fisheries Renewal BC, Business Plan 1998/99, PDF p. 2, top of the cover.",
+        "extraction": {
+          "method": "Original panel, four fish curves and 18 embedded FuturaT Bold letter outlines, extracted in PDF points [266, 95, 372, 240]."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "Original panel, four fish curves and 18 embedded FuturaT Bold letter outlines, extracted in PDF points [266, 95, 372, 240].",
+        "notes": "The business plan uses bold lettering in white on black. The two lines of lettering have more space at each side than in the 2001/02 print.",
+        "sourceDate": "1998/99"
       }
     ]
   },
@@ -233,7 +261,7 @@
     "graphNode": "bc-energy-commission",
     "shelf": "bodies",
     "current": false,
-    "notes": "The commission’s name encircles the provincial arms on its energy forecast.",
+    "notes": "The name encircles the provincial arms on the commission’s annual reports and the cover of its energy forecast.",
     "from": 1973,
     "to": 1980,
     "assets": [
@@ -259,7 +287,92 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "The circular impression at the top of the scanned cover, isolated at 300 dpi.",
         "notes": "The name around the arms identifies the commission.",
-        "sourceDate": "1978-09"
+        "sourceDate": "1978-09",
+        "versionLabel": "Forecast cover · September 1978"
+      },
+      {
+        "id": "energy-commission-seal-1973",
+        "label": "Energy Commission seal",
+        "file": "identity-archival-reports/energy-commission-seal-1973.png",
+        "sha256": "9629c02b48103c8ec25003f80e0afc9b5bac3844d45f5230d82e639a38ba3d75",
+        "publisher": "British Columbia Energy Commission",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2e44fea9-669e-4870-b9a2-f1eb8b5ff623/content#page=2",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77168",
+        "sourceLocator": "British Columbia Energy Commission, 1973 annual report, PDF p. 2, cover.",
+        "extraction": {
+          "method": "The cover scan at 300 dpi, cropped to 465 by 465 pixels from (1053, 1894)."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "evidenceType": "published-raster-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The cover scan at 300 dpi, cropped to 465 by 465 pixels from (1053, 1894).",
+        "notes": "The brown impression on green stock shows the inner lines of the crown and the right supporter.",
+        "sourceDate": "1973",
+        "versionLabel": "Annual report · 1973",
+        "comparisonDrawing": "redrawn-energy-commission-seal",
+        "comparisonFrame": [465, 465, -38.37961, 1.05997, 498.73225, 491.71826, 0.03569, -0.03774],
+        "variantOf": "energy-commission-seal"
+      },
+      {
+        "id": "energy-commission-seal-1974",
+        "label": "Energy Commission seal",
+        "file": "identity-archival-reports/energy-commission-seal-1974.png",
+        "sha256": "940ede84cd709c856ba8c46853180756d9406a3fea5fccc5cb1653a8d8674398",
+        "publisher": "British Columbia Energy Commission",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/51d61ce5-9942-4342-9e39-19bf8fb79fee/content#page=2",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77166",
+        "sourceLocator": "British Columbia Energy Commission, 1974 annual report, PDF p. 2, cover.",
+        "extraction": {
+          "method": "The cover scan at 300 dpi, cropped to 465 by 465 pixels from (1010, 1860)."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "evidenceType": "published-raster-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The cover scan at 300 dpi, cropped to 465 by 465 pixels from (1010, 1860).",
+        "notes": "The red impression includes a pen mark to the left of the stag.",
+        "sourceDate": "1974",
+        "versionLabel": "Annual report · 1974",
+        "comparisonDrawing": "redrawn-energy-commission-seal",
+        "comparisonFrame": [465, 465, -35.50888, 0.88, 498.57783, 492.20441, 0.02947, -0.03074],
+        "variantOf": "energy-commission-seal"
+      },
+      {
+        "id": "energy-commission-seal-1975",
+        "label": "Energy Commission seal",
+        "file": "identity-archival-reports/energy-commission-seal-1975.png",
+        "sha256": "d3596a3ee41e3f70e1b5e2da1fa1295f0899b95120099cbe0aad6a25f74cb628",
+        "publisher": "British Columbia Energy Commission",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2b6a999b-f0de-4ffc-b037-11bfffc678c9/content#page=2",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/77163",
+        "sourceLocator": "British Columbia Energy Commission, 1975 annual report, PDF p. 2, cover.",
+        "extraction": {
+          "method": "The cover scan at 300 dpi, cropped to 465 by 465 pixels from (1015, 1881)."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "evidenceType": "published-raster-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The cover scan at 300 dpi, cropped to 465 by 465 pixels from (1015, 1881).",
+        "notes": "The heavier black impression shows the ram’s back, the sun disc and the shape of the scroll.",
+        "sourceDate": "1975",
+        "versionLabel": "Annual report · 1975",
+        "comparisonDrawing": "redrawn-energy-commission-seal",
+        "comparisonFrame": [465, 465, -34.32561, -1.2138, 498.42648, 490.83419, 0.02308, -0.02475],
+        "variantOf": "energy-commission-seal"
       }
     ]
   },
@@ -270,7 +383,7 @@
     "graphNode": null,
     "shelf": "bodies",
     "current": false,
-    "notes": "The commission placed a small group of figures above its name on a report about the lives of children and young people.",
+    "notes": "Four figures join hands above three lines of lettering. The cover of the 1999 annual report preserves the figures and every letter as outlines.",
     "from": 1997,
     "to": 2002,
     "assets": [
@@ -296,7 +409,35 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "The original 100 × 78 pixel image, oriented as printed on the report.",
         "notes": "Small figures sit above three lines of lettering.",
-        "sourceDate": "2001-10"
+        "sourceDate": "2001-10",
+        "preferredVector": "childrens-commission-figures-blue",
+        "versionLabel": "Black print"
+      },
+      {
+        "id": "childrens-commission-figures-blue",
+        "variantOf": "childrens-commission-figures",
+        "label": "Figures above the commission name",
+        "versionLabel": "Blue · source vector",
+        "file": "identity-archival-reports/childrens-commission-figures-blue.svg",
+        "sha256": "1dd9729e5f9327b8b289b29bbeb7caab7a996b299b6e2cf7f8aa71f51aaabed6",
+        "publisher": "Children’s Commission",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/12815e23-8d76-4756-92d0-0776cdd56aac/content#page=2",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/273883",
+        "sourceLocator": "Weighing the Evidence, 1999 Annual Report, PDF p. 2, upper-left of cover. The blue mark also appears on the letterhead on PDF p. 4.",
+        "extraction": {
+          "method": "Native PDF paths, point bounds [87.38, 95.3, 192.48, 176.8]. Four original shadow clips use the same linear black tint ramp from object 515, converted to SVG gradients."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The figures and all 23 lettering paths come from the cover. The surrounding white disc belongs to the cover layout. The four linear shadows fade to transparent.",
+        "notes": "The same outlines are the basis of the black reconstruction for the later report.",
+        "sourceDate": "1999"
       }
     ]
   },
@@ -517,7 +658,34 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "Embedded image 514 from the PDF.",
         "notes": "Three arches sit beneath two long strokes.",
-        "sourceDate": "2003"
+        "sourceDate": "2003",
+        "versionLabel": "2003 print"
+      },
+      {
+        "id": "c2t2-wave-2000",
+        "label": "Arches and waves",
+        "file": "identity-archival-reports/c2t2-wave-2000.png",
+        "sha256": "2ea9e61ca862df3773a15dacc7cdf557bddcf104279ea35ff64c2ad48d8624b2",
+        "publisher": "Centre for Curriculum, Transfer and Technology",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/90411c9f-c150-4a39-a7de-e09c79dcf202/content#page=2",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/289618",
+        "sourceLocator": "Towards a Learning Province, PDF p. 2, left side of the cover above the ministry name.",
+        "extraction": {
+          "method": "The original 1,500 × 636 stencil, PDF object 236, rendered in its printed black ink on white paper at native resolution."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "evidenceType": "published-raster-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The original 1,500 × 636 stencil, PDF object 236, rendered in its printed black ink on white paper at native resolution.",
+        "notes": "Three arches sit beneath two long strokes.",
+        "sourceDate": "2000",
+        "versionLabel": "2000 print",
+        "variantOf": "c2t2-wave"
       }
     ]
   },
@@ -616,7 +784,35 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "Embedded image 976 from the PDF.",
         "notes": "The name sits across the provincial outline.",
-        "sourceDate": "2009"
+        "sourceDate": "2009",
+        "preferredVector": "multicultural-council-outline-2008",
+        "versionLabel": "2009 print"
+      },
+      {
+        "id": "multicultural-council-outline-2008",
+        "variantOf": "multicultural-council-outline",
+        "label": "Provincial outline",
+        "versionLabel": "2008 vector",
+        "file": "identity-archival-reports/multicultural-council-outline-2008.svg",
+        "sha256": "1c706d6c74e2cc5c66283ad27d2c9a921688cf32b949c6ca9927db12ba1d3c5c",
+        "publisher": "Multicultural Advisory Council",
+        "sourceUrl": "https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/47bd6cb9-ad8e-49ff-a4c4-b2d9fe374503/content#page=2",
+        "sourcePage": "https://digitalcollections.llbc.leg.bc.ca/handle/123456789/323251",
+        "sourceLocator": "2008 Nesika Awards brochure, PDF p. 2, sponsor panel below the provincial signature.",
+        "extraction": {
+          "method": "Native paths in PDF points [670, 280, 772, 387]. The map retains all 230 coastal and island outlines and the original clipping boundary. Three compound paths hold the lettering."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "Native paths in PDF points [670, 280, 772, 387]. The map retains all 230 coastal and island outlines and the original clipping boundary. Three compound paths hold the lettering.",
+        "notes": "The larger gaps between lines distinguish the 2008 brochure from the 2009 awards programme.",
+        "sourceDate": "2008"
       }
     ]
   },
@@ -689,7 +885,44 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "Embedded image 185 and its transparency mask from the PDF.",
         "notes": "The bands form a landscape over the initials BCAC.",
-        "sourceDate": "2026-09-17"
+        "sourceDate": "2026-09-17",
+        "versionLabel": "Letterhead print",
+        "preferredVector": "agriculture-council-landscape-farmer-id"
+      },
+      {
+        "id": "agriculture-council-landscape-farmer-id",
+        "variantOf": "agriculture-council-landscape",
+        "label": "Sun and fields",
+        "versionLabel": "Form vector",
+        "file": "identity-archival-reports/agriculture-council-landscape-farmer-id.svg",
+        "sha256": "ffdf8ac63828da4625d9340b33e7d09ab97b94057268cabe1524e42b775dcf5e",
+        "publisher": "BC Agriculture Council",
+        "sourceUrl": "https://bcac.ca/wp-content/uploads/2026/10/BCAC-FID-application_new-terms_fillable-form.pdf#page=1",
+        "sourcePage": "https://bcac.ca/wp-content/uploads/2026/10/BCAC-FID-application_new-terms_fillable-form.pdf#page=1",
+        "sourceLocator": "BC Farmer ID Card Application, PDF p. 1, upper left. The date is from the PDF creation record.",
+        "extraction": {
+          "method": "The original 31 paths in PDF points [44, 78, 171, 171], extracted with pdf_vector_region.py.",
+          "pdfSha256": "57be59ed785c7f4c1fa07965de35a26d59a297a0ef2728ebac0b44fd36b2eafa",
+          "page": 1,
+          "region": [
+            44,
+            78,
+            171,
+            171
+          ],
+          "paths": 31
+        },
+        "sourceGround": "light",
+        "role": "current",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The original 31 paths in PDF points [44, 78, 171, 171], extracted with pdf_vector_region.py.",
+        "notes": "The application preserves the three landscape bands, four initials and full council name. Its colours differ slightly from those in the letterhead image.",
+        "sourceDate": "2026-10-29"
       }
     ]
   },
@@ -725,7 +958,70 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "Embedded image 101 and its transparency mask from the PDF.",
         "notes": "Coloured segments sit to the left of the initiative’s initials.",
-        "sourceDate": "2023-05"
+        "sourceDate": "2023-05",
+        "versionLabel": "2023 print",
+        "preferredVector": "wali-mosaic-inspection"
+      },
+      {
+        "id": "wali-mosaic-inspection",
+        "variantOf": "wali-mosaic",
+        "label": "WALI mosaic",
+        "versionLabel": "One-ink vector",
+        "file": "identity-archival-reports/wali-mosaic-inspection.svg",
+        "sha256": "dd5b82a73c044b3e1dba213a00d290574547939a809d03b6524a915365570901",
+        "publisher": "Western Agriculture Labour Initiative",
+        "sourceUrl": "https://walicanada.ca/wp-content/uploads/2019/11/101611-BCAC-WALI_Nov1_Sample.pdf#page=1",
+        "sourcePage": "https://walicanada.ca/wp-content/uploads/2019/11/101611-BCAC-WALI_Nov1_Sample.pdf#page=1",
+        "sourceLocator": "2020 Inspection Form and Report of Housing for Temporary or Seasonal Foreign Worker Programs, PDF p. 1, upper left.",
+        "extraction": {
+          "method": "The original 14 paths in PDF points [55, 55, 122, 90], extracted with pdf_vector_region.py.",
+          "pdfSha256": "50b906343174e28f17dd83c5dd6734070fcb5591d0ad476d62d40763d4de2e31",
+          "page": 1,
+          "region": [
+            55,
+            55,
+            122,
+            90
+          ],
+          "paths": 14
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The original 14 paths in PDF points [55, 55, 122, 90], extracted with pdf_vector_region.py.",
+        "notes": "The inspection form prints all thirteen pieces of the mosaic and the name in one ink. The employer instructions show the colour arrangement.",
+        "sourceDate": "2020"
+      },
+      {
+        "id": "wali-mosaic-colour",
+        "variantOf": "wali-mosaic",
+        "label": "WALI mosaic",
+        "versionLabel": "2020 PNG",
+        "file": "identity-archival-reports/wali-mosaic-colour.png",
+        "sha256": "27422b3f67a2f322a49f93bbb4e136fe3818b33807bbfc970e5a05e7e32a1419",
+        "publisher": "Western Agriculture Labour Initiative",
+        "sourceUrl": "https://walicanada.ca/wp-content/uploads/2020/12/wali.logo_.png",
+        "sourcePage": "https://walicanada.ca/wali-logo/",
+        "sourceLocator": "Publisher’s media record 787. The date is the upload date recorded by the publisher.",
+        "extraction": {
+          "method": "Original transparent 2,000 × 1,000 PNG from the publisher’s media library."
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "evidenceType": "published-raster",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "Original transparent 2,000 × 1,000 PNG from the publisher’s media library.",
+        "notes": "The mosaic uses yellow, two greens and light blue. The 2023 instructions repeat the signature at a smaller size.",
+        "sourceDate": "2020-12-11"
       }
     ]
   },
@@ -761,7 +1057,44 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "Embedded image 35 and its transparency mask from the PDF.",
         "notes": "A wheat stem rises over a book beneath the farm buildings.",
-        "sourceDate": "2025"
+        "sourceDate": "2025",
+        "versionLabel": "2025 print",
+        "preferredVector": "agriculture-classroom-book-annual-report"
+      },
+      {
+        "id": "agriculture-classroom-book-annual-report",
+        "variantOf": "agriculture-classroom-book",
+        "label": "Farm and open book",
+        "versionLabel": "2024 vector",
+        "file": "identity-archival-reports/agriculture-classroom-book-annual-report.svg",
+        "sha256": "38a20a283e6124fb95d0b09b8cb059c84368f7e1686c0d532c02776b3343d09d",
+        "publisher": "BC Agriculture in the Classroom Foundation",
+        "sourceUrl": "https://www.bcaitc.ca/sites/default/files/2025-06/Annual%20Report%202024%20web%20.pdf#page=1",
+        "sourcePage": "https://www.bcaitc.ca/sites/default/files/2025-06/Annual%20Report%202024%20web%20.pdf#page=1",
+        "sourceLocator": "BC Agriculture in the Classroom Foundation, 2024 annual report, PDF p. 1, bottom left.",
+        "extraction": {
+          "method": "The original 52 paths in PDF points [15, 675, 232, 782], extracted with pdf_vector_region.py.",
+          "pdfSha256": "c8efbf1710e76e03d8c78bbcf7ee10f1c4325a70afc3e780b9a1ebf58c3da239",
+          "page": 1,
+          "region": [
+            15,
+            675,
+            232,
+            782
+          ],
+          "paths": 52
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The original 52 paths in PDF points [15, 675, 232, 782], extracted with pdf_vector_region.py.",
+        "notes": "The farm scene, open book, wheat, name and web address are all outlined. The 2025 cover repeats this arrangement.",
+        "sourceDate": "2024"
       }
     ]
   },
@@ -803,7 +1136,9 @@
             "source": "https://hctf.ca/wp-content/uploads/2023/04/HCTF-Style-Guide-2023-Proponents-Partners.pdf#page=4",
             "date": "2023"
           }
-        ]
+        ],
+        "versionLabel": "Logo package",
+        "preferredVector": "hctf-foundation-horizontal-plan"
       },
       {
         "id": "hctf-foundation-horizontal-reverse",
@@ -885,7 +1220,9 @@
             "source": "https://hctf.ca/wp-content/uploads/2023/04/HCTF-Style-Guide-2023-Proponents-Partners.pdf#page=4",
             "date": "2023"
           }
-        ]
+        ],
+        "versionLabel": "Logo package",
+        "preferredVector": "hctf-foundation-stacked-quality-waters"
       },
       {
         "id": "hctf-foundation-stacked-reverse",
@@ -938,6 +1275,76 @@
         "fidelityNote": "Original transparent PNG from the foundation’s logo package.",
         "notes": "The foundation supplies a reverse option for dark backgrounds.",
         "sourceDate": "2023"
+      },
+      {
+        "id": "hctf-foundation-horizontal-plan",
+        "variantOf": "hctf-foundation-horizontal",
+        "label": "Landscape beside the name",
+        "versionLabel": "2022 vector",
+        "file": "identity-archival-reports/hctf-foundation-horizontal-plan.svg",
+        "sha256": "8af95234e479ac2ecffcb890dd62ea6de227f2faa86993e566a946500d40d802",
+        "publisher": "Habitat Conservation Trust Foundation",
+        "sourceUrl": "https://hctf.ca/wp-content/uploads/2022/03/HCTF_Strategic_Plan_2022-2027-WEB.pdf#page=1",
+        "sourcePage": "https://hctf.ca/wp-content/uploads/2022/03/HCTF_Strategic_Plan_2022-2027-WEB.pdf#page=1",
+        "sourceLocator": "Strategic Plan 2022–2027, PDF p. 1, at left below the photograph.",
+        "extraction": {
+          "method": "The original 79 paths in PDF points [12, 590, 225, 656], extracted with pdf_vector_region.py.",
+          "pdfSha256": "4ad411d3f0b5e1efced42567416921b7d586abcf1c12ce821834b5153bb5bc0c",
+          "page": 1,
+          "region": [
+            12,
+            590,
+            225,
+            656
+          ],
+          "paths": 79
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The original 79 paths in PDF points [12, 590, 225, 656], extracted with pdf_vector_region.py.",
+        "notes": "The teal sky, blue water and three reeds sit to the left of two lines of lettering. The logo package leaves more space at the edges.",
+        "sourceDate": "2022"
+      },
+      {
+        "id": "hctf-foundation-stacked-quality-waters",
+        "variantOf": "hctf-foundation-stacked",
+        "label": "Landscape above the name",
+        "versionLabel": "2015 vector",
+        "file": "identity-archival-reports/hctf-foundation-stacked-quality-waters.svg",
+        "sha256": "40187b2c926e91bc5de8764e0a6b38b9c650aa7b25ff02bd03559c612fb430e7",
+        "publisher": "Habitat Conservation Trust Foundation",
+        "sourceUrl": "https://hctf.ca/wp-content/uploads/2019/04/QWS_Investing_in_Conservation_Report_HCTF.pdf#page=1",
+        "sourcePage": "https://hctf.ca/wp-content/uploads/2019/04/QWS_Investing_in_Conservation_Report_HCTF.pdf#page=1",
+        "sourceLocator": "Investing in Conservation with Revenue Associated with British Columbia’s Quality Waters, PDF p. 1, upper left.",
+        "extraction": {
+          "method": "The original 79 paths in PDF points [98, 68, 166, 126], extracted with pdf_vector_region.py.",
+          "pdfSha256": "bf419ac2bc18197380b399d202f6fd75393fc31d8e54746e1aaef70cff59002d",
+          "page": 1,
+          "region": [
+            98,
+            68,
+            166,
+            126
+          ],
+          "paths": 79
+        },
+        "sourceGround": "light",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The original 79 paths in PDF points [98, 68, 166, 126], extracted with pdf_vector_region.py.",
+        "notes": "The same landscape sits above three lines of lettering. The report prints the name in a very dark grey.",
+        "sourceDate": "2015-11"
       }
     ]
   },
@@ -1350,7 +1757,9 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "Rendered the lettered portion of the 2012 cover at 144 dpi. The PDF calls for Arial Black and Arial Bold without embedding them.",
         "notes": "The cover uses upright initials and a two-line name.",
-        "sourceDate": "2012"
+        "sourceDate": "2012",
+        "versionLabel": "2012 black print",
+        "preferredVector": "wcat-upright-reverse"
       },
       {
         "id": "wcat-overlap",
@@ -1374,7 +1783,69 @@
         "observedDate": "2026-12-27",
         "fidelityNote": "Image 2021 extracted from the cover of the 2024 annual report.",
         "notes": "A green stroke overlaps the first letter of the white signature.",
-        "sourceDate": "2024"
+        "sourceDate": "2024",
+        "versionLabel": "2024 print"
+      },
+      {
+        "id": "wcat-upright-reverse",
+        "variantOf": "wcat-upright",
+        "label": "Upright WCAT lettering",
+        "versionLabel": "2010 white vector",
+        "file": "identity-archival-reports/wcat-upright-reverse.svg",
+        "sha256": "87f38c26d950c192ce1a7ae9f6b200b26bf7671db578b282af9963f3ba53c3ce",
+        "publisher": "Workers’ Compensation Appeal Tribunal",
+        "sourceUrl": "https://www.wcat.bc.ca/app/uploads/sites/638/2020/11/10_annual_report.pdf#page=1",
+        "sourcePage": "https://www.wcat.bc.ca/app/uploads/sites/638/2020/11/10_annual_report.pdf#page=1",
+        "sourceLocator": "Workers’ Compensation Appeal Tribunal, 2010 annual report, PDF p. 1, left of the date in the teal heading.",
+        "extraction": {
+          "method": "The original 38 letter and punctuation outlines from the embedded fonts in PDF points [32, 99, 288, 146], extracted with pdf_vector_region.py.",
+          "pdfSha256": "919734bbb9f312a2a8f030038d1cc448e6020c8f26a7c31724809692b9c02746",
+          "page": 1,
+          "region": [
+            32,
+            99,
+            288,
+            146
+          ],
+          "glyphs": 40
+        },
+        "sourceGround": "dark",
+        "role": "historical",
+        "format": "svg",
+        "isVector": true,
+        "containsRaster": false,
+        "reconstruction": false,
+        "evidenceType": "native-pdf-vector-extraction",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "The original 38 letter and punctuation outlines from the embedded fonts in PDF points [32, 99, 288, 146], extracted with pdf_vector_region.py.",
+        "notes": "The tribunal set its name in Arial Bold and the initials in Arial Black. The black 2012 treatment has different letter positions.",
+        "sourceDate": "2010"
+      },
+      {
+        "id": "wcat-overlap-reverse",
+        "variantOf": "wcat-overlap",
+        "label": "Overlapping strokes in the W",
+        "versionLabel": "2020 PNG",
+        "file": "identity-archival-reports/wcat-overlap-reverse.png",
+        "sha256": "3fac1d89626198f638864f86da5d6edddbbd9d73a9ca8be5d7897de929b805b7",
+        "publisher": "Workers’ Compensation Appeal Tribunal",
+        "sourceUrl": "https://www.wcat.bc.ca/app/uploads/sites/638/2020/09/WCAT-LOGO_COLOUR_LIGHT-8.png",
+        "sourcePage": "https://www.wcat.bc.ca/wcat-logo_colour_light-8/",
+        "sourceLocator": "Publisher’s media record 648. The date is the upload date recorded by the publisher.",
+        "extraction": {
+          "method": "Original transparent 2,016 × 288 PNG from the publisher’s media library."
+        },
+        "sourceGround": "dark",
+        "role": "current",
+        "format": "png",
+        "isVector": false,
+        "containsRaster": true,
+        "reconstruction": false,
+        "evidenceType": "published-raster",
+        "observedDate": "2026-12-27",
+        "fidelityNote": "Original transparent 2,016 × 288 PNG from the publisher’s media library.",
+        "notes": "The transparent original separates the white and green strokes and the paler diamond where they cross. The 2024 report places it on a blue panel.",
+        "sourceDate": "2020-09-11"
       }
     ]
   },

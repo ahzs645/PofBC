@@ -27,7 +27,13 @@ test('Prince George uses its full-colour vector and Terrace keeps its two positi
   assert.equal(print.asset.isVector, true)
   assert.equal(print.asset.specimenDate, '2024')
   assert.ok(print.versions.some(({ id }) => id === print.asset.darkVariant))
-  assert.equal(website.asset.file, 'identity-airports/cyxt/signature.png')
+  assert.equal(website.asset.id, 'redrawn-airport-cyxt-signature')
+  assert.equal(website.asset.reconstruction, true)
+  assert.ok(website.versions.some(({ id, file }) =>
+    id === 'airport-cyxt-signature' && file === 'identity-airports/cyxt/signature.png'))
+  const outlined = readFileSync(new URL(website.asset.file, publicRoot), 'utf8')
+  assert.ok(outlined.includes(`data-source="${print.id}"`))
+  assert.match(outlined, /stroke="#ffffff"/)
 })
 
 test('Vancouver airport preserves the white lettering cut out of its three coloured panels', () => {

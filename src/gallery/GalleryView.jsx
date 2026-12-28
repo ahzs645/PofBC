@@ -47,6 +47,7 @@ import { BCTS_FOREST, BCTS_TEAL } from './oneOffs.js'
 import { ReconstructionView } from './ReconstructionView.jsx'
 import { SuppliedMarkView } from './SuppliedMarkView.jsx'
 import { CollectedMarkView } from './CollectedMarkView.jsx'
+import { RelatedArtwork } from './RelatedArtwork.jsx'
 import { supportProvidedBy } from '../government/forrex.js'
 import { FundingHistory, SupportProvided, RuralHealthConnections } from '../government/FundingHistory.jsx'
 import { ParksFoundationHistory } from './ParksFoundationHistory.jsx'
@@ -84,7 +85,7 @@ import { PRESENT_YEAR, isGalleryMode } from './galleryModes.js'
 import { MARK_ROLE_LABELS } from './markRoles.js'
 import { DIRECTORY_CATEGORIES, isDirectoryCategory } from './logoCategories.js'
 import { LogoSetup } from './LogoSetup.jsx'
-import { applicationOf, familyOf, setupAt, setupsOf } from './logoFamilies.js'
+import { applicationOf, familyOf, setupAddress, setupAt, setupsOf, versionAt } from './logoFamilies.js'
 
 // It reads every directory's records, so the first page does not wait for it.
 const AllLogos = lazy(() => import('./AllLogos.jsx'))
@@ -460,20 +461,25 @@ const Detail = ({ entry, onClose }) => {
  * A mark, opened, in the view its kind is edited in. Shared with Departmental Logos, so a mark
  * opens the same wherever its collection is shown.
  */
-export const OpenMark = ({ entry, openId, onChooseVersion, onSetup }) => {
+export const OpenMark = ({ entry, openId, asFile, onChooseVersion, onSetup }) => {
   const family = familyOf(entry)
   const setups = useMemo(() => (family ? setupsOf(family, family.members.map((member) => findGalleryEntry(member.entry))) : []), [family])
-  if (family) {
-    const setup = setupAt(setups, entry, openId)
-    const choices = <LogoSetup setups={setups} open={setup} onChoose={({ entry: chosen, version }) => (onSetup ?? onChooseVersion)(version ?? chosen.id)} />
-    // The choices stay in place, and keep the keyboard, as the artwork under them changes.
-    if (entry.kind === 'collected') return <CollectedMarkView key={family.id} entry={entry} setup={setup} choices={choices} title={family.label} />
-    return <>{choices}<MarkView entry={entry} openId={openId} onChooseVersion={onChooseVersion} /></>
+  const choose = (choice) => {
+    const { mark, asFile } = setupAddress(choice)
+    onSetup(mark, asFile)
   }
-  return <MarkView entry={entry} openId={openId} onChooseVersion={onChooseVersion} />
+  const setup = family ? setupAt(setups, entry, openId, asFile) : null
+  const choices = family && <LogoSetup setups={setups} open={setup} onChoose={choose} />
+  // Keep the chooser in place, including keyboard focus, as the displayed file changes.
+  if (entry.kind === 'collected') return <>
+    <CollectedMarkView key={family?.id ?? entry.id} entry={entry} setup={setup ?? { version: versionAt(entry, openId, asFile) }} choices={choices} title={family?.label}
+      onChooseFile={(version) => choose({ entry, version })} />
+    {!family && entry.paletteGroup && <RelatedArtwork id={entry.id} />}
+  </>
+  return <>{choices}<MarkDetail entry={entry} openId={openId} onChooseVersion={onChooseVersion} /><RelatedArtwork id={entry.id} /></>
 }
 
-const MarkView = ({ entry, openId, onChooseVersion }) => {
+const MarkDetail = ({ entry, openId, onChooseVersion }) => {
   const editorVersion = entry.editorVersions?.find((version) => version.id === openId) ?? entry.editorVersions?.[0]
   if (entry.kind === 'hydro') return <HydroStudio initialPreset={entry.preset} />
   if (entry.kind === 'hydro-mark') {
@@ -481,7 +487,6 @@ const MarkView = ({ entry, openId, onChooseVersion }) => {
   }
   if (entry.kind === 'reconstruction') return <ReconstructionView key={entry.id} entry={entry} />
   if (entry.kind === 'supplied') return <SuppliedMarkView key={entry.id} entry={editorVersion ?? entry} family={entry} onChooseVersion={onChooseVersion} />
-  if (entry.kind === 'collected') return <CollectedMarkView key={openId} entry={entry} />
   return <Detail key={entry.id} entry={entry} />
 }
 
@@ -1165,6 +1170,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   const { name: theme } = useSiteTheme()
   const [collectionId, setCollectionId] = useState(readCollection)
   const [openId, setOpenId] = useState(readMark)
+  const [asFile, setAsFile] = useState(() => readParam('mark-file') === '1')
   const [subjectId, setSubjectId] = useState(() => readParam('subject'))
   const [showCoverage, setShowCoverage] = useState(() => readParam('coverage') === '1')
   const [mode, setMode] = useState(readMode)
@@ -1202,6 +1208,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
     scrolled.current.set(pageKey(collectionId, openId, subjectId, showCoverage), globalThis.scrollY ?? 0)
     setCollectionId(nextCollection)
     setOpenId(nextMark)
+    setAsFile(false)
     setSubjectId(nextSubject)
     setShowCoverage(coverage)
     setMissing(null)
@@ -1212,6 +1219,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
   useEffect(() => {
     const restore = () => {
       setCollectionId(readCollection()); setOpenId(readMark())
+      setAsFile(readParam('mark-file') === '1')
       setSubjectId(readParam('subject')); setShowCoverage(readParam('coverage') === '1')
       setMode(readMode()); setYear(readYear()); setOrganizationType(readCategory())
       setMissing(readMissing()); setQuery(readAddressText())
@@ -1241,9 +1249,10 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
     else go(collectionId, id)
   }
   // Another layout or colour of the open logo: the page stays where it is and its address follows.
-  const chooseSetup = (id) => {
+  const chooseSetup = (id, file) => {
     setOpenId(id)
-    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { collection: collectionId, mark: id }), { replace: true })
+    setAsFile(file)
+    if (globalThis.location) writeHistory(galleryPlaceUrl(globalThis.location.href, { collection: collectionId, mark: id, asFile: file }), { replace: true })
   }
   const home = () => go(null, null)
   const openSubject = (id) => go(null, null, id)
@@ -1358,7 +1367,7 @@ export const GalleryView = ({ onOpenGovernment, onOpenInGenerator }) => {
         {/* A mark with its own history below lists the same eras there; the rail would say them twice. */}
         {!markTimeline && timeline}
         <UnbcOriginsTeaser owner={open.owner} />
-        <OpenMark entry={open} openId={openId} onChooseVersion={(id) => go(collectionId, id)} onSetup={chooseSetup} />
+        <OpenMark entry={open} openId={openId} asFile={asFile} onChooseVersion={(id) => go(collectionId, id)} onSetup={chooseSetup} />
         {municipality && <button type="button" className="gallery__graph-link" onClick={backToCollection}>Explore the {municipality.label} collection →</button>}
         <PlaceLinks collection={collection?.id} mark={open.id} />
         <RelatedFlags view="gallery" id={collection?.id} mark={open.id} />

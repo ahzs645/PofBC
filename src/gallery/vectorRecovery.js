@@ -12,17 +12,28 @@ import weeklySources from './weeklySourceArtwork.json' with { type: 'json' }
 import documentVectors from './documentVectorRecoveries.json' with { type: 'json' }
 import gapRecovery from './vectorGapRecovery20261211.json' with { type: 'json' }
 import trail from './trailVectorRecovery.json' with { type: 'json' }
+import shared from './sharedArtworkSources.json' with { type: 'json' }
 import archive from './archiveLogos20261227.json' with { type: 'json' }
+import sharedArtwork from './sharedArtwork.json' with { type: 'json' }
 import police from '../police/data/artwork.json' with { type: 'json' }
 import { groupSpecimen } from './groupedSpecimens.js'
 
 /** Every package of recovered artwork, oldest first. */
-export const RECOVERY_PACKAGES = [recovery, vancouver, nwcc, readiness, municipalPublications, weeklySources, documentVectors, gapRecovery, trail, archive, police]
+export const RECOVERY_PACKAGES = [recovery, vancouver, nwcc, readiness, municipalPublications, weeklySources, documentVectors, gapRecovery, trail, archive, shared, police, sharedArtwork]
 
 export const withVectorRecovery = (bodies) => {
   const held = new Set(bodies.map(({ id }) => id))
   const newBodies = RECOVERY_PACKAGES.flatMap((pack) => pack.newBodies ?? []).filter(({ id }) => !held.has(id))
-  const patches = Object.assign({}, ...RECOVERY_PACKAGES.map((pack) => pack.assetPatches ?? {}))
+  // Later selections must keep the design and version labels supplied by
+  // earlier packages for the same source.
+  const patches = {}
+  for (const pack of RECOVERY_PACKAGES) {
+    for (const [id, patch] of Object.entries(pack.assetPatches ?? {})) {
+      const earlier = patches[id]
+      patches[id] = { ...earlier, ...patch }
+      if (earlier?.alsoSeen && patch.alsoSeen) patches[id].alsoSeen = [...earlier.alsoSeen, ...patch.alsoSeen]
+    }
+  }
   return [...bodies, ...newBodies].map((original) => {
     // A package can say what a body's collection now holds, and how its page groups it.
     const body = Object.assign({}, original, ...RECOVERY_PACKAGES.map((pack) => pack.bodyPatches?.[original.id] ?? {}))

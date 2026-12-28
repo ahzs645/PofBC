@@ -202,7 +202,7 @@ test('NVIT rider and eagle specimens retain the newspaper dates and distinct PDF
   const specimens = [
     ['recovered-nvit-rider-circle-1989', '1989-05-26', 22, 22, 'reconstructed'],
     ['recovered-nvit-rider-initials-1999', '1999-04', 54, 34, 'reconstructed'],
-    ['recovered-nvit-eagle-monochrome-2006', '2006-03', 33, 21, 'published_raster']
+    ['recovered-nvit-eagle-monochrome-2006', '2006-03', 33, 21, 'reconstructed']
   ]
   for (const [id, date, pdfPage, printedPage, provenance] of specimens) {
     const entry = findGalleryEntry(id)

@@ -47,12 +47,21 @@ test('primary-logo variants preserve the gallery design IDs, published sources, 
     assert.equal(entry.id, id)
     assert.ok(entry.versions.some((source) => source.id === id && source.sourcePage && source.isVector === false))
     assert.equal(findGalleryEntry(variant.id), entry)
-    assert.equal(entry.asset.id, record.preferred ?? id)
+    if (id === 'source-expanded-bc-cannabis-wholesale-website-logo') {
+      assert.equal(entry.asset.id, 'bc-cannabis-wholesale-guide-web-margins')
+      assert.equal(entry.identity.provenance, 'extracted_from_official_vector')
+      assert.equal(variant.id, 'bc-cannabis-wholesale-2022-green-vector')
+      assert.ok(entry.versions.some(v => v.id === 'redrawn-' + id && v.reconstruction))
+      assert.equal(entry.versions.find(v => v.id === id).preferredVector, entry.asset.id)
+      continue
+    }
+    assert.equal(entry.asset.id, record.preferred ?? (drawings[id] ? 'redrawn-' + id : id))
     if (record.preferred) {
       assert.equal(entry.identity.provenance, 'third_party_reconstruction')
       assert.equal(variant.reconstruction, true)
     } else {
-      assert.equal(entry.identity.provenance, 'published_raster')
+      assert.equal(entry.identity.provenance, drawings[id] ? 'reconstructed' : 'published_raster')
+      if (drawings[id]) assert.equal(entry.asset.derivedFrom, drawings[id].sourceId)
       if (variant.reconstruction) {
         assert.equal(variant.provenance, 'third_party_reconstruction')
         assert.equal(variant.derivedFrom, id)

@@ -1,4 +1,4 @@
-// Run  node tools/overlap.mjs all --json work/overlap.json  first, so the scores are current.
+// Run  node tools/overlap.mjs <ids|all> --json work/overlap.json  first, so the scores are current.
 // --unpack does the reverse: fills work/ from src/fitted.json.
 // Put the corrected emblems (work/<id>.json) into src/fitted.json, and keep only the typefaces that are used.   node tools/merge.mjs
 import fs from 'fs'; import { ITEMS } from './lib.mjs';

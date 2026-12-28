@@ -129,7 +129,11 @@ test('ITAC’s official vector leads the collection and reconstructions keep the
   const publishedLayouts = report.map((entry) => (entry.versions ?? [entry.asset]).find((asset) => asset.id === entry.id))
   assert.ok(publishedLayouts.every((asset) => asset.sourceDate === '2000/01' && !asset.isVector))
   assert.deepEqual(publishedLayouts.map((asset) => asset.extraction.sourcePageNumber).sort((a, b) => a - b), [2, 4, 19])
-  assert.ok(report.filter((entry) => entry !== nameLeft).every(({ asset }) => !asset.isVector))
+  for (const { asset, id, versions } of report.filter((entry) => entry !== nameLeft)) {
+    assert.equal(asset.isVector && asset.reconstruction, true)
+    assert.equal(asset.derivedFrom, id)
+    assert.equal(versions.find((version) => version.id === id).isVector, false)
+  }
   assert.equal(galleryHistoryOf(commission.graphNode).predecessors.find((row) => row.id === 'provincial-apprenticeship-board')?.date, '1997-11-28')
   const earlier = commission.entries.find((entry) => entry.id === 'itac-gold-emblem-2000')
   assert.equal(commission.cover, earlier.id)

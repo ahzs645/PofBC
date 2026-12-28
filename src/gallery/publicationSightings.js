@@ -13,7 +13,10 @@ export const PUBLICATION_SIGHTINGS = new Map([
     sources: [
       publication('BC Agriculture Council, letter on Agricultural Land Reserve use', '2026-09-17', 1,
         'https://bcac.ca/wp-content/uploads/2026/09/2026-09-17-BCAC-Response-Regarding-Potential-Changes-to-the-ALR-Use-Regulation.pdf',
-        'The letterhead includes the BCAC emblem, full name and tagline.'),
+        'The letterhead includes the BCAC emblem and full name.'),
+      publication('BC Farmer ID Card Application', '2026-10-29', 1,
+        'https://bcac.ca/wp-content/uploads/2026/10/BCAC-FID-application_new-terms_fillable-form.pdf',
+        'The form preserves the landscape and both lines of type as paths. The file records the date in its metadata.'),
     ]
   }],
   ['bc-agriculture-in-the-classroom-foundation', {
@@ -21,6 +24,9 @@ export const PUBLICATION_SIGHTINGS = new Map([
       publication('BC Agriculture in the Classroom Foundation, annual report', '2025', 1,
         'https://www.bcaitc.ca/sites/default/files/2026-09/BCAITC-Annual%20Report-2025-WEB-financial.pdf',
         'The green farm and book motif appears with the stacked name and web address at lower left.'),
+      publication('BC Agriculture in the Classroom Foundation, annual report', '2024', 1,
+        'https://www.bcaitc.ca/sites/default/files/2025-06/Annual%20Report%202024%20web%20.pdf',
+        'The cover preserves outlines for the farm, book, name and web address.'),
     ]
   }],
   ['bc-council-on-admissions-and-transfer', {
@@ -34,8 +40,17 @@ export const PUBLICATION_SIGHTINGS = new Map([
     ]
   }],
   ['bc-energy-commission', {
-    nextAction: 'Seek a clearer impression of the arms with the commission name.',
+    nextAction: 'Look for the commission’s printing plate or original lettering artwork.',
     sources: [
+      publication('BC Energy Commission, annual report', '1973', 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2e44fea9-669e-4870-b9a2-f1eb8b5ff623/content',
+        'The brown impression on green stock shows the inner lines of the crown and the right supporter.'),
+      publication('BC Energy Commission, annual report', '1974', 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/51d61ce5-9942-4342-9e39-19bf8fb79fee/content',
+        'The red impression includes a pen mark to the left of the stag.'),
+      publication('BC Energy Commission, annual report', '1975', 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2b6a999b-f0de-4ffc-b037-11bfffc678c9/content',
+        'The heavier black impression shows the ram’s back, the sun disc and the shape of the scroll.'),
       publication('BC Energy Commission, energy supply and requirements forecast', '1978-09', 2,
         'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/8c11c349-65d8-4720-9e8e-ddab95d6f0c7/content',
         'The commission name encircles the arms at the top of the scanned cover.'),
@@ -56,17 +71,29 @@ export const PUBLICATION_SIGHTINGS = new Map([
   }],
   ['centre-for-curriculum-transfer-and-technology', {
     sources: [
+      publication('Centre for Curriculum, Transfer and Technology, Towards a Learning Province', '2000', 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/90411c9f-c150-4a39-a7de-e09c79dcf202/content',
+        'The 1,500 × 636 stencil on the left of the cover preserves both lines of lettering.'),
+      publication('Centre for Curriculum, Transfer and Technology, annual report 2001/02', null, 4,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/e8831008-2dfe-49d1-b208-881adab538ae/content',
+        'The header has all five strokes in a single compound path. The cover splits the colours between two fields.'),
       publication('Centre for Curriculum, Transfer and Technology, Risk Management for Outdoor Programs', '2003', 2,
         'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/15e925bb-001c-47aa-9585-5f2ecb91070e/content',
         'The centre’s wave and lettering appear at lower left. PDF page 4 gives the publication credit and permission terms.'),
     ]
   }],
   ['childrens-commission', {
-    nextAction: 'Look for a larger original of the commission lettering and figure.',
+    nextAction: 'Look for an original black vector with the shadows as printed in the 2001 special report.',
     sources: [
+      publication('Children’s Commission, Weighing the Evidence', '1999', 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/12815e23-8d76-4756-92d0-0776cdd56aac/content',
+        'The upper-left corner has the four figures and all three lines of lettering in blue. The letterhead on PDF page 4 repeats the same outlines.'),
+      publication('Children’s Commission, annual report', '2000', 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/3442b386-bd47-4921-8094-e2a50ac8526b/content',
+        'A 795 × 620 stencil confirms the shapes of the four figures, the curved apostrophe and the three separate lines of lettering.'),
       publication('Children’s Commission, report on alcohol and young people', '2001-10', 2,
         'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/33a0815c-82ba-418a-a532-a0913c7e8b12/content',
-        'A figure appears above the commission lettering in the centre. The image measures 100 × 78 pixels.'),
+        'The small black version in the centre measures 100 × 78 pixels.'),
     ]
   }],
   ['electoral-boundaries-commission', {
@@ -85,11 +112,17 @@ export const PUBLICATION_SIGHTINGS = new Map([
   }],
   ['fisheries-renewal-bc', {
     note: 'Fisheries Renewal BC used a fish motif with its name. The archived annual report and business plan show colour and black treatments.',
-    nextAction: 'Compare the lettering in the business plan with a larger colour copy of the fish mark.',
+    nextAction: 'Find an early colour print with its lighter letter outlines embedded.',
     sources: [
       publication('Fisheries Renewal BC, annual report 1997/98', null, 2,
         'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/d899e73a-fb6f-441a-aff3-d72490e432b6/content',
         'The archived contents page shows the green and blue fish mark at top centre. The reporting period predates the capture.'),
+      publication('Fisheries Renewal BC, business plan 1998/99', null, 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/2e89ae88-09aa-4248-b188-d0960caae191/content',
+        'The black panel has four native curves and embedded FuturaT Bold outlines. The cover for 2001/02 spreads both lines of type farther across the panel.'),
+      publication('Fisheries Renewal BC, annual report 1998/99', null, 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/d9c40a14-6fb8-4de5-880e-c916263b1f8a/content',
+        'The colour mark has two original fish paths. The PDF names Futura Bold but lacks its outlines.'),
       publication('Fisheries Renewal BC, business plan 2001/02', null, 2,
         'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/3306c5ac-cea9-49f5-beb2-4e071a26867d/content',
         'The large black rectangle on the cover carries white fish lines and lettering.'),
@@ -100,6 +133,12 @@ export const PUBLICATION_SIGHTINGS = new Map([
       publication('Habitat Conservation Trust Foundation, style guide for proponents and partners', '2023', 4,
         'https://hctf.ca/wp-content/uploads/2023/04/HCTF-Style-Guide-2023-Proponents-Partners.pdf',
         'The guide shows the horizontal and stacked primary versions. PDF pages 5 and 6 cover reverse and small formats.'),
+      publication('Habitat Conservation Trust Foundation, strategic plan', '2022', 1,
+        'https://hctf.ca/wp-content/uploads/2022/03/HCTF_Strategic_Plan_2022-2027-WEB.pdf',
+        'Two lines of type sit to the right of the water and reeds. All the marks and lettering retain their outlines.'),
+      publication('Habitat Conservation Trust Foundation, Investing in Conservation with Revenue Associated with British Columbia’s Quality Waters', '2015-11', 1,
+        'https://hctf.ca/wp-content/uploads/2019/04/QWS_Investing_in_Conservation_Report_HCTF.pdf',
+        'A smaller version above the three lines of type uses the same circular landscape.'),
     ]
   }],
   ['health-quality-bc', {
@@ -146,6 +185,9 @@ export const PUBLICATION_SIGHTINGS = new Map([
   }],
   ['multicultural-advisory-council', {
     sources: [
+      publication('Multicultural Advisory Council, Nesika Awards brochure', '2008', 2,
+        'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/47bd6cb9-ad8e-49ff-a4c4-b2d9fe374503/content',
+        'The sponsor panel preserves the map and three lines of type. The 2009 printing closes up the gaps between the lines.'),
       publication('Multicultural Advisory Council, Provincial Nesika Awards', '2009', 2,
         'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/ab626ad6-21ff-43ea-8ab5-f57e0526f1d6/content',
         'The council name over a faint BC map appears at lower right, separate from EmbraceBC.'),
@@ -212,11 +254,13 @@ export const PUBLICATION_SIGHTINGS = new Map([
     ]
   }],
   ['western-agriculture-labour-initiative', {
-    nextAction: 'Check for a larger copy of the WALI signature used in the employer instructions.',
     sources: [
       publication('Western Agriculture Labour Initiative, employer portal instructions', '2023-05', 1,
         'https://walicanada.ca/wp-content/uploads/2023/07/New-employer-portal-signup-instructions.pdf',
         'The heading at upper left shows the WALI signature above the portal screenshots.'),
+      publication('Western Agriculture Labour Initiative, housing inspection form', '2020', 1,
+        'https://walicanada.ca/wp-content/uploads/2019/11/101611-BCAC-WALI_Nov1_Sample.pdf',
+        'The one-ink heading preserves the outlines of the mosaic and the lettering.'),
     ]
   }],
   ['workers-compensation-appeal-tribunal', {
@@ -224,6 +268,9 @@ export const PUBLICATION_SIGHTINGS = new Map([
       publication('Workers’ Compensation Appeal Tribunal, annual report', '2012', 2,
         'https://digitalcollectionsrepository.llbc.leg.bc.ca/server/api/core/bitstreams/f2001b50-6ad7-4bf9-a017-26ab501094f9/content',
         'Widely spaced upright initials and the two-line tribunal name appear at the foot of the cover.'),
+      publication('Workers’ Compensation Appeal Tribunal, annual report', '2010', 1,
+        'https://www.wcat.bc.ca/app/uploads/sites/638/2020/11/10_annual_report.pdf',
+        'The white heading on the teal band includes both faces used for the initials and the full tribunal name.'),
     ]
   }],
 ])

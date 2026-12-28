@@ -164,6 +164,11 @@ const BULLETIN = {
 
 const CLOSURE_LINKS = [
   {
+    label: 'Tree oval on the Nadina cover',
+    note: 'The 2002 burn plan drawing uses the same tree, landscape and lettering.',
+    to: { view: 'internal', internal: 'forests', 'internal-logo': 'bcfs-tree-oval-2002' }
+  },
+  {
     label: 'LOOKOUT',
     note: 'Signs · the service’s other triangle',
     to: { view: 'signs', sign: 'lookout' }
