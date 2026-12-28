@@ -4,12 +4,43 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { unzipSync } from 'fflate'
 import { render, setFonts } from '../../artwork/bc-fire-emblems/src/engine.js'
+import portMoody from '../../artwork/bc-fire-emblems/src/edits3/142.js'
 import { FIRE_DEPARTMENTS } from './departments.js'
 
 const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')
 const publicFile = (name) => new URL(`../../public/fire-departments/${name}`, import.meta.url)
 const drawings = JSON.parse(readFileSync(publicFile('emblem-specs.json'), 'utf8'))
 const logos = FIRE_DEPARTMENTS.flatMap(({ logos }) => logos.filter(logo => logo.reconstruction))
+
+test('emblem overlays preserve the published canvas even where the export has a wider border', () => {
+  for (const { width, height, reconstruction: { key, frame } } of logos) {
+    const { W, H, v: [ox, oy, span], box } = drawings[key].spec
+    assert.deepEqual([W, H], [width, height], key)
+    if (!box) {
+      assert.equal(frame, undefined, key)
+      continue
+    }
+    assert.deepEqual(frame.slice(0, 2), [width, height], key)
+    // Bring the origin and scale of the exported SVG back into source pixels.
+    const [, , x, y, w, h] = frame
+    const [left, top, sw, sh] = box
+    const near = (a, b) => assert.ok(Math.abs(a - b) < .001, key)
+    near(x - left * w / sw, ox * width)
+    near(y - top * h / sh, oy * height)
+    near(span * w / sw, Math.max(width, height))
+    near(span * h / sh, Math.max(width, height))
+  }
+})
+
+test('Port Moody Fire Rescue uses the shared city drawing between the original roundel and lettering', () => {
+  const key = 'port-moody-fire-rescue--logo'
+  const { spec } = JSON.parse(read('artwork/bc-fire-emblems/src/pass5.json'))[key]
+  const before = spec.parts.slice()
+  portMoody(spec)
+  assert.deepEqual(spec.parts.slice(0, 5), before.slice(0, 5))
+  assert.deepEqual(spec.parts.slice(6), before.slice(31))
+  assert.deepEqual(spec.parts, drawings[key].spec.parts)
+})
 
 test('the studio, downloads and both themes refer to the same set of reconstructed emblems', () => {
   const keys = Object.keys(drawings).sort()

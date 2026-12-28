@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { DOMParser } from '@xmldom/xmldom'
 import { Resvg } from '@resvg/resvg-js'
 import { ACQUISITION_DIR, CATALOGUE_DIR, HOLDERS, PROVINCE_SPECIMENS, provinceStoryEntries } from './armsData.js'
 import drawings from './reconstructions.json' with { type: 'json' }
@@ -79,6 +80,53 @@ test('all three Conservation Officer Service drawings use the brochure shield', 
     const svg = read('public/' + drawings[id].file).toString()
     assert.ok(svg.includes(source), id)
   }
+})
+
+const documentFor = path => new DOMParser().parseFromString(read(path).toString(), 'image/svg+xml')
+const artwork = id => documentFor('public/' + drawings[id].file)
+const paths = node => Array.from(node.getElementsByTagName('path'), path => path.getAttribute('d'))
+
+test('the four Port Moody prints share just the ship from the police plan cover', () => {
+  const file = 'identity-collected/police/port-moody-plan.svg'
+  const plan = 'public/' + file
+  const original = paths(documentFor(plan)).slice(362, 387)
+  assert.equal(original.length, 25)
+  const items = HOLDERS.find(holder => holder.id === 'city-of-port-moody').artwork
+  assert.equal(items.length, 4)
+  for (const { id } of items) {
+    const doc = artwork(id)
+    const ship = doc.getElementById('ship')
+    assert.equal(ship.getAttribute('data-source'), file, id)
+    assert.equal(ship.getAttribute('data-sha256'), hash(read(plan)), id)
+    assert.deepEqual(paths(ship), original, id)
+    assert.match(paths(doc.getElementById('shield'))[0], /^M150 130H313/, id)
+  }
+})
+
+test('shared badge and flag details keep the measured counts and the different wing tips', () => {
+  const count = (doc, name) => Array.from(doc.getElementsByTagName('*'))
+    .filter(node => new RegExp('^' + name + '-[0-9]+$').test(node.getAttribute('id'))).length
+  const compare = (left, right, group) => {
+    const d = paths(left.getElementById(group))
+    assert.ok(d.length > 0, group)
+    assert.deepEqual(d, paths(right.getElementById(group)), group)
+  }
+  const suns = ['cha-616-badge-3', 'cha-616-flag-2'].map(artwork)
+  compare(...suns, 'sun-and-cross')
+  assert.equal(count(suns[0], 'points'), 8)
+  assert.equal(count(suns[0], 'flames'), 8)
+  const houses = ['cha-914-badge-2', 'cha-914-flag-1'].map(artwork)
+  compare(...houses, 'houses-and-chain')
+  for (const doc of houses) {
+    assert.equal(count(doc, 'house'), 5)
+    assert.equal(count(doc, 'broad-link'), 20)
+    assert.equal(count(doc, 'narrow-link'), 20)
+  }
+  const [badge, flag] = ['cha-675-badge-3', 'cha-675-flag-2'].map(artwork)
+  assert.equal(count(badge, 'salmonberry'), 16)
+  assert.equal(count(flag, 'salmonberry'), 0)
+  for (const id of ['eagle-body', 'white-head', 'white-tail', 'feet']) compare(badge, flag, id)
+  for (const id of ['near-wing', 'far-wing']) assert.notDeepEqual(paths(badge.getElementById(id)), paths(flag.getElementById(id)))
 })
 
 test('the matched source vectors and the isolated outlines remain available under the same holder', () => {

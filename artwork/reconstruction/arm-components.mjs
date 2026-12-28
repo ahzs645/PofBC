@@ -74,25 +74,73 @@ function canoe() {
   </g>`
 }
 
+// The College of New Caledonia badge. Each point and flame has a different
+// bend or taper in the register. These measurements apply to both prints.
+const sunPoints = [
+  // Left base, tip, right base, end of highlight and shadow
+  [[131, 89], [147.8, 7], [164, 89], [139, 81], [157, 81]],
+  [[179, 98], [249.3, 49.1], [200, 118], [189, 102], [199, 112]],
+  [[202, 135], [294.9, 148.5], [202, 163], [210, 141], [211, 157]],
+  [[197, 174], [250.3, 252], [175, 196], [196, 184], [182, 196]],
+  [[161, 201], [145.5, 298.4], [132, 201], [157, 207], [137, 205]],
+  [[120, 196], [49.8, 248.7], [96, 177], [112, 199], [98, 183]],
+  [[90, 162], [3.2, 147.6], [91, 133], [82, 157], [83, 139]],
+  [[97, 113], [45.4, 44.2], [118, 94], [96, 107], [112, 96]]
+]
+const sunFlames = [
+  ['M163 90Q163 75 171 66C162 42 197 45 191 17C209 42 198 50 187 62Q200 86 182 97Z',
+    'M187 24C192 44 165 44 174 66L166 82L174 68Q171 54 183 45Q196 35 193 24Z',
+    'M195 29Q201 50 183 61Q193 80 182 92Q196 84 185 62Q205 45 195 29Z'],
+  ['M197 116Q204 106 227 106C235 87 268 100 273 84Q281 110 239 119Q232 134 208 137Z',
+    'M204 117L227 111Q234 95 255 96Q266 96 270 90Q265 99 251 99Q234 99 229 113Z',
+    'M210 133Q232 132 236 114Q262 112 271 98Q269 110 238 118Q230 134 210 135Z'],
+  ['M207 160Q218 160 227 172C253 164 255 201 285 190C276 208 249 210 230 190Q211 194 198 181Z',
+    'M210 164Q219 164 226 177C250 167 263 205 279 194C257 201 251 165 227 174Q221 165 210 164Z',
+    'M204 178Q217 193 231 185Q256 211 279 195C268 206 248 206 230 189Q218 194 205 184Z'],
+  ['M180 196Q192 204 190 225C208 230 194 266 210 277Q182 276 176 237Q156 229 159 201Z',
+    'M163 206Q158 224 178 234Q181 253 193 265Q184 252 181 233Q161 221 163 206Z',
+    'M181 201Q191 213 184 226C205 232 192 262 205 273C194 258 204 230 188 226Q191 207 181 201Z'],
+  ['M132 203Q136 216 126 225C133 250 96 253 104 283C85 276 88 253 104 234Q99 209 117 197Z',
+    'M113 205Q102 213 107 234C94 252 87 264 100 278Q92 260 110 234Q106 216 113 205Z',
+    'M128 205Q137 216 121 225C131 245 98 253 101 276C97 253 129 250 124 225Q135 215 128 205Z'],
+  ['M99 179Q93 188 81 189C71 208 35 191 29 214C18 178 52 182 65 174Q74 158 90 161Z',
+    'M81 165Q74 169 67 177Q29 181 29 205C34 184 52 186 69 179Z',
+    'M95 180L77 185C69 204 36 191 29 208Q40 199 57 199Q74 199 80 188L93 185Z'],
+  ['M89 134Q77 132 70 126C37 134 46 97 16 104C21 88 44 85 60 103Q74 105 81 104Q92 104 99 112Z',
+    'M21 100Q36 87 57 106Q61 109 81 106L59 106Q36 83 21 100Z',
+    'M32 104C41 111 48 130 71 120L87 131L70 124Q50 129 32 104Z'],
+  ['M115 94Q107 88 106 76C86 65 107 34 82 25C101 15 117 30 117 56Q134 61 134 85Z',
+    'M87 26C106 37 90 64 109 74L112 86L109 71C94 58 107 37 87 26Z',
+    'M102 26Q114 39 111 60Q127 61 132 80Q132 65 116 57Q115 34 102 26Z']
+]
+
+// The pale ink stays inside the contour. Painting the key line last keeps
+// the very tip visible on both the white paper and the smaller blue flag.
+function ray(id, d, light, shade) {
+  return `<g id="${id}">
+    <clipPath id="${id}-clip"><path d="${d}"/></clipPath>
+    <g clip-path="url(#${id}-clip)">
+      <path fill="#f8dc87" d="${d}"/>
+      <path fill="#fff5d2" d="${light}"/>
+      <path fill="#cf8615" d="${shade}"/>
+    </g>
+    <path fill="none" stroke="#353722" stroke-width="3.55" stroke-linejoin="round" d="${d}"/>
+  </g>`
+}
+
 function sun(transform) {
-  // The tips do not all fall on one circle. Fit each of the sixteen rays.
-  const blade = [[147, 7], [250, 47], [295, 149], [251, 252], [146, 298], [49, 249], [3, 148], [45, 44]]
-  const flame = [[190, 18], [274, 82], [285, 189], [211, 277], [104, 282], [27, 213], [16, 104], [82, 25]]
-  const ray = ([x, y], start, length) => {
-    const angle = Math.atan2(y - 149, x - 148) * 180 / Math.PI - start
-    const scale = Math.hypot(x - 148, y - 149) / length
-    return 'translate(148 149) rotate(' + angle.toFixed(2) + ') scale(' + scale.toFixed(4) + ') translate(-148 -149)'
-  }
-  const rays = repeat(8, i =>
-    group('points-' + (i + 1), ray(blade[i], -90, 143), `    <path fill="#f5d578" stroke="#343628" stroke-width="3.2" stroke-linejoin="round" d="M130 104 148 6 166 104Z"/>
-    <path fill="#fff8cf" d="M134 95L147 14L144 78L152 89Z"/>`) +
-    group('flames-' + (i + 1), ray(flame[i], -71.825, 137.87), `    <path fill="#f6d878" stroke="#343628" stroke-width="3.3" d="M163 100C166 82 162 72 171 66C160 42 198 48 191 18C216 47 183 56 191 70Q192 86 175 110Z"/>
-    <path fill="#fff9d1" d="M173 72C166 41 196 53 194 27C202 52 181 52 183 66L174 84L168 77Z"/>`))
-  return group('sun-and-cross', transform, rays + `
-    <circle cx="148" cy="144" r="60" fill="#f6d577" stroke="#333525" stroke-width="4"/>
-    <path fill="#ebaf35" d="M96 154C80 64 220 66 204 159C195 67 95 86 96 154Z"/>
-    <path fill="#fdf6cd" d="M117 100C88 118 90 171 120 184C93 156 104 125 117 100Z"/>` +
-    cross('translate(148 144)'))
+  const points = sunPoints.map(([a, tip, b, light, shade], i) => {
+    const inset = (p, f) => p.map((n, j) => +(n + f * (tip[j] - n)).toFixed(2))
+    const innerTip = inset([148, 146], .91)
+    return ray('points-' + (i + 1), `M${a}L${tip} ${b}Z`,
+      `M${inset(a, .19)}L${innerTip} ${light}Z`, `M${inset(b, .08)}L${innerTip} ${shade}Z`)
+  }).join('\n')
+  const waves = sunFlames.map((spec, i) => ray('flames-' + (i + 1), ...spec)).join('\n')
+  return group('sun-and-cross', transform, points + waves + `
+    <ellipse cx="147.3" cy="144.3" rx="59.2" ry="59.6" fill="#f9dc83" stroke="#363414" stroke-width="4.4"/>
+    <path fill="#edb643" d="M89.7 148C84 67 211 65 204.1 154C197 69 92 73 89.7 148Z"/>
+    <path fill="#fff9e1" d="M120 100C89 121 91 165 121 187C93 162 97 124 120 100Z"/>` +
+    cross('translate(148.6 144.7)'))
 }
 function cross(transform) {
   return '<g transform="' + transform + '"><path fill="#d8270a" stroke="#4a341a" stroke-width="2.8" d="M-5 -49H5V-40H16V-28H6V-15H16V-26H28V-15H36V-3H28V6H16V-3H8V31L0 48L-8 31V-3H-17V6H-28V-3H-35V-15H-28V-26H-17V-15H-6V-28H-16V-40H-5Z"/>' +
@@ -154,7 +202,7 @@ const parts = {
   'cha-616-badge-3': { full: sun('translate(0 0)') },
   'cha-616-flag-2': {
     remove: clear(ellipse(225, 138, 93, 95), [1, 59, 160]),
-    add: sun('translate(135 46) scale(.615 .612)')
+    add: sun('matrix(.6159 .01167 -.00759 .60224 135.91 43.47)')
   }
 }
 

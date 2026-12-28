@@ -24,6 +24,7 @@ import { InfoDialog } from '../site/ui/InfoDialog.jsx'
 import { assetUrl } from '../site/assetUrl.js'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { galleryLinksForArms, armorialExamples } from '../site/armorialLinks.js'
+import { fireEmblemsForArms, portMoodyArms, portMoodyPlan } from '../site/fireArtwork.js'
 import drawings from './reconstructions.json' with { type: 'json' }
 import frames from './reconstructionFrames.json' with { type: 'json' }
 import provincialDrawings from './provinceDrawings.json' with { type: 'json' }
@@ -283,9 +284,20 @@ const sharedTerms = (items) => {
   })
 }
 
-const GalleryLinks = ({ id }) => galleryLinksForArms(id).map(({ gallery, shared, title }) => (
-  <p key={gallery.mark} className="arms__related">{shared ? 'Shared drawing' : 'Related artwork'} · <SiteLink to={gallery}>{datesInText(title)}</SiteLink></p>
-))
+const ArtworkLinks = ({ id }) => {
+  const links = [
+    ...galleryLinksForArms(id).map(({ gallery, shared, title }) => ({ to: gallery, shared, title })),
+    ...fireEmblemsForArms(id),
+  ]
+  if (specimenById.get(id)?.holder === portMoodyArms.holder) {
+    links.push({ title: 'Ship from the Port Moody Police strategic plan cover', to: portMoodyPlan, shared: true })
+  }
+  return links.map(({ to, shared, title }) => (
+    <p key={to.mark ?? to.specimen ?? to.police} className="arms__related">
+      {shared ? 'Shared drawing' : 'Related artwork'} · <SiteLink to={to}>{datesInText(title)}</SiteLink>
+    </p>
+  ))
+}
 
 const copiesByFile = new Map()
 const specimenById = new Map(HOLDERS.flatMap(holder => holder.artwork.map(item =>
@@ -375,7 +387,7 @@ const ArtworkItem = ({ item, shared = [] }) => {
           </ul>
           <MatchingVector item={item} />
           <Reconstruction item={item} />
-          <GalleryLinks id={item.id} />
+          <ArtworkLinks id={item.id} />
         </figcaption>
       </figure>
     </li>
@@ -527,7 +539,7 @@ const RelatedSpecimens = ({ entry }) => {
     })}
     {(entry.lead.vector || !provincialDrawings[entry.id]) && provinceReview[entry.number]?.note && <p className="arms__credit">{datesInText(provinceReview[entry.number].note)}</p>}
     <SpecimenLinks entry={entry} />
-    <GalleryLinks id={entry.id} />
+    <ArtworkLinks id={entry.id} />
     {documentLayout && <p className="arms__related">
       <a href={searchFor({ c: JSON.stringify({ era: 'document', documentLayout }) })}>Open the layout study in the generator</a>
     </p>}

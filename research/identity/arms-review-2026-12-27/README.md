@@ -64,9 +64,19 @@ Run `node artwork/shared/badge-arms.mjs` to check the selections and their metad
 
 [Port Hardy](../../../public/identity-collected/reconstructions/district-of-port-hardy-crest.svg) uses the district’s 509-pixel colour print as its primary reference. Select the full Fire Rescue badge to compare the central 180 × 162 area of the 533 × 535 image. The earlier drawing of that badge supplies seven paths in the right supporter. Fine lines in the figures, implements and fins remain uncertain.
 
+### Port Moody
+
+The [Port Moody Police strategic plan, page 1](https://www.portmoodypolice.com/media/kgbo3an1/2024-2026-port-moody-police-strategic-plan.pdf#page=1) preserves the three masts, sails and rigging. The [builder](../../../artwork/reconstruction/port-moody.mjs) verifies the saved cover SVG and reads its 25 ship paths in paint order. The police shield has a curved top and a taller central tree. The City uses a straight top and three trees of equal height. The paths of the ship are common to the four city reconstructions. Their separate source files remain available for comparison.
+
+The [Fire Rescue drawing](../../../public/fire-departments/redraws/port-moody-fire-rescue--logo.svg) uses the simplified city arms in red. Its [published image](../../../public/fire-departments/logos/port-moody-fire-rescue--logo.png) is 400 pixels wide. The red print is too small to establish the pendant details independently. The [studio edit](../../../artwork/bc-fire-emblems/src/edits3/142.js) retains the outer badge and fits the wider crown, higher cougar and heavier shield outline to this impression. In the studio comparison, colour agreement increased from 91.3% to 92.5%. The area with substantial local differences changed from 0.7% to 0.8%. Both measures cover the entire badge.
+
+The [other civic comparisons](../../../src/site/fireArtwork.js) link the fire emblem to the relevant registered drawing. Delta omits the motto, Merritt uses the sun and scroll, Port Coquitlam appears in outline and Sidney omits the birds. The Langley City crest shows the cross and star. The Township of Langley uses dogwoods and waves. Langford, New Westminster, Taylor and Tumbler Ridge also have their own impressions. Similar charges alone do not establish identical outlines.
+
+The fire comparison uses the original page area. If a downloadable SVG extends its canvas to preserve an outer stroke, the [directory builder](../../../scripts/build-fire-departments.mjs) converts those extra margins to source pixels and places them outside the overlay. The zoom and opacity controls then compare the two original files on the same ground.
+
 ## Comparison method
 
-The [15 ImageGen studies](imagegen/) include the ordered references, exact prompts, returned sheets and review notes. For the seal, the generated reference changed several crown details. The editable drawing retains the paths from No. 33.
+The [ImageGen studies](imagegen/) include the ordered references, exact prompts, returned sheets and review notes. For the seal, the generated reference changed several crown details. The editable drawing retains the paths from No. 33.
 
 Start with the unmodified publication or photograph. Check for a vector of exactly that design. Inspect paths, clipping, lettering and overprinting inside any purported vector. A bitmap wrapped in an SVG still needs a source check.
 

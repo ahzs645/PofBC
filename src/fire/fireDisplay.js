@@ -2001,7 +2001,7 @@ export const FIRE_DISPLAY = {
    "aspect": 1.005,
    "recoloured": false
   },
-  "source": "951468bea4df85c8d2c9a15ff4aae1f4f8f8aafa1541f942b45bbb17adcf260b"
+  "source": "d41a3aa0a75b86caa95b1e4186f980375365434dc3f4cb34d0ca4133328ac54b"
  },
  "redraw-pouce-coupe-volunteer-fire-department--crest.svg": {
   "light": {

@@ -1,4 +1,5 @@
 import { datesInText } from '../site/dates.js'
+import { portMoodyArms, portMoodyPlan } from '../site/fireArtwork.js'
 import { ArtworkComparison } from '../site/ArtworkComparison.jsx'
 import { useSiteTheme } from '../site/useTheme.js'
 import { SiteLink } from '../site/navigation.jsx'
@@ -70,8 +71,9 @@ export function PoliceArtwork({ record }) {
         {record.identitySubject && <SiteLink to={{ view: 'gallery', subject: record.identitySubject }}>Identity register</SiteLink>}
         {art.url && <ExternalLink href={art.url}>Artwork source</ExternalLink>}
       </div>
-      {record.id === 'port-moody-police' && <p className="police__muted">
-        The <ExternalLink href="https://www.portmoodypolice.com/media/kgbo3an1/2024-2026-port-moody-police-strategic-plan.pdf#page=1">strategic plan cover</ExternalLink> uses a different colour treatment.{' '}
+      {record.id === portMoodyPlan.police && <p className="police__muted">
+        The <ExternalLink href="https://www.portmoodypolice.com/media/kgbo3an1/2024-2026-port-moody-police-strategic-plan.pdf#page=1">strategic plan cover</ExternalLink> uses a different colour treatment.
+        Its ship supplies the rigging, sails and hull in the <SiteLink to={portMoodyArms}>reconstructed city arms</SiteLink>.{' '}
         <a download href={sourcePath('identity-collected/police/port-moody-plan.svg')}>Download the cover crest SVG</a>
       </p>}
     </div>

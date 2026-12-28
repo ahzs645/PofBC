@@ -4,12 +4,14 @@ import { readFileSync } from 'node:fs'
 import { badgeArms } from '../../artwork/shared/badge-arms.mjs'
 import specs from '../../artwork/shared/badge-arms.json' with { type: 'json' }
 import { fireDepartmentById } from '../fire/departments.js'
-import { fireArtwork, fireEmblemsForMark, linksForFireEmblem } from '../site/fireArtwork.js'
+import { fireArtwork, fireEmblemsForArms, fireEmblemsForMark, linksForFireEmblem } from '../site/fireArtwork.js'
+import { holderById } from '../arms/armsData.js'
+import { POLICE_LOGOS } from '../police/artwork.js'
 import { collectionById, entriesOf, findGalleryEntry } from './collections.js'
 import { comparisonFor } from './comparisonSources.js'
 import { collectedDetailPreview, tileArt } from './tileArt.js'
 
-test('gallery links from fire emblems return to the correct badge', () => {
+test('links from fire emblems identify the exact gallery mark, civic arms or police record', () => {
   const ids = new Set()
   for (const { emblem, links } of fireArtwork) {
     const { fire, specimen } = emblem.to
@@ -18,7 +20,17 @@ test('gallery links from fire emblems return to the correct badge', () => {
     const logo = fireDepartmentById(fire)?.logos.find(file => file.id === specimen)
     assert.ok(logo, specimen)
     assert.equal(linksForFireEmblem(specimen), links)
-    for (const { to } of links.filter(({ to }) => to.view === 'gallery')) {
+    for (const { to } of links) {
+      if (to.view === 'arms') {
+        assert.ok(holderById(to.holder).artwork.some(a => a.id === to.specimen), to.specimen)
+        assert.ok(fireEmblemsForArms(to.specimen).includes(emblem), to.specimen)
+        continue
+      }
+      if (to.view === 'police') {
+        assert.ok(POLICE_LOGOS.has(to.police), to.police)
+        continue
+      }
+      assert.equal(to.view, 'gallery')
       assert.ok(entriesOf(collectionById(to.logos)).some(entry => entry.id === to.mark), to.mark)
       assert.ok(fireEmblemsForMark(to.mark).includes(emblem), to.mark)
     }

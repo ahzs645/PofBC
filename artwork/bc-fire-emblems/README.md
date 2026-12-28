@@ -24,7 +24,7 @@ Each emblem was laid over its original and corrected where the two disagree:
 | `src/pass3.json` | The solved build from the shared arm and kit alone (174 crosses) |
 | `src/edits/` | Hand corrections, one file per emblem |
 | `src/pass4.json`, `src/edits2/` | The finished first round, and the second round of corrections for the 25 weakest (and Lavington, which shares Coldstream's art) |
-| `src/pass5.json`, `src/edits3/` | The finished second round, and the third round for the next 24. Coats of arms were left as they were |
+| `src/pass5.json`, `src/edits3/` | The finished second round, the next 24 corrections and the Port Moody civic arms |
 | `src/fitted.json` | The finished emblems. This is the master copy |
 | `src/fonts.json` | Outlines of the typefaces used |
 
@@ -78,6 +78,23 @@ npm ci
 For a standalone copy, `npm run fetch` creates a snapshot under `site/`. Set
 `SITE=./site` when using that snapshot. Numeric correction files follow the original
 positions stored in `src/fitted.json`, even when the live catalogue order changes.
+
+### Port Moody Fire Rescue
+
+[Edit 142](src/edits3/142.js) replaces only the older centre. The [city drawing](../reconstruction/port-moody.mjs) supplies the two supporters, mural crown, three firs, shield and compartment. Its ship comes from the [police plan cover](../../public/identity-collected/police/port-moody-plan.svg). The code places them in the red roundel and stores ordinary editable paths in the offline studio. The outside cross, lettering, leaf, hydrant and ladder stay in the fire drawing.
+
+Run the following in this directory after installing both the repository and studio dependencies. Use a clean `work/` directory because the merge reads all the pending edits. Inspect the overlay before merging.
+
+```sh
+node tools/edit.mjs 142 --3
+node tools/overlap.mjs 142 --png work/port-moody.png --json work/overlap.json
+node tools/merge.mjs
+cd ../..
+npm run build:fire-emblems
+node --test src/fire/emblems.test.js src/arms/reconstructions.test.js
+```
+
+### Other emblems
 
 Solve some emblems by catalogue position, or leave the list out for all of them (about ten minutes on four cores):
 
