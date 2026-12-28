@@ -1,8 +1,12 @@
 # Comparing the provincial arms and related artwork
 
+The [review list](review.md) pairs each provincial specimen and each flagged detail with its files. The [shared artwork index](shared.md) shows which files supply a complete drawing or part of one, including versions published by the same First Nation. Its gallery section lists related examples for comparison.
+
 [The 38 specimens](https://projects.ahmadjalil.com/PofBC/?view=arms&holder=british-columbia) · [Energy Commission seal](https://projects.ahmadjalil.com/PofBC/?view=gallery&logos=collected-bc-energy-commission&mark=energy-commission-seal) · [Library record 70421](https://digitalcollections.llbc.leg.bc.ca/handle/123456789/70421)
 
 ## The Commission seal and No. 33
+
+Inspect [the 1978 cover](../../../public/identity-archival-reports/energy-commission-seal.png), [No. 33](../arms-variants-2026-11-14/reference/reconstruction-colour-ornate.svg) and [the assembled seal](../../../public/identity-collected/reconstructions/energy-commission-seal.svg). The [1973](../../../public/identity-archival-reports/energy-commission-seal-1973.png), [1974](../../../public/identity-archival-reports/energy-commission-seal-1974.png) and [1975](../../../public/identity-archival-reports/energy-commission-seal-1975.png) report covers show the same layout in three inks.
 
 The Commission printed an achievement inside a circular inscription. The government history illustration in No. 17 and its supplied reconstruction in No. 33 give the same arrangement of shield, supporters, crown and ribbon. Use the paths of No. 33 for the centre, taking the black key lines, white openings, lower edge of the sun and lettering from the printed examples. The commission name belongs to the seal alone. Its letters are fitted to the print around the central artwork.
 
@@ -85,6 +89,8 @@ When a vector is missing, register the largest reliable impression and compare o
 Place the vector and source on the same opaque ground and frame. Check the source, 50% blend and vector separately. Inspect the downloadable SVG on a second ground for white regions, open counters and lost highlights. An aligned image or low difference score cannot establish that two historical objects had the same maker or that a design was adopted on a particular day.
 
 ## Rebuilding and checking
+
+Run `node artwork/reconstruction/review-index.mjs` from the project root to check both indexes against the current catalogue. Add `--write` to refresh the tables after revising the files or review notes.
 
 The [provincial drawing program](../../../artwork/reconstruction/build-province.mjs) writes a [source and drawing index](../../../src/arms/provinceDrawings.json). Each record keeps the image checksum and the SVG checksum. Placement and crop values belong to a particular impression. Nos. 22 and 24 use one download. Nos. 25 and 28 include the same master inside their marked compositions. The Ambulance Service badge retains its two earlier versions.
 

@@ -72,6 +72,8 @@ removed, delete the file, change the record's status and rebuild.
 
 ## Artwork review on 27 and 28 December 2026
 
+The [review list](../identity/arms-review-2026-12-27/review.md#first-nations) opens the published file beside each flagged study. The [shared artwork index](../identity/arms-review-2026-12-27/shared.md#first-nations) connects each drawing to the versions that supplied its parts.
+
 The [catalogue](CATALOGUE.md) covers all 210 records. After the [follow-up search](artwork-2026-12-27.json), it holds 322 published files from 184 Nations. The [open leads](open-leads-2026-12-27.md) describe the remaining 26. The table above records the earlier search on 25 December.
 
 The directory opens 58 source vectors directly. Seventeen smaller images point to larger published versions. The remaining 247 files have separate, unofficial SVG studies, including studies of SVG files containing bitmaps. The original file and its credit remain available. Each drawing opens with a 50% comparison on its intended ground. The [PGMaps index](../../public/first-nations/logos.json) continues to use the published files.
