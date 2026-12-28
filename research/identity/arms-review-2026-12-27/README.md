@@ -48,6 +48,22 @@ Run `node artwork/shared/energy-impressions.mjs` to compare the report crops wit
 - The [Legislative Assembly fact sheet](https://www.leg.bc.ca/sites/default/files/images/pdf/peo/The-Coat-of-Arms-Fact-Sheet-English.pdf) supplies the painted image and soft mask on page 2. This edition uses the catalogue PNG.
 - The [coronation programme](https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/organizational-structure/office-of-the-premier/intergovernmental-relations-secretariat/protocol/official-visits-to-bc/coronation_pp_sovereign_his_majesty_king_charles_iii.pdf) contains a larger image of the Great Seal on PDF page 32. This edition uses the corresponding area of the catalogue slide.
 
+## Arms printed inside fire badges
+
+The [selection list](../../../artwork/shared/badge-arms.json) describes five native vector details. Positions count the painted elements at the root of the archived SVG, starting at zero and excluding definitions. Each interval includes both ends. The source hash protects the selection against a reordered PDF export. The full emblems stay in the [fire department catalogue](../../../public/fire-departments/catalogue.json).
+
+| Detail | Painted paths | What the source shows |
+| --- | ---: | --- |
+| [District of North Vancouver](../../../public/identity-collected/badge-arms/municipal-north-vancouver-district-fire-badge-arms.svg) | 553 | Compare the revised collars in the register. The ship, trees and fish in the badge are simplified. Keep the three separate motto panels. |
+| [Esquimalt](../../../public/identity-collected/badge-arms/municipal-esquimalt-fire-badge-arms.svg) | 368 | The full shield lies behind the blue waves. The 134 gradients and 280 clipping paths survive. The register’s motto does not appear in the badge. |
+| [Fort St. John](../../../public/identity-collected/badge-arms/municipal-fort-st-john-fire-badge-arms.svg) | 256 | The dark badge supplies the ground for the fine white lines of the derrick and the word OPPORTUNITY. Place the transparent SVG on dark brown-black. |
+| [Kamloops](../../../public/identity-collected/badge-arms/municipal-kamloops-fire-badge-arms.svg) | 2,043 | This version includes the helmet and mantling. The shape of the scroll differs from both the registered drawing and the other full rendering. |
+| [Victoria](../../../public/identity-collected/badge-arms/municipal-victoria-fire-badge-arms.svg) | 156 | These are the royal arms under the hose cart. The separate foundation scroll belongs to the fire department. The City has its own distinct arms. |
+
+Run `node artwork/shared/badge-arms.mjs` to check the selections and their metadata. Use `--write` to refresh them, then rebuild gallery previews with `scripts/build_collected_display.py`. The gallery offers the isolated SVG, full badge, publisher and PDF page, and a 50% comparison in the badge’s coordinates. Each badge links back to the exact selection.
+
+[Port Hardy](../../../public/identity-collected/reconstructions/district-of-port-hardy-crest.svg) has a photographic reference. The comparison uses the central 180 × 162 area of the 533 × 535 badge. The district’s other print helps check the supporters, central shield and scroll. The drawing is preliminary.
+
 ## Comparison method
 
 Start with the unmodified publication or photograph. Check for a vector of exactly that design. Inspect paths, clipping, lettering and overprinting inside any purported vector. A bitmap wrapped in an SVG still needs a source check.

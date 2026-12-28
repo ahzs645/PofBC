@@ -1,3 +1,4 @@
+import { linksForFireEmblem } from '../site/fireArtwork.js'
 import { PlaceLinks } from '../places/PlaceLinks.jsx'
 import { placesForRecord } from '../places/localObjects.js'
 import { datesInText, formatDate } from '../site/dates.js'
@@ -101,6 +102,9 @@ const Emblem = ({ logo }) => {
       <div className="fire__artwork-links">
         {redrawn ? drawing : published}
         {redrawn ? published : drawing}
+        {linksForFireEmblem(logo.id).map(({ title, to }) => (
+          <SiteLink key={title} to={to}>{datesInText(title)} →</SiteLink>
+        ))}
         {reconstruction && <a href={`${studio}#${reconstruction.key}`}>Edit in emblem studio →</a>}
       </div>
       <div className="fire__source">

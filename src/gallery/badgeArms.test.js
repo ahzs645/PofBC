@@ -1,0 +1,58 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { badgeArms } from '../../artwork/shared/badge-arms.mjs'
+import specs from '../../artwork/shared/badge-arms.json' with { type: 'json' }
+import { fireDepartmentById } from '../fire/departments.js'
+import { fireArtwork, fireEmblemsForMark, linksForFireEmblem } from '../site/fireArtwork.js'
+import { collectionById, entriesOf, findGalleryEntry } from './collections.js'
+import { comparisonFor } from './comparisonSources.js'
+import { collectedDetailPreview, tileArt } from './tileArt.js'
+
+test('gallery links from fire emblems return to the correct badge', () => {
+  const ids = new Set()
+  for (const { emblem, links } of fireArtwork) {
+    const { fire, specimen } = emblem.to
+    assert.ok(!ids.has(specimen), specimen)
+    ids.add(specimen)
+    const logo = fireDepartmentById(fire)?.logos.find(file => file.id === specimen)
+    assert.ok(logo, specimen)
+    assert.equal(linksForFireEmblem(specimen), links)
+    for (const { to } of links.filter(({ to }) => to.view === 'gallery')) {
+      assert.ok(entriesOf(collectionById(to.logos)).some(entry => entry.id === to.mark), to.mark)
+      assert.ok(fireEmblemsForMark(to.mark).includes(emblem), to.mark)
+    }
+  }
+  const crest = findGalleryEntry('district-of-port-hardy-crest')
+  assert.ok(crest.asset.preliminary)
+  const source = fireDepartmentById('port-hardy-fire-rescue').logos.find(item => item.id === 'port-hardy-fire-rescue-crest')
+  assert.equal(comparisonFor(crest).original.file, source.file)
+})
+
+test('the isolated arms are the original vector selections on the badge canvas', () => {
+  for (const spec of specs) {
+    const { asset, svg } = badgeArms(spec)
+    const entry = findGalleryEntry(spec.id)
+    assert.equal(entry.asset.id, asset.id)
+    assert.ok(entry.asset.isVector && !entry.asset.reconstruction && !entry.asset.containsRaster)
+    assert.equal(entry.asset.sha256, asset.sha256)
+    assert.equal(readFileSync(new URL('../../public/' + asset.file, import.meta.url), 'utf8'), svg)
+    const pair = comparisonFor(entry)
+    const source = fireEmblemsForMark(spec.id).find(item => item.to.specimen === spec.badge)
+    assert.equal(pair.original.id, source.to.specimen)
+    const badge = fireDepartmentById(source.to.fire).logos.find(item => item.id === spec.badge)
+    assert.equal(pair.original.file, badge.file)
+    assert.equal(badge.sha256, spec.sha256)
+    assert.deepEqual(pair.crop, asset.badgeDetail.crop)
+    const [left, top, width, height] = pair.crop.rect
+    assert.ok(left >= 0 && top >= 0 && left + width <= pair.crop.width && top + height <= pair.crop.height)
+    assert.deepEqual(pair.frame, [width, height, 0, 0, width, height])
+    for (const theme of ['light', 'dark']) {
+      const preview = collectedDetailPreview(entry.asset, theme)
+      assert.ok(tileArt(entry, theme).includes(preview.file), spec.id)
+      const copy = readFileSync(new URL('../../public/' + preview.file, import.meta.url), 'utf8')
+      assert.equal(copy.slice(copy.indexOf('<g id="arms"')), svg.slice(svg.indexOf('<g id="arms"')))
+      if (spec.ground) assert.ok(copy.includes('fill="' + spec.ground + '"'))
+    }
+  }
+})

@@ -14,6 +14,15 @@ const badge = (holder, specimen, mark, title, description, shared) =>
   link(holder, specimen, 'collected-' + holder, mark, title, description, shared)
 
 export const armorialLinks = [
+  link('district-of-north-vancouver', 'cha-1460-arms-1', 'collected-municipality-north-vancouver-district',
+    'municipal-north-vancouver-district-fire-badge-arms', 'Fire and Rescue · arms with the revised collars',
+    'District of North Vancouver · revised supporters in the register'),
+  link('township-of-esquimalt', 'cha-3275-arms-1', 'collected-municipality-esquimalt',
+    'municipal-esquimalt-fire-badge-arms', 'Fire Rescue Services · trident and shield without the motto',
+    'Esquimalt · registered arms with the motto'),
+  link('city-of-kamloops', 'cha-1605-arms-1', 'collected-municipality-kamloops',
+    'municipal-kamloops-fire-badge-arms', 'Fire Rescue · winged wheel with helmet and mantling',
+    'Kamloops · registered arms without the helmet'),
   province('reconstruction-colour-ornate', 'collected-bc-energy-commission', 'energy-commission-seal',
     'Energy Commission seal', 'No. 33 · ornate provincial arms, adapted to one ink inside the seal', true),
   province('reconstruction-hatched-line', 'collected-liquor-control-board', 'source-recovered-followup-liquor-control-board-letterhead-1941',
@@ -89,6 +98,7 @@ export const armorialExamples = [
     ['Chetwynd', 'municipality-chetwynd', 'source-recovered-municipal-chetwynd-website-logo'],
     ['Coldstream', 'municipality-coldstream', 'source-recovered-municipal-coldstream-website-logo'],
     ['Cumberland', 'municipality-cumberland', 'municipal-cumberland-official-community-plan-2014-colour-crest'],
+    ['Fort St. John', 'municipality-fort-st-john', 'municipal-fort-st-john-fire-badge-arms'],
     ['Gibsons', 'municipality-gibsons', 'municipal-gibsons-annual-report-salmon-seal'],
     ['Grand Forks', 'municipality-grand-forks', 'municipal-grand-forks-brand-book-shield'],
     ['Metchosin', 'municipality-metchosin', 'source-recovered-municipal-metchosin-website-logo'],
@@ -104,6 +114,7 @@ export const armorialExamples = [
   examples('Royal arms and service badges', [
     ['Court of Appeal', 'court-of-appeal', 'source-recovered-followup-court-of-appeal-frequently-cited-authorities-2018'],
     ['Supreme Court', 'supreme-court', 'source-recovered-followup-supreme-court-forms-of-address-2020'],
+    ['Victoria Fire Department', 'municipality-victoria', 'municipal-victoria-fire-badge-arms'],
     ['BC Geological Survey', 'sub-british-columbia-geological-survey', 'bcgs-survey-seal'],
     ['Health Officers Council', 'health-officers-council-bc', 'hocbc-crowned-emblem-2017'],
     ['Public Health Service', 'bc-public-health-service', 'bc-public-health-service-green-badge'],

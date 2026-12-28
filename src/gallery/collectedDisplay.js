@@ -22195,5 +22195,69 @@ export const COLLECTED_DISPLAY = {
    "preserveCanvas": true,
    "palette": true
   }
+ },
+ "municipal-north-vancouver-district-fire-badge-arms": {
+  "light": {
+   "file": "identity-display/municipal-north-vancouver-district-fire-badge-arms.light.svg",
+   "aspect": 0.8289,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/municipal-north-vancouver-district-fire-badge-arms.light.svg",
+   "aspect": 0.8289,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "municipal-esquimalt-fire-badge-arms": {
+  "light": {
+   "file": "identity-display/municipal-esquimalt-fire-badge-arms.light.svg",
+   "aspect": 0.7112,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/municipal-esquimalt-fire-badge-arms.light.svg",
+   "aspect": 0.7112,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "municipal-fort-st-john-fire-badge-arms": {
+  "light": {
+   "file": "identity-display/municipal-fort-st-john-fire-badge-arms.light.svg",
+   "aspect": 1.1624,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/municipal-fort-st-john-fire-badge-arms.light.svg",
+   "aspect": 1.1624,
+   "recoloured": false
+  }
+ },
+ "municipal-kamloops-fire-badge-arms": {
+  "light": {
+   "file": "identity-display/municipal-kamloops-fire-badge-arms.light.svg",
+   "aspect": 0.7465,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/municipal-kamloops-fire-badge-arms.light.svg",
+   "aspect": 0.7465,
+   "recoloured": false,
+   "plate": true
+  }
+ },
+ "municipal-victoria-fire-badge-arms": {
+  "light": {
+   "file": "identity-display/municipal-victoria-fire-badge-arms.light.svg",
+   "aspect": 1.6466,
+   "recoloured": false
+  },
+  "dark": {
+   "file": "identity-display/municipal-victoria-fire-badge-arms.light.svg",
+   "aspect": 1.6466,
+   "recoloured": false,
+   "plate": true
+  }
  }
 }

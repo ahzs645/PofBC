@@ -82,7 +82,7 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
   const [white, setWhite] = useState(false)
   const theme = white ? 'light' : siteTheme
   const asset = entry.versions?.find((each) => each.id === version) ?? defaultCollectedAsset(entry, theme)
-  const { drawing: reconstruction, original, frameId, frame, reverse, note: comparisonNote } = comparisonFor(entry, asset) ?? {}
+  const { drawing: reconstruction, original, frameId, frame, crop, paper, reverse, note: comparisonNote } = comparisonFor(entry, asset) ?? {}
   const study = !entry.asset.isVector && vectorOptions[asset.id]
   const specimenDate = parseSpecimenDate(specimenDateOf(asset))
   // A reprint's own date, beside the use it reports.
@@ -170,14 +170,15 @@ const SourceMarkView = ({ entry, setup, choices, title }) => {
       {reconstruction?.references?.map(({ label, url }) => <p className="gallery__note" key={url}>
         <a href={url} target="_blank" rel="noreferrer">{datesInText(label)}</a>
       </p>)}
-      {original && (frame || frames[frameId]) && <Disclosure summary={original.url ? 'Compare the reconstruction with its reference'
+      {original && (frame || frames[frameId]) && <Disclosure summary={reconstruction.badgeDetail ? 'Compare the arms with the full badge'
+        : original.url ? 'Compare the reconstruction with its reference'
         : reconstruction.reconstruction ? 'Compare the reconstruction with the published image'
           : reconstruction.comparedWith ? 'Compare the original outlines with the printed page'
             : 'Compare the colour adaptation with the published image'}>
         {() => <>
           <p className="gallery__note">{datesInText(reconstruction.versionLabel)} · {datesInText(original.versionLabel)}</p>
           {comparisonNote && <p className="gallery__note">{datesInText(comparisonNote)}</p>}
-          <ArtworkComparison key={frameId} source title={entry.label} initialMode="overlay" {...(frame ? { frame } : frames[frameId])}
+          <ArtworkComparison key={frameId} source title={entry.label} initialMode="overlay" {...(frame ? { frame, crop, paper } : frames[frameId])}
             reverse={reverse} drawing={assetUrl(reconstruction.file)} reference={original.url ?? assetUrl(original.file)} />
         </>}
       </Disclosure>}

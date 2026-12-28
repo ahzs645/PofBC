@@ -13,6 +13,15 @@ export const studyImages = {
 // drawings can be the design ID itself, or a version of an image. Always
 // identify the pair by file ID and keep provenance and version order intact.
 export function comparisonFor(entry, selected = entry.asset) {
+  // The badge is a separate catalogue record. Use its full SVG, framed
+  // in original page coordinates, to compare the isolated centre at 1:1.
+  if (selected?.badgeDetail) {
+    const { specimen, file, frame, crop, paper, note } = selected.badgeDetail
+    return {
+      drawing: selected, original: { id: specimen, file, versionLabel: 'Published fire badge' },
+      frameId: selected.id, frame, crop, paper, note,
+    }
+  }
   // A separate impression may have its own scale and rotation. Its
   // comparison uses the same drawing as the primary published image.
   if (selected?.comparisonDrawing) {
